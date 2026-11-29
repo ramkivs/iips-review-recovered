@@ -11,7 +11,12 @@
  *   <bundle>/identity-sources/           eligible-roster.json, listing-map.json, corporate-actions.json
  *   <bundle>/datasets/<name>/            optional candidate datasets (read with the product's own reader)
  *   <bundle>/eligible-set.json           optional EligibleSetDesignation { basis, exclusions[] }
- *   <bundle>/w04-census-expected.json    optional { total, categories } — strict count validation
+ *   <bundle>/w04-census-expected.json    optional { total, categories } — strict count validation for
+ *                                        legacy revision-1 bundles; under W05-CENSUS-CAPTURE-V2 it is
+ *                                        retained and independently validated as HISTORICAL evidence only
+ *   <bundle>/current-census-expected.json  W05-CENSUS-CAPTURE-V2 bundles: { contractVersion, total,
+ *                                        categories, baselineDeltaRows } — the pass/fail bar for the
+ *                                        CURRENT census (required and validated when the bundle declares V2)
  *   <bundle>/provenance.json             optional; carried verbatim into the output (Step 1 writes it)
  *   <bundle>/input-digests.json          optional { algorithm, files: { path: { sha256, bytes } } }
  *
@@ -61,7 +66,10 @@ interface InputDigests {
   readonly files: Readonly<Record<string, { readonly sha256: string; readonly bytes: number }>>;
 }
 
-interface W04Expected {
+/** The W05 census capture contract v2 marker written by STEP1 into provenance.json / current-census-expected.json. */
+export const CENSUS_CAPTURE_CONTRACT_V2 = 'W05-CENSUS-CAPTURE-V2';
+
+interface ExpectedDoc {
   readonly total: number;
   readonly categories: Readonly<Record<string, number>>;
 }
@@ -255,24 +263,91 @@ export function run(argv: readonly string[]): number {
       }
     }
 
-    // Strict census-count expectations (W04 record), when the bundle supplies them.
-    const expectedPath = join(args.bundleDir, 'w04-census-expected.json');
-    if (existsSync(expectedPath)) {
-      const expectedValue = readJson(expectedPath);
-      if (!isPlainObject(expectedValue) || typeof expectedValue.total !== 'number' || !isPlainObject(expectedValue.categories)) {
-        fail('w04-census-expected.json must be { total, categories }');
+    // Contract-aware baseline selection (W05-CENSUS-CAPTURE-V2 correction).
+    // A V2 bundle declares itself via provenance.json's contractVersion and/or the presence of
+    // current-census-expected.json. For V2 bundles the CURRENT expectation is the pass/fail bar and
+    // is required + validated here, before reconciliation begins; w04-census-expected.json is
+    // retained and independently validated as HISTORICAL evidence only — never deleted, renamed,
+    // overwritten, substituted, or enforced against the current rows. Bundles that do not declare
+    // V2 keep the legacy revision-1 behaviour: w04-census-expected.json, when present, is strict.
+    const provenancePath = join(args.bundleDir, 'provenance.json');
+    let provenance: unknown = null;
+    if (existsSync(provenancePath)) provenance = readJson(provenancePath);
+    const currentExpectedPath = join(args.bundleDir, 'current-census-expected.json');
+    const w04ExpectedPath = join(args.bundleDir, 'w04-census-expected.json');
+    const declaresV2 =
+      (isPlainObject(provenance) && (provenance as Record<string, unknown>).contractVersion === CENSUS_CAPTURE_CONTRACT_V2) ||
+      existsSync(currentExpectedPath);
+
+    function readExpectedDoc(path: string, label: string): ExpectedDoc {
+      const value = readJson(path);
+      if (!isPlainObject(value) || typeof value.total !== 'number' || !Number.isInteger(value.total) || (value.total as number) < 0 || !isPlainObject(value.categories)) {
+        fail(`${label} must be { total, categories } with a non-negative integer total`);
       }
-      const expected = expectedValue as unknown as W04Expected;
+      const categories: Record<string, number> = {};
+      for (const [name, count] of Object.entries(value.categories as Record<string, unknown>)) {
+        if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) fail(`${label}: category ${name} must be a non-negative integer`);
+        categories[name] = count;
+      }
+      return { total: value.total as number, categories };
+    }
+
+    function compareCounts(prefixLabel: string, rowLabel: string, expected: ExpectedDoc): void {
       const counts = categoryCounts(rows);
       const countProblems: string[] = [];
-      if (rows.length !== expected.total) countProblems.push(`row count ${rows.length} does not match the W04 record total ${expected.total}`);
+      if (rows.length !== expected.total) countProblems.push(`row count ${rows.length} does not match ${rowLabel} total ${expected.total}`);
       for (const category of CENSUS_CATEGORIES) {
         const want = expected.categories[category] ?? 0;
-        if ((counts[category] ?? 0) !== want) countProblems.push(`category ${category}: bundle has ${counts[category] ?? 0}, the W04 record expects ${want}`);
+        if ((counts[category] ?? 0) !== want) countProblems.push(`category ${category}: bundle has ${counts[category] ?? 0}, ${rowLabel} expects ${want}`);
       }
       if (countProblems.length > 0) {
-        fail(`the bundle does not match the W04 census record — the run stops (a mismatch is itself a reconciliation finding):\n  ${countProblems.join('\n  ')}`);
+        fail(`${prefixLabel} — the run stops (a mismatch is itself a reconciliation finding):\n  ${countProblems.join('\n  ')}`);
       }
+    }
+
+    if (declaresV2) {
+      if (!existsSync(currentExpectedPath)) {
+        fail(`the bundle declares ${CENSUS_CAPTURE_CONTRACT_V2} but current-census-expected.json is missing — refused before reconciliation begins`);
+      }
+      const currentValue = readJson(currentExpectedPath);
+      if (!isPlainObject(currentValue) || (currentValue as Record<string, unknown>).contractVersion !== CENSUS_CAPTURE_CONTRACT_V2) {
+        fail(`current-census-expected.json must declare contractVersion "${CENSUS_CAPTURE_CONTRACT_V2}"`);
+      }
+      const current = readExpectedDoc(currentExpectedPath, 'current-census-expected.json');
+      let declaredDelta: number | null = null;
+      if ('baselineDeltaRows' in currentValue) {
+        const delta = (currentValue as Record<string, unknown>).baselineDeltaRows;
+        if (typeof delta !== 'number' || !Number.isInteger(delta)) fail('current-census-expected.json: baselineDeltaRows must be an integer');
+        declaredDelta = delta;
+      }
+      compareCounts('the bundle does not match the current-census expectation (W05-CENSUS-CAPTURE-V2)', 'the current-census expectation', current);
+      // Historical W04 baseline: retained, independently validated (shape + internal consistency),
+      // and the declared delta is verified against the current and historical counts.
+      let historicalTotal: number | null = null;
+      if (existsSync(w04ExpectedPath)) {
+        const w04 = readExpectedDoc(w04ExpectedPath, 'w04-census-expected.json (historical W04 baseline, evidence only)');
+        historicalTotal = w04.total;
+        const sum = Object.values(w04.categories).reduce((acc, n) => acc + n, 0);
+        if (sum !== w04.total) fail(`w04-census-expected.json is internally inconsistent: categories sum to ${sum} but total is ${w04.total}`);
+      }
+      if (isPlainObject(provenance) && isPlainObject((provenance as Record<string, unknown>).w04Baseline)) {
+        const provBaseline = (provenance as Record<string, unknown>).w04Baseline as Record<string, unknown>;
+        if (typeof provBaseline.total === 'number') {
+          if (historicalTotal !== null && provBaseline.total !== historicalTotal) {
+            fail(`provenance.json w04Baseline.total ${provBaseline.total} disagrees with w04-census-expected.json total ${historicalTotal}`);
+          }
+          if (historicalTotal === null) historicalTotal = provBaseline.total;
+        }
+      }
+      if (declaredDelta !== null && historicalTotal !== null) {
+        const actualDelta = current.total - historicalTotal;
+        if (declaredDelta !== actualDelta) {
+          fail(`declared baselineDeltaRows ${declaredDelta} is inconsistent: current total ${current.total} minus historical total ${historicalTotal} is ${actualDelta}`);
+        }
+      }
+    } else if (existsSync(w04ExpectedPath)) {
+      // Legacy revision-1 behaviour, unchanged: the W04 record is the strict bar.
+      compareCounts('the bundle does not match the W04 census record', 'the W04 record', readExpectedDoc(w04ExpectedPath, 'w04-census-expected.json'));
     }
     if (args.expectCount !== null && rows.length !== args.expectCount) {
       fail(`row count ${rows.length} does not match --expect-count ${args.expectCount}`);
@@ -300,10 +375,6 @@ export function run(argv: readonly string[]): number {
     let eligibleSet: EligibleSetDesignation | undefined;
     const eligibleSetPath = join(args.bundleDir, 'eligible-set.json');
     if (existsSync(eligibleSetPath)) eligibleSet = validateEligibleSet(readJson(eligibleSetPath));
-
-    let provenance: unknown = null;
-    const provenancePath = join(args.bundleDir, 'provenance.json');
-    if (existsSync(provenancePath)) provenance = readJson(provenancePath);
 
     const asOf = args.asOf ?? (isPlainObject(provenance) && typeof provenance.asOf === 'string' ? provenance.asOf : null);
     if (asOf === null) fail('no --as-of given and provenance.json carries none; the run refuses to guess a date');
