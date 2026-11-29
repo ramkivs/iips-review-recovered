@@ -26,6 +26,12 @@
  * produces none until the operator feeds it the actual rows.
  */
 import type { IdentityObservation, IdentitySources } from '../identity/types';
+import {
+  D114_ISIN_AUTHORITY,
+  isD114SecurityId,
+  projectD114SecurityIdentity,
+  type D114SecurityIdentity,
+} from '../identity/d114Projection';
 import type { QualificationPolicyConfig } from './qualification';
 import {
   buildIssuerLifecycle,
@@ -125,33 +131,69 @@ export interface CensusReconciliationResult {
   readonly notes: readonly string[];
 }
 
-/** Build the lifecycle observations the harness feeds the run from the census rows, verbatim. */
+/**
+ * Reconstruct the D114 `securityIdentity` envelope from a census row's stored security identity,
+ * when that stored value is a well-formed D114 composite id (`ISIN:<isin>:<series>`).
+ *
+ * Returns `null` when the census explicitly stored NO identity (`securityIdentity: null` upstream),
+ * and `undefined` when the stored value is not a D114 composite id at all — in that case only the
+ * flat row fields are used (the flat compatibility path), exactly as before; a non-envelope string
+ * is never parsed or guessed into an identity.
+ */
+function storedSecurityIdentityEnvelope(stored: string | null): D114SecurityIdentity | null | undefined {
+  if (stored === null) return null;
+  if (!isD114SecurityId(stored)) return undefined;
+  const [, isin, series] = stored.split(':');
+  return { securityId: stored, isin, series, isinAuthority: D114_ISIN_AUTHORITY };
+}
+
+/**
+ * Build the lifecycle observations the harness feeds the run from the census rows. The rows are
+ * consumed verbatim (every field, including `storedSecurityIdentity`, is carried unchanged into
+ * `raw` and into the agreement comparison); the only projection applied is the SAME one the
+ * product's own holding surface applies — `toHoldingObservation` in
+ * `frontend/server/investment/sources.ts` runs `projectD114SecurityIdentity` over the D114
+ * `securityIdentity` envelope so that a holding whose identity exists ONLY in the envelope still
+ * resolves. Without it, an envelope-only row reached the resolver with `isin = null` and could
+ * never resolve (2026-11-29 host run: 0 of 65 resolved while the census stored identities for all
+ * 65). A malformed or flat-conflicting envelope is carried as `securityIdentityRejection`, so the
+ * resolver rejects it fail-closed and never falls back to symbol+exchange for it (AC-1.2).
+ */
 export function observationsFromCensusRows(rows: readonly CensusHoldingRow[]): IdentityObservation[] {
-  return rows.map((row) => ({
-    observationId: row.holdingId,
-    source: 'HOLDING',
-    isin: row.isin,
-    symbol: row.symbol,
-    exchange: row.exchange,
-    series: null,
-    cin: null,
-    companyIdHint: null,
-    displayName: null,
-    portfolioId: row.portfolioId,
-    quantity: row.quantity,
-    upstreamStatus: row.category,
-    raw: {
-      holdingId: row.holdingId,
-      portfolioId: row.portfolioId,
-      portfolioRevision: row.portfolioRevision,
+  return rows.map((row) => {
+    // The envelope is projected ONLY when the stored value is a well-formed D114 composite id.
+    // Every other row keeps the verbatim-consumption contract: flat fields pass through exactly
+    // as stored (no trimming, no normalising) — the resolver normalises for comparison itself.
+    const envelope = storedSecurityIdentityEnvelope(row.storedSecurityIdentity);
+    const projected = envelope == null ? null : projectD114SecurityIdentity({ securityIdentity: envelope, flatIsin: row.isin });
+    return {
+      observationId: row.holdingId,
+      source: 'HOLDING',
+      isin: projected === null ? row.isin : projected.isin,
       symbol: row.symbol,
-      isin: row.isin,
       exchange: row.exchange,
+      series: projected === null ? null : projected.series,
+      cin: null,
+      companyIdHint: null,
+      displayName: null,
+      portfolioId: row.portfolioId,
       quantity: row.quantity,
-      storedSecurityIdentity: row.storedSecurityIdentity,
-      category: row.category,
-    },
-  }));
+      upstreamStatus: row.category,
+      ...(projected !== null && projected.rejection !== null ? { securityIdentityRejection: projected.rejection } : {}),
+      ...(projected !== null && projected.securityIdentity !== undefined ? { securityIdentity: projected.securityIdentity } : {}),
+      raw: {
+        holdingId: row.holdingId,
+        portfolioId: row.portfolioId,
+        portfolioRevision: row.portfolioRevision,
+        symbol: row.symbol,
+        isin: row.isin,
+        exchange: row.exchange,
+        quantity: row.quantity,
+        storedSecurityIdentity: row.storedSecurityIdentity,
+        category: row.category,
+      },
+    };
+  });
 }
 
 /**
