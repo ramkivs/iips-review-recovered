@@ -1,0 +1,376 @@
+{
+    "executionId":  "STL-04-W06-20261129T100959Z",
+    "seq":  "04",
+    "workstream":  "W06",
+    "objective":  "Measure actual per-holding quote availability and freshness for the captured revision (one quote + one freshness call per resolved identity through the single quote-consumption boundary; no calls for unresolved identities).",
+    "result":  "PASS",
+    "startedAtUtc":  "2026-11-29T10:09:59.004Z",
+    "finishedAtUtc":  "2026-11-29T10:10:00.494Z",
+    "irrCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "irrDirty":  true,
+    "ipdCommit":  "8f273447b2d472fff13c4110a36cfaa0b3527b25",
+    "ipdDirty":  true,
+    "checks":  [
+                   {
+                       "Id":  "irr-api-health",
+                       "Ok":  true,
+                       "Detail":  "GET /api/health -\u003e 200"
+                   },
+                   {
+                       "Id":  "daemon-port-8791",
+                       "Ok":  true,
+                       "Detail":  "TCP connect to 127.0.0.1:8791 succeeded"
+                   },
+                   {
+                       "Id":  "market-data-config-names",
+                       "Ok":  true,
+                       "Detail":  "market-data settings checked in the managed startup environment (names only, values never exposed) - MISSING/blank: "
+                   },
+                   {
+                       "Id":  "identities-route-200",
+                       "Ok":  true,
+                       "Detail":  "GET /api/investment/coverage?asOf=2026-11-29 -\u003e 200"
+                   },
+                   {
+                       "Id":  "no-call-row-0",
+                       "Ok":  true,
+                       "Detail":  "row row-0: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-1",
+                       "Ok":  true,
+                       "Detail":  "row row-1: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-2",
+                       "Ok":  true,
+                       "Detail":  "row row-2: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-3",
+                       "Ok":  true,
+                       "Detail":  "row row-3: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-4",
+                       "Ok":  true,
+                       "Detail":  "row row-4: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-5",
+                       "Ok":  true,
+                       "Detail":  "row row-5: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-6",
+                       "Ok":  true,
+                       "Detail":  "row row-6: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-7",
+                       "Ok":  true,
+                       "Detail":  "row row-7: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-8",
+                       "Ok":  true,
+                       "Detail":  "row row-8: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-9",
+                       "Ok":  true,
+                       "Detail":  "row row-9: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-10",
+                       "Ok":  true,
+                       "Detail":  "row row-10: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-11",
+                       "Ok":  true,
+                       "Detail":  "row row-11: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-12",
+                       "Ok":  true,
+                       "Detail":  "row row-12: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-13",
+                       "Ok":  true,
+                       "Detail":  "row row-13: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-14",
+                       "Ok":  true,
+                       "Detail":  "row row-14: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-15",
+                       "Ok":  true,
+                       "Detail":  "row row-15: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-16",
+                       "Ok":  true,
+                       "Detail":  "row row-16: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-17",
+                       "Ok":  true,
+                       "Detail":  "row row-17: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-18",
+                       "Ok":  true,
+                       "Detail":  "row row-18: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-19",
+                       "Ok":  true,
+                       "Detail":  "row row-19: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-20",
+                       "Ok":  true,
+                       "Detail":  "row row-20: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-21",
+                       "Ok":  true,
+                       "Detail":  "row row-21: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-22",
+                       "Ok":  true,
+                       "Detail":  "row row-22: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-23",
+                       "Ok":  true,
+                       "Detail":  "row row-23: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-24",
+                       "Ok":  true,
+                       "Detail":  "row row-24: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-25",
+                       "Ok":  true,
+                       "Detail":  "row row-25: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-26",
+                       "Ok":  true,
+                       "Detail":  "row row-26: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-27",
+                       "Ok":  true,
+                       "Detail":  "row row-27: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-28",
+                       "Ok":  true,
+                       "Detail":  "row row-28: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-29",
+                       "Ok":  true,
+                       "Detail":  "row row-29: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-30",
+                       "Ok":  true,
+                       "Detail":  "row row-30: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-31",
+                       "Ok":  true,
+                       "Detail":  "row row-31: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-32",
+                       "Ok":  true,
+                       "Detail":  "row row-32: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-33",
+                       "Ok":  true,
+                       "Detail":  "row row-33: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-34",
+                       "Ok":  true,
+                       "Detail":  "row row-34: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-35",
+                       "Ok":  true,
+                       "Detail":  "row row-35: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-36",
+                       "Ok":  true,
+                       "Detail":  "row row-36: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-37",
+                       "Ok":  true,
+                       "Detail":  "row row-37: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-38",
+                       "Ok":  true,
+                       "Detail":  "row row-38: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-39",
+                       "Ok":  true,
+                       "Detail":  "row row-39: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-40",
+                       "Ok":  true,
+                       "Detail":  "row row-40: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-41",
+                       "Ok":  true,
+                       "Detail":  "row row-41: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-42",
+                       "Ok":  true,
+                       "Detail":  "row row-42: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-43",
+                       "Ok":  true,
+                       "Detail":  "row row-43: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-44",
+                       "Ok":  true,
+                       "Detail":  "row row-44: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-45",
+                       "Ok":  true,
+                       "Detail":  "row row-45: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-46",
+                       "Ok":  true,
+                       "Detail":  "row row-46: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-47",
+                       "Ok":  true,
+                       "Detail":  "row row-47: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-48",
+                       "Ok":  true,
+                       "Detail":  "row row-48: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-49",
+                       "Ok":  true,
+                       "Detail":  "row row-49: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-50",
+                       "Ok":  true,
+                       "Detail":  "row row-50: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-51",
+                       "Ok":  true,
+                       "Detail":  "row row-51: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-52",
+                       "Ok":  true,
+                       "Detail":  "row row-52: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-53",
+                       "Ok":  true,
+                       "Detail":  "row row-53: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-54",
+                       "Ok":  true,
+                       "Detail":  "row row-54: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-55",
+                       "Ok":  true,
+                       "Detail":  "row row-55: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-56",
+                       "Ok":  true,
+                       "Detail":  "row row-56: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-57",
+                       "Ok":  true,
+                       "Detail":  "row row-57: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-58",
+                       "Ok":  true,
+                       "Detail":  "row row-58: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-59",
+                       "Ok":  true,
+                       "Detail":  "row row-59: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-60",
+                       "Ok":  true,
+                       "Detail":  "row row-60: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-61",
+                       "Ok":  true,
+                       "Detail":  "row row-61: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-62",
+                       "Ok":  true,
+                       "Detail":  "row row-62: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-63",
+                       "Ok":  true,
+                       "Detail":  "row row-63: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "no-call-row-64",
+                       "Ok":  true,
+                       "Detail":  "row row-64: no stored securityIdentity -\u003e IDENTITY_UNRESOLVED, zero data calls"
+                   },
+                   {
+                       "Id":  "boundary-respected",
+                       "Ok":  true,
+                       "Detail":  "resolved identities=0; data calls made=0 (must equal 2 x resolved; W04 bounds resolved \u003c= 1 today)"
+                   },
+                   {
+                       "Id":  "rows-recorded",
+                       "Ok":  true,
+                       "Detail":  "rows measured=65"
+                   }
+               ],
+    "failedCheckCount":  0,
+    "diagnostics":  [
+
+                    ],
+    "downstreamNote":  "PASS supplies the actual observations that step 08 (W13) consumes via stl-host-verify.ts (readers injected from output/observations - no live calls there), feeds W12 methodology evaluation (step 05 dependency), and re-assesses W06 decision B. Verdicts may honestly be STALE/UNAVAILABLE/UNKNOWN.",
+    "resumeRequirement":  "IPD market-data daemon on 127.0.0.1:8791 + the three IIPS_MARKET_DATA_* settings present-and-nonempty in the managed startup environment (startup-loaded operator window; no env-file inspection) + healthy IRR API + identities route 200. Without the daemon this step stays BLOCKED and W13 actual valuation stays blocked (synthetic-only)."
+}

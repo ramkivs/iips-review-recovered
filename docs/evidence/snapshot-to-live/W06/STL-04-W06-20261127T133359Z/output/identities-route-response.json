@@ -1,0 +1,12 @@
+{
+  "error": "observation-sources-unavailable",
+  "asOf": "2026-11-27",
+  "issues": [
+    {
+      "file": "eligible-roster.json",
+      "code": "OBSERVATION_SOURCE_UNAVAILABLE",
+      "subject": "holdings/broker-preview/watchlist",
+      "detail": "coverage source surface unavailable (holdings: owner context not established: the server-owned binding carrier is not configured)"
+    }
+  ]
+}

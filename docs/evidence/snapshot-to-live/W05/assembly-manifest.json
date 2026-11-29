@@ -1,0 +1,21 @@
+{
+  "artifact": "W05 revision-1 consolidated evidence",
+  "assembledAtUtc": "2026-11-29T10:55:03.0561737Z",
+  "sourceStep1Bundle": "G:\\IIPS-Evidence\\snapshot-to-live\\W05-REV1-20261129\\step1-bundle",
+  "sourceStep2Output": "G:\\IIPS-Evidence\\snapshot-to-live\\W05-STEP2-RECONCILIATION\\W05-REV1-20261129",
+  "reviewRecordSource": "G:\\IIPS-Evidence\\snapshot-to-live\\W05-STEP2-RECONCILIATION\\W05-REV1-20261129\\disagreements-reviewed.json",
+  "portfolioId": "DHAN_PORTFOLIO",
+  "portfolioRevision": 1,
+  "censusRows": 64,
+  "reconciliationRows": 64,
+  "uniqueHoldingIds": 64,
+  "disagreements": 0,
+  "reviewRecord": "reconciliation/disagreements-reviewed.json",
+  "outputDigests": "reconciliation/output-digests.json",
+  "directories": [
+    "capture",
+    "reconciliation"
+  ],
+  "status": "ASSEMBLED",
+  "note": "Working consolidation only. Rights, host-coverage, decisions, W10 and theta-f evidence are not asserted or fabricated by this script."
+}

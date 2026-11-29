@@ -1,0 +1,199 @@
+{
+  "reportVersion": 1,
+  "mode": "EXECUTE",
+  "asOf": "2026-11-28",
+  "targetDir": "H:\\IIPS\\runtime\\iips-data\\investment\\identity",
+  "governed": true,
+  "sources": [
+    {
+      "dir": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\REL-1-INFOSYS-2026-11-06\\identity",
+      "label": "REL-1-INFOSYS-2026-11-06",
+      "rosterLabel": "REL-1 operator-supplied roster (one real issuer, Infosys Limited)",
+      "dataClass": "OPERATOR_SUPPLIED",
+      "files": [
+        {
+          "fileName": "eligible-roster.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\REL-1-INFOSYS-2026-11-06\\identity\\eligible-roster.json",
+          "bytes": 783,
+          "sha256": "9a98741293350092e8fc160274e2b21928ddfafcf465de30b2968aa016555549"
+        },
+        {
+          "fileName": "listing-map.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\REL-1-INFOSYS-2026-11-06\\identity\\listing-map.json",
+          "bytes": 977,
+          "sha256": "960dfa89e4aa19c110916c2e94e68debe8cf6167a44f95edfee3a31e4d792df2"
+        },
+        {
+          "fileName": "corporate-actions.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\REL-1-INFOSYS-2026-11-06\\identity\\corporate-actions.json",
+          "bytes": 74,
+          "sha256": "5d600f3e21186785e5bb5a1423e24781943fbfeadfa518886a687abc2d51b1e3"
+        }
+      ]
+    },
+    {
+      "dir": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI7-CONSUMER-MARICO-2026-11-07\\ingest-input\\identity",
+      "label": "WI7-CONSUMER-MARICO-2026-11-07",
+      "rosterLabel": "WI-7 operator-supplied roster (one real issuer, Marico Limited, Consumer sector)",
+      "dataClass": "OPERATOR_SUPPLIED",
+      "files": [
+        {
+          "fileName": "eligible-roster.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI7-CONSUMER-MARICO-2026-11-07\\ingest-input\\identity\\eligible-roster.json",
+          "bytes": 793,
+          "sha256": "e834eaafdcd7267c69615629d0e9b953a9d0660ecd337c0fe2dc15a93cf6b404"
+        },
+        {
+          "fileName": "listing-map.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI7-CONSUMER-MARICO-2026-11-07\\ingest-input\\identity\\listing-map.json",
+          "bytes": 1497,
+          "sha256": "a5fe0bf54ea94e5f6bcd9d929730cef33ac7dee4ed613158c3d9201d46d5f6ad"
+        },
+        {
+          "fileName": "corporate-actions.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI7-CONSUMER-MARICO-2026-11-07\\ingest-input\\identity\\corporate-actions.json",
+          "bytes": 72,
+          "sha256": "31b4f813e689d069314bcebd3bf117e02f53319d3fbcdc59a4f6214c3e94dd61"
+        }
+      ]
+    },
+    {
+      "dir": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI8-INDUSTRIALS-KEC-2026-11-07\\ingest-input\\identity",
+      "label": "WI8-INDUSTRIALS-KEC-2026-11-07",
+      "rosterLabel": "WI-8 operator-supplied roster (one real issuer, KEC International Limited, Industrials sector)",
+      "dataClass": "OPERATOR_SUPPLIED",
+      "files": [
+        {
+          "fileName": "eligible-roster.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI8-INDUSTRIALS-KEC-2026-11-07\\ingest-input\\identity\\eligible-roster.json",
+          "bytes": 821,
+          "sha256": "d926deceb74008f640a0b59d652fc99401aee71102f1406551009e5644a881e6"
+        },
+        {
+          "fileName": "listing-map.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI8-INDUSTRIALS-KEC-2026-11-07\\ingest-input\\identity\\listing-map.json",
+          "bytes": 1538,
+          "sha256": "2fd8071f2a4212dc1b35655156038a6c32b6c926cc1ebe261b0cf3c6afe4216f"
+        },
+        {
+          "fileName": "corporate-actions.json",
+          "path": "C:\\tmp\\iips-review-recovered\\evidence\\real-issuer\\WI8-INDUSTRIALS-KEC-2026-11-07\\ingest-input\\identity\\corporate-actions.json",
+          "bytes": 563,
+          "sha256": "9df705afcf5b9095fa6cc410bcedf297318cc2f27bd6a32993f8b4c6aea332a4"
+        }
+      ]
+    }
+  ],
+  "merge": {
+    "attempted": true,
+    "ok": true,
+    "counts": {
+      "sources": 3,
+      "issuers": 3,
+      "securities": 3,
+      "listings": 5,
+      "actions": 0
+    },
+    "rosterLabel": "Merged from 3 operator-supplied identity source set(s): REL-1-INFOSYS-2026-11-06, WI7-CONSUMER-MARICO-2026-11-07, WI8-INDUSTRIALS-KEC-2026-11-07",
+    "candidateSha256": {
+      "roster": "08a5d29cbc6ba01729d4c05488d98ec89ff4027825f51ae5e3bd1a683140ef24",
+      "listingMap": "33837065aedd8b30fa3ffd970712c73ea5565759200b19291a25b283b3f61c9b",
+      "corporateActions": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a"
+    },
+    "candidateBytes": {
+      "roster": 1992,
+      "listingMap": 3794,
+      "corporateActions": 70
+    },
+    "sourceRosterLabels": [
+      "REL-1 operator-supplied roster (one real issuer, Infosys Limited)",
+      "WI-7 operator-supplied roster (one real issuer, Marico Limited, Consumer sector)",
+      "WI-8 operator-supplied roster (one real issuer, KEC International Limited, Industrials sector)"
+    ],
+    "disclosures": [
+      "REL-1-INFOSYS-2026-11-06: rosterLabel as supplied = \"REL-1 operator-supplied roster (one real issuer, Infosys Limited)\"",
+      "WI7-CONSUMER-MARICO-2026-11-07: rosterLabel as supplied = \"WI-7 operator-supplied roster (one real issuer, Marico Limited, Consumer sector)\"",
+      "WI8-INDUSTRIALS-KEC-2026-11-07: rosterLabel as supplied = \"WI-8 operator-supplied roster (one real issuer, KEC International Limited, Industrials sector)\"",
+      "the merged corporate-action table is EMPTY: no source set declared a corporate action. An empty table is valid and means \"no action is claimed\", not \"no action was checked\"."
+    ]
+  },
+  "plan": {
+    "wouldChange": true,
+    "files": [
+      {
+        "fileName": "eligible-roster.json",
+        "path": "H:\\IIPS\\runtime\\iips-data\\investment\\identity\\eligible-roster.json",
+        "action": "REPLACED",
+        "candidateSha256": "08a5d29cbc6ba01729d4c05488d98ec89ff4027825f51ae5e3bd1a683140ef24",
+        "candidateBytes": 1992,
+        "existingSha256": "078e89cc1896d0f59e09e2ad05a12378e248cd81b97775ee7667b5f1e750e937",
+        "existingBytes": 1350516
+      },
+      {
+        "fileName": "listing-map.json",
+        "path": "H:\\IIPS\\runtime\\iips-data\\investment\\identity\\listing-map.json",
+        "action": "REPLACED",
+        "candidateSha256": "33837065aedd8b30fa3ffd970712c73ea5565759200b19291a25b283b3f61c9b",
+        "candidateBytes": 3794,
+        "existingSha256": "6a330123a2fea31e9e1dd54f01e5adbe13f9721f077a5a82a34ee7cd60bcf458",
+        "existingBytes": 1285774
+      },
+      {
+        "fileName": "corporate-actions.json",
+        "path": "H:\\IIPS\\runtime\\iips-data\\investment\\identity\\corporate-actions.json",
+        "action": "REPLACED",
+        "candidateSha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+        "candidateBytes": 70,
+        "existingSha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
+        "existingBytes": 70
+      }
+    ]
+  },
+  "publication": {
+    "published": true,
+    "replacedExisting": true,
+    "rolledBack": false,
+    "rolledBackDetail": null,
+    "files": [
+      {
+        "fileName": "eligible-roster.json",
+        "path": "H:\\IIPS\\runtime\\iips-data\\investment\\identity\\eligible-roster.json",
+        "action": "REPLACED",
+        "sha256": "08a5d29cbc6ba01729d4c05488d98ec89ff4027825f51ae5e3bd1a683140ef24",
+        "bytes": 1992
+      },
+      {
+        "fileName": "listing-map.json",
+        "path": "H:\\IIPS\\runtime\\iips-data\\investment\\identity\\listing-map.json",
+        "action": "REPLACED",
+        "sha256": "33837065aedd8b30fa3ffd970712c73ea5565759200b19291a25b283b3f61c9b",
+        "bytes": 3794
+      },
+      {
+        "fileName": "corporate-actions.json",
+        "path": "H:\\IIPS\\runtime\\iips-data\\investment\\identity\\corporate-actions.json",
+        "action": "REPLACED",
+        "sha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+        "bytes": 70
+      }
+    ]
+  },
+  "verification": {
+    "available": true,
+    "issues": [],
+    "rosterVersion": "sha256:e910728a1bfa1593880d0880c1cb27952cfd155efd61d3d365bbb6e750a60fa3",
+    "listingMapVersion": "sha256:9635ecd1bef7638589cc188ae9aabcf9a3d40ffaaa0891da03b7049a71c4ae7c",
+    "corporateActionTableVersion": "sha256:0b1d3cbfe52c62afbfabffe2a8ed66dd4a0812ca712f05e1ed9a58caa4b75819",
+    "rosterDataClass": "OPERATOR_SUPPLIED",
+    "rosterLabel": "Merged from 3 operator-supplied identity source set(s): REL-1-INFOSYS-2026-11-06, WI7-CONSUMER-MARICO-2026-11-07, WI8-INDUSTRIALS-KEC-2026-11-07",
+    "issuers": 3,
+    "securities": 3,
+    "listings": 5,
+    "actions": 0
+  },
+  "probe": null,
+  "refusals": [],
+  "readOnlyAttestation": "WRITES PERFORMED: the three identity files in the governed target directory (staged whole, then renamed into place); the sibling staging and previous marker directories, which are removed on success; the report file G:\\IIPS-Evidence\\snapshot-to-live\\10-W15\\o1-execute-report.json. Nothing else was created, modified, moved or deleted.",
+  "attestationClass": "WRITES_PERFORMED",
+  "ok": true
+}

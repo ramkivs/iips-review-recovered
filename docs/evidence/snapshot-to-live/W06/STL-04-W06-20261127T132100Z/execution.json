@@ -1,0 +1,20 @@
+{
+    "executionId":  "STL-04-W06-20261127T132100Z",
+    "seq":  "04",
+    "workstream":  "W06",
+    "objective":  "Measure actual per-holding quote availability and freshness for the captured revision (one quote + one freshness call per resolved identity through the single quote-consumption boundary; no calls for unresolved identities).",
+    "startedAtUtc":  "2026-11-27T13:21:00.345Z",
+    "evidenceRoot":  "G:\\IIPS-Evidence",
+    "packageDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261127T132100Z",
+    "irrRoot":  "C:\\tmp\\iips-review-recovered",
+    "irrCommit":  "ca71a03b81037dfa8e6bee75ea599ace616dd717",
+    "irrDirty":  true,
+    "ipdRoot":  "H:\\IIPS\\iips-production-market-data",
+    "ipdCommit":  "ed183c678bee3aec8f3da9c26ff5fa8893cb3110",
+    "ipdDirty":  true,
+    "ipdRevisionOk":  true,
+    "apiBaseUrl":  "http://127.0.0.1:8787",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "machine":  "DESKTOP-NO0NHTP",
+    "userName":  "USER"
+}

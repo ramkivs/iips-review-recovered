@@ -1,0 +1,55 @@
+{
+  "executionId": "STL-10-W15-20261128T085547Z",
+  "workstream": "W15",
+  "createdAtUtc": "2026-11-28T08:55:56.753Z",
+  "algorithm": "SHA-256",
+  "note": "auto-sealed at completion",
+  "fileCount": 9,
+  "files": [
+    {
+      "path": "checks.json",
+      "bytes": 1076,
+      "sha256": "0f9f7eac8fee46293dcd64ca33640d0bc860a28a6197c54311c67d71da21817c"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 901,
+      "sha256": "9e4e64a7bd0130edb53744fbd3f0e7d260e675205f0f700342f9d4b420d9808f"
+    },
+    {
+      "path": "result.json",
+      "bytes": 2340,
+      "sha256": "bcf3c06254566195cd55dc210788af1e5cf240ae29c2ca375a20b0404249e03d"
+    },
+    {
+      "path": "output\\api-dispositions.json",
+      "bytes": 1070,
+      "sha256": "a0037f062fd5cba3dd0cca32d1bfdee709007c1ef80f28bb42e1668f723d4746"
+    },
+    {
+      "path": "output\\api-reports-artifacts.json",
+      "bytes": 84476,
+      "sha256": "4aef167a25e310b7c3f99baa60d8c2504e2f1e29dcab3623c1abf822a7ee538e"
+    },
+    {
+      "path": "output\\api-reports-context.json",
+      "bytes": 137,
+      "sha256": "c42f532d4d79be89a5389d50e45f16f1e021d7af41336a5fa06f1f0f53ba09af"
+    },
+    {
+      "path": "output\\chain-readback.log",
+      "bytes": 1541,
+      "sha256": "455806760df26924c3cfbe353a4461b00451ba1e2af31ea6f3625b55c7e3f21b"
+    },
+    {
+      "path": "output\\disposition-run1.log",
+      "bytes": 899,
+      "sha256": "c060f8bcf0548c9d531da719963e0f122aae3364f3dfe01b7c2a4ef82c499f9e"
+    },
+    {
+      "path": "output\\disposition-run2.log",
+      "bytes": 899,
+      "sha256": "eafaede8a618c9bb076f6c53638f8ca3597d3758999fe494161e6b2682d27570"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+    "executionId":  "STL-04-W06-20261127T130701Z",
+    "seq":  "04",
+    "workstream":  "W06",
+    "objective":  "Measure actual per-holding quote availability and freshness for the captured revision (one quote + one freshness call per resolved identity through the single quote-consumption boundary; no calls for unresolved identities).",
+    "result":  "BLOCKED",
+    "startedAtUtc":  "2026-11-27T13:07:01.125Z",
+    "finishedAtUtc":  "2026-11-27T13:07:03.956Z",
+    "irrCommit":  "ca71a03b81037dfa8e6bee75ea599ace616dd717",
+    "irrDirty":  true,
+    "ipdCommit":  "ed183c678bee3aec8f3da9c26ff5fa8893cb3110",
+    "ipdDirty":  true,
+    "checks":  [
+                   {
+                       "Id":  "irr-api-health",
+                       "Ok":  true,
+                       "Detail":  "GET /api/health -\u003e 200"
+                   },
+                   {
+                       "Id":  "daemon-port-8791",
+                       "Ok":  true,
+                       "Detail":  "TCP connect to 127.0.0.1:8791 succeeded"
+                   },
+                   {
+                       "Id":  "market-data-config-names",
+                       "Ok":  false,
+                       "Detail":  "market-data settings checked in the managed startup environment (names only, values never exposed) - MISSING/blank: IIPS_MARKET_DATA_BASE_URL"
+                   }
+               ],
+    "failedCheckCount":  1,
+    "diagnostics":  [
+                        "resume requires: IPD market-data daemon listening on 127.0.0.1:8791 (npm run start:market-data-daemon in the IPD checkout) and the three IIPS_MARKET_DATA_* settings present-and-nonempty in the MANAGED STARTUP environment (run in the startup-loaded operator window; no .env.local entries are required or read) with the API restarted."
+                    ],
+    "downstreamNote":  "PASS supplies the actual observations that step 08 (W13) consumes via stl-host-verify.ts (readers injected from output/observations - no live calls there), feeds W12 methodology evaluation (step 05 dependency), and re-assesses W06 decision B. Verdicts may honestly be STALE/UNAVAILABLE/UNKNOWN.",
+    "resumeRequirement":  "IPD market-data daemon on 127.0.0.1:8791 + the three IIPS_MARKET_DATA_* settings present-and-nonempty in the managed startup environment (startup-loaded operator window; no env-file inspection) + healthy IRR API + identities route 200. Without the daemon this step stays BLOCKED and W13 actual valuation stays blocked (synthetic-only)."
+}

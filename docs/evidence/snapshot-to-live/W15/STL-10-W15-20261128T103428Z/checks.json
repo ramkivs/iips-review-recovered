@@ -1,0 +1,42 @@
+[
+  {
+    "Id": "irr-api-health",
+    "Ok": true,
+    "Detail": "GET /api/health -> 200"
+  },
+  {
+    "Id": "reports-context",
+    "Ok": true,
+    "Detail": "GET /api/reports/context -> 200 (owner context only, no DB needed; 503 = NP-04 store not provisioned, an unavailable state not an empty one)"
+  },
+  {
+    "Id": "disposition-run1",
+    "Ok": true,
+    "Detail": "generate-holding-disposition run1 exit=0"
+  },
+  {
+    "Id": "disposition-run2",
+    "Ok": true,
+    "Detail": "identical repeat exit=0"
+  },
+  {
+    "Id": "repeat-unchanged-nonwrite",
+    "Ok": true,
+    "Detail": "identical repeat reports UNCHANGED (content-identical non-write preserved, §16.320): True"
+  },
+  {
+    "Id": "dispositions-route",
+    "Ok": true,
+    "Detail": "GET .../dispositions -> 200"
+  },
+  {
+    "Id": "reports-artifacts-route",
+    "Ok": true,
+    "Detail": "GET /api/reports/artifacts -> 200 (captured for step 11 W16 envelopes)"
+  },
+  {
+    "Id": "chain-readback",
+    "Ok": true,
+    "Detail": "show-investment-chain exit=0"
+  }
+]

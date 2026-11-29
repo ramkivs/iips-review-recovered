@@ -1,0 +1,25 @@
+{
+    "executionId":  "STL-04-W06-20261127T094502Z",
+    "workstream":  "W06",
+    "createdAtUtc":  "2026-11-27T09:45:03.705Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  3,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  505,
+                      "sha256":  "fd70ef5cf716fcfef7327c5cdf75797bd3dc217feed726a8edb44f4f79344a07"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  995,
+                      "sha256":  "621cc1d08a48bfcce04d576259259d7d8c6c05f3841bff404036090d98b813e3"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  2537,
+                      "sha256":  "f5b0f2261503ec8ce900ea48fcffae8886f1acf6c39bc124714e5df881704cb6"
+                  }
+              ]
+}

@@ -1,6 +1,6 @@
 ﻿{
     "publicationType":  "STL_EVIDENCE_ONLY",
-    "updatedAtUtc":  "2026-11-26T17:32:04.7388015Z",
+    "updatedAtUtc":  "2026-11-29T11:09:19.5440375Z",
     "branch":  "evidence/stl-w02-w12-publication",
     "remote":  "origin",
     "remoteUrl":  "https://github.com/ramkivs/iips-review-recovered.git",
@@ -1281,6 +1281,917 @@
                                             "path":  "STL-07-W10-20261126T162536Z\\output\\w10-qualification-summary.json",
                                             "length":  764,
                                             "sha256":  "2DD7F22B356B25AF8FFF3D0963FA0A18332E69C64F91E10BFE4801BD66B976F9"
+                                        }
+                                    ]
+                      },
+                      {
+                          "workItem":  "W05",
+                          "statusAttested":  "PASS",
+                          "sourceDirectory":  "G:\\IIPS-Evidence\\snapshot-to-live\\W05-CONSOLIDATED-20261129",
+                          "publishedDirectory":  "docs\\evidence\\snapshot-to-live\\W05",
+                          "fileCount":  17,
+                          "excludedDirectoryNames":  [
+                                                         "LOCAL-ONLY-DO-NOT-PUBLISH"
+                                                     ],
+                          "files":  [
+                                        {
+                                            "path":  "assembly-manifest.json",
+                                            "length":  979,
+                                            "sha256":  "37F2EEB6EDE86C8E5680E6005F38CD01B45EFC38A09833FA611BC76129A331C0"
+                                        },
+                                        {
+                                            "path":  "capture\\capture-report.json",
+                                            "length":  3062,
+                                            "sha256":  "952F991B67D7A972DB6D02D1F84AD06CE16C345CEC0C81A57B6981B36EE6E620"
+                                        },
+                                        {
+                                            "path":  "capture\\census-rows.json",
+                                            "length":  22137,
+                                            "sha256":  "A2C342293C173C03DB166ED77F9D46A70F3C8D3945908DF3792025430B39B820"
+                                        },
+                                        {
+                                            "path":  "capture\\identities-route-response.json",
+                                            "length":  339676,
+                                            "sha256":  "35C7ED4D1048A64E5094580CEEA1C32863D0A79AB8FB393AE710246D00C8BEF4"
+                                        },
+                                        {
+                                            "path":  "capture\\identity-sources-assembly-provenance.json",
+                                            "length":  10778,
+                                            "sha256":  "7CAD0E5DB8CB29641314864356FBFEB92E105736F55E123DC86626565286E0F6"
+                                        },
+                                        {
+                                            "path":  "capture\\input-digests.json",
+                                            "length":  1222,
+                                            "sha256":  "B3CED7C9EE6FE057F06EC4D3251DB49959B94644BE5007A3AD6824569059F231"
+                                        },
+                                        {
+                                            "path":  "capture\\provenance.json",
+                                            "length":  2324,
+                                            "sha256":  "5912E9ADD64BCCEC759B7EC003E576C57B1A469BE4ED5CAD911DDD56D15141A0"
+                                        },
+                                        {
+                                            "path":  "capture\\w04-census-expected.json",
+                                            "length":  414,
+                                            "sha256":  "215998574E2412BF63A1C4B49794E2050689B45D9541A64C19420E155A7B08EE"
+                                        },
+                                        {
+                                            "path":  "capture\\identity-sources\\corporate-actions.json",
+                                            "length":  70,
+                                            "sha256":  "D6BC14D1B676260BB0F1C2280E62956D3F6A7E07B9B9265A73B49F821185FFCD"
+                                        },
+                                        {
+                                            "path":  "capture\\identity-sources\\eligible-roster.json",
+                                            "length":  1350516,
+                                            "sha256":  "078E89CC1896D0F59E09E2AD05A12378E248CD81B97775EE7667B5F1E750E937"
+                                        },
+                                        {
+                                            "path":  "capture\\identity-sources\\listing-map.json",
+                                            "length":  1285774,
+                                            "sha256":  "6A330123A2FEA31E9E1DD54F01E5ADBE13F9721F077A5A82A34EE7CD60BCF458"
+                                        },
+                                        {
+                                            "path":  "reconciliation\\disagreements-reviewed.json",
+                                            "length":  21,
+                                            "sha256":  "E64F4D1A7208B9B27DCD8DE9065D89852A7E1BD46DC39E1B15E4410A5A6CDC5B"
+                                        },
+                                        {
+                                            "path":  "reconciliation\\disagreements.json",
+                                            "length":  34,
+                                            "sha256":  "B7E84CD15619500946BB458C3A138A35038789DCD0848CDD1007B4ADAB598CD9"
+                                        },
+                                        {
+                                            "path":  "reconciliation\\holding-level.tsv",
+                                            "length":  8265,
+                                            "sha256":  "BFBAE3D356065968F3A50D9D116693614C4FA219E91CE5A0FE823401E2EDC3B8"
+                                        },
+                                        {
+                                            "path":  "reconciliation\\output-digests.json",
+                                            "length":  611,
+                                            "sha256":  "40B853F08102F606C344B65EA5C1CEE5D45355E543CEBAF09F21CB5022B72C27"
+                                        },
+                                        {
+                                            "path":  "reconciliation\\reconciliation-result.json",
+                                            "length":  66126,
+                                            "sha256":  "EB7883CC0FC77629EAEACF3C82B5EFF737C9350227E8CCDF32672E3169531AF4"
+                                        },
+                                        {
+                                            "path":  "reconciliation\\reconciliation-summary.txt",
+                                            "length":  8667,
+                                            "sha256":  "352AFA508CF09F68B03C463047C0A6855F44FFD7052003CCEE6F2263D11CB8BB"
+                                        }
+                                    ]
+                      },
+                      {
+                          "workItem":  "W06",
+                          "statusAttested":  "PASS",
+                          "sourceDirectory":  "G:\\IIPS-Evidence\\snapshot-to-live\\04-W06",
+                          "publishedDirectory":  "docs\\evidence\\snapshot-to-live\\W06",
+                          "fileCount":  45,
+                          "excludedDirectoryNames":  [
+                                                         "LOCAL-ONLY-DO-NOT-PUBLISH"
+                                                     ],
+                          "files":  [
+                                        {
+                                            "path":  "STL-04-W06-20261127T074728Z\\checks.json",
+                                            "length":  484,
+                                            "sha256":  "B5873E8AE98C12EC68AE5BB956C0D26D43261BF0A20913A186D8FC66E11B2E24"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T074728Z\\execution.json",
+                                            "length":  995,
+                                            "sha256":  "FE6D470CAFBBE03DAB22A0D152C175D3D50D0D527BAB6C1818DD6BE2F6FE6497"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T074728Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "901ACB306EBE6311AC8A58C1D72426F30677A59581C05EEDD0D8B78F34B82D61"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T074728Z\\manifest.json",
+                                            "length":  952,
+                                            "sha256":  "3B3A5D1913C81D40AA1AA9034FA22F3A304B233346C718ED30C09DCD35E8720C"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T074728Z\\result.json",
+                                            "length":  2257,
+                                            "sha256":  "823E2D710C1C3EF71E77A9DF3E1C9438FAE6162D06E0DF2467CD4BA3BE613A6B"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T080237Z\\checks.json",
+                                            "length":  484,
+                                            "sha256":  "B5873E8AE98C12EC68AE5BB956C0D26D43261BF0A20913A186D8FC66E11B2E24"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T080237Z\\execution.json",
+                                            "length":  995,
+                                            "sha256":  "076F1C1688CCC493F589EB889F756F60E84CF0A0C91BE97A13C93A5B39024829"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T080237Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "A428238796F1CEF88EAB65B530A0A592A908C6B25124D569ACAB01198582738D"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T080237Z\\manifest.json",
+                                            "length":  952,
+                                            "sha256":  "B36EF1387D42E3283DC9C6648F2DAD7FA57EF1E233EF08C699B83A66B8BBBD04"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T080237Z\\result.json",
+                                            "length":  2257,
+                                            "sha256":  "451A37634F7295BBB3887FD284A12D1624B6600B4CAAC2562B9F61FC2DB333C9"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T094502Z\\checks.json",
+                                            "length":  505,
+                                            "sha256":  "FD70EF5CF716FCFEF7327C5CDF75797BD3DC217FEED726A8EDB44F4F79344A07"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T094502Z\\execution.json",
+                                            "length":  995,
+                                            "sha256":  "621CC1D08A48BFCCE04D576259259D7D8C6C05F3841BFF404036090D98B813E3"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T094502Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "EE80C45C1124571E7D045C734EF3C9DC3A6413A87A2CBDBB0279217010B8D1F4"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T094502Z\\manifest.json",
+                                            "length":  952,
+                                            "sha256":  "56CF0B955897411CD0F1B21DA9049CEB70C35D5A018B7AE7E2F9C599BC7D2CB4"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T094502Z\\result.json",
+                                            "length":  2537,
+                                            "sha256":  "F5B0F2261503EC8CE900EA48FCFFAE8886F1ACF6C39BC124714E5DF881704CB6"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T130701Z\\checks.json",
+                                            "length":  505,
+                                            "sha256":  "FD70EF5CF716FCFEF7327C5CDF75797BD3DC217FEED726A8EDB44F4F79344A07"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T130701Z\\execution.json",
+                                            "length":  994,
+                                            "sha256":  "F0D4396ECC9CD4D4BF3E6FC2343835549BDB31149EBCB2FA45964FF7CC98952F"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T130701Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "1A2AA1E6C72EAD00BF3121129FF4BBAC58FC3BBAFB8FFC7AFA300CFE6001433A"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T130701Z\\manifest.json",
+                                            "length":  952,
+                                            "sha256":  "34C4C1629252EB1A4DC2A4060B3D2D001446ECAAE6B5F874E432CD3186CE239D"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T130701Z\\result.json",
+                                            "length":  2536,
+                                            "sha256":  "2A284576EF9C493BA0BB909539079E934AAD2774772D4723615A6A651AD4AA3C"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T132100Z\\checks.json",
+                                            "length":  505,
+                                            "sha256":  "FD70EF5CF716FCFEF7327C5CDF75797BD3DC217FEED726A8EDB44F4F79344A07"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T132100Z\\execution.json",
+                                            "length":  994,
+                                            "sha256":  "F1AAA88347B1459010DD96E909196FD6E9D496768189ABA02BB37611D16FA9BE"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T132100Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "8CA13DDC778B123BAE33F5AD7E82974D36CF32114AAFCC4A6B00C3A5AE063C7D"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T132100Z\\manifest.json",
+                                            "length":  952,
+                                            "sha256":  "2521D068744A63C6BA446C8FFD404F7D6F332B8A4064D90764A8A7AD9E973B23"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T132100Z\\result.json",
+                                            "length":  2536,
+                                            "sha256":  "2EE1E5A6A9A59BB98AC79AE1C0FEE549C04F33C3726C492532ABEFF4ECEB3AE9"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T133359Z\\checks.json",
+                                            "length":  636,
+                                            "sha256":  "89D2D5A5E973E65C28179F41FD280C0540BDD28DC22F3F8CE109BB3144801D3B"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T133359Z\\execution.json",
+                                            "length":  994,
+                                            "sha256":  "06A600108CD1AECFE945381E458C9A90C1F15C63F69AF649F19BC3631CEA847E"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T133359Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "9DD2F3A1066EC2342F26788623FFF79AD8F0956E57F80054FF7B72399CB0A6C7"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T133359Z\\manifest.json",
+                                            "length":  1208,
+                                            "sha256":  "F94537C90CA5C3BEF0A3403F955117D35A7CBD7E892A8307F5B7BEF70DA311A7"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T133359Z\\result.json",
+                                            "length":  2504,
+                                            "sha256":  "25A6088F3130EDEFFE3D833D9C4165B5F0C5CB27062E01387B06DC003AB2583C"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T133359Z\\output\\identities-route-response.json",
+                                            "length":  392,
+                                            "sha256":  "36558079A8C227F3FF4BA823A77229EBA918D7C40DAACF189C6F6C3A141857DC"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T154851Z\\checks.json",
+                                            "length":  12430,
+                                            "sha256":  "D760A1246F77C95656082A2AEC15D513A8137B80DDE4527ACF928B766534A248"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T154851Z\\execution.json",
+                                            "length":  994,
+                                            "sha256":  "371E31A78DFF18CB661EC224ED04B859E1877B867B1E0BFF87A66C3699D70FFD"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T154851Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "E51F2D95D71C668BC60F134CC8BF4CDB7569CD6E8B416772F56EA9C58CA15F28"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T154851Z\\manifest.json",
+                                            "length":  1470,
+                                            "sha256":  "CCDAE45D5E39D34D7D8CBA44D6700BCB6D8E5652E474B0393151C517CEB9E4CB"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T154851Z\\result.json",
+                                            "length":  19200,
+                                            "sha256":  "3DAF2A9F55398876F13423361024AA4B1E47D812025AC25FC78083E1CF9ED56D"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T154851Z\\output\\identities-route-response.json",
+                                            "length":  175725,
+                                            "sha256":  "20E57F662087FB12E59124378B70F676CB80576A209A0628361FF5354B4DACB3"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261127T154851Z\\output\\w06-observation-summary.json",
+                                            "length":  23137,
+                                            "sha256":  "9051ACC3117A6D5112EE7B2E89EC0B821DA39493036BF07D2F5E47D177A4C875"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261129T100959Z\\checks.json",
+                                            "length":  12430,
+                                            "sha256":  "5135B49045571D7BA93BBE8A5A7D2F68A6994BF8553F4CF2C1B960EB38BEBF7E"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261129T100959Z\\execution.json",
+                                            "length":  994,
+                                            "sha256":  "04BC24586B1C842736A0CAE3C3E26962ED585FD9F0AF2F5D199122E223501AE0"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261129T100959Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "76FAD3C9E5CAF6D4251E51090DA40D049539066C8446A12CC116D906814A8902"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261129T100959Z\\manifest.json",
+                                            "length":  1470,
+                                            "sha256":  "CF0A94F868C8F4C1B6B1B9B114D24D3C9AA0BE767C9F2E1FCD1874528AB6B188"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261129T100959Z\\result.json",
+                                            "length":  19200,
+                                            "sha256":  "F9E7C738141FCAA9050D61000CFC347AAB6F396A82B29A112B063E723ED6D6F3"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261129T100959Z\\output\\identities-route-response.json",
+                                            "length":  366000,
+                                            "sha256":  "12EF6C1EEC8D8511D062680DF8ADEF2E6BAF2D9B46A266422593255E8D76AC8E"
+                                        },
+                                        {
+                                            "path":  "STL-04-W06-20261129T100959Z\\output\\w06-observation-summary.json",
+                                            "length":  23137,
+                                            "sha256":  "7A5FA2D80B0A4671DC99B8E9671607A86DAE368B890D17CF47B2B43512EB22B7"
+                                        }
+                                    ]
+                      },
+                      {
+                          "workItem":  "W15",
+                          "statusAttested":  "PASS",
+                          "sourceDirectory":  "G:\\IIPS-Evidence\\snapshot-to-live\\10-W15",
+                          "publishedDirectory":  "docs\\evidence\\snapshot-to-live\\W15",
+                          "fileCount":  113,
+                          "excludedDirectoryNames":  [
+                                                         "LOCAL-ONLY-DO-NOT-PUBLISH"
+                                                     ],
+                          "files":  [
+                                        {
+                                            "path":  "o1-execute-report.json",
+                                            "length":  9346,
+                                            "sha256":  "96C72898442BE359D8547943C6711B41BCDDD44E71A26F15F6C81178D36E74EB"
+                                        },
+                                        {
+                                            "path":  "o1-preflight-report.json",
+                                            "length":  7587,
+                                            "sha256":  "9866ECEC24603E72C3EA38846CCA30AED6708B9A7211FB979CB2F7C05CACAA12"
+                                        },
+                                        {
+                                            "path":  "o1-verify-report.json",
+                                            "length":  7266,
+                                            "sha256":  "CD98ADCC7B06046629AD2D62EC7F7F30825AEB9D0C026FBA4E90E1C95AE2D92B"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\checks.json",
+                                            "length":  1251,
+                                            "sha256":  "181EE62EF929733EBBA6450281B8C8AAEDFD4D6A6BD7EB84BC1174F6C780B523"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\execution.json",
+                                            "length":  956,
+                                            "sha256":  "8739CEB2FCD439B7C3C8AFFB3B0FB1E54147DAF66856C29B0633ED0F21957A6F"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "3AC7824199768B36325258C1CEF9D069247EF1AFC0DD85D4B14D435A0E5FD1C1"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\manifest.json",
+                                            "length":  2441,
+                                            "sha256":  "BE92D290A0AD5F6DCB231E65C43F16738E56A45ED4001352397C99EB51D24FA6"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\result.json",
+                                            "length":  2972,
+                                            "sha256":  "2A6EDF2B8DE307755877E8453ADFF81E8E4C81551025A9C6F1121FF34FBEEF06"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\output\\chain-readback.log",
+                                            "length":  316,
+                                            "sha256":  "5EC4D09E8CA8A392DAEEB5752D0934295DD277496F68BC37E68F1C2344739AB8"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\output\\disposition-run1.log",
+                                            "length":  500,
+                                            "sha256":  "FC3EC7E2E1FB0489DCF104DE5BDBA9C9C5C002C2162506CCC18764638F25904D"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T202108Z\\output\\disposition-run2.log",
+                                            "length":  500,
+                                            "sha256":  "821C7E217C79D54BC7E3FF8E3787F4C9C761028C46427323E29DAAE363B30E53"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\checks.json",
+                                            "length":  1251,
+                                            "sha256":  "181EE62EF929733EBBA6450281B8C8AAEDFD4D6A6BD7EB84BC1174F6C780B523"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\execution.json",
+                                            "length":  956,
+                                            "sha256":  "5A230DF0B57B4EF4BCE0A00B26561C618BD869F7F63489695F93C51F68FE6C26"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "A6B45590729D19AA7CDE58AD1D2152F49D0AFB61F590E9BEE4A413CD73F81270"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\manifest.json",
+                                            "length":  2441,
+                                            "sha256":  "F8BD437C5D24DDB3A1C0748AF29136C18370D3D03487BD3F48315C91CC80865D"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\result.json",
+                                            "length":  2972,
+                                            "sha256":  "A8CE84F72D25AEFC7D298B0F651535D38E6B81E65CE95EB9E3FEE702B3E5F550"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\output\\chain-readback.log",
+                                            "length":  316,
+                                            "sha256":  "5EC4D09E8CA8A392DAEEB5752D0934295DD277496F68BC37E68F1C2344739AB8"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\output\\disposition-run1.log",
+                                            "length":  500,
+                                            "sha256":  "D0CDDF1DF850E389426379CF641D7BF6243134C640BA2A7B4145A530EE4AA01B"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261126T213515Z\\output\\disposition-run2.log",
+                                            "length":  500,
+                                            "sha256":  "C85B52777661AAE40BD92D2F5D3841D440CDD87D142948AAB7377D25B481F6EA"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\checks.json",
+                                            "length":  1251,
+                                            "sha256":  "181EE62EF929733EBBA6450281B8C8AAEDFD4D6A6BD7EB84BC1174F6C780B523"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\execution.json",
+                                            "length":  956,
+                                            "sha256":  "5F907A1CE7E7E1CD9E8B73EC957D8A14AB8F012338E43676C86A446752EF06C6"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "C9022163C007C73C22480F83FEDD4E50EB900D83B3B2E98F422684DE7802D700"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\manifest.json",
+                                            "length":  2441,
+                                            "sha256":  "05DDE1CD98A7CEBA0F4982CEA56169B1B38B947CA6746DD882F4CDB17A3AF8BA"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\result.json",
+                                            "length":  3126,
+                                            "sha256":  "A41E87609975B258927DAA3C38D2FB3CF2BE43CB8267C369888D3F10AAAD4CE8"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\output\\chain-readback.log",
+                                            "length":  345,
+                                            "sha256":  "2448934832AB7BDF1D563D3DDCD08F585C7DE8DF760A0FB0B0164CBE3EE2F7E2"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\output\\disposition-run1.log",
+                                            "length":  500,
+                                            "sha256":  "FA2CCBF2DAD90BB5423772861BCB9F979389F04124A2829BC765988CC7197018"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T074257Z\\output\\disposition-run2.log",
+                                            "length":  500,
+                                            "sha256":  "4996470E4607FBA8A6634064D15DC6FDCB8924F7B1AAAB6B00F858A7CDBFB25F"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\checks.json",
+                                            "length":  1251,
+                                            "sha256":  "181EE62EF929733EBBA6450281B8C8AAEDFD4D6A6BD7EB84BC1174F6C780B523"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\execution.json",
+                                            "length":  956,
+                                            "sha256":  "F8ECD832C24C04AA7FC34FB0B3C4068E74AA52A0604E15C226609B4F1F49B583"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "1D1B353C300225FDFEA4663E9605A0CE0E525469C6568D89075C953AC14CBEA1"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\manifest.json",
+                                            "length":  2441,
+                                            "sha256":  "B1E0C4B5D8C611CE05869341F081FEE9A6993FE5B3644EBB83DBC3E8584D9C82"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\result.json",
+                                            "length":  3126,
+                                            "sha256":  "B753B8EF94722F61E063947D494C0E695742204A9B73F03DB6B03C8BF074F797"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\output\\chain-readback.log",
+                                            "length":  345,
+                                            "sha256":  "2448934832AB7BDF1D563D3DDCD08F585C7DE8DF760A0FB0B0164CBE3EE2F7E2"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\output\\disposition-run1.log",
+                                            "length":  500,
+                                            "sha256":  "4D2D4C36A2E3E27C8FB531AD92537B7BD88DBCD74FC531D7C1ABD69725FB6829"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T092923Z\\output\\disposition-run2.log",
+                                            "length":  500,
+                                            "sha256":  "ADDC8AD109796A8DF452F75DC348B6313F0367A323B967E2BFABA203880D32D2"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\checks.json",
+                                            "length":  1250,
+                                            "sha256":  "71A9C010B25ADE313CD8501742386649160AC4FCBDC113468C63A81FBA0A6EFA"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\execution.json",
+                                            "length":  955,
+                                            "sha256":  "2C500C106F70E4EE5D94D8FEAF36AB376A89866A25A83EB922E8CD3C7C5F4C5C"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "DBB2AC19934ABAA262400B7EF04AFF12F0D0D0C1938951B6E2D62E275036F511"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\manifest.json",
+                                            "length":  2442,
+                                            "sha256":  "0A8A58934C94E717F79DAD847526783BAF1056C7C5171CDD7517C84C25C1F526"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\result.json",
+                                            "length":  3124,
+                                            "sha256":  "53478A8B5F687104A37A96F7C0983F06AB023F242E4B28C20EE4E3C8DC637B93"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\output\\chain-readback.log",
+                                            "length":  1540,
+                                            "sha256":  "473EFEBDB6403400EF7D10A8A9AF84C874EA2FCE4BB6E1842987D5B111200A52"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\output\\disposition-run1.log",
+                                            "length":  898,
+                                            "sha256":  "6732D0B7902CC45D1DC72947D2877B2F2FEC5B7AA2896A73D53C60BE1C761DE9"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261127T160451Z\\output\\disposition-run2.log",
+                                            "length":  899,
+                                            "sha256":  "76A48132A588FE80923688578F7E416255E07CB460B865A8623CF74F78E9F288"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\checks.json",
+                                            "length":  1076,
+                                            "sha256":  "0F9F7EAC8FEE46293DCD64CA33640D0BC860A28A6197C54311C67D71DA21817C"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\execution.json",
+                                            "length":  901,
+                                            "sha256":  "3C8657E1E3D39C2FE014BD449F207AA9B6E6AB6E960453AC72F4A16D1A4308C4"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\manifest-verify.json",
+                                            "length":  247,
+                                            "sha256":  "93A298EE270B471ED25ACC919D4DD87CC0A1CE377FD546715EE726583A01C5D5"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\manifest.json",
+                                            "length":  1699,
+                                            "sha256":  "A0E0600B7A16CE2041DA148D94FC44B61E371D3C660E937BF9F8B305919ECAAD"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\result.json",
+                                            "length":  2340,
+                                            "sha256":  "2B5D081CEB815D5FDC20F64C2CC94FE549EB9B79AA9342C7E25F71E195078797"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\output\\chain-readback.log",
+                                            "length":  1541,
+                                            "sha256":  "DA73AC3C56BD564082EA1A29BB4A6A909ACF8801B2E5944899D3A5A08F174436"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\output\\disposition-run1.log",
+                                            "length":  1110,
+                                            "sha256":  "A60C8AD1D6A977F620805ABCF1ABBBA9B3106BB4D0BC84442AF53F20644D23E6"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085056Z\\output\\disposition-run2.log",
+                                            "length":  899,
+                                            "sha256":  "EA4239D397E9535191AA8B0E976A166F79B2A0E3C65C0B2C8BF52BB8122BDF73"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\checks.json",
+                                            "length":  1076,
+                                            "sha256":  "0F9F7EAC8FEE46293DCD64CA33640D0BC860A28A6197C54311C67D71DA21817C"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\execution.json",
+                                            "length":  901,
+                                            "sha256":  "9E4E64A7BD0130EDB53744FBD3F0E7D260E675205F0F700342F9D4B420D9808F"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\manifest-verify.json",
+                                            "length":  247,
+                                            "sha256":  "CB8C21E26EADF80242A8CB50982AB69B0E971C1EC043D7846F26E76DD18B8283"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\manifest.json",
+                                            "length":  1698,
+                                            "sha256":  "DB1C1AB33DF1668A6383EEC81BEBED92FB1689D2FCCEBB262BDE10DEDAE6B912"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\result.json",
+                                            "length":  2340,
+                                            "sha256":  "BCF3C06254566195CD55DC210788AF1E5CF240AE29C2CA375A20B0404249E03D"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\output\\chain-readback.log",
+                                            "length":  1541,
+                                            "sha256":  "455806760DF26924C3CFBE353A4461B00451BA1E2AF31EA6F3625B55C7E3F21B"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\output\\disposition-run1.log",
+                                            "length":  899,
+                                            "sha256":  "C060F8BCF0548C9D531DA719963E0F122AAE3364F3DFE01B7C2A4EF82C499F9E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T085547Z\\output\\disposition-run2.log",
+                                            "length":  899,
+                                            "sha256":  "EAFAEDE8A618C9BB076F6C53638F8CA3597D3758999FE494161E6B2682D27570"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\checks.json",
+                                            "length":  1076,
+                                            "sha256":  "0F9F7EAC8FEE46293DCD64CA33640D0BC860A28A6197C54311C67D71DA21817C"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\execution.json",
+                                            "length":  901,
+                                            "sha256":  "CA7F140916BB3B28ED4E4D48037F9A9C511FAA5B925576C4C8A9B3D9DD95E084"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\manifest-verify.json",
+                                            "length":  247,
+                                            "sha256":  "DE805FE0113CEC9B0679998A84B46B0B249C2425ED36AB1849DBCB91995EE655"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\manifest.json",
+                                            "length":  1698,
+                                            "sha256":  "D3ECABE016B98702806FC7DB878F13B566C14E6FC9C47E230BD677D67040279F"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\result.json",
+                                            "length":  2340,
+                                            "sha256":  "707905F3C6D07D39FE639EA10552C8DAFB150F1B2A175D9EC63A73FF05F92FFE"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\output\\chain-readback.log",
+                                            "length":  1541,
+                                            "sha256":  "956AADB3F15CC024FB09B59C59651E99B8E3ED81AA7D40CC0D3F48E5A347A9DA"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\output\\disposition-run1.log",
+                                            "length":  899,
+                                            "sha256":  "30668F968EE332F0447AE49A4C2912507520483A9203929434ADB190AE43C28C"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T091309Z\\output\\disposition-run2.log",
+                                            "length":  899,
+                                            "sha256":  "0C9E623CDE3344F6F22838A930872EB7D11B1149B629760365B97C3108360BB7"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\checks.json",
+                                            "length":  1076,
+                                            "sha256":  "0F9F7EAC8FEE46293DCD64CA33640D0BC860A28A6197C54311C67D71DA21817C"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\execution.json",
+                                            "length":  901,
+                                            "sha256":  "009C2634B099DD1111DF35B349EC4BF9EB70E3F809FC19F931AB9C5386306AD2"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\manifest-verify.json",
+                                            "length":  247,
+                                            "sha256":  "BB53987DAB2711660AB22A442EE2109CBC128E10DC3CDAE49B831948DAFC45D9"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\manifest.json",
+                                            "length":  1700,
+                                            "sha256":  "3632F845E4A7A067F09B9E116F2BA3A3ECE0D9467AF2B9A557E4A632B32BCD0B"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\result.json",
+                                            "length":  2340,
+                                            "sha256":  "2DB284C6F4CE8DEE15FD6936E7397B39EE1E5BBC3163AC90BC569C41543C9F69"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\output\\chain-readback.log",
+                                            "length":  1541,
+                                            "sha256":  "292BE682B708536F93E138606F3E235F2A4DCC40BDA3999B9729C9133030A822"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\output\\disposition-run1.log",
+                                            "length":  1378,
+                                            "sha256":  "60E0A532805765CBEFD98536733A605D37A62A0BCB11BE2A84F03EA8E7846A66"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T100703Z\\output\\disposition-run2.log",
+                                            "length":  1379,
+                                            "sha256":  "037D81662054B24EAD4396C1F70B7C300AD1AD61145F9E7B70DC9AAC514288F9"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\checks.json",
+                                            "length":  1072,
+                                            "sha256":  "7FDD9EF514F47615FAC7E5A7151A6BFB059D30433F58A3D56DFC5F4BFF02605D"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\execution.json",
+                                            "length":  901,
+                                            "sha256":  "28DE21C19E38725F37AE5B70EDC039B8B4E98CACAF38B6276DAEEE605B32AAA0"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\manifest-verify.json",
+                                            "length":  247,
+                                            "sha256":  "CF5A3EFB2C3CE9A1E3101988229EE860399131CE8BF9D7F18A9F4C7E7BCED6E8"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\manifest.json",
+                                            "length":  1702,
+                                            "sha256":  "1E10442AAD1FC599B137DC1073379141D039A7BE76913FBED9B9652404EF6884"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\result.json",
+                                            "length":  2336,
+                                            "sha256":  "309D05336275E09082AC8E4163D9841062A8CEFE6FC5008E852623435FB17B75"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\output\\api-dispositions.json",
+                                            "length":  1070,
+                                            "sha256":  "A0037F062FD5CBA3DD0CCA32D1BFDEE709007C1EF80F28BB42E1668F723D4746"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\output\\api-reports-artifacts.json",
+                                            "length":  84476,
+                                            "sha256":  "4AEF167A25E310B7C3F99BAA60D8C2504E2F1E29DCAB3623C1ABF822A7EE538E"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\output\\api-reports-context.json",
+                                            "length":  137,
+                                            "sha256":  "C42F532D4D79BE89A5389D50E45F16F1E021D7AF41336A5FA06F1F0F53BA09AF"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\output\\chain-readback.log",
+                                            "length":  1541,
+                                            "sha256":  "11EB81289605FD6D9D888DD251EADA8C75273D620E1CA10D80DE8B7D1619D1EB"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\output\\disposition-run1.log",
+                                            "length":  21102,
+                                            "sha256":  "5592B808020BD1AE49F231CC37165FEA6A98CB713D7CD6E2BBAD9806B3788F65"
+                                        },
+                                        {
+                                            "path":  "STL-10-W15-20261128T103428Z\\output\\disposition-run2.log",
+                                            "length":  21102,
+                                            "sha256":  "B26DE6754F2A3D3B2E10DE1E05FD37D4D09E3605A433E6BD77B7B3DD57DB302A"
                                         }
                                     ]
                       }

@@ -1,0 +1,61 @@
+{
+    "executionId":  "STL-10-W15-20261126T213515Z",
+    "seq":  "10",
+    "workstream":  "W15",
+    "objective":  "Verify portfolio-linked disposition and owner-scoped readback: recording disposition run + identical repeat (UNCHANGED non-write) + API dispositions/holdings readback + chain readback.",
+    "result":  "FAIL",
+    "startedAtUtc":  "2026-11-26T21:35:15.671Z",
+    "finishedAtUtc":  "2026-11-26T21:35:21.156Z",
+    "irrCommit":  "ca71a03b81037dfa8e6bee75ea599ace616dd717",
+    "irrDirty":  true,
+    "ipdCommit":  "4ddbd13feb33a1f667695cc1b54c9050c73388d3",
+    "ipdDirty":  false,
+    "checks":  [
+                   {
+                       "Id":  "irr-api-health",
+                       "Ok":  true,
+                       "Detail":  "GET /api/health -\u003e 200"
+                   },
+                   {
+                       "Id":  "reports-context",
+                       "Ok":  true,
+                       "Detail":  "GET /api/reports/context -\u003e 200 (owner context only, no DB needed; 503 = NP-04 store not provisioned, an unavailable state not an empty one)"
+                   },
+                   {
+                       "Id":  "disposition-run1",
+                       "Ok":  false,
+                       "Detail":  "generate-holding-disposition run1 exit=2"
+                   },
+                   {
+                       "Id":  "disposition-run2",
+                       "Ok":  false,
+                       "Detail":  "identical repeat exit=2"
+                   },
+                   {
+                       "Id":  "repeat-unchanged-nonwrite",
+                       "Ok":  false,
+                       "Detail":  "identical repeat reports UNCHANGED (content-identical non-write preserved, Â§16.320): False"
+                   },
+                   {
+                       "Id":  "dispositions-route",
+                       "Ok":  true,
+                       "Detail":  "GET .../dispositions -\u003e 200"
+                   },
+                   {
+                       "Id":  "reports-artifacts-route",
+                       "Ok":  true,
+                       "Detail":  "GET /api/reports/artifacts -\u003e 200 (captured for step 11 W16 envelopes)"
+                   },
+                   {
+                       "Id":  "chain-readback",
+                       "Ok":  false,
+                       "Detail":  "show-investment-chain exit=1"
+                   }
+               ],
+    "failedCheckCount":  4,
+    "diagnostics":  [
+
+                    ],
+    "downstreamNote":  "PASS establishes the outstanding W15 owner-scoped readback evidence and supplies the W15 report artifacts consumed by step 11 (W16 envelopes/comparison).",
+    "resumeRequirement":  "IRR API healthy and GET /api/reports/context -\u003e 200 (reports settings supplied by the authoritative server startup script, NP-04 store provisioned); governed limits policy path present."
+}

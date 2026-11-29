@@ -1,0 +1,20 @@
+{
+  "executionId": "STL-10-W15-20261128T085547Z",
+  "seq": "10",
+  "workstream": "W15",
+  "objective": "Verify portfolio-linked disposition and owner-scoped readback: recording disposition run + identical repeat (UNCHANGED non-write) + API dispositions/holdings readback + chain readback.",
+  "startedAtUtc": "2026-11-28T08:55:47.263Z",
+  "evidenceRoot": "G:\\IIPS-Evidence",
+  "packageDir": "G:\\IIPS-Evidence\\snapshot-to-live\\10-W15\\STL-10-W15-20261128T085547Z",
+  "irrRoot": "C:\\tmp\\iips-review-recovered",
+  "irrCommit": "a5927dead5de10e970c3d4e43f70816828e0d7e0",
+  "irrDirty": true,
+  "ipdRoot": "H:\\IIPS\\iips-production-market-data",
+  "ipdCommit": "ed183c678bee3aec8f3da9c26ff5fa8893cb3110",
+  "ipdDirty": true,
+  "ipdRevisionOk": true,
+  "apiBaseUrl": "http://127.0.0.1:8787",
+  "portfolioId": "DHAN_PORTFOLIO",
+  "machine": "DESKTOP-NO0NHTP",
+  "userName": "USER"
+}

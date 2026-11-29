@@ -1,0 +1,22 @@
+[
+    {
+        "Id":  "irr-api-health",
+        "Ok":  true,
+        "Detail":  "GET /api/health -\u003e 200"
+    },
+    {
+        "Id":  "daemon-port-8791",
+        "Ok":  true,
+        "Detail":  "TCP connect to 127.0.0.1:8791 succeeded"
+    },
+    {
+        "Id":  "market-data-config-names",
+        "Ok":  true,
+        "Detail":  "market-data settings checked in the managed startup environment (names only, values never exposed) - MISSING/blank: "
+    },
+    {
+        "Id":  "identities-route-200",
+        "Ok":  false,
+        "Detail":  "GET /api/investment/coverage?asOf=2026-11-27 -\u003e 503"
+    }
+]

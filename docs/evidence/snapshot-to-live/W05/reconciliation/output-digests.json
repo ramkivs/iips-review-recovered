@@ -1,0 +1,22 @@
+[
+  {
+    "file": "reconciliation-result.json",
+    "sha256": "eb7883cc0fc77629eaeacf3c82b5eff737c9350227e8ccdf32672e3169531af4",
+    "bytes": 66126
+  },
+  {
+    "file": "reconciliation-summary.txt",
+    "sha256": "352afa508cf09f68b03c463047c0a6855f44ffd7052003ccee6f2263d11cb8bb",
+    "bytes": 8667
+  },
+  {
+    "file": "holding-level.tsv",
+    "sha256": "bfbae3d356065968f3a50d9d116693614c4fa219e91ce5a0fe823401e2edc3b8",
+    "bytes": 8265
+  },
+  {
+    "file": "disagreements.json",
+    "sha256": "b7e84cd15619500946bb458c3a138a35038789dcd0848cdd1007b4adab598cd9",
+    "bytes": 34
+  }
+]

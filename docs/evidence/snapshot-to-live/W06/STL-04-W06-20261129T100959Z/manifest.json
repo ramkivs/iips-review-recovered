@@ -1,0 +1,35 @@
+{
+    "executionId":  "STL-04-W06-20261129T100959Z",
+    "workstream":  "W06",
+    "createdAtUtc":  "2026-11-29T10:10:00.660Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  5,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  12430,
+                      "sha256":  "5135b49045571d7ba93bbe8a5a7d2f68a6994bf8553f4cf2c1b960eb38bebf7e"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  994,
+                      "sha256":  "04bc24586b1c842736a0cae3c3e26962ed585fd9f0af2f5d199122e223501ae0"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  19200,
+                      "sha256":  "f9e7c738141fcaa9050d61000cfc347aab6f396a82b29a112b063e723ed6d6f3"
+                  },
+                  {
+                      "path":  "output\\identities-route-response.json",
+                      "bytes":  366000,
+                      "sha256":  "12ef6c1eec8d8511d062680df8adef2e6baf2d9b46a266422593255e8d76ac8e"
+                  },
+                  {
+                      "path":  "output\\w06-observation-summary.json",
+                      "bytes":  23137,
+                      "sha256":  "7a5fa2d80b0a4671dc99b8e9671607a86dae368b890d17cf47b2b43512eb22b7"
+                  }
+              ]
+}

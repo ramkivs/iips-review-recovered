@@ -1,0 +1,55 @@
+{
+    "executionId":  "STL-10-W15-20261127T160451Z",
+    "workstream":  "W15",
+    "createdAtUtc":  "2026-11-27T16:04:58.100Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  9,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  1250,
+                      "sha256":  "71a9c010b25ade313cd8501742386649160ac4fcbdc113468c63a81fba0a6efa"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  955,
+                      "sha256":  "2c500c106f70e4ee5d94d8feaf36ab376a89866a25a83eb922e8cd3c7c5f4c5c"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  3124,
+                      "sha256":  "53478a8b5f687104a37a96f7c0983f06ab023f242e4b28c20ee4e3c8dc637b93"
+                  },
+                  {
+                      "path":  "output\\api-dispositions.json",
+                      "bytes":  1070,
+                      "sha256":  "a0037f062fd5cba3dd0cca32d1bfdee709007c1ef80f28bb42e1668f723d4746"
+                  },
+                  {
+                      "path":  "output\\api-reports-artifacts.json",
+                      "bytes":  84476,
+                      "sha256":  "4aef167a25e310b7c3f99baa60d8c2504e2f1e29dcab3623c1abf822a7ee538e"
+                  },
+                  {
+                      "path":  "output\\api-reports-context.json",
+                      "bytes":  137,
+                      "sha256":  "c42f532d4d79be89a5389d50e45f16f1e021d7af41336a5fa06f1f0f53ba09af"
+                  },
+                  {
+                      "path":  "output\\chain-readback.log",
+                      "bytes":  1540,
+                      "sha256":  "473efebdb6403400ef7d10a8a9af84c874ea2fce4bb6e1842987d5b111200a52"
+                  },
+                  {
+                      "path":  "output\\disposition-run1.log",
+                      "bytes":  898,
+                      "sha256":  "6732d0b7902cc45d1dc72947d2877b2f2fec5b7aa2896a73d53c60be1c761de9"
+                  },
+                  {
+                      "path":  "output\\disposition-run2.log",
+                      "bytes":  899,
+                      "sha256":  "76a48132a588fe80923688578f7e416255e07cb460b865a8623cf74f78e9f288"
+                  }
+              ]
+}
