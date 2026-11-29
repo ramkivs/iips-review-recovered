@@ -1,0 +1,12 @@
+{
+    "asOf":  "2026-11-29",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "routeAvailable":  true,
+    "unresolvedCount":  null,
+    "expectedUnresolved":  0,
+    "note":  "each unresolved holding is missing a stored securityIdentity.securityId on the current revision; no identity is inferred from symbol/name/registry",
+    "routeNote":  "",
+    "holdings":  [
+
+                 ]
+}

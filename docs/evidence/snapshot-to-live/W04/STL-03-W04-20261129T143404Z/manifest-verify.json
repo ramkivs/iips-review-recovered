@@ -1,0 +1,13 @@
+{
+    "Ok":  true,
+    "Manifest":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261129T143404Z\\manifest.json",
+    "FileCount":  3,
+    "Verified":  3,
+    "Mismatches":  [
+
+                   ],
+    "Missing":  [
+
+                ],
+    "CheckedAtUtc":  "2026-11-29T14:34:08.301Z"
+}

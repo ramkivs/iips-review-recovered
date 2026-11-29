@@ -1,0 +1,25 @@
+{
+    "tool":  "W05-STEP1-CAPTURE-REVISION1-IDENTITIES",
+    "result":  "FAILED-EXCEPTION",
+    "ok":  false,
+    "capturedAt":  "2026-11-25T12:16:37.151Z",
+    "asOf":  "2026-11-25",
+    "outDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261125T121636Z\\output\\w05-step1",
+    "transportCommit":  "",
+    "rowCount":  null,
+    "excludedItems":  [
+                          null
+                      ],
+    "missingRevisionRows":  [
+                                null
+                            ],
+    "checks":  [
+                   {
+                       "Id":  "unexpected-exception",
+                       "Ok":  false,
+                       "Detail":  "You cannot call a method on a null-valued expression."
+                   }
+               ],
+    "error":  "You cannot call a method on a null-valued expression.",
+    "note":  "The raw response is preserved at identities-route-response.json whatever the outcome. A capture marked CAPTURED-UNAVAILABLE is evidence of the documented 503 state, not a completed input bundle."
+}

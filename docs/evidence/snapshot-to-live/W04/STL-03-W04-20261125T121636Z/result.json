@@ -1,0 +1,81 @@
+{
+    "executionId":  "STL-03-W04-20261125T121636Z",
+    "seq":  "03",
+    "workstream":  "W04",
+    "objective":  "Reconcile actual security-identity coverage (stored securityIdentity per holding) against the PA-accepted measured census 1 of 64 (Â§16.286) and detect any subsequent identity-supplying revision.",
+    "result":  "FAIL",
+    "startedAtUtc":  "2026-11-25T12:16:36.669Z",
+    "finishedAtUtc":  "2026-11-25T12:16:38.176Z",
+    "irrCommit":  "e5245b28e94636efbaa6807f26140ad7622a75f8",
+    "irrDirty":  false,
+    "ipdCommit":  "fccd07f452ea73f3697a5af188f43edcefcadada",
+    "ipdDirty":  true,
+    "checks":  [
+                   {
+                       "Id":  "irr-api-health",
+                       "Ok":  true,
+                       "Detail":  "GET /api/health -\u003e 200"
+                   },
+                   {
+                       "Id":  "w05-step1-present",
+                       "Ok":  true,
+                       "Detail":  "D:\\IIPS-STL-PACKAGE\\tools\\windows\\snapshot-to-live\\..\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1"
+                   },
+                   {
+                       "Id":  "w05-step1-route-capture",
+                       "Ok":  false,
+                       "Detail":  "W05-STEP1 result: FAILED-EXCEPTION"
+                   },
+                   {
+                       "Id":  "accepted-capture-identified",
+                       "Ok":  false,
+                       "Detail":  "accepted revision-1 capture of record: NOT identified - no capture summary with capture-id prefix d1992178 found under the search roots (scanned 22 summaries, matched 0)"
+                   },
+                   {
+                       "Id":  "w03-live-evidence-recorded",
+                       "Ok":  false,
+                       "Detail":  "W03 execution STL-02-W03-20261125T100309Z: result=PASS ManifestVerifyOk=False revision=4 holdings=65"
+                   },
+                   {
+                       "Id":  "stored-identity-recount",
+                       "Ok":  false,
+                       "Detail":  "route items=0 in-scope rows=0 storedSecurityIdentity present=0 null(unresolved)=0 (nulls never inferred from symbol/name)"
+                   },
+                   {
+                       "Id":  "unresolved-holdings-enumerated",
+                       "Ok":  false,
+                       "Detail":  "output\\\\unresolved-holdings.json lists 0 holdings with their precise missing input; output\\\\resolved-holdings.json lists 0"
+                   },
+                   {
+                       "Id":  "resolved-identity-matches-accepted",
+                       "Ok":  false,
+                       "Detail":  "live route resolved storedSecurityId= vs accepted census Â§16.286 ISIN:INE415A01038:EQ (AGI Greenpac INE415A01038, holding:DHAN_PORTFOLIO:0001)"
+                   },
+                   {
+                       "Id":  "evidence-basis-recorded",
+                       "Ok":  true,
+                       "Detail":  "output\\\\identity-evidence-basis.json: historical accepted (rev 0, 1/64) vs W03 latest live (rev 4, 65 holdings) vs current live route (asOf=2026-11-25) recorded as three separate bases; divergence=True"
+                   },
+                   {
+                       "Id":  "cardinality-reconciliation-recorded",
+                       "Ok":  true,
+                       "Detail":  "output\\\\cardinality-reconciliation.json: accepted census rows=64 vs W03 portfolio holdings=65 (rev 4) vs coverage route total items=0 (in-scope 0 + excluded other-portfolio 0) - populations distinguished, never equated"
+                   },
+                   {
+                       "Id":  "revision-drift-recorded",
+                       "Ok":  true,
+                       "Detail":  "max revision in history=4 vs ACCEPTED revision=0; subsequent revision exists=True (revision availability only - no identity change asserted)"
+                   },
+                   {
+                       "Id":  "revision-availability-recorded",
+                       "Ok":  true,
+                       "Detail":  "output\\\\revision-availability.json: maxRevision=4, acceptedCaptureRevision=0, subsequentExists=True, W03 rev=4, missingInput recorded verbatim"
+                   }
+               ],
+    "failedCheckCount":  6,
+    "diagnostics":  [
+
+                    ],
+    "downstreamNote":  "PASS keeps the accepted 1/64 census current and unblocks W08 identity-coverage use and W10/W11 issuer qualification bounds (numerator \u003c= 1 until an identity-supplying revision lands). A detected newer revision re-opens this step and W06/W13 measurement against the new revision.",
+    "resumeRequirement":  "Healthy IRR API with portfolio IPC config; if QUALIFIED count drifted without a new revision, STOP - that contradicts Â§16.286 and needs investigation, not re-labelling."
+}

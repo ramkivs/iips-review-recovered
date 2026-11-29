@@ -1,0 +1,26 @@
+{
+    "asOf":  "2026-11-25",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "revisionsRouteStatus":  200,
+    "revisionHistoryEntries":  4,
+    "maxRevisionInHistory":  4,
+    "acceptedCaptureOfRecord":  {
+                                    "captureId":  "d1992178-e6e6-4f52-b70a-046db66c446a",
+                                    "revision":  1,
+                                    "status":  "located",
+                                    "note":  "accepted revision-1 capture of record (2026-11-22 host capture d1992178-e6e6-4f52-b70a-046db66c446a; PA-accepted 1/64 census, tracker Â§16.286) - identified deterministically by full capture id; when not located, revision stays null and is NEVER manufactured as 0"
+                                },
+    "latestW03Evidence":  {
+                              "executionId":  "STL-02-W03-20261125T100309Z",
+                              "result":  "PASS",
+                              "manifestVerifyOk":  true,
+                              "revision":  4,
+                              "holdingsCount":  65
+                          },
+    "comparisonBasis":  "maxRevisionInHistory is compared against the ACCEPTED capture-of-record revision (1), never against the W03 revision (4); when the baseline is unavailable no comparison is made and no revision-zero baseline is generated",
+    "relationshipToAcceptedCapture":  "max revision in history 4 is NEWER than the accepted capture-of-record revision 1 (W03 evidence: revision 4) - a subsequent portfolio revision EXISTS; this establishes REVISION AVAILABILITY ONLY - it does NOT establish that any holding\u0027s identity evidence changed",
+    "subsequentRevisionExists":  true,
+    "holdingsWithChangedIdentityEvidence":  "not determinable from the revisions route alone - a newer revision establishes revision availability only; a per-holding identity diff requires a fresh CONSISTENT_CAPTURE of revision 4 plus a diff of stored securityIdentity per holding",
+    "missingInput":  "fresh CONSISTENT_CAPTURE of revision 4 (IPD G3 provider bound; B02-class host access) plus a per-holding stored-securityIdentity diff; no identity-supplying revision is asserted by revision numbers alone",
+    "checkedAtUtc":  "2026-11-25T16:11:14.337Z"
+}

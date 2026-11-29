@@ -1,0 +1,12 @@
+{
+    "asOf":  "2026-11-28",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "routeAvailable":  false,
+    "unresolvedCount":  null,
+    "expectedUnresolved":  63,
+    "note":  "each unresolved holding is missing a stored securityIdentity.securityId on the current revision; no identity is inferred from symbol/name/registry",
+    "routeNote":  "ROUTE UNAVAILABLE (W05 capture failed) - enumeration not produced; zeros would be a fabricated census",
+    "holdings":  [
+
+                 ]
+}

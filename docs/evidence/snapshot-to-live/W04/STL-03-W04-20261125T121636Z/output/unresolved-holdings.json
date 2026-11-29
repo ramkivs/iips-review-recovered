@@ -1,0 +1,10 @@
+{
+    "asOf":  "2026-11-25",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "unresolvedCount":  0,
+    "expectedUnresolved":  63,
+    "note":  "each unresolved holding is missing a stored securityIdentity.securityId on the current revision; no identity is inferred from symbol/name/registry",
+    "holdings":  [
+
+                 ]
+}

@@ -1,0 +1,26 @@
+{
+    "executionId":  "STL-03-W04-20261129T143404Z",
+    "seq":  "03",
+    "workstream":  "W04",
+    "objective":  "Reconcile actual security-identity coverage (stored securityIdentity per holding) against the PA-accepted measured census 1 of 64 (Â§16.286) and detect any subsequent identity-supplying revision.",
+    "result":  "BLOCKED",
+    "startedAtUtc":  "2026-11-29T14:34:04.877Z",
+    "finishedAtUtc":  "2026-11-29T14:34:08.195Z",
+    "irrCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "irrDirty":  true,
+    "ipdCommit":  "8f273447b2d472fff13c4110a36cfaa0b3527b25",
+    "ipdDirty":  true,
+    "checks":  [
+                   {
+                       "Id":  "irr-api-health",
+                       "Ok":  false,
+                       "Detail":  "GET /api/health -\u003e 0"
+                   }
+               ],
+    "failedCheckCount":  1,
+    "diagnostics":  [
+                        "start IRR API (cd frontend; npm run server:dev) and re-run."
+                    ],
+    "downstreamNote":  "PASS keeps the accepted 1/64 census current and unblocks W08 identity-coverage use and W10/W11 issuer qualification bounds (numerator \u003c= 1 until an identity-supplying revision lands). A detected newer revision re-opens this step and W06/W13 measurement against the new revision.",
+    "resumeRequirement":  "Healthy IRR API with portfolio IPC config; if QUALIFIED count drifted without a new revision, STOP - that contradicts Â§16.286 and needs investigation, not re-labelling."
+}

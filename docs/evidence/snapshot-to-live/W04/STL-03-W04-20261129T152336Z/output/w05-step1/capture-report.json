@@ -1,0 +1,108 @@
+{
+    "tool":  "W05-STEP1-CAPTURE-REVISION1-IDENTITIES",
+    "contractVersion":  "W05-CENSUS-CAPTURE-V2",
+    "result":  "OK",
+    "captureState":  "CAPTURED",
+    "ok":  true,
+    "capturedAt":  "2026-11-29T15:23:37.032Z",
+    "asOf":  "2026-11-29",
+    "outDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261129T152336Z\\output\\w05-step1",
+    "transportCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "repoTreeState":  "dirty",
+    "rowCount":  65,
+    "categorySource":  "none",
+    "portfolioRouteRevision":  4,
+    "divergentStoredVsResolver":  64,
+    "baselineDeltaRows":  1,
+    "excludedItems":  [
+                          {
+                              "observationId":  "holding:PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2:0001",
+                              "portfolioId":  "PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2"
+                          }
+                      ],
+    "missingRevisionRows":  [
+
+                            ],
+    "rawResponsePreserved":  true,
+    "checks":  [
+                   {
+                       "Id":  "transport-commit-recorded",
+                       "Ok":  true,
+                       "Detail":  "transport commit 43ee58b95530a5b501a09ac96a8fb22ea2febc8e (exit code 0)"
+                   },
+                   {
+                       "Id":  "response-captured",
+                       "Ok":  true,
+                       "Detail":  "GET http://127.0.0.1:8787/api/investment/coverage?asOf=2026-11-29 -\u003e HTTP 200; raw body preserved at identities-route-response.json=True"
+                   },
+                   {
+                       "Id":  "response-json-parses",
+                       "Ok":  true,
+                       "Detail":  "response body parsed as JSON"
+                   },
+                   {
+                       "Id":  "response-shape-valid",
+                       "Ok":  true,
+                       "Detail":  "response shape=report (report|documented-error-payload|not-json|unknown-json-shape)"
+                   },
+                   {
+                       "Id":  "row-count-matches-current-census",
+                       "Ok":  true,
+                       "Detail":  "65 row(s) scoped to DHAN_PORTFOLIO; current-census expectation 65; 1 item(s) outside DHAN_PORTFOLIO excluded; W04 baseline 64 is recorded separately, not asserted"
+                   },
+                   {
+                       "Id":  "category-counts-match-current-census",
+                       "Ok":  true,
+                       "Detail":  "not asserted (-AssertCategoryCounts is $false; category source: none) - recorded, never fabricated"
+                   },
+                   {
+                       "Id":  "every-row-categorized",
+                       "Ok":  true,
+                       "Detail":  "rows without a five-category value: holding:DHAN_PORTFOLIO:0001, holding:DHAN_PORTFOLIO:0002, holding:DHAN_PORTFOLIO:0003, holding:DHAN_PORTFOLIO:0004, holding:DHAN_PORTFOLIO:0005, holding:DHAN_PORTFOLIO:0006, holding:DHAN_PORTFOLIO:0007, holding:DHAN_PORTFOLIO:0008, holding:DHAN_PORTFOLIO:0009, holding:DHAN_PORTFOLIO:0010, holding:DHAN_PORTFOLIO:0011, holding:DHAN_PORTFOLIO:0012, holding:DHAN_PORTFOLIO:0013, holding:DHAN_PORTFOLIO:0014, holding:DHAN_PORTFOLIO:0015, holding:DHAN_PORTFOLIO:0016, holding:DHAN_PORTFOLIO:0017, holding:DHAN_PORTFOLIO:0018, holding:DHAN_PORTFOLIO:0019, holding:DHAN_PORTFOLIO:0020, holding:DHAN_PORTFOLIO:0021, holding:DHAN_PORTFOLIO:0022, holding:DHAN_PORTFOLIO:0023, holding:DHAN_PORTFOLIO:0024, holding:DHAN_PORTFOLIO:0025, holding:DHAN_PORTFOLIO:0026, holding:DHAN_PORTFOLIO:0027, holding:DHAN_PORTFOLIO:0028, holding:DHAN_PORTFOLIO:0029, holding:DHAN_PORTFOLIO:0030, holding:DHAN_PORTFOLIO:0031, holding:DHAN_PORTFOLIO:0032, holding:DHAN_PORTFOLIO:0033, holding:DHAN_PORTFOLIO:0034, holding:DHAN_PORTFOLIO:0035, holding:DHAN_PORTFOLIO:0036, holding:DHAN_PORTFOLIO:0037, holding:DHAN_PORTFOLIO:0038, holding:DHAN_PORTFOLIO:0039, holding:DHAN_PORTFOLIO:0040, holding:DHAN_PORTFOLIO:0041, holding:DHAN_PORTFOLIO:0042, holding:DHAN_PORTFOLIO:0043, holding:DHAN_PORTFOLIO:0044, holding:DHAN_PORTFOLIO:0045, holding:DHAN_PORTFOLIO:0046, holding:DHAN_PORTFOLIO:0047, holding:DHAN_PORTFOLIO:0048, holding:DHAN_PORTFOLIO:0049, holding:DHAN_PORTFOLIO:0050, holding:DHAN_PORTFOLIO:0051, holding:DHAN_PORTFOLIO:0052, holding:DHAN_PORTFOLIO:0053, holding:DHAN_PORTFOLIO:0054, holding:DHAN_PORTFOLIO:0055, holding:DHAN_PORTFOLIO:0056, holding:DHAN_PORTFOLIO:0057, holding:DHAN_PORTFOLIO:0058, holding:DHAN_PORTFOLIO:0059, holding:DHAN_PORTFOLIO:0060, holding:DHAN_PORTFOLIO:0061, holding:DHAN_PORTFOLIO:0062, holding:DHAN_PORTFOLIO:0063, holding:DHAN_PORTFOLIO:0064, holding:DHAN_PORTFOLIO:0065 (category source: none; supply -CategoryMapFile for the current census; the script never maps states to categories)"
+                   },
+                   {
+                       "Id":  "category-source-recorded",
+                       "Ok":  true,
+                       "Detail":  "category source for this capture: none"
+                   },
+                   {
+                       "Id":  "w04-baseline-recorded",
+                       "Ok":  true,
+                       "Detail":  "W04 revision-1 baseline recorded as historical evidence (tracker Â§16.286): 64 rows, QUALIFIED 1 / AMBIGUOUS 0 / MISSING_OR_UNRESOLVED 63 / EXPIRED_OR_INELIGIBLE 0 / UNAVAILABLE 0; current capture 65 rows; delta 1 row(s) - a population change since revision 1, not a contract error"
+                   },
+                   {
+                       "Id":  "stored-identity-vs-resolver-state",
+                       "Ok":  true,
+                       "Detail":  "64 row(s) carry a stored securityIdentity while the resolver state is not RESOLVED - stored identity (IPD) and resolver eligibility (roster) are separate facts, both recorded per row"
+                   },
+                   {
+                       "Id":  "portfolio-revision-recorded",
+                       "Ok":  true,
+                       "Detail":  "rows without a served portfolioRevision (never fabricated, never substituted): "
+                   },
+                   {
+                       "Id":  "portfolio-revision-matches-portfolio-route",
+                       "Ok":  true,
+                       "Detail":  "all 65 served rows carry portfolioRevision=4, equal to the authoritative portfolio route revision (GET http://127.0.0.1:8787/api/user-portfolios/DHAN_PORTFOLIO)"
+                   },
+                   {
+                       "Id":  "portfolio-identity",
+                       "Ok":  true,
+                       "Detail":  "every row belongs to DHAN_PORTFOLIO"
+                   }
+               ],
+    "error":  "",
+    "errorType":  "",
+    "errorStackTrace":  "",
+    "errorScriptName":  "",
+    "errorScriptLine":  0,
+    "invocation":  {
+                       "baseUrl":  "http://127.0.0.1:8787",
+                       "asOf":  "2026-11-29",
+                       "outDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261129T152336Z\\output\\w05-step1",
+                       "repoRoot":  "C:\\tmp\\iips-review-recovered",
+                       "portfolioId":  "DHAN_PORTFOLIO",
+                       "timeoutSeconds":  300
+                   },
+    "note":  "The raw response is preserved at identities-route-response.json whenever one exists. captureState vocabulary: CAPTURED | CAPTURED-UNAVAILABLE (documented 503) | FAILED-VALIDATION | INVALID-RESPONSE-SHAPE | FAILED-EXCEPTION. A failed or unavailable capture is never a valid census input for W04."
+}

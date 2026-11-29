@@ -1,0 +1,60 @@
+{
+    "executionId":  "STL-03-W04-20261128T110458Z",
+    "workstream":  "W04",
+    "createdAtUtc":  "2026-11-28T11:05:04.922Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  10,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  3521,
+                      "sha256":  "442e3fd4da478a0a35c936248a5c1eb4dfd43855367349a3bdf858338c59b2ee"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  968,
+                      "sha256":  "81e6ac60cbde1dae3cebbf44d406cc83c3ca09095cf84df0bbc49d6a925e70ac"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  5665,
+                      "sha256":  "a03836e606110430e8b646214847d06de0f1e6b0b403039ef38fe4aa794722c4"
+                  },
+                  {
+                      "path":  "output\\api-revisions.json",
+                      "bytes":  881,
+                      "sha256":  "58323f799a3fb730732fe270e6caf96f387025c2bc858dc5fbadccaa645c1afe"
+                  },
+                  {
+                      "path":  "output\\cardinality-reconciliation.json",
+                      "bytes":  1266,
+                      "sha256":  "8839f8e6fd60071e82fdba7a06b6a74db40f6bb1011c1fda4b797e575225e67b"
+                  },
+                  {
+                      "path":  "output\\identity-evidence-basis.json",
+                      "bytes":  2440,
+                      "sha256":  "71a705c7200a3a256cd1f6f7bc154f1251f46ccd899d52c149aa2dff002ee2cf"
+                  },
+                  {
+                      "path":  "output\\resolved-holdings.json",
+                      "bytes":  399,
+                      "sha256":  "e4c40dff97f21f1f61b7b8276862b4782a24150b63183d892333083ab4d0972d"
+                  },
+                  {
+                      "path":  "output\\revision-availability.json",
+                      "bytes":  2207,
+                      "sha256":  "c95b876ac390d3db7e8f4f671f0f81c1db8e921df9bf33cff0a3b8621d4828d4"
+                  },
+                  {
+                      "path":  "output\\unresolved-holdings.json",
+                      "bytes":  495,
+                      "sha256":  "6bba94451ef070842f8872abed410942924de93248201014ffa076cac34b9432"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\capture-report.json",
+                      "bytes":  2585,
+                      "sha256":  "4562fdc902754bc9cba1d97d1f57d0ba3ae9d65d09f64610ac5bc9dd90cfb00a"
+                  }
+              ]
+}

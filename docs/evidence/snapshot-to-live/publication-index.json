@@ -1,6 +1,6 @@
 ﻿{
     "publicationType":  "STL_EVIDENCE_ONLY",
-    "updatedAtUtc":  "2026-11-29T11:09:19.5440375Z",
+    "updatedAtUtc":  "2026-11-29T15:55:16.3948506Z",
     "branch":  "evidence/stl-w02-w12-publication",
     "remote":  "origin",
     "remoteUrl":  "https://github.com/ramkivs/iips-review-recovered.git",
@@ -2192,6 +2192,748 @@
                                             "path":  "STL-10-W15-20261128T103428Z\\output\\disposition-run2.log",
                                             "length":  21102,
                                             "sha256":  "B26DE6754F2A3D3B2E10DE1E05FD37D4D09E3605A433E6BD77B7B3DD57DB302A"
+                                        }
+                                    ]
+                      },
+                      {
+                          "workItem":  "W04",
+                          "statusAttested":  "PASS",
+                          "sourceDirectory":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04",
+                          "publishedDirectory":  "docs\\evidence\\snapshot-to-live\\W04",
+                          "fileCount":  146,
+                          "excludedDirectoryNames":  [
+                                                         "LOCAL-ONLY-DO-NOT-PUBLISH"
+                                                     ],
+                          "files":  [
+                                        {
+                                            "path":  "STL-03-W04-20261125T120447Z\\checks.json",
+                                            "length":  337,
+                                            "sha256":  "8FA771211E41492C38DF48DA110A139AE8CE99F5F4AE490A191B159FED7128D3"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T120447Z\\execution.json",
+                                            "length":  969,
+                                            "sha256":  "DAC5A72ADD16BEA0D9C69C4049F7F6AC9F0EE53CDD2243F6C49D1E8E62DF1057"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T120447Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "2FC7015CBE0491E4C889162188D8F4DA5D537FE885310258C45CB2E0201C3E89"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T120447Z\\manifest.json",
+                                            "length":  952,
+                                            "sha256":  "43B1168F2D376E0F8BE2A88CB8B4EAEB1ED0A2524C4BC32009B6308B99F4DC08"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T120447Z\\result.json",
+                                            "length":  2181,
+                                            "sha256":  "AFC4EE2263137E914170B32E98895F91C9AE647F68172DDCE7B2641FA180E622"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121433Z\\checks.json",
+                                            "length":  337,
+                                            "sha256":  "8FA771211E41492C38DF48DA110A139AE8CE99F5F4AE490A191B159FED7128D3"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121433Z\\execution.json",
+                                            "length":  969,
+                                            "sha256":  "C48A71DBA97DCA3697A692CD7234F6523D8FA65809082B0514EABED6534614BE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121433Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "D261E5726CEAE978BE14C5F06D5CC2B61BF561D736E1EF78320AD44DD27AADAC"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121433Z\\manifest.json",
+                                            "length":  952,
+                                            "sha256":  "7795E1C51411592A22C7334868472AB6D2C413BCE09CF172947347EC38C452C5"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121433Z\\result.json",
+                                            "length":  2181,
+                                            "sha256":  "9B5E51FAE7835898BFDFE6A15947C2B8FAF04448671106763C684706552F4C69"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\checks.json",
+                                            "length":  2805,
+                                            "sha256":  "A9C0A72714B67232AE98A2AB0D0E51E6B5B28934FF179D400848F27A7322E86B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\execution.json",
+                                            "length":  969,
+                                            "sha256":  "78DB69C2E3F5E9B4C5A0B988DE596E9B89CFD53E8E5FC698EE6AF6CBBC1865AE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "3134D9ECDD5B6FDE146162C4DB47778233B75A45ECB4392CF849B4708B10FF88"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\manifest.json",
+                                            "length":  2719,
+                                            "sha256":  "5F155C4A9128AC3C3321B77E9B522CA7763031851126C86C3D6B20CE08B6B2DB"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\result.json",
+                                            "length":  4950,
+                                            "sha256":  "2ABA8B652EFD30C5C56A1650A71602722BC3F0C362BB6206C4C3962274DFC7B8"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1202,
+                                            "sha256":  "F5510F187E88DDEDB8F95ADBF020778030295573CA615A30D9E165C47503B69D"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\output\\identity-evidence-basis.json",
+                                            "length":  2341,
+                                            "sha256":  "966454343B60CF53D99A9CC97B4CE5F5928C882E10A7EECB4041936D09D17DAE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\output\\resolved-holdings.json",
+                                            "length":  168,
+                                            "sha256":  "C777E5C6084BE79229E6EA89580862CF6B16E25F694FBCCE7ABB404A0E5FF6D1"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\output\\revision-availability.json",
+                                            "length":  1975,
+                                            "sha256":  "2EF2FC812B6801AB78631D00DC940E0ACD96358D4758E03ED0A81BE7BC494914"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\output\\unresolved-holdings.json",
+                                            "length":  337,
+                                            "sha256":  "28D786AB1E789C8CE61057DDBA29CEDB8E3EAF2C6D2F15B6ABE4184B62928F10"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T121636Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  1088,
+                                            "sha256":  "558F7A8BE8A1E3A36A7CDA56540F991545F06B65E59C0F49343E4BFB782A7327"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\checks.json",
+                                            "length":  3517,
+                                            "sha256":  "F708B29DFF50CF8967899062B766E8BFBA57C53635CB6E179BB93648C9281AF3"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\execution.json",
+                                            "length":  969,
+                                            "sha256":  "7ACBE65696E9F463309259D415AB7456185D008F0DA88329CDBEBDC1012D05D6"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "8CBB2E93753B955A8BD247EF7F3D190361DB0E0181823A1C8B0DCB7CD902BB8E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\manifest.json",
+                                            "length":  2719,
+                                            "sha256":  "F7EF04D6A0FB8A0067EA0297CC46C370EEB6DCF11ED5209968AFB2DD3EF82170"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\result.json",
+                                            "length":  5662,
+                                            "sha256":  "B04B822768E2C1128E7A41B383BDD55CF2E4985DE1F4F54A45D4CE4E4662C599"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1266,
+                                            "sha256":  "8839F8E6FD60071E82FDBA7A06B6A74DB40F6BB1011C1FDA4B797E575225E67B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\output\\identity-evidence-basis.json",
+                                            "length":  2440,
+                                            "sha256":  "89A05F9FA5D228737CC9AB92D26C8C0AA5649F3A93EAF3B98B26A06B06A4515E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\output\\resolved-holdings.json",
+                                            "length":  399,
+                                            "sha256":  "3F360E85498944FEBDD3BBB8BBD84B3FB0729FFC15B3533C7B605BA417227B03"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\output\\revision-availability.json",
+                                            "length":  2207,
+                                            "sha256":  "A73CE000C08B8E4CADCE1C94C866B9BE95A00FE23B0A46B759801FE77E433E85"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\output\\unresolved-holdings.json",
+                                            "length":  495,
+                                            "sha256":  "038E9156DE3A896A2B31AB1FBD1E1B5F1A186F61541602589AB99C74EB6D88C5"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T155721Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  2577,
+                                            "sha256":  "24E8ACCCAFFF821259E94C424049326867DD33BB2499CB73E1337178A6214F66"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\checks.json",
+                                            "length":  2992,
+                                            "sha256":  "CB5DFD41C0A2B53B0CCEA7EC37E6B15EC2A131CC23D2F6290C4F06E05FF7D300"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\execution.json",
+                                            "length":  969,
+                                            "sha256":  "856B577B8C88C3EF0AEF0FFF99483C8773536CDC73AF4728BFA90E55AA160E7C"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "F1903740B136E9196D3623C448598D5F3BAD801204B5B3BDA8D6AD19EB48451B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\manifest.json",
+                                            "length":  4015,
+                                            "sha256":  "7D1ED75FF0EEC2224C3C008D02888F3BFABDE58612B5548DF6C7A1F2653B8A23"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\result.json",
+                                            "length":  5137,
+                                            "sha256":  "7A4C45E46209FC4E6CE5C6C838F1109BF0178A0FE6A581194334FEBFC26DEE29"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1266,
+                                            "sha256":  "8839F8E6FD60071E82FDBA7A06B6A74DB40F6BB1011C1FDA4B797E575225E67B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\identity-evidence-basis.json",
+                                            "length":  2477,
+                                            "sha256":  "98FB279B5A8DB7A04F8CD1C652D916E8EB4FDF5B2557DE9DD627AC179A9B7669"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\resolved-holdings.json",
+                                            "length":  399,
+                                            "sha256":  "3F360E85498944FEBDD3BBB8BBD84B3FB0729FFC15B3533C7B605BA417227B03"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\revision-availability.json",
+                                            "length":  2267,
+                                            "sha256":  "CA27B8C1260963402E3B20C786E9E043B5D71657FDB7F6A3026CD9F923CF3361"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\unresolved-holdings.json",
+                                            "length":  495,
+                                            "sha256":  "038E9156DE3A896A2B31AB1FBD1E1B5F1A186F61541602589AB99C74EB6D88C5"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  11972,
+                                            "sha256":  "5F8627FD0119A9936F5EFA9E24177BB375013E0BB60096528136D93C47168F8E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\w05-step1\\census-rows.json",
+                                            "length":  22472,
+                                            "sha256":  "BB3516EFD37D17C74610BAD1411E05CB19E8D6BC18E1876735269545ECA6B90C"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\w05-step1\\identities-route-response.json",
+                                            "length":  175725,
+                                            "sha256":  "EE5A4F805070C7477CC97DBBEEB1D49711E0D3670116DB69DF16F2B22223D6B8"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\w05-step1\\input-digests.json",
+                                            "length":  1222,
+                                            "sha256":  "41DB70112BF8909D8C7E35E8F560A68F5F8EC09D7CF6812D7A4A572EB0B94EB8"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\w05-step1\\provenance.json",
+                                            "length":  6388,
+                                            "sha256":  "4ED90FD16A6817075B2060126EBE4EECA0E48409659F2B7EB45A0D3AFB00AF99"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261125T161112Z\\output\\w05-step1\\w04-census-expected.json",
+                                            "length":  414,
+                                            "sha256":  "215998574E2412BF63A1C4B49794E2050689B45D9541A64C19420E155A7B08EE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\checks.json",
+                                            "length":  3521,
+                                            "sha256":  "442E3FD4DA478A0A35C936248A5C1EB4DFD43855367349A3BDF858338C59B2EE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\execution.json",
+                                            "length":  968,
+                                            "sha256":  "81E6AC60CBDE1DAE3CEBBF44D406CC83C3CA09095CF84DF0BBC49D6A925E70AC"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "56A7203BF321B2EA72EF9B151E0B9839F31403BB23AEA4E56E3747ECE663F8F5"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\manifest.json",
+                                            "length":  2719,
+                                            "sha256":  "DD92C8126C2EFBC0597378D363A60EF955B7A6C67E8BBE4066D3D2642450FB5A"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\result.json",
+                                            "length":  5665,
+                                            "sha256":  "A03836E606110430E8B646214847D06DE0F1E6B0B403039EF38FE4AA794722C4"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1266,
+                                            "sha256":  "8839F8E6FD60071E82FDBA7A06B6A74DB40F6BB1011C1FDA4B797E575225E67B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\output\\identity-evidence-basis.json",
+                                            "length":  2440,
+                                            "sha256":  "71A705C7200A3A256CD1F6F7BC154F1251F46CCD899D52C149AA2DFF002EE2CF"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\output\\resolved-holdings.json",
+                                            "length":  399,
+                                            "sha256":  "E4C40DFF97F21F1F61B7B8276862B4782A24150B63183D892333083AB4D0972D"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\output\\revision-availability.json",
+                                            "length":  2207,
+                                            "sha256":  "C95B876AC390D3DB7E8F4F671F0F81C1DB8E921DF9BF33CFF0A3B8621D4828D4"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\output\\unresolved-holdings.json",
+                                            "length":  495,
+                                            "sha256":  "6BBA94451EF070842F8872ABED410942924DE93248201014FFA076CAC34B9432"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T110458Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  2585,
+                                            "sha256":  "4562FDC902754BC9CBA1D97D1F57D0BA3AE9D65D09F64610AC5BC9DD90CFB00A"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\checks.json",
+                                            "length":  3524,
+                                            "sha256":  "CC40D20C3F18122F494D57DD195A151BD910F34B60BCAA3A2904B53BF7F6CDD8"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\execution.json",
+                                            "length":  968,
+                                            "sha256":  "46E551BDC5420BE7B566099403FBA420F1122741890A5D82751C348A9DF93859"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "A5295F32D2F3B4B8CDFA76A86354443F4C4126356C46259AB7C0F072C62D37AE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\manifest.json",
+                                            "length":  4015,
+                                            "sha256":  "A496FF29BFF9440030C1ADCCA8DD4226C9CCF7DCF31F724627F538E5EF07F593"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\result.json",
+                                            "length":  5668,
+                                            "sha256":  "A186AD57EF665D9FAF33CFB38614D03336C7A30A4E71B9C4BA437EF281F54883"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1266,
+                                            "sha256":  "8839F8E6FD60071E82FDBA7A06B6A74DB40F6BB1011C1FDA4B797E575225E67B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\output\\identity-evidence-basis.json",
+                                            "length":  2440,
+                                            "sha256":  "E3EA794956C3E397C6D90EAB8C7675CA46F8898E14C3650C7FE0B1B7CDDC9A84"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\output\\resolved-holdings.json",
+                                            "length":  399,
+                                            "sha256":  "E4C40DFF97F21F1F61B7B8276862B4782A24150B63183D892333083AB4D0972D"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\output\\revision-availability.json",
+                                            "length":  2207,
+                                            "sha256":  "2732038590E56CB7E0E435F67A0F1568D9AC9618812FFD6F2E34B8F6236683B9"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261128T111403Z\\output\\unresolved-holdings.json",
+                                            "length":  495,
+                                            "sha256":  "6BBA94451EF070842F8872ABED410942924DE93248201014FFA076CAC34B9432"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\checks.json",
+                                            "length":  3521,
+                                            "sha256":  "C4A5406156D2B5B2D5731B852FE9F6F61CA423E42F924B6D1708E41375A768F8"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\execution.json",
+                                            "length":  968,
+                                            "sha256":  "E53251CD91FF14DC5CD84EBEB8970CD98C5F52748B0A3C86683E7FD451764B0A"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "61AE3301174F7E4624B1CC24BB97B5E2BDC8A2E31B396073588266A394A43F5A"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\manifest.json",
+                                            "length":  2989,
+                                            "sha256":  "506269416B9CE6F7742AE6BBBFABA1BF825260D383F33CB4DD53857A9855842D"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\result.json",
+                                            "length":  5665,
+                                            "sha256":  "4603F8F4D8A14B7FA28F4CF0D43DF0A5364CCE19AD450FF9F3AB5141F5C3FB0F"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1266,
+                                            "sha256":  "8839F8E6FD60071E82FDBA7A06B6A74DB40F6BB1011C1FDA4B797E575225E67B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\identity-evidence-basis.json",
+                                            "length":  2440,
+                                            "sha256":  "C3901A46A955029290625872AEAAE4CBF0D63DB2D5460BE0417C8D002B4FD7A7"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\resolved-holdings.json",
+                                            "length":  399,
+                                            "sha256":  "023C72ED1E87CF9D0BE215004F0090656D8FEE6DB9FC4E3A62E052DE971DBEF0"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\revision-availability.json",
+                                            "length":  2207,
+                                            "sha256":  "E2E9B95B9225FA6129FAD99F5A173AD29F5C73B4E32E166F56D238A6AA6DBDA8"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\unresolved-holdings.json",
+                                            "length":  495,
+                                            "sha256":  "02AC81F1F81125317199405021257193F14D4D2AE83FE40B550E0CE70987D91F"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  4137,
+                                            "sha256":  "CCD386AD18688DE881255A8B3BEE15E9092C6EA7F6FC9EEFB2663FCC07929CE9"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T121416Z\\output\\w05-step1\\identities-route-response.json",
+                                            "length":  366000,
+                                            "sha256":  "12EF6C1EEC8D8511D062680DF8ADEF2E6BAF2D9B46A266422593255E8D76AC8E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T143404Z\\checks.json",
+                                            "length":  97,
+                                            "sha256":  "B44C8D11E08D4D26E274A107650865368A1D4EBB1075174C9C06A0D47CE29647"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T143404Z\\execution.json",
+                                            "length":  968,
+                                            "sha256":  "3F2D4D2D895E209D1083CC7B3E8262B362D39B147F3FF12D924B9F4A77E0769B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T143404Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "A9779EF8A2A69B5E8105A723684D13E3CFAB27BC52EDC282D64F6D0D41008A2D"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T143404Z\\manifest.json",
+                                            "length":  951,
+                                            "sha256":  "C0DAA793D2A605D5CD39754DC920609DB50A0322A1262EB763F131DF505C3E06"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T143404Z\\result.json",
+                                            "length":  1530,
+                                            "sha256":  "94AB00B2B752F83F6C550F2876BEE58DF7D87F10EC745FCCE91C4D7DF2A7CC06"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\checks.json",
+                                            "length":  3222,
+                                            "sha256":  "58CCEA70610BD868C2A39B3FC50DC8B8FA8910C75577ECB98077CE45BC79C1BE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\execution.json",
+                                            "length":  968,
+                                            "sha256":  "4F4DF5CC699107B3044F8963DAA4585FB6CD41F9715295092C7A5C645632B4CB"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "E31CEEDA5CEEDCFFB62EEB25F2F0C9B65F079727FFC5F64DF7A12D8C4FD9D0CD"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\manifest.json",
+                                            "length":  4279,
+                                            "sha256":  "C0872D4B807697577E638205E76DD9719F21E483D47942393E43AD40B3C8397D"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\result.json",
+                                            "length":  5366,
+                                            "sha256":  "33E0B241BB125541DA728DDBB607169CAFD05307D7560F1A82BD4C70EF8F3A05"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1266,
+                                            "sha256":  "8839F8E6FD60071E82FDBA7A06B6A74DB40F6BB1011C1FDA4B797E575225E67B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\identity-evidence-basis.json",
+                                            "length":  2477,
+                                            "sha256":  "BDA5818FA2ED58AE6DD991CB6FB40919B84E7225304C7FB01098C0FBA621B4C1"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\resolved-holdings.json",
+                                            "length":  399,
+                                            "sha256":  "023C72ED1E87CF9D0BE215004F0090656D8FEE6DB9FC4E3A62E052DE971DBEF0"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\revision-availability.json",
+                                            "length":  2267,
+                                            "sha256":  "C84019F8E588ADBA9C8169E19CDE8505D8FD3B99E65591C526BA850FF04F3FDA"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\unresolved-holdings.json",
+                                            "length":  495,
+                                            "sha256":  "02AC81F1F81125317199405021257193F14D4D2AE83FE40B550E0CE70987D91F"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  7753,
+                                            "sha256":  "9214264C444E9A0C8989860296EB6065B80284E3B5973493950DB0588A90B61A"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\w05-step1\\census-rows.json",
+                                            "length":  30840,
+                                            "sha256":  "8657C8C06D50D8567DE6B2A377DA33D38E7FBEFF8C00831589C0CD6BB2A21DE2"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\w05-step1\\current-census-expected.json",
+                                            "length":  553,
+                                            "sha256":  "B77AEBC1CAD06270C6061EA24267BC58F53304A8CF42A6F57C61A4A7A00619D2"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\w05-step1\\identities-route-response.json",
+                                            "length":  366000,
+                                            "sha256":  "12EF6C1EEC8D8511D062680DF8ADEF2E6BAF2D9B46A266422593255E8D76AC8E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\w05-step1\\input-digests.json",
+                                            "length":  1536,
+                                            "sha256":  "B1ECAAAA3933CB1657B4AEFB5AF69953FFD9547A0F7078DB009172D45416EC54"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\w05-step1\\provenance.json",
+                                            "length":  7898,
+                                            "sha256":  "271993623926EC03F1E8FDC3C9E96C3EB6D43FBB9DA14C330F2241D33CD0B402"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T144457Z\\output\\w05-step1\\w04-census-expected.json",
+                                            "length":  493,
+                                            "sha256":  "F6FD406822B228FF17C34EA33F4177982AD0F48182CB8205C1381C7B244F9951"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\checks.json",
+                                            "length":  3277,
+                                            "sha256":  "D10433D61EDC51DE73C8E3CC3DDC895CA4FE7CE88A9A9912944C8720E9DD4813"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\execution.json",
+                                            "length":  968,
+                                            "sha256":  "F30049708602FDD0EB6734F03561D8BEE2F94FDB236E4B8AFE0B1B2AD875CF00"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "FC24AA171AAFAAE3639A021A0201F429E6B6BFA489008560A823FF6D18B313A4"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\manifest.json",
+                                            "length":  4281,
+                                            "sha256":  "95F6BE4E441FDBC53F8496AEF30B2CBCB04F5D98FE08DF7D266C0BACD92A0494"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\result.json",
+                                            "length":  5421,
+                                            "sha256":  "B2188CBF38D7749C67195AB9FA1C90C80118C50347A50AC38BBC66E196B4D82B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1377,
+                                            "sha256":  "0F9CEC4DBF7CF5895C4AE83BF6F6BB1CB3BA8A1C6E9789D45D8DAA461FBC7D28"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\identity-evidence-basis.json",
+                                            "length":  2607,
+                                            "sha256":  "6452D9F91707E8430AAC454CD6BD5FD9C6028D1D83E3F8402F3DAA126180049E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\resolved-holdings.json",
+                                            "length":  15510,
+                                            "sha256":  "334B5FECF6A61BDCAE6CAA6A8C566777ADF1EB54BFE0C6625F40E7248C234DE7"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\revision-availability.json",
+                                            "length":  2267,
+                                            "sha256":  "9D8EE2369BF82AC3B16769CF25EC3372F60D9F839913A84C0C2020504CCB552B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\unresolved-holdings.json",
+                                            "length":  392,
+                                            "sha256":  "EBE34BEC9F055FB0B3D455C6C33DF33D52A2629C1C9F82BA3149E94786AD8D7A"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  7727,
+                                            "sha256":  "E2D774D9CC1D248DD050CC145B76104BFB0FE0934CBF5A563A0F546443F3051B"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\w05-step1\\census-rows.json",
+                                            "length":  30840,
+                                            "sha256":  "8657C8C06D50D8567DE6B2A377DA33D38E7FBEFF8C00831589C0CD6BB2A21DE2"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\w05-step1\\current-census-expected.json",
+                                            "length":  553,
+                                            "sha256":  "D638DF3F631B1653D62C53BD10130AB995869EEEBF27356A4D93770A532D3F00"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\w05-step1\\identities-route-response.json",
+                                            "length":  366000,
+                                            "sha256":  "12EF6C1EEC8D8511D062680DF8ADEF2E6BAF2D9B46A266422593255E8D76AC8E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\w05-step1\\input-digests.json",
+                                            "length":  1536,
+                                            "sha256":  "CDF3951CFCC3F46538A573C91CB02CE58B18F6F7A7E8FA7E4F3A56FA751EA720"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\w05-step1\\provenance.json",
+                                            "length":  7898,
+                                            "sha256":  "D4761B766138B41F34BE6436BB1B161403CF12BF6B7D671FD40B66A4D4178026"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T152336Z\\output\\w05-step1\\w04-census-expected.json",
+                                            "length":  493,
+                                            "sha256":  "F6FD406822B228FF17C34EA33F4177982AD0F48182CB8205C1381C7B244F9951"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\checks.json",
+                                            "length":  3277,
+                                            "sha256":  "A339E132B4FBED54971492D87779B211B834095669C625352718431B1ACE2E33"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\execution.json",
+                                            "length":  968,
+                                            "sha256":  "0B66161D65199D570B907D8852730324AE8C88858BEA9D188438A8BCF0AC2940"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\manifest-verify.json",
+                                            "length":  313,
+                                            "sha256":  "C398C92037329FF72C4FF34F15621A3614866DB7C0A2A373B7CBC3284C1D5F8C"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\manifest.json",
+                                            "length":  4281,
+                                            "sha256":  "4ED896573D49B7C915C59E19F344A1CB4BEE0D1766F87160329C684BA39AD804"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\result.json",
+                                            "length":  5421,
+                                            "sha256":  "31776094AC12C063DAF7D7B61AB90A688CBC4029AEFB987E41E25B87FC6DE6DC"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\api-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\cardinality-reconciliation.json",
+                                            "length":  1378,
+                                            "sha256":  "D09FF97A4F0DAE78FF8B669337F7AD33DE32AA46D864F07D776316252229D753"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\identity-evidence-basis.json",
+                                            "length":  2605,
+                                            "sha256":  "A382FEBEC9928EC6B0D2A59B14C9C2CBB566B50A542E605C9A870CE0A20D3337"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\resolved-holdings.json",
+                                            "length":  15510,
+                                            "sha256":  "334B5FECF6A61BDCAE6CAA6A8C566777ADF1EB54BFE0C6625F40E7248C234DE7"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\revision-availability.json",
+                                            "length":  2267,
+                                            "sha256":  "A9CD9DCDA7901E8B9ABB940F41B3A51702812E6BDFD7AFCD4C55EAE31577B471"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\unresolved-holdings.json",
+                                            "length":  389,
+                                            "sha256":  "321A034258717EE23EB4EB72369C17FB67BEF145FACCBDA720C52AACA21E1A30"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\w05-step1\\capture-report.json",
+                                            "length":  7727,
+                                            "sha256":  "04C216DCB3AA9CE9718AEC197238083FCF5F8953CC2112832C3B791D50F94AFD"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\w05-step1\\census-rows.json",
+                                            "length":  30840,
+                                            "sha256":  "8657C8C06D50D8567DE6B2A377DA33D38E7FBEFF8C00831589C0CD6BB2A21DE2"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\w05-step1\\current-census-expected.json",
+                                            "length":  553,
+                                            "sha256":  "D638DF3F631B1653D62C53BD10130AB995869EEEBF27356A4D93770A532D3F00"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\w05-step1\\identities-route-response.json",
+                                            "length":  366000,
+                                            "sha256":  "12EF6C1EEC8D8511D062680DF8ADEF2E6BAF2D9B46A266422593255E8D76AC8E"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\w05-step1\\input-digests.json",
+                                            "length":  1536,
+                                            "sha256":  "D71539D057E839128DA8EBCADBE1B16F49A5317A1DD4575E49CE1516AD82994C"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\w05-step1\\provenance.json",
+                                            "length":  7898,
+                                            "sha256":  "6675D0393602B1A89AB23B3892863C158F1A34B843733EFE95805C5903E90553"
+                                        },
+                                        {
+                                            "path":  "STL-03-W04-20261129T154411Z\\output\\w05-step1\\w04-census-expected.json",
+                                            "length":  493,
+                                            "sha256":  "F6FD406822B228FF17C34EA33F4177982AD0F48182CB8205C1381C7B244F9951"
                                         }
                                     ]
                       }

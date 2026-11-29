@@ -1,0 +1,11 @@
+{
+    "asOf":  "2026-11-25",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "routeAvailable":  false,
+    "resolvedCount":  null,
+    "expectedResolved":  1,
+    "note":  "ROUTE UNAVAILABLE (W05 capture failed) - no census computed; absent counts are NOT a measurement; the accepted historical census (1/64) remains the baseline and is not overwritten",
+    "holdings":  [
+
+                 ]
+}

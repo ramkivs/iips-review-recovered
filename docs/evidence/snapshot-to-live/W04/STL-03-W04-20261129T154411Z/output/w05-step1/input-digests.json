@@ -1,0 +1,25 @@
+{
+    "algorithm":  "SHA-256",
+    "files":  {
+                  "census-rows.json":  {
+                                           "sha256":  "8657c8c06d50d8567de6b2a377da33d38e7fbeff8c00831589c0cd6bb2a21de2",
+                                           "bytes":  30840
+                                       },
+                  "identities-route-response.json":  {
+                                                         "sha256":  "12ef6c1eec8d8511d062680df8adef2e6baf2d9b46a266422593255e8d76ac8e",
+                                                         "bytes":  366000
+                                                     },
+                  "w04-census-expected.json":  {
+                                                   "sha256":  "f6fd406822b228ff17c34ea33f4177982ad0f48182cb8205c1381c7b244f9951",
+                                                   "bytes":  493
+                                               },
+                  "current-census-expected.json":  {
+                                                       "sha256":  "d638df3f631b1653d62c53bd10130ab995869eeebf27356a4d93770a532d3f00",
+                                                       "bytes":  553
+                                                   },
+                  "provenance.json":  {
+                                          "sha256":  "6675d0393602b1a89ab23b3892863c158f1a34b843733efe95805c5903e90553",
+                                          "bytes":  7898
+                                      }
+              }
+}

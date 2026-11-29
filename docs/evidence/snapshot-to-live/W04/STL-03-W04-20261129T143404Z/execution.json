@@ -1,0 +1,20 @@
+{
+    "executionId":  "STL-03-W04-20261129T143404Z",
+    "seq":  "03",
+    "workstream":  "W04",
+    "objective":  "Reconcile actual security-identity coverage (stored securityIdentity per holding) against the PA-accepted measured census 1 of 64 (Â§16.286) and detect any subsequent identity-supplying revision.",
+    "startedAtUtc":  "2026-11-29T14:34:04.877Z",
+    "evidenceRoot":  "G:\\IIPS-Evidence",
+    "packageDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261129T143404Z",
+    "irrRoot":  "C:\\tmp\\iips-review-recovered",
+    "irrCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "irrDirty":  true,
+    "ipdRoot":  "H:\\IIPS\\iips-production-market-data",
+    "ipdCommit":  "8f273447b2d472fff13c4110a36cfaa0b3527b25",
+    "ipdDirty":  true,
+    "ipdRevisionOk":  true,
+    "apiBaseUrl":  "http://127.0.0.1:8787",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "machine":  "DESKTOP-NO0NHTP",
+    "userName":  "USER"
+}

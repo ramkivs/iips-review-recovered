@@ -1,0 +1,13 @@
+{
+    "acceptedCensusRows":  64,
+    "acceptedCensusBasis":  "historical accepted census on the accepted revision-1 capture (capture d1992178-..., 2026-11-22): 1 of 64 resolved (AGI INE415A01038), 63 unresolved",
+    "w03LatestPortfolioHoldings":  65,
+    "w03LatestRevision":  4,
+    "w03Basis":  "latest live portfolio evidence from W03 execution (revision 4, 65 holdings, result PASS, ManifestVerifyOk=True)",
+    "coverageRouteAvailable":  true,
+    "coverageRouteTotalItems":  66,
+    "coverageInScopeRows":  65,
+    "coverageExcludedItems":  1,
+    "coverageBasis":  "current live GET /api/investment/coverage?asOf=... serves ALL portfolios (66 items = 65 DHAN_PORTFOLIO rows + 1 other-portfolio item(s) recorded as excluded); the census scopes to DHAN_PORTFOLIO only",
+    "finding":  "the 64-vs-65 difference is a POPULATION difference established by the revisions route: the accepted census has 64 rows at revision 1 (revisions 1-3 carry 64 holdings) while the W03 portfolio capture has 65 holdings at revision 4 (revision 4 carries 65); the route total 66 additionally spans other portfolios (1 excluded item(s) actually observed). Counts are recorded separately and never equated; the identity composition of the additional row is NOT established by revision numbers alone - it requires a fresh CONSISTENT_CAPTURE of revision 4 plus a per-holding diff."
+}

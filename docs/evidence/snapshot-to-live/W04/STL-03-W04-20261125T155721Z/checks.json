@@ -1,0 +1,62 @@
+[
+    {
+        "Id":  "irr-api-health",
+        "Ok":  true,
+        "Detail":  "GET /api/health -\u003e 200"
+    },
+    {
+        "Id":  "w05-step1-present",
+        "Ok":  true,
+        "Detail":  "D:\\W04\\w05-stl\\tools\\windows\\snapshot-to-live\\..\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1"
+    },
+    {
+        "Id":  "w05-step1-route-capture",
+        "Ok":  false,
+        "Detail":  "W05-STEP1 result: FAILED-EXCEPTION captureState=FAILED-EXCEPTION; route capture usable=False (FAILED-EXCEPTION/CAPTURED-UNAVAILABLE/INVALID-RESPONSE-SHAPE are never a valid census)"
+    },
+    {
+        "Id":  "accepted-capture-identified",
+        "Ok":  false,
+        "Detail":  "accepted revision-1 capture of record: NOT identified - ambiguous accepted-capture evidence: 4 summaries match capture-id prefix d1992178 (C:\\iips-evidence\\IID-STAGE4-20261116\\12-w11-capture\\w11-dep1-capture-20261122T101640Z-d1992178\\LOCAL-ONLY-DO-NOT-PUBLISH\\exact-owner-bound-portfolio-capture.json; C:\\iips-evidence\\IID-STAGE4-20261116\\12-w11-capture\\w11-dep1-capture-20261122T101640Z-d1992178\\SANITIZED-SUMMARY\\w11-dep1-capture-summary.json; C:\\iips-evidence\\IID-STAGE4-20261116\\12-w11-capture\\w11-dep1-capture-20261122T101640Z-d1992178\\LOCAL-ONLY-DO-NOT-PUBLISH\\exact-owner-bound-portfolio-capture.json; C:\\iips-evidence\\IID-STAGE4-20261116\\12-w11-capture\\w11-dep1-capture-20261122T101640Z-d1992178\\SANITIZED-SUMMARY\\w11-dep1-capture-summary.json) (scanned 37 summaries, matched 4)"
+    },
+    {
+        "Id":  "w03-live-evidence-recorded",
+        "Ok":  true,
+        "Detail":  "W03 execution STL-02-W03-20261125T100309Z: result=PASS ManifestVerifyOk=True revision=4 holdings=65"
+    },
+    {
+        "Id":  "stored-identity-recount",
+        "Ok":  false,
+        "Detail":  "route UNAVAILABLE (W05 capture failed: FAILED-EXCEPTION) - no census computed; zeros are not a measurement"
+    },
+    {
+        "Id":  "unresolved-holdings-enumerated",
+        "Ok":  false,
+        "Detail":  "route unavailable - enumerations recorded as unavailable, not as empty census outputs"
+    },
+    {
+        "Id":  "resolved-identity-matches-accepted",
+        "Ok":  false,
+        "Detail":  "live route resolved storedSecurityId= vs accepted census Â§16.286 ISIN:INE415A01038:EQ (AGI Greenpac INE415A01038, holding:DHAN_PORTFOLIO:0001)"
+    },
+    {
+        "Id":  "evidence-basis-recorded",
+        "Ok":  true,
+        "Detail":  "output\\\\identity-evidence-basis.json: historical accepted (rev , 1/64) vs W03 latest live (rev 4, 65 holdings) vs current live route (asOf=2026-11-25) recorded as three separate bases; divergence=True"
+    },
+    {
+        "Id":  "cardinality-reconciliation-recorded",
+        "Ok":  true,
+        "Detail":  "output\\\\cardinality-reconciliation.json: accepted census rows=64 vs W03 portfolio holdings=65 (rev 4) vs coverage route total items= (in-scope  + excluded other-portfolio 0) - populations distinguished, never equated"
+    },
+    {
+        "Id":  "revision-drift-recorded",
+        "Ok":  true,
+        "Detail":  "max revision in history=4 vs ACCEPTED revision=; subsequent revision exists= (revision availability only - no identity change asserted)"
+    },
+    {
+        "Id":  "revision-availability-recorded",
+        "Ok":  true,
+        "Detail":  "output\\\\revision-availability.json: maxRevision=4, acceptedCaptureRevision=, subsequentExists=, W03 rev=4, missingInput recorded verbatim"
+    }
+]

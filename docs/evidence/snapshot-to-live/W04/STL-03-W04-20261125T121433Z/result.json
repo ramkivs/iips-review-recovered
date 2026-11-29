@@ -1,0 +1,31 @@
+{
+    "executionId":  "STL-03-W04-20261125T121433Z",
+    "seq":  "03",
+    "workstream":  "W04",
+    "objective":  "Reconcile actual security-identity coverage (stored securityIdentity per holding) against the PA-accepted measured census 1 of 64 (Â§16.286) and detect any subsequent identity-supplying revision.",
+    "result":  "FAIL",
+    "startedAtUtc":  "2026-11-25T12:14:33.420Z",
+    "finishedAtUtc":  "2026-11-25T12:14:33.884Z",
+    "irrCommit":  "e5245b28e94636efbaa6807f26140ad7622a75f8",
+    "irrDirty":  false,
+    "ipdCommit":  "fccd07f452ea73f3697a5af188f43edcefcadada",
+    "ipdDirty":  true,
+    "checks":  [
+                   {
+                       "Id":  "irr-api-health",
+                       "Ok":  true,
+                       "Detail":  "GET /api/health -\u003e 200"
+                   },
+                   {
+                       "Id":  "w05-step1-present",
+                       "Ok":  false,
+                       "Detail":  "D:\\IIPS-STL-Validation-Updated-4\\tools\\windows\\snapshot-to-live\\..\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1"
+                   }
+               ],
+    "failedCheckCount":  1,
+    "diagnostics":  [
+                        "exception: System.Management.Automation.CommandNotFoundException / CommandNotFoundException / The term \u0027D:\\IIPS-STL-Validation-Updated-4\\tools\\windows\\snapshot-to-live\\..\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1\u0027 is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again."
+                    ],
+    "downstreamNote":  "PASS keeps the accepted 1/64 census current and unblocks W08 identity-coverage use and W10/W11 issuer qualification bounds (numerator \u003c= 1 until an identity-supplying revision lands). A detected newer revision re-opens this step and W06/W13 measurement against the new revision.",
+    "resumeRequirement":  "Healthy IRR API with portfolio IPC config; if QUALIFIED count drifted without a new revision, STOP - that contradicts Â§16.286 and needs investigation, not re-labelling."
+}

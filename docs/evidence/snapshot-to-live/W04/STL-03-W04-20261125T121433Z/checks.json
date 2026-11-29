@@ -1,0 +1,12 @@
+[
+    {
+        "Id":  "irr-api-health",
+        "Ok":  true,
+        "Detail":  "GET /api/health -\u003e 200"
+    },
+    {
+        "Id":  "w05-step1-present",
+        "Ok":  false,
+        "Detail":  "D:\\IIPS-STL-Validation-Updated-4\\tools\\windows\\snapshot-to-live\\..\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1"
+    }
+]

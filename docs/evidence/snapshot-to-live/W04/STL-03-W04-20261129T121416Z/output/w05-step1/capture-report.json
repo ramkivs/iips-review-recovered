@@ -1,0 +1,68 @@
+{
+    "tool":  "W05-STEP1-CAPTURE-REVISION1-IDENTITIES",
+    "contractVersion":  "W05-CENSUS-CAPTURE-V2",
+    "result":  "FAILED-EXCEPTION",
+    "captureState":  "FAILED-EXCEPTION",
+    "ok":  false,
+    "capturedAt":  "2026-11-29T12:14:17.980Z",
+    "asOf":  "2026-11-29",
+    "outDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261129T121416Z\\output\\w05-step1",
+    "transportCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "repoTreeState":  "dirty",
+    "rowCount":  65,
+    "categorySource":  "none",
+    "portfolioRouteRevision":  null,
+    "divergentStoredVsResolver":  64,
+    "baselineDeltaRows":  null,
+    "excludedItems":  [
+                          {
+                              "observationId":  "holding:PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2:0001",
+                              "portfolioId":  "PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2"
+                          }
+                      ],
+    "missingRevisionRows":  [
+
+                            ],
+    "rawResponsePreserved":  true,
+    "checks":  [
+                   {
+                       "Id":  "transport-commit-recorded",
+                       "Ok":  true,
+                       "Detail":  "transport commit 43ee58b95530a5b501a09ac96a8fb22ea2febc8e (exit code 0)"
+                   },
+                   {
+                       "Id":  "response-captured",
+                       "Ok":  true,
+                       "Detail":  "GET http://127.0.0.1:8787/api/investment/coverage?asOf=2026-11-29 -\u003e HTTP 200; raw body preserved at identities-route-response.json=True"
+                   },
+                   {
+                       "Id":  "response-json-parses",
+                       "Ok":  true,
+                       "Detail":  "response body parsed as JSON"
+                   },
+                   {
+                       "Id":  "response-shape-valid",
+                       "Ok":  true,
+                       "Detail":  "response shape=report (report|documented-error-payload|not-json|unknown-json-shape)"
+                   },
+                   {
+                       "Id":  "unexpected-exception",
+                       "Ok":  false,
+                       "Detail":  "System.Management.Automation.PropertyNotFoundException at D:\\W04\\stl-w10-fix\\tools\\windows\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1:259 - The property \u0027category\u0027 cannot be found on this object. Verify that the property exists."
+                   }
+               ],
+    "error":  "The property \u0027category\u0027 cannot be found on this object. Verify that the property exists.",
+    "errorType":  "System.Management.Automation.PropertyNotFoundException",
+    "errorStackTrace":  "   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)",
+    "errorScriptName":  "D:\\W04\\stl-w10-fix\\tools\\windows\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1",
+    "errorScriptLine":  259,
+    "invocation":  {
+                       "baseUrl":  "http://127.0.0.1:8787",
+                       "asOf":  "2026-11-29",
+                       "outDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261129T121416Z\\output\\w05-step1",
+                       "repoRoot":  "C:\\tmp\\iips-review-recovered",
+                       "portfolioId":  "DHAN_PORTFOLIO",
+                       "timeoutSeconds":  300
+                   },
+    "note":  "The raw response is preserved at identities-route-response.json whenever one exists. captureState vocabulary: CAPTURED | CAPTURED-UNAVAILABLE (documented 503) | FAILED-VALIDATION | INVALID-RESPONSE-SHAPE | FAILED-EXCEPTION. A failed or unavailable capture is never a valid census input for W04."
+}

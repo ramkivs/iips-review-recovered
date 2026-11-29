@@ -1,0 +1,90 @@
+{
+    "executionId":  "STL-03-W04-20261129T154411Z",
+    "workstream":  "W04",
+    "createdAtUtc":  "2026-11-29T15:44:14.708Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  16,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  3277,
+                      "sha256":  "a339e132b4fbed54971492d87779b211b834095669c625352718431b1ace2e33"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  968,
+                      "sha256":  "0b66161d65199d570b907d8852730324ae8c88858bea9d188438a8bcf0ac2940"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  5421,
+                      "sha256":  "31776094ac12c063daf7d7b61ab90a688cbc4029aefb987e41e25b87fc6de6dc"
+                  },
+                  {
+                      "path":  "output\\api-revisions.json",
+                      "bytes":  881,
+                      "sha256":  "58323f799a3fb730732fe270e6caf96f387025c2bc858dc5fbadccaa645c1afe"
+                  },
+                  {
+                      "path":  "output\\cardinality-reconciliation.json",
+                      "bytes":  1378,
+                      "sha256":  "d09ff97a4f0dae78ff8b669337f7ad33de32aa46d864f07d776316252229d753"
+                  },
+                  {
+                      "path":  "output\\identity-evidence-basis.json",
+                      "bytes":  2605,
+                      "sha256":  "a382febec9928ec6b0d2a59b14c9c2cbb566b50a542e605c9a870ce0a20d3337"
+                  },
+                  {
+                      "path":  "output\\resolved-holdings.json",
+                      "bytes":  15510,
+                      "sha256":  "334b5fecf6a61bdcae6caa6a8c566777adf1eb54bfe0c6625f40e7248c234de7"
+                  },
+                  {
+                      "path":  "output\\revision-availability.json",
+                      "bytes":  2267,
+                      "sha256":  "a9cd9dcda7901e8b9abb940f41b3a51702812e6bdfd7afcd4c55eae31577b471"
+                  },
+                  {
+                      "path":  "output\\unresolved-holdings.json",
+                      "bytes":  389,
+                      "sha256":  "321a034258717ee23eb4eb72369c17fb67bef145faccbda720c52aaca21e1a30"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\capture-report.json",
+                      "bytes":  7727,
+                      "sha256":  "04c216dcb3aa9ce9718aec197238083fcf5f8953cc2112832c3b791d50f94afd"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\census-rows.json",
+                      "bytes":  30840,
+                      "sha256":  "8657c8c06d50d8567de6b2a377da33d38e7fbeff8c00831589c0cd6bb2a21de2"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\current-census-expected.json",
+                      "bytes":  553,
+                      "sha256":  "d638df3f631b1653d62c53bd10130ab995869eeebf27356a4d93770a532d3f00"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\identities-route-response.json",
+                      "bytes":  366000,
+                      "sha256":  "12ef6c1eec8d8511d062680df8adef2e6baf2d9b46a266422593255e8d76ac8e"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\input-digests.json",
+                      "bytes":  1536,
+                      "sha256":  "d71539d057e839128da8ebcadbe1b16f49a5317a1dd4575e49ce1516ad82994c"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\provenance.json",
+                      "bytes":  7898,
+                      "sha256":  "6675d0393602b1a89ab23b3892863c158f1a34b843733efe95805c5903e90553"
+                  },
+                  {
+                      "path":  "output\\w05-step1\\w04-census-expected.json",
+                      "bytes":  493,
+                      "sha256":  "f6fd406822b228ff17c34ea33f4177982ad0f48182cb8205c1381c7b244f9951"
+                  }
+              ]
+}

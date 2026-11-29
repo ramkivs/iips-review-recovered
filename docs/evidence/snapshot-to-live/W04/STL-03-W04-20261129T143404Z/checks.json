@@ -1,0 +1,5 @@
+{
+    "Id":  "irr-api-health",
+    "Ok":  false,
+    "Detail":  "GET /api/health -\u003e 0"
+}

@@ -1,0 +1,13 @@
+{
+    "acceptedCensusRows":  64,
+    "acceptedCensusBasis":  "historical accepted census on the accepted revision-1 capture (capture d1992178-..., 2026-11-22): 1 of 64 resolved (AGI INE415A01038), 63 unresolved",
+    "w03LatestPortfolioHoldings":  65,
+    "w03LatestRevision":  4,
+    "w03Basis":  "latest live portfolio evidence from W03 execution (revision 4, 65 holdings, result PASS, ManifestVerifyOk=True)",
+    "coverageRouteAvailable":  false,
+    "coverageRouteTotalItems":  null,
+    "coverageInScopeRows":  null,
+    "coverageExcludedItems":  0,
+    "coverageBasis":  "current live GET /api/investment/coverage?asOf=... is UNAVAILABLE (W05 route capture failed or absent) - recorded as unavailable, never as zero items",
+    "finding":  "the 64-vs-65 difference is an UNRESOLVED population difference on current evidence: the accepted census has 64 rows (revision 1) and the W03 portfolio capture has 65 holdings (revision 4, which the revisions route shows carrying 65), but the current coverage route could not be captured, so NO other-portfolio/extra-row claim is made without route evidence. Required evidence: a successful W05 route capture, then a fresh CONSISTENT_CAPTURE of revision 4 plus a per-holding stored-securityIdentity diff."
+}

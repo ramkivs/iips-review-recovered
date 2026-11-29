@@ -1,0 +1,30 @@
+{
+    "asOf":  "2026-11-29",
+    "historicalAcceptedEvidence":  {
+                                       "basis":  "accepted revision-1 capture of record (2026-11-22 host capture d1992178-..., captureId d1992178-e6e6-4f52-b70a-046db66c446a, revision 1)",
+                                       "census":  "1 of 64 resolved (Â§16.286): AGI Greenpac, ISIN INE415A01038, stored securityId ISIN:INE415A01038:EQ, holding:DHAN_PORTFOLIO:0001, NON_AUTHORITATIVE; 63 unresolved",
+                                       "nature":  "HISTORICAL revision evidence - the accepted measured outcome; preserved, never overwritten by live observations"
+                                   },
+    "latestLiveW03PortfolioEvidence":  {
+                                           "basis":  "W03 execution STL-02-W03-20261125T100309Z (result PASS, ManifestVerifyOk=True)",
+                                           "revision":  4,
+                                           "holdingsCount":  65,
+                                           "nature":  "LATEST LIVE portfolio capture evidence - a separate evidence basis from the accepted census; a newer revision establishes revision availability only, not an identity change"
+                                       },
+    "currentLiveCoverageObservation":  {
+                                           "basis":  "GET /api/investment/coverage?asOf=2026-11-29 (captured verbatim in w05-step1)",
+                                           "status":  "unavailable-w05-capture-failed",
+                                           "routeTotalItems":  null,
+                                           "inScopeRows":  null,
+                                           "excludedOtherPortfolioItems":  [
+
+                                                                           ],
+                                           "resolvedStoredSecurityId":  null,
+                                           "resolvedCount":  null,
+                                           "unresolvedCount":  null,
+                                           "nature":  "CURRENT live API observation as of 2026-11-29, recounted from stored securityIdentity only"
+                                       },
+    "divergence":  true,
+    "note":  "INE009A01021 (Infosys INFY, holding #30) is the W11 dataset issuer, a different holding - it is not the W04-resolved identity; the two are never conflated",
+    "checkedAtUtc":  "2026-11-29T14:45:01.830Z"
+}

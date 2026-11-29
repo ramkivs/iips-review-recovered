@@ -1,0 +1,12 @@
+{
+    "acceptedCensusRows":  64,
+    "acceptedCensusBasis":  "historical accepted census on the accepted revision-1 capture (capture d1992178-..., 2026-11-22): 1 of 64 resolved (AGI INE415A01038), 63 unresolved",
+    "w03LatestPortfolioHoldings":  65,
+    "w03LatestRevision":  4,
+    "w03Basis":  "latest live portfolio evidence from W03 execution (revision 4, 65 holdings, result PASS, ManifestVerifyOk=False)",
+    "coverageRouteTotalItems":  0,
+    "coverageInScopeRows":  0,
+    "coverageExcludedItems":  0,
+    "coverageBasis":  "current live GET /api/investment/coverage?asOf=... serves ALL portfolios (0 items = 0 DHAN_PORTFOLIO rows + 0 other-portfolio item(s), e.g. the AIIL default-portfolio item); the census scopes to DHAN_PORTFOLIO only",
+    "finding":  "the 64-vs-65 difference is a POPULATION difference, not a data-contract error: the accepted census (64) is the DHAN_PORTFOLIO-scoped coverage rows measured at revision 1; the coverage route total (0) additionally carries other portfolios; the W03 portfolio capture (65 holdings at revision 4) is the portfolio population, which grew by later MERGE revisions. The three counts are recorded separately and never equated."
+}

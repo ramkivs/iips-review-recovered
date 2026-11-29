@@ -1,0 +1,39 @@
+{
+    "tool":  "W05-STEP1-CAPTURE-REVISION1-IDENTITIES",
+    "result":  "FAILED-EXCEPTION",
+    "captureState":  "FAILED-EXCEPTION",
+    "ok":  false,
+    "capturedAt":  "2026-11-25T15:57:21.530Z",
+    "asOf":  "2026-11-25",
+    "outDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261125T155721Z\\output\\w05-step1",
+    "transportCommit":  "",
+    "rowCount":  null,
+    "excludedItems":  [
+
+                      ],
+    "missingRevisionRows":  [
+
+                            ],
+    "rawResponsePreserved":  false,
+    "checks":  [
+                   {
+                       "Id":  "unexpected-exception",
+                       "Ok":  false,
+                       "Detail":  "System.Management.Automation.ParameterBindingValidationException at D:\\W04\\w05-stl\\tools\\windows\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1:99 - Cannot bind argument to parameter \u0027Checks\u0027 because it is an empty collection."
+                   }
+               ],
+    "error":  "Cannot bind argument to parameter \u0027Checks\u0027 because it is an empty collection.",
+    "errorType":  "System.Management.Automation.ParameterBindingValidationException",
+    "errorStackTrace":  "   at System.Management.Automation.ExceptionHandlingOps.CheckActionPreference(FunctionContext funcContext, Exception exception)\r\n   at System.Management.Automation.Interpreter.ActionCallInstruction`2.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)\r\n   at System.Management.Automation.Interpreter.EnterTryCatchFinallyInstruction.Run(InterpretedFrame frame)",
+    "errorScriptName":  "D:\\W04\\w05-stl\\tools\\windows\\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1",
+    "errorScriptLine":  99,
+    "invocation":  {
+                       "baseUrl":  "http://127.0.0.1:8787",
+                       "asOf":  "2026-11-25",
+                       "outDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\03-W04\\STL-03-W04-20261125T155721Z\\output\\w05-step1",
+                       "repoRoot":  "C:\\tmp\\iips-review-recovered",
+                       "portfolioId":  "DHAN_PORTFOLIO",
+                       "timeoutSeconds":  300
+                   },
+    "note":  "The raw response is preserved at identities-route-response.json whenever one exists. captureState vocabulary: CAPTURED | CAPTURED-UNAVAILABLE (documented 503) | FAILED-VALIDATION | INVALID-RESPONSE-SHAPE | FAILED-EXCEPTION. A failed or unavailable capture is never a valid census input for W04."
+}

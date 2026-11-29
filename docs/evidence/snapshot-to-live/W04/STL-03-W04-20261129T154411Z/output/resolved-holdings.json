@@ -1,0 +1,335 @@
+{
+    "asOf":  "2026-11-29",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "routeAvailable":  true,
+    "resolvedCount":  65,
+    "expectedResolved":  65,
+    "note":  "live route recount from stored securityIdentity only",
+    "holdings":  [
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0001",
+                         "symbol":  "AGI",
+                         "storedSecurityId":  "ISIN:INE415A01038:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0002",
+                         "symbol":  "AJAXENGG",
+                         "storedSecurityId":  "ISIN:INE274Y01021:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0003",
+                         "symbol":  "ARIHANTCAP",
+                         "storedSecurityId":  "ISIN:INE420B01036:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0004",
+                         "symbol":  "ARROWGREEN",
+                         "storedSecurityId":  "ISIN:INE570D01018:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0005",
+                         "symbol":  "ASHOKA",
+                         "storedSecurityId":  "ISIN:INE442H01029:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0006",
+                         "symbol":  "ASKAUTOLTD",
+                         "storedSecurityId":  "ISIN:INE491J01022:B"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0007",
+                         "symbol":  "BANKBARODA",
+                         "storedSecurityId":  "ISIN:INE028A01039:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0008",
+                         "symbol":  "BHARATCOAL",
+                         "storedSecurityId":  "ISIN:INE05XR01022:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0009",
+                         "symbol":  "BLUEJET",
+                         "storedSecurityId":  "ISIN:INE0KBH01020:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0010",
+                         "symbol":  "CRAMC",
+                         "storedSecurityId":  "ISIN:INE218I01013:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0011",
+                         "symbol":  "DAMCAPITAL",
+                         "storedSecurityId":  "ISIN:INE284H01025:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0012",
+                         "symbol":  "ECOSMOBLTY",
+                         "storedSecurityId":  "ISIN:INE06HJ01020:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0013",
+                         "symbol":  "ELECON",
+                         "storedSecurityId":  "ISIN:INE205B01031:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0014",
+                         "symbol":  "EMAMILTD",
+                         "storedSecurityId":  "ISIN:INE548C01032:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0015",
+                         "symbol":  "EMSLIMITED",
+                         "storedSecurityId":  "ISIN:INE0OV601013:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0016",
+                         "symbol":  "ENGINERSIN",
+                         "storedSecurityId":  "ISIN:INE510A01028:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0017",
+                         "symbol":  "EPACKPEB",
+                         "storedSecurityId":  "ISIN:INE0MLS01022:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0018",
+                         "symbol":  "FCL",
+                         "storedSecurityId":  "ISIN:INE045J01034:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0019",
+                         "symbol":  "GATEWAY",
+                         "storedSecurityId":  "ISIN:INE079J01017:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0020",
+                         "symbol":  "GEEKAYWIRE",
+                         "storedSecurityId":  "ISIN:INE669X01032:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0021",
+                         "symbol":  "GENUSPOWER",
+                         "storedSecurityId":  "ISIN:INE955D01029:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0022",
+                         "symbol":  "GHCL",
+                         "storedSecurityId":  "ISIN:INE539A01019:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0023",
+                         "symbol":  "GMRP\u0026UI",
+                         "storedSecurityId":  "ISIN:INE0CU601026:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0024",
+                         "symbol":  "GPPL",
+                         "storedSecurityId":  "ISIN:INE517F01014:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0025",
+                         "symbol":  "GRAUWEIL",
+                         "storedSecurityId":  "ISIN:INE266D01021:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0026",
+                         "symbol":  "HSCL",
+                         "storedSecurityId":  "ISIN:INE019C01026:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0027",
+                         "symbol":  "IDFCFIRSTB",
+                         "storedSecurityId":  "ISIN:INE092T01019:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0028",
+                         "symbol":  "IGIL",
+                         "storedSecurityId":  "ISIN:INE0Q9301021:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0029",
+                         "symbol":  "IIFLCAPS",
+                         "storedSecurityId":  "ISIN:INE489L01022:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0030",
+                         "symbol":  "INDRAMEDCO",
+                         "storedSecurityId":  "ISIN:INE681B01017:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0031",
+                         "symbol":  "INFY",
+                         "storedSecurityId":  "ISIN:INE009A01021:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0032",
+                         "symbol":  "INTLCONV",
+                         "storedSecurityId":  "ISIN:INE575C01027:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0033",
+                         "symbol":  "JAIBALAJI",
+                         "storedSecurityId":  "ISIN:INE091G01026:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0034",
+                         "symbol":  "JAMNAAUTO",
+                         "storedSecurityId":  "ISIN:INE039C01032:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0035",
+                         "symbol":  "JKIL",
+                         "storedSecurityId":  "ISIN:INE576I01022:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0036",
+                         "symbol":  "JPL",
+                         "storedSecurityId":  "ISIN:INE0BJO01010:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0037",
+                         "symbol":  "KMSUGAR",
+                         "storedSecurityId":  "ISIN:INE157H01023:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0038",
+                         "symbol":  "KPEL",
+                         "storedSecurityId":  "ISIN:INE127T01021:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0039",
+                         "symbol":  "KROSS",
+                         "storedSecurityId":  "ISIN:INE0O6601022:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0040",
+                         "symbol":  "LANDMARK",
+                         "storedSecurityId":  "ISIN:INE559R01029:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0041",
+                         "symbol":  "MATRIMONY",
+                         "storedSecurityId":  "ISIN:INE866R01028:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0042",
+                         "symbol":  "MONARCH",
+                         "storedSecurityId":  "ISIN:INE903D01011:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0043",
+                         "symbol":  "MUFTI",
+                         "storedSecurityId":  "ISIN:INE220Q01020:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0044",
+                         "symbol":  "OSWALPUMPS",
+                         "storedSecurityId":  "ISIN:INE0BYP01024:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0045",
+                         "symbol":  "PANAMAPET",
+                         "storedSecurityId":  "ISIN:INE305C01029:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0046",
+                         "symbol":  "PARADEEP",
+                         "storedSecurityId":  "ISIN:INE088F01024:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0047",
+                         "symbol":  "PDMJEPAPER",
+                         "storedSecurityId":  "ISIN:INE865T01018:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0048",
+                         "symbol":  "PRECWIRE",
+                         "storedSecurityId":  "ISIN:INE372C01037:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0049",
+                         "symbol":  "PREMIERPOL",
+                         "storedSecurityId":  "ISIN:INE309M01020:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0050",
+                         "symbol":  "RAJOOENG",
+                         "storedSecurityId":  "ISIN:INE535F01024:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0051",
+                         "symbol":  "RATEGAIN",
+                         "storedSecurityId":  "ISIN:INE0CLI01024:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0052",
+                         "symbol":  "SALASAR",
+                         "storedSecurityId":  "ISIN:INE170V01027:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0053",
+                         "symbol":  "SHAKTIPUMP",
+                         "storedSecurityId":  "ISIN:INE908D01010:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0054",
+                         "symbol":  "SHARDAMOTR",
+                         "storedSecurityId":  "ISIN:INE597I01028:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0055",
+                         "symbol":  "SIGMA",
+                         "storedSecurityId":  "ISIN:INE0A0S01028:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0056",
+                         "symbol":  "SIYSIL",
+                         "storedSecurityId":  "ISIN:INE076B01028:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0057",
+                         "symbol":  "STEELCAS",
+                         "storedSecurityId":  "ISIN:INE124E01038:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0058",
+                         "symbol":  "SUZLON",
+                         "storedSecurityId":  "ISIN:INE040H01021:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0059",
+                         "symbol":  "THYROCARE",
+                         "storedSecurityId":  "ISIN:INE594H01019:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0060",
+                         "symbol":  "TITAGARH",
+                         "storedSecurityId":  "ISIN:INE615H01020:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0061",
+                         "symbol":  "VISHNU",
+                         "storedSecurityId":  "ISIN:INE270I01022:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0062",
+                         "symbol":  "VMM",
+                         "storedSecurityId":  "ISIN:INE01EA01019:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0063",
+                         "symbol":  "VSSL",
+                         "storedSecurityId":  "ISIN:INE050M01012:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0064",
+                         "symbol":  "WAAREERTL",
+                         "storedSecurityId":  "ISIN:INE299N01021:EQ"
+                     },
+                     {
+                         "rowId":  "holding:DHAN_PORTFOLIO:0065",
+                         "symbol":  "WEBELSOLAR",
+                         "storedSecurityId":  "ISIN:INE855C01023:EQ"
+                     }
+                 ]
+}
