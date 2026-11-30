@@ -1005,13 +1005,13 @@ describe('W-06 Coverage-to-W-06 identity handoff and observation runner', () => 
 
     const unresolvedRows = projected.rows.filter((r) => !r.identityResolved);
     expect(unresolvedRows).toHaveLength(64);
-    expect(unresolvedRows.every((r) => r.diagnostics.identityState === 'UNMATCHED')).toBe(true);
-    expect(unresolvedRows.every((r) => r.diagnostics.identityReason === 'ISIN_NOT_IN_ROSTER')).toBe(true);
+    expect(unresolvedRows.every((r) => r.diagnostics?.identityState === 'UNMATCHED')).toBe(true);
+    expect(unresolvedRows.every((r) => r.diagnostics?.identityReason === 'ISIN_NOT_IN_ROSTER')).toBe(true);
     expect(unresolvedRows.every((r) => r.securityId === null && r.exchangeSegment === null)).toBe(true);
     // stored ISINs are preserved as diagnostics, never as eligibility
     const agiRow = projected.rows.find((r) => r.rowId === 'holding:DHAN_PORTFOLIO:0001');
     expect(agiRow?.identityResolved).toBe(false);
-    expect(agiRow?.diagnostics.storedSecurityId).toBe('ISIN:INE415A01038:EQ');
+    expect(agiRow?.diagnostics?.storedSecurityId).toBe('ISIN:INE415A01038:EQ');
 
     // --- end-to-end measurement against the stub server: exactly 2 data calls, both for INFY ---
     const { fetchImpl, requests } = makeStubServerFetch(coverage66);
