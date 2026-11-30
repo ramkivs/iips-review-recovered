@@ -862,4 +862,188 @@ describe('W-06 Coverage-to-W-06 identity handoff and observation runner', () => 
     if (!driftOutcome.ok) expect(driftOutcome.code).toBe('REVISION_DRIFT');
     expect(requests).toHaveLength(1); // only GET /api/investment/coverage; 0 quote or freshness calls
   });
+
+  it('7. reproduces the 2026-11-30 served shape (STL-04-W06-20261130T041012Z): 66 observed items -> 65 in-scope DHAN rows, 1 RESOLVED (INFY), 64 ISIN_NOT_IN_ROSTER unresolved with stored ISINs preserved as diagnostics, 1 PERSONAL AIIL excluded, exactly 1 quote POST + 1 freshness GET', async () => {
+    const CAPTURE_REF_REV4: CapturedRevisionRef = {
+      portfolioId: TARGET_PORTFOLIO_ID,
+      revision: 4,
+      provenanceDigest: 'sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210',
+      capturedAt: '2026-11-30T04:00:00.000Z',
+    };
+
+    // INFY: the single roster-resolved holding (binding via ISIN, BSE equity listing).
+    const infyItem = makeResolvedHoldingItem({
+      observationId: 'holding:DHAN_PORTFOLIO:0031',
+      companyId: 'EQ_INFY_IN',
+      symbol: '500209',
+      isin: 'INE009A01021',
+      exchange: 'BSE',
+      series: 'EQ',
+      portfolioRevision: CAPTURE_REF_REV4.revision,
+    });
+
+    // 64 UNMATCHED holdings: each carries a STORED D114 securityId and an upstream
+    // identityStatus RESOLVED/CANONICAL_P04 - neither may make the row call-eligible.
+    const items: Record<string, unknown>[] = [];
+    for (let i = 1; i <= 65; i += 1) {
+      if (i === 31) {
+        items.push(infyItem);
+        continue;
+      }
+      const isin = i === 1 ? 'INE415A01038' : syntheticIsinForIndex(i); // AGI first, as served
+      const symbol = i === 1 ? 'AGI' : `SYM${padIndex(i)}`;
+      const observationId = `holding:DHAN_PORTFOLIO:${padIndex(i)}`;
+      const detail = `ISIN ${isin} is valid but is not in the eligible roster`;
+      items.push({
+        observationId,
+        source: 'HOLDING',
+        portfolioId: TARGET_PORTFOLIO_ID,
+        state: 'UNMATCHED',
+        reason: 'ISIN_NOT_IN_ROSTER',
+        reasonText: 'The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted.',
+        detail,
+        outcomeClass: 'FAIL_CLOSED',
+        binding: {
+          observationId,
+          source: 'HOLDING',
+          portfolioId: TARGET_PORTFOLIO_ID,
+          status: 'UNMATCHED',
+          issuerId: null,
+          securityId: null,
+          listingId: null,
+          reason: 'ISIN_NOT_IN_ROSTER',
+          detail,
+          assessable: false,
+        },
+        resolution: {
+          observationId,
+          source: 'HOLDING',
+          state: 'UNMATCHED',
+          reason: 'ISIN_NOT_IN_ROSTER',
+          issuerId: null,
+          securityId: null,
+          listingId: null,
+          candidates: [],
+          detail,
+        },
+        raw: {
+          companyId: `EQ_${symbol}_IN`,
+          symbol,
+          isin,
+          exchange: 'NSE',
+          portfolioRevision: CAPTURE_REF_REV4.revision,
+          active: true,
+          identityStatus: 'RESOLVED',
+          resolutionDisposition: 'CANONICAL_P04',
+          'securityIdentity.securityId': `ISIN:${isin}:EQ`,
+          'securityIdentity.isin': isin,
+          'securityIdentity.series': 'EQ',
+          'securityIdentity.isinAuthority': 'NON_AUTHORITATIVE',
+        },
+      });
+    }
+    // The 66th observation: out-of-scope PERSONAL portfolio, no identifier provided.
+    const aiilPersonalId = `holding:${PERSONAL_PORTFOLIO_ID}:0001`;
+    items.push({
+      observationId: aiilPersonalId,
+      source: 'HOLDING',
+      portfolioId: PERSONAL_PORTFOLIO_ID,
+      state: 'UNMATCHED',
+      reason: 'NO_IDENTIFIER_PROVIDED',
+      reasonText: 'The row carries neither a usable ISIN nor an exchange symbol.',
+      detail: 'the row carries neither a usable ISIN nor an exchange symbol',
+      outcomeClass: 'FAIL_CLOSED',
+      binding: {
+        observationId: aiilPersonalId,
+        source: 'HOLDING',
+        portfolioId: PERSONAL_PORTFOLIO_ID,
+        status: 'UNMATCHED',
+        issuerId: null,
+        securityId: null,
+        listingId: null,
+        reason: 'NO_IDENTIFIER_PROVIDED',
+        detail: 'the row carries neither a usable ISIN nor an exchange symbol',
+        assessable: false,
+      },
+      resolution: {
+        observationId: aiilPersonalId,
+        source: 'HOLDING',
+        state: 'UNMATCHED',
+        reason: 'NO_IDENTIFIER_PROVIDED',
+        issuerId: null,
+        securityId: null,
+        listingId: null,
+        candidates: [],
+        detail: 'the row carries neither a usable ISIN nor an exchange symbol',
+      },
+      raw: { companyId: '', symbol: 'AIIL', portfolioRevision: 4, active: false },
+    });
+
+    const coverage66 = {
+      reportVersion: 1,
+      asOf: '2026-11-30',
+      generatedAt: '2026-11-30T00:00:00.000Z',
+      items,
+    };
+
+    // --- projection: population and classification ---
+    const projected = projectCoverageReportToW06Rows(coverage66, TARGET_PORTFOLIO_ID);
+    expect(projected.ok).toBe(true);
+    if (!projected.ok) return;
+    expect(projected.observedItems).toBe(66);
+    expect(projected.rows).toHaveLength(65);
+    expect(projected.excludedItems).toHaveLength(1);
+    expect(projected.excludedItems[0]?.exclusionReason).toBe('OUT_OF_SCOPE_PORTFOLIO');
+    expect(projected.excludedItems[0]?.observationId).toBe(aiilPersonalId);
+
+    const resolvedRows = projected.rows.filter((r) => r.identityResolved);
+    expect(resolvedRows).toHaveLength(1);
+    expect(resolvedRows[0]?.rowId).toBe('holding:DHAN_PORTFOLIO:0031');
+    expect(resolvedRows[0]?.companyId).toBe('EQ_INFY_IN');
+    expect(resolvedRows[0]?.exchangeSegment).toBe('BSE_EQ');
+    expect(resolvedRows[0]?.securityId).toBe('ISIN:INE009A01021:EQ');
+
+    const unresolvedRows = projected.rows.filter((r) => !r.identityResolved);
+    expect(unresolvedRows).toHaveLength(64);
+    expect(unresolvedRows.every((r) => r.diagnostics?.identityState === 'UNMATCHED')).toBe(true);
+    expect(unresolvedRows.every((r) => r.diagnostics?.identityReason === 'ISIN_NOT_IN_ROSTER')).toBe(true);
+    expect(unresolvedRows.every((r) => r.securityId === null && r.exchangeSegment === null)).toBe(true);
+    // stored ISINs are preserved as diagnostics, never as eligibility
+    const agiRow = projected.rows.find((r) => r.rowId === 'holding:DHAN_PORTFOLIO:0001');
+    expect(agiRow?.identityResolved).toBe(false);
+    expect(agiRow?.diagnostics?.storedSecurityId).toBe('ISIN:INE415A01038:EQ');
+
+    // --- end-to-end measurement against the stub server: exactly 2 data calls, both for INFY ---
+    const { fetchImpl, requests } = makeStubServerFetch(coverage66);
+    const outcome = await runW06CoverageObservation({
+      apiBaseUrl: 'http://127.0.0.1:8787',
+      portfolioId: TARGET_PORTFOLIO_ID,
+      asOf: '2026-11-30',
+      capture: CAPTURE_REF_REV4,
+      expectedHoldingsCount: 65,
+      fetchImpl,
+      now: () => new Date('2026-11-30T04:10:12.000Z'),
+    });
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+
+    const quotePosts = requests.filter((r) => r.method === 'POST' && r.url.includes('/api/dhan/quotes'));
+    const freshnessGets = requests.filter((r) => r.method === 'GET' && r.url.includes('/api/dhan/freshness'));
+    expect(quotePosts).toHaveLength(1);
+    expect(freshnessGets).toHaveLength(1);
+    expect((quotePosts[0]?.body as { securityId: string; companyId: string }).securityId).toBe('ISIN:INE009A01021:EQ');
+    expect((quotePosts[0]?.body as { companyId: string }).companyId).toBe('EQ_INFY_IN');
+    expect(freshnessGets[0]?.url).toContain('securityId=ISIN%3AINE009A01021%3AEQ');
+    // no call may reference any stored-but-unmatched ISIN (e.g. AGI INE415A01038)
+    expect(requests.every((r) => !JSON.stringify(r.body ?? '').includes('INE415A01038') && !r.url.includes('INE415A01038'))).toBe(true);
+
+    expect(outcome.report.totals.identityResolved).toBe(1);
+    expect(outcome.report.totals.identityUnresolved).toBe(64);
+    expect(outcome.summary.totalDataCalls).toBe(2);
+    expect(outcome.summary.quoteCalls).toBe(1);
+    expect(outcome.summary.freshnessCalls).toBe(1);
+    expect(outcome.summary.rows).toHaveLength(65);
+    expect(outcome.summary.rows.filter((r) => r.category === 'IDENTITY_UNRESOLVED')).toHaveLength(64);
+    expect(outcome.summary.rows.find((r) => r.rowId === 'holding:DHAN_PORTFOLIO:0001')?.identityReason).toBe('ISIN_NOT_IN_ROSTER');
+  });
 });
