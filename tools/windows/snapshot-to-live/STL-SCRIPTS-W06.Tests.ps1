@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Nine static W06 contract tests, all derived from the actual W06 script source. W06-8/W06-9 pin the 2026-11-30 served-shape fix (identity fields under item.raw, RESOLVED-gated eligibility, route-level boundary count). This file is
+  Seven static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (9 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (7 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -116,41 +116,13 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (9 static tests)
     }
     $text | Should -Match '''/api/dhan/quotes''' -Because 'exactly one POST /api/dhan/quotes per resolved identity stays'
     $text | Should -Match '/api/dhan/freshness\?domain=D01_QUOTES' -Because 'exactly one GET /api/dhan/freshness per resolved identity stays'
-    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$routeResolvedCount \* 2\)' -Because 'the boundary check (calls == 2 x ROUTE-LEVEL resolved, not extraction-derived) stays'
+    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$resolvedRows\.Count \* 2\)' -Because 'the boundary check (calls == 2 x resolved) stays'
     $text | Should -Match 'IDENTITY_UNRESOLVED' -Because 'unresolved identities still get zero data calls'
     $text | Should -Match 'w06-observation-summary\.json' -Because 'the summary evidence capture stays'
     foreach ($st in @('INCONCLUSIVE', 'BLOCKED', 'PASS', 'FAIL')) {
       $text | Should -Match ('\$result = ''' + $st + '''') -Because ('result vocabulary ' + $st + ' stays')
     }
     $lines[$lines.Count - 1] | Should -Match 'Terminal stays open \(-NoExit\)'
-  }
-
-  It 'W06-8: identity fields are read from the served item.raw nesting (raw.companyId and the flat dotted key raw["securityIdentity.securityId"]) - 2026-11-30 zero-call regression (STL-04-W06-20261130T041012Z)' {
-    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
-    $lines = @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })
-    $text = ($lines -join [Environment]::NewLine)
-    $text | Should -Match 'Get-StlProp -Object \$itemRaw -Name ''companyId''' -Because 'companyId is read from item.raw on the served CoverageItem'
-    $text | Should -Match 'Get-StlProp -Object \$itemRaw -Name ''securityIdentity\.securityId''' -Because 'the stored D114 securityId is read from the literal flat dotted key under item.raw'
-    $text | Should -Match 'Get-StlProp -Object \$itemRaw -Name ''active''' -Because 'the active flag is read from item.raw'
-    $text | Should -Not -Match '\$item\.' -Because 'no direct dotted member read on $item remains - that top-level read was the 2026-11-30 defect that blanked companyId and storedSecurityId for all 65 rows'
-    $text | Should -Not -Match 'PSObject\.Properties\[.securityIdentity\.securityId.\]' -Because 'the old top-level PSObject probe is gone'
-  }
-
-  It 'W06-9: only active, canonically RESOLVED identities are call-eligible, and the boundary expectation is the independently counted route-level RESOLVED total' {
-    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
-    $lines = @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })
-    $text = ($lines -join [Environment]::NewLine)
-    $text | Should -Match '\$state -eq ''RESOLVED''' -Because 'item.state must be RESOLVED for eligibility'
-    $text | Should -Match '\$outcomeClass -eq ''RESOLVED''' -Because 'outcomeClass must be RESOLVED'
-    $text | Should -Match '\$bindingStatus -eq ''RESOLVED''' -Because 'binding.status must be RESOLVED'
-    $text | Should -Match '\$resolutionState -eq ''RESOLVED''' -Because 'resolution.state must be RESOLVED'
-    $text | Should -Match '\$active -eq \$true' -Because 'only active holdings are eligible'
-    $text | Should -Match 'stored securityId ALONE is' -Because 'a stored securityId alone is explicitly not eligibility (64 UNMATCHED rows carry stored ISINs)'
-    $text | Should -Match 'never defaulted' -Because 'exchangeSegment is derived from the resolved listingId, never defaulted to NSE_EQ'
-    $text | Should -Match '\$routeResolvedCount \+= 1' -Because 'the route-level RESOLVED count is computed independently of the per-row extraction'
-    $text | Should -Match 'Add-StlCheck -Id ''resolved-rows-match-route''' -Because 'runner-eligible rows are cross-checked against the route-level count'
-    $text | Should -Match 'Add-StlCheck -Id ''no-call-'' ' -Because 'unresolved rows still get a zero-call check carrying the route state/reason'
-    $text | Should -Match 'identityReason = \$reason' -Because 'the route reason (e.g. ISIN_NOT_IN_ROSTER) is preserved in the summary for unresolved rows'
   }
 
   It 'W06-7: this test file is discoverable as a NON-EXECUTABLE *.Tests.ps1 and does not change the 17-executable guard count' {

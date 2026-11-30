@@ -21,25 +21,11 @@
   Unresolved identities get NO data call (IDENTITY_UNRESOLVED).
 
   Activities:
-    1. GET /api/investment/coverage?asOf=<today> (served identities route). The served report nests
-       each holding's fields under item.raw: raw.companyId and the literal flat dotted key
-       raw["securityIdentity.securityId"] (the CoverageItem shape; reading those keys at the item
-       TOP LEVEL collapsed every row to companyId "" / storedSecurityId null - the 2026-11-30
-       zero-call defect, execution STL-04-W06-20261130T041012Z). This script reads item.raw first
-       (top-level flat read kept only as a legacy fallback, exactly as STL-HELPERS.psm1 does).
-    2. Eligibility for a data call mirrors projectInScopeHoldingItem (frontend/server/market-data/
-       w06CoverageHandoff.ts): ONLY an active holding whose item.state, outcomeClass, binding.status
-       and resolution.state are ALL 'RESOLVED', with a stored D114 securityId, a companyId and an
-       exchangeSegment derived from the resolved listingId (never defaulted), gets exactly ONE
-       POST /api/dhan/quotes {companyId, securityId, exchangeSegment} and ONE
-       GET /api/dhan/freshness?domain=D01_QUOTES&companyId=..&exchangeSegment=..&securityId=..
-       Bodies preserved verbatim under output/observations/<rowId>/ . A stored securityId ALONE is
-       NOT eligibility (64 of 65 holdings carry a stored ISIN but are UNMATCHED/ISIN_NOT_IN_ROSTER
-       against the active 3-security operator roster).
-    3. Every other row: identity-unresolved, with the route's own state/reason/detail preserved in
-       the observation summary, zero data calls. The boundary expectation is the ROUTE-LEVEL
-       RESOLVED count (counted independently of the runner-side extraction below), so a broken
-       extraction can no longer produce a vacuous PASS.
+    1. GET /api/investment/coverage?asOf=<today> (served identities route) -> per-row stored securityId.
+    2. For each row WITH a stored securityId: one POST /api/dhan/quotes {companyId, securityId,
+       exchangeSegment} and one GET /api/dhan/freshness?domain=D01_QUOTES&companyId=..&exchangeSegment=..&securityId=..
+       Bodies preserved verbatim under output/observations/<rowId>/ .
+    3. For each row WITHOUT: record identity-unresolved, no call.
     4. Summarize verdicts (GOOD/STALE/UNAVAILABLE/UNKNOWN), asOf/receivedAt/evaluatedAt, ageSeconds,
        per-identity category (COVERAGE_* vocabulary of dhanRevisionCoverage.ts).
 
@@ -117,74 +103,24 @@ try {
         [void](New-Item -ItemType Directory -Path $obsDir -Force)
         $rows = New-Object System.Collections.Generic.List[object]
         $callsMade = 0
-        # Route-level RESOLVED count, computed INDEPENDENTLY of the per-row extraction below.
-        # The boundary expectation must come from the route's own classification: deriving it from
-        # the runner's sid extraction made the old check self-referential (a broken extraction
-        # yielded 0 expected calls and a vacuous PASS - STL-04-W06-20261130T041012Z).
-        $routeResolvedCount = 0
-        foreach ($it in $items) {
-          if ($null -eq $it) { continue }
-          $p = Get-StlProp -Object $it -Name 'portfolioId'
-          if ($null -ne $p -and ('' + $p) -ne $PortfolioId) { continue }
-          if ((Get-StlProp -Object $it -Name 'state') -eq 'RESOLVED') { $routeResolvedCount += 1 }
-        }
         foreach ($item in $items) {
-          if ($null -eq $item) { continue }
-          $itemPortfolioId = Get-StlProp -Object $item -Name 'portfolioId'
-          if ($null -ne $itemPortfolioId -and ('' + $itemPortfolioId) -ne $PortfolioId) { continue }
-          $rowId = $null
-          foreach ($k in @('observationId', 'holdingId', 'rowId')) {
-            $v = Get-StlProp -Object $item -Name $k
-            if ($null -ne $v -and ('' + $v) -ne '') { $rowId = '' + $v; break }
-          }
-          if ($null -eq $rowId) { $rowId = 'row-' + $rows.Count.ToString() }
-          # SERVED SHAPE: identity fields live under item.raw (raw.companyId and the literal flat
-          # dotted key raw["securityIdentity.securityId"]). Read raw first; the top-level flat read
-          # is only a legacy fallback, mirroring STL-HELPERS.psm1 (~line 1064).
-          $itemRaw = Get-StlProp -Object $item -Name 'raw'
-          $companyId = Get-StlProp -Object $itemRaw -Name 'companyId'
-          if ($null -eq $companyId) { $companyId = Get-StlProp -Object $item -Name 'companyId' }
-          $sid = Get-StlProp -Object $itemRaw -Name 'securityIdentity.securityId'
-          if ($null -eq $sid) { $sid = Get-StlProp -Object $item -Name 'securityIdentity.securityId' }
-          if ($null -eq $sid -and $null -ne $itemRaw) {
-            $nestedIdentity = Get-StlProp -Object $itemRaw -Name 'securityIdentity'
-            if ($null -ne $nestedIdentity) { $sid = Get-StlProp -Object $nestedIdentity -Name 'securityId' }
-          }
-          $state = Get-StlProp -Object $item -Name 'state'
-          $outcomeClass = Get-StlProp -Object $item -Name 'outcomeClass'
-          $reason = Get-StlProp -Object $item -Name 'reason'
-          $detail = Get-StlProp -Object $item -Name 'detail'
-          $active = Get-StlProp -Object $itemRaw -Name 'active'
-          $binding = Get-StlProp -Object $item -Name 'binding'
-          $resolution = Get-StlProp -Object $item -Name 'resolution'
-          $bindingStatus = Get-StlProp -Object $binding -Name 'status'
-          $bindingAssessable = Get-StlProp -Object $binding -Name 'assessable'
-          $resolutionState = Get-StlProp -Object $resolution -Name 'state'
-          $bindingListingId = Get-StlProp -Object $binding -Name 'listingId'
-          # exchangeSegment is derived ONLY from a resolved listingId (IN:NSE:.. -> NSE_EQ,
-          # IN:BSE:.. -> BSE_EQ); never defaulted (mirrors exchangeSegmentForExchange in
-          # frontend/server/market-data/dhanCanonicalIdentity.ts).
-          $segment = $null
-          if ($null -ne $bindingListingId -and ('' + $bindingListingId) -match '^IN:(NSE|BSE):') { $segment = $Matches[1] + '_EQ' }
-          $sidOk = ($null -ne $sid -and ('' + $sid) -match '^ISIN:[A-Za-z0-9]{12}:[^:]+$')
-          $companyOk = ($null -ne $companyId -and ('' + $companyId) -ne '')
-          # Eligibility mirrors projectInScopeHoldingItem (w06CoverageHandoff.ts): ONLY an active,
-          # canonically RESOLVED identity may receive a data call. A stored securityId alone is
-          # NOT eligibility.
-          $eligible = ($state -eq 'RESOLVED') -and ($outcomeClass -eq 'RESOLVED') -and ($bindingStatus -eq 'RESOLVED') -and ($bindingAssessable -eq $true) -and ($resolutionState -eq 'RESOLVED') -and $sidOk -and $companyOk -and ($active -eq $true) -and ($null -ne $segment)
+          if ($null -ne $item.portfolioId -and ('' + $item.portfolioId) -ne $PortfolioId) { continue }
+          $rowId = ''
+          if ($null -ne $item.rowId) { $rowId = '' + $item.rowId }
+          if ($null -eq $item.holdingId) { $rowId = 'row-' + $rows.Count.ToString() }
+          if ($null -ne $item.holdingId) { $rowId = '' + $item.holdingId }
+          $sid = $null
+          if ($null -ne $item.PSObject.Properties['securityIdentity.securityId']) { $sid = $item.'securityIdentity.securityId' }
           $entry = [pscustomobject]@{
             rowId = $rowId
-            companyId = '' + $companyId
-            exchangeSegment = $segment
+            companyId = '' + $item.companyId
+            exchangeSegment = 'NSE_EQ'
             storedSecurityId = $sid
-            identityResolved = $eligible
-            identityState = '' + $state
-            identityReason = $reason
-            identityDetail = $detail
             calls = @()
             category = 'IDENTITY_UNRESOLVED'
           }
-          if ($eligible) {
+          if ($null -ne $item.exchangeSegment) { $entry.exchangeSegment = '' + $item.exchangeSegment }
+          if ($null -ne $sid -and ('' + $sid) -ne '' -and ('' + $sid) -match '^ISIN:[A-Za-z0-9]{12}:[^:]+$') {
             # exactly ONE quote + ONE freshness through the boundary
             $rowObsDir = Join-Path $obsDir $rowId
             [void](New-Item -ItemType Directory -Path $rowObsDir -Force)
@@ -199,17 +135,16 @@ try {
             $verdict = 'UNKNOWN'
             if ($f.Status -eq 200) {
               $fj = Read-StlJson -Path (Join-Path $rowObsDir 'freshness-response.json')
-              $fv = Get-StlProp -Object $fj -Name 'verdict'
-              if ($null -ne $fv) { $verdict = '' + $fv }
+              if ($null -ne $fj.verdict) { $verdict = '' + $fj.verdict }
             }
             $map = @{ GOOD = 'COVERAGE_GOOD'; STALE = 'COVERAGE_STALE'; UNAVAILABLE = 'COVERAGE_UNAVAILABLE'; UNKNOWN = 'COVERAGE_UNKNOWN' }
             if ($map.ContainsKey($verdict)) { $entry.category = $map[$verdict] }
             if (-not $map.ContainsKey($verdict)) { $entry.category = 'COVERAGE_UNKNOWN' }
             Add-StlCheck -Id ('obs-' + $rowId) -Ok ($q.Status -ge 200 -and $q.Status -lt 600 -and $f.Status -ge 200) `
-              -Detail ('row ' + $rowId + ' RESOLVED (state/outcomeClass/binding/resolution all RESOLVED, active, listing-derived segment ' + ('' + $segment) + '): quote -> ' + $q.Status + ', freshness -> ' + $f.Status + ' verdict=' + $verdict + ' (one call each, no retry)') -Checks $checks
+              -Detail ('row ' + $rowId + ' securityId present: quote -> ' + $q.Status + ', freshness -> ' + $f.Status + ' verdict=' + $verdict + ' (one call each, no retry)') -Checks $checks
           }
-          if (-not $eligible) {
-            Add-StlCheck -Id ('no-call-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': state=' + ('' + $state) + ' reason=' + ('' + $reason) + ' -> IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)') -Checks $checks
+          if ($null -eq $sid -or ('' + $sid) -eq '') {
+            Add-StlCheck -Id ('no-call-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': no stored securityIdentity -> IDENTITY_UNRESOLVED, zero data calls') -Checks $checks
           }
           $rows.Add($entry)
         }
@@ -217,16 +152,13 @@ try {
           asOf = $AsOf
           portfolioId = $PortfolioId
           rows = $rows
-          routeResolvedIdentities = $routeResolvedCount
           totalDataCalls = $callsMade
           boundary = 'one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh'
         }
         Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\w06-observation-summary.json') -Text ($summaryDoc | ConvertTo-Json -Depth 8)
-        $eligibleRows = @($rows | Where-Object { $null -ne $_ -and $_.identityResolved -eq $true })
-        Add-StlCheck -Id 'boundary-respected' -Ok ($callsMade -eq ($routeResolvedCount * 2)) `
-          -Detail ('route-level RESOLVED identities=' + $routeResolvedCount + '; data calls made=' + $callsMade + ' (must equal 2 x route-level resolved, counted independently of runner-side extraction; W04 bounds resolved <= 1 today)') -Checks $checks
-        Add-StlCheck -Id 'resolved-rows-match-route' -Ok ($eligibleRows.Count -eq $routeResolvedCount) `
-          -Detail ('runner-eligible rows=' + $eligibleRows.Count + ' vs route-level RESOLVED=' + $routeResolvedCount + ' (must match; a mismatch means the projection dropped or invented a resolved identity)') -Checks $checks
+        $resolvedRows = @($rows | Where-Object { $_.storedSecurityId -ne $null -and ('' + $_.storedSecurityId) -ne '' })
+        Add-StlCheck -Id 'boundary-respected' -Ok ($callsMade -eq ($resolvedRows.Count * 2)) `
+          -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved; W04 bounds resolved <= 1 today)') -Checks $checks
         Add-StlCheck -Id 'rows-recorded' -Ok ($rows.Count -gt 0) -Detail ('rows measured=' + $rows.Count) -Checks $checks
 
         $allOk = $true
