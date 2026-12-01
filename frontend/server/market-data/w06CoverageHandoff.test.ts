@@ -496,6 +496,31 @@ describe('W-06 Coverage-to-W-06 identity handoff and observation runner', () => 
     expect(outcome.summary.totalDataCalls).toBe(2);
   });
 
+  it('derives BSE_EQ from a validated BSE listing when raw.exchange is absent', () => {
+    const item = makeResolvedHoldingItem({
+      observationId: 'holding:DHAN_PORTFOLIO:0031',
+      companyId: 'EQ_INFY_IN',
+      symbol: '500209',
+      isin: 'INE009A01021',
+      exchange: 'BSE',
+      series: 'EQ',
+    });
+    delete (item.raw as Record<string, unknown>).exchange;
+
+    const projected = projectCoverageReportToW06Rows({ items: [item] }, TARGET_PORTFOLIO_ID);
+
+    expect(projected.ok).toBe(true);
+    if (!projected.ok) return;
+    expect(projected.rows[0]).toMatchObject({
+      rowId: 'holding:DHAN_PORTFOLIO:0031',
+      companyId: 'EQ_INFY_IN',
+      exchangeSegment: 'BSE_EQ',
+      securityId: 'ISIN:INE009A01021:EQ',
+      identityResolved: true,
+      diagnostics: { listingId: 'IN:BSE:500209:EQ:EQUITY' },
+    });
+  });
+
   it('2. reads only the literal flat dotted key raw["securityIdentity.securityId"] and rejects nested or malformed shapes', async () => {
     const flatItem = makeAgiCoverageItem();
 

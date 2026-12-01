@@ -18,8 +18,8 @@
     2. Locate the 04-W06 package output\observations directory.
     3. Run the host runner (no live calls):
        npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 \
-         --capture-exact <exact> --observations-dir <obs> --out <pkg>\output [--thetaM <n>]
-       producing w06-coverage-report.json, w13-valuation-report.json, w20-gate-output.json.
+         --capture-exact <exact> --observations-dir <obs> --w06-coverage-report <W06 output\identities-route-response.json> --out <pkg>\output [--thetaM <n>]
+       consuming the retained W06 identity route (or the capture-bound --w06-revision-report) and producing w06-coverage-report.json, w13-valuation-report.json, w20-gate-output.json.
     4. Validate: w13 report ok=true; every position has a closed-vocabulary status; valued
        positions carry verbatim observation provenance; unvalued are null-never-zero; the W20
        gate output records thetaM ESTABLISHED only when -ThetaM was passed, else UNESTABLISHED
@@ -112,6 +112,14 @@ try {
     if ($result -ne 'BLOCKED') {
       $outDir = Join-Path $ctx.packageDir 'output'
       $runnerArgs = @('tsx', 'tools/windows/snapshot-to-live/stl-host-verify.ts', '--mode', 'w13', '--capture-exact', $exact, '--observations-dir', $obs, '--out', $outDir)
+      $w06OutputDir = Split-Path -Parent $obs
+      $w06RevisionReport = Join-Path $w06OutputDir 'w06-revision-coverage-report.json'
+      $w06CoverageReport = Join-Path $w06OutputDir 'identities-route-response.json'
+      if (Test-Path -LiteralPath $w06RevisionReport -PathType Leaf) {
+        $runnerArgs += @('--w06-revision-report', $w06RevisionReport)
+      } elseif (Test-Path -LiteralPath $w06CoverageReport -PathType Leaf) {
+        $runnerArgs += @('--w06-coverage-report', $w06CoverageReport)
+      }
       if ($ThetaM -ne '') { $runnerArgs += @('--thetaM', $ThetaM) }
       $run = Invoke-StlNpx -NpxArgs $runnerArgs -WorkingDirectory $IrrRoot -TimeoutSeconds $TimeoutSeconds
       Write-StlUtf8NoBom -Path (Join-Path $outDir 'runner.log') -Text ('exit=' + $run.ExitCode + ' timedOut=' + $run.TimedOut + [Environment]::NewLine + $run.StdOut + $run.StdErr)

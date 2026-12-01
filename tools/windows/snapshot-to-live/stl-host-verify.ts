@@ -5,6 +5,8 @@
  * Run from the IRR repo root on the owner's Windows machine:
  *   npx tsx tools/windows/snapshot-to-live/stl-host-verify.ts --mode w13 \
  *     --capture-exact <LOCAL-ONLY exact capture json> --observations-dir <step-04 output/observations> \
+ *     [--w06-revision-report <capture-bound W06 revision-coverage report> | \
+ *      --w06-coverage-report <retained W06 identity route response>] \
  *     --out <package output dir> [--thetaM <number>]
  *
  * Modes:
@@ -19,12 +21,13 @@
  *        outcome today is a recorded refusal (QUALIFICATION_NOT_QUALIFIED) — a refusal is
  *        evidence, never a failure of this runner.
  *
- * This runner is READ-ONLY toward every service: it reads only the files named on the command
- * line. It never opens a socket, never writes outside --out, and never fabricates missing
- * evidence (missing inputs exit 3 with a named code).
+ * This runner is READ-ONLY toward every service: it reads the exact capture, saved W06
+ * observations, and the named or adjacent W06 identity artifact. It never opens a socket, never
+ * writes outside --out, and never fabricates missing evidence (invalid handoffs exit 3 with a
+ * named code).
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 import {
   measureDhanRevisionCoverage,
@@ -33,6 +36,10 @@ import {
   type CapturedHoldingRow,
 } from '../../../frontend/server/market-data/dhanRevisionCoverage.js';
 import { createW13ObservationReaders } from '../../../frontend/server/investment/w13ObservationReaders.js';
+import {
+  projectW06IdentityToW13Capture,
+  type W13CaptureIdentity,
+} from '../../../frontend/server/investment/w13W06IdentityHandoff.js';
 import {
   measurePositionValuation,
   type PositionValuationInput,
@@ -72,7 +79,7 @@ const outDir = resolve(args['out'] ?? '');
 const captureExactPath = resolve(args['capture-exact'] ?? '');
 
 if (!mode || !outDir || !captureExactPath) {
-  console.error('usage: stl-host-verify.ts --mode w06|w13|w16|w11 --capture-exact <file> --out <dir> [--observations-dir <dir>] [--thetaM <n>] [--dataset-dir <dir>] [--identity-dir <dir>] [--w13-report <file>] [--w11-report <file>] [--reports-artifacts <file>] [--cycle-a <file>] [--cycle-b <file>]');
+  console.error('usage: stl-host-verify.ts --mode w06|w13|w16|w11 --capture-exact <file> --out <dir> [--observations-dir <dir>] [--w06-revision-report <file>] [--w06-coverage-report <file>] [--thetaM <n>] [--dataset-dir <dir>] [--identity-dir <dir>] [--w13-report <file>] [--w11-report <file>] [--reports-artifacts <file>] [--cycle-a <file>] [--cycle-b <file>]');
   process.exit(2);
 }
 if (!existsSync(captureExactPath)) {
@@ -108,34 +115,24 @@ function captureRef(): CapturedRevisionRef {
   };
 }
 
-function captureExchangeSegment(exchange: unknown): 'NSE_EQ' | 'BSE_EQ' | null {
-  if (exchange === 'NSE' || exchange === 'NSE_EQ') return 'NSE_EQ';
-  if (exchange === 'BSE' || exchange === 'BSE_EQ') return 'BSE_EQ';
-  return null;
+function holdingRows(identities: readonly W13CaptureIdentity[]): CapturedHoldingRow[] {
+  return identities.map((identity) => ({
+    rowId: identity.rowId,
+    companyId: identity.companyId,
+    securityId: identity.securityId,
+    exchangeSegment: identity.exchangeSegment,
+    ...(identity.identityResolved === undefined ? {} : { identityResolved: identity.identityResolved }),
+  }));
 }
 
-function holdingRows(): CapturedHoldingRow[] {
+function valuationInputs(identities: readonly W13CaptureIdentity[]): PositionValuationInput[] {
   return firstView.holdings.map((h, index) => {
-    const identity = (h['securityIdentity'] ?? null) as Record<string, unknown> | null;
-    const securityId = identity && typeof identity['securityId'] === 'string' ? (identity['securityId'] as string) : null;
+    const identity = identities[index]!;
     return {
-      rowId: typeof h['symbol'] === 'string' ? `${index}:${h['symbol']}` : `row-${index}`,
-      companyId: typeof h['companyId'] === 'string' ? (h['companyId'] as string) : '',
-      securityId,
-      exchangeSegment: captureExchangeSegment(h['exchange']),
-    } as CapturedHoldingRow;
-  });
-}
-
-function valuationInputs(): PositionValuationInput[] {
-  return firstView.holdings.map((h, index) => {
-    const identity = (h['securityIdentity'] ?? null) as Record<string, unknown> | null;
-    const securityId = identity && typeof identity['securityId'] === 'string' ? (identity['securityId'] as string) : null;
-    return {
-      rowId: typeof h['symbol'] === 'string' ? `${index}:${h['symbol']}` : `row-${index}`,
-      companyId: typeof h['companyId'] === 'string' ? (h['companyId'] as string) : '',
-      exchangeSegment: captureExchangeSegment(h['exchange']) ?? undefined,
-      securityId,
+      rowId: identity.rowId,
+      companyId: identity.companyId,
+      exchangeSegment: identity.exchangeSegment ?? undefined,
+      securityId: identity.securityId,
       quantity: typeof h['quantity'] === 'number' ? (h['quantity'] as number) : 0,
       storedCurrentPrice: typeof h['currentPrice'] === 'number' ? (h['currentPrice'] as number) : 0,
       storedMarketValue: typeof h['marketValue'] === 'number' ? (h['marketValue'] as number) : 0,
@@ -168,13 +165,60 @@ async function main(): Promise<number> {
       return 3;
     }
     const observationsDir = resolve(observationsArg);
+    const w06ReportArg = args['w06-revision-report'];
+    const w06CoverageReportArg = args['w06-coverage-report'];
+    if (w06ReportArg !== undefined && w06CoverageReportArg !== undefined) {
+      console.error('W06_INPUT_AMBIGUOUS supply either --w06-revision-report or --w06-coverage-report, not both.');
+      return 3;
+    }
+    let w06Report: unknown;
+    let w06CoverageReport: unknown;
+    if (w06ReportArg !== undefined) {
+      if (w06ReportArg.trim() === '' || !existsSync(resolve(w06ReportArg))) {
+        console.error('MISSING_INPUT w06-revision-report: ' + (w06ReportArg || '(not supplied)'));
+        return 3;
+      }
+      try {
+        w06Report = JSON.parse(readFileSync(resolve(w06ReportArg), 'utf8')) as unknown;
+      } catch (error) {
+        console.error('W06_REVISION_REPORT_UNREADABLE', error instanceof Error ? error.message : 'failed to read W06 report');
+        return 3;
+      }
+    } else {
+      const defaultCoverageReportPath = join(dirname(observationsDir), 'identities-route-response.json');
+      const coverageReportPath = w06CoverageReportArg === undefined
+        ? defaultCoverageReportPath
+        : resolve(w06CoverageReportArg);
+      if (w06CoverageReportArg !== undefined && (w06CoverageReportArg.trim() === '' || !existsSync(coverageReportPath))) {
+        console.error('MISSING_INPUT w06-coverage-report: ' + (w06CoverageReportArg || '(not supplied)'));
+        return 3;
+      }
+      if (existsSync(coverageReportPath)) {
+        try {
+          w06CoverageReport = JSON.parse(readFileSync(coverageReportPath, 'utf8')) as unknown;
+        } catch (error) {
+          console.error('W06_COVERAGE_REPORT_UNREADABLE', error instanceof Error ? error.message : 'failed to read W06 identity coverage report');
+          return 3;
+        }
+      }
+    }
+    const identityHandoff = projectW06IdentityToW13Capture({
+      capture: ref,
+      holdings: firstView.holdings,
+      ...(w06Report === undefined ? {} : { w06Report }),
+      ...(w06CoverageReport === undefined ? {} : { w06CoverageReport }),
+    });
+    if (!identityHandoff.ok) {
+      console.error('W06_IDENTITY_HANDOFF_' + identityHandoff.code, identityHandoff.message);
+      return 3;
+    }
     const readers = createW13ObservationReaders({ observationsDir, portfolioId: ref.portfolioId });
-    const rows = holdingRows();
+    const rows = holdingRows(identityHandoff.identities);
     const coverage = await measureDhanRevisionCoverage(ref, rows, readers);
     writeOut('w06-coverage-report.json', { schema: 'iips.w06.dhan-revision-coverage/v1', capture: ref, outcome: coverage });
 
     if (mode === 'w13') {
-      const positions = valuationInputs();
+      const positions = valuationInputs(identityHandoff.identities);
       const valuation = await measurePositionValuation(ref, positions, readers);
       writeOut('w13-valuation-report.json', { schema: 'iips.w13.position-valuation/v1', outcome: valuation });
       if (valuation.ok) {
