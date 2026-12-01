@@ -1,0 +1,55 @@
+{
+    "executionId":  "STL-12-W17-20261201T113549Z",
+    "workstream":  "W17",
+    "createdAtUtc":  "2026-12-01T11:36:04.719Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  9,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  1041,
+                      "sha256":  "a8bcf720a86e332f3b8fe92a7f9b7d1b4c1e41aa2d8fe2e071c6b6bbda9ee69c"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  974,
+                      "sha256":  "e06b64f5f78a3cef6207a5ad0618328c59e2c1e961b3ad8675f06bf037614f56"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  2769,
+                      "sha256":  "3d6b102fefa5c3d901c34248239c730242df613ef2c8ccd0531b91b9e746bf3d"
+                  },
+                  {
+                      "path":  "output\\api-coverage.json",
+                      "bytes":  366000,
+                      "sha256":  "5549ef572d93b92b46a5e0c75824fce2dcab780470c92acf242988a212f0ed34"
+                  },
+                  {
+                      "path":  "output\\api-detail.json",
+                      "bytes":  40916,
+                      "sha256":  "215f0e7f6554032060fc19036106f86302a4b13c4d95a23b6cf1293a9b0b4c34"
+                  },
+                  {
+                      "path":  "output\\api-list.json",
+                      "bytes":  652,
+                      "sha256":  "2ded9d75f20db1b2947e087f1d78d3e016b87953acd3dcb0abc5f0dfdbfa4e57"
+                  },
+                  {
+                      "path":  "output\\api-revisions.json",
+                      "bytes":  881,
+                      "sha256":  "58323f799a3fb730732fe270e6caf96f387025c2bc858dc5fbadccaa645c1afe"
+                  },
+                  {
+                      "path":  "output\\browser-checklist.json",
+                      "bytes":  466,
+                      "sha256":  "74219f5db448bb71d09d2a442b8a5536e07d8ef2e415e204fe5f6bbacdef1aee"
+                  },
+                  {
+                      "path":  "output\\w17-component-cluster.log",
+                      "bytes":  4234,
+                      "sha256":  "0bbceef74a98493d6067d378ae948627dacc0c40f2b687ee5a85e487ee9c0ad1"
+                  }
+              ]
+}

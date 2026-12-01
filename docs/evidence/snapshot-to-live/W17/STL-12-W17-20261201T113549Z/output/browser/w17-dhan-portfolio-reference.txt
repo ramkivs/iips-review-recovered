@@ -1,0 +1,98 @@
+← All user portfolios
+
+DHAN_PORTFOLIO
+Portfolio Status Summary
+Persisted portfolio facts read from IPD. The valuation is the value IPD stored when the revision was committed — it is not a live market valuation.
+
+◐
+REFERENCE
+revision 4 · source digest [object Object] · read at 2026-11-22T15:19:56.714Z · coverage unavailable · missing: qualified observations
+Portfolio
+Total Portfolio Value
+₹4,79,438.10
+Constituents
+65 constituents
+Weight Allocation Sum
+100.0000%
+Persistence Status
+UPDATED
+Portfolio Revision
+4
+FIPS 180-4 Canonical Digest
+5c53e6ba269c…
+Persisted valuation at commit time · last updated 2026-11-22T15:19:56.714Z. This figure is the stored commit-time valuation, not a live market value.
+
+65 persisted constituents · 65 active · 0 inactive. Counted from the current revision's persisted holding rows, never from a broker preview.
+
+Status basis: revision 4 · operation MERGE · committed 2026-11-22T15:19:56.714Z. Revision 4 is a stored MERGE over an existing portfolio, so the portfolio was updated.
+
+RefreshObserved 2026-12-01T11:44:27.115Z
+Holdings
+Symbol	Company	Quantity	Avg buy price	Current price	Market value	Weight	Active	Source	Lineage	Disposition	Company, candidate and history
+AGI	EQ_AGI_IN	2	₹589.65	₹667.40	₹1,334.80	0.28%	Yes	DHAN	17bfa3cdebff…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+AJAXENGG	EQ_AJAXENGG_IN	10	₹467.05	₹561.95	₹5,619.50	1.17%	Yes	DHAN	1f6733234802…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+ARIHANTCAP	EQ_ARIHANTCAP_IN	50	₹67.92	₹94.92	₹4,746.00	0.99%	Yes	DHAN	61325b539fae…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+ARROWGREEN	EQ_ARROWGREEN_IN	12	₹388.02	₹743.50	₹8,922.00	1.86%	Yes	DHAN	f881361ea6c0…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+ASHOKA	EQ_ASHOKA_IN	100	₹126.08	₹103.20	₹10,320.00	2.15%	Yes	DHAN	0e56444d0912…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+ASKAUTOLTD	EQ_ASKAUTOLTD_IN	7	₹431.29	₹621.90	₹4,353.30	0.91%	Yes	DHAN	20419600531b…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+BANKBARODA	EQ_BANKBARODA_IN	100	₹259.03	₹248.90	₹24,890.00	5.19%	Yes	DHAN	c99bc73f4e71…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+BHARATCOAL	EQ_BHARATCOAL_IN	300	₹36.45	₹31.90	₹9,570.00	2.00%	Yes	DHAN	f494c34dd262…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+BLUEJET	EQ_BLUEJET_IN	15	₹411.83	₹569.95	₹8,549.25	1.78%	Yes	DHAN	94976843615a…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+CRAMC	EQ_CRAMC_IN	55	₹252.83	₹229.03	₹12,596.65	2.63%	Yes	DHAN	874f2fb18e6b…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+DAMCAPITAL	EQ_DAMCAPITAL_IN	150	₹149.30	₹140.44	₹21,066.00	4.39%	Yes	DHAN	7d40e20c24ea…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+ECOSMOBLTY	EQ_ECOSMOBLTY_IN	100	₹126.42	₹116.43	₹11,643.00	2.43%	Yes	DHAN	77c257128e0d…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+ELECON	EQ_ELECON_IN	22	₹426.02	₹431.65	₹9,496.30	1.98%	Yes	DHAN	cdaa7da2b70a…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+EMAMILTD	EQ_EMAMILTD_IN	25	₹404.23	₹391.30	₹9,782.50	2.04%	Yes	DHAN	b474b7106e7c…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+EMSLIMITED	EQ_EMSLIMITED_IN	15	₹312.52	₹309.80	₹4,647.00	0.97%	Yes	DHAN	2239a418db9f…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+ENGINERSIN	EQ_ENGINERSIN_IN	10	₹168.00	₹294.70	₹2,947.00	0.61%	Yes	DHAN	5f45c672e38d…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+EPACKPEB	EQ_EPACKPEB_IN	10	₹192.75	₹196.30	₹1,963.00	0.41%	Yes	DHAN	1a58acb52838…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+FCL	EQ_FCL_IN	100	₹22.03	₹52.51	₹5,251.00	1.10%	Yes	DHAN	7fd08216e91c…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+GATEWAY	EQ_GATEWAY_IN	90	₹56.04	₹48.24	₹4,341.60	0.91%	Yes	DHAN	7565756ab375…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+GEEKAYWIRE	EQ_GEEKAYWIRE_IN	160	₹22.93	₹27.33	₹4,372.80	0.91%	Yes	DHAN	5b9d12035250…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+GENUSPOWER	EQ_GENUSPOWER_IN	10	₹305.00	₹283.30	₹2,833.00	0.59%	Yes	DHAN	c4ef825c99a6…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+GHCL	EQ_GHCL_IN	27	₹450.31	₹426.25	₹11,508.75	2.40%	Yes	DHAN	e907e882989c…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+GMRP&UI	EQ_GMRPUI_IN	110	₹98.97	₹92.07	₹10,127.70	2.11%	Yes	DHAN	5db8a47ab13b…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+GPPL	EQ_GPPL_IN	160	₹150.65	₹167.71	₹26,833.60	5.60%	Yes	DHAN	e29ff8121775…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+GRAUWEIL	EQ_GRAUWEIL_IN	50	₹67.79	₹76.54	₹3,827.00	0.80%	Yes	DHAN	2bdd45e321a9…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+HSCL	EQ_HSCL_IN	15	₹443.17	₹576.45	₹8,646.75	1.80%	Yes	DHAN	4d14a2b2e658…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+IDFCFIRSTB	EQ_IDFCFIRSTB_IN	50	₹64.33	₹77.10	₹3,855.00	0.80%	Yes	DHAN	1685e56e16ba…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+IGIL	EQ_IGIL_IN	15	₹314.67	₹429.25	₹6,438.75	1.34%	Yes	DHAN	c5e2b6241fa8…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+IIFLCAPS	EQ_IIFLCAPS_IN	15	₹314.40	₹350.55	₹5,258.25	1.10%	Yes	DHAN	96ee50e22f86…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+INDRAMEDCO	EQ_INDRAMEDCO_IN	40	₹368.99	₹337.25	₹13,490.00	2.81%	Yes	DHAN	7c1b7c4dbe22…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+INFY	EQ_INFY_IN	10	₹1,053.86	₹1,096.40	₹10,964.00	2.29%	Yes	DHAN	7a257469750a…	AVOID
+confidence 0.3210
+Company assessment → Change history → Candidate view →
+INTLCONV	EQ_INTLCONV_IN	100	₹78.07	₹78.59	₹7,859.00	1.64%	Yes	DHAN	46ebe4f99c63…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+JAIBALAJI	EQ_JAIBALAJI_IN	33	₹111.61	₹136.74	₹4,512.42	0.94%	Yes	DHAN	3ac94b5b0250…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+JAMNAAUTO	EQ_JAMNAAUTO_IN	12	₹1,119.00	₹1,421.70	₹17,060.40	3.56%	Yes	DHAN	97c357e17fd5…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+JKIL	EQ_JKIL_IN	20	₹448.50	₹418.70	₹8,374.00	1.75%	Yes	DHAN	2da703cc3f67…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+JPL	EQ_JPL_IN	110	₹67.84	₹67.85	₹7,463.50	1.56%	Yes	DHAN	66b712b811a8…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+KMSUGAR	EQ_KMSUGAR_IN	142	₹27.33	₹32.45	₹4,607.90	0.96%	Yes	DHAN	277f7b894783…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+KPEL	EQ_KPEL_IN	40	₹325.12	₹170.75	₹6,830.00	1.42%	Yes	DHAN	7477d34cdf80…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+KROSS	EQ_KROSS_IN	5	₹161.00	₹297.45	₹1,487.25	0.31%	Yes	DHAN	fb04505f9c36…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+LANDMARK	EQ_LANDMARK_IN	20	₹386.15	₹478.40	₹9,568.00	2.00%	Yes	DHAN	11c9dde826a4…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+MATRIMONY	EQ_MATRIMONY_IN	20	₹403.08	₹579.05	₹11,581.00	2.42%	Yes	DHAN	a8dc1abea44d…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+MONARCH	EQ_MONARCH_IN	10	₹272.50	₹347.60	₹3,476.00	0.73%	Yes	DHAN	13659b98c9ca…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+MUFTI	EQ_MUFTI_IN	30	₹96.83	₹78.43	₹2,352.90	0.49%	Yes	DHAN	149901ed9815…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+OSWALPUMPS	EQ_OSWALPUMPS_IN	35	₹373.99	₹236.19	₹8,266.65	1.72%	Yes	DHAN	5883d14178f1…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+PANAMAPET	EQ_PANAMAPET_IN	10	₹295.00	₹443.90	₹4,439.00	0.93%	Yes	DHAN	c4010b896eb8…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+PARADEEP	EQ_PARADEEP_IN	20	₹109.00	₹142.95	₹2,859.00	0.60%	Yes	DHAN	d442f4754933…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+PDMJEPAPER	EQ_PDMJEPAPER_IN	50	₹82.99	₹90.44	₹4,522.00	0.94%	Yes	DHAN	4560b9870934…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+PRECWIRE	EQ_PRECWIRE_IN	5	₹214.00	₹407.90	₹2,039.50	0.43%	Yes	DHAN	277973cc7a64…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+PREMIERPOL	EQ_PREMIERPOL_IN	10	₹50.60	₹91.42	₹914.20	0.19%	Yes	DHAN	81b5e9677155…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+RAJOOENG	EQ_RAJOOENG_IN	200	₹52.60	₹56.86	₹11,372.00	2.37%	Yes	DHAN	4e2c3db540f6…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+RATEGAIN	EQ_RATEGAIN_IN	10	₹522.50	₹738.30	₹7,383.00	1.54%	Yes	DHAN	a8bff086e925…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+SALASAR	EQ_SALASAR_IN	336	₹7.11	₹4.23	₹1,421.28	0.30%	Yes	DHAN	95e6a726aeec…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+SHAKTIPUMP	EQ_SHAKTIPUMP_IN	7	₹483.79	₹359.65	₹2,517.55	0.53%	Yes	DHAN	f884441d9d5b…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+SHARDAMOTR	EQ_SHARDAMOTR_IN	10	₹822.60	₹881.60	₹8,816.00	1.84%	Yes	DHAN	7330d29bbf3f…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+SIGMA	EQ_SIGMA_IN	70	₹46.94	₹44.97	₹3,147.90	0.66%	Yes	DHAN	a65e8f1d91cf…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+SIYSIL	EQ_SIYSIL_IN	10	₹526.40	₹511.25	₹5,112.50	1.07%	Yes	DHAN	0098c36aff39…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+STEELCAS	EQ_STEELCAS_IN	10	₹183.50	₹367.65	₹3,676.50	0.77%	Yes	DHAN	abde09726596…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+SUZLON	EQ_SUZLON_IN	70	₹43.54	₹39.00	₹2,730.00	0.57%	Yes	DHAN	8ebf8631624d…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+THYROCARE	EQ_THYROCARE_IN	13	₹440.89	₹498.95	₹6,486.35	1.35%	Yes	DHAN	8f8d1475dfde…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+TITAGARH	EQ_TITAGARH_IN	4	₹741.88	₹699.45	₹2,797.80	0.58%	Yes	DHAN	09a934e6d0c3…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+VISHNU	EQ_VISHNU_IN	15	₹504.13	₹566.75	₹8,501.25	1.77%	Yes	DHAN	93de7c29c966…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+VMM	EQ_VMM_IN	100	₹110.30	₹94.00	₹9,400.00	1.96%	Yes	DHAN	f16a639e55c6…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+VSSL	EQ_VSSL_IN	15	₹274.30	₹362.65	₹5,439.75	1.13%	Yes	DHAN	ab17b1676967…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+WAAREERTL	EQ_WAAREERTL_IN	20	₹951.40	₹748.80	₹14,976.00	3.12%	Yes	DHAN	0add374cd545…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →
+WEBELSOLAR	EQ_WEBELSOLAR_IN	100	₹107.09	₹72.53	₹7,253.00	1.51%	Yes	DHAN	964feb49f952…	not available — no stored disposition for this security	not available — The ISIN is valid but is not in the eligible roster. No symbol fallback is attempted. Candidate view →

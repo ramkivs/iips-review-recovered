@@ -1,6 +1,6 @@
 {
   "publicationType": "STL_EVIDENCE_ONLY",
-  "updatedAtUtc": "2026-12-01T10:27:57.3357073Z",
+  "updatedAtUtc": "2026-12-01T12:04:24.5901685Z",
   "branch": "evidence/stl-w02-w12-publication",
   "remote": "origin",
   "remoteUrl": "https://github.com/ramkivs/iips-review-recovered.git",
@@ -3111,6 +3111,278 @@
           "path": "STL-08-W13-20261201T102143Z\\output\\w20-gate-output.json",
           "length": 32139,
           "sha256": "43E178F549AE8F40F8C0D610D902C2E3C5615C9E1251B87E6FDAA79C3BF222F8"
+        }
+      ]
+    },
+    {
+      "workItem": "W17",
+      "statusAttested": "PASS",
+      "sourceDirectory": "G:\\IIPS-Evidence\\snapshot-to-live\\12-W17",
+      "publishedDirectory": "docs\\evidence\\snapshot-to-live\\W17",
+      "fileCount": 52,
+      "excludedDirectoryNames": [
+        "LOCAL-ONLY-DO-NOT-PUBLISH"
+      ],
+      "files": [
+        {
+          "path": "STL-12-W17-20261201T103901Z\\checks.json",
+          "length": 212,
+          "sha256": "9C5CCC49AD200155DF9F089074760537105CA1BD93708C37FE1A8C4A919BEFCF"
+        },
+        {
+          "path": "STL-12-W17-20261201T103901Z\\execution.json",
+          "length": 974,
+          "sha256": "7465A1D483434690535840562CE55CF66E8D4617987A7EB50B25A00E8850D0C0"
+        },
+        {
+          "path": "STL-12-W17-20261201T103901Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "2F3C924240D79DD0AE84FFD18A88E60D3460344D73CEF6BCFE0DB112F53AD40D"
+        },
+        {
+          "path": "STL-12-W17-20261201T103901Z\\manifest.json",
+          "length": 952,
+          "sha256": "3D81EFDE875104DA7BB6F813F5B3029AA85EC9593DA32EBD04C72985BB35595B"
+        },
+        {
+          "path": "STL-12-W17-20261201T103901Z\\result.json",
+          "length": 1617,
+          "sha256": "E04DA1044541CAC2048BA1DAEF9756690873D0E5C44DF6101AB4F18181C7F14E"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\checks.json",
+          "length": 1041,
+          "sha256": "A8BCF720A86E332F3B8FE92A7F9B7D1B4C1E41AA2D8FE2E071C6B6BBDA9EE69C"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\execution.json",
+          "length": 974,
+          "sha256": "E06B64F5F78A3CEF6207A5AD0618328C59E2C1E961B3AD8675F06BF037614F56"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "E3E25E9AF4B5097F4C777CF8F9140F9B16245FF00E6A15A6C75B9A13AD9FB799"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\manifest.json",
+          "length": 2425,
+          "sha256": "60BD8CA6113C4DCD4012CDE92F46BC09656D0BD224785445E4E59059BFA208E0"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\result.json",
+          "length": 2769,
+          "sha256": "3D6B102FEFA5C3D901C34248239C730242DF613EF2C8CCD0531B91B9E746BF3D"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\output\\api-coverage.json",
+          "length": 366000,
+          "sha256": "5549EF572D93B92B46A5E0C75824FCE2DCAB780470C92ACF242988A212F0ED34"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\output\\api-detail.json",
+          "length": 40916,
+          "sha256": "215F0E7F6554032060FC19036106F86302A4B13C4D95A23B6CF1293A9B0B4C34"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\output\\api-list.json",
+          "length": 652,
+          "sha256": "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\output\\api-revisions.json",
+          "length": 881,
+          "sha256": "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\output\\browser-checklist.json",
+          "length": 606,
+          "sha256": "57AD84F23A97D1CE54E4D6CC92D40ACD1D8FDA064D9667DC8EDB73277C170958"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\output\\w17-component-cluster.log",
+          "length": 4234,
+          "sha256": "0BBCEEF74A98493D6067D378AE948627DACC0C40F2B687EE5A85E487EE9C0AD1"
+        },
+        {
+          "path": "STL-12-W17-20261201T113549Z\\output\\browser\\w17-dhan-portfolio-reference.txt",
+          "length": 18755,
+          "sha256": "EB320C7D83263DD6AF929B312DBB32EF57D66332E5F80255A4345211D13BCCD3"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\checks.json",
+          "length": 1041,
+          "sha256": "A8BCF720A86E332F3B8FE92A7F9B7D1B4C1E41AA2D8FE2E071C6B6BBDA9EE69C"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\execution.json",
+          "length": 974,
+          "sha256": "6919B9A68907315482EFF877BC4AE29EF1688207686DB2B75C0504E51FFDCAFE"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "5637095DDF9E0E7C60B2A2574E8D859B68E7AEB61E0C2B17F728FC46DEAE1E6C"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\manifest.json",
+          "length": 2425,
+          "sha256": "5C7E814E3DEA6BA5330CE2B597EF17C6494DA4891A097A579D06AF07545541E1"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\result.json",
+          "length": 2769,
+          "sha256": "8B8680D740CC926C267B3FF9A9B276C9314C0217E9528B1DB552CD42F887CA6B"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\output\\api-coverage.json",
+          "length": 366000,
+          "sha256": "5549EF572D93B92B46A5E0C75824FCE2DCAB780470C92ACF242988A212F0ED34"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\output\\api-detail.json",
+          "length": 40916,
+          "sha256": "215F0E7F6554032060FC19036106F86302A4B13C4D95A23B6CF1293A9B0B4C34"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\output\\api-list.json",
+          "length": 652,
+          "sha256": "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\output\\api-revisions.json",
+          "length": 881,
+          "sha256": "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\output\\browser-checklist.json",
+          "length": 606,
+          "sha256": "57AD84F23A97D1CE54E4D6CC92D40ACD1D8FDA064D9667DC8EDB73277C170958"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\output\\w17-component-cluster.log",
+          "length": 4233,
+          "sha256": "A3221CE391BB470B31CB9902D83358E93E8A8241404D476494406A6F84560A80"
+        },
+        {
+          "path": "STL-12-W17-20261201T115134Z\\output\\browser\\w17-dhan-portfolio-reference.txt",
+          "length": 18755,
+          "sha256": "EB320C7D83263DD6AF929B312DBB32EF57D66332E5F80255A4345211D13BCCD3"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\checks.json",
+          "length": 1041,
+          "sha256": "A8BCF720A86E332F3B8FE92A7F9B7D1B4C1E41AA2D8FE2E071C6B6BBDA9EE69C"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\execution.json",
+          "length": 974,
+          "sha256": "2B539E5F9503D47E1F46A89272860BEA27DADE5CE3781D97A86F64DE01BF02F1"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "EA88A87B9284832A44BA7C2422A67FAA607E32C12354D61D9B81350AEE0094C0"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\manifest.json",
+          "length": 2425,
+          "sha256": "ADEB8629222B3E86F69AC6CC49B94ACDDBE3BB48BB6A3775ADF70D815BB280FE"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\result.json",
+          "length": 2769,
+          "sha256": "339D40FCBE989B658312AF376A7136B751956C78140F9FCAB1E2151658EC1463"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\output\\api-coverage.json",
+          "length": 366000,
+          "sha256": "5549EF572D93B92B46A5E0C75824FCE2DCAB780470C92ACF242988A212F0ED34"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\output\\api-detail.json",
+          "length": 40916,
+          "sha256": "215F0E7F6554032060FC19036106F86302A4B13C4D95A23B6CF1293A9B0B4C34"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\output\\api-list.json",
+          "length": 652,
+          "sha256": "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\output\\api-revisions.json",
+          "length": 881,
+          "sha256": "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\output\\browser-checklist.json",
+          "length": 466,
+          "sha256": "74219F5DB448BB71D09D2A442B8A5536E07D8EF2E415E204FE5F6BBACDEF1AEE"
+        },
+        {
+          "path": "STL-12-W17-20261201T115400Z\\output\\w17-component-cluster.log",
+          "length": 4234,
+          "sha256": "FB6B77B931E682038B87C509F9A3B89F38D8200803514F4211C65580A01637B5"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\checks.json",
+          "length": 1260,
+          "sha256": "0F31E047A23E17393E7E6C4C08395E788E2B1036D27E89F553A1B33B6AB1A3AA"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\execution.json",
+          "length": 974,
+          "sha256": "70F87E7B1F8AFA1E289A6E5937FE43ADC128EE0958297272C5A58FE20D2AC77E"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\manifest-verify.json",
+          "length": 313,
+          "sha256": "9E6F11A6ED9CA071FB6B48FC410F55F6FB4203F55929B63B0456EB879F83711B"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\manifest.json",
+          "length": 2695,
+          "sha256": "B7CDEC847063215AFFEBFC4D2BB3BCB05CF43308DD3D4E8154C111B8DB49D026"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\result.json",
+          "length": 2979,
+          "sha256": "0F95D8453525B15AF064D4E1E314F3727252486F9C20A38842011B4A39A40A10"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\output\\api-coverage.json",
+          "length": 366000,
+          "sha256": "5549EF572D93B92B46A5E0C75824FCE2DCAB780470C92ACF242988A212F0ED34"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\output\\api-detail.json",
+          "length": 40916,
+          "sha256": "215F0E7F6554032060FC19036106F86302A4B13C4D95A23B6CF1293A9B0B4C34"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\output\\api-list.json",
+          "length": 652,
+          "sha256": "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\output\\api-revisions.json",
+          "length": 881,
+          "sha256": "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\output\\browser-checklist.json",
+          "length": 639,
+          "sha256": "B9A8F7879087CE0AD5E15907F8D25980AD70E66C4BB2D36431AB4E042F65CB2D"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\output\\w17-component-cluster.log",
+          "length": 4234,
+          "sha256": "FE648237007CBB0DF0F58E483ABCCA036F6075044D65D5DB22BB8470858B3EA8"
+        },
+        {
+          "path": "STL-12-W17-20261201T120108Z\\output\\browser\\w17-dhan-portfolio-reference.txt",
+          "length": 18755,
+          "sha256": "EB320C7D83263DD6AF929B312DBB32EF57D66332E5F80255A4345211D13BCCD3"
         }
       ]
     }

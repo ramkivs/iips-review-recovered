@@ -1,0 +1,20 @@
+{
+    "executionId":  "STL-12-W17-20261201T115400Z",
+    "seq":  "12",
+    "workstream":  "W17",
+    "objective":  "Verify actual-data browser/API behaviour and ACTUAL-mode conditions: API mode inputs captured verbatim, mode-UI component cluster green, browser badge recorded and reconciled against W13 actual coverage.",
+    "startedAtUtc":  "2026-12-01T11:54:00.916Z",
+    "evidenceRoot":  "G:\\IIPS-Evidence",
+    "packageDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\12-W17\\STL-12-W17-20261201T115400Z",
+    "irrRoot":  "C:\\tmp\\iips-review-recovered",
+    "irrCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "irrDirty":  true,
+    "ipdRoot":  "H:\\IIPS\\iips-production-market-data",
+    "ipdCommit":  "39c2a5e6198dd978935cdce958e9fa67e1ad9424",
+    "ipdDirty":  true,
+    "ipdRevisionOk":  true,
+    "apiBaseUrl":  "http://127.0.0.1:8787",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "machine":  "DESKTOP-NO0NHTP",
+    "userName":  "USER"
+}

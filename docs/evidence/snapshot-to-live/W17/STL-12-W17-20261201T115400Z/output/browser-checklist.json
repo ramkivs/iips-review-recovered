@@ -1,0 +1,7 @@
+{
+    "instructions":  "Open http://127.0.0.1:5176 -\u003e User Portfolios -\u003e DHAN_PORTFOLIO; read the mode badge (ACTUAL/REFERENCE/DEGRADED) + details (revision, short digest, read time, coverage x/y, missing list); save a screenshot into output\\browser\\; fill observedBadge + screenshotFile + notes. ACTUAL is expected ONLY if w13 fully valued: False",
+    "observedBadge":  "",
+    "screenshotFile":  "",
+    "notes":  "",
+    "completedAtUtc":  ""
+}

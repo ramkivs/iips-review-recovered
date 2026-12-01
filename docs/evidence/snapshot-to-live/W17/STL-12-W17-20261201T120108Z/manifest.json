@@ -1,0 +1,60 @@
+{
+    "executionId":  "STL-12-W17-20261201T120108Z",
+    "workstream":  "W17",
+    "createdAtUtc":  "2026-12-01T12:01:18.448Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  10,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  1260,
+                      "sha256":  "0f31e047a23e17393e7e6c4c08395e788e2b1036d27e89f553a1b33b6ab1a3aa"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  974,
+                      "sha256":  "70f87e7b1f8afa1e289a6e5937fe43adc128ee0958297272c5a58fe20d2ac77e"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  2979,
+                      "sha256":  "0f95d8453525b15af064d4e1e314f3727252486f9c20a38842011b4a39a40a10"
+                  },
+                  {
+                      "path":  "output\\api-coverage.json",
+                      "bytes":  366000,
+                      "sha256":  "5549ef572d93b92b46a5e0c75824fce2dcab780470c92acf242988a212f0ed34"
+                  },
+                  {
+                      "path":  "output\\api-detail.json",
+                      "bytes":  40916,
+                      "sha256":  "215f0e7f6554032060fc19036106f86302a4b13c4d95a23b6cf1293a9b0b4c34"
+                  },
+                  {
+                      "path":  "output\\api-list.json",
+                      "bytes":  652,
+                      "sha256":  "2ded9d75f20db1b2947e087f1d78d3e016b87953acd3dcb0abc5f0dfdbfa4e57"
+                  },
+                  {
+                      "path":  "output\\api-revisions.json",
+                      "bytes":  881,
+                      "sha256":  "58323f799a3fb730732fe270e6caf96f387025c2bc858dc5fbadccaa645c1afe"
+                  },
+                  {
+                      "path":  "output\\browser-checklist.json",
+                      "bytes":  639,
+                      "sha256":  "b9a8f7879087ce0ad5e15907f8d25980ad70e66c4bb2d36431ab4e042f65cb2d"
+                  },
+                  {
+                      "path":  "output\\w17-component-cluster.log",
+                      "bytes":  4234,
+                      "sha256":  "fe648237007cbb0df0f58e483abcca036f6075044d65d5db22bb8470858b3ea8"
+                  },
+                  {
+                      "path":  "output\\browser\\w17-dhan-portfolio-reference.txt",
+                      "bytes":  18755,
+                      "sha256":  "eb320c7d83263dd6af929b312dbb32ef57d66332e5f80255a4345211d13bccd3"
+                  }
+              ]
+}

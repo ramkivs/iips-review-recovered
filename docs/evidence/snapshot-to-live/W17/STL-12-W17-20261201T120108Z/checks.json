@@ -1,0 +1,37 @@
+[
+    {
+        "Id":  "irr-api-health",
+        "Ok":  true,
+        "Detail":  "GET /api/health -\u003e 200"
+    },
+    {
+        "Id":  "ui-port",
+        "Ok":  true,
+        "Detail":  "TCP connect to 127.0.0.1:5176 succeeded"
+    },
+    {
+        "Id":  "api-mode-inputs",
+        "Ok":  true,
+        "Detail":  "list/detail/revisions/coverage -\u003e 200/200/200/200"
+    },
+    {
+        "Id":  "w13-actual-coverage-known",
+        "Ok":  true,
+        "Detail":  "newest W13 report fully valued (ACTUAL claimable): False (today expected false - W06/B02-blocked, 1/64 identity)"
+    },
+    {
+        "Id":  "w17-component-cluster",
+        "Ok":  true,
+        "Detail":  "portfolioMode + PortfolioModeIndicator + PortfolioStatusSummary vitest exit=0"
+    },
+    {
+        "Id":  "browser-badge-recorded",
+        "Ok":  true,
+        "Detail":  "browser checklist completed with observedBadge=REFERENCE; reused completed browser evidence from STL-12-W17-20261201T115134Z"
+    },
+    {
+        "Id":  "badge-consistent-with-evidence",
+        "Ok":  true,
+        "Detail":  "observed badge=REFERENCE; ACTUAL without full W13 actual coverage would be a defect (investigate, never re-label); consistent=True"
+    }
+]

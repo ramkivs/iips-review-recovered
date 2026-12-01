@@ -1,0 +1,12 @@
+[
+    {
+        "Id":  "irr-api-health",
+        "Ok":  true,
+        "Detail":  "GET /api/health -\u003e 200"
+    },
+    {
+        "Id":  "ui-port",
+        "Ok":  false,
+        "Detail":  ""
+    }
+]
