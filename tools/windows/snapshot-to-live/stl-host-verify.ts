@@ -31,10 +31,8 @@ import {
   validateCapturedRevisionRef,
   type CapturedRevisionRef,
   type CapturedHoldingRow,
-  type RevisionCoverageReaders,
-  type RevisionQuoteReadOutcome,
-  type RevisionFreshnessReadOutcome,
 } from '../../../frontend/server/market-data/dhanRevisionCoverage.js';
+import { createW13ObservationReaders } from '../../../frontend/server/investment/w13ObservationReaders.js';
 import {
   measurePositionValuation,
   type PositionValuationInput,
@@ -110,6 +108,12 @@ function captureRef(): CapturedRevisionRef {
   };
 }
 
+function captureExchangeSegment(exchange: unknown): 'NSE_EQ' | 'BSE_EQ' | null {
+  if (exchange === 'NSE' || exchange === 'NSE_EQ') return 'NSE_EQ';
+  if (exchange === 'BSE' || exchange === 'BSE_EQ') return 'BSE_EQ';
+  return null;
+}
+
 function holdingRows(): CapturedHoldingRow[] {
   return firstView.holdings.map((h, index) => {
     const identity = (h['securityIdentity'] ?? null) as Record<string, unknown> | null;
@@ -118,7 +122,7 @@ function holdingRows(): CapturedHoldingRow[] {
       rowId: typeof h['symbol'] === 'string' ? `${index}:${h['symbol']}` : `row-${index}`,
       companyId: typeof h['companyId'] === 'string' ? (h['companyId'] as string) : '',
       securityId,
-      exchangeSegment: h['exchange'] === 'BSE' ? 'BSE_EQ' : 'NSE_EQ',
+      exchangeSegment: captureExchangeSegment(h['exchange']),
     } as CapturedHoldingRow;
   });
 }
@@ -130,7 +134,7 @@ function valuationInputs(): PositionValuationInput[] {
     return {
       rowId: typeof h['symbol'] === 'string' ? `${index}:${h['symbol']}` : `row-${index}`,
       companyId: typeof h['companyId'] === 'string' ? (h['companyId'] as string) : '',
-      exchangeSegment: h['exchange'] === 'BSE' ? ('BSE_EQ' as const) : ('NSE_EQ' as const),
+      exchangeSegment: captureExchangeSegment(h['exchange']) ?? undefined,
       securityId,
       quantity: typeof h['quantity'] === 'number' ? (h['quantity'] as number) : 0,
       storedCurrentPrice: typeof h['currentPrice'] === 'number' ? (h['currentPrice'] as number) : 0,
@@ -141,62 +145,7 @@ function valuationInputs(): PositionValuationInput[] {
   });
 }
 
-/* --------------------------------- readers injected from saved responses */
-
-function readersFromObservations(observationsDir: string): RevisionCoverageReaders {
-  const readQuote = async (scope: { companyId: string; securityId: string; exchangeSegment?: 'NSE_EQ' | 'BSE_EQ' }): Promise<RevisionQuoteReadOutcome> => {
-    // find the observation dir whose freshness/quote responses name this securityId
-    const { readdirSync } = await import('node:fs');
-    const dirs = readdirSync(observationsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-    for (const d of dirs) {
-      const qPath = join(observationsDir, d, 'quote-response.json');
-      if (!existsSync(qPath)) continue;
-      const body = JSON.parse(readFileSync(qPath, 'utf8')) as Record<string, unknown>;
-      const requested = (body['requested'] ?? body) as Record<string, unknown>;
-      if (requested['securityId'] === scope.securityId || body['securityId'] === scope.securityId) {
-        if (typeof body['error'] === 'string') return { ok: false, code: body['error'], message: 'captured quote refusal', identityFailure: false };
-        return { ok: true, view: body as never };
-      }
-    }
-    return { ok: false, code: 'NO_CAPTURED_QUOTE', message: 'no captured quote response for this securityId in ' + observationsDir, identityFailure: false };
-  };
-  const readFreshness = async (query: { domain: 'D01_QUOTES'; companyId: string; exchangeSegment: string; securityId: string }): Promise<RevisionFreshnessReadOutcome> => {
-    const { readdirSync } = await import('node:fs');
-    const dirs = readdirSync(observationsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-    for (const d of dirs) {
-      const fPath = join(observationsDir, d, 'freshness-response.json');
-      if (!existsSync(fPath)) continue;
-      const body = JSON.parse(readFileSync(fPath, 'utf8')) as Record<string, unknown>;
-      const q = (body['query'] ?? body) as Record<string, unknown>;
-      if (q['securityId'] === query.securityId || body['securityId'] === query.securityId) {
-        if (typeof body['error'] === 'string') return { ok: false, code: body['error'], message: 'captured freshness refusal' };
-        // The API route returns the PROJECTED DhanFreshnessView; measureDhanRevisionCoverage's
-        // reader contract takes the raw IpdFreshnessStatus. Map field-by-field, never invent:
-        // every field below is present in the captured body or explicitly nulled.
-        const lastRefresh = (body['lastRefresh'] ?? {}) as Record<string, unknown>;
-        const status = {
-          domain: String(body['domain'] ?? query.domain),
-          cacheState: String(body['cacheState'] ?? 'NOT_AVAILABLE'),
-          asOf: (body['asOf'] ?? null) as string | null,
-          timestampEvidence: String(body['timestampEvidence'] ?? ''),
-          receivedAt: (body['receivedAt'] ?? null) as string | null,
-          evaluatedAt: String(body['evaluatedAt'] ?? ''),
-          observationEvaluatedAt: (body['observationEvaluatedAt'] ?? null) as string | null,
-          thresholdSeconds: typeof body['thresholdSeconds'] === 'number' ? body['thresholdSeconds'] : 0,
-          ageSeconds: typeof body['ageSeconds'] === 'number' ? body['ageSeconds'] : null,
-          verdict: String(body['verdict'] ?? 'UNKNOWN'),
-          staleConcessionActive: body['staleConcessionActive'] === true,
-          suppressExecution: body['suppressExecution'] === true,
-          eligibleForUse: body['eligibleForUse'] === true,
-          lastRefresh: { outcome: String(lastRefresh['outcome'] ?? ''), lastFailure: (lastRefresh['lastFailure'] ?? null) as string | null },
-        };
-        return { ok: true, status: status as never };
-      }
-    }
-    return { ok: false, code: 'NO_CAPTURED_FRESHNESS', message: 'no captured freshness response for this securityId in ' + observationsDir };
-  };
-  return { readQuote, readFreshness };
-}
+/* -------------------------- W06 observations injected from saved responses */
 
 function writeOut(name: string, value: unknown): void {
   writeFileSync(join(outDir, name), JSON.stringify(value, null, 2) + '\n');
@@ -213,12 +162,13 @@ async function main(): Promise<number> {
   }
 
   if (mode === 'w06' || mode === 'w13') {
-    const observationsDir = resolve(args['observations-dir'] ?? '');
-    if (!observationsDir || !existsSync(observationsDir)) {
-      console.error('MISSING_INPUT observations-dir: ' + observationsDir + ' (run 04-w06-quote-freshness-measure.ps1 first)');
+    const observationsArg = args['observations-dir'] ?? '';
+    if (observationsArg.trim() === '' || !existsSync(resolve(observationsArg))) {
+      console.error('MISSING_INPUT observations-dir: ' + (observationsArg || '(not supplied)') + ' (run 04-w06-quote-freshness-measure.ps1 first)');
       return 3;
     }
-    const readers = readersFromObservations(observationsDir);
+    const observationsDir = resolve(observationsArg);
+    const readers = createW13ObservationReaders({ observationsDir, portfolioId: ref.portfolioId });
     const rows = holdingRows();
     const coverage = await measureDhanRevisionCoverage(ref, rows, readers);
     writeOut('w06-coverage-report.json', { schema: 'iips.w06.dhan-revision-coverage/v1', capture: ref, outcome: coverage });

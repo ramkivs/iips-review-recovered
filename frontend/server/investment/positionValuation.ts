@@ -31,12 +31,12 @@
  * are called exactly once per resolved identity. No retry, no refresh, no write.
  */
 import {
-  D114_SECURITY_ID_PATTERN,
   MAX_COVERAGE_ROWS,
   validateCapturedRevisionRef,
   type CapturedRevisionRef,
   type RevisionCoverageReaders,
 } from '../market-data/dhanRevisionCoverage';
+import { formatCanonicalDhanIdentityKey, validateCanonicalDhanIdentity } from '../market-data/dhanCanonicalIdentity';
 
 export const POSITION_VALUATION_SCHEMA = 'iips.w13.position-valuation/v1';
 
@@ -44,6 +44,7 @@ export const POSITION_VALUATION_SCHEMA = 'iips.w13.position-valuation/v1';
 export interface PositionValuationInput {
   readonly rowId: string;
   readonly companyId: string;
+  /** Must be present for a resolved quote scope; absence is unresolved, never defaulted to NSE. */
   readonly exchangeSegment?: 'NSE_EQ' | 'BSE_EQ';
   /** The stored D114 identity; null/absent/invalid means unresolved (W04) — no data call. */
   readonly securityId?: string | null;
@@ -201,15 +202,23 @@ export async function measurePositionValuation(
 
   const now = readers.now ?? (() => new Date());
   const entries: PositionValuationEntry[] = [];
-  // One observation read per resolved identity, shared across positions of the same security.
-  const observationBySecurity = new Map<string, QualifiedObservation | { error: { code: string; message: string } } | 'MISSING' | { status: string | null; unreadable: boolean }>();
+  type ObservationReadResult =
+    | QualifiedObservation
+    | { readonly error: { readonly code: string; readonly message: string } }
+    | { readonly missing: { readonly code: string; readonly message: string } }
+    | 'MISSING'
+    | { readonly status: string | null; readonly unreadable: boolean; readonly error: { readonly code: string; readonly message: string } | null };
+  // The identity is the complete D01 tuple, not securityId alone: the same ISIN on
+  // different exchanges or under distinct company mappings is never cross-associated.
+  const observationByIdentity = new Map<string, ObservationReadResult>();
 
   const readObservation = async (
     companyId: string,
     securityId: string,
     exchangeSegment: 'NSE_EQ' | 'BSE_EQ',
-  ): Promise<QualifiedObservation | { error: { code: string; message: string } } | 'MISSING' | { status: string | null; unreadable: boolean }> => {
-    const cached = observationBySecurity.get(securityId);
+  ): Promise<ObservationReadResult> => {
+    const identityKey = formatCanonicalDhanIdentityKey({ companyId, securityId, exchangeSegment });
+    const cached = observationByIdentity.get(identityKey);
     if (cached !== undefined) return cached;
     const quote = await readers.readQuote({ companyId, securityId, exchangeSegment });
     const freshnessRead = await readers.readFreshness({
@@ -219,24 +228,30 @@ export async function measurePositionValuation(
       securityId,
     });
 
-    let result: QualifiedObservation | { error: { code: string; message: string } } | 'MISSING' | { status: string | null; unreadable: boolean };
-    if (!quote.ok) {
+    let result: ObservationReadResult;
+    if (!quote.ok && quote.code === 'MISSING_QUOTE_DATA') {
+      result = { missing: { code: quote.code, message: quote.message } };
+    } else if (!quote.ok) {
       result = { error: { code: quote.code, message: quote.message } };
     } else if (quote.view.quote === null || quote.view.quote === undefined) {
       result = 'MISSING';
     } else if (!freshnessRead.ok) {
-      result = { status: null, unreadable: true };
+      result = {
+        status: null,
+        unreadable: true,
+        error: { code: freshnessRead.code, message: freshnessRead.message },
+      };
     } else {
       const status = freshnessRead.status;
       const verdict = typeof status.verdict === 'string' ? status.verdict : null;
       const eligible = status.eligibleForUse === true && verdict === 'GOOD';
       if (!eligible) {
-        result = { status: verdict, unreadable: false };
+        result = { status: verdict, unreadable: false, error: null };
       } else {
         const q = quote.view.quote;
         result = {
           securityId,
-          quoteCurrency: String(q.currency),
+          quoteCurrency: q.currency,
           ltp: q.ltp,
           asOf: quote.view.asOf,
           receivedAt: quote.view.receivedAt,
@@ -248,7 +263,7 @@ export async function measurePositionValuation(
         };
       }
     }
-    observationBySecurity.set(securityId, result);
+    observationByIdentity.set(identityKey, result);
     return result;
   };
 
@@ -280,34 +295,48 @@ export async function measurePositionValuation(
       continue;
     }
 
-    const securityId = typeof position.securityId === 'string' ? position.securityId.trim() : '';
-    if (!securityId || !D114_SECURITY_ID_PATTERN.test(securityId)) {
-      // W04 unresolved identity: an identity gap, not a market-data gap. No read is made.
-      entries.push({ ...base, securityId: null, status: 'IDENTITY_UNRESOLVED', observedMarketValue: null, currency: null, observation: null, readError: null });
+    const storedSecurityId = typeof position.securityId === 'string' ? position.securityId.trim() || null : null;
+    const identity = validateCanonicalDhanIdentity(
+      {
+        companyId: position.companyId,
+        securityId: position.securityId,
+        exchangeSegment: position.exchangeSegment,
+      },
+      'quote',
+    );
+    if (!identity.ok) {
+      // Missing or incoherent canonical identity is an identity gap, not a market-data gap.
+      // Preserve any stored D114 value for diagnostics; exchangeSegment is never defaulted.
+      entries.push({ ...base, securityId: storedSecurityId, status: 'IDENTITY_UNRESOLVED', observedMarketValue: null, currency: null, observation: null, readError: null });
       continue;
     }
 
-    const exchangeSegment = position.exchangeSegment ?? 'NSE_EQ';
-    const observed = await readObservation(position.companyId, securityId, exchangeSegment);
+    const { companyId, securityId, exchangeSegment } = identity;
+    const observed = await readObservation(companyId, securityId, exchangeSegment);
 
     if (observed === 'MISSING') {
       entries.push({ ...base, securityId, status: 'OBSERVATION_MISSING', observedMarketValue: null, currency: null, observation: null, readError: null });
       continue;
     }
-    if (typeof observed === 'object' && 'error' in observed) {
-      entries.push({ ...base, securityId, status: 'OBSERVATION_UNREADABLE', observedMarketValue: null, currency: null, observation: null, readError: observed.error });
+    if (typeof observed === 'object' && 'missing' in observed) {
+      entries.push({ ...base, securityId, status: 'OBSERVATION_MISSING', observedMarketValue: null, currency: null, observation: null, readError: observed.missing });
       continue;
     }
-    if (typeof observed === 'object' && 'status' in observed) {
-      const verdict = observed.status;
-      const status: PositionValuationStatus = observed.unreadable
+    if (typeof observed === 'object' && 'status' in observed && 'unreadable' in observed) {
+      const statusRead = observed as Extract<ObservationReadResult, { readonly unreadable: boolean }>;
+      const verdict = statusRead.status;
+      const status: PositionValuationStatus = statusRead.unreadable
         ? 'NOT_VALUED_STATUS_UNREADABLE'
         : verdict === 'STALE'
           ? 'NOT_VALUED_STALE'
           : verdict === 'UNKNOWN'
             ? 'NOT_VALUED_UNKNOWN'
             : 'NOT_VALUED_UNAVAILABLE'; // UNAVAILABLE or unrecognised — never promoted
-      entries.push({ ...base, securityId, status, observedMarketValue: null, currency: null, observation: null, readError: null });
+      entries.push({ ...base, securityId, status, observedMarketValue: null, currency: null, observation: null, readError: statusRead.unreadable ? statusRead.error : null });
+      continue;
+    }
+    if (typeof observed === 'object' && 'error' in observed) {
+      entries.push({ ...base, securityId, status: 'OBSERVATION_UNREADABLE', observedMarketValue: null, currency: null, observation: null, readError: observed.error });
       continue;
     }
 

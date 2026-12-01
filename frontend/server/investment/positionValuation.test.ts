@@ -173,7 +173,7 @@ describe('W13 — qualified-observation enforcement', () => {
     expect(r.calls.filter((c) => c.startsWith('fresh:'))).toEqual([`fresh:${SECURITY}`, `fresh:${OTHER_SECURITY}`]);
   });
 
-  it('never calls market data for an unresolved identity', async () => {
+  it('never calls market data for an unresolved identity or a missing exchange segment', async () => {
     const r = readers();
     const outcome = await measurePositionValuation(CAPTURE, [position({ securityId: null })], r);
     expect(outcome.ok).toBe(true);
@@ -181,6 +181,36 @@ describe('W13 — qualified-observation enforcement', () => {
     expect(outcome.report.positions[0].status).toBe('IDENTITY_UNRESOLVED');
     expect(outcome.report.positions[0].observedMarketValue).toBeNull();
     expect(r.calls).toEqual([]);
+
+    const missingSegmentReaders = readers();
+    const missingSegment = await measurePositionValuation(
+      CAPTURE,
+      [position({ exchangeSegment: undefined })],
+      missingSegmentReaders,
+    );
+    expect(missingSegment.ok).toBe(true);
+    if (!missingSegment.ok) return;
+    expect(missingSegment.report.positions[0]).toMatchObject({
+      status: 'IDENTITY_UNRESOLVED',
+      securityId: SECURITY,
+      observedMarketValue: null,
+    });
+    expect(missingSegmentReaders.calls).toEqual([]);
+  });
+
+  it('does not share an observation across different company/exchange scopes with the same securityId', async () => {
+    const r = readers();
+    const outcome = await measurePositionValuation(
+      CAPTURE,
+      [
+        position({ rowId: 'nse' }),
+        position({ rowId: 'bse', companyId: 'COMP-2', exchangeSegment: 'BSE_EQ' }),
+      ],
+      r,
+    );
+    expect(outcome.ok).toBe(true);
+    expect(r.calls.filter((call) => call.startsWith('quote:'))).toEqual([`quote:${SECURITY}`, `quote:${SECURITY}`]);
+    expect(r.calls.filter((call) => call.startsWith('fresh:'))).toEqual([`fresh:${SECURITY}`, `fresh:${SECURITY}`]);
   });
 
   it('does not use the stored price when the quote is missing', async () => {
@@ -199,6 +229,25 @@ describe('W13 — qualified-observation enforcement', () => {
     expect(entry.storedMarketValue).toBe(2400); // carried as a revision fact, not a valuation
   });
 
+  it('keeps a missing quote-data diagnostic while classifying the value as missing', async () => {
+    const r = readers({
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+        ok: false,
+        code: 'MISSING_QUOTE_DATA',
+        message: 'captured quote view has no quote field',
+        identityFailure: false,
+      }),
+    });
+    const outcome = await measurePositionValuation(CAPTURE, [position()], r);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.report.positions[0]).toMatchObject({
+      status: 'OBSERVATION_MISSING',
+      readError: { code: 'MISSING_QUOTE_DATA' },
+      observedMarketValue: null,
+    });
+  });
+
   it('refuses to value on a STALE verdict — no concession is invented', async () => {
     const r = readers({ readFreshness: async () => ({ ok: true, status: freshness('STALE', false) }) });
     const outcome = await measurePositionValuation(CAPTURE, [position()], r);
@@ -211,10 +260,16 @@ describe('W13 — qualified-observation enforcement', () => {
     expect(outcome.ok && outcome.report.positions[0].status).toBe('NOT_VALUED_UNKNOWN');
   });
 
-  it('treats an unreadable freshness status as NOT_VALUED_STATUS_UNREADABLE, never as fresh', async () => {
-    const r = readers({ readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({ ok: false, code: 'HTTP_503', message: 'x' }) });
+  it('treats an unreadable freshness status as NOT_VALUED_STATUS_UNREADABLE and preserves its diagnostic', async () => {
+    const r = readers({ readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({ ok: false, code: 'MISSING_FRESHNESS_FILE', message: 'x' }) });
     const outcome = await measurePositionValuation(CAPTURE, [position()], r);
-    expect(outcome.ok && outcome.report.positions[0].status).toBe('NOT_VALUED_STATUS_UNREADABLE');
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.report.positions[0]).toMatchObject({
+      status: 'NOT_VALUED_STATUS_UNREADABLE',
+      readError: { code: 'MISSING_FRESHNESS_FILE', message: 'x' },
+      observedMarketValue: null,
+    });
   });
 
   it('reports a non-identity read failure as OBSERVATION_UNREADABLE with the code', async () => {
