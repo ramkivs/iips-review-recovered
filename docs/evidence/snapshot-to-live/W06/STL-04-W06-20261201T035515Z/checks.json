@@ -1,0 +1,362 @@
+[
+    {
+        "Id":  "irr-api-health",
+        "Ok":  true,
+        "Detail":  "GET /api/health -\u003e 200"
+    },
+    {
+        "Id":  "daemon-port-8791",
+        "Ok":  true,
+        "Detail":  "TCP connect to 127.0.0.1:8791 succeeded"
+    },
+    {
+        "Id":  "market-data-config-names",
+        "Ok":  true,
+        "Detail":  "market-data settings checked in the managed startup environment (names only, values never exposed) - MISSING/blank: "
+    },
+    {
+        "Id":  "identities-route-200",
+        "Ok":  true,
+        "Detail":  "GET /api/investment/coverage?asOf=2026-12-01 -\u003e 200"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0001",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0001: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0002",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0002: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0003",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0003: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0004",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0004: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0005",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0005: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0006",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0006: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0007",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0007: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0008",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0008: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0009",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0009: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0010",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0010: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0011",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0011: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0012",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0012: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0013",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0013: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0014",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0014: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0015",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0015: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0016",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0016: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0017",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0017: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0018",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0018: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0019",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0019: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0020",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0020: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0021",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0021: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0022",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0022: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0023",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0023: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0024",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0024: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0025",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0025: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0026",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0026: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0027",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0027: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0028",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0028: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0029",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0029: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0030",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0030: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "obs-holding:DHAN_PORTFOLIO:0031",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0031 RESOLVED (state/outcomeClass/binding/resolution all RESOLVED, active, listing-derived segment BSE_EQ): quote -\u003e 200, freshness -\u003e 200 verdict=UNKNOWN (one call each, no retry)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0032",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0032: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0033",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0033: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0034",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0034: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0035",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0035: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0036",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0036: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0037",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0037: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0038",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0038: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0039",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0039: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0040",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0040: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0041",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0041: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0042",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0042: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0043",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0043: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0044",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0044: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0045",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0045: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0046",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0046: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0047",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0047: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0048",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0048: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0049",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0049: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0050",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0050: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0051",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0051: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0052",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0052: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0053",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0053: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0054",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0054: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0055",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0055: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0056",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0056: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0057",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0057: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0058",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0058: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0059",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0059: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0060",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0060: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0061",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0061: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0062",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0062: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0063",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0063: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0064",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0064: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "no-call-holding:DHAN_PORTFOLIO:0065",
+        "Ok":  true,
+        "Detail":  "row holding:DHAN_PORTFOLIO:0065: state=UNMATCHED reason=ISIN_NOT_IN_ROSTER -\u003e IDENTITY_UNRESOLVED, zero data calls (a stored securityId alone is never eligibility)"
+    },
+    {
+        "Id":  "boundary-respected",
+        "Ok":  true,
+        "Detail":  "route-level RESOLVED identities=1; data calls made=2 (must equal 2 x route-level resolved, counted independently of runner-side extraction; W04 bounds resolved \u003c= 1 today)"
+    },
+    {
+        "Id":  "resolved-rows-match-route",
+        "Ok":  true,
+        "Detail":  "runner-eligible rows=1 vs route-level RESOLVED=1 (must match; a mismatch means the projection dropped or invented a resolved identity)"
+    },
+    {
+        "Id":  "rows-recorded",
+        "Ok":  true,
+        "Detail":  "rows measured=65"
+    }
+]

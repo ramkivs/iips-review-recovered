@@ -1,0 +1,1 @@
+{"error":{"code":"UNRESOLVED_INSTRUMENT","message":"UNMAPPED_COMPANY_ID: No Dhan instrument mapping registered for exact security identity ISIN:INE009A01021:EQ of companyId 'EQ_INFY_IN' on segment BSE_EQ.","identityFailure":true,"connectionAttempted":true}}

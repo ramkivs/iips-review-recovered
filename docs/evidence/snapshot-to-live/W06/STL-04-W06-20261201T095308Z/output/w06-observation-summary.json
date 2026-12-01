@@ -1,0 +1,920 @@
+{
+    "asOf":  "2026-12-01",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "rows":  [
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0001",
+                     "companyId":  "EQ_AGI_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE415A01038:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE415A01038 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0002",
+                     "companyId":  "EQ_AJAXENGG_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE274Y01021:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE274Y01021 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0003",
+                     "companyId":  "EQ_ARIHANTCAP_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE420B01036:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE420B01036 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0004",
+                     "companyId":  "EQ_ARROWGREEN_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE570D01018:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE570D01018 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0005",
+                     "companyId":  "EQ_ASHOKA_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE442H01029:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE442H01029 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0006",
+                     "companyId":  "EQ_ASKAUTOLTD_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE491J01022:B",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE491J01022 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0007",
+                     "companyId":  "EQ_BANKBARODA_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE028A01039:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE028A01039 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0008",
+                     "companyId":  "EQ_BHARATCOAL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE05XR01022:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE05XR01022 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0009",
+                     "companyId":  "EQ_BLUEJET_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0KBH01020:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0KBH01020 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0010",
+                     "companyId":  "EQ_CRAMC_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE218I01013:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE218I01013 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0011",
+                     "companyId":  "EQ_DAMCAPITAL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE284H01025:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE284H01025 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0012",
+                     "companyId":  "EQ_ECOSMOBLTY_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE06HJ01020:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE06HJ01020 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0013",
+                     "companyId":  "EQ_ELECON_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE205B01031:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE205B01031 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0014",
+                     "companyId":  "EQ_EMAMILTD_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE548C01032:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE548C01032 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0015",
+                     "companyId":  "EQ_EMSLIMITED_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0OV601013:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0OV601013 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0016",
+                     "companyId":  "EQ_ENGINERSIN_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE510A01028:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE510A01028 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0017",
+                     "companyId":  "EQ_EPACKPEB_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0MLS01022:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0MLS01022 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0018",
+                     "companyId":  "EQ_FCL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE045J01034:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE045J01034 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0019",
+                     "companyId":  "EQ_GATEWAY_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE079J01017:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE079J01017 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0020",
+                     "companyId":  "EQ_GEEKAYWIRE_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE669X01032:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE669X01032 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0021",
+                     "companyId":  "EQ_GENUSPOWER_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE955D01029:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE955D01029 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0022",
+                     "companyId":  "EQ_GHCL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE539A01019:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE539A01019 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0023",
+                     "companyId":  "EQ_GMRPUI_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0CU601026:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0CU601026 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0024",
+                     "companyId":  "EQ_GPPL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE517F01014:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE517F01014 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0025",
+                     "companyId":  "EQ_GRAUWEIL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE266D01021:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE266D01021 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0026",
+                     "companyId":  "EQ_HSCL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE019C01026:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE019C01026 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0027",
+                     "companyId":  "EQ_IDFCFIRSTB_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE092T01019:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE092T01019 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0028",
+                     "companyId":  "EQ_IGIL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0Q9301021:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0Q9301021 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0029",
+                     "companyId":  "EQ_IIFLCAPS_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE489L01022:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE489L01022 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0030",
+                     "companyId":  "EQ_INDRAMEDCO_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE681B01017:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE681B01017 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0031",
+                     "companyId":  "EQ_INFY_IN",
+                     "exchangeSegment":  "BSE_EQ",
+                     "storedSecurityId":  "ISIN:INE009A01021:EQ",
+                     "identityResolved":  true,
+                     "identityState":  "RESOLVED",
+                     "identityReason":  null,
+                     "identityDetail":  null,
+                     "calls":  [
+                                   "POST /api/dhan/quotes",
+                                   "GET /api/dhan/freshness"
+                               ],
+                     "category":  "COVERAGE_GOOD"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0032",
+                     "companyId":  "EQ_INTLCONV_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE575C01027:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE575C01027 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0033",
+                     "companyId":  "EQ_JAIBALAJI_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE091G01026:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE091G01026 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0034",
+                     "companyId":  "EQ_JAMNAAUTO_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE039C01032:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE039C01032 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0035",
+                     "companyId":  "EQ_JKIL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE576I01022:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE576I01022 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0036",
+                     "companyId":  "EQ_JPL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0BJO01010:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0BJO01010 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0037",
+                     "companyId":  "EQ_KMSUGAR_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE157H01023:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE157H01023 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0038",
+                     "companyId":  "EQ_KPEL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE127T01021:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE127T01021 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0039",
+                     "companyId":  "EQ_KROSS_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0O6601022:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0O6601022 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0040",
+                     "companyId":  "EQ_LANDMARK_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE559R01029:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE559R01029 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0041",
+                     "companyId":  "EQ_MATRIMONY_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE866R01028:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE866R01028 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0042",
+                     "companyId":  "EQ_MONARCH_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE903D01011:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE903D01011 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0043",
+                     "companyId":  "EQ_MUFTI_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE220Q01020:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE220Q01020 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0044",
+                     "companyId":  "EQ_OSWALPUMPS_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0BYP01024:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0BYP01024 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0045",
+                     "companyId":  "EQ_PANAMAPET_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE305C01029:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE305C01029 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0046",
+                     "companyId":  "EQ_PARADEEP_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE088F01024:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE088F01024 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0047",
+                     "companyId":  "EQ_PDMJEPAPER_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE865T01018:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE865T01018 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0048",
+                     "companyId":  "EQ_PRECWIRE_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE372C01037:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE372C01037 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0049",
+                     "companyId":  "EQ_PREMIERPOL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE309M01020:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE309M01020 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0050",
+                     "companyId":  "EQ_RAJOOENG_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE535F01024:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE535F01024 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0051",
+                     "companyId":  "EQ_RATEGAIN_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0CLI01024:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0CLI01024 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0052",
+                     "companyId":  "EQ_SALASAR_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE170V01027:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE170V01027 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0053",
+                     "companyId":  "EQ_SHAKTIPUMP_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE908D01010:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE908D01010 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0054",
+                     "companyId":  "EQ_SHARDAMOTR_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE597I01028:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE597I01028 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0055",
+                     "companyId":  "EQ_SIGMA_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE0A0S01028:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE0A0S01028 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0056",
+                     "companyId":  "EQ_SIYSIL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE076B01028:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE076B01028 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0057",
+                     "companyId":  "EQ_STEELCAS_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE124E01038:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE124E01038 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0058",
+                     "companyId":  "EQ_SUZLON_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE040H01021:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE040H01021 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0059",
+                     "companyId":  "EQ_THYROCARE_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE594H01019:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE594H01019 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0060",
+                     "companyId":  "EQ_TITAGARH_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE615H01020:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE615H01020 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0061",
+                     "companyId":  "EQ_VISHNU_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE270I01022:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE270I01022 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0062",
+                     "companyId":  "EQ_VMM_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE01EA01019:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE01EA01019 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0063",
+                     "companyId":  "EQ_VSSL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE050M01012:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE050M01012 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0064",
+                     "companyId":  "EQ_WAAREERTL_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE299N01021:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE299N01021 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "holding:DHAN_PORTFOLIO:0065",
+                     "companyId":  "EQ_WEBELSOLAR_IN",
+                     "exchangeSegment":  null,
+                     "storedSecurityId":  "ISIN:INE855C01023:EQ",
+                     "identityResolved":  false,
+                     "identityState":  "UNMATCHED",
+                     "identityReason":  "ISIN_NOT_IN_ROSTER",
+                     "identityDetail":  "ISIN INE855C01023 is valid but not in the eligible roster",
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 }
+             ],
+    "routeResolvedIdentities":  1,
+    "totalDataCalls":  2,
+    "boundary":  "one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh"
+}

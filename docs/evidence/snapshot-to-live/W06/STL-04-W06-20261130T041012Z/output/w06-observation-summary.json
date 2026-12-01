@@ -1,0 +1,658 @@
+{
+    "asOf":  "2026-11-30",
+    "portfolioId":  "DHAN_PORTFOLIO",
+    "rows":  [
+                 {
+                     "rowId":  "row-0",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-1",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-2",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-3",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-4",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-5",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-6",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-7",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-8",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-9",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-10",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-11",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-12",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-13",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-14",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-15",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-16",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-17",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-18",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-19",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-20",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-21",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-22",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-23",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-24",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-25",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-26",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-27",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-28",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-29",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-30",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-31",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-32",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-33",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-34",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-35",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-36",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-37",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-38",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-39",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-40",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-41",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-42",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-43",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-44",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-45",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-46",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-47",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-48",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-49",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-50",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-51",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-52",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-53",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-54",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-55",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-56",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-57",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-58",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-59",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-60",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-61",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-62",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-63",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 },
+                 {
+                     "rowId":  "row-64",
+                     "companyId":  "",
+                     "exchangeSegment":  "NSE_EQ",
+                     "storedSecurityId":  null,
+                     "calls":  [
+
+                               ],
+                     "category":  "IDENTITY_UNRESOLVED"
+                 }
+             ],
+    "totalDataCalls":  0,
+    "boundary":  "one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh"
+}

@@ -1,0 +1,45 @@
+{
+    "executionId":  "STL-04-W06-20261201T095308Z",
+    "workstream":  "W06",
+    "createdAtUtc":  "2026-12-01T09:53:15.532Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  7,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  19694,
+                      "sha256":  "5b8aaed2af6ad79f8f8543c55016df423f42e1207efc3ceba8bb93ff905e6742"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  994,
+                      "sha256":  "bff1c6e71bfdb3787e83ee2f9f0b85737b05cc1d8f70ed526beeee8069b464b3"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  26539,
+                      "sha256":  "c1fb058b6a1e7018a9b9f8e6d09b9a20ef1da41eb437b6f5b55d4c570d47dd5f"
+                  },
+                  {
+                      "path":  "output\\identities-route-response.json",
+                      "bytes":  366000,
+                      "sha256":  "5549ef572d93b92b46a5e0c75824fce2dcab780470c92acf242988a212f0ed34"
+                  },
+                  {
+                      "path":  "output\\w06-observation-summary.json",
+                      "bytes":  43796,
+                      "sha256":  "0a53c4a96ac578a9a76bbdcd13a39f5d4ff87d6ac300d6a144d3cbf5510e6b26"
+                  },
+                  {
+                      "path":  "output\\observations\\holding_DHAN_PORTFOLIO_0031\\freshness-response.json",
+                      "bytes":  900,
+                      "sha256":  "5d9a8f578ce0ed59eb73901890b3d704d562d40c8c176c2791940919482b2fd5"
+                  },
+                  {
+                      "path":  "output\\observations\\holding_DHAN_PORTFOLIO_0031\\quote-response.json",
+                      "bytes":  1684,
+                      "sha256":  "c18cb1a39c3db3a402708bf89b2aae0f18b2de7c9306cb0f1aeab68cf36f7286"
+                  }
+              ]
+}
