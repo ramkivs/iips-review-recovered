@@ -25,8 +25,9 @@
        gate output records thetaM ESTABLISHED only when -ThetaM was passed, else UNESTABLISHED
        with THETA_M_UNESTABLISHED (BLOCKED is the honest production result today).
 
-  Result: PASS when the runner exits 0 and the report validates. BLOCKED when capture or
-  observations are missing (run 02/06/04 first). FAIL otherwise.
+  Result: PASS when the runner exits 0 and report plus captured-identity checks validate.
+  BLOCKED when capture/response pairs are missing or saved observations cannot be bound to a
+  resolved identity in the exact captured portfolio (run 02/06/04 first). FAIL otherwise.
 
 .EXAMPLE
   powershell.exe -NoExit -ExecutionPolicy Bypass -File .\08-w13-valuation-verify.ps1
@@ -87,11 +88,26 @@ try {
     $exact = Find-NewestFile -Root $stlRoot -Filter 'exact-owner-bound-portfolio-capture.json'
     Add-StlCheck -Id 'exact-capture-present' -Ok ($null -ne $exact) -Detail (IIf-StlStr ($null -ne $exact) ('LOCAL-ONLY exact capture: ' + $exact) 'no exact capture under evidence root - run 02/06 first') -Checks $checks
     $obs = Find-NewestDir -Root $stlRoot -LeafName 'observations'
-    Add-StlCheck -Id 'observations-present' -Ok ($null -ne $obs) -Detail (IIf-StlStr ($null -ne $obs) ('W06 observations dir: ' + $obs) 'no observations dir - run 04-w06 first') -Checks $checks
+    $obsQuoteFiles = @()
+    $obsFreshnessFiles = @()
+    if ($null -ne $obs) {
+      $obsQuoteFiles = @(Get-ChildItem -LiteralPath $obs -Recurse -File -Filter 'quote-response.json' -ErrorAction SilentlyContinue)
+      $obsFreshnessFiles = @(Get-ChildItem -LiteralPath $obs -Recurse -File -Filter 'freshness-response.json' -ErrorAction SilentlyContinue)
+    }
+    $obsPairCount = 0
+    foreach ($quoteFile in $obsQuoteFiles) {
+      $pairedFreshnessPath = Join-Path $quoteFile.DirectoryName 'freshness-response.json'
+      if (Test-Path -LiteralPath $pairedFreshnessPath -PathType Leaf) { $obsPairCount = $obsPairCount + 1 }
+    }
+    $obsHasResponses = ($obsPairCount -gt 0)
+    $obsDetail = 'W06 paired response directories=' + $obsPairCount + ' (quote files=' + $obsQuoteFiles.Count + ', freshness files=' + $obsFreshnessFiles.Count + ')'
+    if ($null -eq $obs) { $obsDetail = 'no observations dir - run 04-w06 first' }
+    if ($null -ne $obs -and -not $obsHasResponses) { $obsDetail = 'observations dir exists but contains no directory with both captured responses; rerun 04-w06' }
+    Add-StlCheck -Id 'observations-present' -Ok $obsHasResponses -Detail $obsDetail -Checks $checks
 
-    if ($null -eq $exact -or $null -eq $obs) {
+    if ($null -eq $exact -or -not $obsHasResponses) {
       $result = 'BLOCKED'
-      $diagnostics.Add('resume requires: a CONSISTENT capture package (02/06) with the LOCAL-ONLY exact capture, and a 04-W06 package with output\observations. Both stay on this host; only derived reports go to G:.')
+      $diagnostics.Add('resume requires: a CONSISTENT capture package (02/06) with the LOCAL-ONLY exact capture, and a 04-W06 package containing quote-response.json and freshness-response.json files under output\observations. An observations directory alone is not evidence. Both stay on this host; only derived reports go to G:.')
     }
     if ($result -ne 'BLOCKED') {
       $outDir = Join-Path $ctx.packageDir 'output'
@@ -109,6 +125,31 @@ try {
         $positions = [System.Collections.Generic.List[string]]@()
         if ($null -ne $w13.outcome) { $ok = ($w13.outcome.ok -eq $true); $positions = ConvertTo-StlJsonArray -Value $w13.outcome.report.positions }
         Add-StlCheck -Id 'w13-report-ok' -Ok $ok -Detail ('W13 report ok=' + $ok + ' positions=' + $positions.Count) -Checks $checks
+        $w06Path = Join-Path $outDir 'w06-coverage-report.json'
+        $capturedIdentityBound = $false
+        $resolvedCoverageRows = 0
+        if (Test-Path -LiteralPath $w06Path) {
+          $w06 = Read-StlJson -Path $w06Path
+          if ($null -ne $w06.outcome -and $w06.outcome.ok -eq $true) {
+            $coverageRows = ConvertTo-StlJsonArray -Value $w06.outcome.report.identities
+            $associationFailureCodes = @('NO_CAPTURED_QUOTE','NO_CAPTURED_FRESHNESS','NO_MATCHING_W06_ROW','MISSING_OBSERVATION_DIRECTORY','MISSING_QUOTE_FILE','MISSING_FRESHNESS_FILE','OBSERVATIONS_DIR_MISSING','OBSERVATIONS_DIR_INVALID','OBSERVATIONS_DIR_UNREADABLE','W06_SUMMARY_MALFORMED','W06_SUMMARY_UNREADABLE','CAPTURE_PORTFOLIO_MISMATCH','CAPTURED_IDENTITY_MISMATCH','CAPTURED_IDENTITY_MISSING','QUOTE_IDENTITY_MISMATCH','FRESHNESS_IDENTITY_MISMATCH','QUOTE_IDENTITY_MISSING','FRESHNESS_IDENTITY_MISSING','FRESHNESS_DOMAIN_MISMATCH','FRESHNESS_OBSERVATION_MISMATCH','AMBIGUOUS_CAPTURED_OBSERVATION','W06_ROW_DIRECTORY_AMBIGUOUS','W06_ROW_ID_INVALID','INVALID_CAPTURED_IDENTITY')
+            $allResolvedIdentitiesBound = $true
+            foreach ($coverageRow in $coverageRows) {
+              if ($coverageRow.category -eq 'IDENTITY_UNRESOLVED') { continue }
+              $resolvedCoverageRows = $resolvedCoverageRows + 1
+              foreach ($readError in @($coverageRow.quoteError, $coverageRow.freshnessError)) {
+                if ($null -ne $readError -and $associationFailureCodes -contains ('' + $readError.code)) { $allResolvedIdentitiesBound = $false }
+              }
+            }
+            $capturedIdentityBound = ($resolvedCoverageRows -gt 0 -and $allResolvedIdentitiesBound)
+          }
+        }
+        Add-StlCheck -Id 'observations-bound-to-capture' -Ok $capturedIdentityBound `
+          -Detail ('W06 response pairing against captured companyId/exchangeSegment/securityId/portfolioId; resolved identities=' + $resolvedCoverageRows) -Checks $checks
+        if (-not $capturedIdentityBound) {
+          $result = 'BLOCKED'
+          $diagnostics.Add('W06 response files could not be associated with the exact captured portfolio identity; inspect w06-coverage-report.json diagnostics and rerun step 04 if files/summary do not match.')
+        }
         $closedVocab = @('VALUED','IDENTITY_UNRESOLVED','OBSERVATION_UNREADABLE','OBSERVATION_MISSING','NOT_VALUED_STALE','NOT_VALUED_UNAVAILABLE','NOT_VALUED_UNKNOWN','NOT_VALUED_STATUS_UNREADABLE','POSITION_INACTIVE')
         $vocabOk = $true
         $nullNeverZero = $true
