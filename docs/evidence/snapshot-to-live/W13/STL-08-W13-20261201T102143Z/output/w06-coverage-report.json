@@ -1,0 +1,1662 @@
+{
+  "schema": "iips.w06.dhan-revision-coverage/v1",
+  "capture": {
+    "portfolioId": "DHAN_PORTFOLIO",
+    "revision": 4,
+    "provenanceDigest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b",
+    "capturedAt": "2026-11-26T04:43:41.135Z"
+  },
+  "outcome": {
+    "ok": true,
+    "report": {
+      "schema": "iips.w06.dhan-revision-coverage/v1",
+      "capture": {
+        "portfolioId": "DHAN_PORTFOLIO",
+        "revision": 4,
+        "provenanceDigest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b",
+        "capturedAt": "2026-11-26T04:43:41.135Z"
+      },
+      "evaluatedAt": "2026-12-01T10:21:50.647Z",
+      "providerQualification": "SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED",
+      "identities": [
+        {
+          "rowId": "0:AGI",
+          "companyId": "EQ_AGI_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE415A01038:EQ",
+          "securityId": "ISIN:INE415A01038:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "1:AJAXENGG",
+          "companyId": "EQ_AJAXENGG_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE274Y01021:EQ",
+          "securityId": "ISIN:INE274Y01021:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "2:ARIHANTCAP",
+          "companyId": "EQ_ARIHANTCAP_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE420B01036:EQ",
+          "securityId": "ISIN:INE420B01036:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "3:ARROWGREEN",
+          "companyId": "EQ_ARROWGREEN_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE570D01018:EQ",
+          "securityId": "ISIN:INE570D01018:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "4:ASHOKA",
+          "companyId": "EQ_ASHOKA_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE442H01029:EQ",
+          "securityId": "ISIN:INE442H01029:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "5:ASKAUTOLTD",
+          "companyId": "EQ_ASKAUTOLTD_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE491J01022:B",
+          "securityId": "ISIN:INE491J01022:B",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "6:BANKBARODA",
+          "companyId": "EQ_BANKBARODA_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE028A01039:EQ",
+          "securityId": "ISIN:INE028A01039:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "7:BHARATCOAL",
+          "companyId": "EQ_BHARATCOAL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE05XR01022:EQ",
+          "securityId": "ISIN:INE05XR01022:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "8:BLUEJET",
+          "companyId": "EQ_BLUEJET_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0KBH01020:EQ",
+          "securityId": "ISIN:INE0KBH01020:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "9:CRAMC",
+          "companyId": "EQ_CRAMC_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE218I01013:EQ",
+          "securityId": "ISIN:INE218I01013:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "10:DAMCAPITAL",
+          "companyId": "EQ_DAMCAPITAL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE284H01025:EQ",
+          "securityId": "ISIN:INE284H01025:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "11:ECOSMOBLTY",
+          "companyId": "EQ_ECOSMOBLTY_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE06HJ01020:EQ",
+          "securityId": "ISIN:INE06HJ01020:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "12:ELECON",
+          "companyId": "EQ_ELECON_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE205B01031:EQ",
+          "securityId": "ISIN:INE205B01031:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "13:EMAMILTD",
+          "companyId": "EQ_EMAMILTD_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE548C01032:EQ",
+          "securityId": "ISIN:INE548C01032:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "14:EMSLIMITED",
+          "companyId": "EQ_EMSLIMITED_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0OV601013:EQ",
+          "securityId": "ISIN:INE0OV601013:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "15:ENGINERSIN",
+          "companyId": "EQ_ENGINERSIN_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE510A01028:EQ",
+          "securityId": "ISIN:INE510A01028:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "16:EPACKPEB",
+          "companyId": "EQ_EPACKPEB_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0MLS01022:EQ",
+          "securityId": "ISIN:INE0MLS01022:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "17:FCL",
+          "companyId": "EQ_FCL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE045J01034:EQ",
+          "securityId": "ISIN:INE045J01034:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "18:GATEWAY",
+          "companyId": "EQ_GATEWAY_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE079J01017:EQ",
+          "securityId": "ISIN:INE079J01017:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "19:GEEKAYWIRE",
+          "companyId": "EQ_GEEKAYWIRE_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE669X01032:EQ",
+          "securityId": "ISIN:INE669X01032:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "20:GENUSPOWER",
+          "companyId": "EQ_GENUSPOWER_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE955D01029:EQ",
+          "securityId": "ISIN:INE955D01029:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "21:GHCL",
+          "companyId": "EQ_GHCL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE539A01019:EQ",
+          "securityId": "ISIN:INE539A01019:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "22:GMRP&UI",
+          "companyId": "EQ_GMRPUI_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0CU601026:EQ",
+          "securityId": "ISIN:INE0CU601026:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "23:GPPL",
+          "companyId": "EQ_GPPL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE517F01014:EQ",
+          "securityId": "ISIN:INE517F01014:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "24:GRAUWEIL",
+          "companyId": "EQ_GRAUWEIL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE266D01021:EQ",
+          "securityId": "ISIN:INE266D01021:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "25:HSCL",
+          "companyId": "EQ_HSCL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE019C01026:EQ",
+          "securityId": "ISIN:INE019C01026:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "26:IDFCFIRSTB",
+          "companyId": "EQ_IDFCFIRSTB_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE092T01019:EQ",
+          "securityId": "ISIN:INE092T01019:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "27:IGIL",
+          "companyId": "EQ_IGIL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0Q9301021:EQ",
+          "securityId": "ISIN:INE0Q9301021:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "28:IIFLCAPS",
+          "companyId": "EQ_IIFLCAPS_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE489L01022:EQ",
+          "securityId": "ISIN:INE489L01022:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "29:INDRAMEDCO",
+          "companyId": "EQ_INDRAMEDCO_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE681B01017:EQ",
+          "securityId": "ISIN:INE681B01017:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "30:INFY",
+          "companyId": "EQ_INFY_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE009A01021:EQ",
+          "securityId": "ISIN:INE009A01021:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "31:INTLCONV",
+          "companyId": "EQ_INTLCONV_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE575C01027:EQ",
+          "securityId": "ISIN:INE575C01027:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "32:JAIBALAJI",
+          "companyId": "EQ_JAIBALAJI_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE091G01026:EQ",
+          "securityId": "ISIN:INE091G01026:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "33:JAMNAAUTO",
+          "companyId": "EQ_JAMNAAUTO_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE039C01032:EQ",
+          "securityId": "ISIN:INE039C01032:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "34:JKIL",
+          "companyId": "EQ_JKIL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE576I01022:EQ",
+          "securityId": "ISIN:INE576I01022:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "35:JPL",
+          "companyId": "EQ_JPL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0BJO01010:EQ",
+          "securityId": "ISIN:INE0BJO01010:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "36:KMSUGAR",
+          "companyId": "EQ_KMSUGAR_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE157H01023:EQ",
+          "securityId": "ISIN:INE157H01023:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "37:KPEL",
+          "companyId": "EQ_KPEL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE127T01021:EQ",
+          "securityId": "ISIN:INE127T01021:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "38:KROSS",
+          "companyId": "EQ_KROSS_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0O6601022:EQ",
+          "securityId": "ISIN:INE0O6601022:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "39:LANDMARK",
+          "companyId": "EQ_LANDMARK_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE559R01029:EQ",
+          "securityId": "ISIN:INE559R01029:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "40:MATRIMONY",
+          "companyId": "EQ_MATRIMONY_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE866R01028:EQ",
+          "securityId": "ISIN:INE866R01028:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "41:MONARCH",
+          "companyId": "EQ_MONARCH_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE903D01011:EQ",
+          "securityId": "ISIN:INE903D01011:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "42:MUFTI",
+          "companyId": "EQ_MUFTI_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE220Q01020:EQ",
+          "securityId": "ISIN:INE220Q01020:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "43:OSWALPUMPS",
+          "companyId": "EQ_OSWALPUMPS_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0BYP01024:EQ",
+          "securityId": "ISIN:INE0BYP01024:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "44:PANAMAPET",
+          "companyId": "EQ_PANAMAPET_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE305C01029:EQ",
+          "securityId": "ISIN:INE305C01029:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "45:PARADEEP",
+          "companyId": "EQ_PARADEEP_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE088F01024:EQ",
+          "securityId": "ISIN:INE088F01024:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "46:PDMJEPAPER",
+          "companyId": "EQ_PDMJEPAPER_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE865T01018:EQ",
+          "securityId": "ISIN:INE865T01018:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "47:PRECWIRE",
+          "companyId": "EQ_PRECWIRE_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE372C01037:EQ",
+          "securityId": "ISIN:INE372C01037:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "48:PREMIERPOL",
+          "companyId": "EQ_PREMIERPOL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE309M01020:EQ",
+          "securityId": "ISIN:INE309M01020:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "49:RAJOOENG",
+          "companyId": "EQ_RAJOOENG_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE535F01024:EQ",
+          "securityId": "ISIN:INE535F01024:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "50:RATEGAIN",
+          "companyId": "EQ_RATEGAIN_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0CLI01024:EQ",
+          "securityId": "ISIN:INE0CLI01024:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "51:SALASAR",
+          "companyId": "EQ_SALASAR_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE170V01027:EQ",
+          "securityId": "ISIN:INE170V01027:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "52:SHAKTIPUMP",
+          "companyId": "EQ_SHAKTIPUMP_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE908D01010:EQ",
+          "securityId": "ISIN:INE908D01010:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "53:SHARDAMOTR",
+          "companyId": "EQ_SHARDAMOTR_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE597I01028:EQ",
+          "securityId": "ISIN:INE597I01028:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "54:SIGMA",
+          "companyId": "EQ_SIGMA_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE0A0S01028:EQ",
+          "securityId": "ISIN:INE0A0S01028:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "55:SIYSIL",
+          "companyId": "EQ_SIYSIL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE076B01028:EQ",
+          "securityId": "ISIN:INE076B01028:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "56:STEELCAS",
+          "companyId": "EQ_STEELCAS_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE124E01038:EQ",
+          "securityId": "ISIN:INE124E01038:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "57:SUZLON",
+          "companyId": "EQ_SUZLON_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE040H01021:EQ",
+          "securityId": "ISIN:INE040H01021:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "58:THYROCARE",
+          "companyId": "EQ_THYROCARE_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE594H01019:EQ",
+          "securityId": "ISIN:INE594H01019:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "59:TITAGARH",
+          "companyId": "EQ_TITAGARH_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE615H01020:EQ",
+          "securityId": "ISIN:INE615H01020:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "60:VISHNU",
+          "companyId": "EQ_VISHNU_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE270I01022:EQ",
+          "securityId": "ISIN:INE270I01022:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "61:VMM",
+          "companyId": "EQ_VMM_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE01EA01019:EQ",
+          "securityId": "ISIN:INE01EA01019:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "62:VSSL",
+          "companyId": "EQ_VSSL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE050M01012:EQ",
+          "securityId": "ISIN:INE050M01012:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "63:WAAREERTL",
+          "companyId": "EQ_WAAREERTL_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE299N01021:EQ",
+          "securityId": "ISIN:INE299N01021:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        },
+        {
+          "rowId": "64:WEBELSOLAR",
+          "companyId": "EQ_WEBELSOLAR_IN",
+          "exchangeSegment": "NSE_EQ",
+          "storedSecurityId": "ISIN:INE855C01023:EQ",
+          "securityId": "ISIN:INE855C01023:EQ",
+          "category": "STATUS_UNREADABLE",
+          "quotePresent": false,
+          "quoteError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations",
+            "identityFailure": false
+          },
+          "verdict": null,
+          "freshness": null,
+          "freshnessView": null,
+          "freshnessError": {
+            "code": "NO_CAPTURED_FRESHNESS",
+            "message": "no captured freshness response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations"
+          },
+          "asOf": null,
+          "ageSeconds": null,
+          "staleConcessionActive": false,
+          "suppressExecution": false
+        }
+      ],
+      "totals": {
+        "rows": 65,
+        "identityResolved": 65,
+        "identityUnresolved": 0,
+        "quotePresent": 0,
+        "quoteAbsent": 65,
+        "coverageCurrent": 0,
+        "coverageStale": 0,
+        "coverageUnavailable": 0,
+        "coverageUnknown": 0,
+        "statusUnreadable": 65
+      }
+    }
+  }
+}

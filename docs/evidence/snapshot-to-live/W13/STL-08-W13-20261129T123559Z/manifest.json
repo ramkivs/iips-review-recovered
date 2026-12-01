@@ -1,0 +1,30 @@
+{
+    "executionId":  "STL-08-W13-20261129T123559Z",
+    "workstream":  "W13",
+    "createdAtUtc":  "2026-11-29T12:36:04.525Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  4,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  675,
+                      "sha256":  "71320a5acb5ff8b1d60106584e4551a184219195326a5064389d76e45e0696e8"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  920,
+                      "sha256":  "f42ecaa95cf14377165274566eddded70b6d5286e17c5db4f316e911bd1135ab"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  2050,
+                      "sha256":  "8723b57477f914ba8edb61c8689a4462496d3faea439e4a22f5541e7392a29b3"
+                  },
+                  {
+                      "path":  "output\\runner.log",
+                      "bytes":  1111,
+                      "sha256":  "645715b42d488df1c6d855ef26e09795e84af46c5c8599bb35f95a57c7bdc397"
+                  }
+              ]
+}

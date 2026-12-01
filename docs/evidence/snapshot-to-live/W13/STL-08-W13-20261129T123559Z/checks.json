@@ -1,0 +1,17 @@
+[
+    {
+        "Id":  "exact-capture-present",
+        "Ok":  true,
+        "Detail":  "LOCAL-ONLY exact capture: G:\\IIPS-Evidence\\snapshot-to-live\\06-W09\\STL-06-W09-20261126T044337Z\\output\\capture\\w11-dep1-capture-20261126T044340Z-7e23c7dd\\LOCAL-ONLY-DO-NOT-PUBLISH\\exact-owner-bound-portfolio-capture.json"
+    },
+    {
+        "Id":  "observations-present",
+        "Ok":  true,
+        "Detail":  "W06 observations dir: G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+    },
+    {
+        "Id":  "runner-exit-0",
+        "Ok":  false,
+        "Detail":  "stl-host-verify --mode w13 exit=1"
+    }
+]

@@ -1,0 +1,1078 @@
+{
+  "schema": "iips.w13.position-valuation/v1",
+  "outcome": {
+    "ok": true,
+    "report": {
+      "schema": "iips.w13.position-valuation/v1",
+      "capture": {
+        "portfolioId": "DHAN_PORTFOLIO",
+        "revision": 4,
+        "provenanceDigest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b",
+        "capturedAt": "2026-11-26T04:43:41.135Z"
+      },
+      "evaluatedAt": "2026-11-29T14:49:29.827Z",
+      "positions": [
+        {
+          "rowId": "0:AGI",
+          "quantity": 2,
+          "storedCurrentPrice": 667.4,
+          "storedMarketValue": 1334.8,
+          "storedWeightPercentage": 0.27840924615711593,
+          "securityId": "ISIN:INE415A01038:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "1:AJAXENGG",
+          "quantity": 10,
+          "storedCurrentPrice": 561.95,
+          "storedMarketValue": 5619.5,
+          "storedWeightPercentage": 1.1721012577014631,
+          "securityId": "ISIN:INE274Y01021:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "2:ARIHANTCAP",
+          "quantity": 50,
+          "storedCurrentPrice": 94.92,
+          "storedMarketValue": 4746,
+          "storedWeightPercentage": 0.9899088120030508,
+          "securityId": "ISIN:INE420B01036:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "3:ARROWGREEN",
+          "quantity": 12,
+          "storedCurrentPrice": 743.5,
+          "storedMarketValue": 8922,
+          "storedWeightPercentage": 1.8609284493660387,
+          "securityId": "ISIN:INE570D01018:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "4:ASHOKA",
+          "quantity": 100,
+          "storedCurrentPrice": 103.2,
+          "storedMarketValue": 10320,
+          "storedWeightPercentage": 2.1525197934832456,
+          "securityId": "ISIN:INE442H01029:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "5:ASKAUTOLTD",
+          "quantity": 7,
+          "storedCurrentPrice": 621.9,
+          "storedMarketValue": 4353.3,
+          "storedWeightPercentage": 0.9080004280010285,
+          "securityId": "ISIN:INE491J01022:B",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "6:BANKBARODA",
+          "quantity": 100,
+          "storedCurrentPrice": 248.9,
+          "storedMarketValue": 24890,
+          "storedWeightPercentage": 5.191493959282751,
+          "securityId": "ISIN:INE028A01039:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "7:BHARATCOAL",
+          "quantity": 300,
+          "storedCurrentPrice": 31.9,
+          "storedMarketValue": 9570,
+          "storedWeightPercentage": 1.9960866689568473,
+          "securityId": "ISIN:INE05XR01022:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "8:BLUEJET",
+          "quantity": 15,
+          "storedCurrentPrice": 569.95,
+          "storedMarketValue": 8549.25,
+          "storedWeightPercentage": 1.7831811864764187,
+          "securityId": "ISIN:INE0KBH01020:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "9:CRAMC",
+          "quantity": 55,
+          "storedCurrentPrice": 229.03,
+          "storedMarketValue": 12596.65,
+          "storedWeightPercentage": 2.6273777574206134,
+          "securityId": "ISIN:INE218I01013:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "10:DAMCAPITAL",
+          "quantity": 150,
+          "storedCurrentPrice": 140.44,
+          "storedMarketValue": 21066,
+          "storedWeightPercentage": 4.393893601697487,
+          "securityId": "ISIN:INE284H01025:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "11:ECOSMOBLTY",
+          "quantity": 100,
+          "storedCurrentPrice": 116.43,
+          "storedMarketValue": 11643,
+          "storedWeightPercentage": 2.428467825147813,
+          "securityId": "ISIN:INE06HJ01020:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "12:ELECON",
+          "quantity": 22,
+          "storedCurrentPrice": 431.65,
+          "storedMarketValue": 9496.3,
+          "storedWeightPercentage": 1.9807145072533863,
+          "securityId": "ISIN:INE205B01031:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "13:EMAMILTD",
+          "quantity": 25,
+          "storedCurrentPrice": 391.3,
+          "storedMarketValue": 9782.5,
+          "storedWeightPercentage": 2.04040938757266,
+          "securityId": "ISIN:INE548C01032:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "14:EMSLIMITED",
+          "quantity": 15,
+          "storedCurrentPrice": 309.8,
+          "storedMarketValue": 4647,
+          "storedWeightPercentage": 0.9692596395655663,
+          "securityId": "ISIN:INE0OV601013:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "15:ENGINERSIN",
+          "quantity": 10,
+          "storedCurrentPrice": 294.7,
+          "storedMarketValue": 2947,
+          "storedWeightPercentage": 0.6146778906390626,
+          "securityId": "ISIN:INE510A01028:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "16:EPACKPEB",
+          "quantity": 10,
+          "storedCurrentPrice": 196.3,
+          "storedMarketValue": 1963,
+          "storedWeightPercentage": 0.40943763126042754,
+          "securityId": "ISIN:INE0MLS01022:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "17:FCL",
+          "quantity": 100,
+          "storedCurrentPrice": 52.51,
+          "storedMarketValue": 5251,
+          "storedWeightPercentage": 1.0952404491841592,
+          "securityId": "ISIN:INE045J01034:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "18:GATEWAY",
+          "quantity": 90,
+          "storedCurrentPrice": 48.24,
+          "storedMarketValue": 4341.6,
+          "storedWeightPercentage": 0.9055600712584168,
+          "securityId": "ISIN:INE079J01017:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "19:GEEKAYWIRE",
+          "quantity": 160,
+          "storedCurrentPrice": 27.33,
+          "storedMarketValue": 4372.799999999999,
+          "storedWeightPercentage": 0.9120676892387148,
+          "securityId": "ISIN:INE669X01032:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "20:GENUSPOWER",
+          "quantity": 10,
+          "storedCurrentPrice": 283.3,
+          "storedMarketValue": 2833,
+          "storedWeightPercentage": 0.59090005571105,
+          "securityId": "ISIN:INE955D01029:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "21:GHCL",
+          "quantity": 27,
+          "storedCurrentPrice": 426.25,
+          "storedMarketValue": 11508.75,
+          "storedWeightPercentage": 2.400466295857588,
+          "securityId": "ISIN:INE539A01019:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "22:GMRP&UI",
+          "quantity": 110,
+          "storedCurrentPrice": 92.07,
+          "storedMarketValue": 10127.699999999999,
+          "storedWeightPercentage": 2.112410340354677,
+          "securityId": "ISIN:INE0CU601026:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "23:GPPL",
+          "quantity": 160,
+          "storedCurrentPrice": 167.71,
+          "storedMarketValue": 26833.600000000002,
+          "storedWeightPercentage": 5.596885187055429,
+          "securityId": "ISIN:INE517F01014:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "24:GRAUWEIL",
+          "quantity": 50,
+          "storedCurrentPrice": 76.54,
+          "storedMarketValue": 3827.0000000000005,
+          "storedWeightPercentage": 0.7982260900833704,
+          "securityId": "ISIN:INE266D01021:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "25:HSCL",
+          "quantity": 15,
+          "storedCurrentPrice": 576.45,
+          "storedMarketValue": 8646.75,
+          "storedWeightPercentage": 1.8035174926648505,
+          "securityId": "ISIN:INE019C01026:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "26:IDFCFIRSTB",
+          "quantity": 50,
+          "storedCurrentPrice": 77.1,
+          "storedMarketValue": 3854.9999999999995,
+          "storedWeightPercentage": 0.8040662600656892,
+          "securityId": "ISIN:INE092T01019:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "27:IGIL",
+          "quantity": 15,
+          "storedCurrentPrice": 429.25,
+          "storedMarketValue": 6438.75,
+          "storedWeightPercentage": 1.3429783740591328,
+          "securityId": "ISIN:INE0Q9301021:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "28:IIFLCAPS",
+          "quantity": 15,
+          "storedCurrentPrice": 350.55,
+          "storedMarketValue": 5258.25,
+          "storedWeightPercentage": 1.0967526360545812,
+          "securityId": "ISIN:INE489L01022:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "29:INDRAMEDCO",
+          "quantity": 40,
+          "storedCurrentPrice": 337.25,
+          "storedMarketValue": 13490,
+          "storedWeightPercentage": 2.813710466481491,
+          "securityId": "ISIN:INE681B01017:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "30:INFY",
+          "quantity": 10,
+          "storedCurrentPrice": 1096.4,
+          "storedMarketValue": 10964,
+          "storedWeightPercentage": 2.2868437030765802,
+          "securityId": "ISIN:INE009A01021:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "31:INTLCONV",
+          "quantity": 100,
+          "storedCurrentPrice": 78.59,
+          "storedMarketValue": 7859,
+          "storedWeightPercentage": 1.6392105675372897,
+          "securityId": "ISIN:INE575C01027:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "32:JAIBALAJI",
+          "quantity": 33,
+          "storedCurrentPrice": 136.74,
+          "storedMarketValue": 4512.42,
+          "storedWeightPercentage": 0.9411892797005492,
+          "securityId": "ISIN:INE091G01026:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "33:JAMNAAUTO",
+          "quantity": 12,
+          "storedCurrentPrice": 1421.7,
+          "storedMarketValue": 17060.4,
+          "storedWeightPercentage": 3.5584155702268965,
+          "securityId": "ISIN:INE039C01032:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "34:JKIL",
+          "quantity": 20,
+          "storedCurrentPrice": 418.7,
+          "storedMarketValue": 8374,
+          "storedWeightPercentage": 1.7466279797120836,
+          "securityId": "ISIN:INE576I01022:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "35:JPL",
+          "quantity": 110,
+          "storedCurrentPrice": 67.85,
+          "storedMarketValue": 7463.499999999999,
+          "storedWeightPercentage": 1.556718166537035,
+          "securityId": "ISIN:INE0BJO01010:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "36:KMSUGAR",
+          "quantity": 142,
+          "storedCurrentPrice": 32.45,
+          "storedMarketValue": 4607.900000000001,
+          "storedWeightPercentage": 0.9611042593402569,
+          "securityId": "ISIN:INE157H01023:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "37:KPEL",
+          "quantity": 40,
+          "storedCurrentPrice": 170.75,
+          "storedMarketValue": 6830,
+          "storedWeightPercentage": 1.4245843206870707,
+          "securityId": "ISIN:INE127T01021:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "38:KROSS",
+          "quantity": 5,
+          "storedCurrentPrice": 297.45,
+          "storedMarketValue": 1487.25,
+          "storedWeightPercentage": 0.31020688593584855,
+          "securityId": "ISIN:INE0O6601022:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "39:LANDMARK",
+          "quantity": 20,
+          "storedCurrentPrice": 478.4,
+          "storedMarketValue": 9568,
+          "storedWeightPercentage": 1.99566951395811,
+          "securityId": "ISIN:INE559R01029:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "40:MATRIMONY",
+          "quantity": 20,
+          "storedCurrentPrice": 579.05,
+          "storedMarketValue": 11581,
+          "storedWeightPercentage": 2.4155360201869644,
+          "securityId": "ISIN:INE866R01028:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "41:MONARCH",
+          "quantity": 10,
+          "storedCurrentPrice": 347.6,
+          "storedMarketValue": 3476,
+          "storedWeightPercentage": 0.7250153878050157,
+          "securityId": "ISIN:INE903D01011:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "42:MUFTI",
+          "quantity": 30,
+          "storedCurrentPrice": 78.43,
+          "storedMarketValue": 2352.9,
+          "storedWeightPercentage": 0.49076199826421796,
+          "securityId": "ISIN:INE220Q01020:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "43:OSWALPUMPS",
+          "quantity": 35,
+          "storedCurrentPrice": 236.19,
+          "storedMarketValue": 8266.65,
+          "storedWeightPercentage": 1.7242371851548717,
+          "securityId": "ISIN:INE0BYP01024:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "44:PANAMAPET",
+          "quantity": 10,
+          "storedCurrentPrice": 443.9,
+          "storedMarketValue": 4439,
+          "storedWeightPercentage": 0.9258755196969117,
+          "securityId": "ISIN:INE305C01029:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "45:PARADEEP",
+          "quantity": 20,
+          "storedCurrentPrice": 142.95,
+          "storedMarketValue": 2859,
+          "storedWeightPercentage": 0.5963230706946319,
+          "securityId": "ISIN:INE088F01024:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "46:PDMJEPAPER",
+          "quantity": 50,
+          "storedCurrentPrice": 90.44,
+          "storedMarketValue": 4522,
+          "storedWeightPercentage": 0.9431874521444998,
+          "securityId": "ISIN:INE865T01018:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "47:PRECWIRE",
+          "quantity": 5,
+          "storedCurrentPrice": 407.9,
+          "storedMarketValue": 2039.5,
+          "storedWeightPercentage": 0.4253938099621202,
+          "securityId": "ISIN:INE372C01037:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "48:PREMIERPOL",
+          "quantity": 10,
+          "storedCurrentPrice": 91.42,
+          "storedMarketValue": 914.2,
+          "storedWeightPercentage": 0.19068154992271158,
+          "securityId": "ISIN:INE309M01020:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "49:RAJOOENG",
+          "quantity": 200,
+          "storedCurrentPrice": 56.86,
+          "storedMarketValue": 11372,
+          "storedWeightPercentage": 2.371943322818941,
+          "securityId": "ISIN:INE535F01024:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "50:RATEGAIN",
+          "quantity": 10,
+          "storedCurrentPrice": 738.3,
+          "storedMarketValue": 7383,
+          "storedWeightPercentage": 1.5399276778378685,
+          "securityId": "ISIN:INE0CLI01024:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "51:SALASAR",
+          "quantity": 336,
+          "storedCurrentPrice": 4.23,
+          "storedMarketValue": 1421.2800000000002,
+          "storedWeightPercentage": 0.2964470283025066,
+          "securityId": "ISIN:INE170V01027:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "52:SHAKTIPUMP",
+          "quantity": 7,
+          "storedCurrentPrice": 359.65,
+          "storedMarketValue": 2517.5499999999997,
+          "storedWeightPercentage": 0.5251042835352466,
+          "securityId": "ISIN:INE908D01010:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "53:SHARDAMOTR",
+          "quantity": 10,
+          "storedCurrentPrice": 881.6,
+          "storedMarketValue": 8816,
+          "storedWeightPercentage": 1.8388192344329743,
+          "securityId": "ISIN:INE597I01028:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "54:SIGMA",
+          "quantity": 70,
+          "storedCurrentPrice": 44.97,
+          "storedMarketValue": 3147.9,
+          "storedWeightPercentage": 0.6565811102622006,
+          "securityId": "ISIN:INE0A0S01028:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "55:SIYSIL",
+          "quantity": 10,
+          "storedCurrentPrice": 511.25,
+          "storedMarketValue": 5112.5,
+          "storedWeightPercentage": 1.0663524655216177,
+          "securityId": "ISIN:INE076B01028:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "56:STEELCAS",
+          "quantity": 10,
+          "storedCurrentPrice": 367.65,
+          "storedMarketValue": 3676.5,
+          "storedWeightPercentage": 0.7668351764284064,
+          "securityId": "ISIN:INE124E01038:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "57:SUZLON",
+          "quantity": 70,
+          "storedCurrentPrice": 39,
+          "storedMarketValue": 2730,
+          "storedWeightPercentage": 0.5694165732760912,
+          "securityId": "ISIN:INE040H01021:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "58:THYROCARE",
+          "quantity": 13,
+          "storedCurrentPrice": 498.95,
+          "storedMarketValue": 6486.349999999999,
+          "storedWeightPercentage": 1.3529066630290747,
+          "securityId": "ISIN:INE594H01019:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "59:TITAGARH",
+          "quantity": 4,
+          "storedCurrentPrice": 699.45,
+          "storedMarketValue": 2797.8,
+          "storedWeightPercentage": 0.5835581277332776,
+          "securityId": "ISIN:INE615H01020:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "60:VISHNU",
+          "quantity": 15,
+          "storedCurrentPrice": 566.75,
+          "storedMarketValue": 8501.25,
+          "storedWeightPercentage": 1.7731694665067292,
+          "securityId": "ISIN:INE270I01022:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "61:VMM",
+          "quantity": 100,
+          "storedCurrentPrice": 94,
+          "storedMarketValue": 9400,
+          "storedWeightPercentage": 1.960628494064197,
+          "securityId": "ISIN:INE01EA01019:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "62:VSSL",
+          "quantity": 15,
+          "storedCurrentPrice": 362.65,
+          "storedMarketValue": 5439.75,
+          "storedWeightPercentage": 1.1346094521899697,
+          "securityId": "ISIN:INE050M01012:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "63:WAAREERTL",
+          "quantity": 20,
+          "storedCurrentPrice": 748.8,
+          "storedMarketValue": 14976,
+          "storedWeightPercentage": 3.123656630543129,
+          "securityId": "ISIN:INE299N01021:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        },
+        {
+          "rowId": "64:WEBELSOLAR",
+          "quantity": 100,
+          "storedCurrentPrice": 72.53,
+          "storedMarketValue": 7253,
+          "storedWeightPercentage": 1.5128126029199596,
+          "securityId": "ISIN:INE855C01023:EQ",
+          "status": "OBSERVATION_UNREADABLE",
+          "observedMarketValue": null,
+          "currency": null,
+          "observation": null,
+          "readError": {
+            "code": "NO_CAPTURED_QUOTE",
+            "message": "no captured quote response for this securityId in G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261129T100959Z\\output\\observations"
+          }
+        }
+      ],
+      "totals": {
+        "positions": 65,
+        "active": 65,
+        "inactive": 0,
+        "valued": 0,
+        "unvaluedActive": 65,
+        "identityUnresolved": 0,
+        "observedMarketValueTotal": null,
+        "perCurrency": [],
+        "mixedCurrencies": false,
+        "storedActiveMarketValue": 479438.1,
+        "storedActiveWeightPct": 100,
+        "observedCoverageOfStored": null,
+        "observedTotalIsPartial": true
+      },
+      "openMethodologyDecisions": [
+        "W12 denominator policy for coverage: the stored active total is used here only as a labelled reference denominator; the final denominator rule is a W12 decision.",
+        "W12 stale-concession valuation: no stale price is used here; whether any STALE observation may ever be valued is undecided.",
+        "W12 value-weighting vs count-weighting threshold (GD-4): not decided; this report carries both stored weights and observed values separately."
+      ]
+    }
+  }
+}

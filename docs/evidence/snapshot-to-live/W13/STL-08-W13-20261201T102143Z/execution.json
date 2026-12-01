@@ -1,0 +1,20 @@
+{
+    "executionId":  "STL-08-W13-20261201T102143Z",
+    "seq":  "08",
+    "workstream":  "W13",
+    "objective":  "Verify actual position valuation and coverage over the captured revision (W13 report + W20 gate output; readers injected from step-04 observations; no live calls).",
+    "startedAtUtc":  "2026-12-01T10:21:43.046Z",
+    "evidenceRoot":  "G:\\IIPS-Evidence",
+    "packageDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\08-W13\\STL-08-W13-20261201T102143Z",
+    "irrRoot":  "C:\\tmp\\iips-review-recovered",
+    "irrCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "irrDirty":  true,
+    "ipdRoot":  "H:\\IIPS\\iips-production-market-data",
+    "ipdCommit":  "39c2a5e6198dd978935cdce958e9fa67e1ad9424",
+    "ipdDirty":  true,
+    "ipdRevisionOk":  true,
+    "apiBaseUrl":  "http://127.0.0.1:8787",
+    "portfolioId":  "",
+    "machine":  "DESKTOP-NO0NHTP",
+    "userName":  "USER"
+}

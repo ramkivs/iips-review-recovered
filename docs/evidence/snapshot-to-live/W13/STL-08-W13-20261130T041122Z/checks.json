@@ -1,0 +1,42 @@
+[
+    {
+        "Id":  "exact-capture-present",
+        "Ok":  true,
+        "Detail":  "LOCAL-ONLY exact capture: G:\\IIPS-Evidence\\snapshot-to-live\\06-W09\\STL-06-W09-20261126T044337Z\\output\\capture\\w11-dep1-capture-20261126T044340Z-7e23c7dd\\LOCAL-ONLY-DO-NOT-PUBLISH\\exact-owner-bound-portfolio-capture.json"
+    },
+    {
+        "Id":  "observations-present",
+        "Ok":  true,
+        "Detail":  "W06 observations dir: G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261130T041012Z\\output\\observations"
+    },
+    {
+        "Id":  "runner-exit-0",
+        "Ok":  true,
+        "Detail":  "stl-host-verify --mode w13 exit=0"
+    },
+    {
+        "Id":  "w13-report-ok",
+        "Ok":  true,
+        "Detail":  "W13 report ok=True positions=65"
+    },
+    {
+        "Id":  "closed-vocabulary",
+        "Ok":  true,
+        "Detail":  "every position carries exactly one closed-vocabulary status"
+    },
+    {
+        "Id":  "null-never-zero",
+        "Ok":  true,
+        "Detail":  "unvalued positions carry null observedMarketValue, never zero"
+    },
+    {
+        "Id":  "theta-status-honest",
+        "Ok":  true,
+        "Detail":  "gate thetaM.status=UNESTABLISHED (command line -ThetaM absent -\u003e UNESTABLISHED production default); gate result=BLOCKED"
+    },
+    {
+        "Id":  "w20-blocked-honest",
+        "Ok":  true,
+        "Detail":  "without an established thetaM the W20 gate is BLOCKED (THETA_M_UNESTABLISHED) - synthetic verification only, acceptance not claimed"
+    }
+]
