@@ -1,6 +1,6 @@
 {
   "publicationType": "STL_EVIDENCE_ONLY",
-  "updatedAtUtc": "2026-12-01T15:39:39.0295054Z",
+  "updatedAtUtc": "2026-12-01T17:10:38.4515783Z",
   "branch": "evidence/stl-w02-w12-publication",
   "remote": "origin",
   "remoteUrl": "https://github.com/ramkivs/iips-review-recovered.git",
@@ -2701,183 +2701,6 @@
       ]
     },
     {
-      "workItem": "W13",
-      "statusAttested": "PASS",
-      "sourceDirectory": "G:\\IIPS-Evidence\\snapshot-to-live\\08-W13",
-      "publishedDirectory": "docs\\evidence\\snapshot-to-live\\W13",
-      "fileCount": 33,
-      "excludedDirectoryNames": [
-        "LOCAL-ONLY-DO-NOT-PUBLISH"
-      ],
-      "files": [
-        {
-          "path": "STL-08-W13-20261129T123559Z\\checks.json",
-          "length": 675,
-          "sha256": "71320A5ACB5FF8B1D60106584E4551A184219195326A5064389D76E45E0696E8"
-        },
-        {
-          "path": "STL-08-W13-20261129T123559Z\\execution.json",
-          "length": 920,
-          "sha256": "F42ECAA95CF14377165274566EDDDED70B6D5286E17C5DB4F316E911BD1135AB"
-        },
-        {
-          "path": "STL-08-W13-20261129T123559Z\\manifest-verify.json",
-          "length": 311,
-          "sha256": "5AE6676DF65367093E9B0F70B9FB8E33ACD58646F1C2559D29D3EFB4B46301E3"
-        },
-        {
-          "path": "STL-08-W13-20261129T123559Z\\manifest.json",
-          "length": 1189,
-          "sha256": "F88F73ED58CADA075538EAF4415EBA144C433EB59B1D303BF863C4CFA4AA1C32"
-        },
-        {
-          "path": "STL-08-W13-20261129T123559Z\\result.json",
-          "length": 2050,
-          "sha256": "8723B57477F914BA8EDB61C8689A4462496D3FAEA439E4A22F5541E7392A29B3"
-        },
-        {
-          "path": "STL-08-W13-20261129T123559Z\\output\\runner.log",
-          "length": 1111,
-          "sha256": "645715B42D488DF1C6D855EF26E09795E84AF46C5C8599BB35F95A57C7BDC397"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\checks.json",
-          "length": 1562,
-          "sha256": "E6FF4F293F07336E80F60B90B9483067A074CF9DDED4EAAD1DF9213D213AEDCE"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\execution.json",
-          "length": 920,
-          "sha256": "F124B8123F70822B33F07A12A213FFAD7FD1CB584B3947C83AF1BBFF362486EC"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\manifest-verify.json",
-          "length": 311,
-          "sha256": "4F0EE233C6C5F19DCB9707F83E8BF3EA5E33D9D4E2C773613873955C9B494C11"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\manifest.json",
-          "length": 1942,
-          "sha256": "19024EFF579E57AB75EA67FCEE403C00969F33B1A79D36522EE805ABBFEB3970"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\result.json",
-          "length": 3312,
-          "sha256": "C10AD834CE67584DBA313970B6AF7467C1609B73EEDE31E16600BFC3337D41D8"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\output\\runner.log",
-          "length": 114,
-          "sha256": "B1B481DB7125E98D68B908BEEF2485A9CD760AE459278A4D1281B823908F3C8D"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\output\\w06-coverage-report.json",
-          "length": 71520,
-          "sha256": "CFDF81FE5A3798BB808576EBAAD37F015664EC1E0E397928BC0C48AAF8BA1551"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\output\\w13-valuation-report.json",
-          "length": 44046,
-          "sha256": "B9AC18392740AC33085D4C3DF181B8804153A67E07D44FC487A940F0353CA268"
-        },
-        {
-          "path": "STL-08-W13-20261129T144923Z\\output\\w20-gate-output.json",
-          "length": 32139,
-          "sha256": "9B73DA6738FFA95A1D969E861D3CC82A82E2AC8085A9340A75B197A1254600BE"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\checks.json",
-          "length": 1562,
-          "sha256": "44989C9E4AC6CF8D48AC203F85A6F79901FA84146C74C2D2530BA426C12192BF"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\execution.json",
-          "length": 920,
-          "sha256": "A37223CCB571F59A841DADDF01F3557E27C88CAC91D6558C2642DEF0F6A1039B"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\manifest-verify.json",
-          "length": 311,
-          "sha256": "013560B450B05D121751A71081E578CAF32BD6681369BFDDF4EFBDF626BAF3D3"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\manifest.json",
-          "length": 1942,
-          "sha256": "8D455C10C3E091032ACF8EDEA3D12306CF28B279E31E4FF4962960FF051DE794"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\result.json",
-          "length": 3312,
-          "sha256": "96727C0E12FDD3DE825A61BAEF4CD00ADB7110CE8081459B1FFC432FE7954495"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\output\\runner.log",
-          "length": 114,
-          "sha256": "F114EE72310DCC6B5BFA39F04DC6FF3FBD3D67EFA8A854596AA35AD12C8E8250"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\output\\w06-coverage-report.json",
-          "length": 71520,
-          "sha256": "88109BDEA91380F5C686B8AFB7CADCF729FBF04116E22E54FD140B79D8AE5AC6"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\output\\w13-valuation-report.json",
-          "length": 44046,
-          "sha256": "CF6F07C15298A99103E0DAC56DF96A371823280FA4F9E51DD983725300F8E4B4"
-        },
-        {
-          "path": "STL-08-W13-20261130T041122Z\\output\\w20-gate-output.json",
-          "length": 32139,
-          "sha256": "F13336AD3B72242F4017D24207FBD2626721ED2D906EAE0EDDEE2DC8271CA773"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\checks.json",
-          "length": 1562,
-          "sha256": "77555999A48A639ACDEB968C06F49728F56528D7E7260880F7423DFFBC07CFF7"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\execution.json",
-          "length": 920,
-          "sha256": "E60B30892B63D00C0B2A2C7B3CAAD354EA0B91F9AA8EA3F932CD3580CB2FF330"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\manifest-verify.json",
-          "length": 311,
-          "sha256": "0ACEE6BE295F1251C2FC4502EB4219018F8FCF5809012FFF2783F96D0E4429CD"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\manifest.json",
-          "length": 1942,
-          "sha256": "45C7050F74FD844AFEC3EC048B5DC4C6B5DBF41FC424870545CDC949859B8564"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\result.json",
-          "length": 3312,
-          "sha256": "B978089195733F0407EB08AABAAC5520E546D7EE7AFABDE63BB14BE8190FA6E2"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\output\\runner.log",
-          "length": 114,
-          "sha256": "637E8364700911667D991D888AE47E8289B628BD5CFF44104AA4CF200376E052"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\output\\w06-coverage-report.json",
-          "length": 71520,
-          "sha256": "B8427B639AA6513AEB90355E53064D7CC3273313E464D19BCD234F40F8941AE4"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\output\\w13-valuation-report.json",
-          "length": 44046,
-          "sha256": "C12A6E7488CB62087B20C2E6303DBEF261D1BE6536030AC4BE286E5677F7C0A0"
-        },
-        {
-          "path": "STL-08-W13-20261201T102143Z\\output\\w20-gate-output.json",
-          "length": 32139,
-          "sha256": "43E178F549AE8F40F8C0D610D902C2E3C5615C9E1251B87E6FDAA79C3BF222F8"
-        }
-      ]
-    },
-    {
       "workItem": "W17",
       "statusAttested": "PASS",
       "sourceDirectory": "G:\\IIPS-Evidence\\snapshot-to-live\\12-W17",
@@ -3753,6 +3576,273 @@
           "path": "STL-04-W06-20261201T095308Z\\output\\observations\\holding_DHAN_PORTFOLIO_0031\\quote-response.json",
           "length": 1684,
           "sha256": "C18CB1A39C3DB3A402708BF89B2AAE0F18B2DE7C9306CB0F1AEAB68CF36F7286"
+        }
+      ]
+    },
+    {
+      "workItem": "W13",
+      "statusAttested": "PASS",
+      "sourceDirectory": "G:\\IIPS-Evidence\\snapshot-to-live\\08-W13",
+      "publishedDirectory": "docs\\evidence\\snapshot-to-live\\W13",
+      "fileCount": 51,
+      "excludedDirectoryNames": [
+        "LOCAL-ONLY-DO-NOT-PUBLISH"
+      ],
+      "files": [
+        {
+          "path": "STL-08-W13-20261129T123559Z\\checks.json",
+          "length": 675,
+          "sha256": "71320A5ACB5FF8B1D60106584E4551A184219195326A5064389D76E45E0696E8"
+        },
+        {
+          "path": "STL-08-W13-20261129T123559Z\\execution.json",
+          "length": 920,
+          "sha256": "F42ECAA95CF14377165274566EDDDED70B6D5286E17C5DB4F316E911BD1135AB"
+        },
+        {
+          "path": "STL-08-W13-20261129T123559Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "5AE6676DF65367093E9B0F70B9FB8E33ACD58646F1C2559D29D3EFB4B46301E3"
+        },
+        {
+          "path": "STL-08-W13-20261129T123559Z\\manifest.json",
+          "length": 1189,
+          "sha256": "F88F73ED58CADA075538EAF4415EBA144C433EB59B1D303BF863C4CFA4AA1C32"
+        },
+        {
+          "path": "STL-08-W13-20261129T123559Z\\result.json",
+          "length": 2050,
+          "sha256": "8723B57477F914BA8EDB61C8689A4462496D3FAEA439E4A22F5541E7392A29B3"
+        },
+        {
+          "path": "STL-08-W13-20261129T123559Z\\output\\runner.log",
+          "length": 1111,
+          "sha256": "645715B42D488DF1C6D855EF26E09795E84AF46C5C8599BB35F95A57C7BDC397"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\checks.json",
+          "length": 1562,
+          "sha256": "E6FF4F293F07336E80F60B90B9483067A074CF9DDED4EAAD1DF9213D213AEDCE"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\execution.json",
+          "length": 920,
+          "sha256": "F124B8123F70822B33F07A12A213FFAD7FD1CB584B3947C83AF1BBFF362486EC"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "4F0EE233C6C5F19DCB9707F83E8BF3EA5E33D9D4E2C773613873955C9B494C11"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\manifest.json",
+          "length": 1942,
+          "sha256": "19024EFF579E57AB75EA67FCEE403C00969F33B1A79D36522EE805ABBFEB3970"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\result.json",
+          "length": 3312,
+          "sha256": "C10AD834CE67584DBA313970B6AF7467C1609B73EEDE31E16600BFC3337D41D8"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\output\\runner.log",
+          "length": 114,
+          "sha256": "B1B481DB7125E98D68B908BEEF2485A9CD760AE459278A4D1281B823908F3C8D"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\output\\w06-coverage-report.json",
+          "length": 71520,
+          "sha256": "CFDF81FE5A3798BB808576EBAAD37F015664EC1E0E397928BC0C48AAF8BA1551"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\output\\w13-valuation-report.json",
+          "length": 44046,
+          "sha256": "B9AC18392740AC33085D4C3DF181B8804153A67E07D44FC487A940F0353CA268"
+        },
+        {
+          "path": "STL-08-W13-20261129T144923Z\\output\\w20-gate-output.json",
+          "length": 32139,
+          "sha256": "9B73DA6738FFA95A1D969E861D3CC82A82E2AC8085A9340A75B197A1254600BE"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\checks.json",
+          "length": 1562,
+          "sha256": "44989C9E4AC6CF8D48AC203F85A6F79901FA84146C74C2D2530BA426C12192BF"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\execution.json",
+          "length": 920,
+          "sha256": "A37223CCB571F59A841DADDF01F3557E27C88CAC91D6558C2642DEF0F6A1039B"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "013560B450B05D121751A71081E578CAF32BD6681369BFDDF4EFBDF626BAF3D3"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\manifest.json",
+          "length": 1942,
+          "sha256": "8D455C10C3E091032ACF8EDEA3D12306CF28B279E31E4FF4962960FF051DE794"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\result.json",
+          "length": 3312,
+          "sha256": "96727C0E12FDD3DE825A61BAEF4CD00ADB7110CE8081459B1FFC432FE7954495"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\output\\runner.log",
+          "length": 114,
+          "sha256": "F114EE72310DCC6B5BFA39F04DC6FF3FBD3D67EFA8A854596AA35AD12C8E8250"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\output\\w06-coverage-report.json",
+          "length": 71520,
+          "sha256": "88109BDEA91380F5C686B8AFB7CADCF729FBF04116E22E54FD140B79D8AE5AC6"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\output\\w13-valuation-report.json",
+          "length": 44046,
+          "sha256": "CF6F07C15298A99103E0DAC56DF96A371823280FA4F9E51DD983725300F8E4B4"
+        },
+        {
+          "path": "STL-08-W13-20261130T041122Z\\output\\w20-gate-output.json",
+          "length": 32139,
+          "sha256": "F13336AD3B72242F4017D24207FBD2626721ED2D906EAE0EDDEE2DC8271CA773"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\checks.json",
+          "length": 1562,
+          "sha256": "77555999A48A639ACDEB968C06F49728F56528D7E7260880F7423DFFBC07CFF7"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\execution.json",
+          "length": 920,
+          "sha256": "E60B30892B63D00C0B2A2C7B3CAAD354EA0B91F9AA8EA3F932CD3580CB2FF330"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "0ACEE6BE295F1251C2FC4502EB4219018F8FCF5809012FFF2783F96D0E4429CD"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\manifest.json",
+          "length": 1942,
+          "sha256": "45C7050F74FD844AFEC3EC048B5DC4C6B5DBF41FC424870545CDC949859B8564"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\result.json",
+          "length": 3312,
+          "sha256": "B978089195733F0407EB08AABAAC5520E546D7EE7AFABDE63BB14BE8190FA6E2"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\output\\runner.log",
+          "length": 114,
+          "sha256": "637E8364700911667D991D888AE47E8289B628BD5CFF44104AA4CF200376E052"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\output\\w06-coverage-report.json",
+          "length": 71520,
+          "sha256": "B8427B639AA6513AEB90355E53064D7CC3273313E464D19BCD234F40F8941AE4"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\output\\w13-valuation-report.json",
+          "length": 44046,
+          "sha256": "C12A6E7488CB62087B20C2E6303DBEF261D1BE6536030AC4BE286E5677F7C0A0"
+        },
+        {
+          "path": "STL-08-W13-20261201T102143Z\\output\\w20-gate-output.json",
+          "length": 32139,
+          "sha256": "43E178F549AE8F40F8C0D610D902C2E3C5615C9E1251B87E6FDAA79C3BF222F8"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\checks.json",
+          "length": 1733,
+          "sha256": "8C7E702A8AAE0EBD3CC7BC86009A4A68D437C485FBCC06BF9A1B9627EFDD84DE"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\execution.json",
+          "length": 920,
+          "sha256": "8F35F4EF574CBD8B6FF616ABCD0D2C79FF378977C2A7F209C538CA3C877599F1"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "581ACF50E4B7C631AD88757BC0EB11E727B8396BDD9F83E9EF0812AC56D27AD8"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\manifest.json",
+          "length": 1942,
+          "sha256": "26EBCFA82D036679BFFE6678327CD455DC8390CD52AB4EEFECB3EE78EA17D088"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\result.json",
+          "length": 3767,
+          "sha256": "A4BBC8A1755134F9D9783950F65CF7AE08023E62E87B4196F88170F5997F2A68"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\output\\runner.log",
+          "length": 114,
+          "sha256": "2FD5174D4364AEA42B94139DD00A63F13F306127BCB29571CA85854822A7AC0E"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\output\\w06-coverage-report.json",
+          "length": 38630,
+          "sha256": "5D13D4A67193FF0324CD150025A9D69B73D72B570F8BEE43CB95FBD37DBF22DB"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\output\\w13-valuation-report.json",
+          "length": 29552,
+          "sha256": "D66B677BF1E7DA584E3F1F31964B8E0C673A8BB91C1B9AB103FF7FBA4B14C2D2"
+        },
+        {
+          "path": "STL-08-W13-20261201T133657Z\\output\\w20-gate-output.json",
+          "length": 31749,
+          "sha256": "1BD02BA7633A02D18F3AAA224923BFD310D9A9097B441D005A832F3A2A92E976"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\checks.json",
+          "length": 1732,
+          "sha256": "4A16A396305CBC446D9FD059D291BED9666E689B5FACDAD1040563480DEFB41F"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\execution.json",
+          "length": 920,
+          "sha256": "3D0813D664389F459301FE7C31289B6FA68CD6AE89AD6CAAD6409FF974014AA4"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\manifest-verify.json",
+          "length": 311,
+          "sha256": "690337196D35E180AB9ED96B674D18FD183B23F2B84A026AE692FD3BD3B46D50"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\manifest.json",
+          "length": 1942,
+          "sha256": "946F14970A6E525578DC05FDEB340A2B26E5D3DBB9886D84DAACFE6895005AD7"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\result.json",
+          "length": 3557,
+          "sha256": "F83D604A67D4E5B9529363947368E4209CA7D67EF09211978B11FC78080400BA"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\output\\runner.log",
+          "length": 114,
+          "sha256": "414EC4A265174AA2470DD476478A5BA7CDD3CF74FF29C729DFED843E6BAEF042"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\output\\w06-coverage-report.json",
+          "length": 39890,
+          "sha256": "E4D94A7A6C9487AE6C3FAD29FDB59C5456D0AD8FA006B6ADF3972A6A2CDBA55A"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\output\\w13-valuation-report.json",
+          "length": 30235,
+          "sha256": "A849C2B7ED29783F5F8F041FF758F7C6CE3CD1AC3BC4074CF3440D0B331D2744"
+        },
+        {
+          "path": "STL-08-W13-20261201T164928Z\\output\\w20-gate-output.json",
+          "length": 32301,
+          "sha256": "B8559DB245192217C3AF6F013C502543931B9EAE17806054DD051B15FF0A1194"
         }
       ]
     }

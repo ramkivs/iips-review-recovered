@@ -1,0 +1,45 @@
+{
+    "executionId":  "STL-08-W13-20261201T133657Z",
+    "workstream":  "W13",
+    "createdAtUtc":  "2026-12-01T13:37:03.406Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  7,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  1733,
+                      "sha256":  "8c7e702a8aae0ebd3cc7bc86009a4a68d437c485fbcc06bf9a1b9627efdd84de"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  920,
+                      "sha256":  "8f35f4ef574cbd8b6ff616abcd0d2c79ff378977c2a7f209c538ca3c877599f1"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  3767,
+                      "sha256":  "a4bbc8a1755134f9d9783950f65cf7ae08023e62e87b4196f88170f5997f2a68"
+                  },
+                  {
+                      "path":  "output\\runner.log",
+                      "bytes":  114,
+                      "sha256":  "2fd5174d4364aea42b94139dd00a63f13f306127bcb29571ca85854822a7ac0e"
+                  },
+                  {
+                      "path":  "output\\w06-coverage-report.json",
+                      "bytes":  38630,
+                      "sha256":  "5d13d4a67193ff0324cd150025a9d69b73d72b570f8bee43cb95fbd37dbf22db"
+                  },
+                  {
+                      "path":  "output\\w13-valuation-report.json",
+                      "bytes":  29552,
+                      "sha256":  "d66b677bf1e7da584e3f1f31964b8e0c673a8bb91c1b9ab103ff7fba4b14c2d2"
+                  },
+                  {
+                      "path":  "output\\w20-gate-output.json",
+                      "bytes":  31749,
+                      "sha256":  "1bd02ba7633a02d18f3aaa224923bfd310d9a9097b441d005a832f3a2a92e976"
+                  }
+              ]
+}
