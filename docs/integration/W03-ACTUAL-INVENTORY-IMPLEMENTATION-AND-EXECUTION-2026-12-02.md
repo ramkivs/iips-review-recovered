@@ -80,8 +80,8 @@ New and existing suites, all executed in this run:
 | `frontend/server/reports/inventory/reportsInventory.test.ts` (integrated) | 53 | PASS |
 | `frontend/server/reports/inventory/collectReportsInventoryScript.test.ts` (integrated) | 22 | PASS |
 | **Inventory total** | **108** | **PASS** |
-| Full frontend suite `npm run test:ci` | 3810 passed, 1 skipped, 0 failed (257 files) | PASS |
-| `node .ci/assert-tests.js .vitest-report.json` | 257 files / 3811 tests, 0 failed | OK |
+| Full frontend suite `npm run test:ci` | 3827 passed, 1 skipped, 0 failed (257 passed + 1 skipped file) | PASS |
+| `node .ci/assert-tests.js .vitest-report.json` | 258 files / 3828 tests, 0 failed | OK |
 | `npm run typecheck` | — | exit 0 |
 | `npm run typecheck:replay-server` | — | exit 0 |
 | `npm run typecheck:reports-inventory` | — | exit 0 |
@@ -227,7 +227,7 @@ source package is fixed — a package whose own digest changes is refused rather
 **What is now established by execution**
 
 - The collector exists on the integration branch, is typed, and is covered by 108 targeted tests inside a
-  257-file / 3811-test full suite that passes.
+  258-file / 3828-test full suite that passes.
 - The actual Reports population served by the owner's Reports surface is enumerated: 4 persisted artifacts,
   4 chains, 1 owner partition, revisions and schema versions recorded, three report types present and five
   modelled types absent — each *distinguished*, not lumped.
