@@ -476,6 +476,7 @@ function ConvertTo-W05CensusRows {
       the bundle records both facts side by side instead of conflating them.
     Items are `ConvertFrom-Json` shaped (PSCustomObject), as served by the identities route.
   #>
+  [CmdletBinding()]
   param(
     [Parameter(Mandatory = $true)][AllowEmptyCollection()]$Items,
     [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$PortfolioId,
@@ -575,12 +576,13 @@ function ConvertTo-W05CensusRows {
       $rows += [pscustomobject]$row
     }
   }
-  Write-Output -NoEnumerate ([pscustomobject]@{
-    Rows                = $rows
-    Excluded            = $excluded
-    Uncategorized       = $uncategorized
-    MissingRevisionRows = $missingRevision
-    DivergentRows       = $divergent
+  $result = [pscustomobject]@{
+    Rows                = [object[]]$rows
+    Excluded            = [object[]]$excluded
+    Uncategorized       = [string[]]$uncategorized
+    MissingRevisionRows = [string[]]$missingRevision
+    DivergentRows       = [string[]]$divergent
     CategoryCounts      = $categoryCounts
-  })
+  }
+  $PSCmdlet.WriteObject($result, $false)
 }

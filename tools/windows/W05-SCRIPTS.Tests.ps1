@@ -566,7 +566,7 @@ Describe 'W05 regression guards - 2026-11-27 repairs (tracker section 16.364)' {
   }
 
   It 'R-5c: the dot-sourced STEP1 fixture exposes the flat stored-identity key, served revision and matching category-map entry' {
-    $items = @(New-W05Step1FixtureItems)
+    $items = New-W05Step1FixtureItems
     $items.Count | Should -Be 65
     $first = $items[0]
     $raw = Get-W05Prop -Object $first -Name 'raw'
@@ -578,6 +578,7 @@ Describe 'W05 regression guards - 2026-11-27 repairs (tracker section 16.364)' {
     $revisionProperty | Should -Not -BeNullOrEmpty
     $revisionProperty.Value | Should -Be 1
     $map = New-W05Step1FixtureMap
+    $map.Count | Should -Be 64
     $map.ContainsKey($first.observationId) | Should -BeTrue
     $map[$first.observationId] | Should -Be 'QUALIFIED'
   }
@@ -714,11 +715,12 @@ Describe 'W05 STEP1 - strict-mode-safe reads (2026-11-29 W04-embedded root cause
     $items = New-W05Step1FixtureItems
     $map = New-W05Step1FixtureMap
     $run = {
+      param($fixtureItems, $fixtureMap)
       Set-StrictMode -Version Latest
-      ConvertTo-W05CensusRows -Items $items -PortfolioId 'DHAN_PORTFOLIO' -CategoryMap $map
+      ConvertTo-W05CensusRows -Items $fixtureItems -PortfolioId 'DHAN_PORTFOLIO' -CategoryMap $fixtureMap
     }
-    $ext = & $run
-    @($ext.Uncategorized).Count | Should -Be 0
+    $ext = & $run $items $map
+    @($ext.Uncategorized).Count | Should -Be 0 -Because ('uncategorized holding ids: ' + ($ext.Uncategorized -join ', '))
     $ext.CategoryCounts['QUALIFIED'] | Should -Be 1
     $ext.CategoryCounts['MISSING_OR_UNRESOLVED'] | Should -Be 63
   }
