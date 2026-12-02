@@ -207,10 +207,12 @@ try {
     if ($parsed -and $shape.Shape -ne 'report') { $parsed = $false }
 
     if ($parsed) {
-      $generatedAt = '{0}' -f $report.generatedAt
-      $reportedAsOf = '{0}' -f $report.asOf
-      $sourceVersions = $report.identitySources
-      $itemsValue = $report.items
+      # strict-mode-safe reads (2026-11-29 W04-embedded fix): under Set-StrictMode -Version Latest
+      # a direct read of an absent key throws PropertyNotFoundException; Get-W05Prop returns $null
+      $generatedAt = '{0}' -f (Get-W05Prop -Object $report -Name 'generatedAt')
+      $reportedAsOf = '{0}' -f (Get-W05Prop -Object $report -Name 'asOf')
+      $sourceVersions = Get-W05Prop -Object $report -Name 'identitySources'
+      $itemsValue = Get-W05Prop -Object $report -Name 'items'
       if ($null -eq $itemsValue) {
         $parsed = $false
         Add-W05Check -Id 'items-collection-present' -Ok $false -Detail 'HTTP 200 report has a null/absent items collection - INVALID response shape, not an empty census' -Checks $checks
@@ -252,11 +254,16 @@ try {
       if ($CategoryMapFile -ne '') { $categorySource = 'CategoryMapFile' }
       if ($categorySource -eq 'none') {
         foreach ($item in $items) {
-          $itemPortfolio = '{0}' -f $item.portfolioId
+          # 2026-11-29 W04-embedded root cause: `$itemRaw.category` at the old line 259 threw
+          # PropertyNotFoundException under Set-StrictMode -Version Latest because the served
+          # envelope-projected raw object carries NO 'category' key. Get-W05Prop reads absent
+          # keys as $null in every strict-mode setting, so categorySource stays 'none' here
+          # exactly as it already was in non-strict standalone runs - no behaviour change.
+          $itemPortfolio = '{0}' -f (Get-W05Prop -Object $item -Name 'portfolioId')
           if ($itemPortfolio -ceq $PortfolioId) {
-            $itemRaw = $item.raw
+            $itemRaw = Get-W05Prop -Object $item -Name 'raw'
             if ($null -ne $itemRaw) {
-              $servedCategory = '{0}' -f $itemRaw.category
+              $servedCategory = '{0}' -f (Get-W05Prop -Object $itemRaw -Name 'category')
               if ($servedCategory -ne '') { $categorySource = 'raw.category' }
             }
           }
@@ -343,7 +350,7 @@ try {
   $portfolioOk = $true
   foreach ($row in $rowsJson) {
     if ($null -eq $row) { $portfolioOk = $false }
-    if ($null -ne $row -and $row.portfolioId -cne $PortfolioId) { $portfolioOk = $false }
+    if ($null -ne $row -and ('{0}' -f (Get-W05Prop -Object $row -Name 'portfolioId')) -cne $PortfolioId) { $portfolioOk = $false }
   }
   Add-W05Check -Id 'portfolio-identity' -Ok ($portfolioOk -and $rowCount -gt 0) `
     -Detail ('every row belongs to ' + $PortfolioId) -Checks $checks

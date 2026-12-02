@@ -74,7 +74,10 @@ try {
     $uri = $BaseUrl.TrimEnd('/') + $route.Path + $AsOf
     $http = Get-W05Http -Uri $uri -TimeoutSeconds $TimeoutSeconds
     $bodyPath = Join-Path $outFull $route.Body
-    Set-Content -LiteralPath $bodyPath -Value $http.Body -Encoding UTF8
+    # Write-W05Utf8NoBom (not Set-Content): PS 5.1 Set-Content rejects an empty -Value,
+    # which would turn an unreachable host (Body = '') into FAILED-EXCEPTION instead of
+    # the intended fail-closed FAILED-VALIDATION with status 0 / shape unreadable.
+    Write-W05Utf8NoBom -Path $bodyPath -Text $http.Body
     $bodySha = Get-W05Sha256 -Path $bodyPath
 
     $structuralOk = $false
@@ -98,7 +101,7 @@ try {
       capturedAt  = $capturedAt
       errorText   = $http.ErrorText
     }
-    Set-Content -LiteralPath (Join-Path $outFull $route.Name) -Value ((ConvertTo-Json -InputObject $capture -Depth 4) + "`n") -Encoding UTF8
+    Write-W05Utf8NoBom -Path (Join-Path $outFull $route.Name) -Text ((ConvertTo-Json -InputObject $capture -Depth 4) + "`n")
     Add-W05Check -Id ($route.Name + '-captured') -Ok ($http.Status -gt 0) `
       -Detail ('GET ' + $http.Uri + ' -> HTTP ' + $http.Status.ToString() + '; body preserved as ' + $route.Body + ' (sha256 ' + $bodySha + ')') -Checks $checks
     Add-W05Check -Id ($route.Name + '-shape') -Ok $structuralOk `
@@ -130,6 +133,6 @@ $result = [pscustomobject]@{
 }
 $reportPath = Join-Path $OutDir 'capture-report.json'
 if (Test-Path -LiteralPath $OutDir) {
-  Set-Content -LiteralPath $reportPath -Value ((ConvertTo-Json -InputObject $result -Depth 6) + "`n") -Encoding UTF8
+  Write-W05Utf8NoBom -Path $reportPath -Text ((ConvertTo-Json -InputObject $result -Depth 6) + "`n")
 }
 Write-Output $result

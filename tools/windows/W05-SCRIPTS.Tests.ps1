@@ -16,137 +16,9 @@
     Invoke-Pester -Path tools\windows\W05-SCRIPTS.Tests.ps1 -Output Detailed
 #>
 
-# Fixture builders. Defined BEFORE every Describe block so the BeforeAll blocks can
-# resolve them during the Pester run phase (2026-11-27 repair, tracker section 16).
-
-function New-W05Step1FixtureItems {
-  # The served 65-item shape (operator evidence 2026-11-19): 64 DHAN_PORTFOLIO items -
-  # one populated flat 'securityIdentity.securityId' and 63 explicit `securityIdentity: null` -
-  # plus one AIIL default-portfolio item. Synthetic stand-in values only.
-  $items = @()
-  $populatedRaw = [pscustomobject]@{
-    symbol                           = 'FIXTURE-SYM-1'
-    isin                             = 'FIXTURE-ISIN-1'
-    exchange                         = 'NSE'
-    quantity                         = 2.0
-    'securityIdentity.securityId'    = 'ISIN:INE415A01038:EQ'
-    'securityIdentity.isin'          = 'INE415A01038'
-    'securityIdentity.series'        = 'EQ'
-    'securityIdentity.isinAuthority' = 'NON_AUTHORITATIVE'
-    portfolioRevision                = 1
-  }
-  $items += [pscustomobject]@{
-    observationId  = 'holding:DHAN_PORTFOLIO:0001'
-    portfolioId    = 'DHAN_PORTFOLIO'
-    state          = 'UNMATCHED'
-    reason         = 'ISIN_NOT_IN_ROSTER'
-    upstreamStatus = 'RESOLVED'
-    raw            = $populatedRaw
-  }
-  $index = 2
-  while ($index -le 64) {
-    $nullRaw = [pscustomobject]@{
-    symbol            = ('FIXTURE-SYM-' + $index.ToString())
-      isin              = $null
-      exchange          = $null
-      quantity          = 1.0
-      securityIdentity  = $null
-      portfolioRevision = 1
-    }
-    $items += [pscustomobject]@{
-      observationId  = ('holding:DHAN_PORTFOLIO:' + $index.ToString().PadLeft(4, '0'))
-      portfolioId    = 'DHAN_PORTFOLIO'
-      state          = 'UNMATCHED'
-      reason         = 'NO_IDENTIFIER_PROVIDED'
-      upstreamStatus = $null
-      raw            = $nullRaw
-    }
-    $index = $index + 1
-  }
-  $aiilRaw = [pscustomobject]@{
-    symbol            = 'FIXTURE-AIIL-SYM'
-    isin              = $null
-    exchange          = $null
-    quantity          = 1.0
-    securityIdentity  = $null
-    portfolioRevision = 1
-  }
-  $items += [pscustomobject]@{
-    observationId  = 'holding:PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2:0001'
-    portfolioId    = 'PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2'
-    state          = 'UNMATCHED'
-    reason         = 'NO_IDENTIFIER_PROVIDED'
-    upstreamStatus = $null
-    raw            = $aiilRaw
-  }
-  Write-Output -NoEnumerate $items
-}
-
-function New-W05Step1FixtureMap {
-  # The operator-built category map: QUALIFIED for the one populated row (from the served
-  # stored identity), MISSING_OR_UNRESOLVED for the 63 explicit-null rows. Never inferred.
-  $map = @{}
-  $map['holding:DHAN_PORTFOLIO:0001'] = 'QUALIFIED'
-  $index = 2
-  while ($index -le 64) {
-    $map[('holding:DHAN_PORTFOLIO:' + $index.ToString().PadLeft(4, '0'))] = 'MISSING_OR_UNRESOLVED'
-    $index = $index + 1
-  }
-  Write-Output $map
-}
-
-function New-W05Step4InvestmentReport {
-  # InvestmentCoverageReport shape (coverage/investmentCoverage.ts): the investment route
-  # contract, including the identity disclosure fields exactly as the report carries them.
-  Write-Output ([pscustomobject]@{
-    reportVersion            = 1
-    asOf                     = '2026-09-15'
-    generatedAt              = '2026-09-15T00:00:00.000Z'
-    dataset                  = [pscustomobject]@{ datasetVersion = 'FIXTURE-DATASET'; datasetClass = 'OPERATOR_SUPPLIED'; issuers = 3 }
-    availabilitySemantics    = 'EXISTENTIAL_ANNUAL_PERIOD'
-    sectors                  = @()
-    measuredSectors          = 0
-    totalSectors             = 0
-    outstandingSectors       = @()
-    offVocabularyIssuers     = @()
-    issuers                  = @([pscustomobject]@{ issuerId = 'FIXTURE-ISSUER-1'; state = 'COVERED'; identityDependency = $null; identityDependencyDetail = 'FIXTURE detail' })
-    counts                   = [pscustomobject]@{ observed = 1; COVERED = 1; NO_FINANCIALS = 0; SECTOR_NOT_MEASURED = 0; ISSUED_DATA = 0 }
-    issues                   = @()
-    financialCoverage        = [pscustomobject]@{ datasetClass = 'OPERATOR_SUPPLIED'; measuredSectors = 0 }
-    statusLine               = 'FIXTURE'
-    notes                    = @()
-    identitySourcesAvailable = $true
-    identitySourceDetail     = $null
-  })
-}
-
-function New-W05Step4IdentityReport {
-  # IdentityCoverageReport shape (identity/coverage.ts): the identity route contract.
-  Write-Output ([pscustomobject]@{
-    reportVersion           = 1
-    asOf                    = '2026-09-15'
-    generatedAt             = '2026-09-15T00:00:00.000Z'
-    identitySources         = [pscustomobject]@{ rosterVersion = 'FIXTURE-ROSTER'; listingMapVersion = 'FIXTURE-LISTING'; corporateActionTableVersion = 'FIXTURE-CA' }
-    counts                  = [pscustomobject]@{ observed = 1; resolved = 1; unresolved = 0 }
-    bySource                = [pscustomobject]@{ HOLDING = 1 }
-    items                   = @([pscustomobject]@{ observationId = 'FIXTURE-OBS-1'; state = 'RESOLVED' })
-    unresolved              = @()
-    successorReconciliations = @()
-    financialCoverage       = [pscustomobject]@{ datasetClass = 'OPERATOR_SUPPLIED'; measuredSectors = 0 }
-    statusLine              = 'FIXTURE'
-    notes                   = @()
-  })
-}
-
-function New-W05Step4ErrorPayload {
-  # The documented error shape (error, asOf, issues) shared by both endpoints.
-  Write-Output ([pscustomobject]@{
-    error = 'observation-sources-unavailable'
-    asOf  = '2026-09-15'
-    issues = @([pscustomobject]@{ code = 'OBSERVATION_SOURCE_UNAVAILABLE'; subject = 'holdings/broker-preview/watchlist'; detail = 'FIXTURE' })
-  })
-}
-
+# Fixture builders live in W05-SCRIPTS.Fixtures.ps1 and are DOT-SOURCED inside each BeforeAll
+# that uses them, at execution time. Top-level function definitions in this file are
+# discovery-scope only on Pester 5 and are not visible at run time (host run 2026-11-28).
 Describe 'W05 scripts — parameter contracts' {
   It 'every script exposes mandatory named parameters with validation' {
     $scriptDir = $PSScriptRoot
@@ -284,9 +156,12 @@ Describe 'W05 helpers — bounded timeouts and immediate exit-code inspection' {
   }
 
   It 'Invoke-W05Native inspects the native exit code immediately' {
-    $native = Invoke-W05Native -FilePath 'cmd.exe' -ArgumentList @('/c', 'exit 3') -WorkingDirectory $TestDrive -TimeoutSeconds 30
+    # node, not cmd: PS 5.1 Start-Process argument joining can mangle 'cmd /c exit 3' so the
+    # child exits 0 (host runs 2026-11-28: Expected 3, but got 0). node's own argv parsing is
+    # immune to quoting, and node is already proven on this host by the BOM probe below.
+    $native = Invoke-W05Native -FilePath 'node' -ArgumentList @('-e', 'process.exit(3)') -WorkingDirectory $TestDrive -TimeoutSeconds 30
     $native.TimedOut | Should -BeFalse
-    $native.ExitCode | Should -Be 3
+    $native.ExitCode | Should -Be 3 -Because ('ProcessHasExited=' + $native.ProcessHasExited + ' TimedOut=' + $native.TimedOut)
   }
 
   It 'Invoke-W05Native kills a process that exceeds the bounded timeout' {
@@ -347,10 +222,7 @@ Describe 'W05 scripts — mandatory coding rules (source scan)' {
     foreach ($name in $script:Sources.Keys) {
       $code = $script:Sources[$name]
       # Comment-aware: prose in comments and strings must not be mistaken for code.
-      $code = [regex]::Replace($code, '<#.*?#>', '', 'Singleline')
-      $code = [regex]::Replace($code, '(?m)#.*$', '')
-      $code = [regex]::Replace($code, "'[^']*'", "''")
-      $code = [regex]::Replace($code, '"[^"]*"', '""')
+      $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)|''(?:[^'']|'''')*''|"(?:[^"]|"")*"', ' ')
       $code | Should -Not -Match '\belse(?:if)?\b' -Because $name
       $code | Should -Not -Match '\bswitch\b' -Because $name
       $code | Should -Not -Match '\bexit\b' -Because $name
@@ -377,6 +249,7 @@ Describe 'W05 scripts — mandatory coding rules (source scan)' {
 Describe 'W05 STEP1 — census extraction honours the served evidence (2026-11-19 corrections)' {
   BeforeAll {
     Import-Module (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Force
+    . (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1')
     $script:FixtureItems = New-W05Step1FixtureItems
     $script:FixtureMap = New-W05Step1FixtureMap
     $script:Extraction = ConvertTo-W05CensusRows -Items $script:FixtureItems -PortfolioId 'DHAN_PORTFOLIO' -CategoryMap $script:FixtureMap
@@ -498,10 +371,7 @@ Describe 'W05 STEP1 — JSON output is UTF-8 without BOM, parseable by the Step 
 
   It 'every JSON file Step 1 writes goes through Write-W05Utf8NoBom, never Set-Content' {
     $source = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1') -Raw
-    $code = [regex]::Replace($source, '<#.*?#>', '', 'Singleline')
-    $code = [regex]::Replace($code, '(?m)#.*$', '')
-    $code = [regex]::Replace($code, "'[^']*'", "''")
-    $code = [regex]::Replace($code, '"[^"]*"', '""')
+    $code = [regex]::Replace($source, '(?s:<#.*?#>)|(?m:#.*$)|''(?:[^'']|'''')*''|"(?:[^"]|"")*"', ' ')
     $code | Should -Not -Match 'Set-Content' -Because 'PS 5.1 Set-Content -Encoding UTF8 emits a BOM the Step 2 reader rejects'
     $writeSites = [regex]::Matches($code, 'Write-W05Utf8NoBom')
     $writeSites.Count | Should -BeGreaterThan 5
@@ -511,6 +381,7 @@ Describe 'W05 STEP1 — JSON output is UTF-8 without BOM, parseable by the Step 
 Describe 'W05 STEP4 — capture shape classification honours each route contract' {
   BeforeAll {
     Import-Module (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Force
+    . (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1')
     $script:InvestmentKeys = @('reportVersion', 'dataset', 'issuers', 'identitySourcesAvailable')
     $script:IdentityKeys = @('identitySources', 'items')
     Write-W05Utf8NoBom -Path (Join-Path $TestDrive 'investment-report.json') -Text (ConvertTo-Json -InputObject (New-W05Step4InvestmentReport) -Depth 8)
@@ -597,6 +468,11 @@ Describe 'W05 STEP4 — capture shape classification honours each route contract
   It 'the capture script fails closed on an unreachable host and preserves the artifact schema' {
     $path = Join-Path $PSScriptRoot 'W05-STEP4-CAPTURE-HOST-COVERAGE.ps1'
     $result = & $path -BaseUrl 'http://127.0.0.1:1' -AsOf '2026-09-15' -OutDir (Join-Path $TestDrive 'step4-out') -TimeoutSeconds 5
+    if ($result.result -ne 'FAILED-VALIDATION') {
+      $detail = ''
+      foreach ($chk in @($result.checks)) { $detail = $detail + $chk.Id + '=' + $chk.Ok + ' [' + $chk.Detail + '] ' }
+      throw ('STEP4 fail-closed probe got result=' + $result.result + ' errorType=' + $result.errorType + ' error=' + $result.error + ' line=' + $result.errorScriptLine + ' checks: ' + $detail)
+    }
     $result.result | Should -Be 'FAILED-VALIDATION'
     $result.ok | Should -BeFalse
     $outDir = Join-Path $TestDrive 'step4-out'
@@ -618,9 +494,12 @@ Describe 'W05 STEP4 — capture shape classification honours each route contract
 Describe 'W05 regression guards - 2026-11-27 repairs (tracker section 16.364)' {
   BeforeAll {
     Import-Module (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Force
+    . (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1')
     $script:TestSrc = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-SCRIPTS.Tests.ps1') -Raw
     $script:HelperSrc = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Raw
     $script:Step1Src = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1') -Raw
+    $script:Step2Src = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-STEP2-RUN-RECONCILIATION.ps1') -Raw
+    $script:FixturesSrc = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1') -Raw
   }
 
   It 'R-1: the \$OK/param source scan skips test files (*.Tests.ps1), not only modules' {
@@ -629,9 +508,7 @@ Describe 'W05 regression guards - 2026-11-27 repairs (tracker section 16.364)' {
 
   It 'R-2: STEP1 has no else construct in code (the response-captured detail uses an if-only suffix variable)' {
     $code = [regex]::Replace($script:Step1Src, '<#.*?#>', '', 'Singleline')
-    $code = [regex]::Replace($code, '(?m)#.*$', '')
-    $code = [regex]::Replace($code, "'[^']*'", "''")
-    $code = [regex]::Replace($code, '"[^"]*"', '""')
+    $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)|''(?:[^'']|'''')*''|"(?:[^"]|"")*"', ' ')
     $code | Should -Not -Match '\belse(?:if)?\b'
     $script:Step1Src | Should -Match '\$httpErrorSuffix'
   }
@@ -649,43 +526,64 @@ Describe 'W05 regression guards - 2026-11-27 repairs (tracker section 16.364)' {
   }
 
   It 'R-4a: exit code is captured reliably for a normal native exit' {
-    $native = Invoke-W05Native -FilePath 'cmd.exe' -ArgumentList @('/c', 'exit 3') -WorkingDirectory $TestDrive -TimeoutSeconds 30
+    # node, not cmd: PS 5.1 Start-Process argument joining can mangle 'cmd /c exit 3' so the
+    # child exits 0 (host runs 2026-11-28: Expected 3, but got 0). node's own argv parsing is
+    # immune to quoting, and node is already proven on this host by the BOM probe below.
+    $native = Invoke-W05Native -FilePath 'node' -ArgumentList @('-e', 'process.exit(3)') -WorkingDirectory $TestDrive -TimeoutSeconds 30
     $native.TimedOut | Should -BeFalse
-    $native.ExitCode | Should -Be 3
+    $native.ExitCode | Should -Be 3 -Because ('ProcessHasExited=' + $native.ProcessHasExited + ' TimedOut=' + $native.TimedOut)
   }
   It 'R-4b: the timeout-kill path completes without throwing and still captures an int exit code' {
     $native = Invoke-W05Native -FilePath 'cmd.exe' -ArgumentList @('/c', 'ping -n 60 127.0.0.1') -WorkingDirectory $TestDrive -TimeoutSeconds 2
     $native.TimedOut | Should -BeTrue
     $native.ExitCode | Should -BeOfType ([int])
   }
-  It 'R-4c: helper source waits unboundedly after Kill and retries the temp-file read/cleanup' {
+  It 'R-4c: helper source launches a raw Process (Start-Process loses its handle on the W04 host), drains the redirected streams async, waits unboundedly after the kill, and reads the exit code raw with fallbacks' {
+    $script:HelperSrc | Should -Match 'New-Object System\.Diagnostics\.Process'
+    $script:HelperSrc | Should -Match 'UseShellExecute = \$false'
+    $script:HelperSrc | Should -Match 'ReadToEndAsync'
     $script:HelperSrc | Should -Match '\[void\]\$process\.WaitForExit\(\)'
-    $script:HelperSrc | Should -Match 'Get-Content -LiteralPath \$stdoutFile -Raw -ErrorAction Stop'
-    $script:HelperSrc | Should -Match 'Remove-Item -LiteralPath \$stdoutFile -Force -ErrorAction Stop'
+    $script:HelperSrc | Should -Match 'GetProcessById'
+    $script:HelperSrc | Should -Match '\$rawExit = \$process\.ExitCode'
+  }
+  It 'R-4d: the timeout path kills the whole process tree (taskkill /T /F) so no orphaned child keeps the working directory or redirected handles locked' {
+    $script:HelperSrc | Should -Match 'taskkill'
+    $script:HelperSrc | Should -Match '/T'
+    $script:HelperSrc | Should -Match '/F'
   }
 
-  It 'R-5a: every fixture function is defined BEFORE the first Describe block' {
-    $firstDescribe = $script:TestSrc.IndexOf("Describe '")
+  It 'R-5a: every fixture function is defined in the dot-sourced fixtures file, and each BeforeAll that uses fixtures dot-sources it at run time' {
     foreach ($fn in @('New-W05Step1FixtureItems', 'New-W05Step1FixtureMap', 'New-W05Step4InvestmentReport', 'New-W05Step4IdentityReport', 'New-W05Step4ErrorPayload')) {
-      $pos = $script:TestSrc.IndexOf('function ' + $fn)
-      $pos | Should -BeGreaterThan -1 -Because ($fn + ' must be defined in this file')
-      $pos | Should -BeLessThan $firstDescribe -Because ($fn + ' must precede the first Describe so BeforeAll resolves it')
+      $script:FixturesSrc | Should -Match ('function ' + $fn) -Because ($fn + ' must be defined in W05-SCRIPTS.Fixtures.ps1')
     }
+    $script:TestSrc | Should -Match '\(Join-Path \$PSScriptRoot .*W05-SCRIPTS\.Fixtures\.ps1' -Because 'BeforeAll blocks must dot-source the fixtures file at execution time (Pester 5 run-phase scope)'
   }
   It 'R-5b: every fixture function is resolvable at run time' {
     foreach ($fn in @('New-W05Step1FixtureItems', 'New-W05Step1FixtureMap', 'New-W05Step4InvestmentReport', 'New-W05Step4IdentityReport', 'New-W05Step4ErrorPayload')) {
       Get-Command $fn -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty -Because ($fn + ' must be visible inside the test run')
     }
   }
+
+  It 'R-6: STEP2 derives --expect-count from the validated V2 current-census-expected.json and never hardcodes 64 for V2 bundles' {
+    $code = $script:Step2Src
+    $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)', ' ')
+    $code | Should -Match ('current-census-expected' + [char]46 + 'json')
+    $code | Should -Match 'W05-CENSUS-CAPTURE-V2'
+    $code | Should -Match ('\$effectiveExpectCount' + ' = ' + '\[int\]\$currentDoc' + [char]46 + 'total')
+    $code | Should -Match ('--expect-count' + [char]39 + ', ' + '\$effectiveExpectCount' + [char]46 + 'ToString')
+    $code | Should -Not -Match ('--expect-count' + [char]39 + ', ' + [char]39 + '64' + [char]39)
+  }
 }
 
 Describe 'W05 STEP1 — contract v2 (2026-11-28): baseline vs current census, resolver-state carriage, provenance' {
   BeforeAll {
     Import-Module (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Force
+    . (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1')
     $script:FixtureItems = New-W05Step1FixtureItems
     $script:FixtureMap = New-W05Step1FixtureMap
     $script:Extraction = ConvertTo-W05CensusRows -Items $script:FixtureItems -PortfolioId 'DHAN_PORTFOLIO' -CategoryMap $script:FixtureMap
     $script:Step1Src = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1') -Raw
+    $script:FixturesSrc = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1') -Raw
     $script:HelpersSrc = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Raw
   }
 
@@ -708,10 +606,7 @@ Describe 'W05 STEP1 — contract v2 (2026-11-28): baseline vs current census, re
 
   It 'V2-3: the category is still never derived from the resolver state or reason' {
     $code = $script:HelpersSrc
-    $code = [regex]::Replace($code, '<#.*?#>', '', 'Singleline')
-    $code = [regex]::Replace($code, '(?m)#.*$', '')
-    $code = [regex]::Replace($code, "'[^']*'", "''")
-    $code = [regex]::Replace($code, '"[^"]*"', '""')
+    $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)|''(?:[^'']|'''')*''|"(?:[^"]|"")*"', ' ')
     $code | Should -Not -Match 'category\s*=\s*\$item\.state'
     $code | Should -Not -Match 'category\s*=\s*\$item\.reason'
     $code | Should -Not -Match 'category\s*=\s*\$resolverState'
@@ -719,8 +614,7 @@ Describe 'W05 STEP1 — contract v2 (2026-11-28): baseline vs current census, re
 
   It 'V2-4: STEP1 separates the current-census expectation (default 65) from the historical W04 baseline (default 64/1/0/63/0/0)' {
     $code = $script:Step1Src
-    $code = [regex]::Replace($code, '<#.*?#>', '', 'Singleline')
-    $code = [regex]::Replace($code, '(?m)#.*$', '')
+    $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)', ' ')
     $code | Should -Match 'ExpectedRowCount = 65'
     $code | Should -Match 'W04BaselineRowCount = 64'
     $code | Should -Match 'W04BaselineMissingOrUnresolved = 63'
@@ -734,8 +628,7 @@ Describe 'W05 STEP1 — contract v2 (2026-11-28): baseline vs current census, re
 
   It 'V2-5: category counts are asserted only with an explicit flag and a category source for the current census' {
     $code = $script:Step1Src
-    $code = [regex]::Replace($code, '<#.*?#>', '', 'Singleline')
-    $code = [regex]::Replace($code, '(?m)#.*$', '')
+    $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)', ' ')
     $code | Should -Match 'category-source-recorded'
     $code | Should -Match 'if \(\$AssertCategoryCounts\)'
     $code | Should -Match '\$categorySource -ne ''none'''
@@ -743,22 +636,88 @@ Describe 'W05 STEP1 — contract v2 (2026-11-28): baseline vs current census, re
 
   It 'V2-6: the served per-row revision is cross-checked against the authoritative portfolio route' {
     $code = $script:Step1Src
-    $code = [regex]::Replace($code, '<#.*?#>', '', 'Singleline')
-    $code = [regex]::Replace($code, '(?m)#.*$', '')
+    $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)', ' ')
     $code | Should -Match 'portfolio-revision-matches-portfolio-route'
     $code | Should -Match '/api/user-portfolios/'
     $code | Should -Match 'portfolioRouteRevision'
   }
 
   It 'V2-7: transport provenance runs git with safe.directory and records exit code, stderr and tree state' {
+    # Comments are stripped but STRING LITERALS are kept: 'safe.directory=' lives inside a
+    # quoted argument, so stripping strings would make this assertion vacuous (host run
+    # 2026-11-28: safe\.directory= did not match the string-stripped source).
     $code = $script:Step1Src
-    $code = [regex]::Replace($code, '<#.*?#>', '', 'Singleline')
-    $code = [regex]::Replace($code, '(?m)#.*$', '')
-    $code = [regex]::Replace($code, "'[^']*'", "''")
-    $code = [regex]::Replace($code, '"[^"]*"', '""')
+    $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)', ' ')
     $code | Should -Match 'safe\.directory='
     $code | Should -Match 'transportCommitExitCode'
     $code | Should -Match 'transportCommitGitError'
     $code | Should -Match 'repoTreeState'
+  }
+}
+Describe 'W05 STEP1 - strict-mode-safe reads (2026-11-29 W04-embedded root cause: STL-03-W04-20261129T121416Z PropertyNotFoundException on absent raw.category)' {
+  BeforeAll {
+    Import-Module (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Force
+    . (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1')
+    $script:Step1Src = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1') -Raw
+    $script:HelperSrc = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Raw
+  }
+
+  It 'SM-1: Get-W05Prop returns $null for an absent key under Set-StrictMode -Version Latest instead of throwing' {
+    $obj = [pscustomobject]@{ present = 'x' }
+    $probe = {
+      Set-StrictMode -Version Latest
+      $v = Get-W05Prop -Object $obj -Name 'absentKey'
+      $p = Get-W05Prop -Object $obj -Name 'present'
+      [pscustomobject]@{ Absent = $v; Present = $p }
+    }
+    { $r = & $probe } | Should -Not -Throw
+    $r = & $probe
+    $r.Absent | Should -BeNullOrEmpty
+    $r.Present | Should -Be 'x'
+  }
+
+  It 'SM-2: ConvertTo-W05CensusRows completes under Set-StrictMode -Version Latest on the served envelope shape (fixture raw objects carry NO category key) - 64 rows, 1 stored identity, 63 explicit-null unresolved' {
+    . (Join-Path $PSScriptRoot 'W05-SCRIPTS.Fixtures.ps1')
+    $items = New-W05Step1FixtureItems
+    $run = {
+      Set-StrictMode -Version Latest
+      ConvertTo-W05CensusRows -Items $items -PortfolioId 'DHAN_PORTFOLIO' -CategoryMap @{}
+    }
+    { $ext = & $run } | Should -Not -Throw -Because 'the old direct raw.category read threw PropertyNotFoundException here (host line 259/386)'
+    $ext = & $run
+    @($ext.Rows).Count | Should -Be 64
+    @($ext.Excluded).Count | Should -Be 1
+    @($ext.Rows | Where-Object { $null -ne $_.storedSecurityIdentity }).Count | Should -Be 1
+    @($ext.Rows)[0].storedSecurityIdentity | Should -Be 'ISIN:INE415A01038:EQ'
+    @($ext.Uncategorized).Count | Should -Be 64 -Because 'no served raw.category and no category map: every row is uncategorized, never fabricated'
+  }
+
+  It 'SM-3: with a category map, strict-mode extraction still maps categories and counts them (QUALIFIED 1 / MISSING_OR_UNRESOLVED 63)' {
+    $items = New-W05Step1FixtureItems
+    $map = New-W05Step1FixtureMap
+    $run = {
+      Set-StrictMode -Version Latest
+      ConvertTo-W05CensusRows -Items $items -PortfolioId 'DHAN_PORTFOLIO' -CategoryMap $map
+    }
+    $ext = & $run
+    @($ext.Uncategorized).Count | Should -Be 0
+    $ext.CategoryCounts['QUALIFIED'] | Should -Be 1
+    $ext.CategoryCounts['MISSING_OR_UNRESOLVED'] | Should -Be 63
+  }
+
+  It 'SM-4: source guard - the STEP1 capture path and the census helper contain no direct optional-key reads (Get-W05Prop used; old patterns absent)' {
+    $strip = '(?s:<#.*?#>)|(?m:#.*$)|' + [char]39 + '(?:[^' + [char]39 + '|' + [char]39 + [char]39 + '])*' + [char]39 + '|"(?:[^"]|"")*"'
+    $step1 = [regex]::Replace($script:Step1Src, $strip, ' ')
+    $helper = [regex]::Replace($script:HelperSrc, $strip, ' ')
+    $step1 | Should -Not -Match '\$itemRaw\.category'
+    $step1 | Should -Not -Match '\$report\.generatedAt|\$report\.asOf|\$report\.identitySources|\$report\.items\b'
+    # positive assertions run against the RAW source: the stripped copy has string literals
+    # blanked, so a pattern expecting the 'category' literal can never match there
+    # (host run 2026-11-29: SM-4 failed exactly here with 51/52 passing)
+    $script:Step1Src | Should -Match 'Get-W05Prop -Object \$itemRaw -Name .category.'
+    $script:Step1Src | Should -Match 'Get-W05Prop -Object \$report -Name .items.'
+    $helper | Should -Not -Match '\$raw\.category|\$item\.observationId|\$item\.portfolioId|\$item\.state|\$item\.reason|\$item\.upstreamStatus|\$raw\.symbol|\$raw\.isin|\$raw\.exchange|\$raw\.quantity'
+    $helper | Should -Match 'function Get-W05Prop'
+    $script:HelperSrc | Should -Match 'Get-W05Prop -Object \$raw -Name .category.'
   }
 }
