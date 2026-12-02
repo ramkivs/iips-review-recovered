@@ -1,8 +1,9 @@
 # IRR continuous verification — work item `CV-42` (tracker:
 # `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md`, §16.4 / §16.18).
 #
-# SCOPE — the IRR `frontend/` package, plus the explicitly authorized Stage A scoped replay-server
-# import-closure typecheck. It retains the three checks this program's validation
+# SCOPE — the IRR `frontend/` package, plus two explicitly scoped strict server typechecks: the Stage A
+# replay-server import closure and (added with the W03 Reports inventory work, PR #681) the W03
+# `server/reports/inventory/**` closure. It retains the three checks this program's validation
 # evidence already rests on (`V2` typecheck, `V3` full Vitest suite, `V4` production build) plus a
 # zero-test guard, exactly as `CV-42` authorizes ("a workflow file is a repository change, so its
 # creation needs the ordinary main-admission route": this file therefore travels as a PR and its
@@ -16,8 +17,9 @@
 #
 # WHAT A GREEN JOB DOES *NOT* MEAN: `frontend/tsconfig.json` includes `src` + `vite.config.ts`, so the
 # default typecheck covers the client. The separate Stage A strict check covers the actual replay
-# server composition/import closure and the authorized changed/new server tests. Other server files
-# outside that closure are tested/transformed, not asserted to be typechecked or qualified.
+# server composition/import closure and the authorized changed/new server tests; the W03 strict check
+# covers `server/reports/inventory/**` only. Other server files outside those closures are
+# tested/transformed, not asserted to be typechecked or qualified.
 name: CI
 
 # IMPORTANT DEPENDENCY BOUNDARY: `npm ci` resolves three frontend dependencies pinned to the
@@ -126,6 +128,27 @@ jobs:
 
       - name: Strict governed Screen replay server import closure
         run: npm run typecheck:replay-server
+
+      # `frontend/package.json` → "typecheck:reports-inventory": `tsc -p tsconfig.reports-inventory.json`,
+      # strict, over `server/reports/inventory/**/*.ts` (the W03 read-only Reports inventory collector and
+      # its replay reconciliation). This target extends `tsconfig.replay-server.json` and therefore
+      # transitively typechecks the shared client/server closure that reaches the broker-import alias.
+      #
+      # ORDERING IS LOAD-BEARING. `typecheck:reports-inventory` has no `pre*` hook of its own, and that
+      # closure imports `../../.cache/broker-import/...`, which is gitignored and absent on a fresh
+      # checkout. Running it before the materialisation fails with TS2307 on
+      # `src/api/brokerHoldingsPreview.ts` (verified locally with `.cache` removed) — a red job that
+      # would blame this step's own code. The two steps above are what populate `.cache/broker-import`:
+      # `npm ci` runs `pretypecheck` → `build:broker-import` (observed in this job's install log), and
+      # `npm run typecheck` then runs the hook again (`pretypecheck` = `build:broker-import`). This step
+      # is placed after both, so it only adds assertion, never a new prerequisite.
+      #
+      # Scope note: this checks that the W03 inventory/replay code TYPE-CHECKS. The suite that exercises
+      # it (109 tests, `server/reports/inventory/`) is already collected by `npm run test:ci` below — this
+      # workflow's Vitest run is not path-filtered, and `frontend/**` is a trigger path — so this step adds
+      # no new test execution and no new evidence claim. It is a typecheck gate, nothing more.
+      - name: Strict W03 Reports inventory and replay reconciliation typecheck
+        run: npm run typecheck:reports-inventory
 
       # `test:ci` runs the identical `vitest run` suite and additionally emits the JSON summary the
       # guard reads. `npm test` itself is left untouched, so local behaviour does not change.
