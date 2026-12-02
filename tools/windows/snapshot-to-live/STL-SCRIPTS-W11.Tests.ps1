@@ -113,7 +113,17 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $manifestCountParsed = [int]::TryParse(('' + $manifestCountRaw), [ref]$manifestCountFromDisk)
     $verifyFromDisk = Read-StlJson -Path (Join-Path $packageDir 'manifest-verify.json')
     $manifestRecheck = Test-StlManifestFile -ManifestPath (Join-Path $packageDir 'manifest.json')
-    $manifestDetail = ('ManifestId=' + (Get-StlProp -Object $manifestFromDisk -Name 'executionId') + '; ManifestWs=' + (Get-StlProp -Object $manifestFromDisk -Name 'workstream') + '; FileCountRaw=' + $manifestCountRaw + '; FileCountParsed=' + $manifestCountParsed + '; Files=' + $manifestFilesFromDisk.Count + '; VerifyOk=' + (Get-StlProp -Object $verifyFromDisk -Name 'Ok') + '; RecheckOk=' + $manifestRecheck.Ok + '; Missing=' + (@($manifestRecheck.Missing) -join ',') + '; Mismatches=' + (@($manifestRecheck.Mismatches) -join ','))
+    $manifestEntryPath = ''
+    $manifestEntryHash = ''
+    if ($manifestFilesFromDisk.Count -gt 0) {
+      $manifestEntryPath = '' + (Get-StlProp -Object $manifestFilesFromDisk[0] -Name 'path')
+      $manifestEntryHash = '' + (Get-StlProp -Object $manifestFilesFromDisk[0] -Name 'sha256')
+    }
+    $manifestPayloadPath = Join-Path $packageDir $manifestEntryPath
+    $manifestPayloadExists = Test-Path -LiteralPath $manifestPayloadPath
+    $manifestPayloadHash = ''
+    if ($manifestPayloadExists) { $manifestPayloadHash = Get-StlSha256 -Path $manifestPayloadPath }
+    $manifestDetail = ('ManifestId=' + (Get-StlProp -Object $manifestFromDisk -Name 'executionId') + '; ManifestWs=' + (Get-StlProp -Object $manifestFromDisk -Name 'workstream') + '; FileCountRaw=' + $manifestCountRaw + '; FileCountParsed=' + $manifestCountParsed + '; Files=' + $manifestFilesFromDisk.Count + '; EntryPath=' + $manifestEntryPath + '; EntryHash=' + $manifestEntryHash + '; PayloadExists=' + $manifestPayloadExists + '; PayloadHash=' + $manifestPayloadHash + '; VerifyOk=' + (Get-StlProp -Object $verifyFromDisk -Name 'Ok') + '; RecheckOk=' + $manifestRecheck.Ok + '; RecheckFiles=' + $manifestRecheck.FileCount + '; RecheckVerified=' + $manifestRecheck.Verified + '; Missing=' + (@($manifestRecheck.Missing) -join ',') + '; Mismatches=' + (@($manifestRecheck.Mismatches) -join ','))
 
     $evidence = & {
       param($Definition, $Root)
