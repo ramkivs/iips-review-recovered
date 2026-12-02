@@ -83,23 +83,10 @@ function Get-StlProp {
 }
 
 function Read-StlJson {
-  # Preserve genuine JSON arrays (including empty and singleton arrays), but emit scalar JSON
-  # objects as scalars in Windows PowerShell 5.1. Write-Output -NoEnumerate can wrap a scalar
-  # PSCustomObject in a one-element PSObject[] and make strict property lookup miss its keys.
   param([Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Path)
   $text = Get-Content -LiteralPath $Path -Raw
-  if ($null -eq $text) { return }
-  $trimmed = $text.TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n")
-  if ($trimmed -eq '') { return }
-  if ($trimmed.StartsWith('[')) {
-    $items = @(ConvertFrom-Json -InputObject $text)
-    Write-Output -NoEnumerate $items
-    return
-  }
-  if ($trimmed.TrimEnd(' ', "`t", "`r", "`n") -ceq 'null') { return }
   $value = ConvertFrom-Json -InputObject $text
-  if ($null -eq $value) { return }
-  Write-Output $value
+  Write-Output -NoEnumerate $value
 }
 
 function Write-StlUtf8NoBom {
