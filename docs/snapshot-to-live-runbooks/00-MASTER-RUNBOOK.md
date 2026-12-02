@@ -726,6 +726,87 @@ Files modified: `STL-HELPERS.psm1` (central), `00-preflight.ps1`, `01-w02-concur
   emulated 8/8; fixture extraction yields isin=INE009A01021 exchange=NSE symbol=INFY.
   Host Pester + single Windows W10 execution pending — not claimed.
 
+## 6x. W03/W04 evidence readback — Read-StlJson pipeline-shape regression (host Pester 5.7.1 run: 26 passed / 7 failed; W16 suite 13/13)
+
+- Host evidence: `Invoke-Pester .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed`
+  => **26 passed / 7 failed**. Failures: line 365 (accepted revision-1 capture `d1992178` not
+  found), line 382 (W03 execution manifest verification false, expected true), line 408
+  (`$cmp.AcceptedRevision` expected 1, got null), line 425 (`$cmp.CensusOk` expected true, got
+  false), line 614 (targeted 11 full-ID discovery `d1992178-e6e6-4f52-b70a-046db66c446a` not
+  found), line 649 (targeted 13 manifest verification false), line 686 (targeted 15 cardinality,
+  `$cmp.Ok` expected true, got false). Symptom split observed via the helper's own output:
+  `Found=True`, `Result='PASS'`, `Revision=4`, `HoldingsCount=65` computed fine, while
+  `ManifestVerifyOk=False`, `ManifestVerifyFileCount/Verified/ResultJsonOk`, `FailedCheckCount`
+  and the accepted-capture `captureId` reads all came back absent although the files on disk
+  are valid (manifest-verify.json carries `Ok=true`, `FileCount=9`, `Verified=9`).
+- Root cause (source-level): `Read-StlJson` emitted the parsed value with
+  `Write-Output -NoEnumerate $value`. **Windows PowerShell 5.1 binds Write-Output's InputObject
+  parameter as `PSObject[]`; `-NoEnumerate` passes that wrapped array through as ONE pipeline
+  item**, so an object-root JSON document comes out of the function as a one-element array.
+  Member access still works via member enumeration (so `Result`, `portfolio.revision`,
+  `HoldingsCount` looked healthy) but every `$x.PSObject.Properties['name']` existence guard
+  reads as absent: `PSObject.Properties` on the array exposes only the array's own properties
+  (`Count`, `Length`), never the JSON object's keys. Upstream PowerShell fixed the binder only
+  in 6.2 (issues [#5122](https://github.com/PowerShell/PowerShell/issues/5122) /
+  [#5955](https://github.com/PowerShell/PowerShell/issues/5955) /
+  [#9069](https://github.com/PowerShell/PowerShell/issues/9069): parameter re-typed from
+  `PSObject[]` to `PSObject`; the PSObject[] typing was itself inherited FROM Windows
+  PowerShell, so 5.1 wraps singular items into a one-element PSObject[] too; 6.2.0 changelog
+  "Fix `-NoEnumerate` behavior in `Write-Output` to be consistent with Windows PowerShell"),
+  which is why PS 7 behaves and PS 5.1 does not. The
+  `-NoEnumerate` line was already present in `Read-StlJson` when the file entered the repo in
+  the a73883c5 publication (2026-11-28). The pre-publication package was never committed, so
+  its emitter shape is unknown; the consistent reading of the 6r host evidence (targeted 13
+  passing once manifest-verify.json became authoritative) is that the pre-publication build
+  emitted the object directly (plain write), which handed the object itself to the caller.
+  That last step is inference, not fact — the pre-publication file was never under version
+  control.
+- Failure mapping (one root cause, seven Its, two guard sites):
+  1. `Get-StlW03ExecutionEvidence` guards `$manifestVerify.PSObject.Properties['Ok']` /
+     `FileCount` / `Verified` and `$resultDoc.PSObject.Properties['manifestVerifyOk']` /
+     `failedCheckCount` -> wrapper reads absent -> `ManifestVerifyOk=$false` + blank counts
+     (382, 649). Member enumeration still yields `Result='PASS'` / `Revision=4` /
+     `HoldingsCount=65` / `executionId` (no mismatch problem), exactly the observed split.
+  2. `Find-StlAcceptedCaptureOfRecord` guard `$s.PSObject.Properties['captureId']` -> absent ->
+     `$cid=''` -> no full/prefix/name hit -> zero matches -> "no capture evidence matching
+     accepted capture id" (365, 614). The returned `Summary` is then `$null`, so the
+     evidence-bases comparator reports MISSING_ACCEPTED_BASELINE, `AcceptedRevision=$null`
+     (408), and `Compare-StlW04EvidenceBases`' route-availability guard
+     `$CoverageResponse.PSObject.Properties['items']` also fails -> `ROUTE_UNAVAILABLE` ->
+     census not computed, `CensusOk=$false` (425) -> `Ok=$false` (686).
+- The accepted-capture fixture is **NOT missing**: committed in a73883c5 at
+  `tests/fixtures/w04/captures/SANITIZED-SUMMARY/w11-dep1-capture-summary.json`
+  (`captureId d1992178-e6e6-4f52-b70a-046db66c446a`, revision 1, 64/64 holdings, synthetic test
+  vector). No fixture was fabricated or restored by this fix; the discovery code simply could
+  not see its properties through the wrapper. The four accepted-capture failures and the two
+  manifest-verify failures are this one defect.
+- Fix (source-level, `tools/windows/snapshot-to-live/STL-HELPERS.psm1`): `Read-StlJson` is now
+  shape-proof for every JSON root on PS 5.1 and PS 7:
+  - object/scalar root -> plain `Write-Output $value` (exactly one item; never relies on
+    `-NoEnumerate` for non-enumerable input);
+  - JSON array root -> collected with `@(ConvertFrom-Json ...)` (empty, singleton and
+    multi-item arrays all preserved) and emitted with `Write-Output -NoEnumerate $items`
+    (the only `-NoEnumerate` use, on a genuine collection — the documented-correct path);
+  - JSON literal `null` / empty / whitespace-only files -> nothing emitted (callers see `$null`);
+  - BOM/leading-whitespace tolerated. No caller changes: every existing member read and every
+    `PSObject.Properties` guard now sees the real parsed object.
+- New regression pins: `STL-SCRIPTS-W03.Tests.ps1` (sibling, NON-EXECUTABLE `*.Tests.ps1`;
+  W03-1..W03-10) locks the pipeline-shape contract (object/empty/singleton/multi-item/null/
+  empty/scalar roots), the W03 evidence readback (`ManifestVerifyOk=$true` over the committed
+  fixture), the accepted-capture discovery by full id and prefix, and the W04 evidence-bases
+  comparator end-to-end (`Ok=$true`, census 64/1/63, helper version). Main suite count stays 33;
+  `STL-SCRIPTS-W16.Tests.ps1` unchanged (13 Its).
+- Diagnostic honesty: no PowerShell runtime exists in the Arena sandbox (Linux), so this fix
+  was verified statically, against the PS 7.7.0 sources (Write-Object.cs: `InputObject` is
+  typed `PSObject`, the binder no longer wraps scalars) and against the upstream primary
+  sources cited above. **The Pester suite has NOT been re-run here.** Host rerun required:
+  `Invoke-Pester .\tools\windows\snapshot-to-live\STL-SCRIPTS-W03.Tests.ps1` (expect 10/10)
+  and `Invoke-Pester .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1` (expect 33/33).
+  If any of the seven failures persists UNCHANGED after this fix, the remaining suspect is a
+  stale `STL-HELPERS.psm1` on the host extraction shadowing the checkout (the exact 6q
+  pattern) — `targeted 15` pins `HelperVersion = '2.2-route-unavailable'`, and P0b pins the
+  sibling-import/export set, precisely to catch that. W04 itself remains unaccepted regardless.
+
 ## 7. Host-side script validation
 
 `STL-SCRIPTS.Tests.ps1` (Pester) enforces the script rules on the laptop:

@@ -102,7 +102,7 @@ BeforeAll {
     'Test-StlNamedPipePresent', 'Get-StlProcessCountByCommandLine', 'Get-StlEnvNamesFromEnvFile',
     'New-StlExecution', 'New-StlManifestForDir', 'Test-StlManifestFile', 'Complete-StlExecution',
     'Compare-StlW03Inventory', 'Find-StlAcceptedCaptureOfRecord', 'Get-StlW03ExecutionEvidence',
-    'Compare-StlW04EvidenceBases'
+    'Compare-StlW04EvidenceBases', 'Test-StlW16LineageReport'
   )
   $script:ExportedFunctions = @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ })
 }
