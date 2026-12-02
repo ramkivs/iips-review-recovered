@@ -55,11 +55,8 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
   It 'looks up a PASS W09 package and verifies its manifest from a nested function scope' {
     $evidenceRoot = Join-Path $TestDrive 'w11-package-evidence'
     $stlRoot = Join-Path $evidenceRoot 'snapshot-to-live'
-    # This script's existing execution-id pattern currently matches literal backslashes followed
-    # by d characters. Preserve that separate selection behavior here rather than changing the
-    # production validator as part of the helper-scope regression.
+    $executionId = 'STL-06-W09-20261202T103000Z'
     $slash = [string][char]92
-    $executionId = 'STL-06-W09-' + $slash + 'ddddddddT' + $slash + 'ddddddZ'
     $packageDir = Join-Path (Join-Path $stlRoot '06-W09') $executionId
     $outputDir = Join-Path $packageDir 'output'
     $consolidatedDir = Join-Path $stlRoot 'consolidated'
@@ -102,7 +99,7 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
       Set-Content -LiteralPath $jsonFile.Path -Value $jsonText -Encoding UTF8
     }
 
-    $executionIdPattern = '^STL-06-W09-' + $slash + $slash + 'd{8}T' + $slash + $slash + 'd{6}Z$'
+    $executionIdPattern = '^STL-06-W09-' + $slash + 'd{8}T' + $slash + 'd{6}Z$'
     $executionId -match $executionIdPattern | Should -Be $true -Because ('test fixture id must satisfy the unchanged W11 pattern: ' + $executionIdPattern)
     $roundTripPointer = Read-StlJson -Path (Join-Path $consolidatedDir 'latest-06-W09.json')
     $roundTripExecutionId = '' + (Get-StlProp -Object $roundTripPointer -Name 'executionId')
