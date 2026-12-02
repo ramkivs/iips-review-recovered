@@ -15,7 +15,15 @@
  *   w13  measurePositionValuation over the captured positions + evaluateMonetaryCoverageGate
  *        (W20). thetaM is an injected TEST parameter only — UNESTABLISHED in production unless
  *        passed explicitly; the gate output records ESTABLISHED/UNESTABLISHED accordingly.
- *   w16  provenance envelopes + classifyPair + assessStaleness over captured artifacts.
+ *   w16  provenance envelopes + classifyPair + assessStaleness over captured artifacts. The
+ *        W09 read cycles project the NESTED detail envelope ({ portfolio: { provenanceDigest,
+ *        revision, holdings[] } }): identical valid digests classify UNCHANGED, missing/invalid
+ *        digests remain INCOMPARABLE. The W06 freshness observations unwrap the { data: view }
+ *        route response; the producer's recorded verdict/asOf/age/threshold are preserved
+ *        verbatim and the read-time status is computed independently from validated timestamp
+ *        evidence and the W16 evaluation time (UNKNOWN when evidence is insufficient). The
+ *        report records selected input paths + SHA-256 hashes, the runner source hash and the
+ *        calling PowerShell version, each input traceable to its originating execution package.
  *   w11  executeIssuerEngine for the resolved actual holding against the real persisted
  *        Infosys dataset, with the captured revision pinned (expectedRevision). The expected
  *        outcome today is a recorded refusal (QUALIFICATION_NOT_QUALIFIED) — a refusal is
@@ -26,8 +34,9 @@
  * writes outside --out, and never fabricates missing evidence (invalid handoffs exit 3 with a
  * named code).
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
   measureDhanRevisionCoverage,
@@ -46,14 +55,19 @@ import {
 } from '../../../frontend/server/investment/positionValuation.js';
 import { evaluateMonetaryCoverageGate } from '../../../frontend/server/investment/w20MonetaryCoverageGate.js';
 import {
-  mapCaptureRefToEnvelope,
   mapValuationReportToEnvelope,
   mapExecutionReportToEnvelope,
   mapReportArtifactToEnvelope,
-  classifyPair,
-  assessStaleness,
+  type W11ExecutionReportShape,
 } from '../../../frontend/server/investment/lineage/provenanceEnvelope.js';
 import { projectW09Capture } from '../../../frontend/server/investment/lineage/projections.js';
+import {
+  assessW06FreshnessObservation,
+  buildW09CapturePair,
+  hashFileSha256,
+  inputAttribution,
+  type W16InputAttribution,
+} from '../../../frontend/server/investment/lineage/w16EvidenceProjection.js';
 import { openLocalSnapshot } from '../../../iips-platform/src/investment/port/localSnapshotStore.js';
 import { loadIdentitySourcesFromDir } from '../../../iips-platform/src/investment/identity/sources.js';
 import { resolveIdentity } from '../../../iips-platform/src/investment/identity/resolver.js';
@@ -240,76 +254,187 @@ async function main(): Promise<number> {
   }
 
   if (mode === 'w16') {
+    const evaluationTime = new Date();
+    const evaluatedAtIso = evaluationTime.toISOString();
+    const inputs: W16InputAttribution[] = [];
+    const absentOptionals: string[] = [];
+    const missingRequired: string[] = [];
+    const unreadableInputs: Array<{ role: string; path: string; reason: string }> = [];
+    const attributeIfSupplied = (role: string, raw: string | undefined): string => {
+      const trimmed = typeof raw === 'string' ? raw.trim() : '';
+      if (trimmed === '') return '';
+      const resolvedPath = resolve(trimmed);
+      inputs.push(inputAttribution(role, resolvedPath));
+      return resolvedPath;
+    };
+    const parseJson = (raw: string): { ok: true; value: unknown } | { ok: false; reason: string } => {
+      try {
+        return { ok: true, value: JSON.parse(raw) as unknown };
+      } catch (error) {
+        return { ok: false, reason: error instanceof Error ? error.message : 'failed to parse JSON' };
+      }
+    };
+    const asRecord = (value: unknown): Record<string, unknown> | null =>
+      typeof value === 'object' && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
+
+    // every selected source input is attributable: capture-exact is always selected
+    inputs.push(inputAttribution('capture-exact', captureExactPath));
+
     const envelopes: Record<string, unknown> = {};
     envelopes['W09_CAPTURE'] = projectW09Capture(ref);
-    const w13Path = args['w13-report'];
-    if (w13Path && existsSync(resolve(w13Path))) {
-      const w13 = JSON.parse(readFileSync(resolve(w13Path), 'utf8'));
-      const report = w13.outcome?.report ?? w13.report;
-      if (report) envelopes['W13_VALUATION'] = mapValuationReportToEnvelope(report);
+
+    const w13Path = attributeIfSupplied('w13-report', args['w13-report']);
+    if (w13Path === '') {
+      missingRequired.push('w13-report');
     }
-    const w11Path = args['w11-report'];
-    if (w11Path && existsSync(resolve(w11Path))) {
-      const w11 = JSON.parse(readFileSync(resolve(w11Path), 'utf8'));
-      const report = w11.report ?? w11;
-      if (report && report.schema) envelopes['W11_EXECUTION'] = mapExecutionReportToEnvelope(report);
-    }
-    const reportsPath = args['reports-artifacts'];
-    if (reportsPath && existsSync(resolve(reportsPath))) {
-      const arts = JSON.parse(readFileSync(resolve(reportsPath), 'utf8'));
-      const items = Array.isArray(arts) ? arts : (arts.items ?? arts.artifacts ?? []);
-      envelopes['W15_REPORTS'] = items.slice(0, 25).map((a: Record<string, unknown>) =>
-        mapReportArtifactToEnvelope({
-          reportType: String(a.reportType ?? ''),
-          portfolioId: String(a.portfolioId ?? ''),
-          chainRef: (a.chainRef ?? null) as string | null,
-          reportId: (a.reportId ?? null) as string | null,
-          reportKey: (a.reportKey ?? null) as string | null,
-          artifactVersion: typeof a.artifactVersion === 'number' ? a.artifactVersion : null,
-          supersedesReportId: (a.supersedesReportId ?? null) as string | null,
-          engineOutputId: (a.engineOutputId ?? null) as string | null,
-          schemaVersion: typeof a.schemaVersion === 'number' ? a.schemaVersion : 1,
-          generatedAt: (a.generatedAt ?? null) as string | null,
-        }),
-      );
-    }
-    // pair classification between two capture reads (UNCHANGED = content-identical non-write)
-    const pairs: unknown[] = [];
-    const cycleA = args['cycle-a'] ? resolve(args['cycle-a']) : '';
-    const cycleB = args['cycle-b'] ? resolve(args['cycle-b']) : '';
-    if (cycleA && cycleB && existsSync(cycleA) && existsSync(cycleB)) {
-      const a = JSON.parse(readFileSync(cycleA, 'utf8'));
-      const b = JSON.parse(readFileSync(cycleB, 'utf8'));
-      const envA = mapCaptureRefToEnvelope({ ...ref, provenanceDigest: String(a.provenanceDigest ?? '') });
-      const envB = mapCaptureRefToEnvelope({ ...ref, provenanceDigest: String(b.provenanceDigest ?? '') });
-      pairs.push({
-        pair: 'W09 capture cycle A vs cycle B',
-        assessment: classifyPair(envA, envB, {
-          contentDigestsEqual: String(a.provenanceDigest ?? '') === String(b.provenanceDigest ?? '') && String(a.provenanceDigest ?? '') !== '',
-          positionDelta: Array.isArray(a.holdings) && Array.isArray(b.holdings) ? Math.abs(a.holdings.length - b.holdings.length) : undefined,
-        }),
-      });
-    }
-    // read-time staleness from the captured freshness verdicts
-    const staleness: unknown[] = [];
-    const observationsDir = args['observations-dir'] ? resolve(args['observations-dir']) : '';
-    if (observationsDir && existsSync(observationsDir)) {
-      const { readdirSync } = await import('node:fs');
-      for (const d of readdirSync(observationsDir, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name)) {
-        const fPath = join(observationsDir, d, 'freshness-response.json');
-        if (!existsSync(fPath)) continue;
-        const body = JSON.parse(readFileSync(fPath, 'utf8')) as Record<string, unknown>;
-        staleness.push({ rowDir: d, assessment: assessStaleness({ recordedVerdict: (body['verdict'] ?? null) as string | null, ageSeconds: typeof body['ageSeconds'] === 'number' ? body['ageSeconds'] : null, thresholdSeconds: typeof body['thresholdSeconds'] === 'number' ? body['thresholdSeconds'] : null }) });
+    if (w13Path !== '' && existsSync(w13Path)) {
+      const parsed = parseJson(readFileSync(w13Path, 'utf8'));
+      if (!parsed.ok) {
+        unreadableInputs.push({ role: 'w13-report', path: w13Path, reason: parsed.reason });
+      } else {
+        const w13 = asRecord(parsed.value);
+        const outcome = w13 === null ? null : asRecord(w13['outcome']);
+        const report = (outcome !== null ? outcome['report'] : undefined) ?? (w13 === null ? undefined : w13['report']);
+        if (report) {
+          envelopes['W13_VALUATION'] = mapValuationReportToEnvelope(report as PositionValuationReport);
+        } else {
+          unreadableInputs.push({ role: 'w13-report', path: w13Path, reason: 'no valuation report object at outcome.report or report (the W13 leg may have been BLOCKED or refused; envelope recorded absent, never fabricated)' });
+        }
       }
     }
+
+    const w11Path = attributeIfSupplied('w11-report', args['w11-report']);
+    if (w11Path === '') {
+      absentOptionals.push('w11-report');
+    }
+    if (w11Path !== '' && existsSync(w11Path)) {
+      const parsed = parseJson(readFileSync(w11Path, 'utf8'));
+      if (!parsed.ok) {
+        unreadableInputs.push({ role: 'w11-report', path: w11Path, reason: parsed.reason });
+      } else {
+        const w11 = asRecord(parsed.value);
+        const report = (w11 !== null ? asRecord(w11['report']) : null) ?? w11;
+        if (report && typeof report['schema'] === 'string') {
+          envelopes['W11_EXECUTION'] = mapExecutionReportToEnvelope(report as unknown as W11ExecutionReportShape);
+        } else {
+          unreadableInputs.push({ role: 'w11-report', path: w11Path, reason: 'no execution report object with a schema (recorded absent, never fabricated)' });
+        }
+      }
+    }
+
+    const reportsPath = attributeIfSupplied('reports-artifacts', args['reports-artifacts']);
+    if (reportsPath === '') {
+      absentOptionals.push('reports-artifacts');
+    }
+    if (reportsPath !== '' && existsSync(reportsPath)) {
+      const parsed = parseJson(readFileSync(reportsPath, 'utf8'));
+      if (!parsed.ok) {
+        unreadableInputs.push({ role: 'reports-artifacts', path: reportsPath, reason: parsed.reason });
+      } else {
+        const arts = parsed.value;
+        const artsRecord = asRecord(arts);
+        const rawItems = Array.isArray(arts)
+          ? arts
+          : ((artsRecord !== null ? artsRecord['items'] ?? artsRecord['artifacts'] : undefined) as unknown[] | undefined) ?? [];
+        envelopes['W15_REPORTS'] = rawItems.slice(0, 25).map((a) => {
+          const item = asRecord(a) ?? {};
+          return mapReportArtifactToEnvelope({
+            reportType: String(item['reportType'] ?? ''),
+            portfolioId: String(item['portfolioId'] ?? ''),
+            chainRef: (item['chainRef'] ?? null) as string | null,
+            reportId: (item['reportId'] ?? null) as string | null,
+            reportKey: (item['reportKey'] ?? null) as string | null,
+            artifactVersion: typeof item['artifactVersion'] === 'number' ? item['artifactVersion'] : null,
+            supersedesReportId: (item['supersedesReportId'] ?? null) as string | null,
+            engineOutputId: (item['engineOutputId'] ?? null) as string | null,
+            schemaVersion: typeof item['schemaVersion'] === 'number' ? item['schemaVersion'] : 1,
+            generatedAt: (item['generatedAt'] ?? null) as string | null,
+          });
+        });
+      }
+    }
+
+    // pair classification between the two capture read cycles (UNCHANGED = content-identical non-write).
+    // The cycle detail is the NESTED { portfolio: { provenanceDigest, revision, holdings[] } } envelope.
+    const pairs: unknown[] = [];
+    const cycleA = typeof args['cycle-a'] === 'string' && args['cycle-a'].trim() !== '' ? resolve(args['cycle-a']) : '';
+    const cycleB = typeof args['cycle-b'] === 'string' && args['cycle-b'].trim() !== '' ? resolve(args['cycle-b']) : '';
+    if (cycleA !== '') inputs.push(inputAttribution('w09-cycle-a', cycleA));
+    if (cycleB !== '') inputs.push(inputAttribution('w09-cycle-b', cycleB));
+    if (cycleA === '' || cycleB === '') absentOptionals.push('w09-cycle-pair');
+    if (cycleA !== '' && !existsSync(cycleA)) unreadableInputs.push({ role: 'w09-cycle-a', path: cycleA, reason: 'file not found' });
+    if (cycleB !== '' && !existsSync(cycleB)) unreadableInputs.push({ role: 'w09-cycle-b', path: cycleB, reason: 'file not found' });
+    if (cycleA !== '' && cycleB !== '' && existsSync(cycleA) && existsSync(cycleB)) {
+      const parsedA = parseJson(readFileSync(cycleA, 'utf8'));
+      const parsedB = parseJson(readFileSync(cycleB, 'utf8'));
+      if (!parsedA.ok) unreadableInputs.push({ role: 'w09-cycle-a', path: cycleA, reason: parsedA.reason });
+      if (!parsedB.ok) unreadableInputs.push({ role: 'w09-cycle-b', path: cycleB, reason: parsedB.reason });
+      if (parsedA.ok && parsedB.ok) {
+        const built = buildW09CapturePair(parsedA.value, parsedB.value, { portfolioId: ref.portfolioId });
+        pairs.push({ pair: built.pair, sourceFiles: { a: cycleA, b: cycleB }, inputs: built.inputs, assessment: built.assessment });
+      }
+    }
+
+    // read-time staleness from the captured freshness observations: the { data: view } route
+    // response is unwrapped; the recorded producer verdict/asOf/age/threshold are preserved
+    // verbatim; the read-time status is computed from validated timestamp evidence and the
+    // W16 evaluation time (UNKNOWN when the evidence cannot support a determination).
+    const staleness: unknown[] = [];
+    const observationsDir = typeof args['observations-dir'] === 'string' && args['observations-dir'].trim() !== '' ? resolve(args['observations-dir']) : '';
+    if (observationsDir !== '' && existsSync(observationsDir)) {
+      for (const d of readdirSync(observationsDir, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name).sort()) {
+        const fPath = join(observationsDir, d, 'freshness-response.json');
+        if (!existsSync(fPath)) continue;
+        inputs.push(inputAttribution('w06-freshness:' + d, fPath));
+        let parsedBody: unknown = null;
+        let parseError: string | undefined;
+        try {
+          parsedBody = JSON.parse(readFileSync(fPath, 'utf8')) as unknown;
+        } catch (error) {
+          parseError = error instanceof Error ? error.message : 'failed to parse freshness JSON';
+        }
+        staleness.push({ rowDir: d, sourceFile: fPath, ...assessW06FreshnessObservation(parsedBody, evaluationTime, parseError) });
+      }
+    } else {
+      absentOptionals.push('observations-dir');
+    }
+
+    // the executed runner's own source hash (this file), not the imported projection module
+    const runnerPath = fileURLToPath(import.meta.url);
+    let runnerHash = hashFileSha256(runnerPath);
+    if (runnerHash === null && process.argv[1]) {
+      runnerHash = hashFileSha256(resolve(process.argv[1]));
+    }
+    const runner = {
+      path: runnerPath,
+      sha256: runnerHash === null ? null : runnerHash.sha256,
+      bytes: runnerHash === null ? null : runnerHash.bytes,
+      exists: runnerHash !== null,
+    };
+
+    const powershellRaw = typeof args['powershell-version'] === 'string' ? args['powershell-version'].trim() : '';
+    const powershellEditionRaw = typeof args['powershell-edition'] === 'string' ? args['powershell-edition'].trim() : '';
+    const powershell = {
+      version: powershellRaw === '' ? null : powershellRaw,
+      edition: powershellEditionRaw === '' ? null : powershellEditionRaw,
+    };
+
     writeOut('w16-lineage-report.json', {
       schema: 'iips.w16.provenance-envelope/v1',
-      note: 'envelopes over host-captured artifacts; pair classification per adopted contract (§16.336); unknown stays unknown',
+      note: 'envelopes over host-captured artifacts; W09 cycles project the nested portfolio.* detail envelope (identical valid digests -> UNCHANGED; missing/invalid digests -> INCOMPARABLE); staleness preserves the recorded producer verdict verbatim and evaluates read-time status from validated timestamp evidence at the W16 evaluation time (UNKNOWN when insufficient); inputs attribute every selected source input to its originating execution package with SHA-256',
+      evaluationTimeUtc: evaluatedAtIso,
+      runner,
+      powershell,
+      inputs,
+      missingRequired,
+      absentOptionals,
+      unreadableInputs,
       envelopes,
       pairs,
       staleness,
     });
     console.log('MODE w16 OK -> ' + outDir);
+    console.log('ATTRIBUTION evaluationTimeUtc=' + evaluatedAtIso + ' inputs=' + inputs.length + ' runnerSha256=' + (runner.sha256 ?? 'MISSING') + ' powershell=' + (powershell.version ?? 'not-supplied') + (powershell.edition === null ? '' : ' (' + powershell.edition + ')'));
     return 0;
   }
 

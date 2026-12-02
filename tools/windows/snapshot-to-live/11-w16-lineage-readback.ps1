@@ -18,13 +18,20 @@
        npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w16 \
          --capture-exact <exact> --observations-dir <obs> --w13-report <w13> \
          [--w11-report <w11>] [--reports-artifacts <arts>] [--cycle-a <c0>] [--cycle-b <c1>] \
-         --out <pkg>\output
-       producing w16-lineage-report.json: provenance envelopes for W09/W13/W11/W15 artifacts,
-       classifyPair assessment between the two capture read cycles (UNCHANGED =
-       content-identical non-write), and assessStaleness per captured freshness verdict.
+         --powershell-version <psVersion> --powershell-edition <psEdition> --out <pkg>\output
+       producing w16-lineage-report.json: provenance envelopes for W09/W13/W11/W15 artifacts;
+       classifyPair assessment between the two capture read cycles (UNCHANGED = content-identical
+       non-write; identical valid digests -> UNCHANGED, missing/invalid digests -> INCOMPARABLE);
+       per-observation staleness with the recorded producer verdict verbatim and read-time status
+       computed independently from validated timestamp evidence at the W16 evaluation time
+       (UNKNOWN when evidence is insufficient); selected input paths + SHA-256 hashes, the
+       runner source hash and the calling PowerShell version (each input traceable to its
+       originating execution package).
     3. Validate: runner exit 0; envelopes present for each available producer; pair
-       classification recorded; staleness recorded with recordedVerdict verbatim (UNKNOWN never
-       rendered as STALE).
+       classification consistent with the recorded comparison result; staleness preserving the
+       recorded producer verdict and distinguishing it from read-time status (UNKNOWN never
+       rendered as STALE); input attribution complete (paths, SHA-256, runner hash,
+       PowerShell version, execution-package traceability).
 
   Result: PASS when runner exits 0 and the report contains envelopes + pair + staleness sections.
   BLOCKED when required inputs missing. FAIL otherwise. This completes the outstanding W16
@@ -103,7 +110,9 @@ try {
 
     if ($result -ne 'BLOCKED') {
       $outDir = Join-Path $ctx.packageDir 'output'
-      $runnerArgs = @('tsx', 'tools/windows/snapshot-to-live/stl-host-verify.ts', '--mode', 'w16', '--capture-exact', $exact, '--observations-dir', $obs, '--w13-report', $w13, '--out', $outDir)
+      $psVersion = '' + $PSVersionTable.PSVersion
+      $psEdition = '' + $PSVersionTable.PSEdition
+      $runnerArgs = @('tsx', 'tools/windows/snapshot-to-live/stl-host-verify.ts', '--mode', 'w16', '--capture-exact', $exact, '--observations-dir', $obs, '--w13-report', $w13, '--out', $outDir, '--powershell-version', $psVersion, '--powershell-edition', $psEdition)
       if ($null -ne $w11) { $runnerArgs += @('--w11-report', $w11) }
       if ($null -ne $arts) { $runnerArgs += @('--reports-artifacts', $arts) }
       if ($null -ne $cycleA) { $runnerArgs += @('--cycle-a', $cycleA, '--cycle-b', $cycleB) }
@@ -117,15 +126,13 @@ try {
         $envKeys = [System.Collections.Generic.List[string]]@()
         if ($null -ne $rep.envelopes) { $envKeys = @($rep.envelopes.PSObject.Properties.Name) }
         Add-StlCheck -Id 'envelopes-present' -Ok ($envKeys.Count -ge 2) -Detail ('producer envelopes: ' + ($envKeys -join ', ')) -Checks $checks
-        $pairs = ConvertTo-StlJsonArray -Value $rep.pairs
-        Add-StlCheck -Id 'pair-classified' -Ok ($pairs.Count -ge 1 -or $null -eq $cycleA) -Detail ('pairs classified=' + $pairs.Count + ' (capture cycle A vs B -> UNCHANGED expected for identical content)') -Checks $checks
-        $stale = ConvertTo-StlJsonArray -Value $rep.staleness
-        $unknownNotStale = $true
-        foreach ($s in $stale) {
-          $a = $s.assessment
-          if ($null -ne $a -and ('' + $a.recordedVerdict) -eq 'UNKNOWN' -and ('' + $a.classification) -eq 'STALE') { $unknownNotStale = $false }
-        }
-        Add-StlCheck -Id 'staleness-verbatim' -Ok ($stale.Count -ge 0 -and $unknownNotStale) -Detail ('staleness entries=' + $stale.Count + '; UNKNOWN never rendered as STALE: ' + $unknownNotStale) -Checks $checks
+        # meaningful content validation: pairs must reflect the actual comparison result,
+        # staleness must preserve the recorded verdict and stay distinct from read-time status,
+        # attribution must make every selected input traceable to its execution package
+        $w16 = Test-StlW16LineageReport -Report $rep -CyclePairSupplied ($null -ne $cycleA) -PowerShellExpected $true
+        Add-StlCheck -Id 'pair-classified' -Ok $w16.PairOk -Detail $w16.PairDetail -Checks $checks
+        Add-StlCheck -Id 'staleness-verbatim' -Ok $w16.StalenessOk -Detail $w16.StalenessDetail -Checks $checks
+        Add-StlCheck -Id 'inputs-attribution' -Ok $w16.AttributionOk -Detail $w16.AttributionDetail -Checks $checks
       }
 
       $allOk = $true
