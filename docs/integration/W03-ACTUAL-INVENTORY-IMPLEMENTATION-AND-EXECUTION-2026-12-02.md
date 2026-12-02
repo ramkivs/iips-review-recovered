@@ -244,6 +244,16 @@ the cross-check is a verdict, not a disclosure.
 The real execution passed that same check with the real owner pair (`owner-declared-matches-served = true`,
 `persistedOwnedByDeclaredReportsOwner = 4` of 4).
 
+## 6c. Why the evidence names `489dade9`, not the tip of this branch
+
+The run records `irrCommit = 489dade9…ff7b` with `irrDirty = false`, and that is deliberate: an execution
+records the tree it actually ran on, not the tree the work ended on. Commits after it touch documentation,
+add a negative test, and extend this record — `git diff 489dade9 HEAD -- tools/windows/w03-inventory-collect.mjs
+frontend/server/reports/inventory/` shows **one** changed file, `collectReportsInventoryCli.test.ts`, a test.
+The executor, the replay reader and the CLI are byte-identical to what produced the measurement. Re-running on
+the tip is *possible* but would produce a differently-named package with the same inventory, so the published
+package was left as the record of the clean run rather than resealed to flatter the docs.
+
 ## 7. Reproducibility, and the failure mode that was designed out
 
 The first attempt at this execution ran against a source package that had been copied to a scratch
