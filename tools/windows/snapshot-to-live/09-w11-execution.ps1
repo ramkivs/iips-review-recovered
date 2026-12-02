@@ -107,7 +107,11 @@ function Test-StlW11Capture {
   $capturedAtOk = ($capturedAt -ne '' -and [datetime]::TryParse($capturedAt, [ref]$parsedCapturedAt))
 
   $holdingsRaw = Get-StlProp -Object $firstView -Name 'holdings'
-  $holdings = @(ConvertTo-StlJsonArray -Value $holdingsRaw)
+  # ConvertTo-StlJsonArray emits the hydrated collection as ONE pipeline item.
+  # Wrapping that item in @() manufactures a 1-element outer array whose sole element is the
+  # collection itself; every securityIdentity/symbol read on it collapses and the INFY census
+  # finds zero (STL-09-W11-20261202T182258Z). Hydrate directly, like the rest of the file.
+  $holdings = ConvertTo-StlJsonArray -Value $holdingsRaw
   $infyCount = 0
   $infyIndex = -1
   $infySymbol = ''
@@ -246,9 +250,9 @@ function Test-StlW11ExecutionReport {
   $executionsRaw = Get-StlProp -Object $report -Name 'executions'
   $holdingsRaw = Get-StlProp -Object $report -Name 'holdings'
   $arraysOk = ($refusalsRaw -is [System.Array] -and $executionsRaw -is [System.Array] -and $holdingsRaw -is [System.Array])
-  $refusals = @(ConvertTo-StlJsonArray -Value $refusalsRaw)
-  $executions = @(ConvertTo-StlJsonArray -Value $executionsRaw)
-  $holdings = @(ConvertTo-StlJsonArray -Value $holdingsRaw)
+  $refusals = ConvertTo-StlJsonArray -Value $refusalsRaw
+  $executions = ConvertTo-StlJsonArray -Value $executionsRaw
+  $holdings = ConvertTo-StlJsonArray -Value $holdingsRaw
   $summary = Get-StlProp -Object $report -Name 'summary'
   $summaryHoldings = 0; $summaryExecuted = 0; $summaryRefused = 0
   $summaryHoldingsOk = [int]::TryParse(('' + (Get-StlProp -Object $summary -Name 'holdings')), [ref]$summaryHoldings)
@@ -257,8 +261,8 @@ function Test-StlW11ExecutionReport {
   $enginesExecutedRaw = Get-StlProp -Object $summary -Name 'enginesExecuted'
   $enginesRefusedRaw = Get-StlProp -Object $summary -Name 'enginesRefused'
   $summaryArraysOk = ($enginesExecutedRaw -is [System.Array] -and $enginesRefusedRaw -is [System.Array])
-  $enginesExecuted = @(ConvertTo-StlJsonArray -Value $enginesExecutedRaw)
-  $enginesRefused = @(ConvertTo-StlJsonArray -Value $enginesRefusedRaw)
+  $enginesExecuted = ConvertTo-StlJsonArray -Value $enginesExecutedRaw
+  $enginesRefused = ConvertTo-StlJsonArray -Value $enginesRefusedRaw
   $summaryCountsOk = ($summaryHoldingsOk -and $summaryExecutedOk -and $summaryRefusedOk -and $summaryHoldings -eq 1 -and $summaryExecuted -ge 0 -and $summaryRefused -ge 0 -and ($summaryExecuted + $summaryRefused) -eq 1)
   $holdingOk = $false
   $holdingOutcome = ''
@@ -278,7 +282,7 @@ function Test-StlW11ExecutionReport {
     $holdingOutcome = '' + (Get-StlProp -Object $resultHolding -Name 'outcome')
     $holdingEngine = '' + (Get-StlProp -Object $resultHolding -Name 'engineId')
     $holdingCodesRaw = Get-StlProp -Object $resultHolding -Name 'codes'
-    $holdingCodes = @(ConvertTo-StlJsonArray -Value $holdingCodesRaw)
+    $holdingCodes = ConvertTo-StlJsonArray -Value $holdingCodesRaw
     $holdingCodesArrayOk = ($holdingCodesRaw -is [System.Array])
     $captureHoldingIndex = [int](Get-StlProp -Object $Capture -Name 'InfyHoldingIndex')
     $holdingOk = ($indexParsed -and $holdingIndex -eq $captureHoldingIndex -and $holdingIssuer -ceq $ExpectedIssuerId -and $holdingSecurity -ceq $ExpectedSecurityId -and $holdingIsin -ceq 'INE009A01021' -and $holdingSeries -ceq 'EQ' -and $holdingIdentityState -ceq 'RESOLVED' -and $holdingBasis -ceq 'ISIN')
@@ -298,13 +302,13 @@ function Test-StlW11ExecutionReport {
     $refusalIndex = 0
     $refusalIndexParsed = [int]::TryParse(('' + (Get-StlProp -Object $refusal -Name 'holdingIndex')), [ref]$refusalIndex)
     $fieldRefusalsRaw = Get-StlProp -Object $refusal -Name 'fieldRefusals'
-    $fieldRefusals = @(ConvertTo-StlJsonArray -Value $fieldRefusalsRaw)
+    $fieldRefusals = ConvertTo-StlJsonArray -Value $fieldRefusalsRaw
     $fieldRefusalsOk = ($fieldRefusalsRaw -is [System.Array] -and $fieldRefusals.Count -gt 0)
     foreach ($fieldRefusal in $fieldRefusals) {
       $fieldName = '' + (Get-StlProp -Object $fieldRefusal -Name 'field')
       $fieldOutcome = '' + (Get-StlProp -Object $fieldRefusal -Name 'outcome')
       $fieldCodesRaw = Get-StlProp -Object $fieldRefusal -Name 'codes'
-      $fieldCodes = @(ConvertTo-StlJsonArray -Value $fieldCodesRaw)
+      $fieldCodes = ConvertTo-StlJsonArray -Value $fieldCodesRaw
       if ($fieldName.Trim() -eq '' -or $fieldOutcome.Trim() -eq '' -or $fieldCodesRaw -isnot [System.Array] -or $fieldCodes.Count -eq 0) { $fieldRefusalsOk = $false }
       foreach ($fieldCode in $fieldCodes) { if (('' + $fieldCode).Trim() -eq '') { $fieldRefusalsOk = $false } }
     }
@@ -343,7 +347,7 @@ function Test-StlW11ExecutionReport {
     $requestId = '' + (Get-StlProp -Object $execution -Name 'requestId')
     $inputs = Get-StlProp -Object $execution -Name 'inputs'
     $inputLineageRaw = Get-StlProp -Object $execution -Name 'inputLineage'
-    $inputLineage = @(ConvertTo-StlJsonArray -Value $inputLineageRaw)
+    $inputLineage = ConvertTo-StlJsonArray -Value $inputLineageRaw
     $inputCount = 0
     if ($null -ne $inputs) { $inputCount = $inputs.PSObject.Properties.Count }
     $lineageOk = ($inputLineageRaw -is [System.Array] -and $inputLineage.Count -gt 0 -and $inputCount -gt 0)
@@ -470,7 +474,7 @@ function Test-StlW11W10IdentityBinding {
     [ValidateNotNullOrEmpty()][string]$ExpectedListingId = 'IN:NSE:INFY:EQ:EQUITY'
   )
   $itemsRaw = Get-StlProp -Object $IdentityReport -Name 'items'
-  $items = @(ConvertTo-StlJsonArray -Value $itemsRaw)
+  $items = ConvertTo-StlJsonArray -Value $itemsRaw
   $targetSecurity = '' + (Get-StlProp -Object $Capture -Name 'InfySecurityId')
   $matchCount = 0
   $issuerId = ''
