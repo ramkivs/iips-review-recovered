@@ -39,7 +39,7 @@ jobs:
           Import-Module -Name Pester -RequiredVersion 5.7.1 -Force
           (Get-Module -Name Pester).Version.ToString()
 
-      - name: Run the STL static package suite
+      - name: Run the isolated W11 package-evidence regression
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
@@ -47,19 +47,53 @@ jobs:
             throw ('Expected Windows PowerShell 5.1, found ' + $PSVersionTable.PSVersion.ToString())
           }
           Import-Module -Name Pester -RequiredVersion 5.7.1 -Force
-          $testPath = '.\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1'
+          $testPath = '.\tools\windows\snapshot-to-live\STL-SCRIPTS-W11.Tests.ps1'
           $result = Invoke-Pester -Path $testPath -Output Detailed -PassThru
           if ($result.FailedCount -gt 0) {
+            $failureDetails = @(
+              foreach ($failure in @($result.Failed)) {
+                $name = [string]$failure.ExpandedName
+                if ($name -eq '') { $name = [string]$failure.Name }
+                $message = ''
+                if ($null -ne $failure.ErrorRecord -and $null -ne $failure.ErrorRecord.Exception) {
+                  $message = [string]$failure.ErrorRecord.Exception.Message
+                }
+                if ($message -eq '') { $message = [string]$failure }
+                ($name + ' :: ' + $message)
+              }
+            )
+            if ($failureDetails.Count -eq 0) { $failureDetails = @('Pester failed count: ' + $result.FailedCount) }
+            $details = $failureDetails -join ' | '
+            $escaped = $details.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+            Write-Output ('::error title=W11 Pester regression::' + $escaped)
+            Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value ('### W11 Pester failure' + "`r`n`r`n" + $details)
             throw ('Pester reported ' + $result.FailedCount + ' failed test(s).')
           }
 
-      - name: Run the isolated W11 package-evidence regression
+      - name: Run the STL static package suite
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           Import-Module -Name Pester -RequiredVersion 5.7.1 -Force
-          $testPath = '.\tools\windows\snapshot-to-live\STL-SCRIPTS-W11.Tests.ps1'
+          $testPath = '.\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1'
           $result = Invoke-Pester -Path $testPath -Output Detailed -PassThru
           if ($result.FailedCount -gt 0) {
+            $failureDetails = @(
+              foreach ($failure in @($result.Failed)) {
+                $name = [string]$failure.ExpandedName
+                if ($name -eq '') { $name = [string]$failure.Name }
+                $message = ''
+                if ($null -ne $failure.ErrorRecord -and $null -ne $failure.ErrorRecord.Exception) {
+                  $message = [string]$failure.ErrorRecord.Exception.Message
+                }
+                if ($message -eq '') { $message = [string]$failure }
+                ($name + ' :: ' + $message)
+              }
+            )
+            if ($failureDetails.Count -eq 0) { $failureDetails = @('Pester failed count: ' + $result.FailedCount) }
+            $details = $failureDetails -join ' | '
+            $escaped = $details.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+            Write-Output ('::error title=STL Pester suite::' + $escaped)
+            Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY -Value ('### STL Pester failure' + "`r`n`r`n" + $details)
             throw ('Pester reported ' + $result.FailedCount + ' failed test(s).')
           }
