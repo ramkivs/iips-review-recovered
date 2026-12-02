@@ -571,7 +571,9 @@ function Test-StlManifestFile {
   $mismatches = New-Object System.Collections.Generic.List[string]
   $missing = New-Object System.Collections.Generic.List[string]
   $verified = 0
-  $entries = ConvertTo-StlJsonArray -Value $manifest.files
+  # Always preserve collection cardinality: ConvertTo-StlJsonArray emits pipeline objects, so
+  # a one-file manifest otherwise collapses to a scalar and has no reliable .Count in PS 5.1.
+  $entries = @(ConvertTo-StlJsonArray -Value (Get-StlProp -Object $manifest -Name 'files'))
   foreach ($entry in $entries) {
     $full = Join-Path $packageDir $entry.path
     if (-not (Test-Path -LiteralPath $full)) { $missing.Add($entry.path); continue }

@@ -124,6 +124,9 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $manifestPayloadHash = ''
     if ($manifestPayloadExists) { $manifestPayloadHash = Get-StlSha256 -Path $manifestPayloadPath }
     $manifestDetail = ('ManifestId=' + (Get-StlProp -Object $manifestFromDisk -Name 'executionId') + '; ManifestWs=' + (Get-StlProp -Object $manifestFromDisk -Name 'workstream') + '; FileCountRaw=' + $manifestCountRaw + '; FileCountParsed=' + $manifestCountParsed + '; Files=' + $manifestFilesFromDisk.Count + '; EntryPath=' + $manifestEntryPath + '; EntryHash=' + $manifestEntryHash + '; PayloadExists=' + $manifestPayloadExists + '; PayloadHash=' + $manifestPayloadHash + '; VerifyOk=' + (Get-StlProp -Object $verifyFromDisk -Name 'Ok') + '; RecheckOk=' + $manifestRecheck.Ok + '; RecheckFiles=' + $manifestRecheck.FileCount + '; RecheckVerified=' + $manifestRecheck.Verified + '; Missing=' + (@($manifestRecheck.Missing) -join ',') + '; Mismatches=' + (@($manifestRecheck.Mismatches) -join ','))
+    $manifestRecheck.Ok | Should -Be $true -Because $manifestDetail
+    $manifestRecheck.FileCount | Should -Be 1 -Because 'single-file manifests retain collection cardinality in Windows PowerShell 5.1'
+    $manifestRecheck.Verified | Should -Be 1
 
     $evidence = & {
       param($Definition, $Root)
