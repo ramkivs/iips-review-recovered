@@ -420,7 +420,7 @@ function Get-StlW11PackageEvidence {
           $resultOk = ($pointerOk -and $resultIdOk -and $resultSeqOk -and $resultWorkstreamOk -and $resultPassOk)
           $manifestIdOk = (('' + (Get-StlProp -Object $manifest -Name 'executionId')) -ceq $executionId)
           $manifestWorkstreamOk = (('' + (Get-StlProp -Object $manifest -Name 'workstream')) -ceq $Workstream)
-          $manifestFiles = @(ConvertTo-StlJsonArray -Value (Get-StlProp -Object $manifest -Name 'files'))
+          $manifestFiles = ConvertTo-StlJsonArray -Value (Get-StlProp -Object $manifest -Name 'files')
           $manifestCountRaw = Get-StlProp -Object $manifest -Name 'fileCount'
           $manifestCount = 0
           $manifestCountParsed = $false

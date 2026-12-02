@@ -133,7 +133,7 @@ function ConvertTo-StlJsonArray {
   # array into the pipeline, so 0-item results became $null and singleton results became a
   # bare scalar in Windows PowerShell 5.1 (callers read .Count -> $null). -NoEnumerate fixes
   # empty, singleton and multi-item cases uniformly.
-  param([Parameter(Mandatory = $true)][AllowNull()][object]$Value)
+  param([Parameter(Mandatory = $true)][AllowNull()][AllowEmptyCollection()][object]$Value)
   if ($null -eq $Value) { Write-Output -NoEnumerate @(); return }
   if ($Value -is [System.Array]) { Write-Output -NoEnumerate $Value; return }
   Write-Output -NoEnumerate @($Value)
