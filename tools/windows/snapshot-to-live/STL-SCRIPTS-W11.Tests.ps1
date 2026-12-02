@@ -108,10 +108,11 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
       Get-StlW11PackageEvidence -EvidenceRoot $Root -Seq '06' -Workstream 'W09'
     } $script:PackageEvidenceDefinition $evidenceRoot
 
-    $evidence.Ok | Should -Be $true
-    $evidence.PointerOk | Should -Be $true
-    $evidence.ResultOk | Should -Be $true
-    $evidence.ManifestOk | Should -Be $true
+    $evidenceDetail = ('Ok=' + $evidence.Ok + '; PointerOk=' + $evidence.PointerOk + '; ResultOk=' + $evidence.ResultOk + '; ManifestOk=' + $evidence.ManifestOk + '; Problem=' + $evidence.Problem)
+    $evidence.Ok | Should -Be $true -Because $evidenceDetail
+    $evidence.PointerOk | Should -Be $true -Because $evidenceDetail
+    $evidence.ResultOk | Should -Be $true -Because $evidenceDetail
+    $evidence.ManifestOk | Should -Be $true -Because $evidenceDetail
     $evidence.ExecutionId | Should -Be $executionId
     $evidence.PackageDir | Should -Be $packageDir
   }
