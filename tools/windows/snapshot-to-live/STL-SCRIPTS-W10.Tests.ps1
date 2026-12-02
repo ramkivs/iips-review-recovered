@@ -258,15 +258,25 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (12 static tests)' {
     $ast = [System.Management.Automation.Language.Parser]::ParseFile($w10, [ref]$tokens, [ref]$errors)
     $fn = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-StlW10ExchangeFromListingId' }, $true) | Where-Object { $null -ne $_ })
     @($fn | Where-Object { $null -ne $_ }).Count | Should -Be 1 -Because 'the W10 script defines the canonical listing-ID parser'
-    $sb = [scriptblock]::Create(($fn | Where-Object { $null -ne $_ } | Select-Object -First 1).Extent.Text)
-    (& $sb -ListingId 'IN:NSE:INFY:EQ:EQUITY') | Should -Be 'NSE' -Because 'the captured INFY listing resolves to NSE'
-    (& $sb -ListingId 'IN:BSE:RELIANCE:EQ:EQUITY') | Should -Be 'BSE'
-    (& $sb -ListingId 'in:nse:infy:eq:equity') | Should -Be 'NSE' -Because 'the canonical parser trims and upper-cases'
-    (& $sb -ListingId 'IN:NSE:INFY') | Should -Be '' -Because 'a two-part listing id is INCOMPLETE - never defaulted'
-    (& $sb -ListingId 'XX:NSE:INFY:EQ:EQUITY') | Should -Be '' -Because 'a non-IN prefix is rejected'
-    (& $sb -ListingId 'IN:MCX:INFY:EQ:EQUITY') | Should -Be '' -Because 'an exchange outside the closed NSE/BSE vocabulary is rejected'
-    (& $sb -ListingId 'IN:NSE:INFY:XX:EQUITY') | Should -Be '' -Because 'an unknown series is rejected'
-    (& $sb -ListingId 'IN:NSE:INFY:EQ:WRONG') | Should -Be '' -Because 'an unknown instrument type is rejected'
+    # $fn[0].Extent.Text is the WHOLE 'function Get-StlW10ExchangeFromListingId { ... }' definition.
+    # Invoking THAT scriptblock only executes the definition statement: it emits no pipeline output,
+    # so '& $sb -ListingId ...' evaluates to $null (observed on the host). Dot-source the definition
+    # first (defining the function in the wrapper scope), then CALL it - the same pattern the W11
+    # harness uses for its extracted validators.
+    $fnText = ($fn | Where-Object { $null -ne $_ } | Select-Object -First 1).Extent.Text
+    $invokeListing = {
+      param($Definition, $ListingId)
+      . ([scriptblock]::Create($Definition))
+      Get-StlW10ExchangeFromListingId -ListingId $ListingId
+    }
+    (& $invokeListing $fnText 'IN:NSE:INFY:EQ:EQUITY') | Should -Be 'NSE' -Because 'the captured INFY listing resolves to NSE'
+    (& $invokeListing $fnText 'IN:BSE:RELIANCE:EQ:EQUITY') | Should -Be 'BSE'
+    (& $invokeListing $fnText 'in:nse:infy:eq:equity') | Should -Be 'NSE' -Because 'the canonical parser trims and upper-cases'
+    (& $invokeListing $fnText 'IN:NSE:INFY') | Should -Be '' -Because 'a two-part listing id is INCOMPLETE - never defaulted'
+    (& $invokeListing $fnText 'XX:NSE:INFY:EQ:EQUITY') | Should -Be '' -Because 'a non-IN prefix is rejected'
+    (& $invokeListing $fnText 'IN:MCX:INFY:EQ:EQUITY') | Should -Be '' -Because 'an exchange outside the closed NSE/BSE vocabulary is rejected'
+    (& $invokeListing $fnText 'IN:NSE:INFY:XX:EQUITY') | Should -Be '' -Because 'an unknown series is rejected'
+    (& $invokeListing $fnText 'IN:NSE:INFY:EQ:WRONG') | Should -Be '' -Because 'an unknown instrument type is rejected'
     # validation expressions present in the script (gate leg d validates all three values)
     $text | Should -Match '\$qIsin -match ' -Because 'ISIN grammar is validated'
     $text | Should -Match '\$qIsin -eq \$sidIsin' -Because 'ISIN is cross-checked against the securityId ISIN segment'
