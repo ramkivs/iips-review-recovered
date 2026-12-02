@@ -30,12 +30,11 @@
     06 W09       : 00 (produces its own fresh capture - independent of 02)
     07 W10       : 00, 02 (census cross-reference)
     08 W13       : 02, 04, 06 (exact capture + W06 observations are genuine inputs)
-    09 W11       : default Deps = 06 only - recording the verbatim outcome (refusal or report)
-                 is INDEPENDENT of W03/W05/W06/W10 and always runs when 06 PASSes;
-                 with -AttemptActualExecution the Deps become 02, 04, 05, 06, 07, because a
-                 SUCCESSFUL actual execution genuinely needs W03 actual data (B02), W05
-                 financial source/rights, W06 actual observations and a W10-sufficient
-                 issuer qualification (all currently absent -> refusal is the honest outcome)
+    09 W11       : default Deps = 06 + 07 - W09 capture plus verified W10 evidence proving
+                 refusal-only status for the captured Infosys issuer; no engine runner when
+                 W10 is qualified or its subject cannot be verified;
+                 with -AttemptActualExecution the Deps are 02, 04, 05, 06, 07, with W10
+                 explicitly bound to the captured portfolio revision and fully sufficient.
     10 W15       : 00 (independent: API + reports context 200 from the startup-script-supplied settings)
     11 W16       : 04, 06, 08 (observations + read cycles + W13 report are genuine inputs).
                  W16 does NOT hard-require W15 readback: the runner's --reports-artifacts and
@@ -79,7 +78,7 @@ $steps = @(
   @{ Seq = 6;  Script = '06-w09-readpath-verify.ps1';         Ws = 'W09';       Deps = @(0) },
   @{ Seq = 7;  Script = '07-w10-mapping-qualify.ps1';         Ws = 'W10';       Deps = @(0, 2) },
   @{ Seq = 8;  Script = '08-w13-valuation-verify.ps1';       Ws = 'W13';       Deps = @(2, 4, 6) },
-  @{ Seq = 9;  Script = '09-w11-execution.ps1';               Ws = 'W11';       Deps = @(6); DepsActual = @(2, 4, 5, 6, 7) },
+  @{ Seq = 9;  Script = '09-w11-execution.ps1';               Ws = 'W11';       Deps = @(6, 7); DepsActual = @(2, 4, 5, 6, 7) },
   @{ Seq = 10; Script = '10-w15-disposition-readback.ps1';    Ws = 'W15';       Deps = @(0) },
   @{ Seq = 11; Script = '11-w16-lineage-readback.ps1';        Ws = 'W16';       Deps = @(4, 6, 8); OptionalDeps = @(9, 10) },
   @{ Seq = 12; Script = '12-w17-browser-api-verify.ps1';      Ws = 'W17';       Deps = @(0, 6, 8) }
@@ -104,8 +103,8 @@ foreach ($s in $steps) {
   if ($s.Seq -lt $FromStep) { continue }
   if ($s.Seq -gt $ToStep) { break }
 
-  # effective deps: W11 refusal recording needs only 06; -AttemptActualExecution adds
-  # the genuine prerequisites of SUCCESSFUL actual execution (W03, W05, W06, W10)
+  # effective deps: W11 refusal recording needs 06 plus a verified W10 refusal-only subject;
+  # -AttemptActualExecution additionally requires W03, W05, W06 and sufficient revision-bound W10.
   $effectiveDeps = @($s.Deps)
   if ($AttemptActualExecution -and $s.Seq -eq 9) { $effectiveDeps = @($s.DepsActual) }
 

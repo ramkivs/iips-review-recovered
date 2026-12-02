@@ -45,9 +45,11 @@ Windows laptop**.
 Run everything in order: `RUN-ALL-STL.ps1` — **dependency-aware**: every step whose declared
 prerequisites PASS runs and is recorded; only genuine dependents of a non-PASS step are marked
 `SKIPPED-BLOCKED-UPSTREAM` (with the blocking step numbers) in
-`consolidated\master-checklist.json`. W11 (seq 9) runs with deps `[06]` by default — refusal
-recording is independent; `RUN-ALL-STL.ps1 -AttemptActualExecution` gates it on
-`[02, 04, 05, 06, 07]`. W16 (seq 11) keeps deps `[04, 06, 08]`; W11/W15 legs are optional
+`consolidated\master-checklist.json`. W11 (seq 9) uses deps `[06, 07]` by default: refusal-only
+recording requires a validated Step-06 capture and verified W10 insufficiency for the same
+Infosys issuer; if W10 is sufficient/unverified, the runner is not invoked. The opt-in
+`RUN-ALL-STL.ps1 -AttemptActualExecution` additionally requires `[02, 04, 05, 06, 07]` and exact
+W10 capture/revision binding. W16 (seq 11) keeps deps `[04, 06, 08]`; W11/W15 legs are optional
 (`OptionalDeps`), not blocking. The exact **first preflight command** (run alone first;
 `-NoExit` keeps the terminal open; preflight starts/modifies nothing):
 
