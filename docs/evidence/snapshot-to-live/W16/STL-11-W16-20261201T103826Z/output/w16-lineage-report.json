@@ -1,0 +1,103 @@
+{
+  "schema": "iips.w16.provenance-envelope/v1",
+  "note": "envelopes over host-captured artifacts; pair classification per adopted contract (§16.336); unknown stays unknown",
+  "envelopes": {
+    "W09_CAPTURE": {
+      "schema": "iips.w16.provenance-envelope/v1",
+      "producer": "W09_CAPTURE",
+      "artifactId": "DHAN_PORTFOLIO@4",
+      "chainRef": null,
+      "chainVersion": null,
+      "supersedes": null,
+      "sources": [
+        {
+          "kind": "CAPTURE",
+          "id": "DHAN_PORTFOLIO",
+          "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b"
+        }
+      ],
+      "revision": 4,
+      "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b",
+      "timestamps": {
+        "observedAt": null,
+        "receivedAt": null,
+        "evaluatedAt": null,
+        "createdAt": "2026-11-26T04:43:41.135Z"
+      },
+      "providerQualification": null,
+      "freshnessVerdict": null,
+      "sourceClassification": null,
+      "buildProvenance": {
+        "buildId": null,
+        "verification": "NOT_ATTESTED"
+      },
+      "missing": [],
+      "extensions": {
+        "capturedAt": "2026-11-26T04:43:41.135Z"
+      }
+    },
+    "W13_VALUATION": {
+      "schema": "iips.w16.provenance-envelope/v1",
+      "producer": "W13_VALUATION",
+      "artifactId": null,
+      "chainRef": null,
+      "chainVersion": null,
+      "supersedes": null,
+      "sources": [
+        {
+          "kind": "CAPTURE",
+          "id": "DHAN_PORTFOLIO",
+          "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b"
+        }
+      ],
+      "revision": 4,
+      "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b",
+      "timestamps": {
+        "observedAt": null,
+        "receivedAt": null,
+        "evaluatedAt": "2026-12-01T10:21:50.685Z",
+        "createdAt": "2026-11-26T04:43:41.135Z"
+      },
+      "providerQualification": null,
+      "freshnessVerdict": null,
+      "sourceClassification": null,
+      "buildProvenance": {
+        "buildId": null,
+        "verification": "NOT_ATTESTED"
+      },
+      "missing": [
+        "qualifiedObservations"
+      ],
+      "extensions": {
+        "positionCount": 65,
+        "valuedCount": 0,
+        "perPositionObservations": []
+      }
+    },
+    "W15_REPORTS": []
+  },
+  "pairs": [
+    {
+      "pair": "W09 capture cycle A vs cycle B",
+      "assessment": {
+        "classification": "INCOMPARABLE",
+        "reasons": [
+          "missing digest on at least one side"
+        ],
+        "delta": "UNKNOWN"
+      }
+    }
+  ],
+  "staleness": [
+    {
+      "rowDir": "holding_DHAN_PORTFOLIO_0031",
+      "assessment": {
+        "recordedVerdict": null,
+        "readTimeStatus": "UNKNOWN",
+        "ageSeconds": null,
+        "thresholdSeconds": null,
+        "classification": "UNKNOWN"
+      }
+    }
+  ]
+}

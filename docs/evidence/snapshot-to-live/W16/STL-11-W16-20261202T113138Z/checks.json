@@ -1,0 +1,32 @@
+[
+    {
+        "Id":  "inputs-present",
+        "Ok":  true,
+        "Detail":  "exact=True obs=True w13=True w11=False arts=True cycles=True"
+    },
+    {
+        "Id":  "w16-runner-exit-0",
+        "Ok":  true,
+        "Detail":  "stl-host-verify --mode w16 exit=0"
+    },
+    {
+        "Id":  "envelopes-present",
+        "Ok":  true,
+        "Detail":  "producer envelopes: W09_CAPTURE, W13_VALUATION, W15_REPORTS"
+    },
+    {
+        "Id":  "pair-classified",
+        "Ok":  true,
+        "Detail":  "pairs=1 classifications=UNCHANGED; classification consistent with the recorded comparison result"
+    },
+    {
+        "Id":  "staleness-verbatim",
+        "Ok":  true,
+        "Detail":  "staleness entries=1 recordedVerdicts=GOOD readTimeStatuses=STALE; recorded verdict preserved verbatim and distinct from read-time status"
+    },
+    {
+        "Id":  "inputs-attribution",
+        "Ok":  true,
+        "Detail":  "inputs attributed=6 roles=capture-exact,w13-report,reports-artifacts,w09-cycle-a,w09-cycle-b,w06-freshness:holding_DHAN_PORTFOLIO_0031; selected inputs traceable to originating execution packages"
+    }
+]

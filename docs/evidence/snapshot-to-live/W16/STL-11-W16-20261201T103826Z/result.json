@@ -1,0 +1,46 @@
+{
+    "executionId":  "STL-11-W16-20261201T103826Z",
+    "seq":  "11",
+    "workstream":  "W16",
+    "objective":  "Verify producer coverage, read-time staleness and actual artifact/readback comparison: W16 provenance envelopes over host-captured W09/W13/W11/W15 artifacts + pair classification + staleness.",
+    "result":  "FAIL",
+    "startedAtUtc":  "2026-12-01T10:38:26.041Z",
+    "finishedAtUtc":  "2026-12-01T10:38:30.655Z",
+    "irrCommit":  "43ee58b95530a5b501a09ac96a8fb22ea2febc8e",
+    "irrDirty":  true,
+    "ipdCommit":  "39c2a5e6198dd978935cdce958e9fa67e1ad9424",
+    "ipdDirty":  true,
+    "checks":  [
+                   {
+                       "Id":  "inputs-present",
+                       "Ok":  true,
+                       "Detail":  "exact=True obs=True w13=True w11=False arts=True cycles=True"
+                   },
+                   {
+                       "Id":  "w16-runner-exit-0",
+                       "Ok":  true,
+                       "Detail":  "stl-host-verify --mode w16 exit=0"
+                   },
+                   {
+                       "Id":  "envelopes-present",
+                       "Ok":  true,
+                       "Detail":  "producer envelopes: W09_CAPTURE, W13_VALUATION, W15_REPORTS"
+                   },
+                   {
+                       "Id":  "pair-classified",
+                       "Ok":  false,
+                       "Detail":  "pairs classified= (capture cycle A vs B -\u003e UNCHANGED expected for identical content)"
+                   },
+                   {
+                       "Id":  "staleness-verbatim",
+                       "Ok":  false,
+                       "Detail":  "staleness entries=; UNKNOWN never rendered as STALE: True"
+                   }
+               ],
+    "failedCheckCount":  2,
+    "diagnostics":  [
+
+                    ],
+    "downstreamNote":  "PASS completes the outstanding W16 technical and evidence verification over actual host artifacts (with B02-class capture). Feeds W16 acceptance review and W17 ACTUAL-mode inputs.",
+    "resumeRequirement":  "Run 04, 06, 08 first (and 09/10 for the W11/W15 envelope legs); frontend + iips-platform deps installed."
+}

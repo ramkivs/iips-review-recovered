@@ -1,0 +1,35 @@
+{
+    "executionId":  "STL-11-W16-20261202T113138Z",
+    "workstream":  "W16",
+    "createdAtUtc":  "2026-12-02T11:31:44.948Z",
+    "algorithm":  "SHA-256",
+    "note":  "auto-sealed at completion",
+    "fileCount":  5,
+    "files":  [
+                  {
+                      "path":  "checks.json",
+                      "bytes":  1161,
+                      "sha256":  "820fd74d442540cb7fa25f0ee382fc91c5e5bd0471188a7abb7884c8fceb9d3d"
+                  },
+                  {
+                      "path":  "execution.json",
+                      "bytes":  949,
+                      "sha256":  "8535a9f5af7141e857a66f9d9cc163ab7532b7649f3e4fd6fcdf68596c05fb39"
+                  },
+                  {
+                      "path":  "result.json",
+                      "bytes":  2679,
+                      "sha256":  "0a007915fa8c6a457bbdea56147e1406dc653f9828d6013aad5c77ac8d1fe433"
+                  },
+                  {
+                      "path":  "output\\w16-lineage-report.json",
+                      "bytes":  8794,
+                      "sha256":  "d90ac302cba542312ac42b5bee61b704df953b96fc66f4c6fa7e5f9081bd320e"
+                  },
+                  {
+                      "path":  "output\\w16-runner.log",
+                      "bytes":  292,
+                      "sha256":  "65774fb09d686eb8eece52194ca55c9236b212952c3c5323f761b77bb3034a85"
+                  }
+              ]
+}

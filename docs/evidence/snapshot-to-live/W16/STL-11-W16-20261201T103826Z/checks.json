@@ -1,0 +1,27 @@
+[
+    {
+        "Id":  "inputs-present",
+        "Ok":  true,
+        "Detail":  "exact=True obs=True w13=True w11=False arts=True cycles=True"
+    },
+    {
+        "Id":  "w16-runner-exit-0",
+        "Ok":  true,
+        "Detail":  "stl-host-verify --mode w16 exit=0"
+    },
+    {
+        "Id":  "envelopes-present",
+        "Ok":  true,
+        "Detail":  "producer envelopes: W09_CAPTURE, W13_VALUATION, W15_REPORTS"
+    },
+    {
+        "Id":  "pair-classified",
+        "Ok":  false,
+        "Detail":  "pairs classified= (capture cycle A vs B -\u003e UNCHANGED expected for identical content)"
+    },
+    {
+        "Id":  "staleness-verbatim",
+        "Ok":  false,
+        "Detail":  "staleness entries=; UNKNOWN never rendered as STALE: True"
+    }
+]

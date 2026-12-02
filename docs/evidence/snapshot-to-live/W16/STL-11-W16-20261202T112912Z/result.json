@@ -1,0 +1,26 @@
+{
+    "executionId":  "STL-11-W16-20261202T112912Z",
+    "seq":  "11",
+    "workstream":  "W16",
+    "objective":  "Verify producer coverage, read-time staleness and actual artifact/readback comparison: W16 provenance envelopes over host-captured W09/W13/W11/W15 artifacts + pair classification + staleness.",
+    "result":  "FAIL",
+    "startedAtUtc":  "2026-12-02T11:29:12.074Z",
+    "finishedAtUtc":  "2026-12-02T11:29:14.046Z",
+    "irrCommit":  "b17a4f888366d16b98ab40d7fe50ba80da725a65",
+    "irrDirty":  true,
+    "ipdCommit":  "94bdf05098f7cbf89f7c166489243b2589cb7f57",
+    "ipdDirty":  false,
+    "checks":  [
+                   {
+                       "Id":  "inputs-present",
+                       "Ok":  true,
+                       "Detail":  "exact=True obs=True w13=True w11=False arts=True cycles=True"
+                   }
+               ],
+    "failedCheckCount":  0,
+    "diagnostics":  [
+                        "exception: System.Management.Automation.SessionStateUnauthorizedAccessException / VariableNotWritable / Cannot overwrite variable PSEdition because it is read-only or constant."
+                    ],
+    "downstreamNote":  "PASS completes the outstanding W16 technical and evidence verification over actual host artifacts (with B02-class capture). Feeds W16 acceptance review and W17 ACTUAL-mode inputs.",
+    "resumeRequirement":  "Run 04, 06, 08 first (and 09/10 for the W11/W15 envelope legs); frontend + iips-platform deps installed."
+}

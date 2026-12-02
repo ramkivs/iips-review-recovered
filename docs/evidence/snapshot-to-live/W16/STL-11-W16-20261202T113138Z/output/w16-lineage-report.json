@@ -1,0 +1,226 @@
+{
+  "schema": "iips.w16.provenance-envelope/v1",
+  "note": "envelopes over host-captured artifacts; W09 cycles project the nested portfolio.* detail envelope (identical valid digests -> UNCHANGED; missing/invalid digests -> INCOMPARABLE); staleness preserves the recorded producer verdict verbatim and evaluates read-time status from validated timestamp evidence at the W16 evaluation time (UNKNOWN when insufficient); inputs attribute every selected source input to its originating execution package with SHA-256",
+  "evaluationTimeUtc": "2026-12-02T11:31:44.354Z",
+  "runner": {
+    "path": "C:\\tmp\\iips-review-recovered\\tools\\windows\\snapshot-to-live\\stl-host-verify.ts",
+    "sha256": "8539daeae448cfcddb2d57e80b7f59de06e9991eedea2b4fd0f38617a2d0415f",
+    "bytes": 28007,
+    "exists": true
+  },
+  "powershell": {
+    "version": "5.1.26100.9818",
+    "edition": "Desktop"
+  },
+  "inputs": [
+    {
+      "role": "capture-exact",
+      "path": "G:\\IIPS-Evidence\\snapshot-to-live\\06-W09\\STL-06-W09-20261126T044337Z\\output\\capture\\w11-dep1-capture-20261126T044340Z-7e23c7dd\\LOCAL-ONLY-DO-NOT-PUBLISH\\exact-owner-bound-portfolio-capture.json",
+      "sha256": "d2c6854a37b4f88de7547008d6e9eaed726e7094d34520493c628636ddf42e7c",
+      "bytes": 252931,
+      "exists": true,
+      "executionPackage": "G:/IIPS-Evidence/snapshot-to-live/06-W09/STL-06-W09-20261126T044337Z",
+      "executionId": "STL-06-W09-20261126T044337Z"
+    },
+    {
+      "role": "w13-report",
+      "path": "G:\\IIPS-Evidence\\snapshot-to-live\\08-W13\\STL-08-W13-20261201T164928Z\\output\\w13-valuation-report.json",
+      "sha256": "a849c2b7ed29783f5f8f041ff758f7c6ce3cd1ac3bc4074cf3440d0b331d2744",
+      "bytes": 30235,
+      "exists": true,
+      "executionPackage": "G:/IIPS-Evidence/snapshot-to-live/08-W13/STL-08-W13-20261201T164928Z",
+      "executionId": "STL-08-W13-20261201T164928Z"
+    },
+    {
+      "role": "reports-artifacts",
+      "path": "G:\\IIPS-Evidence\\snapshot-to-live\\10-W15\\STL-10-W15-20261128T103428Z\\output\\api-reports-artifacts.json",
+      "sha256": "4aef167a25e310b7c3f99baa60d8c2504e2f1e29dcab3623c1abf822a7ee538e",
+      "bytes": 84476,
+      "exists": true,
+      "executionPackage": "G:/IIPS-Evidence/snapshot-to-live/10-W15/STL-10-W15-20261128T103428Z",
+      "executionId": "STL-10-W15-20261128T103428Z"
+    },
+    {
+      "role": "w09-cycle-a",
+      "path": "G:\\IIPS-Evidence\\snapshot-to-live\\06-W09\\STL-06-W09-20261126T044337Z\\output\\read-cycles\\cycle-0\\detail.json",
+      "sha256": "021fd139b0c8b4a28a861a532e666e66087c1beb41d6704a32174c32e8b2a464",
+      "bytes": 38407,
+      "exists": true,
+      "executionPackage": "G:/IIPS-Evidence/snapshot-to-live/06-W09/STL-06-W09-20261126T044337Z",
+      "executionId": "STL-06-W09-20261126T044337Z"
+    },
+    {
+      "role": "w09-cycle-b",
+      "path": "G:\\IIPS-Evidence\\snapshot-to-live\\06-W09\\STL-06-W09-20261126T044337Z\\output\\read-cycles\\cycle-1\\detail.json",
+      "sha256": "021fd139b0c8b4a28a861a532e666e66087c1beb41d6704a32174c32e8b2a464",
+      "bytes": 38407,
+      "exists": true,
+      "executionPackage": "G:/IIPS-Evidence/snapshot-to-live/06-W09/STL-06-W09-20261126T044337Z",
+      "executionId": "STL-06-W09-20261126T044337Z"
+    },
+    {
+      "role": "w06-freshness:holding_DHAN_PORTFOLIO_0031",
+      "path": "G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations\\holding_DHAN_PORTFOLIO_0031\\freshness-response.json",
+      "sha256": "5d9a8f578ce0ed59eb73901890b3d704d562d40c8c176c2791940919482b2fd5",
+      "bytes": 900,
+      "exists": true,
+      "executionPackage": "G:/IIPS-Evidence/snapshot-to-live/04-W06/STL-04-W06-20261201T095308Z",
+      "executionId": "STL-04-W06-20261201T095308Z"
+    }
+  ],
+  "missingRequired": [],
+  "absentOptionals": [
+    "w11-report"
+  ],
+  "unreadableInputs": [],
+  "envelopes": {
+    "W09_CAPTURE": {
+      "schema": "iips.w16.provenance-envelope/v1",
+      "producer": "W09_CAPTURE",
+      "artifactId": "DHAN_PORTFOLIO@4",
+      "chainRef": null,
+      "chainVersion": null,
+      "supersedes": null,
+      "sources": [
+        {
+          "kind": "CAPTURE",
+          "id": "DHAN_PORTFOLIO",
+          "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b"
+        }
+      ],
+      "revision": 4,
+      "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b",
+      "timestamps": {
+        "observedAt": null,
+        "receivedAt": null,
+        "evaluatedAt": null,
+        "createdAt": "2026-11-26T04:43:41.135Z"
+      },
+      "providerQualification": null,
+      "freshnessVerdict": null,
+      "sourceClassification": null,
+      "buildProvenance": {
+        "buildId": null,
+        "verification": "NOT_ATTESTED"
+      },
+      "missing": [],
+      "extensions": {
+        "capturedAt": "2026-11-26T04:43:41.135Z"
+      }
+    },
+    "W13_VALUATION": {
+      "schema": "iips.w16.provenance-envelope/v1",
+      "producer": "W13_VALUATION",
+      "artifactId": null,
+      "chainRef": null,
+      "chainVersion": null,
+      "supersedes": null,
+      "sources": [
+        {
+          "kind": "CAPTURE",
+          "id": "DHAN_PORTFOLIO",
+          "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b"
+        },
+        {
+          "kind": "QUOTE_OBSERVATION",
+          "id": "ISIN:INE009A01021:EQ",
+          "digest": "94615b72fb811f8270dabe7133520bf67dd87fb679fcc00447b0ab4548fad387"
+        }
+      ],
+      "revision": 4,
+      "digest": "5c53e6ba269c1709d5598c8d5a448cd459b575317071a03f7905cbcde4b13e5b",
+      "timestamps": {
+        "observedAt": "2026-12-01T09:44:51.000Z",
+        "receivedAt": "2026-12-01T09:53:15.006Z",
+        "evaluatedAt": "2026-12-01T16:49:34.631Z",
+        "createdAt": "2026-11-26T04:43:41.135Z"
+      },
+      "providerQualification": "SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED",
+      "freshnessVerdict": "GOOD",
+      "sourceClassification": "CANONICAL_MARKET_DATA",
+      "buildProvenance": {
+        "buildId": null,
+        "verification": "NOT_ATTESTED"
+      },
+      "missing": [],
+      "extensions": {
+        "positionCount": 65,
+        "valuedCount": 1,
+        "perPositionObservations": [
+          {
+            "securityId": "ISIN:INE009A01021:EQ",
+            "asOf": "2026-12-01T09:44:51.000Z",
+            "receivedAt": "2026-12-01T09:53:15.006Z",
+            "evaluatedAt": "2026-12-01T09:53:15.006Z",
+            "freshnessVerdict": "GOOD",
+            "lineageHash": "94615b72fb811f8270dabe7133520bf67dd87fb679fcc00447b0ab4548fad387"
+          }
+        ]
+      }
+    },
+    "W15_REPORTS": []
+  },
+  "pairs": [
+    {
+      "pair": "W09 capture cycle A vs cycle B",
+      "sourceFiles": {
+        "a": "G:\\IIPS-Evidence\\snapshot-to-live\\06-W09\\STL-06-W09-20261126T044337Z\\output\\read-cycles\\cycle-0\\detail.json",
+        "b": "G:\\IIPS-Evidence\\snapshot-to-live\\06-W09\\STL-06-W09-20261126T044337Z\\output\\read-cycles\\cycle-1\\detail.json"
+      },
+      "inputs": {
+        "digestAPresent": true,
+        "digestBPresent": true,
+        "contentDigestsEqual": true,
+        "positionDelta": 0,
+        "revisionA": 4,
+        "revisionB": 4,
+        "holdingsA": 65,
+        "holdingsB": 65,
+        "portfolioIdsConsistent": true,
+        "createdAtBasis": "portfolio.lastUpdated"
+      },
+      "assessment": {
+        "classification": "UNCHANGED",
+        "reasons": [
+          "content digests equal"
+        ],
+        "delta": "NONE"
+      }
+    }
+  ],
+  "staleness": [
+    {
+      "rowDir": "holding_DHAN_PORTFOLIO_0031",
+      "sourceFile": "G:\\IIPS-Evidence\\snapshot-to-live\\04-W06\\STL-04-W06-20261201T095308Z\\output\\observations\\holding_DHAN_PORTFOLIO_0031\\freshness-response.json",
+      "kind": "ok",
+      "recorded": {
+        "verdict": "GOOD",
+        "asOf": "2026-12-01T09:44:51.000Z",
+        "receivedAt": "2026-12-01T09:53:15.006Z",
+        "evaluatedAt": "2026-12-01T09:53:15.055Z",
+        "observationEvaluatedAt": "2026-12-01T09:53:15.006Z",
+        "ageSeconds": 504.055,
+        "thresholdSeconds": 900,
+        "timestampEvidence": "VALID",
+        "cacheState": "CURRENT",
+        "domain": "D01_QUOTES",
+        "eligibleForUse": true
+      },
+      "readTime": {
+        "evaluationTimeUtc": "2026-12-02T11:31:44.354Z",
+        "basis": "W16 evaluation time minus producer asOf (timestampEvidence=VALID), compared against thresholdSeconds",
+        "validatedTimestamp": "2026-12-01T09:44:51.000Z",
+        "ageSecondsAtRead": 92813.354,
+        "insufficientEvidenceReason": null
+      },
+      "assessment": {
+        "recordedVerdict": "GOOD",
+        "readTimeStatus": "STALE",
+        "ageSeconds": 92813.354,
+        "thresholdSeconds": 900,
+        "classification": "LIVE"
+      },
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+    "executionId":  "STL-11-W16-20261202T113138Z",
+    "seq":  "11",
+    "workstream":  "W16",
+    "objective":  "Verify producer coverage, read-time staleness and actual artifact/readback comparison: W16 provenance envelopes over host-captured W09/W13/W11/W15 artifacts + pair classification + staleness.",
+    "startedAtUtc":  "2026-12-02T11:31:38.258Z",
+    "evidenceRoot":  "G:\\IIPS-Evidence",
+    "packageDir":  "G:\\IIPS-Evidence\\snapshot-to-live\\11-W16\\STL-11-W16-20261202T113138Z",
+    "irrRoot":  "C:\\tmp\\iips-review-recovered",
+    "irrCommit":  "b17a4f888366d16b98ab40d7fe50ba80da725a65",
+    "irrDirty":  true,
+    "ipdRoot":  "H:\\IIPS\\iips-production-market-data",
+    "ipdCommit":  "94bdf05098f7cbf89f7c166489243b2589cb7f57",
+    "ipdDirty":  false,
+    "ipdRevisionOk":  true,
+    "apiBaseUrl":  "http://127.0.0.1:8787",
+    "portfolioId":  "",
+    "machine":  "DESKTOP-NO0NHTP",
+    "userName":  "USER"
+}
