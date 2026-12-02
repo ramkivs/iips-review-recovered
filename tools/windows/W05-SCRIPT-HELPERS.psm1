@@ -84,6 +84,7 @@ function Get-W05Prop {
     the behaviour is identical in strict and non-strict windows (standalone W05 runs were
     unaffected only because they ran non-strict).
   #>
+  [CmdletBinding()]
   param(
     [Parameter(Mandatory = $true)][AllowNull()][object]$Object,
     [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Name
@@ -93,7 +94,9 @@ function Get-W05Prop {
     $property = $Object.PSObject.Properties[$Name]
     if ($null -ne $property) { $value = $property.Value }
   }
-  Write-Output -NoEnumerate $value
+  # Use the cmdlet output API so arrays and nested PSCustomObjects retain their exact shape
+  # on both Windows PowerShell 5.1 and PowerShell 7, without relying on pipeline enumeration.
+  $PSCmdlet.WriteObject($value, $false)
 }
 
 function Get-W05ResponseShape {
@@ -473,6 +476,7 @@ function ConvertTo-W05CensusRows {
       the bundle records both facts side by side instead of conflating them.
     Items are `ConvertFrom-Json` shaped (PSCustomObject), as served by the identities route.
   #>
+  [CmdletBinding()]
   param(
     [Parameter(Mandatory = $true)][AllowEmptyCollection()]$Items,
     [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$PortfolioId,
@@ -572,12 +576,13 @@ function ConvertTo-W05CensusRows {
       $rows += [pscustomobject]$row
     }
   }
-  Write-Output -NoEnumerate ([pscustomobject]@{
-    Rows                = $rows
-    Excluded            = $excluded
-    Uncategorized       = $uncategorized
-    MissingRevisionRows = $missingRevision
-    DivergentRows       = $divergent
+  $result = [pscustomobject]@{
+    Rows                = [object[]]$rows
+    Excluded            = [object[]]$excluded
+    Uncategorized       = [string[]]$uncategorized
+    MissingRevisionRows = [string[]]$missingRevision
+    DivergentRows       = [string[]]$divergent
     CategoryCounts      = $categoryCounts
-  })
+  }
+  $PSCmdlet.WriteObject($result, $false)
 }
