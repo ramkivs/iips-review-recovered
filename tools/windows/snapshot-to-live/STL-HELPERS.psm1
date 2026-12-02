@@ -83,10 +83,39 @@ function Get-StlProp {
 }
 
 function Read-StlJson {
+  # Parse a JSON document and return its value as ONE pipeline item of its own type:
+  #   object root        -> the object itself
+  #   JSON array root    -> the array itself as ONE item (empty and singleton arrays included)
+  #   JSON literal null  -> nothing (caller sees $null)
+  #   empty file         -> nothing (caller sees $null)
+  #
+  # Windows PowerShell 5.1 regression note (host failure: manifest-verify.json Ok=true read back
+  # as ManifestVerifyOk=$false; accepted-capture discovery "not found"; coverage route
+  # "ROUTE_UNAVAILABLE"): 5.1's Write-Output binds InputObject as PSObject[] and passes it
+  # through under -NoEnumerate, so a scalar (non-collection) argument comes out as a
+  # ONE-ELEMENT ARRAY. Member access still works via member enumeration (so Result/Revision
+  # looked fine) while every $x.PSObject.Properties['name'] existence guard reads as absent.
+  # Upstream fixed this only in PowerShell 6.2 (issues #5122/#5955/#9069; the PSObject[]
+  # typing was inherited from Windows PowerShell itself); 5.1 needs scalars emitted with a
+  # plain write. Keep -NoEnumerate exclusively for genuine collections.
+  # See docs/snapshot-to-live-runbooks/00-MASTER-RUNBOOK.md section 6x for the evidence trail.
   param([Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Path)
   $text = Get-Content -LiteralPath $Path -Raw
+  if ($null -eq $text) { return }
+  $trimmed = $text.TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n")
+  if ($trimmed -eq '') { return }
+  if ($trimmed.StartsWith('[')) {
+    # JSON array root: ConvertFrom-Json unrolls the elements into the pipeline on every
+    # supported PowerShell, so collect them with @(...) to keep empty and singleton
+    # arrays as arrays, then emit the array as ONE item.
+    $items = @(ConvertFrom-Json -InputObject $text)
+    Write-Output -NoEnumerate $items
+    return
+  }
+  if ($trimmed.TrimEnd(' ', "`t", "`r", "`n") -ceq 'null') { return }
   $value = ConvertFrom-Json -InputObject $text
-  Write-Output -NoEnumerate $value
+  if ($null -eq $value) { return }
+  Write-Output $value
 }
 
 function Write-StlUtf8NoBom {
@@ -100,12 +129,14 @@ function Write-StlUtf8NoBom {
 }
 
 function ConvertTo-StlJsonArray {
-  # Enumerate collection members; callers capture with @() to normalize zero, one, or many
-  # values without introducing an extra nested array in Windows PowerShell 5.1.
+  # Return a REAL array as ONE pipeline item. Write-Output without -NoEnumerate unrolls the
+  # array into the pipeline, so 0-item results became $null and singleton results became a
+  # bare scalar in Windows PowerShell 5.1 (callers read .Count -> $null). -NoEnumerate fixes
+  # empty, singleton and multi-item cases uniformly.
   param([Parameter(Mandatory = $true)][AllowNull()][AllowEmptyCollection()][object]$Value)
-  if ($null -eq $Value) { return }
-  if ($Value -is [System.Array]) { Write-Output $Value; return }
-  Write-Output $Value
+  if ($null -eq $Value) { Write-Output -NoEnumerate @(); return }
+  if ($Value -is [System.Array]) { Write-Output -NoEnumerate $Value; return }
+  Write-Output -NoEnumerate @($Value)
 }
 
 function ConvertTo-StlProcessArg {

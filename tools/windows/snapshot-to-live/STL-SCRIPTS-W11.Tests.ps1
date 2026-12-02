@@ -38,19 +38,19 @@ BeforeAll {
 }
 
 Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
-  It 'normalizes empty, singleton, and multiple JSON arrays without nesting their members' {
+  It 'preserves empty, singleton, and multiple JSON arrays as flat arrays in Windows PowerShell 5.1' {
     $emptyInput = [System.Array]::CreateInstance([object], 0)
-    $emptyEntries = @(ConvertTo-StlJsonArray -Value $emptyInput)
+    $emptyEntries = ConvertTo-StlJsonArray -Value $emptyInput
     $emptyEntries.Count | Should -Be 0
 
     $singleEntry = [pscustomobject]@{ path = 'single.txt' }
-    $singleEntries = @(ConvertTo-StlJsonArray -Value ([object[]]@($singleEntry)))
+    $singleEntries = ConvertTo-StlJsonArray -Value ([object[]]@($singleEntry))
     $singleEntries.Count | Should -Be 1
     ($singleEntries[0] -is [System.Array]) | Should -Be $false
     (Get-StlProp -Object $singleEntries[0] -Name 'path') | Should -Be 'single.txt'
 
     $secondEntry = [pscustomobject]@{ path = 'second.txt' }
-    $multipleEntries = @(ConvertTo-StlJsonArray -Value ([object[]]@($singleEntry, $secondEntry)))
+    $multipleEntries = ConvertTo-StlJsonArray -Value ([object[]]@($singleEntry, $secondEntry))
     $multipleEntries.Count | Should -Be 2
     ($multipleEntries[0] -is [System.Array]) | Should -Be $false
     ($multipleEntries[1] -is [System.Array]) | Should -Be $false
@@ -194,7 +194,7 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $roundTripExecutionId -match $executionIdPattern | Should -Be $true -Because 'the JSON round-trip id must still satisfy the unchanged W11 pattern'
 
     $manifestFromDisk = Read-StlJson -Path (Join-Path $packageDir 'manifest.json')
-    $manifestFilesFromDisk = @(ConvertTo-StlJsonArray -Value (Get-StlProp -Object $manifestFromDisk -Name 'files'))
+    $manifestFilesFromDisk = ConvertTo-StlJsonArray -Value (Get-StlProp -Object $manifestFromDisk -Name 'files')
     $manifestCountRaw = Get-StlProp -Object $manifestFromDisk -Name 'fileCount'
     $manifestCountFromDisk = 0
     $manifestCountParsed = [int]::TryParse(('' + $manifestCountRaw), [ref]$manifestCountFromDisk)
