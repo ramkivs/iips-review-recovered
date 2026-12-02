@@ -57,6 +57,31 @@ function Get-StlSha256 {
   Write-Output $hash.Hash.ToLowerInvariant()
 }
 
+function Get-StlProp {
+  <#
+  .SYNOPSIS
+    Strict-mode-safe optional property read on a parsed-JSON object.
+
+  .DESCRIPTION
+    Root-cause fix for the 2026-11-29 W04 failures (STL-03-W04-20261129T121416Z): the operator
+    runs STL through a Set-StrictMode -Version Latest wrapper (CAP03 corrected-execution
+    pattern), and strict mode propagates into child scopes such as the embedded W05-STEP1
+    invocation. A direct `$obj.someKey` on a ConvertFrom-Json PSCustomObject lacking `someKey`
+    then THROWS PropertyNotFoundException instead of returning $null. Get-StlProp reads via
+    PSObject.Properties and returns $null for an absent key under ANY strict-mode setting.
+  #>
+  param(
+    [Parameter(Mandatory = $true)][AllowNull()][object]$Object,
+    [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Name
+  )
+  $value = $null
+  if ($null -ne $Object) {
+    $property = $Object.PSObject.Properties[$Name]
+    if ($null -ne $property) { $value = $property.Value }
+  }
+  Write-Output -NoEnumerate $value
+}
+
 function Read-StlJson {
   param([Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Path)
   $text = Get-Content -LiteralPath $Path -Raw

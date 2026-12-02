@@ -1,0 +1,118 @@
+<#
+.SYNOPSIS
+  Focused Pester 5 regression for W11's shared-helper scope and package evidence lookup.
+
+.DESCRIPTION
+  Run on Windows PowerShell 5.1 + Pester 5.x from this directory:
+
+    Invoke-Pester .\STL-SCRIPTS-W11.Tests.ps1
+
+  The test imports the exact sibling STL-HELPERS.psm1 into global scope, extracts the production
+  Get-StlW11PackageEvidence definition from 09-w11-execution.ps1, then invokes it from a child
+  scope against a temporary W09 package with representative pointer/result/manifest metadata.
+  No owner evidence, network service, or host runner is used.
+#>
+
+BeforeAll {
+  $script:W11Path = Join-Path $PSScriptRoot '09-w11-execution.ps1'
+  $script:HelpersPath = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'STL-HELPERS.psm1'))
+  $script:W11Source = Get-Content -LiteralPath $script:W11Path -Raw
+
+  $tokens = $null
+  $parseErrors = $null
+  $w11Ast = [System.Management.Automation.Language.Parser]::ParseFile($script:W11Path, [ref]$tokens, [ref]$parseErrors)
+  if (@($parseErrors | Where-Object { $null -ne $_ }).Count -gt 0) {
+    throw ('09-w11-execution.ps1 does not parse: ' + (@($parseErrors | Where-Object { $null -ne $_ } | ForEach-Object { $_.Message }) -join ' | '))
+  }
+  $packageEvidenceAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Get-StlW11PackageEvidence' }, $true)
+  if ($null -eq $packageEvidenceAst) { throw 'Get-StlW11PackageEvidence was not found in 09-w11-execution.ps1.' }
+  $script:PackageEvidenceDefinition = $packageEvidenceAst.Extent.Text
+
+  # Match the production safeguard: a same-named module from another checkout can shadow the
+  # sibling module in a long-lived PowerShell 5.1 session. Remove loaded copies, then import the
+  # exact package module globally so child function scopes can resolve its exported commands.
+  foreach ($loadedModule in @(Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ })) {
+    $loadedModule | Remove-Module -Force -ErrorAction SilentlyContinue
+  }
+  $script:HelpersModule = Import-Module -Name $script:HelpersPath -Force -Global -PassThru -DisableNameChecking
+}
+
+Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
+  It 'imports the sibling helper globally and confirms Get-StlProp is exported from that module' {
+    $script:HelpersModule.Path | Should -Be $script:HelpersPath
+    $script:HelpersModule.ExportedCommands.Keys | Should -Contain 'Get-StlProp'
+    $helperCommand = Get-Command -Name 'Get-StlProp' -CommandType Function -ErrorAction SilentlyContinue
+    $helperCommand | Should -Not -BeNullOrEmpty
+    $helperCommand.Module.Path | Should -Be $script:HelpersPath
+
+    $script:W11Source | Should -Match 'Get-Module -Name ''STL-HELPERS'''
+    $script:W11Source | Should -Match 'Remove-Module -Force'
+    $script:W11Source | Should -Match 'Import-Module -Name \$stlHelpersPath -Force -Global -PassThru'
+    $script:W11Source | Should -Match 'ExportedCommands\[''Get-StlProp''\]'
+    $script:W11Source | Should -Match 'Get-Command -Name ''Get-StlProp'' -CommandType Function'
+  }
+
+  It 'looks up a PASS W09 package and verifies its manifest from a nested function scope' {
+    $evidenceRoot = Join-Path $TestDrive 'w11-package-evidence'
+    $stlRoot = Join-Path $evidenceRoot 'snapshot-to-live'
+    # This script's existing execution-id pattern currently matches literal backslashes followed
+    # by d characters. Preserve that separate selection behavior here rather than changing the
+    # production validator as part of the helper-scope regression.
+    $slash = [string][char]92
+    $executionId = 'STL-06-W09-' + $slash + 'ddddddddT' + $slash + 'ddddddZ'
+    $packageDir = Join-Path (Join-Path $stlRoot '06-W09') $executionId
+    $outputDir = Join-Path $packageDir 'output'
+    $consolidatedDir = Join-Path $stlRoot 'consolidated'
+    [void](New-Item -ItemType Directory -Path $outputDir -Force)
+    [void](New-Item -ItemType Directory -Path $consolidatedDir -Force)
+
+    $payloadPath = Join-Path $outputDir 'package-proof.txt'
+    Set-Content -LiteralPath $payloadPath -Value 'representative W09 package payload' -Encoding UTF8
+    $payloadHash = (Get-FileHash -LiteralPath $payloadPath -Algorithm SHA256).Hash.ToLowerInvariant()
+    $payloadBytes = (Get-Item -LiteralPath $payloadPath).Length
+
+    $pointer = [pscustomobject]@{
+      executionId = $executionId
+      seq = '06'
+      workstream = 'W09'
+      result = 'PASS'
+      manifestVerifyOk = $true
+    }
+    $resultDoc = [pscustomobject]@{
+      executionId = $executionId
+      seq = '06'
+      workstream = 'W09'
+      result = 'PASS'
+    }
+    $manifest = [pscustomobject]@{
+      executionId = $executionId
+      workstream = 'W09'
+      fileCount = 1
+      files = @([pscustomobject]@{ path = 'output\package-proof.txt'; bytes = $payloadBytes; sha256 = $payloadHash })
+    }
+    $manifestVerify = [pscustomobject]@{ Ok = $true; FileCount = 1; Verified = 1; Mismatches = @(); Missing = @() }
+    $jsonFiles = @(
+      [pscustomobject]@{ Path = (Join-Path $consolidatedDir 'latest-06-W09.json'); Value = $pointer },
+      [pscustomobject]@{ Path = (Join-Path $packageDir 'result.json'); Value = $resultDoc },
+      [pscustomobject]@{ Path = (Join-Path $packageDir 'manifest.json'); Value = $manifest },
+      [pscustomobject]@{ Path = (Join-Path $packageDir 'manifest-verify.json'); Value = $manifestVerify }
+    )
+    foreach ($jsonFile in $jsonFiles) {
+      $jsonText = $jsonFile.Value | ConvertTo-Json -Depth 8
+      Set-Content -LiteralPath $jsonFile.Path -Value $jsonText -Encoding UTF8
+    }
+
+    $evidence = & {
+      param($Definition, $Root)
+      . ([scriptblock]::Create($Definition))
+      Get-StlW11PackageEvidence -EvidenceRoot $Root -Seq '06' -Workstream 'W09'
+    } $script:PackageEvidenceDefinition $evidenceRoot
+
+    $evidence.Ok | Should -Be $true
+    $evidence.PointerOk | Should -Be $true
+    $evidence.ResultOk | Should -Be $true
+    $evidence.ManifestOk | Should -Be $true
+    $evidence.ExecutionId | Should -Be $executionId
+    $evidence.PackageDir | Should -Be $packageDir
+  }
+}

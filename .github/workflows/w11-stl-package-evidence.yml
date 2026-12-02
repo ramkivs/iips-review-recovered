@@ -1,0 +1,65 @@
+name: W11 STL package-evidence regression (PowerShell 5.1)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/w11-stl-package-evidence.yml'
+      - 'tools/windows/snapshot-to-live/09-w11-execution.ps1'
+      - 'tools/windows/snapshot-to-live/STL-HELPERS.psm1'
+      - 'tools/windows/snapshot-to-live/STL-SCRIPTS.Tests.ps1'
+      - 'tools/windows/snapshot-to-live/STL-SCRIPTS-W11.Tests.ps1'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/w11-stl-package-evidence.yml'
+      - 'tools/windows/snapshot-to-live/09-w11-execution.ps1'
+      - 'tools/windows/snapshot-to-live/STL-HELPERS.psm1'
+      - 'tools/windows/snapshot-to-live/STL-SCRIPTS.Tests.ps1'
+      - 'tools/windows/snapshot-to-live/STL-SCRIPTS-W11.Tests.ps1'
+
+permissions:
+  contents: read
+
+jobs:
+  w11-package-evidence:
+    name: Windows PowerShell 5.1 · W11 package lookup
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact commit under test
+        uses: actions/checkout@v4
+
+      - name: Install Pester 5
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -SkipPublisherCheck
+          Import-Module -Name Pester -RequiredVersion 5.7.1 -Force
+          (Get-Module -Name Pester).Version.ToString()
+
+      - name: Run the STL static package suite
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) {
+            throw ('Expected Windows PowerShell 5.1, found ' + $PSVersionTable.PSVersion.ToString())
+          }
+          Import-Module -Name Pester -RequiredVersion 5.7.1 -Force
+          $testPath = '.\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1'
+          $result = Invoke-Pester -Path $testPath -Output Detailed -PassThru
+          if ($result.FailedCount -gt 0) {
+            throw ('Pester reported ' + $result.FailedCount + ' failed test(s).')
+          }
+
+      - name: Run the isolated W11 package-evidence regression
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Import-Module -Name Pester -RequiredVersion 5.7.1 -Force
+          $testPath = '.\tools\windows\snapshot-to-live\STL-SCRIPTS-W11.Tests.ps1'
+          $result = Invoke-Pester -Path $testPath -Output Detailed -PassThru
+          if ($result.FailedCount -gt 0) {
+            throw ('Pester reported ' + $result.FailedCount + ' failed test(s).')
+          }

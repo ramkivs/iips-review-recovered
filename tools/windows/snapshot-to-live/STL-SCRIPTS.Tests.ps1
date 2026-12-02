@@ -33,7 +33,7 @@
     P0  every .ps1/.psm1 parses with ZERO errors via [System.Management.Automation.Language.Parser]
         (the real PowerShell parser - structural scans are not a substitute); failures are
         aggregated with file name and line number
-    P0b STL-HELPERS.psm1 imports and exports all 30 shared helper functions
+    P0b STL-HELPERS.psm1 imports and exports all 31 shared helper functions
     R1  no line may START with else / elseif / finally (all package files)
     R2  no 'exit' statement at line start (all package files)
     R3  no 'switch' statement at line start (all package files)
@@ -94,7 +94,7 @@ BeforeAll {
   Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ } | Remove-Module -Force -ErrorAction SilentlyContinue
   $script:StlModule = Import-Module -Name (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force -PassThru -DisableNameChecking
   $script:ExpectedHelpers = @(
-    'Add-StlCheck', 'IIf-StlStr', 'Get-StlSha256', 'Read-StlJson', 'Write-StlUtf8NoBom',
+    'Add-StlCheck', 'IIf-StlStr', 'Get-StlSha256', 'Get-StlProp', 'Read-StlJson', 'Write-StlUtf8NoBom',
     'ConvertTo-StlJsonArray', 'ConvertTo-StlProcessArg', 'Resolve-StlExecutablePath',
     'Invoke-StlNative', 'Start-StlNativeProcess', 'Get-StlNodeExe', 'Get-StlNpxCliJs',
     'Invoke-StlNpx', 'Get-StlPythonExe', 'Get-StlHttp', 'Get-StlGitRevision',
@@ -138,7 +138,7 @@ Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverag
     $failures.Count | Should -Be 0 -Because ('parser errors: ' + ($failures -join ' | '))
   }
 
-  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 30 shared helpers from THIS package dir (no stale same-named module shadow)' {
+  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 31 shared helpers from THIS package dir (no stale same-named module shadow)' {
     # regression assertion: the loaded module must be the sibling file of this test file's
     # directory - if an old module from another extraction path is loaded, exports are stale
     # and every helper-calling It fails with CommandNotFoundException
@@ -146,8 +146,8 @@ Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverag
     foreach ($h in @($script:ExpectedHelpers | Where-Object { $null -ne $_ })) {
       $script:ExportedFunctions | Should -Contain $h
     }
-    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 30
-    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 30
+    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 31
+    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 31
   }
 
   It 'R1-R4: no else/elseif/finally/switch/exit at line starts, no Invoke-Expression, no Write-Host (all 17 files, violations aggregated)' {

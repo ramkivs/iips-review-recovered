@@ -56,7 +56,24 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-Import-Module (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force
+
+# Get-StlW11PackageEvidence depends on Get-StlProp from STL-HELPERS.psm1. Import the exact
+# sibling module globally so its exported commands are visible from W11's function scopes, and
+# evict a same-named helper imported from another checkout/package before loading this file.
+$stlHelpersPath = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'STL-HELPERS.psm1'))
+$loadedStlHelpers = @(Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ })
+foreach ($loadedStlHelper in $loadedStlHelpers) {
+  $loadedPath = ''
+  if ($null -ne $loadedStlHelper.Path -and $loadedStlHelper.Path -ne '') { $loadedPath = [System.IO.Path]::GetFullPath($loadedStlHelper.Path) }
+  if ($loadedPath -ine $stlHelpersPath) { $loadedStlHelper | Remove-Module -Force -ErrorAction SilentlyContinue }
+}
+$script:StlHelpersModule = Import-Module -Name $stlHelpersPath -Force -Global -PassThru -DisableNameChecking
+$stlGetPropExport = $null
+if ($null -ne $script:StlHelpersModule) { $stlGetPropExport = $script:StlHelpersModule.ExportedCommands['Get-StlProp'] }
+$stlGetPropCommand = Get-Command -Name 'Get-StlProp' -CommandType Function -ErrorAction SilentlyContinue
+if ($null -eq $stlGetPropExport -or $stlGetPropExport.Module.Path -ine $stlHelpersPath -or $null -eq $stlGetPropCommand -or $stlGetPropCommand.Module.Path -ine $stlHelpersPath) {
+  throw ('STL-HELPERS.psm1 at ' + $stlHelpersPath + ' did not provide the active exported Get-StlProp helper in global scope.')
+}
 
 # script-local helpers moved BEFORE first use (PowerShell does not hoist function definitions)
 function Test-StlW11Capture {
