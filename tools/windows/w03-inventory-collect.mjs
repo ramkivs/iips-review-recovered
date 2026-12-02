@@ -386,6 +386,18 @@ function main() {
     process.stderr.write('INTERNAL_ERROR: the sanitized document would carry an identifying literal. Nothing was sealed.\n');
     return 70;
   }
+  // Second pass over EVERY file this run is about to publish (result, checks, summary, log): the
+  // collector's privacy rule is not satisfied by clearing only the two summary files.
+  const wouldPublish = [
+    path.join(runDirectory, 'SANITIZED-INVENTORY', 'w03-reports-inventory.json'),
+    path.join(runDirectory, 'SANITIZED-INVENTORY', 'w03-reports-inventory.md'),
+    path.join(runDirectory, 'output', 'collector.log'),
+  ];
+  const publishedLeaks = [];
+  for (const file of wouldPublish) {
+    const text = readFileSync(file, 'utf8');
+    for (const literal of forbidden) if (literal.length >= 6 && text.includes(literal)) publishedLeaks.push(`${path.basename(file)}:${literal === args.portfolio ? 'PORTFOLIO_ID' : 'PATH'}`);
+  }
 
   const result = {
     executionId,
@@ -413,7 +425,12 @@ function main() {
       absentByPublicationPolicy: packageVerification.manifest.notPublished,
       createdAtUtc: packageVerification.manifest.createdAtUtc,
     },
-    comparisonBasis: { portfolioId: args.portfolio, revision: args.revision },
+    /**
+     * The comparison basis is recorded as a DIGEST, never as the portfolio identifier: the collector's
+     * privacy rule keeps portfolio ids out of published output, and this file is published. A reader
+     * confirms the basis by hashing a candidate id and comparing.
+     */
+    comparisonBasis: { portfolioIdSha256: sha256(args.portfolio), revision: args.revision },
     apiReplay: summary.apiReplay,
     inventory: {
       rowsTotal: summary.inventory.rowsTotal,
@@ -452,6 +469,16 @@ function main() {
   };
   writeFileSync(path.join(runDirectory, 'result.json'), `${JSON.stringify(result, null, 2)}\n`);
   writeFileSync(path.join(runDirectory, 'checks.json'), `${JSON.stringify(checks, null, 2)}\n`);
+
+  // `result.json`/`checks.json` are written from digests and counts only; assert on their text too.
+  for (const file of [path.join(runDirectory, 'result.json'), path.join(runDirectory, 'checks.json')]) {
+    const text = readFileSync(file, 'utf8');
+    for (const literal of forbidden) if (literal.length >= 6 && text.includes(literal)) publishedLeaks.push(`${path.basename(file)}:LEAK`);
+  }
+  if (publishedLeaks.length > 0) {
+    process.stderr.write(`INTERNAL_ERROR: published output would carry an identifying literal (${publishedLeaks.join(', ')}). Nothing was sealed.\n`);
+    return 70;
+  }
 
   const verify = writeManifest(runDirectory, executionId, 'W03', 'sealed by w03-inventory-collect.mjs');
   process.stdout.write(`Sealed: ${executionId}; ${verify.Verified}/${verify.FileCount} files verified, Ok=${verify.Ok}.\n`);
