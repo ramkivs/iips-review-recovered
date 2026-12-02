@@ -75,10 +75,14 @@ function Write-StlUtf8NoBom {
 }
 
 function ConvertTo-StlJsonArray {
+  # Return a REAL array as ONE pipeline item. Write-Output without -NoEnumerate unrolls the
+  # array into the pipeline, so 0-item results became $null and singleton results became a
+  # bare scalar in Windows PowerShell 5.1 (callers read .Count -> $null). -NoEnumerate fixes
+  # empty, singleton and multi-item cases uniformly.
   param([Parameter(Mandatory = $true)][AllowNull()][object]$Value)
-  if ($null -eq $Value) { Write-Output @(); return }
-  if ($Value -is [System.Array]) { Write-Output $Value; return }
-  Write-Output @($Value)
+  if ($null -eq $Value) { Write-Output -NoEnumerate @(); return }
+  if ($Value -is [System.Array]) { Write-Output -NoEnumerate $Value; return }
+  Write-Output -NoEnumerate @($Value)
 }
 
 function ConvertTo-StlProcessArg {
@@ -689,7 +693,7 @@ function Compare-StlW03Inventory {
 
   # revisions history: exactly one entry at the captured revision, with matching count + digest
   $entries = @()
-  if ($null -ne $Revisions -and $null -ne $Revisions.revisions) { $entries = @(ConvertTo-StlJsonArray -Value $Revisions.revisions) }
+  if ($null -ne $Revisions -and $null -ne $Revisions.revisions) { $entries = ConvertTo-StlJsonArray -Value $Revisions.revisions }
   $matching = @($entries | Where-Object { $null -ne $_ -and $null -ne $_.revision -and ('' + $_.revision) -eq ('' + $capRevision) })
   $matchCount = $matching.Count
   $matchOperation = $null
@@ -940,7 +944,7 @@ function Compare-StlW04EvidenceBases {
   # A NULL/missing route response means the capture was UNAVAILABLE - never a zero census.
   $coverageAvailable = ($null -ne $CoverageResponse -and $null -ne $CoverageResponse.PSObject.Properties['items'] -and $null -ne $CoverageResponse.items)
   $items = @()
-  if ($coverageAvailable) { $items = @(ConvertTo-StlJsonArray -Value $CoverageResponse.items) }
+  if ($coverageAvailable) { $items = ConvertTo-StlJsonArray -Value $CoverageResponse.items }
   $totalItems = $(if ($coverageAvailable) { $items.Count } else { $null })
   $rowCount = $null; $resolvedCount = $null; $unresolvedCount = $null
   $resolvedRows = [System.Collections.Generic.List[object]]@()
@@ -1019,7 +1023,7 @@ function Compare-StlW04EvidenceBases {
 
   # revision availability: max history vs ACCEPTED revision (1), never vs the W03 revision (4)
   $entries = @()
-  if ($null -ne $RevisionsResponse -and $null -ne $RevisionsResponse.revisions) { $entries = @(ConvertTo-StlJsonArray -Value $RevisionsResponse.revisions) }
+  if ($null -ne $RevisionsResponse -and $null -ne $RevisionsResponse.revisions) { $entries = ConvertTo-StlJsonArray -Value $RevisionsResponse.revisions }
   $maxRev = $null
   foreach ($e in @($entries | Where-Object { $null -ne $_ })) {
     if ($null -ne $e.revision) {
@@ -1086,5 +1090,216 @@ function Compare-StlW04EvidenceBases {
     # establishes revision availability ONLY and NEVER proves an identity change by itself
     RevisionAvailabilityOnly = $true
     IdentityChangeProven = $identityChangeProven
+  })
+}
+
+# --- W16 report content validation (pure, Pester-testable, PS 5.1, null-safe) -------------
+#
+# Validates that a parsed `stl-host-verify.ts --mode w16` report is CONSISTENT with the
+# comparison facts the runner recorded in it. It never re-reads source files and never
+# upgrades a verdict: it asserts internal consistency only, fail-closed:
+#   pairs       - the recorded classification must reflect the recorded comparison result
+#                 (contentDigestsEqual / digest presence). Identical valid digests must be
+#                 UNCHANGED; a missing/invalid digest on either side must remain INCOMPARABLE.
+#   staleness   - the producer's recorded verdict, asOf, age and threshold are preserved
+#                 verbatim (assessment.recordedVerdict equals the recorded block); the read-time
+#                 status is FRESH/STALE only when the recorded evidence can support it
+#                 (timestampEvidence VALID + parseable asOf + finite non-negative threshold),
+#                 otherwise UNKNOWN; the classification echoes the recorded verdict and a
+#                 recorded UNKNOWN is never rendered STALE.
+#   attribution - the report names the W16 evaluation time, the runner source (64-hex SHA-256),
+#                 the calling PowerShell version, and every selected input (path, 64-hex
+#                 SHA-256, originating execution package/id); required roles are present and
+#                 every consumed freshness file is attributed.
+# Output: exactly one pscustomobject via Write-Output (booleans + detail strings + problem lists).
+function Test-StlW16LineageReport {
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory = $true)]$Report,
+    [Parameter(Mandatory = $false)][bool]$CyclePairSupplied = $false,
+    [Parameter(Mandatory = $false)][bool]$PowerShellExpected = $true
+  )
+  $pairProblems = [System.Collections.Generic.List[string]]@()
+  $stalenessProblems = [System.Collections.Generic.List[string]]@()
+  $attributionProblems = [System.Collections.Generic.List[string]]@()
+
+  $knownPairClasses = @('UNCHANGED', 'INCOMPARABLE', 'SUCCESSIVE_REVISION', 'SAME_REVISION_CONTENT_CHANGED', 'PRODUCER_OR_SOURCE_CHANGED', 'OUTPUT_CHANGED', 'OBSERVATION_CHANGED', 'POSITIONS_ADDED_REMOVED', 'RECONSTRUCTED')
+  $knownReadTimeStatuses = @('FRESH', 'STALE', 'UNKNOWN')
+  $knownClassifications = @('LIVE', 'SNAPSHOT', 'STALE', 'UNAVAILABLE', 'REPLAY', 'UNKNOWN')
+  $sha256Pattern = '^[0-9a-f]{64}$'
+
+  # ---------- pair classification must reflect the actual comparison result
+  $pairs = @()
+  if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['pairs']) {
+    $pairs = ConvertTo-StlJsonArray -Value $Report.pairs
+  }
+  if ($null -eq $Report -or $null -eq $Report.PSObject.Properties['pairs']) { $pairProblems.Add('report has no pairs array') }
+  if ($CyclePairSupplied -and $pairs.Count -lt 1) { $pairProblems.Add('capture cycles were supplied but the report contains no classified pair') }
+  $pairClassifications = [System.Collections.Generic.List[string]]@()
+  foreach ($p in @($pairs | Where-Object { $null -ne $_ })) {
+    $classification = '(missing)'
+    if ($null -ne $p.PSObject.Properties['assessment'] -and $null -ne $p.assessment -and $null -ne $p.assessment.PSObject.Properties['classification']) { $classification = '' + $p.assessment.classification }
+    $pairClassifications.Add($classification)
+    if ($knownPairClasses -notcontains $classification) { $pairProblems.Add('pair classification not in the adopted vocabulary: ' + $classification) }
+    $inputs = $null
+    if ($null -ne $p.PSObject.Properties['inputs']) { $inputs = $p.inputs }
+    if ($null -eq $inputs) { $pairProblems.Add('pair lacks the comparison inputs block (digest presence/equality)'); continue }
+    $digA = $false
+    $digB = $false
+    $equal = $false
+    if ($null -ne $inputs.PSObject.Properties['digestAPresent']) { $digA = [bool]$inputs.digestAPresent }
+    if ($null -ne $inputs.PSObject.Properties['digestBPresent']) { $digB = [bool]$inputs.digestBPresent }
+    if ($null -ne $inputs.PSObject.Properties['contentDigestsEqual']) { $equal = [bool]$inputs.contentDigestsEqual }
+    if ($equal -and $classification -ne 'UNCHANGED') { $pairProblems.Add('contentDigestsEqual=true but classification is ' + $classification + ' (identical valid digests must classify UNCHANGED)') }
+    if ($equal -and (-not $digA -or -not $digB)) { $pairProblems.Add('contentDigestsEqual=true but a digest is reported missing (contradictory comparison inputs)') }
+    if ((-not $digA -or -not $digB) -and $classification -ne 'INCOMPARABLE') { $pairProblems.Add('a digest is missing/invalid but classification is ' + $classification + ' (must remain INCOMPARABLE)') }
+    if (-not $equal -and $digA -and $digB -and $classification -eq 'UNCHANGED') { $pairProblems.Add('both digests present and not equal but classification is UNCHANGED') }
+  }
+  $pairOk = ($pairProblems.Count -eq 0)
+  $pairDetail = 'pairs=' + $pairs.Count + ' classifications=' + (($pairClassifications | Where-Object { $null -ne $_ }) -join ',')
+  if ($pairProblems.Count -gt 0) { $pairDetail = $pairDetail + '; problems: ' + ($pairProblems -join ' | ') }
+  if ($pairProblems.Count -eq 0) { $pairDetail = $pairDetail + '; classification consistent with the recorded comparison result' }
+
+  # ---------- staleness must preserve the recorded verdict and stay distinct from read-time status
+  $staleness = @()
+  if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['staleness']) {
+    $staleness = ConvertTo-StlJsonArray -Value $Report.staleness
+  }
+  if ($null -eq $Report -or $null -eq $Report.PSObject.Properties['staleness']) { $stalenessProblems.Add('report has no staleness array') }
+  $readTimeStatuses = [System.Collections.Generic.List[string]]@()
+  $recordedVerdicts = [System.Collections.Generic.List[string]]@()
+  foreach ($s in @($staleness | Where-Object { $null -ne $_ })) {
+    $kind = 'ok'
+    if ($null -ne $s.PSObject.Properties['kind']) { $kind = '' + $s.kind }
+    $a = $null
+    if ($null -ne $s.PSObject.Properties['assessment']) { $a = $s.assessment }
+    if ($null -eq $a) { $stalenessProblems.Add('staleness entry without an assessment block (kind=' + $kind + ')'); continue }
+    $recordedVerdictText = '(null)'
+    if ($null -ne $a.PSObject.Properties['recordedVerdict'] -and $null -ne $a.recordedVerdict) { $recordedVerdictText = '' + $a.recordedVerdict }
+    $readTimeStatus = '(missing)'
+    if ($null -ne $a.PSObject.Properties['readTimeStatus']) { $readTimeStatus = '' + $a.readTimeStatus }
+    $classification = '(missing)'
+    if ($null -ne $a.PSObject.Properties['classification']) { $classification = '' + $a.classification }
+    $recordedVerdicts.Add($recordedVerdictText)
+    $readTimeStatuses.Add($readTimeStatus)
+    if ($knownReadTimeStatuses -notcontains $readTimeStatus) { $stalenessProblems.Add('readTimeStatus not FRESH/STALE/UNKNOWN: ' + $readTimeStatus) }
+    if ($knownClassifications -notcontains $classification) { $stalenessProblems.Add('classification not in the adopted vocabulary: ' + $classification) }
+    if ($kind -ne 'ok') {
+      if ($recordedVerdictText -ne '(null)') { $stalenessProblems.Add('non-ok freshness observation (' + $kind + ') carries recordedVerdict ' + $recordedVerdictText + ' (must be null)') }
+      if (-not [string]::Equals($classification, 'UNKNOWN', [System.StringComparison]::Ordinal)) { $stalenessProblems.Add('non-ok freshness observation (' + $kind + ') classification is ' + $classification + ' (must be UNKNOWN)') }
+      if (-not [string]::Equals($readTimeStatus, 'UNKNOWN', [System.StringComparison]::Ordinal)) { $stalenessProblems.Add('non-ok freshness observation (' + $kind + ') readTimeStatus is ' + $readTimeStatus + ' (must be UNKNOWN)') }
+      continue
+    }
+    $recorded = $null
+    if ($null -ne $s.PSObject.Properties['recorded']) { $recorded = $s.recorded }
+    if ($null -eq $recorded) {
+      $stalenessProblems.Add('kind=ok staleness entry without the recorded producer block (verdict/asOf/age/threshold must be preserved verbatim)')
+      continue
+    }
+    $producerVerdict = '(null)'
+    if ($null -ne $recorded.PSObject.Properties['verdict'] -and $null -ne $recorded.verdict) { $producerVerdict = '' + $recorded.verdict }
+    if (-not [string]::Equals($producerVerdict, $recordedVerdictText, [System.StringComparison]::Ordinal)) { $stalenessProblems.Add('recorded verdict not preserved verbatim: producer=' + $producerVerdict + ' assessment=' + $recordedVerdictText) }
+    $evidenceValid = ($null -ne $recorded.PSObject.Properties['timestampEvidence'] -and $null -ne $recorded.timestampEvidence -and ('' + $recorded.timestampEvidence) -ceq 'VALID')
+    $asOfOk = ($null -ne $recorded.PSObject.Properties['asOf'] -and $null -ne $recorded.asOf -and ('' + $recorded.asOf).Trim() -ne '')
+    $thresholdOk = $false
+    if ($null -ne $recorded.PSObject.Properties['thresholdSeconds'] -and $null -ne $recorded.thresholdSeconds) {
+      $tv = 0.0
+      $parsedThreshold = [double]::TryParse([string]$recorded.thresholdSeconds, [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$tv)
+      if ($parsedThreshold -and $tv -ge 0) { $thresholdOk = $true }
+    }
+    $canDetermine = ($evidenceValid -and $asOfOk -and $thresholdOk)
+    if (-not $canDetermine -and $readTimeStatus -ne 'UNKNOWN') { $stalenessProblems.Add('readTimeStatus ' + $readTimeStatus + ' despite insufficient validated timestamp evidence (must stay UNKNOWN)') }
+    $expectedClassification = 'UNKNOWN'
+    if ($recordedVerdictText -ceq 'GOOD') { $expectedClassification = 'LIVE' }
+    if ($recordedVerdictText -ceq 'STALE') { $expectedClassification = 'STALE' }
+    if ($recordedVerdictText -ceq 'UNAVAILABLE') { $expectedClassification = 'UNAVAILABLE' }
+    if (-not [string]::Equals($classification, $expectedClassification, [System.StringComparison]::Ordinal)) { $stalenessProblems.Add('classification ' + $classification + ' does not echo the recorded verdict ' + $recordedVerdictText + ' (expected ' + $expectedClassification + ')') }
+    if ($recordedVerdictText -ceq 'UNKNOWN' -and $classification -ceq 'STALE') { $stalenessProblems.Add('recorded UNKNOWN rendered as STALE') }
+    if ($readTimeStatus -ne 'UNKNOWN') {
+      $evaluationTimePresent = $false
+      if ($null -ne $s.PSObject.Properties['readTime'] -and $null -ne $s.readTime -and $null -ne $s.readTime.PSObject.Properties['evaluationTimeUtc'] -and $null -ne $s.readTime.evaluationTimeUtc -and ('' + $s.readTime.evaluationTimeUtc).Trim() -ne '') { $evaluationTimePresent = $true }
+      if (-not $evaluationTimePresent) { $stalenessProblems.Add('read-time status computed but readTime.evaluationTimeUtc is missing') }
+    }
+  }
+  $stalenessOk = ($stalenessProblems.Count -eq 0)
+  $stalenessDetail = 'staleness entries=' + $staleness.Count + ' recordedVerdicts=' + (($recordedVerdicts | Where-Object { $null -ne $_ }) -join ',') + ' readTimeStatuses=' + (($readTimeStatuses | Where-Object { $null -ne $_ }) -join ',')
+  if ($stalenessProblems.Count -gt 0) { $stalenessDetail = $stalenessDetail + '; problems: ' + ($stalenessProblems -join ' | ') }
+  if ($stalenessProblems.Count -eq 0) { $stalenessDetail = $stalenessDetail + '; recorded verdict preserved verbatim and distinct from read-time status' }
+
+  # ---------- attribution: selected inputs, runner source, PowerShell version
+  $evalOk = $false
+  if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['evaluationTimeUtc'] -and $null -ne $Report.evaluationTimeUtc) {
+    $evalUtc = '' + $Report.evaluationTimeUtc
+    $dto = [datetimeoffset]::MinValue
+    if ([datetimeoffset]::TryParse($evalUtc, [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::AssumeUniversal, [ref]$dto)) { $evalOk = $true }
+  }
+  if (-not $evalOk) { $attributionProblems.Add('evaluationTimeUtc missing or unparseable') }
+  $runnerOk = $false
+  if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['runner'] -and $null -ne $Report.runner) {
+    $runnerPath = ''
+    $runnerSha = ''
+    if ($null -ne $Report.runner.PSObject.Properties['path']) { $runnerPath = '' + $Report.runner.path }
+    if ($null -ne $Report.runner.PSObject.Properties['sha256'] -and $null -ne $Report.runner.sha256) { $runnerSha = '' + $Report.runner.sha256 }
+    if ($runnerPath.Trim() -ne '' -and $runnerSha -match $sha256Pattern) { $runnerOk = $true }
+  }
+  if (-not $runnerOk) { $attributionProblems.Add('runner source identity missing (runner.path and 64-hex runner.sha256 required)') }
+  if ($PowerShellExpected) {
+    $psOk = $false
+    if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['powershell'] -and $null -ne $Report.powershell) {
+      if ($null -ne $Report.powershell.PSObject.Properties['version'] -and $null -ne $Report.powershell.version -and ('' + $Report.powershell.version).Trim() -ne '') { $psOk = $true }
+    }
+    if (-not $psOk) { $attributionProblems.Add('PowerShell version not recorded in the W16 execution evidence') }
+  }
+  $inputs = @()
+  if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['inputs']) {
+    $inputs = ConvertTo-StlJsonArray -Value $Report.inputs
+  }
+  if ($null -eq $Report -or $null -eq $Report.PSObject.Properties['inputs']) { $attributionProblems.Add('report has no inputs attribution array') }
+  $roles = [System.Collections.Generic.List[string]]@()
+  $w06Count = 0
+  foreach ($in in @($inputs | Where-Object { $null -ne $_ })) {
+    $role = ''
+    if ($null -ne $in.PSObject.Properties['role']) { $role = '' + $in.role }
+    $roles.Add($role)
+    if ($role.StartsWith('w06-freshness:')) { $w06Count = $w06Count + 1 }
+    $p = ''
+    if ($null -ne $in.PSObject.Properties['path']) { $p = '' + $in.path }
+    if ($p.Trim() -eq '') { $attributionProblems.Add('input ' + $role + ' has an empty path') }
+    $existsInput = $false
+    if ($null -ne $in.PSObject.Properties['exists']) { $existsInput = [bool]$in.exists }
+    $sha = ''
+    if ($null -ne $in.PSObject.Properties['sha256'] -and $null -ne $in.sha256) { $sha = '' + $in.sha256 }
+    if ($existsInput -and $sha -notmatch $sha256Pattern) { $attributionProblems.Add('input ' + $role + ' exists but sha256 is missing/invalid') }
+    if (-not $existsInput) { $attributionProblems.Add('input ' + $role + ' was selected but is not readable (exists=false)') }
+    $ep = $null
+    $ei = $null
+    if ($null -ne $in.PSObject.Properties['executionPackage']) { $ep = $in.executionPackage }
+    if ($null -ne $in.PSObject.Properties['executionId']) { $ei = $in.executionId }
+    if (($null -eq $ep) -ne ($null -eq $ei)) { $attributionProblems.Add('input ' + $role + ' has only one of executionPackage/executionId (both or neither, never one)') }
+    if ($p.Replace('\', '/') -match 'snapshot-to-live/[^/]+/[^/]+/' -and $null -eq $ei) { $attributionProblems.Add('input ' + $role + ' lives under snapshot-to-live/<seq>/<executionId>/ but executionId is null (untraceable to its execution package)') }
+  }
+  if ($roles -notcontains 'capture-exact') { $attributionProblems.Add('required input role capture-exact is not attributed') }
+  if ($roles -notcontains 'w13-report') { $attributionProblems.Add('required input role w13-report is not attributed') }
+  if ($CyclePairSupplied) {
+    foreach ($req in @('w09-cycle-a', 'w09-cycle-b')) {
+      if ($roles -notcontains $req) { $attributionProblems.Add('supplied read cycle is not attributed: ' + $req) }
+    }
+  }
+  if ($staleness.Count -gt 0 -and $w06Count -ne $staleness.Count) { $attributionProblems.Add('staleness entries=' + $staleness.Count + ' but w06-freshness inputs attributed=' + $w06Count + ' (every consumed freshness file must be attributed)') }
+  $attributionOk = ($attributionProblems.Count -eq 0)
+  $attributionDetail = 'inputs attributed=' + $inputs.Count + ' roles=' + (($roles | Where-Object { $null -ne $_ }) -join ',')
+  if ($attributionProblems.Count -gt 0) { $attributionDetail = $attributionDetail + '; problems: ' + ($attributionProblems -join ' | ') }
+  if ($attributionProblems.Count -eq 0) { $attributionDetail = $attributionDetail + '; selected inputs traceable to originating execution packages' }
+
+  Write-Output ([pscustomobject]@{
+    PairOk = $pairOk
+    PairDetail = $pairDetail
+    StalenessOk = $stalenessOk
+    StalenessDetail = $stalenessDetail
+    AttributionOk = $attributionOk
+    AttributionDetail = $attributionDetail
+    PairProblems = $pairProblems
+    StalenessProblems = $stalenessProblems
+    AttributionProblems = $attributionProblems
   })
 }
