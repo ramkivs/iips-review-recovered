@@ -210,6 +210,30 @@ The final package was then scanned independently for the portfolio id, the refer
 security and issuer ids, every report id and chain id, the owner pair, and the
 `/tmp/`, `/home/` and `/mnt/` prefixes and any Windows drive-letter prefix: **zero hits across all seven published files.**
 
+## 6b. Negative controls: the checks were exercised, not just observed to pass
+
+A green check is only worth what it refuses. Four adversarial runs were made against the executor and the
+inventory CLI, each on a package derived from the real one:
+
+| Control | Action | Result |
+|---|---|---|
+| **Tampered package** | flipped one bit in `output/api-reports-artifacts.json`, left the manifest alone | `MANIFEST_ENTRY_MISMATCH` on that exact entry, exit 2, **no** inventory written |
+| **Lying manifest entry** | edited the context file, left its recorded digest stale | `MANIFEST_ENTRY_MISMATCH` on that entry, exit 2, **no** inventory written |
+| **Consistently re-sealed, malicious owner** | planted a portfolio-id canary in the context owner pair and recomputed **every** digest, so the package verified | package verified, replay succeeded, owner check reported mismatch, **`FAIL` (1 failed check)** — see below |
+| **Portfolio id in the basis** | (found during normal publication, §6a) the basis id reached `result.json` | pre-seal guard refused to seal, exit 70 |
+
+The third is the one worth reading carefully, because it is a *limitation* surfaced rather than a pass. A
+package whose manifest is internally consistent is indistinguishable from an authentic one at the digest
+level — the manifest is the trust anchor, and an adversary who controls the package controls it. So the
+executor's owner check compares what the artifacts **report** against what the context **declares**, and a
+mismatch fails the run (`FAIL`, `owner-declared-matches-served = false`) instead of being explained away.
+Two further properties were confirmed in that run: the canary pair appears **nowhere** in the output,
+not even in the LOCAL-ONLY detail (the collector never writes tenant/user strings), and the executor's own
+leak guard did not have to fire because the CLI had already cleared the document.
+
+The real execution passed that same check with the real owner pair (`owner-declared-matches-served = true`,
+`persistedOwnedByDeclaredReportsOwner = 4` of 4).
+
 ## 7. Reproducibility, and the failure mode that was designed out
 
 The first attempt at this execution ran against a source package that had been copied to a scratch
