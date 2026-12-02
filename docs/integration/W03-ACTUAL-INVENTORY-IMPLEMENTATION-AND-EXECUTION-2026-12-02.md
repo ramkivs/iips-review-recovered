@@ -212,8 +212,15 @@ So the executor now:
    never silently diverge.
 
 The published run (§4) verified on a **clean tree at `489dade9`**, with `manifestSha256 ===
-sealedAtManifestSha256 === 1e10442a…ef6884`, and any reader can re-run the exact command above against the
-committed package and obtain the same digests.
+sealedAtManifestSha256 === 1e10442a…ef6884`.
+
+**Reproduction, measured.** Re-running the recorded command on the committed tree without `--publish-to`
+produced a second sealed run (`…T195628Z`). Comparing the two sanitized inventories field by field:
+`schema`, `outcome`, `inventory` (all eight report types, versions, scope kinds, revisions, linkage) and
+`reconciliation` are **byte-identical**; the **only** difference in the whole document is
+`apiReplay.replayedAtUtc`, the wall-clock instant of the replay. That is what reproducibility should look
+like here: the measurement is stable and the observation time is not. Identical digests follow because the
+source package is fixed — a package whose own digest changes is refused rather than re-measured.
 
 ## 8. Status, scope and what remains
 
