@@ -604,15 +604,67 @@ function Test-StlManifestFile {
   $mismatches = New-Object System.Collections.Generic.List[string]
   $missing = New-Object System.Collections.Generic.List[string]
   $verified = 0
-  # Always preserve collection cardinality: ConvertTo-StlJsonArray emits pipeline objects, so
-  # a one-file manifest otherwise collapses to a scalar and has no reliable .Count in PS 5.1.
-  $entries = @(ConvertTo-StlJsonArray -Value (Get-StlProp -Object $manifest -Name 'files'))
+  # ConvertFrom-Json in Windows PowerShell 5.1 can preserve nested arrays from the manifest.
+  # Walk collection layers explicitly so every iteration receives one entry object; keep the
+  # result in an array so zero, one, and many entries retain their exact cardinality.
+  $rawEntries = Get-StlProp -Object $manifest -Name 'files'
+  $pendingEntries = New-Object System.Collections.Stack
+  if ($null -ne $rawEntries) { $pendingEntries.Push([pscustomobject]@{ Value = $rawEntries }) }
+  $entryList = New-Object System.Collections.Generic.List[object]
+  while ($pendingEntries.Count -gt 0) {
+    $entryWrapper = $pendingEntries.Pop()
+    $candidate = $entryWrapper.Value
+    if ($null -eq $candidate) { continue }
+    if ($candidate -is [System.Collections.IEnumerable] -and $candidate -isnot [string] -and $candidate -isnot [System.Collections.IDictionary]) {
+      $children = New-Object System.Collections.Generic.List[object]
+      foreach ($child in $candidate) { $children.Add($child) }
+      for ($i = $children.Count - 1; $i -ge 0; $i--) {
+        $pendingEntries.Push([pscustomobject]@{ Value = $children[$i] })
+      }
+      continue
+    }
+    $entryList.Add($candidate)
+  }
+  $entries = @($entryList.ToArray())
+  $entryIndex = 0
   foreach ($entry in $entries) {
-    $full = Join-Path $packageDir $entry.path
-    if (-not (Test-Path -LiteralPath $full)) { $missing.Add($entry.path); continue }
+    # A nested one-item path array is also collapsed to its scalar string. Ambiguous arrays are
+    # rejected before Join-Path rather than being implicitly converted or silently truncated.
+    $pathValue = Get-StlProp -Object $entry -Name 'path'
+    while ($null -ne $pathValue -and $pathValue -is [System.Collections.IEnumerable] -and $pathValue -isnot [string] -and $pathValue -isnot [System.Collections.IDictionary]) {
+      $pathParts = New-Object System.Collections.Generic.List[object]
+      foreach ($part in $pathValue) { $pathParts.Add($part) }
+      if ($pathParts.Count -ne 1) { $pathValue = $null; break }
+      $pathValue = $pathParts[0]
+    }
+    if ($pathValue -isnot [string]) {
+      $mismatches.Add(('entry[' + $entryIndex + '] path is not a scalar string'))
+      $entryIndex = $entryIndex + 1
+      continue
+    }
+    if ([string]::IsNullOrWhiteSpace($pathValue)) {
+      $mismatches.Add(('entry[' + $entryIndex + '] path is not a scalar string'))
+      $entryIndex = $entryIndex + 1
+      continue
+    }
+    $relativePath = $pathValue
+    $expectedHash = Get-StlProp -Object $entry -Name 'sha256'
+    if ($expectedHash -isnot [string]) {
+      $mismatches.Add($relativePath)
+      $entryIndex = $entryIndex + 1
+      continue
+    }
+    if ($expectedHash -eq '') {
+      $mismatches.Add($relativePath)
+      $entryIndex = $entryIndex + 1
+      continue
+    }
+    $full = Join-Path -Path $packageDir -ChildPath $relativePath
+    if (-not (Test-Path -LiteralPath $full)) { $missing.Add($relativePath); $entryIndex = $entryIndex + 1; continue }
     $actual = Get-StlSha256 -Path $full
-    if ($actual -ne $entry.sha256) { $mismatches.Add($entry.path) }
-    if ($actual -eq $entry.sha256) { $verified = $verified + 1 }
+    if ($actual -ne $expectedHash) { $mismatches.Add($relativePath) }
+    if ($actual -eq $expectedHash) { $verified = $verified + 1 }
+    $entryIndex = $entryIndex + 1
   }
   $ok = ($mismatches.Count -eq 0 -and $missing.Count -eq 0 -and $verified -eq $entries.Count)
   Write-Output ([pscustomobject]@{

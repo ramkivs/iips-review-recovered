@@ -38,6 +38,74 @@ BeforeAll {
 }
 
 Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
+  It 'verifies an empty manifest files collection with cardinality zero' {
+    $packageDir = Join-Path $TestDrive 'manifest-zero-entry'
+    [void](New-Item -ItemType Directory -Path $packageDir -Force)
+    $manifestPath = Join-Path $packageDir 'manifest.json'
+    Write-StlUtf8NoBom -Path $manifestPath -Text '{"fileCount":0,"files":[]}'
+
+    $verification = Test-StlManifestFile -ManifestPath $manifestPath
+    $verification.Ok | Should -Be $true
+    $verification.FileCount | Should -Be 0
+    $verification.Verified | Should -Be 0
+    $verification.Missing.Count | Should -Be 0
+    $verification.Mismatches.Count | Should -Be 0
+  }
+
+  It 'unwraps a singleton nested entry and one-element path array before hash verification' {
+    $packageDir = Join-Path $TestDrive 'manifest-one-entry'
+    $outputDir = Join-Path $packageDir 'output'
+    [void](New-Item -ItemType Directory -Path $outputDir -Force)
+    $relativePath = 'output\single.txt'
+    $payloadPath = Join-Path $packageDir $relativePath
+    Write-StlUtf8NoBom -Path $payloadPath -Text 'single nested manifest payload'
+    $pathJson = ConvertTo-Json -InputObject $relativePath -Compress
+    $hashJson = ConvertTo-Json -InputObject (Get-StlSha256 -Path $payloadPath) -Compress
+    $entryJson = '{"path":[' + $pathJson + '],"sha256":' + $hashJson + '}'
+    $manifestPath = Join-Path $packageDir 'manifest.json'
+    Write-StlUtf8NoBom -Path $manifestPath -Text ('{"fileCount":1,"files":[[' + $entryJson + ']]}')
+
+    $manifest = Read-StlJson -Path $manifestPath
+    $rawEntries = Get-StlProp -Object $manifest -Name 'files'
+    ($rawEntries[0] -is [System.Array]) | Should -Be $true -Because 'the fixture must retain a nested entry group after ConvertFrom-Json'
+    $nestedEntry = $rawEntries[0][0]
+    ((Get-StlProp -Object $nestedEntry -Name 'path') -is [System.Array]) | Should -Be $true -Because 'the fixture reproduces a path that would otherwise reach Join-Path as System.Object[]'
+
+    $verification = Test-StlManifestFile -ManifestPath $manifestPath
+    $verification.Ok | Should -Be $true
+    $verification.FileCount | Should -Be 1
+    $verification.Verified | Should -Be 1
+    $verification.Missing.Count | Should -Be 0
+    $verification.Mismatches.Count | Should -Be 0
+  }
+
+  It 'flattens multiple nested entry groups and verifies every manifest hash' {
+    $packageDir = Join-Path $TestDrive 'manifest-many-entries'
+    $outputDir = Join-Path $packageDir 'output'
+    [void](New-Item -ItemType Directory -Path $outputDir -Force)
+    $relativePaths = @('output\first.txt', 'output\second.txt')
+    $entryJson = New-Object System.Collections.Generic.List[string]
+    foreach ($relativePath in $relativePaths) {
+      $payloadPath = Join-Path $packageDir $relativePath
+      $payloadText = 'payload for ' + $relativePath
+      Write-StlUtf8NoBom -Path $payloadPath -Text $payloadText
+      $pathJson = ConvertTo-Json -InputObject $relativePath -Compress
+      $hashJson = ConvertTo-Json -InputObject (Get-StlSha256 -Path $payloadPath) -Compress
+      if ($entryJson.Count -eq 0) { $entryJson.Add('{"path":' + $pathJson + ',"sha256":' + $hashJson + '}') }
+      else { $entryJson.Add('{"path":[' + $pathJson + '],"sha256":' + $hashJson + '}') }
+    }
+    $manifestPath = Join-Path $packageDir 'manifest.json'
+    $nestedEntries = '[[' + $entryJson[0] + '],[' + $entryJson[1] + ']]'
+    Write-StlUtf8NoBom -Path $manifestPath -Text ('{"fileCount":2,"files":' + $nestedEntries + '}')
+
+    $verification = Test-StlManifestFile -ManifestPath $manifestPath
+    $verification.Ok | Should -Be $true
+    $verification.FileCount | Should -Be 2
+    $verification.Verified | Should -Be 2
+    $verification.Missing.Count | Should -Be 0
+    $verification.Mismatches.Count | Should -Be 0
+  }
+
   It 'imports the sibling helper globally and confirms Get-StlProp is exported from that module' {
     $script:HelpersModule.Path | Should -Be $script:HelpersPath
     $script:HelpersModule.ExportedCommands.Keys | Should -Contain 'Get-StlProp'
