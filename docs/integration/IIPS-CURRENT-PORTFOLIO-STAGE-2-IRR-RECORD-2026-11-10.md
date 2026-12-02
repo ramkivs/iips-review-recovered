@@ -58,6 +58,60 @@ that requires a captured revision, which requires host access. **No count, count
 **Dependency:** B02 — usable non-production host access under its owner controls. This record does not assume
 the host is absent or that startup has failed.
 
+### 2.1 Update 2026-11-13 — W03 status after the host capture and the Reports collector
+
+This subsection is additive. The text above is the 2026-11-10 record and is unchanged.
+
+**Status: PARTIAL. Portfolio half supported by a host capture; Reports half has a read-only collector, host
+inventory NOT yet collected.**
+
+| W03 half | State on 2026-11-13 | Evidence |
+|---|---|---|
+| Actual portfolio revision | A consistent host capture of one broker-import portfolio at **revision 1 with 64 holdings** was reported by the operator. | `iips-production-market-data`, `docs/integration/IIPS-W11-DEP1-CAPTURE-EVIDENCE-DISPOSITION-2026-11-13.md`. The exact capture is local to the host. |
+| Actual report inventory | **Not collected.** An earlier attempt returned `UNKNOWN / UNKNOWN / []`. | — |
+
+Why the earlier attempt could not succeed, and what replaces it, is recorded in
+`docs/integration/W03-REPORTS-INVENTORY-UTILITY-2026-11-13.md`. In short:
+
+- Every Reports read path listed in the table above reaches NP-04 through `loadAuthoritativeNp04Persistence()`
+  (`persistence-port.ts`), which opens the store with `createDirectory: true, migrate: true`; NP-04's
+  `openDatabase` also sets `journal_mode = WAL` on every open. None of them is a read-only operation.
+- A read-only SQLite connection to a WAL database still creates `-shm`/`-wal` beside it, and an `immutable`
+  open ignores the WAL and can miss committed artifacts. There is no safe SQLite open of the live store.
+- The collector `tools/windows/collect-reports-inventory.ps1` therefore reads the database and WAL files as
+  plain bytes, verifies that they held still, and lets SQLite open a private copy. It distinguishes persisted,
+  transient, unavailable and unreadable, records versions, and classifies each artifact's linkage to the
+  captured portfolio and revision using only the scope's portfolio component and
+  `provenance.portfolioRevision`.
+
+**What the persisted model can and cannot link (repository finding, no host data):** only
+`investment.holding-disposition` records a portfolio revision; the CSIP reports record none and are scoped to
+the certified reference portfolio; no artifact field carries the IPD provenance digest. Reconciliation to the
+captured revision can therefore be exact for dispositions and is otherwise "no portfolio reference" or "other
+portfolio", never an inference.
+
+**Remaining for W03 (as at 2026-11-13):** run the collector on the Windows host, review the sanitized
+inventory, and record it. Until then no artifact count, count proxy or reconciliation result is claimed, and
+W03 is not complete.
+
+### 2.2 Update 2026-12-02 — W03 Reports inventory EXECUTED and reconciled
+
+Additive; §2 and §2.1 above are the earlier records and are unchanged.
+
+| W03 half | State on 2026-12-02 | Evidence |
+|---|---|---|
+| Actual portfolio revision | `DHAN_PORTFOLIO` revision **4**, 65 holdings, digest `5c53e6ba…3e5b`, host execution PASS | `docs/evidence/snapshot-to-live/W03/STL-02-W03-20261125T100309Z/` |
+| Actual report inventory | **Collected**: 4 persisted artifacts, 4 chains, 1 owner partition, 3 report types present and 5 modelled types distinguished as absent | `docs/evidence/snapshot-to-live/W03-REPORTS-INVENTORY/W03-REPORTS-INVENTORY-20261202T195513Z/` |
+| Reconciliation to that revision | **1** `PORTFOLIO_AND_REVISION_MATCH`, 2 `OTHER_PORTFOLIO_REFERENCE`, 1 `NO_PORTFOLIO_REFERENCE`, 0 not-evaluated | same |
+
+The collection ran the repository collector against a **published, manifest-sealed**
+`GET /api/reports/artifacts` response (`W15 / STL-10-W15-20261128T103428Z`), verifying its manifest and every
+listed file before replaying a single row and discarding report content. It is **not** NP-04-store evidence
+and it does **not** evaluate digest-level linkage: the host private-copy run remains the only route to the
+store's own bytes. Full record, tests and limits:
+[`W03-ACTUAL-INVENTORY-IMPLEMENTATION-AND-EXECUTION-2026-12-02.md`](W03-ACTUAL-INVENTORY-IMPLEMENTATION-AND-EXECUTION-2026-12-02.md).
+Formal acceptance remains the owner's review act.
+
 ---
 
 ## 3. W05 — Financial coverage and source rights

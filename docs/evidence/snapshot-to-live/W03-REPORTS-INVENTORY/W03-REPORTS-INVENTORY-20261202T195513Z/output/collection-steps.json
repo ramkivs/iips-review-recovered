@@ -1,0 +1,28 @@
+{
+  "executionId": "W03-REPORTS-INVENTORY-20261202T195513Z",
+  "steps": [
+    {
+      "step": "verify-source-package",
+      "outcome": "VERIFIED",
+      "filesListed": 9,
+      "filesVerified": 6,
+      "absentByPublicationPolicy": 3
+    },
+    {
+      "step": "run-inventory-cli",
+      "outcome": "INVENTORY_COLLECTED"
+    },
+    {
+      "step": "copy-sanitized-inventory",
+      "outcome": "COPIED"
+    },
+    {
+      "step": "privacy-guard",
+      "outcome": "PASSED"
+    },
+    {
+      "step": "seal-package",
+      "outcome": "SEALED"
+    }
+  ]
+}
