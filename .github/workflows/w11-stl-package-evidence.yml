@@ -60,6 +60,12 @@ jobs:
                   $message = [string]$failure.ErrorRecord.Exception.Message
                 }
                 if ($message -eq '') { $message = [string]$failure }
+                if ($null -ne $failure.ErrorRecord) {
+                  $position = [string]$failure.ErrorRecord.InvocationInfo.PositionMessage
+                  $stackTrace = [string]$failure.ErrorRecord.ScriptStackTrace
+                  if ($position -ne '') { $message = $message + ' | position: ' + $position }
+                  if ($stackTrace -ne '') { $message = $message + ' | stack: ' + $stackTrace }
+                }
                 ($name + ' :: ' + $message)
               }
             )
@@ -88,6 +94,12 @@ jobs:
                   $message = [string]$failure.ErrorRecord.Exception.Message
                 }
                 if ($message -eq '') { $message = [string]$failure }
+                if ($null -ne $failure.ErrorRecord) {
+                  $position = [string]$failure.ErrorRecord.InvocationInfo.PositionMessage
+                  $stackTrace = [string]$failure.ErrorRecord.ScriptStackTrace
+                  if ($position -ne '') { $message = $message + ' | position: ' + $position }
+                  if ($stackTrace -ne '') { $message = $message + ' | stack: ' + $stackTrace }
+                }
                 ($name + ' :: ' + $message)
               }
             )
