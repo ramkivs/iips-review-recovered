@@ -229,13 +229,22 @@ So the executor now:
 The published run (§4) verified on a **clean tree at `489dade9`**, with `manifestSha256 ===
 sealedAtManifestSha256 === 1e10442a…ef6884`.
 
-**Reproduction, measured.** Re-running the recorded command on the committed tree without `--publish-to`
-produced a second sealed run (`…T195628Z`). Comparing the two sanitized inventories field by field:
-`schema`, `outcome`, `inventory` (all eight report types, versions, scope kinds, revisions, linkage) and
-`reconciliation` are **byte-identical**; the **only** difference in the whole document is
-`apiReplay.replayedAtUtc`, the wall-clock instant of the replay. That is what reproducibility should look
-like here: the measurement is stable and the observation time is not. Identical digests follow because the
-source package is fixed — a package whose own digest changes is refused rather than re-measured.
+**Reproduction, measured twice, and what exactly is stable.** Two independent re-runs were compared against
+the published document, field by field.
+
+1. *Same commit, no publication* (`…T195628Z`): the only differing field in the whole sanitized document was
+   `apiReplay.replayedAtUtc`.
+2. *From scratch, following §4 exactly* — fresh `git fetch` + `git archive` of the publication ref into an
+   empty directory, on a later commit (`…T200250Z`): `schema`, `outcome`, `inventory`, `reconciliation`,
+   `eligibility` and `checks` are **identical**, and these five fields differ, all of them necessarily:
+   `runId` (fresh execution id), `consumerObservation.startedAtUtc` / `completedAtUtc` (when this run
+   observed), `host.irrCommit` (the tree advanced), `apiReplay.replayedAtUtc`, and `localDetail.sha256` — the
+   digest of the LOCAL-ONLY per-identifier detail file, which embeds those same run-specific values.
+
+That is the honest shape of reproducibility for a point-in-time observation: **the measurement is stable, the
+observation is not.** `inventory` and `reconciliation` are the measurement; run id, timestamps, the measuring
+commit and the private detail digest are the observation. Digests over the *source package* do not vary at
+all, because the package is fixed — and a package whose own digest changes is refused rather than re-measured.
 
 ## 8. Status, scope and what remains
 
