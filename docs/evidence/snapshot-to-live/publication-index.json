@@ -1,6 +1,6 @@
 ﻿{
     "publicationType":  "STL_EVIDENCE_ONLY",
-    "updatedAtUtc":  "2026-12-02T08:59:21.5832651Z",
+    "updatedAtUtc":  "2026-12-02T09:12:30.3560778Z",
     "branch":  "evidence/stl-w02-w12-publication",
     "remote":  "origin",
     "remoteUrl":  "https://github.com/ramkivs/iips-review-recovered.git",
@@ -620,183 +620,6 @@
                                             "path":  "STL-01-W02-20261124T202255Z\\output\\concurrent-1\\w11-dep1-capture-20261124T202259Z-942a944f\\SANITIZED-SUMMARY\\w11-dep1-capture-summary.md",
                                             "length":  9998,
                                             "sha256":  "122D69B1CC999BBDA1577754293F7D52A62FD0BFAA637605E89676EE4D82C42A"
-                                        }
-                                    ]
-                      },
-                      {
-                          "workItem":  "W03",
-                          "statusAttested":  "PASS",
-                          "sourceDirectory":  "G:\\IIPS-Evidence\\snapshot-to-live\\02-W03",
-                          "publishedDirectory":  "docs\\evidence\\snapshot-to-live\\W03",
-                          "fileCount":  33,
-                          "excludedDirectoryNames":  [
-                                                         "LOCAL-ONLY-DO-NOT-PUBLISH"
-                                                     ],
-                          "files":  [
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\checks.json",
-                                            "length":  2002,
-                                            "sha256":  "D5554175C81B0499236055526FDE17E0DDCC90A4375AEA8B6EBB6375E300BC41"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\execution.json",
-                                            "length":  920,
-                                            "sha256":  "98013B2836BD11432DE5A9DB18BC4892D0C35033A30C9C3811886736EF6D4EFB"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\manifest-verify.json",
-                                            "length":  311,
-                                            "sha256":  "D52E7A18AC97AABEDE2DAD3118B676AE097C42FB0ED2C78735E5868EAE360C09"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\manifest.json",
-                                            "length":  2477,
-                                            "sha256":  "378088E24F6B5B909989A80BDB76A615D2EC960CB82D3390B6665D6D69EE9566"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\result.json",
-                                            "length":  4235,
-                                            "sha256":  "59E7836D8681DB60FD79DA9F3CA3D146BBE38126075C4A50C2AE61331ADFA303"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-detail.json",
-                                            "length":  38407,
-                                            "sha256":  "021FD139B0C8B4A28A861A532E666E66087C1BEB41D6704A32174C32E8B2A464"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-holdings.json",
-                                            "length":  30,
-                                            "sha256":  "EC91EC953F76F533DF2F1366D908B4ECA3BA5E30BBE3ED15A03DFC9D573BE831"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-list.json",
-                                            "length":  652,
-                                            "sha256":  "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-revisions.json",
-                                            "length":  881,
-                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\output\\capture-summary.json",
-                                            "length":  9338,
-                                            "sha256":  "9585C529E4935E4D0034406F092EF835C013EC06B1CB7F39366C47F27F5945B3"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T080425Z\\output\\reconciliation.json",
-                                            "length":  272,
-                                            "sha256":  "A42578149025D6D92DC184C3F3D6BBAF72A3FF32A7016A803BE9CC25E06B39C0"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\checks.json",
-                                            "length":  2002,
-                                            "sha256":  "D5554175C81B0499236055526FDE17E0DDCC90A4375AEA8B6EBB6375E300BC41"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\execution.json",
-                                            "length":  920,
-                                            "sha256":  "9046DFC0487DB0E41A19EE8D57D2BA139446990793D55C5CC9C6B7EBCF36E6BF"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\manifest-verify.json",
-                                            "length":  311,
-                                            "sha256":  "45ADF45BA26F5D8697EE903C347114E5BBF238C16973E7645E3EE422B2B49CF2"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\manifest.json",
-                                            "length":  2477,
-                                            "sha256":  "A0C893A6E023F2ACD985BE81784D79833389AE6B0E5A33CA703B8831596D0C51"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\result.json",
-                                            "length":  4235,
-                                            "sha256":  "8AE05B57838642328A360F310C7FF249015AA46A650DC1CA0CAE463FEF6EC5D9"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-detail.json",
-                                            "length":  38407,
-                                            "sha256":  "021FD139B0C8B4A28A861A532E666E66087C1BEB41D6704A32174C32E8B2A464"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-holdings.json",
-                                            "length":  30,
-                                            "sha256":  "EC91EC953F76F533DF2F1366D908B4ECA3BA5E30BBE3ED15A03DFC9D573BE831"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-list.json",
-                                            "length":  652,
-                                            "sha256":  "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-revisions.json",
-                                            "length":  881,
-                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\output\\capture-summary.json",
-                                            "length":  9338,
-                                            "sha256":  "9585C529E4935E4D0034406F092EF835C013EC06B1CB7F39366C47F27F5945B3"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T095250Z\\output\\reconciliation.json",
-                                            "length":  272,
-                                            "sha256":  "A42578149025D6D92DC184C3F3D6BBAF72A3FF32A7016A803BE9CC25E06B39C0"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\checks.json",
-                                            "length":  2875,
-                                            "sha256":  "84125CCA8C038A28CA39E9344E32BC84F4EC089C8DFD85DD26589011BE4304DC"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\execution.json",
-                                            "length":  920,
-                                            "sha256":  "1154600B4BAE19E36D6C31555A7607E4F47DC567EC0D1373523780F1A13C416E"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\manifest-verify.json",
-                                            "length":  311,
-                                            "sha256":  "7548610938B271BFC61BCB9E1C44C7E15D7912F979D06BA8B929E410B4A9280A"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\manifest.json",
-                                            "length":  2477,
-                                            "sha256":  "6760C7F230F1F7FEB19E1B6A420FF1D450772968E3E99596CB4C22663420352B"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\result.json",
-                                            "length":  5258,
-                                            "sha256":  "BDC1059F092EE50C7C77F9E15BBC9C9F8643F6989B5B254CA5256EC5DE70634D"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-detail.json",
-                                            "length":  38407,
-                                            "sha256":  "021FD139B0C8B4A28A861A532E666E66087C1BEB41D6704A32174C32E8B2A464"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-holdings.json",
-                                            "length":  30,
-                                            "sha256":  "EC91EC953F76F533DF2F1366D908B4ECA3BA5E30BBE3ED15A03DFC9D573BE831"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-list.json",
-                                            "length":  652,
-                                            "sha256":  "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-revisions.json",
-                                            "length":  881,
-                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\output\\capture-summary.json",
-                                            "length":  9338,
-                                            "sha256":  "9585C529E4935E4D0034406F092EF835C013EC06B1CB7F39366C47F27F5945B3"
-                                        },
-                                        {
-                                            "path":  "STL-02-W03-20261125T100309Z\\output\\reconciliation.json",
-                                            "length":  826,
-                                            "sha256":  "88C1BA2765E4794B89093EAA45B4FA7AE202B61F62F27854A521A7F414E37D98"
                                         }
                                     ]
                       },
@@ -3843,6 +3666,183 @@
                                             "path":  "reconciliation\\reconciliation-summary.txt",
                                             "length":  8667,
                                             "sha256":  "352AFA508CF09F68B03C463047C0A6855F44FFD7052003CCEE6F2263D11CB8BB"
+                                        }
+                                    ]
+                      },
+                      {
+                          "workItem":  "W03",
+                          "statusAttested":  "PASS",
+                          "sourceDirectory":  "G:\\IIPS-Evidence\\snapshot-to-live\\02-W03",
+                          "publishedDirectory":  "docs\\evidence\\snapshot-to-live\\W03",
+                          "fileCount":  33,
+                          "excludedDirectoryNames":  [
+                                                         "LOCAL-ONLY-DO-NOT-PUBLISH"
+                                                     ],
+                          "files":  [
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\checks.json",
+                                            "length":  2002,
+                                            "sha256":  "D5554175C81B0499236055526FDE17E0DDCC90A4375AEA8B6EBB6375E300BC41"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\execution.json",
+                                            "length":  920,
+                                            "sha256":  "98013B2836BD11432DE5A9DB18BC4892D0C35033A30C9C3811886736EF6D4EFB"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "D52E7A18AC97AABEDE2DAD3118B676AE097C42FB0ED2C78735E5868EAE360C09"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\manifest.json",
+                                            "length":  2477,
+                                            "sha256":  "378088E24F6B5B909989A80BDB76A615D2EC960CB82D3390B6665D6D69EE9566"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\result.json",
+                                            "length":  4235,
+                                            "sha256":  "59E7836D8681DB60FD79DA9F3CA3D146BBE38126075C4A50C2AE61331ADFA303"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-detail.json",
+                                            "length":  38407,
+                                            "sha256":  "021FD139B0C8B4A28A861A532E666E66087C1BEB41D6704A32174C32E8B2A464"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-holdings.json",
+                                            "length":  30,
+                                            "sha256":  "EC91EC953F76F533DF2F1366D908B4ECA3BA5E30BBE3ED15A03DFC9D573BE831"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-list.json",
+                                            "length":  652,
+                                            "sha256":  "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\output\\api-user-portfolios-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\output\\capture-summary.json",
+                                            "length":  9338,
+                                            "sha256":  "9585C529E4935E4D0034406F092EF835C013EC06B1CB7F39366C47F27F5945B3"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T080425Z\\output\\reconciliation.json",
+                                            "length":  272,
+                                            "sha256":  "A42578149025D6D92DC184C3F3D6BBAF72A3FF32A7016A803BE9CC25E06B39C0"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\checks.json",
+                                            "length":  2002,
+                                            "sha256":  "D5554175C81B0499236055526FDE17E0DDCC90A4375AEA8B6EBB6375E300BC41"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\execution.json",
+                                            "length":  920,
+                                            "sha256":  "9046DFC0487DB0E41A19EE8D57D2BA139446990793D55C5CC9C6B7EBCF36E6BF"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "45ADF45BA26F5D8697EE903C347114E5BBF238C16973E7645E3EE422B2B49CF2"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\manifest.json",
+                                            "length":  2477,
+                                            "sha256":  "A0C893A6E023F2ACD985BE81784D79833389AE6B0E5A33CA703B8831596D0C51"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\result.json",
+                                            "length":  4235,
+                                            "sha256":  "8AE05B57838642328A360F310C7FF249015AA46A650DC1CA0CAE463FEF6EC5D9"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-detail.json",
+                                            "length":  38407,
+                                            "sha256":  "021FD139B0C8B4A28A861A532E666E66087C1BEB41D6704A32174C32E8B2A464"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-holdings.json",
+                                            "length":  30,
+                                            "sha256":  "EC91EC953F76F533DF2F1366D908B4ECA3BA5E30BBE3ED15A03DFC9D573BE831"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-list.json",
+                                            "length":  652,
+                                            "sha256":  "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\output\\api-user-portfolios-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\output\\capture-summary.json",
+                                            "length":  9338,
+                                            "sha256":  "9585C529E4935E4D0034406F092EF835C013EC06B1CB7F39366C47F27F5945B3"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T095250Z\\output\\reconciliation.json",
+                                            "length":  272,
+                                            "sha256":  "A42578149025D6D92DC184C3F3D6BBAF72A3FF32A7016A803BE9CC25E06B39C0"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\checks.json",
+                                            "length":  2875,
+                                            "sha256":  "84125CCA8C038A28CA39E9344E32BC84F4EC089C8DFD85DD26589011BE4304DC"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\execution.json",
+                                            "length":  920,
+                                            "sha256":  "1154600B4BAE19E36D6C31555A7607E4F47DC567EC0D1373523780F1A13C416E"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\manifest-verify.json",
+                                            "length":  311,
+                                            "sha256":  "7548610938B271BFC61BCB9E1C44C7E15D7912F979D06BA8B929E410B4A9280A"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\manifest.json",
+                                            "length":  2477,
+                                            "sha256":  "6760C7F230F1F7FEB19E1B6A420FF1D450772968E3E99596CB4C22663420352B"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\result.json",
+                                            "length":  5258,
+                                            "sha256":  "BDC1059F092EE50C7C77F9E15BBC9C9F8643F6989B5B254CA5256EC5DE70634D"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-detail.json",
+                                            "length":  38407,
+                                            "sha256":  "021FD139B0C8B4A28A861A532E666E66087C1BEB41D6704A32174C32E8B2A464"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-holdings.json",
+                                            "length":  30,
+                                            "sha256":  "EC91EC953F76F533DF2F1366D908B4ECA3BA5E30BBE3ED15A03DFC9D573BE831"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-list.json",
+                                            "length":  652,
+                                            "sha256":  "2DED9D75F20DB1B2947E087F1D78D3E016B87953ACD3DCB0ABC5F0DFDBFA4E57"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\output\\api-user-portfolios-revisions.json",
+                                            "length":  881,
+                                            "sha256":  "58323F799A3FB730732FE270E6CAF96F387025C2BC858DC5FBADCCAA645C1AFE"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\output\\capture-summary.json",
+                                            "length":  9338,
+                                            "sha256":  "9585C529E4935E4D0034406F092EF835C013EC06B1CB7F39366C47F27F5945B3"
+                                        },
+                                        {
+                                            "path":  "STL-02-W03-20261125T100309Z\\output\\reconciliation.json",
+                                            "length":  826,
+                                            "sha256":  "88C1BA2765E4794B89093EAA45B4FA7AE202B61F62F27854A521A7F414E37D98"
                                         }
                                     ]
                       }
