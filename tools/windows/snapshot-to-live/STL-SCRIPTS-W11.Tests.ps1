@@ -36,6 +36,9 @@ BeforeAll {
   $w10IdentityAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-StlW11W10IdentityBinding' }, $true)
   if ($null -eq $w10IdentityAst) { throw 'Test-StlW11W10IdentityBinding was not found in 09-w11-execution.ps1.' }
   $script:W10IdentityBindingDefinition = $w10IdentityAst.Extent.Text
+  $w10QualificationAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-StlW11W10Qualification' }, $true)
+  if ($null -eq $w10QualificationAst) { throw 'Test-StlW11W10Qualification was not found in 09-w11-execution.ps1.' }
+  $script:W10QualificationDefinition = $w10QualificationAst.Extent.Text
 
   # Match the production safeguard: a same-named module from another checkout can shadow the
   # sibling module in a long-lived PowerShell 5.1 session. Remove loaded copies, then import the
@@ -632,6 +635,138 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $none = & $invokeIdentity $script:W10IdentityBindingDefinition (& $buildReport) ([pscustomobject]@{ InfySecurityId = 'ISIN:INE00000000:EQ' })
     $none.Ok | Should -Be $false
     $none.MatchCount | Should -Be 0
+  }
+
+  It 'targeted: W10 issuer binding pins the governed CIN-basis Infosys identity - an EQISIN-basis runtime route does NOT bind' {
+    $capture = [pscustomobject]@{ InfySecurityId = 'ISIN:INE009A01021:EQ' }
+    $buildReport = {
+      param([string]$IssuerId, [string]$IssuerKeyBasis)
+      [pscustomobject]@{
+        items = @(
+          [pscustomobject]@{
+            raw = [pscustomobject]@{ 'securityIdentity.securityId' = 'ISIN:INE009A01021:EQ'; 'securityIdentity.isin' = 'INE009A01021'; 'symbol' = 'INFY' }
+            binding = [pscustomobject]@{ issuerId = $IssuerId; issuerKeyBasis = $IssuerKeyBasis; securityId = 'IN:ISIN:INE009A01021'; listingId = 'IN:NSE:INFY:EQ:EQUITY' }
+          }
+        )
+      }
+    }
+    $invokeIdentity = {
+      param($Definition, $ReportObj, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11W10IdentityBinding -IdentityReport $ReportObj -Capture $Cap
+    }
+
+    # the host runtime roster (P04, EQUITY_ISIN basis) resolves the same economic issuer - it must NOT bind
+    $eqisin = & $invokeIdentity $script:W10IdentityBindingDefinition (& $buildReport 'IN:EQISIN:INE009A01021' 'EQUITY_ISIN') $capture
+    $eqisin.Ok | Should -Be $false -Because 'the governed O1 identity for Infosys is CIN-keyed; an EQUITY_ISIN-basis runtime route is a different issuer identity, not a substitute'
+    $eqisin.MatchCount | Should -Be 1
+    $eqisin.IssuerId | Should -Be 'IN:EQISIN:INE009A01021'
+    $eqisin.IssuerKeyBasis | Should -Be 'EQUITY_ISIN'
+    $eqisin.SecurityId | Should -Be 'IN:ISIN:INE009A01021'
+    $eqisin.ListingId | Should -Be 'IN:NSE:INFY:EQ:EQUITY'
+
+    # the governed CIN-basis binding binds
+    $cin = & $invokeIdentity $script:W10IdentityBindingDefinition (& $buildReport 'IN:CIN:L85110KA1981PLC013115' 'CIN') $capture
+    $cin.Ok | Should -Be $true
+    $cin.IssuerKeyBasis | Should -Be 'CIN'
+  }
+
+  It 'targeted: W10 qualification subject - refusal permitted for an insufficient-but-governed subject; revision binding gates sufficiency only' {
+    $capture = [pscustomobject]@{
+      CaptureId = 'STL-09-W11-SUBJECT1'
+      PortfolioId = 'DHAN_PORTFOLIO'
+      Revision = 4
+      CapturedAt = '2026-12-02T18:00:00Z'
+      InfyHoldingIndex = 1
+      InfySecurityId = 'ISIN:INE009A01021:EQ'
+    }
+    $invokeIdentity = {
+      param($Definition, $ReportObj, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11W10IdentityBinding -IdentityReport $ReportObj -Capture $Cap
+    }
+    $invokeQualification = {
+      param($Definition, $Summary, $Binding, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11W10Qualification -Summary $Summary -IdentityBinding $Binding -Capture $Cap
+    }
+    $buildReport = {
+      param([string]$IssuerId, [string]$IssuerKeyBasis)
+      [pscustomobject]@{
+        items = @(
+          [pscustomobject]@{
+            raw = [pscustomobject]@{ 'securityIdentity.securityId' = 'ISIN:INE009A01021:EQ'; 'securityIdentity.isin' = 'INE009A01021'; 'symbol' = 'INFY' }
+            binding = [pscustomobject]@{ issuerId = $IssuerId; issuerKeyBasis = $IssuerKeyBasis; securityId = 'IN:ISIN:INE009A01021'; listingId = 'IN:NSE:INFY:EQ:EQUITY' }
+          }
+        )
+      }
+    }
+    $buildSummary = {
+      param([object]$CaptureId, [object]$PortfolioRevision, [int]$AuthorisedInputs, [string]$QualifyExchange)
+      [pscustomobject]@{
+        asOf = '2026-12-02'
+        portfolioId = 'DHAN_PORTFOLIO'
+        resolvedSecurityId = 'ISIN:INE009A01021:EQ'
+        identitiesBindingIssuerId = 'IN:CIN:L85110KA1981PLC013115'
+        identitiesBindingIssuerKeyBasis = 'CIN'
+        qualifyResponseStatus = 'QUALIFIED'
+        qualifyResponseCompanyId = 'IN:CIN:L85110KA1981PLC013115'
+        qualifyResponseSecurityId = 'ISIN:INE009A01021:EQ'
+        captureId = $CaptureId
+        portfolioRevision = $PortfolioRevision
+        authorisedInputs = $AuthorisedInputs
+        unauthorisedInputs = (115 - $AuthorisedInputs)
+        requiredInputs = 115
+        qualifyCallMade = $true
+        qualifyRequestIsin = 'INE009A01021'
+        qualifyRequestExchange = $QualifyExchange
+        qualifyRequestSymbol = 'INFY'
+        qualifyHttpStatus = 200
+        qualifyResponseCaptured = $true
+        qualifySucceeded = $true
+        qualifySkipReason = ''
+      }
+    }
+    $cinReport = & $buildReport 'IN:CIN:L85110KA1981PLC013115' 'CIN'
+    $eqisinReport = & $buildReport 'IN:EQISIN:INE009A01021' 'EQUITY_ISIN'
+    $cinBinding = & $invokeIdentity $script:W10IdentityBindingDefinition $cinReport $capture
+    $eqisinBinding = & $invokeIdentity $script:W10IdentityBindingDefinition $eqisinReport $capture
+
+    # unbound summary (as produced today): subject holds on the governed issuer; revision binding does not - actual execution stays impossible; refusal stays permitted
+    $unbound = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary '' $null 53 'NSE') $cinBinding $capture
+    $unbound.SubjectOk | Should -Be $true
+    $unbound.IssuerOk | Should -Be $true
+    $unbound.SummarySubjectOk | Should -Be $true
+    $unbound.QualificationCallOk | Should -Be $true
+    $unbound.CountsOk | Should -Be $true
+    $unbound.RevisionOk | Should -Be $false -Because 'the published summary carries no captureId/portfolioRevision; sufficiency is impossible until the operator binds them'
+    $unbound.Sufficient | Should -Be $false
+    $unbound.RefusalPermitted | Should -Be $true
+    $unbound.QualifyResponseIssuerId | Should -Be 'IN:CIN:L85110KA1981PLC013115'
+    $unbound.SummaryBindingIssuerId | Should -Be 'IN:CIN:L85110KA1981PLC013115'
+
+    # bound summary (operator passes -CaptureId/-PortfolioRevision): revision gate opens; refusal still permitted at 53/115
+    $bound = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 53 'NSE') $cinBinding $capture
+    $bound.RevisionOk | Should -Be $true
+    $bound.RefusalPermitted | Should -Be $true
+    $bound.Sufficient | Should -Be $false -Because 'authorisedInputs 53 < requiredInputs 115'
+
+    # authorised inputs at threshold: sufficiency opens; refusal is no longer permitted
+    $sufficient = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 115 'NSE') $cinBinding $capture
+    $sufficient.Sufficient | Should -Be $true
+    $sufficient.RefusalPermitted | Should -Be $false
+
+    # EQISIN-basis runtime binding never establishes a governed subject - refusal is not permitted and sufficiency is impossible
+    $eq = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 115 'NSE') $eqisinBinding $capture
+    $eq.SubjectOk | Should -Be $false
+    $eq.IssuerOk | Should -Be $false
+    $eq.RefusalPermitted | Should -Be $false
+    $eq.Sufficient | Should -Be $false
+
+    # a qualify request for a different exchange breaks the request binding
+    $bse = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 115 'BSE') $cinBinding $capture
+    $bse.QualificationCallOk | Should -Be $false
+    $bse.SubjectOk | Should -Be $false
   }
 
   It '09-w11-execution.ps1 carries zero @(ConvertTo-StlJsonArray ...) wrappers - collections hydrate as ONE item' {

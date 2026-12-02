@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W10.Tests.ps1
 
-  Ten static W10 contract tests, all derived from the actual W10 script source. This file is
+  Twelve static W10 contract tests, all derived from the actual W10 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) - that scoping is what allows the literal 'Stop-Process' assertion text in test 10
@@ -57,7 +57,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (11 static tests)' {
+Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (12 static tests)' {
 
   It 'W10-1: the W10 script parses with ZERO errors via the real PowerShell parser' {
     $w10 = Join-Path $PSScriptRoot '07-w10-mapping-qualify.ps1'
@@ -273,6 +273,40 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (11 static tests)' {
     $text | Should -Match '\$qExchange -eq ''NSE'' -or \$qExchange -eq ''BSE''' -Because 'exchange must resolve to NSE/BSE'
     $text | Should -Match '\$qSymbol -match' -Because 'symbol grammar is validated'
     $text | Should -Match '\$qualifyValuesOk = \(\$qRowFound -and \$qIsinOk -and \$qExchangeOk -and \$qSymbolOk\)'
+  }
+
+  It 'W10-12: qualification summary records the subject identity verbatim (binding issuer, qualify-response companyId, optional capture binding) - evidence only, never authorization; PASS semantics, census and verdict preserved' {
+    $w10 = Join-Path $PSScriptRoot '07-w10-mapping-qualify.ps1'
+    $lines = @(Get-Content -LiteralPath $w10 | Where-Object { $null -ne $_ })
+    $text = ($lines -join [Environment]::NewLine)
+    # optional capture binding parameters, unbound by default
+    $text | Should -Match '\$CaptureId = ''' -Because 'the -CaptureId binding parameter exists and defaults to unbound'
+    $text | Should -Match '\$PortfolioRevision = 0' -Because 'the -PortfolioRevision binding parameter exists and defaults to 0 (unbound)'
+    $text | Should -Match '-CaptureId STL-09-W11' -Because 'the example documents binding the W10 summary to the selected Step-06 capture'
+    # subject identity recorded verbatim from the identities-route binding of the matched row
+    $text | Should -Match '\$qBindingIssuerId = ''' -Because 'the binding issuer id capture is initialised'
+    $text | Should -Match '\$qBindingIssuerKeyBasis = ''' -Because 'the binding issuer key basis capture is initialised'
+    $text | Should -Match '\$item\.binding\.issuerId' -Because 'the binding issuer id is read from the matched identities-route item'
+    $text | Should -Match 'issuerKeyBasis' -Because 'the binding issuer key basis is read when present'
+    $text | Should -Match 'identitiesBindingIssuerId = \$qBindingIssuerId' -Because 'the summary records the binding issuer id verbatim'
+    $text | Should -Match 'identitiesBindingIssuerKeyBasis = \$qBindingIssuerKeyBasis' -Because 'the summary records the binding issuer basis verbatim'
+    # qualify response subject identity recorded verbatim (evidence only)
+    $text | Should -Match 'qualifyResponseStatus = \$qualifyResponseStatus' -Because 'the summary records the qualify response status'
+    $text | Should -Match 'qualifyResponseCompanyId = \$qualifyResponseCompanyId' -Because 'the summary records the qualify response companyId'
+    $text | Should -Match 'qualifyResponseSecurityId = \$qualifyResponseSecurityId' -Because 'the summary records the qualify response securityIdentity.securityId'
+    $text | Should -Match 'ConvertFrom-Json' -Because 'the qualify response body is parsed best-effort for the subject identity'
+    $text | Should -Match 'not parseable; recorded as absent' -Because 'an unparseable body cannot abort the step - the parse is evidence-only and fail-neutral'
+    # optional capture binding written verbatim; null when not supplied; gated on -ge 1
+    $text | Should -Match 'captureId = \$CaptureId' -Because 'the summary records the supplied captureId verbatim'
+    $text | Should -Match 'portfolioRevision = \$\(if \(\$PortfolioRevision -ge 1\) \{ \$PortfolioRevision \} else \{ \$null \}\)' -Because 'portfolioRevision is recorded only when an explicit positive binding is supplied, else $null'
+    # the recording never leaks into the success gate, census or verdict
+    $text | Should -Match '\$qualifySucceeded = \(\$q\.Status -ge 200 -and \$q\.Status -lt 300\)' -Because 'success remains 2xx-only; subject identity recording never feeds it'
+    $text | Should -Match 'authorisedInputs = 53' -Because 'the census of record is unchanged'
+    $text | Should -Match 'requiredInputs = 115' -Because 'the required-input census is unchanged'
+    $text | Should -Match 'recorded verdict, not a failure of this step' -Because 'the negative sufficiency verdict semantics are unchanged'
+    # exactly two $qualifySucceeded assignments remain (initialisation + 2xx gate) - the subject capture adds none
+    $assigns = @([regex]::Matches($text, '\$qualifySucceeded = ([^\r\n]+)') | Where-Object { $null -ne $_ } | ForEach-Object { $_.Groups[1].Value.Trim() })
+    @($assigns | Where-Object { $null -ne $_ }).Count | Should -Be 2 -Because 'subject-identity evidence recording must not introduce a third assignment to the success flag'
   }
 
   It 'W10-11: safety - the W10 SCRIPT has zero Stop-Process command invocations (AST); this test file is *.Tests.ps1 and excluded from executable scans' {

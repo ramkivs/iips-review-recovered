@@ -482,6 +482,7 @@ function Test-StlW11W10IdentityBinding {
   $listingId = ''
   $isin = ''
   $symbol = ''
+  $issuerKeyBasis = ''
   foreach ($item in $items) {
     $raw = Get-StlProp -Object $item -Name 'raw'
     $rawSecurity = '' + (Get-StlProp -Object $raw -Name 'securityIdentity.securityId')
@@ -493,6 +494,7 @@ function Test-StlW11W10IdentityBinding {
       $issuerId = '' + (Get-StlProp -Object $binding -Name 'issuerId')
       $securityId = '' + (Get-StlProp -Object $binding -Name 'securityId')
       $listingId = '' + (Get-StlProp -Object $binding -Name 'listingId')
+      $issuerKeyBasis = '' + (Get-StlProp -Object $binding -Name 'issuerKeyBasis')
     }
   }
   $ok = ($matchCount -eq 1 -and $isin -ceq 'INE009A01021' -and $symbol -ceq 'INFY' -and $issuerId -ceq $ExpectedIssuerId -and $securityId -ceq $ExpectedSecurityId -and $listingId -ceq $ExpectedListingId)
@@ -500,6 +502,7 @@ function Test-StlW11W10IdentityBinding {
     Ok = $ok
     MatchCount = $matchCount
     IssuerId = $issuerId
+    IssuerKeyBasis = $issuerKeyBasis
     SecurityId = $securityId
     ListingId = $listingId
     Isin = $isin
@@ -521,6 +524,8 @@ function Test-StlW11W10Qualification {
   $identityOk = [bool](Get-StlProp -Object $IdentityBinding -Name 'Ok')
   $issuerOk = (('' + (Get-StlProp -Object $IdentityBinding -Name 'IssuerId')) -ceq $ExpectedIssuerId)
   $summarySubjectOk = ($summaryPortfolioId -ne '' -and $summaryPortfolioId -ceq $capturePortfolioId -and $resolvedSecurityId -ceq $captureSecurityId)
+  $qualifyResponseCompanyId = '' + (Get-StlProp -Object $Summary -Name 'qualifyResponseCompanyId')
+  $identitiesBindingIssuerId = '' + (Get-StlProp -Object $Summary -Name 'identitiesBindingIssuerId')
   $requestIsin = '' + (Get-StlProp -Object $Summary -Name 'qualifyRequestIsin')
   $requestExchange = '' + (Get-StlProp -Object $Summary -Name 'qualifyRequestExchange')
   $requestSymbol = '' + (Get-StlProp -Object $Summary -Name 'qualifyRequestSymbol')
@@ -559,6 +564,9 @@ function Test-StlW11W10Qualification {
     PortfolioId = $summaryPortfolioId
     ResolvedSecurityId = $resolvedSecurityId
     IssuerId = '' + (Get-StlProp -Object $IdentityBinding -Name 'IssuerId')
+    IssuerKeyBasis = '' + (Get-StlProp -Object $IdentityBinding -Name 'IssuerKeyBasis')
+    SummaryBindingIssuerId = $identitiesBindingIssuerId
+    QualifyResponseIssuerId = $qualifyResponseCompanyId
     CaptureId = $w10CaptureId
     CapturedRevision = $(if ($w10RevisionParsed) { $w10Revision } else { $null })
     AuthorisedInputs = $(if ($authorisedParsed) { $authorised } else { $null })
@@ -686,8 +694,8 @@ try {
       if ($w10Evidence.Ok) {
         $w10Identity = Test-StlW11W10IdentityBinding -IdentityReport $w10Evidence.IdentityReport -Capture $captureValidation
         $w10Qualification = Test-StlW11W10Qualification -Summary $w10Evidence.Summary -IdentityBinding $w10Identity -Capture $captureValidation
-        Add-StlCheck -Id 'w10-infosys-issuer-binding' -Ok $w10Identity.Ok -Detail ('W10 route binds the captured INFY identity to Infosys issuer=' + $w10Identity.IssuerId + ', security=' + $w10Identity.SecurityId + ', listing=' + $w10Identity.ListingId) -Checks $checks
-        Add-StlCheck -Id 'w10-qualification-subject' -Ok ($w10Qualification.SubjectOk -and $w10Qualification.CountsOk) -Detail ('W10 qualification request and counts are for the captured portfolio/INFY issuer; authorized=' + $w10Qualification.AuthorisedInputs + '/' + $w10Qualification.RequiredInputs) -Checks $checks
+        Add-StlCheck -Id 'w10-infosys-issuer-binding' -Ok $w10Identity.Ok -Detail ('W10 route binds the captured INFY identity to Infosys issuer=' + $w10Identity.IssuerId + ' (issuerBasis=' + $w10Identity.IssuerKeyBasis + '), security=' + $w10Identity.SecurityId + ', listing=' + $w10Identity.ListingId + ' (governed O1 basis: CIN expected; an EQUITY_ISIN-basis runtime roster does not satisfy this binding)') -Checks $checks
+        Add-StlCheck -Id 'w10-qualification-subject' -Ok ($w10Qualification.SubjectOk -and $w10Qualification.CountsOk) -Detail ('W10 qualification request and counts are for the captured portfolio/INFY issuer; authorized=' + $w10Qualification.AuthorisedInputs + '/' + $w10Qualification.RequiredInputs + ' bindingIssuer=' + $w10Qualification.SummaryBindingIssuerId + ' qualifyResponseIssuer=' + $w10Qualification.QualifyResponseIssuerId + ' revisionBound=' + $w10Qualification.RevisionOk) -Checks $checks
         if (-not $w10Identity.Ok -or -not $w10Qualification.SubjectOk -or -not $w10Qualification.CountsOk) {
           $result = 'BLOCKED'
           $diagnostics.Add('latest W10 package does not establish a valid Infosys qualification subject and authorised-input census for the captured INFY row; no W11 runner was invoked.')

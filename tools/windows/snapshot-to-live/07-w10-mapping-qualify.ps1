@@ -49,8 +49,25 @@
   summary; today it is NOT sufficient - that is a PASS of evidence with a recorded negative verdict).
   BLOCKED when prerequisites absent. FAIL on suite failure or missing capture.
 
+  The summary additionally RECORDS (verbatim, never interpreted) the issuer identity the
+      qualification evidence is about: the identities-route binding issuerId/issuerKeyBasis of the
+      matched INFY row, and the qualify response's status/companyId/securityId when the POST
+      executed and the body parses. These fields carry whatever issuer basis the installed
+      runtime roster serves (CIN or EQUITY_ISIN) - recording is evidence, not authorization,
+      and never changes the 2xx-only success gate or the 53/115 census of record.
+      -CaptureId/-PortfolioRevision (optional; default unbound) bind the summary to the
+      Step-06 exact capture the operator has selected: pass the captureId printed by
+      06-w09-readpath-verify.ps1 and the revision recorded in the companion sanitized
+      summary. They are written verbatim (captureId='' and portfolioRevision=$null when not
+      supplied) and affect NOTHING else - PASS semantics, the census (53/115) and the
+      sufficiency verdict are unchanged - they exist so the W11 actual-execution gate can
+      demand the same binding explicitly instead of inferring one.
+
 .EXAMPLE
   powershell.exe -NoExit -ExecutionPolicy Bypass -File .\07-w10-mapping-qualify.ps1 -AsOf 2026-11-24
+
+.EXAMPLE
+  powershell.exe -NoExit -ExecutionPolicy Bypass -File .\07-w10-mapping-qualify.ps1 -AsOf 2026-12-02 -CaptureId STL-09-W11-20261202T192255Z -PortfolioRevision 4
 #>
 [CmdletBinding()]
 param(
@@ -61,6 +78,8 @@ param(
   [ValidateNotNullOrEmpty()][string]$PortfolioId = 'DHAN_PORTFOLIO',
   [ValidatePattern('^\d{4}-\d{2}-\d{2}$')][string]$AsOf = ((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')),
   [ValidateNotNullOrEmpty()][string]$ResolvedSecurityId = 'ISIN:INE009A01021:EQ',
+  [AllowEmptyString()][string]$CaptureId = '',
+  [ValidateRange(0, 4294967295)][int]$PortfolioRevision = 0,
   [ValidateRange(60, 1200)][int]$TimeoutSeconds = 600
 )
 
@@ -132,6 +151,8 @@ try {
       $qExchange = ''
       $qSymbol = ''
       $qRowFound = $false
+      $qBindingIssuerId = ''
+      $qBindingIssuerKeyBasis = ''
       if ($cov.Status -eq 200) {
         $covReport = Read-StlJson -Path (Join-Path $ctx.packageDir 'output\identities-route-response.json')
         $covItems = ConvertTo-StlJsonArray -Value $covReport.items
@@ -149,8 +170,11 @@ try {
             $isinProp = $raw.PSObject.Properties['securityIdentity.isin']
             if ($null -ne $isinProp) { $qIsin = ('' + $isinProp.Value).Trim().ToUpper() }
             if ($null -ne $raw.symbol) { $qSymbol = ('' + $raw.symbol).Trim().ToUpper() }
-            if ($null -ne $item.binding -and $null -ne $item.binding.listingId) {
-              $qExchange = Get-StlW10ExchangeFromListingId -ListingId ('' + $item.binding.listingId)
+            if ($null -ne $item.binding) {
+              if ($null -ne $item.binding.issuerId) { $qBindingIssuerId = ('' + $item.binding.issuerId).Trim() }
+              $basisProp = $item.binding.PSObject.Properties['issuerKeyBasis']
+              if ($null -ne $basisProp -and $null -ne $basisProp.Value) { $qBindingIssuerKeyBasis = ('' + $basisProp.Value).Trim() }
+              if ($null -ne $item.binding.listingId) { $qExchange = Get-StlW10ExchangeFromListingId -ListingId ('' + $item.binding.listingId) }
             }
           }
         }
@@ -183,6 +207,9 @@ try {
       $qualifyHttpStatus = 0
       $qualifyResponseCaptured = $false
       $qualifySkipReason = ''
+      $qualifyResponseStatus = ''
+      $qualifyResponseCompanyId = ''
+      $qualifyResponseSecurityId = ''
       if ($qualifyGateOk) {
         # request body carries EXACTLY the three fields the endpoint schema accepts
         # (validateDhanIdentityRequest: isin, exchange, symbol only) - never a securityId field
@@ -195,6 +222,26 @@ try {
         $qualifySucceeded = ($q.Status -ge 200 -and $q.Status -lt 300)
         Add-StlCheck -Id 'identity-qualify-one-call' -Ok $true -Detail ('POST /api/dhan/identity/qualify {isin=' + $qIsin + ', exchange=' + $qExchange + ', symbol=' + $qSymbol + '} for resolved securityId ' + $ResolvedSecurityId + ' -> HTTP ' + $q.Status + ' (single attempt, no retry; response body preserved verbatim; actual status recorded)') -Checks $checks
         Add-StlCheck -Id 'identity-qualify-succeeded' -Ok $qualifySucceeded -Detail ('qualification request successful ONLY on 2xx; actual HTTP status ' + $q.Status + ' - non-2xx is captured but NOT successful, never inferred from body or attempt') -Checks $checks
+        # record the qualification subject identity the IPD daemon actually answered, verbatim
+        # (evidence only): status / companyId / securityIdentity.securityId when the body parses.
+        # This NEVER feeds the success gate above and NEVER substitutes for the CIN-governed
+        # issuer binding the W11 validator demands.
+        if ($q.Body -ne $null -and $q.Body -ne '') {
+          try {
+            $qDoc = $q.Body | ConvertFrom-Json
+            $stProp = $qDoc.PSObject.Properties['status']
+            if ($null -ne $stProp -and $null -ne $stProp.Value) { $qualifyResponseStatus = ('' + $stProp.Value).Trim() }
+            $cidProp = $qDoc.PSObject.Properties['companyId']
+            if ($null -ne $cidProp -and $null -ne $cidProp.Value) { $qualifyResponseCompanyId = ('' + $cidProp.Value).Trim() }
+            $secProp = $qDoc.PSObject.Properties['securityIdentity']
+            if ($null -ne $secProp -and $null -ne $secProp.Value) {
+              $sidProp2 = $secProp.Value.PSObject.Properties['securityId']
+              if ($null -ne $sidProp2 -and $null -ne $sidProp2.Value) { $qualifyResponseSecurityId = ('' + $sidProp2.Value).Trim() }
+            }
+          } catch {
+            $diagnostics.Add('qualification response issuer identity not parseable; recorded as absent (evidence only; 2xx gate and attempt semantics unchanged)')
+          }
+        }
       }
       if (-not $qualifyAttempted) {
         $qualifySkipReason = 'qualification POST not executed - gate failed:'
@@ -211,10 +258,17 @@ try {
         asOf = $AsOf
         portfolioId = $PortfolioId
         resolvedSecurityId = $ResolvedSecurityId
+        identitiesBindingIssuerId = $qBindingIssuerId
+        identitiesBindingIssuerKeyBasis = $qBindingIssuerKeyBasis
+        qualifyResponseStatus = $qualifyResponseStatus
+        qualifyResponseCompanyId = $qualifyResponseCompanyId
+        qualifyResponseSecurityId = $qualifyResponseSecurityId
+        captureId = $CaptureId
+        portfolioRevision = $(if ($PortfolioRevision -ge 1) { $PortfolioRevision } else { $null })
         authorisedInputs = 53
         unauthorisedInputs = 62
         requiredInputs = 115
-        note = 'Census of record §16.327 §4 (2026-11-12 W10 record): 53/115 authorised; only Banking structurally qualifiable. Unsupported metrics remain withheld. Sufficient for W11 actual execution? NO today - recorded verdict, not a failure of this step.'
+        note = 'Census of record §16.327 §4 (2026-11-12 W10 record): 53/115 authorised; only Banking structurally qualifiable. Unsupported metrics remain withheld. Sufficient for W11 actual execution? NO today - recorded verdict, not a failure of this step. The identitiesBindingIssuerId / qualifyResponseCompanyId / captureId / portfolioRevision fields are recorded verbatim evidence of WHICH qualification subject the evidence is about; recording them is not authorization, does not change the 2xx-only success gate, the 53/115 census of record, or the negative sufficiency verdict, and an empty captureId/portfolioRevision means unbound.'
         qualifyCallMade = $qualifyAttempted
         qualifyRequestIsin = $qIsin
         qualifyRequestExchange = $qExchange
