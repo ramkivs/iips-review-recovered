@@ -20,7 +20,7 @@
   host (a run discovered exactly 5 tests instead of 73 and silently skipped all per-file
   coverage). Instead, each static It iterates over the complete package file collection
   AT TEST EXECUTION TIME and validates every applicable file, aggregating all violations
-  into one failure message. Expected Pester discovery count: 33 tests (16 original + 15 targeted W04/W05 regression tests + 2 test-harness regression tests for the R8/R10 scoping fixes, see the R8-regression/R10-regression Its).
+  into one failure message. Expected Pester discovery count: 37 tests (16 original + 15 targeted W04/W05 regression tests + 4 targeted Get-StlProp regression tests for the Windows PowerShell 5.1 scalar-output fix + 2 test-harness regression tests for the R8/R10 scoping fixes, see the R8-regression/R10-regression Its).
 
   Null-handling contract (Pester 5.7.1 / PS 5.1): no method is ever called on a possibly-null
   value. Every pipeline stage first filters nulls with `Where-Object { $null -ne $_ }` and
@@ -33,7 +33,7 @@
     P0  every .ps1/.psm1 parses with ZERO errors via [System.Management.Automation.Language.Parser]
         (the real PowerShell parser - structural scans are not a substitute); failures are
         aggregated with file name and line number
-    P0b STL-HELPERS.psm1 imports and exports all 31 shared helper functions
+    P0b STL-HELPERS.psm1 imports and exports all 32 shared helper functions
     R1  no line may START with else / elseif / finally (all package files)
     R2  no 'exit' statement at line start (all package files)
     R3  no 'switch' statement at line start (all package files)
@@ -107,7 +107,7 @@ BeforeAll {
   $script:ExportedFunctions = @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ })
 }
 
-Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverage at execution time)' {
+Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverage at execution time)' {
 
   It 'guard: discovers exactly 17 EXECUTABLE package files (.ps1/.psm1), Pester test files (*.Tests.ps1) classified separately' {
     # same list P0 and all per-file Its consume (populated once in BeforeAll)
@@ -691,5 +691,75 @@ Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverag
     $cmp.HelperVersion | Should -Be '2.2-route-unavailable' -Because 'a mismatch here means a stale STL-HELPERS.psm1 was imported on the host'
     $cmp.RevisionAvailabilityOnly | Should -Be $true
     $cmp.IdentityChangeProven | Should -Be $false
+  }
+
+  It 'targeted 16: Get-StlProp nested access on parsed JSON - object graph navigation (selection.portfolioId, irrMirror.firstView) returns real objects, never array wrappers (5.1)' {
+    $json = '{"schema":"STL-CAPTURE-SUMMARY-1.0","selection":{"portfolioId":"DHAN_PORTFOLIO"},"irrMirror":{"firstView":{"revision":4,"provenanceDigest":"abc123def456","holdings":[]}}}'
+    $capture = $json | ConvertFrom-Json
+    (Get-StlProp -Object $capture -Name 'schema') | Should -Be 'STL-CAPTURE-SUMMARY-1.0'
+    $selection = Get-StlProp -Object $capture -Name 'selection'
+    $selection | Should -Not -Be $null
+    ($selection -is [System.Array]) | Should -Be $false
+    (Get-StlProp -Object $selection -Name 'portfolioId') | Should -Be 'DHAN_PORTFOLIO'
+    $irrMirror = Get-StlProp -Object $capture -Name 'irrMirror'
+    $firstView = Get-StlProp -Object $irrMirror -Name 'firstView'
+    $firstView | Should -Not -Be $null
+    ($firstView -is [System.Array]) | Should -Be $false
+    (Get-StlProp -Object $firstView -Name 'revision') | Should -Be 4
+    ('' + (Get-StlProp -Object $firstView -Name 'provenanceDigest')) | Should -Be 'abc123def456'
+    ((Get-StlProp -Object $firstView -Name 'holdings') -is [System.Array]) | Should -Be $true
+  }
+
+  It 'targeted 17: Get-StlProp array-valued property - holdings collection preserved as ONE array item; element properties (incl. securityIdentity.securityId) navigate per element' {
+    $json = '{"holdings":[{"symbol":"RELIANCE","securityIdentity":{"securityId":"ISIN:INE002A01018:EQ","isin":"INE002A01018","series":"EQ"}},{"symbol":"INFY","securityIdentity":null}]}'
+    $capture = $json | ConvertFrom-Json
+    $holdings = Get-StlProp -Object $capture -Name 'holdings'
+    ($holdings -is [System.Array]) | Should -Be $true -Because 'a genuine JSON array must survive the helper as one array pipeline item (cardinality preserved)'
+    @($holdings).Count | Should -Be 2
+    ($holdings[0] -is [System.Array]) | Should -Be $false
+    $identity = Get-StlProp -Object $holdings[0] -Name 'securityIdentity'
+    ($identity -is [System.Array]) | Should -Be $false
+    (Get-StlProp -Object $identity -Name 'securityId') | Should -Be 'ISIN:INE002A01018:EQ'
+    (Get-StlProp -Object $identity -Name 'isin') | Should -Be 'INE002A01018'
+    (Get-StlProp -Object $identity -Name 'series') | Should -Be 'EQ'
+    (Get-StlProp -Object $holdings[1] -Name 'symbol') -ceq 'INFY' | Should -Be $true
+    # element whose securityIdentity is JSON null yields $null - never a wrapped array (INFY nested-null capture case)
+    (Get-StlProp -Object $holdings[1] -Name 'securityIdentity') | Should -Be $null
+  }
+
+  It 'targeted 18: Get-StlProp scalar, null and missing-property contract - scalars emitted unwrapped, present-null and absent keys both bind $null, falsy scalars survive' {
+    $json = '{"revision":4,"count":0,"flag":false,"note":"","digest":null}'
+    $obj = $json | ConvertFrom-Json
+    (Get-StlProp -Object $obj -Name 'revision') | Should -Be 4
+    ((Get-StlProp -Object $obj -Name 'revision') -is [System.Array]) | Should -Be $false
+    (Get-StlProp -Object $obj -Name 'count') | Should -Be 0
+    (Get-StlProp -Object $obj -Name 'flag') | Should -Be $false
+    (Get-StlProp -Object $obj -Name 'note') | Should -Be ''
+    (Get-StlProp -Object $obj -Name 'digest') | Should -Be $null -Because 'a JSON null value binds $null - no wrapper, no fabricated value'
+    (Get-StlProp -Object $obj -Name 'noSuchKey') | Should -Be $null -Because 'an absent key binds $null under ANY strict-mode setting - the helper never throws PropertyNotFoundException'
+    (Get-StlProp -Object $null -Name 'anything') | Should -Be $null
+    # pipeline cardinality: a scalar emits exactly one pipeline item
+    $items = @(Get-StlProp -Object $obj -Name 'revision')
+    $items.Count | Should -Be 1
+    $items[0] | Should -Be 4
+  }
+
+  It 'targeted 19: Get-StlProp Windows PowerShell 5.1 compatibility pin - emitted values keep their own type; PSObject.Properties[name] guards work on returned nested objects' {
+    $json = '{"outer":{"inner":{"value":"ok","n":7}},"list":["alpha","beta"]}'
+    $obj = $json | ConvertFrom-Json
+    $outer = Get-StlProp -Object $obj -Name 'outer'
+    ($outer -is [System.Array]) | Should -Be $false -Because 'PS 5.1 Write-Output -NoEnumerate passed a PSObject[] wrapper for scalars and PSCustomObjects (issues #5122/#5955/#9069); the type-aware emit keeps the real type'
+    ($null -ne $outer.PSObject.Properties['inner']) | Should -Be $true
+    $inner = Get-StlProp -Object $outer -Name 'inner'
+    ($inner.PSObject.Properties['value'].Value) | Should -Be 'ok'
+    ($inner.PSObject.Properties['n'].Value) | Should -Be 7
+    $list = Get-StlProp -Object $obj -Name 'list'
+    ($list -is [System.Array]) | Should -Be $true
+    ($list[0] -is [string]) | Should -Be $true
+    ('' + $list[0]) | Should -Be 'alpha'
+    # the exact guard pattern the W11 nested-identity readback uses: Properties lookup on a value returned by Get-StlProp
+    $outerViaGuard = $obj.PSObject.Properties['outer'].Value
+    $innerViaGuard = $outerViaGuard.PSObject.Properties['inner'].Value
+    (Get-StlProp -Object $innerViaGuard -Name 'value') | Should -Be 'ok'
   }
 }

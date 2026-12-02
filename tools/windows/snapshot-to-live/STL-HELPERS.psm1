@@ -69,6 +69,22 @@ function Get-StlProp {
     invocation. A direct `$obj.someKey` on a ConvertFrom-Json PSCustomObject lacking `someKey`
     then THROWS PropertyNotFoundException instead of returning $null. Get-StlProp reads via
     PSObject.Properties and returns $null for an absent key under ANY strict-mode setting.
+
+    Windows PowerShell 5.1 scalar-output fix (W11 nested identity validation): Write-Output
+    -NoEnumerate binds InputObject as PSObject[] on Windows PowerShell 5.1 and passes that
+    wrapper through unchanged, so a scalar or PSCustomObject value came out of this helper as
+    a ONE-ELEMENT PSObject[] instead of the value itself. Member access on the wrapper still
+    resolved (member enumeration), while every nested PSObject.Properties['name'] guard read
+    as absent - which is why nested capture objects (e.g. holdings[].securityIdentity under a
+    parsed capture summary) silently read as null and the W11 nested identity validation
+    could not observe the identity it was checking. Output is now type-aware:
+      array value         -> emitted as ONE array pipeline item (cardinality preserved)
+      scalar/PSCustomObject -> emitted plainly, never wrapped in a collection
+      null / absent key   -> nothing emitted; the caller binds $null (StrictMode-safe)
+    Upstream reference: Write-Output -NoEnumerate only passes through unenumerated input on
+    PowerShell 6.2+ (issues #5122/#5955/#9069; the PSObject[] typing was inherited from
+    Windows PowerShell itself, which 5.1 shipped). See
+    docs/snapshot-to-live-runbooks/00-MASTER-RUNBOOK.md section 6x for the full evidence trail.
   #>
   param(
     [Parameter(Mandatory = $true)][AllowNull()][object]$Object,
@@ -79,7 +95,11 @@ function Get-StlProp {
     $property = $Object.PSObject.Properties[$Name]
     if ($null -ne $property) { $value = $property.Value }
   }
-  Write-Output -NoEnumerate $value
+  if ($null -eq $value) { return }
+  # genuine array values stay ONE array pipeline item (empty arrays included)
+  if ($value -is [System.Array]) { Write-Output -NoEnumerate $value; return }
+  # scalars and PSCustomObjects keep their own type - never wrapped (PS 5.1 fix)
+  Write-Output $value
 }
 
 function Read-StlJson {
