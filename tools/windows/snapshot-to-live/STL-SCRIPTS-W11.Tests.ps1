@@ -102,13 +102,20 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
       Set-Content -LiteralPath $jsonFile.Path -Value $jsonText -Encoding UTF8
     }
 
+    $executionIdPattern = '^STL-06-W09-' + $slash + $slash + 'd{8}T' + $slash + $slash + 'd{6}Z$'
+    $executionId -match $executionIdPattern | Should -Be $true -Because ('test fixture id must satisfy the unchanged W11 pattern: ' + $executionIdPattern)
+    $roundTripPointer = Read-StlJson -Path (Join-Path $consolidatedDir 'latest-06-W09.json')
+    $roundTripExecutionId = '' + (Get-StlProp -Object $roundTripPointer -Name 'executionId')
+    $roundTripExecutionId | Should -Be $executionId -Because 'ConvertTo-Json/ConvertFrom-Json must preserve the pointer execution id'
+    $roundTripExecutionId -match $executionIdPattern | Should -Be $true -Because 'the JSON round-trip id must still satisfy the unchanged W11 pattern'
+
     $evidence = & {
       param($Definition, $Root)
       . ([scriptblock]::Create($Definition))
       Get-StlW11PackageEvidence -EvidenceRoot $Root -Seq '06' -Workstream 'W09'
     } $script:PackageEvidenceDefinition $evidenceRoot
 
-    $evidenceDetail = ('Ok=' + $evidence.Ok + '; PointerOk=' + $evidence.PointerOk + '; ResultOk=' + $evidence.ResultOk + '; ManifestOk=' + $evidence.ManifestOk + '; Problem=' + $evidence.Problem)
+    $evidenceDetail = ('Ok=' + $evidence.Ok + '; PointerOk=' + $evidence.PointerOk + '; ResultOk=' + $evidence.ResultOk + '; ManifestOk=' + $evidence.ManifestOk + '; ExecutionId=' + $evidence.ExecutionId + '; Problem=' + $evidence.Problem)
     $evidence.Ok | Should -Be $true -Because $evidenceDetail
     $evidence.PointerOk | Should -Be $true -Because $evidenceDetail
     $evidence.ResultOk | Should -Be $true -Because $evidenceDetail
