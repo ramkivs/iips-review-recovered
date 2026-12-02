@@ -25,6 +25,22 @@ function sha256Text(text: string): string {
   return createHash('sha256').update(text).digest('hex');
 }
 
+const W05_OUTPUT_FILES = [
+  'reconciliation-result.json',
+  'reconciliation-summary.txt',
+  'holding-level.tsv',
+  'disagreements.json',
+] as const;
+
+function writeW05OutputDigestManifest(root: string): void {
+  const dir = join(root, 'reconciliation');
+  const records = W05_OUTPUT_FILES.map((file) => {
+    const bytes = readFileSync(join(dir, file));
+    return { file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.byteLength };
+  });
+  writeJson(join(dir, 'output-digests.json'), records);
+}
+
 /** A synthetic repo root whose files carry the standing markers the checker verifies. */
 function fakeRepoRoot(): string {
   const root = mkdtempSync(join(tmpdir(), 'w05-completeness-repo-'));
@@ -53,7 +69,7 @@ function fullEvidenceRoot(): string {
 
   // A published 64-row reconciliation run with reviewed disagreements and verified digests.
   const summaryText = 'summary\n';
-  writeJson(join(root, 'reconciliation', 'reconciliation-result.json'), {
+  const reconciliationEnvelope = {
     driver: 'run-census-reconciliation',
     result: {
       summary: {
@@ -61,30 +77,16 @@ function fullEvidenceRoot(): string {
         agreement: { BOTH_IDENTIFIED: 1, BOTH_UNIDENTIFIED: 61, CENSUS_ONLY: 1, RUN_ONLY: 1 },
       },
     },
-  });
+  };
+  writeJson(join(root, 'reconciliation', 'reconciliation-result.json'), reconciliationEnvelope);
   writeFileSync(join(root, 'reconciliation', 'reconciliation-summary.txt'), summaryText, 'utf8');
-  writeJson(join(root, 'reconciliation', 'output-digests.json'), {
-    algorithm: 'SHA-256',
-    files: {
-      'reconciliation-result.json': {
-        sha256: sha256Text(`${JSON.stringify({
-          driver: 'run-census-reconciliation',
-          result: {
-            summary: {
-              rowsSupplied: 64,
-              agreement: { BOTH_IDENTIFIED: 1, BOTH_UNIDENTIFIED: 61, CENSUS_ONLY: 1, RUN_ONLY: 1 },
-            },
-          },
-        }, null, 2)}\n`),
-        bytes: 1,
-      },
-      'reconciliation-summary.txt': { sha256: sha256Text(summaryText), bytes: summaryText.length },
-    },
-  });
+  const holdingLevel = `holdingId\n${Array.from({ length: 64 }, (_, index) => `H-${index + 1}`).join('\n')}\n`;
+  writeFileSync(join(root, 'reconciliation', 'holding-level.tsv'), holdingLevel, 'utf8');
   writeJson(join(root, 'reconciliation', 'disagreements.json'), {
     count: 2,
     entries: [{ holdingId: 'H-2' }, { holdingId: 'H-4' }],
   });
+  writeW05OutputDigestManifest(root);
   writeJson(join(root, 'reconciliation', 'disagreements-reviewed.json'), {
     reviewed: [
       { holdingId: 'H-2', disposition: 'D2 disclosed disagreement — recorded as a finding', note: 'n1' },
@@ -158,6 +160,34 @@ describe('W05 — evidence-completeness checker: conditions never self-satisfy',
     assert.equal(report.allSatisfied, true);
   });
 
+  test('the former producer object manifest remains readable as the same records as the canonical published array', () => {
+    const root = fullEvidenceRoot();
+    const repo = fakeRepoRoot();
+    const manifestPath = join(root, 'reconciliation', 'output-digests.json');
+    const canonical = JSON.parse(readFileSync(manifestPath, 'utf8')) as Array<{ file: string; sha256: string; bytes: number }>;
+    const files = Object.fromEntries(canonical.map(({ file, sha256, bytes }) => [file, { sha256, bytes }]));
+    writeJson(manifestPath, { algorithm: 'SHA-256', files });
+
+    const report = buildReviewPackage(root, repo, '2026-11-18T00:00:00.000Z');
+    const condition = report.conditions.find((entry) => entry.id === 'revision-1-reconciliation')!;
+    assert.equal(condition.status, 'SATISFIED', condition.detail);
+    assert.match(condition.detail, /64-row run published/);
+    assert.equal(report.allSatisfied, true);
+  });
+
+  test('a manifest missing any primary output record is unresolved', () => {
+    const root = fullEvidenceRoot();
+    const repo = fakeRepoRoot();
+    const manifestPath = join(root, 'reconciliation', 'output-digests.json');
+    const records = JSON.parse(readFileSync(manifestPath, 'utf8')) as unknown[];
+    writeJson(manifestPath, records.slice(0, 3));
+
+    const report = buildReviewPackage(root, repo, '2026-11-18T00:00:00.000Z');
+    const condition = report.conditions.find((entry) => entry.id === 'revision-1-reconciliation')!;
+    assert.equal(condition.status, 'UNRESOLVED');
+    assert.match(condition.detail, /exactly the four primary output records/);
+  });
+
   test('a run over anything but the 64 revision-1 rows can never satisfy the reconciliation condition', () => {
     const root = fullEvidenceRoot();
     const repo = fakeRepoRoot();
@@ -166,16 +196,8 @@ describe('W05 — evidence-completeness checker: conditions never self-satisfy',
       result: { summary: { rowsSupplied: 68, agreement: { BOTH_IDENTIFIED: 0, BOTH_UNIDENTIFIED: 0, CENSUS_ONLY: 0, RUN_ONLY: 0 } } },
     };
     writeJson(join(root, 'reconciliation', 'reconciliation-result.json'), otherCensus);
-    // Refresh the digest manifest so the row-count guard is what refuses, not the digest check.
-    writeJson(join(root, 'reconciliation', 'output-digests.json'), {
-      algorithm: 'SHA-256',
-      files: {
-        'reconciliation-result.json': {
-          sha256: sha256Text(`${JSON.stringify(otherCensus, null, 2)}\n`),
-          bytes: 1,
-        },
-      },
-    });
+    // Refresh all four digest records so the row-count guard is what refuses, not the digest check.
+    writeW05OutputDigestManifest(root);
     const report = buildReviewPackage(root, repo, '2026-11-18T00:00:00.000Z');
     const condition = report.conditions.find((entry) => entry.id === 'revision-1-reconciliation')!;
     assert.equal(condition.status, 'PENDING');

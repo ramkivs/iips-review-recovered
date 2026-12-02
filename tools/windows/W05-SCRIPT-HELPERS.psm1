@@ -8,10 +8,11 @@
   named parameters with input validation; bounded timeouts with immediate native-command
   exit-code inspection; structured output through the output stream only.
 
-  JSON arrays are read with the corrected pattern from IID-STAGE3-WINDOWS-VERIFY.ps1 (the
-  documented PowerShell 5.1 ConvertFrom-Json incident): direct assignment, then a foreach
-  collection loop - never @(Get-Content -Raw | ConvertFrom-Json) - plus a shape guard that
-  names a wrapped collection instead of mis-counting it.
+  JSON roots are parsed inside a one-property wrapper and emitted without enumeration. This
+  preserves PSCustomObject roots, object properties containing empty arrays, and top-level
+  empty/singleton arrays across Windows PowerShell 5.1 and PowerShell 7. ConvertTo-W05JsonArray
+  then counts collection elements with a foreach loop and names wrapped collections instead of
+  mis-counting them.
 #>
 
 function Add-W05Check {
@@ -33,13 +34,36 @@ function Get-W05Sha256 {
   Write-Output $hash.Hash.ToLowerInvariant()
 }
 
+function ConvertFrom-W05JsonText {
+  [CmdletBinding()]
+  param([Parameter(Mandatory = $true)][AllowEmptyString()][string]$Text)
+  # Parse the root as a property of a wrapper object. ConvertFrom-Json otherwise emits a
+  # top-level array through the pipeline: [] becomes no output, a singleton array becomes a
+  # scalar, and an object with an empty collection can be re-wrapped as List[object] on PS 7.7.
+  # The wrapper keeps every JSON root as one property value on both Windows PowerShell 5.1 and
+  # PowerShell 7; WriteObject(..., $false) then emits that value without collection enumeration.
+  $jsonText = $Text.TrimStart([char[]]@([char]0xFEFF))
+  $wrapperText = '{"__w05_json_root__":' + $jsonText + '}'
+  $wrapper = ConvertFrom-Json -InputObject $wrapperText
+  $rootProperty = $wrapper.PSObject.Properties['__w05_json_root__']
+  if ($null -eq $rootProperty) { throw 'ConvertFrom-W05JsonText: parser wrapper did not contain the JSON root value' }
+  $PSCmdlet.WriteObject($rootProperty.Value, $false)
+}
+
+
 function Read-W05Json {
+  [CmdletBinding()]
   param([Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Path)
   $text = Get-Content -LiteralPath $Path -Raw
-  $value = ConvertFrom-Json -InputObject $text
-  # -NoEnumerate keeps a top-level JSON array as ONE object for ConvertTo-W05JsonArray;
-  # without it the pipeline would flatten the elements before the collection guard sees them.
-  Write-Output -NoEnumerate $value
+  $jsonText = $text.TrimStart([char[]]@([char]0xFEFF))
+  $wrapperText = '{"__w05_json_root__":' + $jsonText + '}'
+  $wrapper = ConvertFrom-Json -InputObject $wrapperText
+  $rootProperty = $wrapper.PSObject.Properties['__w05_json_root__']
+  if ($null -eq $rootProperty) { throw ('Read-W05Json: parser wrapper did not contain a JSON value from ' + $Path) }
+  # Do not send the decoded value through Write-Output: its normal output handling can change
+  # the shape of an object containing empty arrays. PSCmdlet.WriteObject with enumeration off
+  # preserves the PSCustomObject and root-array identity on PS 5.1 and PS 7.
+  $PSCmdlet.WriteObject($rootProperty.Value, $false)
 }
 
 function Get-W05ResponseShape {
@@ -114,7 +138,7 @@ function Get-W05ResponseShape {
 }
 
 function ConvertTo-W05JsonArray {
-  param([Parameter(Mandatory = $true)][AllowNull()]$Value)
+  param([Parameter(Mandatory = $true)][AllowNull()][AllowEmptyCollection()]$Value)
   # The corrected pattern: a foreach collection loop counts every element - and zero elements -
   # correctly under both Windows PowerShell 5.1 and PowerShell 7. The shape guard names a
   # wrapped collection (the pinned incident) instead of mis-counting it. Detection must inspect
@@ -130,6 +154,78 @@ function ConvertTo-W05JsonArray {
   Write-Output $items
 }
 
+
+function Get-W05OutputDigestRecords {
+  [CmdletBinding()]
+  param([Parameter(Mandatory = $true)][AllowNull()][AllowEmptyCollection()][object]$Manifest)
+  # The canonical W05 contract is the published four-record array [{ file, sha256, bytes }].
+  # The former producer shape { algorithm: 'SHA-256', files: { name: { sha256, bytes } } } is
+  # accepted as readback-only compatibility; new output uses the array to preserve exact blob identity.
+  $records = New-Object System.Collections.ArrayList
+  $isRecordArray = $false
+  if ($null -ne $Manifest) {
+    if (($Manifest -is [System.Array]) -or ($Manifest -is [System.Collections.IList])) { $isRecordArray = $true }
+  }
+  if ($isRecordArray) {
+    foreach ($item in $Manifest) {
+      if ($null -eq $item) { throw 'Get-W05OutputDigestRecords: null record in published manifest array' }
+      $fileProperty = $item.PSObject.Properties['file']
+      $shaProperty = $item.PSObject.Properties['sha256']
+      $bytesProperty = $item.PSObject.Properties['bytes']
+      if (($null -eq $fileProperty) -or ($null -eq $shaProperty) -or ($null -eq $bytesProperty)) {
+        throw 'Get-W05OutputDigestRecords: array records require file, sha256 and bytes fields'
+      }
+      $bytesValue = $bytesProperty.Value
+      if (($bytesValue -isnot [System.Int32]) -and ($bytesValue -isnot [System.Int64]) -and ($bytesValue -isnot [System.UInt32]) -and ($bytesValue -isnot [System.UInt64])) {
+        throw ('Get-W05OutputDigestRecords: bytes must be an integer for ' + ('{0}' -f $fileProperty.Value))
+      }
+      [void]$records.Add([pscustomobject]@{
+        File   = '{0}' -f $fileProperty.Value
+        Sha256 = ('{0}' -f $shaProperty.Value).ToLowerInvariant()
+        Bytes  = [long]$bytesValue
+      })
+    }
+  }
+  if (-not $isRecordArray) {
+    if ($null -eq $Manifest) { throw 'Get-W05OutputDigestRecords: manifest is null' }
+    $algorithmProperty = $Manifest.PSObject.Properties['algorithm']
+    $filesProperty = $Manifest.PSObject.Properties['files']
+    if (($null -eq $algorithmProperty) -or (('' + $algorithmProperty.Value) -cne 'SHA-256')) {
+      throw "Get-W05OutputDigestRecords: object-form manifest must declare algorithm 'SHA-256'"
+    }
+    if (($null -eq $filesProperty) -or ($null -eq $filesProperty.Value)) {
+      throw 'Get-W05OutputDigestRecords: object-form manifest requires a files map'
+    }
+    foreach ($property in $filesProperty.Value.PSObject.Properties) {
+      $entry = $property.Value
+      if ($null -eq $entry) { throw ('Get-W05OutputDigestRecords: null entry for ' + $property.Name) }
+      $shaProperty = $entry.PSObject.Properties['sha256']
+      $bytesProperty = $entry.PSObject.Properties['bytes']
+      if (($null -eq $shaProperty) -or ($null -eq $bytesProperty)) {
+        throw ('Get-W05OutputDigestRecords: entries require sha256 and bytes fields for ' + $property.Name)
+      }
+      $bytesValue = $bytesProperty.Value
+      if (($bytesValue -isnot [System.Int32]) -and ($bytesValue -isnot [System.Int64]) -and ($bytesValue -isnot [System.UInt32]) -and ($bytesValue -isnot [System.UInt64])) {
+        throw ('Get-W05OutputDigestRecords: bytes must be an integer for ' + $property.Name)
+      }
+      [void]$records.Add([pscustomobject]@{
+        File   = $property.Name
+        Sha256 = ('{0}' -f $shaProperty.Value).ToLowerInvariant()
+        Bytes  = [long]$bytesValue
+      })
+    }
+  }
+  if ($records.Count -eq 0) { throw 'Get-W05OutputDigestRecords: no digest records found' }
+  $seen = @{}
+  foreach ($record in $records) {
+    if ([string]::IsNullOrWhiteSpace($record.File)) { throw 'Get-W05OutputDigestRecords: file name is empty' }
+    if ($seen.ContainsKey($record.File)) { throw ('Get-W05OutputDigestRecords: duplicate file record ' + $record.File) }
+    $seen[$record.File] = $true
+    if ($record.Sha256 -notmatch '^[0-9a-f]{64}$') { throw ('Get-W05OutputDigestRecords: invalid SHA-256 for ' + $record.File) }
+    if ($record.Bytes -lt 0) { throw ('Get-W05OutputDigestRecords: negative byte count for ' + $record.File) }
+  }
+  Write-Output $records.ToArray()
+}
 function Invoke-W05Native {
   param(
     [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$FilePath,
