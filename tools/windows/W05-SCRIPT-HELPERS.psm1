@@ -20,7 +20,7 @@ function Add-W05Check {
     [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Id,
     [Parameter(Mandatory = $true)][bool]$Ok,
     [Parameter(Mandatory = $true)][AllowEmptyString()][string]$Detail,
-    [Parameter(Mandatory = $true)][System.Collections.ArrayList]$Checks
+    [Parameter(Mandatory = $true)][AllowEmptyCollection()][System.Collections.ArrayList]$Checks
   )
   [void]$Checks.Add([pscustomobject]@{ Id = $Id; Ok = $Ok; Detail = $Detail })
   $mark = 'FAIL'
@@ -50,7 +50,6 @@ function ConvertFrom-W05JsonText {
   $PSCmdlet.WriteObject($rootProperty.Value, $false)
 }
 
-
 function Read-W05Json {
   [CmdletBinding()]
   param([Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Path)
@@ -64,6 +63,37 @@ function Read-W05Json {
   # the shape of an object containing empty arrays. PSCmdlet.WriteObject with enumeration off
   # preserves the PSCustomObject and root-array identity on PS 5.1 and PS 7.
   $PSCmdlet.WriteObject($rootProperty.Value, $false)
+}
+
+function Get-W05Prop {
+  <#
+  .SYNOPSIS
+    Strict-mode-safe optional property read on a parsed-JSON object.
+
+  .DESCRIPTION
+    Root-cause fix for the 2026-11-29 W04-embedded STEP1 failure
+    (STL-03-W04-20261129T121416Z, PropertyNotFoundException at
+    W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1:259): when the operator window runs under
+    `Set-StrictMode -Version Latest` (the CAP03 corrected-execution wrapper pattern), a direct
+    `$obj.someKey` on a ConvertFrom-Json PSCustomObject that does NOT carry `someKey` THROWS
+    PropertyNotFoundException instead of returning $null. The served route `raw` object no
+    longer carries `category` (the D114 envelope projection serves the dotted
+    'securityIdentity.securityId' keys instead), so the direct read threw on the very first
+    in-scope item and the whole capture degraded to FAILED-EXCEPTION. Get-W05Prop reads via
+    PSObject.Properties and returns $null for an absent key under ANY strict-mode setting, so
+    the behaviour is identical in strict and non-strict windows (standalone W05 runs were
+    unaffected only because they ran non-strict).
+  #>
+  param(
+    [Parameter(Mandatory = $true)][AllowNull()][object]$Object,
+    [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Name
+  )
+  $value = $null
+  if ($null -ne $Object) {
+    $property = $Object.PSObject.Properties[$Name]
+    if ($null -ne $property) { $value = $property.Value }
+  }
+  Write-Output -NoEnumerate $value
 }
 
 function Get-W05ResponseShape {
@@ -154,7 +184,6 @@ function ConvertTo-W05JsonArray {
   Write-Output $items
 }
 
-
 function Get-W05OutputDigestRecords {
   [CmdletBinding()]
   param([Parameter(Mandatory = $true)][AllowNull()][AllowEmptyCollection()][object]$Manifest)
@@ -226,6 +255,7 @@ function Get-W05OutputDigestRecords {
   }
   Write-Output $records.ToArray()
 }
+
 function Invoke-W05Native {
   param(
     [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$FilePath,
@@ -235,53 +265,116 @@ function Invoke-W05Native {
   )
   # Bounded timeout + immediate exit-code inspection. A timeout is reported as a distinct
   # outcome and the process is killed - it is never assumed to have finished.
-  $stdoutFile = [System.IO.Path]::GetTempFileName()
-  $stderrFile = [System.IO.Path]::GetTempFileName()
-  $process = Start-Process -FilePath $FilePath -ArgumentList $ArgumentList `
-    -WorkingDirectory $WorkingDirectory -RedirectStandardOutput $stdoutFile `
-    -RedirectStandardError $stderrFile -PassThru -NoNewWindow
+  #
+  # The process is launched with a RAW System.Diagnostics.Process (UseShellExecute=$false),
+  # NOT Start-Process: on the W04 host the Start-Process -PassThru object loses its handle
+  # once the child exits, so its ExitCode getter yields $null / throws afterwards (host
+  # probe 2026-11-28: HasExited=True, direct ExitCode empty, GetProcessById "not running").
+  # A raw Process keeps its own handle, so ExitCode is readable after WaitForExit().
+  # Arguments are joined manually, quoting any element that contains whitespace (PS 5.1
+  # Start-Process joins without quoting, which mangles e.g. 'cmd /c exit 3').
+  $startInfo = New-Object System.Diagnostics.ProcessStartInfo
+  $startInfo.FileName = $FilePath
+  $quotedArgs = @()
+  foreach ($arg in $ArgumentList) {
+    if ($arg -match '\s') { $quotedArgs += ('"' + $arg + '"') }
+    if ($arg -notmatch '\s') { $quotedArgs += $arg }
+  }
+  $startInfo.Arguments = ($quotedArgs -join ' ')
+  $startInfo.WorkingDirectory = $WorkingDirectory
+  $startInfo.UseShellExecute = $false
+  $startInfo.RedirectStandardOutput = $true
+  $startInfo.RedirectStandardError = $true
+  $startInfo.CreateNoWindow = $true
+  $process = New-Object System.Diagnostics.Process
+  $process.StartInfo = $startInfo
+  [void]$process.Start()
+  # Drain the redirected streams concurrently (ReadToEndAsync) so a chatty child cannot
+  # deadlock on the pipe buffer; the tasks complete when the streams close at exit/kill.
+  $stdoutTask = $process.StandardOutput.ReadToEndAsync()
+  $stderrTask = $process.StandardError.ReadToEndAsync()
   $completed = $process.WaitForExit($TimeoutSeconds * 1000)
   $timedOut = $false
   if (-not $completed) {
     $timedOut = $true
-    try { $process.Kill() } catch { }
-    # Unbounded wait after Kill: a killed process may need a moment to release its
-    # redirected-output handles. A bounded wait here races the OS, which can leave
-    # HasExited false (ExitCode unreadable) and the temp files locked (2026-11-27 fix).
+    # Kill the WHOLE tree: PS 5.1 Process.Kill() spares child processes, and an orphaned
+    # child keeps its working directory (the caller's TestDrive) and the redirected output
+    # handles locked - Pester's Remove-TestDrive then fails (host run 2026-11-28). taskkill
+    # /T /F kills the tree; Kill() is the fallback.
+    $treeKilled = $false
+    try {
+      $killer = Start-Process -FilePath 'taskkill.exe' -ArgumentList @('/PID', ('{0}' -f $process.Id), '/T', '/F') -NoNewWindow -Wait -PassThru
+      if ($null -ne $killer) {
+        if ($killer.HasExited) {
+          try { if ($killer.ExitCode -eq 0) { $treeKilled = $true } } catch { $treeKilled = $false }
+        }
+      }
+    } catch { $treeKilled = $false }
+    if (-not $treeKilled) {
+      try { $process.Kill() } catch { }
+    }
+    # Unbounded wait after the kill: a killed process may need a moment to release its
+    # handles. A bounded wait here races the OS (2026-11-27 fix).
     [void]$process.WaitForExit()
   }
-  # Reliable exit-code capture: read ExitCode only when HasExited; -1 otherwise - the
-  # timeout path must never return a $null exit code or throw from this function.
-  $exitCode = -1
-  if ($process.HasExited) {
-    try { $exitCode = $process.ExitCode } catch { $exitCode = -1 }
-  }
-  # Read and delete the per-call temp files (GetTempFileName = unique per call) with a short
-  # retry: a just-killed process can hold the handle briefly. Cleanup must never discard the
-  # captured output or the exit code.
+  # Unbounded wait (also drains the async readers via the tasks below) before reading the
+  # exit code: WaitForExit(ms) can report completion a moment before HasExited latches.
+  [void]$process.WaitForExit()
   $stdout = ''
   $stderr = ''
-  foreach ($attempt in @(1, 2, 3, 4, 5)) {
+  $previousEap = $ErrorActionPreference
+  try {
+    $ErrorActionPreference = 'Stop'
+    $stdout = '{0}' -f $stdoutTask.Result
+    $stderr = '{0}' -f $stderrTask.Result
+  } catch {
+    try { $stdout = '{0}' -f $stdoutTask.Result } catch { }
+    try { $stderr = '{0}' -f $stderrTask.Result } catch { }
+  }
+  # Reliable exit-code capture from the raw Process object (handle intact). Read RAW - never
+  # cast a possibly-$null getter result ([int]$null silently becomes 0) - null-guard, cast
+  # only a non-null value, and keep GetProcessById/WMI fallbacks for exotic sessions.
+  $exitCode = -1
+  $rawExit = $null
+  try {
+    $ErrorActionPreference = 'Stop'
+    if ($process.HasExited) { $rawExit = $process.ExitCode }
+  } catch {
+    $rawExit = $null
+  }
+  if ($null -eq $rawExit) {
     try {
-      $stdout = Get-Content -LiteralPath $stdoutFile -Raw -ErrorAction Stop
-      $stderr = Get-Content -LiteralPath $stderrFile -Raw -ErrorAction Stop
-      Remove-Item -LiteralPath $stdoutFile -Force -ErrorAction Stop
-      Remove-Item -LiteralPath $stderrFile -Force -ErrorAction Stop
-      break
-    }
-    catch {
-      if ($attempt -eq 5) {
-        try { $stdout = Get-Content -LiteralPath $stdoutFile -Raw -ErrorAction SilentlyContinue } catch { }
-        try { $stderr = Get-Content -LiteralPath $stderrFile -Raw -ErrorAction SilentlyContinue } catch { }
+      $byId = [System.Diagnostics.Process]::GetProcessById($process.Id)
+      try {
+        if ($byId.HasExited) { $rawExit = $byId.ExitCode }
+      } catch {
+        $rawExit = $null
       }
-      if ($attempt -lt 5) { Start-Sleep -Milliseconds 200 }
+      $byId.Dispose()
+    } catch {
+      $rawExit = $null
     }
   }
+  if ($null -eq $rawExit) {
+    try {
+      $wmiProc = Get-WmiObject -Class Win32_Process -Filter ('ProcessId = ' + $process.Id) -ErrorAction Stop
+      if ($null -ne $wmiProc -and $null -ne $wmiProc.ExitCode) { $rawExit = [int]$wmiProc.ExitCode }
+    } catch {
+      $rawExit = $null
+    }
+  }
+  $ErrorActionPreference = $previousEap
+  if ($null -ne $rawExit) { $exitCode = [int]$rawExit }
+  if ($null -eq $exitCode) { $exitCode = -1 }
+  $processHasExited = $false
+  try { $processHasExited = [bool]$process.HasExited } catch { $processHasExited = $false }
+  try { $process.Dispose() } catch { }
   [pscustomobject]@{
-    ExitCode = $exitCode
-    TimedOut = $timedOut
-    StdOut   = ('{0}' -f $stdout)
-    StdErr   = ('{0}' -f $stderr)
+    ExitCode         = $exitCode
+    TimedOut         = $timedOut
+    ProcessHasExited = $processHasExited
+    StdOut           = $stdout
+    StdErr           = $stderr
   }
 }
 
@@ -403,8 +496,11 @@ function ConvertTo-W05CensusRows {
     # inside items previously surfaced as an opaque 'method on a null-valued expression';
     # it is an INVALID response shape and fails closed here with a named location instead
     if ($null -eq $item) { throw ('ConvertTo-W05CensusRows: null element in the items collection - invalid response shape, refusing to build a census row from it') }
-    $holdingId = '{0}' -f $item.observationId
-    $itemPortfolio = '{0}' -f $item.portfolioId
+    # strict-mode-safe reads (2026-11-29 W04-embedded failure): served items may omit any
+    # optional key (raw.category is NOT served on the current envelope-projected route), and a
+    # direct property read throws PropertyNotFoundException under Set-StrictMode -Version Latest
+    $holdingId = '{0}' -f (Get-W05Prop -Object $item -Name 'observationId')
+    $itemPortfolio = '{0}' -f (Get-W05Prop -Object $item -Name 'portfolioId')
     $inScope = $itemPortfolio -ceq $PortfolioId
     if (-not $inScope) {
       $excluded += [pscustomobject]@{
@@ -413,12 +509,12 @@ function ConvertTo-W05CensusRows {
       }
     }
     if ($inScope) {
-      $raw = $item.raw
+      $raw = Get-W05Prop -Object $item -Name 'raw'
       if ($null -eq $raw) {
         $raw = [pscustomobject]@{}
       }
       $category = $null
-      $rawCategory = '{0}' -f $raw.category
+      $rawCategory = '{0}' -f (Get-W05Prop -Object $raw -Name 'category')
       if ($vocabulary -ccontains $rawCategory) {
         $category = $rawCategory
       }
@@ -454,8 +550,8 @@ function ConvertTo-W05CensusRows {
       # Stored identity availability and resolver eligibility are separate facts; a stored
       # identity on a row the resolver does not resolve is recorded in DivergentRows, never
       # treated as a contradiction to hide or a resolution to claim.
-      $resolverState = $item.state
-      $resolverReason = $item.reason
+      $resolverState = Get-W05Prop -Object $item -Name 'state'
+      $resolverReason = Get-W05Prop -Object $item -Name 'reason'
       if ($null -ne $storedIdentity -and ('{0}' -f $resolverState) -cne 'RESOLVED') {
         $divergent += $holdingId
       }
@@ -463,15 +559,15 @@ function ConvertTo-W05CensusRows {
         holdingId              = $holdingId
         portfolioId            = $itemPortfolio
         portfolioRevision      = $revision
-        symbol                 = $raw.symbol
-        isin                   = $raw.isin
-        exchange               = $raw.exchange
-        quantity               = $raw.quantity
+        symbol                 = Get-W05Prop -Object $raw -Name 'symbol'
+        isin                   = Get-W05Prop -Object $raw -Name 'isin'
+        exchange               = Get-W05Prop -Object $raw -Name 'exchange'
+        quantity               = Get-W05Prop -Object $raw -Name 'quantity'
         storedSecurityIdentity = $storedIdentity
         category               = $category
         resolverState          = $resolverState
         resolverReason         = $resolverReason
-        upstreamStatus         = $item.upstreamStatus
+        upstreamStatus         = Get-W05Prop -Object $item -Name 'upstreamStatus'
       }
       $rows += [pscustomobject]$row
     }

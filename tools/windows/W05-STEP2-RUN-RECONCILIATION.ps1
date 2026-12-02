@@ -25,6 +25,9 @@ param(
   [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$BundleDir,
   [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$OutDir,
   [AllowEmptyString()][string]$AsOf = '',
+  # Legacy revision-1 bar only. For a W05-CENSUS-CAPTURE-V2 bundle the effective expectation is
+  # derived from the bundle's validated current-census-expected.json (see below) — this default
+  # is never imposed on a V2 bundle.
   [ValidateRange(1, 100000)][int]$ExpectCount = 64,
   [ValidateRange(1, 86400)][int]$TimeoutSeconds = 300
 )
@@ -83,7 +86,58 @@ try {
   Add-W05Check -Id 'input-digests-verified' -Ok $digestsOk `
     -Detail 'every file listed in input-digests.json re-hashed to its recorded sha256' -Checks $checks
 
-  $bundleOk = (Test-Path -LiteralPath $rowsPath) -and $sourcesPresent -and $digestsOk
+  # Contract-aware expectation selection (W05-CENSUS-CAPTURE-V2 correction): for a V2 bundle the
+  # pass/fail bar is current-census-expected.json, required + validated here and derived as the
+  # --expect-count passed to the driver. The historical w04-census-expected.json is retained and
+  # independently validated (shape + declared-delta consistency) but is NEVER the bar for a V2
+  # capture. Legacy revision-1 bundles keep -ExpectCount (default 64) — unchanged behaviour.
+  $provenancePath = Join-Path $bundleFull 'provenance.json'
+  $currentExpectedPath = Join-Path $bundleFull 'current-census-expected.json'
+  $w04ExpectedPath = Join-Path $bundleFull 'w04-census-expected.json'
+  $contractVersion = ''
+  if (Test-Path -LiteralPath $provenancePath) {
+    $provenanceDoc = Read-W05Json -Path $provenancePath
+    if ($null -ne $provenanceDoc -and $null -ne $provenanceDoc.contractVersion) { $contractVersion = '{0}' -f $provenanceDoc.contractVersion }
+  }
+  $declaresV2 = ($contractVersion -ceq 'W05-CENSUS-CAPTURE-V2') -or (Test-Path -LiteralPath $currentExpectedPath)
+  $effectiveExpectCount = $ExpectCount
+  $expectSource = 'legacy -ExpectCount parameter (revision-1 default 64)'
+  $v2Ok = $true
+  if ($declaresV2) {
+    $v2Ok = $false
+    if (Test-Path -LiteralPath $currentExpectedPath) {
+      $currentDoc = Read-W05Json -Path $currentExpectedPath
+      $currentOk = ($null -ne $currentDoc) -and ('{0}' -f $currentDoc.contractVersion) -ceq 'W05-CENSUS-CAPTURE-V2' -and ($null -ne $currentDoc.total) -and ($null -ne $currentDoc.categories)
+      Add-W05Check -Id 'v2-current-expectation-validated' -Ok $currentOk `
+        -Detail ('current-census-expected.json must declare contractVersion W05-CENSUS-CAPTURE-V2 with integer total and categories') -Checks $checks
+      if ($currentOk) {
+        $v2Ok = $true
+        $effectiveExpectCount = [int]$currentDoc.total
+        $expectSource = 'derived from the validated current-census-expected.json (W05-CENSUS-CAPTURE-V2)'
+        if (Test-Path -LiteralPath $w04ExpectedPath) {
+          $w04Doc = Read-W05Json -Path $w04ExpectedPath
+          $w04Ok = ($null -ne $w04Doc) -and ($null -ne $w04Doc.total) -and ($null -ne $w04Doc.categories)
+          Add-W05Check -Id 'w04-baseline-retained-and-validated' -Ok $w04Ok `
+            -Detail 'w04-census-expected.json present and structurally valid — retained as historical evidence only, never the bar for a V2 capture' -Checks $checks
+          if ($w04Ok -and $null -ne $currentDoc.baselineDeltaRows) {
+            $expectedDelta = ([int]$currentDoc.total) - ([int]$w04Doc.total)
+            $deltaOk = ([int]$currentDoc.baselineDeltaRows) -eq $expectedDelta
+            Add-W05Check -Id 'baseline-delta-consistent' -Ok $deltaOk `
+              -Detail ('declared baselineDeltaRows ' + ('{0}' -f $currentDoc.baselineDeltaRows) + ' vs current total ' + ('{0}' -f $currentDoc.total) + ' minus historical total ' + ('{0}' -f $w04Doc.total) + ' = ' + $expectedDelta.ToString()) -Checks $checks
+            if (-not $deltaOk) { $v2Ok = $false }
+          }
+        }
+      }
+    }
+    if (-not $v2Ok) {
+      Add-W05Check -Id 'v2-current-expectation-present' -Ok $false `
+        -Detail 'bundle declares W05-CENSUS-CAPTURE-V2 but current-census-expected.json is missing or malformed — refused before reconciliation begins' -Checks $checks
+    }
+  }
+  Add-W05Check -Id 'expect-count-source' -Ok $true `
+    -Detail ('--expect-count ' + $effectiveExpectCount.ToString() + ' taken from ' + $expectSource) -Checks $checks
+
+  $bundleOk = (Test-Path -LiteralPath $rowsPath) -and $sourcesPresent -and $digestsOk -and $v2Ok
   if ($bundleOk) {
     # The driver, invoked exactly as the established Windows procedure invokes the TS layer.
     $platformDir = Join-Path $repoFull 'iips-platform'
@@ -92,7 +146,7 @@ try {
     Add-W05Check -Id 'tsx-runner-present' -Ok (Test-Path -LiteralPath $tsx) -Detail $tsx -Checks $checks
     Add-W05Check -Id 'driver-present' -Ok (Test-Path -LiteralPath $driver) -Detail $driver -Checks $checks
     if ((Test-Path -LiteralPath $tsx) -and (Test-Path -LiteralPath $driver)) {
-      $driverArgs = @($tsx, $driver, $bundleFull, '--out', $outFull, '--expect-count', $ExpectCount.ToString())
+      $driverArgs = @($tsx, $driver, $bundleFull, '--out', $outFull, '--expect-count', $effectiveExpectCount.ToString())
       if ($AsOf -ne '') {
         $driverArgs += @('--as-of', $AsOf)
       }
