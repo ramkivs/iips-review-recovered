@@ -294,8 +294,8 @@ all, because the package is fixed — and a package whose own digest changes is 
 
 **What is now established by execution**
 
-- The collector exists on the integration branch, is typed, and is covered by 108 targeted tests inside a
-  258-file / 3829-test full suite that passes.
+- The collector exists on the integration branch, is typed, and is covered by 109 targeted tests inside a
+  258-file / 3829-test full suite that passes. Its strict typecheck is now gated in CI (§9).
 - The actual Reports population served by the owner's Reports surface is enumerated: 4 persisted artifacts,
   4 chains, 1 owner partition, revisions and schema versions recorded, three report types present and five
   modelled types absent — each *distinguished*, not lumped.
@@ -334,3 +334,29 @@ not-yet-checkpointed artifacts) and the provenance-digest linkage. It is additiv
 Reports half is now inventoried and reconciled to that revision by execution. Both halves are therefore
 evidenced for the bounded single-user, locally hosted, non-production scope. The formal acceptance remains
 the owner's review act; nothing here self-accepts, and the tracker entry (§16.385) records the same boundary.
+
+## 9. CI coverage of the W03 typecheck (PR #681)
+
+`npm run typecheck:reports-inventory` was run locally throughout this work but was not a CI gate. It is
+now the step *Strict W03 Reports inventory and replay reconciliation typecheck* in
+`.github/workflows/ci.yml` → job `verify`, placed after `npm run typecheck:replay-server`.
+
+**Why it sits exactly there.** The target extends `tsconfig.replay-server.json`, so it transitively checks
+the shared closure that imports `../../.cache/broker-import/...`. That directory is gitignored and absent on
+a fresh checkout, and `typecheck:reports-inventory` has **no `pre*` hook of its own**. Verified locally with
+`.cache` removed: running it before the materialisation fails with TS2307 on
+`src/api/brokerHoldingsPreview.ts` — a red job that would blame the wrong code. `npm ci` runs
+`pretypecheck` → `build:broker-import`, and `npm run typecheck` runs the hook again, so a position after both
+adds assertion without adding a prerequisite.
+
+**What it does and does not add.** It asserts that `server/reports/inventory/**` type-checks. It adds no test
+execution: the 109 inventory tests were already collected by `npm run test:ci` in this job, because that run
+is not path-filtered and `frontend/**` is a trigger path. It adds no evidence claim and changes no recorded
+limitation — in particular NP-04's bytes still were not read, the provenance digest is still `null` here, and
+this run is still `NOT_EVIDENCE_NOT_A_WINDOWS_HOST`.
+
+**Controls.** On a clean `.cache` the full job order (`typecheck`, `typecheck:replay-server`,
+`typecheck:reports-inventory`) returned exit 0 with zero TS errors. Injecting a real type error into
+`reportsInventory.ts` failed the step with exit 2 and `TS2322`; removing it returned exit 0. The workflow
+still parses as YAML (13 steps in `verify`) and the repository's path-filter regression
+(`tests/validation/test_irr_workflow_triggers.py`, 4 tests) still passes.
