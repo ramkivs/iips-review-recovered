@@ -11,6 +11,7 @@ on:
   push:
     branches:
       - main
+      - arena/e48e8c34-iips-review-recovered
     paths:
       - '.github/workflows/w11-stl-package-evidence.yml'
       - 'tools/windows/snapshot-to-live/09-w11-execution.ps1'
