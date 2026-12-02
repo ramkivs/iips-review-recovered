@@ -8,12 +8,16 @@
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { run } from '../../src/investment/cli/run-census-reconciliation';
+import {
+  run,
+  serializeW05OutputDigestManifest,
+  W05_PRIMARY_OUTPUT_FILES,
+} from '../../src/investment/cli/run-census-reconciliation';
 import type { CensusHoldingRow } from '../../src/investment/lifecycle/censusReconciliation';
 import { IDENTITY_FIXTURES } from './identityFixture';
 import { writeTempDataset } from './fixtures';
@@ -104,6 +108,78 @@ function addInputDigests(bundle: string, files: readonly string[]): void {
 }
 
 describe('W05 — run-census-reconciliation driver: validation, refusal and evidence outputs', () => {
+  test('canonical manifest serialization is byte-identical to the published W05 blob, including CRLF', () => {
+    const publishedRecords = [
+      { file: 'reconciliation-result.json', sha256: 'eb7883cc0fc77629eaeacf3c82b5eff737c9350227e8ccdf32672e3169531af4', bytes: 66126 },
+      { file: 'reconciliation-summary.txt', sha256: '352afa508cf09f68b03c463047c0a6855f44ffd7052003ccee6f2263d11cb8bb', bytes: 8667 },
+      { file: 'holding-level.tsv', sha256: 'bfbae3d356065968f3a50d9d116693614c4fa219e91ce5a0fe823401e2edc3b8', bytes: 8265 },
+      { file: 'disagreements.json', sha256: 'b7e84cd15619500946bb458c3a138a35038789dcd0848cdd1007b4adab598cd9', bytes: 34 },
+    ] as const;
+    const expectedText = [
+      '[',
+      '  {',
+      '    "file": "reconciliation-result.json",',
+      '    "sha256": "eb7883cc0fc77629eaeacf3c82b5eff737c9350227e8ccdf32672e3169531af4",',
+      '    "bytes": 66126',
+      '  },',
+      '  {',
+      '    "file": "reconciliation-summary.txt",',
+      '    "sha256": "352afa508cf09f68b03c463047c0a6855f44ffd7052003ccee6f2263d11cb8bb",',
+      '    "bytes": 8667',
+      '  },',
+      '  {',
+      '    "file": "holding-level.tsv",',
+      '    "sha256": "bfbae3d356065968f3a50d9d116693614c4fa219e91ce5a0fe823401e2edc3b8",',
+      '    "bytes": 8265',
+      '  },',
+      '  {',
+      '    "file": "disagreements.json",',
+      '    "sha256": "b7e84cd15619500946bb458c3a138a35038789dcd0848cdd1007b4adab598cd9",',
+      '    "bytes": 34',
+      '  }',
+      ']',
+      '',
+    ].join('\r\n');
+    const actualText = serializeW05OutputDigestManifest(publishedRecords);
+    assert.equal(actualText, expectedText);
+    const gitBlobHash = createHash('sha1')
+      .update(`blob ${Buffer.byteLength(actualText, 'utf8')}\0`, 'utf8')
+      .update(actualText, 'utf8')
+      .digest('hex');
+    assert.equal(gitBlobHash, '360e45b3c8edd3cb79838f6e31279b386c08df29');
+  });
+
+  test('manifest-only refresh regenerates the canonical array and preserves all four existing payloads', () => {
+    const root = mkdtempSync(join(tmpdir(), 'w05-manifest-refresh-'));
+    const out = join(root, 'out');
+    mkdirSync(out, { recursive: true });
+    const payloads = new Map<string, Buffer>();
+    for (const file of W05_PRIMARY_OUTPUT_FILES) {
+      const bytes = Buffer.from(`fixture payload for ${file}\r\n`, 'utf8');
+      payloads.set(file, bytes);
+      writeFileSync(join(out, file), bytes);
+    }
+
+    const refreshed = captureRun(['--refresh-output-manifest', out]);
+    assert.equal(refreshed.code, 0, refreshed.err);
+    assert.match(refreshed.out, /4 existing reconciliation payloads; payloads were not rewritten/);
+    const manifestBytes = readFileSync(join(out, 'output-digests.json'));
+    const manifestText = manifestBytes.toString('utf8');
+    assert.equal(manifestText.startsWith('\uFEFF'), false);
+    assert.equal(manifestText.endsWith('\r\n'), true);
+    assert.equal(manifestText.replace(/\r\n/g, '').includes('\n'), false, 'manifest uses CRLF only');
+    const records = JSON.parse(manifestText) as Array<{ file: string; sha256: string; bytes: number }>;
+    assert.deepEqual(records.map((record) => record.file), W05_PRIMARY_OUTPUT_FILES);
+    for (const record of records) {
+      const original = payloads.get(record.file)!;
+      const actual = readFileSync(join(out, record.file));
+      assert.deepEqual(actual, original, `${record.file} payload bytes remain unchanged`);
+      assert.equal(record.sha256, createHash('sha256').update(original).digest('hex'));
+      assert.equal(record.bytes, original.byteLength);
+    }
+    assert.deepEqual(new Set(readdirSync(out)), new Set([...W05_PRIMARY_OUTPUT_FILES, 'output-digests.json']));
+  });
+
   test('a complete bundle runs, publishes every evidence output, and is repeatable', () => {
     const { bundle, out } = buildBundle('happy', sampleRows());
     writeJson(join(bundle, 'w04-census-expected.json'), {
