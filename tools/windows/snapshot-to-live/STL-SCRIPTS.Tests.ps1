@@ -33,7 +33,7 @@
     P0  every .ps1/.psm1 parses with ZERO errors via [System.Management.Automation.Language.Parser]
         (the real PowerShell parser - structural scans are not a substitute); failures are
         aggregated with file name and line number
-    P0b STL-HELPERS.psm1 imports and exports all 30 shared helper functions
+    P0b STL-HELPERS.psm1 imports and exports all 31 shared helper functions
     R1  no line may START with else / elseif / finally (all package files)
     R2  no 'exit' statement at line start (all package files)
     R3  no 'switch' statement at line start (all package files)
@@ -94,7 +94,7 @@ BeforeAll {
   Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ } | Remove-Module -Force -ErrorAction SilentlyContinue
   $script:StlModule = Import-Module -Name (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force -PassThru -DisableNameChecking
   $script:ExpectedHelpers = @(
-    'Add-StlCheck', 'IIf-StlStr', 'Get-StlSha256', 'Read-StlJson', 'Write-StlUtf8NoBom',
+    'Add-StlCheck', 'IIf-StlStr', 'Get-StlSha256', 'Get-StlProp', 'Read-StlJson', 'Write-StlUtf8NoBom',
     'ConvertTo-StlJsonArray', 'ConvertTo-StlProcessArg', 'Resolve-StlExecutablePath',
     'Invoke-StlNative', 'Start-StlNativeProcess', 'Get-StlNodeExe', 'Get-StlNpxCliJs',
     'Invoke-StlNpx', 'Get-StlPythonExe', 'Get-StlHttp', 'Get-StlGitRevision',
@@ -318,7 +318,7 @@ Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverag
     $summary = Read-StlJson -Path (Join-Path $fx 'w11-dep1-capture-summary.json')
     $detail = Read-StlJson -Path (Join-Path $fx 'api-user-portfolios-detail.json')
     $revs = Read-StlJson -Path (Join-Path $fx 'api-user-portfolios-revisions.json')
-    $exact = Read-StlJson -Path (Join-Path $fx 'exact-owner-bound-portfolio-capture.json')
+    $exact = Read-StlJson -Path (Join-Path $fx 'synthetic-exact-portfolio-capture.json')
     $holds405 = Read-StlJson -Path (Join-Path $fx 'api-user-portfolios-holdings-405.json')
     $holds405.status | Should -Be 405
     $r = Compare-StlW03Inventory -CaptureSummary $summary -Detail $detail -Revisions $revs `
