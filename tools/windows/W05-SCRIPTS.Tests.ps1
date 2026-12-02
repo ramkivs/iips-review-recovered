@@ -583,6 +583,13 @@ Describe 'W05 regression guards - 2026-11-27 repairs (tracker section 16.364)' {
     $map[$first.observationId] | Should -Be 'QUALIFIED'
   }
 
+  It 'R-7: STEP2 rejects legacy object-shaped output manifests while preserving the readback compatibility helper' {
+    $step2 = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot 'W05-STEP2-RUN-RECONCILIATION.ps1'))
+    $step2 | Should -Match '\$canonicalManifest\s*=\s*\(\$outputDigests\s+-is\s+\[System\.Array\]\)'
+    $step2 | Should -Match '\$manifestShapeOk\s*=\s*\$canonicalManifest\s+-and'
+    $script:HelperSrc | Should -Match 'function Get-W05OutputDigestRecords'
+  }
+
   It 'R-6: STEP2 derives --expect-count from the validated V2 current-census-expected.json and never hardcodes 64 for V2 bundles' {
     $code = $script:Step2Src
     $code = [regex]::Replace($code, '(?s:<#.*?#>)|(?m:#.*$)', ' ')

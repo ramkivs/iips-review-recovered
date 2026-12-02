@@ -171,7 +171,10 @@ try {
     $outputDigests = Read-W05Json -Path $outputsPath
     $outputDigestRecords = @(Get-W05OutputDigestRecords -Manifest $outputDigests)
     $expectedOutputFiles = @('reconciliation-result.json', 'reconciliation-summary.txt', 'holding-level.tsv', 'disagreements.json')
-    $manifestShapeOk = $outputDigestRecords.Count -eq $expectedOutputFiles.Count
+    # The compatibility reader accepts the former algorithm/files object for historical readback,
+    # but STEP2 is a producer path: new output must be the canonical published four-record array.
+    $canonicalManifest = ($outputDigests -is [System.Array])
+    $manifestShapeOk = $canonicalManifest -and ($outputDigestRecords.Count -eq $expectedOutputFiles.Count)
     foreach ($expectedName in $expectedOutputFiles) {
       $found = $false
       foreach ($record in $outputDigestRecords) { if ($record.File -ceq $expectedName) { $found = $true } }
@@ -179,7 +182,7 @@ try {
     }
     if (-not $manifestShapeOk) { $outputsOk = $false }
     Add-W05Check -Id 'output-digest-manifest-shape' -Ok $manifestShapeOk `
-      -Detail ('four primary outputs expected; records=' + $outputDigestRecords.Count.ToString()) -Checks $checks
+      -Detail ('canonical four-record array expected; records=' + $outputDigestRecords.Count.ToString() + '; top-level array=' + $canonicalManifest.ToString()) -Checks $checks
     foreach ($record in $outputDigestRecords) {
       $filePath = Join-Path $outFull $record.File
       $entryOk = $true

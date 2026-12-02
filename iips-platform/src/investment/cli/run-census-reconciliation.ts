@@ -3,6 +3,8 @@
  *
  *   tsx src/investment/cli/run-census-reconciliation.ts <bundle-dir> --out <out-dir>
  *     [--as-of YYYY-MM-DD] [--expect-count N] [--generated-at ISO]
+ *   tsx src/investment/cli/run-census-reconciliation.ts --refresh-output-manifest <existing-out-dir>
+ *     Rebuild only output-digests.json from the four existing payloads; no reconciliation or payload writes.
  *
  * The bundle is the operator input bundle specified in `docs/integration/W05-W04-RECONCILIATION-2026-11-18.md`
  * §4, laid out as a directory:
@@ -53,6 +55,34 @@ export const CENSUS_CATEGORIES: readonly CensusHoldingRow['category'][] = [
   'UNAVAILABLE',
 ];
 
+export const W05_PRIMARY_OUTPUT_FILES = [
+  'reconciliation-result.json',
+  'reconciliation-summary.txt',
+  'holding-level.tsv',
+  'disagreements.json',
+] as const;
+
+export interface W05OutputDigestRecord {
+  readonly file: (typeof W05_PRIMARY_OUTPUT_FILES)[number];
+  readonly sha256: string;
+  readonly bytes: number;
+}
+
+/** Serialize the canonical W05 four-record manifest exactly as the immutable Windows publication. */
+export function serializeW05OutputDigestManifest(records: readonly W05OutputDigestRecord[]): string {
+  if (records.length !== W05_PRIMARY_OUTPUT_FILES.length) {
+    throw new Error(`W05 output digest manifest requires exactly ${W05_PRIMARY_OUTPUT_FILES.length} records`);
+  }
+  const canonicalRecords = records.map((record, index) => {
+    const expectedFile = W05_PRIMARY_OUTPUT_FILES[index]!;
+    if (record.file !== expectedFile) throw new Error(`W05 output digest record ${index} must be ${expectedFile}`);
+    if (!/^[0-9a-f]{64}$/.test(record.sha256)) throw new Error(`W05 output digest record ${record.file} has an invalid SHA-256`);
+    if (!Number.isSafeInteger(record.bytes) || record.bytes < 0) throw new Error(`W05 output digest record ${record.file} has an invalid byte count`);
+    return { file: record.file, sha256: record.sha256, bytes: record.bytes };
+  });
+  return `${JSON.stringify(canonicalRecords, null, 2).replace(/\n/g, '\r\n')}\r\n`;
+}
+
 interface DriverArgs {
   readonly bundleDir: string;
   readonly outDir: string;
@@ -84,6 +114,39 @@ function fail(message: string): never {
 
 class DriverRefusal extends Error {}
 class UnreadableBundle extends Error {}
+
+/** Rewrite only output-digests.json from the four existing payloads; no payload is opened for writing. */
+export function refreshW05OutputDigestManifest(outDir: string): readonly W05OutputDigestRecord[] {
+  const resolvedOutDir = resolve(outDir);
+  if (!existsSync(resolvedOutDir) || !statSync(resolvedOutDir).isDirectory()) {
+    throw new UnreadableBundle(`output directory not found: ${resolvedOutDir}`);
+  }
+  const records = W05_PRIMARY_OUTPUT_FILES.map((file): W05OutputDigestRecord => {
+    const path = join(resolvedOutDir, file);
+    if (!existsSync(path) || !statSync(path).isFile()) throw new DriverRefusal(`required reconciliation payload not found: ${path}`);
+    const bytes = readFileSync(path);
+    return { file, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.byteLength };
+  });
+  const manifestText = serializeW05OutputDigestManifest(records);
+  writeFileSync(join(resolvedOutDir, 'output-digests.json'), manifestText, 'utf8');
+  return records;
+}
+
+function runManifestRefresh(argv: readonly string[]): number {
+  if (argv.length !== 2 || argv[1] === undefined || argv[1] === '') {
+    process.stderr.write('usage: run-census-reconciliation.ts --refresh-output-manifest <existing-out-dir>\n');
+    return 1;
+  }
+  try {
+    const records = refreshW05OutputDigestManifest(argv[1]);
+    process.stdout.write(`refreshed output-digests.json from ${records.length} existing reconciliation payloads; payloads were not rewritten\n`);
+    return 0;
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    process.stderr.write(`${message}\n`);
+    return error instanceof UnreadableBundle ? 2 : 1;
+  }
+}
 
 function parseArgs(argv: readonly string[]): DriverArgs {
   const positional: string[] = [];
@@ -223,6 +286,7 @@ function holdingLevelTsv(result: CensusReconciliationResult): string {
 }
 
 export function run(argv: readonly string[]): number {
+  if (argv[0] === '--refresh-output-manifest') return runManifestRefresh(argv);
   let args: DriverArgs;
   try {
     args = parseArgs(argv);
@@ -406,10 +470,14 @@ export function run(argv: readonly string[]): number {
     const disagreements = result.entries.filter((entry) => !entry.identityAgreement.agrees);
     writeOutput(args.outDir, 'disagreements.json', `${JSON.stringify({ count: disagreements.length, entries: disagreements }, null, 2)}\n`, outputDigests);
     // Canonical W05 contract is the published four-record [{ file, sha256, bytes }] array.
-    // Keep stable Windows line endings so regenerated evidence can match the immutable published blob.
-    const digestRecords = Object.entries(outputDigests).map(([file, digest]) => ({ file, ...digest }));
-    const digestManifest = `${JSON.stringify(digestRecords, null, 2).replace(/\n/g, '\r\n')}\r\n`;
-    writeOutput(args.outDir, 'output-digests.json', digestManifest, {});
+    // The same serializer is used by manifest-only refresh so an existing verified payload set
+    // can be repaired without rerunning reconciliation or changing any payload bytes.
+    const digestRecords = W05_PRIMARY_OUTPUT_FILES.map((file): W05OutputDigestRecord => {
+      const digest = outputDigests[file];
+      if (digest === undefined) fail(`missing computed output digest for ${file}`);
+      return { file, sha256: digest.sha256, bytes: digest.bytes };
+    });
+    writeOutput(args.outDir, 'output-digests.json', serializeW05OutputDigestManifest(digestRecords), {});
     process.stdout.write(`reconciliation ok — ${result.summary.rowsSupplied} rows, ${disagreements.length} disclosed disagreement(s); outputs in ${args.outDir}\n`);
     return 0;
   } catch (error) {
