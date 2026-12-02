@@ -113,12 +113,12 @@ function Write-StlUtf8NoBom {
 }
 
 function ConvertTo-StlJsonArray {
-  # Keep the array itself as one pipeline item so empty, singleton and multi-item collections
-  # retain cardinality in Windows PowerShell 5.1.
-  param([Parameter(Mandatory = $true)][AllowNull()][object]$Value)
-  if ($null -eq $Value) { Write-Output -NoEnumerate @(); return }
-  if ($Value -is [System.Array]) { Write-Output -NoEnumerate $Value; return }
-  Write-Output -NoEnumerate @($Value)
+  # Enumerate collection members; callers capture with @() to normalize zero, one, or many
+  # values without introducing an extra nested array in Windows PowerShell 5.1.
+  param([Parameter(Mandatory = $true)][AllowNull()][AllowEmptyCollection()][object]$Value)
+  if ($null -eq $Value) { return }
+  if ($Value -is [System.Array]) { Write-Output $Value; return }
+  Write-Output $Value
 }
 
 function ConvertTo-StlProcessArg {

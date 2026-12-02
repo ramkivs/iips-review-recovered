@@ -38,6 +38,25 @@ BeforeAll {
 }
 
 Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
+  It 'normalizes empty, singleton, and multiple JSON arrays without nesting their members' {
+    $emptyInput = [System.Array]::CreateInstance([object], 0)
+    $emptyEntries = @(ConvertTo-StlJsonArray -Value $emptyInput)
+    $emptyEntries.Count | Should -Be 0
+
+    $singleEntry = [pscustomobject]@{ path = 'single.txt' }
+    $singleEntries = @(ConvertTo-StlJsonArray -Value ([object[]]@($singleEntry)))
+    $singleEntries.Count | Should -Be 1
+    ($singleEntries[0] -is [System.Array]) | Should -Be $false
+    (Get-StlProp -Object $singleEntries[0] -Name 'path') | Should -Be 'single.txt'
+
+    $secondEntry = [pscustomobject]@{ path = 'second.txt' }
+    $multipleEntries = @(ConvertTo-StlJsonArray -Value ([object[]]@($singleEntry, $secondEntry)))
+    $multipleEntries.Count | Should -Be 2
+    ($multipleEntries[0] -is [System.Array]) | Should -Be $false
+    ($multipleEntries[1] -is [System.Array]) | Should -Be $false
+    (Get-StlProp -Object $multipleEntries[1] -Name 'path') | Should -Be 'second.txt'
+  }
+
   It 'verifies an empty manifest files collection with cardinality zero' {
     $packageDir = Join-Path $TestDrive 'manifest-zero-entry'
     [void](New-Item -ItemType Directory -Path $packageDir -Force)
@@ -183,12 +202,14 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $manifestRecheck = Test-StlManifestFile -ManifestPath (Join-Path $packageDir 'manifest.json')
     $manifestEntryPath = ''
     $manifestEntryHash = ''
+    $manifestFilesFromDisk.Count | Should -Be 1 -Because 'a one-file manifest must retain one flat entry through ConvertTo-StlJsonArray'
     if ($manifestFilesFromDisk.Count -gt 0) {
       $manifestEntryPath = '' + (Get-StlProp -Object $manifestFilesFromDisk[0] -Name 'path')
       $manifestEntryHash = '' + (Get-StlProp -Object $manifestFilesFromDisk[0] -Name 'sha256')
     }
+    $manifestEntryPath | Should -Be 'output\package-proof.txt' -Because 'the manifest entry must remain an object, not a nested array'
     $manifestPayloadPath = Join-Path $packageDir $manifestEntryPath
-    $manifestPayloadExists = Test-Path -LiteralPath $manifestPayloadPath
+    $manifestPayloadExists = Test-Path -LiteralPath $manifestPayloadPath -PathType Leaf
     $manifestPayloadHash = ''
     if ($manifestPayloadExists) { $manifestPayloadHash = Get-StlSha256 -Path $manifestPayloadPath }
     $manifestDetail = ('ManifestId=' + (Get-StlProp -Object $manifestFromDisk -Name 'executionId') + '; ManifestWs=' + (Get-StlProp -Object $manifestFromDisk -Name 'workstream') + '; FileCountRaw=' + $manifestCountRaw + '; FileCountParsed=' + $manifestCountParsed + '; Files=' + $manifestFilesFromDisk.Count + '; EntryPath=' + $manifestEntryPath + '; EntryHash=' + $manifestEntryHash + '; PayloadExists=' + $manifestPayloadExists + '; PayloadHash=' + $manifestPayloadHash + '; VerifyOk=' + (Get-StlProp -Object $verifyFromDisk -Name 'Ok') + '; RecheckOk=' + $manifestRecheck.Ok + '; RecheckFiles=' + $manifestRecheck.FileCount + '; RecheckVerified=' + $manifestRecheck.Verified + '; Missing=' + (@($manifestRecheck.Missing) -join ',') + '; Mismatches=' + (@($manifestRecheck.Mismatches) -join ','))
