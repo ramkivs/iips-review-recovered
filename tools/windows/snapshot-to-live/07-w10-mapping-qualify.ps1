@@ -62,6 +62,14 @@
       supplied) and affect NOTHING else - PASS semantics, the census (53/115) and the
       sufficiency verdict are unchanged - they exist so the W11 actual-execution gate can
       demand the same binding explicitly instead of inferring one.
+      The qualification request's exchange is resolved from binding.listingId of the SINGLE
+      identities-route row matching the resolved securityId (INFY can legitimately match on
+      both NSE and BSE listings); zero or several matches fail closed - the qualify POST is
+      NOT attempted and the gate leg fails - never a silent last-wins pick. The HTTP 200
+      response of /api/dhan/identity/qualify is the envelope
+      { data: <IPD outcome>, provenance: {...} } (frontend/server/market-data/
+      dhanIdentityTransport.ts); the summary records status/companyId/exchange and
+      securityIdentity.securityId from that outcome object verbatim.
 
 .EXAMPLE
   powershell.exe -NoExit -ExecutionPolicy Bypass -File .\07-w10-mapping-qualify.ps1 -AsOf 2026-11-24
@@ -104,6 +112,79 @@ function Get-StlW10ExchangeFromListingId {
   if (@('EQ', 'BE', 'BZ', 'N1', 'W1', 'SM', 'IT', 'MT') -notcontains $parts[3]) { return '' }
   if (@('EQUITY', 'PREFERENCE', 'DEBENTURE', 'ETF', 'MF_UNIT', 'REIT_INVIT', 'WARRANT', 'RIGHTS_ENTITLEMENT', 'OTHER') -notcontains $parts[4]) { return '' }
   return $exchange
+}
+
+function Get-StlW10CoverageRowSelection {
+  # Collect EVERY identities-route row whose raw['securityIdentity.securityId'] equals the
+  # resolved securityId. The qualify request's exchange comes from binding.listingId of the
+  # MATCHED row, so ambiguity is never resolved by picking a winner: exactly one matching row
+  # is required (Row is returned); zero or several rows fail closed (Row=$null, MatchCount and
+  # the observed listing ids are returned for the gate and diagnostics). The dual listing of
+  # INFY (NSE and BSE) can legitimately appear more than once; a silent last-wins pick made the
+  # request exchange depend on route ordering (NSE captured listing vs BSE request).
+  param([AllowNull()][object]$Items, [Parameter(Mandatory)][AllowEmptyString()][string]$ResolvedSecurityId)
+  $matched = New-Object System.Collections.ArrayList
+  $listingIds = New-Object System.Collections.Generic.List[string]
+  foreach ($item in @($Items | Where-Object { $null -ne $_ })) {
+    if ($null -eq $item) { continue }
+    $raw = $item.raw
+    if ($null -eq $raw) { continue }
+    $sid = ''
+    $sidProp = $raw.PSObject.Properties['securityIdentity.securityId']
+    if ($null -ne $sidProp) { $sid = '' + $sidProp.Value }
+    if ($sid -eq '' -and $null -ne $item.PSObject.Properties['securityIdentity.securityId']) { $sid = '' + $item.'securityIdentity.securityId' }
+    if ($sid -eq '' -and $null -ne $item.binding -and $null -ne $item.binding.securityId) { $sid = '' + $item.binding.securityId }
+    if ($sid -eq $ResolvedSecurityId) {
+      [void]$matched.Add($item)
+      $lid = ''
+      if ($null -ne $item.binding -and $null -ne $item.binding.listingId) { $lid = ('' + $item.binding.listingId).Trim() }
+      if ($lid -ne '') { $listingIds.Add($lid) } else { $listingIds.Add('(no listingId)') }
+    }
+  }
+  [pscustomobject]@{
+    MatchCount = $matched.Count
+    Row        = $(if ($matched.Count -eq 1) { $matched[0] } else { $null })
+    ListingIds = ($listingIds -join ', ')
+  }
+}
+
+function ConvertTo-StlW10QualifyResponseSubject {
+  # Extract the SUBJECT IDENTITY of a qualification response, verbatim (evidence only).
+  # The IRR /api/dhan/identity/qualify route answers on HTTP 200 with an ENVELOPE
+  #   { "data": <IPD outcome>, "provenance": { "authority": "IPD", "mode": "SNAPSHOT",
+  #                                            "dataVersion": "ipd-p4-identity-http" } }
+  # (sendJson(res, 200, { data: outcome.data, provenance: ... }) in
+  # frontend/server/market-data/dhanIdentityTransport.ts). status/companyId/exchange are read
+  # from that outcome object, as is securityIdentity.securityId. A bare IPD body (no envelope)
+  # is accepted as well. An unparseable body yields ParsedOk=$false with empty fields - never
+  # a guess, never a success signal. Recording is evidence, not authorization.
+  param([AllowNull()][AllowEmptyString()][string]$Body)
+  $out = [pscustomobject]@{ ParsedOk = $false; Status = ''; CompanyId = ''; SecurityId = ''; Exchange = '' }
+  if ($null -eq $Body -or $Body -eq '') { return $out }
+  try {
+    $doc = $Body | ConvertFrom-Json -ErrorAction Stop
+    if ($null -eq $doc) { return $out }
+    $subject = $doc
+    $dataProp = $doc.PSObject.Properties['data']
+    if ($null -ne $dataProp -and $null -ne $dataProp.Value -and ($dataProp.Value -is [pscustomobject] -or $dataProp.Value -is [System.Collections.IDictionary])) {
+      $subject = $dataProp.Value
+    }
+    $stProp = $subject.PSObject.Properties['status']
+    if ($null -ne $stProp -and $null -ne $stProp.Value) { $out.Status = ('' + $stProp.Value).Trim() }
+    $cidProp = $subject.PSObject.Properties['companyId']
+    if ($null -ne $cidProp -and $null -ne $cidProp.Value) { $out.CompanyId = ('' + $cidProp.Value).Trim() }
+    $exProp = $subject.PSObject.Properties['exchange']
+    if ($null -ne $exProp -and $null -ne $exProp.Value) { $out.Exchange = ('' + $exProp.Value).Trim() }
+    $secProp = $subject.PSObject.Properties['securityIdentity']
+    if ($null -ne $secProp -and $null -ne $secProp.Value) {
+      $sidProp2 = $secProp.Value.PSObject.Properties['securityId']
+      if ($null -ne $sidProp2 -and $null -ne $sidProp2.Value) { $out.SecurityId = ('' + $sidProp2.Value).Trim() }
+    }
+    $out.ParsedOk = $true
+    return $out
+  } catch {
+    return $out
+  }
 }
 
 $checks = New-Object System.Collections.ArrayList
@@ -153,29 +234,33 @@ try {
       $qRowFound = $false
       $qBindingIssuerId = ''
       $qBindingIssuerKeyBasis = ''
+      $qMatchCount = 0
+      $qRowListingIds = ''
       if ($cov.Status -eq 200) {
         $covReport = Read-StlJson -Path (Join-Path $ctx.packageDir 'output\identities-route-response.json')
         $covItems = ConvertTo-StlJsonArray -Value $covReport.items
-        foreach ($item in $covItems) {
-          if ($null -eq $item) { continue }
-          $raw = $item.raw
-          if ($null -eq $raw) { continue }
-          $sid = ''
-          $sidProp = $raw.PSObject.Properties['securityIdentity.securityId']
-          if ($null -ne $sidProp) { $sid = '' + $sidProp.Value }
-          if ($sid -eq '' -and $null -ne $item.PSObject.Properties['securityIdentity.securityId']) { $sid = '' + $item.'securityIdentity.securityId' }
-          if ($sid -eq '' -and $null -ne $item.binding -and $null -ne $item.binding.securityId) { $sid = '' + $item.binding.securityId }
-          if ($sid -eq $ResolvedSecurityId) {
-            $qRowFound = $true
-            $isinProp = $raw.PSObject.Properties['securityIdentity.isin']
-            if ($null -ne $isinProp) { $qIsin = ('' + $isinProp.Value).Trim().ToUpper() }
-            if ($null -ne $raw.symbol) { $qSymbol = ('' + $raw.symbol).Trim().ToUpper() }
-            if ($null -ne $item.binding) {
-              if ($null -ne $item.binding.issuerId) { $qBindingIssuerId = ('' + $item.binding.issuerId).Trim() }
-              $basisProp = $item.binding.PSObject.Properties['issuerKeyBasis']
-              if ($null -ne $basisProp -and $null -ne $basisProp.Value) { $qBindingIssuerKeyBasis = ('' + $basisProp.Value).Trim() }
-              if ($null -ne $item.binding.listingId) { $qExchange = Get-StlW10ExchangeFromListingId -ListingId ('' + $item.binding.listingId) }
-            }
+        # match ALL rows for the resolved securityId - exactly one is required; a dual-listed
+        # security (INFY trades on NSE and BSE) can match twice, and a silent last-wins pick
+        # made the request exchange depend on route ordering. Ambiguity fails closed (gate
+        # leg d below) and the POST is not attempted until the served response is unambiguous.
+        $selection = Get-StlW10CoverageRowSelection -Items $covItems -ResolvedSecurityId $ResolvedSecurityId
+        $qMatchCount = [int]$selection.MatchCount
+        $qRowFound = ($qMatchCount -eq 1)
+        $qRowListingIds = '' + $selection.ListingIds
+        if ($qMatchCount -gt 1) {
+          $diagnostics.Add('identities-route response contains ' + $qMatchCount + ' rows for ' + $ResolvedSecurityId + ' (listing ids: ' + $qRowListingIds + '); the exchange is resolved from binding.listingId of a row that is never chosen silently - refusing the qualify POST until the served coverage response is unambiguous for this security or the owner reconciles the listing map.')
+        }
+        if ($null -ne $selection.Row) {
+          $row = $selection.Row
+          $raw = $row.raw
+          $isinProp = $raw.PSObject.Properties['securityIdentity.isin']
+          if ($null -ne $isinProp) { $qIsin = ('' + $isinProp.Value).Trim().ToUpper() }
+          if ($null -ne $raw.symbol) { $qSymbol = ('' + $raw.symbol).Trim().ToUpper() }
+          if ($null -ne $row.binding) {
+            if ($null -ne $row.binding.issuerId) { $qBindingIssuerId = ('' + $row.binding.issuerId).Trim() }
+            $basisProp = $row.binding.PSObject.Properties['issuerKeyBasis']
+            if ($null -ne $basisProp -and $null -ne $basisProp.Value) { $qBindingIssuerKeyBasis = ('' + $basisProp.Value).Trim() }
+            if ($null -ne $row.binding.listingId) { $qExchange = Get-StlW10ExchangeFromListingId -ListingId ('' + $row.binding.listingId) }
           }
         }
       }
@@ -188,7 +273,7 @@ try {
       $qSymbolOk = ($qSymbol -match '^[A-Z0-9&\-]{1,32}$')
       $qExchangeOk = ($qExchange -eq 'NSE' -or $qExchange -eq 'BSE')
       $qualifyValuesOk = ($qRowFound -and $qIsinOk -and $qExchangeOk -and $qSymbolOk)
-      Add-StlCheck -Id 'optional-leg-issuer-values' -Ok $qualifyValuesOk -Detail ('coverage-response row for ' + $ResolvedSecurityId + ': found=' + $qRowFound + ' isin=' + $qIsin + ' (raw[''securityIdentity.isin''], cross-checked vs the securityId ISIN segment) exchange=' + $qExchange + ' (resolved from binding.listingId via the canonical listing-ID parser) symbol=' + $qSymbol + ' (raw.symbol); validated isin=' + $qIsinOk + ' exchange=' + $qExchangeOk + ' symbol=' + $qSymbolOk) -Checks $checks
+      Add-StlCheck -Id 'optional-leg-issuer-values' -Ok $qualifyValuesOk -Detail ('coverage-response rows for ' + $ResolvedSecurityId + ': matched=' + $qMatchCount + ($(if ($qRowListingIds -ne '') { ' listingIds=' + $qRowListingIds })) + ' found=' + $qRowFound + ' isin=' + $qIsin + ' (raw[''securityIdentity.isin''], cross-checked vs the securityId ISIN segment) exchange=' + $qExchange + ' (resolved from binding.listingId via the canonical listing-ID parser) symbol=' + $qSymbol + ' (raw.symbol); validated isin=' + $qIsinOk + ' exchange=' + $qExchangeOk + ' symbol=' + $qSymbolOk) -Checks $checks
 
       # 3. optional single identity-qualify call for the resolved issuer.
       #    GATE: the POST is issued only when ALL of these hold - (a) both W10 platform suites
@@ -210,6 +295,7 @@ try {
       $qualifyResponseStatus = ''
       $qualifyResponseCompanyId = ''
       $qualifyResponseSecurityId = ''
+      $qualifyResponseExchange = ''
       if ($qualifyGateOk) {
         # request body carries EXACTLY the three fields the endpoint schema accepts
         # (validateDhanIdentityRequest: isin, exchange, symbol only) - never a securityId field
@@ -226,21 +312,13 @@ try {
         # (evidence only): status / companyId / securityIdentity.securityId when the body parses.
         # This NEVER feeds the success gate above and NEVER substitutes for the CIN-governed
         # issuer binding the W11 validator demands.
-        if ($q.Body -ne $null -and $q.Body -ne '') {
-          try {
-            $qDoc = $q.Body | ConvertFrom-Json
-            $stProp = $qDoc.PSObject.Properties['status']
-            if ($null -ne $stProp -and $null -ne $stProp.Value) { $qualifyResponseStatus = ('' + $stProp.Value).Trim() }
-            $cidProp = $qDoc.PSObject.Properties['companyId']
-            if ($null -ne $cidProp -and $null -ne $cidProp.Value) { $qualifyResponseCompanyId = ('' + $cidProp.Value).Trim() }
-            $secProp = $qDoc.PSObject.Properties['securityIdentity']
-            if ($null -ne $secProp -and $null -ne $secProp.Value) {
-              $sidProp2 = $secProp.Value.PSObject.Properties['securityId']
-              if ($null -ne $sidProp2 -and $null -ne $sidProp2.Value) { $qualifyResponseSecurityId = ('' + $sidProp2.Value).Trim() }
-            }
-          } catch {
-            $diagnostics.Add('qualification response issuer identity not parseable; recorded as absent (evidence only; 2xx gate and attempt semantics unchanged)')
-          }
+        $subjectEvidence = ConvertTo-StlW10QualifyResponseSubject -Body $(if ($null -eq $q.Body) { '' } else { '' + $q.Body })
+        $qualifyResponseStatus = $subjectEvidence.Status
+        $qualifyResponseCompanyId = $subjectEvidence.CompanyId
+        $qualifyResponseSecurityId = $subjectEvidence.SecurityId
+        $qualifyResponseExchange = $subjectEvidence.Exchange
+        if (-not $subjectEvidence.ParsedOk) {
+          $diagnostics.Add('qualification response issuer identity not parseable; recorded as absent (evidence only; 2xx gate and attempt semantics unchanged)')
         }
       }
       if (-not $qualifyAttempted) {
@@ -248,7 +326,7 @@ try {
         if (-not $suitesOk) { $qualifySkipReason = $qualifySkipReason + ' W10 platform suites not successful (exit=' + $w10.ExitCode + ');' }
         if (-not $routeOk) { $qualifySkipReason = $qualifySkipReason + ' investment-coverage route non-200 (HTTP ' + $inv.Status + ');' }
         if (-not $daemon.Ok) { $qualifySkipReason = $qualifySkipReason + ' daemon 127.0.0.1:8791 unavailable;' }
-        if (-not $qualifyValuesOk) { $qualifySkipReason = $qualifySkipReason + ' issuer isin/exchange/symbol not found in the coverage response for ' + $ResolvedSecurityId + ';' }
+        if (-not $qualifyValuesOk) { $qualifySkipReason = $qualifySkipReason + ' issuer isin/exchange/symbol not found (or ambiguous match, rows=' + $qMatchCount + ' listingIds=' + $qRowListingIds + ') in the coverage response for ' + $ResolvedSecurityId + ';' }
         $diagnostics.Add($qualifySkipReason + ' (optional leg recorded as not executed, distinct from a successful call; no POST issued)')
         Add-StlCheck -Id 'optional-leg-identity-qualify' -Ok $true -Detail ($qualifySkipReason + ' - unavailable optional leg, distinguished from a successfully executed qualification request') -Checks $checks
       }
@@ -260,9 +338,12 @@ try {
         resolvedSecurityId = $ResolvedSecurityId
         identitiesBindingIssuerId = $qBindingIssuerId
         identitiesBindingIssuerKeyBasis = $qBindingIssuerKeyBasis
+        identitiesRowMatchCount = $qMatchCount
+        identitiesRowListingIds = $qRowListingIds
         qualifyResponseStatus = $qualifyResponseStatus
         qualifyResponseCompanyId = $qualifyResponseCompanyId
         qualifyResponseSecurityId = $qualifyResponseSecurityId
+        qualifyResponseExchange = $qualifyResponseExchange
         captureId = $CaptureId
         portfolioRevision = $(if ($PortfolioRevision -ge 1) { $PortfolioRevision } else { $null })
         authorisedInputs = 53
