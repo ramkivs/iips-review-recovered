@@ -6,8 +6,8 @@
 | Repository | `ramkivs/iips-review-recovered` (IRR) |
 | Work item | Snapshot-to-Live **W03** — *actual portfolio and report inventory* |
 | Integrated from | branch `arena/5570860c-iips-review-recovered`, commit `93578cfd550a0a7ef11c620603ac75aa7a02fa0d` |
-| Integration commit | `8243bdbae67e38f6dc7fb4472addd5532a038651` on this branch (base `main` `707a21ebc03254a9d0fce32347dda778355e3490`) |
-| Execution | `W03-REPORTS-INVENTORY-20261202T195316Z` — **PASS**, 9/9 checks, package sealed and published |
+| Integration commit | `489dade9` on this branch (base `main` `707a21ebc03254a9d0fce32347dda778355e3490`) |
+| Execution | `W03-REPORTS-INVENTORY-20261202T195513Z` — **PASS**, 9/9 checks, package sealed and published |
 | Evidence | [`docs/evidence/snapshot-to-live/W03-REPORTS-INVENTORY/`](../evidence/snapshot-to-live/W03-REPORTS-INVENTORY/) |
 | W03 status after this record | **Portfolio half PASS (existing host execution). Reports half: surface inventory EXECUTED and reconciled. Work item: COMPLETE for the bounded scope in §8 — subject to the owner's review act; not self-accepted.** |
 
@@ -113,7 +113,7 @@ node tools/windows/w03-inventory-collect.mjs \
   --publish-to docs/evidence/snapshot-to-live/W03-REPORTS-INVENTORY
 ```
 
-Executed on IRR `8243bdba`, tree clean, on 2026-12-02. Source package:
+Executed on IRR `489dade9`, tree clean, on 2026-12-02. Source package:
 `W15 / STL-10-W15-20261128T103428Z` (result `PASS`; IRR `a5927dea`, IPD `03372952`), whose own `manifest.json`
 is `1e10442a…ef6884`.
 
@@ -176,6 +176,25 @@ What the match *means*, and what it does not: the disposition artifact **records
 portfolio. It does not prove the artifact was computed from the captured holdings, and this record does not
 claim that. The statement is exactly the one the persisted model supports.
 
+## 6a. Privacy: what the publisher learned to refuse
+
+Three leaks were caught by the guards during publication, and each was fixed at the source rather than
+edited out of an artifact:
+
+1. **The comparison-basis portfolio id reached `result.json`.** The basis is now recorded as
+   `portfolioIdSha256` + `revision`; a reader confirms the basis by hashing a candidate id. The pre-seal
+   guard now scans **every** file about to be published — sanitized JSON and markdown, `result.json`,
+   `checks.json`, and the step record — for the portfolio id, the package path and the output root.
+2. **Absolute local paths reached the published console log.** The raw log is no longer published: the
+   package carries `output/collection-steps.json`, a fixed record per step, and the raw log stays
+   LOCAL-ONLY in the run directory outside the repository.
+3. **`manifest-verify.json` recorded an absolute manifest path** (the host script's form). The executor now
+   records `manifest.json`, package-relative, so a published package is portable.
+
+The final package was then scanned independently for the portfolio id, the reference portfolio, the
+security and issuer ids, every report id and chain id, the owner pair, and the
+`/tmp/`, `/home/` and `/mnt/` prefixes and any Windows drive-letter prefix: **zero hits across all seven published files.**
+
 ## 7. Reproducibility, and the failure mode that was designed out
 
 The first attempt at this execution ran against a source package that had been copied to a scratch
@@ -192,7 +211,7 @@ So the executor now:
 2. records **both** `manifestSha256` (recomputed now) and `sealedAtManifestSha256` (supplied), so the two can
    never silently diverge.
 
-The published run (§4) verified on a **clean tree at `8243bdba`**, with `manifestSha256 ===
+The published run (§4) verified on a **clean tree at `489dade9`**, with `manifestSha256 ===
 sealedAtManifestSha256 === 1e10442a…ef6884`, and any reader can re-run the exact command above against the
 committed package and obtain the same digests.
 

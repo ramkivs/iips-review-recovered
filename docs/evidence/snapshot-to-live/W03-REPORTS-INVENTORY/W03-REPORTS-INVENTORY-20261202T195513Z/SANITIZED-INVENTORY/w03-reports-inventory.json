@@ -1,0 +1,394 @@
+{
+  "schema": "iips.w03.reports-inventory.summary/v1",
+  "runId": "w03-reports-inventory-20261202T195513Z-2879de35",
+  "outcome": "INVENTORY_COLLECTED",
+  "evidenceEligibility": "NOT_EVIDENCE_NOT_A_WINDOWS_HOST",
+  "consumerObservation": {
+    "startedAtUtc": "2026-12-02T19:55:13.911Z",
+    "completedAtUtc": "2026-12-02T19:55:13.916Z"
+  },
+  "store": {
+    "surface": "NP-04 governed_artifacts",
+    "setting": "IIPS_NP04_DATABASE_PATH",
+    "settingDefined": false,
+    "status": "READ",
+    "reason": "ROWS_ENUMERATED",
+    "systemErrorCode": null,
+    "migrationLedger": null
+  },
+  "readOnlyMethod": {
+    "method": "VERIFIED_PRIVATE_COPY",
+    "sourceOpenedBySqlite": false,
+    "sourceOpenedForReadOnly": true,
+    "wal": null,
+    "shmFileTouched": false,
+    "copyAttemptsUsed": 0,
+    "source": null,
+    "sourceBytesIdenticalAfterRun": null,
+    "privateCopyRemoved": null,
+    "reportContentRead": false
+  },
+  "inventory": {
+    "rowsTotal": 4,
+    "persisted": 4,
+    "unreadable": 0,
+    "unreadableByDefect": {},
+    "chains": 4,
+    "brokenChains": 0,
+    "distinctOwnerPartitions": 1,
+    "declaredReportsOwner": "ESTABLISHED",
+    "persistedOwnedByDeclaredReportsOwner": 4,
+    "reportTypes": [
+      {
+        "reportTypeLabel": "Executive",
+        "registeredInModel": true,
+        "producerClass": "TRANSIENT_UNLESS_OPERATOR_PERSISTED",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "persistedChains": 1,
+        "brokenChains": 0,
+        "headArtifactVersion": {
+          "min": 1,
+          "max": 1
+        },
+        "schemaVersions": {
+          "1": 1
+        },
+        "scopeKinds": {
+          "PLAIN_PORTFOLIO_ID": 1
+        },
+        "provenanceVersions": {},
+        "distinctDatasetVersions": 0,
+        "portfolioRevisionRecorded": 0,
+        "storedInstants": {
+          "generatedAtMin": "2026-11-05T12:28:26.269Z",
+          "generatedAtMax": "2026-11-05T12:28:26.269Z",
+          "createdAtMin": "2026-11-05T12:28:26.269Z",
+          "createdAtMax": "2026-11-05T12:28:26.269Z"
+        },
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 1,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportTypeLabel": "Portfolio Summary",
+        "registeredInModel": true,
+        "producerClass": "TRANSIENT_UNLESS_OPERATOR_PERSISTED",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "persistedChains": 1,
+        "brokenChains": 0,
+        "headArtifactVersion": {
+          "min": 1,
+          "max": 1
+        },
+        "schemaVersions": {
+          "1": 1
+        },
+        "scopeKinds": {
+          "PLAIN_PORTFOLIO_ID": 1
+        },
+        "provenanceVersions": {},
+        "distinctDatasetVersions": 0,
+        "portfolioRevisionRecorded": 0,
+        "storedInstants": {
+          "generatedAtMin": "2026-11-05T12:28:26.269Z",
+          "generatedAtMax": "2026-11-05T12:28:26.269Z",
+          "createdAtMin": "2026-11-05T12:28:26.269Z",
+          "createdAtMax": "2026-11-05T12:28:26.269Z"
+        },
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 1,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportTypeLabel": "Investment Committee",
+        "registeredInModel": true,
+        "producerClass": "DECLARED_NOT_PRODUCED",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "persistedChains": 0,
+        "brokenChains": 0,
+        "headArtifactVersion": null,
+        "schemaVersions": {},
+        "scopeKinds": {},
+        "provenanceVersions": {},
+        "distinctDatasetVersions": 0,
+        "portfolioRevisionRecorded": 0,
+        "storedInstants": null,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportTypeLabel": "Allocation Recommendation",
+        "registeredInModel": true,
+        "producerClass": "DECLARED_NOT_PRODUCED",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "persistedChains": 0,
+        "brokenChains": 0,
+        "headArtifactVersion": null,
+        "schemaVersions": {},
+        "scopeKinds": {},
+        "provenanceVersions": {},
+        "distinctDatasetVersions": 0,
+        "portfolioRevisionRecorded": 0,
+        "storedInstants": null,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportTypeLabel": "Sector Dashboard",
+        "registeredInModel": true,
+        "producerClass": "DECLARED_NOT_PRODUCED",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "persistedChains": 0,
+        "brokenChains": 0,
+        "headArtifactVersion": null,
+        "schemaVersions": {},
+        "scopeKinds": {},
+        "provenanceVersions": {},
+        "distinctDatasetVersions": 0,
+        "portfolioRevisionRecorded": 0,
+        "storedInstants": null,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportTypeLabel": "investment.company-assessment",
+        "registeredInModel": true,
+        "producerClass": "PERSISTED_ONLY",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "persistedChains": 1,
+        "brokenChains": 0,
+        "headArtifactVersion": {
+          "min": 1,
+          "max": 1
+        },
+        "schemaVersions": {
+          "1": 1
+        },
+        "scopeKinds": {
+          "ISSUER_SCOPE": 1
+        },
+        "provenanceVersions": {
+          "engine": {
+            "iid-2-company-assessment": 1
+          },
+          "modelVersion": {
+            "VALUE_WITHHELD": 1
+          },
+          "policyVersion": {
+            "VALUE_WITHHELD": 1
+          },
+          "assessmentCompositionVersion": {
+            "1": 1
+          },
+          "assessmentSchemaVersion": {
+            "1": 1
+          },
+          "datasetClass": {
+            "OPERATOR_SUPPLIED": 1
+          }
+        },
+        "distinctDatasetVersions": 1,
+        "portfolioRevisionRecorded": 0,
+        "storedInstants": {
+          "generatedAtMin": "2026-11-15T00:00:00.000Z",
+          "generatedAtMax": "2026-11-15T00:00:00.000Z",
+          "createdAtMin": "2026-11-15T00:00:00.000Z",
+          "createdAtMax": "2026-11-15T00:00:00.000Z"
+        },
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 1,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportTypeLabel": "investment.holding-disposition",
+        "registeredInModel": true,
+        "producerClass": "PERSISTED_ONLY",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "persistedChains": 1,
+        "brokenChains": 0,
+        "headArtifactVersion": {
+          "min": 1,
+          "max": 1
+        },
+        "schemaVersions": {
+          "1": 1
+        },
+        "scopeKinds": {
+          "HELD_POSITION_SCOPE": 1
+        },
+        "provenanceVersions": {
+          "engine": {
+            "iid-4-holding-disposition": 1
+          },
+          "modelVersion": {
+            "VALUE_WITHHELD": 1
+          },
+          "policyVersion": {
+            "VALUE_WITHHELD": 1
+          },
+          "dispositionCompositionVersion": {
+            "1": 1
+          },
+          "dispositionSchemaVersion": {
+            "1": 1
+          },
+          "limitsPolicyVersion": {
+            "VALUE_WITHHELD": 1
+          },
+          "datasetClass": {
+            "OPERATOR_SUPPLIED": 1
+          }
+        },
+        "distinctDatasetVersions": 1,
+        "portfolioRevisionRecorded": 1,
+        "storedInstants": {
+          "generatedAtMin": "2026-11-22T18:56:05.602Z",
+          "generatedAtMax": "2026-11-22T18:56:05.602Z",
+          "createdAtMin": "2026-11-22T18:56:05.602Z",
+          "createdAtMax": "2026-11-22T18:56:05.602Z"
+        },
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 1,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportTypeLabel": "investment.change-report",
+        "registeredInModel": true,
+        "producerClass": "PERSISTED_ONLY",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "persistedChains": 0,
+        "brokenChains": 0,
+        "headArtifactVersion": null,
+        "schemaVersions": {},
+        "scopeKinds": {},
+        "provenanceVersions": {},
+        "distinctDatasetVersions": 0,
+        "portfolioRevisionRecorded": 0,
+        "storedInstants": null,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "RECONCILED_AGAINST_CAPTURE",
+    "captureSource": "SEALED_API_CAPTURE_EVIDENCE",
+    "exactCaptureSha256": "1e10442aad1fc599b137dc1073379141d039a7be76913fbed9b9652404ef6884",
+    "expectedCaptureSha256": "1e10442aad1fc599b137dc1073379141d039a7be76913fbed9b9652404ef6884",
+    "captureEvidenceEligibility": "HOST_CAPTURE_SUBJECT_TO_REVIEW",
+    "capturedRevision": 4,
+    "capturedProvenanceDigestPresent": false,
+    "linkage": {
+      "PORTFOLIO_AND_REVISION_MATCH": 1,
+      "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+      "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+      "OTHER_PORTFOLIO_REFERENCE": 2,
+      "NO_PORTFOLIO_REFERENCE": 1,
+      "NOT_EVALUATED": 0
+    },
+    "artifactsReconciledToCapturedRevision": 1,
+    "artifactsCarryingCapturedProvenanceDigest": null
+  },
+  "host": {
+    "platform": "linux",
+    "irrCommit": "489dade984ecc635f1da8e93dfce12a85fdcff7b",
+    "irrDirty": false,
+    "irrTransportProcessCount": null
+  },
+  "apiReplay": {
+    "status": "VERIFIED",
+    "executionId": "STL-10-W15-20261128T103428Z",
+    "workstream": "W15",
+    "manifestSha256": "1e10442aad1fc599b137dc1073379141d039a7be76913fbed9b9652404ef6884",
+    "manifestEntries": 9,
+    "manifestVerified": 6,
+    "manifestNotPublishedCount": 3,
+    "artifactsFile": {
+      "sha256": "4aef167a25e310b7c3f99baa60d8c2504e2f1e29dcab3623c1abf822a7ee538e",
+      "bytes": 84476
+    },
+    "contextFile": {
+      "sha256": "c42f532d4d79be89a5389d50e45f16f1e021d7af41336a5fa06f1f0f53ba09af",
+      "bytes": 137
+    },
+    "servedArtifacts": 4,
+    "servedChains": 4,
+    "servedOwners": 1,
+    "servedReportTypes": [
+      "Executive",
+      "Portfolio Summary",
+      "investment.company-assessment",
+      "investment.holding-disposition"
+    ],
+    "reportedOwnerMatchesDeclared": true,
+    "capturedPortfolioRevision": "portfolio and revision recorded; the digest is not on the wire",
+    "rowProblemCount": 0,
+    "replayedAtUtc": "2026-12-02T19:55:13.912Z"
+  },
+  "localDetail": {
+    "sha256": "defa3e1e533df61c1488e193d2958a0d16968a43d06f288e875db76e3f253b4e",
+    "bytes": 2177
+  },
+  "limitations": [
+    "This is an inventory of persisted artifact METADATA. Report content was not read.",
+    "TRANSIENT_ONLY and the producer classes are statements about the repository source, not host observations: a transient report leaves nothing on disk to enumerate.",
+    "Linkage is established only by the portfolio component of an artifact scope and by provenance.portfolioRevision. Nothing is inferred from time, type, issuer or holdings.",
+    "A portfolio and revision match shows what the artifact records. It does not show that the artifact was computed from the captured holdings.",
+    "The copy is one point-in-time state of the store. Artifacts persisted after it are not included.",
+    "Consumer observation times are this utility's clock. Stored instants are values the store holds. They are different facts.",
+    "Rows of every owner partition in the store are counted. The Reports transport serves one declared owner only.",
+    "evidenceEligibility is never an acceptance. W03 is accepted only after review."
+  ]
+}

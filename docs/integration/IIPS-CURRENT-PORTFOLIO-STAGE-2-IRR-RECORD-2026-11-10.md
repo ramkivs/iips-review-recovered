@@ -101,7 +101,7 @@ Additive; §2 and §2.1 above are the earlier records and are unchanged.
 | W03 half | State on 2026-12-02 | Evidence |
 |---|---|---|
 | Actual portfolio revision | `DHAN_PORTFOLIO` revision **4**, 65 holdings, digest `5c53e6ba…3e5b`, host execution PASS | `docs/evidence/snapshot-to-live/W03/STL-02-W03-20261125T100309Z/` |
-| Actual report inventory | **Collected**: 4 persisted artifacts, 4 chains, 1 owner partition, 3 report types present and 5 modelled types distinguished as absent | `docs/evidence/snapshot-to-live/W03-REPORTS-INVENTORY/W03-REPORTS-INVENTORY-20261202T195316Z/` |
+| Actual report inventory | **Collected**: 4 persisted artifacts, 4 chains, 1 owner partition, 3 report types present and 5 modelled types distinguished as absent | `docs/evidence/snapshot-to-live/W03-REPORTS-INVENTORY/W03-REPORTS-INVENTORY-20261202T195513Z/` |
 | Reconciliation to that revision | **1** `PORTFOLIO_AND_REVISION_MATCH`, 2 `OTHER_PORTFOLIO_REFERENCE`, 1 `NO_PORTFOLIO_REFERENCE`, 0 not-evaluated | same |
 
 The collection ran the repository collector against a **published, manifest-sealed**
