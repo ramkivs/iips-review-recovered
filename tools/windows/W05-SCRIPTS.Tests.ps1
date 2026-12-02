@@ -318,7 +318,8 @@ Describe 'W05 STEP1 — census extraction honours the served evidence (2026-11-1
     $uncategorizedCount = 0
     foreach ($holdingId in $decoyExtraction.Uncategorized) { $uncategorizedCount = $uncategorizedCount + 1 }
     $uncategorizedCount | Should -Be 1
-    $decoyExtraction.Uncategorized[0] | Should -Be 'holding:DHAN_PORTFOLIO:9001'
+    $decoyUncategorized = @($decoyExtraction.Uncategorized)
+    $decoyUncategorized[0] | Should -Be 'holding:DHAN_PORTFOLIO:9001'
   }
 
   It 'records the served portfolio revision exactly and never fabricates or substitutes one' {
@@ -562,6 +563,23 @@ Describe 'W05 regression guards - 2026-11-27 repairs (tracker section 16.364)' {
     foreach ($fn in @('New-W05Step1FixtureItems', 'New-W05Step1FixtureMap', 'New-W05Step4InvestmentReport', 'New-W05Step4IdentityReport', 'New-W05Step4ErrorPayload')) {
       Get-Command $fn -ErrorAction SilentlyContinue | Should -Not -BeNullOrEmpty -Because ($fn + ' must be visible inside the test run')
     }
+  }
+
+  It 'R-5c: the dot-sourced STEP1 fixture exposes the flat stored-identity key, served revision and matching category-map entry' {
+    $items = @(New-W05Step1FixtureItems)
+    $items.Count | Should -Be 65
+    $first = $items[0]
+    $raw = Get-W05Prop -Object $first -Name 'raw'
+    $raw | Should -Not -BeNullOrEmpty
+    $identityProperty = $raw.PSObject.Properties['securityIdentity.securityId']
+    $identityProperty | Should -Not -BeNullOrEmpty
+    $identityProperty.Value | Should -Be 'ISIN:INE415A01038:EQ'
+    $revisionProperty = $raw.PSObject.Properties['portfolioRevision']
+    $revisionProperty | Should -Not -BeNullOrEmpty
+    $revisionProperty.Value | Should -Be 1
+    $map = New-W05Step1FixtureMap
+    $map.ContainsKey($first.observationId) | Should -BeTrue
+    $map[$first.observationId] | Should -Be 'QUALIFIED'
   }
 
   It 'R-6: STEP2 derives --expect-count from the validated V2 current-census-expected.json and never hardcodes 64 for V2 bundles' {
