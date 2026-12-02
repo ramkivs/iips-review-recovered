@@ -231,4 +231,115 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $evidence.ExecutionId | Should -Be $executionId
     $evidence.PackageDir | Should -Be $packageDir
   }
+
+  It 'targeted: Test-StlW11Capture exposes the exact failing predicate - valid capture passes all diagnostics' {
+    # BeforeAll already parsed the file and threw on parse errors; re-resolve the AST and find the production function
+    $tok = $null
+    $parseErrors = $null
+    $w11Ast = [System.Management.Automation.Language.Parser]::ParseFile($script:W11Path, [ref]$tok, [ref]$parseErrors)
+    $captureAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-StlW11Capture' }, $true)
+    $captureAst | Should -Not -BeNullOrEmpty -Because 'the production Test-StlW11Capture definition must exist in 09-w11-execution.ps1'
+    $definition = $captureAst.Extent.Text
+
+    $altRoot = Join-Path $TestDrive 'w11-capture-diagnostics'
+    [void](New-Item -ItemType Directory -Path $altRoot -Force)
+    $exactPath = Join-Path $altRoot 'exact-owner-bound-portfolio-capture.json'
+    $isin = 'INE009A01021'
+
+    $captureDoc = [pscustomobject]@{
+      schema = 'iips.w11-dep1.owner-bound-portfolio-capture.exact/v1'
+      captureId = 'STL-09-W11-TESTCAPTURE1'
+      outcome = 'CONSISTENT_CAPTURE'
+      evidenceEligibility = 'HOST_CAPTURE_SUBJECT_TO_REVIEW'
+      classification = 'LOCAL-ONLY - DO NOT PUBLISH'
+      selection = [pscustomobject]@{ portfolioId = 'DHAN_PORTFOLIO' }
+      irrMirror = [pscustomobject]@{
+        firstView = [pscustomobject]@{
+          portfolioId = 'DHAN_PORTFOLIO'
+          revision = 4
+          provenanceDigest = 'abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789'
+          holdings = @(
+            [pscustomobject]@{ symbol = 'RELIANCE'; securityIdentity = [pscustomobject]@{ securityId = 'ISIN:INE002A01018:EQ'; isin = 'INE002A01018'; series = 'EQ' } },
+            [pscustomobject]@{ symbol = 'INFY'; securityIdentity = [pscustomobject]@{ securityId = 'ISIN:INE009A01021:EQ'; isin = $isin; series = 'EQ' } }
+          )
+        }
+      }
+      consumerObservation = [pscustomobject]@{ finalReadCompletedAtUtc = '2026-12-02T18:00:00Z' }
+    }
+    $captureJson = $captureDoc | ConvertTo-Json -Depth 12
+    Set-Content -LiteralPath $exactPath -Value $captureJson -Encoding UTF8
+    $fileSha = (Get-StlSha256 -Path $exactPath)
+    $fileBytes = [long](Get-Item -LiteralPath $exactPath).Length
+    $summaryDoc = [pscustomobject]@{
+      schema = 'iips.w11-dep1.owner-bound-portfolio-capture.summary/v1'
+      artifactClass = 'SANITIZED_SUMMARY'
+      evidenceEligibility = 'HOST_CAPTURE_SUBJECT_TO_REVIEW'
+      captureId = 'STL-09-W11-TESTCAPTURE1'
+      outcome = 'CONSISTENT_CAPTURE'
+      portfolio = [pscustomobject]@{ revision = 4; holdingsCountReported = 2; holdingsArrayLength = 2; provenanceDigestPresent = $true }
+      consistency = [pscustomobject]@{ consistent = $true }
+      exactCapture = [pscustomobject]@{ written = $true; fileName = 'exact-owner-bound-portfolio-capture.json'; sha256 = $fileSha; bytes = $fileBytes; location = 'LOCAL_ONLY_NOT_PUBLISHED' }
+    }
+
+    $captureFromDisk = Read-StlJson -Path $exactPath
+    $validation = & {
+      param($Definition, $Cap, $Sum, $Exact)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11Capture -Capture $Cap -Summary $Sum -ExactPath $Exact
+    } $definition $captureFromDisk $summaryDoc $exactPath
+
+    $validation.Ok | Should -Be $true -Because ('valid fixture must pass; fields: InfyCount=' + $validation.InfyCount + ' InfySymbol=' + $validation.InfySymbol + ' InfyIsin=' + $validation.InfyIsin + ' InfySeries=' + $validation.InfySeries)
+    $validation.InfyCount | Should -Be 1
+    $validation.InfySymbol | Should -Be 'INFY'
+    $validation.InfySecurityId | Should -Be 'ISIN:INE009A01021:EQ'
+    $validation.InfyIsin | Should -Be 'INE009A01021'
+    $validation.InfySeries | Should -Be 'EQ'
+    $validation.InfyIdentityOk | Should -Be $true
+    $validation.InfyHoldingIndex | Should -Be 1
+    $validation.RevisionOk | Should -Be $true
+    $validation.SummaryOk | Should -Be $true
+    $validation.SummaryRevisionOk | Should -Be $true
+    $validation.SummaryHashOk | Should -Be $true
+    $validation.SummaryBytesOk | Should -Be $true
+
+    # tamper ONLY the INFY isin -> only the identity predicate flips; diagnostics reveal it
+    $captureDoc.irrMirror.firstView.holdings[1].securityIdentity.isin = 'INE00000000'
+    $tamperedJson = $captureDoc | ConvertTo-Json -Depth 12
+    Set-Content -LiteralPath $exactPath -Value $tamperedJson -Encoding UTF8
+    $tamperedSha = (Get-StlSha256 -Path $exactPath)
+    $tamperedBytes = [long](Get-Item -LiteralPath $exactPath).Length
+    $summaryDoc.exactCapture.sha256 = $tamperedSha
+    $summaryDoc.exactCapture.bytes = $tamperedBytes
+    $tamperedFromDisk = Read-StlJson -Path $exactPath
+    $tampered = & {
+      param($Definition, $Cap, $Sum, $Exact)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11Capture -Capture $Cap -Summary $Sum -ExactPath $Exact
+    } $definition $tamperedFromDisk $summaryDoc $exactPath
+
+    $tampered.Ok | Should -Be $false
+    $tampered.InfyIdentityOk | Should -Be $false -Because 'a wrong INFY isin must fail the identity predicate'
+    $tampered.InfyIsin | Should -Be 'INE00000000' -Because 'the diagnostic must surface the parsed isin value verbatim'
+    $tampered.InfyCount | Should -Be 1 -Because 'the holdings census predicate still passes'
+    $tampered.InfySymbol | Should -Be 'INFY'
+    $tampered.InfySeries | Should -Be 'EQ'
+    $tampered.RevisionOk | Should -Be $true
+    $tampered.SummaryOk | Should -Be $true -Because 'sha/bytes were recomputed, so the summary binding stays green and isolates the identity predicate'
+    $tampered.SummaryRevisionOk | Should -Be $true
+    $tampered.SummaryHashOk | Should -Be $true
+    $tampered.SummaryBytesOk | Should -Be $true
+  }
+
+  It '09-w11-execution.ps1 Step-06 capture checks carry the full diagnostic fields and helper module identity in Add-StlCheck details' {
+    $src = $script:W11Source
+    foreach ($field in @('InfyCount=', 'InfySymbol=', 'InfySecurityId=', 'InfyIsin=', 'InfySeries=', 'InfyIdentityOk=', 'InfyHoldingIndex=', 'RevisionOk=', 'SummaryOk=', 'SummaryRevisionOk=', 'SummaryHashOk=', 'SummaryBytesOk=')) {
+      $src | Should -Match ([regex]::Escape($field)) -Because ('the Step-06 diagnostic detail must expose ' + $field)
+    }
+    $src | Should -Match 'helpersModuleSha256=' -Because 'the next refusal-only run must identify which STL-HELPERS.psm1 served the capture validation'
+    $src | Should -Match 'Get-StlPropModule=' -Because 'the next refusal-only run must identify which Get-StlProp module path was active'
+    # validation logic must remain exactly as shipped: Ok assignments unchanged (literal-escaped to avoid variable interpolation)
+    $src | Should -Match ([regex]::Escape("step06-capture-host-infy-identity' -Ok (`$captureValidation.SchemaOk -and `$captureValidation.HostCaptureOk -and `$captureValidation.InfyIdentityOk)")) -Because 'the InfyIdentity check must keep its original Ok expression'
+    $src | Should -Match ([regex]::Escape("step06-capture-revision-summary-binding' -Ok (`$captureValidation.RevisionOk -and `$captureValidation.SummaryOk -and `$captureValidation.SummaryRevisionOk -and `$captureValidation.SummaryHashOk -and `$captureValidation.SummaryBytesOk)")) -Because 'the revision/summary binding check must keep its original Ok expression'
+    $src | Should -Match ([regex]::Escape("step06-capture-valid' -Ok `$captureValidation.Ok")) -Because 'the capture-valid check must keep its original Ok expression'
+  }
 }

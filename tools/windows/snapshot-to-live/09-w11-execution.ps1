@@ -634,16 +634,31 @@ try {
       if ($captureReadOk -and $summaryReadOk) {
         try {
           $captureValidation = Test-StlW11Capture -Capture $capture -Summary $captureSummary -ExactPath $exact
-          Add-StlCheck -Id 'step06-capture-host-infy-identity' -Ok ($captureValidation.SchemaOk -and $captureValidation.HostCaptureOk -and $captureValidation.InfyIdentityOk) -Detail ('schema=' + $captureValidation.SchemaOk + ' Windows-host eligibility=' + $captureValidation.HostCaptureOk + ' INFY ISIN/series/symbol=' + $captureValidation.InfyIdentityOk + ' (ISIN:INE009A01021:EQ)') -Checks $checks
-          Add-StlCheck -Id 'step06-capture-revision-summary-binding' -Ok ($captureValidation.RevisionOk -and $captureValidation.SummaryOk -and $captureValidation.SummaryRevisionOk -and $captureValidation.SummaryHashOk -and $captureValidation.SummaryBytesOk) -Detail ('same captureId/revision=' + $captureValidation.SummaryRevisionOk + ' exact SHA-256/byte binding=' + $captureValidation.SummaryHashOk + '/' + $captureValidation.SummaryBytesOk) -Checks $checks
-          Add-StlCheck -Id 'step06-capture-valid' -Ok $captureValidation.Ok -Detail (IIf-StlStr $captureValidation.Ok ('valid Step-06 capture revision=' + $captureValidation.Revision) 'capture or companion summary failed a required schema, consistency, identity, provenance, or digest check') -Checks $checks
+          # Diagnostic extension (2026-12-02, STL-09-W11-20261202T182258Z): expose every already-returned
+          # Test-StlW11Capture validation field plus the loaded helper module's identity so the next
+          # refusal-only run identifies the exact failing predicate AND which Get-StlProp served the
+          # nested-identity reads. Read-only: catalogs returned fields and hashes the helper file already
+          # imported; no validation predicate, Ok assignment, check id, or branch is changed.
+          $stlHelpersModulePath = ''
+          $stlHelpersModuleSha256 = ''
+          if ($null -ne $script:StlHelpersModule -and $null -ne $script:StlHelpersModule.Path -and $script:StlHelpersModule.Path -ne '') {
+            $stlHelpersModulePath = [System.IO.Path]::GetFullPath($script:StlHelpersModule.Path)
+            try { $stlHelpersModuleSha256 = Get-StlSha256 -Path $stlHelpersModulePath } catch { $stlHelpersModuleSha256 = 'unreadable' }
+          }
+          $getStlPropModulePath = 'unresolved'
+          if ($null -ne $stlGetPropExport -and $null -ne $stlGetPropExport.Module -and $null -ne $stlGetPropExport.Module.Path -and $stlGetPropExport.Module.Path -ne '') { $getStlPropModulePath = $stlGetPropExport.Module.Path }
+          $captureDiag = (' InfyCount=' + $captureValidation.InfyCount + ' InfySymbol=' + $captureValidation.InfySymbol + ' InfySecurityId=' + $captureValidation.InfySecurityId + ' InfyIsin=' + $captureValidation.InfyIsin + ' InfySeries=' + $captureValidation.InfySeries + ' InfyIdentityOk=' + $captureValidation.InfyIdentityOk + ' InfyOk=' + $captureValidation.InfyOk + ' InfyHoldingIndex=' + $captureValidation.InfyHoldingIndex + ' RevisionOk=' + $captureValidation.RevisionOk + ' SummaryOk=' + $captureValidation.SummaryOk + ' SummaryRevisionOk=' + $captureValidation.SummaryRevisionOk + ' SummaryHashOk=' + $captureValidation.SummaryHashOk + ' SummaryBytesOk=' + $captureValidation.SummaryBytesOk + ' SchemaOk=' + $captureValidation.SchemaOk + ' HostCaptureOk=' + $captureValidation.HostCaptureOk + ' DigestOk=' + $captureValidation.DigestOk + ' CapturedAtOk=' + $captureValidation.CapturedAtOk + ' SummaryClassOk=' + $captureValidation.SummaryClassOk + ' SummaryIntegrityOk=' + $captureValidation.SummaryIntegrityOk + ' ExactSha256=' + $captureValidation.ExactSha256 + ' ExactBytes=' + $captureValidation.ExactBytes + ' helpersModule=' + $stlHelpersModulePath + ' helpersModuleSha256=' + $stlHelpersModuleSha256 + ' Get-StlPropModule=' + $getStlPropModulePath)
+          Add-StlCheck -Id 'step06-capture-host-infy-identity' -Ok ($captureValidation.SchemaOk -and $captureValidation.HostCaptureOk -and $captureValidation.InfyIdentityOk) -Detail ('schema=' + $captureValidation.SchemaOk + ' Windows-host eligibility=' + $captureValidation.HostCaptureOk + ' INFY ISIN/series/symbol=' + $captureValidation.InfyIdentityOk + ' (ISIN:INE009A01021:EQ)' + $captureDiag) -Checks $checks
+          Add-StlCheck -Id 'step06-capture-revision-summary-binding' -Ok ($captureValidation.RevisionOk -and $captureValidation.SummaryOk -and $captureValidation.SummaryRevisionOk -and $captureValidation.SummaryHashOk -and $captureValidation.SummaryBytesOk) -Detail ('same captureId/revision=' + $captureValidation.SummaryRevisionOk + ' exact SHA-256/byte binding=' + $captureValidation.SummaryHashOk + '/' + $captureValidation.SummaryBytesOk + $captureDiag) -Checks $checks
+          $captureFailDetail = ('capture or companion summary failed a required schema, consistency, identity, provenance, or digest check' + $captureDiag)
+          Add-StlCheck -Id 'step06-capture-valid' -Ok $captureValidation.Ok -Detail (IIf-StlStr $captureValidation.Ok ('valid Step-06 capture revision=' + $captureValidation.Revision) $captureFailDetail) -Checks $checks
           if (-not $captureValidation.Ok) {
             $result = 'FAIL'
             $diagnostics.Add('selected Step-06 exact capture failed validation; no W11 runner was invoked.')
           }
         }
         catch {
-          Add-StlCheck -Id 'step06-capture-valid' -Ok $false -Detail 'capture validation raised an error' -Checks $checks
+          Add-StlCheck -Id 'step06-capture-valid' -Ok $false -Detail ('capture validation raised an error: ' + $_.Exception.Message) -Checks $checks
           $result = 'FAIL'
           $diagnostics.Add('selected Step-06 exact capture validation failed; no W11 runner was invoked.')
         }
