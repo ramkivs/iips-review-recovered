@@ -114,7 +114,8 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (14 tests: 12 static + 2
     $text | Should -Match 'W10 platform suites not successful' -Because 'suite failure is named as a skip reason'
     $text | Should -Match 'investment-coverage route non-200' -Because 'route non-200 is named as a skip reason'
     $text | Should -Match 'daemon 127\.0\.0\.1:8791 unavailable' -Because 'daemon absence is named as a skip reason'
-    $text | Should -Match 'issuer isin/exchange/symbol not found in the coverage response' -Because 'missing issuer values are named as a skip reason'
+    $text | Should -Match 'issuer isin/exchange/symbol not found \(or ambiguous match, rows=' -Because 'the missing-issuer-values AND ambiguous-match skip reason is recorded (expanded diagnostic naming the match-count parameter)'
+    $text | Should -Match 'not found \(or ambiguous match, rows=.*listingIds=' -Because 'the expanded skip reason also records the observed listingIds verbatim'
     $text | Should -Match 'Add-StlCheck -Id ''optional-leg-identity-qualify''' -Because 'the not-executed leg is recorded as a bookkeeping check, distinct from a successful call'
   }
 
@@ -298,7 +299,8 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (14 tests: 12 static + 2
     # subject identity recorded verbatim from the identities-route binding of the matched row
     $text | Should -Match '\$qBindingIssuerId = ''' -Because 'the binding issuer id capture is initialised'
     $text | Should -Match '\$qBindingIssuerKeyBasis = ''' -Because 'the binding issuer key basis capture is initialised'
-    $text | Should -Match '\$item\.binding\.issuerId' -Because 'the binding issuer id is read from the matched identities-route item'
+    $text | Should -Match '\$row\.binding\.issuerId' -Because 'the binding issuer id is read from $row - the uniquely selected identities-route row (fail-closed selection, W10-13), never from a loop cursor'
+    $text | Should -Not -Match '\$item\.binding\.issuerId' -Because 'the last-wins inline match loop is gone - no binding identity may be read from a loop cursor over multiple candidate rows'
     $text | Should -Match 'issuerKeyBasis' -Because 'the binding issuer key basis is read when present'
     $text | Should -Match 'identitiesBindingIssuerId = \$qBindingIssuerId' -Because 'the summary records the binding issuer id verbatim'
     $text | Should -Match 'identitiesBindingIssuerKeyBasis = \$qBindingIssuerKeyBasis' -Because 'the summary records the binding issuer basis verbatim'
