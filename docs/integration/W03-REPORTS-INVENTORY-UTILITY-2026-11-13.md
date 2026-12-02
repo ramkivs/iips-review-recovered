@@ -8,7 +8,18 @@
 | Roadmap | `iips-production-market-data`, `docs/integration/IIPS-CURRENT-PORTFOLIO-EXECUTION-ROADMAP.md`, work item W03 |
 | Deliverable | A tested, read-only Windows collector for the Reports half of W03 |
 | Windows execution | **Not performed.** Built and tested in a Linux sandbox against synthetic NP-04 stores. PowerShell was not available there: the `.ps1` has been checked statically only. |
-| W03 | **Not complete.** The portfolio half rests on the host capture of revision 1. The Reports half is complete only when the collector has run on the host and its sanitized inventory has been reviewed. |
+| W03 | **Not complete at this baseline.** The portfolio half rests on the host capture of revision 1. The Reports half is complete only when the collector has run on the host and its sanitized inventory has been reviewed. |
+
+> **Update 2026-12-02 — superseded on the integration branch.** This record is retained unedited as the
+> 2026-11-13 baseline. The collector was integrated onto the branch at `8243bdba` and **executed**, by a
+> second input path (§2 below is the private-copy method only): a published, manifest-sealed
+> `GET /api/reports/artifacts` response is replayed and reconciled to the captured revision. Execution
+> `W03-REPORTS-INVENTORY-20261202T195316Z` is **PASS** (4 persisted artifacts, 4 chains, 1 owner partition;
+> `PORTFOLIO_AND_REVISION_MATCH` 1 of 4 against `DHAN_PORTFOLIO` revision 4). Current state, tests, the
+> replay method and its limits are in
+> [`W03-ACTUAL-INVENTORY-IMPLEMENTATION-AND-EXECUTION-2026-12-02.md`](W03-ACTUAL-INVENTORY-IMPLEMENTATION-AND-EXECUTION-2026-12-02.md).
+> The host private-copy run remains the only route to NP-04's own bytes and to digest-level linkage; it was
+> not run, and the replay does not claim it.
 
 ## 1. Why the previous collection returned `UNKNOWN / UNKNOWN / []`
 

@@ -241,7 +241,8 @@ function writeManifest(packageDir, executionId, workstream, note) {
   }
   const verify = {
     Ok: mismatches.length === 0 && missing.length === 0 && verified === files.length,
-    Manifest: manifestPath,
+    // Relative to the package: a published package must not carry a local absolute path.
+    Manifest: 'manifest.json',
     FileCount: files.length,
     Verified: verified,
     Mismatches: mismatches,

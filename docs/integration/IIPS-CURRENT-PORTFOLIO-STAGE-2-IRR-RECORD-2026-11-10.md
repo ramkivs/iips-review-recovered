@@ -90,8 +90,27 @@ the certified reference portfolio; no artifact field carries the IPD provenance 
 captured revision can therefore be exact for dispositions and is otherwise "no portfolio reference" or "other
 portfolio", never an inference.
 
-**Remaining for W03:** run the collector on the Windows host, review the sanitized inventory, and record it.
-Until then no artifact count, count proxy or reconciliation result is claimed, and W03 is not complete.
+**Remaining for W03 (as at 2026-11-13):** run the collector on the Windows host, review the sanitized
+inventory, and record it. Until then no artifact count, count proxy or reconciliation result is claimed, and
+W03 is not complete.
+
+### 2.2 Update 2026-12-02 — W03 Reports inventory EXECUTED and reconciled
+
+Additive; §2 and §2.1 above are the earlier records and are unchanged.
+
+| W03 half | State on 2026-12-02 | Evidence |
+|---|---|---|
+| Actual portfolio revision | `DHAN_PORTFOLIO` revision **4**, 65 holdings, digest `5c53e6ba…3e5b`, host execution PASS | `docs/evidence/snapshot-to-live/W03/STL-02-W03-20261125T100309Z/` |
+| Actual report inventory | **Collected**: 4 persisted artifacts, 4 chains, 1 owner partition, 3 report types present and 5 modelled types distinguished as absent | `docs/evidence/snapshot-to-live/W03-REPORTS-INVENTORY/W03-REPORTS-INVENTORY-20261202T195316Z/` |
+| Reconciliation to that revision | **1** `PORTFOLIO_AND_REVISION_MATCH`, 2 `OTHER_PORTFOLIO_REFERENCE`, 1 `NO_PORTFOLIO_REFERENCE`, 0 not-evaluated | same |
+
+The collection ran the repository collector against a **published, manifest-sealed**
+`GET /api/reports/artifacts` response (`W15 / STL-10-W15-20261128T103428Z`), verifying its manifest and every
+listed file before replaying a single row and discarding report content. It is **not** NP-04-store evidence
+and it does **not** evaluate digest-level linkage: the host private-copy run remains the only route to the
+store's own bytes. Full record, tests and limits:
+[`W03-ACTUAL-INVENTORY-IMPLEMENTATION-AND-EXECUTION-2026-12-02.md`](W03-ACTUAL-INVENTORY-IMPLEMENTATION-AND-EXECUTION-2026-12-02.md).
+Formal acceptance remains the owner's review act.
 
 ---
 
