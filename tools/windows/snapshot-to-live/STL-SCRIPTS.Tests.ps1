@@ -318,7 +318,7 @@ Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverag
     $summary = Read-StlJson -Path (Join-Path $fx 'w11-dep1-capture-summary.json')
     $detail = Read-StlJson -Path (Join-Path $fx 'api-user-portfolios-detail.json')
     $revs = Read-StlJson -Path (Join-Path $fx 'api-user-portfolios-revisions.json')
-    $exact = Read-StlJson -Path (Join-Path $fx 'exact-owner-bound-portfolio-capture.json')
+    $exact = Read-StlJson -Path (Join-Path $fx 'synthetic-exact-portfolio-capture.json')
     $holds405 = Read-StlJson -Path (Join-Path $fx 'api-user-portfolios-holdings-405.json')
     $holds405.status | Should -Be 405
     $r = Compare-StlW03Inventory -CaptureSummary $summary -Detail $detail -Revisions $revs `
