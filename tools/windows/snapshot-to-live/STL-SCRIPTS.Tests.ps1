@@ -138,7 +138,7 @@ Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverag
     $failures.Count | Should -Be 0 -Because ('parser errors: ' + ($failures -join ' | '))
   }
 
-  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 31 shared helpers from THIS package dir (no stale same-named module shadow)' {
+  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 32 shared helpers from THIS package dir (no stale same-named module shadow)' {
     # regression assertion: the loaded module must be the sibling file of this test file's
     # directory - if an old module from another extraction path is loaded, exports are stale
     # and every helper-calling It fails with CommandNotFoundException
@@ -146,8 +146,8 @@ Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverag
     foreach ($h in @($script:ExpectedHelpers | Where-Object { $null -ne $_ })) {
       $script:ExportedFunctions | Should -Contain $h
     }
-    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 31
-    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 31
+    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 32
+    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 32
   }
 
   It 'R1-R4: no else/elseif/finally/switch/exit at line starts, no Invoke-Expression, no Write-Host (all 17 files, violations aggregated)' {
