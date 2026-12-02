@@ -104,9 +104,20 @@ before anything is read.
 
 ## 4. Execution
 
+The source package is **not on this branch** — published STL evidence lives on the publication ref. Materialise
+it read-only, then run the executor against the materialised copy. Any unpacking of the package produces a
+different directory than the digest was taken from, which is exactly why the executor verifies the package's
+own `manifest.json` rather than trusting a path.
+
 ```
+# 1. materialise the source package from the publication ref (read-only; nothing is written to the ref)
+git fetch origin evidence/stl-w02-w12-publication
+git archive --format=tar FETCH_HEAD \
+  docs/evidence/snapshot-to-live/W15/STL-10-W15-20261128T103428Z | tar -x -C <empty dir outside the repo>
+
+# 2. verify → run the repository CLI → seal → publish
 node tools/windows/w03-inventory-collect.mjs \
-  --package docs/evidence/snapshot-to-live/W15/STL-10-W15-20261128T103428Z \
+  --package <that dir>/docs/evidence/snapshot-to-live/W15/STL-10-W15-20261128T103428Z \
   --manifest-sha256 1e10442aad1fc599b137dc1073379141d039a7be76913fbed9b9652404ef6884 \
   --portfolio DHAN_PORTFOLIO --revision 4 \
   --output-root <absolute dir outside the repository> \
@@ -114,8 +125,9 @@ node tools/windows/w03-inventory-collect.mjs \
 ```
 
 Executed on IRR `489dade9`, tree clean, on 2026-12-02. Source package:
-`W15 / STL-10-W15-20261128T103428Z` (result `PASS`; IRR `a5927dea`, IPD `03372952`), whose own `manifest.json`
-is `1e10442a…ef6884`.
+`W15 / STL-10-W15-20261128T103428Z` on `origin/evidence/stl-w02-w12-publication` (`cb3ea285`), from execution
+result `PASS` (IRR `a5927dea`, IPD `03372952`); its own `manifest.json` is `1e10442a…ef6884`. The run refuses
+if the materialised package's manifest digest is anything else.
 
 **Why this source package.** Every published W15 execution that captured the Reports route served the
 **same four artifacts** (`nextCursor: null`, same `reportId`s, same `reportKeys`, same `generatedAt`
@@ -182,9 +194,12 @@ Three leaks were caught by the guards during publication, and each was fixed at 
 edited out of an artifact:
 
 1. **The comparison-basis portfolio id reached `result.json`.** The basis is now recorded as
-   `portfolioIdSha256` + `revision`; a reader confirms the basis by hashing a candidate id. The pre-seal
-   guard now scans **every** file about to be published — sanitized JSON and markdown, `result.json`,
-   `checks.json`, and the step record — for the portfolio id, the package path and the output root.
+   `portfolioIdSha256` + `revision`; a reader confirms the basis by hashing a candidate id. This is a
+   consistency aid, not a secrecy control: `DHAN_PORTFOLIO` appears by name throughout this repository's
+   documentation, so its digest is not a secret. The identifier itself is simply kept out of the published
+   artifact because the collector's own rule says so. The pre-seal guard now scans **every** file about to be
+   published — sanitized JSON and markdown, `result.json`, `checks.json`, and the step record — for the
+   portfolio id, the package path and the output root.
 2. **Absolute local paths reached the published console log.** The raw log is no longer published: the
    package carries `output/collection-steps.json`, a fixed record per step, and the raw log stays
    LOCAL-ONLY in the run directory outside the repository.
