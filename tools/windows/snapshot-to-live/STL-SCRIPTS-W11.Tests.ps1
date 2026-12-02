@@ -106,13 +106,22 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $roundTripExecutionId | Should -Be $executionId -Because 'ConvertTo-Json/ConvertFrom-Json must preserve the pointer execution id'
     $roundTripExecutionId -match $executionIdPattern | Should -Be $true -Because 'the JSON round-trip id must still satisfy the unchanged W11 pattern'
 
+    $manifestFromDisk = Read-StlJson -Path (Join-Path $packageDir 'manifest.json')
+    $manifestFilesFromDisk = @(ConvertTo-StlJsonArray -Value (Get-StlProp -Object $manifestFromDisk -Name 'files'))
+    $manifestCountRaw = Get-StlProp -Object $manifestFromDisk -Name 'fileCount'
+    $manifestCountFromDisk = 0
+    $manifestCountParsed = [int]::TryParse(('' + $manifestCountRaw), [ref]$manifestCountFromDisk)
+    $verifyFromDisk = Read-StlJson -Path (Join-Path $packageDir 'manifest-verify.json')
+    $manifestRecheck = Test-StlManifestFile -ManifestPath (Join-Path $packageDir 'manifest.json')
+    $manifestDetail = ('ManifestId=' + (Get-StlProp -Object $manifestFromDisk -Name 'executionId') + '; ManifestWs=' + (Get-StlProp -Object $manifestFromDisk -Name 'workstream') + '; FileCountRaw=' + $manifestCountRaw + '; FileCountParsed=' + $manifestCountParsed + '; Files=' + $manifestFilesFromDisk.Count + '; VerifyOk=' + (Get-StlProp -Object $verifyFromDisk -Name 'Ok') + '; RecheckOk=' + $manifestRecheck.Ok + '; Missing=' + (@($manifestRecheck.Missing) -join ',') + '; Mismatches=' + (@($manifestRecheck.Mismatches) -join ','))
+
     $evidence = & {
       param($Definition, $Root)
       . ([scriptblock]::Create($Definition))
       Get-StlW11PackageEvidence -EvidenceRoot $Root -Seq '06' -Workstream 'W09'
     } $script:PackageEvidenceDefinition $evidenceRoot
 
-    $evidenceDetail = ('Ok=' + $evidence.Ok + '; PointerOk=' + $evidence.PointerOk + '; ResultOk=' + $evidence.ResultOk + '; ManifestOk=' + $evidence.ManifestOk + '; ExecutionId=' + $evidence.ExecutionId + '; Problem=' + $evidence.Problem)
+    $evidenceDetail = ('Ok=' + $evidence.Ok + '; PointerOk=' + $evidence.PointerOk + '; ResultOk=' + $evidence.ResultOk + '; ManifestOk=' + $evidence.ManifestOk + '; ExecutionId=' + $evidence.ExecutionId + '; Problem=' + $evidence.Problem + '; ' + $manifestDetail)
     $evidence.Ok | Should -Be $true -Because $evidenceDetail
     $evidence.PointerOk | Should -Be $true -Because $evidenceDetail
     $evidence.ResultOk | Should -Be $true -Because $evidenceDetail
