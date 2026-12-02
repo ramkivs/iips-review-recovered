@@ -9,7 +9,9 @@
   PowerShell coding rules (checked by source scan, comment- and string-aware).
 
   These tests exercise refusals and small native commands only; they never call a live transport
-  host and never touch real evidence directories. Run:
+  host and never touch real evidence directories. The JSON root-shape cases use Windows PowerShell
+  5.1-compatible syntax and should be run unchanged under Windows PowerShell 5.1 and PowerShell 7
+  wherever both engines are available. Run:
 
     Invoke-Pester -Path tools\windows\W05-SCRIPTS.Tests.ps1 -Output Detailed
 #>
@@ -205,6 +207,80 @@ Describe 'W05 scripts — input validation refuses before any work' {
 Describe 'W05 helpers — bounded timeouts and immediate exit-code inspection' {
   BeforeAll {
     Import-Module (Join-Path $PSScriptRoot 'W05-SCRIPT-HELPERS.psm1') -Force
+  }
+
+  It 'Read-W05Json preserves a JSON object with count zero and an empty entries array' {
+    $path = Join-Path $TestDrive 'zero-count-empty-entries.json'
+    Write-W05Utf8NoBom -Path $path -Text '{"count":0,"entries":[]}'
+    $direct = ConvertFrom-Json -InputObject (Get-Content -LiteralPath $path -Raw)
+    $read = Read-W05Json -Path $path
+    ($direct -is [System.Management.Automation.PSCustomObject]) | Should -BeTrue
+    ($read -is [System.Management.Automation.PSCustomObject]) | Should -BeTrue
+    $read.count | Should -Be 0
+    ($read.PSObject.Properties['entries'] -ne $null) | Should -BeTrue
+    ($read.entries -is [System.Array]) | Should -BeTrue
+    @($read.entries).Count | Should -Be 0
+  }
+
+  It 'Read-W05Json preserves populated arrays nested in JSON objects' {
+    $path = Join-Path $TestDrive 'populated-entries.json'
+    Write-W05Utf8NoBom -Path $path -Text '{"count":2,"entries":[{"id":"a"},{"id":"b"}]}'
+    $read = Read-W05Json -Path $path
+    ($read -is [System.Management.Automation.PSCustomObject]) | Should -BeTrue
+    $read.count | Should -Be 2
+    ($read.entries -is [System.Array]) | Should -BeTrue
+    @($read.entries).Count | Should -Be 2
+    $read.entries[0].id | Should -Be 'a'
+    $read.entries[1].id | Should -Be 'b'
+  }
+
+  It 'Read-W05Json preserves top-level empty, single-item and populated JSON arrays' {
+    $path = Join-Path $TestDrive 'top-level-array.json'
+    Write-W05Utf8NoBom -Path $path -Text '[]'
+    $empty = Read-W05Json -Path $path
+    ($empty -is [System.Array]) | Should -BeTrue
+    $empty.Length | Should -Be 0
+    @(ConvertTo-W05JsonArray -Value $empty).Count | Should -Be 0
+    $emptyText = ConvertFrom-W05JsonText -Text '[]'
+    ($emptyText -is [System.Array]) | Should -BeTrue
+    $emptyText.Length | Should -Be 0
+
+    Write-W05Utf8NoBom -Path $path -Text '[{"id":"only"}]'
+    $single = Read-W05Json -Path $path
+    ($single -is [System.Array]) | Should -BeTrue
+    $single.Length | Should -Be 1
+    $single[0].id | Should -Be 'only'
+
+    Write-W05Utf8NoBom -Path $path -Text '[1,2,3]'
+    $populated = Read-W05Json -Path $path
+    ($populated -is [System.Array]) | Should -BeTrue
+    $populated.Length | Should -Be 3
+    @(ConvertTo-W05JsonArray -Value $populated).Count | Should -Be 3
+  }
+
+  It 'canonical published array and former producer object digest manifests normalize to the same four records' {
+    $canonical = @(
+      [pscustomobject]@{ file = 'reconciliation-result.json'; sha256 = 'eb7883cc0fc77629eaeacf3c82b5eff737c9350227e8ccdf32672e3169531af4'; bytes = 66126 },
+      [pscustomobject]@{ file = 'reconciliation-summary.txt'; sha256 = '352afa508cf09f68b03c463047c0a6855f44ffd7052003ccee6f2263d11cb8bb'; bytes = 8667 },
+      [pscustomobject]@{ file = 'holding-level.tsv'; sha256 = 'bfbae3d356065968f3a50d9d116693614c4fa219e91ce5a0fe823401e2edc3b8'; bytes = 8265 },
+      [pscustomobject]@{ file = 'disagreements.json'; sha256 = 'b7e84cd15619500946bb458c3a138a35038789dcd0848cdd1007b4adab598cd9'; bytes = 34 }
+    )
+    $files = [pscustomobject]@{}
+    foreach ($record in $canonical) {
+      $files | Add-Member -MemberType NoteProperty -Name $record.file -Value ([pscustomobject]@{ sha256 = $record.sha256; bytes = $record.bytes })
+    }
+    $legacy = [pscustomobject]@{ algorithm = 'SHA-256'; files = $files }
+    $canonicalRecords = @(Get-W05OutputDigestRecords -Manifest $canonical)
+    $legacyRecords = @(Get-W05OutputDigestRecords -Manifest $legacy)
+    $canonicalRecords.Count | Should -Be 4
+    $legacyRecords.Count | Should -Be 4
+    foreach ($record in $canonical) {
+      $legacyRecord = $legacyRecords | Where-Object { $_.File -ceq $record.file } | Select-Object -First 1
+      $legacyRecord | Should -Not -BeNullOrEmpty
+      $legacyRecord.Sha256 | Should -Be $record.sha256
+      $legacyRecord.Bytes | Should -Be $record.bytes
+    }
+    @($canonicalRecords | Where-Object { $_.File -ceq 'disagreements-reviewed.json' }).Count | Should -Be 0
   }
 
   It 'Invoke-W05Native inspects the native exit code immediately' {

@@ -148,10 +148,23 @@ describe('W05 — run-census-reconciliation driver: validation, refusal and evid
     assert.match(summary, /headline: per-holding reconciliation only; no revision-1 coverage figure is asserted/);
     assert.match(summary, /DISAGREES/);
 
-    // Published outputs verify against their own digest manifest.
-    const outputDigests = JSON.parse(readFileSync(join(out, 'output-digests.json'), 'utf8'));
-    for (const [name, entry] of Object.entries(outputDigests.files as Record<string, { sha256: string }>)) {
-      assert.equal(sha256(join(out, name)), entry.sha256, `${name} matches its published digest`);
+    // The canonical W05 producer contract is the published four-record array; each entry carries
+    // its exact SHA-256 and byte length. Stable CRLF serialization preserves the historical blob.
+    const outputDigestText = readFileSync(join(out, 'output-digests.json'), 'utf8');
+    const outputDigests = JSON.parse(outputDigestText) as Array<{ file: string; sha256: string; bytes: number }>;
+    assert.equal(Array.isArray(outputDigests), true);
+    assert.equal(outputDigestText.endsWith('\r\n'), true);
+    assert.equal(outputDigestText.replace(/\r\n/g, '').includes('\n'), false);
+    assert.deepEqual(outputDigests.map((entry) => entry.file), [
+      'reconciliation-result.json',
+      'reconciliation-summary.txt',
+      'holding-level.tsv',
+      'disagreements.json',
+    ]);
+    for (const entry of outputDigests) {
+      const bytes = readFileSync(join(out, entry.file));
+      assert.equal(sha256(join(out, entry.file)), entry.sha256, `${entry.file} matches its published digest`);
+      assert.equal(bytes.byteLength, entry.bytes, `${entry.file} matches its published byte count`);
     }
 
     // Repeatability: identical inputs produce byte-identical evidence.

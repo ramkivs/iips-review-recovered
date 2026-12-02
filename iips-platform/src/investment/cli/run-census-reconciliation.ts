@@ -405,7 +405,11 @@ export function run(argv: readonly string[]): number {
     writeOutput(args.outDir, 'holding-level.tsv', holdingLevelTsv(result), outputDigests);
     const disagreements = result.entries.filter((entry) => !entry.identityAgreement.agrees);
     writeOutput(args.outDir, 'disagreements.json', `${JSON.stringify({ count: disagreements.length, entries: disagreements }, null, 2)}\n`, outputDigests);
-    writeOutput(args.outDir, 'output-digests.json', `${JSON.stringify({ algorithm: 'SHA-256', files: outputDigests }, null, 2)}\n`, {});
+    // Canonical W05 contract is the published four-record [{ file, sha256, bytes }] array.
+    // Keep stable Windows line endings so regenerated evidence can match the immutable published blob.
+    const digestRecords = Object.entries(outputDigests).map(([file, digest]) => ({ file, ...digest }));
+    const digestManifest = `${JSON.stringify(digestRecords, null, 2).replace(/\n/g, '\r\n')}\r\n`;
+    writeOutput(args.outDir, 'output-digests.json', digestManifest, {});
     process.stdout.write(`reconciliation ok — ${result.summary.rowsSupplied} rows, ${disagreements.length} disclosed disagreement(s); outputs in ${args.outDir}\n`);
     return 0;
   } catch (error) {

@@ -113,7 +113,12 @@ node node_modules\tsx\dist\cli.mjs src\investment\cli\run-census-reconciliation.
 The wrapper validates the bundle first (files present; every entry of `input-digests.json`
 re-hashed independently), invokes the driver with a bounded timeout, records the driver exit
 code verbatim (0 ok; 1 validation refusal with nothing written outside `--out`; 2 unreadable
-bundle), then re-hashes every published output against `output-digests.json`.
+bundle), then re-hashes every published output against `output-digests.json`. The canonical
+W05 manifest emitted by `run-census-reconciliation.ts` is a four-record array of
+`{ "file": "<name>", "sha256": "<hex>", "bytes": N }` objects, serialized with stable CRLF
+line endings to match the published evidence; both STEP2 and STEP3 verify each SHA-256 and byte
+count. The former `{ "algorithm": "SHA-256", "files": { ... } }` producer format remains
+readback-only compatibility.
 
 **Driver semantics** (all validated before the harness runs): rows are consumed verbatim
 (holdingId unique; every field typed; category in the five-value enum); a file listed in
@@ -138,14 +143,22 @@ reconciliation; no revision-1 coverage figure is asserted (rule (b)).
 
 ```powershell
 $r = .\W05-STEP3-VERIFY-RECONCILIATION-EVIDENCE.ps1 `
-  -RepoRoot C:\iips\iips-review-recovered `
-  -OutDir C:\iips\w05\reconciliation `
-  -ExpectedRows 64
+  -RepoRoot C:\tmp\iips-review-recovered `
+  -OutDir G:\IIPS-Evidence\snapshot-to-live\W05-STEP2-RECONCILIATION\W05-REV1-20261129 `
+  -ExpectedRows 64 `
+  -PublishedRef 4640518c8f521680a3cbfcdd83d03d094449748e `
+  -PublishedPath docs/evidence/snapshot-to-live/W05/reconciliation
 $r.Result
 ```
 
-It independently re-hashes every published output, cross-checks the holding-level table,
-disagreement list and summary against the result envelope, and itemises each disagreement.
+It independently re-hashes the four primary output files and verifies both SHA-256 and byte
+count, then cross-checks the holding-level table, disagreement list and summary against the result
+envelope. The canonical array serialization matches `output-digests.json` in published commit
+`4640518c8f521680a3cbfcdd83d03d094449748e`, allowing the four payload blobs and the manifest to
+be checked as five exact Git blobs without rewriting history. The earlier object/files format is
+readback-only compatibility. `disagreements-reviewed.json` remains separate operator evidence, is
+not part of the five producer outputs, and is not treated here as an already-completed manual
+review merely because a file or stub exists in the historical commit.
 
 **Operator inspection (manual, required):** open `holding-level.tsv` and `disagreements.json`
 and review every one of the 64 lines and every disagreement, including the D2 case. Record the

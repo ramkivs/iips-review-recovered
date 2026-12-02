@@ -115,21 +115,33 @@ try {
   }
   if (Test-Path -LiteralPath $outputsPath) {
     $outputDigests = Read-W05Json -Path $outputsPath
-    foreach ($property in $outputDigests.files.PSObject.Properties) {
-      $filePath = Join-Path $outFull $property.Name
+    $outputDigestRecords = @(Get-W05OutputDigestRecords -Manifest $outputDigests)
+    $expectedOutputFiles = @('reconciliation-result.json', 'reconciliation-summary.txt', 'holding-level.tsv', 'disagreements.json')
+    $manifestShapeOk = $outputDigestRecords.Count -eq $expectedOutputFiles.Count
+    foreach ($expectedName in $expectedOutputFiles) {
+      $found = $false
+      foreach ($record in $outputDigestRecords) { if ($record.File -ceq $expectedName) { $found = $true } }
+      if (-not $found) { $manifestShapeOk = $false }
+    }
+    if (-not $manifestShapeOk) { $outputsOk = $false }
+    Add-W05Check -Id 'output-digest-manifest-shape' -Ok $manifestShapeOk `
+      -Detail ('four primary outputs expected; records=' + $outputDigestRecords.Count.ToString()) -Checks $checks
+    foreach ($record in $outputDigestRecords) {
+      $filePath = Join-Path $outFull $record.File
       $entryOk = $true
       if (-not (Test-Path -LiteralPath $filePath)) {
         $entryOk = $false
       }
       if (Test-Path -LiteralPath $filePath) {
         $actual = Get-W05Sha256 -Path $filePath
-        $entryOk = $actual -ceq ('{0}' -f $property.Value.sha256).ToLowerInvariant()
+        $actualBytes = [long](Get-Item -LiteralPath $filePath).Length
+        $entryOk = ($actual -ceq $record.Sha256) -and ($actualBytes -eq $record.Bytes)
       }
       if (-not $entryOk) { $outputsOk = $false }
-      Add-W05Check -Id ('output-digest-' + $property.Name) -Ok $entryOk `
-        -Detail ('published output re-hashed independently') -Checks $checks
+      Add-W05Check -Id ('output-digest-' + $record.File) -Ok $entryOk `
+        -Detail ('published output re-hash=' + $record.Sha256 + '; bytes=' + $record.Bytes.ToString()) -Checks $checks
     }
-    Add-W05Check -Id 'output-digests-verified' -Ok $outputsOk -Detail 'every published output re-hashed to its recorded sha256' -Checks $checks
+    Add-W05Check -Id 'output-digests-verified' -Ok $outputsOk -Detail ('verified ' + $outputDigestRecords.Count.ToString() + ' published outputs against SHA-256 and byte counts') -Checks $checks
   }
 
   $OK = $bundleOk -and ($driverExitCode -eq 0) -and $outputsOk

@@ -53,6 +53,37 @@ function sha256Of(path: string): string {
   return createHash('sha256').update(readFileSync(path)).digest('hex');
 }
 
+interface W05OutputDigestRecord {
+  readonly file: string;
+  readonly sha256: string;
+  readonly bytes: number;
+}
+
+/** Canonical W05 format is the published array; accept the former producer object/files map for readback. */
+function outputDigestRecords(value: unknown): readonly W05OutputDigestRecord[] | null {
+  const records: W05OutputDigestRecord[] = [];
+  if (Array.isArray(value)) {
+    for (const raw of value) {
+      if (!isPlainObject(raw) || typeof raw.file !== 'string' || typeof raw.sha256 !== 'string' || !Number.isSafeInteger(raw.bytes) || (raw.bytes as number) < 0) return null;
+      records.push({ file: raw.file, sha256: raw.sha256, bytes: raw.bytes as number });
+    }
+  } else if (isPlainObject(value) && value.algorithm === 'SHA-256' && isPlainObject(value.files)) {
+    for (const [file, raw] of Object.entries(value.files)) {
+      if (!isPlainObject(raw) || typeof raw.sha256 !== 'string' || !Number.isSafeInteger(raw.bytes) || (raw.bytes as number) < 0) return null;
+      records.push({ file, sha256: raw.sha256, bytes: raw.bytes as number });
+    }
+  } else {
+    return null;
+  }
+  if (records.length === 0) return null;
+  const seen = new Set<string>();
+  for (const record of records) {
+    if (record.file.length === 0 || seen.has(record.file) || !/^[0-9a-f]{64}$/i.test(record.sha256)) return null;
+    seen.add(record.file);
+  }
+  return records;
+}
+
 function finding(id: string, title: string, status: ConditionStatus, detail: string): ConditionFinding {
   return { id, title, status, detail };
 }
@@ -67,17 +98,29 @@ function checkReconciliation(root: string): ConditionFinding {
     return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', 'reconciliation-result.json does not carry a harness result envelope');
   }
   const digestsPath = join(dir, 'output-digests.json');
-  if (existsSync(digestsPath)) {
-    const digests = readJson(digestsPath);
-    if (!isPlainObject(digests) || !isPlainObject(digests.files)) {
-      return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', 'output-digests.json is malformed');
-    }
-    for (const [name, entry] of Object.entries(digests.files as Record<string, unknown>)) {
-      const path = join(dir, name);
-      if (!existsSync(path)) return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', `output-digests.json lists ${name}, which is absent`);
-      if (!isPlainObject(entry) || typeof entry.sha256 !== 'string' || sha256Of(path) !== entry.sha256) {
-        return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', `digest mismatch for published ${name}`);
-      }
+  if (!existsSync(digestsPath)) {
+    return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', 'output-digests.json is absent');
+  }
+  const records = outputDigestRecords(readJson(digestsPath));
+  if (records === null) {
+    return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', 'output-digests.json is malformed or has no valid digest records');
+  }
+  const expectedOutputFiles = [
+    'reconciliation-result.json',
+    'reconciliation-summary.txt',
+    'holding-level.tsv',
+    'disagreements.json',
+  ];
+  const actualOutputFiles = new Set(records.map((record) => record.file));
+  if (records.length !== expectedOutputFiles.length || expectedOutputFiles.some((name) => !actualOutputFiles.has(name))) {
+    return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', 'output-digests.json must contain exactly the four primary output records');
+  }
+  for (const record of records) {
+    const path = join(dir, record.file);
+    if (!existsSync(path)) return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', `output-digests.json lists ${record.file}, which is absent`);
+    const bytes = readFileSync(path);
+    if (createHash('sha256').update(bytes).digest('hex') !== record.sha256 || bytes.byteLength !== record.bytes) {
+      return finding('revision-1-reconciliation', 'Revision-1 W05–W04 reconciliation of the actual 64 holdings', 'UNRESOLVED', `digest mismatch or byte-count mismatch for published ${record.file}`);
     }
   }
   const rows = envelope.result.summary.rowsSupplied;
