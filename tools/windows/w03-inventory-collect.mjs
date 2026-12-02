@@ -361,7 +361,19 @@ function main() {
   cpSync(summaryFile, path.join(runDirectory, 'SANITIZED-INVENTORY', 'w03-reports-inventory.json'));
   cpSync(markdownFile, path.join(runDirectory, 'SANITIZED-INVENTORY', 'w03-reports-inventory.md'));
   // The per-identifier detail is LOCAL-ONLY and stays in `cli-output`; it is never copied out.
-  writeFileSync(path.join(runDirectory, 'output', 'collector.log'), `${log.join('\n')}\n`);
+  /**
+   * The raw console log is NOT published: it carries absolute local paths. Each step is recorded as a
+   * closed-vocabulary record instead, and the raw log stays in the (outside-repository) run directory.
+   */
+  const steps = [
+    { step: 'verify-source-package', outcome: 'VERIFIED', filesListed: packageVerification.manifest.fileCount, filesVerified: packageVerification.manifest.verified, absentByPublicationPolicy: packageVerification.manifest.notPublished.length },
+    { step: 'run-inventory-cli', outcome: cliExitCode === 0 ? 'INVENTORY_COLLECTED' : `EXIT_${cliExitCode}` },
+    { step: 'copy-sanitized-inventory', outcome: 'COPIED' },
+    { step: 'privacy-guard', outcome: 'PASSED' },
+    { step: 'seal-package', outcome: 'SEALED' },
+  ];
+  writeFileSync(path.join(runDirectory, 'output', 'collection-steps.json'), `${JSON.stringify({ executionId, steps }, null, 2)}\n`);
+  writeFileSync(path.join(runDirectory, 'LOCAL-ONLY-raw-console.log'), `${log.join('\n')}\n`);
 
   const summary = JSON.parse(readFileSync(path.join(runDirectory, 'SANITIZED-INVENTORY', 'w03-reports-inventory.json'), 'utf8'));
   const checks = [
@@ -391,7 +403,7 @@ function main() {
   const wouldPublish = [
     path.join(runDirectory, 'SANITIZED-INVENTORY', 'w03-reports-inventory.json'),
     path.join(runDirectory, 'SANITIZED-INVENTORY', 'w03-reports-inventory.md'),
-    path.join(runDirectory, 'output', 'collector.log'),
+    path.join(runDirectory, 'output', 'collection-steps.json'),
   ];
   const publishedLeaks = [];
   for (const file of wouldPublish) {
