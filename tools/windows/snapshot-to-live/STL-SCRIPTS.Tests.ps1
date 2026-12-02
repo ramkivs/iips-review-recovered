@@ -20,7 +20,7 @@
   host (a run discovered exactly 5 tests instead of 73 and silently skipped all per-file
   coverage). Instead, each static It iterates over the complete package file collection
   AT TEST EXECUTION TIME and validates every applicable file, aggregating all violations
-  into one failure message. Expected Pester discovery count: 33 tests (16 original + 15 targeted W04/W05 regression tests + 2 test-harness regression tests for the R8/R10 scoping fixes, see the R8-regression/R10-regression Its).
+  into one failure message. Expected Pester discovery count: 37 tests (the 33 existing static tests plus 4 Get-StlProp scalar/array shape regressions).
 
   Null-handling contract (Pester 5.7.1 / PS 5.1): no method is ever called on a possibly-null
   value. Every pipeline stage first filters nulls with `Where-Object { $null -ne $_ }` and
@@ -105,6 +105,73 @@ BeforeAll {
     'Compare-StlW04EvidenceBases', 'Test-StlW16LineageReport'
   )
   $script:ExportedFunctions = @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ })
+}
+
+Describe 'Get-StlProp scalar and array output shape (Windows PowerShell 5.1)' {
+  BeforeAll {
+    $script:GetStlPropFixture = ConvertFrom-Json -InputObject '{"capture":{"portfolio":{"revision":4}},"emptyCaptures":[],"singleCaptures":[{"captureId":"single"}],"captures":[{"captureId":"first","result":"PASS"},{"captureId":"second","result":"FAIL"}],"scalar":17,"explicitNull":null}'
+  }
+
+  It 'returns nested parsed JSON objects as scalar PSCustomObjects' {
+    $capture = Get-StlProp -Object $script:GetStlPropFixture -Name 'capture'
+    $portfolio = Get-StlProp -Object $capture -Name 'portfolio'
+    $revision = Get-StlProp -Object $portfolio -Name 'revision'
+
+    ($capture -is [System.Array]) | Should -Be $false
+    ($capture -is [System.Management.Automation.PSCustomObject]) | Should -Be $true
+    ($portfolio -is [System.Array]) | Should -Be $false
+    ($portfolio -is [System.Management.Automation.PSCustomObject]) | Should -Be $true
+    $revision | Should -Be 4
+  }
+
+  It 'preserves empty, singleton, and multiple array properties while exposing element properties' {
+    $emptyCaptures = Get-StlProp -Object $script:GetStlPropFixture -Name 'emptyCaptures'
+    $singleCaptures = Get-StlProp -Object $script:GetStlPropFixture -Name 'singleCaptures'
+    $captures = Get-StlProp -Object $script:GetStlPropFixture -Name 'captures'
+
+    ($emptyCaptures -is [System.Array]) | Should -Be $true
+    $emptyCaptures.Count | Should -Be 0
+    ($singleCaptures -is [System.Array]) | Should -Be $true
+    $singleCaptures.Count | Should -Be 1
+    (Get-StlProp -Object $singleCaptures[0] -Name 'captureId') | Should -Be 'single'
+    ($captures -is [System.Array]) | Should -Be $true
+    $captures.Count | Should -Be 2
+    (Get-StlProp -Object $captures[0] -Name 'captureId') | Should -Be 'first'
+    (Get-StlProp -Object $captures[1] -Name 'result') | Should -Be 'FAIL'
+  }
+
+  It 'preserves scalar, explicit-null, missing-property, and null-object behavior under StrictMode' {
+    $result = & {
+      Set-StrictMode -Version Latest
+      $scalar = Get-StlProp -Object $script:GetStlPropFixture -Name 'scalar'
+      $explicitNull = Get-StlProp -Object $script:GetStlPropFixture -Name 'explicitNull'
+      $missing = Get-StlProp -Object $script:GetStlPropFixture -Name 'missing'
+      $nullObject = Get-StlProp -Object $null -Name 'capture'
+      [pscustomobject]@{
+        Scalar = $scalar
+        ScalarIsArray = ($scalar -is [System.Array])
+        ExplicitNullIsNull = ($null -eq $explicitNull)
+        MissingIsNull = ($null -eq $missing)
+        NullObjectIsNull = ($null -eq $nullObject)
+      }
+    }
+
+    $result.Scalar | Should -Be 17
+    $result.ScalarIsArray | Should -Be $false
+    $result.ExplicitNullIsNull | Should -Be $true
+    $result.MissingIsNull | Should -Be $true
+    $result.NullObjectIsNull | Should -Be $true
+  }
+
+  It 'retains scalar/object shapes on Windows PowerShell 5.1' {
+    $PSVersionTable.PSVersion.Major | Should -Be 5
+    $PSVersionTable.PSVersion.Minor | Should -Be 1
+    $capture = Get-StlProp -Object $script:GetStlPropFixture -Name 'capture'
+    $captures = Get-StlProp -Object $script:GetStlPropFixture -Name 'captures'
+    ($capture -is [System.Management.Automation.PSCustomObject]) | Should -Be $true
+    ($capture -is [System.Array]) | Should -Be $false
+    ($captures -is [System.Array]) | Should -Be $true
+  }
 }
 
 Describe 'STL script package - static Pester 5 suite (33 tests, per-file coverage at execution time)' {

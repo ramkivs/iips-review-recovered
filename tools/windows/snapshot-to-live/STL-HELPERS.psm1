@@ -79,7 +79,18 @@ function Get-StlProp {
     $property = $Object.PSObject.Properties[$Name]
     if ($null -ne $property) { $value = $property.Value }
   }
-  Write-Output -NoEnumerate $value
+  # Windows PowerShell 5.1 can wrap a scalar PSCustomObject in a one-item PSObject[] when
+  # Write-Output -NoEnumerate is used. Preserve only genuine arrays as one pipeline item;
+  # emit scalars as scalars and keep the existing null/missing result behavior.
+  if ($value -is [System.Array]) {
+    Write-Output -NoEnumerate $value
+    return
+  }
+  if ($null -eq $value) {
+    Write-Output -NoEnumerate $value
+    return
+  }
+  Write-Output $value
 }
 
 function Read-StlJson {
