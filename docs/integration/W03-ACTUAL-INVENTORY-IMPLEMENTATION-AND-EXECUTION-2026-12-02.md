@@ -76,12 +76,12 @@ New and existing suites, all executed in this run:
 | Suite | Tests | Result |
 |---|---|---|
 | `frontend/server/reports/inventory/apiReplayReconciliation.test.ts` (new) | 13 | PASS |
-| `frontend/server/reports/inventory/collectReportsInventoryCli.test.ts` (4 added) | 20 | PASS |
+| `frontend/server/reports/inventory/collectReportsInventoryCli.test.ts` (5 added) | 21 | PASS |
 | `frontend/server/reports/inventory/reportsInventory.test.ts` (integrated) | 53 | PASS |
 | `frontend/server/reports/inventory/collectReportsInventoryScript.test.ts` (integrated) | 22 | PASS |
-| **Inventory total** | **108** | **PASS** |
-| Full frontend suite `npm run test:ci` | 3827 passed, 1 skipped, 0 failed (257 passed + 1 skipped file) | PASS |
-| `node .ci/assert-tests.js .vitest-report.json` | 258 files / 3828 tests, 0 failed | OK |
+| **Inventory total** | **109** | **PASS** |
+| Full frontend suite `npm run test:ci` | 3828 passed, 1 skipped, 0 failed (257 passed + 1 skipped file) | PASS |
+| `node .ci/assert-tests.js .vitest-report.json` | 258 files / 3829 tests, 0 failed | OK |
 | `npm run typecheck` | — | exit 0 |
 | `npm run typecheck:replay-server` | — | exit 0 |
 | `npm run typecheck:reports-inventory` | — | exit 0 |
@@ -219,7 +219,7 @@ inventory CLI, each on a package derived from the real one:
 |---|---|---|
 | **Tampered package** | flipped one bit in `output/api-reports-artifacts.json`, left the manifest alone | `MANIFEST_ENTRY_MISMATCH` on that exact entry, exit 2, **no** inventory written |
 | **Lying manifest entry** | edited the context file, left its recorded digest stale | `MANIFEST_ENTRY_MISMATCH` on that entry, exit 2, **no** inventory written |
-| **Consistently re-sealed, malicious owner** | planted a portfolio-id canary in the context owner pair and recomputed **every** digest, so the package verified | package verified, replay succeeded, owner check reported mismatch, **`FAIL` (1 failed check)** — see below |
+| **Consistently re-sealed, malicious owner** | planted a canary in the context owner pair (both `tenantId` and `ownerUserId`) and recomputed **every** digest, so the package verified | package verified, replay succeeded, CLI reported `reportedOwnerMatchesDeclared = false` while still `INVENTORY_COLLECTED`; the **executor** turned that into `FAIL` (1 failed check) — see below |
 | **Portfolio id in the basis** | (found during normal publication, §6a) the basis id reached `result.json` | pre-seal guard refused to seal, exit 70 |
 
 The third is the one worth reading carefully, because it is a *limitation* surfaced rather than a pass. A
@@ -230,6 +230,16 @@ mismatch fails the run (`FAIL`, `owner-declared-matches-served = false`) instead
 Two further properties were confirmed in that run: the canary pair appears **nowhere** in the output,
 not even in the LOCAL-ONLY detail (the collector never writes tenant/user strings), and the executor's own
 leak guard did not have to fire because the CLI had already cleared the document.
+
+The second run of that control planted the canary **inside** `data.{tenantId,ownerUserId}` (where the CLI
+reads it). Both properties held: the CLI still reported `INVENTORY_COLLECTED` — it inventories, it does not
+grade — while `reportedOwnerMatchesDeclared` was `false`, and the executor's `owner-declared-matches-served`
+check failed the run. So the verdict lives where it belongs (the executor), not in the collector.
+
+This is now pinned by a test: `does not report the served owner as matching when the artifacts belong to
+another owner` seals a package whose context names a different owner, asserts `VERIFIED` replay with
+`reportedOwnerMatchesDeclared === false`, and asserts that the foreign owner pair is **not** published —
+the cross-check is a verdict, not a disclosure.
 
 The real execution passed that same check with the real owner pair (`owner-declared-matches-served = true`,
 `persistedOwnedByDeclaredReportsOwner = 4` of 4).
@@ -275,7 +285,7 @@ all, because the package is fixed — and a package whose own digest changes is 
 **What is now established by execution**
 
 - The collector exists on the integration branch, is typed, and is covered by 108 targeted tests inside a
-  258-file / 3828-test full suite that passes.
+  258-file / 3829-test full suite that passes.
 - The actual Reports population served by the owner's Reports surface is enumerated: 4 persisted artifacts,
   4 chains, 1 owner partition, revisions and schema versions recorded, three report types present and five
   modelled types absent — each *distinguished*, not lumped.

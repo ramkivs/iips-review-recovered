@@ -430,6 +430,27 @@ describe('a sealed API replay is reconciled, published and refused exactly as st
     expect(out.join('\n')).toContain('Sealed API replay: WTEST / STL-TEST-SYNTHETIC-1');
   });
 
+  it('does not report the served owner as matching when the artifacts belong to another owner', async () => {
+    // A package can be internally consistent (every digest recomputes) and still carry a foreign owner.
+    // The digest layer cannot tell; the owner cross-check must, and it must say so rather than pass.
+    const sealed = writeSealedApiPackage(temporaryDirectory('iips-w03-replay-'), {
+      context: { data: { surfaceName: 'NP-06', disposition: 'ESTABLISHED', tenantId: 'irr-reports-someone-else', ownerUserId: 'owner-irr-reports-someone-else' } },
+    });
+
+    const { result, summary, summaryText, markdown } = await run(
+      ['--api-replay-package', sealed.directory, '--api-replay-manifest-sha256', sealed.manifestSha256],
+      {},
+      { platform: 'linux', resolveReportsOwner: () => null },
+    );
+
+    expect(summary?.apiReplay.status).toBe('VERIFIED');
+    expect(summary?.apiReplay.reportedOwnerMatchesDeclared).toBe(false);
+    expect(result.outcome).toBe('INVENTORY_COLLECTED');
+    // The foreign pair is not published either — the cross-check is a verdict, not a disclosure.
+    expect(summaryText).not.toContain('irr-reports-someone-else');
+    expect(markdown).not.toContain('irr-reports-someone-else');
+  });
+
   it('refuses a tampered package with no inventory written at all', async () => {
     const sealed = writeSealedApiPackage(temporaryDirectory('iips-w03-replay-'));
     sealed.tamper('output/api-reports-artifacts.json', '{"data":[],"nextCursor":null}');
