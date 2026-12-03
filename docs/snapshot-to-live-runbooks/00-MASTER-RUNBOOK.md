@@ -92,7 +92,7 @@ not by itself mean the downstream workstream is accepted.
 | 0 | PREFLIGHT | env, repos, services, ports, config names, inputs, G: root | none | none (inspects only) | `00-preflight.ps1` | `00-preflight/<id>/` + `consolidated/latest-00-PREFLIGHT.json` | all mandatory checks PASS | BLOCKED if G: missing; FAIL on broken mandatory item; optional gaps listed per step | readiness for 01–12 | all steps until fixed |
 | 1 | W02 | concurrent IRR captures + IPD race/revision suites | preflight PASS; G3 pipe; env names; `npm ci` in frontend | IPD G3 provider | `01-w02-concurrency-verify.ps1` | two CONSISTENT_CAPTURE summaries agreeing on revision+digest; IPD `stage2_portfolio_read_snapshot` + `g3_portfolio_read_isolation` green | all exit 0, same revision/digest, suites pass | BLOCKED if provider/capture preconditions absent; FAIL on inconsistency | strengthens W09 (step 6) | W09 acceptance without this |
 | 2 | W03 | reconcile actual inventory vs captured revision | preflight; API :8787; G3 pipe (for fresh capture); reports env (optional leg). Reports inventory also executable off-host from a sealed API package: `w03-inventory-collect.mjs --package <sealed exec> --manifest-sha256 <digest> --portfolio <id> --revision <n>` (PASS `W03-REPORTS-INVENTORY-20261202T195513Z`) | IRR API, IPD G3 provider | `02-w03-inventory-reconcile.ps1`; `collect-reports-inventory.ps1` (host) / `w03-inventory-collect.mjs` (any platform) | capture summary + `/api/user-portfolios*` + revisions + holdings + reports artifacts; `reconciliation.json`; sealed reports-inventory package | counts reconcile to captured revision; empty/unavailable/unknown distinguished; reports inventory collected and reconciled (1 of 4 artifacts at revision 4, `W03-REPORTS-INVENTORY-20261202T195513Z`) | BLOCKED if no capture obtainable (exit 10/11); FAIL on mismatch | W05, W06, W09 actual-data verification | W05/W06/W09 stay BLOCKED on B02 |
-| 3 | W04 | identity coverage vs accepted 1/64 census | preflight; API; step-02 capture | IRR API | `03-w04-identity-coverage.ps1` (drives `W05-STEP1`) | identities route response; census 64 rows / QUALIFIED 1 / MISSING 63; revision drift flag | route 200, census reconciles, no unexplained drift | BLOCKED if API down; FAIL if QUALIFIED≠1 without newer revision (contradicts §16.286 — investigate) | W08 use, W10/W11 qualification bound (≤1) | W10/W11 beyond 1/64 until identity-supplying revision (IPD #163) |
+| 3 | W04 | identity coverage vs the APPROVED revision-5 census (65/65/0); revision-1 census preserved as historical evidence | preflight; API; step-02 capture | IRR API | `03-w04-identity-coverage.ps1` (drives `W05-STEP1`) | identities route response; CURRENT census 65 rows / stored identity 65 / null 0 @ rev 5; revision drift flag; historical rev-1 64/1/63 preserved (§16.286) | route 200, current census reconciles to the APPROVED revision-5 bar, no unexplained drift | BLOCKED if API down; FAIL if the current stored-identity recount drifts from the revision-5 bar (contradicts the 2026-12-03 re-baselining — investigate, never relax) | W08 use, W10/W11 qualification bound (re-baselined; resolver/roster qualification is a separate measurement per §16.327) | W11 actual execution remains prohibited until its own gates authorize it; W06 stays sealed (rev 4: 1 assessable / 65 unmatched) |
 | 4 | W06 | actual per-holding quote+freshness (1 call each per resolved identity) | preflight; daemon :8791; the three IIPS_MARKET_DATA_* settings present-and-nonempty in the MANAGED STARTUP environment (startup-loaded operator window; the script never inspects .env.local); steps 02/03 | IRR API + IPD daemon | `04-w06-quote-freshness-measure.ps1` | `output/observations/<row>/quote-response.json` + `freshness-response.json`; `w06-observation-summary.json` | calls = 2 × resolved identities; verdicts recorded verbatim (STALE/UNKNOWN honest) | BLOCKED if daemon/env absent; FAIL on boundary violation | W12 evaluation, W13 actual valuation (step 8) | W13 actual stays synthetic-only; W12 final decisions wait |
 | 5 | W05 | financial coverage + source/rights evidence | preflight; API; step-02 capture | IRR API | `05-w05-financial-coverage.ps1` (drives W05-STEP1..4 + investment-coverage route + platform w05 suites) | w05 step packages + `investment-coverage-route.json` + platform logs | all four W05 steps PASS + route 200 | BLOCKED if API down; FAIL on step failure. Workstream stays IN PROGRESS — NOT ACCEPTED regardless | W10 mapping inputs, W11 prerequisites, W12 D1–D3/θM evaluation | W10/W11/W12 finals wait on W05 completion |
 | 6 | W09 | actual persisted-data read path, two read cycles + capture | preflight; API; G3 pipe; env names | IRR API, IPD G3 provider | `06-w09-readpath-verify.ps1` | fresh capture + `read-cycles/cycle-{0,1}` + `cycles-summary.json` | same revision+digest across cycles and vs capture; exactly one history entry at revision | BLOCKED if capture/API absent; FAIL on inconsistency | W09 actual-data acceptance (with W02/W03); feeds 08/11/12 capture ref | downstream actual-data steps |
@@ -262,6 +262,10 @@ the named item).
   script gained `-ExpectedResolvedSecurityId ISIN:INE415A01038:EQ`, the
   `resolved-identity-matches-accepted` check and `output/identity-evidence-basis.json`
   (historical revision-1 evidence vs. current live route observation, with divergence flag).
+  **Superseded 2026-12-03 by the APPROVED revision-5 re-baselining (§6y):** the CURRENT census
+  bar is revision 5 (65/65/0); INFY `ISIN:INE009A01021:EQ` (NSE) now carries a stored
+  securityIdentity and is the identity-supplying evidence; the AGI measurement stays preserved
+  as historical rev-1 evidence and is never conflated with it.
 - **Driver dependencies corrected:** seq 9 W11 now uses default deps `[06, 07]`: Step-06 capture
   plus a verified W10 package that establishes refusal-only status for the same Infosys issuer;
   `-AttemptActualExecution` uses `[02, 04, 05, 06, 07]` and separately requires W10 bound to the
@@ -810,6 +814,57 @@ Files modified: `STL-HELPERS.psm1` (central), `00-preflight.ps1`, `01-w02-concur
   stale `STL-HELPERS.psm1` on the host extraction shadowing the checkout (the exact 6q
   pattern) — `targeted 15` pins `HelperVersion = '2.2-route-unavailable'`, and P0b pins the
   sibling-import/export set, precisely to catch that. W04 itself remains unaccepted regardless.
+
+## 6y. W04 revision-5 re-baselining — APPROVED current stored-identity census (2026-12-03)
+
+Principal=Product Owner=Program Authority (single-user IIPS) APPROVED on 2026-12-03 accepting the
+revision-5 portfolio census as the **new current stored-identity census baseline**: revision 5,
+65 holdings, stored security identity present 65, upstream identity status RESOLVED 65, resolver/
+eligible-roster qualification explicitly a SEPARATE measurement retaining its own results; the
+revision-1 accepted census (64 holdings, 1/63, AGI `ISIN:INE415A01038:EQ`, capture
+`d1992178-e6e6-4f52-b70a-046db66c446a`, tracker §16.286) is preserved unchanged as historical
+evidence and is recorded as the successor relationship, never overwritten.
+
+Provenance (all cited in `docs/integration/W04-REVISION5-CENSUS-REBASELINE-DECISION-2026-12-03.md`):
+IPD PR #246 exchange-persistence correction — commit
+`626042b1394cd8b4205a54d9cec7c9c4ef4c2756`, merge `0a0bb19001357cdd5c9d6a9fb704e1b19b89e8bf`;
+migration `009_holding_exchange` checksum
+`2f7efce6f2676f394f9abe6a3fbe74488fa5d1935c98099ce73961805538a884`; revision-5 capture
+`e2a3247e-064a-4733-9d00-4197bea2b47f` (CONSISTENT_CAPTURE, 65/5, identities 65 RESOLVED
+CANONICAL_P04) — owner-bound capture kept LOCAL-ONLY, never committed; W03 execution
+`STL-02-W03-20261203T122926Z` (PASS, ManifestVerifyOk=true); date 2026-12-03; authority
+Principal=PO=PA. IPD requires NO change; no holdings/identity/config/DB edits; no re-import.
+
+Implementation (this repository, 2026-12-03): `03-w04-identity-coverage.ps1` now defaults
+`-W03ExecutionId STL-02-W03-20261203T122926Z`, takes `-Current*` params (65/65/0, revision 5,
+capture `e2a3247e-...`) as the current census bar and `-Historical*` params (64/1/63, AGI,
+capture `d1992178-...`, revision 1) as the preserved historical baseline — never the bar. The
+resolved-identity check is generalized (no single-AGI equality; all 65 rows carry stored
+`securityIdentity.securityId`; optional INFY spot-check `ISIN:INE009A01021:EQ`; AGI historical
+only). `unresolved-holdings-enumerated` now expects 0 on the revision-5 census.
+`STL-HELPERS.psm1` `Compare-StlW04EvidenceBases` (HelperVersion `3.1-current-census`): the
+current census is a distinct expectation from the historical accepted baseline
+(`currentCensusOk`, `currentStoredIdentityOk`, `CurrentBaselinePresent`); the historical AGI
+census is kept as recorded fact (`historicalAcceptedEvidence`), never overwritten; DivergentRows
+and the separate evidence bases are kept; revision-availability semantics retained (max vs the
+preserved HISTORICAL accepted rev 1 ⇒ `subsequentRevisionExists=true`) with the APPROVED baseline
+transition rev 1 → rev 5 recorded (`baselineTransition`, provenance + reason + authority).
+`03-w04-identity-coverage.ps1` forwards `-ExpectedRowCount 65` and evidence-only
+`-W04BaselineRowCount 64 -W04BaselineQualified 1 -W04BaselineMissingOrUnresolved 63` to
+W05-STEP1 (splatted; no W05-STEP1 contract change; `-AssertCategoryCounts` stays false).
+Tests: rev-5 fixtures added (`coverage-route-response-rev5.json`, `captures-rev5/`,
+`api-revisions-rev5.json`, W03 fixture `STL-02-W03-20261203T122926Z`); 3 new Its (APPROVED
+revision-5 reconciliation, `MISSING_CURRENT_BASELINE`, drifted-census `CURRENT_CENSUS_MISMATCH`);
+historical rev-1 regression Its **preserved** and evolved to the re-baselined contract; expected
+Pester discovery **40**. Null-counter defect fixed en route: an available route with zero
+unresolved rows now reports `0` (not `$null`), while an unavailable route still reports nulls.
+Capture limitations carried forward unchanged (disclosed, never gating): peerAuthenticity
+NOT_ATTESTED; bindingIdentifiedByResponse=false; non-atomicity (CONSISTENCY_SCOPE); build-metadata
+caveat. Stored identity ≠ eligible-roster qualification: W06 stays sealed/ACCEPTED (rev 4:
+1 assessable / 65 unmatched); W11 actual execution remains prohibited; W10/W11 must not treat the
+re-baselining as qualification authority. **Host Pester has NOT been re-run — unrun in the Arena
+sandbox (no PowerShell runtime); host is authoritative. §7 re-execution NOT authorized until host
+tests pass.**
 
 ## 7. Host-side script validation
 

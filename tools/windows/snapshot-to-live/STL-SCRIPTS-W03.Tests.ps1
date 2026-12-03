@@ -156,19 +156,25 @@ Describe 'STL W03 - Read-StlJson pipeline-shape contract + W04 evidence readback
     $byPrefix.Revision | Should -Be 1
   }
 
-  It 'W03-9: Compare-StlW04EvidenceBases over the committed fixtures - census 64/1/63 computable, Ok=true (the cardinality regression)' {
+  It 'W03-9: Compare-StlW04EvidenceBases over the committed fixtures - census 64/1/63 PRESERVED as historical evidence; the rev-1 census cannot satisfy the APPROVED revision-5 bar (the cardinality regression)' {
     $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $script:Fx 'captures')) -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
+    # the APPROVED current revision-5 capture of record (2026-12-03 re-baselining) - supplied so the
+    # CURRENT basis is located; the rev-1 census still fails the CURRENT bar (recorded, never relabeled)
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $script:Fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cur.Found | Should -Be $true
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot $script:W03EvidenceRoot -ExecutionId 'STL-02-W03-20261125T100309Z'
     $cov = Read-StlJson -Path (Join-Path $script:Fx 'coverage-route-response.json')
     $revs = Read-StlJson -Path (Join-Path $script:Fx 'api-revisions.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200 -PortfolioId 'DHAN_PORTFOLIO'
-    $cmp.Ok | Should -Be $true -Because ($cmp.Problems -join ' | ')
-    $cmp.HelperVersion | Should -Be '2.2-route-unavailable'
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200 -PortfolioId 'DHAN_PORTFOLIO'
+    $cmp.Ok | Should -Be $false -Because 'the preserved revision-1 census (1/64) does not satisfy the APPROVED revision-5 current bar (65/65/0) - the 2026-12-03 re-baselining; historical facts preserved, never relabeled'
+    $cmp.HelperVersion | Should -Be '3.1-current-census'
+    $cmp.AcceptedBaselinePresent | Should -Be $true
+    $cmp.CurrentBaselinePresent | Should -Be $true
     $cmp.CoverageAvailable | Should -Be $true
     $cmp.CoverageTotalItems | Should -Be 65
     $cmp.CoverageInScopeRows | Should -Be 64
-    $cmp.CensusOk | Should -Be $true
-    $cmp.ResolvedIdentityOk | Should -Be $true
+    $cmp.CensusOk | Should -Be $false -Because 'rev-1 recount = 1 resolved / 63 unresolved vs the rev-5 bar of 65/0'
+    @($cmp.ProblemCodes | Where-Object { $_ -eq 'CURRENT_CENSUS_MISMATCH' }).Count | Should -Be 1
     $cmp.ResolvedCount | Should -Be 1
     $cmp.UnresolvedCount | Should -Be 63
     $cmp.LiveResolvedSecurityId | Should -Be 'ISIN:INE415A01038:EQ'

@@ -13,14 +13,14 @@
   patterns.
 
   STATIC-TEST DESIGN (Pester 5 discovery-safe): every It block is declared statically, and all
-  shared package data is populated in BeforeAll (execution time), so the 9 Its always see the
+  shared package data is populated in BeforeAll (execution time), so the static Its always see the
   real file list.
   There are NO dynamically generated per-file It blocks - Pester 5 discovers dynamic Its
   only if their data exists during the discovery phase, which proved unreliable on the
   host (a run discovered exactly 5 tests instead of 73 and silently skipped all per-file
   coverage). Instead, each static It iterates over the complete package file collection
   AT TEST EXECUTION TIME and validates every applicable file, aggregating all violations
-  into one failure message. Expected Pester discovery count: 37 tests (16 original + 15 targeted W04/W05 regression tests + 4 targeted Get-StlProp regression tests for the Windows PowerShell 5.1 scalar-output fix + 2 test-harness regression tests for the R8/R10 scoping fixes, see the R8-regression/R10-regression Its).
+  into one failure message. Expected Pester discovery count: 40 tests (16 original + 15 targeted W04/W05 regression tests + 4 targeted Get-StlProp regression tests for the Windows PowerShell 5.1 scalar-output fix + 2 test-harness regression tests for the R8/R10 scoping fixes, see the R8-regression/R10-regression Its + 3 targeted 2026-12-03 W04 revision-5 re-baselining tests: the APPROVED current-census bar (65/65/0), the missing-current-baseline case and the drifted-census case; historical rev-1 regression Its preserved and evolved to the re-baselined helper contract).
 
   Null-handling contract (Pester 5.7.1 / PS 5.1): no method is ever called on a possibly-null
   value. Every pipeline stage first filters nulls with `Where-Object { $null -ne $_ }` and
@@ -385,8 +385,13 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
     $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response.json')
     $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200 -PortfolioId 'DHAN_PORTFOLIO'
-    $cmp.Ok | Should -Be $true -Because ($cmp.Problems -join ' | ')
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cur.Found | Should -Be $true -Because 'the approved revision-5 capture of record must be locatable for the current basis'
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200 -PortfolioId 'DHAN_PORTFOLIO'
+    $cmp.Ok | Should -Be $false -Because 'the preserved revision-1 census (1/64) cannot satisfy the APPROVED revision-5 current bar (65/65/0) - that is the point of the 2026-12-03 re-baselining; historical facts are preserved, never relabeled'
+    @($cmp.ProblemCodes | Where-Object { $_ -eq 'CURRENT_CENSUS_MISMATCH' }).Count | Should -Be 1
+    $cmp.AcceptedBaselinePresent | Should -Be $true
+    $cmp.CurrentBaselinePresent | Should -Be $true
     $cmp.CoverageTotalItems | Should -Be 65
     $cmp.CoverageInScopeRows | Should -Be 64
     @($cmp.CoverageExcludedItems).Count | Should -Be 1
@@ -403,7 +408,8 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261125T100309Z'
     $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response.json')
     $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
     $cmp.MaxRevisionInHistory | Should -Be 4
     $cmp.AcceptedRevision | Should -Be 1
     $cmp.SubsequentRevisionExists | Should -Be $true
@@ -421,9 +427,11 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261125T100309Z'
     $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response.json')
     $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
-    $cmp.CensusOk | Should -Be $true
-    $cmp.ResolvedIdentityOk | Should -Be $true
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
+    $cmp.CensusOk | Should -Be $false -Because 'rev-1 fixture recount (1 resolved/63 null) fails the APPROVED revision-5 current bar; the fixture stays as preserved historical evidence, never relabeled'
+    $cmp.CurrentCensusOk | Should -Be $false
+    $cmp.CurrentSpotCheckFound | Should -Be $false -Because 'the rev-1 served shape carries no stored INE009A01021 row identity'
     $cmp.ResolvedCount | Should -Be 1
     $cmp.UnresolvedCount | Should -Be 63
     $cmp.LiveResolvedSecurityId | Should -Be 'ISIN:INE415A01038:EQ'
@@ -437,7 +445,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $cmp.LiveResolvedSecurityId | Should -Be 'ISIN:INE415A01038:EQ'
     # empty revisions: explicitly UNAVAILABLE, never a successful comparison; max null, no crash
     $revsEmpty = Read-StlJson -Path (Join-Path $fx 'api-revisions-empty.json')
-    $cmp2 = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revsEmpty -RevisionsStatus 200
+    $cmp2 = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revsEmpty -RevisionsStatus 200
     $cmp2.MaxRevisionInHistory | Should -Be $null
     $cmp2.RevisionComparisonStatus | Should -Be 'unavailable-no-usable-revision-entries'
     $cmp2.Ok | Should -Be $false
@@ -445,19 +453,21 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     # missing accepted capture - negative case A: summary object WITHOUT portfolio (deterministic,
     # independent of any $null parameter-binding behaviour): incomplete evidence -> Ok MUST be false,
     # machine-readable problem code recorded, graceful (no throw)
-    $cmp3 = Compare-StlW04EvidenceBases -AcceptedSummary ([pscustomobject]@{ captureId = 'nomatch-0000' }) -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
+    $cmp3 = Compare-StlW04EvidenceBases -AcceptedSummary ([pscustomobject]@{ captureId = 'nomatch-0000' }) -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
     $cmp3.Ok | Should -Be $false
     $cmp3.AcceptedBaselinePresent | Should -Be $false
+    $cmp3.CurrentBaselinePresent | Should -Be $true -Because 'the current revision-5 baseline stays located; only the historical baseline is missing'
     $cmp3.RevisionComparisonStatus | Should -Be 'unavailable-accepted-baseline-missing'
     @($cmp3.ProblemCodes | Where-Object { $_ -eq 'MISSING_ACCEPTED_BASELINE' }).Count | Should -Be 1
+    @($cmp3.ProblemCodes | Where-Object { $_ -eq 'MISSING_CURRENT_BASELINE' }).Count | Should -Be 0 -Because 'the current baseline is supplied here, isolating the historical-missing case'
     @($cmp3.Problems | Where-Object { $_ -match 'accepted revision-1 capture' }).Count | Should -Be 1
     # negative case B: explicit $null summary - same expectations
-    $cmp4 = Compare-StlW04EvidenceBases -AcceptedSummary $null -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
+    $cmp4 = Compare-StlW04EvidenceBases -AcceptedSummary $null -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
     $cmp4.Ok | Should -Be $false
     $cmp4.AcceptedBaselinePresent | Should -Be $false
     @($cmp4.ProblemCodes | Where-Object { $_ -eq 'MISSING_ACCEPTED_BASELINE' }).Count | Should -Be 1
     # negative case C: summary whose captureId does NOT match the accepted prefix
-    $cmp5 = Compare-StlW04EvidenceBases -AcceptedSummary ([pscustomobject]@{ captureId = 'deadbeef-0000'; portfolio = [pscustomobject]@{ revision = 1 } }) -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
+    $cmp5 = Compare-StlW04EvidenceBases -AcceptedSummary ([pscustomobject]@{ captureId = 'deadbeef-0000'; portfolio = [pscustomobject]@{ revision = 1 } }) -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
     $cmp5.Ok | Should -Be $false
     $cmp5.AcceptedBaselinePresent | Should -Be $false
     @($cmp5.ProblemCodes | Where-Object { $_ -eq 'MISSING_ACCEPTED_BASELINE' }).Count | Should -Be 1
@@ -467,7 +477,104 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $cmp.RevisionAvailabilityOnly | Should -Be $true
     $cmp.IdentityChangeProven | Should -Be $false
     $cmp.SubsequentRevisionExists | Should -Be $true
-    $cmp.HelperVersion | Should -Be '2.2-route-unavailable' -Because 'a mismatch here means a stale STL-HELPERS.psm1 was imported on the host'
+    $cmp.HelperVersion | Should -Be '3.1-current-census' -Because 'a mismatch here means a stale STL-HELPERS.psm1 was imported on the host'
+  }
+  It 'W04 fixtures (rev-5 re-baselined): APPROVED revision-5 census reconciles 65/65/0 - all 65 stored identities present, INFY spot-check found, resolver divergence recorded, rev-1 historical census preserved alongside' {
+    $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cur.Found | Should -Be $true -Because 'the approved revision-5 capture of record must be locatable'
+    $cur.CaptureId | Should -Be 'e2a3247e-064a-4733-9d00-4197bea2b47f'
+    $cur.Revision | Should -Be 5
+    $cur.Summary.portfolio.holdingsCountReported | Should -Be 65
+    $cur.Summary.portfolio.holdingsArrayLength | Should -Be 65
+    $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureId 'd1992178-e6e6-4f52-b70a-046db66c446a' -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
+    $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261203T122926Z'
+    $w03.Found | Should -Be $true
+    $w03.Result | Should -Be 'PASS'
+    $w03.ManifestVerifyOk | Should -Be $true
+    $w03.Revision | Should -Be 5
+    $w03.HoldingsCount | Should -Be 65
+    $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response-rev5.json')
+    $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions-rev5.json')
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200 -PortfolioId 'DHAN_PORTFOLIO'
+    $cmp.Ok | Should -Be $true -Because ($cmp.Problems -join ' | ')
+    $cmp.CurrentCensusOk | Should -Be $true
+    $cmp.CurrentStoredIdentityOk | Should -Be $true
+    $cmp.CurrentBaselinePresent | Should -Be $true
+    $cmp.AcceptedBaselinePresent | Should -Be $true -Because 'the historical rev-1 baseline is preserved alongside, never overwritten'
+    $cmp.CensusOk | Should -Be $true
+    $cmp.CoverageAvailable | Should -Be $true
+    $cmp.CoverageTotalItems | Should -Be 66
+    $cmp.CoverageInScopeRows | Should -Be 65
+    @($cmp.CoverageExcludedItems).Count | Should -Be 1
+    $cmp.ResolvedCount | Should -Be 65
+    $cmp.UnresolvedCount | Should -Be 0
+    $infy = @($cmp.ResolvedRows | Where-Object { $_.rowId -eq 'holding:DHAN_PORTFOLIO:0030' })
+    @($infy).Count | Should -Be 1
+    $infy[0].storedSecurityId | Should -Be 'ISIN:INE009A01021:EQ'
+    $cmp.CurrentSpotCheckFound | Should -Be $true
+    @($cmp.DivergentRows).Count | Should -Be 2 -Because 'rows 0007 and 0031 carry a stored identity while the resolver reports UNMATCHED (ISIN_NOT_IN_ROSTER); both facts are recorded side by side'
+    @($cmp.DivergentRows) | Should -Contain 'holding:DHAN_PORTFOLIO:0007'
+    @($cmp.DivergentRows) | Should -Contain 'holding:DHAN_PORTFOLIO:0031'
+    $cmp.DivergentRowsBasis | Should -Match 'resolver state'
+    $cmp.HistoricalAcceptedEvidence.census | Should -Match '1 of 64'
+    $cmp.HistoricalAcceptedEvidence.census | Should -Match 'INE415A01038'
+    $cmp.BaselineTransition.fromRevision | Should -Be 1
+    $cmp.BaselineTransition.toRevision | Should -Be 5
+    $cmp.BaselineTransition.nature | Should -Match 'SUCCESSOR'
+    $cmp.MaxRevisionInHistory | Should -Be 5
+    $cmp.AcceptedRevision | Should -Be 1
+    $cmp.RevisionComparisonStatus | Should -Be 'compared-vs-accepted-revision'
+    $cmp.SubsequentRevisionExists | Should -Be $true
+    $cmp.RevisionAvailabilityOnly | Should -Be $true
+    $cmp.IdentityChangeProven | Should -Be $false
+    $cmp.W03Revision | Should -Be 5
+    $cmp.W03Holdings | Should -Be 65
+    $cmp.Cardinality.coverageInScopeRows | Should -Be 65
+    $cmp.Cardinality.coverageRouteTotalItems | Should -Be 66
+    $cmp.Cardinality.finding | Should -Match 'POPULATION difference'
+  }
+  It 'W04 fixtures (rev-5 re-baselined): CURRENT baseline missing - revision-5 capture of record not located -> Ok=false, MISSING_CURRENT_BASELINE; historical evidence preserved; over the historical roots the current capture is NOT located' {
+    $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cur.Found | Should -Be $false -Because 'the historical root holds only the d1992178 revision-1 capture; the revision-5 capture of record must never be manufactured from it'
+    $cur.Revision | Should -Be $null
+    $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureId 'd1992178-e6e6-4f52-b70a-046db66c446a' -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
+    $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261203T122926Z'
+    $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response-rev5.json')
+    $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions-rev5.json')
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $null -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
+    $cmp.Ok | Should -Be $false
+    $cmp.CurrentBaselinePresent | Should -Be $false
+    $cmp.AcceptedBaselinePresent | Should -Be $true -Because 'the preserved historical baseline is untouched by the current-baseline miss'
+    @($cmp.ProblemCodes | Where-Object { $_ -eq 'MISSING_CURRENT_BASELINE' }).Count | Should -Be 1
+    $cmp.HistoricalAcceptedEvidence.census | Should -Match '1 of 64'
+  }
+  It 'W04 fixtures (rev-5 re-baselined): drifted census - INFY stored identity REMOVED on the served revision -> CURRENT_CENSUS_MISMATCH; the row stays enumerated with its missing input; identity never inferred and the stale bar is never relaxed' {
+    $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureId 'd1992178-e6e6-4f52-b70a-046db66c446a' -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
+    $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261203T122926Z'
+    $drift = Read-StlJson -Path (Join-Path $fx 'coverage-route-response-rev5.json')
+    foreach ($item in @($drift.items)) {
+      if ($null -ne $item.PSObject.Properties['observationId'] -and $item.observationId -eq 'holding:DHAN_PORTFOLIO:0030') {
+        $item.raw.PSObject.Properties['securityIdentity.securityId'].Value = $null
+      }
+    }
+    $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions-rev5.json')
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $drift -RevisionsResponse $revs -RevisionsStatus 200
+    $cmp.Ok | Should -Be $false
+    $cmp.CensusOk | Should -Be $false
+    $cmp.CurrentStoredIdentityOk | Should -Be $false
+    $cmp.ResolvedCount | Should -Be 64
+    $cmp.UnresolvedCount | Should -Be 1
+    @($cmp.ProblemCodes | Where-Object { $_ -eq 'CURRENT_CENSUS_MISMATCH' }).Count | Should -Be 1
+    $missing = @($cmp.UnresolvedRows | Where-Object { $_.rowId -eq 'holding:DHAN_PORTFOLIO:0030' })
+    @($missing).Count | Should -Be 1 -Because 'a stored identity removed from the served row must surface as the precise missing input, never vanish silently'
+    $missing[0].storedSecurityId | Should -Be $null
+    $missing[0].symbol | Should -Be 'INFY'
+    $cmp.CurrentSpotCheckFound | Should -Be $false
+    @($cmp.ProblemCodes | Where-Object { $_ -eq 'CURRENT_SPOT_CHECK_MISSING' }).Count | Should -Be 1
   }
   It 'dependency: W05-STEP1 script present at the exact path W04 expects (..\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1), parses with the real parser, and exposes every parameter the W04 caller passes' {
     $step1 = Join-Path $PSScriptRoot '..\W05-STEP1-CAPTURE-REVISION1-IDENTITIES.ps1'
@@ -479,10 +586,20 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $step1Text = ''
     foreach ($l in @(Get-Content -LiteralPath $step1 | Where-Object { $null -ne $_ })) { $step1Text = $step1Text + $l + [Environment]::NewLine }
     # the exact invocation W04 performs: -RepoRoot -BaseUrl -AsOf -OutDir -PortfolioId
-    # -ExpectedRowCount -ExpectedQualified -ExpectedMissingOrUnresolved -TimeoutSeconds
-    foreach ($pName in @('RepoRoot', 'BaseUrl', 'AsOf', 'OutDir', 'PortfolioId', 'ExpectedRowCount', 'ExpectedQualified', 'ExpectedMissingOrUnresolved', 'TimeoutSeconds')) {
+    # -ExpectedRowCount (current revision-5 bar) -TimeoutSeconds, plus the PRESERVED revision-1
+    # baseline forwarded as evidence-only -W04Baseline* parameters (never the pass/fail bar)
+    foreach ($pName in @('RepoRoot', 'BaseUrl', 'AsOf', 'OutDir', 'PortfolioId', 'ExpectedRowCount', 'W04BaselineRowCount', 'W04BaselineQualified', 'W04BaselineMissingOrUnresolved', 'TimeoutSeconds')) {
       $step1Text | Should -Match ('\$' + $pName + '\b') -Because ('W04 caller parameter -' + $pName + ' must exist in W05-STEP1')
     }
+    # the W04 caller must forward the CURRENT revision-5 bar and the historical baseline as evidence-only
+    $w04 = Join-Path $PSScriptRoot '03-w04-identity-coverage.ps1'
+    $w04Text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w04 | Where-Object { $null -ne $_ })) { $w04Text = $w04Text + $l + [Environment]::NewLine }
+    $w04Text | Should -Match ([regex]::Escape('ExpectedRowCount = $CurrentRowCount'))
+    $w04Text | Should -Match ([regex]::Escape('W04BaselineRowCount = $HistoricalRowCount'))
+    $w04Text | Should -Match ([regex]::Escape('W04BaselineQualified = $HistoricalStoredIdentityPresent'))
+    $w04Text | Should -Match ([regex]::Escape('W04BaselineMissingOrUnresolved = $HistoricalStoredIdentityNull'))
+    $w04Text | Should -Match ([regex]::Escape('& $step1 @step1Splat'))
     # route contract + five-category census validation intact
     $step1Text | Should -Match '/api/investment/coverage\?asOf='
     foreach ($cat in @('QUALIFIED', 'AMBIGUOUS', 'MISSING_OR_UNRESOLVED', 'EXPIRED_OR_INELIGIBLE', 'UNAVAILABLE')) {
@@ -598,7 +715,8 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261125T100309Z'
     $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $null -RevisionsResponse $revs -RevisionsStatus 200
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $null -RevisionsResponse $revs -RevisionsStatus 200
     $cmp.CoverageAvailable | Should -Be $false
     $cmp.CoverageTotalItems | Should -Be $null
     $cmp.ResolvedCount | Should -Be $null
@@ -628,12 +746,14 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     # the W04 output layer must fall back to the full expected id - never emit captureId:""
     $w04src = ''
     foreach ($l in @(Get-Content -LiteralPath (Join-Path $PSScriptRoot '03-w04-identity-coverage.ps1') | Where-Object { $null -ne $_ })) { $w04src = $w04src + $l + [Environment]::NewLine }
-    $w04src | Should -Match ([regex]::Escape('} else { $AcceptedCaptureId })'))
+    $w04src | Should -Match ([regex]::Escape('} else { $HistoricalCaptureId })'))
+    $w04src | Should -Match ([regex]::Escape('} else { $CurrentAcceptedCaptureId })'))
     $fx = Join-Path $PSScriptRoot 'tests/fixtures/w04'
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261125T100309Z'
     $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response.json')
     $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $null -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $null -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
     $cmp.AcceptedRevision | Should -Be $null -Because 'a missing baseline must stay $null - never coerced to 0 (PS case-insensitive [int] param/local collision regression)'
     ($cmp.AcceptedRevision -eq 0) | Should -Be $false
     $cmp.SubsequentRevisionExists | Should -Be $null
@@ -664,7 +784,8 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261125T100309Z'
     $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $null -RevisionsResponse $revs -RevisionsStatus 200
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $null -RevisionsResponse $revs -RevisionsStatus 200
     $cmp.CoverageAvailable | Should -Be $false
     $cmp.CoverageTotalItems | Should -Be $null
     $cmp.Cardinality.coverageRouteAvailable | Should -Be $false
@@ -679,16 +800,17 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures')) -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261125T100309Z'
     $revs = Read-StlJson -Path (Join-Path $fx 'api-revisions.json')
-    $cmpU = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $null -RevisionsResponse $revs -RevisionsStatus 200
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cmpU = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $null -RevisionsResponse $revs -RevisionsStatus 200
     $cmpU.Cardinality.finding | Should -Not -Match 'AIIL' -Because 'no other-portfolio/AIIL claim without actual route evidence'
-    $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response.json')
-    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse $revs -RevisionsStatus 200
-    $cmp.Ok | Should -Be $true
+    $cov = Read-StlJson -Path (Join-Path $fx 'coverage-route-response-rev5.json')
+    $cmp = Compare-StlW04EvidenceBases -AcceptedSummary $acc.Summary -CurrentAcceptedSummary $cur.Summary -W03Evidence $w03 -CoverageResponse $cov -RevisionsResponse (Read-StlJson -Path (Join-Path $fx 'api-revisions-rev5.json')) -RevisionsStatus 200
+    $cmp.Ok | Should -Be $true -Because ($cmp.Problems -join ' | ')
     $cmp.CoverageAvailable | Should -Be $true
     $cmp.Cardinality.coverageRouteAvailable | Should -Be $true
-    $cmp.Cardinality.coverageRouteTotalItems | Should -Be 65
+    $cmp.Cardinality.coverageRouteTotalItems | Should -Be 66
     @($cmp.CoverageExcludedItems).Count | Should -Be 1 -Because 'the single non-DHAN item is counted as observed-excluded only'
-    $cmp.HelperVersion | Should -Be '2.2-route-unavailable' -Because 'a mismatch here means a stale STL-HELPERS.psm1 was imported on the host'
+    $cmp.HelperVersion | Should -Be '3.1-current-census' -Because 'a mismatch here means a stale STL-HELPERS.psm1 was imported on the host'
     $cmp.RevisionAvailabilityOnly | Should -Be $true
     $cmp.IdentityChangeProven | Should -Be $false
   }

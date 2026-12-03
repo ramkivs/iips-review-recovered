@@ -1,0 +1,1187 @@
+{
+ "asOf": "2026-12-03",
+ "note": "SYNTHETIC TEST VECTOR - not live owner data. Revision-5 re-baselined shape: 65 in-scope DHAN_PORTFOLIO rows all carrying a stored securityIdentity.securityId on raw (revision 5), 0 null; INFY (holding:DHAN_PORTFOLIO:0030) INE009A01021 NSE; rows 0007 and 0031 stored-present with resolver state UNMATCHED (divergence recorded, never conflated); 1 PERSONAL-* other-portfolio item excluded from the census.",
+ "items": [
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0001",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "AGI",
+    "isin": "INE415A01038",
+    "exchange": "NSE",
+    "quantity": 2.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE415A01038:EQ",
+    "securityIdentity.isin": "INE415A01038",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0002",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-002",
+    "isin": "INE100A01002",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01002:EQ",
+    "securityIdentity.isin": "INE100A01002",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0003",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-003",
+    "isin": "INE100A01003",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01003:EQ",
+    "securityIdentity.isin": "INE100A01003",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0004",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-004",
+    "isin": "INE100A01004",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01004:EQ",
+    "securityIdentity.isin": "INE100A01004",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0005",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-005",
+    "isin": "INE100A01005",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01005:EQ",
+    "securityIdentity.isin": "INE100A01005",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0006",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-006",
+    "isin": "INE100A01006",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01006:EQ",
+    "securityIdentity.isin": "INE100A01006",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0007",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "UNMATCHED",
+   "reason": "ISIN_NOT_IN_ROSTER",
+   "upstreamStatus": "UNMATCHED",
+   "raw": {
+    "symbol": "FIXTURE-SYM-007",
+    "isin": "INE100A01007",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01007:EQ",
+    "securityIdentity.isin": "INE100A01007",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0008",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-008",
+    "isin": "INE100A01008",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01008:EQ",
+    "securityIdentity.isin": "INE100A01008",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0009",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-009",
+    "isin": "INE100A01009",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01009:EQ",
+    "securityIdentity.isin": "INE100A01009",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0010",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-010",
+    "isin": "INE100A01010",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01010:EQ",
+    "securityIdentity.isin": "INE100A01010",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0011",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-011",
+    "isin": "INE100A01011",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01011:EQ",
+    "securityIdentity.isin": "INE100A01011",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0012",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-012",
+    "isin": "INE100A01012",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01012:EQ",
+    "securityIdentity.isin": "INE100A01012",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0013",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-013",
+    "isin": "INE100A01013",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01013:EQ",
+    "securityIdentity.isin": "INE100A01013",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0014",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-014",
+    "isin": "INE100A01014",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01014:EQ",
+    "securityIdentity.isin": "INE100A01014",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0015",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-015",
+    "isin": "INE100A01015",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01015:EQ",
+    "securityIdentity.isin": "INE100A01015",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0016",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-016",
+    "isin": "INE100A01016",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01016:EQ",
+    "securityIdentity.isin": "INE100A01016",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0017",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-017",
+    "isin": "INE100A01017",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01017:EQ",
+    "securityIdentity.isin": "INE100A01017",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0018",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-018",
+    "isin": "INE100A01018",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01018:EQ",
+    "securityIdentity.isin": "INE100A01018",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0019",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-019",
+    "isin": "INE100A01019",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01019:EQ",
+    "securityIdentity.isin": "INE100A01019",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0020",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-020",
+    "isin": "INE100A01020",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01020:EQ",
+    "securityIdentity.isin": "INE100A01020",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0021",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-021",
+    "isin": "INE100A01021",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01021:EQ",
+    "securityIdentity.isin": "INE100A01021",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0022",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-022",
+    "isin": "INE100A01022",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01022:EQ",
+    "securityIdentity.isin": "INE100A01022",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0023",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-023",
+    "isin": "INE100A01023",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01023:EQ",
+    "securityIdentity.isin": "INE100A01023",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0024",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-024",
+    "isin": "INE100A01024",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01024:EQ",
+    "securityIdentity.isin": "INE100A01024",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0025",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-025",
+    "isin": "INE100A01025",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01025:EQ",
+    "securityIdentity.isin": "INE100A01025",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0026",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-026",
+    "isin": "INE100A01026",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01026:EQ",
+    "securityIdentity.isin": "INE100A01026",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0027",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-027",
+    "isin": "INE100A01027",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01027:EQ",
+    "securityIdentity.isin": "INE100A01027",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0028",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-028",
+    "isin": "INE100A01028",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01028:EQ",
+    "securityIdentity.isin": "INE100A01028",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0029",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-029",
+    "isin": "INE100A01029",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01029:EQ",
+    "securityIdentity.isin": "INE100A01029",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0030",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "INFY",
+    "isin": "INE009A01021",
+    "exchange": "NSE",
+    "quantity": 5.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE009A01021:EQ",
+    "securityIdentity.isin": "INE009A01021",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0031",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "UNMATCHED",
+   "reason": "ISIN_NOT_IN_ROSTER",
+   "upstreamStatus": "UNMATCHED",
+   "raw": {
+    "symbol": "FIXTURE-SYM-031",
+    "isin": "INE100A01031",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01031:EQ",
+    "securityIdentity.isin": "INE100A01031",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0032",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-032",
+    "isin": "INE100A01032",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01032:EQ",
+    "securityIdentity.isin": "INE100A01032",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0033",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-033",
+    "isin": "INE100A01033",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01033:EQ",
+    "securityIdentity.isin": "INE100A01033",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0034",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-034",
+    "isin": "INE100A01034",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01034:EQ",
+    "securityIdentity.isin": "INE100A01034",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0035",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-035",
+    "isin": "INE100A01035",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01035:EQ",
+    "securityIdentity.isin": "INE100A01035",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0036",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-036",
+    "isin": "INE100A01036",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01036:EQ",
+    "securityIdentity.isin": "INE100A01036",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0037",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-037",
+    "isin": "INE100A01037",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01037:EQ",
+    "securityIdentity.isin": "INE100A01037",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0038",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-038",
+    "isin": "INE100A01038",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01038:EQ",
+    "securityIdentity.isin": "INE100A01038",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0039",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-039",
+    "isin": "INE100A01039",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01039:EQ",
+    "securityIdentity.isin": "INE100A01039",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0040",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-040",
+    "isin": "INE100A01040",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01040:EQ",
+    "securityIdentity.isin": "INE100A01040",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0041",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-041",
+    "isin": "INE100A01041",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01041:EQ",
+    "securityIdentity.isin": "INE100A01041",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0042",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-042",
+    "isin": "INE100A01042",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01042:EQ",
+    "securityIdentity.isin": "INE100A01042",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0043",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-043",
+    "isin": "INE100A01043",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01043:EQ",
+    "securityIdentity.isin": "INE100A01043",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0044",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-044",
+    "isin": "INE100A01044",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01044:EQ",
+    "securityIdentity.isin": "INE100A01044",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0045",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-045",
+    "isin": "INE100A01045",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01045:EQ",
+    "securityIdentity.isin": "INE100A01045",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0046",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-046",
+    "isin": "INE100A01046",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01046:EQ",
+    "securityIdentity.isin": "INE100A01046",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0047",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-047",
+    "isin": "INE100A01047",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01047:EQ",
+    "securityIdentity.isin": "INE100A01047",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0048",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-048",
+    "isin": "INE100A01048",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01048:EQ",
+    "securityIdentity.isin": "INE100A01048",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0049",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-049",
+    "isin": "INE100A01049",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01049:EQ",
+    "securityIdentity.isin": "INE100A01049",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0050",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-050",
+    "isin": "INE100A01050",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01050:EQ",
+    "securityIdentity.isin": "INE100A01050",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0051",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-051",
+    "isin": "INE100A01051",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01051:EQ",
+    "securityIdentity.isin": "INE100A01051",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0052",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-052",
+    "isin": "INE100A01052",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01052:EQ",
+    "securityIdentity.isin": "INE100A01052",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0053",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-053",
+    "isin": "INE100A01053",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01053:EQ",
+    "securityIdentity.isin": "INE100A01053",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0054",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-054",
+    "isin": "INE100A01054",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01054:EQ",
+    "securityIdentity.isin": "INE100A01054",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0055",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-055",
+    "isin": "INE100A01055",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01055:EQ",
+    "securityIdentity.isin": "INE100A01055",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0056",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-056",
+    "isin": "INE100A01056",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01056:EQ",
+    "securityIdentity.isin": "INE100A01056",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0057",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-057",
+    "isin": "INE100A01057",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01057:EQ",
+    "securityIdentity.isin": "INE100A01057",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0058",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-058",
+    "isin": "INE100A01058",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01058:EQ",
+    "securityIdentity.isin": "INE100A01058",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0059",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-059",
+    "isin": "INE100A01059",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01059:EQ",
+    "securityIdentity.isin": "INE100A01059",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0060",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-060",
+    "isin": "INE100A01060",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01060:EQ",
+    "securityIdentity.isin": "INE100A01060",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0061",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-061",
+    "isin": "INE100A01061",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01061:EQ",
+    "securityIdentity.isin": "INE100A01061",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0062",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-062",
+    "isin": "INE100A01062",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01062:EQ",
+    "securityIdentity.isin": "INE100A01062",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0063",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-063",
+    "isin": "INE100A01063",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01063:EQ",
+    "securityIdentity.isin": "INE100A01063",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0064",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "FIXTURE-SYM-064",
+    "isin": "INE100A01064",
+    "exchange": "NSE",
+    "quantity": 1.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01064:EQ",
+    "securityIdentity.isin": "INE100A01064",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:DHAN_PORTFOLIO:0065",
+   "portfolioId": "DHAN_PORTFOLIO",
+   "state": "RESOLVED",
+   "reason": null,
+   "upstreamStatus": "CANONICAL_P04",
+   "raw": {
+    "symbol": "SYM065",
+    "isin": "INE100A01065",
+    "exchange": "NSE",
+    "quantity": 3.0,
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": "ISIN:INE100A01065:EQ",
+    "securityIdentity.isin": "INE100A01065",
+    "securityIdentity.series": "EQ",
+    "securityIdentity.isinAuthority": "NON_AUTHORITATIVE"
+   }
+  },
+  {
+   "observationId": "holding:PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2:0001",
+   "portfolioId": "PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2",
+   "state": "EXCLUDED_OTHER_PORTFOLIO",
+   "raw": {
+    "symbol": "OTHER",
+    "portfolioRevision": 5,
+    "securityIdentity.securityId": null,
+    "note": "other-portfolio item carried alongside the census portfolio"
+   }
+  }
+ ]
+}
