@@ -1,0 +1,240 @@
+{
+  "executionId": "W03-HOST-INVENTORY-20261202T204111Z-3D6A2ACA",
+  "workstream": "W03",
+  "objective": "Publish the Windows host Reports inventory of persisted NP-04 artifact metadata, reconciled to the exact capture, as a sealed evidence package distinct from the sealed-API-replay package.",
+  "result": "NOT_EVALUATED_BY_PUBLISHER",
+  "resultNote": "This publisher grades nothing. The host collector records what the store contained and what the capture comparison found; whether that is PASS is the owner's review act. A sealed package is not an acceptance.",
+  "startedAtUtc": "2026-12-03T13:42:11.122Z",
+  "finishedAtUtc": "2026-12-03T13:42:11.122Z",
+  "irrCommit": null,
+  "irrDirty": null,
+  "sourceInventory": {
+    "runId": "w03-reports-inventory-20261202T204111Z-3d6a2aca",
+    "outcome": "INVENTORY_COLLECTED",
+    "schema": "iips.w03.reports-inventory.summary/v1",
+    "jsonSha256": "50efb5cd0edab942a35eccb672a0274c2bfeb996c09811d6992bb7a967574d49",
+    "markdownSha256": "aef7fd70eb71272f2649571f1934f7ea071cc73d074241fefa34e2f32221b755",
+    "bytesJson": 12565,
+    "bytesMarkdown": 2978
+  },
+  "host": {
+    "platform": "win32",
+    "irrCommit": "9b1413bb81dbb35916717272cd54e1527682d60f",
+    "irrDirty": false,
+    "irrTransportProcessCount": 2
+  },
+  "evidenceEligibility": "HOST_INVENTORY_SUBJECT_TO_REVIEW",
+  "inventory": {
+    "rowsTotal": 4,
+    "persisted": 4,
+    "unreadable": 0,
+    "chains": 4,
+    "brokenChains": 0,
+    "distinctOwnerPartitions": 1,
+    "reportTypes": [
+      {
+        "reportType": null,
+        "reportTypeLabel": "Executive",
+        "producerClass": "TRANSIENT_UNLESS_OPERATOR_PERSISTED",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "scopeKinds": {
+          "PLAIN_PORTFOLIO_ID": 1
+        },
+        "portfolioRevisionRecorded": 0,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 1,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportType": null,
+        "reportTypeLabel": "Portfolio Summary",
+        "producerClass": "TRANSIENT_UNLESS_OPERATOR_PERSISTED",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "scopeKinds": {
+          "PLAIN_PORTFOLIO_ID": 1
+        },
+        "portfolioRevisionRecorded": 0,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 1,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportType": null,
+        "reportTypeLabel": "Investment Committee",
+        "producerClass": "DECLARED_NOT_PRODUCED",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "scopeKinds": {},
+        "portfolioRevisionRecorded": 0,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportType": null,
+        "reportTypeLabel": "Allocation Recommendation",
+        "producerClass": "DECLARED_NOT_PRODUCED",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "scopeKinds": {},
+        "portfolioRevisionRecorded": 0,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportType": null,
+        "reportTypeLabel": "Sector Dashboard",
+        "producerClass": "DECLARED_NOT_PRODUCED",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "scopeKinds": {},
+        "portfolioRevisionRecorded": 0,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportType": null,
+        "reportTypeLabel": "investment.company-assessment",
+        "producerClass": "PERSISTED_ONLY",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "scopeKinds": {
+          "ISSUER_SCOPE": 1
+        },
+        "portfolioRevisionRecorded": 0,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 1,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportType": null,
+        "reportTypeLabel": "investment.holding-disposition",
+        "producerClass": "PERSISTED_ONLY",
+        "classification": "PERSISTED",
+        "persistedVersions": 1,
+        "scopeKinds": {
+          "HELD_POSITION_SCOPE": 1
+        },
+        "portfolioRevisionRecorded": 1,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 1,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      },
+      {
+        "reportType": null,
+        "reportTypeLabel": "investment.change-report",
+        "producerClass": "PERSISTED_ONLY",
+        "classification": "NOT_PRESENT",
+        "persistedVersions": 0,
+        "scopeKinds": {},
+        "portfolioRevisionRecorded": 0,
+        "linkage": {
+          "PORTFOLIO_AND_REVISION_MATCH": 0,
+          "PORTFOLIO_MATCH_OTHER_REVISION": 0,
+          "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+          "OTHER_PORTFOLIO_REFERENCE": 0,
+          "NO_PORTFOLIO_REFERENCE": 0,
+          "NOT_EVALUATED": 0
+        }
+      }
+    ]
+  },
+  "reconciliation": {
+    "status": "RECONCILED_AGAINST_CAPTURE",
+    "captureSource": "EXACT_CAPTURE",
+    "capturedRevision": 1,
+    "capturedProvenanceDigestPresent": true,
+    "artifactsReconciledToCapturedRevision": 0,
+    "linkage": {
+      "PORTFOLIO_AND_REVISION_MATCH": 0,
+      "PORTFOLIO_MATCH_OTHER_REVISION": 1,
+      "PORTFOLIO_MATCH_REVISION_NOT_RECORDED": 0,
+      "OTHER_PORTFOLIO_REFERENCE": 2,
+      "NO_PORTFOLIO_REFERENCE": 1,
+      "NOT_EVALUATED": 0
+    }
+  },
+  "checks": [
+    {
+      "id": "source-digest-json",
+      "ok": true,
+      "detail": "w03-reports-inventory.json recomputed and equal to the operator-supplied SHA-256"
+    },
+    {
+      "id": "source-digest-markdown",
+      "ok": true,
+      "detail": "w03-reports-inventory.md recomputed and equal to the operator-supplied SHA-256"
+    },
+    {
+      "id": "host-run-identity",
+      "ok": true,
+      "detail": "runId, outcome, schema and host.platform=win32 all agree with the operator's declaration"
+    },
+    {
+      "id": "eligibility-is-host-inventory",
+      "ok": true,
+      "detail": "HOST_INVENTORY_SUBJECT_TO_REVIEW; never graded above \"subject to review\" by this publisher"
+    },
+    {
+      "id": "local-only-never-read",
+      "ok": true,
+      "detail": "only the two SANITIZED-INVENTORY basenames were read; LOCAL-ONLY-DO-NOT-PUBLISH was not opened, listed or copied"
+    },
+    {
+      "id": "inventory-counts-recorded",
+      "ok": true,
+      "detail": "4 rows, 4 persisted, 0 unreadable; 4 chains, 0 broken"
+    },
+    {
+      "id": "reconciliation-recorded-faithfully",
+      "ok": true,
+      "detail": "RECONCILED_AGAINST_CAPTURE; 1 captured revision; 0 artifact(s) reconciled"
+    }
+  ],
+  "failedCheckCount": 0,
+  "caveats": [
+    "This package publishes a host run; it does not re-run it. The store was read on the host by tools/windows/collect-reports-inventory.ps1 and the two sanitized files are carried verbatim under their operator-supplied digests.",
+    "The LOCAL-ONLY-DO-NOT-PUBLISH directory named in the host run's output contract was not read, listed or copied by this publisher.",
+    "HOST_INVENTORY_SUBJECT_TO_REVIEW is the highest grade the collector assigns. It is not an acceptance.",
+    "Reconciliation states what the artifacts record. It does not show the artifacts were computed from the captured holdings."
+  ]
+}
