@@ -18,14 +18,18 @@
     4. W05-STEP4-CAPTURE-HOST-COVERAGE.ps1        (per-route report contracts; 503 never a capture)
     5. GET /api/investment/coverage/investment?asOf=<today> (InvestmentCoverageReport, verbatim)
     6. Platform-side source/rights classification re-run:
-       iips-platform: npx tsx --test tests/investment/w05SourceRightsClassification.test.ts
-       (IRR frontend: npx tsx server/investment/cli/w05SourceRightsClassification.ts when wired)
+       iips-platform: npx tsx --test tests/investment/w05SourceRights.test.ts
+                      tests/investment/w05CoverageSourceRights.test.ts
+                      tests/investment/w05Lifecycle.test.ts
+       (The frontend classification suite frontend/server/investment/cli/w05SourceRightsClassification.test.ts
+       is a different package with a different working directory and is deliberately OUT OF SCOPE
+       for this driver; it is not invoked and is not claimed here.)
   All sub-results land under this package's output\w05\ and are aggregated.
 
-  Result: PASS when all four W05 steps PASS and the investment-coverage route returns 200 with a
+  Result: PASS when all four W05 steps return OK and the investment-coverage route returns 200 with a
   recognised report shape. BLOCKED when prerequisites are absent. FAIL otherwise. W05 workstream
-  status remains IN PROGRESS - NOT ACCEPTED regardless (tracker §16.288-§16.292): this evidence
-  package is input to that decision, not the decision itself.
+  status remains as recorded at tracker §16.383 (COMPLETE / ACCEPTED for the bounded scope); this evidence
+  package is execution evidence, not an acceptance decision.
 
 .EXAMPLE
   powershell.exe -NoExit -ExecutionPolicy Bypass -File .\05-w05-financial-coverage.ps1 -AsOf 2026-11-24
@@ -84,8 +88,11 @@ try {
         $argList = @{}
         foreach ($k in $s.Args.Keys) { $argList[$k] = $s.Args[$k] }
         $r = & $scriptPath @argList
+        # W05 STEP scripts (tools\windows\W05-STEP*.ps1) emit Result from the documented contract:
+        #   OK | FAILED-VALIDATION | FAILED-EXCEPTION | CAPTURED-UNAVAILABLE  (see W05-SCRIPTED-EXECUTION-RUNBOOK-2026-11-18.md §0)
+        # OK is the only success state. CAPTURED-UNAVAILABLE is evidence of the documented 503 path, not success.
         $rOk = $false
-        if ($null -ne $r -and $null -ne $r.Result) { $rOk = ('' + $r.Result) -eq 'PASS' }
+        if ($null -ne $r -and $null -ne $r.Result) { $rOk = ('' + $r.Result) -ceq 'OK' }
         if (-not $rOk) { $allStepsOk = $false }
         $rJson = ''
         if ($null -ne $r) { $rJson = ($r | ConvertTo-Json -Depth 6) }
@@ -101,7 +108,7 @@ try {
       Add-StlCheck -Id 'investment-coverage-route' -Ok $shapeOk -Detail ('GET /api/investment/coverage/investment?asOf=' + $AsOf + ' -> ' + $inv.Status + ' (200 with InvestmentCoverageReport shape; 503 = unavailable, never an empty report)') -Checks $checks
 
       # platform source/rights classification tests (offline, deterministic)
-      $platformTest = Invoke-StlNpx -NpxArgs @('tsx', '--test', 'tests/investment/w05SourceRightsClassification.test.ts', 'tests/investment/w05CoverageSourceRights.test.ts', 'tests/investment/w05Lifecycle.test.ts') -WorkingDirectory (Join-Path $IrrRoot 'iips-platform') -TimeoutSeconds $TimeoutSeconds
+      $platformTest = Invoke-StlNpx -NpxArgs @('tsx', '--test', 'tests/investment/w05SourceRights.test.ts', 'tests/investment/w05CoverageSourceRights.test.ts', 'tests/investment/w05Lifecycle.test.ts') -WorkingDirectory (Join-Path $IrrRoot 'iips-platform') -TimeoutSeconds $TimeoutSeconds
       $tail = '' + $platformTest.StdOut + $platformTest.StdErr
       if ($tail.Length -gt 12000) { $tail = $tail.Substring($tail.Length - 12000) }
       Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\w05-platform-tests.log') -Text ('exit=' + $platformTest.ExitCode + [Environment]::NewLine + $tail)
