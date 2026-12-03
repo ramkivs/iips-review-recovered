@@ -856,7 +856,7 @@ Tests: rev-5 fixtures added (`coverage-route-response-rev5.json`, `captures-rev5
 `api-revisions-rev5.json`, W03 fixture `STL-02-W03-20261203T122926Z`); 3 new Its (APPROVED
 revision-5 reconciliation, `MISSING_CURRENT_BASELINE`, drifted-census `CURRENT_CENSUS_MISMATCH`);
 historical rev-1 regression Its **preserved** and evolved to the re-baselined contract; expected
-Pester discovery **40**. Null-counter defect fixed en route: an available route with zero
+Pester discovery **43** (40 before the 2026-12-03 capture-identification correction; see 04-W04.md §8). Null-counter defect fixed en route: an available route with zero
 unresolved rows now reports `0` (not `$null`), while an unavailable route still reports nulls.
 Capture limitations carried forward unchanged (disclosed, never gating): peerAuthenticity
 NOT_ATTESTED; bindingIdentifiedByResponse=false; non-atomicity (CONSISTENCY_SCOPE); build-metadata

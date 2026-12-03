@@ -910,19 +910,45 @@ function Find-StlAcceptedCaptureOfRecord {
     [ValidateNotNullOrEmpty()][string]$CaptureIdPrefix = 'd1992178',
     [int]$ExpectedRevision = 1
   )
-  $candidates = [System.Collections.Generic.List[string]]@()
-  $rootsSeen = [System.Collections.Generic.List[string]]@()
+  # --- normalize & de-duplicate the SEARCH ROOTS. An evidential root pair like
+  # <root> + <root>\<child> enumerates the same files twice (host 2026-12-03: the
+  # historical capture d1992178 was listed TWICE because C:\iips-evidence contains
+  # C:\iips-evidence\IID-STAGE4-20261116 and BOTH were enumerated). Roots are normalized
+  # with GetFullPath, sorted shortest-first (parents before children) and any root nested
+  # under an already-selected root is dropped. The parent enumerates every child file,
+  # so dropping the nested root loses no evidence.
+  $rootsNorm = @()
   foreach ($root in @($SearchRoots | Where-Object { $null -ne $_ -and ('' + $_) -ne '' })) {
-    if (Test-Path -LiteralPath $root) {
-      $rootsSeen.Add($root)
-      # match the capture id in FILE and DIRECTORY names too (the accepted capture dir is
-      # e.g. w11-dep1-capture-20261122T101640Z-d1992178\SANITIZED-SUMMARY\...)
-      foreach ($f in (Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue)) {
-        if ($null -eq $f) { continue }
-        $nameHit = ($f.Name.IndexOf($CaptureId, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) -or
-                   ($f.DirectoryName.IndexOf($CaptureId, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) -or
-                   ($f.FullName.IndexOf($CaptureIdPrefix, [System.StringComparison]::OrdinalIgnoreCase) -ge 0)
-        if ($nameHit -or $f.Name -eq 'w11-dep1-capture-summary.json' -or $f.Name -eq 'capture-summary.json') { $candidates.Add($f.FullName) }
+    $rp = '' + $root
+    try { $rp = [System.IO.Path]::GetFullPath($rp) } catch { }
+    $rp = $rp.TrimEnd('\', '/')
+    $rootsNorm += $rp
+  }
+  $rootsPicked = [System.Collections.Generic.List[string]]@()
+  foreach ($rp in ($rootsNorm | Sort-Object -Property { $_.Length }, { $_.ToLowerInvariant() })) {
+    $nested = $false
+    foreach ($picked in $rootsPicked) {
+      if ([string]::Equals($rp, $picked, [System.StringComparison]::OrdinalIgnoreCase)) { $nested = $true; break }
+      if ($rp.StartsWith($picked + '\', [System.StringComparison]::OrdinalIgnoreCase)) { $nested = $true; break }
+    }
+    if (-not $nested) { [void]$rootsPicked.Add($rp) }
+  }
+  $rootsSeen = [System.Collections.Generic.List[string]]@()
+  $candidates = [System.Collections.Generic.List[string]]@()
+  $seenFiles = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+  foreach ($root in $rootsPicked) {
+    if (-not (Test-Path -LiteralPath $root)) { continue }
+    [void]$rootsSeen.Add($root)
+    # match the capture id in FILE and DIRECTORY names too (the accepted capture dir is
+    # e.g. w11-dep1-capture-20261122T101640Z-d1992178\SANITIZED-SUMMARY\...)
+    foreach ($f in (Get-ChildItem -LiteralPath $root -Recurse -File -ErrorAction SilentlyContinue)) {
+      if ($null -eq $f) { continue }
+      $nameHit = ($f.Name.IndexOf($CaptureId, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) -or
+                 ($f.DirectoryName.IndexOf($CaptureId, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) -or
+                 ($f.FullName.IndexOf($CaptureIdPrefix, [System.StringComparison]::OrdinalIgnoreCase) -ge 0)
+      if ($nameHit -or $f.Name -eq 'w11-dep1-capture-summary.json' -or $f.Name -eq 'capture-summary.json') {
+        # identical files reached via overlapping roots are enumerated ONCE
+        if ($seenFiles.Add($f.FullName)) { $candidates.Add($f.FullName) }
       }
     }
   }
@@ -940,33 +966,79 @@ function Find-StlAcceptedCaptureOfRecord {
     if ($fullHit -or $prefixHit -or $nameHit) {
       $rev = $null
       if ($null -ne $s.portfolio) { $rev = $s.portfolio.revision }
-      $matches.Add([pscustomobject]@{ Path = $c; CaptureId = $cid; Revision = $rev; Summary = $s })
+      $pdl = $null
+      if ($null -ne $s.portfolio -and $null -ne $s.portfolio.provenanceDigestLength) { $pdl = '' + $s.portfolio.provenanceDigestLength }
+      $matches.Add([pscustomobject]@{ Path = $c; CaptureId = $cid; Revision = $rev; ProvenanceDigestLength = $pdl; Summary = $s })
     }
   }
+  # --- group the matched summaries by FULL capture id. Distinct REPRESENTATIONS of the SAME
+  # capture (LOCAL-ONLY exact-owner-bound-portfolio-capture.json, SANITIZED-SUMMARY
+  # w11-dep1-capture-summary.json, the W03 output capture-summary.json) are ONE capture of
+  # record, not "ambiguous" evidence. Genuine ambiguity - DISTINCT capture ids sharing the
+  # prefix - and provenance/revision CONFLICTS inside one capture id are still failures.
+  $groups = @{}
+  foreach ($m in $matches) {
+    $cid = '' + $m.CaptureId
+    $groupKey = 'id:' + $cid.ToLowerInvariant()
+    if ($cid.Length -eq 0) { $groupKey = 'unknown:' + ('' + $m.Path).ToLowerInvariant() }
+    if (-not $groups.ContainsKey($groupKey)) { $groups[$groupKey] = New-Object 'System.Collections.Generic.List[object]' }
+    [void]$groups[$groupKey].Add($m)
+  }
   $selected = $null
-  if ($matches.Count -eq 1) {
-    $selected = $matches[0]
-    if ($null -eq $selected.Revision -or [int]$selected.Revision -ne $ExpectedRevision) {
-      $problem = ('accepted capture ' + $selected.CaptureId + ' found at ' + $selected.Path + ' but its revision is ' + $selected.Revision + ', expected ' + $ExpectedRevision)
+  $groupRevision = $null
+  $distinctCaptures = @($groups.Keys | Where-Object { $_.StartsWith('id:') }).Count
+  if ($groups.Count -eq 1) {
+    $members = @($groups.Values)[0]
+    $revVals = @($members | ForEach-Object { if ($null -ne $_.Revision) { '' + $_.Revision } } | Sort-Object -Unique)
+    $pdlVals = @($members | ForEach-Object { if ($null -ne $_.ProvenanceDigestLength -and ('' + $_.ProvenanceDigestLength) -ne '') { '' + $_.ProvenanceDigestLength } } | Sort-Object -Unique)
+    $captureDisp = '' + $members[0].CaptureId
+    if ($revVals.Count -gt 1) {
+      $problem = ('conflicting revisions for capture ' + $captureDisp + ' across representations (' + (($members | ForEach-Object { '' + $_.Path + ' revision=' + $_.Revision }) -join '; ') + ')')
+    } elseif ($pdlVals.Count -gt 1) {
+      $problem = ('conflicting provenance digest lengths for capture ' + $captureDisp + ' across representations (' + ($pdlVals -join ' vs ') + ') - representations of the same capture must agree on the digest length')
+    } else {
+      if ($revVals.Count -eq 1) { $groupRevision = $revVals[0] }
+      # canonical representation: SANITIZED-SUMMARY w11-dep1-capture-summary.json preferred;
+      # then the W03 output capture-summary.json; then any other representation (LOCAL-ONLY
+      # exact). Tie-break by ordinal path for full determinism.
+      $ranked = @()
+      foreach ($m in $members) {
+        $n = [System.IO.Path]::GetFileName('' + $m.Path).ToLowerInvariant()
+        $rank = 2
+        if ($n -eq 'w11-dep1-capture-summary.json') { $rank = 0 } elseif ($n -eq 'capture-summary.json') { $rank = 1 }
+        $ranked += [pscustomobject]@{ Rank = $rank; PathKey = ('' + $m.Path).ToLowerInvariant(); Member = $m }
+      }
+      $ranked = @($ranked | Sort-Object -Property { $_.Rank }, { $_.PathKey })
+      $selected = $ranked[0].Member
+    }
+  } elseif ($groups.Count -gt 1) {
+    $distinctIds = @($groups.Keys | ForEach-Object {
+      if ($_.StartsWith('id:')) { $_.Substring(3) } else { '(captureId absent in one matched summary)' }
+    } | Sort-Object)
+    $rawPaths = ($matches | ForEach-Object { $_.Path }) -join '; '
+    $problem = ('ambiguous accepted-capture evidence: ' + $matches.Count + ' summaries across ' + $distinctCaptures + ' distinct capture(s) match capture-id prefix ' + $CaptureIdPrefix + ' (captures: ' + ($distinctIds -join ', ') + ') (' + $rawPaths + ')')
+  } else {
+    $problem = ('no capture evidence matching accepted capture id ' + $CaptureId + ' (prefix ' + $CaptureIdPrefix + ') found under the search roots: ' + ($rootsSeen -join '; '))
+  }
+  if ($null -ne $selected) {
+    if ($null -eq $groupRevision -or [int]$groupRevision -ne $ExpectedRevision) {
+      $problem = ('accepted capture ' + $selected.CaptureId + ' found at ' + $selected.Path + ' but its revision is ' + $groupRevision + ', expected ' + $ExpectedRevision)
       $selected = $null
     }
   }
-  if ($matches.Count -gt 1) {
-    $problem = ('ambiguous accepted-capture evidence: ' + $matches.Count + ' summaries match capture-id prefix ' + $CaptureIdPrefix + ' (' + (($matches | ForEach-Object { $_.Path }) -join '; ') + ')')
-    $selected = $null
-  }
-  if ($matches.Count -eq 0) { $problem = ('no capture evidence matching accepted capture id ' + $CaptureId + ' (prefix ' + $CaptureIdPrefix + ') found under the search roots: ' + ($rootsSeen -join '; ')) }
   Write-Output ([pscustomobject]@{
     Found     = ($null -ne $selected)
     Problem   = $problem
     Path      = $(if ($null -ne $selected) { $selected.Path } else { '' })
     CaptureId = $(if ($null -ne $selected) { $selected.CaptureId } else { '' })
     # NEVER manufacture a baseline: revision stays $null when not located (no revision zero)
-    Revision  = $(if ($null -ne $selected) { $selected.Revision } else { $null })
+    Revision  = $(if ($null -ne $selected) { if ($null -ne $groupRevision) { [int]$groupRevision } else { $selected.Revision } } else { $null })
     Status    = $(if ($null -ne $selected) { 'located' } else { 'not-located-baseline-unavailable' })
     Summary   = $(if ($null -ne $selected) { $selected.Summary } else { $null })
     ScannedCount = $candidates.Count
     MatchCount   = $matches.Count
+    CaptureCount = $groups.Count
+    EvidencePaths = @($matches | ForEach-Object { '' + $_.Path } | Sort-Object)
     RootsSearched = $rootsSeen
   })
 }
