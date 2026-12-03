@@ -145,4 +145,4 @@ npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 --capture-e
 `tools/windows/snapshot-to-live/`, together with its sibling `tools/windows/W05-SCRIPT-HELPERS.psm1`.
 The package ZIP therefore ships both at `tools/windows/…` and must be extracted **preserving the
 `tools/windows/…` relative paths** (not flattened), so `snapshot-to-live\..\W05-STEP1-…` resolves.
-The Pester suite (33 static tests: 16 original + 15 targeted W04/W05 regression tests + 2 test-harness regression tests for the R8/R10 scoping fixes) includes a dependency-presence test for this exact path.
+The Pester suite (43 static tests as of 2026-12-03 — 3 added for the capture-identification correction on top of 40; see `04-W04.md` §8) includes a dependency-presence test for this exact path.
