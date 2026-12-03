@@ -125,10 +125,21 @@ function Read-StlJson {
   $trimmed = $text.TrimStart([char]0xFEFF, ' ', "`t", "`r", "`n")
   if ($trimmed -eq '') { return }
   if ($trimmed.StartsWith('[')) {
-    # JSON array root: ConvertFrom-Json unrolls the elements into the pipeline on every
-    # supported PowerShell, so collect them with @(...) to keep empty and singleton
-    # arrays as arrays, then emit the array as ONE item.
-    $items = @(ConvertFrom-Json -InputObject $text)
+    # JSON array root: ConvertFrom-Json may unroll the elements into the pipeline
+    # (assignment collects them back into an array) or emit the array itself as ONE
+    # pipeline item - observed on Windows PowerShell 5.1: '[]' produced a one-item wrapper
+    # through @(ConvertFrom-Json) and the empty root read back as Count 1 (host STL-SCRIPTS-W03
+    # W03-4). Variable assignment collects either shape correctly; the array subexpression
+    # then unrolls the collection itself, and the empty case is emitted with the unary comma
+    # (edition-proof; 5.1 -NoEnumerate is not reliable for empty collections).
+    $parsed = ConvertFrom-Json -InputObject $text
+    if ($null -eq $parsed) { $parsed = @() }
+    if ($parsed -isnot [System.Array]) { $parsed = @($parsed) }
+    $items = @($parsed)
+    if ($items.Count -eq 0) {
+      ,$items
+      return
+    }
     Write-Output -NoEnumerate $items
     return
   }
