@@ -1,0 +1,37 @@
+[
+  {
+    "id": "source-digest-json",
+    "ok": true,
+    "detail": "w03-reports-inventory.json recomputed and equal to the operator-supplied SHA-256"
+  },
+  {
+    "id": "source-digest-markdown",
+    "ok": true,
+    "detail": "w03-reports-inventory.md recomputed and equal to the operator-supplied SHA-256"
+  },
+  {
+    "id": "host-run-identity",
+    "ok": true,
+    "detail": "runId, outcome, schema and host.platform=win32 all agree with the operator's declaration"
+  },
+  {
+    "id": "eligibility-is-host-inventory",
+    "ok": true,
+    "detail": "HOST_INVENTORY_SUBJECT_TO_REVIEW; never graded above \"subject to review\" by this publisher"
+  },
+  {
+    "id": "local-only-never-read",
+    "ok": true,
+    "detail": "only the two SANITIZED-INVENTORY basenames were read; LOCAL-ONLY-DO-NOT-PUBLISH was not opened, listed or copied"
+  },
+  {
+    "id": "inventory-counts-recorded",
+    "ok": true,
+    "detail": "4 rows, 4 persisted, 0 unreadable; 4 chains, 0 broken"
+  },
+  {
+    "id": "reconciliation-recorded-faithfully",
+    "ok": true,
+    "detail": "RECONCILED_AGAINST_CAPTURE; 1 captured revision; 0 artifact(s) reconciled"
+  }
+]

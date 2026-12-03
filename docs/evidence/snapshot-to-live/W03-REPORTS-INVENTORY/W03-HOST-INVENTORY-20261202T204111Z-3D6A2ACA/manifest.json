@@ -1,0 +1,35 @@
+{
+  "executionId": "W03-HOST-INVENTORY-20261202T204111Z-3D6A2ACA",
+  "workstream": "W03",
+  "createdAtUtc": "2026-12-03T13:42:11.172Z",
+  "algorithm": "SHA-256",
+  "note": "published W03 Reports inventory host-execution evidence",
+  "fileCount": 5,
+  "files": [
+    {
+      "path": "checks.json",
+      "bytes": 1137,
+      "sha256": "ee39b474cca2dbc7145d676619a795dd443cb3ce41f753ce2e69ba8f085301b1"
+    },
+    {
+      "path": "output/publication-steps.json",
+      "bytes": 486,
+      "sha256": "db9726d4dda922cffb73812b36ca09c0eb9788f59345269e19e2c7ad9775abd9"
+    },
+    {
+      "path": "result.json",
+      "bytes": 8624,
+      "sha256": "fd5bdafda9ac47a161947c3ebc5da75bc86c96043efef65a12239242c7ff76ef"
+    },
+    {
+      "path": "SANITIZED-INVENTORY/w03-reports-inventory.json",
+      "bytes": 12565,
+      "sha256": "50efb5cd0edab942a35eccb672a0274c2bfeb996c09811d6992bb7a967574d49"
+    },
+    {
+      "path": "SANITIZED-INVENTORY/w03-reports-inventory.md",
+      "bytes": 2978,
+      "sha256": "aef7fd70eb71272f2649571f1934f7ea071cc73d074241fefa34e2f32221b755"
+    }
+  ]
+}
