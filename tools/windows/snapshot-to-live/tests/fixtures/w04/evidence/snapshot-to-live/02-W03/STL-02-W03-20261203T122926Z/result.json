@@ -1,0 +1,12 @@
+{
+ "schema": "iips.stl.execution/v1",
+ "executionId": "STL-02-W03-20261203T122926Z",
+ "seq": "02",
+ "workstream": "W03",
+ "result": "PASS",
+ "failedCheckCount": 0,
+ "manifestVerifyOk": true,
+ "startedAtUtc": "2026-12-03T12:29:26.000Z",
+ "completedAtUtc": "2026-12-03T12:31:10.000Z",
+ "note": "SYNTHETIC TEST VECTOR - not a live execution record."
+}

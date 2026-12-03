@@ -1018,23 +1018,45 @@ function Get-StlW03ExecutionEvidence {
   })
 }
 
-# Compare the three W04 evidence bases WITHOUT merging them:
-#   (1) historical accepted census on the accepted revision-1 capture (1/64, AGI INE415A01038)
-#   (2) latest live portfolio evidence from W03 (revision 4 / 65 holdings, PASS, manifest ok)
+# Compare the evidence bases WITHOUT merging them.
+#
+# RE-BASELINED 2026-12-03 (Principal/Product Owner/Program Authority single-user decision,
+# docs/integration/W04-REVISION5-CENSUS-REBASELINE-DECISION-2026-12-03.md): the CURRENT census
+# basis is revision 5 - 65 in-scope DHAN_PORTFOLIO rows, 65 stored securityIdentity.securityId
+# present, 0 null - supplied by the IPD exchange-persistence correction (IPD PR #246, migration
+# 009_holding_exchange, merged as 0a0bb19). The historical revision-1 accepted census
+# (64/1/63, AGI Greenpac ISIN:INE415A01038 -> ISIN:INE415A01038:EQ, tracker section 16.286) is
+# PRESERVED as historical evidence and is never the pass/fail bar. Four bases, never merged:
+#   (0) CURRENT accepted census on the revision-5 capture (e2a3247e-..., revision 5) - the pass/fail bar
+#   (1) historical accepted census on the revision-1 capture (d1992178-..., revision 1) - recorded
+#   (2) latest live portfolio evidence from W03 (revision 5 / 65 holdings, PASS, manifest ok)
 #   (3) current live coverage-route observation (items incl. other portfolios; in-scope recount
 #       from stored securityIdentity only - never inferred from symbol/name/registry)
-# and the revision availability: maxRevisionInHistory vs ACCEPTED revision (1), not vs W03's 4.
+# REVISION AVAILABILITY compares maxRevisionInHistory against the preserved HISTORICAL accepted
+# revision (1) as before (tracker section 16.286 semantics retained), and the APPROVED baseline transition
+# rev 1 -> rev 5 is recorded explicitly alongside it.
 function Compare-StlW04EvidenceBases {
   [CmdletBinding()]
   param(
     $AcceptedSummary = $null,
     [string]$AcceptedCaptureIdPrefix = 'd1992178',
     [int]$AcceptedRevision = 1,
+    # ---- current census basis (APPROVED 2026-12-03 revision-5 re-baselining) ----
+    $CurrentAcceptedSummary = $null,
+    [string]$CurrentAcceptedCaptureIdPrefix = 'e2a3247e',
+    [int]$CurrentRevision = 5,
+    [int]$CurrentRowCount = 65,
+    [int]$CurrentStoredIdentityPresent = 65,
+    [int]$CurrentStoredIdentityNull = 0,
+    # optional INFY spot-check (identity-supplying evidence, NOT a single resolved identity
+    # gate): required present among stored identities unless empty string is passed
+    [string]$CurrentSpotCheckSecurityId = 'ISIN:INE009A01021:EQ',
     $W03Evidence = $null,
     $CoverageResponse = $null,
     $RevisionsResponse = $null,
     [int]$RevisionsStatus = 0,
     [ValidateNotNullOrEmpty()][string]$PortfolioId = 'DHAN_PORTFOLIO',
+    # ---- historical census expectation (64/1/63 AGI, tracker section 16.286) - recorded, never the bar ----
     [int]$ExpectedRowCount = 64,
     [int]$ExpectedQualified = 1,
     [int]$ExpectedMissingOrUnresolved = 63,
@@ -1042,7 +1064,21 @@ function Compare-StlW04EvidenceBases {
   )
   $problems = [System.Collections.Generic.List[string]]@()
 
-  # (1) historical accepted baseline
+  # (0) current accepted baseline of record: the revision-5 capture e2a3247e-064a-4733-9d00-4197bea2b47f
+  # (deterministically located by the caller via Find-StlAcceptedCaptureOfRecord; 0/ambiguous
+  # matches are recorded as problems, never silently picked). Required for Ok.
+  $currentRev = $null
+  $currentCaptureId = ''
+  if ($null -ne $CurrentAcceptedSummary) {
+    if ($null -ne $CurrentAcceptedSummary.PSObject.Properties['captureId']) { $currentCaptureId = '' + $CurrentAcceptedSummary.captureId }
+    if ($null -ne $CurrentAcceptedSummary.portfolio) { $currentRev = $CurrentAcceptedSummary.portfolio.revision }
+  }
+  $currentCaptureIdOk = ($currentCaptureId.Length -gt 0 -and $currentCaptureId.StartsWith($CurrentAcceptedCaptureIdPrefix, [System.StringComparison]::OrdinalIgnoreCase))
+  $currentBaselinePresent = ($null -ne $currentRev -and $currentCaptureIdOk)
+  if (-not $currentBaselinePresent) { $problems.Add('MISSING_CURRENT_BASELINE: current revision-5 capture of record (prefix ' + $CurrentAcceptedCaptureIdPrefix + ') not identified - the current census basis is incomplete; never manufactured') }
+  if ($null -ne $currentRev -and [int]$currentRev -ne $CurrentRevision) { $problems.Add('CURRENT_BASELINE_REVISION_MISMATCH: current capture revision ' + $currentRev + ' != expected ' + $CurrentRevision) }
+
+  # (1) historical accepted baseline (preserved tracker section 16.286 evidence; recorded, never the pass/fail bar)
   # NOTE: the local must NOT share a name (case-insensitively) with the [int]$AcceptedRevision
   # parameter: in PowerShell variables are case-insensitive, and assigning $null to an
   # [int]-typed variable coerces to 0 - which previously surfaced as a manufactured
@@ -1055,7 +1091,7 @@ function Compare-StlW04EvidenceBases {
   }
   $acceptedCaptureIdOk = ($acceptedCaptureId.Length -gt 0 -and $acceptedCaptureId.StartsWith($AcceptedCaptureIdPrefix, [System.StringComparison]::OrdinalIgnoreCase))
   $acceptedBaselinePresent = ($null -ne $acceptedRev -and $acceptedCaptureIdOk)
-  if (-not $acceptedBaselinePresent) { $problems.Add('MISSING_ACCEPTED_BASELINE: accepted revision-1 capture of record not identified (capture-id prefix ' + $AcceptedCaptureIdPrefix + ') - reconciliation is INCOMPLETE without the accepted baseline') }
+  if (-not $acceptedBaselinePresent) { $problems.Add('MISSING_ACCEPTED_BASELINE: accepted revision-1 capture of record not identified (capture-id prefix ' + $AcceptedCaptureIdPrefix + ') - reconciliation is INCOMPLETE without the preserved historical baseline') }
   if ($null -ne $acceptedRev -and [int]$acceptedRev -ne $AcceptedRevision) { $problems.Add('ACCEPTED_BASELINE_REVISION_MISMATCH: accepted capture revision ' + $acceptedRev + ' != expected ' + $AcceptedRevision) }
 
   # (2) latest live W03 portfolio evidence
@@ -1078,7 +1114,13 @@ function Compare-StlW04EvidenceBases {
   $resolvedRows = [System.Collections.Generic.List[object]]@()
   $unresolvedRows = [System.Collections.Generic.List[object]]@()
   $excluded = [System.Collections.Generic.List[object]]@()
+  $divergent = [System.Collections.Generic.List[string]]@()
+  $resolverStateSeen = $false
   if ($coverageAvailable) {
+  # counters start at ZERO only when the route is actually available - an unavailable route
+  # keeps them $null so an unavailable capture is never reported as a zero census, while an
+  # available route with zero unresolved rows correctly reports 0 (not $null)
+  $rowCount = 0; $resolvedCount = 0; $unresolvedCount = 0
   foreach ($item in @($items | Where-Object { $null -ne $_ })) {
     $pid = ''
     if ($null -ne $item.PSObject.Properties['portfolioId'] -and $null -ne $item.portfolioId) { $pid = '' + $item.portfolioId }
@@ -1107,9 +1149,15 @@ function Compare-StlW04EvidenceBases {
     if ($null -eq $symbol) { $symbol = '' }
     $rowId = ''
     if ($null -ne $item.PSObject.Properties['observationId']) { $rowId = '' + $item.observationId }
+    # resolver state, when the served row carries it, is carried verbatim - stored identity and
+    # resolver eligibility are TWO DIFFERENT FACTS; a stored identity on a non-RESOLVED row is
+    # recorded in DivergentRows, never hidden and never treated as a contradiction to resolve.
+    $rstate = $null
+    if ($null -ne $item.PSObject.Properties['state']) { $rstate = $item.state; $resolverStateSeen = $true }
     if ($null -ne $sid -and ('' + $sid) -ne '') {
       $resolvedCount = $resolvedCount + 1
       $resolvedRows.Add([pscustomobject]@{ rowId = $rowId; symbol = $symbol; storedSecurityId = '' + $sid })
+      if ($null -ne $rstate -and ('' + $rstate) -cne 'RESOLVED') { $divergent.Add($rowId) }
     }
     if ($null -eq $sid -or ('' + $sid) -eq '') {
       $unresolvedCount = $unresolvedCount + 1
@@ -1119,25 +1167,34 @@ function Compare-StlW04EvidenceBases {
   }
   $liveResolvedId = $null
   foreach ($rr in $resolvedRows) { if ($null -eq $liveResolvedId) { $liveResolvedId = '' + $rr.storedSecurityId } }
-  $censusOk = ($coverageAvailable -and $rowCount -eq $ExpectedRowCount -and $resolvedCount -eq $ExpectedQualified -and $unresolvedCount -eq $ExpectedMissingOrUnresolved)
-  $resolvedIdentityOk = ($resolvedCount -eq $ExpectedQualified -and $null -ne $liveResolvedId -and $liveResolvedId -eq $ExpectedResolvedSecurityId)
+  # current census = the APPROVED revision-5 pass/fail bar (65 / 65 / 0)
+  $censusOk = ($coverageAvailable -and $rowCount -eq $CurrentRowCount -and $resolvedCount -eq $CurrentStoredIdentityPresent -and $unresolvedCount -eq $CurrentStoredIdentityNull)
+  # stored-identity reconciliation against the CURRENT census: all expected rows carry a stored
+  # identity; the AGI historical identity is NOT compared as the current single resolved identity.
+  # Optional INFY spot-check recorded as identity-supplying evidence only.
+  $spotCheckFound = $null
+  if ($CurrentSpotCheckSecurityId -ne '') {
+    $spotCheckFound = $false
+    foreach ($rr in $resolvedRows) { if ($null -ne $rr.storedSecurityId -and ('' + $rr.storedSecurityId) -ceq $CurrentSpotCheckSecurityId) { $spotCheckFound = $true } }
+  }
+  $currentStoredIdentityOk = ($coverageAvailable -and $resolvedCount -eq $CurrentStoredIdentityPresent -and ($null -eq $spotCheckFound -or $spotCheckFound))
   if (-not $coverageAvailable) { $problems.Add('ROUTE_UNAVAILABLE: current coverage-route capture failed or is absent - no census computed; zeros are NOT a measurement') }
-  if ($coverageAvailable -and -not $censusOk) { $problems.Add('live coverage census mismatch: rows=' + $rowCount + ' resolved=' + $resolvedCount + ' unresolved=' + $unresolvedCount + ' expected ' + $ExpectedRowCount + '/' + $ExpectedQualified + '/' + $ExpectedMissingOrUnresolved) }
-  if (-not $resolvedIdentityOk) { $problems.Add('live resolved storedSecurityId=' + $liveResolvedId + ' != accepted ' + $ExpectedResolvedSecurityId + ' (AGI Greenpac INE415A01038); INE009A01021 (Infosys, holding #30) is a DIFFERENT identity and never the W04-resolved one') }
+  if ($coverageAvailable -and -not $censusOk) { $problems.Add('CURRENT_CENSUS_MISMATCH: rows=' + $rowCount + ' resolved=' + $resolvedCount + ' unresolved=' + $unresolvedCount + ' expected ' + $CurrentRowCount + '/' + $CurrentStoredIdentityPresent + '/' + $CurrentStoredIdentityNull) }
+  if ($coverageAvailable -and $CurrentSpotCheckSecurityId -ne '' -and -not $spotCheckFound) { $problems.Add('CURRENT_SPOT_CHECK_MISSING: ' + $CurrentSpotCheckSecurityId + ' is not among the stored identities on the served rows (identity-supplying evidence expected from revision 5)') }
 
-  # cardinality reconciliation: three distinct populations, never silently equated
+  # cardinality reconciliation: the distinct populations are never silently equated
   $excludedCount = $excluded.Count
   if ($coverageAvailable) {
     $coverageBasis = ('current live GET /api/investment/coverage?asOf=... serves ALL portfolios (' + $totalItems + ' items = ' + $rowCount + ' ' + $PortfolioId + ' rows + ' + $excludedCount + ' other-portfolio item(s) recorded as excluded); the census scopes to ' + $PortfolioId + ' only')
-    $finding = ('the ' + $ExpectedRowCount + '-vs-' + $w03Holdings + ' difference is a POPULATION difference established by the revisions route: the accepted census has ' + $ExpectedRowCount + ' rows at revision 1 (revisions 1-3 carry 64 holdings) while the W03 portfolio capture has ' + $w03Holdings + ' holdings at revision 4 (revision 4 carries 65); the route total ' + $totalItems + ' additionally spans other portfolios (' + $excludedCount + ' excluded item(s) actually observed). Counts are recorded separately and never equated; the identity composition of the additional row is NOT established by revision numbers alone - it requires a fresh CONSISTENT_CAPTURE of revision 4 plus a per-holding diff.')
+    $finding = ('the ' + $ExpectedRowCount + ' historical-vs-' + $w03Holdings + ' current difference is a POPULATION difference established by the revisions route: the accepted historical census has ' + $ExpectedRowCount + ' rows at revision ' + $AcceptedRevision + ' while the W03 portfolio capture has ' + $w03Holdings + ' holdings at revision ' + $w03Revision + '; the route total ' + $totalItems + ' additionally spans other portfolios (' + $excludedCount + ' excluded item(s) actually observed). Counts are recorded separately and never equated; the revision-5 per-holding stored-identity diff (all ' + $CurrentStoredIdentityPresent + ' present) is established by the current route recount and the revision-5 capture, not by revision numbers alone.')
   }
   if (-not $coverageAvailable) {
     $coverageBasis = 'current live GET /api/investment/coverage?asOf=... is UNAVAILABLE (W05 route capture failed or absent) - recorded as unavailable, never as zero items'
-    $finding = ('the ' + $ExpectedRowCount + '-vs-' + $w03Holdings + ' difference is an UNRESOLVED population difference on current evidence: the accepted census has ' + $ExpectedRowCount + ' rows (revision 1) and the W03 portfolio capture has ' + $w03Holdings + ' holdings (revision 4, which the revisions route shows carrying 65), but the current coverage route could not be captured, so NO other-portfolio/extra-row claim is made without route evidence. Required evidence: a successful W05 route capture, then a fresh CONSISTENT_CAPTURE of revision 4 plus a per-holding stored-securityIdentity diff.')
+    $finding = ('the ' + $ExpectedRowCount + ' historical-vs-' + $w03Holdings + ' current difference is an UNRESOLVED population difference on current evidence: the accepted historical census has ' + $ExpectedRowCount + ' rows (revision ' + $AcceptedRevision + ') and the W03 portfolio capture has ' + $w03Holdings + ' holdings (revision ' + $w03Revision + '), but the current coverage route could not be captured, so NO other-portfolio claim is made without route evidence. Required evidence: a successful W05 route capture, then the revision-5 per-holding stored-securityIdentity recount.')
   }
   $cardinality = [pscustomobject]@{
     acceptedCensusRows        = $ExpectedRowCount
-    acceptedCensusBasis       = 'historical accepted census on the accepted revision-1 capture (capture ' + $AcceptedCaptureIdPrefix + '-..., 2026-11-22): 1 of ' + $ExpectedRowCount + ' resolved (AGI INE415A01038), ' + $ExpectedMissingOrUnresolved + ' unresolved'
+    acceptedCensusBasis       = 'historical accepted census on the accepted revision-1 capture (capture ' + $AcceptedCaptureIdPrefix + '-..., 2026-11-22): 1 of ' + $ExpectedRowCount + ' resolved (AGI INE415A01038), ' + $ExpectedMissingOrUnresolved + ' unresolved - PRESERVED historical evidence (tracker section 16.286), never the pass/fail bar'
     w03LatestPortfolioHoldings = $w03Holdings
     w03LatestRevision         = $w03Revision
     w03Basis                  = 'latest live portfolio evidence from W03 execution (revision ' + $w03Revision + ', ' + $w03Holdings + ' holdings, result ' + $w03Result + ', ManifestVerifyOk=' + $w03ManifestOk + ')'
@@ -1149,7 +1206,8 @@ function Compare-StlW04EvidenceBases {
     finding                   = $finding
   }
 
-  # revision availability: max history vs ACCEPTED revision (1), never vs the W03 revision (4)
+  # revision availability: max history vs the preserved HISTORICAL accepted revision (1) - the
+  # comparison basis is unchanged; the APPROVED baseline transition rev 1 -> rev 5 is recorded
   $entries = @()
   if ($null -ne $RevisionsResponse -and $null -ne $RevisionsResponse.revisions) { $entries = ConvertTo-StlJsonArray -Value $RevisionsResponse.revisions }
   $maxRev = $null
@@ -1183,16 +1241,43 @@ function Compare-StlW04EvidenceBases {
   }
   if ($null -eq $maxRev -and $RevisionsStatus -eq 200) { $problems.Add('revisions route returned 200 but no usable revision entries') }
 
-  $ok = ($acceptedBaselinePresent -and $null -ne $w03Revision -and $null -ne $w03Holdings -and $censusOk -and $resolvedIdentityOk -and $revisionComparisonStatus -eq 'compared-vs-accepted-revision' -and $problems.Count -eq 0)
+  $baselineTransition = [pscustomobject]@{
+    fromRevision = $acceptedRev
+    fromCapturePrefix = $AcceptedCaptureIdPrefix
+    toRevision = $CurrentRevision
+    toCapturePrefix = $CurrentAcceptedCaptureIdPrefix
+    toCaptureId = $currentCaptureId
+    currentCensus = ('revision ' + $CurrentRevision + ': ' + $CurrentRowCount + ' in-scope rows / ' + $CurrentStoredIdentityPresent + ' stored securityIdentity present / ' + $CurrentStoredIdentityNull + ' null')
+    reason = 'IPD exchange-persistence correction (IPD PR #246, commit 626042b1394cd8b4205a54d9cec7c9c4ef4c2756, merge 0a0bb19001357cdd5c9d6a9fb704e1b19b89e8bf; migration 009_holding_exchange checksum 2f7efce6f2676f394f9abe6a3fbe74488fa5d1935c98099ce73961805538a884) is the identity-supplying revision; revision 5 carries a stored canonical securityIdentity on all 65 accepted holdings'
+    authority = 'Principal = Product Owner = Program Authority (single-user IIPS), decision 2026-12-03; docs/integration/W04-REVISION5-CENSUS-REBASELINE-DECISION-2026-12-03.md'
+    nature = 'APPROVED re-baselining: revision 5 is the SUCCESSOR current census; the revision-1 64/1/63 (AGI) census is preserved as historical evidence and is never overwritten'
+  }
+  $historicalAcceptedEvidence = [pscustomobject]@{
+    basis = 'accepted revision-1 capture of record (2026-11-22 host capture ' + $AcceptedCaptureIdPrefix + '-..., captureId ' + $acceptedCaptureId + ', revision ' + $acceptedRev + ')'
+    census = '1 of ' + $ExpectedRowCount + ' resolved (tracker section 16.286): AGI Greenpac, ISIN INE415A01038, stored securityId ' + $ExpectedResolvedSecurityId + ', holding:DHAN_PORTFOLIO:0001, NON_AUTHORITATIVE; ' + $ExpectedMissingOrUnresolved + ' unresolved'
+    nature = 'HISTORICAL revision evidence - the accepted measured outcome; preserved unchanged as historical evidence; never the pass/fail bar for the current census'
+  }
+
+  $ok = ($acceptedBaselinePresent -and $currentBaselinePresent -and $null -ne $w03Revision -and $null -ne $w03Holdings -and $censusOk -and $currentStoredIdentityOk -and $revisionComparisonStatus -eq 'compared-vs-accepted-revision' -and $problems.Count -eq 0)
   Write-Output ([pscustomobject]@{
     Ok = $ok
-    HelperVersion = '2.2-route-unavailable'
+    HelperVersion = '3.1-current-census'
     Problems = $problems
     ProblemCodes = @($problems | Where-Object { $null -ne $_ } | ForEach-Object { ('' + $_).Split(':')[0] })
+    # historical (preserved) baseline facts
     AcceptedBaselinePresent = $acceptedBaselinePresent
-    RevisionComparisonStatus = $revisionComparisonStatus
     AcceptedCaptureId = $acceptedCaptureId
     AcceptedRevision = $acceptedRev
+    HistoricalAcceptedEvidence = $historicalAcceptedEvidence
+    # current (APPROVED revision-5) census facts
+    CurrentBaselinePresent = $currentBaselinePresent
+    CurrentCaptureId = $currentCaptureId
+    CurrentRevision = $currentRev
+    CurrentCensusOk = $censusOk
+    CurrentStoredIdentityOk = $currentStoredIdentityOk
+    CurrentSpotCheckSecurityId = $CurrentSpotCheckSecurityId
+    CurrentSpotCheckFound = $spotCheckFound
+    BaselineTransition = $baselineTransition
     W03Revision = $w03Revision
     W03Holdings = $w03Holdings
     W03Result = $w03Result
@@ -1207,15 +1292,20 @@ function Compare-StlW04EvidenceBases {
     UnresolvedRows = $unresolvedRows
     LiveResolvedSecurityId = $liveResolvedId
     CensusOk = $censusOk
-    ResolvedIdentityOk = $resolvedIdentityOk
     Cardinality = $cardinality
     RevisionsStatus = $RevisionsStatus
     RevisionHistoryEntries = $entries.Count
     MaxRevisionInHistory = $maxRev
     SubsequentRevisionExists = $subsequent
     RelationshipToAcceptedCapture = $relationship
+    # stored-vs-resolver distinction: rows with a stored identity the served resolver does NOT
+    # resolve are recorded here, never hidden; upstreamStatus/resolver state are carried
+    # verbatim and are never treated as eligible-roster qualification
+    DivergentRows = $divergent
+    DivergentRowsBasis = $(if ($resolverStateSeen) { 'served rows carried resolver state; divergent = stored identity present with state != RESOLVED (recorded, never conflated)' } else { 'served rows carried no resolver state - divergence NOT measurable on this response; not inferred' })
     # structured semantic fields (tests assert these, not prose): a newer revision number
     # establishes revision availability ONLY and NEVER proves an identity change by itself
+    RevisionComparisonStatus = $revisionComparisonStatus
     RevisionAvailabilityOnly = $true
     IdentityChangeProven = $identityChangeProven
   })
