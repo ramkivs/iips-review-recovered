@@ -162,11 +162,11 @@ try {
       $accepted = Find-StlAcceptedCaptureOfRecord -SearchRoots $searchRoots -CaptureId $HistoricalCaptureId -CaptureIdPrefix $HistoricalCaptureIdPrefix -ExpectedRevision $HistoricalCaptureRevision
       $accDetail = IIf-StlStr $accepted.Found ($accepted.CaptureId + ' at ' + $accepted.Path + ' revision=' + $accepted.Revision) ('NOT identified - ' + $accepted.Problem)
       Add-StlCheck -Id 'accepted-capture-identified' -Ok $accepted.Found `
-        -Detail ('PRESERVED historical accepted revision-1 capture of record: ' + $accDetail + ' (scanned ' + $accepted.ScannedCount + ' summaries, matched ' + $accepted.MatchCount + ')') -Checks $checks
+        -Detail ('PRESERVED historical accepted revision-1 capture of record: ' + $accDetail + ' (scanned ' + $accepted.ScannedCount + ' summaries, matched ' + $accepted.MatchCount + ' representation(s) across ' + $accepted.CaptureCount + ' capture(s))') -Checks $checks
       $current = Find-StlAcceptedCaptureOfRecord -SearchRoots $searchRoots -CaptureId $CurrentAcceptedCaptureId -CaptureIdPrefix $CurrentAcceptedCaptureIdPrefix -ExpectedRevision $CurrentRevision
       $curDetail = IIf-StlStr $current.Found ($current.CaptureId + ' at ' + $current.Path + ' revision=' + $current.Revision) ('NOT identified - ' + $current.Problem)
       Add-StlCheck -Id 'current-capture-identified' -Ok $current.Found `
-        -Detail ('APPROVED CURRENT revision-5 capture of record: ' + $curDetail + ' (scanned ' + $current.ScannedCount + ' summaries, matched ' + $current.MatchCount + ')') -Checks $checks
+        -Detail ('APPROVED CURRENT revision-5 capture of record: ' + $curDetail + ' (scanned ' + $current.ScannedCount + ' summaries, matched ' + $current.MatchCount + ' representation(s) across ' + $current.CaptureCount + ' capture(s))') -Checks $checks
       $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot $EvidenceRoot -ExecutionId $W03ExecutionId
       $w03Detail = IIf-StlStr (-not $w03.Found) (' - ' + $w03.Problem) ''
       Add-StlCheck -Id 'w03-live-evidence-recorded' -Ok ($w03.Found -and $w03.Result -eq 'PASS' -and $w03.ManifestVerifyOk -and $null -ne $w03.Revision -and $null -ne $w03.HoldingsCount) `

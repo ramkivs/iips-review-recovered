@@ -374,6 +374,44 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $amb.Problem | Should -Match 'ambiguous'
   }
 
+  It 'W04 capture identification: three representations of the SAME revision-5 capture (sanitized summary, local exact capture, W03 output summary) are ONE capture - overlapping/nested search roots enumerated exactly once' {
+    $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
+    $multi = Join-Path $fx 'captures-rev5-multi'
+    $captureDir = Join-Path $multi 'w11-dep1-capture-20261203T122724Z-e2a3247e'
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @($multi, $captureDir, (Join-Path $captureDir 'SANITIZED-SUMMARY'), (Join-Path $captureDir 'LOCAL-ONLY-DO-NOT-PUBLISH')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cur.Found | Should -Be $true -Because 'representations of one capture are the same capture of record, not ambiguous evidence'
+    $cur.CaptureId | Should -Be 'e2a3247e-064a-4733-9d00-4197bea2b47f'
+    $cur.Revision | Should -Be 5
+    $cur.CaptureCount | Should -Be 1
+    $cur.MatchCount | Should -Be 3
+    $cur.ScannedCount | Should -Be 3 -Because 'the nested roots overlap the parent root and the same files MUST NOT be double-counted'
+    @($cur.EvidencePaths).Count | Should -Be 3
+    $cur.Path | Should -Match 'w11-dep1-capture-summary\.json$' -Because 'the sanitized summary is the canonical representation'
+  }
+
+  It 'W04 capture identification: provenance conflict within ONE capture id is flagged and never papered over; genuinely distinct captures remain ambiguous' {
+    $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
+    $bad = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-rev5-conflict')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $bad.Found | Should -Be $false
+    $bad.Problem | Should -Match 'conflict'
+    $bad.Problem | Should -Match 'provenance'
+    $amb = Find-StlAcceptedCaptureOfRecord -SearchRoots @((Join-Path $fx 'captures-ambiguous')) -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
+    $amb.Found | Should -Be $false -Because 'distinct capture ids sharing the prefix are genuine ambiguity'
+    $amb.Problem | Should -Match 'ambiguous'
+    $amb.CaptureCount | Should -Be 2
+  }
+
+  It 'W04 capture identification: historical capture is enumerated once when a parent root and its nested child root are both supplied (host 2026-12-03 duplicate-path enumeration)' {
+    $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
+    $caps = Join-Path $fx 'captures'
+    $acc = Find-StlAcceptedCaptureOfRecord -SearchRoots @($caps, (Join-Path $caps 'SANITIZED-SUMMARY')) -CaptureIdPrefix 'd1992178' -ExpectedRevision 1
+    $acc.Found | Should -Be $true
+    $acc.ScannedCount | Should -Be 1 -Because 'the child root is nested under the parent and MUST NOT duplicate the enumeration'
+    $acc.MatchCount | Should -Be 1
+    $acc.CaptureCount | Should -Be 1
+    @($acc.RootsSearched).Count | Should -Be 1
+  }
+
   It 'W04 fixtures: W03 execution STL-02-W03-20261125T100309Z read by execution id (PASS/ManifestVerifyOk/rev 4/65); three cardinalities kept distinct (64 census vs 65 W03 holdings vs 65 route items incl. 1 excluded AIIL)' {
     $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
     $w03 = Get-StlW03ExecutionEvidence -EvidenceRoot (Join-Path $fx 'evidence') -ExecutionId 'STL-02-W03-20261125T100309Z'
