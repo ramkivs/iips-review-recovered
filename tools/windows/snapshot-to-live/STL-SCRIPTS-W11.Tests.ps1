@@ -27,6 +27,18 @@ BeforeAll {
   $packageEvidenceAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Get-StlW11PackageEvidence' }, $true)
   if ($null -eq $packageEvidenceAst) { throw 'Get-StlW11PackageEvidence was not found in 09-w11-execution.ps1.' }
   $script:PackageEvidenceDefinition = $packageEvidenceAst.Extent.Text
+  $captureValidationAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-StlW11Capture' }, $true)
+  if ($null -eq $captureValidationAst) { throw 'Test-StlW11Capture was not found in 09-w11-execution.ps1.' }
+  $script:CaptureValidationDefinition = $captureValidationAst.Extent.Text
+  $executionReportAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-StlW11ExecutionReport' }, $true)
+  if ($null -eq $executionReportAst) { throw 'Test-StlW11ExecutionReport was not found in 09-w11-execution.ps1.' }
+  $script:ExecutionReportDefinition = $executionReportAst.Extent.Text
+  $w10IdentityAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-StlW11W10IdentityBinding' }, $true)
+  if ($null -eq $w10IdentityAst) { throw 'Test-StlW11W10IdentityBinding was not found in 09-w11-execution.ps1.' }
+  $script:W10IdentityBindingDefinition = $w10IdentityAst.Extent.Text
+  $w10QualificationAst = $w11Ast.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-StlW11W10Qualification' }, $true)
+  if ($null -eq $w10QualificationAst) { throw 'Test-StlW11W10Qualification was not found in 09-w11-execution.ps1.' }
+  $script:W10QualificationDefinition = $w10QualificationAst.Extent.Text
 
   # Match the production safeguard: a same-named module from another checkout can shadow the
   # sibling module in a long-lived PowerShell 5.1 session. Remove loaded copies, then import the
@@ -341,5 +353,426 @@ Describe 'STL W11 package-evidence runtime regression (PowerShell 5.1)' {
     $src | Should -Match ([regex]::Escape("step06-capture-host-infy-identity' -Ok (`$captureValidation.SchemaOk -and `$captureValidation.HostCaptureOk -and `$captureValidation.InfyIdentityOk)")) -Because 'the InfyIdentity check must keep its original Ok expression'
     $src | Should -Match ([regex]::Escape("step06-capture-revision-summary-binding' -Ok (`$captureValidation.RevisionOk -and `$captureValidation.SummaryOk -and `$captureValidation.SummaryRevisionOk -and `$captureValidation.SummaryHashOk -and `$captureValidation.SummaryBytesOk)")) -Because 'the revision/summary binding check must keep its original Ok expression'
     $src | Should -Match ([regex]::Escape("step06-capture-valid' -Ok `$captureValidation.Ok")) -Because 'the capture-valid check must keep its original Ok expression'
+  }
+
+  It 'targeted: holdings collection cardinality - empty holdings count as zero without error, singleton INFY matches at index 0, multiple holdings locate the INFY index' {
+    $buildCase = {
+      param([array]$Holdings, [string]$Tag)
+      $caseDir = Join-Path $TestDrive ('w11hydr-' + $Tag)
+      [void](New-Item -ItemType Directory -Path $caseDir -Force)
+      $exactPath = Join-Path $caseDir 'exact-owner-bound-portfolio-capture.json'
+      $captureId = 'STL-09-W11-' + $Tag
+      $captureDoc = [pscustomobject]@{
+        schema = 'iips.w11-dep1.owner-bound-portfolio-capture.exact/v1'
+        captureId = $captureId
+        outcome = 'CONSISTENT_CAPTURE'
+        evidenceEligibility = 'HOST_CAPTURE_SUBJECT_TO_REVIEW'
+        classification = 'LOCAL-ONLY - DO NOT PUBLISH'
+        selection = [pscustomobject]@{ portfolioId = 'DHAN_PORTFOLIO' }
+        irrMirror = [pscustomobject]@{
+          firstView = [pscustomobject]@{
+            portfolioId = 'DHAN_PORTFOLIO'
+            revision = 4
+            provenanceDigest = ('a' * 64)
+            holdings = $Holdings
+          }
+        }
+        consumerObservation = [pscustomobject]@{ finalReadCompletedAtUtc = '2026-12-02T18:00:00Z' }
+      }
+      Set-Content -LiteralPath $exactPath -Value ($captureDoc | ConvertTo-Json -Depth 12) -Encoding UTF8
+      $sha = Get-StlSha256 -Path $exactPath
+      $bytes = [long](Get-Item -LiteralPath $exactPath).Length
+      $summaryDoc = [pscustomobject]@{
+        schema = 'iips.w11-dep1.owner-bound-portfolio-capture.summary/v1'
+        artifactClass = 'SANITIZED_SUMMARY'
+        evidenceEligibility = 'HOST_CAPTURE_SUBJECT_TO_REVIEW'
+        captureId = $captureId
+        outcome = 'CONSISTENT_CAPTURE'
+        portfolio = [pscustomobject]@{ revision = 4; holdingsCountReported = @($Holdings).Count; holdingsArrayLength = @($Holdings).Count; provenanceDigestPresent = $true }
+        consistency = [pscustomobject]@{ consistent = $true }
+        exactCapture = [pscustomobject]@{ written = $true; fileName = 'exact-owner-bound-portfolio-capture.json'; sha256 = $sha; bytes = $bytes; location = 'LOCAL_ONLY_NOT_PUBLISHED' }
+      }
+      [pscustomobject]@{ ExactPath = $exactPath; Summary = $summaryDoc }
+    }
+    $invokeCapture = {
+      param($Definition, $ExactPath, $Sum)
+      . ([scriptblock]::Create($Definition))
+      $cap = Read-StlJson -Path $ExactPath
+      Test-StlW11Capture -Capture $cap -Summary $Sum -ExactPath $ExactPath
+    }
+
+    # empty holdings: zero census, no throw, validation refuses honestly
+    $emptyCase = & $buildCase @() 'EMPTY'
+    $empty = & $invokeCapture $script:CaptureValidationDefinition $emptyCase.ExactPath $emptyCase.Summary
+    $empty.InfyCount | Should -Be 0
+    $empty.InfyHoldingIndex | Should -Be (-1)
+    $empty.Ok | Should -Be $false
+
+    # singleton INFY: exactly one holding still classifies and passes every predicate
+    $singletonHoldings = @([pscustomobject]@{ symbol = 'INFY'; securityIdentity = [pscustomobject]@{ securityId = 'ISIN:INE009A01021:EQ'; isin = 'INE009A01021'; series = 'EQ' } })
+    $singletonCase = & $buildCase $singletonHoldings 'SINGLE'
+    $singleton = & $invokeCapture $script:CaptureValidationDefinition $singletonCase.ExactPath $singletonCase.Summary
+    $singleton.InfyCount | Should -Be 1
+    $singleton.InfyHoldingIndex | Should -Be 0
+    $singleton.InfySymbol | Should -Be 'INFY'
+    $singleton.InfyIdentityOk | Should -Be $true
+    $singleton.Ok | Should -Be $true
+
+    # multiple holdings: INFY located at its own index
+    $multiHoldings = @(
+      [pscustomobject]@{ symbol = 'RELIANCE'; securityIdentity = [pscustomobject]@{ securityId = 'ISIN:INE002A01018:EQ'; isin = 'INE002A01018'; series = 'EQ' } },
+      [pscustomobject]@{ symbol = 'INFY'; securityIdentity = [pscustomobject]@{ securityId = 'ISIN:INE009A01021:EQ'; isin = 'INE009A01021'; series = 'EQ' } },
+      [pscustomobject]@{ symbol = 'TCS'; securityIdentity = [pscustomobject]@{ securityId = 'ISIN:INE467B01029:EQ'; isin = 'INE467B01029'; series = 'EQ' } }
+    )
+    $multiCase = & $buildCase $multiHoldings 'MULTI'
+    $multi = & $invokeCapture $script:CaptureValidationDefinition $multiCase.ExactPath $multiCase.Summary
+    $multi.InfyCount | Should -Be 1
+    $multi.InfyHoldingIndex | Should -Be 1
+    $multi.Ok | Should -Be $true
+  }
+
+  It 'targeted: refusal report collection validation - valid refusal passes; a field refusal with an empty codes array is refused' {
+    $capture = [pscustomobject]@{
+      CaptureId = 'STL-09-W11-REFTEST1'
+      PortfolioId = 'DHAN_PORTFOLIO'
+      Revision = 4
+      CapturedAt = '2026-12-02T18:00:00Z'
+      InfyHoldingIndex = 1
+      InfySecurityId = 'ISIN:INE009A01021:EQ'
+    }
+    $buildEnvelope = {
+      param([array]$FieldCodes)
+      $holding = [pscustomobject]@{
+        holdingIndex = 1
+        issuerId = 'IN:CIN:L85110KA1981PLC013115'
+        securityId = 'IN:ISIN:INE009A01021'
+        isin = 'INE009A01021'
+        series = 'EQ'
+        identityState = 'RESOLVED'
+        resolutionBasis = 'ISIN'
+        outcome = 'REFUSED'
+        engineId = 'sector.technology'
+        codes = @('QUALIFICATION_NOT_QUALIFIED')
+      }
+      $refusal = [pscustomobject]@{
+        code = 'QUALIFICATION_NOT_QUALIFIED'
+        issuerId = 'IN:CIN:L85110KA1981PLC013115'
+        engineId = 'sector.technology'
+        qualificationState = 'NOT_QUALIFIED'
+        detail = 'qualification inputs insufficient (fixture)'
+        holdingIndex = 1
+        fieldRefusals = @([pscustomobject]@{ field = 'issuerId'; outcome = 'REFUSED'; codes = $FieldCodes })
+      }
+      [pscustomobject]@{
+        schema = 'w11-issuer-engine-execution/1.0.0'
+        captureId = 'STL-09-W11-REFTEST1'
+        identityResolution = [pscustomobject]@{ state = 'RESOLVED'; issuerId = 'IN:CIN:L85110KA1981PLC013115'; securityId = 'IN:ISIN:INE009A01021'; listingId = 'IN:NSE:INFY:EQ:EQUITY' }
+        report = [pscustomobject]@{
+          schemaVersion = 'w11-issuer-engine-execution/1.0.0'
+          portfolioId = 'DHAN_PORTFOLIO'
+          portfolioRevision = 4
+          expectedRevision = 4
+          portfolioObservedAt = '2026-12-02T18:00:00Z'
+          portfolioReadSource = 'IPD_G2_IPC:v3'
+          refusals = @($refusal)
+          executions = @()
+          holdings = @($holding)
+          summary = [pscustomobject]@{ holdings = 1; executed = 0; refused = 1; enginesExecuted = @(); enginesRefused = @('sector.technology') }
+        }
+      }
+    }
+    $invokeReport = {
+      param($Definition, $Envelope, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11ExecutionReport -Envelope $Envelope -Capture $Cap
+    }
+
+    $valid = & $invokeReport $script:ExecutionReportDefinition (& $buildEnvelope @('QUALIFICATION_NOT_QUALIFIED')) $capture
+    $valid.Ok | Should -Be $true -Because ('valid refusal fixture must pass; ExpectedRefusal=' + $valid.ExpectedRefusal + ' Outcome=' + $valid.Outcome)
+    $valid.Outcome | Should -Be 'REFUSAL_RECORDED'
+    $valid.ExpectedRefusal | Should -Be $true
+    $valid.RefusalCount | Should -Be 1
+    $valid.ExecutionCount | Should -Be 0
+    $valid.HoldingOk | Should -Be $true
+    $valid.ArraysOk | Should -Be $true
+    $valid.SummaryArraysOk | Should -Be $true
+
+    # demonstrated defect pinned: an empty field-refusal codes array must FAIL fieldRefusalsOk
+    $emptyCodes = & $invokeReport $script:ExecutionReportDefinition (& $buildEnvelope @()) $capture
+    $emptyCodes.Ok | Should -Be $false
+    $emptyCodes.ExpectedRefusal | Should -Be $false -Because 'an empty codes collection must fail fieldRefusalsOk (cardinality 0, not the wrapper-fabricated 1)'
+    $emptyCodes.Outcome | Should -Be 'UNEXPECTED_OR_MALFORMED'
+    $emptyCodes.HoldingOk | Should -Be $true -Because 'only the field-refusal predicate flips; holding-level validation is unchanged'
+    $emptyCodes.RefusalCount | Should -Be 1
+  }
+
+  It 'targeted: execution report collection validation - valid execution passes; empty inputLineage is rejected and isolates lineageOk' {
+    $capture = [pscustomobject]@{
+      CaptureId = 'STL-09-W11-EXECTEST1'
+      PortfolioId = 'DHAN_PORTFOLIO'
+      Revision = 4
+      CapturedAt = '2026-12-02T18:00:00Z'
+      InfyHoldingIndex = 1
+      InfySecurityId = 'ISIN:INE009A01021:EQ'
+    }
+    $buildEnvelope = {
+      param([array]$Lineage)
+      $holding = [pscustomobject]@{
+        holdingIndex = 1
+        issuerId = 'IN:CIN:L85110KA1981PLC013115'
+        securityId = 'IN:ISIN:INE009A01021'
+        isin = 'INE009A01021'
+        series = 'EQ'
+        identityState = 'RESOLVED'
+        resolutionBasis = 'ISIN'
+        outcome = 'EXECUTED'
+        engineId = 'sector.technology'
+        codes = @()
+      }
+      $execution = [pscustomobject]@{
+        schemaVersion = 'w11-issuer-engine-execution/1.0.0'
+        issuerId = 'IN:CIN:L85110KA1981PLC013115'
+        engineId = 'sector.technology'
+        portfolioId = 'DHAN_PORTFOLIO'
+        portfolioReadSource = 'IPD_G2_IPC:v3'
+        portfolioObservedAt = '2026-12-02T18:00:00Z'
+        securityId = 'IN:ISIN:INE009A01021'
+        listingId = 'IN:NSE:INFY:EQ:EQUITY'
+        resolutionBasis = 'ISIN'
+        holdingIndex = 1
+        portfolioRevision = 4
+        output = [pscustomobject]@{
+          state = 'COMPLETED'
+          verdict = 'MEDIUM'
+          composite = 1
+          outputDigest = ('sha256:' + ('c' * 64))
+          provenance = [pscustomobject]@{ deterministic = $true }
+        }
+        deterministic = $true
+        inputDigest = ('sha256:' + ('a' * 64))
+        qualificationDigest = ('sha256:' + ('d' * 64))
+        contentDigest = ('sha256:' + ('e' * 64))
+        mappingDigest = ('b' * 64)
+        requestId = 'fixture-req-1'
+        inputs = [pscustomobject]@{ w09 = 'fixture' }
+        inputLineage = $Lineage
+      }
+      [pscustomobject]@{
+        schema = 'w11-issuer-engine-execution/1.0.0'
+        captureId = 'STL-09-W11-EXECTEST1'
+        identityResolution = [pscustomobject]@{ state = 'RESOLVED'; issuerId = 'IN:CIN:L85110KA1981PLC013115'; securityId = 'IN:ISIN:INE009A01021'; listingId = 'IN:NSE:INFY:EQ:EQUITY' }
+        report = [pscustomobject]@{
+          schemaVersion = 'w11-issuer-engine-execution/1.0.0'
+          portfolioId = 'DHAN_PORTFOLIO'
+          portfolioRevision = 4
+          expectedRevision = 4
+          portfolioObservedAt = '2026-12-02T18:00:00Z'
+          portfolioReadSource = 'IPD_G2_IPC:v3'
+          refusals = @()
+          executions = @($execution)
+          holdings = @($holding)
+          summary = [pscustomobject]@{ holdings = 1; executed = 1; refused = 0; enginesExecuted = @('sector.technology'); enginesRefused = @() }
+        }
+      }
+    }
+    $invokeReport = {
+      param($Definition, $Envelope, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11ExecutionReport -Envelope $Envelope -Capture $Cap
+    }
+    $lineageEntry = [pscustomobject]@{ role = 'w09-package'; path = 'C:\evidence\w09.json' }
+
+    $valid = & $invokeReport $script:ExecutionReportDefinition (& $buildEnvelope @($lineageEntry)) $capture
+    $valid.Ok | Should -Be $true -Because ('valid execution fixture must pass; ActualExecution=' + $valid.ActualExecution + ' Outcome=' + $valid.Outcome)
+    $valid.Outcome | Should -Be 'ACTUAL_EXECUTION_REPORT'
+    $valid.ActualExecution | Should -Be $true
+    $valid.ExecutionCount | Should -Be 1
+    $valid.RefusalCount | Should -Be 0
+    $valid.HoldingOk | Should -Be $true
+    $valid.ArraysOk | Should -Be $true
+    $valid.SummaryArraysOk | Should -Be $true
+
+    # demonstrated defect pinned: an empty inputLineage must fail lineageOk
+    $emptyLineage = & $invokeReport $script:ExecutionReportDefinition (& $buildEnvelope @()) $capture
+    $emptyLineage.Ok | Should -Be $false
+    $emptyLineage.ActualExecution | Should -Be $false
+    $emptyLineage.Outcome | Should -Be 'UNEXPECTED_OR_MALFORMED'
+    $emptyLineage.HoldingOk | Should -Be $true -Because 'only the lineage predicate flips; holding-level validation is unchanged'
+    $emptyLineage.ExecutionCount | Should -Be 1
+  }
+
+  It 'targeted: W10 identity items hydration - multi-population items locate exactly the INFY match' {
+    $capture = [pscustomobject]@{ InfySecurityId = 'ISIN:INE009A01021:EQ' }
+    $buildReport = {
+      [pscustomobject]@{
+        items = @(
+          [pscustomobject]@{
+            raw = [pscustomobject]@{ 'securityIdentity.securityId' = 'ISIN:INE002A01018:EQ'; 'securityIdentity.isin' = 'INE002A01018'; 'symbol' = 'RELIANCE' }
+            binding = [pscustomobject]@{ issuerId = 'IN:CIN:L00000MH1989PLC000000'; securityId = 'IN:ISIN:INE002A01018'; listingId = 'IN:NSE:RELIANCE:EQ:EQUITY' }
+          },
+          [pscustomobject]@{
+            raw = [pscustomobject]@{ 'securityIdentity.securityId' = 'ISIN:INE009A01021:EQ'; 'securityIdentity.isin' = 'INE009A01021'; 'symbol' = 'INFY' }
+            binding = [pscustomobject]@{ issuerId = 'IN:CIN:L85110KA1981PLC013115'; securityId = 'IN:ISIN:INE009A01021'; listingId = 'IN:NSE:INFY:EQ:EQUITY' }
+          }
+        )
+      }
+    }
+    $invokeIdentity = {
+      param($Definition, $ReportObj, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11W10IdentityBinding -IdentityReport $ReportObj -Capture $Cap
+    }
+
+    $match = & $invokeIdentity $script:W10IdentityBindingDefinition (& $buildReport) $capture
+    $match.Ok | Should -Be $true -Because ('multi-population fixture must bind exactly the INFY item; MatchCount=' + $match.MatchCount + ' IssuerId=' + $match.IssuerId)
+    $match.MatchCount | Should -Be 1
+    $match.Symbol | Should -Be 'INFY'
+    $match.Isin | Should -Be 'INE009A01021'
+    $match.IssuerId | Should -Be 'IN:CIN:L85110KA1981PLC013115'
+    $match.SecurityId | Should -Be 'IN:ISIN:INE009A01021'
+    $match.ListingId | Should -Be 'IN:NSE:INFY:EQ:EQUITY'
+
+    $none = & $invokeIdentity $script:W10IdentityBindingDefinition (& $buildReport) ([pscustomobject]@{ InfySecurityId = 'ISIN:INE00000000:EQ' })
+    $none.Ok | Should -Be $false
+    $none.MatchCount | Should -Be 0
+  }
+
+  It 'targeted: W10 issuer binding pins the governed CIN-basis Infosys identity - an EQISIN-basis runtime route does NOT bind' {
+    $capture = [pscustomobject]@{ InfySecurityId = 'ISIN:INE009A01021:EQ' }
+    $buildReport = {
+      param([string]$IssuerId, [string]$IssuerKeyBasis)
+      [pscustomobject]@{
+        items = @(
+          [pscustomobject]@{
+            raw = [pscustomobject]@{ 'securityIdentity.securityId' = 'ISIN:INE009A01021:EQ'; 'securityIdentity.isin' = 'INE009A01021'; 'symbol' = 'INFY' }
+            binding = [pscustomobject]@{ issuerId = $IssuerId; issuerKeyBasis = $IssuerKeyBasis; securityId = 'IN:ISIN:INE009A01021'; listingId = 'IN:NSE:INFY:EQ:EQUITY' }
+          }
+        )
+      }
+    }
+    $invokeIdentity = {
+      param($Definition, $ReportObj, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11W10IdentityBinding -IdentityReport $ReportObj -Capture $Cap
+    }
+
+    # the host runtime roster (P04, EQUITY_ISIN basis) resolves the same economic issuer - it must NOT bind
+    $eqisin = & $invokeIdentity $script:W10IdentityBindingDefinition (& $buildReport 'IN:EQISIN:INE009A01021' 'EQUITY_ISIN') $capture
+    $eqisin.Ok | Should -Be $false -Because 'the governed O1 identity for Infosys is CIN-keyed; an EQUITY_ISIN-basis runtime route is a different issuer identity, not a substitute'
+    $eqisin.MatchCount | Should -Be 1
+    $eqisin.IssuerId | Should -Be 'IN:EQISIN:INE009A01021'
+    $eqisin.IssuerKeyBasis | Should -Be 'EQUITY_ISIN'
+    $eqisin.SecurityId | Should -Be 'IN:ISIN:INE009A01021'
+    $eqisin.ListingId | Should -Be 'IN:NSE:INFY:EQ:EQUITY'
+
+    # the governed CIN-basis binding binds
+    $cin = & $invokeIdentity $script:W10IdentityBindingDefinition (& $buildReport 'IN:CIN:L85110KA1981PLC013115' 'CIN') $capture
+    $cin.Ok | Should -Be $true
+    $cin.IssuerKeyBasis | Should -Be 'CIN'
+  }
+
+  It 'targeted: W10 qualification subject - refusal permitted for an insufficient-but-governed subject; revision binding gates sufficiency only' {
+    $capture = [pscustomobject]@{
+      CaptureId = 'STL-09-W11-SUBJECT1'
+      PortfolioId = 'DHAN_PORTFOLIO'
+      Revision = 4
+      CapturedAt = '2026-12-02T18:00:00Z'
+      InfyHoldingIndex = 1
+      InfySecurityId = 'ISIN:INE009A01021:EQ'
+    }
+    $invokeIdentity = {
+      param($Definition, $ReportObj, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11W10IdentityBinding -IdentityReport $ReportObj -Capture $Cap
+    }
+    $invokeQualification = {
+      param($Definition, $Summary, $Binding, $Cap)
+      . ([scriptblock]::Create($Definition))
+      Test-StlW11W10Qualification -Summary $Summary -IdentityBinding $Binding -Capture $Cap
+    }
+    $buildReport = {
+      param([string]$IssuerId, [string]$IssuerKeyBasis)
+      [pscustomobject]@{
+        items = @(
+          [pscustomobject]@{
+            raw = [pscustomobject]@{ 'securityIdentity.securityId' = 'ISIN:INE009A01021:EQ'; 'securityIdentity.isin' = 'INE009A01021'; 'symbol' = 'INFY' }
+            binding = [pscustomobject]@{ issuerId = $IssuerId; issuerKeyBasis = $IssuerKeyBasis; securityId = 'IN:ISIN:INE009A01021'; listingId = 'IN:NSE:INFY:EQ:EQUITY' }
+          }
+        )
+      }
+    }
+    $buildSummary = {
+      param([object]$CaptureId, [object]$PortfolioRevision, [int]$AuthorisedInputs, [string]$QualifyExchange)
+      [pscustomobject]@{
+        asOf = '2026-12-02'
+        portfolioId = 'DHAN_PORTFOLIO'
+        resolvedSecurityId = 'ISIN:INE009A01021:EQ'
+        identitiesBindingIssuerId = 'IN:CIN:L85110KA1981PLC013115'
+        identitiesBindingIssuerKeyBasis = 'CIN'
+        qualifyResponseStatus = 'QUALIFIED'
+        qualifyResponseCompanyId = 'IN:CIN:L85110KA1981PLC013115'
+        qualifyResponseSecurityId = 'ISIN:INE009A01021:EQ'
+        captureId = $CaptureId
+        portfolioRevision = $PortfolioRevision
+        authorisedInputs = $AuthorisedInputs
+        unauthorisedInputs = (115 - $AuthorisedInputs)
+        requiredInputs = 115
+        qualifyCallMade = $true
+        qualifyRequestIsin = 'INE009A01021'
+        qualifyRequestExchange = $QualifyExchange
+        qualifyRequestSymbol = 'INFY'
+        qualifyHttpStatus = 200
+        qualifyResponseCaptured = $true
+        qualifySucceeded = $true
+        qualifySkipReason = ''
+      }
+    }
+    $cinReport = & $buildReport 'IN:CIN:L85110KA1981PLC013115' 'CIN'
+    $eqisinReport = & $buildReport 'IN:EQISIN:INE009A01021' 'EQUITY_ISIN'
+    $cinBinding = & $invokeIdentity $script:W10IdentityBindingDefinition $cinReport $capture
+    $eqisinBinding = & $invokeIdentity $script:W10IdentityBindingDefinition $eqisinReport $capture
+
+    # unbound summary (as produced today): subject holds on the governed issuer; revision binding does not - actual execution stays impossible; refusal stays permitted
+    $unbound = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary '' $null 53 'NSE') $cinBinding $capture
+    $unbound.SubjectOk | Should -Be $true
+    $unbound.IssuerOk | Should -Be $true
+    $unbound.SummarySubjectOk | Should -Be $true
+    $unbound.QualificationCallOk | Should -Be $true
+    $unbound.CountsOk | Should -Be $true
+    $unbound.RevisionOk | Should -Be $false -Because 'the published summary carries no captureId/portfolioRevision; sufficiency is impossible until the operator binds them'
+    $unbound.Sufficient | Should -Be $false
+    $unbound.RefusalPermitted | Should -Be $true
+    $unbound.QualifyResponseIssuerId | Should -Be 'IN:CIN:L85110KA1981PLC013115'
+    $unbound.SummaryBindingIssuerId | Should -Be 'IN:CIN:L85110KA1981PLC013115'
+
+    # bound summary (operator passes -CaptureId/-PortfolioRevision): revision gate opens; refusal still permitted at 53/115
+    $bound = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 53 'NSE') $cinBinding $capture
+    $bound.RevisionOk | Should -Be $true
+    $bound.RefusalPermitted | Should -Be $true
+    $bound.Sufficient | Should -Be $false -Because 'authorisedInputs 53 < requiredInputs 115'
+
+    # authorised inputs at threshold: sufficiency opens; refusal is no longer permitted
+    $sufficient = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 115 'NSE') $cinBinding $capture
+    $sufficient.Sufficient | Should -Be $true
+    $sufficient.RefusalPermitted | Should -Be $false
+
+    # EQISIN-basis runtime binding never establishes a governed subject - refusal is not permitted and sufficiency is impossible
+    $eq = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 115 'NSE') $eqisinBinding $capture
+    $eq.SubjectOk | Should -Be $false
+    $eq.IssuerOk | Should -Be $false
+    $eq.RefusalPermitted | Should -Be $false
+    $eq.Sufficient | Should -Be $false
+
+    # a qualify request for a different exchange breaks the request binding
+    $bse = & $invokeQualification $script:W10QualificationDefinition (& $buildSummary 'STL-09-W11-SUBJECT1' 4 115 'BSE') $cinBinding $capture
+    $bse.QualificationCallOk | Should -Be $false
+    $bse.SubjectOk | Should -Be $false
+  }
+
+  It '09-w11-execution.ps1 carries zero @(ConvertTo-StlJsonArray ...) wrappers - collections hydrate as ONE item' {
+    @([regex]::Matches($script:W11Source, '@\(\s*ConvertTo-StlJsonArray', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)).Count | Should -Be 0 -Because 'the @() wrapper rewraps the single hydrated item and collapses collection cardinality in every validator'
+    $script:W11Source | Should -Match 'holdings = ConvertTo-StlJsonArray -Value \$holdingsRaw' -Because 'Step-06 capture holdings hydrate directly'
+    $script:W11Source | Should -Match 'inputLineage = ConvertTo-StlJsonArray -Value \$inputLineageRaw' -Because 'input lineage hydrates directly'
+    $script:W11Source | Should -Match 'items = ConvertTo-StlJsonArray -Value \$itemsRaw' -Because 'W10 identity items hydrate directly'
   }
 }

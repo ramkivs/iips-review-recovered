@@ -7,7 +7,9 @@
 
     Invoke-Pester .\STL-SCRIPTS-W10.Tests.ps1
 
-  Ten static W10 contract tests, all derived from the actual W10 script source. This file is
+  Fourteen contract tests, all derived from the actual W10 script source (twelve static plus two
+  behavioral invocation tests - W10-13/W10-14 - which AST-extract the script's own selection and
+  subject-extraction functions, dot-source them and call them). This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) - that scoping is what allows the literal 'Stop-Process' assertion text in test 10
@@ -57,7 +59,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (11 static tests)' {
+Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (14 tests: 12 static + 2 behavioral)' {
 
   It 'W10-1: the W10 script parses with ZERO errors via the real PowerShell parser' {
     $w10 = Join-Path $PSScriptRoot '07-w10-mapping-qualify.ps1'
@@ -112,7 +114,8 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (11 static tests)' {
     $text | Should -Match 'W10 platform suites not successful' -Because 'suite failure is named as a skip reason'
     $text | Should -Match 'investment-coverage route non-200' -Because 'route non-200 is named as a skip reason'
     $text | Should -Match 'daemon 127\.0\.0\.1:8791 unavailable' -Because 'daemon absence is named as a skip reason'
-    $text | Should -Match 'issuer isin/exchange/symbol not found in the coverage response' -Because 'missing issuer values are named as a skip reason'
+    $text | Should -Match 'issuer isin/exchange/symbol not found \(or ambiguous match, rows=' -Because 'the missing-issuer-values AND ambiguous-match skip reason is recorded (expanded diagnostic naming the match-count parameter)'
+    $text | Should -Match 'not found \(or ambiguous match, rows=.*listingIds=' -Because 'the expanded skip reason also records the observed listingIds verbatim'
     $text | Should -Match 'Add-StlCheck -Id ''optional-leg-identity-qualify''' -Because 'the not-executed leg is recorded as a bookkeeping check, distinct from a successful call'
   }
 
@@ -258,21 +261,66 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (11 static tests)' {
     $ast = [System.Management.Automation.Language.Parser]::ParseFile($w10, [ref]$tokens, [ref]$errors)
     $fn = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-StlW10ExchangeFromListingId' }, $true) | Where-Object { $null -ne $_ })
     @($fn | Where-Object { $null -ne $_ }).Count | Should -Be 1 -Because 'the W10 script defines the canonical listing-ID parser'
-    $sb = [scriptblock]::Create(($fn | Where-Object { $null -ne $_ } | Select-Object -First 1).Extent.Text)
-    (& $sb -ListingId 'IN:NSE:INFY:EQ:EQUITY') | Should -Be 'NSE' -Because 'the captured INFY listing resolves to NSE'
-    (& $sb -ListingId 'IN:BSE:RELIANCE:EQ:EQUITY') | Should -Be 'BSE'
-    (& $sb -ListingId 'in:nse:infy:eq:equity') | Should -Be 'NSE' -Because 'the canonical parser trims and upper-cases'
-    (& $sb -ListingId 'IN:NSE:INFY') | Should -Be '' -Because 'a two-part listing id is INCOMPLETE - never defaulted'
-    (& $sb -ListingId 'XX:NSE:INFY:EQ:EQUITY') | Should -Be '' -Because 'a non-IN prefix is rejected'
-    (& $sb -ListingId 'IN:MCX:INFY:EQ:EQUITY') | Should -Be '' -Because 'an exchange outside the closed NSE/BSE vocabulary is rejected'
-    (& $sb -ListingId 'IN:NSE:INFY:XX:EQUITY') | Should -Be '' -Because 'an unknown series is rejected'
-    (& $sb -ListingId 'IN:NSE:INFY:EQ:WRONG') | Should -Be '' -Because 'an unknown instrument type is rejected'
+    # $fn[0].Extent.Text is the WHOLE 'function Get-StlW10ExchangeFromListingId { ... }' definition.
+    # Invoking THAT scriptblock only executes the definition statement: it emits no pipeline output,
+    # so '& $sb -ListingId ...' evaluates to $null (observed on the host). Dot-source the definition
+    # first (defining the function in the wrapper scope), then CALL it - the same pattern the W11
+    # harness uses for its extracted validators.
+    $fnText = ($fn | Where-Object { $null -ne $_ } | Select-Object -First 1).Extent.Text
+    $invokeListing = {
+      param($Definition, $ListingId)
+      . ([scriptblock]::Create($Definition))
+      Get-StlW10ExchangeFromListingId -ListingId $ListingId
+    }
+    (& $invokeListing $fnText 'IN:NSE:INFY:EQ:EQUITY') | Should -Be 'NSE' -Because 'the captured INFY listing resolves to NSE'
+    (& $invokeListing $fnText 'IN:BSE:RELIANCE:EQ:EQUITY') | Should -Be 'BSE'
+    (& $invokeListing $fnText 'in:nse:infy:eq:equity') | Should -Be 'NSE' -Because 'the canonical parser trims and upper-cases'
+    (& $invokeListing $fnText 'IN:NSE:INFY') | Should -Be '' -Because 'a two-part listing id is INCOMPLETE - never defaulted'
+    (& $invokeListing $fnText 'XX:NSE:INFY:EQ:EQUITY') | Should -Be '' -Because 'a non-IN prefix is rejected'
+    (& $invokeListing $fnText 'IN:MCX:INFY:EQ:EQUITY') | Should -Be '' -Because 'an exchange outside the closed NSE/BSE vocabulary is rejected'
+    (& $invokeListing $fnText 'IN:NSE:INFY:XX:EQUITY') | Should -Be '' -Because 'an unknown series is rejected'
+    (& $invokeListing $fnText 'IN:NSE:INFY:EQ:WRONG') | Should -Be '' -Because 'an unknown instrument type is rejected'
     # validation expressions present in the script (gate leg d validates all three values)
     $text | Should -Match '\$qIsin -match ' -Because 'ISIN grammar is validated'
     $text | Should -Match '\$qIsin -eq \$sidIsin' -Because 'ISIN is cross-checked against the securityId ISIN segment'
     $text | Should -Match '\$qExchange -eq ''NSE'' -or \$qExchange -eq ''BSE''' -Because 'exchange must resolve to NSE/BSE'
     $text | Should -Match '\$qSymbol -match' -Because 'symbol grammar is validated'
     $text | Should -Match '\$qualifyValuesOk = \(\$qRowFound -and \$qIsinOk -and \$qExchangeOk -and \$qSymbolOk\)'
+  }
+
+  It 'W10-12: qualification summary records the subject identity verbatim (binding issuer, qualify-response companyId, optional capture binding) - evidence only, never authorization; PASS semantics, census and verdict preserved' {
+    $w10 = Join-Path $PSScriptRoot '07-w10-mapping-qualify.ps1'
+    $lines = @(Get-Content -LiteralPath $w10 | Where-Object { $null -ne $_ })
+    $text = ($lines -join [Environment]::NewLine)
+    # optional capture binding parameters, unbound by default
+    $text | Should -Match '\$CaptureId = ''' -Because 'the -CaptureId binding parameter exists and defaults to unbound'
+    $text | Should -Match '\$PortfolioRevision = 0' -Because 'the -PortfolioRevision binding parameter exists and defaults to 0 (unbound)'
+    $text | Should -Match '-CaptureId STL-09-W11' -Because 'the example documents binding the W10 summary to the selected Step-06 capture'
+    # subject identity recorded verbatim from the identities-route binding of the matched row
+    $text | Should -Match '\$qBindingIssuerId = ''' -Because 'the binding issuer id capture is initialised'
+    $text | Should -Match '\$qBindingIssuerKeyBasis = ''' -Because 'the binding issuer key basis capture is initialised'
+    $text | Should -Match '\$row\.binding\.issuerId' -Because 'the binding issuer id is read from $row - the uniquely selected identities-route row (fail-closed selection, W10-13), never from a loop cursor'
+    $text | Should -Not -Match '\$item\.binding\.issuerId' -Because 'the last-wins inline match loop is gone - no binding identity may be read from a loop cursor over multiple candidate rows'
+    $text | Should -Match 'issuerKeyBasis' -Because 'the binding issuer key basis is read when present'
+    $text | Should -Match 'identitiesBindingIssuerId = \$qBindingIssuerId' -Because 'the summary records the binding issuer id verbatim'
+    $text | Should -Match 'identitiesBindingIssuerKeyBasis = \$qBindingIssuerKeyBasis' -Because 'the summary records the binding issuer basis verbatim'
+    # qualify response subject identity recorded verbatim (evidence only)
+    $text | Should -Match 'qualifyResponseStatus = \$qualifyResponseStatus' -Because 'the summary records the qualify response status'
+    $text | Should -Match 'qualifyResponseCompanyId = \$qualifyResponseCompanyId' -Because 'the summary records the qualify response companyId'
+    $text | Should -Match 'qualifyResponseSecurityId = \$qualifyResponseSecurityId' -Because 'the summary records the qualify response securityIdentity.securityId'
+    $text | Should -Match 'ConvertFrom-Json' -Because 'the qualify response body is parsed best-effort for the subject identity'
+    $text | Should -Match 'not parseable; recorded as absent' -Because 'an unparseable body cannot abort the step - the parse is evidence-only and fail-neutral'
+    # optional capture binding written verbatim; null when not supplied; gated on -ge 1
+    $text | Should -Match 'captureId = \$CaptureId' -Because 'the summary records the supplied captureId verbatim'
+    $text | Should -Match 'portfolioRevision = \$\(if \(\$PortfolioRevision -ge 1\) \{ \$PortfolioRevision \} else \{ \$null \}\)' -Because 'portfolioRevision is recorded only when an explicit positive binding is supplied, else $null'
+    # the recording never leaks into the success gate, census or verdict
+    $text | Should -Match '\$qualifySucceeded = \(\$q\.Status -ge 200 -and \$q\.Status -lt 300\)' -Because 'success remains 2xx-only; subject identity recording never feeds it'
+    $text | Should -Match 'authorisedInputs = 53' -Because 'the census of record is unchanged'
+    $text | Should -Match 'requiredInputs = 115' -Because 'the required-input census is unchanged'
+    $text | Should -Match 'recorded verdict, not a failure of this step' -Because 'the negative sufficiency verdict semantics are unchanged'
+    # exactly two $qualifySucceeded assignments remain (initialisation + 2xx gate) - the subject capture adds none
+    $assigns = @([regex]::Matches($text, '\$qualifySucceeded = ([^\r\n]+)') | Where-Object { $null -ne $_ } | ForEach-Object { $_.Groups[1].Value.Trim() })
+    @($assigns | Where-Object { $null -ne $_ }).Count | Should -Be 2 -Because 'subject-identity evidence recording must not introduce a third assignment to the success flag'
   }
 
   It 'W10-11: safety - the W10 SCRIPT has zero Stop-Process command invocations (AST); this test file is *.Tests.ps1 and excluded from executable scans' {
@@ -288,4 +336,113 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (11 static tests)' {
     $PSCommandPath | Should -Match 'STL-SCRIPTS-W10\.Tests\.ps1$'
     $PSCommandPath | Should -Match '\.Tests\.ps1$'
   }
+
+  It 'W10-13: identities-route row selection is fail-closed - the exchange the qualify request would use is never resolved by last-wins; exactly one matching row is required (regression for the BSE-vs-NSE request at STL-07-W10-20261202T194923Z)' {
+    $w10 = Join-Path $PSScriptRoot '07-w10-mapping-qualify.ps1'
+    $tokens = $null
+    $errors = $null
+    $ast = [System.Management.Automation.Language.Parser]::ParseFile($w10, [ref]$tokens, [ref]$errors)
+    $fn = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'Get-StlW10CoverageRowSelection' }, $true) | Where-Object { $null -ne $_ })
+    @($fn | Where-Object { $null -ne $_ }).Count | Should -Be 1 -Because 'the W10 script defines the fail-closed selection function'
+    $fnText = ($fn | Where-Object { $null -ne $_ } | Select-Object -First 1).Extent.Text
+    $invokeSelect = {
+      param($Definition, $Items, $ResolvedSecurityId)
+      . ([scriptblock]::Create($Definition))
+      Get-StlW10CoverageRowSelection -Items $Items -ResolvedSecurityId $ResolvedSecurityId
+    }
+    # synthetic dual-listing rows mirroring the 2026-11-26 captured fixture shape (literal dotted
+    # property names). Inline on purpose: these are test doubles pinning the ambiguity contract,
+    # NOT host evidence - no host capture is reproduced or invented here.
+    $nse = ('{"observationId":"h-nse","source":"HOLDING","portfolioId":"DHAN_PORTFOLIO","raw":{"securityIdentity.securityId":"ISIN:INE009A01021:EQ","securityIdentity.isin":"INE009A01021","symbol":"INFY","quantity":120},"binding":{"status":"RESOLVED","securityId":"ISIN:INE009A01021:EQ","listingId":"IN:NSE:INFY:EQ:EQUITY","issuerId":"IN:CIN:L85110KA1981PLC013115","issuerKeyBasis":"CIN"}}') | ConvertFrom-Json
+    $bse = ('{"observationId":"h-bse","source":"HOLDING","portfolioId":"DHAN_PORTFOLIO","raw":{"securityIdentity.securityId":"ISIN:INE009A01021:EQ","securityIdentity.isin":"INE009A01021","symbol":"INFY","quantity":120},"binding":{"status":"RESOLVED","securityId":"ISIN:INE009A01021:EQ","listingId":"IN:BSE:INFY:EQ:EQUITY","issuerId":"IN:CIN:L85110KA1981PLC013115","issuerKeyBasis":"CIN"}}') | ConvertFrom-Json
+    $ali = ('{"observationId":"h-ali","source":"HOLDING","portfolioId":"DHAN_PORTFOLIO","raw":{"securityIdentity.securityId":"ISIN:INE415A01038:EQ","securityIdentity.isin":"INE415A01038","symbol":"AGI","quantity":5},"binding":{"status":"RESOLVED","securityId":"ISIN:INE415A01038:EQ","listingId":"IN:NSE:AGI:EQ:EQUITY","issuerId":"IN:CIN:U74140KA2010PLC123456","issuerKeyBasis":"CIN"}}') | ConvertFrom-Json
+    # exactly one match - the captured listing is used verbatim
+    $single = & $invokeSelect $fnText @($nse) 'ISIN:INE009A01021:EQ'
+    $single.MatchCount | Should -Be 1
+    ($null -ne $single.Row) | Should -Be $true
+    ('' + $single.Row.binding.listingId) | Should -Be 'IN:NSE:INFY:EQ:EQUITY'
+    $single.ListingIds | Should -Match 'IN:NSE:INFY:EQ:EQUITY'
+    # dual-listed security: 2 matches regardless of order, NO row selected, both listing ids named
+    foreach ($items in @(@($nse, $bse), @($bse, $nse))) {
+      $sel = & $invokeSelect $fnText $items 'ISIN:INE009A01021:EQ'
+      $sel.MatchCount | Should -Be 2 -Because 'INFY can match on both the NSE and BSE listings'
+      $sel.Row | Should -BeNullOrEmpty -Because 'an ambiguous match never yields a row - the exchange is never picked silently, last-wins is gone'
+      $sel.ListingIds | Should -Match 'IN:NSE:INFY:EQ:EQUITY'
+      $sel.ListingIds | Should -Match 'IN:BSE:INFY:EQ:EQUITY'
+    }
+    # no match at all fails closed too
+    $none = & $invokeSelect $fnText @($ali) 'ISIN:INE009A01021:EQ'
+    $none.MatchCount | Should -Be 0
+    $none.Row | Should -BeNullOrEmpty
+    # the script's static contract: row found ONLY when exactly one match, the old inline last-wins
+    # loop is gone, the match count is recorded verbatim, and the gate leg is unchanged
+    $lines = @(Get-Content -LiteralPath $w10 | Where-Object { $null -ne $_ })
+    $text = ($lines -join [Environment]::NewLine)
+    $text | Should -Match '\$qRowFound = \(\$qMatchCount -eq 1\)' -Because 'row found requires exactly one match'
+    $text | Should -Not -Match 'foreach \(\$item in \$covItems\)' -Because 'the last-wins inline overwrite loop must not exist'
+    $text | Should -Match 'identitiesRowMatchCount = \$qMatchCount' -Because 'the summary records the match count verbatim (evidence, never interpretation)'
+    $text | Should -Match 'identitiesRowListingIds = \$qRowListingIds' -Because 'the summary records the observed listing ids verbatim for diagnostics'
+    $text | Should -Match 'convertTo-stlW10QualifyResponseSubject' -Because 'the POST leg parses the response through the shared subject extractor'
+  }
+
+  It 'W10-14: qualify response subject identity is extracted from the IRR {data, provenance} envelope verbatim - status/companyId/exchange/securityId recorded or honestly empty; never authorization' {
+    $w10 = Join-Path $PSScriptRoot '07-w10-mapping-qualify.ps1'
+    $tokens = $null
+    $errors = $null
+    $ast = [System.Management.Automation.Language.Parser]::ParseFile($w10, [ref]$tokens, [ref]$errors)
+    $fn = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -eq 'ConvertTo-StlW10QualifyResponseSubject' }, $true) | Where-Object { $null -ne $_ })
+    @($fn | Where-Object { $null -ne $_ }).Count | Should -Be 1 -Because 'the W10 script defines the shared subject extractor'
+    $fnText = ($fn | Where-Object { $null -ne $_ } | Select-Object -First 1).Extent.Text
+    $invokeSubject = {
+      param($Definition, $Body)
+      . ([scriptblock]::Create($Definition))
+      ConvertTo-StlW10QualifyResponseSubject -Body $Body
+    }
+    # the ACTUAL shape of an HTTP 200 answer from /api/dhan/identity/qualify (sendJson in
+    # frontend/server/market-data/dhanIdentityTransport.ts): the IPD outcome is nested under data
+    $envelope = '{"data":{"status":"QUALIFIED","securityIdentity":{"securityId":"ISIN:INE009A01021:EQ","isin":"INE009A01021","series":"EQ","isinAuthority":"NON_AUTHORITATIVE"},"companyId":"IN:CIN:L85110KA1981PLC013115","exchange":"BSE","isinAuthority":"NON_AUTHORITATIVE"},"provenance":{"authority":"IPD","mode":"SNAPSHOT","dataVersion":"ipd-p4-identity-http"}}'
+    $r = & $invokeSubject $fnText $envelope
+    $r.ParsedOk | Should -Be $true
+    $r.Status | Should -Be 'QUALIFIED'
+    $r.CompanyId | Should -Be 'IN:CIN:L85110KA1981PLC013115'
+    $r.SecurityId | Should -Be 'ISIN:INE009A01021:EQ'
+    $r.Exchange | Should -Be 'BSE' -Because 'the exchange echoed by the transport is recorded verbatim for the request-binding check'
+    # bare IPD body (no envelope) is accepted too
+    $rawIpd = '{"status":"QUALIFIED","securityIdentity":{"securityId":"ISIN:INE009A01021:EQ","isin":"INE009A01021","series":"EQ","isinAuthority":"NON_AUTHORITATIVE"},"companyId":"IN:CIN:L85110KA1981PLC013115","exchange":"NSE","isinAuthority":"NON_AUTHORITATIVE"}'
+    $r2 = & $invokeSubject $fnText $rawIpd
+    $r2.ParsedOk | Should -Be $true
+    $r2.Status | Should -Be 'QUALIFIED'
+    $r2.Exchange | Should -Be 'NSE'
+    # a NON-qualified outcome (e.g. UNRESOLVED) is recorded verbatim, not treated as an error or a pass
+    $unresolved = '{"data":{"status":"UNRESOLVED","reason":"MISSING_P04_CORRESPONDENCE","details":"no listing row for the requested isin"},"provenance":{"authority":"IPD","mode":"SNAPSHOT","dataVersion":"ipd-p4-identity-http"}}'
+    $r3 = & $invokeSubject $fnText $unresolved
+    $r3.ParsedOk | Should -Be $true
+    $r3.Status | Should -Be 'UNRESOLVED'
+    $r3.CompanyId | Should -Be ''
+    $r3.SecurityId | Should -Be ''
+    # unparseable bodies yield ParsedOk=false with empty fields - never a guess
+    $r4 = & $invokeSubject $fnText 'not json{'
+    $r4.ParsedOk | Should -Be $false
+    $r4.Status | Should -Be ''
+    $r5 = & $invokeSubject $fnText ''
+    $r5.ParsedOk | Should -Be $false
+    # envelope with an outcome missing securityIdentity: status/companyId still recorded, SecurityId empty
+    $r6 = & $invokeSubject $fnText '{"data":{"status":"QUALIFIED","companyId":"IN:CIN:L85110KA1981PLC013115"},"provenance":{"authority":"IPD"}}'
+    $r6.ParsedOk | Should -Be $true
+    $r6.Status | Should -Be 'QUALIFIED'
+    $r6.SecurityId | Should -Be ''
+    # script-level contract: the POST leg records the extracted evidence verbatim, the census and the
+    # 2xx-only gate are unchanged, and no third assignment to $qualifySucceeded exists
+    $lines = @(Get-Content -LiteralPath $w10 | Where-Object { $null -ne $_ })
+    $text = ($lines -join [Environment]::NewLine)
+    $text | Should -Match 'qualifyResponseStatus = \$qualifyResponseStatus' -Because 'the summary records the response status verbatim'
+    $text | Should -Match 'qualifyResponseCompanyId = \$qualifyResponseCompanyId' -Because 'the summary records the response companyId verbatim (the subject identity)'
+    $text | Should -Match 'qualifyResponseSecurityId = \$qualifyResponseSecurityId' -Because 'the summary records the response securityIdentity.securityId verbatim'
+    $text | Should -Match 'qualifyResponseExchange = \$qualifyResponseExchange' -Because 'the summary records the echoed exchange verbatim'
+    $text | Should -Match 'ConvertTo-StlW10QualifyResponseSubject -Body' -Because 'the POST leg parses through the shared extractor'
+    $text | Should -Match '\$qualifySucceeded = \(\$q\.Status -ge 200 -and \$q\.Status -lt 300\)' -Because 'success remains 2xx-only; the subject extraction never feeds it'
+    $text | Should -Match 'authorisedInputs = 53' -Because 'the census of record is unchanged'
+    $text | Should -Match 'requiredInputs = 115' -Because 'the required-input census is unchanged'
+  }
+
 }

@@ -725,6 +725,10 @@ Files modified: `STL-HELPERS.psm1` (central), `00-preflight.ps1`, `01-w02-concur
   Arena static: parser 0 error nodes; all 11 contract patterns emulated green; listing parser
   emulated 8/8; fixture extraction yields isin=INE009A01021 exchange=NSE symbol=INFY.
   Host Pester + single Windows W10 execution pending — not claimed.
+  (2026-12-02 update: suite is now 14 Its — W10-10's invocation defect fixed (dot-source the
+  AST-extracted definition, then call it); W10-13 fail-closed exchange-row selection and W10-14
+  envelope-aware subject-identity extraction added after STL-07-W10-20261202T194923Z; see PR #680.
+  Host Pester for the new Its remains pending — not claimed.)
 
 ## 6x. W03/W04 evidence readback — Read-StlJson pipeline-shape regression (host Pester 5.7.1 run: 26 passed / 7 failed; W16 suite 13/13)
 

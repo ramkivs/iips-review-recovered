@@ -107,7 +107,11 @@ function Test-StlW11Capture {
   $capturedAtOk = ($capturedAt -ne '' -and [datetime]::TryParse($capturedAt, [ref]$parsedCapturedAt))
 
   $holdingsRaw = Get-StlProp -Object $firstView -Name 'holdings'
-  $holdings = @(ConvertTo-StlJsonArray -Value $holdingsRaw)
+  # ConvertTo-StlJsonArray emits the hydrated collection as ONE pipeline item.
+  # Wrapping that item in @() manufactures a 1-element outer array whose sole element is the
+  # collection itself; every securityIdentity/symbol read on it collapses and the INFY census
+  # finds zero (STL-09-W11-20261202T182258Z). Hydrate directly, like the rest of the file.
+  $holdings = ConvertTo-StlJsonArray -Value $holdingsRaw
   $infyCount = 0
   $infyIndex = -1
   $infySymbol = ''
@@ -246,9 +250,9 @@ function Test-StlW11ExecutionReport {
   $executionsRaw = Get-StlProp -Object $report -Name 'executions'
   $holdingsRaw = Get-StlProp -Object $report -Name 'holdings'
   $arraysOk = ($refusalsRaw -is [System.Array] -and $executionsRaw -is [System.Array] -and $holdingsRaw -is [System.Array])
-  $refusals = @(ConvertTo-StlJsonArray -Value $refusalsRaw)
-  $executions = @(ConvertTo-StlJsonArray -Value $executionsRaw)
-  $holdings = @(ConvertTo-StlJsonArray -Value $holdingsRaw)
+  $refusals = ConvertTo-StlJsonArray -Value $refusalsRaw
+  $executions = ConvertTo-StlJsonArray -Value $executionsRaw
+  $holdings = ConvertTo-StlJsonArray -Value $holdingsRaw
   $summary = Get-StlProp -Object $report -Name 'summary'
   $summaryHoldings = 0; $summaryExecuted = 0; $summaryRefused = 0
   $summaryHoldingsOk = [int]::TryParse(('' + (Get-StlProp -Object $summary -Name 'holdings')), [ref]$summaryHoldings)
@@ -257,8 +261,8 @@ function Test-StlW11ExecutionReport {
   $enginesExecutedRaw = Get-StlProp -Object $summary -Name 'enginesExecuted'
   $enginesRefusedRaw = Get-StlProp -Object $summary -Name 'enginesRefused'
   $summaryArraysOk = ($enginesExecutedRaw -is [System.Array] -and $enginesRefusedRaw -is [System.Array])
-  $enginesExecuted = @(ConvertTo-StlJsonArray -Value $enginesExecutedRaw)
-  $enginesRefused = @(ConvertTo-StlJsonArray -Value $enginesRefusedRaw)
+  $enginesExecuted = ConvertTo-StlJsonArray -Value $enginesExecutedRaw
+  $enginesRefused = ConvertTo-StlJsonArray -Value $enginesRefusedRaw
   $summaryCountsOk = ($summaryHoldingsOk -and $summaryExecutedOk -and $summaryRefusedOk -and $summaryHoldings -eq 1 -and $summaryExecuted -ge 0 -and $summaryRefused -ge 0 -and ($summaryExecuted + $summaryRefused) -eq 1)
   $holdingOk = $false
   $holdingOutcome = ''
@@ -278,7 +282,7 @@ function Test-StlW11ExecutionReport {
     $holdingOutcome = '' + (Get-StlProp -Object $resultHolding -Name 'outcome')
     $holdingEngine = '' + (Get-StlProp -Object $resultHolding -Name 'engineId')
     $holdingCodesRaw = Get-StlProp -Object $resultHolding -Name 'codes'
-    $holdingCodes = @(ConvertTo-StlJsonArray -Value $holdingCodesRaw)
+    $holdingCodes = ConvertTo-StlJsonArray -Value $holdingCodesRaw
     $holdingCodesArrayOk = ($holdingCodesRaw -is [System.Array])
     $captureHoldingIndex = [int](Get-StlProp -Object $Capture -Name 'InfyHoldingIndex')
     $holdingOk = ($indexParsed -and $holdingIndex -eq $captureHoldingIndex -and $holdingIssuer -ceq $ExpectedIssuerId -and $holdingSecurity -ceq $ExpectedSecurityId -and $holdingIsin -ceq 'INE009A01021' -and $holdingSeries -ceq 'EQ' -and $holdingIdentityState -ceq 'RESOLVED' -and $holdingBasis -ceq 'ISIN')
@@ -298,13 +302,13 @@ function Test-StlW11ExecutionReport {
     $refusalIndex = 0
     $refusalIndexParsed = [int]::TryParse(('' + (Get-StlProp -Object $refusal -Name 'holdingIndex')), [ref]$refusalIndex)
     $fieldRefusalsRaw = Get-StlProp -Object $refusal -Name 'fieldRefusals'
-    $fieldRefusals = @(ConvertTo-StlJsonArray -Value $fieldRefusalsRaw)
+    $fieldRefusals = ConvertTo-StlJsonArray -Value $fieldRefusalsRaw
     $fieldRefusalsOk = ($fieldRefusalsRaw -is [System.Array] -and $fieldRefusals.Count -gt 0)
     foreach ($fieldRefusal in $fieldRefusals) {
       $fieldName = '' + (Get-StlProp -Object $fieldRefusal -Name 'field')
       $fieldOutcome = '' + (Get-StlProp -Object $fieldRefusal -Name 'outcome')
       $fieldCodesRaw = Get-StlProp -Object $fieldRefusal -Name 'codes'
-      $fieldCodes = @(ConvertTo-StlJsonArray -Value $fieldCodesRaw)
+      $fieldCodes = ConvertTo-StlJsonArray -Value $fieldCodesRaw
       if ($fieldName.Trim() -eq '' -or $fieldOutcome.Trim() -eq '' -or $fieldCodesRaw -isnot [System.Array] -or $fieldCodes.Count -eq 0) { $fieldRefusalsOk = $false }
       foreach ($fieldCode in $fieldCodes) { if (('' + $fieldCode).Trim() -eq '') { $fieldRefusalsOk = $false } }
     }
@@ -343,7 +347,7 @@ function Test-StlW11ExecutionReport {
     $requestId = '' + (Get-StlProp -Object $execution -Name 'requestId')
     $inputs = Get-StlProp -Object $execution -Name 'inputs'
     $inputLineageRaw = Get-StlProp -Object $execution -Name 'inputLineage'
-    $inputLineage = @(ConvertTo-StlJsonArray -Value $inputLineageRaw)
+    $inputLineage = ConvertTo-StlJsonArray -Value $inputLineageRaw
     $inputCount = 0
     if ($null -ne $inputs) { $inputCount = $inputs.PSObject.Properties.Count }
     $lineageOk = ($inputLineageRaw -is [System.Array] -and $inputLineage.Count -gt 0 -and $inputCount -gt 0)
@@ -470,7 +474,7 @@ function Test-StlW11W10IdentityBinding {
     [ValidateNotNullOrEmpty()][string]$ExpectedListingId = 'IN:NSE:INFY:EQ:EQUITY'
   )
   $itemsRaw = Get-StlProp -Object $IdentityReport -Name 'items'
-  $items = @(ConvertTo-StlJsonArray -Value $itemsRaw)
+  $items = ConvertTo-StlJsonArray -Value $itemsRaw
   $targetSecurity = '' + (Get-StlProp -Object $Capture -Name 'InfySecurityId')
   $matchCount = 0
   $issuerId = ''
@@ -478,6 +482,7 @@ function Test-StlW11W10IdentityBinding {
   $listingId = ''
   $isin = ''
   $symbol = ''
+  $issuerKeyBasis = ''
   foreach ($item in $items) {
     $raw = Get-StlProp -Object $item -Name 'raw'
     $rawSecurity = '' + (Get-StlProp -Object $raw -Name 'securityIdentity.securityId')
@@ -489,6 +494,7 @@ function Test-StlW11W10IdentityBinding {
       $issuerId = '' + (Get-StlProp -Object $binding -Name 'issuerId')
       $securityId = '' + (Get-StlProp -Object $binding -Name 'securityId')
       $listingId = '' + (Get-StlProp -Object $binding -Name 'listingId')
+      $issuerKeyBasis = '' + (Get-StlProp -Object $binding -Name 'issuerKeyBasis')
     }
   }
   $ok = ($matchCount -eq 1 -and $isin -ceq 'INE009A01021' -and $symbol -ceq 'INFY' -and $issuerId -ceq $ExpectedIssuerId -and $securityId -ceq $ExpectedSecurityId -and $listingId -ceq $ExpectedListingId)
@@ -496,6 +502,7 @@ function Test-StlW11W10IdentityBinding {
     Ok = $ok
     MatchCount = $matchCount
     IssuerId = $issuerId
+    IssuerKeyBasis = $issuerKeyBasis
     SecurityId = $securityId
     ListingId = $listingId
     Isin = $isin
@@ -517,6 +524,8 @@ function Test-StlW11W10Qualification {
   $identityOk = [bool](Get-StlProp -Object $IdentityBinding -Name 'Ok')
   $issuerOk = (('' + (Get-StlProp -Object $IdentityBinding -Name 'IssuerId')) -ceq $ExpectedIssuerId)
   $summarySubjectOk = ($summaryPortfolioId -ne '' -and $summaryPortfolioId -ceq $capturePortfolioId -and $resolvedSecurityId -ceq $captureSecurityId)
+  $qualifyResponseCompanyId = '' + (Get-StlProp -Object $Summary -Name 'qualifyResponseCompanyId')
+  $identitiesBindingIssuerId = '' + (Get-StlProp -Object $Summary -Name 'identitiesBindingIssuerId')
   $requestIsin = '' + (Get-StlProp -Object $Summary -Name 'qualifyRequestIsin')
   $requestExchange = '' + (Get-StlProp -Object $Summary -Name 'qualifyRequestExchange')
   $requestSymbol = '' + (Get-StlProp -Object $Summary -Name 'qualifyRequestSymbol')
@@ -555,6 +564,9 @@ function Test-StlW11W10Qualification {
     PortfolioId = $summaryPortfolioId
     ResolvedSecurityId = $resolvedSecurityId
     IssuerId = '' + (Get-StlProp -Object $IdentityBinding -Name 'IssuerId')
+    IssuerKeyBasis = '' + (Get-StlProp -Object $IdentityBinding -Name 'IssuerKeyBasis')
+    SummaryBindingIssuerId = $identitiesBindingIssuerId
+    QualifyResponseIssuerId = $qualifyResponseCompanyId
     CaptureId = $w10CaptureId
     CapturedRevision = $(if ($w10RevisionParsed) { $w10Revision } else { $null })
     AuthorisedInputs = $(if ($authorisedParsed) { $authorised } else { $null })
@@ -682,8 +694,8 @@ try {
       if ($w10Evidence.Ok) {
         $w10Identity = Test-StlW11W10IdentityBinding -IdentityReport $w10Evidence.IdentityReport -Capture $captureValidation
         $w10Qualification = Test-StlW11W10Qualification -Summary $w10Evidence.Summary -IdentityBinding $w10Identity -Capture $captureValidation
-        Add-StlCheck -Id 'w10-infosys-issuer-binding' -Ok $w10Identity.Ok -Detail ('W10 route binds the captured INFY identity to Infosys issuer=' + $w10Identity.IssuerId + ', security=' + $w10Identity.SecurityId + ', listing=' + $w10Identity.ListingId) -Checks $checks
-        Add-StlCheck -Id 'w10-qualification-subject' -Ok ($w10Qualification.SubjectOk -and $w10Qualification.CountsOk) -Detail ('W10 qualification request and counts are for the captured portfolio/INFY issuer; authorized=' + $w10Qualification.AuthorisedInputs + '/' + $w10Qualification.RequiredInputs) -Checks $checks
+        Add-StlCheck -Id 'w10-infosys-issuer-binding' -Ok $w10Identity.Ok -Detail ('W10 route binds the captured INFY identity to Infosys issuer=' + $w10Identity.IssuerId + ' (issuerBasis=' + $w10Identity.IssuerKeyBasis + '), security=' + $w10Identity.SecurityId + ', listing=' + $w10Identity.ListingId + ' (governed O1 basis: CIN expected; an EQUITY_ISIN-basis runtime roster does not satisfy this binding)') -Checks $checks
+        Add-StlCheck -Id 'w10-qualification-subject' -Ok ($w10Qualification.SubjectOk -and $w10Qualification.CountsOk) -Detail ('W10 qualification request and counts are for the captured portfolio/INFY issuer; authorized=' + $w10Qualification.AuthorisedInputs + '/' + $w10Qualification.RequiredInputs + ' bindingIssuer=' + $w10Qualification.SummaryBindingIssuerId + ' qualifyResponseIssuer=' + $w10Qualification.QualifyResponseIssuerId + ' revisionBound=' + $w10Qualification.RevisionOk) -Checks $checks
         if (-not $w10Identity.Ok -or -not $w10Qualification.SubjectOk -or -not $w10Qualification.CountsOk) {
           $result = 'BLOCKED'
           $diagnostics.Add('latest W10 package does not establish a valid Infosys qualification subject and authorised-input census for the captured INFY row; no W11 runner was invoked.')
