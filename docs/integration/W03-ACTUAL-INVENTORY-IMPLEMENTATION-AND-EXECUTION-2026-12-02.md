@@ -329,6 +329,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\windows\collect-repo
 That adds the two things the replay cannot: the store's own bytes (including a `-wal` holding
 not-yet-checkpointed artifacts) and the provenance-digest linkage. It is additive, not a correction.
 
+**Update 2026-12-03 — the host path (A) was executed and archived.** This record describes path **B** (the sealed API replay) in detail. Path **A** subsequently ran on the owner's Windows host: `w03-reports-inventory-20261202T204111Z-3d6a2aca`, `INVENTORY_COLLECTED`, 4 rows / 4 persisted / 4 chains / 0 broken, `RECONCILED_AGAINST_CAPTURE` via `EXACT_CAPTURE` at captured revision **1** with **0** exact portfolio-and-revision matches. Its package `W03-HOST-INVENTORY-20261202T204111Z-3D6A2ACA` is sealed (5/5) and archived on `main` by commit `1feb0034`; the two sanitized files recompute to the digests supplied before publication (`50efb5cd…4d49`, `aef7fd70…b755`), and they are the same values `result.json` records. Path A is the one that reads NP-04's own bytes, so it is the evidence this record's §8 "not established" list was waiting on for the store — but it is still not an acceptance and still does not show that any artifact was computed from the captured holdings. Both packages stay; neither replaces the other. Full facts: tracker §16.385 ¶7b.
+
 **W03 disposition for this record.** The portfolio half rests on the published host execution
 `STL-02-W03-20261125T100309Z` (PASS, manifest 9/9, revision 4 / 65 holdings, digest verified three ways). The
 Reports half is now inventoried and reconciled to that revision by execution. Both halves are therefore
