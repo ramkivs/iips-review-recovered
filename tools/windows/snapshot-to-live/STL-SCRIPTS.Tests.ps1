@@ -378,7 +378,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $fx = Join-Path $PSScriptRoot 'tests\fixtures\w04'
     $multi = Join-Path $fx 'captures-rev5-multi'
     $captureDir = Join-Path $multi 'w11-dep1-capture-20261203T122724Z-e2a3247e'
-    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @($multi, $captureDir, (Join-Path $captureDir 'SANITIZED-SUMMARY'), (Join-Path $captureDir 'LOCAL-ONLY-DO-NOT-PUBLISH')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
+    $cur = Find-StlAcceptedCaptureOfRecord -SearchRoots @($multi, $captureDir, (Join-Path $captureDir 'SANITIZED-SUMMARY'), (Join-Path $captureDir 'EXACT')) -CaptureId 'e2a3247e-064a-4733-9d00-4197bea2b47f' -CaptureIdPrefix 'e2a3247e' -ExpectedRevision 5
     $cur.Found | Should -Be $true -Because 'representations of one capture are the same capture of record, not ambiguous evidence'
     $cur.CaptureId | Should -Be 'e2a3247e-064a-4733-9d00-4197bea2b47f'
     $cur.Revision | Should -Be 5
