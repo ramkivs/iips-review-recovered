@@ -50,6 +50,58 @@ When Phase C is separately authorized for implementation in `ramkivs/iips-review
 - `IRR-AC-04` (`D-4.7` Report Reproducibility): Persisted `NP-04` report artifacts embed full `HistoricalPriceEvidence` (`observations`, `observationDigest`, `sourceIdentity`, `adjustment`, `baselineManifestSha256`/`compositeGeneration`, `responseDigest`), validate offline via `GET /api/reports/artifacts/:reportId` with EquiCore stopped, and diff accurately across `v1` vs `v2` in `W16`.
 - `IRR-AC-05` (CI & Windows): All IRR `CI`, `CAP-03`, and `Windows` checks pass, plus Windows loopback end-to-end test between live `serving.iips_serve` (over `M2`) and IRR Node server.
 
+### 2.2 IRR-AC-05 acceptance disposition — 2026-12-05
+
+**IRR-AC-05 — ACCEPTED WITH RECORDED QUALIFICATION.** This is the sole owner's
+acceptance disposition for this criterion, recorded on the owner's direction after review of the
+Windows execution and the applicable checks. The criterion in §2.1 remains unchanged. This
+addendum does not establish acceptance of IRR-AC-01–04 or change Phase B or Phase C authority.
+Earlier records describing IRR-AC-05 as not satisfied reflect the status before this disposition.
+
+| Accepted evidence | Result and basis |
+|---|---|
+| EquiCore health | **PASS** — owner capture: HTTP 200, service `iips-equicore-historical`, M2 manifest and response digest reported. |
+| IRR transport health | **PASS** — owner capture: HTTP 200, `READY`, reachable and `digestVerified: true`. |
+| Direct EquiCore historical bars | **PASS** — HTTP 200; one RELIANCE `INE002A01018` / `EQ` observation for 2024-07-05, close `3177.25`; canonical response digest `f408c8e9bede1bba973c79c65b514be9b4c4bcf66f378f9b8bc9264bc9ecc5f4` matches the response and header. |
+| IRR historical bars | **PASS** — HTTP 200; matching observation, M2 provenance and response digest, `digestVerified: true`, no blending or fallback. |
+| Windows live loopback E2E | **PASS** — owner capture and owner-supplied startup/process records corroborate the `serving.iips_serve` and IRR Node entry points, M2 package/state arguments, loopback listeners and successful requests. |
+| Physical M2 full verification | **PASS** — owner capture reports `verify-01`–`verify-07`, full verification and exit 0; manifest `e7c7e4c8271f3a1c8ef42d76b926fe048a8997a342c92d89819eecd79e73b9dc` matches the service health and IRR provenance. |
+| Capture checksums | **PASS** — owner-supplied verification reports all 17 manifest entries matched. The raw private capture is owner-held; it is not committed here. The reproduced bars body and canonical digest were independently recomputed during review. |
+| IRR CI, focused Windows and CAP-03 checks | **PASS for their accepted tested scopes**, subject to the qualification below. |
+
+**Recorded qualification — not exact-SHA execution.** The IRR capture revision was
+`92cc4eeee82caabf2f56c854de980fc90a7a12af`. The accepted earlier CI, Windows and CAP-03
+runs did **not** execute at that exact SHA. Applicability is accepted based on review of the tested
+scopes and unchanged relevant inputs, not an assertion that checks ran at the capture SHA:
+
+- IRR frontend CI and focused Windows checks at
+  `4747bdcb66109b95e59ebf396896da2d64c3e458`: [CI](https://github.com/ramkivs/iips-review-recovered/actions/runs/47117344872)
+  and [Windows](https://github.com/ramkivs/iips-review-recovered/actions/runs/47117345344).
+  The inspected `frontend`, `.ci`, related platform source and respective workflow inputs were
+  unchanged; the Windows job is limited to its SQLite, local IPC and child-process groups.
+- CAP-03 PowerShell controlled fixtures at `fc2e609a5dbdd7194bcca985b9a671ac9dbb35d4`:
+  [run](https://github.com/ramkivs/iips-review-recovered/actions/runs/41313169705).
+  The inspected fixture script, referenced inputs and workflow were unchanged; it is not a new
+  P-1/S2 execution.
+- CAP-03 IRR static checks at `c7c99f473fa02510585361423d26de8d27359835`:
+  [run](https://github.com/ramkivs/iips-review-recovered/actions/runs/47507224202).
+  The four intervening IRR-AC-05 handoff/tool paths were outside the inspected trigger and
+  validator inputs. The changed-file whitespace step was specific to that earlier run.
+
+**Provenance boundary.** Startup logs and process inspection corroborate the entry points,
+listener PIDs and package/state arguments; they are accepted together with the owner's statement
+that the provided startup steps were followed. They do **not** prove that all bytes loaded by
+already-running processes are identical to later captured working-tree hashes. In particular, the
+IRR Node process predates the capture revision's merge; the EquiCore worktree was dirty, and its
+recorded `iips_serve.py` hash `c4351cdc77030148bd4787a50cac74757756178a9c78d202f9740d1f7f3067c9`
+was collected after process start. Review reproduced that hash by applying the reviewed pruning
+patch to the recorded original source, but that comparison is not proof of loaded bytes. The
+process/package startup corroboration and exact loaded-source provenance are distinct.
+
+The acceptance is based on the owner-supplied capture, checksum and startup information and the
+reviewed GitHub check records; it does not imply Arena executed the Windows procedure. Do not
+publish the private responses or secrets as part of this record.
+
 ---
 
 ## 3. Recorded EquiCore Owner Approvals (`EC-DEC-01` – `EC-DEC-04`) & Strict Repository Ownership
