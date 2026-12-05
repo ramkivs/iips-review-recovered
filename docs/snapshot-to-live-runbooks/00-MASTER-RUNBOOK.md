@@ -116,10 +116,10 @@ Genuine evidence-package dependencies (`Deps`) declared by the driver — a depe
 | 3 | W04 | 0 | cross-reconciles against a step-02 capture only when one exists |
 | 4 | W06 | 0, 2 | captured revision/census bounds the per-identity call budget |
 | 5 | W05 | 0, 2 | bundle reconciliation |
-| 6 | W09 | 0 | produces its own fresh capture — independent of 02 |
-| 7 | W10 | 0, 2 | census cross-reference |
+| 6 | W09 | 0 | produces its own fresh capture — independent of 02; **2026-12-03 host run `STL-06-W09-20261203T200358Z` PASS / `CONSISTENT_CAPTURE` at capture `28298bb7-49df-4247-9eab-b5991216a75d`, revision 5, manifest 14/14 (operator-reported)** |
+| 7 | W10 | 0, 2 | census cross-reference; **2026-12-03 host run `STL-07-W10-20261203T200755Z` 53/115 authorized / 62 unauthorized / `NOT SUFFICIENT`, bound to the same capture and revision** |
 | 8 | W13 | 2, 4, 6 | exact capture + W06 observations are genuine inputs |
-| 9 | W11 | default **6, 7** — Step-06 capture plus verified W10 evidence that the resolved Infosys issuer remains insufficient; no runner when qualified/unverifiable. `-AttemptActualExecution` uses **2, 4, 5, 6, 7** with W10 bound to the exact captured revision and sufficient authorization |
+| 9 | W11 | default **6, 7** — Step-06 capture plus verified W10 evidence that the resolved Infosys issuer remains insufficient; no runner when qualified/unverifiable. `-AttemptActualExecution` uses **2, 4, 5, 6, 7** with W10 bound to the exact captured revision and sufficient authorization. **2026-12-03 host refusal `STL-09-W11-20261203T201021Z`: `REFUSAL_RECORDED` / `QUALIFICATION_NOT_QUALIFIED` / `executions: []`, same capture and revision; not actual execution or acceptance** |
 | 10 | W15 | 0 | independent: API + reports context 200; script must run in the startup-loaded operator window so the CLI children inherit the env and the script can forward `--db`/`--owner-carrier`/`--data-root` (chain: `--issuer` + `--db`/`--owner-carrier`, never `--data-root`) as explicit flags; no env-file inspection in the script |
 | 11 | W16 | 4, 6, 8 | observations + read cycles + W13 report are genuine inputs; **09/10 are OptionalDeps** — W16 does not hard-require W15 readback (runner `--reports-artifacts`/`--w11-report` legs are optional, recorded absent when missing) |
 | 12 | W17 | 0, 6, 8 | capture ref + W13 report decide badge consistency |
@@ -129,6 +129,37 @@ optionalDependencies, blockingSteps, ran, result, exitCode, timedOut, packageDir
 processes are launched **without** `-NoExit` (so results can be collected); only the driver
 itself is invoked with `-NoExit`. Driver overall result: `ALL-PASS` or `COMPLETE-WITH-NONPASS`
 (with per-result counts).
+
+## 2b. Completed 2026-12-03 W09 → W10 → W11 chain (operator-reported)
+
+These runs have already executed on the owner's Windows host. Arena reconciled the supplied
+results against accessible repository records; it did **not** access `G:` or re-execute the host
+workflows.
+
+| Step | Execution | Preserved result | Capture / revision |
+|---|---|---|---|
+| W09 | `STL-06-W09-20261203T200358Z` | PASS; `CONSISTENT_CAPTURE`; manifest 14/14 | `28298bb7-49df-4247-9eab-b5991216a75d` / **5** |
+| W10 | `STL-07-W10-20261203T200755Z` | **53/115 authorized, 62 unauthorized, `NOT SUFFICIENT`** | same capture / revision |
+| W11 | `STL-09-W11-20261203T201021Z` | `REFUSAL_RECORDED`; `QUALIFICATION_NOT_QUALIFIED`; `executions: []` | same capture / revision |
+
+W09's PASS does not remove W02/W03 acceptance prerequisites. The existing
+[W10 input-gap preparation record](../integration/W10-62-INPUT-GAP-DECISION-PREPARATION.md#host-execution-plan-conditional-not-executed)
+and [IRR issue #690](https://github.com/ramkivs/iips-review-recovered/issues/690) report package
+PASS and verified manifests for all three runs, but W10's preserved outcome is `NOT SUFFICIENT`
+and W11's preserved outcome is `REFUSAL_RECORDED`. The W11 refusal is **not** actual execution or
+acceptance. **W10 remains NOT SUFFICIENT and W14 stays blocked on the W11 leg.**
+
+No published IPD package, manifest, hash, or handoff record for these executions or this capture
+was found in IPD `main@9f69e7b9b100e139a9b73fdcaf0531fedb540fcb`, its accessible branch/PR refs
+and history, releases, artifacts, or metadata. W10/W11 manifest verification and W09's 14/14 are
+operator-reported; package bytes and hashes remain unavailable repository-side. IPD
+[PR #157](https://github.com/ramkivs/iips-production-market-data/pull/157) (historical W11-DEP1,
+different capture) and [PR #261](https://github.com/ramkivs/iips-production-market-data/pull/261)
+(B/C closure, different captures) are supporting governance records, not evidence for this
+revision-5 capture. Canonical refs, the exact chain binding, and publication gaps are recorded in
+[`W09/W10/W11 host evidence-record reconciliation`](../integration/STL-W09-W10-W11-HOST-EVIDENCE-RECONCILIATION-2026-12-05.md)
+and tracker §16.389. Do not publish the exact owner-bound capture; publish only sanitized packages
+and verification metadata when supplied.
 
 ## 3. Evidence package structure (every step)
 
