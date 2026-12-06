@@ -196,9 +196,14 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // and G-2b maps materials archetype, so mapped-or-derived rises 80 -> 84.
     // G-2a band-free wiring (PA-PH-A-03, PA-PH-A-10): industrials and technology fcfYield -> the common
     // FCF_YIELD_MCAP_PCT derivation, utilities omEfficiency -> UM_OM_EFFICIENCY_PCT. 84 -> 87, 32 -> 29.
-    assert.equal(totals.requiredMappedOrDerived, 87);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 29);
-    assert.equal(totals.enginesWithNoStructuralBlocker, 2, 'Banking (with its declared closing-balance ratio gate) and Industrials (after the PA-PH-A-03 fcfYield wiring)');
+    // W11-DB (Batch 5 methodology, owner-approved 2026-12-04) wires the last eight no-method rows
+    // (HC-007, HC-012, hospitality ebitdaMargin/roic, consumer priceContribution/marginResilience/roic,
+    // technology evRevenue): 87 -> 95, 29 -> 21 (9 UNMAPPED + 12 CONFLICT).
+    assert.equal(totals.requiredMappedOrDerived, 95);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 21);
+    // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
+    // no structurally blocked required input: 2 -> 3.
+    assert.equal(totals.enginesWithNoStructuralBlocker, 3, 'Banking (closing-balance ratio gate), Healthcare (after HC-007/HC-012), Industrials');
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
     assert.equal(indArchetype?.status, 'MAPPED');

@@ -146,8 +146,9 @@ describe('S4-R6: the metric-gated slots are derived from the matrix, not from a 
       assert.ok(definition.minimumSourceClass === 'OPERATOR_ENTERED', `${id} declares its source floor`);
       assert.ok(definition.definition.length > 0);
     }
-    // 59 canonical metrics: G-1 added eight V6-gated metrics (none required by a SECTOR_METHODS entry yet).
-    assert.equal(METRIC_IDS.length, 59);
+    // 61 canonical metrics: G-1 added eight V6-gated metrics and W11-DB added two (PA 009 / PA 029); none is
+    // required by a SECTOR_METHODS entry yet.
+    assert.equal(METRIC_IDS.length, 61);
     // Thirty-five ids are defined (9 V1-V3 + 7 V4 Batch 2 + 11 V5 Batch 3 + 8 V6) and required by no method in SECTOR_METHODS.
     assert.deepEqual(
       METRIC_IDS.filter((id) => !declared.has(id)).sort(),
@@ -158,12 +159,14 @@ describe('S4-R6: the metric-gated slots are derived from the matrix, not from a 
         'BM_NNPA',
         'CM_MARKET_SHARE',
         'CM_NET_FLOWS',
+        'CM_PRICE_CONTRIBUTION_PCT',
         'CM_RECURRING_REVENUE_PCT',
         'EM_LIFTING_COST_USD_BOE',
         'EM_PRODUCTION_GROWTH_PCT',
         'EM_TRANSITION_MIX_PCT',
         'FCF_YIELD_MCAP_PCT',
         'FFO_TO_GROSS_DEBT_PCT',
+        'HC_RECURRING_REVENUE_PCT',
         'HM_ADR',
         'HM_GOP_MARGIN_PCT',
         'HM_LFL_REVPAR_GROWTH_PCT',

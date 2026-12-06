@@ -214,9 +214,10 @@ describe('V5 — schema constants, closed contracts, and V1–V4 backward preser
 
   test('V5 adds 11 metrics (total 51) + MINUTES unit while preserving V1–V4 metric sets', () => {
     assert.equal(METRICS_INTRODUCED_BY_V5.length, 11);
-    // The canonical registry is now 59 because Phase A added eight V6-gated metrics (PA-PH-A-21 / G-1).
+    // The canonical registry is now 61: Phase A added eight V6-gated metrics (PA-PH-A-21 / G-1) and W11-DB
+    // added two (PA 009 / PA 029). V5 still permits exactly its own 51.
     // V5 still permits exactly its own 51: the V6 additions are filtered out of every pre-V6 schema below.
-    assert.equal(METRIC_IDS.length, 59);
+    assert.equal(METRIC_IDS.length, 61);
     assert.equal(metricsPermittedBy(V1).length, 33);
     assert.equal(metricsPermittedBy(V2).length, 33);
     assert.equal(metricsPermittedBy(V3).length, 33);

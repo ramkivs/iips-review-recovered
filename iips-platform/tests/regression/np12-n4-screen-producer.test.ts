@@ -1243,6 +1243,25 @@ const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze
   'iips-platform/src/sector-engines/utilities/UtilitiesEngineV2.ts': '17cb0f3be793c656e78de45f5df2b2e88fa9104a',
 });
 const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS));
+
+/**
+ * W11-DB (Batch 5 methodology, owner-approved 2026-12-04) — the seven additive v3.0.0 files.
+ *
+ * The Batch 5 corrections live in frozen v1.0.0 scoring code, so they cannot be made by a mapping or a
+ * dataset (`PA-PH-A-00: Option A1`). The owner's implementation grant authorised a `v3.0.0` track; these
+ * are its only protected-surface additions, and no v1.0.0 file is touched. Pins are Git blob ids of the
+ * reviewed bytes, exactly like the Batch 4 group above.
+ */
+const A13_W11_DB_V3_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': 'f51ffedde0f6a9a3de9eee21e30fd4154df53291',
+  'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': 'ac117cd42a7357e72874d89e0571af4a85abc78e',
+  'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'f322239e0a71a23ba92944b91b950dd6b7966277',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f92cb33b7e5f36c0f099851ac87fce5fb25a09a6',
+  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '1808f67c4ca3b6729e418edd4483c7128630e6b3',
+  'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': '6034bd8c4169fbe672e0f50c8bc07e395236c6f6',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': 'a279501706889049023ec13e0b97d3d36264f894',
+});
+const A13_W11_DB_V3_ADDITIONS = Object.freeze(Object.keys(A13_W11_DB_V3_ADDITIONS_PINS));
 interface A13Policy {
   readonly baseline: string;
   readonly paths: readonly string[];
@@ -1281,6 +1300,8 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_INTEGRATION_UPDATES.length, 2, 'Part C §C.2 permits exactly 2 M-only integration files');
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
+  assert.equal(A13_W11_DB_V3_ADDITIONS.length, 7, 'W11-DB permits exactly 7 A-only v3.0.0 files');
+  assert.ok(A13_W11_DB_V3_ADDITIONS.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 
 function listProtectedChanges(repoRoot: string, policy: A13Policy = A13_POLICY, cached = false): A13Change[] {
@@ -1338,6 +1359,14 @@ function a13Violations(changes: A13Change[], blobIdOf: (path: string) => string 
       }
       continue;
     }
+    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_W11_DB_V3_ADDITIONS_PINS, path)) {
+      const approved = A13_W11_DB_V3_ADDITIONS_PINS[path];
+      const blob = blobIdOf(path);
+      if (blob !== approved) {
+        violations.push(`unapproved content of permitted W11-DB addition \"${path}\" (blob ${blob ?? 'missing'}, approved ${approved})`);
+      }
+      continue;
+    }
     if (status === 'M' && path === A13_RELEASE_NOTES_PATH && blobIdOf(path) === A13_RELEASE_NOTES_APPROVED_BLOB) continue;
     const integrationPin = A13_B4_INTEGRATION_UPDATES.find((p) => p.path === path);
     if (status === 'M' && integrationPin && blobIdOf(path) === integrationPin.approvedBlob) continue;
@@ -1368,6 +1397,13 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
       `A13 v2.0.0 addition ${addPath} must not exist at A13_BASELINE`,
     );
   }
+  for (const addPath of A13_W11_DB_V3_ADDITIONS) {
+    assert.equal(
+      a13Git(repoRoot, ['ls-tree', policy.baseline, '--', addPath]).trim(),
+      '',
+      `A13 v3.0.0 addition ${addPath} must not exist at A13_BASELINE`,
+    );
+  }
   const changes = [...listProtectedChanges(repoRoot, policy), ...listProtectedChanges(repoRoot, policy, true)];
   for (const path of a13Git(repoRoot, ['ls-files', '--others', '--exclude-standard', '-z', '--', ...policy.paths]).split('\0').filter(Boolean)) changes.push({ status: 'A', path });
   const unique = [...new Map(changes.map(c => [`${c.status}\0${c.path}`, c])).values()];
@@ -1381,12 +1417,13 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
     ...pinnedFileViolations(repoRoot, A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB),
     ...A13_B4_INTEGRATION_UPDATES.flatMap((pin) => pinnedFileViolations(repoRoot, pin.path, pin.approvedBlob)),
     ...A13_B4_V2_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_B4_V2_ADDITIONS_PINS[addPath])),
+    ...A13_W11_DB_V3_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_W11_DB_V3_ADDITIONS_PINS[addPath])),
     ...a13Violations(unique, p => workingFileBlobId(repoRoot, p)),
   ];
   assert.deepEqual(violations, [], `Protected surface violations vs ${A13_BASELINE}:\n  ${violations.join('\n  ')}`);
 }
 
-test('A13 Protected Surface: zero modifications to all 164 zero-delta protected files, CV-33 pins, and approved Batch 4 (2 M + 65 A) surface', () => {
+test('A13 Protected Surface: zero modifications to all 164 zero-delta protected files, CV-33 pins, and approved Batch 4 (2 M + 65 A) + W11-DB (7 A) surface', () => {
   assertA13ProtectedSurface(resolve(__dirname, '../../../'));
 });
 
@@ -1436,6 +1473,7 @@ function withA13Repository(run: (repoRoot: string) => void): void {
       [A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB],
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => [pin.path, pin.approvedBlob] as const),
       ...A13_B4_V2_ADDITIONS.map((p) => [p, A13_B4_V2_ADDITIONS_PINS[p]] as const),
+      ...A13_W11_DB_V3_ADDITIONS.map((p) => [p, A13_W11_DB_V3_ADDITIONS_PINS[p]] as const),
     ];
     for (const [path, blob] of approvedEntries) {
       mkdirSync(dirname(resolve(repo, path)), { recursive: true });
@@ -1460,6 +1498,7 @@ test('A13 Git control: exact approved release-note transition, adapter addition,
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => ({ status: 'M', path: pin.path })),
       { status: 'A', path: A13_ADAPTER_PATH },
       ...A13_B4_V2_ADDITIONS.map((p) => ({ status: 'A', path: p })),
+      ...A13_W11_DB_V3_ADDITIONS.map((p) => ({ status: 'A', path: p })),
       { status: 'M', path: A13_RELEASE_NOTES_PATH },
     ].sort((a, b) => a.path.localeCompare(b.path));
     assert.deepEqual(

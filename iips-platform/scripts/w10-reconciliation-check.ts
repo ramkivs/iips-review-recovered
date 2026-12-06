@@ -12,8 +12,8 @@
  *
  * WHAT IT ALSO PINS, because these are the numbers a reviewer would check first:
  *   - 116 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row);
- *   - 29 blocked (13 UNMAPPED + 16 CONFLICT) — the reds;
- *   - 2 engines with no structural blocker (sector.banking, sector.industrials).
+ *   - 21 blocked (9 UNMAPPED + 12 CONFLICT) — the reds, after W11-DB implemented the eight Batch 5 rows;
+ *   - 3 engines with no structural blocker (sector.banking, sector.healthcare, sector.industrials).
  *
  * USAGE. `npx tsx scripts/w10-reconciliation-check.ts [--csv=<path>]` — the argument exists so the
  * negative control in the document can run against a mutated copy without touching the committed one.
@@ -53,11 +53,11 @@ const clean = [...bySector.entries()].filter(([, v]) => v.blocked === 0).map(([k
 
 // ---- registry expectations -------------------------------------------------
 if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inputs, reconciliation says 116`);
-if (blocked.length !== 29) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 29`);
-if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 13) fail('registry UNMAPPED count is not 13');
-if (blocked.filter((m) => m.status === 'CONFLICT').length !== 16) fail('registry CONFLICT count is not 16');
-if (clean.join(',') !== 'sector.banking,sector.industrials') {
-  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + industrials`);
+if (blocked.length !== 21) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 21`);
+if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 9) fail('registry UNMAPPED count is not 9');
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 12) fail('registry CONFLICT count is not 12');
+if (clean.join(',') !== 'sector.banking,sector.healthcare,sector.industrials') {
+  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + healthcare + industrials`);
 }
 
 // ---- CSV ------------------------------------------------------------------
@@ -148,7 +148,7 @@ const summaryR = doc.match(/\| 🔴 RED \| \*\*(\d+)\*\*/);
 if (!summaryR || Number(summaryR[1]) !== csvCounts.R) fail('document summary RED count does not match the tables');
 
 console.log('W10 required-input reconciliation check');
-console.log(`  registry: 116 REQUIRED · ${required.length - blocked.length} authorised · ${blocked.length} blocked (13 UNMAPPED + 16 CONFLICT)`);
+console.log(`  registry: 116 REQUIRED · ${required.length - blocked.length} authorised · ${blocked.length} blocked (9 UNMAPPED + 12 CONFLICT)`);
 console.log(`  clean engines: ${clean.join(', ')}`);
 console.log(`  csv:      ${csvRows.length} rows · G ${csvCounts.G} / A ${csvCounts.A} / R ${csvCounts.R}`);
 console.log(`  document: ${tableRows.length} table rows · G ${docGreen} / A ${docAmber} / R ${docRed}`);

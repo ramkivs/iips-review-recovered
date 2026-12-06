@@ -27298,4 +27298,21 @@ Next free line: §16.437.
 - **Deliverables:** `docs/integration/W11-DA-B5-BATCH5-METHODOLOGY-DECISION-REPORT-2026-12-04.md`; `docs/integration/artifacts/w11-da-b5/batch5-inputs.json`; `iips-platform/scripts/w11-da-b5-check.ts`; and the corrected §3.3 of `docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md`.
 - **Boundaries:** no `G-3` tranche (Telecom included), no scoring band, no certification, no live qualification, no release work; PR **#699** stays **OPEN** and **unmerged**.
 
-Next free line: §16.443.
+## 16.443 W11-DB Batch 5 Methodology Implemented — 2026-12-04
+
+**Implementation record.** The owner approved all eight `W11-DA-B5` recommendations, `Q1`–`Q9` and the `v3.0.0` implementation grant. All eight inputs are implemented and tested; nothing is certified, qualified or released.
+
+- **Registry: 29 → 21 blocked.** `87 → 95` authorised REQUIRED inputs, `13 UNMAPPED + 16 CONFLICT` → `9 + 12`; colours `58 / 29 / 29` → `58 / 37 / 21`. The eight rows moved RED → **AMBER**, not GREEN, because their corrected behaviour sits in uncertified `v3.0.0` engines (`CR-7`).
+- **Three new closed derivations.** `RECEIVABLE_DAYS` (closing balance, policy-gated), `ROIC_PCT` (NOPAT ÷ closing invested capital, one definition serving hospitality `roic` and consumer `roic`), `MARGIN_RESILIENCE_INDEX` (`clamp(1 − population deviation ÷ mean, 0, 1)`, three-to-five periods) — the first multi-period derivation in `resolve.ts`. Derivation registry 20 → 23.
+- **Two new `V6` metrics.** `HC_RECURRING_REVENUE_PCT` (`[0,100]`) and `CM_PRICE_CONTRIBUTION_PCT` (`[−100,100]`, signed negative preserved); canonical metric registry 59 → 61, with V1–V5 permit counts unchanged at `33/33/33/40/51`.
+- **Three `v3.0.0` engines, zero `v1.0.0` edits.** `HealthcareScoreEngineV3` (reads `HC-007` once as days, `HC-012` alone, `NOT_APPLICABLE` + renormalisation), `HospitalityScoreEngineV3` (no `× 2`, `HM-011`/`HM-012`), `ConsumerScoreEngineV3` (`CM-005-roic`). Two additive calibrations ship `PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `certified: false`.
+- **Defect evidence is in the suite, both sides.** A 20 % EBITDA margin: v1.0.0 pillar 81 → v3.0.0 69. A 9 % ROIC: 90 → 60. Consumer 12 % vs 45 %: v1.0.0 both 79.5 → v3.0.0 70.5 vs 79.5.
+- **Technology needs no engine change.** `it-services` resolves the existing `EV_TO_TRAILING_EBITDA_X`; `software-saas`, `digital-platforms`, `internet-consumer-tech`, `semiconductors`, `electronics-hardware`, `cybersecurity`, `data-infrastructure` and `tech-enabled-services` are `NOT_APPLICABLE` until `Q9` declares their multiple family.
+- **A13 addendum.** `A13_W11_DB_V3_ADDITIONS_PINS`: **7** additive files, blob-pinned, asserted absent at baseline `5ca181c7`, `0 indexV3.ts` barrels. No v1.0.0 protected file moved.
+- **Totals and artefacts.** 116 REQUIRED · 95 authorised · 21 blocked · 3 engines with no structural blocker (banking, healthcare, industrials). Reconciled in `W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md` (+ CSV) and the regenerated `W10-ISSUER-TO-ENGINE-MAPPING-2026-11-12.md`; both checkers pass.
+- **Verified:** `npm run typecheck` clean; `npm test` **684 / 684**; `npm run test:iid` **1850 / 1850** (+33 new); `np12-n4` **51 / 51**; `w10-reconciliation-check` **PASS**; `w11-da-b5-check` **PASS** (122); `lint:rosters` **PASS** (19 rosters, 0 modified); `git diff --check` clean.
+- **Compatibility:** `70 / 70` Stage-2 pins, `8 / 8` `CERTIFIED_ENGINES_V2` `PENDING_VERIFICATION` with `liveQualificationAllowed: false`, `CURRENT_DATASET_SCHEMA = V5`, `PA-PH-A-13..15` `RESERVED`, `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, six sealed documents untouched, `v1.0.0` engines and calibrations byte-identical.
+- **Open:** certification of the three `v3.0.0` engines, explicit score ratification (`Q7`), the technology subsegment→multiple table (`Q9`), the `G-3` implementation queue (12 rows), and the two consumer rows (`fcfYield`, `peRatio`) that this grant did not cover.
+- **Boundaries:** no `G-3`, no Telecom or Materials work, no certification, no live qualification, no release; PR **#699** stays **OPEN** and **unmerged**.
+
+Next free line: §16.444.

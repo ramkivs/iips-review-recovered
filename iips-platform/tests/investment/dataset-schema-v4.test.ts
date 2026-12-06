@@ -97,8 +97,9 @@ describe('V4 — schema constants, closed vocabularies, and V3 bound-nil preserv
       'EM_LIFTING_COST_USD_BOE',
       'TM_TOP10_CUSTOMER_PCT',
     ]);
-    // 59 canonical metrics: G-1 added eight V6-gated metrics; V4 still permits exactly its own 40.
-    assert.equal(METRIC_IDS.length, 59);
+    // 61 canonical metrics: G-1 added eight V6-gated metrics and W11-DB added two more; V4 still permits
+    // exactly its own 40, so the historical permit count is unchanged.
+    assert.equal(METRIC_IDS.length, 61);
     assert.equal(metricsPermittedBy(V1).length, 33);
     assert.equal(metricsPermittedBy(V2).length, 33);
     assert.equal(metricsPermittedBy(V3).length, 33);

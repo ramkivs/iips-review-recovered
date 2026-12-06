@@ -169,14 +169,14 @@ describe('V6 — opt-in schema, closed additions, and V1–V5 backward preservat
   });
 
   test('the eight V6 metrics are registered but gated: V5 still permits exactly its own 51', () => {
-    assert.equal(METRICS_INTRODUCED_BY_V6.length, 8);
-    assert.equal(METRIC_IDS.length, 59);
+    assert.equal(METRICS_INTRODUCED_BY_V6.length, 10);
+    assert.equal(METRIC_IDS.length, 61);
     assert.equal(metricsPermittedBy(V1).length, 33);
     assert.equal(metricsPermittedBy(V2).length, 33);
     assert.equal(metricsPermittedBy(V3).length, 33);
     assert.equal(metricsPermittedBy(V4).length, 40);
     assert.equal(metricsPermittedBy(V5).length, 51);
-    assert.equal(metricsPermittedBy(V6).length, 59);
+    assert.equal(metricsPermittedBy(V6).length, 61);
     for (const metric of METRICS_INTRODUCED_BY_V6) {
       assert.equal(metricsPermittedBy(V5).includes(metric), false, `${metric} must not be permitted on V5`);
       assert.equal(metricsPermittedBy(V6).includes(metric), true, `${metric} must be permitted on V6`);

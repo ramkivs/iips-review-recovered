@@ -144,7 +144,10 @@ export type MetricId =
   | 'UM_OM_EFFICIENCY_PCT'
   | 'IN_ORDER_GROWTH_YOY_PCT'
   | 'PROJECT_RISK_EXPOSURE_PCT'
-  | 'IM_EXPENSE_RATIO_PCT';
+  | 'IM_EXPENSE_RATIO_PCT'
+  // ---- W11-DB additions (Batch 5 methodology, owner-approved 2026-12-04) ----
+  | 'HC_RECURRING_REVENUE_PCT'
+  | 'CM_PRICE_CONTRIBUTION_PCT';
 
 export interface MetricDefinition {
   readonly id: MetricId;
@@ -231,6 +234,10 @@ export const OPERATING_METRICS: Readonly<Record<MetricId, MetricDefinition>> = O
   IN_ORDER_GROWTH_YOY_PCT: def('IN_ORDER_GROWTH_YOY_PCT', 'Order growth', 'Industrials', 'PERCENT', null, null, 'COMPUTED_FROM_STATEMENTS', '100 × (IN_ORDER_INTAKE_t − IN_ORDER_INTAKE_t−1) ÷ IN_ORDER_INTAKE_t−1 on the approved order-intake basis: binding order value, net of cancellations, consolidated (PA-PH-A-11)'),
   PROJECT_RISK_EXPOSURE_PCT: def('PROJECT_RISK_EXPOSURE_PCT', 'Project risk exposure', 'Industrials', 'PERCENT', null, null, 'COMPUTED_FROM_STATEMENTS', '100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS; applicable strictly to eandc/epc (PA-PH-A-16)'),
   IM_EXPENSE_RATIO_PCT: def('IM_EXPENSE_RATIO_PCT', 'Insurance expense ratio', 'Insurance', 'PERCENT', null, null, 'OPERATOR_ENTERED', '(Operating expenses + commission) ÷ gross written premium × 100 on the IRDAI Total EoM basis (L-22 life / NL-30 non-life) (PA-PH-A-07)'),
+  // ---- W11-DB (Batch 5). Ranges are declared because the ruling fixes the admissible interval;
+  // no score band is implied by a range.
+  HC_RECURRING_REVENUE_PCT: def('HC_RECURRING_REVENUE_PCT', 'Recurring revenue share (healthcare)', 'Healthcare', 'PERCENT', 0, 100, 'OPERATOR_ENTERED', 'Share of consolidated revenue that recurs by contract or chronic-therapy basis; applicable only to subsectors with a disclosed recurring base and NOT_APPLICABLE to acute hospitals (W11-DB / PA 009)'),
+  CM_PRICE_CONTRIBUTION_PCT: def('CM_PRICE_CONTRIBUTION_PCT', 'Price contribution to revenue growth', 'Consumer', 'PERCENT', -100, 100, 'OPERATOR_ENTERED', '100 × (revenue growth − volume growth) ÷ revenue growth, both legible from the issuer’s own disclosed growth basis for the same consolidated period; a price-plus-mix residual, signed negative preserved, refused when volume growth is undisclosed or revenue growth ≤ 0 (W11-DB / PA 029)'),
 });
 
 export const METRIC_IDS = Object.keys(OPERATING_METRICS) as readonly MetricId[];
@@ -264,9 +271,10 @@ export const METRICS_INTRODUCED_BY_V5: readonly MetricId[] = Object.freeze([
 /**
  * Operating metrics introduced by dataset schema V6 (Phase A). V1–V5 datasets may not carry them.
  *
- * These eight are the metrics the Phase A rulings added (`PA-PH-A-03`, `-04`, `-05`, `-07`, `-09`,
- * `-10`, `-11`, `-16`). V6 is opt-in, so `CURRENT_DATASET_SCHEMA` stays V5 and a V5 dataset still
- * permits exactly the 51 metrics it always did.
+ * The first eight are the metrics the Phase A rulings added (`PA-PH-A-03`, `-04`, `-05`, `-07`,
+ * `-09`, `-10`, `-11`, `-16`); the last two were added by W11-DB (`PA 009`, `PA 029`) when the owner
+ * approved the Batch 5 methodology. V6 is opt-in, so `CURRENT_DATASET_SCHEMA` stays V5 and a V5
+ * dataset still permits exactly the 51 metrics it always did.
  */
 export const METRICS_INTRODUCED_BY_V6: readonly MetricId[] = Object.freeze([
   'FCF_YIELD_MCAP_PCT',
@@ -277,6 +285,8 @@ export const METRICS_INTRODUCED_BY_V6: readonly MetricId[] = Object.freeze([
   'IN_ORDER_GROWTH_YOY_PCT',
   'PROJECT_RISK_EXPOSURE_PCT',
   'IM_EXPENSE_RATIO_PCT',
+  'HC_RECURRING_REVENUE_PCT',
+  'CM_PRICE_CONTRIBUTION_PCT',
 ]);
 
 export function metricsPermittedBy(schema: DatasetSchema): readonly MetricId[] {

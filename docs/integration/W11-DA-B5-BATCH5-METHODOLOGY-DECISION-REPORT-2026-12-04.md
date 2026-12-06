@@ -2,6 +2,8 @@
 
 **Work item `W11-DA-B5`. Status: DECISION PREPARATION ONLY — NO IMPLEMENTATION AUTHORITY GRANTED, NO CODE, MAPPING, CALIBRATION, PIN OR CERTIFICATION STATE CHANGED.**
 
+> **Update 2026-12-04 — IMPLEMENTED.** The owner approved all eight recommendations and `Q1`–`Q9`. `W11-DB` (tracker §16.443) implemented them; see `W11-DB-BATCH5-IMPLEMENTATION-2026-12-04.md` for the record, the reconciliation counts (`29 → 21` blocked) and the seven remaining open items. This document is left as the decision record it was, not rewritten to match what was later built.
+
 Prepared 2026-12-04 at branch `arena/04f25b84-iips-review-recovered`, commit **`73a5ab42`** (PR #699, open, unmerged). Governed by `PA-PH-A-00: Option A1` (the `v3.0.0` / `IIPS_INVESTMENT_FUNDAMENTALS_V6` track), the `W10-62-INPUT-PA-DECISION-RECORD-2026-12-05.md` dispositions, `CR-1`–`CR-7`, and the frozen-calibration policy.
 
 ---

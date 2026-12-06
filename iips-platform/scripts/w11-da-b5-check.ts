@@ -86,12 +86,14 @@ for (const input of inputs) {
   check(`registry row exists: ${key}`, !!row);
   if (!row) continue;
   check(`registry requirement REQUIRED: ${key}`, row.requirement === 'REQUIRED', row.requirement);
-  check(`registry status matches manifest: ${key}`, row.status === input.registryStatus, `${row.status} vs ${input.registryStatus}`);
-  check(`registry status is a blocker: ${key}`, row.status === 'UNMAPPED' || row.status === 'CONFLICT', row.status);
+  // The manifest is the DA-B5 snapshot taken when these rows were UNMAPPED/CONFLICT; the live registry must
+  // now show the recommendation carried out (W11-DB, tracker §16.443), never the old blocker status.
+  check(`manifest recorded a blocker at DA-B5: ${key}`, input.registryStatus === 'UNMAPPED' || input.registryStatus === 'CONFLICT', input.registryStatus);
+  check(`recommendation implemented in the live registry: ${key}`, row.status === 'MAPPED' || row.status === 'DERIVED', row.status);
   check(`recommendation is stated: ${key}`, input.recommendation.length > 20);
 }
 const blocked = rows.filter((r) => r.requirement === 'REQUIRED' && (r.status === 'UNMAPPED' || r.status === 'CONFLICT'));
-check('registry still publishes the blocked set', blocked.length === 29, String(blocked.length));
+check('registry publishes the post-W11-DB blocked set', blocked.length === 21, String(blocked.length));
 
 /* 4. Every input carries the six required elements ------------------------- */
 const sections = report.split(/^### 3[.][0-9]+ /m).slice(1);
@@ -128,12 +130,16 @@ for (const key of expected) {
 }
 check('decision table lists no ninth input', tableRows.length === 8);
 
-/* 6. Corrected partition in the reconciliation ---------------------------- */
-check('reconciliation publishes 8 no-method rows', /no approved method yet\*\* [|] 8 [|]/.test(recon));
+/* 6. Partition and closure in the reconciliation ---------------------------- */
+// W11-DB (tracker §16.443) implemented these eight rows, so the reconciliation no longer publishes a
+// no-method bucket for them and the blocked total fell to 21. This checker follows the artefact rather
+// than pinning the pre-implementation numbers.
+check('reconciliation no longer publishes a Batch 5 no-method bucket',
+  !/no approved method yet\*\* [|]/.test(recon));
 check('reconciliation publishes 12 approved-unimplemented rows', /implementation not granted\*\* \(`G-3` territory\) [|] 12 [|]/.test(recon));
 check('reconciliation carries the correction note', /Correction recorded 2026-12-04/.test(recon));
-check('reconciliation no longer lists a materials row as no-method', !/no approved method yet\*\* [|] [0-9]+ [|][^|]*MM-00[48]/.test(recon));
-check('reconciliation keeps the 58/29/29 colour counts', /58 \/ 29 \/ 29|G 58 \/ A 29 \/ R 29/.test(recon));
+check('reconciliation publishes the W11-DB closure row', /`W11-DB`\*\* Batch 5 implementation \(8 rows\) \| tracker §16\.443 \| \*\*116\*\* \| \*\*95\*\* \| \*\*21\*\*/.test(recon));
+check('reconciliation publishes the post-W11-DB colour counts', /58 \/ 37 \/ 21|G 58 \/ A 37 \/ R 21|58 \+ 37 \+ 21/.test(recon));
 
 /* 7. Questions raised ------------------------------------------------------ */
 check('at least eight owner questions recorded', manifest.questions.length >= 8, String(manifest.questions.length));

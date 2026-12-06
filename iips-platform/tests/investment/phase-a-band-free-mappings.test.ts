@@ -17,8 +17,8 @@
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 
 import {
   DERIVATIONS,
@@ -165,7 +165,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     }
   });
 
-  test('no scoring band text moved and no v3.0.0 calibration exists', () => {
+  test('no scoring band text moved, and the only v3.0.0 calibrations are the W11-DB ones', () => {
     // The frozen band families are still exactly the ones the engines score with.
     assert.match(row('sector.industrials', 'fcfYield').units.scale, /<3 \/ 3–6 \/ 6–10 \/ ≥10/);
     assert.match(row('sector.technology', 'fcfYield').units.scale, /<2 \/ 2–4 \/ 4–7 \/ ≥7/);
@@ -178,11 +178,22 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       );
     const calibrationFiles = walk(sectorEngines).filter((path) => /calibration-\d+\.\d+\.\d+\.json$/.test(path));
     assert.ok(calibrationFiles.length > 0, 'calibration files must exist for this test to mean anything');
+    // W11-DB (owner grant, 2026-12-04) authorises exactly two v3.0.0 calibrations for the Batch 5 corrections.
+    // They are additive, PENDING_VERIFICATION and uncertified, and no G-3 (Telecom/Energy) calibration may
+    // exist: G-3 remains ungranted.
+    const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
-      calibrationFiles.filter((path) => path.endsWith('-3.0.0.json')),
-      [],
-      'no v3.0.0 calibration may exist while G-3 is ungranted',
+      v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
+      ['consumer/consumer-calibration-3.0.0.json', 'hospitality/hospitality-calibration-3.0.0.json'],
+      'only the two W11-DB v3.0.0 calibrations may exist',
     );
+    for (const path of v3Calibrations) {
+      assert.equal(/telecom|energy|utilities|materials/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
+      const json = JSON.parse(readFileSync(path, 'utf8')) as { governance?: { status?: string; liveQualificationAllowed?: boolean; certified?: boolean } };
+      assert.equal(json.governance?.status, 'PENDING_VERIFICATION', `${path} must ship PENDING_VERIFICATION`);
+      assert.equal(json.governance?.liveQualificationAllowed, false, `${path} may not authorise live qualification`);
+      assert.equal(json.governance?.certified, false, `${path} may not claim certification`);
+    }
     assert.equal(existsSync(join(sectorEngines, 'materials', 'scoring', 'MaterialsScoreEngineV2.ts')), true);
   });
 });

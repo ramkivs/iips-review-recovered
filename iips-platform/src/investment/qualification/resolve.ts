@@ -2679,6 +2679,160 @@ export class FieldResolver {
       );
     }
 
+    // ---- W11-DB (Batch 5 methodology; owner-approved 2026-12-04) ----------------
+    if (derivationId === 'RECEIVABLE_DAYS') {
+      const receivables = input('TRADE_RECEIVABLES');
+      const revenue = input('REVENUE_FROM_OPERATIONS');
+      snapshotOf('TRADE_RECEIVABLES', receivables);
+      snapshotOf('REVENUE_FROM_OPERATIONS', revenue);
+      if (!usable(receivables, 'TRADE_RECEIVABLES')) {
+        return blocked(`trade receivables are not present as a number in ${view.periodEnd}; a missing balance is never nil receivables.`);
+      }
+      if (!usable(revenue, 'REVENUE_FROM_OPERATIONS')) {
+        return blocked(`revenue from operations is not present as a number in ${view.periodEnd}.`);
+      }
+      const revenueValue = revenue.value as number;
+      if (revenueValue === 0) return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `${derivationId} divides by revenue from operations, which is zero.`);
+      if (revenueValue < 0) return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `${derivationId} divides by a negative revenue base (${revenueValue}).`);
+      if ((receivables.value as number) < 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `trade receivables are negative (${receivables.value}); the line item is a positive magnitude.`);
+      }
+      return finish(
+        (365 * (receivables.value as number)) / revenueValue,
+        'DAYS',
+        `365 × trade receivables (${receivables.value}) ÷ revenue from operations (${revenueValue}) at ${view.periodEnd}; closing-balance numerator is a declared deviation.`,
+        receivables,
+      );
+    }
+
+    if (derivationId === 'ROIC_PCT') {
+      if (view.statementScope !== 'CONSOLIDATED') {
+        return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', `${derivationId} requires CONSOLIDATED scope (found ${view.statementScope}).`);
+      }
+      const pbt = input('PROFIT_BEFORE_TAX');
+      const finance = input('FINANCE_COSTS');
+      const tax = input('TAX_EXPENSE');
+      const equity = input('TOTAL_EQUITY');
+      const cash = input('CASH_AND_CASH_EQUIVALENTS');
+      snapshotOf('PROFIT_BEFORE_TAX', pbt);
+      snapshotOf('FINANCE_COSTS', finance);
+      snapshotOf('TAX_EXPENSE', tax);
+      snapshotOf('TOTAL_EQUITY', equity);
+      snapshotOf('CASH_AND_CASH_EQUIVALENTS', cash);
+      if (!usable(pbt, 'PROFIT_BEFORE_TAX')) return blocked(`profit before tax is not present as a number in ${view.periodEnd}.`);
+      if (!usable(finance, 'FINANCE_COSTS')) return blocked(`finance costs are not present as a number in ${view.periodEnd}; a missing charge is never zero.`);
+      if (!usable(tax, 'TAX_EXPENSE')) return blocked(`tax expense is not present as a number in ${view.periodEnd}; a missing charge is never zero.`);
+      if (!usable(equity, 'TOTAL_EQUITY')) return blocked(`total equity is not present as a number in ${view.periodEnd}.`);
+      if (!usable(cash, 'CASH_AND_CASH_EQUIVALENTS')) return blocked(`cash and cash equivalents are not present as a number in ${view.periodEnd}; absence is never zero cash.`);
+
+      const pbtValue = pbt.value as number;
+      if (pbtValue === 0) return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `${derivationId} divides by profit before tax to read the effective rate, and that base is zero.`);
+      if (pbtValue < 0) {
+        return refuse(
+          'DERIVATION_BLOCKED',
+          'FIELD_NEGATIVE_BASE',
+          `${derivationId} refuses a negative profit-before-tax base (${pbtValue}): NOPAT measured on a loss is not a return on capital, and no statutory-rate fallback is authorised.`,
+        );
+      }
+      const effectiveRate = (tax.value as number) / pbtValue;
+      if (!isFiniteNumber(effectiveRate) || effectiveRate < 0 || effectiveRate > 1) {
+        return refuse(
+          'INVALID',
+          'FIELD_OUT_OF_RANGE',
+          `the effective tax rate (${round6(effectiveRate)}) implied by TAX_EXPENSE ÷ PROFIT_BEFORE_TAX at ${view.periodEnd} is outside [0, 1]; the ruling authorises no statutory fallback.`,
+        );
+      }
+
+      const structure = this.structure();
+      if (structure === null) return blocked('the W07 capital-structure block could not be built from this dataset.');
+      const grossDebt = structure.grossDebt;
+      components.push(snapshotObservation('GROSS_DEBT', grossDebt));
+      if (grossDebt.presence !== 'PRESENT' || !isFiniteNumber(grossDebt.value)) {
+        return refuse(
+          'DERIVATION_BLOCKED',
+          'FIELD_DERIVATION_INPUT_MISSING',
+          `the W07 gross-debt aggregate is ${grossDebt.presence}${grossDebt.reason === undefined ? '' : ` (${grossDebt.reason})`}; absence is never zero and net debt is not substituted. ${grossDebt.note ?? ''}`.trim(),
+          { ...EMPTY_EVIDENCE, periodEnd: view.periodEnd, statementScope: view.statementScope, basis: 'DERIVED', presence: grossDebt.presence, reason: grossDebt.reason ?? null, components },
+        );
+      }
+
+      const investedCapital = (equity.value as number) + (grossDebt.value as number) - (cash.value as number);
+      if (investedCapital <= 0) {
+        return refuse(
+          'DERIVATION_BLOCKED',
+          investedCapital === 0 ? 'FIELD_ZERO_DENOMINATOR' : 'FIELD_NEGATIVE_BASE',
+          `${derivationId} divides by invested capital (TOTAL_EQUITY ${equity.value} + GROSS_DEBT ${grossDebt.value} − CASH ${cash.value} = ${round6(investedCapital)}), which is ${investedCapital === 0 ? 'zero' : 'negative'}.`,
+        );
+      }
+      const ebit = pbtValue + (finance.value as number);
+      const nopat = ebit * (1 - effectiveRate);
+      return finish(
+        (100 * nopat) / investedCapital,
+        'PERCENT',
+        `100 × NOPAT (EBIT ${round6(ebit)} × (1 − effective rate ${round6(effectiveRate)})) ÷ invested capital (${round6(investedCapital)}) at ${view.periodEnd}; closing balances and no CURRENT_INVESTMENTS deduction are declared deviations.`,
+        pbt,
+      );
+    }
+
+    if (derivationId === 'MARGIN_RESILIENCE_INDEX') {
+      if (view.statementScope !== 'CONSOLIDATED') {
+        return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', `${derivationId} requires CONSOLIDATED scope (found ${view.statementScope}).`);
+      }
+      const annual = (this.series?.annual ?? [])
+        .filter((period) => period.statementScope === 'CONSOLIDATED' && period.periodEnd <= view.periodEnd)
+        .slice()
+        .sort((a, b) => (a.periodEnd < b.periodEnd ? 1 : a.periodEnd > b.periodEnd ? -1 : 0))
+        .slice(0, 5);
+      if (!annual.some((period) => period.periodEnd === view.periodEnd)) {
+        return blocked(`the target period ${view.periodEnd} is not in the consolidated annual series.`);
+      }
+      for (let i = 1; i < annual.length; i += 1) {
+        if (annual[i - 1].fiscalYear - annual[i].fiscalYear !== 1) {
+          return refuse(
+            'PERIOD_MISMATCH',
+            'FIELD_PERIOD_MISMATCH',
+            `the annual series ${annual.map((p) => `FY${p.fiscalYear}`).join(', ')} is not consecutive; a stability index over a gapped series is not the approved measurement.`,
+          );
+        }
+      }
+      const margins: number[] = [];
+      for (const period of annual) {
+        const ebitda = periodObservation(period, 'EBITDA');
+        const revenue = periodObservation(period, 'REVENUE_FROM_OPERATIONS');
+        snapshotOf('EBITDA', ebitda);
+        snapshotOf('REVENUE_FROM_OPERATIONS', revenue);
+        if (!usable(ebitda, 'EBITDA')) return blocked(`EBITDA is not present as a number in ${period.periodEnd}.`);
+        if (!usable(revenue, 'REVENUE_FROM_OPERATIONS')) return blocked(`revenue from operations is not present as a number in ${period.periodEnd}.`);
+        const revenueValue = revenue.value as number;
+        if (revenueValue === 0) return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `${derivationId} divides by revenue from operations in ${period.periodEnd}, which is zero.`);
+        if (revenueValue < 0) return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `${derivationId} divides by a negative revenue base in ${period.periodEnd} (${revenueValue}).`);
+        margins.push((100 * (ebitda.value as number)) / revenueValue);
+      }
+      if (margins.length < 3) {
+        return refuse(
+          'DERIVATION_BLOCKED',
+          'FIELD_DERIVATION_INPUT_MISSING',
+          `${derivationId} needs at least three consecutive annual consolidated periods and ${margins.length} are available; the index is refused rather than computed on a shorter window.`,
+        );
+      }
+      const mean = margins.reduce((a, b) => a + b, 0) / margins.length;
+      if (mean <= 0) {
+        return refuse(
+          'DERIVATION_BLOCKED',
+          'FIELD_NEGATIVE_BASE',
+          `the mean EBITDA margin over ${margins.length} periods is ${round6(mean)}%; an index relative to a non-positive mean margin is undefined.`,
+        );
+      }
+      const variance = margins.reduce((a, b) => a + (b - mean) ** 2, 0) / margins.length;
+      const index = Math.min(1, Math.max(0, 1 - Math.sqrt(variance) / mean));
+      return finish(
+        index,
+        'INDEX',
+        `1 − population deviation (${round6(Math.sqrt(variance))}) ÷ mean EBITDA margin (${round6(mean)}%) over ${margins.length} consecutive periods ending ${view.periodEnd}, clamped to [0, 1].`,
+        periodObservation(view, 'EBITDA'),
+      );
+    }
+
     // CAPEX_TO_REVENUE_PCT
     const capex = input('CAPITAL_EXPENDITURE');
     const revenue = input('REVENUE_FROM_OPERATIONS');

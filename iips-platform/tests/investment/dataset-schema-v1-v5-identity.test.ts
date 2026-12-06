@@ -71,7 +71,9 @@ test('C-1: every V1..V5 metric permit is exactly the historical count', () => {
   for (const [schema, count] of HISTORICAL_METRIC_COUNTS) {
     assert.equal(metricsPermittedBy(schema).length, count, `${schema} must permit ${count} canonical metrics`);
   }
-  assert.equal(metricsPermittedBy(V6_DATASET_SCHEMA).length, 59, 'V6 is the only schema that may exceed the V5 set');
+  // W11-DB added HC_RECURRING_REVENUE_PCT and CM_PRICE_CONTRIBUTION_PCT (PA 009 / PA 029): V6 now
+  // permits 61 = 51 historical + 10 V6-only. V1..V5 are untouched, which is the invariant this test owns.
+  assert.equal(metricsPermittedBy(V6_DATASET_SCHEMA).length, 61, 'V6 is the only schema that may exceed the V5 set');
 });
 
 test('C-1: permitted sets are closed subsets of the canonical registries', () => {

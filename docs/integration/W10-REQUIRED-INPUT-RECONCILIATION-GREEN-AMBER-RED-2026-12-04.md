@@ -1,6 +1,8 @@
 # W10 — 115 Required Engine Inputs: Field-by-Field Reconciliation (GREEN / AMBER / RED)
 
-**Status: READ-ONLY RECONCILIATION. NO CODE, MAPPING, CALIBRATION, PIN OR CERTIFICATION STATE CHANGED BY THIS DOCUMENT.**
+**Status: RECONCILIATION, RE-BASELINED AT `W11-DB` (2026-12-04). The eight Batch 5 rows this document published as RED are now implemented, so their colour moved RED → AMBER in place; nothing else moved.**
+
+Re-baselined at branch `arena/04f25b84-iips-review-recovered` after the `W11-DB` implementation commit (tracker §16.443). The colour scale and its meaning are unchanged: AMBER now also covers rows whose behaviour is carried by an uncertified `v3.0.0` engine, which is exactly why they are not GREEN.
 
 Reconciled at branch `arena/04f25b84-iips-review-recovered`, head **`2b94fcbe`** (the EV-1 collection package). The head the request names, `b4031d72`, is that commit's parent; nothing in this reconciliation depends on the difference between them. PR **#699** is **OPEN** and **unmerged**.
 
@@ -32,11 +34,11 @@ The programme distinguishes four different things, and the colours below keep th
 | Colour | Count | Share |
 | :--- | ---: | ---: |
 | 🟢 GREEN | **58** | 50% |
-| 🟡 AMBER | **29** | 25% |
-| 🔴 RED | **29** | 25% |
+| 🟡 AMBER | **37** | 32% |
+| 🔴 RED | **21** | 18% |
 | **Total** | **116** | 100% |
 
-**Blocked inputs:** 29 — matching the registry (`13 UNMAPPED + 16 CONFLICT`) and the published W10 matrix ("87 have an authorized source and 29 do not").
+**Blocked inputs:** 21 — matching the registry (`9 UNMAPPED + 12 CONFLICT`) and the regenerated W10 matrix ("95 have an authorized source and 21 do not"). The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 
@@ -44,12 +46,11 @@ The programme distinguishes four different things, and the colours below keep th
 | :--- | :--- |
 | Insurance (`IES-007`) | `IM-007` |
 | Capital Markets (`IES-008`) | `CM-001` |
-| Healthcare (`IES-009`) | `HC-007`, `HC-012` |
-| Hospitality (`IES-010`) | `ebitdaMargin`, `demandQualityMix`, `roic` |
+| Hospitality (`IES-010`) | `demandQualityMix` |
 | Energy (`IES-011`) | `roce`, `fcfYield`, `evEbitda` |
 | Utilities (`IES-012`) | `peRatio` |
-| Consumer (`IES-013`) | `priceContribution`, `brandLoyalty`, `marginResilience`, `fcfYield`, `peRatio`, `roic` |
-| Technology (`IES-015`) | `evRevenue`, `usageGrowth` |
+| Consumer (`IES-013`) | `brandLoyalty`, `fcfYield`, `peRatio` |
+| Technology (`IES-015`) | `usageGrowth` |
 | Telecom (`IES-016`) | `TL-002`, `TL-005`, `TL-006`, `TL-007` |
 | Auto (`IES-017`) | `AU-002`, `AU-007` |
 | Materials (`IES-020`) | `MM-002`, `MM-004`, `MM-007`, `MM-008` |
@@ -59,12 +60,13 @@ The programme distinguishes four different things, and the colours below keep th
 | Engine | AMBER input IDs |
 | :--- | :--- |
 | Capital Markets (`IES-008`) | `CM-005` |
-| Healthcare (`IES-009`) | `qualityFlag` |
-| Hospitality (`IES-010`) | `businessModel` |
+| Healthcare (`IES-009`) | `HC-007`, `HC-012`, `qualityFlag` |
+| Hospitality (`IES-010`) | `businessModel`, `ebitdaMargin`, `roic` |
+| Consumer (`IES-013`) | `priceContribution`, `marginResilience`, `roic` |
 | Energy (`IES-011`) | `productionGrowth`, `transitionMix` |
 | Utilities (`IES-012`) | `saidi` |
 | Industrials (`IES-014`) | `archetype`, `evEbitda`, `roce`, `aftermarketShare` |
-| Technology (`IES-015`) | `archetype`, `grossMargin`, `rdIntensity` |
+| Technology (`IES-015`) | `archetype`, `grossMargin`, `rdIntensity`, `evRevenue` |
 | Telecom (`IES-016`) | `TL-001`, `TL-003`, `TL-004`, `TL-008` |
 | Auto (`IES-017`) | `AU-001`, `AU-003`, `AU-004`, `AU-005`, `AU-006`, `AU-008` |
 | Materials (`IES-020`) | `MM-001`, `MM-003`, `MM-005`, `MM-006`, `subsegment`, `archetype` |
@@ -93,19 +95,19 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.banking` | `IES-006` | 8 | 8 | 0 | 0 | 0 |
 | `sector.insurance` | `IES-007` | 6 | 5 | 0 | 1 | 1 |
 | `sector.capital-markets` | `IES-008` | 5 | 3 | 1 | 1 | 1 |
-| `sector.healthcare` | `IES-009` | 5 | 2 | 1 | 2 | 2 |
-| `sector.hospitality` | `IES-010` | 10 | 6 | 1 | 3 | 3 |
+| `sector.healthcare` | `IES-009` | 5 | 2 | 3 | 0 | 0 |
+| `sector.hospitality` | `IES-010` | 10 | 6 | 3 | 1 | 1 |
 | `sector.energy` | `IES-011` | 10 | 5 | 2 | 3 | 3 |
 | `sector.utilities` | `IES-012` | 8 | 6 | 1 | 1 | 1 |
-| `sector.consumer` | `IES-013` | 10 | 4 | 0 | 6 | 6 |
+| `sector.consumer` | `IES-013` | 10 | 4 | 3 | 3 | 3 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
-| `sector.technology` | `IES-015` | 14 | 9 | 3 | 2 | 2 |
+| `sector.technology` | `IES-015` | 14 | 9 | 4 | 1 | 1 |
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 0 | 6 | 4 | 4 |
-| **Total** | | **116** | **58** | **29** | **29** | **29** |
+| **Total** | | **116** | **58** | **37** | **21** | **21** |
 
-Two engines have no structural blocker: **`sector.banking`** (8/8) and **`sector.industrials`** (14/14). Industrials is all GREEN or AMBER; banking is all GREEN.
+Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
 
 ---
 
@@ -133,18 +135,18 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 | + **Phase A `G-1`/`G-2b`** (ffoDebt, orderGrowth, projectRiskExposure) | `24b41547` | 115 | 83 | 32 |
 | + **`G-2a`** band-free trio (fcfYield ×2, omEfficiency) | `3d0131e2` | 115 | 86 | 29 |
 | + **`G-2c`** materials archetype (new REQUIRED row) | `b4031d72` | **116** | **87** | **29** |
+| + **`W11-DB`** Batch 5 implementation (8 rows) | tracker §16.443 | **116** | **95** | **21** |
 
 ### 3.3 What the 29 blocked rows are waiting on
 
 | Blocker | Rows | Inputs |
 | :--- | ---: | :--- |
-| **Batch 5 `HOLD` — no approved method yet** | 8 | `HC-007`, `HC-012`, hospitality `ebitdaMargin`, hospitality `roic`, consumer `priceContribution`, consumer `marginResilience`, consumer `roic`, technology `evRevenue` |
 | **Method approved in Phase A, implementation not granted** (`G-3` territory) | 12 | `IM-007` (A-07), `CM-001` (A-08), `TL-002` (A-12), `TL-006` (A-04), energy `roce`/`evEbitda` (A-06), energy/consumer `fcfYield` (A-03), consumer `peRatio` + utilities `peRatio` (A-05), `MM-004` (A-06), `MM-008` (A-06) |
 | **Batch 4 Part A approved, implementation unauthorised** | 3 | `TL-005` (051), `AU-002` (055), `MM-002` (059) |
 | **Batch 6 `REJECT` — replacement/removal not yet enacted** | 6 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `usageGrowth` (049), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
-| **Total** | **29** | |
+| **Total** | **21** | |
 
-Eighteen of the 29 carry a policy decision that has **not** been implemented; eleven carry **no** decision. That distinction matters: the first group is an implementation-authority question, the second is a methodology question.
+The Batch 5 `HOLD` bucket is empty: `W11-DB` implemented all eight rows. Eighteen of the 29 carried a policy decision that has **not** been implemented; eleven carry **no** decision. That distinction matters: the first group is an implementation-authority question, the second is a methodology question; after `W11-DB` the remaining eleven are `12 + 3 + 6 = 21` blocked rows whose decisions or implementations are still outstanding.
 
 **Correction recorded 2026-12-04 (`W11-DA-B5`).** As first published this table said `9` / `11` and put consumer `roic` under `PA-PH-A-06` while leaving `MM-004` and `MM-008` in the no-method group. `PA-PH-A-06 §12.1(4)` states its own scope: *"this ruling addresses the four Batch 5 `HOLD` inputs — `020`, `023`, `060`, `062`"*, so `060`/`062` are approved-and-unimplemented, and consumer `roic` (`034`) is outside it. The partition above is the corrected one; the colour counts (`58/29/29`) are unaffected.
 
@@ -194,8 +196,8 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | 20 | `HC-001` | Bed occupancy | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1401` · `operatingMetrics.ts:HC_OCCUPANCY` · `resolve.ts` | w10map · w10qual · w11exec · healthcare-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 21 | `HC-004` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1444` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · healthcare-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 22 | `HC-007` | Working capital / receivables (payer-mix proxy) | CONFLICT → CONFLICT | PA 008 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1488` (no source) | w10map · w10qual · w11exec · healthcare-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 008 HOLD. Payer-mix receivables proxy has no authorised source; Batch 5 ruling required. |
-| 23 | `HC-012` | Recurring revenue share | UNMAPPED → UNMAPPED | PA 009 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1560` (no source) | w10map · w10qual · w11exec · healthcare-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 009 HOLD. Hospital recurring-revenue split is not disclosed; Batch 5 ruling required. |
+| 22 | `HC-007` | Working capital / receivables (payer-mix proxy) | CONFLICT → DERIVED | `W11-DB` (PA 008; owner approval 2026-12-04) | `mapping.ts:1525` · `DERIVATIONS:RECEIVABLE_DAYS` (L286) · `resolve.ts` · `HealthcareScoreEngineV3.ts` | w10map · w11db · healthcare-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Implemented, but the corrected reading is carried by an uncertified v3.0.0 engine. | Certify `v3.0.0`; no admitted issuer dataset yet. |
+| 23 | `HC-012` | Recurring revenue share | UNMAPPED → MAPPED | `W11-DB` (PA 009; owner approval 2026-12-04) | `mapping.ts:1596` · `operatingMetrics.ts:HC_RECURRING_REVENUE_PCT` (V6) · subsector applicability · `HealthcareScoreEngineV3.ts` | w10map · w11db · healthcare-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Implemented with a closed-rule `NOT_APPLICABLE` set; engine-side renormalisation is v3.0.0 and uncertified. | Certify `v3.0.0`; confirm the subsector vocabulary against admitted issuers. |
 | 24 | `qualityFlag` | Clinical quality flag | UNMAPPED → MAPPED | PA 010 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:1576` · `fundamentals/types.ts` (clinicalQuality) | w10map · w10qual · w11exec · healthcare-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
 
 ### 4.5 `sector.hospitality` — Hospitality (`IES-010`): 10 required · 🟢 6 · 🟡 1 · 🔴 3
@@ -207,11 +209,11 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 27 | `revpar` | RevPAR | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1654` · `operatingMetrics.ts:HM_REVPAR` · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 28 | `revparGrowth` | RevPAR growth | UNMAPPED → MAPPED | PA 012 `APPROVE`; Batch 2 | `mapping.ts:1669` · `operatingMetrics.ts:HM_LFL_REVPAR_GROWTH_PCT` · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 29 | `gopMargin` | GOP margin | UNMAPPED → MAPPED | PA 013 `APPROVE`; Batch 2 | `mapping.ts:1687` · `operatingMetrics.ts:HM_GOP_MARGIN_PCT` · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 30 | `ebitdaMargin` | EBITDA margin | CONFLICT → CONFLICT | PA 014 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1705` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 014 HOLD. Frozen engine doubles the input before banding; correction needs a governed version. |
+| 30 | `ebitdaMargin` | EBITDA margin | CONFLICT → DERIVED | `W11-DB` (PA 014; owner approval 2026-12-04) | `mapping.ts:1747` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `HospitalityScoreEngineV3.ts` · `hospitality-calibration-3.0.0.json` (`HM-011`) | w10map · w11db · hospitality-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | The `× 2` defect is fixed only in the uncertified v3.0.0 engine; v1.0.0 still doubles. | Certify `v3.0.0`; confirm `HM-011` thresholds (`Q7`). |
 | 31 | `feeMix` | Fee-income mix | UNMAPPED → DERIVED | PA 015 `APPROVE`; Batch 2 | `mapping.ts:1721` · `DERIVATIONS:FEE_MIX_PCT` (L160) · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 32 | `demandQualityMix` | Demand-quality mix | UNMAPPED → UNMAPPED | PA 016 `REJECT CURRENT METRIC`; Batch 6 (REJECT) | `mapping.ts:1743` (no source) | w10map · w10qual · w11exec · hospitality-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 016 REJECT CURRENT METRIC. Batch 6 replacement or removal. |
 | 33 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1758` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 34 | `roic` | Return on invested capital | CONFLICT → CONFLICT | PA 017 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1774` (no source) | w10map · w10qual · w11exec · hospitality-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 017 HOLD. Frozen engine doubles the input before banding; governed correction required. |
+| 34 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 017; owner approval 2026-12-04) | `mapping.ts:1815` · `DERIVATIONS:ROIC_PCT` (L298) · `resolve.ts` · `HospitalityScoreEngineV3.ts` (`HM-012`) | w10map · w11db · hospitality-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Shared `ROIC_PCT` implemented; the corrected band family lives in the uncertified v3.0.0 engine. | Certify `v3.0.0`; confirm `Q2`/`Q3` (tax convention, `CURRENT_INVESTMENTS`). |
 
 ### 4.6 `sector.energy` — Energy (`IES-011`): 10 required · 🟢 5 · 🟡 2 · 🔴 3
 
@@ -247,14 +249,14 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
 | 53 | `segment` | Consumer segment | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:960` · `fundamentals/types.ts` (subsector) | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 54 | `revenueGrowth` | Revenue growth | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:993` · `DERIVATIONS:REVENUE_GROWTH_YOY_PCT` (L62) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 55 | `priceContribution` | Price contribution | UNMAPPED → UNMAPPED | PA 029 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1008` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 029 HOLD. Price/UVG disclosure is issuer-dependent; Batch 5 ruling required. |
+| 55 | `priceContribution` | Price contribution | UNMAPPED → MAPPED | `W11-DB` (PA 029; owner approval 2026-12-04) | `mapping.ts:1048` · `operatingMetrics.ts:CM_PRICE_CONTRIBUTION_PCT` (V6) | w10map · w11db · consumer-acceptance | decided · implemented · tested | 🟡 A | Implemented as a governed operator-entered metric; no accepted real-issuer disclosure yet. | Admit a real issuer disclosure of volume growth; no engine change needed. |
 | 56 | `brandLoyalty` | Brand loyalty | UNMAPPED → UNMAPPED | PA 030 `REJECT CURRENT METRIC`; Batch 6 (REJECT) | `mapping.ts:1024` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 030 REJECT CURRENT METRIC. Batch 6 replacement or removal. |
-| 57 | `marginResilience` | Margin resilience | UNMAPPED → UNMAPPED | PA 031 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1039` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 031 HOLD. No authorised resilience metric; Batch 5 ruling required. |
+| 57 | `marginResilience` | Margin resilience | UNMAPPED → DERIVED | `W11-DB` (PA 031; owner approval 2026-12-04) | `mapping.ts:1078` · `DERIVATIONS:MARGIN_RESILIENCE_INDEX` (L311) · `resolve.ts` | w10map · w11db · consumer-acceptance | decided · implemented · tested | 🟡 A | Implemented; the three-period minimum and the multi-period resolver are new machinery. | Confirm `Q4` (3 vs 5 years) and run against a real issuer with five years of filings. |
 | 58 | `fcfYield` | Free-cash-flow yield | CONFLICT → CONFLICT | PA 032 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1069` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 032 HOLD; `PA-PH-A-03` derivation approved, consumer contract/bands unimplemented. |
 | 59 | `ebitdaMargin` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1113` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 60 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1128` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 61 | `peRatio` | Price / earnings | CONFLICT → CONFLICT | PA 033 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1145` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 033 HOLD; `PA-PH-A-05` approved `PE_RATIO_X`; contract + bands unimplemented. |
-| 62 | `roic` | Return on invested capital | CONFLICT → CONFLICT | PA 034 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1161` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 034 HOLD; `PA-PH-A-06` approved the ROCE/ROIC binding; implementation pending. |
+| 62 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 034; owner approval 2026-12-04) | `mapping.ts:1199` · `DERIVATIONS:ROIC_PCT` (L298) · `ConsumerScoreEngineV3.ts` (`CM-005-roic`) | w10map · w11db · consumer-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Shares one `ROIC_PCT` definition with hospitality; the band family is v3.0.0 and uncertified. | Certify `v3.0.0`; no admitted issuer dataset yet. |
 
 ### 4.9 `sector.industrials` — Industrials (`IES-014`): 14 required · 🟢 10 · 🟡 4 · 🔴 0
 
@@ -284,7 +286,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 79 | `ebitdaMargin` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2544` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 80 | `revenueGrowth` | Revenue growth | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2559` · `DERIVATIONS:REVENUE_GROWTH_YOY_PCT` (L62) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 81 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2574` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 82 | `evRevenue` | EV / revenue | UNMAPPED → UNMAPPED | PA 044 `HOLD`; Batch 5 (HOLD) | `mapping.ts:2591` (no source) | w10map · w10qual · w11exec · technology-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 044 HOLD. EV/revenue has no authorised valuation source; Batch 5 ruling required. |
+| 82 | `evRevenue` | EV / revenue | UNMAPPED → DERIVED | `W11-DB` (PA 044; owner approval 2026-12-04) | `mapping.ts:2631` · `DERIVATIONS:EV_TO_TRAILING_EBITDA_X` (L185) · subsegment applicability | w10map · w11db · technology-acceptance | decided · implemented · tested | 🟡 A | `it-services` resolves EV/EBITDA; the five other subsegments are `NOT_APPLICABLE` until their multiple family is declared (`Q9`). | Declare the remaining subsegment→multiple table; certify. |
 | 83 | `fcfYield` | Free-cash-flow yield | UNMAPPED → DERIVED | PA 045 `HOLD`; Batch 5 (HOLD); PA-PH-A-03 (common FCF yield) · G-2a band-free wiring | `mapping.ts:2607` · `DERIVATIONS:FCF_YIELD_MCAP_PCT` (L211) · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance · phase-a-band-free | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 84 | `recurringRevenuePct` | Recurring revenue share | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2629` · `operatingMetrics.ts:TM_RECURRING_REVENUE_PCT` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 85 | `nrr` | Net revenue retention | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2644` · `operatingMetrics.ts:TM_NRR` · `resolve.ts` | w10map · w10qual · w11exec · technology-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
@@ -414,5 +416,5 @@ The checker is deliberately blind to *why* a row has its colour. It proves only 
 
 - **Read-only reconciliation.** No mapping, engine, calibration, contract, registry, pin or certification state was changed. Two new artefacts only: this document and its CSV, plus one checker script.
 - **Head:** `2b94fcbe` (the `b4031d72` named in the request is its parent). Branch `arena/04f25b84-iips-review-recovered`; PR **#699** OPEN, unmerged.
-- **Totals:** 116 REQUIRED — **58 GREEN**, **29 AMBER**, **29 RED**. 87 authorised, 29 blocked, 2 engines with no structural blocker.
+- **Totals:** 116 REQUIRED — **58 GREEN**, **37 AMBER**, **21 RED**. 95 authorised, 21 blocked (`9 UNMAPPED + 12 CONFLICT`), 3 engines with no structural blocker.
 - **The honest caveat, repeated once:** not one input has an accepted real-issuer result. GREEN is plumbing, not proof.

@@ -149,9 +149,13 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
 
     // The exact structural blockers and unresolved inputs W10 published, on actual data.
     const blockers = new Map(refusal.fieldRefusals.map((field) => [field.field, field]));
-    for (const field of ['evRevenue', 'usageGrowth']) {
-      assert.equal(blockers.get(field)?.outcome, 'UNSUPPORTED', `${field} must remain unsupported`);
-    }
+    assert.equal(blockers.get('usageGrowth')?.outcome, 'UNSUPPORTED', 'usageGrowth remains unsupported');
+    // W11-DB (PA 044) wires evRevenue to EV_TO_TRAILING_EBITDA_X, gated by a closed subsegment selector so
+    // that only it-services is scored on an EBITDA multiple. This V1 Infosys dataset declares no governed
+    // subsegment (`subsegment` is SELECTOR_UNRESOLVED below), so the row refuses at the selector instead of
+    // at the source. The refusal is unchanged in kind: nothing is populated, scored or defaulted.
+    assert.equal(blockers.get('evRevenue')?.outcome, 'SELECTOR_UNRESOLVED', 'evRevenue needs the governed subsegment before its multiple can be chosen');
+    assert.ok((blockers.get('evRevenue')?.codes ?? []).includes('FIELD_SELECTOR_UNRESOLVED'));
     // PA-PH-A-03 (G-2a) wires technology fcfYield to the closed FCF_YIELD_MCAP_PCT derivation, so the field is
     // no longer UNMAPPED: on this real V1 dataset the derivation runs and blocks because the V5 closing
     // SHARES_OUTSTANDING / price inputs it requires are absent. It still contributes nothing to a score and is
@@ -551,8 +555,9 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     assert.equal(report.note.includes('Compatible execution only'), true);
     assert.ok(report.limitations.some((line) => /adds no score, rank, recommendation or issuer approval/.test(line)));
     // G-2a/G-2b resolved three REQUIRED rows to closed derivations, mapped materials archetype, and then wired
-    // two band-free fcfYield rows plus utilities omEfficiency: 35 -> 29.
-    assert.ok(report.limitations.some((line) => /29 required inputs lack authorised sources/.test(line)));
+    // two band-free fcfYield rows plus utilities omEfficiency: 35 -> 29. W11-DB implements the eight approved
+    // Batch 5 rows, so the published limitation is now 21 (9 UNMAPPED + 12 CONFLICT).
+    assert.ok(report.limitations.some((line) => /21 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {

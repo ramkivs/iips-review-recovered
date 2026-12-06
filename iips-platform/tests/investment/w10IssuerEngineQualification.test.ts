@@ -1240,7 +1240,9 @@ describe('W10 Batch 2 — PA reconciliation (001, 002, 007, 012, 013, 015, 019, 
     assert.equal(fieldOf(resolved, 'sector.hospitality', 'revparGrowth').value, 14.2);
     assert.equal(fieldOf(resolved, 'sector.hospitality', 'gopMargin').outcome, 'RESOLVED');
     assert.equal(fieldOf(resolved, 'sector.hospitality', 'gopMargin').value, 32.5);
-    assert.equal(fieldOf(resolved, 'sector.hospitality', 'ebitdaMargin').outcome, 'CONFLICT', 'ebitdaMargin remains blocked by 2x conflict');
+    // W11-DB (PA 014) replaced the CONFLICT with the EBITDA_MARGIN_PCT derivation: the row now resolves,
+    // and the doubling defect is fixed in the v3.0.0 score engine rather than by withholding the input.
+    assert.equal(fieldOf(resolved, 'sector.hospitality', 'ebitdaMargin').outcome, 'DERIVATION_BLOCKED', 'ebitdaMargin now resolves through the shared EBITDA derivation');
     const feeMix = fieldOf(resolved, 'sector.hospitality', 'feeMix');
     assert.equal(feeMix.outcome, 'RESOLVED');
     assert.equal(feeMix.value, 24);

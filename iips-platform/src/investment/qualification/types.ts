@@ -192,7 +192,12 @@ export type DerivationId =
   | 'PE_RATIO_X'
   | 'FFO_TO_GROSS_DEBT_PCT'
   | 'IN_ORDER_GROWTH_YOY_PCT'
-  | 'PROJECT_RISK_EXPOSURE_PCT';
+  | 'PROJECT_RISK_EXPOSURE_PCT'
+  // W11-DB (Batch 5 methodology, owner-approved 2026-12-04). The shared ROIC derivation serves
+  // hospitality `roic` (PA 017) and consumer `roic` (PA 034); the other two close PA 008 and PA 031.
+  | 'RECEIVABLE_DAYS'
+  | 'ROIC_PCT'
+  | 'MARGIN_RESILIENCE_INDEX';
 
 /** Closed-rule subsector applicability for inputs valid only in certain subsegments of a sector. */
 export interface SubsectorApplicabilityRule {
