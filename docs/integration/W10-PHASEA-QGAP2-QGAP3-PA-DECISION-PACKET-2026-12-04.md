@@ -902,3 +902,35 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
 - **Register Milestone:** With `PA-PH-A-18`, **`sector.auto` becomes the first Batch 4 engine whose policy blockers are all resolved at policy level** — the sole non-Batch-4 blocker on `sector.auto` is cleared with **zero schema cost** (no new `V6` item, no calibration entry). Actual engine clearance still requires `W10`/`W11` wiring and `W05` datasets, and this ruling grants **no** implementation authority.
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-19` — Materials `MM-007` (`061`, Batch 6)** — **Recommended Ruling: `Option B` (Clean Removal)** — remove `MM-007` in `Materials v3.0.0` (`quality = 100% MM-001`, `risk = 100% MM-005`); the alternative **`Option A`** is a Schedule III conversion-cost replacement (`POWER_AND_FUEL_EXPENSE + COST_OF_MATERIALS_CONSUMED ÷ REVENUE`). `Option B` needs zero new line items and eliminates the `CR-3` `CRU`/`WoodMac` dependency and the inverted `1..4` calibration.
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.432`).
+
+---
+
+## 22. Recorded PA Methodology Ruling — `PA-PH-A-19: APPROVED — OPTION B — CLEAN REMOVAL OF MATERIALS MM-007 (input 061)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA19-MATERIALS-MM007-REMOVAL-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§22` Decision Packet Anchor Preserved Verbatim:** `§§0–21` above remain unmodified byte-for-byte (pre-`§22` SHA-256 **`68261909993a6b0c86c6e6a39d55bd51551c8916be1b028d5cf0e3e33ce1db8f`**, `904` lines, `136,106` bytes).
+
+### 22.1 Approved Policy (`PA-PH-A-19: APPROVED — OPTION B — CLEAN REMOVAL`)
+
+Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter, governing Materials input **`061`** (`sector.materials::MM-007`, Batch 6 row):
+
+1. **Removal:** Remove **`MM-007`** from **Materials `v3.0.0`**.
+2. **Quality Renormalization:** Set **Materials quality = `100% MM-001`**.
+3. **Risk Renormalization:** Set **Materials risk = `100% MM-005`**.
+4. **`Option A` Rejected:** Do **not** implement **`Option A`** (the Schedule III conversion-cost replacement).
+5. **No New Line Items / No Retained Dependency:** Do **not** introduce additional line items; do **not** retain the **`CR-3` `CRU` / `WoodMac` dependency**; do **not** retain the **inverted `1..4` calibration** for this metric.
+6. **Numeric / Category Scope Limit:** No additional formulas, data sources, applicability categories, scoring bands or numeric scores are inferred beyond this ruling. Any unspecified detail **requires supporting evidence or a separate authority decision**.
+
+### 22.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-19` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** `MM-007` removal from the `v3.0.0` Materials definition, **no** `quality = 100% MM-001` / `risk = 100% MM-005` renormalization code, **no** new line item, and **no** `CR-3` `CRU`/`WoodMac` feed wiring — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00` … `PA-PH-A-12`, `PA-PH-A-16` … `PA-PH-A-18`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7` (including `CR-3` itself as a standing constraint), `Part B §5.2(1)`, `§5.2(2)`, `§5.2(4)` (only `§5.2(3)` was overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`17` Approved:** `PA-PH-A-00`, `PA-PH-A-01`, `PA-PH-A-02`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `PA-PH-A-08`, `PA-PH-A-09`, `PA-PH-A-10`, `PA-PH-A-11`, `PA-PH-A-12`, `PA-PH-A-16`, `PA-PH-A-17`, `PA-PH-A-18`, **`PA-PH-A-19: Materials MM-007 clean removal (Option B)`**
+  - **`2` Active Rows Pending PA Ruling:** `PA-PH-A-20..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Register Milestone:** With `PA-PH-A-19`, the **`CR-3` commercial-feed dependency on `sector.materials` quality is resolved at policy level** with **zero new line items** (no `V6` item added), and the inverted `1..4` calibration on `MM-007` is retired at policy level.
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-20` — Secondary `v2.0.0` Audit & `Part B §5.2` Footnotes** — **Recommended Ruling: `APPROVE` both parts** — **(a)** add `MaterialsArchetype` (`integrated | producer | processor | hybrid`) to `fundamentals/types.ts` and mark `sector.materials::archetype` `REQUIRED` in `v2.0.0`/`v3.0.0` `mapping.ts`; **(b)** confirm `Energy::integrated` (`liftingCost` stays `NA`; `reserveReplacement` stays `REQUIRED` for upstream/integrated, with non-upstream `reserveReplacement` flagged for Batch 7) and `Insurance::multi-line` (`composite-non-life` only; `IM-005` stays `REQUIRED`). This prevents `MaterialsScoreEngineV2` runtime failure when `archetype` is unmapped and records `Part B §5.2(2)` secondary dispositions without unapproved changes.
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.433`).
