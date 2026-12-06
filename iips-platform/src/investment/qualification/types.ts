@@ -76,6 +76,7 @@ export type FieldRequirement = 'REQUIRED' | 'CONDITIONAL' | 'DECISION_FLAG' | 'D
 /** Terminal state of one field for one issuer. */
 export type FieldOutcome =
   | 'RESOLVED'
+  | 'NOT_APPLICABLE'
   | 'OPTIONAL_ABSENT'
   | 'UNSUPPORTED'
   | 'CONFLICT'
@@ -126,6 +127,7 @@ export type QualificationCode =
   | 'FIELD_NEGATIVE_BASE'
   | 'FIELD_CROSS_FIELD_VIOLATION'
   | 'FIELD_SELECTOR_UNRESOLVED'
+  | 'FIELD_SUBSECTOR_NOT_APPLICABLE'
   | 'FIELD_DECISION_FLAG_UNSUPPORTED'
   | 'FIELD_CONDITIONAL_INPUT_DEFAULTED';
 
@@ -160,6 +162,7 @@ export const QUALIFICATION_CODE_SEVERITY: Readonly<Record<QualificationCode, 'BL
   FIELD_NEGATIVE_BASE: 'BLOCKING',
   FIELD_CROSS_FIELD_VIOLATION: 'BLOCKING',
   FIELD_SELECTOR_UNRESOLVED: 'BLOCKING',
+  FIELD_SUBSECTOR_NOT_APPLICABLE: 'LIMITATION',
   FIELD_DECISION_FLAG_UNSUPPORTED: 'LIMITATION',
   FIELD_CONDITIONAL_INPUT_DEFAULTED: 'LIMITATION',
 });
@@ -174,7 +177,31 @@ export type DerivationId =
   | 'NET_PROFIT_TO_ASSETS_PCT'
   | 'NET_PROFIT_TO_EQUITY_PCT'
   | 'OPERATING_MARGIN_PCT'
-  | 'CAPEX_TO_REVENUE_PCT';
+  | 'CAPEX_TO_REVENUE_PCT'
+  | 'CM_AUM_GROWTH_YOY_PCT'
+  | 'BACKLOG_TO_REVENUE_X'
+  | 'ROCE_CLOSING_PCT'
+  | 'FEE_MIX_PCT'
+  | 'RAB_GROWTH_YOY_PCT'
+  | 'EV_TO_TRAILING_EBITDA_X'
+  | 'RD_INTENSITY_PCT';
+
+/** Closed-rule subsector applicability for inputs valid only in certain subsegments of a sector. */
+export interface SubsectorApplicabilityRule {
+  readonly kind: 'SUBSECTOR';
+  readonly applicableSubsectors: readonly string[];
+  readonly notApplicableSubsectors: readonly string[];
+  /**
+   * Whether the frozen v1.0.0 engine safely omits this input when NOT_APPLICABLE (without neutral defaults,
+   * NaN arithmetic, or throwing). When unsafe, W11 refuses v1.0.0 execution until governed v2.0.0 handling exists.
+   */
+  readonly engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' | 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT';
+  readonly rationale: string;
+}
+
+export type FieldApplicability =
+  | { readonly kind: 'ALWAYS' }
+  | SubsectorApplicabilityRule;
 
 /** How the field's value is obtained from the dataset, if at all. */
 export type FieldSource =
@@ -182,6 +209,14 @@ export type FieldSource =
   | { readonly kind: 'DERIVATION'; readonly derivationId: DerivationId }
   /** A governed classification on the issuer record, matched against a closed vocabulary. */
   | { readonly kind: 'ISSUER_SUBSECTOR'; readonly vocabulary: readonly string[] }
+  /** V5 governed clinical/regulatory quality standing on `IssuerRecord.clinicalQuality` (PA 010). */
+  | { readonly kind: 'ISSUER_CLINICAL_QUALITY'; readonly vocabulary: readonly ('PASS' | 'FAIL')[] }
+  /** V5 governed Hospitality business model on `IssuerRecord.businessModel` / `hospitalityInventorySharePct` (PA 011). */
+  | { readonly kind: 'ISSUER_BUSINESS_MODEL'; readonly vocabulary: readonly string[] }
+  /** V5 governed sector archetype on `IssuerRecord.archetype` / `revenueMixPct` (PA 035 Industrials, PA 043 Technology). */
+  | { readonly kind: 'ISSUER_ARCHETYPE'; readonly vocabulary: readonly string[] }
+  /** V5 governed dominant atomic archetype when `archetype === 'hybrid'` on `IssuerRecord.hybridDominant` (PA 043). */
+  | { readonly kind: 'ISSUER_HYBRID_DOMINANT'; readonly vocabulary: readonly string[] }
   | { readonly kind: 'NONE'; readonly reason: string };
 
 /** Units/currency/scaling statement, kept explicit per field. */
@@ -225,6 +260,7 @@ export interface FieldMapping {
   readonly confidence: string;
   /** What feeding (or not feeding) this field does inside the frozen engine. */
   readonly calibrationImplication: string;
+  readonly applicability: FieldApplicability;
   readonly source: FieldSource;
 }
 
@@ -341,6 +377,7 @@ export interface QualificationSummary {
   readonly fieldsMissing: number;
   readonly fieldsStale: number;
   readonly fieldsInvalid: number;
+  readonly fieldsNotApplicable: number;
   readonly fieldsNotEvaluated: number;
   /** Advisory decision flags with no governed source: published as a limitation, never blocking. */
   readonly fieldsOptionalAbsent: number;

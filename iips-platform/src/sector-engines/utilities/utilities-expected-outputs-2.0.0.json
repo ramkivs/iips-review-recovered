@@ -1,0 +1,15 @@
+{
+  "basis": "Authoritative utilities v2.0.0 expected outputs (IES-012 v2.0 + PA-B4-NA-07 Candidate 24-B + PA-B4-NA-08).",
+  "standard": "IES-012",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "expected": [
+    { "providerId": "UT-001", "segment": "regulated-electric", "composite": 75.9, "verdict": "Buy", "pillars": { "quality": 85.5, "growth": 75, "risk": 75, "profitability": 75, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": [], "omittedPillars": [] },
+    { "providerId": "UT-002", "segment": "gas-distribution", "composite": 70.5, "verdict": "Buy", "pillars": { "quality": 75, "growth": 75, "risk": 75, "profitability": 75, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": ["saidi"], "omittedPillars": [] },
+    { "providerId": "UT-003", "segment": "water-utilities", "composite": 69.3, "verdict": "Accumulate", "pillars": { "quality": 75, "growth": 63, "risk": 75, "profitability": 75, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": ["saidi"], "omittedPillars": [] },
+    { "providerId": "UT-004", "segment": "multi-utility", "composite": 70.5, "verdict": "Buy", "pillars": { "quality": 75, "growth": 75, "risk": 75, "profitability": 75, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": ["saidi"], "omittedPillars": [] },
+    { "providerId": "UT-005", "segment": "ipp-merchant", "composite": 67.1, "verdict": "Accumulate", "pillars": { "quality": 68.6, "growth": null, "risk": 75, "profitability": 69, "capitalEfficiency": 60, "valuation": 30 }, "notApplicableFields": ["rateBaseGrowth", "saidi"], "omittedPillars": ["growth"] },
+    { "providerId": "UT-006", "segment": "ipp-merchant", "composite": 67.6, "verdict": "Accumulate", "pillars": { "quality": 70.5, "growth": null, "risk": 75, "profitability": 69, "capitalEfficiency": 60, "valuation": 30 }, "notApplicableFields": ["rateBaseGrowth"], "omittedPillars": ["growth"] },
+    { "providerId": "UT-007", "segment": "regulated-electric", "composite": 61.5, "verdict": "Watch", "overrides": ["adverse-rate-case"], "pillars": { "quality": 64.5, "growth": 63, "risk": 55, "profitability": 69, "capitalEfficiency": 60, "valuation": 30 }, "notApplicableFields": [], "omittedPillars": [] }
+  ]
+}

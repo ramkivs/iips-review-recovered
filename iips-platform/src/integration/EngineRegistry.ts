@@ -27,6 +27,15 @@ import { TELECOM_ENGINE_ID } from '../sector-engines/telecom/TelecomEngine';
 import { AUTO_ENGINE_ID } from '../sector-engines/auto/AutoEngine';
 import { MATERIALS_ENGINE_ID } from '../sector-engines/materials/MaterialsEngine';
 
+import { TELECOM_ENGINE_V2_ID } from '../sector-engines/telecom/TelecomEngineV2';
+import { AUTO_ENGINE_V2_ID } from '../sector-engines/auto/AutoEngineV2';
+import { MATERIALS_ENGINE_V2_ID } from '../sector-engines/materials/MaterialsEngineV2';
+import { CAPITAL_MARKETS_ENGINE_V2_ID } from '../sector-engines/capital-markets/CapitalMarketsEngineV2';
+import { ENERGY_ENGINE_V2_ID } from '../sector-engines/energy/EnergyEngineV2';
+import { INDUSTRIALS_ENGINE_V2_ID } from '../sector-engines/industrials/IndustrialsEngineV2';
+import { INSURANCE_ENGINE_V2_ID } from '../sector-engines/insurance/InsuranceEngineV2';
+import { UTILITIES_ENGINE_V2_ID } from '../sector-engines/utilities/UtilitiesEngineV2';
+
 export interface EngineRegistryEntry {
   readonly engineId: string;
   readonly ies: string;
@@ -42,6 +51,20 @@ export interface EngineRegistryEntry {
   readonly ontologyDimensions: 8;
   readonly freezeManifest: string;
   readonly readinessCertificate: string;
+}
+
+export type EngineV2VerificationStatus =
+  | 'PENDING_VERIFICATION'
+  | 'VERIFIED'
+  | 'CERTIFIED';
+
+export interface EngineRegistryEntryV2 extends EngineRegistryEntry {
+  readonly engineVersion: '2.0.0';
+  readonly calibrationVersion: '2.0.0';
+  readonly verificationStatus: EngineV2VerificationStatus;
+  readonly verificationGate: 'PA-B4-VER-01';
+  readonly frozenBaseline: string;
+  readonly liveQualificationAllowed: false;
 }
 
 /**
@@ -301,4 +324,218 @@ export function assertNotTaxonomyResolved(requestedSector: string): void {
         `Do not create a separate engine — see discovery authority block.`,
     );
   }
+}
+
+/**
+ * Batch 4 additive v2.0.0 engine registry (8 engines only — Part C §B.2).
+ * Initialized strictly as PENDING_VERIFICATION under PA-B4-VER-01 (CRITERIA APPROVED ONLY).
+ * Live W11 qualification / ordinary issuer execution remains blocked (liveQualificationAllowed: false).
+ */
+export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
+  {
+    engineId: INSURANCE_ENGINE_V2_ID,
+    ies: 'IES-007',
+    iesTitle: 'Insurance Sector Engine',
+    sectorFamily: 'Insurance',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'insurance-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-007 v2.0 (PA-B4-NA-05/06)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+  {
+    engineId: CAPITAL_MARKETS_ENGINE_V2_ID,
+    ies: 'IES-008',
+    iesTitle: 'Capital Markets Sector Engine',
+    sectorFamily: 'Capital Markets',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'capital-markets-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-008 v2.0 (PA-B4-NA-02)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+  {
+    engineId: ENERGY_ENGINE_V2_ID,
+    ies: 'IES-011',
+    iesTitle: 'Energy Sector Engine',
+    sectorFamily: 'Energy',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'energy-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-011 v2.0 (PA-B4-NA-03)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+  {
+    engineId: UTILITIES_ENGINE_V2_ID,
+    ies: 'IES-012',
+    iesTitle: 'Utilities Sector Engine',
+    sectorFamily: 'Utilities',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'utilities-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-012 v2.0 (PA-B4-NA-07/08)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+  {
+    engineId: INDUSTRIALS_ENGINE_V2_ID,
+    ies: 'IES-014',
+    iesTitle: 'Industrials Sector Engine',
+    sectorFamily: 'Industrials',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'industrials-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-014 v2.0 (PA-B4-NA-04)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+  {
+    engineId: TELECOM_ENGINE_V2_ID,
+    ies: 'IES-016',
+    iesTitle: 'Telecommunications Sector Engine',
+    sectorFamily: 'Telecommunications',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'telecommunications-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-016 v2.0 (PA-B4-CAL-051)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+  {
+    engineId: AUTO_ENGINE_V2_ID,
+    ies: 'IES-017',
+    iesTitle: 'Automobile Sector Engine',
+    sectorFamily: 'Automobile',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'automobile-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-017 v2.0 (PA-B4-CAL-055 + PA-B4-NA-01)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+  {
+    engineId: MATERIALS_ENGINE_V2_ID,
+    ies: 'IES-020',
+    iesTitle: 'Materials & Metals Sector Engine',
+    sectorFamily: 'Materials & Metals',
+    engineVersion: '2.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'materials-metals-calibration-2.0.0',
+    calibrationVersion: '2.0.0',
+    contractVersion: 'IES-020 v2.0 (PA-B4-CAL-059 + PA-B4-NA-10)',
+    capabilities: ['metrics', 'scoring', 'calibration', 'decision', 'evidence', 'ontology'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PENDING PA-B4-VER-01 — Batch 4 v2.0.0 addendum',
+    readinessCertificate: 'PENDING PA-B4-VER-01 (NP-12 N4 full-history + v2 suites)',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-B4-VER-01',
+    frozenBaseline: 'PENDING PA-B4-VER-01',
+    liveQualificationAllowed: false,
+  },
+] as const;
+
+export function isRegisteredEngineV2(engineId: string): boolean {
+  return CERTIFIED_ENGINES_V2.some((e) => e.engineId === engineId);
+}
+
+export function getEngineEntryV2(engineId: string): EngineRegistryEntryV2 | undefined {
+  return CERTIFIED_ENGINES_V2.find((e) => e.engineId === engineId);
+}
+
+export function getEngineForSectorV2(sectorFamily: string): EngineRegistryEntryV2 | undefined {
+  return CERTIFIED_ENGINES_V2.find(
+    (e) => e.sectorFamily.toLowerCase() === sectorFamily.toLowerCase(),
+  );
+}
+
+export function getEngineEntryByVersion(
+  engineId: string,
+  engineVersion: '1.0.0' | '2.0.0' = '1.0.0',
+): EngineRegistryEntry | EngineRegistryEntryV2 | undefined {
+  if (engineVersion === '2.0.0') return getEngineEntryV2(engineId);
+  return getEngineEntry(engineId);
+}
+
+/** True ONLY after formal PA-B4-VER-01: PASS promotes an entry to verificationStatus === 'CERTIFIED'. */
+export function isCertifiedV2Engine(engineId: string): boolean {
+  return getEngineEntryV2(engineId)?.verificationStatus === 'CERTIFIED';
+}
+
+export type MixedVersionMode = 'V1_ONLY' | 'BATCH4_V2_MIXED';
+
+/**
+ * Static pre-declared mixed-version profile selector (Amended Choice 5a — C-REG-V2-SCOPE).
+ * Verification/test-harness scope ONLY; never enables live W11 qualification or ordinary issuer execution.
+ */
+export function resolveMixedEngineProfile(
+  engineId: string,
+  mode: MixedVersionMode = 'V1_ONLY',
+): { readonly entry: EngineRegistryEntry | EngineRegistryEntryV2; readonly targetApiVersion: '1.0' | '2.0' } | undefined {
+  if (mode === 'BATCH4_V2_MIXED') {
+    const v2 = getEngineEntryV2(engineId);
+    if (v2) return { entry: v2, targetApiVersion: '2.0' };
+  }
+  const v1 = getEngineEntry(engineId);
+  if (v1) return { entry: v1, targetApiVersion: '1.0' };
+  return undefined;
 }

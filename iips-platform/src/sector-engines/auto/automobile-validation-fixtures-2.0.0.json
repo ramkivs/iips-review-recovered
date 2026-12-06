@@ -1,0 +1,45 @@
+{
+  "fixtures": "automobile-validation-fixtures-2.0.0",
+  "standard": "IES-017",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "note": "Validates PA-B4-CAL-055 (AU-002 [0,100]% no clamping), PA-B4-NA-01 Candidate AU-A (supplier AU-001 NA, Option-A 5-pillar ÷ 0.90), and uniform leverageAlert=3.5.",
+  "scenarios": [
+    {
+      "id": "AUC2-01",
+      "provider": "AU-001",
+      "scenario": "OEM utilization 86% -> AU-002 band 90, Buy",
+      "expectedVerdict": "Buy",
+      "composite": 73.8
+    },
+    {
+      "id": "AUC2-02",
+      "provider": "AU-002",
+      "scenario": "OEM utilization 75% boundary -> AU-002 band 75, Accumulate",
+      "expectedVerdict": "Accumulate",
+      "composite": 63.3
+    },
+    {
+      "id": "AUC2-03",
+      "provider": "AU-003",
+      "scenario": "Supplier AU-001 NOT_APPLICABLE -> quality=AU-005, valuation omitted, 5 active pillars ÷ 0.90 Option-A",
+      "expectedVerdict": "Buy",
+      "composite": 71.6,
+      "notApplicableFields": ["AU-001"],
+      "omittedPillars": ["valuation"]
+    },
+    {
+      "id": "AUC2-04",
+      "provider": "AU-004",
+      "scenario": "Leverage stressed -> Watch via leverage-alert",
+      "expectedVerdict": "Watch",
+      "composite": 40
+    },
+    {
+      "id": "AUC2-05",
+      "provider": null,
+      "scenario": "Reject AU-002 > 100 or < 0 (no clamping), reject AU-001 NA on oem, reject AU-002 NA on supplier",
+      "expectedOutcome": "FAILED / 422"
+    }
+  ]
+}

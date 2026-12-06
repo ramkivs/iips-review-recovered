@@ -5,7 +5,7 @@
  * the same registry the qualification executes, between two markers. The W10 suite regenerates it and
  * compares byte-for-byte, so the document cannot drift away from the code that applies it.
  */
-import type { EngineQualificationProfile, FieldMapping } from './types';
+import type { EngineQualificationProfile, FieldApplicability, FieldMapping } from './types';
 import { TRACKED_ENGINE_PROFILES } from './mapping';
 
 export const MATRIX_BEGIN = '<!-- BEGIN GENERATED FIELD MATRIX -->';
@@ -49,6 +49,17 @@ export function renderMappingMatrixMarkdown(profiles: readonly EngineQualificati
     lines.push(`- Declared inputs: ${countByStatus(profile, 'ALL')}; **required inputs: ${countByStatus(profile, 'REQUIRED')}**.`);
     lines.push(`- ${readinessVerdict(profile)}.`);
     lines.push(`- Declared in \`${profile.declaredIn}\`${profile.hasIndexSignature ? '; the interface also declares an index signature, which is **not** permission to pass unlisted inputs' : ''}.`);
+    const subsectorScoped = profile.fields.filter((field) => field.applicability.kind === 'SUBSECTOR');
+    if (subsectorScoped.length > 0) {
+      lines.push(
+        `- Closed subsector applicability: ${subsectorScoped
+          .map((field) => {
+            const rule = field.applicability as Extract<FieldApplicability, { kind: 'SUBSECTOR' }>;
+            return `\`${field.field}\` applicable to [${rule.applicableSubsectors.join(', ')}], \`NOT_APPLICABLE\` for [${rule.notApplicableSubsectors.join(', ')}] (v1.0.0 omission safety: \`${rule.engineOmissionSafety}\`)`;
+          })
+          .join('; ')}.`,
+      );
+    }
     lines.push('');
     lines.push('| Field | Label | Requirement | Mapping status | Meaning | Evidence source | Transformation |');
     lines.push('|---|---|---|---|---|---|---|');

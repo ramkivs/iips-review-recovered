@@ -1,0 +1,45 @@
+{
+  "fixtures": "telecommunications-validation-fixtures-2.0.0",
+  "standard": "IES-016",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "note": "Validates PA-B4-CAL-051 descending TL-005 calibration, uniform 5.5x leverage alert, negative TL-005 rejection, and zero NA whitelist.",
+  "scenarios": [
+    {
+      "id": "TLC2-01",
+      "provider": "TL-001",
+      "scenario": "High Debt/EBITDA 8.5x scores 30 and caps at Watch (reverses v1.0.0 inversion)",
+      "expectedVerdict": "Watch",
+      "composite": 63.8,
+      "override": "leverage-alert"
+    },
+    {
+      "id": "TLC2-02",
+      "provider": "TL-002",
+      "scenario": "Healthy growth wireless at TL-005=2.0x -> Strong Buy",
+      "expectedVerdict": "Strong Buy",
+      "composite": 81.7
+    },
+    {
+      "id": "TLC2-03",
+      "provider": "TL-003",
+      "scenario": "Low leverage wireline 1.5x -> Buy",
+      "expectedVerdict": "Buy",
+      "composite": 76
+    },
+    {
+      "id": "TLC2-04",
+      "provider": "TL-004",
+      "scenario": "Boundary TL-005=5.5x inclusive triggers uniform leverageAlert=5.5 -> Watch",
+      "expectedVerdict": "Watch",
+      "composite": 63.8,
+      "override": "leverage-alert"
+    },
+    {
+      "id": "TLC2-05",
+      "provider": null,
+      "scenario": "Negative TL-005 rejected fail-closed; non-empty notApplicableFields rejected (PA053 TL-007 excluded)",
+      "expectedOutcome": "FAILED / 422 unauthorized-na-field"
+    }
+  ]
+}

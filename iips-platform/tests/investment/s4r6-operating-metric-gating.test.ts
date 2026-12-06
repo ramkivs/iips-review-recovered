@@ -138,7 +138,7 @@ describe('S4-R6: the metric-gated slots are derived from the matrix, not from a 
     const declared = new Set(
       Object.values(SECTOR_METHODS).flatMap((methods) => methods.flatMap((method) => [...method.metrics])),
     );
-    assert.equal(declared.size, 24, '24 of the 33 vocabulary ids are declared by at least one method');
+    assert.equal(declared.size, 24, '24 of the 51 vocabulary ids are declared by at least one method');
     for (const id of declared) {
       const definition = OPERATING_METRICS[id];
       assert.ok(definition !== undefined, `${id} must be defined`);
@@ -146,20 +146,38 @@ describe('S4-R6: the metric-gated slots are derived from the matrix, not from a 
       assert.ok(definition.minimumSourceClass === 'OPERATOR_ENTERED', `${id} declares its source floor`);
       assert.ok(definition.definition.length > 0);
     }
-    assert.equal(METRIC_IDS.length, 33);
-    // Nine ids are defined but required by no method: a value for them would change no availability.
+    assert.equal(METRIC_IDS.length, 51);
+    // Twenty-seven ids are defined (9 V1-V3 + 7 V4 Batch 2 + 11 V5 Batch 3 metrics) and required by no method in SECTOR_METHODS.
     assert.deepEqual(
       METRIC_IDS.filter((id) => !declared.has(id)).sort(),
       [
+        'AU_PRODUCTION_VOLUME',
         'BM_CAR',
         'BM_CASA',
         'BM_NNPA',
+        'CM_MARKET_SHARE',
         'CM_NET_FLOWS',
+        'CM_RECURRING_REVENUE_PCT',
+        'EM_LIFTING_COST_USD_BOE',
+        'EM_PRODUCTION_GROWTH_PCT',
+        'EM_TRANSITION_MIX_PCT',
         'HM_ADR',
+        'HM_GOP_MARGIN_PCT',
+        'HM_LFL_REVPAR_GROWTH_PCT',
         'HM_OCCUPANCY',
+        'IM_APE',
         'IM_COMBINED_RATIO',
         'IM_PERSISTENCY',
+        'IM_VNB',
+        'IN_AFTERMARKET_SHARE_PCT',
         'IN_ORDER_BOOK',
+        'MM_ALUMINIUM_PRODUCTION_KT',
+        'MM_CEMENT_PRODUCTION_KT',
+        'MM_COMMODITY_PRICE_INDEX',
+        'MM_STEEL_PRODUCTION_KT',
+        'TM_GROSS_MARGIN_PCT',
+        'TM_TOP10_CUSTOMER_PCT',
+        'UM_SAIDI',
       ],
     );
   });

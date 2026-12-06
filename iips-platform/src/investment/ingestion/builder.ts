@@ -12,6 +12,8 @@
  *   - a duplicate/overlapping listing is an error (two instruments must never share a listing).
  */
 import {
+  ITEMS_INTRODUCED_BY_V4,
+  ITEMS_INTRODUCED_BY_V5,
   LEGACY_DATASET_SCHEMA,
   LINE_ITEMS,
   assertSupportedDatasetSchema,
@@ -24,7 +26,9 @@ import {
 } from '../contracts/lineItems';
 import { checkNilBinding, parseNilDeclaration } from '../contracts/nilBinding';
 import {
+  METRICS_INTRODUCED_BY_V5,
   isMetricId,
+  metricsPermittedBy,
   OPERATING_METRICS,
   crossFieldIssues,
   validateMetricValue,
@@ -41,15 +45,16 @@ import {
   type QuarterForm,
   type Scale,
 } from '../contracts/period';
-import type {
-  CorporateActionRecord,
-  DatasetContent,
-  IngestionIssue,
-  IssuerRecord,
-  ListingRecord,
-  NormalizedPeriod,
-  PriceRecord,
-  SecurityRecord,
+import {
+  v5IssuerAttributeNames,
+  type CorporateActionRecord,
+  type DatasetContent,
+  type IngestionIssue,
+  type IssuerRecord,
+  type ListingRecord,
+  type NormalizedPeriod,
+  type PriceRecord,
+  type SecurityRecord,
 } from '../fundamentals/types';
 import { validateCorporateActionRecords } from '../identity/sources';
 import { deriveLineItems } from '../fundamentals/derive';
@@ -295,15 +300,22 @@ export function parsePeriodCsv(
         issues.push(issue('ERROR', 'UNKNOWN_LINE_ITEM', subject, `column "${column}" is not a closed line item`));
         continue;
       }
-      // `L-036` / V2 — an item introduced by V2 may not appear in a V1 dataset. Silently reading it would let a
-      // dataset claim a schema that cannot represent the figure, so the column is refused by name.
+      // `L-036` / V2 & Batch 2 / V4 & Batch 3 / V5 — items introduced by V2, V4, or V5 may not appear in an older
+      // dataset schema. Silently reading them would let a dataset claim a schema that cannot represent the figure.
       if (!itemsPermittedBy(datasetSchema).includes(column)) {
+        const requiresV5 = ITEMS_INTRODUCED_BY_V5.includes(column);
+        const requiresV4 = ITEMS_INTRODUCED_BY_V4.includes(column);
+        const minSchema = requiresV5 ? 'V5' : requiresV4 ? 'V4' : 'V2';
         issues.push(
           issue(
             'ERROR',
-            'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V2',
+            requiresV5
+              ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V5'
+              : requiresV4
+                ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V4'
+                : 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V2',
             subject,
-            `column "${column}" is introduced by dataset schema V2 but this dataset declares ${datasetSchema}`,
+            `column "${column}" is introduced by dataset schema ${minSchema} but this dataset declares ${datasetSchema}`,
           ),
         );
         continue;
@@ -470,12 +482,16 @@ export function parsePeriodCsv(
 
 /* --------------------------------------------------------- operating metrics */
 
-export function parseOperatingMetricsCsv(file: TextFile): {
+export function parseOperatingMetricsCsv(
+  file: TextFile,
+  datasetSchema: DatasetSchema = LEGACY_DATASET_SCHEMA,
+): {
   records: OperatingMetricRecord[];
   issues: IngestionIssue[];
 } {
   const table = parseCsv(file.text);
   requireColumns(table, METRIC_REQUIRED_COLUMNS, file.name);
+  const permittedMetrics = new Set<MetricId>(metricsPermittedBy(datasetSchema));
   const records: OperatingMetricRecord[] = [];
   const issues: IngestionIssue[] = [];
   const byKey = new Map<string, OperatingMetricRecord[]>();
@@ -488,6 +504,18 @@ export function parseOperatingMetricsCsv(file: TextFile): {
       continue;
     }
     const metricId = record.metric_id as MetricId;
+    if (!permittedMetrics.has(metricId)) {
+      const requiresV5 = METRICS_INTRODUCED_BY_V5.includes(metricId);
+      issues.push(
+        issue(
+          'ERROR',
+          requiresV5 ? 'METRIC_REQUIRES_DATASET_SCHEMA_V5' : 'METRIC_REQUIRES_DATASET_SCHEMA_V4',
+          subject,
+          `metric "${metricId}" is introduced by dataset schema ${requiresV5 ? 'V5' : 'V4'} but this dataset declares ${datasetSchema}`,
+        ),
+      );
+      continue;
+    }
     const meta = OPERATING_METRICS[metricId];
     const unit = record.unit as MetricUnit;
     const sourceClass = record.source_class as MetricSourceClass;
@@ -629,6 +657,21 @@ export function buildDatasetContent(inputs: DatasetInputs): DatasetContent {
   const datasetSchema = assertSupportedDatasetSchema(inputs.datasetSchema);
   const issuerIds = new Set(inputs.issuers.map((issuer) => issuer.issuerId));
   const securityIds = new Set(inputs.securities.map((security) => security.securityId));
+  if (datasetSchema !== 'IIPS_INVESTMENT_FUNDAMENTALS_V5') {
+    for (const issuer of inputs.issuers) {
+      const v5Attrs = v5IssuerAttributeNames(issuer);
+      if (v5Attrs.length > 0) {
+        issues.push(
+          issue(
+            'ERROR',
+            'ISSUER_ATTRIBUTE_REQUIRES_DATASET_SCHEMA_V5',
+            issuer.issuerId,
+            `issuer carries attribute(s) ${v5Attrs.join(', ')} introduced by dataset schema V5, but this dataset declares ${datasetSchema}`,
+          ),
+        );
+      }
+    }
+  }
 
   let periods: NormalizedPeriod[] = [];
   // NOTE ON MULTI-FILE PARSING (`S3-D2`). `parsePeriodCsv` resolves a nil-versus-value contradiction for the whole
@@ -703,7 +746,7 @@ export function buildDatasetContent(inputs: DatasetInputs): DatasetContent {
 
   let operatingMetrics: OperatingMetricRecord[] = [];
   for (const file of operatingMetricCsvFiles(inputs)) {
-    const parsed = parseOperatingMetricsCsv(file);
+    const parsed = parseOperatingMetricsCsv(file, datasetSchema);
     operatingMetrics.push(...parsed.records);
     issues.push(...parsed.issues);
   }

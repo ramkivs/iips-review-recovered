@@ -133,9 +133,16 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
   });
 
   test('MAPPED selectors are the only enum mappings, and DERIVED fields name a closed derivation', () => {
+    const allowedSelectorKinds = new Set([
+      'ISSUER_SUBSECTOR',
+      'ISSUER_CLINICAL_QUALITY',
+      'ISSUER_BUSINESS_MODEL',
+      'ISSUER_ARCHETYPE',
+      'ISSUER_HYBRID_DOMINANT',
+    ]);
     for (const mapping of MAPPINGS) {
       if (mapping.status === 'MAPPED' && mapping.source.kind !== 'OPERATING_METRIC') {
-        assert.equal(mapping.source.kind, 'ISSUER_SUBSECTOR', `${mapping.engineId}/${mapping.field}: unexpected mapped source`);
+        assert.equal(allowedSelectorKinds.has(mapping.source.kind), true, `${mapping.engineId}/${mapping.field}: unexpected mapped source`);
         assert.equal(mapping.units.engineUnit, 'ENUM');
       }
       if (mapping.status === 'DERIVED') {
@@ -145,6 +152,17 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
         for (const item of DERIVATIONS[id].requires) {
           assert.ok(LINE_ITEMS[item] !== undefined, `${id} requires unknown line item ${item}`);
         }
+        for (const metricId of DERIVATIONS[id].requiresMetrics ?? []) {
+          assert.ok(OPERATING_METRICS[metricId] !== undefined, `${id} requires unknown operating metric ${metricId}`);
+        }
+      }
+      if (mapping.applicability.kind === 'SUBSECTOR') {
+        assert.ok(mapping.applicability.applicableSubsectors.length > 0, `${mapping.engineId}/${mapping.field}: empty applicableSubsectors`);
+        assert.ok(mapping.applicability.notApplicableSubsectors.length > 0, `${mapping.engineId}/${mapping.field}: empty notApplicableSubsectors`);
+        const overlap = mapping.applicability.applicableSubsectors.filter((sub) =>
+          mapping.applicability.kind === 'SUBSECTOR' && mapping.applicability.notApplicableSubsectors.includes(sub),
+        );
+        assert.deepEqual(overlap, [], `${mapping.engineId}/${mapping.field}: overlapping subsector applicability rules`);
       }
       if (mapping.status === 'UNMAPPED') {
         assert.equal(mapping.transformation.startsWith('none'), true, `${mapping.engineId}/${mapping.field}: an unmapped field must not declare a transformation`);
@@ -171,7 +189,59 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     const totals = mappingTotals();
     assert.equal(totals.engines, 13);
     assert.equal(totals.fields, MAPPINGS.length);
+    assert.equal(totals.required, 115);
+    assert.equal(totals.requiredMappedOrDerived, 80);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 35);
     assert.equal(totals.enginesWithNoStructuralBlocker, 1, 'only Banking has no structural blocker (with its declared closing-balance ratio gate)');
+
+    const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
+    assert.equal(indArchetype?.status, 'MAPPED');
+    assert.equal(indArchetype?.source.kind, 'ISSUER_ARCHETYPE');
+
+    const evEbitda = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'evEbitda');
+    assert.equal(evEbitda?.status, 'DERIVED');
+    assert.deepEqual(evEbitda?.source, { kind: 'DERIVATION', derivationId: 'EV_TO_TRAILING_EBITDA_X' });
+
+    const rdTech = MAPPINGS.find((candidate) => candidate.engineId === 'sector.technology' && candidate.field === 'rdIntensity');
+    assert.equal(rdTech?.status, 'DERIVED');
+    assert.deepEqual(rdTech?.source, { kind: 'DERIVATION', derivationId: 'RD_INTENSITY_PCT' });
+
+    const rdAuto = MAPPINGS.find((candidate) => candidate.engineId === 'sector.auto' && candidate.field === 'AU-006');
+    assert.equal(rdAuto?.status, 'DERIVED');
+    assert.deepEqual(rdAuto?.source, { kind: 'DERIVATION', derivationId: 'RD_INTENSITY_PCT' });
+
+    const au001 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.auto' && candidate.field === 'AU-001');
+    assert.equal(au001?.status, 'MAPPED');
+    assert.equal(au001?.applicability.kind, 'SUBSECTOR');
+
+    const mm002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.materials' && candidate.field === 'MM-002');
+    assert.equal(mm002?.status, 'CONFLICT');
+
+    const feeMix = MAPPINGS.find((candidate) => candidate.engineId === 'sector.hospitality' && candidate.field === 'feeMix');
+    assert.equal(feeMix?.status, 'DERIVED');
+    assert.deepEqual(feeMix?.source, { kind: 'DERIVATION', derivationId: 'FEE_MIX_PCT' });
+
+    const rabGrowth = MAPPINGS.find((candidate) => candidate.engineId === 'sector.utilities' && candidate.field === 'rateBaseGrowth');
+    assert.equal(rabGrowth?.status, 'DERIVED');
+    assert.deepEqual(rabGrowth?.source, { kind: 'DERIVATION', derivationId: 'RAB_GROWTH_YOY_PCT' });
+    assert.equal(rabGrowth?.applicability.kind, 'SUBSECTOR');
+    assert.equal(rabGrowth?.freshnessKind, 'BALANCE_SHEET');
+
+    const cm002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.capital-markets' && candidate.field === 'CM-002');
+    assert.equal(cm002?.status, 'DERIVED');
+    assert.deepEqual(cm002?.source, { kind: 'DERIVATION', derivationId: 'CM_AUM_GROWTH_YOY_PCT' });
+    assert.equal(cm002?.applicability.kind, 'SUBSECTOR');
+
+    const backlog = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'backlog');
+    assert.equal(backlog?.status, 'DERIVED');
+    assert.deepEqual(backlog?.source, { kind: 'DERIVATION', derivationId: 'BACKLOG_TO_REVENUE_X' });
+    assert.equal(backlog?.applicability.kind, 'SUBSECTOR');
+
+    const roce = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'roce');
+    assert.equal(roce?.status, 'DERIVED');
+    assert.deepEqual(roce?.source, { kind: 'DERIVATION', derivationId: 'ROCE_CLOSING_PCT' });
+    assert.equal(DERIVATIONS.ROCE_CLOSING_PCT.policyGate, 'CLOSING_BALANCE_DENOMINATOR');
+    assert.equal(roce?.freshnessKind, 'BALANCE_SHEET');
   });
 
   test('the published matrix is generated from this registry, byte for byte', () => {
@@ -224,11 +294,11 @@ describe('W10 mapping — status semantics are enforced by the resolver, not jus
       asOf: AS_OF,
       engineIds: ['sector.auto'],
     });
-    const au001 = fieldOf(autoReport, 'sector.auto', 'AU-001');
-    assert.equal(au001.status, 'UNMAPPED');
-    assert.equal(au001.outcome, 'UNSUPPORTED');
-    assert.equal(au001.value, null);
-    assert.deepEqual(au001.codes, ['FIELD_SOURCE_UNSUPPORTED']);
+    const au007 = fieldOf(autoReport, 'sector.auto', 'AU-007');
+    assert.equal(au007.status, 'UNMAPPED');
+    assert.equal(au007.outcome, 'UNSUPPORTED');
+    assert.equal(au007.value, null);
+    assert.deepEqual(au007.codes, ['FIELD_SOURCE_UNSUPPORTED']);
     assert.equal(report.engines[0]!.state, 'NOT_APPLICABLE');
   });
 

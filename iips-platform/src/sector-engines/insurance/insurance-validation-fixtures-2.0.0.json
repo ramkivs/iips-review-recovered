@@ -1,0 +1,13 @@
+{
+  "fixtures": "insurance-validation-fixtures-2.0.0",
+  "version": "2.0.0",
+  "source": "IES-007 v2.0 + PA-B4-NA-05/06",
+  "note": "Covers paired IM-003/IM-004 NA on non-life (growth omitted ÷ 0.80), partial-pair refusal, life NA refusal, and mandatory IM-005.",
+  "scenarios": [
+    { "id": "FIX-I2-01", "name": "Life insurer requires IM-003 & IM-004", "type": "normal", "expectedVerdict": "Buy", "composite": 72.3 },
+    { "id": "FIX-I2-02", "name": "General insurer paired IM-003/IM-004 NA omits growth ÷ 0.80", "type": "na", "expectedVerdict": "Accumulate", "composite": 66.2 },
+    { "id": "FIX-I2-03", "name": "Health insurer paired IM-003/IM-004 NA omits growth ÷ 0.80", "type": "na", "expectedVerdict": "Accumulate", "composite": 64.3 },
+    { "id": "FIX-I2-04", "name": "Single-metric IM-003 or IM-004 NA fails closed", "type": "guard", "expectedOutcome": "FAILED / 422 paired-na-fields-required" },
+    { "id": "FIX-I2-05", "name": "Missing IM-005 fails closed (ALWAYS required)", "type": "guard", "expectedOutcome": "FAILED missing-or-invalid required field IM-005" }
+  ]
+}

@@ -10,6 +10,8 @@
  */
 import {
   ITEMS_INTRODUCED_BY_V2,
+  ITEMS_INTRODUCED_BY_V4,
+  ITEMS_INTRODUCED_BY_V5,
   LEGACY_DATASET_SCHEMA,
   LINE_ITEMS,
   isLineItemId,
@@ -190,16 +192,25 @@ export function extractPeriodValues(
       unknown.add(fact.localName);
       continue;
     }
-    // A V1 build cannot hold a V2 item: refuse the fact by name rather than read it and record a schema the
-    // dataset cannot represent. Schemas that permit V2 items (V2, V3) accept it cleanly.
-    if (!permittedItems.has(lineItem) && ITEMS_INTRODUCED_BY_V2.includes(lineItem)) {
-      issues.push({
-        severity: 'ERROR',
-        code: 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V2',
-        subject: `${options.issuerId}/${lineItem}`,
-        detail: `tag "${fact.localName}" maps to an item introduced by dataset schema V2 but this build declares ${datasetSchema}`,
-      });
-      continue;
+    // Older schemas cannot hold newer line items: refuse the fact by name rather than read it and record
+    // a schema the dataset cannot represent.
+    if (!permittedItems.has(lineItem)) {
+      const requiresV5 = ITEMS_INTRODUCED_BY_V5.includes(lineItem);
+      const requiresV4 = ITEMS_INTRODUCED_BY_V4.includes(lineItem);
+      if (requiresV5 || requiresV4 || ITEMS_INTRODUCED_BY_V2.includes(lineItem)) {
+        const minSchema = requiresV5 ? 'V5' : requiresV4 ? 'V4' : 'V2';
+        issues.push({
+          severity: 'ERROR',
+          code: requiresV5
+            ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V5'
+            : requiresV4
+              ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V4'
+              : 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V2',
+          subject: `${options.issuerId}/${lineItem}`,
+          detail: `tag "${fact.localName}" maps to an item introduced by dataset schema ${minSchema} but this build declares ${datasetSchema}`,
+        });
+        continue;
+      }
     }
     const context = fact.contextRef === null ? undefined : contextById.get(fact.contextRef);
     if (context === undefined) {

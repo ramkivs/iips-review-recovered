@@ -1,0 +1,15 @@
+{
+  "fixtures": "materials-metals-validation-fixtures-2.0.0",
+  "standard": "IES-020",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "note": "Validates commodity-normalised MM-002 kt scales, diversified MM-002 NA (growth=MM-003), valuation=MM-008, archetype isolation, and >500,000 kt plausibility warning.",
+  "scenarios": [
+    { "id": "MMC2-01", "provider": "MM-001", "scenario": "Steel 18,000 kt band 75 -> Buy", "expectedVerdict": "Buy", "composite": 78.1 },
+    { "id": "MMC2-02", "provider": "MM-002", "scenario": "Cement 55,000 kt band 90, valuation=MM-008 -> Strong Buy", "expectedVerdict": "Strong Buy", "composite": 90.3 },
+    { "id": "MMC2-03", "provider": "MM-003", "scenario": "Aluminium 2,200 kt band 75 -> Buy", "expectedVerdict": "Buy", "composite": 78.7 },
+    { "id": "MMC2-04", "provider": "MM-004", "scenario": "Diversified MM-002 NA -> growth=100% MM-003, Strong Buy", "expectedVerdict": "Strong Buy", "composite": 80.8, "notApplicableFields": ["MM-002"] },
+    { "id": "MMC2-05", "provider": "MM-005", "scenario": "Steel MM-002=600,000 kt emits plausibility warning without rejecting or clamping", "expectedVerdict": "Buy", "composite": 78.1 },
+    { "id": "MMC2-06", "provider": null, "scenario": "Single-commodity NA attempt fails closed; archetype isolated from subsegment", "expectedOutcome": "FAILED / 422" }
+  ]
+}

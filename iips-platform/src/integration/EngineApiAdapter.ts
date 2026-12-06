@@ -1,20 +1,12 @@
 /**
- * IIPS v3.0 — E2E-025 Engine API Integration Adapter
+ * IIPS v3.0 — E2E-025 + Batch 4 v2.0.0 Engine API Integration Adapter
  *
- * Thin, versioned, auditable adapter that exposes the certified engines via
- * the governed platform runtime (no alternate path).
+ * Thin, versioned, auditable adapter that exposes the 13 frozen v1.0.0 certified engines
+ * (apiVersion: '1.0') and opt-in Batch 4 v2.0.0 engines (apiVersion: '2.0') via the
+ * governed platform runtime (no alternate path).
  *
- * Chain verified here:
- *   API request → validation → engine dispatch → governed engine execution
- *   → response DTO → evidence/provenance reference → audit/event identity
- *
- * Constraints (governance boundary):
- *   - Must use the existing governed contracts (SectorPlugin, RuntimeCoordinator,
- *     PluginLoader, SnapshotService/Store, ReplayService, EvidencePipeline,
- *     Transport, Clock/IdProvider) — never re-implement scoring/methodology.
- *   - Must preserve engine identity, IES/domain identity, version, provenance,
- *     deterministic/error behavior.
- *   - Must not introduce undocumented contract semantics.
+ * Zero reverse coupling: implements PA-B4-NA-GUARD and classification normalization locally;
+ * zero imports from src/investment/**.
  */
 
 import { Container } from '../di/Container';
@@ -43,16 +35,32 @@ import { TelecomEngine } from '../sector-engines/telecom/TelecomEngine';
 import { AutoEngine } from '../sector-engines/auto/AutoEngine';
 import { MaterialsEngine } from '../sector-engines/materials/MaterialsEngine';
 
+import { InsuranceEngineV2 } from '../sector-engines/insurance/InsuranceEngineV2';
+import { CapitalMarketsEngineV2 } from '../sector-engines/capital-markets/CapitalMarketsEngineV2';
+import { EnergyEngineV2 } from '../sector-engines/energy/EnergyEngineV2';
+import { UtilitiesEngineV2 } from '../sector-engines/utilities/UtilitiesEngineV2';
+import { IndustrialsEngineV2 } from '../sector-engines/industrials/IndustrialsEngineV2';
+import { TelecomEngineV2 } from '../sector-engines/telecom/TelecomEngineV2';
+import { AutoEngineV2 } from '../sector-engines/auto/AutoEngineV2';
+import { MaterialsEngineV2 } from '../sector-engines/materials/MaterialsEngineV2';
+
 import {
   CERTIFIED_ENGINES,
+  CERTIFIED_ENGINES_V2,
   getEngineEntry,
+  getEngineEntryV2,
   isCertifiedEngine,
+  isRegisteredEngineV2,
   assertNotTaxonomyResolved,
+  resolveMixedEngineProfile,
+  type EngineRegistryEntry,
+  type EngineRegistryEntryV2,
+  type EngineV2VerificationStatus,
+  type MixedVersionMode,
 } from './EngineRegistry';
 
 /* ------------------------------------------------------------------ */
-/*  Engine factory map — the ONLY way to materialize a certified engine
-    (additive, certified-only; adding a non-certified engine throws).      */
+/*  Engine factory maps (v1.0.0 frozen + Batch 4 v2.0.0 opt-in)       */
 /* ------------------------------------------------------------------ */
 
 type EngineFactory = () => SectorPlugin;
@@ -73,6 +81,17 @@ const ENGINE_FACTORY: Record<string, EngineFactory> = {
   'sector.materials': () => new MaterialsEngine(),
 };
 
+const ENGINE_FACTORY_V2: Record<string, EngineFactory> = {
+  'sector.insurance': () => new InsuranceEngineV2(),
+  'sector.capital-markets': () => new CapitalMarketsEngineV2(),
+  'sector.energy': () => new EnergyEngineV2(),
+  'sector.utilities': () => new UtilitiesEngineV2(),
+  'sector.industrials': () => new IndustrialsEngineV2(),
+  'sector.telecom': () => new TelecomEngineV2(),
+  'sector.auto': () => new AutoEngineV2(),
+  'sector.materials': () => new MaterialsEngineV2(),
+};
+
 export function makeCertifiedEngine(engineId: string): SectorPlugin {
   if (!isCertifiedEngine(engineId)) {
     throw new Error(`uncertified-capability: ${engineId} is not a certified engine`);
@@ -82,15 +101,38 @@ export function makeCertifiedEngine(engineId: string): SectorPlugin {
   return make();
 }
 
+export function makeRegisteredEngineV2(engineId: string): SectorPlugin {
+  if (!isRegisteredEngineV2(engineId)) {
+    throw new Error(`uncertified-capability: ${engineId} is not registered in CERTIFIED_ENGINES_V2`);
+  }
+  const make = ENGINE_FACTORY_V2[engineId];
+  if (!make) throw new Error(`factory-missing: ${engineId}`);
+  return make();
+}
+
 /* ------------------------------------------------------------------ */
 /*  Typed API request/response — versioned, minimal, governed           */
 /* ------------------------------------------------------------------ */
 
 export interface EngineApiRequest {
-  readonly apiVersion: string; // '1.0' only
-  readonly engineId: string; // e.g. 'sector.technology'
+  readonly apiVersion: string; // '1.0' | '2.0'
+  readonly engineId: string;
   readonly requestId: string;
   readonly inputs: Record<string, unknown>;
+  readonly subSegment?: string;
+  readonly archetype?: string;
+  readonly notApplicableFields?: readonly string[];
+}
+
+export interface EngineApiMixedRequest {
+  readonly engineId: string;
+  readonly requestId: string;
+  readonly inputs: Record<string, unknown>;
+  readonly subSegment?: string;
+  readonly archetype?: string;
+  readonly notApplicableFields?: readonly string[];
+  readonly engineVersionMode?: MixedVersionMode;
+  readonly executionScope?: 'TEST_HARNESS_VERIFICATION' | 'LIVE_QUALIFICATION';
 }
 
 export interface EngineApiResponse {
@@ -105,6 +147,11 @@ export interface EngineApiResponse {
   readonly snapshotRef?: string;
   readonly evidenceRef?: string;
   readonly evidenceId?: string;
+  readonly pillars?: Readonly<Record<string, number | null>>;
+  readonly notApplicableFields?: readonly string[];
+  readonly omittedPillars?: readonly string[];
+  readonly warnings?: readonly string[];
+  readonly verificationStatus?: EngineV2VerificationStatus | 'CERTIFIED';
   readonly provenance: {
     readonly engineId: string;
     readonly ies: string;
@@ -113,6 +160,7 @@ export interface EngineApiResponse {
     readonly semcVersion: string;
     readonly calibrationProfile: string;
     readonly calibrationVersion: string;
+    readonly verificationStatus?: EngineV2VerificationStatus | 'CERTIFIED';
     readonly snapshotId?: string;
     readonly evidenceId?: string;
     readonly deterministic: true;
@@ -139,18 +187,166 @@ export interface EngineApiListResponse {
     readonly calibrationProfile: string;
     readonly calibrationVersion: string;
     readonly capabilities: readonly string[];
+    readonly verificationStatus?: EngineV2VerificationStatus;
   }>;
   readonly provenance: {
     readonly certifiedCount: number;
     readonly source: string;
-    readonly freshness: 'FROZEN';
+    readonly freshness: 'FROZEN' | 'PENDING_VERIFICATION';
     readonly runtimeConfig: { clock: 'fixed'; idProvider: 'deterministic' };
   };
 }
 
 /* ------------------------------------------------------------------ */
-/*  Validation (governance-authoritative, not invented)                 */
+/*  Local Classification Normalizer & PA-B4-NA-GUARD (Zero Imports)    */
 /* ------------------------------------------------------------------ */
+
+function normaliseClassification(raw: string | null): string | null {
+  if (raw === null) return null;
+  const normalised = raw
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return normalised === '' ? null : normalised;
+}
+
+interface NaGuardRuleSpec {
+  readonly selectorName: 'subSegment' | 'segment' | 'subsegment';
+  readonly allowedNaFields: ReadonlySet<string>;
+  readonly pairedAllOrNone?: ReadonlySet<string>;
+  readonly fieldRules: Readonly<Record<string, { readonly applicable: ReadonlySet<string>; readonly naAllowed: ReadonlySet<string> }>>;
+  readonly validSubsectors?: ReadonlySet<string>;
+  readonly validArchetypes?: ReadonlySet<string>;
+  readonly autoRequireAllSubsectors?: boolean;
+}
+
+const PA_B4_NA_GUARD_RULES: Readonly<Record<string, NaGuardRuleSpec>> = {
+  'sector.telecom': {
+    selectorName: 'segment',
+    allowedNaFields: new Set(),
+    fieldRules: {},
+  },
+  'sector.auto': {
+    selectorName: 'subSegment',
+    allowedNaFields: new Set(['AU-001']),
+    validSubsectors: new Set(['oem', 'supplier', 'auto-component', 'auto-components', 'components', 'tier-1', 'tier-2']),
+    fieldRules: {
+      'AU-001': {
+        applicable: new Set(['oem']),
+        naAllowed: new Set(['supplier', 'auto-component', 'auto-components', 'components', 'tier-1', 'tier-2']),
+      },
+    },
+  },
+  'sector.capital-markets': {
+    selectorName: 'subSegment',
+    allowedNaFields: new Set(['CM-002']),
+    validSubsectors: new Set([
+      'asset-management', 'amc', 'asset-manager', 'mutual-fund',
+      'brokerage', 'broking', 'investment-banking', 'infrastructure',
+      'exchange', 'depository', 'distribution-wealth', 'wealth-management', 'wealth',
+    ]),
+    fieldRules: {
+      'CM-002': {
+        applicable: new Set(['asset-management', 'amc', 'asset-manager', 'mutual-fund']),
+        naAllowed: new Set([
+          'brokerage', 'broking', 'investment-banking', 'infrastructure',
+          'exchange', 'depository', 'distribution-wealth', 'wealth-management', 'wealth',
+        ]),
+      },
+    },
+  },
+  'sector.energy': {
+    selectorName: 'segment',
+    allowedNaFields: new Set(['liftingCost']),
+    validSubsectors: new Set(['upstream', 'integrated', 'midstream', 'downstream', 'renewables', 'utility']),
+    autoRequireAllSubsectors: true,
+    fieldRules: {
+      liftingCost: {
+        applicable: new Set(['upstream']),
+        naAllowed: new Set(['integrated', 'midstream', 'downstream', 'renewables', 'utility']),
+      },
+    },
+  },
+  'sector.industrials': {
+    selectorName: 'subsegment',
+    // Strictly ['backlog'] only — aftermarketShare excluded in v2.0.0 per Part C §B.4.3.
+    allowedNaFields: new Set(['backlog']),
+    validSubsectors: new Set([
+      'capital-goods', 'aero-defense', 'transportation', 'eandc', 'electrical-equipment', 'diversified',
+    ]),
+    validArchetypes: new Set(['oem', 'aftermarket', 'epc', 'distributor', 'diversified']),
+    autoRequireAllSubsectors: true,
+    fieldRules: {
+      backlog: {
+        applicable: new Set(['capital-goods', 'aero-defense', 'eandc', 'electrical-equipment', 'diversified']),
+        naAllowed: new Set(['transportation']),
+      },
+    },
+  },
+  'sector.insurance': {
+    selectorName: 'subSegment',
+    allowedNaFields: new Set(['IM-003', 'IM-004']),
+    pairedAllOrNone: new Set(['IM-003', 'IM-004']),
+    validSubsectors: new Set([
+      'life', 'life-insurance', 'life-insurer',
+      'general', 'general-insurance', 'property-casualty', 'p-c', 'pc',
+      'health', 'health-insurance', 'reinsurance', 'reinsurer', 'multi-line', 'composite-non-life',
+    ]),
+    fieldRules: {
+      'IM-003': {
+        applicable: new Set(['life', 'life-insurance', 'life-insurer']),
+        naAllowed: new Set([
+          'general', 'general-insurance', 'property-casualty', 'p-c', 'pc',
+          'health', 'health-insurance', 'reinsurance', 'reinsurer', 'multi-line', 'composite-non-life',
+        ]),
+      },
+      'IM-004': {
+        applicable: new Set(['life', 'life-insurance', 'life-insurer']),
+        naAllowed: new Set([
+          'general', 'general-insurance', 'property-casualty', 'p-c', 'pc',
+          'health', 'health-insurance', 'reinsurance', 'reinsurer', 'multi-line', 'composite-non-life',
+        ]),
+      },
+    },
+  },
+  'sector.utilities': {
+    selectorName: 'segment',
+    allowedNaFields: new Set(['rateBaseGrowth', 'saidi']),
+    validSubsectors: new Set(['regulated-electric', 'gas-distribution', 'water-utilities', 'ipp-merchant', 'multi-utility']),
+    autoRequireAllSubsectors: true,
+    fieldRules: {
+      rateBaseGrowth: {
+        applicable: new Set(['regulated-electric', 'gas-distribution', 'water-utilities', 'multi-utility']),
+        naAllowed: new Set(['ipp-merchant']),
+      },
+      saidi: {
+        applicable: new Set(['regulated-electric']),
+        naAllowed: new Set(['gas-distribution', 'water-utilities', 'ipp-merchant', 'multi-utility']),
+      },
+    },
+  },
+  'sector.materials': {
+    selectorName: 'subsegment',
+    allowedNaFields: new Set(['MM-002']),
+    validSubsectors: new Set(['steel', 'cement', 'aluminium', 'diversified']),
+    validArchetypes: new Set(['integrated', 'producer', 'processor', 'hybrid']),
+    autoRequireAllSubsectors: true,
+    fieldRules: {
+      'MM-002': {
+        applicable: new Set(['steel', 'cement', 'aluminium']),
+        naAllowed: new Set(['diversified']),
+      },
+    },
+  },
+};
+
+export interface ValidatedNaGuard {
+  readonly schemaVersion: 'b4-na-guard/2.0.0';
+  readonly subSegment: string | null;
+  readonly archetype: string | null;
+  readonly notApplicableFields: readonly string[];
+}
 
 export class ApiValidationError extends Error {
   readonly status: 400 | 404 | 422;
@@ -161,30 +357,198 @@ export class ApiValidationError extends Error {
   }
 }
 
-function validateRequest(req: EngineApiRequest): void {
+function validateAndBuildV2Guard(req: EngineApiRequest): ValidatedNaGuard {
+  const inputs = req.inputs;
+  for (const key of Object.keys(inputs)) {
+    if (key === '__naGuard' || key.startsWith('__engine_')) {
+      throw new ApiValidationError(400, `reserved-guard-key: caller-supplied ${key} is prohibited`);
+    }
+  }
+
+  const spec = PA_B4_NA_GUARD_RULES[req.engineId];
+  if (!spec) {
+    throw new ApiValidationError(422, `unsupported-api-version: 2.0 (${req.engineId})`);
+  }
+
+  // Rule-specific subsector alias group (never cross-checked against archetype).
+  const subCandidates: string[] = [];
+  for (const val of [req.subSegment, inputs.subSegment, inputs.subsegment, inputs.segment]) {
+    if (val !== undefined && val !== null) {
+      if (typeof val !== 'string') {
+        throw new ApiValidationError(400, `invalid ${spec.selectorName} type: must be string`);
+      }
+      const norm = normaliseClassification(val);
+      if (norm === null) {
+        throw new ApiValidationError(400, `empty ${spec.selectorName} selector`);
+      }
+      subCandidates.push(norm);
+    } else if (val === null) {
+      throw new ApiValidationError(400, `invalid ${spec.selectorName} value: null`);
+    }
+  }
+  const distinctSubs = [...new Set(subCandidates)];
+  if (distinctSubs.length > 1) {
+    throw new ApiValidationError(422, `classification-contradiction: ${spec.selectorName} aliases disagree (${distinctSubs.join(' vs ')})`);
+  }
+  const resolvedSub = distinctSubs[0] ?? null;
+
+  // Independent archetype alias group (never confused with subSegment / subsegment).
+  const archCandidates: string[] = [];
+  for (const val of [req.archetype, inputs.archetype]) {
+    if (val !== undefined && val !== null) {
+      if (typeof val !== 'string') {
+        throw new ApiValidationError(400, 'invalid archetype type: must be string');
+      }
+      const norm = normaliseClassification(val);
+      if (norm === null) {
+        throw new ApiValidationError(400, 'empty archetype selector');
+      }
+      archCandidates.push(norm);
+    } else if (val === null) {
+      throw new ApiValidationError(400, 'invalid archetype value: null');
+    }
+  }
+  const distinctArchs = [...new Set(archCandidates)];
+  if (distinctArchs.length > 1) {
+    throw new ApiValidationError(422, `classification-contradiction: archetype aliases disagree (${distinctArchs.join(' vs ')})`);
+  }
+  const resolvedArch = distinctArchs[0] ?? null;
+
+  if (spec.validSubsectors && resolvedSub !== null && !spec.validSubsectors.has(resolvedSub)) {
+    throw new ApiValidationError(422, `unresolved ${req.engineId} ${spec.selectorName}: ${resolvedSub}`);
+  }
+  if (spec.validArchetypes && resolvedArch !== null && !spec.validArchetypes.has(resolvedArch)) {
+    throw new ApiValidationError(422, `unresolved ${req.engineId} archetype: ${resolvedArch}`);
+  }
+  if (spec.autoRequireAllSubsectors && resolvedSub === null) {
+    throw new ApiValidationError(422, `selector-missing: ${spec.selectorName} is required on ${req.engineId}`);
+  }
+
+  // Merge / validate notApplicableFields between top-level and inputs if both provided.
+  const normalizeList = (rawList: unknown, label: string): string[] => {
+    if (!Array.isArray(rawList)) {
+      throw new ApiValidationError(400, `${label} must be an array`);
+    }
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const item of rawList) {
+      if (typeof item !== 'string' || item.trim() === '') {
+        throw new ApiValidationError(400, `invalid ${label} entry`);
+      }
+      if (seen.has(item)) {
+        throw new ApiValidationError(400, `duplicate ${label} entry: ${item}`);
+      }
+      seen.add(item);
+      out.push(item);
+    }
+    return out;
+  };
+
+  let topNa: string[] | undefined;
+  let bodyNa: string[] | undefined;
+  if (req.notApplicableFields !== undefined) topNa = normalizeList(req.notApplicableFields, 'notApplicableFields');
+  if (inputs.notApplicableFields !== undefined) bodyNa = normalizeList(inputs.notApplicableFields, 'inputs.notApplicableFields');
+  if (topNa !== undefined && bodyNa !== undefined) {
+    const a = [...topNa].sort();
+    const b = [...bodyNa].sort();
+    if (a.length !== b.length || a.some((x, idx) => x !== b[idx])) {
+      throw new ApiValidationError(422, 'na-guard-contradiction: request notApplicableFields disagrees with inputs.notApplicableFields');
+    }
+  }
+  const effectiveNa = [...new Set(topNa ?? bodyNa ?? [])].sort();
+
+  for (const field of effectiveNa) {
+    if (!spec.allowedNaFields.has(field)) {
+      throw new ApiValidationError(422, `unauthorized-na-field: ${field} is not authorized in PA-B4-NA-GUARD on ${req.engineId}`);
+    }
+    if (Object.prototype.hasOwnProperty.call(inputs, field) && inputs[field] !== undefined) {
+      throw new ApiValidationError(422, `na-field-value-contradiction: ${field} declared NOT_APPLICABLE but value was supplied`);
+    }
+    const rule = spec.fieldRules[field];
+    if (!rule) {
+      throw new ApiValidationError(422, `unauthorized-na-field: no rule for ${field}`);
+    }
+    if (resolvedSub === null) {
+      throw new ApiValidationError(422, `selector-missing: ${spec.selectorName} required when declaring ${field} NOT_APPLICABLE`);
+    }
+    if (!rule.naAllowed.has(resolvedSub)) {
+      throw new ApiValidationError(
+        422,
+        `na-field-not-permitted-for-subsector: ${field} is not NOT_APPLICABLE for ${spec.selectorName}=${resolvedSub}`,
+      );
+    }
+  }
+
+  if (spec.pairedAllOrNone && effectiveNa.length > 0) {
+    const missingPair = [...spec.pairedAllOrNone].filter((f) => !effectiveNa.includes(f));
+    if (missingPair.length > 0) {
+      throw new ApiValidationError(
+        422,
+        `paired-na-fields-required: ${[...spec.pairedAllOrNone].join(' & ')} must BOTH be declared NOT_APPLICABLE together`,
+      );
+    }
+  }
+
+  return {
+    schemaVersion: 'b4-na-guard/2.0.0',
+    subSegment: resolvedSub,
+    archetype: resolvedArch,
+    notApplicableFields: effectiveNa,
+  };
+}
+
+function validateRequest(req: EngineApiRequest): { apiVersion: '1.0' | '2.0'; unknownEngine: boolean } {
   if (!req || typeof req !== 'object') throw new ApiValidationError(400, 'invalid request body');
-  if (req.apiVersion !== '1.0')
+  if (req.apiVersion !== '1.0' && req.apiVersion !== '2.0') {
     throw new ApiValidationError(422, `unsupported-api-version: ${req.apiVersion}`);
-  if (!req.engineId || typeof req.engineId !== 'string')
+  }
+  if (!req.engineId || typeof req.engineId !== 'string') {
     throw new ApiValidationError(400, 'missing engineId');
-  if (!req.requestId || typeof req.requestId !== 'string')
+  }
+  if (!req.requestId || typeof req.requestId !== 'string') {
     throw new ApiValidationError(400, 'missing requestId');
-  if (!req.inputs || typeof req.inputs !== 'object')
+  }
+  if (!req.inputs || typeof req.inputs !== 'object') {
     throw new ApiValidationError(400, 'missing inputs');
-  // Taxonomy guard — prevent IT/Chemicals/Realty separate-engine creation
+  }
+
+  // Taxonomy guard — prevent IT/Chemicals/Realty separate-engine creation.
   try {
     assertNotTaxonomyResolved(req.engineId);
   } catch (e) {
     throw new ApiValidationError(422, String((e as Error).message));
   }
-  // If caller passes a plain sector name instead of engineId, they must map via registry first
   if (!req.engineId.startsWith('sector.')) {
     throw new ApiValidationError(400, `engineId must be a certified engineId (got ${req.engineId})`);
   }
+
+  if (req.apiVersion === '1.0') {
+    if (
+      req.notApplicableFields !== undefined ||
+      req.subSegment !== undefined ||
+      req.archetype !== undefined ||
+      Object.prototype.hasOwnProperty.call(req.inputs, 'notApplicableFields') ||
+      Object.prototype.hasOwnProperty.call(req.inputs, 'subSegment') ||
+      Object.prototype.hasOwnProperty.call(req.inputs, '__naGuard')
+    ) {
+      throw new ApiValidationError(422, 'unsupported-v2-guard-on-v1: v2.0.0 NA/selector guard properties are rejected on apiVersion 1.0');
+    }
+    return { apiVersion: '1.0', unknownEngine: !isCertifiedEngine(req.engineId) };
+  }
+
+  // apiVersion === '2.0' (Choice 1a: 422 on 1.0-only certified engines; DENIED on truly unknown engines).
+  if (!isRegisteredEngineV2(req.engineId)) {
+    if (isCertifiedEngine(req.engineId)) {
+      throw new ApiValidationError(422, `unsupported-api-version: 2.0`);
+    }
+    return { apiVersion: '2.0', unknownEngine: true };
+  }
+
+  return { apiVersion: '2.0', unknownEngine: false };
 }
 
 /* ------------------------------------------------------------------ */
-/*  EngineApiAdapter — the E2E-025 integration adapter                  */
+/*  EngineApiAdapter — E2E-025 + Batch 4 v2.0.0 Integration Adapter   */
 /* ------------------------------------------------------------------ */
 
 export class EngineApiAdapter {
@@ -196,8 +560,39 @@ export class EngineApiAdapter {
     this.transport = new Transport(clock, 'v1', 'transport-1.0');
   }
 
-  /** GET /api/engines — certified registry, read-only, frozen. */
-  listEngines(): EngineApiListResponse {
+  /** GET /api/engines — default '1.0' returns frozen 13×v1.0.0; '2.0' returns 8×Batch 4 v2.0.0. */
+  listEngines(apiVersion: '1.0' | '2.0' = '1.0'): EngineApiListResponse {
+    if (apiVersion === '2.0') {
+      const allCertified = CERTIFIED_ENGINES_V2.every((e) => e.verificationStatus === 'CERTIFIED');
+      return {
+        apiVersion: '2.0',
+        engines: CERTIFIED_ENGINES_V2.map((e) => ({
+          engineId: e.engineId,
+          ies: e.ies,
+          iesTitle: e.iesTitle,
+          sectorFamily: e.sectorFamily,
+          engineVersion: e.engineVersion,
+          secVersion: e.secVersion,
+          semcVersion: e.semcVersion,
+          calibrationProfile: e.calibrationProfile,
+          calibrationVersion: e.calibrationVersion,
+          capabilities: e.capabilities,
+          verificationStatus: e.verificationStatus,
+        })),
+        provenance: {
+          certifiedCount: CERTIFIED_ENGINES_V2.length,
+          source:
+            'W10 Batch 4 v2.0.0 addendum — 8 registered Batch 4 sector engines (PA-B4-VER-01 gate controls lifecycle)',
+          freshness: allCertified ? 'FROZEN' : 'PENDING_VERIFICATION',
+          runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' },
+        },
+      };
+    }
+
+    if (apiVersion !== '1.0') {
+      throw new ApiValidationError(422, `unsupported-api-version: ${String(apiVersion)}`);
+    }
+
     return {
       apiVersion: '1.0',
       engines: CERTIFIED_ENGINES.map((e) => ({
@@ -223,17 +618,16 @@ export class EngineApiAdapter {
   }
 
   /**
-   * POST /api/engines/:engineId/execute — governed dispatch.
-   *
-   * Builds a fresh deterministic runtime per request (fixed clock + deterministic
-   * id + isolated SnapshotStore) — matches the LTS certification model. Each call
-   * is isolated (no state leakage) and deterministic.
+   * POST /api/engines/:engineId/execute — governed dispatch ('1.0' default, opt-in '2.0').
+   * Builds a fresh deterministic runtime per request (no state leakage, zero v2->v1 fallback).
    */
   execute(req: EngineApiRequest): EngineApiResponse {
-    validateRequest(req);
+    const { apiVersion, unknownEngine } = validateRequest(req);
 
-    const entry = getEngineEntry(req.engineId);
-    if (!entry) {
+    const entry: EngineRegistryEntry | EngineRegistryEntryV2 | undefined =
+      apiVersion === '2.0' ? getEngineEntryV2(req.engineId) : getEngineEntry(req.engineId);
+
+    if (unknownEngine || !entry) {
       return {
         apiVersion: req.apiVersion,
         engineId: req.engineId,
@@ -261,7 +655,21 @@ export class EngineApiAdapter {
       };
     }
 
-    // Build deterministic runtime (LTS pattern: same as Program v1.1 certification)
+    let dispatchInputs: Record<string, unknown> = req.inputs;
+    if (apiVersion === '2.0') {
+      const guard = validateAndBuildV2Guard(req);
+      dispatchInputs = {
+        ...req.inputs,
+        __naGuard: guard,
+      };
+    }
+
+    const verificationStatus: EngineV2VerificationStatus | 'CERTIFIED' =
+      apiVersion === '2.0'
+        ? (entry as EngineRegistryEntryV2).verificationStatus
+        : 'CERTIFIED';
+
+    // Build deterministic runtime (LTS pattern: same as Program v1.1 certification).
     const clock = createClock('fixed', this.FIXED_NOW);
     const id = createIdProvider('deterministic', req.requestId);
     const evidence = new EvidencePipeline(clock);
@@ -273,7 +681,11 @@ export class EngineApiAdapter {
     const runtime = new RuntimeCoordinator(container, plugins, snap, store, replay);
     container.register('runtimeCoordinator', runtime);
 
-    const engine = makeCertifiedEngine(req.engineId);
+    // Absolute zero v2->v1 fallback: v2.0 instantiates strictly from ENGINE_FACTORY_V2.
+    const engine = apiVersion === '2.0'
+      ? makeRegisteredEngineV2(req.engineId)
+      : makeCertifiedEngine(req.engineId);
+
     const loaded = plugins.load(engine);
     if (!loaded) {
       return {
@@ -283,6 +695,7 @@ export class EngineApiAdapter {
         ies: entry.ies,
         engineVersion: entry.engineVersion,
         state: 'FAILED',
+        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
         provenance: {
           engineId: entry.engineId,
           ies: entry.ies,
@@ -291,6 +704,7 @@ export class EngineApiAdapter {
           semcVersion: entry.semcVersion,
           calibrationProfile: entry.calibrationProfile,
           calibrationVersion: entry.calibrationVersion,
+          ...(apiVersion === '2.0' ? { verificationStatus } : {}),
           deterministic: true,
           runtimeConfig: {
             clock: 'fixed',
@@ -304,7 +718,7 @@ export class EngineApiAdapter {
     }
     plugins.initialize(req.engineId);
 
-    const executionReq: ExecutionRequest = { requestId: req.requestId, inputs: req.inputs };
+    const executionReq: ExecutionRequest = { requestId: req.requestId, inputs: dispatchInputs };
     let execResult;
     try {
       const out = runtime.execute(req.engineId, executionReq);
@@ -317,6 +731,7 @@ export class EngineApiAdapter {
         ies: entry.ies,
         engineVersion: entry.engineVersion,
         state: 'FAILED',
+        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
         provenance: {
           engineId: entry.engineId,
           ies: entry.ies,
@@ -325,6 +740,7 @@ export class EngineApiAdapter {
           semcVersion: entry.semcVersion,
           calibrationProfile: entry.calibrationProfile,
           calibrationVersion: entry.calibrationVersion,
+          ...(apiVersion === '2.0' ? { verificationStatus } : {}),
           deterministic: true,
           runtimeConfig: {
             clock: 'fixed',
@@ -344,7 +760,8 @@ export class EngineApiAdapter {
         requestId: req.requestId,
         ies: entry.ies,
         engineVersion: entry.engineVersion,
-        state: execResult.state === 'CANCELLED' ? 'FAILED' : 'FAILED',
+        state: 'FAILED',
+        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
         provenance: {
           engineId: entry.engineId,
           ies: entry.ies,
@@ -353,6 +770,7 @@ export class EngineApiAdapter {
           semcVersion: entry.semcVersion,
           calibrationProfile: entry.calibrationProfile,
           calibrationVersion: entry.calibrationVersion,
+          ...(apiVersion === '2.0' ? { verificationStatus } : {}),
           snapshotId: execResult.snapshotRef,
           evidenceId: execResult.evidenceRef,
           deterministic: true,
@@ -370,8 +788,12 @@ export class EngineApiAdapter {
     const md = execResult.metadata as Record<string, unknown>;
     const verdict = typeof md.verdict === 'string' ? md.verdict : undefined;
     const composite = typeof md.composite === 'number' ? md.composite : (md.composite as number | undefined);
+    const pillars = (md.pillars && typeof md.pillars === 'object' ? md.pillars : undefined) as Readonly<Record<string, number | null>> | undefined;
+    const notApplicableFields = Array.isArray(md.notApplicableFields) ? (md.notApplicableFields as string[]) : undefined;
+    const omittedPillars = Array.isArray(md.omittedPillars) ? (md.omittedPillars as string[]) : undefined;
+    const warnings = Array.isArray(md.warnings) ? (md.warnings as string[]) : undefined;
 
-    // Validate through governed Transport (checksum + version check)
+    // Validate through governed Transport (checksum + version check).
     const rows = this.transport.build(entry.engineId, [
       {
         sectorId: entry.engineId,
@@ -396,6 +818,15 @@ export class EngineApiAdapter {
       snapshotRef: execResult.snapshotRef,
       evidenceRef: execResult.evidenceRef,
       evidenceId: execResult.evidenceRef,
+      ...(apiVersion === '2.0'
+        ? {
+            verificationStatus,
+            ...(pillars ? { pillars } : {}),
+            ...(notApplicableFields ? { notApplicableFields } : {}),
+            ...(omittedPillars ? { omittedPillars } : {}),
+            ...(warnings && warnings.length > 0 ? { warnings } : {}),
+          }
+        : {}),
       provenance: {
         engineId: entry.engineId,
         ies: entry.ies,
@@ -404,6 +835,7 @@ export class EngineApiAdapter {
         semcVersion: entry.semcVersion,
         calibrationProfile: entry.calibrationProfile,
         calibrationVersion: entry.calibrationVersion,
+        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
         snapshotId: execResult.snapshotRef,
         evidenceId: execResult.evidenceRef,
         deterministic: true,
@@ -419,11 +851,49 @@ export class EngineApiAdapter {
   }
 
   /**
+   * Explicit pre-declared mixed-version verification/test-harness dispatcher (Amended Choice 5a).
+   * Permitted ONLY for TEST_HARNESS_VERIFICATION; blocks LIVE_QUALIFICATION and strictly prohibits
+   * v2.0.0 -> v1.0.0 fallback on error/failure.
+   */
+  executeMixed(req: EngineApiMixedRequest): EngineApiResponse {
+    if (req.executionScope !== 'TEST_HARNESS_VERIFICATION') {
+      throw new ApiValidationError(
+        422,
+        'live-qualification-blocked: BATCH4_V2_MIXED dispatch is restricted to TEST_HARNESS_VERIFICATION while PA-B4-VER-01/PA-B4-QUAL-01 remain unpassed',
+      );
+    }
+    const mode: MixedVersionMode = req.engineVersionMode ?? 'V1_ONLY';
+    const resolved = resolveMixedEngineProfile(req.engineId, mode);
+    if (!resolved) {
+      return this.execute({
+        apiVersion: mode === 'BATCH4_V2_MIXED' ? '2.0' : '1.0',
+        engineId: req.engineId,
+        requestId: req.requestId,
+        inputs: req.inputs,
+      });
+    }
+    return this.execute({
+      apiVersion: resolved.targetApiVersion,
+      engineId: req.engineId,
+      requestId: req.requestId,
+      inputs: req.inputs,
+      ...(resolved.targetApiVersion === '2.0'
+        ? {
+            ...(req.subSegment !== undefined ? { subSegment: req.subSegment } : {}),
+            ...(req.archetype !== undefined ? { archetype: req.archetype } : {}),
+            ...(req.notApplicableFields !== undefined ? { notApplicableFields: req.notApplicableFields } : {}),
+          }
+        : {}),
+    });
+  }
+
+  /**
    * Deterministic/idempotency check: same requestId + inputs → same provenance identity.
-   * (Not an engine-semantics check — just transport/API identity.)
    */
   isIdempotent(a: EngineApiResponse, b: EngineApiResponse): boolean {
     return (
+      a.apiVersion === b.apiVersion &&
+      a.engineVersion === b.engineVersion &&
       a.requestId === b.requestId &&
       a.engineId === b.engineId &&
       a.ies === b.ies &&
