@@ -1982,15 +1982,21 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Free cash flow relative to value.',
+    status: 'DERIVED',
+    meaning: 'Free cash flow over market capitalisation: (OPERATING_CASH_FLOW - CAPITAL_EXPENDITURE) divided by R-6 price times closing SHARES_OUTSTANDING.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <3 / 3–6 / 6–10 / ≥10',
-    sourceUnit: null,
+    scale: '1 = one percentage point; frozen bands <3 / 3–6 / 6–10 / ≥10 (unchanged by this mapping)',
+    sourceUnit:
+      'PERCENT; derived 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING) — signed negative free cash flow preserved (V5)',
     calibration:
-      'Weight 0.50 of capital efficiency. A yield needs a value denominator (market or enterprise value); no canonical yield metric exists and W07 guards the net-debt side of enterprise value.',
-    source: none('no canonical FCF-yield metric'),
+      'Weight 0.50 of capital efficiency. PA-PH-A-03 authorizes the common FCF_YIELD_MCAP_PCT derivation for this input: 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING), closing share count only (DILUTED_SHARES is never substituted), signed negative free cash flow carried into the lowest frozen band rather than floored at zero. The frozen band family (<3 / 3–6 / 6–10 / ≥10) is a yield family and is NOT modified here; no calibration value changes and no band is added or re-anchored.',
+    source: derived('FCF_YIELD_MCAP_PCT'),
+    period:
+      'CONSOLIDATED annual period: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE duration, closing SHARES_OUTSTANDING instant and an admissible R-6 price, all at the pinned period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V5 or later, CONSOLIDATED: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE PRESENT as finite numbers, SHARES_OUTSTANDING PRESENT at the pinned period end > 0, and one ASSESSABLE EQUITY security with an admissible INR R-6 price on or before asOf. A missing input blocks; absence is never read as zero; a negative numerator is preserved and never floored.',
   },
   {
     field: 'orderGrowth',
@@ -2592,14 +2598,21 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Free cash flow relative to value.',
+    status: 'DERIVED',
+    meaning: 'Free cash flow over market capitalisation: (OPERATING_CASH_FLOW - CAPITAL_EXPENDITURE) divided by R-6 price times closing SHARES_OUTSTANDING.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <2 / 2–4 / 4–7 / ≥7',
-    sourceUnit: null,
-    calibration: 'Capital-efficiency pillar. A yield needs a value denominator; no canonical yield metric exists.',
-    source: none('no canonical FCF-yield metric'),
+    scale: '1 = one percentage point; frozen bands <2 / 2–4 / 4–7 / ≥7 (unchanged by this mapping)',
+    sourceUnit:
+      'PERCENT; derived 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING) — signed negative free cash flow preserved (V5)',
+    calibration:
+      'Capital-efficiency pillar. PA-PH-A-03 authorizes the common FCF_YIELD_MCAP_PCT derivation for this input, with closing share count only (no DILUTED_SHARES proxy) and signed negative free cash flow carried into the lowest frozen band. The frozen band family (<2 / 2–4 / 4–7 / ≥7) is a yield family and is NOT modified here; no calibration value changes and no band is added or re-anchored.',
+    source: derived('FCF_YIELD_MCAP_PCT'),
+    period:
+      'CONSOLIDATED annual period: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE duration, closing SHARES_OUTSTANDING instant and an admissible R-6 price, all at the pinned period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V5 or later, CONSOLIDATED: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE PRESENT as finite numbers, SHARES_OUTSTANDING PRESENT at the pinned period end > 0, and one ASSESSABLE EQUITY security with an admissible INR R-6 price on or before asOf. A missing input blocks; absence is never read as zero; a negative numerator is preserved and never floored.',
   },
   {
     field: 'recurringRevenuePct',
@@ -2957,14 +2970,18 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Operation and maintenance cost efficiency.',
+    status: 'MAPPED',
+    meaning: 'Non-fuel operation and maintenance cost as a share of revenue: (employee + repairs & maintenance + administration & general, excluding fuel and impairment) divided by revenue.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <15 / 15–25 / 25–35 / >35 (descending score)',
-    sourceUnit: null,
-    calibration: 'Weight 0.4 of quality. The denominator of the efficiency measure is not declared; no canonical metric exists.',
-    source: none('no canonical O&M-efficiency metric; denominator not declared'),
+    scale: '1 = one percentage point; frozen bands <15 / 15–25 / 25–35 / >35 (descending score) — unchanged by this mapping',
+    sourceUnit: 'PERCENT; canonical UM_OM_EFFICIENCY_PCT record (dataset schema V6, OPERATOR_ENTERED)',
+    calibration:
+      'Weight 0.4 of quality. PA-PH-A-10 authorizes UM_OM_EFFICIENCY_PCT as a dedicated operator-entered disclosure on the CERC/SERC non-fuel O&M basis: (Employee + Repairs & Maintenance + Administration & General, excluding fuel and impairment) ÷ Revenue × 100. The denominator and the composition are therefore declared by the PA rather than inferred, and Schedule III provisions inside OTHER_EXPENSES are never substituted. The frozen band calibration (<15 / 15–25 / 25–35 / >35, descending score) is NOT modified: no band is added, moved or re-anchored.',
+    source: metric('UM_OM_EFFICIENCY_PCT'),
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Canonical UM_OM_EFFICIENCY_PCT record (dataset schema V6): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf, measured on the approved non-fuel O&M definition. An absent record is MISSING and never zero; these costs are never reconstructed from OTHER_EXPENSES.',
   },
   unused({
     field: 'demandGrowth',

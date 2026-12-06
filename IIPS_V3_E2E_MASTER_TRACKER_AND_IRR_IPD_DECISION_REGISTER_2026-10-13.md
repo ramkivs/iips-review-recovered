@@ -27252,4 +27252,20 @@ Next free line: §16.437.
 - **Anchors:** packet including `§12.7` **`6ac785f27588d7484ca6b226dfdb3a32fe945a483f74e87d9e25887526fb88a6`** (`669` lines, `75,207` bytes); Master Tracker pre-`§16.439` **`61c5ce462332093ff5d1f00e2c97c93f938a27420c370ea63f3992e03e92526c`** (`27,242` lines, `4,873,795` bytes). Historical preparation hashes are unchanged; no earlier hash was rewritten.
 - **Boundary:** `G-3.<sector>` (including the named Telecom tranche), all scoring bands, certification, live qualification and release activity remain **NOT AUTHORIZED** and untouched. PR **#699** stays **OPEN** and **unmerged**.
 
-Next free line: §16.440.
+## 16.440 Band-Free Mapping Completion: `industrials`/`technology::fcfYield` and `utilities::omEfficiency` Wired (`G-2a`, `PA-PH-A-03` / `PA-PH-A-10`) — 2026-12-04
+
+**Execution record (within `G-2a`).** The three band-free omissions identified by the `§16.439` audit are closed. Only `qualification/mapping.ts` rows, its generated document and the directly necessary test expectations changed; no engine, calibration, schema, registry or `v3.0.0` file was touched.
+
+- **`sector.industrials::fcfYield`** `UNMAPPED` -> **`DERIVED`** on `FCF_YIELD_MCAP_PCT` = `100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING)`, closing share count only, per `PA-PH-A-03`. Frozen bands `<3 / 3–6 / 6–10 / ≥10` **unchanged**.
+- **`sector.technology::fcfYield`** `UNMAPPED` -> **`DERIVED`** on the same derivation. Frozen bands `<2 / 2–4 / 4–7 / ≥7` **unchanged**.
+- **`sector.utilities::omEfficiency`** `UNMAPPED` -> **`MAPPED`** on canonical `UM_OM_EFFICIENCY_PCT` (`PERCENT`, floor `OPERATOR_ENTERED`), non-fuel O&M = (Employee + R&M + A&G, excluding fuel and impairment) ÷ Revenue × 100, per `PA-PH-A-10`. Frozen bands `<15 / 15–25 / 25–35 / >35` **unchanged**; no band value added, moved or re-anchored.
+- **Signed negative FCF preserved:** `100 × (60 − 100) ÷ (25 × 100) = −1.6%` resolves as `RESOLVED`/`−1.6` and reaches the engine negative — never floored, never refused, per `PA-PH-A-03`.
+- **Not wired, deliberately:** `energy::fcfYield` and `consumer::fcfYield` (frozen bands are the production-growth / revenue-growth families) and `utilities`/`consumer::peRatio` (frozen leverage bands) stay **`CONFLICT`**; correcting those is a `v3.0.0` calibration act and remains `G-3`, ungranted.
+- **Totals movement:** `REQUIRED` `116` unchanged; mapped-or-derived `84 → 87`; structurally blocked `32 → 29`; engines with no structural blocker `1 → 2` (**Banking**, **Industrials**). The published `W10-ISSUER-TO-ENGINE-MAPPING-2026-11-12.md` matrix was regenerated from the registry.
+- **Test expectations updated (mechanism, not effect):** `w11` now expects real-Infosys V1 `technology::fcfYield` to be `DERIVATION_BLOCKED` (`FIELD_DERIVATION_INPUT_MISSING`) instead of `UNSUPPORTED` — the input still contributes nothing and is never defaulted; and the two published-total assertions moved as above. The sealed `w10IssuerEngineQualification.test.ts` was not touched.
+- **Verified:** focused wiring suite `9 / 9`; `npm test` `684 / 684`; `npm run test:iid` `1799 / 1799`; `np12-n4` `51 / 51` (A13 surface + 70 pins); `tests/validation` `34 / 34`; `tsc --noEmit` clean; `lint:rosters` `PASS`.
+- **Pins and immutability:** **`70 / 70` Stage-2 pin values still original** — no pinned path changed; `MaterialsScoreEngineV2.ts` remains `4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` with its restored pin; `v1.0.0`/`v2.0.0` byte identity holds; `CURRENT_DATASET_SCHEMA` remains `V5`; `8/8` `CERTIFIED_ENGINES_V2` stay `PENDING_VERIFICATION` with `liveQualificationAllowed: false`.
+- **Anchors:** packet including `§12.8` **`dec84b1d9dc09529cf24640608c13106c47b64409a190df67c9ecc19926e1052`** (`720` lines, `78,754` bytes); Master Tracker pre-`§16.440` **`84003eaa47be834fdf3deb38e5b87754be14fc1d5369a8a51d07c298dd6a1cae`** (`4,879,580` bytes).
+- **Boundaries unchanged:** no `G-3.<sector>` (including the named Telecom tranche), no scoring band, no certification, live qualification or release work; the materials `archetype` row still cannot resolve without a separately authorised resolver branch (`§16.439`). PR **#699** stays **OPEN** and **unmerged**.
+
+Next free line: §16.441.

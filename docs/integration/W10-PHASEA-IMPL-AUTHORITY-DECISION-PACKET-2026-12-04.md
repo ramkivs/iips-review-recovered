@@ -667,3 +667,54 @@ neither is requested here.
 
 `G-3.<sector>` (including the named Telecom tranche), all scoring bands, certification, live qualification and release
 activity remain **NOT AUTHORIZED** and untouched.
+
+---
+
+## § 12.8 Band-Free Mapping Completion (`G-2a`, `PA-PH-A-03` / `PA-PH-A-10`) — 2026-12-04
+
+The read-only audit in `§ 12.7` identified three mapping rows that were implementable under `G-2a` with **no band
+change** and had not been wired. They are now wired. Nothing else in the package moved.
+
+### 12.8.1 Rows completed
+
+| Row | Before | After | Authority |
+| :--- | :--- | :--- | :--- |
+| `sector.industrials::fcfYield` | `UNMAPPED` ("no canonical FCF-yield metric") | **`DERIVED`** on `FCF_YIELD_MCAP_PCT` = `100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING)` | `PA-PH-A-03` |
+| `sector.technology::fcfYield` | `UNMAPPED` (same reason) | **`DERIVED`** on the same `FCF_YIELD_MCAP_PCT` derivation | `PA-PH-A-03` |
+| `sector.utilities::omEfficiency` | `UNMAPPED` ("denominator not declared") | **`MAPPED`** on the canonical `UM_OM_EFFICIENCY_PCT` (`PERCENT`, floor `OPERATOR_ENTERED`), non-fuel O&M = (Employee + R&M + A&G, excluding fuel and impairment) ÷ Revenue × 100 | `PA-PH-A-10` |
+
+Frozen band families are **unchanged** (`<3 / 3–6 / 6–10 / ≥10`, `<2 / 2–4 / 4–7 / ≥7`, `<15 / 15–25 / 25–35 / >35`);
+no calibration JSON, no `v3.0.0` file and no engine source was touched. A **signed negative** free cash flow is carried
+through to the engine as negative (`100 × (60 − 100) ÷ 2,500 = −1.6`) rather than floored or refused, as `PA-PH-A-03`
+requires. `energy`/`consumer::fcfYield` and `utilities`/`consumer::peRatio` remain `CONFLICT` because their frozen
+bands belong to another metric family; fixing those is a `v3.0.0` calibration act (`G-3`, ungranted).
+
+### 12.8.2 Effect on the published totals
+
+`REQUIRED` inputs stay `116`; `REQUIRED` inputs with a mapped-or-derived source rise `84 → 87`; structurally blocked
+`REQUIRED` inputs fall `32 → 29`; engines with no structural blocker rise `1 → 2` (**Banking** and **Industrials**).
+The published W10 input matrix was regenerated from the registry, so the document and the mapping cannot drift.
+
+### 12.8.3 Verification
+
+| Check | Result |
+| :--- | :--- |
+| Focused wiring suite (`tests/investment/phase-a-band-free-mappings.test.ts`) | `9 / 9` — contract, exact formula, negative-FCF preservation, metric consumption, absence refusal, anti-smuggling guard, band-text and no-`v3.0.0` assertions |
+| `npm test` | `684 / 684` |
+| `npm run test:iid` | `1799 / 1799` |
+| `np12-n4` (A13 surface + 70 pins) | `51 / 51` |
+| `tests/validation` | `34 / 34` |
+| `tsc --noEmit` / `lint:rosters` | clean / `PASS` |
+| Stage-2 pins | `70 / 70` original values (no pinned path touched) |
+| `MaterialsScoreEngineV2.ts` | `4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` — untouched, pin unchanged |
+
+Two test expectations were updated because the wiring changed the *mechanism* of an existing refusal, not its effect:
+`w11` now expects `technology::fcfYield` to be `DERIVATION_BLOCKED` (`FIELD_DERIVATION_INPUT_MISSING`) on the real V1
+Infosys dataset instead of `UNSUPPORTED`, and the published totals moved as recorded above. No assertion was weakened;
+the sealed `w10IssuerEngineQualification.test.ts` was not touched and still passes.
+
+### 12.8.4 Unchanged boundaries
+
+`G-3.<sector>` (including the named Telecom tranche), every scoring band, certification, live qualification and release
+activity remain **NOT AUTHORIZED** and untouched. The materials `archetype` row is still declared `MAPPED` but still
+cannot resolve — the `sector.materials` resolver branch remains outside `G-2b` and unwritten (`§ 12.7.4`).

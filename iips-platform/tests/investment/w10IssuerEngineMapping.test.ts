@@ -194,9 +194,11 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // G-2a (PA-PH-A-09, -11, -16) wires three previously UNMAPPED REQUIRED rows
     // (utilities ffoDebt, industrials orderGrowth, industrials projectRiskExposure) to closed derivations,
     // and G-2b maps materials archetype, so mapped-or-derived rises 80 -> 84.
-    assert.equal(totals.requiredMappedOrDerived, 84);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 32);
-    assert.equal(totals.enginesWithNoStructuralBlocker, 1, 'only Banking has no structural blocker (with its declared closing-balance ratio gate)');
+    // G-2a band-free wiring (PA-PH-A-03, PA-PH-A-10): industrials and technology fcfYield -> the common
+    // FCF_YIELD_MCAP_PCT derivation, utilities omEfficiency -> UM_OM_EFFICIENCY_PCT. 84 -> 87, 32 -> 29.
+    assert.equal(totals.requiredMappedOrDerived, 87);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 29);
+    assert.equal(totals.enginesWithNoStructuralBlocker, 2, 'Banking (with its declared closing-balance ratio gate) and Industrials (after the PA-PH-A-03 fcfYield wiring)');
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
     assert.equal(indArchetype?.status, 'MAPPED');

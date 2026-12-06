@@ -149,9 +149,15 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
 
     // The exact structural blockers and unresolved inputs W10 published, on actual data.
     const blockers = new Map(refusal.fieldRefusals.map((field) => [field.field, field]));
-    for (const field of ['evRevenue', 'fcfYield', 'usageGrowth']) {
+    for (const field of ['evRevenue', 'usageGrowth']) {
       assert.equal(blockers.get(field)?.outcome, 'UNSUPPORTED', `${field} must remain unsupported`);
     }
+    // PA-PH-A-03 (G-2a) wires technology fcfYield to the closed FCF_YIELD_MCAP_PCT derivation, so the field is
+    // no longer UNMAPPED: on this real V1 dataset the derivation runs and blocks because the V5 closing
+    // SHARES_OUTSTANDING / price inputs it requires are absent. It still contributes nothing to a score and is
+    // never defaulted; the outcome that changed is the mechanism of the refusal, not the refusal.
+    assert.equal(blockers.get('fcfYield')?.outcome, 'DERIVATION_BLOCKED', 'fcfYield is a closed derivation whose inputs are absent from the V1 dataset');
+    assert.ok((blockers.get('fcfYield')?.codes ?? []).includes('FIELD_DERIVATION_INPUT_MISSING'));
     assert.equal(blockers.get('archetype')?.outcome, 'SELECTOR_UNRESOLVED', 'V1 Infosys dataset lacks V5 archetype governance attribute');
     assert.equal(blockers.get('grossMargin')?.outcome, 'MISSING', 'PA 046 maps grossMargin to V5 TM_GROSS_MARGIN_PCT; absent in real Infosys V1 dataset');
     assert.equal(blockers.get('rdIntensity')?.outcome, 'DERIVATION_BLOCKED', 'PA 047 derives rdIntensity from V5 R&D line items; absent in real Infosys V1 dataset');
@@ -544,8 +550,9 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     assert.equal(record.output.provenance?.calibrationProfile, 'banking-calibration-1.0.0');
     assert.equal(report.note.includes('Compatible execution only'), true);
     assert.ok(report.limitations.some((line) => /adds no score, rank, recommendation or issuer approval/.test(line)));
-    // G-2a/G-2b resolved three REQUIRED rows to closed derivations and mapped materials archetype: 35 -> 32.
-    assert.ok(report.limitations.some((line) => /32 required inputs lack authorised sources/.test(line)));
+    // G-2a/G-2b resolved three REQUIRED rows to closed derivations, mapped materials archetype, and then wired
+    // two band-free fcfYield rows plus utilities omEfficiency: 35 -> 29.
+    assert.ok(report.limitations.some((line) => /29 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {
