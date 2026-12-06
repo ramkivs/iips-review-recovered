@@ -1,0 +1,203 @@
+{
+  "schema": "iips-w11-da-b5-decision-package/1",
+  "workItem": "W11-DA-B5",
+  "title": "Batch 5 methodology decision preparation",
+  "preparedOn": "2026-12-04",
+  "repository": "ramkivs/iips-review-recovered",
+  "branch": "arena/04f25b84-iips-review-recovered",
+  "baseline": "73a5ab42f2a16e5b37fbdbfbce6044c2914ba2f5",
+  "status": "READY_FOR_OWNER_DECISION",
+  "implementationAuthorityGranted": false,
+  "numericScoresProposed": false,
+  "scope": {
+    "holdItems": 25,
+    "holdCoveredByPhaseA": 17,
+    "holdUncovered": 8,
+    "workItemPremiseCount": 9,
+    "correctedCount": 8,
+    "corrections": [
+      {
+        "inputId": "MM-004",
+        "pa": 60,
+        "field": "MM-004",
+        "was": "no approved method",
+        "now": "approved, unimplemented",
+        "evidence": "PA-PH-A-06 s12.1(2) binds 060 to ROCE_CLOSING_PCT"
+      },
+      {
+        "inputId": "MM-008",
+        "pa": 62,
+        "field": "MM-008",
+        "was": "no approved method",
+        "now": "approved, unimplemented",
+        "evidence": "PA-PH-A-06 s12.1(1) binds 062 to EV_TO_TRAILING_EBITDA_X"
+      },
+      {
+        "inputId": "consumer::roic",
+        "pa": 34,
+        "field": "roic",
+        "was": "approved under A-06",
+        "now": "no approved method",
+        "evidence": "PA-PH-A-06 s12.1(4) scopes the ruling to 020, 023, 060, 062"
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "pa": 8,
+      "id": "HC-007",
+      "engine": "sector.healthcare",
+      "sector": "Healthcare",
+      "ies": "IES-009",
+      "label": "Working capital / receivables (payer-mix proxy)",
+      "registryStatus": "CONFLICT",
+      "defectClass": "OPPOSING_MONOTONICITY",
+      "recommendation": "Split: new RECEIVABLE_DAYS derivation owned by the efficiency pillar; remove the revenue-quality fallback so HC-012 owns that pillar; subsector DSO bands in v3.0.0",
+      "engineChange": "v3.0.0",
+      "calibrationChange": "v3.0.0",
+      "scoresProposed": false
+    },
+    {
+      "pa": 9,
+      "id": "HC-012",
+      "engine": "sector.healthcare",
+      "sector": "Healthcare",
+      "ies": "IES-009",
+      "label": "Recurring revenue share",
+      "registryStatus": "UNMAPPED",
+      "defectClass": "NO_STATUTORY_SOURCE_AND_DEFINITION",
+      "recommendation": "HC_RECURRING_REVENUE_PCT scoped by SubsectorApplicabilityRule (NOT_APPLICABLE for acute hospitals); audited disclosure only, no vendor data",
+      "engineChange": "v3.0.0",
+      "calibrationChange": "v3.0.0",
+      "scoresProposed": false
+    },
+    {
+      "pa": 14,
+      "id": "ebitdaMargin",
+      "engine": "sector.hospitality",
+      "sector": "Hospitality",
+      "ies": "IES-010",
+      "label": "EBITDA margin",
+      "registryStatus": "CONFLICT",
+      "defectClass": "FROZEN_CODE_SCALING_AND_BAND_FAMILY",
+      "recommendation": "v3.0.0 removes the x2 multiplier and applies a dedicated HM-011 EBITDA-margin band family to the existing EBITDA_MARGIN_PCT derivation",
+      "engineChange": "v3.0.0",
+      "calibrationChange": "v3.0.0",
+      "scoresProposed": false
+    },
+    {
+      "pa": 17,
+      "id": "roic",
+      "engine": "sector.hospitality",
+      "sector": "Hospitality",
+      "ies": "IES-010",
+      "label": "Return on invested capital",
+      "registryStatus": "CONFLICT",
+      "defectClass": "FROZEN_CODE_SCALING_AND_BAND_FAMILY_PLUS_UNDEFINED_ROIC",
+      "recommendation": "Shared ROIC_PCT derivation (closing balances, policy gate) and a dedicated HM-012 ROIC band family in v3.0.0",
+      "engineChange": "v3.0.0",
+      "calibrationChange": "v3.0.0",
+      "scoresProposed": false
+    },
+    {
+      "pa": 29,
+      "id": "priceContribution",
+      "engine": "sector.consumer",
+      "sector": "Consumer",
+      "ies": "IES-013",
+      "label": "Price contribution",
+      "registryStatus": "UNMAPPED",
+      "defectClass": "NO_CANONICAL_SOURCE",
+      "recommendation": "CM_PRICE_CONTRIBUTION_PCT = 100 x (g_rev - g_vol) / g_rev from the issuer own disclosed volume growth; negative preserved; refuse when undisclosed or scope-mismatched",
+      "engineChange": "none",
+      "calibrationChange": "none",
+      "scoresProposed": false
+    },
+    {
+      "pa": 31,
+      "id": "marginResilience",
+      "engine": "sector.consumer",
+      "sector": "Consumer",
+      "ies": "IES-013",
+      "label": "Margin resilience",
+      "registryStatus": "UNMAPPED",
+      "defectClass": "UNDEFINED_INDEX_FORMULA",
+      "recommendation": "MARGIN_RESILIENCE_INDEX = clamp(1 - popSD(EBITDA_MARGIN_PCT) / mean, 0, 1) over 5 periods preferred, 3 minimum; refuse mean <= 0 and insufficient lookback",
+      "engineChange": "none",
+      "calibrationChange": "none",
+      "scoresProposed": false
+    },
+    {
+      "pa": 34,
+      "id": "roic",
+      "engine": "sector.consumer",
+      "sector": "Consumer",
+      "ies": "IES-013",
+      "label": "Return on invested capital",
+      "registryStatus": "CONFLICT",
+      "defectClass": "WRONG_BAND_FAMILY_PLUS_UNDEFINED_ROIC",
+      "recommendation": "Same shared ROIC_PCT derivation as hospitality 017, with dedicated CM-005-roic bands in v3.0.0",
+      "engineChange": "v3.0.0",
+      "calibrationChange": "v3.0.0",
+      "scoresProposed": false
+    },
+    {
+      "pa": 44,
+      "id": "evRevenue",
+      "engine": "sector.technology",
+      "sector": "Technology",
+      "ies": "IES-015",
+      "label": "EV / revenue",
+      "registryStatus": "UNMAPPED",
+      "defectClass": "UNDECLARED_MULTIPLE_FAMILY",
+      "recommendation": "Declare it-services -> EV_TO_TRAILING_EBITDA_X (no engine change); other subsegments refuse until v3.0.0 declares their multiple family",
+      "engineChange": "none for the it-services path",
+      "calibrationChange": "none",
+      "scoresProposed": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Confirm the work item is eight inputs and that MM-004/MM-008 stay in the implementation queue"
+    },
+    {
+      "id": "Q2",
+      "text": "ROIC_PCT tax convention when PBT <= 0: refuse or statutory rate"
+    },
+    {
+      "id": "Q3",
+      "text": "Is CURRENT_INVESTMENTS deducted from invested capital (recommendation: no)"
+    },
+    {
+      "id": "Q4",
+      "text": "Margin-resilience lookback: 3-year minimum (recommended) or 5-year only"
+    },
+    {
+      "id": "Q5",
+      "text": "HC-012: scoped NOT_APPLICABLE metric (recommended) or decommission"
+    },
+    {
+      "id": "Q6",
+      "text": "Is a negative price contribution admissible (recommended) or should it refuse"
+    },
+    {
+      "id": "Q7",
+      "text": "Who approves the numeric band scores, and in which ruling"
+    },
+    {
+      "id": "Q8",
+      "text": "v3.0.0 implementation-authority grant for the six engine-dependent rows"
+    },
+    {
+      "id": "Q9",
+      "text": "Technology subsegment-to-multiple table for the five non-it-services subsegments"
+    }
+  ],
+  "prohibitions": [
+    "no implementation authority granted by this package",
+    "no numeric band scores proposed",
+    "no change to PA-PH-A-00..21 or the 62-item decision record",
+    "no engine, calibration, mapping, pin or certification change"
+  ]
+}

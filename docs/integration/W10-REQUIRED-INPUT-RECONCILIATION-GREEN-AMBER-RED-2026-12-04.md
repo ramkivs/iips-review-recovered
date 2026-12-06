@@ -138,13 +138,15 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 
 | Blocker | Rows | Inputs |
 | :--- | ---: | :--- |
-| **Batch 5 `HOLD` — no approved method yet** | 9 | `HC-007`, `HC-012`, hospitality `ebitdaMargin`, hospitality `roic`, consumer `priceContribution`, consumer `marginResilience`, technology `evRevenue`, `MM-004`, `MM-008` |
-| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 11 | `IM-007` (A-07), `CM-001` (A-08), `TL-002` (A-12), `TL-006` (A-04), energy `roce`/`evEbitda` (A-06), energy/consumer `fcfYield` (A-03), consumer `peRatio` + utilities `peRatio` (A-05), consumer `roic` (A-06) |
+| **Batch 5 `HOLD` — no approved method yet** | 8 | `HC-007`, `HC-012`, hospitality `ebitdaMargin`, hospitality `roic`, consumer `priceContribution`, consumer `marginResilience`, consumer `roic`, technology `evRevenue` |
+| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 12 | `IM-007` (A-07), `CM-001` (A-08), `TL-002` (A-12), `TL-006` (A-04), energy `roce`/`evEbitda` (A-06), energy/consumer `fcfYield` (A-03), consumer `peRatio` + utilities `peRatio` (A-05), `MM-004` (A-06), `MM-008` (A-06) |
 | **Batch 4 Part A approved, implementation unauthorised** | 3 | `TL-005` (051), `AU-002` (055), `MM-002` (059) |
 | **Batch 6 `REJECT` — replacement/removal not yet enacted** | 6 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `usageGrowth` (049), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
 | **Total** | **29** | |
 
-Nineteen of the 29 carry a policy decision that has **not** been implemented; ten carry **no** decision. That distinction matters: the first group is an implementation-authority question, the second is a methodology question.
+Eighteen of the 29 carry a policy decision that has **not** been implemented; eleven carry **no** decision. That distinction matters: the first group is an implementation-authority question, the second is a methodology question.
+
+**Correction recorded 2026-12-04 (`W11-DA-B5`).** As first published this table said `9` / `11` and put consumer `roic` under `PA-PH-A-06` while leaving `MM-004` and `MM-008` in the no-method group. `PA-PH-A-06 §12.1(4)` states its own scope: *"this ruling addresses the four Batch 5 `HOLD` inputs — `020`, `023`, `060`, `062`"*, so `060`/`062` are approved-and-unimplemented, and consumer `roic` (`034`) is outside it. The partition above is the corrected one; the colour counts (`58/29/29`) are unaffected.
 
 ---
 
