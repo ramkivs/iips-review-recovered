@@ -1,3 +1,5 @@
+> **Update (2026-12-06, ODR Group 1 pass):** the eligible-roster proposal now records five owner-approved sector mappings (Consumer ×4, Auto ×1) and four explicit `UNCLASSIFIED` holdings; the other 56 remain `null`/UNVERIFIED. Coverage measurements in this document (0/65 qualified financial, 0/65 analytical, monetary coverage UNKNOWN, W20 gate unchanged) are unaffected by those classification decisions. See `W12-ELIGIBLE-ROSTER-PROPOSAL-2026-12-06.md` §12.
+
 # W12 — Actual-Data Coverage Assessment (2026-12-06)
 
 **Type:** assessment only. **No production logic changed. No threshold approved. No decision taken. The W20 monetary gate was not run, modified, or unblocked. Existing files and records were preserved unchanged.**

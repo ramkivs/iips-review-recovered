@@ -33,7 +33,7 @@
     "WI8  (KEC)       evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/identity/eligible-roster.json — unchanged; not held in portfolio"
   ],
   "exactlyOnceCheck": {
-    "method": "unique ISINs (65), unique D05 companyIds (65), unique issuerIds (65: 64 CIN-keyed incl. INFY and RATEGAIN; 1 EQUITY_ISIN-keyed GRAUWEIL); broker row indices 0..64 disjoint; INFY present once; re-verified after 2026-12-06 GRAUWEIL amendment",
+    "method": "unique ISINs (65), unique D05 companyIds (65), unique issuerIds (65: 65 CIN-keyed incl. INFY, RATEGAIN and GRAUWEIL); broker row indices 0..64 disjoint; INFY present once; re-verified after 2026-12-06 GRAUWEIL owner-CIN and ODR sector-mapping amendments",
     "result": "PASS"
   },
   "counts": {
@@ -49,7 +49,9 @@
     "newListing2026_10": 1,
     "openIpdActions": 3,
     "closedExceptions": 2,
-    "cinUnavailableMasterExempt": 1
+    "cinOwnerConfirmed2026_12_06": 2,
+    "ownerApprovedSectorMappings": 5,
+    "explicitlyUnclassified": 4
   },
   "exceptions": [
     {
@@ -89,18 +91,19 @@
       "brokerSymbol": "GRAUWEIL",
       "isin": "INE266D01021",
       "issue": "IPD D05 master cin = \"EXEMPT-STRUCT-GRAUWEIL\" (non-CIN exemption marker; fails IRR structural CIN validation)",
-      "disposition": "RESOLVED FOR ROSTER (2026-12-06, unavailable-preservation rule): CIN recorded UNAVAILABLE; issuer re-keyed to IN:EQISIN:INE266D01021; no CIN invented. OUTSTANDING for IPD: populate master CIN (open flag).",
+      "disposition": "RESOLVED FOR ROSTER (owner decision 2026-12-06, controlling record W12-ODR-GROUP1-2026-12-06): owner-confirmed CIN L74999MH1957PLC010975 adopted; issuer keyed IN:CIN:L74999MH1957PLC010975. OUTSTANDING for IPD: replace master marker with the owner-confirmed CIN (open flag).",
       "state": "OPEN_IPD_ACTION"
     }
   ],
   "limitations": [
     "PROPOSED only: statuses flip to ELIGIBLE/ASSESSABLE solely by owner acceptance act; nothing here is accepted, qualified or production-ready.",
-    "Sector/subSegment/industry UNVERIFIED for every entry: D05 master sector fields misalign for many rows (BANKBARODA→Capital Goods; RATEGAIN industry→Power Generation). Do not feed sector-based engine logic from this file.",
+    "Sector UNVERIFIED for every entry except the five ODR-approved mappings (SIYSIL/MATRIMONY/MUFTI/VMM→Consumer, LANDMARK→Auto) and the four explicit UNCLASSIFIED (ECOSMOBLTY/GATEWAY/GPPL/IGIL); D05 master sector fields misalign for many rows (BANKBARODA→Capital Goods; RATEGAIN industry→Power Generation). Do not feed sector-based engine logic from this file.",
     "Exchange per holding originates in the owner-local capture (LOCAL-ONLY); individually published only for INFY (BSE_EQ, W06). Per-row captured exchange is not re-verifiable from this repository.",
     "No eligibility beyond inclusion is granted: no quote eligibility, no valuation use, no coverage credit, no threshold inference, no W20 effect.",
     "This file is derived from the SANITIZED publication, not the raw capture; raw capture remains authoritative for quantities/prices.",
     "ASKAUTOLTD governed NSE series is EQ by 2026-12-06 owner decision; broker source reports :B — preserved verbatim in symbolSeriesLineage and flagged; verify series against the capture at the next re-run before any ASSESSABLE claim.",
-    "INFY and RATEGAIN carry open IPD master flags (CIN correction/population); the accepted REL-1 roster is unchanged."
+    "INFY and RATEGAIN carry open IPD master flags (CIN correction/population); the accepted REL-1 roster is unchanged.",
+    "GRAUWEIL CIN recorded from owner-confirmed value L74999MH1957PLC010975 (W12-ODR-GROUP1-2026-12-06); IPD D05 master still carries EXEMPT-STRUCT-GRAUWEIL — IN:EQISIN re-key reverted to CIN basis for consistency; no other IPD value adopted without owner decision."
   ],
   "issuers": [
     {
@@ -620,9 +623,9 @@
       "cin": "L97424MH1990PLC519030",
       "companyId": "EQ_ECOSMOBLTY_IN",
       "equityIsin": "INE06HJ01020",
-      "sector": null,
+      "sector": "UNCLASSIFIED",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Explicitly UNCLASSIFIED for IRR sector mapping per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. Remains visible in the roster and in the 65-holding denominator; never silently removed; no sector value invented. NSE L1–L4 hierarchy preserved separately as master evidence.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -655,7 +658,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "UNCLASSIFIED",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -935,9 +944,9 @@
       "cin": "L97750MH1991PLC910279",
       "companyId": "EQ_GATEWAY_IN",
       "equityIsin": "INE079J01017",
-      "sector": null,
+      "sector": "UNCLASSIFIED",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Explicitly UNCLASSIFIED for IRR sector mapping per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. Remains visible in the roster and in the 65-holding denominator; never silently removed; no sector value invented. NSE L1–L4 hierarchy preserved separately as master evidence.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -970,7 +979,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "UNCLASSIFIED",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -1158,9 +1173,9 @@
       "cin": "L75891MH2015PLC372163",
       "companyId": "EQ_GPPL_IN",
       "equityIsin": "INE517F01014",
-      "sector": null,
+      "sector": "UNCLASSIFIED",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Explicitly UNCLASSIFIED for IRR sector mapping per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. Remains visible in the roster and in the 65-holding denominator; never silently removed; no sector value invented. NSE L1–L4 hierarchy preserved separately as master evidence.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -1193,14 +1208,20 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "UNCLASSIFIED",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
-      "issuerId": "IN:EQISIN:INE266D01021",
-      "issuerKeyBasis": "EQUITY_ISIN",
+      "issuerId": "IN:CIN:L74999MH1957PLC010975",
+      "issuerKeyBasis": "CIN",
       "legalName": "Grauer & Weil India Limited",
-      "cin": null,
+      "cin": "L74999MH1957PLC010975",
       "companyId": "EQ_GRAUWEIL_IN",
       "equityIsin": "INE266D01021",
       "sector": null,
@@ -1238,17 +1259,18 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [
-          "CIN_UNAVAILABLE_MASTER_EXEMPT",
+          "CIN_OWNER_CONFIRMED_2026-12-06",
           "IPD_MASTER_CIN_MISSING_FLAGGED"
         ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
-        "ownerDecision": "2026-12-06 IRR-side validation finding (applied under owner policy: preserve missing/unverified classifications as unavailable; never invent): IPD D05 master carries \"EXEMPT-STRUCT-GRAUWEIL\", a non-CIN exemption marker, not a structural CIN. Roster records CIN as UNAVAILABLE; issuer re-keyed to IN:EQISIN:INE266D01021 (governed EQUITY_ISIN basis); master flagged for population. No CIN invented.",
+        "ownerDecision": "2026-12-06 owner decision via controlling record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD): CIN recorded as owner-confirmed L74999MH1957PLC010975; issuer keyed IN:CIN:L74999MH1957PLC010975; IPD D05 master non-CIN marker EXEMPT-STRUCT-GRAUWEIL flagged for replacement with the owner-confirmed value (open IPD action). No value invented.",
         "ipdCorrectionFlag": {
           "target": "IPD D05 authenticated universe EQ_GRAUWEIL_IN: cin",
-          "action": "POPULATE the structural CIN for Grauer & Weil India Limited (master carries EXEMPT-STRUCT-GRAUWEIL marker)",
+          "action": "REPLACE non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-confirmed CIN L74999MH1957PLC010975",
           "state": "OPEN_IPD_ACTION",
           "owner": "IPD master maintainer"
-        }
+        },
+        "cinEvidence": "Owner-confirmed 2026-12-06 per controlling owner-decision record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD); IPD D05 master carries non-CIN marker EXEMPT-STRUCT-GRAUWEIL; the owner-confirmed value passes the IRR structural CIN pattern. IPD master population still required."
       },
       "masterRecordedCin": "EXEMPT-STRUCT-GRAUWEIL"
     },
@@ -1349,9 +1371,9 @@
       "cin": "L90652MH2017PLC411627",
       "companyId": "EQ_IGIL_IN",
       "equityIsin": "INE0Q9301021",
-      "sector": null,
+      "sector": "UNCLASSIFIED",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Explicitly UNCLASSIFIED for IRR sector mapping per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. Remains visible in the roster and in the 65-holding denominator; never silently removed; no sector value invented. NSE L1–L4 hierarchy preserved separately as master evidence.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -1384,7 +1406,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "UNCLASSIFIED",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -1901,9 +1929,9 @@
       "cin": "L97054MH1986PLC822903",
       "companyId": "EQ_LANDMARK_IN",
       "equityIsin": "INE559R01029",
-      "sector": null,
+      "sector": "Auto",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Sector owner-approved: mapped to IRR sector 'Auto' per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. NSE L1–L4 hierarchy preserved separately as master evidence and never collapsed into the IRR sector; IPD master sector remains UNVERIFIED; SECTOR_NAMES/SECTOR_METHODS unchanged.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -1936,7 +1964,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "Auto",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -1946,9 +1980,9 @@
       "cin": "L80831MH1980PLC449239",
       "companyId": "EQ_MATRIMONY_IN",
       "equityIsin": "INE866R01028",
-      "sector": null,
+      "sector": "Consumer",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Sector owner-approved: mapped to IRR sector 'Consumer' per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. NSE L1–L4 hierarchy preserved separately as master evidence and never collapsed into the IRR sector; IPD master sector remains UNVERIFIED; SECTOR_NAMES/SECTOR_METHODS unchanged.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -1981,7 +2015,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "Consumer",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -2036,9 +2076,9 @@
       "cin": "L71858MH1986PLC642564",
       "companyId": "EQ_MUFTI_IN",
       "equityIsin": "INE220Q01020",
-      "sector": null,
+      "sector": "Consumer",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Sector owner-approved: mapped to IRR sector 'Consumer' per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. NSE L1–L4 hierarchy preserved separately as master evidence and never collapsed into the IRR sector; IPD master sector remains UNVERIFIED; SECTOR_NAMES/SECTOR_METHODS unchanged.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -2071,7 +2111,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "Consumer",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -2639,9 +2685,9 @@
       "cin": "L92718MH1989PLC398605",
       "companyId": "EQ_SIYSIL_IN",
       "equityIsin": "INE076B01028",
-      "sector": null,
+      "sector": "Consumer",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Sector owner-approved: mapped to IRR sector 'Consumer' per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. NSE L1–L4 hierarchy preserved separately as master evidence and never collapsed into the IRR sector; IPD master sector remains UNVERIFIED; SECTOR_NAMES/SECTOR_METHODS unchanged.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -2674,7 +2720,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "Consumer",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -2909,9 +2961,9 @@
       "cin": "L73577MH1987PLC821684",
       "companyId": "EQ_VMM_IN",
       "equityIsin": "INE01EA01019",
-      "sector": null,
+      "sector": "Consumer",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Sector owner-approved: mapped to IRR sector 'Consumer' per W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4. NSE L1–L4 hierarchy preserved separately as master evidence and never collapsed into the IRR sector; IPD master sector remains UNVERIFIED; SECTOR_NAMES/SECTOR_METHODS unchanged.",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -2944,7 +2996,13 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "sectorMapping": {
+          "irrSector": "Consumer",
+          "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
+        }
       }
     },
     {
@@ -3770,7 +3828,7 @@
     },
     {
       "securityId": "IN:ISIN:INE266D01021",
-      "issuerId": "IN:EQISIN:INE266D01021",
+      "issuerId": "IN:CIN:L74999MH1957PLC010975",
       "isin": "INE266D01021",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3795,7 +3853,7 @@
       "brokerSeries": "EQ",
       "rosterAction": "ADD",
       "flags": [
-        "CIN_UNAVAILABLE_MASTER_EXEMPT",
+        "CIN_OWNER_CONFIRMED_2026-12-06",
         "IPD_MASTER_CIN_MISSING_FLAGGED"
       ]
     },
@@ -4951,11 +5009,37 @@
       "subject": "5:ASKAUTOLTD",
       "change": "Governed NSE series set to EQ; broker-reported ':B' preserved verbatim in lineage; discrepancy flagged.",
       "evidence": "IPD D05 authenticated universe EQ_ASKAUTOLTD_IN; sanitized W13 evidence rev 4 (broker securityId INE491J01022:B, local-only capture)"
+    },
+    {
+      "id": "C5",
+      "subject": "24:GRAUWEIL",
+      "change": "CIN recorded as L74999MH1957PLC010975 (owner-confirmed 2026-12-06); issuer keyed IN:CIN:L74999MH1957PLC010975; IPD master non-CIN marker flagged for replacement.",
+      "evidence": "Owner decision 2026-12-06 via W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD); IPD D05 authenticated universe EQ_GRAUWEIL_IN carries EXEMPT-STRUCT-GRAUWEIL (flagged)"
     }
   ],
   "ipdCorrectionsFlagged": [
     "IPD D05 authenticated universe EQ_INFY_IN: correct CIN L86033MH2008PLC368891 -> L85110KA1981PLC013115 (confirm against REL-1 before merge)",
     "IPD D05 authenticated universe EQ_RATEGAIN_IN: populate CIN L72900DL2012PLC244966 (confirm against owner-supplied company filing)",
-    "IPD D05 authenticated universe EQ_GRAUWEIL_IN: populate CIN (master currently carries non-CIN marker EXEMPT-STRUCT-GRAUWEIL)"
-  ]
+    "IPD D05 authenticated universe EQ_GRAUWEIL_IN: replace non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-confirmed CIN L74999MH1957PLC010975 (owner decision 2026-12-06, W12-ODR-GROUP1-2026-12-06)"
+  ],
+  "ownerApprovedSectorMappings": {
+    "source": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
+    "recorded": "2026-12-06",
+    "irrSectorBySymbol": {
+      "SIYSIL": "Consumer",
+      "MATRIMONY": "Consumer",
+      "MUFTI": "Consumer",
+      "VMM": "Consumer",
+      "LANDMARK": "Auto"
+    },
+    "explicitlyUnclassified": [
+      "ECOSMOBLTY",
+      "GATEWAY",
+      "GPPL",
+      "IGIL"
+    ],
+    "separation": "The NSE L1–L4 hierarchy is retained separately as master evidence (verification.masterRecordedSector/masterRecordedIndustry, status UNVERIFIED) and is never collapsed into the IRR sector.",
+    "vocabulary": "Only existing SECTOR_NAMES values are used; SECTOR_NAMES, SECTOR_METHODS and valuation methodology are unchanged.",
+    "denominator": "All 65 active holdings remain represented exactly once; UNCLASSIFIED holdings stay visible in the denominator."
+  }
 }

@@ -1,3 +1,5 @@
+> **Update (2026-12-06, ODR Group 1 pass):** GRAUWEIL is now recorded with the owner-confirmed CIN `L74999MH1957PLC010975` (issuer keyed `IN:CIN:L74999MH1957PLC010975`); five ODR-approved sector mappings applied; four holdings explicitly `UNCLASSIFIED`; see `W12-ELIGIBLE-ROSTER-PROPOSAL-2026-12-06.md` §12 and `W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md`. This document remains the historical record of the pre-ODR verification pass.
+
 # W12 — Valuation methodology & denominator/weighting decisions: complete historical evidence and pending-items verification (2026-12-06)
 
 **Investigation type:** comprehensive historical and current-state verification across both repositories (IRR `ramkivs/iips-review-recovered`; IPD `ramkivs/iips-production-market-data`): all branches, tags, merged/closed/open PRs, governance documents, trackers, roadmaps, evidence packages, tests, cross-references and renamed/superseded records.

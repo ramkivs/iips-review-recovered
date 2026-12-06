@@ -1,6 +1,8 @@
 # W12 — Complete Portfolio Eligible Roster: verification and proposed changes (2026-12-06)
 
 **Type: PROPOSAL FOR OWNER REVIEW.** Not accepted, not qualified, not for production use. Statuses in the proposed artifact are `PROPOSED`; acceptance requires an owner act. **No unrelated data, valuation logic, coverage threshold or W20 gate behaviour was changed. Existing rosters (REL-1/WI7/WI8) are preserved unchanged. No external network lookup was performed (deliberate: the holdings are local-only portfolio data and must not be exposed to third-party services; verification used governed internal artifacts only).**
+**Amended 2026-12-06 (owner-approved corrections, second pass under controlling record `W12-ODR-GROUP1-2026-12-06`):** GRAUWEIL CIN recorded as owner-confirmed (`L74999MH1957PLC010975`, replacing the earlier UNAVAILABLE handling); five ODR-approved sector mappings applied (SIYSIL/MATRIMONY/MUFTI/VMM → Consumer; LANDMARK → Auto); four holdings explicitly `UNCLASSIFIED` (ECOSMOBLTY/GATEWAY/GPPL/IGIL); all remain in the 65-holding denominator. Approval state unchanged (`PROPOSED_PENDING_OWNER_REVIEW`). See §5, §10 and §12.
+
 **Amended 2026-12-06 (owner-approved corrections, first pass):** four corrections applied — INFY CIN retained from accepted REL-1 roster with IPD master flagged; RATEGAIN CIN populated (`L72900DL2012PLC244966`, owner-supplied company filing) with IPD master flagged; GEEKAYWIRE recorded NSE-only (BSE `UNLISTED-BSE`, no BSE listing created); ASKAUTOLTD governed NSE series set to `EQ` with broker-reported `:B` preserved in lineage and discrepancy flagged. Approval state unchanged (`PROPOSED_PENDING_OWNER_REVIEW`). See §10 for the correction log, evidence and validation results.
 
 **Scope:** the 65 active positions of `DHAN_PORTFOLIO` (capture rev 4, `5c53e6ba…3e5b`, captured 2026-11-26T04:43:41Z), as published in the sanitized W13 evidence (`evidence/stl-w02-w12-publication` @ `cb3ea28576afbd0fe9e95d26fdeda0cadce80bcf`, execution `STL-08-W13-20261201T164928Z`). No quantities, prices, weights or values are carried into the roster.
@@ -19,14 +21,14 @@
 | IPD `ramkivs/iips-production-market-data` main `9f69e7b9b100e139a9b73fdcaf0531fedb540fcb`, file `src/identity/d05_authenticated_universe_data.ts` | Governed D05 authenticated universe: 2,390 active NSE CM equities (ISIN, CIN, NSE/BSE symbols, scrip codes, listings, status) | Blob `b8f0ec8da046b66768f265f649476a819de67b65`; sha256 `f886e6c9a3…e247eabba`; embedded universe checksum `b555fd28…`; batch `BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001` |
 | Existing eligible rosters | REL-1 (Infosys), WI7 (Marico), WI8 (KEC) under `evidence/real-issuer/…/identity/eligible-roster.json` | Unchanged; INFY retained as-is |
 
-Checks executed (all local, deterministic; script retained in session): exact ISIN match of every holding to the D05 universe (**65/65**); zero duplicate ISINs, companyIds and issuerIds across the proposal; broker symbol equals master NSE symbol exactly for **65/65**; NSE listing `ACTIVE` **65/65**; BSE listing `ACTIVE` **64/65**; every entity `listingStatus ACTIVE`; no quantity/price data copied.
+Checks executed (all local, deterministic; script retained in session): exact ISIN match of every holding to the D05 universe (**65/65**); zero duplicate ISINs, companyIds and issuerIds across the proposal (re-verified 2026-12-06 after the ODR Group 1 amendments: 65 CIN-keyed; see §12); broker symbol equals master NSE symbol exactly for **65/65**; NSE listing `ACTIVE` **65/65**; BSE listing `ACTIVE` **64/65**; every entity `listingStatus ACTIVE`; no quantity/price data copied.
 
 ## 3. Headline result
 
 - **Final roster: 65 issuers / 65 securities — each of the 65 active holdings represented exactly once (exactly-once check: PASS).**
 - **Retained unchanged:** 1 — Infosys (`30:INFY`, REL-1; accepted roster CIN `L85110KA1981PLC013115`; same ISIN `INE009A01021`).
 - **Added:** 64 — every other holding, each matched by exact ISIN to the governed D05 authenticated universe, with governed master attributes (companyId, companyName, CIN, NSE/BSE listings).
-- **Exceptions after 2026-12-06 corrections + IRR-side validation:** **3 open IPD master actions** (INFY CIN correction; RATEGAIN CIN population; GRAUWEIL CIN population — new finding §5.6), 2 closed (GEEKAYWIRE NSE-only; ASKAUTOLTD governed series EQ with preserved broker lineage `:B`). See §5 and §10.
+- **Exceptions after 2026-12-06 corrections + IRR-side validation:** **3 open IPD master actions** (INFY CIN correction; RATEGAIN CIN population; GRAUWEIL CIN replacement of the master marker — owner-confirmed CIN recorded, master still pending (§5.5/§12)), 2 closed (GEEKAYWIRE NSE-only; ASKAUTOLTD governed series EQ with preserved broker lineage `:B`). See §5 and §10.
 
 ## 4. Coverage over the D05 authenticated universe
 
@@ -47,8 +49,8 @@ Listing identity is therefore fully evidenced for all 65 on NSE and for 64/65 on
 2. **`50:RATEGAIN` — CIN missing in master (RESOLVED for roster; open IPD flag).** **2026-12-06 owner decision: CIN populated as `L72900DL2012PLC244966`**, evidenced by the owner-supplied authoritative company filing (Rategain Travel Technologies Limited, ISIN `INE0CLI01024`; NSE/BSE scrip `RATEGAIN`), recorded with `artifactCommitted: false` — the filing document is owner-local and not committed. No filing reference number is reproduced (none supplied). **IPD master `EQ_RATEGAIN_IN` flagged for population** (`OPEN_IPD_ACTION`).
 3. **`19:GEEKAYWIRE` — BSE listing absent (CLOSED).** **2026-12-06 owner decision: NSE-only listing recorded as correct scope.** Master shows `bseSymbol`/`bseScripCode` = `UNLISTED-BSE`; listings contain NSE only. **No BSE listing exists or is created by this roster** (`listingScope: NSE_ONLY`, `bseListing: ABSENT_DO_NOT_CREATE`).
 4. **`5:ASKAUTOLTD` — broker series `:B` vs governed EQ (CLOSED WITH FLAG).** **2026-12-06 owner decision: governed NSE series set to `EQ`** (master `EQ_ASKAUTOLTD_IN`; ISIN `INE491J01022`). Broker-reported `:B` is preserved verbatim in `symbolSeriesLineage` (captured revision 4, sanitized publication) and the discrepancy `BROKER_SERIES_B_VS_GOVERNED_EQ` is **flagged** — to be re-verified against the capture at the next re-run before any status flip.
-6. **`24:GRAUWEIL` — master carries a non-CIN marker (RESOLVED for roster; open IPD flag).** IRR structural validation (`CIN_PATTERN`, `iips-platform/src/investment/contracts/ids.ts`) found the D05 master token `EXEMPT-STRUCT-GRAUWEIL` for `EQ_GRAUWEIL_IN` — an exemption marker, not a valid CIN. **Preserved as UNAVAILABLE; issuer re-keyed to `IN:EQISIN:INE266D01021` (governed EQUITY_ISIN basis); no CIN invented; master flagged `OPEN_IPD_ACTION` for population.**
-7. **Sector and industry remain UNVERIFIED for every entry** (unchanged). D05 master sector fields misalign for many of these rows (41/65 labelled `Capital Goods`, including BANKBARODA, EMAMILTD, MATRIMONY, PANAMAPET, GPPL, WAAREERTL, JPL; `RATEGAIN` industry recorded as `Power Generation`). `sector` stays `null` everywhere; master values are stored only as flagged UNVERIFIED context. Assign under the governed classification process before any engine use.
+5. **`24:GRAUWEIL` — master carries a non-CIN marker (RESOLVED for roster; open IPD flag).** IRR structural validation (`CIN_PATTERN`, `iips-platform/src/investment/contracts/ids.ts`) found the D05 master token `EXEMPT-STRUCT-GRAUWEIL` for `EQ_GRAUWEIL_IN` — an exemption marker, not a valid CIN. **Owner decision (2026-12-06, controlling record `W12-ODR-GROUP1-2026-12-06`, ratified): CIN recorded as owner-confirmed `L74999MH1957PLC010975`; issuer keyed `IN:CIN:L74999MH1957PLC010975`; the owner-confirmed value passes the IRR structural CIN pattern. IPD master flagged `OPEN_IPD_ACTION` to replace the marker with the owner-confirmed value.** (An earlier amendment recorded UNAVAILABLE and re-keyed to `IN:EQISIN:`; the owner-confirmed decision supersedes that interim handling.)
+6. **Sector handling per controlling record `W12-ODR-GROUP1-2026-12-06` (ratified).** **Five ODR-approved mappings applied:** SIYSIL→`Consumer`, MATRIMONY→`Consumer`, MUFTI→`Consumer`, VMM→`Consumer`, LANDMARK→`Auto` (only existing `SECTOR_NAMES` values; `SECTOR_NAMES`/`SECTOR_METHODS` unchanged). **Four explicitly UNCLASSIFIED and kept visible in the denominator:** ECOSMOBLTY, GATEWAY, GPPL, IGIL (`sector = UNCLASSIFIED`, the identity-loader's explicit label for unavailable sectors). **The remaining 56: `sector` stays `null`/UNVERIFIED** — assign only under the governed classification process before any engine use. The **NSE L1–L4 hierarchy is preserved separately** as flagged UNVERIFIED master evidence (`verification.masterRecordedSector`/`masterRecordedIndustry`) and is never collapsed into the IRR sector. D05 master sector fields misalign for many rows (41/65 labelled `Capital Goods`, including BANKBARODA, EMAMILTD, MATRIMONY, PANAMAPET, GPPL, WAAREERTL, JPL; `RATEGAIN` industry recorded as `Power Generation`); no master value is adopted for any of the five mappings — the mapping basis is the ODR, not the master.
 
 INFY is the only overlap with the existing roster and is proposed RETAIN with no field change. Marico/KEC are not held and unchanged.
 
@@ -58,7 +60,7 @@ Artifact: `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` (schem
 
 - **RETAIN (1):** INFY — unchanged from accepted REL-1 roster (`ELIGIBLE`/`ASSESSABLE` retained in REL-1; the proposal marks the portfolio-roster entry `PROPOSED` for uniform review).
 - **ADD (64):** all other holdings, each new issuer+security flagged `ADD`, status `PROPOSED`.
-- **Exactly-once:** PASS (§2, re-verified after the 2026-12-06 corrections). **Owner corrections: applied and validated (§10).** Remaining before acceptance: three open IPD master actions (INFY CIN correction; RATEGAIN CIN population; GRAUWEIL CIN population) and governed sector assignment (§5.7).
+- **Exactly-once:** PASS (§2, re-verified after the 2026-12-06 corrections). **Owner corrections: applied and validated (§10).** Remaining before acceptance: three open IPD master actions (INFY CIN correction; RATEGAIN CIN population; GRAUWEIL CIN replacement of the master marker) and, for the 56 entries outside the ODR Group 1 decisions, governed sector assignment (§5.6).
 
 | # | Broker row / symbol | ISIN | D05 companyId | Company name | CIN (governed master unless noted) | NSE symbol | BSE scrip | Action | Flags |
 |---|---|---|---|---|---|---|---|---|---|
@@ -73,23 +75,23 @@ Artifact: `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` (schem
 |  8 | `BLUEJET     ` | INE0KBH01020  | EQ_BLUEJET_IN      | Blue Jet Healthcare Limited | L91168MH1999PLC996166 | BLUEJET      | 544009       | ADD    | — |
 |  9 | `CRAMC       ` | INE218I01013  | EQ_CRAMC_IN        | Canara Robeco Asset Management Company Lim | L95094MH2012PLC700196 | CRAMC        | 544580       | ADD    | — |
 | 10 | `DAMCAPITAL  ` | INE284H01025  | EQ_DAMCAPITAL_IN   | Dam Capital Advisors Limited | L71154MH2003PLC376852 | DAMCAPITAL   | 544316       | ADD    | — |
-| 11 | `ECOSMOBLTY  ` | INE06HJ01020  | EQ_ECOSMOBLTY_IN   | Ecos (India) Mobility & Hospitality Limite | L97424MH1990PLC519030 | ECOSMOBLTY   | 544239       | ADD | — |
+| 11 | `ECOSMOBLTY  ` | INE06HJ01020  | EQ_ECOSMOBLTY_IN   | Ecos (India) Mobility & Hospitality Limite | L97424MH1990PLC519030 | ECOSMOBLTY   | 544239       | ADD | UNCLASSIFIED |
 | 12 | `ELECON      ` | INE205B01031  | EQ_ELECON_IN       | Elecon Engineering Company Limited | L89608MH2018PLC871770 | ELECON       | 505700       | ADD    | — |
 | 13 | `EMAMILTD    ` | INE548C01032  | EQ_EMAMILTD_IN     | Emami Limited | L73544MH1982PLC334221 | EMAMILTD     | 531162       | ADD    | — |
 | 14 | `EMSLIMITED  ` | INE0OV601013  | EQ_EMSLIMITED_IN   | EMS Limited | L84643MH2005PLC183768 | EMSLIMITED   | 543983       | ADD    | — |
 | 15 | `ENGINERSIN  ` | INE510A01028  | EQ_ENGINERSIN_IN   | Engineers India Limited | L74526MH2014PLC400570 | ENGINERSIN   | 532178       | ADD    | — |
 | 16 | `EPACKPEB    ` | INE0MLS01022  | EQ_EPACKPEB_IN     | EPack Prefab Technologies Limited | L87045MH2016PLC388811 | EPACKPEB     | 544540       | ADD    | — |
 | 17 | `FCL         ` | INE045J01034  | EQ_FCL_IN          | Fineotex Chemical Limited | L96503MH1982PLC582618 | FCL          | 533333       | ADD    | — |
-| 18 | `GATEWAY     ` | INE079J01017  | EQ_GATEWAY_IN      | Gateway Distriparks Limited | L97750MH1991PLC910279 | GATEWAY      | 543489       | ADD | — |
+| 18 | `GATEWAY     ` | INE079J01017  | EQ_GATEWAY_IN      | Gateway Distriparks Limited | L97750MH1991PLC910279 | GATEWAY      | 543489       | ADD | UNCLASSIFIED |
 | 19 | `GEEKAYWIRE  ` | INE669X01032  | EQ_GEEKAYWIRE_IN   | Geekay Wires Limited | L98056MH2000PLC871235 | GEEKAYWIRE   | — (NSE-only) | ADD    | BSE_LISTING_ABSENT, NSE_ONLY_LISTING_RECORDED |
 | 20 | `GENUSPOWER  ` | INE955D01029  | EQ_GENUSPOWER_IN   | Genus Power Infrastructures Limited | L77604MH2001PLC640929 | GENUSPOWER   | 530343       | ADD    | — |
 | 21 | `GHCL        ` | INE539A01019  | EQ_GHCL_IN         | GHCL Limited | L78264MH1989PLC367327 | GHCL         | 500171       | ADD    | — |
 | 22 | `GMRP&UI     ` | INE0CU601026  | EQ_GMRPUI_IN       | GMR Power and Urban Infra Limited | L88150MH2005PLC442450 | GMRP&UI      | 543490       | ADD    | — |
-| 23 | `GPPL        ` | INE517F01014  | EQ_GPPL_IN         | Gujarat Pipavav Port Limited | L75891MH2015PLC372163 | GPPL         | 533248       | ADD | — |
-| 24 | `GRAUWEIL    ` | INE266D01021  | EQ_GRAUWEIL_IN     | Grauer & Weil India Limited | UNAVAILABLE (master: EXEMPT-STRUCT-GRAUWEIL) | GRAUWEIL     | 505710       | ADD    | CIN_UNAVAILABLE_MASTER_EXEMPT, IPD_MASTER_CIN_MISSING_FLAGGED |
+| 23 | `GPPL        ` | INE517F01014  | EQ_GPPL_IN         | Gujarat Pipavav Port Limited | L75891MH2015PLC372163 | GPPL         | 533248       | ADD | UNCLASSIFIED |
+| 24 | `GRAUWEIL    ` | INE266D01021  | EQ_GRAUWEIL_IN     | Grauer & Weil India Limited | L74999MH1957PLC010975 (owner-confirmed) | GRAUWEIL     | 505710       | ADD    | CIN_OWNER_CONFIRMED_2026-12-06, IPD_MASTER_CIN_MISSING_FLAGGED |
 | 25 | `HSCL        ` | INE019C01026  | EQ_HSCL_IN         | Himadri Speciality Chemical Limited | L90490MH1986PLC796526 | HSCL         | 500184       | ADD    | — |
 | 26 | `IDFCFIRSTB  ` | INE092T01019  | EQ_IDFCFIRSTB_IN   | IDFC First Bank Limited | L98022MH2004PLC603752 | IDFCFIRSTB   | 539437       | ADD    | — |
-| 27 | `IGIL        ` | INE0Q9301021  | EQ_IGIL_IN         | International Gemological Institute Limite | L90652MH2017PLC411627 | IGIL         | 544311       | ADD | — |
+| 27 | `IGIL        ` | INE0Q9301021  | EQ_IGIL_IN         | International Gemological Institute Limite | L90652MH2017PLC411627 | IGIL         | 544311       | ADD | UNCLASSIFIED |
 | 28 | `IIFLCAPS    ` | INE489L01022  | EQ_IIFLCAPS_IN     | IIFL Capital Services Limited | L86137MH2005PLC291839 | IIFLCAPS     | 542773       | ADD    | — |
 | 29 | `INDRAMEDCO  ` | INE681B01017  | EQ_INDRAMEDCO_IN   | Indraprastha Medical Corporation Limited | L98854MH1997PLC881957 | INDRAMEDCO   | 532150       | ADD    | — |
 | 30 | `INFY        ` | INE009A01021  | EQ_INFY_IN         | Infosys Limited | L85110KA1981PLC013115 | INFY         | 500209       | RETAIN | CIN_DIVERGENCE_REL1_VS_MASTER, IPD_MASTER_CIN_FLAGGED_FOR_CORRECTION |
@@ -101,10 +103,10 @@ Artifact: `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` (schem
 | 36 | `KMSUGAR     ` | INE157H01023  | EQ_KMSUGAR_IN      | K.M.Sugar Mills Limited | L92740MH2008PLC586969 | KMSUGAR      | 532673       | ADD    | — |
 | 37 | `KPEL        ` | INE127T01021  | EQ_KPEL_IN         | K.P. Energy Limited | L96561MH1985PLC675235 | KPEL         | 539686       | ADD    | — |
 | 38 | `KROSS       ` | INE0O6601022  | EQ_KROSS_IN        | Kross Limited | L95403MH2007PLC513391 | KROSS        | 544253       | ADD    | — |
-| 39 | `LANDMARK    ` | INE559R01029  | EQ_LANDMARK_IN     | Landmark Cars Limited | L97054MH1986PLC822903 | LANDMARK     | 543714       | ADD | — |
-| 40 | `MATRIMONY   ` | INE866R01028  | EQ_MATRIMONY_IN    | Matrimony.Com Limited | L80831MH1980PLC449239 | MATRIMONY    | 540704       | ADD | — |
+| 39 | `LANDMARK    ` | INE559R01029  | EQ_LANDMARK_IN     | Landmark Cars Limited | L97054MH1986PLC822903 | LANDMARK     | 543714       | ADD | SECTOR_ODR_AUTO |
+| 40 | `MATRIMONY   ` | INE866R01028  | EQ_MATRIMONY_IN    | Matrimony.Com Limited | L80831MH1980PLC449239 | MATRIMONY    | 540704       | ADD | SECTOR_ODR_CONSUMER |
 | 41 | `MONARCH     ` | INE903D01011  | EQ_MONARCH_IN      | Monarch Networth Capital Limited | L85336MH1999PLC230179 | MONARCH      | 511551       | ADD    | — |
-| 42 | `MUFTI       ` | INE220Q01020  | EQ_MUFTI_IN        | Credo Brands Marketing Limited | L71858MH1986PLC642564 | MUFTI        | 544058       | ADD | — |
+| 42 | `MUFTI       ` | INE220Q01020  | EQ_MUFTI_IN        | Credo Brands Marketing Limited | L71858MH1986PLC642564 | MUFTI        | 544058       | ADD | SECTOR_ODR_CONSUMER |
 | 43 | `OSWALPUMPS  ` | INE0BYP01024  | EQ_OSWALPUMPS_IN   | Oswal Pumps Limited | L99136MH1994PLC943727 | OSWALPUMPS   | 544418       | ADD    | — |
 | 44 | `PANAMAPET   ` | INE305C01029  | EQ_PANAMAPET_IN    | Panama Petrochem Limited | L91854MH2016PLC778741 | PANAMAPET    | 524820       | ADD    | — |
 | 45 | `PARADEEP    ` | INE088F01024  | EQ_PARADEEP_IN     | Paradeep Phosphates Limited | L97889MH1998PLC945175 | PARADEEP     | 543530       | ADD    | — |
@@ -117,18 +119,18 @@ Artifact: `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` (schem
 | 52 | `SHAKTIPUMP  ` | INE908D01010  | EQ_SHAKTIPUMP_IN   | Shakti Pumps (India) Limited | L81749MH2016PLC602089 | SHAKTIPUMP   | 531431       | ADD    | — |
 | 53 | `SHARDAMOTR  ` | INE597I01028  | EQ_SHARDAMOTR_IN   | Sharda Motor Industries Limited | L73268MH1990PLC888179 | SHARDAMOTR   | 535602       | ADD    | — |
 | 54 | `SIGMA       ` | INE0A0S01028  | EQ_SIGMA_IN        | Sigma Solve Limited | L96271MH1992PLC788028 | SIGMA        | 543917       | ADD    | — |
-| 55 | `SIYSIL      ` | INE076B01028  | EQ_SIYSIL_IN       | Siyaram Silk Mills Limited | L92718MH1989PLC398605 | SIYSIL       | 503811       | ADD | — |
+| 55 | `SIYSIL      ` | INE076B01028  | EQ_SIYSIL_IN       | Siyaram Silk Mills Limited | L92718MH1989PLC398605 | SIYSIL       | 503811       | ADD | SECTOR_ODR_CONSUMER |
 | 56 | `STEELCAS    ` | INE124E01038  | EQ_STEELCAS_IN     | Steelcast Limited | L93400MH2000PLC322000 | STEELCAS     | 513517       | ADD    | — |
 | 57 | `SUZLON      ` | INE040H01021  | EQ_SUZLON_IN       | Suzlon Energy Limited | L81574MH1996PLC745480 | SUZLON       | 532667       | ADD    | — |
 | 58 | `THYROCARE   ` | INE594H01019  | EQ_THYROCARE_IN    | Thyrocare Technologies Limited | L84677MH1998PLC778334 | THYROCARE    | 539871       | ADD    | — |
 | 59 | `TITAGARH    ` | INE615H01020  | EQ_TITAGARH_IN     | TITAGARH RAIL SYSTEMS LIMITED | L73172MH2019PLC435046 | TITAGARH     | 532966       | ADD    | — |
 | 60 | `VISHNU      ` | INE270I01022  | EQ_VISHNU_IN       | Vishnu Chemicals Limited | L74035MH1989PLC497226 | VISHNU       | 516072       | ADD    | — |
-| 61 | `VMM         ` | INE01EA01019  | EQ_VMM_IN          | Vishal Mega Mart Limited | L73577MH1987PLC821684 | VMM          | 544307       | ADD | — |
+| 61 | `VMM         ` | INE01EA01019  | EQ_VMM_IN          | Vishal Mega Mart Limited | L73577MH1987PLC821684 | VMM          | 544307       | ADD | SECTOR_ODR_CONSUMER |
 | 62 | `VSSL        ` | INE050M01012  | EQ_VSSL_IN         | Vardhman Special Steels Limited | L92452MH2013PLC209234 | VSSL         | 534392       | ADD    | — |
 | 63 | `WAAREERTL   ` | INE299N01021  | EQ_WAAREERTL_IN    | Waaree Renewable Technologies Limited | L95969MH2018PLC524804 | WAAREERTL    | 534618       | ADD    | — |
 | 64 | `WEBELSOLAR  ` | INE855C01023  | EQ_WEBELSOLAR_IN   | Websol Energy System Limited | L74481MH2001PLC934111 | WEBELSOLAR   | 517498       | ADD    | — |
 
-*Table legend — `acts`: RETAIN (INFY) / ADD (64). `ASKAUTOLTD*`: governed NSE series set to `EQ` per 2026-12-06 owner correction (broker lineage `:B` preserved, discrepancy flagged). Flags (2026-12-06): `CIN_DIVERGENCE_REL1_VS_MASTER`, `IPD_MASTER_CIN_FLAGGED_FOR_CORRECTION`, `CIN_OWNER_SUPPLIED_2026-12-06`, `IPD_MASTER_CIN_MISSING_FLAGGED`, `BSE_LISTING_ABSENT`, `NSE_ONLY_LISTING_RECORDED`, `BROKER_SERIES_B`, `SERIES_EQ_SET_BY_OWNER_DECISION`, `SERIES_DISCREPANCY_FLAGGED`, `NEW_LISTING_2026_10`, `CIN_UNAVAILABLE_MASTER_EXEMPT`. All sectors UNVERIFIED by blanket policy; see §5 item 7. Flags also include `CIN_UNAVAILABLE_MASTER_EXEMPT`.*
+*Table legend — `acts`: RETAIN (INFY) / ADD (64). `ASKAUTOLTD*`: governed NSE series set to `EQ` per 2026-12-06 owner correction (broker lineage `:B` preserved, discrepancy flagged). Flags (2026-12-06): `CIN_DIVERGENCE_REL1_VS_MASTER`, `IPD_MASTER_CIN_FLAGGED_FOR_CORRECTION`, `CIN_OWNER_SUPPLIED_2026-12-06`, `CIN_OWNER_CONFIRMED_2026-12-06`, `IPD_MASTER_CIN_MISSING_FLAGGED`, `BSE_LISTING_ABSENT`, `NSE_ONLY_LISTING_RECORDED`, `BROKER_SERIES_B`, `SERIES_EQ_SET_BY_OWNER_DECISION`, `SERIES_DISCREPANCY_FLAGGED`, `NEW_LISTING_2026_10`, `SECTOR_ODR_CONSUMER`, `SECTOR_ODR_AUTO`, `UNCLASSIFIED`. Sector policy per controlling record `W12-ODR-GROUP1-2026-12-06`: five approved mappings (§5 item 6), four explicit `UNCLASSIFIED`, the remaining 56 `null`/UNVERIFIED; NSE L1–L4 hierarchy preserved separately; see §5 item 6 and §12.*
 
 ## 7. What this does NOT do
 
@@ -140,8 +142,8 @@ Artifact: `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` (schem
 ## 8. Recommended next steps (for the owner; none executed here)
 
 1. Review the proposed JSON; explicitly accept/amend/reject the 64 additions and the RETAIN entry (status flips to `ELIGIBLE`/`ASSESSABLE` only via that owner act).
-2. Direct IPD to (a) correct the INFY master CIN (`L86033MH2008PLC368891` → `L85110KA1981PLC013115`, confirm against REL-1) and (b) populate the RATEGAIN master CIN (`L72900DL2012PLC244966`, confirm against the owner-supplied authoritative company filing). Both are flagged `OPEN_IPD_ACTION` in the artifact.
-3. Assign sectors under the governed classification process (W07/engine mapping) — never from this file's UNVERIFIED context values.
+2. Direct IPD to (a) correct the INFY master CIN (`L86033MH2008PLC368891` → `L85110KA1981PLC013115`, confirm against REL-1), (b) populate the RATEGAIN master CIN (`L72900DL2012PLC244966`, confirm against the owner-supplied authoritative company filing) and (c) replace the GRAUWEIL master marker `EXEMPT-STRUCT-GRAUWEIL` with the owner-confirmed CIN (`L74999MH1957PLC010975`). All three are flagged `OPEN_IPD_ACTION` in the artifact.
+3. Sector assignment: five names are already owner-approved (§5 item 6; ODR Group 1). The remaining 56 must be assigned under the governed classification process (W07/engine mapping) — never from this file's UNVERIFIED master context values.
 4. On acceptance, land the roster under the governed evidence path (e.g. `evidence/real-issuer/…` successor or the W12 publication set) via a normal PR; then re-run the identity qualification measurement (W04/W06-style) against the accepted roster and revisit W12 coverage — that step, not this proposal, is what moves W12/W06/W13 numbers.
 5. Keep W14 blocked until steps 1–4 land and a W12 decision record exists.
 
@@ -174,17 +176,17 @@ grep REL-1 roster: evidence/real-issuer/REL-1-INFOSYS-2026-11-06/identity/eligib
 **Validation performed on the amended artifact (all PASS):**
 
 - Schema/parse: valid JSON; 65 issuers / 65 securities; `proposal: true`; `approvalState: PROPOSED_PENDING_OWNER_REVIEW`; all 130 statuses `PROPOSED`.
-- Exactly-once: unique ISINs (65), unique D05 companyIds (65), unique issuerIds (65: 64 CIN-keyed incl. INFY and RATEGAIN; 1 EQUITY_ISIN-keyed GRAUWEIL); INFY present once; Marico/KEC absent (not held).
-- ISIN matching: 65/65 exact-ISIN matches retained against the D05 authenticated universe (unchanged by corrections); broker symbol == master NSE symbol for 65/65; all 65 pass the IRR Luhn/pattern check (`contracts/ids.ts`); 64/64 CIN-keyed CINs pass the IRR structural pattern (`[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}`); GRAUWEIL CIN unavailable by design.
+- Exactly-once: unique ISINs (65), unique D05 companyIds (65), unique issuerIds (65: 64 CIN-keyed incl. INFY, RATEGAIN and GRAUWEIL after the ODR Group 1 amendment; see §12); INFY present once; Marico/KEC absent (not held).
+- ISIN matching: 65/65 exact-ISIN matches retained against the D05 authenticated universe (unchanged by corrections); broker symbol == master NSE symbol for 65/65; all 65 pass the IRR Luhn/pattern check (`contracts/ids.ts`); CIN-keyed CINs pass the IRR structural pattern (`[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}`) — 65/65 after the ODR Group 1 amendment (incl. owner-confirmed GRAUWEIL `L74999MH1957PLC010975`).
 - Listing details: NSE ACTIVE 65/65 with `series: EQ` present on ASKAUTOLTD; BSE ACTIVE 64/65 with GEEKAYWIRE explicitly NSE-only and **no** BSE entry for it.
 - Duplicate count: 0 across ISIN/companyId/issuerId.
 
 **Remaining issues (not blocking the proposal; blocking acceptance):**
 
-1. IPD master actions (OPEN): correct INFY master CIN (confirm vs REL-1); populate RATEGAIN master CIN (confirm vs owner-supplied filing); populate GRAUWEIL CIN (master carries non-CIN marker `EXEMPT-STRUCT-GRAUWEIL`).
+1. IPD master actions (OPEN): correct INFY master CIN (confirm vs REL-1); populate RATEGAIN master CIN (confirm vs owner-supplied filing); replace the GRAUWEIL master marker with the owner-confirmed CIN `L74999MH1957PLC010975` (confirm vs the controlling owner-decision record).
 2. ASKAUTOLTD series discrepancy flagged for re-verification against the capture at the next re-run.
-2a. GRAUWEIL: master CIN marker `EXEMPT-STRUCT-GRAUWEIL` is rejected structurally; CIN recorded UNAVAILABLE; `IN:EQISIN:INE266D01021` keying; IPD population flagged.
-3. Sector/industry assignment for all 65 (governed classification) still outstanding — sectors remain `null`.
+2a. GRAUWEIL: master CIN marker `EXEMPT-STRUCT-GRAUWEIL` is rejected structurally; CIN recorded as owner-confirmed `L74999MH1957PLC010975`; keying `IN:CIN:L74999MH1957PLC010975`; IPD master replacement flagged (`OPEN_IPD_ACTION`).
+3. Sector assignment: five ODR-approved mappings recorded (Consumer ×4, Auto ×1); four explicitly `UNCLASSIFIED`; the remaining 56 remain `null`/UNVERIFIED pending governed classification.
 4. Two-ACTION note: the committed broker export `evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv` lists **68 NSE rows** vs the captured revision-4 population of **65** (3-row difference unexplained by available records; likely an earlier import snapshot). Not modified; flagged for the owner to reconcile the artifact of record.
 5. Roster remains PROPOSED; acceptance flips statuses only via owner act; nothing here qualifies any holding, price or quote.
 
@@ -200,13 +202,13 @@ grep REL-1 roster: evidence/real-issuer/REL-1-INFOSYS-2026-11-06/identity/eligib
 | 65 issuers / 65 securities; unique ISINs, D05 companyIds, issuerIds (all 65 CIN-keyed after the ODR Group 1 amendment) | PASS, 0 duplicates |
 | ISIN ↔ master exact match; broker symbol == master NSE symbol | 65/65 |
 | IRR ISIN pattern + Luhn (`contracts/ids.ts`) | 65/65 pass |
-| IRR structural CIN pattern `[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}` | 64/64 CIN-keyed pass; GRAUWEIL `cin` is UNAVAILABLE by design |
+| IRR structural CIN pattern `[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}` | 65/65 CIN-keyed pass after the ODR Group 1 amendment (incl. owner-confirmed GRAUWEIL `L74999MH1957PLC010975`) |
 | NSE listing ACTIVE 65/65 (ASKAUTOLTD series `EQ`); BSE ACTIVE 64/65 (GEEKAYWIRE NSE-only) | PASS |
 | Exactly-once (row disjointness, INFY single occurrence, Marico/KEC absent) | PASS |
 
 **Relevant IRR platform tests (run 2026-12-06, `iips-platform`, `npx tsx --test`):**
 
-`identity-sources`, `identity-resolver`, `identity-coverage`, `identity-endpoint`, `identity-runtime`, `identityProvision`, `rosterSectorLint`, `w05CensusD114Projection`, `dataset-identity` → **182 tests, 0 failures**.
+`identity-sources`, `identity-resolver`, `identity-coverage`, `identity-endpoint`, `identity-runtime`, `identityProvision`, `rosterSectorLint`, `w05CensusD114Projection`, `dataset-identity` → **182 tests, 0 failures** (first pass; after the ODR Group 1 amendment the same nine suites plus the new `w12EligibleRosterProposal` suite report **196 tests / 0 failures**, and `npm test` runs 678 tests / 648 pass / 30 pre-existing environment failures — see §12).
 
 **Sector/industry consumption verified across both IRR paths:**
 
@@ -214,8 +216,34 @@ grep REL-1 roster: evidence/real-issuer/REL-1-INFOSYS-2026-11-06/identity/eligib
 - *Identity-read path* (`identity/sources.ts`): a missing sector reads as the explicit label `UNCLASSIFIED` (never invented); this artifact's `sector: null` is unusable by string-equality sector matching, which is correct.
 - Our proposal is not named as a gate-eligible file, is not wired to any runtime path, and would fail both guards until sectors are governed — which is the intended outcome of the unverified classification state.
 
-The full suite (103 files in `tests/investment` + engine suites) and frontend vitest suites (`phase1D114IdentityProjection`, `w05CensusD114Projection` front-end side) were **not re-run** in this pass — the frontend tree has no installed `node_modules` in this checkout; the prior pinned results stand (e.g. 18/18 W13 vectors, 17/17 W20 gate per tracker §§16.328/§16.345). No platform, frontend, IPD, or data file was edited by this work; the only repository changes are the four W12 artifact files listed in §10/§11 and this document.
+The full platform suite **was** re-run after the ODR Group 1 amendment (§12); frontend vitest suites (`phase1D114IdentityProjection`, `w05CensusD114Projection` front-end side) remain **not re-run** — the frontend tree has no installed `node_modules` in this checkout; the prior pinned results stand (e.g. 18/18 W13 vectors, 17/17 W20 gate per tracker §§16.328/§16.345). At that first pass no platform, frontend, IPD, or data file was edited. The ODR Group 1 pass (§12) added one platform test file and amended the artifacts and documents only.
 
-**What this means for IRR consumption:** the artifact is *not* loadable as `eligible-roster.json` as-is — IRR's loader requires `status` ∈ `ELIGIBLE|EXCLUDED` (`identity/sources.ts`) and statuses are deliberately `PROPOSED`. Acceptance flips statuses and requires the owner act; nothing in IRR consumes this file at runtime yet. Missing/unverified classifications (all sectors, all subSegments, GRAUWEIL CIN) are preserved as unavailable and never silently excluded; nothing is invented. The INFY and RATEGAIN CIN dependencies on IPD's in-flight corrections are recorded in the artifact (`ipdCorrectionsFlagged`, open) and in §5/§10 — IRR does not modify or override IPD master data.
+**What this means for IRR consumption:** the artifact is *not* loadable as `eligible-roster.json` as-is — IRR's loader requires `status` ∈ `ELIGIBLE|EXCLUDED` (`identity/sources.ts`) and statuses are deliberately `PROPOSED`. Acceptance flips statuses and requires the owner act; nothing in IRR consumes this file at runtime yet. Missing/unverified classifications (56 sectors `null`, all subSegments, forced UNVERIFIED master values) are preserved as unavailable; the five ODR-approved mappings and four explicit `UNCLASSIFIED` remain exactly as the controlling record specified and never silently excluded; nothing is invented. The INFY and RATEGAIN CIN dependencies on IPD's in-flight corrections are recorded in the artifact (`ipdCorrectionsFlagged`, open) and in §5/§10 — IRR does not modify or override IPD master data.
 
 
+---
+
+## 12. ODR Group 1 pass — GRAUWEIL owner-confirmed CIN and approved sector mappings (2026-12-06)
+
+**Controlling record:** `W12-ODR-GROUP1-2026-12-06` (RATIFIED — CONTROLLING RECORD), decisions D1–D7 as ratified by the owner. Scope note: the ODR file itself is **not present in this repository checkout and not on GitHub at the time of writing**; the operative decisions are recorded here and in the artifact as communicated by the owner on 2026-12-06. No ODR decision was reopened or re-reviewed.
+
+| ID | Record | Change applied (2026-12-06, second pass) | Evidence / lineage | State |
+|---|---|---|---|---|
+| C5 | `24:GRAUWEIL` — `IN:CIN:L74999MH1957PLC010975` / `INE266D01021` | Owner-confirmed CIN recorded; issuer keyed `IN:CIN:L74999MH1957PLC010975` (supersedes the interim `IN:EQISIN:` keying from the earlier unavailable handling); owner-confirmed value passes the IRR structural CIN pattern; `masterRecordedCin` preserved (`EXEMPT-STRUCT-GRAUWEIL`); `ipdCorrectionFlag` re-pointed to *replace* the marker | Controlling record (owner communication 2026-12-06); IPD D05 `EQ_GRAUWEIL_IN` (flag OPEN) | Roster RESOLVED / IPD action OPEN |
+| S1 | SIYSIL / MATRIMONY / MUFTI / VMM | IRR sector = **`Consumer`** (`SECTOR_ODR_CONSUMER`) | ODR Group 1 §3/§4 | CLOSED (approved) |
+| S2 | LANDMARK | IRR sector = **`Auto`** (`SECTOR_ODR_AUTO`) | ODR Group 1 §3/§4 | CLOSED (approved) |
+| S3 | ECOSMOBLTY / GATEWAY / GPPL / IGIL | IRR sector = explicit **`UNCLASSIFIED`** (identity-loader label); remain visible in the 65-holding denominator | ODR Group 1 §3/§4 | CLOSED (explicitly unassigned) |
+| S4 | Other 56 holdings | `sector` unchanged: `null` / UNVERIFIED; assign only under the governed classification process | Standing policy; ODR Group 1 does not extend to these | OPEN (governed process required) |
+
+**Separation rule preserved:** the NSE L1–L4 hierarchy is **not** collapsed into the IRR sector. Master strings remain in `verification.masterRecordedSector`/`masterRecordedIndustry` flagged `UNVERIFIED`; the mapping basis for the five is the ODR, not the master. `SECTOR_NAMES`, `SECTOR_METHODS` and all valuation methodology are unchanged; no threshold, coverage or gate behaviour was touched; the denominator remains all 65 active holdings.
+
+**Validation re-run (2026-12-06, after the amendments):**
+
+- Artifact invariants re-checked with the repository's own validators: 65/65 ISINs Luhn-valid; 65/65 CIN-keyed CINs structurally valid; unique ISINs/companyIds/issuerIds; exactly-once PASS; all 130 statuses `PROPOSED`; `approvalState` unchanged.
+- New committed test `iips-platform/tests/investment/w12EligibleRosterProposal.test.ts` (14/14 pass) pins the proposal invariants.
+- Identity-related IRR suites: 196 tests / 0 failures — command: `npx tsx --test tests/investment/{identity-sources,identity-resolver,identity-coverage,identity-endpoint,identity-runtime,identityProvision,rosterSectorLint,w05CensusD114Projection,dataset-identity,w12EligibleRosterProposal}.test.ts`.
+- `npm run lint:rosters`: PASS (19 committed roster files checked; 2 fixtures excluded, reported; read-only; this proposal is not named `roster.json`/`eligible-roster.json` and is not gated by it).
+- `npm test` (full platform suite): 678 tests, 648 pass, **30 fail — all in `tests/regression/np12-n4-screen-producer.test.ts` ("A13 Git control" protected-path guard); they fail identically on the pristine base commit in this re-cloned environment (verified via `git stash`) and are unrelated to W12**. No production logic was changed in this pass.
+- Frontend suites not run (`frontend/node_modules` absent in this checkout).
+
+See `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` for the exact IPD dependency contract (what IRR expects from the forthcoming IPD governed export/overlay, and what remains pending on it).
