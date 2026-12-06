@@ -1,0 +1,15 @@
+W05 test-G correction — execution environment (IRR side)
+timestamp_utc: 2026-12-06T06:36:10Z
+commit: bd46f7f6d8e62e0e78acd2cc2cac363848f582ed
+branch: arena/4932af06-iips-review-recovered
+origin/main: c902e35365e1886252bfcf2c1ecb4d2f9dd6c8f9
+status_porcelain_lines: 0
+os: Linux 6.1.158+ x86_64 (Linux sandbox — NOT the Windows operator host; PowerShell/Pester suite not executed here)
+node: v22.22.3
+npm: 10.9.8
+tsx: 4.23.9
+sha256 iips-platform/package.json: 7933b393ef448b4c9eb7e112d0d21cde7b4896d3a6bf06074aa5daa746798026
+sha256 iips-platform/package-lock.json: 20e626b90a3e89be58eb1df0b958b6c9a030dafdba39bcf684840db459a48a79
+sha256 iips-platform/tests/investment/w05Step1Capture.test.ts: 8a01fe77b47be0893617963998b3da2ec3af938f5ff5b090f10658a4896144d1
+sha256 tools/windows/W05-SCRIPT-HELPERS.psm1: 815aee1e01e50904d7b3583827ec02b76525471685f496677a1700d3a9816dfe
+helpers_psm1_last_commit: 7c954bb7
