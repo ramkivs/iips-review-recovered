@@ -776,3 +776,37 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-12` — Telecom `TL-002` (`050`)** — **Recommended Ruling: `APPROVE`** (keep `TL_SUBSCRIBERS` in `COUNT`; adopt explicit `COUNT`/millions bands in `telecommunications-calibration-3.0.0.json` from issuer Reg 30 filings with **no** `trai.gov.in` scraping; **remove `TL-002` from `valuation`** so `valuation = 100% TL-008`; scope `NA` only if non-carrier subsegments are added; fixes scale and valuation contamination across `13.25%–16.0%` of `sector.telecom`; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.428`).
+
+---
+
+## 18. Recorded PA Methodology Ruling — `PA-PH-A-12: APPROVED — Telecom Subscribers (TL-002, input 050)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA12-TELECOM-SUBSCRIBERS-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§18` Decision Packet Anchor Preserved Verbatim:** `§§0–17` above remain unmodified byte-for-byte (pre-`§18` SHA-256 **`c72809142126c5cf9d4387370970fdd962a61d4e5dc00832510336e8ea6ea9c5`**, `778` lines, `120,741` bytes).
+
+### 18.1 Approved Policy (`PA-PH-A-12: APPROVED — Telecom Subscribers (TL-002)`)
+
+Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter, governing Telecom input **`050`** (`sector.telecom::TL-002`):
+
+1. **Metric Retention:** Retain **`TL_SUBSCRIBERS`** in **`COUNT`**.
+2. **Calibration:** Adopt explicit **subscriber-count bands**, expressed in **absolute counts / millions**, in **`telecommunications-calibration-3.0.0.json`**.
+3. **Authoritative Source:** Use **issuer Regulation 30 filings** as the authoritative source. Do **not** scrape **`trai.gov.in`**.
+4. **Valuation Scope:** **Remove `TL-002` from the `valuation` component.**
+5. **Valuation Composition:** Set **`valuation = 100% TL-008`**.
+6. **`NA` Scope:** Scope **`NA` treatment only if non-carrier subsegments are introduced** (none are introduced by this ruling).
+7. **Blocker Closure:** This ruling **resolves the Telecom `TL-002` policy blocker**.
+
+**Numeric Scope Limit:** no subscriber band boundaries or numeric band scores are invented by this ruling. Boundaries and scores are **unspecified** and **require supporting evidence or a separate authority decision**; the band *expression* (absolute counts / millions) is approved, the band *values* are not.
+
+### 18.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-12` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** subscriber band values in `telecommunications-calibration-3.0.0.json`, **no** `TL-002` removal from the `valuation` pillar, **no** `valuation = 100% TL-008` renormalization code, and **no** `NA` mapping change — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00` … `PA-PH-A-11`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, `Part B §5.2(1)`, `§5.2(2)`, `§5.2(4)` (only `§5.2(3)` was overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`13` Approved:** `PA-PH-A-00`, `PA-PH-A-01`, `PA-PH-A-02`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `PA-PH-A-08`, `PA-PH-A-09`, `PA-PH-A-10`, `PA-PH-A-11`, **`PA-PH-A-12: Telecom Subscribers (TL-002)`**
+  - **`6` Active Rows Pending PA Ruling:** `PA-PH-A-16..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-16` — Industrials `projectRiskExposure` (`042`, Batch 6)** — **Recommended Ruling: `Option A`** (replace with `CONTRACT_ASSETS_UNBILLED ÷ REVENUE × 100` on a `V6` balance-sheet item, strictly for `eandc` / `epc` and `NA` elsewhere with `risk = 100% IM-003`; the alternative **Option B** is global removal in `v3.0.0`; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.429`).

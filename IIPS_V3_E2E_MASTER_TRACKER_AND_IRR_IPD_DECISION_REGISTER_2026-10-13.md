@@ -27057,3 +27057,25 @@ Next free line: §16.428.
 - **Standing 6-Batch & Phase A Register:** Batch 1 **COMPLETE**; Batch 2 **COMPLETE**; Batch 3 **COMPLETE**; **Batch 4 (`PA-B4-VER-01: PASS`, `PA-B4-QUAL-01: NOT PASSED — OPTION Q-1`, `8/8` `CERTIFIED_ENGINES_V2` @ `PENDING_VERIFICATION` & `liveQualificationAllowed: false`)**; **Phase A (`PA-PH-A-00`…`PA-PH-A-11` `APPROVED` [`0` impl. auth]; `PA-PH-A-12, 16..21` [`7` rows] `PENDING` [`PA-PH-A-12` next pending]; `PA-PH-A-13..15` `RESERVED`)**; Batch 5 (`25 HOLD`; `PA-PH-A-06` through `PA-PH-A-11` close the corresponding policy blockers at policy level only) **PENDING / EXCLUDED**; Batch 6 (`7` excluded) **PENDING / EXCLUDED**.
 
 Next free line: §16.429.
+
+## 16.429 Phase A `PA-PH-A-12` Methodology Ruling Recorded (`PA-PH-A-12: APPROVED — Telecom Subscribers (TL-002)`, Policy Only) — 2026-12-04
+
+**Recorded PA methodology ruling.** **`PA-PH-A-12: APPROVED — Telecom Subscribers (TL-002, input 050)`** — formally approved by **Ramki** (`Principal / Program Authority`) on `2026-12-04` UTC under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter, recorded in [`docs/integration/W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md`](docs/integration/W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md) (`§18`). Governs **`050`** (`sector.telecom::TL-002`).
+
+- **Preserved Prior Master Tracker & Phase A/Batch 4 Records:** `§§1–16.428` above remain preserved **verbatim** (pre-`§16.429` anchor SHA-256 **`29f9b9ce605d9e08b68cb91eb822a9d8adb27f999b897d76ddeef17b8793f4af`**, `27,059` lines, `4,829,081` bytes), including this branch's `§16.390`–`§16.428` block and the merge-reconciled `§16.417` (W19) / `§16.418` (W18) / `§16.420` (PR #703 verification) / `§16.422` (W05 test-G) entries, together with pre-`§18` Phase A Packet (`c72809142126c5cf9d4387370970fdd962a61d4e5dc00832510336e8ea6ea9c5`, `778` lines, `120,741` bytes) and closed `PA-B4-QUAL-01` Option Q-1 records (`9c3b2291...`, `9fdb3295...`, `38fc2fe5...`).
+- **Approved `PA-PH-A-12` Policy Rules (Exact Specification):**
+  1. **Metric Retention:** Retain **`TL_SUBSCRIBERS`** in **`COUNT`**.
+  2. **Calibration:** Adopt explicit **subscriber-count bands**, expressed in **absolute counts / millions**, in **`telecommunications-calibration-3.0.0.json`**.
+  3. **Authoritative Source:** **Issuer Regulation 30 filings**; **no `trai.gov.in` scraping**.
+  4. **Valuation Scope:** **Remove `TL-002` from the `valuation` component.**
+  5. **Valuation Composition:** **`valuation = 100% TL-008`**.
+  6. **`NA` Scope:** Scope `NA` treatment **only if non-carrier subsegments are introduced** (none introduced by this ruling).
+  7. **Blocker Closure:** This ruling **resolves the Telecom `TL-002` policy blocker**.
+  8. **Numeric Scope Limit:** No subscriber band boundaries or numeric band scores are invented; they are **unspecified** and **require supporting evidence or a separate authority decision** (the band *expression* is approved, the band *values* are not).
+- **Strict Policy-Only Boundaries & Preserved Baselines (`0` Implementation Authority):** Policy approval only — implementation authority remains **ZERO** unless separately granted (`0` edits to `src/**`, `tests/**`, schemas, calibrations — including no subscriber band values — `mapping.ts`, `EngineRegistry.ts`). `PA-PH-A-00`…`PA-PH-A-11`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, and `CR-1`–`CR-7` remain strictly intact.
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-16` — Industrials `projectRiskExposure` (`042`, Batch 6)** — **Recommended Ruling: `Option A`** (replace with `CONTRACT_ASSETS_UNBILLED ÷ REVENUE × 100` on a `V6` balance-sheet item, strictly for `eandc` / `epc` and `NA` elsewhere with `risk = 100% IM-003`; alternative **Option B** is global removal in `v3.0.0`; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
+- **Synchronized Phase A Governance Hash (`2026-12-04` UTC):**
+  - **Phase A Decision Packet (With Additive `§18`):** `docs/integration/W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md` (`812` lines, `124,651` bytes, SHA-256 **`8209b07fc4beabc89cc71aa4beb72c61df53e48fa486f862df179c8f75d2017e`**).
+- **Standing 6-Batch & Phase A Register:** Batch 1 **COMPLETE**; Batch 2 **COMPLETE**; Batch 3 **COMPLETE**; **Batch 4 (`PA-B4-VER-01: PASS`, `PA-B4-QUAL-01: NOT PASSED — OPTION Q-1`, `8/8` `CERTIFIED_ENGINES_V2` @ `PENDING_VERIFICATION` & `liveQualificationAllowed: false`)**; **Phase A (`PA-PH-A-00`…`PA-PH-A-12` `APPROVED` [`0` impl. auth]; `PA-PH-A-16..21` [`6` rows] `PENDING` [`PA-PH-A-16` next pending]; `PA-PH-A-13..15` `RESERVED`)**; Batch 5 (`25 HOLD`; `PA-PH-A-06` through `PA-PH-A-12` close the corresponding policy blockers at policy level only) **PENDING / EXCLUDED**; Batch 6 (`7` excluded; `042` is the first Batch 6 row now queued as `PA-PH-A-16`) **PENDING / EXCLUDED**.
+
+Next free line: §16.430.
