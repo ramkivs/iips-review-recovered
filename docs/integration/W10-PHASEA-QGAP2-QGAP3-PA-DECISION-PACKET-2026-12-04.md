@@ -705,3 +705,37 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-10` — Utilities `omEfficiency` (`026`)** — **Recommended Ruling: `APPROVE`** (add `V6` `UM_OM_EFFICIENCY_PCT`, `OPERATOR_ENTERED`, CERC/SERC non-fuel O&M `= (Employee + R&M + A&G ex-fuel/impairment) ÷ Revenue × 100`, unblocking the remaining `sector.utilities` input [`8%–17%` composite] without conflating Schedule III provisions in `OTHER_EXPENSES`; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.426`).
+
+---
+
+## 16. Recorded PA Methodology Ruling — `PA-PH-A-10: APPROVED — Utilities O&M Efficiency (omEfficiency, input 026)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA10-UTILITIES-OM-EFFICIENCY-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§16` Decision Packet Anchor Preserved Verbatim:** `§§0–15` above remain unmodified byte-for-byte (pre-`§16` SHA-256 **`6ebb1733eeac998a1c7b1a1a7989e6a739673ebceaaa9e66e670ac8e79572c03`**, `707` lines, `112,394` bytes).
+
+### 16.1 Approved Policy (`PA-PH-A-10: APPROVED — Utilities O&M Efficiency (omEfficiency)`)
+
+Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter, governing Utilities input **`026`** (`sector.utilities::omEfficiency`):
+
+1. **Schema Addition:** Add the `V6` metric **`UM_OM_EFFICIENCY_PCT`**.
+2. **Source Classification:** Set its source classification to **`OPERATOR_ENTERED`**.
+3. **Reporting Basis:** Apply the **CERC/SERC non-fuel O&M basis**.
+4. **Metric Definition (exact):**
+   `(Employee Expenses + Repairs & Maintenance + Administration & General Expenses excluding fuel and impairment) ÷ Revenue × 100`
+5. **Exclusion Discipline:** Do **not** conflate **Schedule III provisions** with eligible O&M expenses in **`OTHER_EXPENSES`**.
+6. **Blocker Closure:** This ruling **resolves the remaining Utilities `omEfficiency` policy blocker**.
+
+**Numeric / Category Scope Limit:** no additional expense categories, fallbacks, scoring bands or numeric scores are inferred beyond the approved proposal. Any detail not specified in the approved text — including band boundaries, band scores, and any further category treatment — **remains unspecified and requires supporting evidence or a separate authority decision**.
+
+### 16.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-10` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** `UM_OM_EFFICIENCY_PCT` schema entry, **no** `OPERATOR_ENTERED` classification wiring, and **no** Utilities `v3.0.0` calibration entries — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00` … `PA-PH-A-09`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, `Part B §5.2(1)`, `§5.2(2)`, `§5.2(4)` (only `§5.2(3)` was overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`11` Approved:** `PA-PH-A-00`, `PA-PH-A-01`, `PA-PH-A-02`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `PA-PH-A-08`, `PA-PH-A-09`, **`PA-PH-A-10: Utilities O&M Efficiency (omEfficiency)`**
+  - **`8` Active Rows Pending PA Ruling:** `PA-PH-A-11..12`, `PA-PH-A-16..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-11` — Industrials `orderGrowth` (`041`)** — **Recommended Ruling: `APPROVE`** (add `V6` `IN_ORDER_INTAKE` in `INR_CRORE` — net of cancellations, binding value only, consolidated scope — plus `IN_ORDER_GROWTH_YOY_PCT`, and the paired `NA` treatment with `backlog` approved in `PA-PH-A-02`, so that `growth = 100% revenueGrowth` when both are `NA`; unblocks `sector.industrials::orderGrowth` while keeping `transportation` / `distributor` coherent; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.427`).
