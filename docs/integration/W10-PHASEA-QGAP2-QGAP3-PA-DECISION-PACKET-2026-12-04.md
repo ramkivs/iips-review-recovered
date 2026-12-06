@@ -934,3 +934,44 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
 - **Register Milestone:** With `PA-PH-A-19`, the **`CR-3` commercial-feed dependency on `sector.materials` quality is resolved at policy level** with **zero new line items** (no `V6` item added), and the inverted `1..4` calibration on `MM-007` is retired at policy level.
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-20` — Secondary `v2.0.0` Audit & `Part B §5.2` Footnotes** — **Recommended Ruling: `APPROVE` both parts** — **(a)** add `MaterialsArchetype` (`integrated | producer | processor | hybrid`) to `fundamentals/types.ts` and mark `sector.materials::archetype` `REQUIRED` in `v2.0.0`/`v3.0.0` `mapping.ts`; **(b)** confirm `Energy::integrated` (`liftingCost` stays `NA`; `reserveReplacement` stays `REQUIRED` for upstream/integrated, with non-upstream `reserveReplacement` flagged for Batch 7) and `Insurance::multi-line` (`composite-non-life` only; `IM-005` stays `REQUIRED`). This prevents `MaterialsScoreEngineV2` runtime failure when `archetype` is unmapped and records `Part B §5.2(2)` secondary dispositions without unapproved changes.
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.433`).
+
+---
+
+## 23. Recorded PA Methodology Ruling — `PA-PH-A-20: APPROVED — BOTH PARTS (a) AND (b)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA20-SECONDARY-V2-AUDIT-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§23` Decision Packet Anchor Preserved Verbatim:** `§§0–22` above remain unmodified byte-for-byte (pre-`§23` SHA-256 **`e1fa7dd8e34869dc6e7e52ed603754e68061652803fe8afa248dca660763900c`**, `936` lines, `140,572` bytes).
+
+### 23.1 Part (a) — Approved `Materials` Archetype Mapping
+
+1. **Type Addition:** Add **`MaterialsArchetype`** to **`fundamentals/types.ts`** with the approved values **`integrated | producer | processor | hybrid`**.
+2. **Required Mapping:** Mark **`sector.materials::archetype`** as **`REQUIRED`** in **`v2.0.0` / `v3.0.0` `mapping.ts`**.
+3. **Defect Closure:** This resolves the **unmapped archetype contract** responsible for the **`MaterialsScoreEngineV2` runtime failure**.
+4. **No Additional Archetypes:** No archetype values beyond `integrated | producer | processor | hybrid` are approved, and no additional applicability rules are inferred.
+
+### 23.2 Part (b) — Approved `Part B §5.2(2)` Dispositions
+
+1. **Energy `integrated`:**
+   - **`liftingCost`** remains **`NOT_APPLICABLE`**.
+   - **`reserveReplacement`** remains **`REQUIRED`** for **upstream / integrated**.
+   - **Non-upstream treatment** remains **flagged for Batch 7** (unchanged; not resolved by this ruling).
+2. **Insurance `multi-line`:**
+   - Scope is **`composite-non-life` only**.
+   - **`IM-005`** remains **`REQUIRED`**.
+3. **Disposition Record:** These are the **approved `Part B §5.2(2)` dispositions**, recorded as such.
+4. **No Unapproved `v2.0.0` Changes:** No unapproved `v2.0.0` changes are made or authorized by this ruling.
+
+**Scope Limit (both parts):** no additional archetypes, applicability rules, metric definitions, formulas, data sources, scoring bands or numeric scores are inferred. Any unspecified detail requires supporting evidence or a separate authority decision.
+
+### 23.3 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-20` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** `MaterialsArchetype` type addition, **no** `mapping.ts` `REQUIRED` marking, **no** `v2.0.0` archetype wiring, and **no** Energy/Insurance mapping edit — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00` … `PA-PH-A-12`, `PA-PH-A-16` … `PA-PH-A-19`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, `Part B §5.2(1)`, `§5.2(4)` (only `§5.2(3)` was overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved; `§5.2(2)` is now **dispositioned at policy level** by `§23.2` above.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`18` Approved:** `PA-PH-A-00`, `PA-PH-A-01`, `PA-PH-A-02`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `PA-PH-A-08`, `PA-PH-A-09`, `PA-PH-A-10`, `PA-PH-A-11`, `PA-PH-A-12`, `PA-PH-A-16`, `PA-PH-A-17`, `PA-PH-A-18`, `PA-PH-A-19`, **`PA-PH-A-20: Secondary v2.0.0 Audit & Part B §5.2(2) (both parts)`**
+  - **`1` Active Row Pending PA Ruling:** `PA-PH-A-21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-21` — `IIPS_INVESTMENT_FUNDAMENTALS_V6` Schema Extension** — **Recommended Ruling: `APPROVE`** the additive `V6` schema containing the finalized items from `PA-PH-A-01..20` (`V1`–`V5` untouched, `requiresBoundNil(V6) === true`, anti-smuggling guards preserved), which types all new Phase A operating metrics, line items, and `IssuerRecord` flags while keeping `V1`–`V5` digest/byte immutability.
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.434`).
