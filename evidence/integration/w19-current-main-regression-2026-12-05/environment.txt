@@ -1,0 +1,13 @@
+date_utc=2026-12-06T05:52:05Z
+node=v22.22.3 npm=10.9.8
+irr_head=c57fc3f9091e7a299726f06a1e2fdb6277d2667a
+platform_tree_status=0 (0 = clean)
+fatal: path 'iips-platform/src' exists, but not 'src'
+hint: Did you mean 'HEAD:iips-platform/src' aka 'HEAD:./src'?
+platform_src_tree=HEAD:src platform_tests_tree=c50797db4340549f1683dd527c13dd1c29a151df
+package.json_sha256=7933b393ef448b4c9eb7e112d0d21cde7b4896d3a6bf06074aa5daa746798026
+package-lock.json_sha256=20e626b90a3e89be58eb1df0b958b6c9a030dafdba39bcf684840db459a48a79
+npm_ci_exit=0
+npm_test_exit=0
+test_iid_exit=1
+DONE
