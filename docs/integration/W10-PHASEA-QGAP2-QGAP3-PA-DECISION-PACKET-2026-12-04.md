@@ -468,4 +468,39 @@ Before any contract change (`operatingMetrics.ts`, `lineItems.ts`, `fundamentals
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-03` — Common `FCF_YIELD_MCAP_PCT` (`022 energy::fcfYield`, `040 industrials::fcfYield`, plus shared non-B4 `032 consumer::fcfYield` & `045 technology::fcfYield`)** — **Recommended Ruling: `APPROVE`** (`100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R6_Price × SHARES_OUTSTANDING)`, closing `SHARES_OUTSTANDING` only [no `DILUTED_SHARES` proxy], `CAPITAL_EXPENDITURE >= 0` subtracted, signed negative FCF preserved into lowest `<0` band, R-6 `'INR'` & corporate-action guards, plus dedicated `EM-FCF-YIELD` bands `[<0:40, 0-3:60, 3-6:75, >6:90]` in `energy-calibration-3.0.0.json`; note `PA-PH-A-18` [`057` `AU-007` removal] remains available in parallel per `§6.2`).
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.415`).
 
+---
 
+## 9. Recorded PA Methodology Ruling — `PA-PH-A-03: APPROVED — Common FCF Yield Derivation (FCF_YIELD_MCAP_PCT)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA03-FCF-YIELD-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§9` Decision Packet Anchor Preserved Verbatim:** `§§0–8` above remain unmodified byte-for-byte (pre-`§9` SHA-256 **`b1b20622c47d6a03b09e8ab181f745785cab8093e8c80e4fde6300797b19caa2`**, `471` lines, `82,127` bytes).
+
+### 9.1 Approved Policy (`PA-PH-A-03: APPROVED — Common FCF Yield Derivation (FCF_YIELD_MCAP_PCT)`)
+
+Applies across `022` `sector.energy::fcfYield`, `040` `sector.industrials::fcfYield`, and shared non-Batch-4 `032` `sector.consumer::fcfYield` & `045` `sector.technology::fcfYield` under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter (`052` `sector.telecom::TL-006` remains governed separately under pending `PA-PH-A-04`):
+
+1. **Formula:**
+   `100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R6_Price × SHARES_OUTSTANDING)`
+2. **Release / Schema Scope:** Apply the derivation under **`IIPS_INVESTMENT_FUNDAMENTALS_V6`** and governed **`v3.0.0`**.
+3. **Share-Count Requirement:** Require **`SHARES_OUTSTANDING`**; do **not** use `DILUTED_SHARES` as a fallback.
+4. **Capital Expenditure Sign Discipline:** Subtract non-negative **`CAPITAL_EXPENDITURE`**.
+5. **Negative Free Cash Flow Handling:** Preserve signed negative free cash flow and assign it to the lowest **`<0`** scoring band.
+6. **Price & Alignment Guardrails:** Enforce **R-6 `INR`** currency qualification and **corporate-action share/price alignment guards**.
+7. **Energy Calibration Bands (`energy-calibration-3.0.0.json`):** Add dedicated **`EM-FCF-YIELD`** calibration bands in **`energy-calibration-3.0.0.json`**:
+   - **`<0`:** `40`
+   - **`0–3`:** `60`
+   - **`3–6`:** `75`
+   - **`>6`:** `90`
+
+### 9.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-03` is a **policy approval only** under the `PA-PH-A-00: Option A1` charter. **Implementation authority remains ZERO unless separately granted** (`0` edits to `src/**`, `tests/**`, schemas, calibrations, `EngineRegistry.ts`, or `mapping.ts`).
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00: Option A1`, `PA-PH-A-01: Option U-A`, `PA-PH-A-02: Option I-A`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, and `Part B §5.2` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`4` Approved:** `PA-PH-A-00: Option A1` (`Charter`), `PA-PH-A-01: Option U-A` (`Utilities Selectors`), `PA-PH-A-02: Option I-A` (`Industrials Selectors`), **`PA-PH-A-03: Common FCF Yield Derivation (FCF_YIELD_MCAP_PCT)`**
+  - **`15` Active Rows Pending PA Ruling:** `PA-PH-A-04..12`, `PA-PH-A-16..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-04` — Telecom `TELECOM_FCF_YIELD_MCAP_PCT` (`052` `sector.telecom::TL-006`)** — **Recommended Ruling: `APPROVE`** (extend the common FCF formula by subtracting `V6` `LEASE_PRINCIPAL_PAID` [`100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE − LEASE_PRINCIPAL_PAID) ÷ (R6_Price × SHARES_OUTSTANDING)` with spectrum/license capex in `CAPITAL_EXPENDITURE`, `SHARES_OUTSTANDING` only, `bound NIL_BY_DISCLOSURE` `CF/CASH_FLOW` support] and recalibrate `TL-006` bands to `<0: 40, 0-3: 60, 3-6: 75, >=6: 90` in `telecommunications-calibration-3.0.0.json`; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.416`).
