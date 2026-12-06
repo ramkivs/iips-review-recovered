@@ -8,6 +8,7 @@
 > **IPD baseline (read-only):** `ramkivs/iips-production-market-data` `main` @ `9f69e7b9b100e139a9b73fdcaf0531fedb540fcb`; the IPD commit IRR currently consumes is the dependency pin `iips-production-market-data#0071980f8d35406ea6388edd413bde597fd65dde` (IPD PR #203 merge, 2026-11-26).
 > **Predecessor assessment:** `IIPS-STL-W14-W18-W19-COMMENCEMENT-READINESS-ASSESSMENT-2026-12-05.md` (W19: READY TO BEGIN — PARTIAL SCOPE).
 > **Evidence bundle:** `evidence/integration/w19-current-main-regression-2026-12-05/` (this pass) and `evidence/integration/w19-preservation-regression-2026-11-21/` (reviewed; PR #609).
+> **Publication:** IRR PR [#703](https://github.com/ramkivs/iips-review-recovered/pull/703) **MERGED** into `main` as `c902e35365e1886252bfcf2c1ecb4d2f9dd6c8f9` (2026-12-06T06:16:57Z, by `ramkivs`); merge tree identical to PR head `5e6d4219`. Post-merge verification: tracker **§16.392**. Status statements in this record are unchanged by publication.
 
 ---
 
