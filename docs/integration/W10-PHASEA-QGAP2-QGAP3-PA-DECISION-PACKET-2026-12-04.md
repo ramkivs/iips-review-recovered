@@ -537,3 +537,34 @@ Scope: **`052` `sector.telecom::TL-006`**, under the `PA-PH-A-00: Option A1` (`I
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-05` — Common `PE_RATIO_X` (`028` `sector.utilities::peRatio` + non-Batch-4 `033`)** — **Recommended Ruling: `APPROVE`** (`(R6_Price × SHARES_OUTSTANDING) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS`, refuse `<= 0` earnings, dedicated `UM-PE-RATIO` bands `<12 / 12-18 / 18-25 / >25x` in Utilities `v3.0.0`; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.419`).
+
+---
+
+## 11. Recorded PA Methodology Ruling — `PA-PH-A-05: APPROVED — Common PE Ratio (PE_RATIO_X)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA05-PE-RATIO-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§11` Decision Packet Anchor Preserved Verbatim:** `§§0–10` above remain unmodified byte-for-byte (pre-`§11` SHA-256 **`91e43cf34dfabfbf347b14449e9e6e4b6352165f060619e5d72e8c2ecd65df3c`**, `539` lines, `90,863` bytes).
+
+### 11.1 Approved Policy (`PA-PH-A-05: APPROVED — Common PE Ratio (PE_RATIO_X)`)
+
+Scope: **`IIPS_INVESTMENT_FUNDAMENTALS_V6`** and governed **`v3.0.0`**, covering Utilities input **`028`** (`sector.utilities::peRatio`) and the shared non-Batch-4 input **`033`**, under the `PA-PH-A-00: Option A1` charter:
+
+1. **Scope:** Apply under **`IIPS_INVESTMENT_FUNDAMENTALS_V6`** and governed **`v3.0.0`**, covering Utilities input **`028`** (`sector.utilities::peRatio`) and the shared non-Batch-4 input **`033`**.
+2. **Formula (exact):**
+   `(R6_Price × SHARES_OUTSTANDING) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS`
+3. **Share-Count Requirement:** Require **`SHARES_OUTSTANDING`**; do **not** introduce a diluted-shares (`DILUTED_SHARES`) fallback.
+4. **Refusal Behavior:** Refuse the calculation when **`NET_PROFIT_ATTRIBUTABLE_TO_OWNERS <= 0`** — the ratio must not be produced, and **no positive PE score may be derived from zero or negative earnings** (no sign-flip, no absolute-value, no floor substitution, no `N/A`-to-neutral scoring).
+5. **Utilities Calibration Policy (`UM-PE-RATIO`):** Add dedicated Utilities **`UM-PE-RATIO`** calibration bands in the `v3.0.0` calibration — **`<12x`**, **`12–18x`**, **`18–25x`**, **`>25x`**. **No numeric band scores are inferred or added by this ruling**; any band scores require separate authorization.
+
+### 11.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-05` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** `UM-PE-RATIO` band scores, **no** `PE_RATIO_X` derivation code, and **no** `V6` schema change — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00: Option A1`, `PA-PH-A-01: Option U-A`, `PA-PH-A-02: Option I-A`, `PA-PH-A-03: Common FCF Yield Derivation`, `PA-PH-A-04: Telecom FCF Yield`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, and `Part B §5.2` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`6` Approved:** `PA-PH-A-00: Option A1` (`Charter`), `PA-PH-A-01: Option U-A` (`Utilities Selectors`), `PA-PH-A-02: Option I-A` (`Industrials Selectors`), `PA-PH-A-03: Common FCF Yield Derivation`, `PA-PH-A-04: Telecom FCF Yield`, **`PA-PH-A-05: Common PE Ratio (PE_RATIO_X)`**
+  - **`13` Active Rows Pending PA Ruling:** `PA-PH-A-06..12`, `PA-PH-A-16..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-06` — Common `EV_TO_TRAILING_EBITDA_X` & `ROCE_CLOSING_PCT` (`020`, `023`, `060`, `062`)** — **Recommended Ruling: `APPROVE`** (bind `energy::evEbitda` `023` & `materials::MM-008` `062` to the existing `EV_TO_TRAILING_EBITDA_X` with dedicated/subsegment `v3.0.0` bands [`steel/aluminium` vs `cement` vs `diversified`]; bind `energy::roce` `020` & `materials::MM-004` `060` to the existing `ROCE_CLOSING_PCT` with `EM-ROCE` and cyclical `MM-004` `<8 / 8-14 / 14-20 / >=20%` bands; closes `4` Batch 5 `HOLD` items and needs an `allowClosingBalanceRatioDerivations` policy acknowledgment; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.421`).
