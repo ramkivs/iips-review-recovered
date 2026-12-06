@@ -1,0 +1,49 @@
+commit: bd46f7f6d8e62e0e78acd2cc2cac363848f582ed
+
+=== MUT-1 reintroduce the direct read: $resolverState = $item.state ===
+   sed: s/^\(\s*\)$resolverState = Get-W05Prop -Object $item -Name 'state'/\1$resolverState = $item.state/
+   applied diff: +1 -1
+   -      $resolverState = Get-W05Prop -Object $item -Name 'state'
+   +      $resolverState = $item.state
+   result: # tests 11 # pass 10 # fail 1
+   failing: G — stored identity and resolver state travel side by side, divergence recorded;
+   restored: helpers blob = 451dd93bae2344416242dff97667ade6653c2caf (HEAD blob = 451dd93bae2344416242dff97667ade6653c2caf)
+
+=== MUT-2 wrong property name: -Name 'status' (identical after string-stripping) ===
+   sed: s/^\(\s*\)$resolverState = Get-W05Prop -Object $item -Name 'state'/\1$resolverState = Get-W05Prop -Object $item -Name 'status'/
+   applied diff: +1 -1
+   -      $resolverState = Get-W05Prop -Object $item -Name 'state'
+   +      $resolverState = Get-W05Prop -Object $item -Name 'status'
+   result: # tests 11 # pass 10 # fail 1
+   failing: G — stored identity and resolver state travel side by side, divergence recorded;
+   restored: helpers blob = 451dd93bae2344416242dff97667ade6653c2caf (HEAD blob = 451dd93bae2344416242dff97667ade6653c2caf)
+
+=== MUT-3 drop the row carriage: resolverState = $null ===
+   sed: s/^\(\s*\)resolverState\s*= $resolverState/\1resolverState          = $null/
+   applied diff: +1 -1
+   -        resolverState          = $resolverState
+   +        resolverState          = $null
+   result: # tests 11 # pass 10 # fail 1
+   failing: G — stored identity and resolver state travel side by side, divergence recorded;
+   restored: helpers blob = 451dd93bae2344416242dff97667ade6653c2caf (HEAD blob = 451dd93bae2344416242dff97667ade6653c2caf)
+
+=== MUT-4 Get-W05Prop reads the property directly (strict-mode throwing) ===
+   sed: s/$property = $Object\.PSObject\.Properties\[$Name\]/$property = $null; if ($null -ne $Object.$Name) { }/
+   applied diff: +1 -1
+   -    $property = $Object.PSObject.Properties[$Name]
+   +    $property = $null; if ($null -ne $Object.$Name) { }
+   result: # tests 11 # pass 10 # fail 1
+   failing: G — stored identity and resolver state travel side by side, divergence recorded;
+   restored: helpers blob = 451dd93bae2344416242dff97667ade6653c2caf (HEAD blob = 451dd93bae2344416242dff97667ade6653c2caf)
+
+=== MUT-5 revert the reason read: $resolverReason = $item.reason ===
+   sed: s/^\(\s*\)$resolverReason = Get-W05Prop -Object $item -Name 'reason'/\1$resolverReason = $item.reason/
+   applied diff: +1 -1
+   -      $resolverReason = Get-W05Prop -Object $item -Name 'reason'
+   +      $resolverReason = $item.reason
+   result: # tests 11 # pass 10 # fail 1
+   failing: G — stored identity and resolver state travel side by side, divergence recorded;
+   restored: helpers blob = 451dd93bae2344416242dff97667ade6653c2caf (HEAD blob = 451dd93bae2344416242dff97667ade6653c2caf)
+
+final tree check (helpers must be absent from this list):
+(end)
