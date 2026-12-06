@@ -1,0 +1,307 @@
+{
+  "workItem": "W11-DF",
+  "date": "2026-12-04",
+  "classification": "ACQUISITION EVIDENCE — MECHANISM DELIVERED, DATA NOT OBTAINED. No observation is admissible; W-R4 remains open and PA-W11-VER-01 E-06 remains unsatisfied.",
+  "pipeline": {
+    "schema": "HOSP-OBS-V1",
+    "engineId": "sector.hospitality",
+    "engineVersion": "3.0.0",
+    "calibration": {
+      "version": "3.0.0",
+      "digest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4"
+    },
+    "window": {
+      "asOf": "2026-12-04",
+      "windowStart": "2022-04-01",
+      "maxStalenessMonths": 30
+    },
+    "correlation": {
+      "auditFraction": 0.2,
+      "auditAgreementRequired": 100
+    }
+  },
+  "corpus": {
+    "directory": "iips-platform/qualification/hospitality-batch-1/records",
+    "filesPresent": 0,
+    "admissibleRecords": 0,
+    "admissibleIssuers": 0,
+    "rejectedRecords": [],
+    "fiscalYearsCovered": [],
+    "issuers": []
+  },
+  "coverage": {
+    "required": 8,
+    "coveredBothSides": 0,
+    "families": [
+      {
+        "metricId": "HM-003-leverage",
+        "thresholds": [
+          {
+            "value": 2,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 3.5,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 5,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      },
+      {
+        "metricId": "HM-005-occupancy",
+        "thresholds": [
+          {
+            "value": 60,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 70,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 80,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      },
+      {
+        "metricId": "HM-007-revpar",
+        "thresholds": [
+          {
+            "value": 3000,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 5000,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 8000,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      },
+      {
+        "metricId": "HM-008-gop",
+        "thresholds": [
+          {
+            "value": 15,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 25,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 35,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      },
+      {
+        "metricId": "HM-009-revpar-growth",
+        "thresholds": [
+          {
+            "value": 3,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 8,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 15,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      },
+      {
+        "metricId": "HM-010-fee-mix",
+        "thresholds": [
+          {
+            "value": 15,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 30,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 50,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      },
+      {
+        "metricId": "HM-011-ebitda-margin",
+        "thresholds": [
+          {
+            "value": 15,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 25,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 35,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      },
+      {
+        "metricId": "HM-012-roic",
+        "thresholds": [
+          {
+            "value": 6,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 10,
+            "below": 0,
+            "above": 0
+          },
+          {
+            "value": 15,
+            "below": 0,
+            "above": 0
+          }
+        ],
+        "bothSides": false,
+        "observations": 0
+      }
+    ],
+    "satisfied": false
+  },
+  "execution": {
+    "recordsExecuted": 0,
+    "reproduces": true,
+    "results": []
+  },
+  "audit": {
+    "sampleSize": 0,
+    "fraction": 0,
+    "agreementPercent": null,
+    "passed": false,
+    "reason": "no admissible record exists to sample — the audit cannot be attempted",
+    "results": []
+  },
+  "selfTest": {
+    "purpose": "proves schema, provenance hashing, digest, execution, independent recomputation, coverage and audit on synthetic fixtures without admitting a single number",
+    "fixtures": 3,
+    "allRejectedOnlyAsSynthetic": true,
+    "allAuditsAgree": true,
+    "coverageOnFixtures": {
+      "coveredBothSides": 8,
+      "required": 8
+    },
+    "fixtureDetail": [
+      {
+        "recordId": "ST-LEASED-CAPITAL-NA-FY2025",
+        "path": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-LEASED-CAPITAL-NA-FY2025.json",
+        "schemaValid": true,
+        "rejectedOnlyAsSynthetic": true,
+        "codes": [
+          "SYNTHETIC_RECORD"
+        ],
+        "auditAgreementPercent": 100,
+        "auditPassed": true,
+        "composite": 88.6,
+        "notApplicable": [
+          "capital-risk"
+        ],
+        "digest": "de11072dddd6d4a62179104a47b3be62185c83558843f0d6c7083dad09236994"
+      },
+      {
+        "recordId": "ST-MANAGED-RENORMALISED-FY2026",
+        "path": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-MANAGED-RENORMALISED-FY2026.json",
+        "schemaValid": true,
+        "rejectedOnlyAsSynthetic": true,
+        "codes": [
+          "SYNTHETIC_RECORD"
+        ],
+        "auditAgreementPercent": 100,
+        "auditPassed": true,
+        "composite": 45.3,
+        "notApplicable": [],
+        "digest": "750705ceb8360c52e1c93a06d290a96fd92072d91b4503f292af99e84510e4ad"
+      },
+      {
+        "recordId": "ST-OWNED-FULL-FY2026",
+        "path": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-OWNED-FULL-FY2026.json",
+        "schemaValid": true,
+        "rejectedOnlyAsSynthetic": true,
+        "codes": [
+          "SYNTHETIC_RECORD"
+        ],
+        "auditAgreementPercent": 100,
+        "auditPassed": true,
+        "composite": 75,
+        "notApplicable": [],
+        "digest": "d7b7246cde78a316e5da23c9723cf5af44adbb9b767c67ed809f1d8d5a57af6f"
+      }
+    ]
+  },
+  "gateImpact": {
+    "requirement": "W-R4",
+    "gateCriterion": "E-06",
+    "floor": {
+      "issuersRequired": 12,
+      "fiscalYearsRequired": 2,
+      "bandFamiliesRequired": 8
+    },
+    "obtained": {
+      "issuers": 0,
+      "fiscalYears": 0,
+      "bandFamiliesBothSides": 0
+    },
+    "verdict": "W-R4 REMAINS OPEN — E-06 REMAINS UNSATISFIED"
+  },
+  "reasonNoData": [
+    "No primary hospitality issuer document exists in this repository and none is reachable from this environment.",
+    "An observation requires an archived document whose SHA-256 the validator can re-check; without the document there is nothing to hash.",
+    "operatingMetricRecords is 0 on the installed dataset, so the governed-dataset path is also empty.",
+    "The alternative — constructing plausible figures — is excluded by W-R4 and rejected by the validator as ESTIMATED_VALUE."
+  ],
+  "supersedes": null,
+  "digest": "10f17f566d39f714b7daf73a63db8fa6d56541a18b77edd69411d2934ccfa2cd"
+}

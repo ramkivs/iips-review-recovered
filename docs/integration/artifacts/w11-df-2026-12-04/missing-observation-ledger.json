@@ -1,0 +1,349 @@
+{
+  "ledgerId": "W11-DF-MISSING-OBSERVATIONS",
+  "workItem": "W11-DF",
+  "date": "2026-12-04",
+  "roster": "iips-platform/qualification/hospitality-batch-1/intake-candidates.json",
+  "window": {
+    "asOf": "2026-12-04",
+    "windowStart": "2022-04-01",
+    "maxStalenessMonths": 30,
+    "admissiblePeriodEnds": [
+      "2025-03-31",
+      "2026-03-31"
+    ]
+  },
+  "requiredDocuments": [
+    "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+    "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+    "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+  ],
+  "requiredInputs": [
+    "occupancy",
+    "revpar",
+    "revparGrowth",
+    "gopMargin",
+    "ebitdaMargin",
+    "feeMix",
+    "demandQualityMix",
+    "debtEbitda",
+    "roic"
+  ],
+  "summary": {
+    "candidates": 12,
+    "identityVerified": 0,
+    "documentsObtained": 0,
+    "documentsRequired": 48,
+    "inputsObtained": 0,
+    "inputsRequired": 108,
+    "admissibleObservations": 0
+  },
+  "blockers": [
+    "No primary issuer document is obtainable in this environment: the repository holds no hospitality issuer financial statements, and the working environment has no access to filings, exchange archives or issuer websites.",
+    "operatingMetricRecords is 0 on the installed dataset (IID-S4-R6-OPERATING-METRICS-2026-11-18.md), so no engine input can be sourced from a governed dataset either.",
+    "Identity verification cannot be performed without a regulatory source, so no LEI is recorded for any candidate (LEI_FIELD left null rather than guessed).",
+    "Occupancy and RevPAR are not derivable from financial statements alone; both require a results release or investor presentation that is not held."
+  ],
+  "missing": [
+    {
+      "slot": 1,
+      "legalName": "Indian Hotels Company Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 2,
+      "legalName": "EIH Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 3,
+      "legalName": "Lemon Tree Hotels Limited",
+      "candidateBusinessModel": "managed",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 4,
+      "legalName": "Chalet Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 5,
+      "legalName": "Royal Orchid Hotels Limited",
+      "candidateBusinessModel": "managed",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 6,
+      "legalName": "Oriental Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 7,
+      "legalName": "Taj GVK Hotels & Resorts Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 8,
+      "legalName": "Sinclairs Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 9,
+      "legalName": "Country Club Hospitality & Holidays Limited",
+      "candidateBusinessModel": "leased",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 10,
+      "legalName": "Apeejay Surrendra Park Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 11,
+      "legalName": "Juniper Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    },
+    {
+      "slot": 12,
+      "legalName": "ITC Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "documentsMissing": [
+        "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+        "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+        "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+      ],
+      "inputsMissing": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "ebitdaMargin",
+        "feeMix",
+        "demandQualityMix",
+        "debtEbitda",
+        "roic"
+      ],
+      "missingObservation": "2 periods (FY2025 ending 2025-03-31 and FY2026 ending 2026-03-31) x 9 inputs = 18 values",
+      "blocker": "SOURCE_DOCUMENTS_UNAVAILABLE"
+    }
+  ],
+  "digest": "841a9b8356dd569a0c13ecee97e59d30fd210cda3215ea2922344824d6a296ff"
+}

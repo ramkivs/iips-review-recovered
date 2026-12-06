@@ -1,0 +1,190 @@
+{
+  "rosterId": "HOSP-BATCH-1-INTAKE",
+  "workItem": "W11-DF",
+  "date": "2026-12-04",
+  "status": "CANDIDATE INTAKE LIST — NO IDENTITY VERIFIED, NO FINANCIAL DATA OBTAINED",
+  "purpose": "Name the twelve issuers the batch-1 acquisition targets, and state for each one exactly which documents and which engine inputs are still missing. A candidate on this list is not an observation: it is a slot with a work list.",
+  "rules": [
+    "A candidate enters the corpus only after its LEI (or an equivalent governed identifier) is obtained from a primary regulatory source and the identity is verified against it.",
+    "Company names below are intake candidates drawn from public listed-hospitality knowledge. They are NOT verified listings, and no identifier, figure or period is asserted for any of them.",
+    "No financial figure in any document, statement or website may enter a record without being archived with a SHA-256 and cited at a locator.",
+    "A candidate that cannot supply two consecutive 12-month periods inside the acquisition window is dropped rather than padded with estimates."
+  ],
+  "window": {
+    "asOf": "2026-12-04",
+    "windowStart": "2022-04-01",
+    "maxStalenessMonths": 30,
+    "admissiblePeriodEnds": ["2025-03-31", "2026-03-31"]
+  },
+  "requiredDocuments": [
+    "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+    "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
+    "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
+  ],
+  "requiredInputs": [
+    "occupancy",
+    "revpar",
+    "revparGrowth",
+    "gopMargin",
+    "ebitdaMargin",
+    "feeMix",
+    "demandQualityMix",
+    "debtEbitda",
+    "roic"
+  ],
+  "candidates": [
+    {
+      "slot": 1,
+      "legalName": "Indian Hotels Company Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 2,
+      "legalName": "EIH Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 3,
+      "legalName": "Lemon Tree Hotels Limited",
+      "candidateBusinessModel": "managed",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 4,
+      "legalName": "Chalet Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 5,
+      "legalName": "Royal Orchid Hotels Limited",
+      "candidateBusinessModel": "managed",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 6,
+      "legalName": "Oriental Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 7,
+      "legalName": "Taj GVK Hotels & Resorts Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 8,
+      "legalName": "Sinclairs Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 9,
+      "legalName": "Country Club Hospitality & Holidays Limited",
+      "candidateBusinessModel": "leased",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 10,
+      "legalName": "Apeejay Surrendra Park Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 11,
+      "legalName": "Juniper Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    },
+    {
+      "slot": 12,
+      "legalName": "ITC Hotels Limited",
+      "candidateBusinessModel": "owned",
+      "lei": null,
+      "identityVerified": false,
+      "status": "NOT OBTAINED",
+      "documentsPresent": 0,
+      "documentsRequired": 4,
+      "inputsPresent": 0,
+      "inputsRequired": 9
+    }
+  ],
+  "summary": {
+    "candidates": 12,
+    "identityVerified": 0,
+    "documentsObtained": 0,
+    "documentsRequired": 48,
+    "inputsObtained": 0,
+    "inputsRequired": 108,
+    "admissibleObservations": 0
+  }
+}

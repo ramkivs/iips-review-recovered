@@ -164,7 +164,7 @@ const entry = tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('
 check('the tracker entry names the gate', entry.includes(GATE_ID));
 check('the tracker entry cites the gate digest', entry.includes(gate.digest));
 check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(entry));
-check('the tracker next free line advanced to §16.447', /Next free line: §16\.447\./.test(tracker));
+check('the tracker next free line advanced past §16.446', /Next free line: §16\.(44[7-9]|[5-9]\d)\./.test(tracker));
 check('the tracker §16.445 is preserved', /^## 16\.445 /m.test(tracker));
 
 /* ----------------------------------------------------------------------------- */
