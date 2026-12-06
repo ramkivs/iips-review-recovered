@@ -1,0 +1,25 @@
+SYNTHETIC SELF-TEST DOCUMENT — not a filing, not issuer data.
+Hospitality extraction fixture (W11-DI). Every figure below is invented to exercise the
+page-level extraction and sealing protocol. No real issuer, figure or period appears here.
+
+=== PAGE 12 ===
+Segment performance — owned and managed hotels (synthetic)
+Rooms available (owned and managed) ........ 1,000
+Room-nights available ....................... 365,000
+Room-nights sold ............................ 270,100
+Rooms revenue (INR) ......................... 1,971,000,000
+
+=== PAGE 13 ===
+Consolidated statement of profit and loss (synthetic), year ended 31 March 2026
+Total revenue (INR) ......................... 10,000,000,000
+Hotel EBITDA (INR) .......................... 2,600,000,000
+Gross operating profit (INR) ................ 2,800,000,000
+Fee-based revenue (INR) ..................... 3,200,000,000
+Net debt (INR) .............................. 7,280,000,000
+NOPAT (INR) ................................. 1,140,000,000
+Invested capital (INR) ...................... 10,000,000,000
+
+=== PAGE 14 ===
+Key performance indicators (synthetic)
+RevPAR growth year on year .................. 9.5%
+Demand quality mix (contracted share) ....... 66%

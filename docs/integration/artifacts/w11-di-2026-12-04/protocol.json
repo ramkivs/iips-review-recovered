@@ -1,0 +1,158 @@
+{
+  "workItem": "W11-DI",
+  "date": "2026-12-04",
+  "extractionSchema": "HOSP-EXT-V1",
+  "sealSchema": "HOSP-OBS-SEAL-V1",
+  "units": {
+    "PERCENT": {
+      "scale": 1,
+      "canonical": "%",
+      "label": "percent"
+    },
+    "INR": {
+      "scale": 1,
+      "canonical": "INR",
+      "label": "rupees (absolute)"
+    },
+    "INR_MILLION": {
+      "scale": 1000000,
+      "canonical": "INR",
+      "label": "rupees in millions"
+    },
+    "INR_CRORE": {
+      "scale": 10000000,
+      "canonical": "INR",
+      "label": "rupees in crores"
+    },
+    "TIMES": {
+      "scale": 1,
+      "canonical": "x",
+      "label": "multiple"
+    },
+    "COUNT": {
+      "scale": 1,
+      "canonical": "count",
+      "label": "count"
+    }
+  },
+  "engineUnits": {
+    "occupancy": "%",
+    "revpar": "INR/room",
+    "revparGrowth": "%",
+    "gopMargin": "%",
+    "ebitdaMargin": "%",
+    "feeMix": "%",
+    "demandQualityMix": "%",
+    "debtEbitda": "x",
+    "roic": "%"
+  },
+  "derivations": [
+    {
+      "field": "occupancy",
+      "formula": "occupancy = roomNightsSold ÷ roomNightsAvailable × 100",
+      "expression": "(room-nights sold / room-nights available) × 100",
+      "terms": [
+        "roomNightsSold",
+        "roomNightsAvailable"
+      ],
+      "outputUnit": "%",
+      "note": "Rooms sold over rooms available for the same period. A 52/53-week year must use its own night count, not 365."
+    },
+    {
+      "field": "revpar",
+      "formula": "revpar = roomRevenue ÷ roomNightsAvailable",
+      "expression": "rooms revenue / room-nights available",
+      "terms": [
+        "roomRevenue",
+        "roomNightsAvailable"
+      ],
+      "outputUnit": "INR/room",
+      "note": "Revenue per available room. Dividing by rooms available — not rooms sold — is what distinguishes RevPAR from ADR."
+    },
+    {
+      "field": "revparGrowth",
+      "formula": "revparGrowth = (revpar ÷ priorRevpar − 1) × 100",
+      "expression": "((current RevPAR / prior-period RevPAR) − 1) × 100",
+      "terms": [
+        "revpar",
+        "priorRevpar"
+      ],
+      "outputUnit": "%",
+      "note": "Growth needs both periods. An issuer that reports growth only as a printed percentage should record it as a direct extraction instead."
+    },
+    {
+      "field": "gopMargin",
+      "formula": "gopMargin = grossOperatingProfit ÷ totalRevenue × 100",
+      "expression": "(gross operating profit / total revenue) × 100",
+      "terms": [
+        "grossOperatingProfit",
+        "totalRevenue"
+      ],
+      "outputUnit": "%",
+      "note": "GOP is a hotel-level measure; the denominator must be the revenue the issuer pairs it with, not group revenue of a different scope."
+    },
+    {
+      "field": "ebitdaMargin",
+      "formula": "ebitdaMargin = ebitda ÷ totalRevenue × 100",
+      "expression": "(EBITDA / total revenue) × 100",
+      "terms": [
+        "ebitda",
+        "totalRevenue"
+      ],
+      "outputUnit": "%",
+      "note": "EBITDA as the issuer defines it. A different definition is a different number and must be recorded as such, not reconciled silently."
+    },
+    {
+      "field": "feeMix",
+      "formula": "feeMix = feeBasedRevenue ÷ totalRevenue × 100",
+      "expression": "(fee-based revenue / total revenue) × 100",
+      "terms": [
+        "feeBasedRevenue",
+        "totalRevenue"
+      ],
+      "outputUnit": "%",
+      "note": "Management and franchise income over total revenue. The segment note usually states the numerator; a silently recomputed one is refused."
+    },
+    {
+      "field": "debtEbitda",
+      "formula": "debtEbitda = netDebt ÷ ebitda",
+      "expression": "net debt / EBITDA",
+      "terms": [
+        "netDebt",
+        "ebitda"
+      ],
+      "outputUnit": "x",
+      "note": "Net, not gross, when the issuer states net debt; the covenant basis in the notes should be quoted so the difference is visible."
+    },
+    {
+      "field": "roic",
+      "formula": "roic = nopat ÷ investedCapital × 100",
+      "expression": "(NOPAT / invested capital) × 100",
+      "terms": [
+        "nopat",
+        "investedCapital"
+      ],
+      "outputUnit": "%",
+      "note": "NOPAT over invested capital. Where an issuer reports a different capital base, the quoted basis is the record and the difference is stated."
+    }
+  ],
+  "derivationGaps": [
+    {
+      "field": "demandQualityMix",
+      "reason": "the calibration scores a reported mix percentage; no arithmetic connects printed figures to it without inventing a definition"
+    }
+  ],
+  "tolerances": {
+    "derivation": 0.000001,
+    "unitScale": 1e-9
+  },
+  "rules": [
+    "an input is present only when an extraction pins a document hash, a page, a locator and a verbatim quote",
+    "a derived input must name a registered formula and quote every term it uses",
+    "an absent input carries a decision from the IID-0 vocabulary; a gap with no decision blocks sealing",
+    "a quote is machine-checked against page text when the document has any, and recorded as unverified when it does not",
+    "no derivation exists for demandQualityMix, and a derived value for it is refused",
+    "sealing writes a record digest, a document-set digest, an extraction-set digest and a provenance digest binding all three"
+  ],
+  "digest": "34c614d769fab853b0a1fffa2e20e859a1d61d607a1540a99769474e2f64d168"
+}
