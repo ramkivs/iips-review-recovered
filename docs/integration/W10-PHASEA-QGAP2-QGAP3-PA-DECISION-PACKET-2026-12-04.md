@@ -639,3 +639,36 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-08` — Capital Markets `CM-001` (`004`)** — **Recommended Ruling: `APPROVE` under the `Part B §5.2(3)` override** (keep `CM_AUM` in `INR_CRORE` on FY-end Q4 `QAAuM` from AMC SEBI filings with **no** `amfiindia.com` scraping; replace `bandShare` with `INR_CRORE` AUM bands in `capital-markets-calibration-3.0.0.json`; authorize `NA` on non-AMC subsegments where `franchise = 100% CM-006`), which unblocks `100%` of `sector.capital-markets` and **requires an explicit PA override of `Part B §5.2(3)`**; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`.
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.424`).
+
+---
+
+## 14. Recorded PA Methodology Ruling — `PA-PH-A-08: APPROVED — Capital Markets AUM (CM-001, input 004), including explicit override of Part B §5.2(3)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA08-CAPITAL-MARKETS-AUM-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§14` Decision Packet Anchor Preserved Verbatim:** `§§0–13` above remain unmodified byte-for-byte (pre-`§14` SHA-256 **`46f6c2cae361d7d8dad142800c1794f871f7e0a53a5fa042b089cdc60b14b8af`**, `641` lines, `103,529` bytes).
+
+### 14.1 Approved Policy (`PA-PH-A-08: APPROVED — Capital Markets AUM (CM-001)`)
+
+Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter, governing Capital Markets input **`004`** (`sector.capital-markets::CM-001`):
+
+1. **Metric Retention:** Retain **`CM_AUM`** in **`INR_CRORE`**.
+2. **Authoritative AUM Basis:** Use **FY-end Q4 `QAAuM`** (Quarterly Average AUM) from **AMC SEBI filings** as the authoritative AUM basis.
+3. **Source Prohibition:** Do **not** scrape **`amfiindia.com`**.
+4. **Calibration Replacement:** Replace **`bandShare`** with **INR-crore AUM bands** in **`capital-markets-calibration-3.0.0.yaml` / `.json`**.
+5. **`NOT_APPLICABLE` Authorization:** Authorize **`NA`** for **non-AMC subsegments only where `franchise = 100% CM-006`**.
+6. **Explicit `Part B §5.2(3)` Override:** Record the **explicit override of `Part B §5.2(3)`**, as approved — i.e. the `§5.2(3)` constraint that `NOT_APPLICABLE` rules must never bypass `ALWAYS`-governed `REQUIRED` fields (which named `sector.capital-markets::CM-001`) is overridden for `CM-001` to exactly the extent of item 5 above, and for no other field, sector, or purpose.
+
+**Numeric Scope Limit:** no AUM band boundaries or band scores are invented by this ruling. Band boundaries and band scores are **not specified** in the approved text and therefore **require supporting evidence or a separate authority decision**; the illustrative figures discussed earlier in this packet (`§4`, `§6.1`) are **illustrative only** and are not approved values. Likewise, the exact non-AMC subsegment enumeration is **not restated** by this approval: it is bounded strictly by the approved condition `franchise = 100% CM-006` and any subsegment list requires evidence-based confirmation under a separate decision.
+
+### 14.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-08` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** `bandShare` replacement or INR-crore band values in `capital-markets-calibration-3.0.0.yaml`/`.json`, **no** `CM-001` `NOT_APPLICABLE` mapping/`renorm` implementation, and **no** `V6`/schema change — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00: Option A1`, `PA-PH-A-01: Option U-A`, `PA-PH-A-02: Option I-A`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, `Part B §5.2(1)`, `§5.2(2)`, `§5.2(4)` (only `§5.2(3)` is overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`9` Approved:** `PA-PH-A-00: Option A1`, `PA-PH-A-01: Option U-A`, `PA-PH-A-02: Option I-A`, `PA-PH-A-03: Common FCF Yield Derivation`, `PA-PH-A-04: Telecom FCF Yield`, `PA-PH-A-05: Common PE Ratio`, `PA-PH-A-06: Common EV/EBITDA and ROCE Metric Bindings`, `PA-PH-A-07: Insurance Expense Ratio`, **`PA-PH-A-08: Capital Markets AUM (CM-001) with explicit Part B §5.2(3) override`**
+  - **`10` Active Rows Pending PA Ruling:** `PA-PH-A-09..12`, `PA-PH-A-16..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-09` — Utilities `ffoDebt` (`025`)** — **Recommended Ruling: `APPROVE`** (add `V6` `OCF_BEFORE_WORKING_CAPITAL`, derive `FFO_TO_GROSS_DEBT_PCT` as `(OCF_BEFORE_WC − INCOME_TAX_PAID − INTEREST_PAID) ÷ GROSS_DEBT`, and **refuse `GROSS_DEBT <= 0`** as `FIELD_ZERO_DENOMINATOR`; preserves Ind AS 7 cash-flow precision across `23.5%–32.5%` of `sector.utilities` while blocking debt-free false `90` scores; triggers a `V6` line item; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.425`).
