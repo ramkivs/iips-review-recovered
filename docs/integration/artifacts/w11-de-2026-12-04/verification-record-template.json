@@ -1,0 +1,173 @@
+{
+  "attestation": {
+    "signedAt": "",
+    "signedBy": "",
+    "statement": ""
+  },
+  "candidate": {
+    "acceptanceDigest": "",
+    "frozenAt": "",
+    "frozenBy": "",
+    "ladderDigest": "",
+    "manifestDigest": "",
+    "sha": ""
+  },
+  "digest": "501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce",
+  "engineId": "",
+  "entry": [
+    {
+      "evidencePath": "",
+      "id": "E-01",
+      "note": "",
+      "satisfied": false
+    },
+    {
+      "evidencePath": "",
+      "id": "E-02",
+      "note": "",
+      "satisfied": false
+    },
+    {
+      "evidencePath": "",
+      "id": "E-03",
+      "note": "",
+      "satisfied": false
+    },
+    {
+      "evidencePath": "",
+      "id": "E-04",
+      "note": "",
+      "satisfied": false
+    },
+    {
+      "evidencePath": "",
+      "id": "E-05",
+      "note": "",
+      "satisfied": false
+    },
+    {
+      "evidencePath": "",
+      "id": "E-06",
+      "note": "",
+      "satisfied": false
+    },
+    {
+      "evidencePath": "",
+      "id": "E-07",
+      "note": "",
+      "satisfied": false
+    },
+    {
+      "evidencePath": "",
+      "id": "E-08",
+      "note": "",
+      "satisfied": false
+    }
+  ],
+  "exit": [
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-01",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-02",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-03",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-04",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-05",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-06",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-07",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-08",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-09",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-10",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-11",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-12",
+      "status": "NOT ADJUDICATED"
+    },
+    {
+      "evidencePath": "",
+      "finding": "",
+      "id": "V-13",
+      "status": "NOT ADJUDICATED"
+    }
+  ],
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 1,
+  "instructions": "One record per engine per candidate. Complete every field; an empty field is a FAIL, not a blank. The verifier signs `attestation`; the Gate Owner countersigns `outcome.approvedBy`.",
+  "limitations": [],
+  "observations": {
+    "auditAgreementPercent": 0,
+    "auditSamplePercent": 0,
+    "bandFamiliesExercised": 0,
+    "datasetDigest": "",
+    "fiscalYears": 0,
+    "realIssuerObservations": 0,
+    "rejectedObservations": []
+  },
+  "outcome": {
+    "approvedAt": "",
+    "approvedBy": "",
+    "rationale": "",
+    "registryEligible": false,
+    "verdict": "NOT VERIFIED"
+  },
+  "templateId": "PA-W11-VER-01-VR",
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": ""
+  }
+}

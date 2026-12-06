@@ -1,0 +1,141 @@
+{
+  "candidate": {
+    "artifacts": {
+      "acceptance": "docs/integration/artifacts/w11-dd-2026-12-04/v3-acceptance-evidence.json",
+      "ladder": "docs/integration/artifacts/w11-dd-2026-12-04/ratified-score-ladder.json",
+      "manifest": "docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json",
+      "validation": "docs/integration/artifacts/w11-dd-2026-12-04/validation-evidence.json"
+    },
+    "frozen": false,
+    "frozenAt": "",
+    "frozenBy": "",
+    "sha": ""
+  },
+  "gateId": "PA-W11-VER-01",
+  "note": "Operating-metric records are 0 on the installed dataset (S4-R6, IID-S4-R6-OPERATING-METRICS-2026-11-18.md). No real-issuer observation exists yet, so the W-R4 floors cannot be met and the gate cannot be entered.",
+  "observations": [
+    {
+      "auditAgreementPercent": 0,
+      "auditSamplePercent": 0,
+      "bandFamiliesExercised": 0,
+      "datasetDigest": "",
+      "engineId": "sector.hospitality",
+      "estimatedObservations": 0,
+      "evidencePath": "",
+      "fiscalYears": 0,
+      "realIssuerObservations": 0
+    },
+    {
+      "auditAgreementPercent": 0,
+      "auditSamplePercent": 0,
+      "bandFamiliesExercised": 0,
+      "datasetDigest": "",
+      "engineId": "sector.consumer",
+      "estimatedObservations": 0,
+      "evidencePath": "",
+      "fiscalYears": 0,
+      "realIssuerObservations": 0
+    },
+    {
+      "auditAgreementPercent": 0,
+      "auditSamplePercent": 0,
+      "bandFamiliesExercised": 0,
+      "datasetDigest": "",
+      "engineId": "sector.healthcare",
+      "estimatedObservations": 0,
+      "evidencePath": "",
+      "fiscalYears": 0,
+      "realIssuerObservations": 0
+    }
+  ],
+  "residualDispositions": [
+    {
+      "acceptedBy": "",
+      "bound": null,
+      "disposition": "OPEN",
+      "engineId": "sector.hospitality",
+      "evidencePath": "",
+      "id": "HM-R2",
+      "signed": false
+    },
+    {
+      "acceptedBy": "",
+      "bound": null,
+      "disposition": "OPEN",
+      "engineId": "sector.consumer",
+      "evidencePath": "",
+      "id": "CM-R1",
+      "signed": false
+    },
+    {
+      "acceptedBy": "",
+      "bound": null,
+      "disposition": "OPEN",
+      "engineId": "sector.consumer",
+      "evidencePath": "",
+      "id": "CM-R2",
+      "signed": false
+    },
+    {
+      "acceptedBy": "",
+      "bound": null,
+      "disposition": "OPEN",
+      "engineId": "sector.consumer",
+      "evidencePath": "",
+      "id": "CM-R3",
+      "signed": false
+    },
+    {
+      "acceptedBy": "",
+      "bound": null,
+      "disposition": "OPEN",
+      "engineId": "sector.healthcare",
+      "evidencePath": "",
+      "id": "HC-R1",
+      "signed": false
+    },
+    {
+      "acceptedBy": "",
+      "bound": null,
+      "disposition": "OPEN",
+      "engineId": "sector.healthcare",
+      "evidencePath": "",
+      "id": "HC-R2",
+      "signed": false
+    }
+  ],
+  "revision": 1,
+  "roles": [
+    {
+      "filled": true,
+      "holder": "Principal / Program Authority (Ramki)",
+      "id": "R-GATE",
+      "independenceAttested": false,
+      "title": "Gate Owner"
+    },
+    {
+      "filled": false,
+      "holder": "",
+      "id": "R-VERIFY",
+      "independenceAttested": false,
+      "title": "Independent Verifier"
+    },
+    {
+      "filled": false,
+      "holder": "",
+      "id": "R-DATA",
+      "independenceAttested": false,
+      "title": "Data Steward"
+    },
+    {
+      "filled": false,
+      "holder": "",
+      "id": "R-SECTOR",
+      "independenceAttested": false,
+      "title": "Sector Reviewer"
+    }
+  ],
+  "stateStatus": "SPECIFICATION ONLY — GATE NOT ENTERED",
+  "updatedAt": "2026-12-04",
+  "updatedBy": "W11-DE (publication of the gate)"
+}

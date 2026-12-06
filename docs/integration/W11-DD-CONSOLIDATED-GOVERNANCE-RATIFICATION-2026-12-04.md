@@ -187,6 +187,8 @@ Ratification closed three requirements and one gap. It did not move the programm
 | `HC-R1` | **OPEN** | Governed clinical-standing source + tri-state `qualityFail` caller migration |
 | `HC-R2` | **OPEN** | Closing-receivables dataset dependence |
 
+**The gate that would answer these questions now exists** — `PA-W11-VER-01` (`docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md`, authoring work item `W11-DE`, tracker `§16.446`). It is published and **not entered**: `4 / 8` entry criteria satisfied on each engine.
+
 **Readiness verdict, unchanged: all three engines are NOT READY FOR CERTIFICATION.** Ratification removed the "who approved these numbers" objection and the "where is healthcare's calibration" objection. It did not touch the gate, the registry, or the absence of a single real-issuer observation — and those are the ones that matter for a live decision.
 
 ---

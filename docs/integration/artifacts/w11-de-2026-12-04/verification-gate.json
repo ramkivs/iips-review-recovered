@@ -1,0 +1,769 @@
+{
+  "acceptanceCoverage": {
+    "acceptanceCriteria": 11,
+    "coveredByExitCriteria": 11,
+    "uncovered": []
+  },
+  "basis": {
+    "acceptance": {
+      "artifact": "docs/integration/artifacts/w11-dd-2026-12-04/v3-acceptance-evidence.json",
+      "criteria": 33,
+      "digest": "41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447",
+      "fail": 0,
+      "open": 0,
+      "pass": 33
+    },
+    "manifest": {
+      "digest": "78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807",
+      "id": "PA-W11-A13-V3-MANIFEST",
+      "paths": 9,
+      "revision": 2
+    },
+    "ratification": {
+      "instrument": "PA-W11-SCORE-01",
+      "laddersMatchEmitted": true,
+      "ratifier": "Principal / Program Authority (Ramki)",
+      "rulings": [
+        "HM-R1",
+        "CM-R4",
+        "HC-R3"
+      ]
+    }
+  },
+  "certified": 0,
+  "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
+  "date": "2026-12-04",
+  "digest": "d80fb8d48bbcefe7b16421cf52edb98e6b35c7f6df21e4ea52845e1d4a2cc337",
+  "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
+  "downstream": {
+    "forbiddenShortcuts": [
+      {
+        "claim": "Acceptance evidence is green (33/33), so the engine is verified.",
+        "why": "Acceptance is authored by the implementer and measures conformance, not fitness. It is an entry criterion (`E-01`), not an exit."
+      },
+      {
+        "claim": "The scores are ratified under a single instrument, so the engine is verified.",
+        "why": "Ratification answers \"whose numbers are these\", not \"are they right on real data\". `E-03` is an entry criterion."
+      },
+      {
+        "claim": "The Gate Owner approves, so the engine is verified.",
+        "why": "The Gate Owner approves an outcome produced by an independent verifier; they cannot adjudicate `V-01`…`V-13` themselves."
+      },
+      {
+        "claim": "One real issuer scored plausibly, so the engine is verified.",
+        "why": "A single observation satisfies no floor and no coverage rule; `V-09` requires the audit, not a spot check."
+      },
+      {
+        "claim": "The gate is passed, so the engine is certified.",
+        "why": "Certification is the registry event `W-R2`. The gate only makes an engine eligible to be considered for it."
+      }
+    ],
+    "rules": [
+      "The order is fixed: gate outcome → registry eligibility (`W-R2`) → opt-in routing (`W-R5`). No layer may be skipped and no layer may substitute for another.",
+      "A gate PASS is necessary but not sufficient for a registry entry: `W-R2` is a separate governance event with its own record, freeze manifest and revocation path.",
+      "A gate PASS is not a certification. Until the registry event records an entry, the calibration keeps `PENDING_VERIFICATION`, `liveQualificationAllowed: false` and `certified: false`.",
+      "Routing consults the registry, never the gate. An engine with a gate PASS but no registry entry must not be routable.",
+      "Routing is opt-in only. There is no silent `v3 → v1` fallback: a failed or withdrawn v3 route must surface an explicit refusal to the caller, not a quieter answer.",
+      "Revocation propagates: if a verified engine is later shown to be wrong, the registry entry is withdrawn first and the route is disabled loudly. The gate outcome is re-opened, not silently downgraded.",
+      "No `G-3` (Telecom/Energy) engine may be admitted to this gate at any revision: those sectors remain ungranted."
+    ],
+    "sequence": [
+      "gate (PA-W11-VER-01)",
+      "registry eligibility (W-R2)",
+      "opt-in routing (W-R5)"
+    ]
+  },
+  "engines": [
+    {
+      "blocking": [
+        "E-04",
+        "E-05",
+        "E-06",
+        "E-07"
+      ],
+      "certified": false,
+      "engineId": "sector.hospitality",
+      "entered": false,
+      "entryCriteriaSatisfied": "4 / 8",
+      "exitCriteria": [
+        {
+          "adjudicatedBy": null,
+          "id": "V-01",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-02",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-03",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-04",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-05",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-06",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-07",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-08",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-09",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-10",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-11",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-12",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-13",
+          "status": "NOT REACHED"
+        }
+      ],
+      "outcome": "NOT ENTERED",
+      "registryEligible": false,
+      "routingEligible": false,
+      "satisfied": [
+        "E-01",
+        "E-02",
+        "E-08",
+        "E-03"
+      ]
+    },
+    {
+      "blocking": [
+        "E-04",
+        "E-05",
+        "E-06",
+        "E-07"
+      ],
+      "certified": false,
+      "engineId": "sector.consumer",
+      "entered": false,
+      "entryCriteriaSatisfied": "4 / 8",
+      "exitCriteria": [
+        {
+          "adjudicatedBy": null,
+          "id": "V-01",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-02",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-03",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-04",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-05",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-06",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-07",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-08",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-09",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-10",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-11",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-12",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-13",
+          "status": "NOT REACHED"
+        }
+      ],
+      "outcome": "NOT ENTERED",
+      "registryEligible": false,
+      "routingEligible": false,
+      "satisfied": [
+        "E-01",
+        "E-02",
+        "E-08",
+        "E-03"
+      ]
+    },
+    {
+      "blocking": [
+        "E-04",
+        "E-05",
+        "E-06",
+        "E-07"
+      ],
+      "certified": false,
+      "engineId": "sector.healthcare",
+      "entered": false,
+      "entryCriteriaSatisfied": "4 / 8",
+      "exitCriteria": [
+        {
+          "adjudicatedBy": null,
+          "id": "V-01",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-02",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-03",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-04",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-05",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-06",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-07",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-08",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-09",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-10",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-11",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-12",
+          "status": "NOT REACHED"
+        },
+        {
+          "adjudicatedBy": null,
+          "id": "V-13",
+          "status": "NOT REACHED"
+        }
+      ],
+      "outcome": "NOT ENTERED",
+      "registryEligible": false,
+      "routingEligible": false,
+      "satisfied": [
+        "E-01",
+        "E-02",
+        "E-08",
+        "E-03"
+      ]
+    }
+  ],
+  "enginesEntered": 0,
+  "enginesVerified": 0,
+  "entryCriteria": [
+    {
+      "evidenceRequired": "docs/integration/artifacts/w11-dd-2026-12-04/v3-acceptance-evidence.json plus a rebuild log.",
+      "id": "E-01",
+      "requirement": "The committed Revision 2 acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL.",
+      "scope": "common",
+      "title": "Acceptance evidence reproduces and is clean"
+    },
+    {
+      "evidenceRequired": "docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json plus the guard run.",
+      "id": "E-02",
+      "requirement": "The Revision 2 pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard.",
+      "scope": "common",
+      "title": "A13 manifest reproduces and the pins hold"
+    },
+    {
+      "evidenceRequired": "docs/integration/artifacts/w11-dd-2026-12-04/ratified-score-ladder.json, per-engine section.",
+      "id": "E-03",
+      "requirement": "The engine's calibration records PA-W11-SCORE-01 with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.",
+      "scope": "engine",
+      "title": "The engine's scores are ratified under one instrument"
+    },
+    {
+      "evidenceRequired": "`candidate` block of `verification-state.json`, signed by `R-VERIFY`.",
+      "id": "E-04",
+      "requirement": "A commit SHA and the four evidence digests are recorded by the verifier as the frozen candidate. Any change to any of them during verification restarts that engine's verification from `V-01`.",
+      "scope": "common",
+      "title": "The candidate is frozen by the verifier"
+    },
+    {
+      "evidenceRequired": "`roles` block of `verification-state.json`, with an independence attestation per role.",
+      "id": "E-05",
+      "requirement": "R-GATE, R-VERIFY, R-DATA and R-SECTOR each name a holder, and the independence rules recorded against them are attested.",
+      "scope": "common",
+      "title": "Every verification role is filled and independent"
+    },
+    {
+      "evidenceRequired": "`observations` block of `verification-state.json` plus the archived source documents.",
+      "id": "E-06",
+      "requirement": "The engine's observation set meets its issuer floor, fiscal-year span, band-coverage rule and provenance rules, and is frozen under a dataset digest.",
+      "scope": "engine",
+      "title": "The real-issuer observation set meets the W-R4 floor"
+    },
+    {
+      "evidenceRequired": "`residualDispositions` block of `verification-state.json`, countersigned by `R-GATE`.",
+      "id": "E-07",
+      "requirement": "Each open requirement the engine carries is either closed or carried as a *bounded* limitation — inputs enumerated, maximum score effect computed, Gate Owner acceptance in writing.",
+      "scope": "engine",
+      "title": "Every residual requirement has a signed disposition"
+    },
+    {
+      "evidenceRequired": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json, docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json and this document.",
+      "id": "E-08",
+      "requirement": "This gate document, its machine-readable specification and its verification-record template exist, reproduce their digests and agree with the acceptance evidence.",
+      "scope": "common",
+      "title": "The gate's own specification is published and reproducible"
+    }
+  ],
+  "entryStatus": [
+    {
+      "id": "E-01",
+      "reason": "digest 41fedd6f reproduces; 33/33 PASS, 0 OPEN, 0 FAIL",
+      "satisfied": true,
+      "scope": "common"
+    },
+    {
+      "id": "E-02",
+      "reason": "digest 78b83cdb reproduces; 9 entries, 0 barrels, every content hash matches",
+      "satisfied": true,
+      "scope": "common"
+    },
+    {
+      "engineId": "sector.hospitality",
+      "id": "E-03",
+      "reason": "PA-W11-SCORE-01 recorded; ladder equals the emitted set",
+      "satisfied": true,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.consumer",
+      "id": "E-03",
+      "reason": "PA-W11-SCORE-01 recorded; ladder equals the emitted set",
+      "satisfied": true,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.healthcare",
+      "id": "E-03",
+      "reason": "PA-W11-SCORE-01 recorded; ladder equals the emitted set",
+      "satisfied": true,
+      "scope": "engine"
+    },
+    {
+      "id": "E-04",
+      "reason": "no verifier-frozen candidate recorded",
+      "satisfied": false,
+      "scope": "common"
+    },
+    {
+      "id": "E-05",
+      "reason": "no holder: R-VERIFY, R-DATA, R-SECTOR; no attestation: R-GATE",
+      "satisfied": false,
+      "scope": "common"
+    },
+    {
+      "engineId": "sector.hospitality",
+      "id": "E-06",
+      "reason": "0 real observations; floor 12",
+      "satisfied": false,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.hospitality",
+      "id": "E-07",
+      "reason": "unsigned: HM-R2",
+      "satisfied": false,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.consumer",
+      "id": "E-06",
+      "reason": "0 real observations; floor 12",
+      "satisfied": false,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.consumer",
+      "id": "E-07",
+      "reason": "unsigned: CM-R1, CM-R2, CM-R3",
+      "satisfied": false,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.healthcare",
+      "id": "E-06",
+      "reason": "0 real observations; floor 8",
+      "satisfied": false,
+      "scope": "engine"
+    },
+    {
+      "engineId": "sector.healthcare",
+      "id": "E-07",
+      "reason": "unsigned: HC-R1, HC-R2",
+      "satisfied": false,
+      "scope": "engine"
+    },
+    {
+      "id": "E-08",
+      "reason": "gate document, specification and template present",
+      "satisfied": true,
+      "scope": "common"
+    }
+  ],
+  "exitCriteria": [
+    {
+      "covers": [
+        "AC-01",
+        "AC-07"
+      ],
+      "evidenceRequired": "Two run transcripts with digests, the candidate SHA, and the calibration hash.",
+      "id": "V-01",
+      "passCondition": "Composite and every pillar are finite and inside [0, 100]; both runs are identical; the calibration file hash equals the value pinned in the manifest.",
+      "procedure": "On a clean checkout of the frozen SHA, score the engine's published base observation and a verifier-chosen observation set twice, in two processes; compare outputs byte for byte.",
+      "title": "Contract and determinism re-demonstrated from the frozen candidate"
+    },
+    {
+      "covers": [
+        "AC-02",
+        "AC-03"
+      ],
+      "evidenceRequired": "The verifier's harness source, its output table, and the diff against the calibration.",
+      "id": "V-02",
+      "passCondition": "Every declared threshold is rediscovered within 1e-6; every declared band is reachable; no switch point exists that the calibration does not declare.",
+      "procedure": "Using the verifier's own harness — not the implementer's acceptance test — discover every switch point by bisection on the running engine and compare with the calibration.",
+      "title": "Thresholds re-derived independently"
+    },
+    {
+      "covers": [
+        "AC-03",
+        "AC-04",
+        "AC-05"
+      ],
+      "evidenceRequired": "Boundary table per family with observed rungs.",
+      "id": "V-03",
+      "passCondition": "No off-by-one rung, no rung outside the ratified ladder, no plateau where the calibration declares a step.",
+      "procedure": "Score each threshold at `-1e-6`, the exact value, and `+1e-6` for a strict-increasing and a strict-decreasing family, and confirm the rung changes on the declared side only.",
+      "title": "Boundary adjudication at every threshold"
+    },
+    {
+      "covers": [
+        "AC-06"
+      ],
+      "evidenceRequired": "The observation record, the engine output and the hand computation.",
+      "id": "V-04",
+      "passCondition": "NA is explicit, no zero-substitution, composite equals the hand computation to 1e-9, and the weight sum renormalises.",
+      "procedure": "Take at least one real issuer where an input is legitimately absent; confirm the pillar reports NA rather than 0, the remaining weights renormalise to 1, and the composite is reproducible by hand.",
+      "title": "NOT_APPLICABLE and renormalisation on real data"
+    },
+    {
+      "covers": [
+        "AC-08"
+      ],
+      "evidenceRequired": "Calibration excerpt, registry excerpt, and the checker output for that engine.",
+      "id": "V-05",
+      "passCondition": "`PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `certified: false`, no `EngineRegistryEntryV3` and no `CERTIFIED_ENGINES_V3` entry.",
+      "procedure": "Read the engine's calibration and registry state on the frozen candidate and confirm the non-certifying posture still holds.",
+      "title": "Posture verified at adjudication time"
+    },
+    {
+      "covers": [
+        "AC-09"
+      ],
+      "evidenceRequired": "Profile table with sums and the selector matrix.",
+      "id": "V-06",
+      "passCondition": "Every profile sums to 1 within 1e-9 and every declared model/segment is selectable.",
+      "procedure": "Enumerate every weight profile the engine can select and sum each; enumerate the models/segments the engine declares and confirm each is reachable.",
+      "title": "Weight and segment tables verified"
+    },
+    {
+      "covers": [
+        "AC-10"
+      ],
+      "evidenceRequired": "Scenario table with before/after values and the observed values on real data.",
+      "id": "V-07",
+      "passCondition": "The corrected values hold; no scenario recovers the pre-correction (higher) score by a different path.",
+      "procedure": "Re-run the `W11-DA` EBITDA-margin and `W11-DB` ROIC scenarios and at least two real observations that exercise the same defect.",
+      "title": "Defect closure re-measured on real observations"
+    },
+    {
+      "covers": [
+        "AC-11"
+      ],
+      "evidenceRequired": "Score distribution against the ratified ladder.",
+      "id": "V-08",
+      "passCondition": "No emitted score lies outside the ladder; the ladder and the emitted set are equal as sets.",
+      "procedure": "Score the full observation set and compare every emitted score with the ratified ladder for that engine.",
+      "title": "Ratified-ladder conformance on real data"
+    },
+    {
+      "covers": [],
+      "evidenceRequired": "Audit sheet, document hash list, and the re-derivation sample.",
+      "id": "V-09",
+      "passCondition": "Issuer floor met, fiscal-year span met, every band family exercised on both sides of at least one threshold, 100 % of re-derived inputs agree, and zero estimated or synthetic observations.",
+      "procedure": "Independently audit the observation set: issuer identities, periods, source documents with hashes, mapper version, engine version — and re-derive at least 20 % of the inputs from the archived documents.",
+      "title": "W-R4 observation audit"
+    },
+    {
+      "covers": [
+        "AC-01",
+        "AC-06"
+      ],
+      "evidenceRequired": "Refusal transcripts with the input that triggered each.",
+      "id": "V-10",
+      "passCondition": "Every refusal is loud, named and typed; nothing is silently imputed, filled forward or scored as zero.",
+      "procedure": "Exercise the documented refusals on real inputs: `ROIC_PCT` with `PBT ≤ 0` (three distinct refusal codes, no statutory fallback), an unavailable input, and a NIL period.",
+      "title": "Refusal and NIL behaviour exercised on real data"
+    },
+    {
+      "covers": [
+        "AC-05",
+        "AC-10"
+      ],
+      "evidenceRequired": "Disposition table, recomputed bounds, and the Gate Owner's countersignature.",
+      "id": "V-11",
+      "passCondition": "Each disposition is either \"closed\" and demonstrably so, or \"bounded\" with a recomputed maximum effect that matches the Gate Owner's written acceptance.",
+      "procedure": "For every residual requirement the engine carries, verify that its disposition matches what the code does, and recompute the maximum score effect the limitation can cause.",
+      "title": "Residual dispositions verified as bounded"
+    },
+    {
+      "covers": [
+        "AC-05"
+      ],
+      "evidenceRequired": "Paired scoring table with the delta column.",
+      "id": "V-12",
+      "passCondition": "The ratified ladder is identical to the v1.0.0 value set, and no observation scores higher under v3.0.0 than under v1.0.0.",
+      "procedure": "Score the observation set through the v1.0.0 engine and the v3.0.0 engine, holding the inputs constant.",
+      "title": "No score inflation against v1.0.0"
+    },
+    {
+      "covers": [],
+      "evidenceRequired": "The completed verification record with the reproduction log.",
+      "id": "V-13",
+      "passCondition": "Every hash reproduces, every command succeeds, and the verifier's statement names what was and was not examined.",
+      "procedure": "Re-run every command the record cites, from the frozen candidate, on a clean environment.",
+      "title": "Evidence bundle complete and reproducible"
+    }
+  ],
+  "gateId": "PA-W11-VER-01",
+  "gateOutcome": "NOT PASSED — GATE NOT ENTERED",
+  "observationFloors": [
+    {
+      "engineId": "sector.hospitality",
+      "minimumBandFamiliesExercised": 8,
+      "minimumFiscalYears": 2,
+      "minimumRealIssuerObservations": 12,
+      "sectorSpecific": [
+        "At least two distinct business models represented.",
+        "At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model)."
+      ]
+    },
+    {
+      "engineId": "sector.consumer",
+      "minimumBandFamiliesExercised": 9,
+      "minimumFiscalYears": 2,
+      "minimumRealIssuerObservations": 12,
+      "sectorSpecific": [
+        "At least four of the six segments represented.",
+        "At least one observation must exercise the `MARGIN_RESILIENCE_INDEX` derivation end to end from archived statements."
+      ]
+    },
+    {
+      "engineId": "sector.healthcare",
+      "minimumBandFamiliesExercised": 4,
+      "minimumFiscalYears": 2,
+      "minimumRealIssuerObservations": 8,
+      "sectorSpecific": [
+        "At least two distinct clinical standings genuinely observed (not inferred from a default).",
+        "At least one observation must exercise the `HC-007` payroll-to-recurring-revenue path and one the `HC-012` NA path."
+      ]
+    }
+  ],
+  "observationRules": [
+    "A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.",
+    "Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.",
+    "One observation per issuer-period. Duplicate issuer-period pairs are counted once; a restatement supersedes rather than adds.",
+    "Every input must trace to an archived source document; the verifier re-derives at least 20 % independently.",
+    "The set is frozen under a dataset digest before adjudication. Adding observations after the freeze restarts `V-09` for that engine.",
+    "Synthetic scenarios, published worked examples and the programme's own base observations may illustrate behaviour but never count toward a floor.",
+    "The set carries no `G-3` (Telecom/Energy) content and no TRAI/vendor data: `G-3` remains ungranted."
+  ],
+  "registryEligible": 0,
+  "residualTreatments": [
+    {
+      "acceptableDisposition": "CLOSED (governed source admitted) or BOUNDED (input optional, NA path proven on real data, bound computed, Gate Owner accepts).",
+      "blocksEntry": true,
+      "engineId": "sector.hospitality",
+      "id": "HM-R2",
+      "kind": "UNGOVERNED_INPUT",
+      "subject": "`demandQualityMix` — no governed source (RED)",
+      "verificationTreatment": "Verify both legal paths on real data: a caller that supplies the input, and a caller that does not (pillar NA, weights renormalised). Recompute the maximum movement the metric can cause."
+    },
+    {
+      "acceptableDisposition": "CLOSED (ratified band family, Revision 3 manifest) or BOUNDED (provably out of the scored path).",
+      "blocksEntry": true,
+      "engineId": "sector.consumer",
+      "id": "CM-R1",
+      "kind": "UNBANDED_METRIC",
+      "subject": "`fcfYield` — no band family",
+      "verificationTreatment": "Verify the metric never enters the scored path in v3.0.0. If any code path scores it, the gate fails until either a ratified band family exists or the path is removed."
+    },
+    {
+      "acceptableDisposition": "CLOSED (band revised and re-ratified under a Revision 3 instrument) or BOUNDED (distortion reproduced, bound computed, Gate Owner accepts for the intended use).",
+      "blocksEntry": true,
+      "engineId": "sector.consumer",
+      "id": "CM-R2",
+      "kind": "KNOWN_DISTORTION",
+      "subject": "`peRatio` — a P/E below 1.5× scores 90",
+      "verificationTreatment": "Demonstrate the distortion on at least one real observation and compute its maximum effect on the consumer composite. The verifier states plainly that \"cheap because broken\" scores best."
+    },
+    {
+      "acceptableDisposition": "CLOSED or BOUNDED, with the NA path proven.",
+      "blocksEntry": true,
+      "engineId": "sector.consumer",
+      "id": "CM-R3",
+      "kind": "UNGOVERNED_INPUT",
+      "subject": "`brandLoyalty` — no governed source (RED)",
+      "verificationTreatment": "As `HM-R2`: both the supplied and the absent path must be proven on real data, with the bound computed."
+    },
+    {
+      "acceptableDisposition": "CLOSED (governed clinical-standing source) or BOUNDED (tri-state proven, absence never scores, bound computed).",
+      "blocksEntry": true,
+      "engineId": "sector.healthcare",
+      "id": "HC-R1",
+      "kind": "UNGOVERNED_INPUT",
+      "subject": "clinical standing — no governed source; tri-state `qualityFail` caller migration",
+      "verificationTreatment": "Verify the present/absent/failed tri-state on real records (not a default), confirm a missing clinical standing never scores 0 silently, and confirm every caller passes the tri-state."
+    },
+    {
+      "acceptableDisposition": "CLOSED (input available for the frozen set) or BOUNDED (NA path proven, usable set capped and recorded).",
+      "blocksEntry": true,
+      "engineId": "sector.healthcare",
+      "id": "HC-R2",
+      "kind": "DATASET_DEPENDENCE",
+      "subject": "closing receivables — dataset dependence",
+      "verificationTreatment": "Verify the input is present for every counted observation or that the NA path is exercised on real data; a dataset that cannot supply it caps the usable observation set."
+    }
+  ],
+  "revision": 1,
+  "roles": [
+    {
+      "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
+      "filled": true,
+      "holder": "Principal / Program Authority (Ramki)",
+      "id": "R-GATE",
+      "independenceRule": "Approval authority only. The Gate Owner may not adjudicate an exit criterion, and may not be the sole source of any verification evidence.",
+      "title": "Gate Owner — approves the outcome, cannot verify"
+    },
+    {
+      "accountableFor": "Re-deriving thresholds, adjudicating `V-01`…`V-13` per engine, signing the verification record, and stating any limitation discovered.",
+      "filled": false,
+      "holder": null,
+      "id": "R-VERIFY",
+      "independenceRule": "Must not have authored the engine, its calibration, its acceptance tests or this gate. Segregation of duties is an entry criterion, not a preference.",
+      "title": "Independent Verifier — adjudicates every exit criterion"
+    },
+    {
+      "accountableFor": "Assembling the observation set, archiving source documents with hashes, proving no observation is estimated, and freezing the dataset digest the verifier works from.",
+      "filled": false,
+      "holder": null,
+      "id": "R-DATA",
+      "independenceRule": "Must not be the implementer. May be the verifier only if the Gate Owner records why.",
+      "title": "Data Steward — owns the real-issuer observation set (`W-R4`)"
+    },
+    {
+      "accountableFor": "Attesting that the scored outputs are plausible for the engine's sector and that the bounded limitations (e.g. a P/E below 1.5× scoring 90) are tolerable for the intended use.",
+      "filled": false,
+      "holder": null,
+      "id": "R-SECTOR",
+      "independenceRule": "Must not have authored the engine. One reviewer per engine; the same person may cover two engines only if recorded.",
+      "title": "Sector Reviewer — attests domain plausibility per engine"
+    }
+  ],
+  "routingEligible": 0,
+  "supersedes": null,
+  "workItem": "W11-DE"
+}
