@@ -216,8 +216,25 @@ describe('W05 Step 1 capture — contract v2 (2026-11-28): baseline vs current c
 
   test('G — stored identity and resolver state travel side by side, divergence recorded', () => {
     const helpersCode = stripCommentsAndStrings(raw(HELPERS));
-    assert.match(helpersCode, /resolverState\s*=\s*\$item\.state/, 'served resolver state carried on the row');
-    assert.match(helpersCode, /resolverReason\s*=\s*\$item\.reason/, 'served resolver reason carried on the row');
+    // PR #667 (2026-12-02, 9171073b) moved the served state/reason reads behind Get-W05Prop:
+    // under `Set-StrictMode -Version Latest` a direct `$item.state` on a served object that
+    // lacks `state` throws PropertyNotFoundException (root cause of the W04-embedded STEP1
+    // failure STL-03-W04-20261129T121416Z); Get-W05Prop returns $null for an absent key. The
+    // carried values, the row fields and the divergence rule are unchanged - only the read is
+    // strict-mode-safe, so the detector pins the accessor, the exact property names and the
+    // strict-mode guarantee rather than the superseded direct-read shape.
+    assert.match(helpersCode, /resolverState\s*=\s*Get-W05Prop -Object \$item -Name ''/, 'served resolver state read from the item through the strict-mode-safe accessor');
+    assert.match(helpersCode, /resolverReason\s*=\s*Get-W05Prop -Object \$item -Name ''/, 'served resolver reason read from the item through the strict-mode-safe accessor');
+    // the string stripper collapses the literals to '', so the property names are pinned on the raw source
+    assert.match(raw(HELPERS), /resolverState\s*=\s*Get-W05Prop -Object \$item -Name 'state'/, 'resolver state comes from the served `state` property');
+    assert.match(raw(HELPERS), /resolverReason\s*=\s*Get-W05Prop -Object \$item -Name 'reason'/, 'resolver reason comes from the served `reason` property');
+    // the strict-mode guarantee itself: Get-W05Prop reads through PSObject.Properties, and no
+    // direct strict-mode-throwing read of state/reason on the served item remains
+    assert.match(helpersCode, /function Get-W05Prop \{[\s\S]*?\$Object\.PSObject\.Properties\[\$Name\]/, 'Get-W05Prop reads through PSObject.Properties (absent key yields $null under strict mode)');
+    assert.doesNotMatch(helpersCode, /\$item\.(state|reason)\b/, 'no direct $item.state / $item.reason read remains (throws under strict mode when the key is absent)');
+    // the served values are carried on the row verbatim
+    assert.match(helpersCode, /resolverState\s*=\s*\$resolverState/, 'served resolver state carried on the row');
+    assert.match(helpersCode, /resolverReason\s*=\s*\$resolverReason/, 'served resolver reason carried on the row');
     assert.match(helpersCode, /DivergentRows/, 'stored-identity-vs-resolver divergence is recorded');
     assert.match(raw(STEP1), /stored-identity-vs-resolver-state/, 'the divergence check exists in the capture');
   });
