@@ -530,7 +530,7 @@ ruling is recorded as given and the deviation is named.
 | :--- | :--- | :--- | :--- |
 | `D-1` | Approve this packet as the governing implementation plan | **APPROVED** | This packet governs the named grants only; every other package in § 7 stays `DENY` |
 | `D-2` | Grant `G-1` (`V6` contract + guards) | **GRANTED** | `V6` typing, four closed line items, eight gated metrics, guards; `V5` stays current |
-| `D-3` | Grant `G-2b` (materials archetype) | **GRANTED** | `sector.materials::archetype` becomes `REQUIRED`/`MAPPED`; the silent `integrated` default is withdrawn |
+| `D-3` | Grant `G-2b` (materials archetype) | **GRANTED** | `sector.materials::archetype` becomes `REQUIRED`/`MAPPED`; the silent `integrated` default was initially withdrawn and then **restored** (see `§ 12.7`), because the engine edit was outside `G-2b` and broke `C-2`/`C-9` |
 | `D-4` | Grant `G-2a` (mapping + derivations) | **GRANTED** | Closed derivations may be wired to declared engine inputs; no band value is asserted |
 | `D-5` | Name the first `G-3.<sector>` tranche | **Telecom selected; no `G-3` authority granted** | Telecom is the first tranche *in principle*; no `G-3` work is authorised by this record |
 | `D-6` | Resolve `SD-1` (`V6` default) | **`opt-in` - `V5` remains `CURRENT_DATASET_SCHEMA`** | No existing dataset changes meaning; `V6` is reachable only by explicit declaration |
@@ -582,15 +582,18 @@ evidence if it cannot.
 | `CURRENT_DATASET_SCHEMA` | `IIPS_INVESTMENT_FUNDAMENTALS_V5` (unchanged) |
 | `V1`..`V5` permitted sets | `52 / 53 / 53 / 54 / 57` closed items and `33 / 33 / 33 / 40 / 51` metrics (unchanged) |
 | `requiresBoundNil` | `false / false / true / true / true / true` for `V1`..`V6` |
-| Stage-2 pins | `70 / 70` preserved (no registry file touched) |
+| Stage-2 pins | **`70 / 70` by value**, verified after the `§ 12.7` correction: `65/65` sector blobs, `2/2` integration pins, adapter blob and both release-note blobs match their original preparation-baseline values |
 | `CERTIFIED_ENGINES_V2` | `8 / 8` `PENDING_VERIFICATION`, `liveQualificationAllowed: false` |
 | Scoring bands | no band added, no `null` range filled, no score changed |
 | Suites | `npm test` `684 / 684`; `npm run test:iid` `1790 / 1790`; `np12-n4` `51 / 51`; `tests/validation` `34 / 34`; `tsc --noEmit` clean; `lint:rosters` `PASS` |
 
-One protected-surface anchor moved and only one: `A13` pins the blob of
-`MaterialsScoreEngineV2.ts`, which `G-2b` must edit. The manifest was advanced from
-`4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` to `036ba951bc5280f2c002d7e60a738a3b19071670` with the reason stated in
-place. No other pin, registry entry, golden fixture or sealed governance document was modified.
+~~One protected-surface anchor moved and only one: `A13` pins the blob of `MaterialsScoreEngineV2.ts`, which `G-2b`
+must edit. The manifest was advanced from `4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` to
+`036ba951bc5280f2c002d7e60a738a3b19071670` with the reason stated in place.~~ **Superseded by `§ 12.7`.** That
+paragraph was wrong on both counts: `G-2b` did **not** authorise an engine edit (`§ 7.1` excludes "any materials
+engine/calibration edit"), and the advance was not a permitted re-baseline. The edit has been reverted, so **no
+protected-surface anchor is moved** and **no Stage-2 pin value differs from its preparation baseline**. No other pin,
+registry entry, golden fixture or sealed governance document was modified at any point.
 
 ### 12.6 Baseline advancement (recorded, not rewritten)
 
@@ -604,3 +607,63 @@ place. No other pin, registry entry, golden fixture or sealed governance documen
 
 Historical preparation hashes above are the bytes as they stood when each section was prepared. They are retained
 so that the seal chain stays auditable; the current bytes are published in the tracker entry and in the PR report.
+
+---
+
+## § 12.7 Post-Audit Correction (Read-Only Audit of `24b41547`) — 2026-12-04
+
+An independent read-only audit of `24b41547` found that `§ 12.4`/`§ 12.5` had recorded an unauthorised change as if
+it were in scope. This section records the finding, the revert and the re-verified result. `§§ 0–12.6` above are left
+in place, with the superseded paragraphs struck through and annotated rather than deleted.
+
+### 12.7.1 What the audit found
+
+| # | Finding | Invariant breached |
+| :--- | :--- | :--- |
+| 1 | `MaterialsScoreEngineV2.ts` was edited (7 lines: the `?? 'integrated'` fallback replaced by a throwing absence branch), taking its blob from `4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` to `036ba951bc5280f2c002d7e60a738a3b19071670` | `C-2` (v2.0.0 artifacts byte-identical), `C-9` (no `v2.0.0` file edited) |
+| 2 | The `A13_B4_V2_ADDITIONS_PINS` entry for that file was advanced to the new blob, i.e. one of the original **65 sector Stage-2 SHA-1 pins** was re-baselined | `§ 6` WP-C ("the original `65` sector pins still verify"); `D-7`'s pin-preservation condition |
+| 3 | `§ 12.5` reported "`70 / 70` preserved (no registry file touched)", which was true only as an entry count and false as value preservation | record accuracy |
+| 4 | The engine edit delivered no governed behavioural change: with the materials `archetype` row `MAPPED`, the resolver refuses `FIELD_SOURCE_UNSUPPORTED` before the engine is reached, so the scorer fallback was already unreachable on the qualification path | n/a - shows the edit was gratuitous |
+
+Authority analysis: `§ 7.1` defines `G-2b` scope as `fundamentals/types.ts` (type only) plus the materials `archetype`
+row in `qualification/mapping.ts`, and lists "any materials engine/calibration edit" under what it explicitly does
+**not** authorise. `C-2` admits no exception for a sector pin; `C-3`'s "separate, explicitly authorised act" covers the
+`5` integration pins only; `D-7` resolved `SD-2` as an additive separate `V3` registry module. **No grant authorised
+the edit or the pin advance**, so both were reverted rather than ratified.
+
+### 12.7.2 The correction applied
+
+- `iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV2.ts` restored to its frozen bytes.
+- The `A13_B4_V2_ADDITIONS_PINS` entry restored to `4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd`; the manifest region is
+  again byte-identical to the baseline.
+- The materials `archetype` row keeps `REQUIRED`/`MAPPED` (as `PA-PH-A-20` requires) but its calibration text now
+  states the truth: the frozen v2.0.0 scorer retains its fallback, the resolver has no `sector.materials` branch, the
+  row therefore refuses with `FIELD_SOURCE_UNSUPPORTED`, and making it operational needs a separately authorised
+  resolver branch.
+
+### 12.7.3 Verified result
+
+| Check | Result |
+| :--- | :--- |
+| Restored blob (`git hash-object`) | `4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` — equal to baseline and to the pin |
+| `v1.0.0` / `v2.0.0` sector-engine artifacts vs baseline | no diff at all (`git diff 4be80074 -- iips-platform/src/sector-engines/` empty) |
+| Sector Stage-2 pins (`A13_B4_V2_ADDITIONS_PINS`) | `65/65` file blobs match; `0` value differences vs baseline |
+| Integration pins (`A13_B4_INTEGRATION_UPDATES`) | `2/2` match; `0` value differences vs baseline |
+| Adapter pin `A13_ADAPTER_APPROVED_BLOB` | `2bb7864f930699b16789bbd0ac971a5a342fad67` — matches |
+| Release-notes reference / approved blobs | `5446ff70ca44f323c41208afae0c2fbcf12e20df` (holds at `A13_BASELINE`) and `23594e0545b9eea3b2daa51a0920382dcf42fda8` (current) — both match |
+| **Stage-2 pin values** | **`70 / 70` original** (65 sector + 2 integration + adapter + 2 release-note blobs), count and values |
+| Materials archetype on the governed path | field `archetype` = `UNSUPPORTED` / `FIELD_SOURCE_UNSUPPORTED` for both a declared and an absent archetype; engine `state: NOT_QUALIFIED`, `ENGINE_REQUIRED_INPUT_UNRESOLVED`, `3/10` required inputs resolved — **fail-closed, never defaulted** |
+| `np12-n4` | `51 / 51` |
+| `npm test` / `npm run test:iid` / `tests/validation` / `tsc` / `lint:rosters` | `684/684` / `1790/1790` / `34/34` / clean / `PASS` |
+
+### 12.7.4 Open item carried forward
+
+The materials `archetype` row is `MAPPED` on `ISSUER_ARCHETYPE` but **cannot resolve** through the current resolver,
+which implements only `sector.industrials` and `sector.technology`. The row is therefore declared and refuses; it
+becomes operational only with a `sector.materials` branch in `resolveArchetype`, which is **outside `G-2b` as granted**
+and requires a separate authority decision. Adding it was explicitly not done. Withdrawing the frozen scorer's
+fallback would additionally require an explicit `C-2`/`C-9` waiver plus a pin re-baseline decision; neither exists, and
+neither is requested here.
+
+`G-3.<sector>` (including the named Telecom tranche), all scoring bands, certification, live qualification and release
+activity remain **NOT AUTHORIZED** and untouched.

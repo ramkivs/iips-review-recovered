@@ -250,13 +250,7 @@ export class MaterialsScoreEngineV2 {
     if (distinctArchs.length > 1) {
       throw new Error(`classification-contradiction: archetype aliases disagree (${distinctArchs.join(' vs ')})`);
     }
-    // PA-PH-A-20 / G-2b: `sector.materials::archetype` is REQUIRED for v2.0.0/v3.0.0. The former silent
-    // `?? 'integrated'` default is withdrawn: scoring an unclassified issuer as integrated invented a
-    // classification the filings never made. Absence now fails closed.
-    const archetype = distinctArchs[0];
-    if (archetype === undefined) {
-      throw new Error('unresolved materials archetype: absent (PA-PH-A-20 requires sector.materials::archetype)');
-    }
+    const archetype = distinctArchs[0] ?? 'integrated';
     if (!ALL_ARCHETYPES.has(archetype)) {
       throw new Error(`unresolved materials archetype: ${archetype}`);
     }

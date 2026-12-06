@@ -2392,10 +2392,10 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     scale: 'multiplier 1.0 / 1.1 / 1.0 / 1.0 applied to the risk weight',
     sourceUnit: 'ENUM from V5 IssuerRecord.archetype',
     calibration:
-      'Multiplies the risk weight (producer 1.1) without renormalisation. PA-PH-A-20 makes `sector.materials::archetype` REQUIRED for the frozen v2.0.0/v3.0.0 Materials contract and maps it to IssuerRecord.archetype over the closed four-value vocabulary; the previous silent default to integrated is withdrawn, so an absent or unlisted archetype fails closed instead of being scored as integrated.',
+      'Multiplies the risk weight (producer 1.1) without renormalisation. PA-PH-A-20 makes `sector.materials::archetype` REQUIRED for the frozen v2.0.0/v3.0.0 Materials contract and maps it to IssuerRecord.archetype over the closed four-value vocabulary. The frozen v2.0.0 scorer retains its `?? integrated` fallback: withdrawing it would edit a byte-frozen v2.0.0 artifact and re-baseline one of the 70 Stage-2 pins, which no current decision authorises (packet C-2/C-9), so no engine edit is made here. DEVIATION: the qualification resolver has no `sector.materials` archetype branch, so this row currently resolves FIELD_SOURCE_UNSUPPORTED for both a declared and an absent archetype; execution is blocked before the engine runs, which is why the scorer fallback is unreachable on the governed path. Making this row operational needs a separately authorised resolver branch; until then it is declared REQUIRED and mapped, and refuses rather than defaulting.',
     source: archetypeSource(['integrated', 'producer', 'processor', 'hybrid']),
     dataQuality:
-      'V5 IssuerRecord.archetype in the closed four-value materials vocabulary (integrated | producer | processor | hybrid); the arbitration multiplier comes from materials-metals-calibration-2.0.0 array `archetypeRisk`.',
+      'V5 IssuerRecord.archetype in the closed four-value materials vocabulary (integrated | producer | processor | hybrid); the multiplier comes from the frozen materials-metals-calibration-2.0.0 array `archetypeRisk`. Resolution currently refuses with FIELD_SOURCE_UNSUPPORTED until a materials archetype resolver branch is authorised; a refusal blocks the engine and never defaults the archetype.',
   },
   flag('governance', 'Governance flag', 'Materials decision `governance` override'),
   flag('commodityShock', 'Commodity shock', 'Materials decision `commodityShock` override'),
