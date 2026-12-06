@@ -115,7 +115,7 @@ The register is **deterministic by construction** — no wall-clock timestamp en
 
 ## 8. Validation
 
-`typecheck` clean · `npm test` **827 / 827** (+37) · `test:iid` **1850 / 1850** · `w11-dh-check` **PASS** · intake suite **37 / 37** · `w11-dh-verify` **PASS** · `w11-dg-check` **PASS** · `w11-df-check` **PASS** · `w11-de-check` **PASS** · `w11-dd-check` **PASS** · `w11-dc-check` **PASS** · acceptance **45 / 45** · `np12-n4` **51 / 51** · `w10-reconciliation-check` **PASS** · `w11-da-b5-check` **PASS** · `lint:rosters` **PASS** · `git diff --check` clean.
+`typecheck` clean · `npm test` **827 / 827** (+37) · `test:iid` **1850 / 1850** · `w11-dh-check` **PASS** · intake suite **37 / 37** · `w11-dh-verify` **PASS** · `w11-dg-check` **PASS** · `w11-df-check` **PASS** · `w11-de-check` **PASS** · `w11-dd-check` **PASS** · `w11-dc-check` **PASS** · identity coverage **46 / 46** (`tests/investment/{identity-coverage,identity-endpoint,coverage}`) · `np12-n4` **51 / 51** · `w10-reconciliation-check` **PASS** · `w11-da-b5-check` **PASS** · `lint:rosters` **PASS** · `git diff --check` clean.
 
 ## 9. Boundaries
 
