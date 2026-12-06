@@ -842,3 +842,33 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-17` — Telecom `TL-007` (`053`, Batch 6)** — **Recommended Ruling: `Option A`** (remove `TL-007` cleanly in `Telecom v3.0.0` with `quality = 100% TL-001` until a TRAI/QoS rights and 22-LSA formula exist; the alternative **Option B** is to retain for retail MNOs only and mark `NA` for non-MNOs; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.430`).
+
+---
+
+## 20. Recorded PA Methodology Ruling — `PA-PH-A-17: APPROVED — OPTION A — Remove Telecom TL-007 (input 053)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA17-TELECOM-TL007-REMOVAL-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§20` Decision Packet Anchor Preserved Verbatim:** `§§0–19` above remain unmodified byte-for-byte (pre-`§20` SHA-256 **`8f5fb2e321143ae96be995745c70fce2201a83f24785c2a2ed7b0620932eefcb`**, `844` lines, `128,620` bytes).
+
+### 20.1 Approved Policy (`PA-PH-A-17: APPROVED — OPTION A`)
+
+Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter, governing Telecom input **`053`** (`sector.telecom::TL-007`, Batch 6 row):
+
+1. **Removal:** Remove **`TL-007`** from **Telecom `v3.0.0`**.
+2. **Renormalization:** Set **Telecom quality = `100% TL-001`**.
+3. **No Retention / No MNO-Only Rule:** Do **not** retain `TL-007` for retail MNOs and do **not** introduce an MNO-only applicability rule.
+4. **Reconsideration Condition:** Reconsider `TL-007` **only when the required TRAI/QoS rights and a supported 22-LSA formula are available**.
+5. **Numeric / Category Scope Limit:** No substitute metrics, formulas, data sources, applicability categories, scoring bands or numeric scores are invented by this ruling. Any such element — including any replacement metric, any TRAI/QoS rights basis, any 22-LSA formula, and any band boundary or band score — **requires supporting evidence or a separate authority decision**.
+
+### 20.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-17` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** `TL-007` removal from the `v3.0.0` Telecom definition, **no** `quality = 100% TL-001` renormalization code, **no** MNO-gating logic, and **no** `trai.gov.in` integration — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00` … `PA-PH-A-12`, `PA-PH-A-16`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, `Part B §5.2(1)`, `§5.2(2)`, `§5.2(4)` (only `§5.2(3)` was overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`15` Approved:** `PA-PH-A-00`, `PA-PH-A-01`, `PA-PH-A-02`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `PA-PH-A-08`, `PA-PH-A-09`, `PA-PH-A-10`, `PA-PH-A-11`, `PA-PH-A-12`, `PA-PH-A-16`, **`PA-PH-A-17: Telecom TL-007 removal (Option A)`**
+  - **`4` Active Rows Pending PA Ruling:** `PA-PH-A-18..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-18` — Auto `AU-007` (`057`, Batch 6)** — **Recommended Ruling: `APPROVE REMOVAL`** (remove `AU-007` cleanly in `Auto v3.0.0` with `profitability = 100% AU-004`; a zero-schema-cost win that would make `sector.auto` the first Batch 4 engine with `0` blocked inputs, subject to `W10`/`W11` wiring and `W05` datasets).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.431`).
