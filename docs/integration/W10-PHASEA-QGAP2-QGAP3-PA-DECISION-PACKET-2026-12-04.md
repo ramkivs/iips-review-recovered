@@ -872,3 +872,33 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-18` — Auto `AU-007` (`057`, Batch 6)** — **Recommended Ruling: `APPROVE REMOVAL`** (remove `AU-007` cleanly in `Auto v3.0.0` with `profitability = 100% AU-004`; a zero-schema-cost win that would make `sector.auto` the first Batch 4 engine with `0` blocked inputs, subject to `W10`/`W11` wiring and `W05` datasets).
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.431`).
+
+---
+
+## 21. Recorded PA Methodology Ruling — `PA-PH-A-18: APPROVED — REMOVE AUTO AU-007 (input 057)` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA18-AUTO-AU007-REMOVAL-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§21` Decision Packet Anchor Preserved Verbatim:** `§§0–20` above remain unmodified byte-for-byte (pre-`§21` SHA-256 **`6d12d69ae5c5a79ca8ecc9ecbe21f48cd39e8eb7a22928c173813ae2d7d056e6`**, `874` lines, `132,204` bytes).
+
+### 21.1 Approved Policy (`PA-PH-A-18: APPROVED — REMOVE AUTO AU-007`)
+
+Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed `v3.0.0`) charter, governing Auto input **`057`** (`sector.auto::AU-007`, Batch 6 row):
+
+1. **Removal:** Remove **`AU-007`** from **Auto `v3.0.0`**.
+2. **Renormalization:** Set **Auto profitability = `100% AU-004`**.
+3. **No Retention / No Substitute:** Do **not** retain `AU-007`, do **not** introduce an additional schema requirement, and do **not** introduce a substitute metric.
+4. **Numeric / Category Scope Limit:** No additional formulas, data sources, applicability categories, scoring bands or numeric scores are inferred beyond this ruling. Any unspecified detail **requires supporting evidence or a separate authority decision**.
+
+### 21.2 Policy-Only Boundary, Updated Register Tally & Next Pending PA Decision
+
+- **Policy-Only Approval (`0` Implementation Authority):** `PA-PH-A-18` is a **policy approval only**. **Implementation authority remains ZERO.** No source, test, schema, or calibration change — in particular **no** `AU-007` removal from the `v3.0.0` Auto definition, **no** `profitability = 100% AU-004` renormalization code, **no** new schema requirement, and **no** substitute metric — is authorized by this ruling alone.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00` … `PA-PH-A-12`, `PA-PH-A-16`, `PA-PH-A-17`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2` (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, `Part B §5.2(1)`, `§5.2(2)`, `§5.2(4)` (only `§5.2(3)` was overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved.
+- **Updated Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`16` Approved:** `PA-PH-A-00`, `PA-PH-A-01`, `PA-PH-A-02`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `PA-PH-A-08`, `PA-PH-A-09`, `PA-PH-A-10`, `PA-PH-A-11`, `PA-PH-A-12`, `PA-PH-A-16`, `PA-PH-A-17`, **`PA-PH-A-18: Auto AU-007 removal`**
+  - **`3` Active Rows Pending PA Ruling:** `PA-PH-A-19..21`
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
+- **Register Milestone:** With `PA-PH-A-18`, **`sector.auto` becomes the first Batch 4 engine whose policy blockers are all resolved at policy level** — the sole non-Batch-4 blocker on `sector.auto` is cleared with **zero schema cost** (no new `V6` item, no calibration entry). Actual engine clearance still requires `W10`/`W11` wiring and `W05` datasets, and this ruling grants **no** implementation authority.
+- **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-19` — Materials `MM-007` (`061`, Batch 6)** — **Recommended Ruling: `Option B` (Clean Removal)** — remove `MM-007` in `Materials v3.0.0` (`quality = 100% MM-001`, `risk = 100% MM-005`); the alternative **`Option A`** is a Schedule III conversion-cost replacement (`POWER_AND_FUEL_EXPENSE + COST_OF_MATERIALS_CONSUMED ÷ REVENUE`). `Option B` needs zero new line items and eliminates the `CR-3` `CRU`/`WoodMac` dependency and the inverted `1..4` calibration.
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.432`).
