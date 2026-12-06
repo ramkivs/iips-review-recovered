@@ -1,0 +1,9 @@
+{
+  "schema": "HOSP-DOC-INTAKE-V1",
+  "manifestId": "W11-DH-HOSP-1",
+  "workItem": "W11-DH",
+  "createdAt": "2026-12-04",
+  "issuer": null,
+  "documents": [],
+  "notes": "Deliberately empty. No operator has supplied a document for a hospitality issuer, so this manifest declares no issuer and archives no bytes. An entry appears here only when a named operator places the file in documents/ and records its retrieval, its hash and an attestation. Nothing in this bundle is evidence until then."
+}

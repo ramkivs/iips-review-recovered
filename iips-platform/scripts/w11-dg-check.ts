@@ -163,7 +163,7 @@ const entry = tracker.slice(tracker.indexOf('## 16.448 '), tracker.lastIndexOf('
 check('the tracker entry cites the probe digest', entry.includes(reachabilityDigest));
 check('the tracker entry cites the pilot digest', entry.includes(pilotDigest));
 check('the tracker entry records the blocked pilot', /BLOCKED_ACCESS/.test(entry));
-check('the tracker next free line advanced to §16.449', /Next free line: §16\.449\./.test(tracker));
+check('the tracker next free line advanced past §16.448', /Next free line: §16\.(449|4[5-9]\d)\./.test(tracker));
 check('the tracker §16.447 is preserved', /^## 16\.447 /m.test(tracker));
 
 const total = passes.length + failures.length;

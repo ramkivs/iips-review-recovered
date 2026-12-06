@@ -201,7 +201,7 @@ check('the tracker carries §16.447', /^## 16\.447 /m.test(tracker));
 const entry447 = tracker.slice(tracker.indexOf('## 16.447 '), tracker.lastIndexOf('Next free line:'));
 check('the tracker entry cites the evidence digest', entry447.includes(claimedEvidence));
 check('the tracker entry records the zero result', /0 admissible|zero admissible/i.test(entry447));
-check('the tracker next free line advanced past §16.447', /Next free line: §16\.(44[89]|[5-9]\d)\./.test(tracker));
+check('the tracker next free line advanced past §16.447', /Next free line: §16\.(44[89]|4[5-9]\d|[5-9]\d\d)\./.test(tracker));
 check('the tracker §16.446 is preserved', /^## 16\.446 /m.test(tracker));
 
 const total = passes.length + failures.length;

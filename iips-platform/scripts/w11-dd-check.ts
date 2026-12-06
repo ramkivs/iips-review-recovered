@@ -189,7 +189,7 @@ check('the tracker carries §16.445', /^## 16\.445 /m.test(tracker));
 const entry445 = tracker.slice(tracker.indexOf('## 16.445 '), tracker.lastIndexOf('Next free line:'));
 check('the tracker entry records the five decisions', ['W-R3', 'W-R6', 'HM-R1', 'CM-R4', 'HC-R3'].every((ruling) => entry445.includes(ruling)));
 check('the tracker entry cites the manifest digest', entry445.includes(manifest.digest));
-check('the tracker next free line advanced past §16.445', /Next free line: §16\.(44[6-9]|[5-9]\d)\./.test(tracker));
+check('the tracker next free line advanced past §16.445', /Next free line: §16\.(44[6-9]|4[5-9]\d|[5-9]\d\d)\./.test(tracker));
 check('the tracker §16.444 is preserved', /^## 16\.444 /m.test(tracker));
 
 /* 9. The v3 calibration allowlist is exactly three ---------------------------- */
