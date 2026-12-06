@@ -975,3 +975,38 @@ Under the `PA-PH-A-00: Option A1` (`IIPS_INVESTMENT_FUNDAMENTALS_V6` + governed 
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-21` — `IIPS_INVESTMENT_FUNDAMENTALS_V6` Schema Extension** — **Recommended Ruling: `APPROVE`** the additive `V6` schema containing the finalized items from `PA-PH-A-01..20` (`V1`–`V5` untouched, `requiresBoundNil(V6) === true`, anti-smuggling guards preserved), which types all new Phase A operating metrics, line items, and `IssuerRecord` flags while keeping `V1`–`V5` digest/byte immutability.
 - **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.434`).
+
+---
+
+## 24. Recorded PA Methodology Ruling — `PA-PH-A-21: APPROVED — ADDITIVE IIPS_INVESTMENT_FUNDAMENTALS_V6 SCHEMA EXTENSION` (`2026-12-04` UTC)
+
+- **Authority Action ID:** `IRR-W10-PHASEA-PA21-V6-SCHEMA-EXTENSION-2026-12-04`
+- **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
+- **Timestamp (UTC):** `2026-12-04`
+- **Pre-`§24` Decision Packet Anchor Preserved Verbatim:** `§§0–23` above remain unmodified byte-for-byte (pre-`§24` SHA-256 **`50a334df8850ca992c862bc60476c7b70c26f7e5399293c97318935cd12af23d`**, `977` lines, `144,868` bytes).
+
+### 24.1 Approved Policy / Schema Design (`PA-PH-A-21`)
+
+Under the `PA-PH-A-00: Option A1` charter, approving the **additive `IIPS_INVESTMENT_FUNDAMENTALS_V6` schema definition**:
+
+1. **Scope of Definition:** Define the additive `IIPS_INVESTMENT_FUNDAMENTALS_V6` schema to type **all finalized items approved under `PA-PH-A-01` through `PA-PH-A-20`** — and **only** those items.
+2. **Version Contract Preservation:** Preserve **`V1` through `V5` unchanged** (digest/byte immutability intact).
+3. **Nil-Bound Guard:** Require **`requiresBoundNil(V6) === true`**.
+4. **Anti-Smuggling Guards:** Preserve **all existing anti-smuggling guards**.
+5. **Additivity & No Silent Reinterpretation:** Keep the `V6` extension **additive**; do **not** alter existing version contracts and do **not** silently reinterpret prior fields.
+6. **Numeric / Field Scope Limit:** No additional fields, formulas, source rules, applicability conditions, scoring bands or numeric scores are inferred beyond the finalized `PA-PH-A-01..20` decisions. Any such element **requires supporting evidence or a separate authority decision**.
+
+### 24.2 Authority Boundary, Final Register Tally & Downstream Work
+
+- **Authority Boundary (Explicit):** This is **policy / schema-design approval only**. It grants **no implementation, certification, live-qualification or release authority**. Implementation authority remains **ZERO**: no `fundamentals/types.ts` `V6` definition, no `V6` validator, no `requiresBoundNil` wiring, no `mapping.ts` change, no calibration change, and no `EngineRegistry.ts` edit is authorized by this ruling alone. `8 / 8` `CERTIFIED_ENGINES_V2` remain `PENDING_VERIFICATION` / `liveQualificationAllowed: false`, and `PA-B4-QUAL-01` remains `NOT PASSED (Option Q-1)`.
+- **Preserved Prior History & Baselines (`100%` Intact):** `PA-PH-A-00` … `PA-PH-A-20`, `v1.0.0`/`A13`, **`70 / 70` Stage-2 SHA-1 pins**, `8 / 8` `CERTIFIED_ENGINES_V2`, `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, `Part B §5.2(1)`, `§5.2(2)` (as dispositioned by `PA-PH-A-20`), `§5.2(4)` (only `§5.2(3)` was overridden, and only for `CM-001`), and `Part B §5.3` remain strictly preserved.
+- **Final Phase A Decision Register Tally (`22` Identifiers `PA-PH-A-00..21`):**
+  - **`19` Approved (policy only, `0` implementation authority):** `PA-PH-A-00`, `PA-PH-A-01`, `PA-PH-A-02`, `PA-PH-A-03`, `PA-PH-A-04`, `PA-PH-A-05`, `PA-PH-A-06`, `PA-PH-A-07`, `PA-PH-A-08`, `PA-PH-A-09`, `PA-PH-A-10`, `PA-PH-A-11`, `PA-PH-A-12`, `PA-PH-A-16`, `PA-PH-A-17`, `PA-PH-A-18`, `PA-PH-A-19`, `PA-PH-A-20`, **`PA-PH-A-21: Additive V6 schema extension`**
+  - **`0` Active Rows Pending PA Ruling** — the active Phase A register is **complete**.
+  - **`3` Reserved / Unassigned:** `PA-PH-A-13..15` (available only if PA elects to pull non-Batch-4 `HOLD` items `008/009`, `014/017`, `029/031/034`, `044` into the same `v3.0.0` / `V6` pass; **no ruling is pending on them**).
+- **Remaining Reserved Rows & Downstream Work (Not Authorized by This Ruling):**
+  1. **`PA-PH-A-13..15`** — reserved; no action unless PA convenes a separate ruling.
+  2. **Implementation tranche** — `V6` schema authoring, `mapping.ts` `REQUIRED` updates (`sector.materials::archetype`), `v3.0.0` metric removals (`TL-007`, `AU-007`, `MM-007`) with their renormalizations, and the new `V6` items (`IN_ORDER_INTAKE`, `CONTRACT_ASSETS_UNBILLED`, `OCF_BEFORE_WORKING_CAPITAL`, `UM_OM_EFFICIENCY_PCT`) — **each requires a separate implementation authority grant**.
+  3. **`W10`/`W11` wiring and `W05` datasets** — required before any engine clearance claim (notably for `sector.auto`, whose policy blockers are now fully resolved).
+  4. **Standing pre-existing item:** CI `Check changed-file whitespace` remains failing on the **6 sealed governance files** (EOF blank lines); no fix or waiver is authorized.
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.435`).
