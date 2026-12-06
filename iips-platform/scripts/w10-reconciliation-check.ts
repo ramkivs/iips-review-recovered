@@ -1,0 +1,161 @@
+/**
+ * W10 required-input reconciliation — the document must agree with the registry.
+ *
+ * WHAT THIS CHECKS. `docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md`
+ * publishes three things that can silently rot: the number of REQUIRED inputs, the GREEN / AMBER / RED
+ * split, and the per-sector counts. This script recomputes all three from the executing registry
+ * (`qualification/mapping.ts`) and refuses the reconciliation if any of them drifted.
+ *
+ * It does NOT judge a colour. The colour rules live in the document (§0) and are a reading of the
+ * registry plus the governance record; this script only proves that what the document says about the
+ * registry is still true, and that the CSV, the document and the registry agree with each other.
+ *
+ * WHAT IT ALSO PINS, because these are the numbers a reviewer would check first:
+ *   - 116 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row);
+ *   - 29 blocked (13 UNMAPPED + 16 CONFLICT) — the reds;
+ *   - 2 engines with no structural blocker (sector.banking, sector.industrials).
+ *
+ * USAGE. `npx tsx scripts/w10-reconciliation-check.ts [--csv=<path>]` — the argument exists so the
+ * negative control in the document can run against a mutated copy without touching the committed one.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { allFieldMappings } from '../src/investment/qualification/mapping';
+
+const REPO = resolve(__dirname, '../..');
+const args = new Map(
+  process.argv.slice(2).map((a) => {
+    const [k, v] = a.replace(/^--/, '').split('=');
+    return [k, v ?? 'true'] as [string, string];
+  }),
+);
+const DOC = resolve(REPO, 'docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md');
+const CSV = args.get('csv')
+  ? resolve(args.get('csv') as string)
+  : resolve(REPO, 'docs/integration/artifacts/w10-reconciliation-2026-12-04/field-reconciliation.csv');
+
+const failures: string[] = [];
+const fail = (m: string) => failures.push(m);
+
+type Row = { engineId: string; field: string; status: string; requirement: string };
+const required = (allFieldMappings() as Row[]).filter((m) => m.requirement === 'REQUIRED');
+const blocked = required.filter((m) => m.status === 'UNMAPPED' || m.status === 'CONFLICT');
+
+const bySector = new Map<string, { total: number; blocked: number }>();
+for (const m of required) {
+  const e = bySector.get(m.engineId) ?? { total: 0, blocked: 0 };
+  e.total += 1;
+  if (m.status === 'UNMAPPED' || m.status === 'CONFLICT') e.blocked += 1;
+  bySector.set(m.engineId, e);
+}
+const clean = [...bySector.entries()].filter(([, v]) => v.blocked === 0).map(([k]) => k).sort();
+
+// ---- registry expectations -------------------------------------------------
+if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inputs, reconciliation says 116`);
+if (blocked.length !== 29) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 29`);
+if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 13) fail('registry UNMAPPED count is not 13');
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 16) fail('registry CONFLICT count is not 16');
+if (clean.join(',') !== 'sector.banking,sector.industrials') {
+  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + industrials`);
+}
+
+// ---- CSV ------------------------------------------------------------------
+function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { field += '"'; i += 1; } else { quoted = false; }
+      } else { field += ch; }
+      continue;
+    }
+    if (ch === '"') { quoted = true; continue; }
+    if (ch === ',') { row.push(field); field = ''; continue; }
+    if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; continue; }
+    if (ch === '\r') { continue; }
+    field += ch;
+  }
+  if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+  return rows.filter((r) => !(r.length === 1 && r[0] === ''));
+}
+
+const csvTable = parseCsv(readFileSync(CSV, 'utf8'));
+const header = csvTable[0];
+const idx = (name: string) => {
+  const i = header.indexOf(name);
+  if (i < 0) fail(`csv is missing column '${name}'`);
+  return i;
+};
+const csvRows = csvTable.slice(1);
+const csvEngine = csvRows.map((r) => r[idx('engine')]);
+const csvColour = csvRows.map((r) => r[idx('colour')]);
+const csvStatus = csvRows.map((r) => r[idx('current_status')]);
+
+if (csvRows.length !== 116) fail(`csv has ${csvRows.length} rows, reconciliation says 116`);
+
+const colourOf = (s: string) => (s === 'UNMAPPED' || s === 'CONFLICT' ? 'R' : null);
+const csvCounts = { G: 0, A: 0, R: 0 } as Record<string, number>;
+for (const c of csvColour) {
+  if (c !== 'G' && c !== 'A' && c !== 'R') fail(`csv carries colour '${c}', expected G/A/R`);
+  else csvCounts[c] += 1;
+}
+// Every red in the csv must be a blocked row in the registry, and every blocked row a red.
+const blockedKeys = new Set(blocked.map((m) => `${m.engineId}::${m.field}`));
+const csvRedKeys = new Set(
+  csvRows.filter((_, i) => csvColour[i] === 'R').map((r) => `${r[idx('engine')]}::${r[idx('input_id')]}`),
+);
+for (const k of csvRedKeys) if (!blockedKeys.has(k)) fail(`csv marks '${k}' red but the registry does not block it`);
+for (const k of blockedKeys) if (!csvRedKeys.has(k)) fail(`registry blocks '${k}' but the csv does not mark it red`);
+// A green or amber row must never be a registry-blocked row.
+for (let i = 0; i < csvRows.length; i += 1) {
+  const key = `${csvEngine[i]}::${csvRows[i][idx('input_id')]}`;
+  if (csvColour[i] !== 'R' && blockedKeys.has(key)) fail(`csv marks blocked row '${key}' as ${csvColour[i]}`);
+  if (colourOf(csvStatus[i]) === 'R' && csvColour[i] !== 'R') fail(`csv row '${key}' is blocked but not red`);
+}
+if (csvCounts.G + csvCounts.A + csvCounts.R !== 116) fail('csv colour counts do not sum to 116');
+
+// ---- per-sector agreement --------------------------------------------------
+for (const [engine, v] of bySector) {
+  const csvTotal = csvEngine.filter((e) => e === engine).length;
+  const csvRed = csvEngine.filter((e, i) => e === engine && csvColour[i] === 'R').length;
+  if (csvTotal !== v.total) fail(`${engine}: csv has ${csvTotal} rows, registry has ${v.total}`);
+  if (csvRed !== v.blocked) fail(`${engine}: csv has ${csvRed} red, registry has ${v.blocked} blocked`);
+}
+
+// ---- document --------------------------------------------------------------
+const doc = readFileSync(DOC, 'utf8');
+const tableRows = doc.split('\n').filter((l) => /^\| \d+ \| `/.test(l));
+if (tableRows.length !== 116) fail(`document's field-by-field tables carry ${tableRows.length} rows, expected 116`);
+
+const docGreen = (doc.match(/\| 🟢 G \|/g) ?? []).length;
+const docAmber = (doc.match(/\| 🟡 A \|/g) ?? []).length;
+const docRed = (doc.match(/\| 🔴 R \|/g) ?? []).length;
+if (docGreen !== csvCounts.G) fail(`document shows ${docGreen} greens, csv has ${csvCounts.G}`);
+if (docAmber !== csvCounts.A) fail(`document shows ${docAmber} ambers, csv has ${csvCounts.A}`);
+if (docRed !== csvCounts.R) fail(`document shows ${docRed} reds, csv has ${csvCounts.R}`);
+if (docRed !== blocked.length) fail(`document shows ${docRed} reds, registry blocks ${blocked.length}`);
+
+const summary = doc.match(/\| 🟢 GREEN \| \*\*(\d+)\*\*/);
+if (!summary || Number(summary[1]) !== csvCounts.G) fail('document summary GREEN count does not match the tables');
+const summaryA = doc.match(/\| 🟡 AMBER \| \*\*(\d+)\*\*/);
+if (!summaryA || Number(summaryA[1]) !== csvCounts.A) fail('document summary AMBER count does not match the tables');
+const summaryR = doc.match(/\| 🔴 RED \| \*\*(\d+)\*\*/);
+if (!summaryR || Number(summaryR[1]) !== csvCounts.R) fail('document summary RED count does not match the tables');
+
+console.log('W10 required-input reconciliation check');
+console.log(`  registry: 116 REQUIRED · ${required.length - blocked.length} authorised · ${blocked.length} blocked (13 UNMAPPED + 16 CONFLICT)`);
+console.log(`  clean engines: ${clean.join(', ')}`);
+console.log(`  csv:      ${csvRows.length} rows · G ${csvCounts.G} / A ${csvCounts.A} / R ${csvCounts.R}`);
+console.log(`  document: ${tableRows.length} table rows · G ${docGreen} / A ${docAmber} / R ${docRed}`);
+
+if (failures.length > 0) {
+  console.error(`\nFAIL — ${failures.length} problem(s):`);
+  for (const f of failures) console.error(`  - ${f}`);
+  process.exit(1);
+}
+console.log('\nPASS — registry, CSV and document agree on every count the reconciliation publishes.');
