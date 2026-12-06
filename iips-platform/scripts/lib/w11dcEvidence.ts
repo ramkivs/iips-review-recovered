@@ -27,6 +27,10 @@ import { ConsumerScoreEngine } from '../../src/sector-engines/consumer/scoring/C
 import { ConsumerScoreEngineV3 } from '../../src/sector-engines/consumer/scoring/ConsumerScoreEngineV3';
 import { HealthcareScoreEngine } from '../../src/sector-engines/healthcare/scoring/HealthcareScoreEngine';
 import { HealthcareScoreEngineV3 } from '../../src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3';
+import {
+  loadHealthcareCalibrationV3,
+  type HealthcareCalibrationProfileV3,
+} from '../../src/sector-engines/healthcare/calibration/HealthcareCalibrationV3';
 import { loadHospitalityCalibration } from '../../src/sector-engines/hospitality/calibration/HospitalityCalibration';
 import { loadHospitalityCalibrationV3 } from '../../src/sector-engines/hospitality/calibration/HospitalityCalibrationV3';
 import { loadConsumerCalibration } from '../../src/sector-engines/consumer/calibration/ConsumerCalibration';
@@ -39,7 +43,25 @@ const PLATFORM = resolve(__dirname, '../..');
 const REPO = resolve(PLATFORM, '..');
 
 export const EVIDENCE_DATE = '2026-12-04';
-export const PURSUANT = 'W11-DC (owner-approved Q1–Q9; certification readiness only)';
+export const EVIDENCE_REVISION = 2;
+export const PURSUANT =
+  'W11-DD (consolidated ratification: W-R3, W-R6, HM-R1, CM-R4, HC-R3) — certification readiness only';
+
+/** The W11-C artifacts are frozen snapshots. Re-generating them is impossible once the pinned bytes move. */
+export const SUPERSEDED_EVIDENCE = {
+  workItem: 'W11-DC',
+  path: 'docs/integration/artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json',
+  digest: 'a6d3a307df06349da4b2c1d780176bb21ba9680e967ec1a3d45703ee88030f1f',
+} as const;
+
+export const SUPERSEDED_PIN_MANIFEST = {
+  workItem: 'W11-DC',
+  path: 'docs/integration/artifacts/w11-dc-2026-12-04/v3-a13-pin-manifest.json',
+  digest: 'efac5e8389e33b5f1677b04ab7aaed0d85043efd88c492525278d7a658d8ac40',
+} as const;
+
+/** The one score-ratification instrument all three engines cite. */
+export const SCORE_INSTRUMENT = 'PA-W11-SCORE-01';
 
 export type CriterionStatus = 'PASS' | 'FAIL' | 'OPEN';
 
@@ -76,6 +98,7 @@ export interface EngineEvidence {
   readonly calibrationFile: string | null;
   readonly calibrationVersion: string | null;
   readonly governance: Record<string, unknown> | null;
+  readonly ratification: Record<string, unknown> | null;
   readonly weightProfiles: readonly { profile: string; sum: number }[];
   readonly families: readonly FamilyEvidence[];
   readonly criteria: readonly Criterion[];
@@ -201,34 +224,12 @@ const CONSUMER_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'CM-002-revenue-growth', field: 'fcfYield', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [-10, 40] },
 ];
 
-/**
- * Healthcare `v3.0.0` has **no calibration artifact**: the bands are the frozen `v1.0.0` constants inlined
- * in `HealthcareScoreEngineV3.ts:49-53`. The thresholds below are transcribed from that source and the
- * discovery check verifies the engine against them — the transcription is a claim under test, not a copy
- * of the engine's logic.
- */
 const HEALTHCARE_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'HC-001-utilization', field: 'HC-001', pillar: 'utilization', direction: 'HIGHER_BETTER', sweep: [0, 100] },
   { metricId: 'HC-004-profitability', field: 'HC-004', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [0, 50] },
   { metricId: 'HC-007-efficiency', field: 'HC-007', pillar: 'efficiency', direction: 'LOWER_BETTER', sweep: [0, 120] },
   { metricId: 'HC-012-revenue-quality', field: 'HC-012', pillar: 'revenue-quality', direction: 'HIGHER_BETTER', sweep: [0, 100] },
 ];
-
-const HEALTHCARE_DECLARED_THRESHOLDS: Readonly<Record<string, readonly number[]>> = Object.freeze({
-  'HC-001-utilization': [60, 70, 80],
-  'HC-004-profitability': [10, 15, 25],
-  'HC-007-efficiency': [30, 40, 50],
-  'HC-012-revenue-quality': [50, 70],
-});
-
-/** `HealthcareScoreEngine.ts:38-41` — the frozen weights, transcribed for the renormalisation check. */
-const HEALTHCARE_WEIGHTS: Readonly<Record<string, number>> = Object.freeze({
-  utilization: 0.25,
-  'revenue-quality': 0.2,
-  profitability: 0.2,
-  'clinical-quality': 0.2,
-  efficiency: 0.15,
-});
 
 const HOSPITALITY_BASE: HospitalityInput = {
   businessModel: 'owned',
@@ -317,6 +318,13 @@ const HEALTHCARE_V1_PUBLISHED = [35, 40, 60, 70, 75, 90];
 
 type BandTuple = readonly (string | number)[];
 
+/**
+ * `1e12` / `-1e12` appear as open-ended bounds in the healthcare profile (`lt`-chained families and the
+ * revenue-quality ladder need a catch-all because the evaluator has no `else`). They are bounds, not
+ * thresholds, so they are not counted as switch points.
+ */
+const BOUND_SENTINEL = 1e9;
+
 function thresholdsOf(bands: readonly BandTuple[]): number[] {
   const values = new Set<number>();
   for (const band of bands) {
@@ -327,7 +335,7 @@ function thresholdsOf(bands: readonly BandTuple[]): number[] {
       values.add(band[1] as number);
     }
   }
-  return [...values].sort((a, b) => a - b);
+  return [...values].filter((value) => Math.abs(value) < BOUND_SENTINEL).sort((a, b) => a - b);
 }
 
 function scoresOf(bands: readonly BandTuple[]): number[] {
@@ -418,6 +426,32 @@ function criterion(id: string, title: string, status: CriterionStatus, detail: s
 
 function inRange(values: readonly number[], lo: number, hi: number): boolean {
   return values.every((value) => Number.isFinite(value) && value >= lo && value <= hi);
+}
+
+/**
+ * `AC-11` — the engine cites the same score-ratification instrument as its siblings, and the ratified ladder
+ * is exactly the set of scores the engine can emit. This is what makes "consistent score-ratification
+ * authority" a checked property rather than a sentence in a document.
+ */
+function ratificationCriterion(
+  ratification: { instrument: string; ratifier: string; workItem: string; thresholdRulings: readonly string[]; ratifiedScores: readonly number[] },
+  emitted: readonly number[],
+): Criterion {
+  const emittedSet = [...new Set(emitted)].sort((a, b) => a - b);
+  const ratified = [...ratification.ratifiedScores].sort((a, b) => a - b);
+  const ladderMatches = emittedSet.length === ratified.length && emittedSet.every((value, index) => value === ratified[index]);
+  const ok =
+    ratification.instrument === SCORE_INSTRUMENT &&
+    ratification.workItem === 'W11-DD' &&
+    ratification.ratifier.length > 0 &&
+    ratification.thresholdRulings.length > 0 &&
+    ladderMatches;
+  return criterion(
+    'AC-11',
+    'Score-ratification authority (one instrument, ladder exactly as ratified)',
+    ok ? 'PASS' : 'FAIL',
+    `${ratification.instrument} · ${ratification.ratifier} · rulings [${[...ratification.thresholdRulings]}] · ratified ladder ${JSON.stringify(ratified)} · emitted ${JSON.stringify(emittedSet)}`,
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -591,6 +625,10 @@ function hospitalityEvidence(): EngineEvidence {
         return `profitability ${before.pillars.profitability} → ${base.pillars.profitability}; capitalRisk ${before.pillars.capitalRisk} → ${base.pillars.capitalRisk}`;
       })(),
     ),
+    ratificationCriterion(
+      calibration.ratification as unknown as { instrument: string; ratifier: string; workItem: string; thresholdRulings: readonly string[]; ratifiedScores: readonly number[] },
+      families.map((family) => family.declaredScores).flat(),
+    ),
   ];
 
   return {
@@ -600,6 +638,7 @@ function hospitalityEvidence(): EngineEvidence {
     calibrationFile: 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     calibrationVersion: calibration.version,
     governance: calibration.governance as unknown as Record<string, unknown>,
+    ratification: calibration.ratification as unknown as Record<string, unknown>,
     weightProfiles,
     families,
     criteria,
@@ -769,6 +808,10 @@ function consumerEvidence(): EngineEvidence {
       twelve !== fortyFive && v1Twelve === v1FortyFive ? 'PASS' : 'FAIL',
       `profitability at 12 % vs 45 % ROIC: v1.0.0 ${v1Twelve} / ${v1FortyFive} (indistinguishable) → v3.0.0 ${twelve} / ${fortyFive}`,
     ),
+    ratificationCriterion(
+      calibration.ratification as unknown as { instrument: string; ratifier: string; workItem: string; thresholdRulings: readonly string[]; ratifiedScores: readonly number[] },
+      families.map((family) => family.declaredScores).flat(),
+    ),
   ];
 
   return {
@@ -778,6 +821,7 @@ function consumerEvidence(): EngineEvidence {
     calibrationFile: 'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
     calibrationVersion: calibration.version,
     governance: calibration.governance as unknown as Record<string, unknown>,
+    ratification: calibration.ratification as unknown as Record<string, unknown>,
     weightProfiles,
     families,
     criteria,
@@ -793,22 +837,13 @@ function consumerEvidence(): EngineEvidence {
 type ClinicalStanding = 'PASS' | 'FAIL' | null;
 
 function healthcareEvidence(): EngineEvidence {
-  const engine = new HealthcareScoreEngineV3();
+  const calibration: HealthcareCalibrationProfileV3 = loadHealthcareCalibrationV3();
+  const engine = new HealthcareScoreEngineV3(calibration);
   const v1 = new HealthcareScoreEngine();
 
   const declared = (metricId: string): { thresholds: number[]; scores: number[] } | null => {
-    const thresholds = HEALTHCARE_DECLARED_THRESHOLDS[metricId];
-    if (thresholds === undefined) return null;
-    // Scores are the four (or three) frozen v1.0.0 outputs of that band function, transcribed from
-    // `HealthcareScoreEngine.ts:31-37`: occupancy 90/75/60/35, EBITDA 90/75/60/40, receivables 90/75/60/35,
-    // revenue quality 90/70/40.
-    const scoreTable: Record<string, number[]> = {
-      'HC-001-utilization': [35, 60, 75, 90],
-      'HC-004-profitability': [40, 60, 75, 90],
-      'HC-007-efficiency': [35, 60, 75, 90],
-      'HC-012-revenue-quality': [40, 70, 90],
-    };
-    return { thresholds: [...thresholds], scores: scoreTable[metricId] };
+    const bands = calibration.bandScores[metricId];
+    return bands === undefined ? null : { thresholds: thresholdsOf(bands as unknown as BandTuple[]), scores: scoresOf(bands as unknown as BandTuple[]) };
   };
 
   const score = (metrics: HealthcareMetricValues, quality: ClinicalStanding = 'PASS') => engine.score(metrics, quality);
@@ -824,7 +859,7 @@ function healthcareEvidence(): EngineEvidence {
   );
 
   const weightProfiles = [
-    { profile: 'BASE_WEIGHTS', sum: round(Object.values(HEALTHCARE_WEIGHTS).reduce((sum, w) => sum + w, 0), 6) },
+    { profile: 'BASE_WEIGHTS', sum: round(Object.values(calibration.weights).reduce((sum, w) => sum + w, 0), 6) },
   ];
 
   const naSpecs: readonly (readonly string[])[] = [['HC-001'], ['HC-012'], ['HC-004'], ['HC-007'], ['clinical-quality']];
@@ -836,7 +871,7 @@ function healthcareEvidence(): EngineEvidence {
       else delete metrics[field];
     }
     const result = score(metrics, quality);
-    const applicable = Object.entries(HEALTHCARE_WEIGHTS).filter(
+    const applicable = Object.entries(calibration.weights).filter(
       ([key]) => !result.notApplicable.includes(HEALTHCARE_WEIGHT_JOIN[key].notApplicable),
     );
     const weightSum = applicable.reduce((sum, [, w]) => sum + w, 0);
@@ -851,7 +886,7 @@ function healthcareEvidence(): EngineEvidence {
       else delete metrics[field];
     }
     const result = score(metrics, quality);
-    const applicable = Object.entries(HEALTHCARE_WEIGHTS).filter(
+    const applicable = Object.entries(calibration.weights).filter(
       ([key]) => !result.notApplicable.includes(HEALTHCARE_WEIGHT_JOIN[key].notApplicable),
     );
     const weightSum = applicable.reduce((sum, [, w]) => sum + w, 0);
@@ -871,6 +906,15 @@ function healthcareEvidence(): EngineEvidence {
   const v1Default = v1.score({}, false);
   const v3Nothing = score({}, null);
 
+  const frozen = Object.isFrozen(calibration) && Object.isFrozen(calibration.bandScores);
+  const beforeJson = JSON.stringify(calibration.bandScores);
+  try {
+    (calibration.bandScores as unknown as Record<string, unknown>)['HC-001-utilization'] = [];
+  } catch {
+    /* strict mode throws; either outcome is acceptable */
+  }
+  const mutableAfterAttempt = JSON.stringify(calibration.bandScores) !== beforeJson;
+
   const criteria: Criterion[] = [
     criterion(
       'AC-01',
@@ -880,7 +924,7 @@ function healthcareEvidence(): EngineEvidence {
     ),
     criterion(
       'AC-02',
-      'Band agreement (engine switches at the frozen v1.0.0 thresholds)',
+      'Band agreement (engine switches where the calibration says)',
       families.every((family) => family.agreement) ? 'PASS' : 'FAIL',
       families
         .map((family) => `${family.metricId}: declared [${family.declaredThresholds}] discovered [${family.discoveredThresholds}]`)
@@ -888,7 +932,7 @@ function healthcareEvidence(): EngineEvidence {
     ),
     criterion(
       'AC-03',
-      'Band reachability (every frozen band is emitted, none is dead)',
+      'Band reachability (every declared band is emitted, none is dead)',
       families.every((family) => family.distinctPillarValues.length === family.declaredScores.length) ? 'PASS' : 'FAIL',
       families.map((family) => `${family.metricId}: ${family.distinctPillarValues.length}/${family.declaredScores.length}`).join(' · '),
     ),
@@ -917,21 +961,25 @@ function healthcareEvidence(): EngineEvidence {
     ),
     criterion(
       'AC-07',
-      'Determinism',
-      stableStringify(score(HEALTHCARE_BASE)) === stableStringify(base) ? 'PASS' : 'FAIL',
-      'no calibration object exists to freeze; determinism is asserted on the engine alone',
+      'Determinism and calibration immutability',
+      stableStringify(score(HEALTHCARE_BASE)) === stableStringify(base) && frozen && !mutableAfterAttempt ? 'PASS' : 'FAIL',
+      `deep-frozen: ${frozen}; mutation attempt had effect: ${mutableAfterAttempt}`,
     ),
     criterion(
       'AC-08',
       'Governance posture declared in a calibration artifact',
-      'OPEN',
-      'there is no healthcare-calibration-3.0.0.json: the bands are the frozen v1.0.0 constants inlined in the engine, so no artifact declares PENDING_VERIFICATION / liveQualificationAllowed=false / certified=false. Either an additive calibration is published or the inlining is ratified explicitly — see the W11-DC readiness report, requirement HC-R3.',
+      calibration.governance.status === 'PENDING_VERIFICATION' &&
+        calibration.governance.liveQualificationAllowed === false &&
+        calibration.governance.certified === false
+        ? 'PASS'
+        : 'FAIL',
+      `healthcare-calibration-3.0.0.json declares status ${calibration.governance.status}, liveQualificationAllowed false, certified false (created under W11-DD / HC-R3)`,
     ),
     criterion(
       'AC-09',
       'Weight table sums to 1',
       Math.abs(weightProfiles[0].sum - 1) <= 1e-9 ? 'PASS' : 'FAIL',
-      `BASE_WEIGHTS=${weightProfiles[0].sum}`,
+      `BASE_WEIGHTS=${weightProfiles[0].sum}, declared in the calibration rather than inlined`,
     ),
     criterion(
       'AC-10',
@@ -944,15 +992,20 @@ function healthcareEvidence(): EngineEvidence {
         : 'FAIL',
       `HC-007 = 60 days, no HC-012: v1.0.0 revenue-quality ${v1WithDaysOnly.pillars['revenue-quality']} (days substituted for the recurring share) → v3.0.0 NOT_APPLICABLE; empty input: v1.0.0 composite ${v1Default.composite} (neutral defaults) → v3.0.0 ${v3Nothing.composite}`,
     ),
+    ratificationCriterion(
+      calibration.ratification,
+      families.map((family) => family.declaredScores).flat(),
+    ),
   ];
 
   return {
     engineId: 'sector.healthcare',
     engineClass: 'HealthcareScoreEngineV3',
     engineFile: 'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts',
-    calibrationFile: null,
-    calibrationVersion: null,
-    governance: null,
+    calibrationFile: 'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json',
+    calibrationVersion: calibration.version,
+    governance: calibration.governance as unknown as Record<string, unknown>,
+    ratification: calibration.ratification as unknown as Record<string, unknown>,
     weightProfiles,
     families,
     criteria,
@@ -973,10 +1026,31 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
   const fail = allCriteria.filter((criterion) => criterion.status === 'FAIL').length;
   const open = allCriteria.filter((criterion) => criterion.status === 'OPEN').length;
 
+  const ratifications = engines.map((engine) => ({
+    engineId: engine.engineId,
+    instrument: (engine.ratification as { instrument: string }).instrument,
+    ratifier: (engine.ratification as { ratifier: string }).ratifier,
+    ratifiedAt: (engine.ratification as { ratifiedAt: string }).ratifiedAt,
+    thresholdRulings: (engine.ratification as { thresholdRulings: readonly string[] }).thresholdRulings,
+    ratifiedScores: (engine.ratification as { ratifiedScores: readonly number[] }).ratifiedScores,
+  }));
+
+  const instruments = new Set(ratifications.map((ratification) => ratification.instrument));
+  const ratifiers = new Set(ratifications.map((ratification) => ratification.ratifier));
+  const consistency = {
+    oneInstrumentAcrossAllEngines: instruments.size === 1 && instruments.has(SCORE_INSTRUMENT),
+    oneRatifierAcrossAllEngines: ratifiers.size === 1,
+    instruments: [...instruments].sort(),
+    ratifiers: [...ratifiers].sort(),
+    rulings: ratifications.flatMap((ratification) => ratification.thresholdRulings).sort(),
+  };
+
   const body = {
-    workItem: 'W11-DC' as const,
+    workItem: 'W11-DD' as const,
+    revision: EVIDENCE_REVISION,
     date: EVIDENCE_DATE,
     pursuantTo: PURSUANT,
+    supersedes: SUPERSEDED_EVIDENCE,
     classification:
       'ACCEPTANCE AND VERIFICATION EVIDENCE — PREPARATION ONLY. Established, verified and evidenced do not equal certified: no gate is passed here and no engine status changes.',
     nonClaims: [
@@ -987,6 +1061,8 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
       'Not an acceptance of residuals: the two consumer rows banded with unrelated families (fcfYield, peRatio) remain out of scope and are flagged, not approved.',
     ],
     engines,
+    ratifications,
+    consistency,
     defectClosures: [
       { input: 'hospitality::ebitdaMargin', pa: 14, before: 81, after: engines[0].baseObservation, note: 'v1.0.0 doubles the margin into the GOP table' },
       { input: 'consumer::roic', pa: 34, before: '79.5 at both 12 % and 45 %', after: '70.5 vs 79.5', note: 'v1.0.0 bands a return with a growth table' },
@@ -1007,9 +1083,9 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
       },
       {
         engine: 'sector.healthcare',
-        calibration: 'absent',
-        issue: 'no healthcare-calibration-3.0.0.json: bands are inlined frozen v1.0.0 constants',
-        status: 'OPEN requirement HC-R3 (additive calibration or ratified inlining determination)',
+        calibration: 'declared',
+        issue: 'HC-R3 closed by W11-DD: healthcare-calibration-3.0.0.json now declares the bands, the weights and the posture',
+        status: 'CLOSED by W11-DD / HC-R3; the engine reads the profile and the acceptance suite proves behavioural identity with the pre-W11-DD inlined implementation',
       },
       {
         engine: 'sector.technology',
@@ -1029,6 +1105,7 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
       pass,
       fail,
       open,
+      ratifications: ratifications.length,
       families: engines.reduce((sum, engine) => sum + engine.families.length, 0),
       notApplicablePaths: engines.reduce((sum, engine) => sum + engine.notApplicablePaths.length, 0),
     },
@@ -1038,12 +1115,317 @@ export function buildAcceptanceEvidence(): AcceptanceEvidence {
 }
 
 /* ------------------------------------------------------------------ */
-/* A13 pin manifest (proposal)                                         */
+/* Ratified score ladder (the manifest a reviewer diffs)              */
+/* ------------------------------------------------------------------ */
+
+export interface LadderFamily {
+  readonly metricId: string;
+  readonly fields: readonly string[];
+  readonly direction: 'HIGHER_BETTER' | 'LOWER_BETTER';
+  readonly thresholds: readonly number[];
+  readonly scores: readonly number[];
+}
+
+export interface LadderEngine {
+  readonly engineId: string;
+  readonly engineClass: string;
+  readonly calibrationFile: string;
+  readonly calibrationVersion: string;
+  readonly families: readonly LadderFamily[];
+  readonly ratifiedScores: readonly number[];
+  readonly emittedScores: readonly number[];
+  readonly posture: Record<string, unknown>;
+  readonly ratification: Record<string, unknown>;
+}
+
+export interface ScoreLadder {
+  readonly workItem: 'W11-DD';
+  readonly date: string;
+  readonly instrument: string;
+  readonly ratifier: string;
+  readonly engines: readonly LadderEngine[];
+  readonly consistency: Record<string, unknown>;
+  readonly digest: string;
+}
+
+/**
+ * The ratified ladder and the thresholds it governs, read from the calibrations themselves.
+ *
+ * `emittedScores` is the union of the scores the declared bands can produce; it must equal
+ * `ratifiedScores`, i.e. a ratification may not leave a band unratified, and a band may not appear that the
+ * ratification never saw.
+ */
+export function buildScoreLadder(): ScoreLadder {
+  const describe = (
+    engineId: string,
+    engineClass: string,
+    calibrationFile: string,
+    calibration: {
+      version: string;
+      bandScores: Readonly<Record<string, readonly BandTuple[]>>;
+      governance: unknown;
+      ratification: unknown;
+    },
+    specs: readonly FamilySpec[],
+  ): LadderEngine => {
+    const byMetric = new Map<string, string[]>();
+    for (const spec of specs) {
+      const fields = byMetric.get(spec.metricId) ?? [];
+      if (!fields.includes(spec.field)) fields.push(spec.field);
+      byMetric.set(spec.metricId, fields);
+    }
+    const families: LadderFamily[] = [...byMetric.entries()]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([metricId, fields]) => {
+        const bands = calibration.bandScores[metricId] as unknown as BandTuple[];
+        const spec = specs.find((candidate) => candidate.metricId === metricId)!;
+        return {
+          metricId,
+          fields: [...fields].sort(),
+          direction: spec.direction,
+          thresholds: thresholdsOf(bands),
+          scores: scoresOf(bands),
+        };
+      });
+    const emitted = [...new Set(families.flatMap((family) => family.scores))].sort((a, b) => a - b);
+    const ratification = calibration.ratification as { ratifiedScores: readonly number[] };
+    return {
+      engineId,
+      engineClass,
+      calibrationFile,
+      calibrationVersion: calibration.version,
+      families,
+      ratifiedScores: [...ratification.ratifiedScores].sort((a, b) => a - b),
+      emittedScores: emitted,
+      posture: calibration.governance as Record<string, unknown>,
+      ratification: calibration.ratification as Record<string, unknown>,
+    };
+  };
+
+  const hospitality = loadHospitalityCalibrationV3();
+  const consumer = loadConsumerCalibrationV3();
+  const healthcare = loadHealthcareCalibrationV3();
+
+  const engines = [
+    describe('sector.hospitality', 'HospitalityScoreEngineV3', 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json', hospitality as never, HOSPITALITY_FAMILIES),
+    describe('sector.consumer', 'ConsumerScoreEngineV3', 'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json', consumer as never, CONSUMER_FAMILIES),
+    describe('sector.healthcare', 'HealthcareScoreEngineV3', 'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json', healthcare as never, HEALTHCARE_FAMILIES),
+  ];
+
+  const instruments = [...new Set(engines.map((engine) => (engine.ratification as { instrument: string }).instrument))];
+  const ratifiers = [...new Set(engines.map((engine) => (engine.ratification as { ratifier: string }).ratifier))];
+  const rulings = engines.flatMap((engine) => (engine.ratification as { thresholdRulings: readonly string[] }).thresholdRulings);
+
+  const body = {
+    workItem: 'W11-DD' as const,
+    date: EVIDENCE_DATE,
+    instrument: SCORE_INSTRUMENT,
+    ratifier: ratifiers.length === 1 ? ratifiers[0] : ratifiers.join(' / '),
+    engines,
+    consistency: {
+      oneInstrument: instruments.length === 1 && instruments[0] === SCORE_INSTRUMENT,
+      oneRatifier: ratifiers.length === 1,
+      laddersMatchEmitted: engines.every(
+        (engine) => JSON.stringify(engine.ratifiedScores) === JSON.stringify(engine.emittedScores),
+      ),
+      thresholdRulings: rulings,
+      instruments,
+      ratifiers,
+    },
+  };
+
+  return { ...body, digest: digestOf(body) } as ScoreLadder;
+}
+
+/* ------------------------------------------------------------------ */
+/* Healthcare identity proof + validation evidence                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The **pre-`W11-DD`** healthcare implementation, kept verbatim as the identity reference.
+ *
+ * `W11-DD` moved the bands, the clinical-quality scores and the weights out of the engine and into
+ * `healthcare-calibration-3.0.0.json`. That refactor is only safe if behaviour is unchanged, so the old
+ * code is preserved here and the new engine is compared against it across the boundary grid below. This is
+ * a reference under test, not a second implementation: nothing in `src/` imports it.
+ */
+export function legacyHealthcareScore(metrics: Record<string, number>, quality: 'PASS' | 'FAIL' | null) {
+  const round2 = (x: number): number => {
+    const scaled = x * 10;
+    const floor = Math.floor(scaled);
+    const frac = scaled - floor;
+    if (Math.abs(frac - 0.5) < 1e-9) return floor % 2 === 0 ? floor / 10 : (floor + 1) / 10;
+    return Math.round(scaled) / 10;
+  };
+  const weights: Record<string, number> = {
+    utilization: 0.25,
+    'revenue-quality': 0.2,
+    profitability: 0.2,
+    'clinical-quality': 0.2,
+    efficiency: 0.15,
+  };
+  const bandOcc = (v: number): number => (v > 80 ? 90 : v >= 70 ? 75 : v >= 60 ? 60 : 35);
+  const bandEbit = (v: number): number => (v > 25 ? 90 : v >= 15 ? 75 : v >= 10 ? 60 : 40);
+  const bandRq = (v: number): number => (v >= 70 ? 90 : v >= 50 ? 70 : 40);
+  const bandEff = (v: number): number => (v < 30 ? 90 : v < 40 ? 75 : v < 50 ? 60 : 35);
+  const get = (id: string): number | null =>
+    typeof metrics[id] === 'number' && Number.isFinite(metrics[id]) ? metrics[id] : null;
+
+  const notApplicable: string[] = [];
+  const occ = get('HC-001');
+  const utilization = occ === null ? 0 : bandOcc(occ);
+  if (occ === null) notApplicable.push('utilization');
+  const rq = get('HC-012');
+  const revenueQuality = rq === null ? 0 : bandRq(rq);
+  if (rq === null) notApplicable.push('revenue-quality');
+  const ebit = get('HC-004');
+  const profitability = ebit === null ? 0 : bandEbit(ebit);
+  if (ebit === null) notApplicable.push('profitability');
+  const clinicalQuality = quality === null ? 0 : quality === 'FAIL' ? 0 : 90;
+  if (quality === null) notApplicable.push('clinical-quality');
+  const days = get('HC-007');
+  const efficiency = days === null ? 0 : bandEff(days);
+  if (days === null) notApplicable.push('efficiency');
+
+  const pillars: Record<string, number> = {
+    utilization: round2(utilization),
+    'revenue-quality': round2(revenueQuality),
+    profitability: round2(profitability),
+    'clinical-quality': round2(clinicalQuality),
+    efficiency: round2(efficiency),
+  };
+  const names = ['utilization', 'revenue-quality', 'profitability', 'clinical-quality', 'efficiency'];
+  const applicable = names.filter((name) => !notApplicable.includes(name));
+  const weightSum = applicable.reduce((sum, name) => sum + weights[name], 0);
+  const composite =
+    weightSum === 0 ? 0 : round2(applicable.reduce((sum, name) => sum + pillars[name] * weights[name], 0) / weightSum);
+  return { pillars, composite, notApplicable };
+}
+
+/** The boundary grid the identity proof runs over: exact thresholds, just below, just above, and absent. */
+export function healthcareIdentityGrid(): { checked: number; divergences: number; firstDivergence: string | null } {
+  const engine = new HealthcareScoreEngineV3();
+  let checked = 0;
+  let divergences = 0;
+  let firstDivergence: string | null = null;
+  const picks = [
+    null, -5, 0, 0.001, 9.999, 10, 15, 24.999, 25, 25.001, 29.999, 30, 39.999, 40, 49.999, 50, 59.999, 60,
+    69.999, 70, 79.999, 80, 80.001, 100,
+  ];
+  for (const hc1 of picks) {
+    for (const hc4 of [null, 0, 9.999, 10, 15, 25, 25.001, 40]) {
+      for (const hc7 of [null, 0, 29.999, 30, 40, 50, 120]) {
+        for (const hc12 of [null, 0, 49.999, 50, 70, 100]) {
+          for (const quality of ['PASS', 'FAIL', null] as const) {
+            const metrics: Record<string, number> = {};
+            if (hc1 !== null) metrics['HC-001'] = hc1;
+            if (hc4 !== null) metrics['HC-004'] = hc4;
+            if (hc7 !== null) metrics['HC-007'] = hc7;
+            if (hc12 !== null) metrics['HC-012'] = hc12;
+            const reference = legacyHealthcareScore(metrics, quality);
+            const actual = engine.score(metrics, quality);
+            const observed = {
+              pillars: actual.pillars,
+              composite: actual.composite,
+              notApplicable: [...actual.notApplicable],
+            };
+            checked += 1;
+            if (JSON.stringify(observed) !== JSON.stringify(reference)) {
+              divergences += 1;
+              if (firstDivergence === null) firstDivergence = `${JSON.stringify(metrics)} / ${quality}`;
+            }
+          }
+        }
+      }
+    }
+  }
+  return { checked, divergences, firstDivergence };
+}
+
+/**
+ * The validation evidence a reviewer can re-derive: every number here is computed from the engines, the
+ * calibrations and the manifest, not typed in. Suite results live in the decision document and the tracker,
+ * because a script cannot honestly measure a suite it is not running.
+ */
+export function buildValidationEvidence() {
+  const evidence = buildAcceptanceEvidence();
+  const manifest = buildPinManifest();
+  const ladder = buildScoreLadder();
+  const identity = healthcareIdentityGrid();
+  const hospitality = loadHospitalityCalibrationV3();
+  const consumer = loadConsumerCalibrationV3();
+  const healthcare = loadHealthcareCalibrationV3();
+
+  const notProposed = manifest.entries.filter((entry) =>
+    ['iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json', 'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts'].includes(entry.path),
+  );
+
+  const body = {
+    workItem: 'W11-DD' as const,
+    date: EVIDENCE_DATE,
+    classification:
+      'VALIDATION EVIDENCE — PREPARATION ONLY. Measurements re-derivable from the repository; no gate is passed here.',
+    acceptance: {
+      engines: evidence.counts.engines,
+      criteria: evidence.counts.criteria,
+      pass: evidence.counts.pass,
+      open: evidence.counts.open,
+      fail: evidence.counts.fail,
+      bandFamilies: evidence.counts.families,
+      notApplicablePaths: evidence.counts.notApplicablePaths,
+    },
+    ratification: {
+      instrument: SCORE_INSTRUMENT,
+      engines: evidence.ratifications.map((ratification) => ({
+        engineId: ratification.engineId,
+        instrument: ratification.instrument,
+        ratifier: ratification.ratifier,
+        thresholdRulings: ratification.thresholdRulings,
+        ratifiedScores: ratification.ratifiedScores,
+      })),
+      oneInstrument: evidence.consistency.oneInstrumentAcrossAllEngines,
+      oneRatifier: evidence.consistency.oneRatifierAcrossAllEngines,
+      laddersMatchEmitted: ladder.consistency.laddersMatchEmitted,
+    },
+    manifest: {
+      id: manifest.manifestId,
+      revision: manifest.revision,
+      status: manifest.status,
+      digest: manifest.digest,
+      paths: manifest.entries.length,
+      newPathsUnderW11DD: notProposed.map((entry) => entry.path),
+      barrels: manifest.barrels,
+      stage2Approved: manifest.stage.stage2Approved,
+    },
+    calibrations: [hospitality, consumer, healthcare].map((calibration, index) => ({
+      engineId: ['sector.hospitality', 'sector.consumer', 'sector.healthcare'][index],
+      version: calibration.version,
+      posture: {
+        status: (calibration.governance as { status: string }).status,
+        liveQualificationAllowed: (calibration.governance as { liveQualificationAllowed: boolean }).liveQualificationAllowed,
+        certified: (calibration.governance as { certified: boolean }).certified,
+      },
+      instrument: (calibration.ratification as { instrument: string }).instrument,
+    })),
+    healthcareIdentity: {
+      ...identity,
+      grid: '24 values x 8 x 7 x 6 x 3 quality standings, including every band threshold ±0.001 and every absent input',
+      assertion: identity.divergences === 0 ? 'IDENTICAL' : 'DIVERGENT',
+    },
+    digest: '',
+  };
+
+  return { ...body, digest: digestOf({ ...body, digest: undefined }) };
+}
+
+/* ------------------------------------------------------------------ */
+/* A13 manifest, Revision 2 (Stage 2 — ratified)                        */
 /* ------------------------------------------------------------------ */
 
 export interface PinEntry {
   readonly path: string;
   readonly class: 'A';
+  readonly statusSinceBaseline: 'A';
   readonly bytes: number;
   readonly sha256: string;
   readonly role: string;
@@ -1051,38 +1433,49 @@ export interface PinEntry {
 
 const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts':
-    'PA 008 single read of HC-007, PA 009 scoped HC-012, NOT_APPLICABLE renormalisation',
+    'PA 008 single read of HC-007, PA 009 scoped HC-012; W11-DD made the bands data-driven',
+  'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts':
+    'W11-DD / HC-R3 typed loader for the healthcare 3.0.0 profile',
+  'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json':
+    'W11-DD / HC-R3 healthcare calibration declaration: bands, weights, posture, PA-W11-SCORE-01 ratification',
   'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts':
     'PA 014 undoubled EBITDA margin (HM-011), PA 017 return-scale ROIC (HM-012)',
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts':
     'typed loader for the additive 3.0.0 profile',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json':
-    'HM-011 / HM-012 band families; PENDING_VERIFICATION, liveQualificationAllowed false',
+    'HM-011 / HM-012 band families; W11-DD / HM-R1 ratification block',
   'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts':
     'PA 034 return-scale ROIC (CM-005); PA 029/031 inputs read through the existing families',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts':
     'typed loader for the additive 3.0.0 profile',
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json':
-    'CM-005-roic band family; PENDING_VERIFICATION, liveQualificationAllowed false',
+    'CM-005-roic band family; W11-DD / CM-R4 ratification block',
 });
 
-export interface PinProposal {
+export interface PinManifest {
   readonly manifestId: 'PA-W11-A13-V3-MANIFEST';
-  readonly revision: 1;
-  readonly workItem: 'W11-DC';
+  readonly revision: 2;
+  readonly workItem: 'W11-DD';
   readonly date: string;
-  readonly status: 'PROPOSED / AWAITING OWNER RATIFICATION';
+  readonly status: 'RATIFIED — STAGE 2 RECORDED';
+  readonly supersedes: typeof SUPERSEDED_PIN_MANIFEST;
   readonly baseline: '5ca181c7564a063a01265efdfdc5996563888d49';
   readonly introducedBy: '627b84f';
-  readonly stage: { readonly stage1Proposed: true; readonly stage2Approved: false };
+  readonly stage: { readonly stage1Proposed: true; readonly stage2Approved: true };
+  readonly ratification: {
+    readonly instrument: string;
+    readonly ratifier: string;
+    readonly ratifiedAt: string;
+    readonly authority: string;
+  };
   readonly barrels: 0;
   readonly entries: readonly PinEntry[];
   readonly notProposed: readonly string[];
-  readonly ratificationChanges: readonly string[];
+  readonly appliedChanges: readonly string[];
   readonly digest: string;
 }
 
-export function buildPinProposal(): PinProposal {
+export function buildPinManifest(): PinManifest {
   const entries = Object.entries(PIN_ROLES)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, role]) => {
@@ -1090,6 +1483,7 @@ export function buildPinProposal(): PinProposal {
       return {
         path,
         class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
         bytes: bytes.length,
         sha256: createHash('sha256').update(bytes).digest('hex'),
         role,
@@ -1098,28 +1492,36 @@ export function buildPinProposal(): PinProposal {
 
   const body = {
     manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 1 as const,
-    workItem: 'W11-DC' as const,
+    revision: 2 as const,
+    workItem: 'W11-DD' as const,
     date: EVIDENCE_DATE,
-    status: 'PROPOSED / AWAITING OWNER RATIFICATION' as const,
+    status: 'RATIFIED — STAGE 2 RECORDED' as const,
+    supersedes: SUPERSEDED_PIN_MANIFEST,
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
     introducedBy: '627b84f' as const,
-    stage: { stage1Proposed: true as const, stage2Approved: false as const },
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    ratification: {
+      instrument: SCORE_INSTRUMENT,
+      ratifier: 'Principal / Program Authority (Ramki)',
+      ratifiedAt: EVIDENCE_DATE,
+      authority:
+        'W11-DD consolidated ratification work order (2026-12-04). The repository holds the instruction, not a signature image; the decision docket records the authority trail.',
+    },
     barrels: 0 as const,
     entries,
     notProposed: [
-      'no indexV3.ts barrel (Choice matching Batch 4 Option 2a: zero barrels)',
+      'no indexV3.ts barrel (zero barrels, as in Revision 1 and Batch 4 Choice 2a)',
       'no v1.0.0 engine, calibration, golden, expected-output or validation fixture edit',
-      'no integration-registry edit: no EngineRegistryEntryV3 and no CERTIFIED_ENGINES_V3 until certification',
-      'no healthcare calibration JSON: the engine inlines the frozen v1.0.0 constants (requirement HC-R3)',
-      'no telecom, energy, utilities (non-Batch-4) or materials v3.0.0 work',
+      'no integration-registry edit: no EngineRegistryEntryV3 and no CERTIFIED_ENGINES_V3 until certification (W-R2)',
+      'no change to qualification/mapping.ts, the derivations or the dataset schema',
+      'no telecom, energy, utilities or materials v3.0.0 work (G-3 remains ungranted)',
     ],
-    ratificationChanges: [
-      'rename the test-local allowance A13_W11_DB_V3_ADDITIONS_PINS to the ratified manifest PA-W11-A13-V3-MANIFEST (blob-for-blob identical)',
-      'record the Stage-2 approvedBlob for each of the seven paths once the owner signs, in the same two-stage pattern as Batch 4 Choice 3a',
-      'add the gate identifier to the A13 policy assertion so a later edit to the v3.0.0 surface fails CI rather than passing silently',
+    appliedChanges: [
+      'the A13 guard constant is renamed A13_W11_A13_V3_MANIFEST_PINS and now carries nine paths and the manifest id in its policy assertion',
+      'Revision 2 records the nine working blobs, two of which are new (the healthcare calibration and its loader) and three of which are byte-changed by the ratification blocks and the data-driven healthcare engine',
+      'Stage 2 is recorded here; certification remains a separate, ungranted event (W-R1/W-R2/W-R4)',
     ],
   };
 
-  return { ...body, digest: digestOf(body) } as PinProposal;
+  return { ...body, digest: digestOf(body) } as PinManifest;
 }

@@ -23,8 +23,21 @@ export interface CalibrationGovernanceV3 {
   readonly bandScoreBasis: string;
 }
 
+export interface CalibrationRatificationV3 {
+  readonly instrument: string;
+  readonly ratifier: string;
+  readonly ratifiedAt: string;
+  readonly workItem: string;
+  readonly scope: string;
+  readonly ladderBasis: string;
+  readonly ratifiedScores: readonly number[];
+  readonly thresholdRulings: readonly string[];
+  readonly declaration: string;
+}
+
 export interface HospitalityCalibrationProfileV3 extends HospitalityCalibrationProfile {
   readonly governance: CalibrationGovernanceV3;
+  readonly ratification: CalibrationRatificationV3;
 }
 
 export function loadHospitalityCalibrationV3(): HospitalityCalibrationProfileV3 {
@@ -36,6 +49,7 @@ export function loadHospitalityCalibrationV3(): HospitalityCalibrationProfileV3 
     businessModels: Record<string, BusinessModelProfile>;
     verdictMapping: VerdictBand[];
     governance: CalibrationGovernanceV3;
+    ratification: CalibrationRatificationV3;
   };
   return deepFreeze({
     profileId: p.profile,
@@ -45,5 +59,6 @@ export function loadHospitalityCalibrationV3(): HospitalityCalibrationProfileV3 
     businessModels: p.businessModels,
     verdictMapping: p.verdictMapping,
     governance: p.governance,
+    ratification: p.ratification,
   }) as HospitalityCalibrationProfileV3;
 }

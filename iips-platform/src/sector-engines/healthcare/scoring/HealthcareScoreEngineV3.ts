@@ -1,7 +1,7 @@
 /**
- * Healthcare Score Engine v3.0.0 (W11-DB) — the PA 008 / PA 009 corrections.
+ * Healthcare Score Engine v3.0.0 (W11-DB corrections, W11-DD calibration declaration).
  *
- * What changed against v1.0.0, and why (W11-DA-B5 report §3.1/§3.2):
+ * What changed against `v1.0.0`, and why (both defects are recorded in the W11-DA-B5 report §3.1/§3.2):
  *  - `HC-007` is read **once**, as trade-receivable days, by the efficiency pillar only. v1.0.0 read the
  *    same number in two opposite directions and also let it substitute for `HC-012`, so one observation
  *    could not satisfy both.
@@ -10,11 +10,23 @@
  *  - A missing pillar is dropped and renormalised instead of taking a neutral default (v1.0.0 used
  *    occupancy 75, revenue quality 55, profitability 60, efficiency 60, clinical quality 90).
  *
- * Bands are the frozen v1.0.0 thresholds, unchanged: `bandEff` already ordered days correctly
- * (<30 / <40 / <50 → 90 / 75 / 60 / 35). Only the double read is removed, so no new score value is
- * invented. v1.0.0 is untouched and remains the live frozen engine; this file is additive.
+ * What changed in `W11-DD` (`HC-R3`): the band tables, the two clinical-quality scores and the pillar
+ * weights moved out of this file and into `healthcare-calibration-3.0.0.json`, read through the typed
+ * loader. Nothing else moved: every threshold and every score is the frozen `v1.0.0` constant, the
+ * evaluation order is the same (`gt` strict, `lt` strict, `range` inclusive), and the acceptance suite
+ * proves behavioural identity against the pre-`W11-DD` inlined implementation across a dense sweep.
+ * The constructor's default keeps every existing caller working unchanged.
+ *
+ * `v1.0.0` is untouched and remains the live frozen engine; this file is additive and its calibration is
+ * `PENDING_VERIFICATION` with `liveQualificationAllowed: false`. Score ratification (`PA-W11-SCORE-01`) is
+ * a separate field on the calibration and does not lift that posture.
  */
 import type { HealthcareMetricValues } from '../metrics/HealthcareMetrics';
+import {
+  loadHealthcareCalibrationV3,
+  type HealthcareBandTuple,
+  type HealthcareCalibrationProfileV3,
+} from '../calibration/HealthcareCalibrationV3';
 
 export type ClinicalQualityStanding = 'PASS' | 'FAIL' | null;
 
@@ -34,6 +46,7 @@ export interface HealthcareScoreResultV3 {
   notApplicable: readonly string[];
 }
 
+/** Round-half-to-even at one decimal, the frozen v1.0.0 basis. */
 function roundHalfEven(x: number): number {
   const scaled = x * 10;
   const floor = Math.floor(scaled);
@@ -45,22 +58,12 @@ function roundHalfEven(x: number): number {
 }
 const r2 = roundHalfEven;
 
-function bandOcc(v: number): number { if (v > 80) return 90; if (v >= 70) return 75; if (v >= 60) return 60; return 35; }
-function bandEbit(v: number): number { if (v > 25) return 90; if (v >= 15) return 75; if (v >= 10) return 60; return 40; }
-/** Revenue quality: recurring-revenue share (HC-012) only. */
-function bandRevenueQuality(v: number): number { if (v >= 70) return 90; if (v >= 50) return 70; return 40; }
-/** Efficiency: trade-receivable days (HC-007), lower is better. Thresholds unchanged. */
-function bandEff(v: number): number { if (v < 30) return 90; if (v < 40) return 75; if (v < 50) return 60; return 35; }
-
-const BASE_WEIGHTS = {
-  utilization: 0.25,
-  'revenue-quality': 0.20,
-  profitability: 0.20,
-  'clinical-quality': 0.20,
-  efficiency: 0.15,
-} as const;
+const PILLARS = ['utilization', 'revenue-quality', 'profitability', 'clinical-quality', 'efficiency'] as const;
+type PillarName = (typeof PILLARS)[number];
 
 export class HealthcareScoreEngineV3 {
+  constructor(private readonly calibration: HealthcareCalibrationProfileV3 = loadHealthcareCalibrationV3()) {}
+
   /**
    * @param metrics frozen interface values; `HC-007` is days, `HC-012` is a percentage.
    * @param quality governed clinical/regulatory standing; `null` means the flag is not governed and the
@@ -73,25 +76,26 @@ export class HealthcareScoreEngineV3 {
     };
 
     const notApplicable: string[] = [];
-    const occ = get('HC-001');
-    const utilization = occ === null ? 0 : bandOcc(occ);
-    if (occ === null) notApplicable.push('utilization');
+    const banded = (metricId: string, value: number | null): number => {
+      if (value === null) return 0;
+      return this.band(metricId, value);
+    };
+
+    const utilization = banded('HC-001-utilization', get('HC-001'));
+    if (get('HC-001') === null) notApplicable.push('utilization');
 
     // W11-DB: no HC-007 fallback. Revenue quality is HC-012 or nothing.
-    const recurring = get('HC-012');
-    const revenueQuality = recurring === null ? 0 : bandRevenueQuality(recurring);
-    if (recurring === null) notApplicable.push('revenue-quality');
+    const revenueQuality = banded('HC-012-revenue-quality', get('HC-012'));
+    if (get('HC-012') === null) notApplicable.push('revenue-quality');
 
-    const ebit = get('HC-004');
-    const profitability = ebit === null ? 0 : bandEbit(ebit);
-    if (ebit === null) notApplicable.push('profitability');
+    const profitability = banded('HC-004-profitability', get('HC-004'));
+    if (get('HC-004') === null) notApplicable.push('profitability');
 
-    const clinicalQuality = quality === null ? 0 : quality === 'FAIL' ? 0 : 90;
+    const clinicalQuality = quality === null ? 0 : quality === 'FAIL' ? this.calibration.clinicalQuality.fail : this.calibration.clinicalQuality.pass;
     if (quality === null) notApplicable.push('clinical-quality');
 
-    const days = get('HC-007');
-    const efficiency = days === null ? 0 : bandEff(days);
-    if (days === null) notApplicable.push('efficiency');
+    const efficiency = banded('HC-007-efficiency', get('HC-007'));
+    if (get('HC-007') === null) notApplicable.push('efficiency');
 
     const pillars: HealthcarePillarsV3 = {
       utilization: r2(utilization),
@@ -101,18 +105,35 @@ export class HealthcareScoreEngineV3 {
       efficiency: r2(efficiency),
     };
 
-    const entries: readonly (readonly [keyof HealthcarePillarsV3, number])[] = [
-      ['utilization', pillars.utilization],
-      ['revenue-quality', pillars['revenue-quality']],
-      ['profitability', pillars.profitability],
-      ['clinical-quality', pillars['clinical-quality']],
-      ['efficiency', pillars.efficiency],
-    ];
-    const applicable = entries.filter(([name]) => !notApplicable.includes(name));
-    const weightSum = applicable.reduce((sum, [name]) => sum + BASE_WEIGHTS[name], 0);
+    const weights = this.calibration.weights;
+    const applicable = PILLARS.filter((name: PillarName) => !notApplicable.includes(name));
+    const weightSum = applicable.reduce((sum, name) => sum + weights[name], 0);
     const composite =
-      weightSum === 0 ? 0 : r2(applicable.reduce((sum, [name, score]) => sum + score * BASE_WEIGHTS[name], 0) / weightSum);
+      weightSum === 0 ? 0 : r2(applicable.reduce((sum, name) => sum + pillars[name] * weights[name], 0) / weightSum);
 
     return { pillars, composite, clinicalQualityFail: quality === 'FAIL', notApplicable };
+  }
+
+  /**
+   * The frozen evaluation order: bands are tested in declaration order, `gt` and `lt` are strict, `range` is
+   * inclusive at both ends. An undeclared family or an unreachable value throws rather than scoring zero.
+   */
+  private band(metricId: string, value: number): number {
+    const bands: readonly HealthcareBandTuple[] | undefined = this.calibration.bandScores[metricId];
+    if (bands === undefined) {
+      throw new Error(`calibration ${this.calibration.version} does not declare the band family ${metricId}`);
+    }
+    for (const band of bands) {
+      if (band[0] === 'gt') {
+        if (value > band[1]) return band[2];
+        continue;
+      }
+      if (band[0] === 'lt') {
+        if (value < band[1]) return band[2];
+        continue;
+      }
+      if (band[0] === 'range' && value >= band[1] && value <= band[2]) return band[3];
+    }
+    throw new Error(`no band for ${metricId} value ${value}`);
   }
 }

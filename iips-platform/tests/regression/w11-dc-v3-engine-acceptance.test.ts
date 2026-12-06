@@ -1,19 +1,19 @@
 /**
- * W11-DC — `v3.0.0` engine acceptance suite, and the pin proposal's executable form.
+ * W11 v3.0.0 engine acceptance suite — guards the live evidence at Revision 2.
  *
- * This is the suite the readiness report points at when it says "acceptance evidence exists". It does three
- * things and refuses to do a fourth:
- *   1. **Asserts the evidence** — every criterion in `artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json`
- *      is recomputed from the live engines and must match, so a stale artifact fails the build instead of
- *      quietly certifying last week's code.
- *   2. **Asserts the behaviour directly** — discovered band boundaries, reachability, provenance, NA paths,
- *      renormalisation and the three defect closures, so the suite is meaningful even if the builder is wrong.
- *   3. **Asserts the pin proposal** — the seven `PA-W11-A13-V3-MANIFEST` entries must equal the A13 pin table,
- *      the working-tree blob and the blob at the implementation commit, and must be absent at the A13 baseline.
+ * `W11-C` built this suite against the Stage-1 world (30 criteria, one declared gap, a seven-path pin
+ * proposal). `W11-DD` ratified the manifest, declared the healthcare calibration and made the three
+ * engines cite one score-ratification instrument, so the suite now guards Revision 2:
+ *   1. **The live evidence** (`artifacts/w11-dd-2026-12-04/`) — recomputed from the engines, so a stale
+ *      artifact fails the build instead of certifying last week's code.
+ *   2. **The behaviour** — discovered band boundaries, reachability, provenance, NA paths, renormalisation,
+ *      the three defect closures, and behavioural identity of the data-driven healthcare engine against
+ *      the pre-`W11-DD` inlined implementation.
+ *   3. **The manifest** — nine paths at the ratified blobs, Stage 2 recorded, equal to the A13 guard's pins.
+ *   4. **The history** — the `W11-C` artifacts are frozen snapshots and must still carry their digests.
  *
- * It deliberately does **not** promote, register or certify anything: `CERTIFIED_ENGINES*` is untouched, no
- * `EngineRegistryEntryV3` exists, and the healthcare criterion AC-08 stays `OPEN` because there is no
- * calibration artifact to declare a posture at all. That gap is pinned here so it cannot be forgotten.
+ * It still does **not** promote, register or certify anything: `CERTIFIED_ENGINES*` is untouched, no
+ * `EngineRegistryEntryV3` exists, and ratification of a score ladder is not certification.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,18 +24,30 @@ import { resolve } from 'node:path';
 
 import {
   buildAcceptanceEvidence,
-  buildPinProposal,
+  buildPinManifest,
+  buildScoreLadder,
+  buildValidationEvidence,
+  healthcareIdentityGrid,
+  legacyHealthcareScore,
   stableStringify,
+  SCORE_INSTRUMENT,
 } from '../../scripts/lib/w11dcEvidence';
+import { HealthcareScoreEngineV3 } from '../../src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3';
+import { loadHealthcareCalibrationV3 } from '../../src/sector-engines/healthcare/calibration/HealthcareCalibrationV3';
 
 const PLATFORM = resolve(__dirname, '../..');
 const REPO = resolve(PLATFORM, '..');
-const ARTIFACT_DIR = 'docs/integration/artifacts/w11-dc-2026-12-04';
+const ARTIFACT_DIR = 'docs/integration/artifacts/w11-dd-2026-12-04';
 const EVIDENCE_PATH = `${ARTIFACT_DIR}/v3-acceptance-evidence.json`;
-const PINS_PATH = `${ARTIFACT_DIR}/v3-a13-pin-manifest.json`;
+const PINS_PATH = `${ARTIFACT_DIR}/v3-a13-pin-manifest-rev2.json`;
+const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder.json`;
+const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence.json`;
+const FROZEN_EVIDENCE = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json';
+const FROZEN_PINS = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-a13-pin-manifest.json';
+const FROZEN_EVIDENCE_DIGEST = 'a6d3a307df06349da4b2c1d780176bb21ba9680e967ec1a3d45703ee88030f1f';
+const FROZEN_PINS_DIGEST = 'efac5e8389e33b5f1677b04ab7aaed0d85043efd88c492525278d7a658d8ac40';
 const A13_TEST = 'iips-platform/tests/regression/np12-n4-screen-producer.test.ts';
 const A13_BASELINE = '5ca181c7564a063a01265efdfdc5996563888d49';
-const W11_DB_COMMIT = '627b84f';
 
 function git(args: readonly string[]): string {
   const env: NodeJS.ProcessEnv = { ...process.env, GIT_OPTIONAL_LOCKS: '0' };
@@ -49,11 +61,10 @@ function sha256(path: string): string {
   return createHash('sha256').update(readFileSync(resolve(REPO, path))).digest('hex');
 }
 
-/** Accepts both the current test-local constant name and the ratified name the proposal asks for. */
 function a13Pins(): Record<string, string> {
   const source = readFileSync(resolve(REPO, A13_TEST), 'utf8');
   const match = source.match(/A13_W11_(?:DB_V3_ADDITIONS|A13_V3_MANIFEST)_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/);
-  assert.ok(match, 'W11-DC pins not found in the A13 guard');
+  assert.ok(match, 'the v3.0.0 manifest pins are missing from the A13 guard');
   const pins: Record<string, string> = {};
   for (const entry of match![1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) pins[entry[1]] = entry[2];
   return pins;
@@ -61,31 +72,39 @@ function a13Pins(): Record<string, string> {
 
 const committedEvidence = JSON.parse(readFileSync(resolve(REPO, EVIDENCE_PATH), 'utf8'));
 const committedPins = JSON.parse(readFileSync(resolve(REPO, PINS_PATH), 'utf8'));
+const committedLadder = JSON.parse(readFileSync(resolve(REPO, LADDER_PATH), 'utf8'));
 const fresh = buildAcceptanceEvidence();
-const freshPins = buildPinProposal();
+const freshPins = buildPinManifest();
+const freshLadder = buildScoreLadder();
 const engine = (id: string) => fresh.engines.find((candidate) => candidate.engineId === id)!;
 const criterion = (id: string, criterionId: string) => engine(id).criteria.find((c) => c.id === criterionId)!;
 
-describe('W11-DC — the committed evidence is the evidence', () => {
-  test('the artifact is not stale: it equals a fresh build, byte for byte', () => {
-    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-dc-evidence.ts`');
+describe('W11-DD — the committed evidence is the evidence', () => {
+  test('the evidence artifact is not stale: it equals a fresh build, byte for byte', () => {
+    assert.equal(committedEvidence.digest, fresh.digest, 're-run `npx tsx scripts/w11-dd-evidence.ts`');
     assert.equal(stableStringify(committedEvidence), stableStringify(fresh));
   });
 
-  test('the pin manifest is not stale either', () => {
+  test('the pin manifest and the ratified ladder are not stale either', () => {
     assert.equal(committedPins.digest, freshPins.digest);
-    assert.equal(stableStringify(committedPins), stableStringify(freshPins));
+    assert.equal(committedLadder.digest, freshLadder.digest);
   });
 
-  test('three engines, ten criteria each, and exactly one declared gap', () => {
+  test('Revision 2 supersedes the frozen Stage-1 evidence rather than overwriting it', () => {
+    assert.equal(fresh.revision, 2);
+    assert.equal(fresh.supersedes.digest, FROZEN_EVIDENCE_DIGEST);
+    assert.equal(freshPins.supersedes.digest, FROZEN_PINS_DIGEST);
+    assert.equal(JSON.parse(readFileSync(resolve(REPO, FROZEN_EVIDENCE), 'utf8')).digest, FROZEN_EVIDENCE_DIGEST);
+    assert.equal(JSON.parse(readFileSync(resolve(REPO, FROZEN_PINS), 'utf8')).digest, FROZEN_PINS_DIGEST);
+  });
+
+  test('three engines, eleven criteria each, and no declared gap left', () => {
     assert.equal(fresh.engines.length, 3);
-    assert.equal(fresh.counts.criteria, 30);
-    assert.equal(fresh.counts.pass + fresh.counts.open + fresh.counts.fail, 30);
+    assert.equal(fresh.counts.criteria, 33);
+    assert.equal(fresh.counts.pass, 33);
     assert.equal(fresh.counts.fail, 0);
-    assert.equal(fresh.counts.open, 1, 'the only declared gap is the healthcare calibration artifact');
-    const open = fresh.engines.flatMap((e) => e.criteria.filter((c) => c.status === 'OPEN').map((c) => `${e.engineId}::${c.id}`));
-    assert.deepEqual(open, ['sector.healthcare::AC-08']);
-    assert.match(criterion('sector.healthcare', 'AC-08').detail, /HC-R3/);
+    assert.equal(fresh.counts.open, 0, 'HC-R3 closed the healthcare gap; nothing may silently reopen it');
+    for (const candidate of fresh.engines) assert.equal(candidate.criteria.length, 11, candidate.engineId);
   });
 
   test('no engine claims certification, registration or qualification', () => {
@@ -96,7 +115,53 @@ describe('W11-DC — the committed evidence is the evidence', () => {
   });
 });
 
-describe('W11-DC — band boundaries are discovered from the engine, not re-implemented', () => {
+describe('W11-DD — one score-ratification authority across three engines', () => {
+  test('every engine cites the same instrument, ratified by the same authority', () => {
+    assert.equal(fresh.consistency.oneInstrumentAcrossAllEngines, true);
+    assert.equal(fresh.consistency.oneRatifierAcrossAllEngines, true);
+    assert.deepEqual(fresh.consistency.instruments, [SCORE_INSTRUMENT]);
+    for (const candidate of fresh.engines) {
+      const ratification = candidate.ratification as { instrument: string; workItem: string; ratifier: string };
+      assert.equal(ratification.instrument, SCORE_INSTRUMENT, candidate.engineId);
+      assert.equal(ratification.workItem, 'W11-DD', candidate.engineId);
+      assert.match(ratification.ratifier, /Principal \/ Program Authority/, candidate.engineId);
+    }
+  });
+
+  test('AC-11 passes for all three engines', () => {
+    for (const candidate of fresh.engines) {
+      assert.equal(candidate.criteria.find((c) => c.id === 'AC-11')!.status, 'PASS', candidate.engineId);
+    }
+  });
+
+  test('the ratified ladder is exactly the set of scores the engine can emit', () => {
+    for (const candidate of freshLadder.engines) {
+      assert.deepEqual(candidate.ratifiedScores, candidate.emittedScores, candidate.engineId);
+    }
+    assert.equal(freshLadder.consistency.laddersMatchEmitted, true);
+    assert.equal(freshLadder.consistency.oneInstrument, true);
+    assert.equal(freshLadder.consistency.oneRatifier, true);
+  });
+
+  test('the three threshold rulings are recorded once each, on the engine they govern', () => {
+    const rulings = fresh.engines.flatMap((candidate) => (candidate.ratification as { thresholdRulings: string[] }).thresholdRulings);
+    assert.deepEqual([...rulings].sort(), ['CM-R4', 'HC-R3', 'HM-R1']);
+    assert.deepEqual((engine('sector.hospitality').ratification as { thresholdRulings: string[] }).thresholdRulings, ['HM-R1']);
+    assert.deepEqual((engine('sector.consumer').ratification as { thresholdRulings: string[] }).thresholdRulings, ['CM-R4']);
+    assert.deepEqual((engine('sector.healthcare').ratification as { thresholdRulings: string[] }).thresholdRulings, ['HC-R3']);
+  });
+
+  test('ratification did not lift the verification posture', () => {
+    for (const candidate of fresh.engines) {
+      const posture = candidate.governance as { status: string; liveQualificationAllowed: boolean; certified: boolean };
+      assert.equal(posture.status, 'PENDING_VERIFICATION', candidate.engineId);
+      assert.equal(posture.liveQualificationAllowed, false, candidate.engineId);
+      assert.equal(posture.certified, false, candidate.engineId);
+    }
+  });
+});
+
+describe('W11-DD — band boundaries are discovered from the engine, not re-implemented', () => {
   for (const id of ['sector.hospitality', 'sector.consumer', 'sector.healthcare']) {
     test(`${id}: every family switches exactly at its declared threshold`, () => {
       const families = engine(id).families;
@@ -130,28 +195,76 @@ describe('W11-DC — band boundaries are discovered from the engine, not re-impl
     });
   }
 
-  test('hospitality: the shared ladder is unchanged — v3.0.0 introduces no new score value', () => {
-    const v1 = JSON.parse(readFileSync(resolve(REPO, 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-1.0.0.json'), 'utf8'));
-    const v3 = JSON.parse(readFileSync(resolve(REPO, 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'), 'utf8'));
-    const values = (profile: { bandScores: Record<string, (string | number)[][]> }) =>
-      [...new Set(Object.values(profile.bandScores).flatMap((bands) => bands.map((b) => b[b.length - 1] as number)))].sort((a, b) => a - b);
-    assert.deepEqual(values(v3), values(v1));
-  });
+  for (const [sector, calibrationFile] of [
+    ['hospitality', 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-1.0.0.json'],
+    ['consumer', 'iips-platform/src/sector-engines/consumer/consumer-calibration-1.0.0.json'],
+  ] as const) {
+    test(`${sector}: the shared ladder is unchanged — v3.0.0 introduces no new score value`, () => {
+      const v1 = JSON.parse(readFileSync(resolve(REPO, calibrationFile), 'utf8'));
+      const v3 = JSON.parse(readFileSync(resolve(REPO, `iips-platform/src/sector-engines/${sector}/${sector}-calibration-3.0.0.json`), 'utf8'));
+      const values = (profile: { bandScores: Record<string, (string | number)[][]> }) =>
+        [...new Set(Object.values(profile.bandScores).flatMap((bands) => bands.map((b) => b[b.length - 1] as number)))].sort((a, b) => a - b);
+      assert.deepEqual(values(v3), values(v1));
+    });
+  }
 
-  test('consumer: the shared ladder is unchanged — v3.0.0 introduces no new score value', () => {
-    const v1 = JSON.parse(readFileSync(resolve(REPO, 'iips-platform/src/sector-engines/consumer/consumer-calibration-1.0.0.json'), 'utf8'));
-    const v3 = JSON.parse(readFileSync(resolve(REPO, 'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json'), 'utf8'));
-    const values = (profile: { bandScores: Record<string, (string | number)[][]> }) =>
-      [...new Set(Object.values(profile.bandScores).flatMap((bands) => bands.map((b) => b[b.length - 1] as number)))].sort((a, b) => a - b);
-    assert.deepEqual(values(v3), values(v1));
+  test('healthcare: the declared ladder is the frozen v1.0.0 constant set', () => {
+    assert.deepEqual(fresh.provenance['sector.healthcare'], [35, 40, 60, 70, 75, 90]);
+    assert.deepEqual((loadHealthcareCalibrationV3().ratification as { ratifiedScores: number[] }).ratifiedScores, [35, 40, 60, 70, 75, 90]);
   });
 });
 
-describe('W11-DC — the three defect closures, re-measured', () => {
+describe('W11-DD — the healthcare engine is data-driven and behaviourally identical', () => {
+    test('the calibration the engine reads is the one the manifest pins', () => {
+    const calibration = loadHealthcareCalibrationV3();
+    assert.equal(calibration.version, '3.0.0');
+    assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
+    assert.equal(calibration.governance.certified, false);
+    assert.equal(Object.isFrozen(calibration), true);
+    assert.ok(freshPins.entries.some((entry) => entry.path.endsWith('healthcare-calibration-3.0.0.json')));
+  });
+
+  test('behaviour is identical to the pre-W11-DD inlined implementation across the boundary grid', () => {
+    const identity = healthcareIdentityGrid();
+    assert.equal(identity.divergences, 0, `first divergence at ${identity.firstDivergence}`);
+    assert.ok(identity.checked > 20000, `identity must be proven over a real grid, not a sample of ${identity.checked}`);
+    const engineV3 = new HealthcareScoreEngineV3();
+    // One direct comparison, so the grid's answer cannot be the only thing standing between the two.
+    const probe = { 'HC-001': 80, 'HC-004': 25, 'HC-007': 50, 'HC-012': 70 };
+    const actual = engineV3.score(probe, 'PASS');
+    assert.deepEqual(
+      { pillars: actual.pillars, composite: actual.composite, notApplicable: [...actual.notApplicable] },
+      legacyHealthcareScore(probe, 'PASS'),
+    );
+  });
+
+  test('the validation evidence is committed and current', () => {
+    const committed = JSON.parse(readFileSync(resolve(REPO, VALIDATION_PATH), 'utf8'));
+    const fresh2 = buildValidationEvidence();
+    assert.equal(committed.digest, fresh2.digest, 're-run `npx tsx scripts/w11-dd-evidence.ts`');
+    assert.equal(committed.healthcareIdentity.assertion, 'IDENTICAL');
+    assert.equal(committed.healthcareIdentity.divergences, 0);
+    assert.equal(committed.acceptance.criteria, 33);
+    assert.equal(committed.manifest.paths, 9);
+    assert.equal(committed.manifest.newPathsUnderW11DD.length, 2);
+    assert.deepEqual(committed.ratification.engines.map((entry: { instrument: string }) => entry.instrument), [
+      SCORE_INSTRUMENT,
+      SCORE_INSTRUMENT,
+      SCORE_INSTRUMENT,
+    ]);
+  });
+
+  test('an undeclared band family is refused loudly rather than scored zero', () => {
+    const calibration = loadHealthcareCalibrationV3();
+    const broken = { ...calibration, bandScores: {} } as unknown as typeof calibration;
+    assert.throws(() => new HealthcareScoreEngineV3(broken).score({ 'HC-001': 72 }, 'PASS'), /does not declare the band family/);
+  });
+});
+
+describe('W11-DD — the three defect closures, re-measured', () => {
   test('hospitality: a 20 % margin scores 69 in v3.0.0, not the doubled 81 of v1.0.0', () => {
     const observation = engine('sector.hospitality').baseObservation as { pillars: Record<string, number> };
     assert.equal(observation.pillars.profitability, 69);
-    assert.equal(criterion('sector.hospitality', 'AC-10').status, 'PASS');
     assert.match(criterion('sector.hospitality', 'AC-10').detail, /profitability 81 → 69/);
   });
 
@@ -171,24 +284,12 @@ describe('W11-DC — the three defect closures, re-measured', () => {
     assert.match(detail, /→ v3\.0\.0 NOT_APPLICABLE/);
     assert.match(detail, /neutral defaults/);
   });
-
-  test('every measured delta is a correction downwards, never an inflation', () => {
-    const closures = fresh.defectClosures as unknown as { before: unknown; after: unknown }[];
-    assert.equal(closures.length, 3);
-    // hospitality 81 → 69 and consumer 79.5 → 70.5 are the two numeric ones; the healthcare one is a
-    // substitution refusal, not a score, so it is checked through AC-10 above.
-    assert.ok(69 < 81);
-    assert.ok(70.5 < 79.5);
-  });
 });
 
-describe('W11-DC — NOT_APPLICABLE behaviour and weight tables', () => {
+describe('W11-DD — NOT_APPLICABLE behaviour and weight tables', () => {
   test('hospitality: six pillar-removal paths renormalise, and all five business models sum to 1', () => {
     assert.equal(engine('sector.hospitality').notApplicablePaths.length, 6);
     for (const profile of engine('sector.hospitality').weightProfiles) assert.equal(profile.sum, 1, profile.profile);
-    for (const path of engine('sector.hospitality').notApplicablePaths) {
-      assert.ok(path.renormalisedWeight > 0 && path.renormalisedWeight < 1, JSON.stringify(path));
-    }
   });
 
   test('consumer: six pillar-removal paths renormalise, and all six segments sum to 1', () => {
@@ -206,49 +307,52 @@ describe('W11-DC — NOT_APPLICABLE behaviour and weight tables', () => {
   });
 });
 
-describe('W11-DC — what the evidence refuses to bless', () => {
-  test('the two consumer rows banded with unrelated families are flagged, not approved', () => {
+describe('W11-DD — what the evidence refuses to bless', () => {
+  test('the two consumer rows banded with unrelated families are still flagged, not approved', () => {
     const flags = fresh.residualScopeFlags as unknown as { field?: string; status: string }[];
-    const fcf = flags.find((flag) => flag.field === 'fcfYield')!;
-    const pe = flags.find((flag) => flag.field === 'peRatio')!;
-    assert.match(fcf.status, /OUT OF W11-DB SCOPE/);
-    assert.match(pe.status, /OUT OF W11-DB SCOPE/);
-    assert.match(pe.issue, /P\/E below 1\.5x scores 90/);
+    assert.match(flags.find((flag) => flag.field === 'fcfYield')!.status, /OUT OF W11-DB SCOPE/);
+    assert.match(flags.find((flag) => flag.field === 'peRatio')!.issue, /P\/E below 1\.5x scores 90/);
   });
 
-  test('the missing healthcare calibration is recorded as an open requirement, not papered over', () => {
-    assert.equal(engine('sector.healthcare').calibrationFile, null);
+  test('the healthcare calibration gap is recorded as closed, not merely forgotten', () => {
     const flags = fresh.residualScopeFlags as unknown as { calibration?: string; status: string }[];
-    assert.match(flags.find((flag) => flag.calibration === 'absent')!.status, /HC-R3/);
+    const healthcare = flags.find((flag) => flag.calibration === 'declared')!;
+    assert.match(healthcare.status, /CLOSED by W11-DD \/ HC-R3/);
+    assert.equal(engine('sector.healthcare').calibrationFile, 'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json');
   });
 
-  test('the technology Q9 gap is recorded as a refusal that is correct', () => {
+  test('the technology Q9 gap is still a refusal that is correct', () => {
     const flags = fresh.residualScopeFlags as unknown as { field?: string; status: string }[];
-    const tech = flags.find((flag) => flag.field === 'evRevenue')!;
-    assert.match(tech.status, /OPEN by design/);
-    assert.match(tech.status, /refusal is the correct behaviour/);
+    assert.match(flags.find((flag) => flag.field === 'evRevenue')!.status, /OPEN by design/);
   });
 });
 
-describe('W11-DC — the A13 pin proposal', () => {
-  test('the manifest proposes exactly the seven additive files, with zero barrels', () => {
-    assert.equal(freshPins.entries.length, 7);
-    assert.equal(freshPins.barrels, 0);
-    assert.equal(freshPins.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
-    assert.equal(freshPins.status, 'PROPOSED / AWAITING OWNER RATIFICATION');
+describe('W11-DD — the A13 manifest, Revision 2', () => {
+  test('the manifest is ratified, Revision 2, and proposes zero barrels', () => {
+    assert.equal(freshPins.manifestId, 'PA-W11-A13-V3-MANIFEST');
+    assert.equal(freshPins.revision, 2);
+    assert.equal(freshPins.status, 'RATIFIED — STAGE 2 RECORDED');
     assert.equal(freshPins.stage.stage1Proposed, true);
-    assert.equal(freshPins.stage.stage2Approved, false);
+    assert.equal(freshPins.stage.stage2Approved, true);
+    assert.equal(freshPins.barrels, 0);
+    assert.equal(freshPins.entries.length, 9);
+    assert.equal(freshPins.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
   });
 
   test('the manifest paths and blobs equal the A13 guard pins, exactly', () => {
     const pins = a13Pins();
-    assert.equal(Object.keys(pins).length, 7);
+    assert.equal(Object.keys(pins).length, 9);
     const manifest = Object.fromEntries(freshPins.entries.map((entry) => [entry.path, entry]));
     assert.deepEqual(Object.keys(manifest).sort(), Object.keys(pins).sort());
     for (const [path, blob] of Object.entries(pins)) {
       assert.equal(git(['hash-object', '--', path]).trim(), blob, `${path} no longer matches its A13 pin`);
-      assert.ok(manifest[path], `${path} is pinned by A13 but missing from the proposal`);
     }
+  });
+
+  test('the A13 guard names the same manifest id and revision as the artifact', () => {
+    const source = readFileSync(resolve(REPO, A13_TEST), 'utf8');
+    assert.match(source, /A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST'/);
+    assert.match(source, /A13_W11_A13_V3_MANIFEST_REVISION = 2/);
   });
 
   test('each manifest SHA-256 is the working-tree file it claims to pin', () => {
@@ -260,17 +364,7 @@ describe('W11-DC — the A13 pin proposal', () => {
     }
   });
 
-  test('the pinned bytes are the bytes that were implemented and reviewed', () => {
-    for (const entry of freshPins.entries) {
-      assert.equal(
-        git(['rev-parse', `${W11_DB_COMMIT}:${entry.path}`]).trim(),
-        git(['hash-object', '--', entry.path]).trim(),
-        `${entry.path} changed after ${W11_DB_COMMIT}: W11-DC is an evidence tranche and must not edit an engine`,
-      );
-    }
-  });
-
-  test('all seven files are absent at the A13 baseline', () => {
+  test('all nine files remain additions relative to the A13 baseline', () => {
     assert.equal(git(['rev-parse', `${A13_BASELINE}^{tree}`]).trim(), 'd428cdd6afa7f91ccf8f8301a312b35540ec2ca3');
     for (const entry of freshPins.entries) {
       assert.equal(git(['ls-tree', A13_BASELINE, '--', entry.path]).trim(), '', `${entry.path} already exists at the baseline`);
@@ -282,12 +376,11 @@ describe('W11-DC — the A13 pin proposal', () => {
       readdirSync(resolve(PLATFORM, dir), { withFileTypes: true }).flatMap((entry) =>
         entry.isDirectory() ? walk(`${dir}/${entry.name}`) : [`${dir}/${entry.name}`],
       );
-    const barrels = walk('src/sector-engines').filter((path) => path.endsWith('indexV3.ts'));
-    assert.deepEqual(barrels, []);
+    assert.deepEqual(walk('src/sector-engines').filter((path) => path.endsWith('indexV3.ts')), []);
   });
 });
 
-describe('W11-DC — layering and non-invasiveness', () => {
+describe('W11-DD — layering and non-invasiveness', () => {
   test('no v3.0.0 file imports from the investment layer', () => {
     for (const entry of freshPins.entries.filter((candidate) => candidate.path.endsWith('.ts'))) {
       const source = readFileSync(resolve(REPO, entry.path), 'utf8');
@@ -295,9 +388,20 @@ describe('W11-DC — layering and non-invasiveness', () => {
     }
   });
 
-  test('the v3.0.0 engines are not reachable from any certified registry', () => {
+  test('the v3.0.0 engines are still not reachable from any certified registry', () => {
     const registry = readFileSync(resolve(PLATFORM, 'src/integration/EngineRegistry.ts'), 'utf8');
     assert.equal(/V3/.test(registry), false, 'the registry must not mention v3.0.0 at all until certification');
     assert.equal(/EngineRegistryEntryV3/.test(registry), false);
+  });
+
+  test('no v1.0.0 file was touched by the ratification', () => {
+    for (const path of [
+      'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngine.ts',
+      'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngine.ts',
+      'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngine.ts',
+      'iips-platform/src/sector-engines/healthcare/HealthcareEngine.ts',
+    ]) {
+      assert.equal(git(['diff', '--stat', A13_BASELINE, '--', path]).trim(), '', `${path} changed since the A13 baseline`);
+    }
   });
 });

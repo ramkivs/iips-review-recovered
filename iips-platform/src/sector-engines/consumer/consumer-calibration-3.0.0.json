@@ -285,12 +285,32 @@
     "status": "PENDING_VERIFICATION",
     "liveQualificationAllowed": false,
     "certified": false,
-    "authority": "W11-DB Batch 5 methodology implementation — PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
+    "authority": "W11-DB Batch 5 methodology implementation \u2014 PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
     "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified",
     "deviations": [
       "CM-005-roic replaces the v1.0.0 roic read against CM-002-revenue-growth: a return measure is no longer banded with a growth table",
       "CM-008-margin-resilience keeps its 0.4 / 0.6 / 0.8 thresholds; only the derivation that feeds it is new"
     ],
-    "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new. Certification requires the v3.0.0 acceptance suite plus an owner pin."
+    "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new. Ratified under PA-W11-SCORE-01 (W11-DD / CM-R4); certification still requires the W11 verification gate and an owner pin."
+  },
+  "ratification": {
+    "instrument": "PA-W11-SCORE-01",
+    "ratifier": "Principal / Program Authority (Ramki)",
+    "ratifiedAt": "2026-12-04",
+    "workItem": "W11-DD",
+    "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+    "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+    "ratifiedScores": [
+      30,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "thresholdRulings": [
+      "CM-R4"
+    ],
+    "declaration": "W11-DD / CM-R4: CM-005-roic (8 / 14 / 22) and CM-008-margin-resilience (0.4 / 0.6 / 0.8) ratified together with the MARGIN_RESILIENCE_INDEX derivation they band"
   }
 }

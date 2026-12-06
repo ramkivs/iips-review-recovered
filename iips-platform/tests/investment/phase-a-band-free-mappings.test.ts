@@ -165,7 +165,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     }
   });
 
-  test('no scoring band text moved, and the only v3.0.0 calibrations are the W11-DB ones', () => {
+  test('no scoring band text moved, and the only v3.0.0 calibrations are the W11-DB/W11-DD ones', () => {
     // The frozen band families are still exactly the ones the engines score with.
     assert.match(row('sector.industrials', 'fcfYield').units.scale, /<3 \/ 3–6 \/ 6–10 \/ ≥10/);
     assert.match(row('sector.technology', 'fcfYield').units.scale, /<2 \/ 2–4 \/ 4–7 \/ ≥7/);
@@ -178,14 +178,19 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       );
     const calibrationFiles = walk(sectorEngines).filter((path) => /calibration-\d+\.\d+\.\d+\.json$/.test(path));
     assert.ok(calibrationFiles.length > 0, 'calibration files must exist for this test to mean anything');
-    // W11-DB (owner grant, 2026-12-04) authorises exactly two v3.0.0 calibrations for the Batch 5 corrections.
-    // They are additive, PENDING_VERIFICATION and uncertified, and no G-3 (Telecom/Energy) calibration may
-    // exist: G-3 remains ungranted.
+    // W11-DB (owner grant, 2026-12-04) authorised two v3.0.0 calibrations for the Batch 5 corrections; W11-DD
+    // (HC-R3) declared the third, so healthcare's bands stop being inlined constants. All three are additive,
+    // PENDING_VERIFICATION and uncertified — ratification is not certification — and no G-3 (Telecom/Energy)
+    // calibration may exist: G-3 remains ungranted.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
-      ['consumer/consumer-calibration-3.0.0.json', 'hospitality/hospitality-calibration-3.0.0.json'],
-      'only the two W11-DB v3.0.0 calibrations may exist',
+      [
+        'consumer/consumer-calibration-3.0.0.json',
+        'healthcare/healthcare-calibration-3.0.0.json',
+        'hospitality/hospitality-calibration-3.0.0.json',
+      ],
+      'only the three W11-DB/W11-DD v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
       assert.equal(/telecom|energy|utilities|materials/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
@@ -193,6 +198,9 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       assert.equal(json.governance?.status, 'PENDING_VERIFICATION', `${path} must ship PENDING_VERIFICATION`);
       assert.equal(json.governance?.liveQualificationAllowed, false, `${path} may not authorise live qualification`);
       assert.equal(json.governance?.certified, false, `${path} may not claim certification`);
+      const ratification = (json as { ratification?: { instrument?: string; ratifiedScores?: number[] } }).ratification;
+      assert.equal(ratification?.instrument, 'PA-W11-SCORE-01', `${path} must cite the ratified instrument`);
+      assert.ok((ratification?.ratifiedScores ?? []).length >= 3, `${path} must record the ratified ladder`);
     }
     assert.equal(existsSync(join(sectorEngines, 'materials', 'scoring', 'MaterialsScoreEngineV2.ts')), true);
   });

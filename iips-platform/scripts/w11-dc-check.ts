@@ -1,25 +1,28 @@
 #!/usr/bin/env tsx
 /**
- * W11-DC — certification-readiness package checker.
+ * W11-DC — certification-readiness package checker (historical package).
  *
- * Validates the four W11-DC deliverables against each other and against the live repository:
- *   1. the evidence artifact is not stale (a fresh build must reproduce its digest);
- *   2. the pin manifest is the A13 guard's pin table, stated independently;
- *   3. the three documents exist and carry the things they claim (nine reconciled questions, named
+ * `W11-DD` superseded the W11-C artifacts: the Stage-1 pin table cannot be reproduced once the pinned bytes
+ * move, so the two `artifacts/w11-dc-2026-12-04/` files are **frozen snapshots**, checked by recorded digest
+ * rather than by rebuild. Everything live moved to `scripts/w11-dd-check.ts`.
+ *
+ * What this checker still guards, and why it is worth keeping:
+ *   1. the frozen snapshots still carry the digests the W11-C documents cite;
+ *   2. the three W11-C documents exist and still say what they said (nine reconciled questions, named
  *      requirements per engine, seven pinned paths, three ratification changes);
- *   4. the governance record did not move: reconciliation counts, per-sector headings, tracker lines.
+ *   3. the governance record did not move: reconciliation counts, per-sector headings, tracker lines.
  *
  * Preparation only: this script reads and compares, it changes nothing.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinProposal, stableStringify } from './lib/w11dcEvidence';
+import { SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
 
 const ROOT = resolve(__dirname, '../..');
 
-const EVIDENCE = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json';
-const PINS = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-a13-pin-manifest.json';
+const EVIDENCE = SUPERSEDED_EVIDENCE.path;
+const PINS = SUPERSEDED_PIN_MANIFEST.path;
 const QDOCKET = 'docs/integration/W11-DC-Q1-Q9-DECISION-RECONCILIATION-2026-12-04.md';
 const READINESS = 'docs/integration/W11-DC-ENGINE-CERTIFICATION-READINESS-2026-12-04.md';
 const PINPROPOSAL = 'docs/integration/W11-DC-V3-A13-PIN-PROPOSAL-2026-12-04.md';
@@ -37,52 +40,38 @@ function check(name: string, ok: boolean, detail = ''): void {
 
 const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8');
 
-/* 1. Evidence artefact ----------------------------------------------------- */
+/* 1. Frozen evidence snapshot ---------------------------------------------- */
 const evidence = JSON.parse(read(EVIDENCE));
-const fresh = buildAcceptanceEvidence();
-check('evidence digest reproduces', evidence.digest === fresh.digest, `${evidence.digest} vs ${fresh.digest}`);
-check('evidence body reproduces byte for byte', stableStringify(evidence) === stableStringify(fresh));
-check('three engines evidenced', evidence.engines.length === 3, String(evidence.engines.length));
-check('thirty acceptance criteria', evidence.counts.criteria === 30, String(evidence.counts.criteria));
-check('no acceptance criterion fails', evidence.counts.fail === 0, String(evidence.counts.fail));
-check('exactly one declared open criterion', evidence.counts.open === 1, String(evidence.counts.open));
-const openCriteria = evidence.engines.flatMap((engine: any) =>
-  engine.criteria.filter((c: any) => c.status !== 'PASS').map((c: any) => `${engine.engineId}::${c.id}`),
-);
-check('the open criterion is the healthcare calibration gap', JSON.stringify(openCriteria) === JSON.stringify(['sector.healthcare::AC-08']), openCriteria.join(', '));
-check('evidence declares it is not a certification', /PREPARATION ONLY/.test(evidence.classification));
+check('the W11-C evidence snapshot is frozen at its recorded digest', evidence.digest === SUPERSEDED_EVIDENCE.digest, evidence.digest);
+check('the W11-C snapshot records the Stage-1 world (30 criteria)', evidence.counts.criteria === 30, String(evidence.counts.criteria));
+check('the W11-C snapshot records its one declared gap', evidence.counts.open === 1, String(evidence.counts.open));
+check('the W11-C snapshot is not a certification', /PREPARATION ONLY/.test(evidence.classification));
 check('evidence records five explicit non-claims', evidence.nonClaims.length === 5, String(evidence.nonClaims.length));
 
 for (const engine of evidence.engines) {
-  const agreeing = engine.families.every((family: any) => family.agreement === true);
-  check(`${engine.engineId}: every band family's switch point is discovered and agrees`, agreeing);
-  check(`${engine.engineId}: weight profiles sum to 1`, engine.weightProfiles.every((profile: any) => Math.abs(profile.sum - 1) <= 1e-9));
-  check(`${engine.engineId}: NOT_APPLICABLE paths recorded`, engine.notApplicablePaths.length > 0);
+  check(`${engine.engineId}: snapshot families still agree`, engine.families.every((family: any) => family.agreement === true));
+  check(`${engine.engineId}: snapshot weight profiles sum to 1`, engine.weightProfiles.every((profile: any) => Math.abs(profile.sum - 1) <= 1e-9));
+  check(`${engine.engineId}: snapshot NOT_APPLICABLE paths recorded`, engine.notApplicablePaths.length > 0);
 }
 
-/* 2. Pin manifest ---------------------------------------------------------- */
+/* 2. Frozen pin manifest --------------------------------------------------- */
 const pins = JSON.parse(read(PINS));
-const freshPins = buildPinProposal();
-check('pin manifest digest reproduces', pins.digest === freshPins.digest, `${pins.digest} vs ${freshPins.digest}`);
-check('pin manifest is Stage 1 only', pins.stage.stage1Proposed === true && pins.stage.stage2Approved === false);
-check('pin manifest status is proposed', pins.status === 'PROPOSED / AWAITING OWNER RATIFICATION', pins.status);
-check('pin manifest carries seven entries', pins.entries.length === 7, String(pins.entries.length));
-check('pin manifest proposes zero barrels', pins.barrels === 0);
-check('pin manifest pins the A13 baseline', pins.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
+check('the W11-C pin manifest is frozen at its recorded digest', pins.digest === SUPERSEDED_PIN_MANIFEST.digest, pins.digest);
+check('the Stage-1 manifest is preserved as Stage 1', pins.stage.stage1Proposed === true && pins.stage.stage2Approved === false);
+check('the Stage-1 manifest carries seven entries', pins.entries.length === 7, String(pins.entries.length));
+check('the Stage-1 manifest proposes zero barrels', pins.barrels === 0);
+check('the Stage-1 manifest pins the A13 baseline', pins.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
 
 const a13Source = read(A13_TEST);
 const a13Match = a13Source.match(/A13_W11_(?:DB_V3_ADDITIONS|A13_V3_MANIFEST)_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/);
-check('A13 guard still exposes the seven W11 pins', a13Match !== null);
+check('A13 guard still exposes the manifest pins', a13Match !== null);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-check('A13 guard pins seven files', Object.keys(a13Pins).length === 7, String(Object.keys(a13Pins).length));
+check('the guard now pins nine files (Revision 2)', Object.keys(a13Pins).length === 9, String(Object.keys(a13Pins).length));
 check(
-  'manifest path set equals the A13 pin set',
-  JSON.stringify(pins.entries.map((entry: any) => entry.path).sort()) === JSON.stringify(Object.keys(a13Pins).sort()),
+  'the Stage-1 path set is a subset of the ratified manifest',
+  pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),
 );
-for (const entry of pins.entries) {
-  check(`manifest entry ${entry.path.split('/').pop()} is class A with a 40-char role`, entry.class === 'A' && /[0-9a-f]{64}/.test(entry.sha256));
-}
 
 /* 3. Documents ------------------------------------------------------------- */
 const qdocket = read(QDOCKET);
@@ -113,6 +102,7 @@ check('readiness report states the evidence count', /30 criteria/.test(readiness
 
 check('pin proposal names the manifest', /PA-W11-A13-V3-MANIFEST/.test(pinProposal));
 check('pin proposal states the three ratification changes', [...pinProposal.matchAll(/^\d\. \*\*/gm)].length === 3);
+check('pin proposal records that W11-DD ratified Revision 2', /superseded|Revision 2|W11-DD/.test(pinProposal + read('docs/integration/W11-DC-ENGINE-CERTIFICATION-READINESS-2026-12-04.md')));
 for (const entry of pins.entries) {
   const blob = entry.sha256;
   check(`pin proposal carries ${entry.path.split('/').pop()}`, /PA-W11-A13-V3-MANIFEST[\s\S]*/.test(pinProposal) && /[0-9a-f]{16}…/.test(pinProposal));
@@ -131,7 +121,7 @@ check('reconciliation heading drift is gone', !/🟡 0 · 🔴 6|🟡 1 · 🔴 
 const tracker = read(TRACKER);
 check('tracker carries §16.444', /^## 16\.444 /m.test(tracker));
 check('tracker §16.443 is preserved', /^## 16\.443 /m.test(tracker));
-check('tracker next free line advanced to §16.445', tracker.trimEnd().endsWith('Next free line: §16.445.'));
+check('tracker has advanced past §16.444', /^## 16\.445 /m.test(tracker));
 check('tracker records that no row moved', /zero rows move|no row moved|No row moved|moved no row|0 rows move/.test(tracker));
 check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
 
@@ -149,6 +139,6 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log(
-  `PASS — ${total} checks: ${evidence.counts.criteria} criteria across ${evidence.engines.length} engines, ` +
-    `${pins.entries.length} pinned paths, 9 reconciled questions, ${passes.length - evidence.counts.criteria} structural assertions.`,
+  `PASS — ${total} checks: the W11-C snapshot is frozen (${evidence.counts.criteria} criteria, ${pins.entries.length} pinned paths, ` +
+    `digests ${SUPERSEDED_EVIDENCE.digest.slice(0, 8)}/${SUPERSEDED_PIN_MANIFEST.digest.slice(0, 8)}), 9 reconciled questions, live checks in w11-dd-check.ts.`,
 );

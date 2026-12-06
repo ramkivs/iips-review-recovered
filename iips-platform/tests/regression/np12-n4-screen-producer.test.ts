@@ -1245,23 +1245,31 @@ const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze
 const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS));
 
 /**
- * W11-DB (Batch 5 methodology, owner-approved 2026-12-04) — the seven additive v3.0.0 files.
+ * `PA-W11-A13-V3-MANIFEST` Revision 2 (W11-DD, Stage 2 ratified 2026-12-04) — the nine additive v3.0.0 files.
  *
  * The Batch 5 corrections live in frozen v1.0.0 scoring code, so they cannot be made by a mapping or a
  * dataset (`PA-PH-A-00: Option A1`). The owner's implementation grant authorised a `v3.0.0` track; these
  * are its only protected-surface additions, and no v1.0.0 file is touched. Pins are Git blob ids of the
  * reviewed bytes, exactly like the Batch 4 group above.
+ *
+ * Revision 1 (W11-C, seven paths, Stage 1 proposed) is preserved as history: `647`-era blobs and the Stage-1
+ * manifest live in `docs/integration/artifacts/w11-dc-2026-12-04/`. Revision 2 adds the healthcare
+ * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
-const A13_W11_DB_V3_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
-  'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': 'f51ffedde0f6a9a3de9eee21e30fd4154df53291',
+const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
+const A13_W11_A13_V3_MANIFEST_REVISION = 2;
+const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
+  'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
+  'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json': 'b71f4db8cb23ac5012f0953c49e4387ea866a340',
   'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': 'ac117cd42a7357e72874d89e0571af4a85abc78e',
-  'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'f322239e0a71a23ba92944b91b950dd6b7966277',
-  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f92cb33b7e5f36c0f099851ac87fce5fb25a09a6',
+  'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': '43c9e35d84e80c71e7ab4364dd3bb917975ae2ac',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
   'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '1808f67c4ca3b6729e418edd4483c7128630e6b3',
-  'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': '6034bd8c4169fbe672e0f50c8bc07e395236c6f6',
-  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': 'a279501706889049023ec13e0b97d3d36264f894',
+  'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '58cb7e99f6efc8f08f4630a9192f55ae014d2c0e',
 });
-const A13_W11_DB_V3_ADDITIONS = Object.freeze(Object.keys(A13_W11_DB_V3_ADDITIONS_PINS));
+const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
   readonly baseline: string;
   readonly paths: readonly string[];
@@ -1300,8 +1308,10 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_INTEGRATION_UPDATES.length, 2, 'Part C §C.2 permits exactly 2 M-only integration files');
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
-  assert.equal(A13_W11_DB_V3_ADDITIONS.length, 7, 'W11-DB permits exactly 7 A-only v3.0.0 files');
-  assert.ok(A13_W11_DB_V3_ADDITIONS.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
+  assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 2, 'Revision 2 is the ratified manifest; a new revision is a governance event');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 9, 'PA-W11-A13-V3-MANIFEST Revision 2 pins exactly 9 A-only v3.0.0 files');
+  assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 
 function listProtectedChanges(repoRoot: string, policy: A13Policy = A13_POLICY, cached = false): A13Change[] {
@@ -1359,8 +1369,8 @@ function a13Violations(changes: A13Change[], blobIdOf: (path: string) => string 
       }
       continue;
     }
-    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_W11_DB_V3_ADDITIONS_PINS, path)) {
-      const approved = A13_W11_DB_V3_ADDITIONS_PINS[path];
+    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_W11_A13_V3_MANIFEST_PINS, path)) {
+      const approved = A13_W11_A13_V3_MANIFEST_PINS[path];
       const blob = blobIdOf(path);
       if (blob !== approved) {
         violations.push(`unapproved content of permitted W11-DB addition \"${path}\" (blob ${blob ?? 'missing'}, approved ${approved})`);
@@ -1397,7 +1407,7 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
       `A13 v2.0.0 addition ${addPath} must not exist at A13_BASELINE`,
     );
   }
-  for (const addPath of A13_W11_DB_V3_ADDITIONS) {
+  for (const addPath of A13_W11_A13_V3_MANIFEST) {
     assert.equal(
       a13Git(repoRoot, ['ls-tree', policy.baseline, '--', addPath]).trim(),
       '',
@@ -1417,13 +1427,13 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
     ...pinnedFileViolations(repoRoot, A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB),
     ...A13_B4_INTEGRATION_UPDATES.flatMap((pin) => pinnedFileViolations(repoRoot, pin.path, pin.approvedBlob)),
     ...A13_B4_V2_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_B4_V2_ADDITIONS_PINS[addPath])),
-    ...A13_W11_DB_V3_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_W11_DB_V3_ADDITIONS_PINS[addPath])),
+    ...A13_W11_A13_V3_MANIFEST.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_W11_A13_V3_MANIFEST_PINS[addPath])),
     ...a13Violations(unique, p => workingFileBlobId(repoRoot, p)),
   ];
   assert.deepEqual(violations, [], `Protected surface violations vs ${A13_BASELINE}:\n  ${violations.join('\n  ')}`);
 }
 
-test('A13 Protected Surface: zero modifications to all 164 zero-delta protected files, CV-33 pins, and approved Batch 4 (2 M + 65 A) + W11-DB (7 A) surface', () => {
+test('A13 Protected Surface: zero modifications to all 164 zero-delta protected files, CV-33 pins, and approved Batch 4 (2 M + 65 A) + W11 manifest (9 A, Revision 2) surface', () => {
   assertA13ProtectedSurface(resolve(__dirname, '../../../'));
 });
 
@@ -1473,7 +1483,7 @@ function withA13Repository(run: (repoRoot: string) => void): void {
       [A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB],
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => [pin.path, pin.approvedBlob] as const),
       ...A13_B4_V2_ADDITIONS.map((p) => [p, A13_B4_V2_ADDITIONS_PINS[p]] as const),
-      ...A13_W11_DB_V3_ADDITIONS.map((p) => [p, A13_W11_DB_V3_ADDITIONS_PINS[p]] as const),
+      ...A13_W11_A13_V3_MANIFEST.map((p) => [p, A13_W11_A13_V3_MANIFEST_PINS[p]] as const),
     ];
     for (const [path, blob] of approvedEntries) {
       mkdirSync(dirname(resolve(repo, path)), { recursive: true });
@@ -1498,7 +1508,7 @@ test('A13 Git control: exact approved release-note transition, adapter addition,
       ...A13_B4_INTEGRATION_UPDATES.map((pin) => ({ status: 'M', path: pin.path })),
       { status: 'A', path: A13_ADAPTER_PATH },
       ...A13_B4_V2_ADDITIONS.map((p) => ({ status: 'A', path: p })),
-      ...A13_W11_DB_V3_ADDITIONS.map((p) => ({ status: 'A', path: p })),
+      ...A13_W11_A13_V3_MANIFEST.map((p) => ({ status: 'A', path: p })),
       { status: 'M', path: A13_RELEASE_NOTES_PATH },
     ].sort((a, b) => a.path.localeCompare(b.path));
     assert.deepEqual(

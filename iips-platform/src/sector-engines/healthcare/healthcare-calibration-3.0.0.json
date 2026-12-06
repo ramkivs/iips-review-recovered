@@ -1,0 +1,142 @@
+{
+  "profile": "healthcare-calibration-3.0.0",
+  "standard": "IES-009",
+  "version": "3.0.0",
+  "program": "v3.0.0 Track (W11-DB implementation, W11-DD calibration declaration)",
+  "bandScores": {
+    "HC-001-utilization": [
+      [
+        "gt",
+        80,
+        90
+      ],
+      [
+        "range",
+        70,
+        80,
+        75
+      ],
+      [
+        "range",
+        60,
+        70,
+        60
+      ],
+      [
+        "lt",
+        60,
+        35
+      ]
+    ],
+    "HC-004-profitability": [
+      [
+        "gt",
+        25,
+        90
+      ],
+      [
+        "range",
+        15,
+        25,
+        75
+      ],
+      [
+        "range",
+        10,
+        15,
+        60
+      ],
+      [
+        "lt",
+        10,
+        40
+      ]
+    ],
+    "HC-007-efficiency": [
+      [
+        "lt",
+        30,
+        90
+      ],
+      [
+        "lt",
+        40,
+        75
+      ],
+      [
+        "lt",
+        50,
+        60
+      ],
+      [
+        "range",
+        50,
+        1000000000000,
+        35
+      ]
+    ],
+    "HC-012-revenue-quality": [
+      [
+        "range",
+        70,
+        1000000000000,
+        90
+      ],
+      [
+        "range",
+        50,
+        70,
+        70
+      ],
+      [
+        "range",
+        -1000000000000,
+        50,
+        40
+      ]
+    ]
+  },
+  "clinicalQuality": {
+    "pass": 90,
+    "fail": 0
+  },
+  "weights": {
+    "utilization": 0.25,
+    "revenue-quality": 0.2,
+    "profitability": 0.2,
+    "clinical-quality": 0.2,
+    "efficiency": 0.15
+  },
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "authority": "W11-DB Batch 5 methodology implementation \u2014 PA 008 (single read of HC-007), PA 009 (scoped HC-012); calibration declared under W11-DD / HC-R3, owner work order 2026-12-04",
+    "supersedes": "nothing: the bands are the frozen v1.0.0 constants, now declared as data instead of inlined in the engine; v1.0.0 remains the live frozen engine and is not modified",
+    "deviations": [
+      "HC-007 is read once, as trade-receivable days, by the efficiency pillar only; it no longer substitutes for HC-012 revenue quality",
+      "a missing pillar is NOT_APPLICABLE and the composite renormalises over what is present, instead of the v1.0.0 neutral defaults (occupancy 75, revenue quality 55, profitability 60, efficiency 60, clinical quality 90)"
+    ],
+    "bandScoreBasis": "The 35/40/60/70/75/90 ladder is the sector convention already published in v1.0.0; no score value is new. Thresholds are frozen v1.0.0 constants. Ratified under PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin."
+  },
+  "ratification": {
+    "instrument": "PA-W11-SCORE-01",
+    "ratifier": "Principal / Program Authority (Ramki)",
+    "ratifiedAt": "2026-12-04",
+    "workItem": "W11-DD",
+    "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+    "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+    "ratifiedScores": [
+      35,
+      40,
+      60,
+      70,
+      75,
+      90
+    ],
+    "thresholdRulings": [
+      "HC-R3"
+    ],
+    "declaration": "W11-DD / HC-R3: this profile is the healthcare v3.0.0 calibration declaration that W11-DC AC-08 found missing"
+  }
+}
