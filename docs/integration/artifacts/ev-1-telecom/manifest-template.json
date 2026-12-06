@@ -1,0 +1,471 @@
+{
+  "schema": "iips-ev-1-telecom-subscriber-manifest/1",
+  "package": "EV-1 telecom subscriber evidence collection package (template; no evidence)",
+  "preparedOn": "2026-12-04",
+  "repository": "ramkivs/iips-review-recovered",
+  "branch": "arena/04f25b84-iips-review-recovered",
+  "baseline": "b4031d72bbff450c9eee112614369c98737de648",
+  "state": "TEMPLATE_ONLY_NOT_ASSEMBLED",
+  "authority": {
+    "governingDecision": "PA-PH-A-12 (approved 2026-12-04); unchanged by this package",
+    "evidenceItem": "EV-1 subscriber counts per issuer and financial year (impl authority packet section 6.3)",
+    "metricContract": "TL_SUBSCRIBERS",
+    "contractDefinition": "operatingMetrics.ts:213 - Telecom, COUNT, range 0+, floor OPERATOR_ENTERED, 'Active subscriber base'",
+    "readinessRow": "mapping.ts:2770 TL-002 - status CONFLICT, engineUnit 'COUNT in an unspecified scale (frozen bands 1,000 / 3,000 / 6,000)'",
+    "statementScopePolicy": "qualification/types.ts:320 requiredStatementScope 'CONSOLIDATED'",
+    "sourcePolicy": "W05 section 6 - issuer filings taken by hand for personal use, kept on the local host; the repository receives the locator and digests, not the text",
+    "nseAcknowledgement": "Issuer filing downloaded by hand from NSE on <date> for personal use; NSE Copyright policy as updated 21/10/2025; Copyright Act s. 52(1)(a)(i)"
+  },
+  "ownerDecisions": [
+    {
+      "id": "D1",
+      "text": "Include only Bharti Airtel, Reliance Jio and Vodafone Idea"
+    },
+    {
+      "id": "D2",
+      "text": "Cover FY2023-24, FY2024-25 and FY2025-26"
+    },
+    {
+      "id": "D3",
+      "text": "Use India-only active subscribers (VLR)"
+    },
+    {
+      "id": "D4",
+      "text": "Accept Regulation 30 filings only"
+    },
+    {
+      "id": "D5",
+      "text": "Jio figures must explicitly identify Jio's India subscriber base"
+    },
+    {
+      "id": "D6",
+      "text": "Preserve original and officially revised figures separately"
+    },
+    {
+      "id": "D7",
+      "text": "All nine issuer-year observations are required for EV-1 admission"
+    },
+    {
+      "id": "D8",
+      "text": "Record actual whole subscriber counts; convert to millions only for calculations/display"
+    },
+    {
+      "id": "D9",
+      "text": "Preserve conflicting figures; accept a later figure as a correction only when the filing says so"
+    }
+  ],
+  "admissionGate": {
+    "observationsRequired": 9,
+    "observationsPresent": 0,
+    "rule": "all nine required (D7); a FOUND row needs value, page/table reference, filing date, and document + page-text digests",
+    "admissionState": "NOT_ASSEMBLED",
+    "ev1Admitted": false,
+    "calibrationAuthorised": false
+  },
+  "vocabulary": {
+    "verificationStatus": [
+      "FOUND",
+      "MISSING EVIDENCE",
+      "CONFLICT",
+      "PENDING REVIEW"
+    ],
+    "figureStatus": [
+      "ORIGINAL",
+      "REVISED_OFFICIAL"
+    ],
+    "checks": [
+      "PASS",
+      "FAIL",
+      "PENDING",
+      "NA"
+    ],
+    "conversionApplied": [
+      "NONE",
+      "MILLIONS_x1E6"
+    ]
+  },
+  "observations": [
+    {
+      "observationId": "EV1-TL002-AIRTEL-FY202324",
+      "issuerName": "Bharti Airtel Ltd",
+      "listingEntity": "Bharti Airtel Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "NA"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-AIRTEL-FY202425",
+      "issuerName": "Bharti Airtel Ltd",
+      "listingEntity": "Bharti Airtel Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "NA"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-AIRTEL-FY202526",
+      "issuerName": "Bharti Airtel Ltd",
+      "listingEntity": "Bharti Airtel Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "NA"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-JIO-FY202324",
+      "issuerName": "Reliance Jio (Jio Platforms Ltd)",
+      "listingEntity": "Reliance Industries Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "PENDING"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-JIO-FY202425",
+      "issuerName": "Reliance Jio (Jio Platforms Ltd)",
+      "listingEntity": "Reliance Industries Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "PENDING"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-JIO-FY202526",
+      "issuerName": "Reliance Jio (Jio Platforms Ltd)",
+      "listingEntity": "Reliance Industries Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "PENDING"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-VI-FY202324",
+      "issuerName": "Vodafone Idea Ltd",
+      "listingEntity": "Vodafone Idea Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "NA"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-VI-FY202425",
+      "issuerName": "Vodafone Idea Ltd",
+      "listingEntity": "Vodafone Idea Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "NA"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    },
+    {
+      "observationId": "EV1-TL002-VI-FY202526",
+      "issuerName": "Vodafone Idea Ltd",
+      "listingEntity": "Vodafone Idea Ltd",
+      "issuerIdentifierCin": null,
+      "financialYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "reportingDate": null,
+      "measure": "India-only active subscribers (VLR), whole count",
+      "vlrCount": null,
+      "reportedUnit": null,
+      "conversionApplied": null,
+      "figureStatus": null,
+      "correctionStatement": null,
+      "filing": {
+        "title": null,
+        "date": null,
+        "reference": null,
+        "sourceLocator": null,
+        "pageTableReference": null,
+        "documentSha256": null,
+        "pageTextSha256": null,
+        "documentBytes": null
+      },
+      "capture": {
+        "date": null,
+        "capturedBy": null
+      },
+      "checks": {
+        "indiaOnlyScope": null,
+        "vlrBasis": null,
+        "jioAttribution": "NA"
+      },
+      "verificationStatus": "MISSING EVIDENCE",
+      "conflictGroup": null,
+      "notes": null
+    }
+  ],
+  "policyGaps": [
+    {
+      "id": "G1",
+      "topic": "VLR is not an issuer-reported metric",
+      "status": "OPEN"
+    },
+    {
+      "id": "G2",
+      "topic": "Annual period versus quarterly Reg 30 disclosure",
+      "status": "OPEN"
+    },
+    {
+      "id": "G3",
+      "topic": "Jio attribution to an unlisted issuer",
+      "status": "OPEN"
+    },
+    {
+      "id": "G4",
+      "topic": "Whole-count precision when the filing prints millions",
+      "status": "OPEN"
+    },
+    {
+      "id": "G5",
+      "topic": "India-only scope versus the CONSOLIDATED statement policy",
+      "status": "OPEN"
+    },
+    {
+      "id": "G6",
+      "topic": "CONFLICT rows against the all-nine admission gate",
+      "status": "OPEN"
+    },
+    {
+      "id": "G7",
+      "topic": "Local-host capture is the only permitted route",
+      "status": "OPEN"
+    },
+    {
+      "id": "G8",
+      "topic": "No admission schema exists for EV-1",
+      "status": "OPEN"
+    }
+  ],
+  "prohibitions": [
+    "no downloaded or reproduced filing text in this repository",
+    "no TRAI, vendor or benchmark data (PA-PH-A-12 section 18.1(3); CR-3)",
+    "no scripted or automated retrieval from NSE or BSE (W05 section 6.1)",
+    "no estimated, interpolated, imputed or fixture-derived subscriber value",
+    "no change to PA-PH-A-12, calibration files, sector engines, registry pins or certification states"
+  ]
+}
