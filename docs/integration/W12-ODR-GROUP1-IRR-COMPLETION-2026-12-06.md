@@ -9,10 +9,10 @@ The instruction cites commit `b0f8ae6` as the completed W12 commit. **That commi
 
 ## 1. Completed in this pass (independent IRR-side work, no IPD action required)
 
-1. GRAUWEIL CIN recorded as **owner-confirmed `L74999MH1957PLC010975`** (supersedes the earlier UNAVAILABLE handling); issuer re-keyed `IN:CIN:L74999MH1957PLC010975`; structural validation passes; `masterRecordedCin` (`EXEMPT-STRUCT-GRAUWEIL`) preserved; IPD flag re-pointed to *replace* the marker.
+1. GRAUWEIL CIN recorded as **owner-supplied `L74999MH1957PLC010975`** (supersedes the earlier UNAVAILABLE handling); issuer re-keyed `IN:CIN:L74999MH1957PLC010975`; structural validation passes; `masterRecordedCin` (`EXEMPT-STRUCT-GRAUWEIL`) preserved; IPD flag re-pointed to *replace* the marker.
 2. **Five ODR-approved sector mappings applied** in the proposal artifact: SIYSIL/MATRIMONY/MUFTI/VMM → `Consumer`; LANDMARK → `Auto`. Only existing `SECTOR_NAMES` values; `SECTOR_NAMES`/`SECTOR_METHODS`/valuation unchanged.
 3. **Four holdings explicitly `UNCLASSIFIED`**: ECOSMOBLTY, GATEWAY, GPPL, IGIL — remain visible in the 65-holding denominator; nothing invented; NSE L1–L4 hierarchy preserved separately, never collapsed into the IRR sector. The other 56 remain `null`/UNVERIFIED.
-4. Special treatments preserved: INFY REL-1 CIN retained + master flagged; RATEGAIN owner-supplied CIN recorded + master flagged; GEEKAYWIRE NSE-only (no BSE entry, `ABSENT_DO_NOT_CREATE`); ASKAUTOLTD governed NSE `EQ` with broker `:B` verbatim in `symbolSeriesLineage` and `BROKER_SERIES_B_VS_GOVERNED_EQ` flagged.
+4. Special treatments preserved: INFY REL-1 CIN retained + master flagged; RATEGAIN owner-confirmed CIN recorded + master flagged; GEEKAYWIRE NSE-only (no BSE entry, `ABSENT_DO_NOT_CREATE`); ASKAUTOLTD governed NSE `EQ` with broker `:B` verbatim in `symbolSeriesLineage` and `BROKER_SERIES_B_VS_GOVERNED_EQ` flagged.
 5. New committed test `iips-platform/tests/investment/w12EligibleRosterProposal.test.ts` pins the proposal invariants (exactly-once, ISIN/CIN validity via `contracts/ids.ts`, owner treatments, mappings, open IPD flags, PROPOSED state).
 6. New dependency note: `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` — exact consumption paths, what IRR needs from IPD, acceptance checklist; no IPD schema invented.
 7. The eligible-roster proposal report (`…-PROPOSAL-…md`) updated (§5/§6/§8/§10/§11 corrected, §12 added); the two prior W12 docs carry dated update pointers.
@@ -30,7 +30,7 @@ The instruction cites commit `b0f8ae6` as the completed W12 commit. **That commi
 
 | File | Change |
 |---|---|
-| `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` | GRAUWEIL owner-confirmed CIN; `ownerApprovedSectorMappings` block; counts/exceptions/flags/lineage updated |
+| `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` | GRAUWEIL owner-supplied CIN; `ownerApprovedSectorMappings` block; counts/exceptions/flags/lineage updated |
 | `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSAL-2026-12-06.md` | GRAUWEIL/ODR corrections; §12 added |
 | `docs/integration/W12-COMPLETION-VERIFICATION-2026-12-06.md` | dated update pointer (ODR Group 1) |
 | `docs/integration/W12-ACTUAL-DATA-COVERAGE-ASSESSMENT-2026-12-06.md` | dated update pointer (ODR Group 1) |

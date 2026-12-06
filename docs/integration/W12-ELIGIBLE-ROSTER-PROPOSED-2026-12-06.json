@@ -96,7 +96,7 @@
       "brokerSymbol": "GRAUWEIL",
       "isin": "INE266D01021",
       "issue": "IPD D05 master cin = \"EXEMPT-STRUCT-GRAUWEIL\" (non-CIN exemption marker; fails IRR structural CIN validation)",
-      "disposition": "RESOLVED FOR ROSTER (owner decision 2026-12-06, controlling record W12-ODR-GROUP1-2026-12-06): owner-confirmed CIN L74999MH1957PLC010975 adopted; issuer keyed IN:CIN:L74999MH1957PLC010975. OUTSTANDING for IPD: replace master marker with the owner-confirmed CIN (open flag).",
+      "disposition": "RESOLVED FOR ROSTER (owner decision 2026-12-06, controlling record W12-ODR-GROUP1-2026-12-06; ODR D6b): owner-supplied CIN L74999MH1957PLC010975 adopted; issuer keyed IN:CIN:L74999MH1957PLC010975. OUTSTANDING for IPD: replace master marker with the owner-supplied CIN (open flag).",
       "state": "OPEN_IPD_ACTION"
     }
   ],
@@ -108,7 +108,7 @@
     "This file is derived from the SANITIZED publication, not the raw capture; raw capture remains authoritative for quantities/prices.",
     "ASKAUTOLTD governed NSE series is EQ by 2026-12-06 owner decision; broker source reports :B — preserved verbatim in symbolSeriesLineage and flagged; verify series against the capture at the next re-run before any ASSESSABLE claim.",
     "INFY and RATEGAIN carry open IPD master flags (CIN correction/population); the accepted REL-1 roster is unchanged.",
-    "GRAUWEIL CIN recorded from owner-confirmed value L74999MH1957PLC010975 (W12-ODR-GROUP1-2026-12-06); IPD D05 master still carries EXEMPT-STRUCT-GRAUWEIL — IN:EQISIN re-key reverted to CIN basis for consistency; no other IPD value adopted without owner decision."
+    "GRAUWEIL CIN recorded from owner-supplied value L74999MH1957PLC010975 (W12-ODR-GROUP1-2026-12-06); IPD D05 master still carries EXEMPT-STRUCT-GRAUWEIL — IN:EQISIN re-key reverted to CIN basis for consistency; no other IPD value adopted without owner decision."
   ],
   "issuers": [
     {
@@ -491,7 +491,7 @@
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "governedSeries": "EQ",
         "symbolSeriesLineage": {
-          "brokerReportedSecurityId": "INE491J01022:B",
+          "brokerReportedSecurityId": "ISIN:INE491J01022:B",
           "brokerReportedSeries": "B",
           "brokerSource": "sanitized W13 evidence STL-08-W13-20261201T164928Z (rev 4) — capture remains LOCAL-ONLY",
           "governedSeries": "EQ",
@@ -1755,18 +1755,18 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [
-          "CIN_OWNER_CONFIRMED_2026-12-06",
+          "CIN_OWNER_SUPPLIED_2026-12-06",
           "IPD_MASTER_CIN_MISSING_FLAGGED"
         ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
-        "ownerDecision": "2026-12-06 owner decision via controlling record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD): CIN recorded as owner-confirmed L74999MH1957PLC010975; issuer keyed IN:CIN:L74999MH1957PLC010975; IPD D05 master non-CIN marker EXEMPT-STRUCT-GRAUWEIL flagged for replacement with the owner-confirmed value (open IPD action). No value invented.",
+        "ownerDecision": "2026-12-06 owner decision via controlling record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD): CIN recorded as owner-supplied L74999MH1957PLC010975 (ODR D6b); issuer keyed IN:CIN:L74999MH1957PLC010975; IPD D05 master non-CIN marker EXEMPT-STRUCT-GRAUWEIL flagged for replacement with the owner-supplied value (open IPD action). No value invented.",
         "ipdCorrectionFlag": {
           "target": "IPD D05 authenticated universe EQ_GRAUWEIL_IN: cin",
-          "action": "REPLACE non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-confirmed CIN L74999MH1957PLC010975",
+          "action": "REPLACE non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-supplied CIN L74999MH1957PLC010975",
           "state": "OPEN_IPD_ACTION",
           "owner": "IPD master maintainer"
         },
-        "cinEvidence": "Owner-confirmed 2026-12-06 per controlling owner-decision record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD); IPD D05 master carries non-CIN marker EXEMPT-STRUCT-GRAUWEIL; the owner-confirmed value passes the IRR structural CIN pattern. IPD master population still required.",
+        "cinEvidence": "Owner-supplied 2026-12-06 per controlling owner-decision record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) and IPD overlay VERIFIED_OWNER_SUPPLIED_AND_PRIMARY_FILING; IPD D05 master carries non-CIN marker EXEMPT-STRUCT-GRAUWEIL; the owner-supplied value passes the IRR structural CIN pattern. IPD master population still required.",
         "overlayCin": {
           "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
           "status": "VERIFIED_OWNER_SUPPLIED_AND_PRIMARY_FILING",
@@ -3495,11 +3495,11 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [
-          "CIN_OWNER_SUPPLIED_2026-12-06",
+          "CIN_OWNER_CONFIRMED_2026-12-06",
           "IPD_MASTER_CIN_MISSING_FLAGGED"
         ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
-        "ownerDecision": "2026-12-06 owner decision: CIN populated as L72900DL2012PLC244966 (owner-supplied, evidenced by the authoritative company filing per owner direction). IPD D05 master EQ_RATEGAIN_IN lacks CIN and is flagged for population; not inferred.",
+        "ownerDecision": "2026-12-06 owner decision: CIN populated as L72900DL2012PLC244966 (owner-confirmed, ODR D6c; evidenced by the authoritative company filing per owner direction). IPD D05 master EQ_RATEGAIN_IN lacks CIN and is flagged for population; not inferred.",
         "cinEvidence": {
           "type": "authoritative company filing",
           "source": "Owner-supplied authoritative company filing evidencing Rategain Travel Technologies Limited (NSE/BSE scrip RATEGAIN) CIN L72900DL2012PLC244966",
@@ -4636,7 +4636,7 @@
       ],
       "governedSeries": "EQ",
       "symbolSeriesLineage": {
-        "brokerReportedSecurityId": "INE491J01022:B",
+        "brokerReportedSecurityId": "ISIN:INE491J01022:B",
         "brokerReportedSeries": "B",
         "brokerSource": "sanitized W13 evidence STL-08-W13-20261201T164928Z (rev 4) — capture remains LOCAL-ONLY",
         "governedSeries": "EQ",
@@ -5173,7 +5173,7 @@
       "brokerSeries": "EQ",
       "rosterAction": "ADD",
       "flags": [
-        "CIN_OWNER_CONFIRMED_2026-12-06",
+        "CIN_OWNER_SUPPLIED_2026-12-06",
         "IPD_MASTER_CIN_MISSING_FLAGGED"
       ]
     },
@@ -5908,7 +5908,7 @@
       "brokerSeries": "EQ",
       "rosterAction": "ADD",
       "flags": [
-        "CIN_OWNER_SUPPLIED_2026-12-06",
+        "CIN_OWNER_CONFIRMED_2026-12-06",
         "IPD_MASTER_CIN_MISSING_FLAGGED"
       ]
     },
@@ -6328,12 +6328,12 @@
       "id": "C4",
       "subject": "5:ASKAUTOLTD",
       "change": "Governed NSE series set to EQ; broker-reported ':B' preserved verbatim in lineage; discrepancy flagged.",
-      "evidence": "IPD D05 authenticated universe EQ_ASKAUTOLTD_IN; sanitized W13 evidence rev 4 (broker securityId INE491J01022:B, local-only capture)"
+      "evidence": "IPD D05 authenticated universe EQ_ASKAUTOLTD_IN; sanitized W13 evidence rev 4 (broker securityId ISIN:INE491J01022:B, local-only capture)"
     },
     {
       "id": "C5",
       "subject": "24:GRAUWEIL",
-      "change": "CIN recorded as L74999MH1957PLC010975 (owner-confirmed 2026-12-06); issuer keyed IN:CIN:L74999MH1957PLC010975; IPD master non-CIN marker flagged for replacement.",
+      "change": "CIN recorded as L74999MH1957PLC010975 (owner-supplied 2026-12-06; ODR D6b); issuer keyed IN:CIN:L74999MH1957PLC010975; IPD master non-CIN marker flagged for replacement.",
       "evidence": "Owner decision 2026-12-06 via W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD); IPD D05 authenticated universe EQ_GRAUWEIL_IN carries EXEMPT-STRUCT-GRAUWEIL (flagged)"
     },
     {
@@ -6346,7 +6346,7 @@
   "ipdCorrectionsFlagged": [
     "IPD D05 authenticated universe EQ_INFY_IN: correct CIN L86033MH2008PLC368891 -> L85110KA1981PLC013115 (REL-1 accepted value; VERIFIED in IPD overlay W12-OVERLAY-2026-12-06-V1 sha256 3621fead...; REL-1 sector Technology preserved)",
     "IPD D05 authenticated universe EQ_RATEGAIN_IN: populate CIN L72900DL2012PLC244966 (VERIFIED in overlay: NSE BRSR filing 2026-08-24 + BSE AGM notice 2026-08-19; master application pending)",
-    "IPD D05 authenticated universe EQ_GRAUWEIL_IN: replace non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-confirmed CIN L74999MH1957PLC010975 (VERIFIED in overlay: BSE FY2025-26 audited results 2026-05-26; ODR D6b)"
+    "IPD D05 authenticated universe EQ_GRAUWEIL_IN: replace non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-supplied CIN L74999MH1957PLC010975 (VERIFIED in overlay: BSE FY2025-26 audited results 2026-05-26; ODR D6b; overlay tag VERIFIED_OWNER_SUPPLIED_AND_PRIMARY_FILING)"
   ],
   "ownerApprovedSectorMappings": {
     "source": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
@@ -6371,7 +6371,7 @@
   "ipdGovernedOverlay": {
     "repository": "ramkivs/iips-production-market-data",
     "origin": "https://github.com/ramkivs/iips-production-market-data.git",
-    "commit": "c9610856182cdff50a1d0d0b945947d33f7bfadb",
+    "commit": "d3a4e200c7a42bd3b3aa6aa1fb133aff05788291",
     "overlayPath": "evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json",
     "overlaySha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346",
     "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
@@ -6387,7 +6387,7 @@
     "controllingOdr": {
       "repository": "ramkivs/iips-production-market-data",
       "origin": "https://github.com/ramkivs/iips-production-market-data.git",
-      "commit": "c9610856182cdff50a1d0d0b945947d33f7bfadb",
+      "commit": "d3a4e200c7a42bd3b3aa6aa1fb133aff05788291",
       "path": "docs/integration/W12-ODR-GROUP1-2026-12-06.md",
       "sha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f",
       "approvalDate": "2026-12-06",
@@ -6441,10 +6441,22 @@
       "recordCount": 2390,
       "mutated": false
     },
-    "consumedBy": "IRR W12 eligible-roster proposal reconciliation, 2026-12-06; overlay consumed read-only (no IPD file modified, no IPD write path exists in this task)",
+    "consumedBy": "IRR W12 eligible-roster proposal verification and reconciliation, 2026-12-06; overlay consumed read-only (c9610856 -> 88d0a2af -> d3a4e200; no IPD file modified, no IPD write path exists in these tasks)",
     "verifiedUtc": "2026-12-06",
     "supplementsPublishedCommit": "88d0a2afdf7e34b3126a94796cbe486570c3b8a8",
     "supplementsPublishedBranch": "arena/27be6d6d-iips-production-market-data",
-    "supplementsNote": "Supplement files were re-issued at IPD commit 88d0a2afdf7e34b3126a94796cbe486570c3b8a8 (2026-12-06, W12 Orders 5-6): the ambiguous top-level `sha256` field was replaced by explicit `sourceOverlaySha256` + `controllingOdrSha256`; entry contents are unchanged. The overlay itself (3621fead...) and the controlling ODR (aced990c...) are byte-identical at 88d0a2af."
+    "supplementsNote": "Supplement files were re-issued at IPD commit 88d0a2afdf7e34b3126a94796cbe486570c3b8a8 (2026-12-06, W12 Orders 5-6): the ambiguous top-level `sha256` field was replaced by explicit `sourceOverlaySha256` + `controllingOdrSha256`; entry contents are unchanged. The overlay itself (3621fead...), the controlling ODR (aced990c...), both issuer-key supplements (8546bd8f... / c0c6607a...), the sector supplement (e01f2974...) and the manifest (e6107b59...) are all byte-identical at d3a4e200c7a42bd3b3aa6aa1fb133aff05788291 (verified 2026-12-06, hashes re-verified in this task).",
+    "ipdOrder7Commit": "d3a4e200c7a42bd3b3aa6aa1fb133aff05788291",
+    "ipdOrder7Report": {
+      "path": "docs/integration/W12-ORDER7-SPECIAL-ISSUER-AND-LISTING-RECONCILIATION-2026-12-06.md",
+      "sha256": "b23c13659bf43ac5bb5cd31a9ececae47a0955993f99efd3f794c31e1cb280a9",
+      "commit": "d3a4e200c7a42bd3b3aa6aa1fb133aff05788291",
+      "summary": "IPD Order 7 (parent 88d0a2af..., 15 files): 6 special issuers reconciled; fail-closed overlay/supplement validators; ASKAUTOLTD NSE EQ IN:NSE:ASKAUTOLTD:EQ:EQUITY export listed; IRR 50c5036… flagged for the seriesVariants admission (implemented at IRR 941f728) and the ISIN:-prefix lineage."
+    },
+    "ipdHead": {
+      "commit": "d3a4e200c7a42bd3b3aa6aa1fb133aff05788291",
+      "branch": "arena/27be6d6d-iips-production-market-data",
+      "note": "Current published IPD head as of 2026-12-06. All pinned artifacts (overlay 3621fead..., ODR aced990c..., issuer-key supplement 8546bd8f..., odr3 supplement c0c6607a..., sector supplement e01f2974..., manifest e6107b59...) are byte-identical at this commit."
+    }
   }
 }

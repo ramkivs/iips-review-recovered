@@ -9,8 +9,8 @@
  *
  *   - drop or duplicate a holding (all 65 must remain, exactly once),
  *   - detach an issuer/security from its ISIN/companyId identity relationship,
- *   - lose an owner-approved special treatment (INFY REL-1 CIN retention, RATEGAIN owner-supplied
- *     CIN, GRAUWEIL owner-confirmed CIN, GEEKAYWIRE NSE-only listing, ASKAUTOLTD governed EQ
+ *   - lose an owner-approved special treatment (INFY REL-1 CIN retention, RATEGAIN owner-confirmed
+ *     CIN (ODR D6c), GRAUWEIL owner-supplied CIN (ODR D6b), GEEKAYWIRE NSE-only listing, ASKAUTOLTD governed EQ
  *     series with broker `:B` preserved in lineage),
  *   - collapse the five ODR-approved sector mappings or the four explicit UNCLASSIFIED holdings,
  *   - reclassify the proposal as accepted, or flip a `PROPOSED` status,
@@ -91,13 +91,13 @@ describe('W12 eligible-roster proposal — owner-approved special treatments (20
     assert.ok(doc.ipdCorrectionsFlagged.some((f: string) => f.includes('EQ_INFY_IN')));
   });
 
-  test('RATEGAIN records the owner-supplied CIN; master population stays flagged', () => {
+  test('RATEGAIN records the owner-confirmed CIN (ODR D6c); master population stays flagged', () => {
     const rategain = bySymbol.get('RATEGAIN')!;
     assert.equal(rategain.cin, 'L72900DL2012PLC244966');
     assert.ok(doc.ipdCorrectionsFlagged.some((f: string) => f.includes('EQ_RATEGAIN_IN')));
   });
 
-  test('GRAUWEIL records the owner-confirmed CIN; the master marker stays flagged', () => {
+  test('GRAUWEIL records the owner-supplied CIN (ODR D6b); the master marker stays flagged', () => {
     const grauweil = bySymbol.get('GRAUWEIL')!;
     assert.equal(grauweil.cin, 'L74999MH1957PLC010975');
     assert.equal(grauweil.issuerId, 'IN:CIN:L74999MH1957PLC010975');
@@ -123,7 +123,7 @@ describe('W12 eligible-roster proposal — owner-approved special treatments (20
     assert.equal(nse.status, 'ACTIVE');
     assert.equal(nse.series, 'EQ');
     assert.equal(ask.verification.brokerSeries, 'B');
-    assert.equal(ask.verification.symbolSeriesLineage.brokerReportedSecurityId, 'INE491J01022:B');
+    assert.equal(ask.verification.symbolSeriesLineage.brokerReportedSecurityId, 'ISIN:INE491J01022:B');
     assert.equal(ask.verification.symbolSeriesLineage.brokerReportedSeries, 'B');
     assert.equal(ask.verification.symbolSeriesLineage.governedSeries, 'EQ');
     assert.equal(ask.verification.symbolSeriesLineage.discrepancy, 'BROKER_SERIES_B_VS_GOVERNED_EQ');
@@ -193,7 +193,7 @@ describe('W12 eligible-roster proposal — IPD dependency flags stay open', () =
   });
 });
 describe('W12 eligible-roster proposal — IPD governed overlay reconciliation (2026-12-06)', () => {
-  const OVERLAY_COMMIT = 'c9610856182cdff50a1d0d0b945947d33f7bfadb';
+  const OVERLAY_COMMIT = 'd3a4e200c7a42bd3b3aa6aa1fb133aff05788291';
   const OVERLAY_SHA256 = '3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346';
   const ODR_SHA256 = 'aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f';
   const ODR_PATH = 'docs/integration/W12-ODR-GROUP1-2026-12-06.md';
@@ -322,6 +322,11 @@ describe('W12 eligible-roster proposal — W12 Order 7 (IPD supplement re-issue 
     const pin = doc.ipdGovernedOverlay;
     assert.equal(pin.supplementsPublishedCommit, '88d0a2afdf7e34b3126a94796cbe486570c3b8a8');
     assert.equal(pin.supplementsPublishedBranch, 'arena/27be6d6d-iips-production-market-data');
+    assert.equal(pin.ipdOrder7Commit, 'd3a4e200c7a42bd3b3aa6aa1fb133aff05788291');
+    assert.equal(pin.ipdOrder7Report.commit, 'd3a4e200c7a42bd3b3aa6aa1fb133aff05788291');
+    assert.equal(pin.ipdOrder7Report.sha256, 'b23c13659bf43ac5bb5cd31a9ececae47a0955993f99efd3f794c31e1cb280a9');
+    assert.equal(pin.ipdHead.commit, 'd3a4e200c7a42bd3b3aa6aa1fb133aff05788291');
+    assert.equal(pin.ipdHead.branch, 'arena/27be6d6d-iips-production-market-data');
     const sup = pin.supplements as AnyRec[];
     assert.equal(sup.length, 3);
     const [v1, odr3, sector] = sup;
@@ -333,7 +338,7 @@ describe('W12 eligible-roster proposal — W12 Order 7 (IPD supplement re-issue 
       assert.equal(entry.controllingOdrSha256, 'aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f');
       assert.equal(entry.sha256Field, undefined, 'legacy ambiguous sha256Field key must not reappear');
     }
-    // Overlay and controlling ODR are byte-identical at 88d0a2af (unchanged from c9610856).
+    // Overlay and controlling ODR are byte-identical at d3a4e200 (unchanged from c9610856 and 88d0a2af).
     assert.equal(pin.overlaySha256, '3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346');
     assert.equal(pin.overlayVersion, 'W12-OVERLAY-2026-12-06-V1');
     assert.equal(pin.controllingOdr.sha256, 'aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f');
@@ -381,7 +386,7 @@ describe('W12 eligible-roster proposal — W12 Order 7 (IPD supplement re-issue 
     }
     const infy = bySymbol.get('ASKAUTOLTD');
     assert.equal(infy.verification.symbolSeriesLineage.brokerReportedSeries, 'B');
-    assert.equal(infy.verification.symbolSeriesLineage.brokerReportedSecurityId, 'INE491J01022:B');
+    assert.equal(infy.verification.symbolSeriesLineage.brokerReportedSecurityId, 'ISIN:INE491J01022:B');
     assert.equal(infy.verification.symbolSeriesLineage.governedSeries, 'EQ');
     assert.ok(infy.verification.symbolSeriesLineage.variantAdmission);
     assert.equal(infy.verification.symbolSeriesLineage.variantAdmission.variants[0], 'B');
