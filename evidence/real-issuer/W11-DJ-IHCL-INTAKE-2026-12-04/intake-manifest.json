@@ -1,0 +1,47 @@
+{
+  "schema": "HOSP-DOC-INTAKE-V1",
+  "manifestId": "W11-DJ-HOSP-1",
+  "workItem": "W11-DJ",
+  "createdAt": "2026-12-04",
+  "issuer": {
+    "legalName": "The Indian Hotels Company Limited",
+    "sector": "Hospitality",
+    "subSegment": "owned-leased-managed",
+    "businessModel": "owned",
+    "reportingCurrency": "INR",
+    "lei": null,
+    "leiSourceUrl": null,
+    "leiVerifiedAt": null,
+    "leiVerifiedBy": null,
+    "cin": "L74999MH1902PLC000183",
+    "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
+    "identitySourceIntakeId": "IHCL-IAR-FY2026"
+  },
+  "documents": [
+    {
+      "intakeId": "IHCL-IAR-FY2026",
+      "kind": "ANNUAL_REPORT",
+      "fiscalYear": "FY2026",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "title": "The Indian Hotels Company Limited Integrated Annual Report 2025-26",
+      "publisher": "The Indian Hotels Company Limited",
+      "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+      "declaredSha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "declaredBytes": 29439451,
+      "provenance": "ISSUER_PRIMARY",
+      "sourceBytesClass": "PRIMARY_BYTES",
+      "sourceUrl": "https://ir.ihcltata.com/",
+      "publishedAt": "2026-05-11",
+      "retrievedAt": "2026-12-04",
+      "declaration": {
+        "declaredBy": "Ramki",
+        "declaredRole": "Principal / Program Authority",
+        "declaredAt": "2026-12-04",
+        "method": "MANUAL_DOWNLOAD",
+        "statement": "Placed the IHCL Integrated Annual Report 2025-26 on branch w11-dj-ihcl-report-evidence; not re-downloaded or re-sourced in this session."
+      },
+      "locator": "348 pages; financial statements pp. 217-348"
+    }
+  ]
+}

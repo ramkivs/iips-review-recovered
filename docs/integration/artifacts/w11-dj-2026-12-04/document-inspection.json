@@ -1,0 +1,59 @@
+{
+  "workItem": "W11-DJ",
+  "date": "2026-12-04",
+  "source": "branch w11-dj-ihcl-report-evidence, commit d805ed9",
+  "file": {
+    "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+    "filename": "IHCL-Annual-Report.pdf",
+    "bytes": 29439451,
+    "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+    "blob": "3f6195084b4a75608a176b0bd26bc3383bd07f7d"
+  },
+  "readable": {
+    "pdfHeader": true,
+    "pdfVersion": "1.6",
+    "trailerEof": true,
+    "encrypted": false,
+    "pages": 348,
+    "extractableChars": 1172849,
+    "nearEmptyPages": 3,
+    "textExtractor": "pypdf 7.3.0 (sidecar)"
+  },
+  "identification": {
+    "issuer": "The Indian Hotels Company Limited",
+    "reportingPeriod": {
+      "fiscalYear": "FY2026",
+      "start": "2025-04-01",
+      "end": "2026-03-31",
+      "months": 12
+    },
+    "documentType": "INTEGRATED_ANNUAL_REPORT",
+    "cin": "L74999MH1902PLC000183",
+    "isin": "INE053A01029",
+    "boardSignOffDate": "2026-05-11"
+  },
+  "determination": {
+    "genuineIssuerFiling": true,
+    "usableByW11DI": true,
+    "note": "a readable PDF with extractable text; whether it yields the nine inputs is a separate question answered in the extraction artifact"
+  },
+  "checks": {
+    "exists": true,
+    "bytes": 29439451,
+    "statBytes": 29439451,
+    "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+    "pdfHeader": true,
+    "pdfVersion": "1.6",
+    "trailerEof": true,
+    "encrypted": false,
+    "pages": 348,
+    "extractableChars": 1172849,
+    "nearEmptyPages": 3,
+    "declaresIHCL": true,
+    "declaresFiscalYear": true,
+    "cin": "L74999MH1902PLC000183",
+    "isin": "INE053A01029",
+    "boardSignOff": "Mumbai, May 11, 2026",
+    "producerLine": null
+  }
+}
