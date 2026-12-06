@@ -1,8 +1,12 @@
-# W10 — 115 Required Engine Inputs: Field-by-Field Reconciliation (GREEN / AMBER / RED)
+# W10 — Required Engine Inputs: Field-by-Field Reconciliation (GREEN / AMBER / RED)
+
+**115 REQUIRED inputs at the 2026-12-05 decision record; 116 in the registry since `G-2c` added the materials archetype row. The field-by-field table below covers all 116.**
 
 **Status: RECONCILIATION, RE-BASELINED AT `W11-DB` (2026-12-04). The eight Batch 5 rows this document published as RED are now implemented, so their colour moved RED → AMBER in place; nothing else moved.**
 
 Re-baselined at branch `arena/04f25b84-iips-review-recovered` after the `W11-DB` implementation commit (tracker §16.443). The colour scale and its meaning are unchanged: AMBER now also covers rows whose behaviour is carried by an uncertified `v3.0.0` engine, which is exactly why they are not GREEN.
+
+**`W11-DC` (tracker §16.444) added acceptance evidence for the three `v3.0.0` engines and moved no row.** The eight AMBER rows stay AMBER: evidence that an engine scores correctly is not a certificate, and `CR-7` still separates implementation from qualification. See `W11-DC-ENGINE-CERTIFICATION-READINESS-2026-12-04.md` for what each engine still needs.
 
 Reconciled at branch `arena/04f25b84-iips-review-recovered`, head **`2b94fcbe`** (the EV-1 collection package). The head the request names, `b4031d72`, is that commit's parent; nothing in this reconciliation depends on the difference between them. PR **#699** is **OPEN** and **unmerged**.
 
@@ -111,7 +115,7 @@ Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.
 
 ---
 
-## 3. How 115 becomes 116, and how 62 blocked becomes 29
+## 3. How 115 becomes 116, and how 62 blocked becomes 21
 
 ### 3.1 The count moved by one, and the reason is on record
 
@@ -136,8 +140,9 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 | + **`G-2a`** band-free trio (fcfYield ×2, omEfficiency) | `3d0131e2` | 115 | 86 | 29 |
 | + **`G-2c`** materials archetype (new REQUIRED row) | `b4031d72` | **116** | **87** | **29** |
 | + **`W11-DB`** Batch 5 implementation (8 rows) | tracker §16.443 | **116** | **95** | **21** |
+| + **`W11-DC`** acceptance evidence (0 rows move) | tracker §16.444 | **116** | **95** | **21** |
 
-### 3.3 What the 29 blocked rows are waiting on
+### 3.3 What the 21 blocked rows are waiting on
 
 | Blocker | Rows | Inputs |
 | :--- | ---: | :--- |
@@ -146,7 +151,7 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 | **Batch 6 `REJECT` — replacement/removal not yet enacted** | 6 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `usageGrowth` (049), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
 | **Total** | **21** | |
 
-The Batch 5 `HOLD` bucket is empty: `W11-DB` implemented all eight rows. Eighteen of the 29 carried a policy decision that has **not** been implemented; eleven carry **no** decision. That distinction matters: the first group is an implementation-authority question, the second is a methodology question; after `W11-DB` the remaining eleven are `12 + 3 + 6 = 21` blocked rows whose decisions or implementations are still outstanding.
+The Batch 5 `HOLD` bucket is empty: `W11-DB` implemented all eight rows. The remaining 21 blocked rows are `12 + 3 + 6`: twelve carry an approved method whose implementation has not been granted (an authority question), three carry a Batch 4 Part A approval that was never implemented, and six carry a Batch 6 `REJECT` whose replacement or removal has not been enacted (a methodology question). No blocked row is blocked for want of a method.
 
 **Correction recorded 2026-12-04 (`W11-DA-B5`).** As first published this table said `9` / `11` and put consumer `roic` under `PA-PH-A-06` while leaving `MM-004` and `MM-008` in the no-method group. `PA-PH-A-06 §12.1(4)` states its own scope: *"this ruling addresses the four Batch 5 `HOLD` inputs — `020`, `023`, `060`, `062`"*, so `060`/`062` are approved-and-unimplemented, and consumer `roic` (`034`) is outside it. The partition above is the corrected one; the colour counts (`58/29/29`) are unaffected.
 
@@ -190,7 +195,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 18 | `CM-005` | Recurring revenue share | UNMAPPED → MAPPED | PA 006 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:887` · `operatingMetrics.ts:CM_RECURRING_REVENUE_PCT` · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
 | 19 | `CM-006` | Market share | UNMAPPED → MAPPED | PA 007 `APPROVE`; Batch 2 | `mapping.ts:905` · `operatingMetrics.ts:CM_MARKET_SHARE` · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 
-### 4.4 `sector.healthcare` — Healthcare (`IES-009`): 5 required · 🟢 2 · 🟡 1 · 🔴 2
+### 4.4 `sector.healthcare` — Healthcare (`IES-009`): 5 required · 🟢 2 · 🟡 3 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -200,7 +205,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 23 | `HC-012` | Recurring revenue share | UNMAPPED → MAPPED | `W11-DB` (PA 009; owner approval 2026-12-04) | `mapping.ts:1596` · `operatingMetrics.ts:HC_RECURRING_REVENUE_PCT` (V6) · subsector applicability · `HealthcareScoreEngineV3.ts` | w10map · w11db · healthcare-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Implemented with a closed-rule `NOT_APPLICABLE` set; engine-side renormalisation is v3.0.0 and uncertified. | Certify `v3.0.0`; confirm the subsector vocabulary against admitted issuers. |
 | 24 | `qualityFlag` | Clinical quality flag | UNMAPPED → MAPPED | PA 010 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:1576` · `fundamentals/types.ts` (clinicalQuality) | w10map · w10qual · w11exec · healthcare-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
 
-### 4.5 `sector.hospitality` — Hospitality (`IES-010`): 10 required · 🟢 6 · 🟡 1 · 🔴 3
+### 4.5 `sector.hospitality` — Hospitality (`IES-010`): 10 required · 🟢 6 · 🟡 3 · 🔴 1
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -243,7 +248,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 51 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:3093` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · utilities-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 52 | `peRatio` | Price / earnings | CONFLICT → CONFLICT | PA 028 `HOLD`; Batch 5 (HOLD) | `mapping.ts:3110` (no source) | w10map · w10qual · w11exec · utilities-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 028 HOLD; `PA-PH-A-05` approved `PE_RATIO_X`; utilities bands unimplemented. |
 
-### 4.8 `sector.consumer` — Consumer (`IES-013`): 10 required · 🟢 4 · 🟡 0 · 🔴 6
+### 4.8 `sector.consumer` — Consumer (`IES-013`): 10 required · 🟢 4 · 🟡 3 · 🔴 3
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -277,7 +282,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 75 | `operatingMargin` | Operating margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2033` · `DERIVATIONS:OPERATING_MARGIN_PCT` (L102) · `resolve.ts` | w10map · w10qual · w11exec · industrials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 76 | `projectRiskExposure` | Project risk exposure | UNMAPPED → DERIVED | PA 042 `REJECT CURRENT METRIC`; Batch 6 (REJECT); PA-PH-A-16 Option A (replacement) · G-1/G-2 executed | `mapping.ts:2049` · `DERIVATIONS:PROJECT_RISK_EXPOSURE_PCT` (L272) · `resolve.ts` | w10map · w10qual · w11exec · industrials-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 
-### 4.10 `sector.technology` — Technology (`IES-015`): 14 required · 🟢 9 · 🟡 3 · 🔴 2
+### 4.10 `sector.technology` — Technology (`IES-015`): 14 required · 🟢 9 · 🟡 4 · 🔴 1
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -390,11 +395,11 @@ So the architecture is **approved and physically realised, and deliberately unre
 | Layer | Count | Evidence |
 | :--- | :--- | :--- |
 | **Approved** | 62 PA items (`001`–`062`) + 19 Phase A rulings (`PA-PH-A-00..12`, `16..21`; `13..15` reserved) + Batch 4 Parts A/B/C | decision record 2026-12-05; Phase A packet §§7–24; tracker §16.395–§16.411 |
-| **Implemented** | **87 of 116** inputs have a reproducible source; 65 additive `v2.0.0` paths exist | `mapping.ts`, `resolve.ts`, `operatingMetrics.ts`, `fundamentals/types.ts`; `src/sector-engines/**/*V2.ts` |
-| **Tested** | `684` tests pass, including W10 mapping/qualification, W11 execution, 10 sector acceptance suites, the pinned Batch 4 `v2` suite and the Phase A suites | `npm test`, `test:iid` `1799/1799`, `np12-n4` `51/51`, `tests/validation` `34/34` |
+| **Implemented** | **95 of 116** inputs have a reproducible source; 65 additive `v2.0.0` paths and 7 additive `v3.0.0` paths exist | `mapping.ts`, `resolve.ts`, `operatingMetrics.ts`, `fundamentals/types.ts`; `src/sector-engines/**/*V2.ts` |
+| **Tested** | `684` tests pass, including W10 mapping/qualification, W11 execution, 10 sector acceptance suites, the pinned Batch 4 `v2` suite and the Phase A suites | `npm test` `718/718`, `test:iid` `1850/1850`, `np12-n4` `51/51`, W11-DC acceptance `34/34`, `tests/validation` `34/34` |
 | **Accepted** | **0 inputs** with an accepted real-issuer result. `1` engine (`sector.banking`) is qualified on **synthetic certified fixtures**; `0` real issuers qualify; `operatingMetricRecords: 0` | W11 execution record; S4-R6 census; Stage-4 readiness 3/13 sectors |
 
-**Reading the greens.** A green row is a row whose *plumbing* is finished. It says nothing about whether any Indian company has ever produced a qualifying figure for it. The 29 reds are where the plumbing is missing; the acceptance gap is programme-wide and is not visible in the colour at all.
+**Reading the greens.** A green row is a row whose *plumbing* is finished. It says nothing about whether any Indian company has ever produced a qualifying figure for it. The 21 reds are where the plumbing is missing; the acceptance gap is programme-wide and is not visible in the colour at all.
 
 ---
 
@@ -402,11 +407,14 @@ So the architecture is **approved and physically realised, and deliberately unre
 
 | # | Check | Command | Result |
 | ---: | :--- | :--- | :--- |
-| 1 | Registry ↔ CSV ↔ document agreement (116 rows, colour counts, per-sector counts, blocked set) | `npx tsx scripts/w10-reconciliation-check.ts` | **PASS** — 116 required · 87 authorised · 29 blocked (13 `UNMAPPED` + 16 `CONFLICT`) · G 58 / A 29 / R 29 in both artefacts |
+| 1 | Registry ↔ CSV ↔ document agreement (116 rows, colour counts, per-sector counts, blocked set) | `npx tsx scripts/w10-reconciliation-check.ts` | **PASS** — 116 required · 95 authorised · 21 blocked (9 `UNMAPPED` + 12 `CONFLICT`) · G 58 / A 37 / R 21 in both artefacts |
 | 2 | Negative control on the same checker | a copy of the CSV with one colour flipped and one row dropped | **FAIL as intended** — colour-set mismatch and row-count mismatch |
 | 3 | TypeScript | `npm run typecheck` | clean |
 | 4 | Roster lint | `npm run lint:rosters` | **PASS** — 19 rosters, 0 failed |
-| 5 | Suite | `npm test` | **684 / 684 pass** |
+| 5 | Suite | `npm test` | **718 / 718 pass** |
+| 6 | Batch 5 package consistency | `npx tsx scripts/w11-da-b5-check.ts` | **PASS** — 122 checks |
+| 7 | Evidence ↔ engines ↔ pin proposal (`v3.0.0`) | `npx tsx scripts/w11-dc-check.ts` | **PASS** — reconciliation, evidence, pin manifest and tracker agree |
+| 8 | Acceptance suite (`v3.0.0`) | `npx tsx --test tests/regression/w11-dc-v3-engine-acceptance.test.ts` | **34 / 34 pass** |
 
 The checker is deliberately blind to *why* a row has its colour. It proves only that the registry, the CSV and the document publish the same numbers; the colour rules are §0 and the governance record is §3 and §5.
 
@@ -415,6 +423,6 @@ The checker is deliberately blind to *why* a row has its colour. It proves only 
 ## 9. Status
 
 - **Read-only reconciliation.** No mapping, engine, calibration, contract, registry, pin or certification state was changed. Two new artefacts only: this document and its CSV, plus one checker script.
-- **Head:** `2b94fcbe` (the `b4031d72` named in the request is its parent). Branch `arena/04f25b84-iips-review-recovered`; PR **#699** OPEN, unmerged.
+- **Head:** `ea9c99c` (the `W11-DB` record; `2b94fcbe` — the `b4031d72` named in the request is its parent — was the head when this reconciliation was first published). Re-published by the `W11-DC` documentation commit, which changes no count. Branch `arena/04f25b84-iips-review-recovered`; PR **#699** OPEN, unmerged.
 - **Totals:** 116 REQUIRED — **58 GREEN**, **37 AMBER**, **21 RED**. 95 authorised, 21 blocked (`9 UNMAPPED + 12 CONFLICT`), 3 engines with no structural blocker.
 - **The honest caveat, repeated once:** not one input has an accepted real-issuer result. GREEN is plumbing, not proof.

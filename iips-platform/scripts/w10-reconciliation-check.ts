@@ -129,8 +129,31 @@ for (const [engine, v] of bySector) {
 
 // ---- document --------------------------------------------------------------
 const doc = readFileSync(DOC, 'utf8');
-const tableRows = doc.split('\n').filter((l) => /^\| \d+ \| `/.test(l));
+// A field row is `| <id> | `<field>` | <label> | <source → source> | …`. Requiring the arrow keeps a
+// validation-table row ("| 7 | Evidence ↔ … |") from being counted as a field, which is how the count
+// silently drifted to 118 during W11-DC.
+const FIELD_ROW = /^\| \d+ \| `[^`]+` \| [^|]+ \| [A-Z/]+ → [A-Z/]+ \|/;
+const tableRows = doc.split('\n').filter((l) => FIELD_ROW.test(l));
 if (tableRows.length !== 116) fail(`document's field-by-field tables carry ${tableRows.length} rows, expected 116`);
+
+// Each sector section's heading must agree with the sector totals table. The W10-DB re-baseline moved the
+// totals and left four headings behind; a reconciliation whose headings contradict its tables is worse than
+// one that is merely out of date, so the drift is now an assertion.
+const sectorTotals = new Map<string, [number, number, number, number]>();
+for (const line of doc.split('\n')) {
+  const match = line.match(/^\| `(sector\.[a-z-]+)` \| `IES-\d+` \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|/);
+  if (match) sectorTotals.set(match[1], [Number(match[2]), Number(match[3]), Number(match[4]), Number(match[5])]);
+}
+const headings = [...doc.matchAll(/^### 4\.\d+ `(sector\.[a-z-]+)`[^\n]*: (\d+) required · 🟢 (\d+) · 🟡 (\d+) · 🔴 (\d+)$/gm)];
+if (headings.length !== sectorTotals.size) fail(`document has ${headings.length} sector headings for ${sectorTotals.size} sector totals`);
+for (const heading of headings) {
+  const totals = sectorTotals.get(heading[1]);
+  const headingCounts = [Number(heading[2]), Number(heading[3]), Number(heading[4]), Number(heading[5])];
+  if (totals === undefined) fail(`sector heading ${heading[1]} has no totals row`);
+  else if (totals.some((value, index) => value !== headingCounts[index])) {
+    fail(`sector heading ${heading[1]} says ${headingCounts.join('/')} but the totals table says ${totals.join('/')}`);
+  }
+}
 
 const docGreen = (doc.match(/\| 🟢 G \|/g) ?? []).length;
 const docAmber = (doc.match(/\| 🟡 A \|/g) ?? []).length;

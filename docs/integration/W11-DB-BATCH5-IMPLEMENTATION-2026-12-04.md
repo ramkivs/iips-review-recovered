@@ -99,6 +99,18 @@ New coverage in `w11-db-batch5-implementation.test.ts`: registry dispositions an
 
 ---
 
+## 4a. W11-DC follow-up (2026-12-04)
+
+`W11-DC` (tracker `§16.444`) reviewed this record, reconciled the owner's `Q1`–`Q9` approval against the code, and built acceptance evidence for the three `v3.0.0` engines. Three things it changed about *this* document's claims, all additive:
+
+- **`Q9` wording.** §5 item 5 says `Q9` "is open by design". That is consistent with the approved position — the report recommended deferring the subsegment→multiple table, so approving it supplied no table — but the phrase reads as if a decision were outstanding. `W11-DC-Q1-Q9-DECISION-RECONCILIATION-2026-12-04.md` §3.4 states the exact input the table needs.
+- **`Q7` status.** The calibrations say certification "requires … an owner pin". `W11-DC` proved the substance (no new score value in any of the three engines) and records the procedural half as requirement `W-R6`: nobody has named who ratifies scores.
+- **No engine byte changed.** All seven files remain identical to `627b84f`; the acceptance suite asserts that by blob, so this record's pins cannot go stale silently.
+
+Acceptance evidence, per-engine readiness and the `PA-W11-A13-V3-MANIFEST` Rev 1 pin proposal are in `W11-DC-ENGINE-CERTIFICATION-READINESS-2026-12-04.md` and `W11-DC-V3-A13-PIN-PROPOSAL-2026-12-04.md`. Nothing in §1–§9 above is withdrawn.
+
+---
+
 ## 5. Remaining issues
 
 1. **Nothing is certified.** All three `v3.0.0` engines are outside the 70/70 pin set and the 8/8 `CERTIFIED_ENGINES_V2` set, which stay `PENDING_VERIFICATION` with `liveQualificationAllowed: false`. The eight rows are AMBER for that reason.
