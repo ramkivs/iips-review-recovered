@@ -574,6 +574,48 @@ export function validateListingMap(
       continue;
     }
 
+    const variantsRaw = record.seriesVariants;
+    let seriesVariants: string[] | undefined;
+    if (variantsRaw !== undefined) {
+      if (!Array.isArray(variantsRaw)) {
+        issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, 'seriesVariants must be an array of broker-observation series strings'));
+        continue;
+      }
+      const cleaned: string[] = [];
+      const seen = new Set<string>();
+      let ok = true;
+      for (const member of variantsRaw) {
+        if (typeof member !== 'string') {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, 'each seriesVariants member must be a string'));
+          ok = false;
+          break;
+        }
+        const variant = member.trim().toUpperCase();
+        if (!/^[A-Z0-9]{1,4}$/.test(variant)) {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, `broker series variant "${member}" is not a 1-4 character alphanumeric code`));
+          ok = false;
+          break;
+        }
+        if (variant === series) {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, 'a seriesVariants member equals the listing own series; declared variants must differ from it'));
+          ok = false;
+          break;
+        }
+        if (seen.has(variant)) {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, `duplicate seriesVariants member "${variant}"`));
+          ok = false;
+          break;
+        }
+        seen.add(variant);
+        cleaned.push(variant);
+      }
+      if (!ok) continue;
+      // Intentionally NOT restricted to LISTING_SERIES: variants exist precisely because brokers
+      // emit series codes outside the governed vocabulary (e.g. `:B` for governed NSE `EQ`, ODR D5).
+      // Admission is per-listing and owner-declared; it is never inferred.
+      seriesVariants = cleaned;
+    }
+
     const entry: ListingMapEntry = {
       listingId,
       securityId: security.securityId,
@@ -585,6 +627,7 @@ export function validateListingMap(
       effectiveFrom,
       effectiveTo,
       sourceRef: readString(record, 'sourceRef') ?? 'listing-map',
+      ...(seriesVariants !== undefined ? { seriesVariants } : {}),
     };
     entries.push(entry);
     const bucket = byKey.get(listingId) ?? [];

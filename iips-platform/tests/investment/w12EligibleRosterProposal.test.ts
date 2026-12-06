@@ -317,3 +317,74 @@ describe('W12 — IRR-side read-only ODR reference (cross-repository provenance)
     assert.equal(doc.approvalState, 'PROPOSED_PENDING_OWNER_REVIEW');
   });
 });
+describe('W12 eligible-roster proposal — W12 Order 7 (IPD supplement re-issue + ASKAUTOLTD listing resolution)', () => {
+  test('ipdGovernedOverlay pins the 88d0a2af supplement re-issue with unambiguous digest fields', () => {
+    const pin = doc.ipdGovernedOverlay;
+    assert.equal(pin.supplementsPublishedCommit, '88d0a2afdf7e34b3126a94796cbe486570c3b8a8');
+    assert.equal(pin.supplementsPublishedBranch, 'arena/27be6d6d-iips-production-market-data');
+    const sup = pin.supplements as AnyRec[];
+    assert.equal(sup.length, 3);
+    const [v1, odr3, sector] = sup;
+    assert.equal(v1.fileSha256, '8546bd8fd8cd4b916b38eaae4893315cb630b74a683d901bc8bf39af429b70bb');
+    assert.equal(odr3.fileSha256, 'c0c6607ae01fbe88586e3c73033d98f41f6fd47fde85a88f96548e2c29513fd5');
+    assert.equal(sector.fileSha256, 'e01f297433c7c740251a8a20bad0dc14ceeb0e366a8a330fb5cc8c155e714f76');
+    for (const entry of sup) {
+      assert.equal(entry.sourceOverlaySha256, '3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346');
+      assert.equal(entry.controllingOdrSha256, 'aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f');
+      assert.equal(entry.sha256Field, undefined, 'legacy ambiguous sha256Field key must not reappear');
+    }
+    // Overlay and controlling ODR are byte-identical at 88d0a2af (unchanged from c9610856).
+    assert.equal(pin.overlaySha256, '3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346');
+    assert.equal(pin.overlayVersion, 'W12-OVERLAY-2026-12-06-V1');
+    assert.equal(pin.controllingOdr.sha256, 'aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f');
+    assert.equal(pin.manifest.fileSha256, 'e6107b59c761b67bff145c1b15cb03b8ec0524aed85feb859ed3d94050868707');
+  });
+
+  test('sector mapping supplement census matches the proposal section-for-section', () => {
+    const pin = doc.ipdGovernedOverlay;
+    const sector = (pin.supplements as AnyRec[])[2];
+    assert.equal(sector.schemaVersion, 'IPD_IRR_SECTOR_MAPPING_SUPPLEMENT_V1');
+    assert.equal(sector.entries, 65);
+    assert.deepEqual(sector.summary, {
+      total: 65,
+      ownerApprovedMappings: 5,
+      rel1AcceptedPreserved: 1,
+      explicitlyUnclassified: 4,
+      undecidedNull: 55,
+    });
+    // proposal census must equal the supplement census
+    const sectors = issuers.map((i: AnyRec) => i.sector);
+    assert.equal(sectors.filter((s: AnyRec) => s === 'Consumer').length, 4);
+    assert.equal(sectors.filter((s: AnyRec) => s === 'Auto').length, 1);
+    assert.equal(sectors.filter((s: AnyRec) => s === 'Technology').length, 1);
+    assert.equal(sectors.filter((s: AnyRec) => s === 'UNCLASSIFIED').length, 4);
+    assert.equal(sectors.filter((s: AnyRec) => s === null).length, 55);
+  });
+
+  test('ASKAUTOLTD NSE EQ entry declares seriesVariants [B] in both listing copies (issuer and security)', () => {
+    const copies: AnyRec[] = [];
+    for (const issuer of issuers) {
+      for (const l of issuer.verification?.listings ?? []) {
+        if (l.exchange === 'NSE' && l.symbol === 'ASKAUTOLTD') copies.push(l);
+      }
+    }
+    for (const sec of securities) {
+      for (const l of sec.listings ?? []) {
+        if (l.exchange === 'NSE' && l.symbol === 'ASKAUTOLTD') copies.push(l);
+      }
+    }
+    assert.equal(copies.length, 2);
+    for (const listing of copies) {
+      assert.equal(listing.series, 'EQ');
+      assert.deepEqual(listing.seriesVariants, ['B']);
+      assert.match(listing.seriesVariantsSource ?? '', /ODR D5/);
+    }
+    const infy = bySymbol.get('ASKAUTOLTD');
+    assert.equal(infy.verification.symbolSeriesLineage.brokerReportedSeries, 'B');
+    assert.equal(infy.verification.symbolSeriesLineage.brokerReportedSecurityId, 'INE491J01022:B');
+    assert.equal(infy.verification.symbolSeriesLineage.governedSeries, 'EQ');
+    assert.ok(infy.verification.symbolSeriesLineage.variantAdmission);
+    assert.equal(infy.verification.symbolSeriesLineage.variantAdmission.variants[0], 'B');
+    assert.match(infy.verification.symbolSeriesLineage.variantAdmission.testedBy, /listingSeriesVariant/);
+  });
+});

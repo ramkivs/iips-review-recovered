@@ -130,6 +130,13 @@ export interface IdentityResolution {
   readonly listingId: string | null;
   /** How identity was established — recorded so a symbol-only match is never mistaken for an ISIN match. */
   readonly resolutionBasis: 'ISIN' | 'EXCHANGE_SYMBOL' | null;
+  /**
+   * The broker-reported series the observation carried when it matched a listing ONLY through a
+   * listing-declared broker variant (e.g. `B` for governed NSE `EQ`, ODR D5 / ASKAUTOLTD). `null`
+   * when the observation's series matched exactly or no series was observed. Never set unless a
+   * listing declared the variant — this is the audit trail, not a tolerance band.
+   */
+  readonly seriesVariantUsed: string | null;
   readonly failure: ResolutionFailure | null;
 }
 
@@ -146,6 +153,8 @@ export interface CompanyIdentityBinding {
   readonly securityId: string | null;
   readonly listingId: string | null;
   readonly resolutionBasis: 'ISIN' | 'EXCHANGE_SYMBOL' | null;
+  /** The declared broker variant used to match the listing, or `null` (mirrors `IdentityResolution.seriesVariantUsed`). */
+  readonly seriesVariantUsed: string | null;
   readonly assessable: boolean;
   readonly effectiveFrom: string | null;
   readonly effectiveTo: string | null;
@@ -205,6 +214,16 @@ export interface ListingMapEntry {
   readonly effectiveFrom: string;
   readonly effectiveTo: string | null;
   readonly sourceRef: string;
+  /**
+   * Broker-observation series variants of THIS listing's governed series, declared only by an
+   * owner-authorized special treatment (e.g. ASKAUTOLTD NSE `EQ` with broker-reported `:B` — ODR
+   * D5). An observation carrying one of these variants resolves to this listing via an explicit,
+   * audited matching rule (see resolver) — never as an implicit `EQ`/`BE` interchange. Variant
+   * members are NOT restricted to the governed `LISTING_SERIES` vocabulary; they exist precisely
+   * because brokers emit symbols outside it. A listing with no declared variants never matches a
+   * variant observation.
+   */
+  readonly seriesVariants?: readonly string[];
 }
 
 export interface ListingMap {

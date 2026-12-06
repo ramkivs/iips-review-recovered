@@ -460,7 +460,11 @@
             "status": "ACTIVE",
             "lotSize": 1,
             "tickSize": 0.05,
-            "series": "EQ"
+            "series": "EQ",
+            "seriesVariants": [
+              "B"
+            ],
+            "seriesVariantsSource": "2026-12-06 owner decision ODR D5 + W12 Order 7 listing-resolution treatment: Broker-reported observation series `:B` admitted as a declared broker-observation variant of this governed NSE `EQ` listing (ODR D5; explicit listing-resolution treatment, tested in iips-platform listingSeriesVariant.test.ts; resolution records seriesVariantUsed=B). Broker lineage preserved verbatim in symbolSeriesLineage; NOT a governed series."
           },
           {
             "exchange": "BSE",
@@ -491,9 +495,17 @@
           "brokerReportedSeries": "B",
           "brokerSource": "sanitized W13 evidence STL-08-W13-20261201T164928Z (rev 4) — capture remains LOCAL-ONLY",
           "governedSeries": "EQ",
-          "ownerDecision": "2026-12-06 owner decision: NSE series set to EQ (governed master EQ_ASKAUTOLTD_IN). Broker-reported :B is preserved verbatim in lineage; discrepancy flagged for review.",
+          "ownerDecision": "2026-12-06 owner decision: NSE series set to EQ (governed master EQ_ASKAUTOLTD_IN). Broker-reported :B is preserved verbatim in lineage and flagged; admitted as a DECLARED broker-observation variant of the governed EQ listing only (listing-declared seriesVariants treatment, tested) — resolution records seriesVariantUsed=B; discrepancy remains BROKER_SERIES_B_VS_GOVERNED_EQ for re-verification against the capture before any ASSESSABLE claim.",
           "discrepancy": "BROKER_SERIES_B_VS_GOVERNED_EQ",
-          "status": "FLAGGED_DISCREPANCY_PRESERVED_IN_LINEAGE"
+          "status": "FLAGGED_DISCREPANCY_PRESERVED_IN_LINEAGE",
+          "variantAdmission": {
+            "declaredOn": "NSE listing entry",
+            "variants": [
+              "B"
+            ],
+            "resolutionTreatment": "listed in listing-map seriesVariants; explicit listing-resolution rule (W12 Order 7) — never an inferred EQ/BE interchange",
+            "testedBy": "iips-platform/tests/investment/listingSeriesVariant.test.ts"
+          }
         },
         "overlayCin": {
           "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
@@ -4600,7 +4612,11 @@
           "status": "ACTIVE",
           "lotSize": 1,
           "tickSize": 0.05,
-          "series": "EQ"
+          "series": "EQ",
+          "seriesVariants": [
+            "B"
+          ],
+          "seriesVariantsSource": "2026-12-06 owner decision ODR D5 + W12 Order 7 listing-resolution treatment: Broker-reported observation series `:B` admitted as a declared broker-observation variant of this governed NSE `EQ` listing (ODR D5; explicit listing-resolution treatment, tested in iips-platform listingSeriesVariant.test.ts; resolution records seriesVariantUsed=B). Broker lineage preserved verbatim in symbolSeriesLineage; NOT a governed series."
         },
         {
           "exchange": "BSE",
@@ -6381,19 +6397,44 @@
       {
         "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_irr_issuer_key_supplement_v1.json",
         "schemaVersion": "IPD_IRR_ISSUER_KEY_SUPPLEMENT_V1",
-        "sha256Field": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346",
+        "fileSha256": "8546bd8fd8cd4b916b38eaae4893315cb630b74a683d901bc8bf39af429b70bb",
+        "sourceOverlaySha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346",
+        "controllingOdrSha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f",
         "entries": 64,
-        "role": "64 CQ-verified CINs for IRR consumption; BANKBARODA excluded (statutory body); JPL U-prefix pre-listing"
+        "role": "64 verified CINs for IRR consumption; BANKBARODA excluded (statutory body); JPL U-prefix pre-listing; BANKBARODA/JPL handled via overlay"
       },
       {
         "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_irr_issuer_key_supplement_odr3_v1.json",
         "schemaVersion": "IPD_IRR_ISSUER_KEY_SUPPLEMENT_V1",
-        "sha256Field": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f",
+        "fileSha256": "c0c6607ae01fbe88586e3c73033d98f41f6fd47fde85a88f96548e2c29513fd5",
+        "sourceOverlaySha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346",
+        "controllingOdrSha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f",
         "entries": 3,
         "role": "owner-ratified set: INFY (REL-1), RATEGAIN (D6c), GRAUWEIL (D6b)"
+      },
+      {
+        "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_irr_sector_mapping_supplement_v1.json",
+        "schemaVersion": "IPD_IRR_SECTOR_MAPPING_SUPPLEMENT_V1",
+        "fileSha256": "e01f297433c7c740251a8a20bad0dc14ceeb0e366a8a330fb5cc8c155e714f76",
+        "sourceOverlaySha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346",
+        "controllingOdrSha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f",
+        "rel1EligibleRosterSha256": "f38334a45fcee8bc81bd9902afae9deda659ec9373778d4e113c20151b876065",
+        "entries": 65,
+        "role": "IRR sector vocabulary census: 1 REL-1 Technology (INFY) + 5 D2a-D2e approved mappings + 4 D3 UNCLASSIFIED + 55 undecided null; matches this proposal section-for-section",
+        "summary": {
+          "total": 65,
+          "ownerApprovedMappings": 5,
+          "rel1AcceptedPreserved": 1,
+          "explicitlyUnclassified": 4,
+          "undecidedNull": 55
+        }
       }
     ],
-    "manifest": "evidence/integration/w12-governed-overlay-2026-12-06/manifest.json",
+    "manifest": {
+      "path": "evidence/integration/w12-governed-overlay-2026-12-06/manifest.json",
+      "fileSha256": "e6107b59c761b67bff145c1b15cb03b8ec0524aed85feb859ed3d94050868707",
+      "supersedes": "manifest sha256 95451d45867a1a74c22a474c7bd0caabbba099517b537c675e6d06902a0987ea (published at c9610856; supplement digest fields renamed there)"
+    },
     "baseDeposit": {
       "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.json",
       "sha256": "b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4",
@@ -6401,6 +6442,9 @@
       "mutated": false
     },
     "consumedBy": "IRR W12 eligible-roster proposal reconciliation, 2026-12-06; overlay consumed read-only (no IPD file modified, no IPD write path exists in this task)",
-    "verifiedUtc": "2026-12-06"
+    "verifiedUtc": "2026-12-06",
+    "supplementsPublishedCommit": "88d0a2afdf7e34b3126a94796cbe486570c3b8a8",
+    "supplementsPublishedBranch": "arena/27be6d6d-iips-production-market-data",
+    "supplementsNote": "Supplement files were re-issued at IPD commit 88d0a2afdf7e34b3126a94796cbe486570c3b8a8 (2026-12-06, W12 Orders 5-6): the ambiguous top-level `sha256` field was replaced by explicit `sourceOverlaySha256` + `controllingOdrSha256`; entry contents are unchanged. The overlay itself (3621fead...) and the controlling ODR (aced990c...) are byte-identical at 88d0a2af."
   }
 }
