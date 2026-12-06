@@ -85,7 +85,7 @@
 | 39 | `/collaboration` | `Collaboration` | Collaboration | W18 | `RETAIN` | `PERSISTED_OWNER_STATE` | api/collaboration → /api/collaboration (UI10 private owner-scoped research threads/comments over the CLOSED governed reference set) | `src/features/collaboration/Collaboration.test.tsx`<br>`server/collaboration/collaboration-service.test.ts`<br>`server/collaboration/collaboration-transport.test.ts`<br>`server/collaboration/collaboration-route-integration.test.ts`<br>`server/collaboration/collaboration-transport-owner-context.test.ts` |
 | 40 | `/settings` | `Settings` | Settings | W18 | `RETAIN_EXTENSION_DECLINED` | `PERSISTED_OWNER_STATE` | api/settings → /api/settings, /api/settings/reset (server-owned effective preference state) | `src/features/settings/Settings.test.tsx` |
 | 41 | `/dhan/instruments` | `DhanInstrumentSearch` | DHAN | W18 | `RETAIN` | `IPD_MARKET_DATA` | api/dhanIdentity → /api/dhan/instruments/search (forwarded to IPD /v1/instruments/search); offline-snapshot flag rendered explicitly | `src/features/dhan/DhanInstrumentSearch.test.tsx`<br>`src/features/dhan/DhanInstrumentSearchPresentation.test.tsx`<br>`src/features/dhan/DhanInstrumentSearchStyles.test.ts` |
-| 42 | `/dhan/connection-status` | `DhanConnectionStatus` | DHAN | W18 | `RETAIN` | `IPD_MARKET_DATA` | api/dhanHealth → /api/dhan/health (read-only, credential-free) | `src/features/dhan/DhanConnectionStatus.test.tsx` |
+| 42 | `/dhan/connection-status` | `DhanConnectionStatus` | DHAN | W18 | `RETAIN` | `IPD_MARKET_DATA` | api/dhanHealth → /api/dhan/health (IPD provider connection health; read-only, credential-free) | `src/features/dhan/DhanConnectionStatus.test.tsx` |
 | 43 | `/dhan/quotes` | `DhanQuotes` | DHAN | W18 | `RETAIN` | `IPD_MARKET_DATA` | api/dhanMarketData → /api/dhan/quotes (IPD D01 quotes via the market-data transport); api/dhanIdentity for instrument selection | `src/features/dhan/DhanMarketData.test.tsx` |
 | 44 | `/dhan/historical` | `DhanHistorical` | DHAN | W18 | `RETAIN` | `IPD_MARKET_DATA` | api/dhanMarketData (Dhan D02 OHLCV via IPD) and api/equicoreHistorical (EquiCore EOD, Phase C explicit source selection EQUICORE_NSE_EOD \| DHAN_D02_OHLCV; D-4.2 no silent fallback) | `src/features/dhan/DhanMarketData.test.tsx`<br>`src/features/dhan/EquicoreHistorical.test.tsx` |
 | 45 | `/dhan/freshness` | `DhanFreshnessStatus` | DHAN | W18 | `RETAIN` | `IPD_MARKET_DATA` | api/dhanMarketData → /api/dhan/freshness (IPD freshness verdicts) | `src/features/dhan/DhanFreshnessStatus.test.tsx` |
@@ -205,7 +205,7 @@
   - Scope: Instrument reference search forwarded to IPD; an offline snapshot is flagged, never presented as a live result. No extension.
   - Tests: `src/features/dhan/DhanInstrumentSearch.test.tsx`, `src/features/dhan/DhanInstrumentSearchPresentation.test.tsx`, `src/features/dhan/DhanInstrumentSearchStyles.test.ts`
 - **`/dhan/connection-status`** — `DhanConnectionStatus` · `RETAIN` · `IPD_MARKET_DATA`
-  - Source: api/dhanHealth → /api/dhan/health (read-only, credential-free)
+  - Source: api/dhanHealth → /api/dhan/health (IPD provider connection health; read-only, credential-free)
   - Scope: VERIFIED_LOCAL_ONLY and VERIFIED_VENDOR_ACCEPTED rendered as DISTINCT outcomes (D-7 §3); local readiness is never presented as vendor acceptance. No extension.
   - Tests: `src/features/dhan/DhanConnectionStatus.test.tsx`
 - **`/dhan/quotes`** — `DhanQuotes` · `RETAIN` · `IPD_MARKET_DATA`
