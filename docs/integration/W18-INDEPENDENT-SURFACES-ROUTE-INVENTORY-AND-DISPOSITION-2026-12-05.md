@@ -8,6 +8,7 @@
 > **IPD baseline (roadmap authority, read-only):** `ramkivs/iips-production-market-data` `main` @ `9f69e7b9b100e139a9b73fdcaf0531fedb540fcb`
 > **Authority:** roadmap W18 (*"Ready: scope/label review now; extension uses standing authority within boundaries and requires W11/W14 where relevant, not a new approval cycle"*) and Section E (*"W10, W12, W16, W18 and W19 can start read-only design/inventory without waiting for host access"*, *"W18's optional extensions do not block core acceptance if explicitly retained as reference"*, *"W20 needs the W18 scope disposition"*). Predecessor assessment: `IIPS-STL-W14-W18-W19-COMMENCEMENT-READINESS-ASSESSMENT-2026-12-05.md` (W18: READY TO BEGIN — PARTIAL SCOPE).
 > **Machine-checked companion:** `frontend/src/app/w18SurfaceInventory.ts` (the inventory as typed data) and `frontend/src/app/w18SurfaceInventory.test.ts` (asserts the inventory against the live route table in `frontend/src/app/App.tsx` and the frozen route map `frontend/src/app/routes.ts`; runs in `npm run test:ci`).
+> **Publication:** IRR PR [#703](https://github.com/ramkivs/iips-review-recovered/pull/703) **MERGED** into `main` as `c902e35365e1886252bfcf2c1ecb4d2f9dd6c8f9` (2026-12-06T06:16:57Z, by `ramkivs`); merge tree identical to PR head `5e6d4219`. Post-merge verification: tracker **§16.392**. Status statements in this record are unchanged by publication.
 
 ---
 
