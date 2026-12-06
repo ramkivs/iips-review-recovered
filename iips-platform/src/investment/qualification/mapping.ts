@@ -339,12 +339,20 @@ function defaultEvidenceSource(source: FieldSource, reason: string, status: Mapp
     return 'dataset roster issuer.businessModel and optional hospitalityInventorySharePct (governed V5 Hospitality operating-model field)';
   }
   if (source.kind === 'ISSUER_ARCHETYPE') {
+    if (isMaterialsArchetypeVocabulary(source.vocabulary)) {
+      return 'dataset roster issuer.archetype (governed V5 materials archetype field; revenueMixPct is not consulted for materials)';
+    }
     return 'dataset roster issuer.archetype and optional revenueMixPct (governed V5 archetype field)';
   }
   if (source.kind === 'ISSUER_HYBRID_DOMINANT') {
     return 'dataset roster issuer.hybridDominant (governed V5 Technology dominant atomic archetype required when archetype = hybrid)';
   }
   return `none established — ${reason}`;
+}
+
+/** The materials archetype vocabulary is the only 4-value archetype set; it is never mix-cross-checked. */
+function isMaterialsArchetypeVocabulary(vocabulary: readonly string[]): boolean {
+  return vocabulary.length === 4 && ['integrated', 'producer', 'processor', 'hybrid'].every((value) => vocabulary.includes(value));
 }
 
 function defaultTransformation(source: FieldSource, status: MappingStatus, reason: string): string {
@@ -359,6 +367,9 @@ function defaultTransformation(source: FieldSource, status: MappingStatus, reaso
     return 'case/separator normalisation against 5-enum vocabulary (owned | leased | managed | franchised | asset-light), cross-checked against hospitalityInventorySharePct when supplied (>=50% atomic, else >=60% managed+franchised => asset-light; tie/conflict refused)';
   }
   if (source.kind === 'ISSUER_ARCHETYPE') {
+    if (isMaterialsArchetypeVocabulary(source.vocabulary)) {
+      return 'case/separator normalisation against the closed 4-enum materials vocabulary (integrated | producer | processor | hybrid); revenueMixPct is never substituted for materials';
+    }
     return source.vocabulary.includes('hybrid')
       ? 'case/separator normalisation against closed 9-enum Technology archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% atomic, else hybrid)'
       : 'case/separator normalisation against closed 5-enum Industrials archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% single archetype, else diversified)';
@@ -2398,10 +2409,10 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     scale: 'multiplier 1.0 / 1.1 / 1.0 / 1.0 applied to the risk weight',
     sourceUnit: 'ENUM from V5 IssuerRecord.archetype',
     calibration:
-      'Multiplies the risk weight (producer 1.1) without renormalisation. PA-PH-A-20 makes `sector.materials::archetype` REQUIRED for the frozen v2.0.0/v3.0.0 Materials contract and maps it to IssuerRecord.archetype over the closed four-value vocabulary. The frozen v2.0.0 scorer retains its `?? integrated` fallback: withdrawing it would edit a byte-frozen v2.0.0 artifact and re-baseline one of the 70 Stage-2 pins, which no current decision authorises (packet C-2/C-9), so no engine edit is made here. DEVIATION: the qualification resolver has no `sector.materials` archetype branch, so this row currently resolves FIELD_SOURCE_UNSUPPORTED for both a declared and an absent archetype; execution is blocked before the engine runs, which is why the scorer fallback is unreachable on the governed path. Making this row operational needs a separately authorised resolver branch; until then it is declared REQUIRED and mapped, and refuses rather than defaulting.',
+      'Multiplies the risk weight (producer 1.1) without renormalisation. PA-PH-A-20 makes `sector.materials::archetype` REQUIRED for the frozen v2.0.0/v3.0.0 Materials contract and maps it to IssuerRecord.archetype over the closed four-value vocabulary. The frozen v2.0.0 scorer retains its `?? integrated` fallback: withdrawing it would edit a byte-frozen v2.0.0 artifact and re-baseline one of the 70 Stage-2 pins, which no current decision authorises (packet C-2/C-9), so no engine edit is made here. The qualification resolver branch authorised by `G-2c` makes the row operational: `IssuerRecord.archetype` is read from the governed dataset on schema V5 or later (including opt-in V6), case/separator normalised against the closed four-value vocabulary, and resolves to the enum that the frozen `archetypeRisk` array keys on. An archetype on a pre-V5 dataset refuses FIELD_SOURCE_UNSUPPORTED; an absent or unlisted archetype refuses FIELD_SELECTOR_UNRESOLVED; `revenueMixPct` is never substituted for materials. Because the row must resolve before execution, the scorer fallback stays unreachable on the governed path while remaining byte-frozen.',
     source: archetypeSource(['integrated', 'producer', 'processor', 'hybrid']),
     dataQuality:
-      'V5 IssuerRecord.archetype in the closed four-value materials vocabulary (integrated | producer | processor | hybrid); the multiplier comes from the frozen materials-metals-calibration-2.0.0 array `archetypeRisk`. Resolution currently refuses with FIELD_SOURCE_UNSUPPORTED until a materials archetype resolver branch is authorised; a refusal blocks the engine and never defaults the archetype.',
+      'V5 IssuerRecord.archetype in the closed four-value materials vocabulary (integrated | producer | processor | hybrid); the multiplier comes from the frozen materials-metals-calibration-2.0.0 array `archetypeRisk`. Resolution reads IssuerRecord.archetype only on dataset schema V5 or later (opt-in V6 included), refuses FIELD_SOURCE_UNSUPPORTED on a pre-V5 dataset, and refuses FIELD_SELECTOR_UNRESOLVED for an absent or unlisted value; a refusal blocks the engine and never defaults the archetype.',
   },
   flag('governance', 'Governance flag', 'Materials decision `governance` override'),
   flag('commodityShock', 'Commodity shock', 'Materials decision `commodityShock` override'),

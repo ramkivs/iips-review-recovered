@@ -21,7 +21,15 @@ import {
   validateMetricValue,
 } from '../contracts/operatingMetrics';
 import type { LineItemId } from '../contracts/lineItems';
-import { ITEMS_INTRODUCED_BY_V5, assertSupportedDatasetSchema, itemsPermittedBy, requiresBoundNil, smuggleProbeV6 } from '../contracts/lineItems';
+import {
+  ITEMS_INTRODUCED_BY_V5,
+  V5_DATASET_SCHEMA,
+  V6_DATASET_SCHEMA,
+  assertSupportedDatasetSchema,
+  itemsPermittedBy,
+  requiresBoundNil,
+  smuggleProbeV6,
+} from '../contracts/lineItems';
 import type { NumericObservation } from '../contracts/observation';
 import { isPresent } from '../contracts/observation';
 import { periodObservation } from '../assessment/periods';
@@ -1094,6 +1102,48 @@ export class FieldResolver {
           source: { kind: 'DATASET', ref: raw !== null ? 'roster.archetype' : 'roster.revenueMixPct' },
         },
         note: `Technology archetype resolved to '${state.resolvedArchetype}' within closed technology-calibration-1.0.0 vocabulary (PA 043).`,
+      };
+    }
+    if (mapping.engineId === 'sector.materials') {
+      const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
+      const vocabulary = ['integrated', 'producer', 'processor', 'hybrid'];
+      const raw = issuer?.archetype ?? null;
+      if (datasetSchema !== V5_DATASET_SCHEMA && datasetSchema !== V6_DATASET_SCHEMA) {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `Materials archetype (IssuerRecord.archetype) was introduced in dataset schema V5 but this dataset declares ${datasetSchema}; the attribute is not representable, so the row refuses rather than defaulting the archetypeRisk multiplier.`,
+          { ...EMPTY_EVIDENCE, sourceValue: raw },
+        );
+      }
+      const norm = normaliseClassification(raw);
+      if (norm === null) {
+        return refuse(
+          'SELECTOR_UNRESOLVED',
+          'FIELD_SELECTOR_UNRESOLVED',
+          'The issuer carries no Materials archetype on IssuerRecord.archetype; failing closed rather than defaulting archetypeRisk to integrated (PA-PH-A-20).',
+          { ...EMPTY_EVIDENCE, sourceValue: null },
+        );
+      }
+      if (!vocabulary.includes(norm)) {
+        return refuse(
+          'SELECTOR_UNRESOLVED',
+          'FIELD_SELECTOR_UNRESOLVED',
+          `Materials archetype '${raw}' is not in closed vocabulary [${vocabulary.join(', ')}] (PA-PH-A-20).`,
+          { ...EMPTY_EVIDENCE, sourceValue: raw },
+        );
+      }
+      return {
+        outcome: 'RESOLVED',
+        value: norm,
+        unit: 'ENUM',
+        codes: [],
+        evidence: {
+          ...EMPTY_EVIDENCE,
+          sourceValue: raw,
+          source: { kind: 'DATASET', ref: 'roster.archetype' },
+        },
+        note: `Materials archetype resolved to '${norm}' within the closed materials-metals-calibration-2.0.0 vocabulary (PA-PH-A-20). revenueMixPct is never substituted for materials, and the archetypeRisk multiplier is applied by the frozen scorer, not here.`,
       };
     }
     return refuse('UNSUPPORTED', 'FIELD_SOURCE_UNSUPPORTED', `ISSUER_ARCHETYPE is not registered for engine '${mapping.engineId}'.`);

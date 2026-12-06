@@ -718,3 +718,113 @@ the sealed `w10IssuerEngineQualification.test.ts` was not touched and still pass
 `G-3.<sector>` (including the named Telecom tranche), every scoring band, certification, live qualification and release
 activity remain **NOT AUTHORIZED** and untouched. The materials `archetype` row is still declared `MAPPED` but still
 cannot resolve — the `sector.materials` resolver branch remains outside `G-2b` and unwritten (`§ 12.7.4`).
+
+---
+
+## § 12.9 Authority Decisions Recorded (`C-8`, `C-1`, `SD-9(b)`, `G-2c`) — 2026-12-04
+
+The owner's four decisions on the residual-authority report are recorded here, and `G-2c` is **executed**. This
+section is additive: nothing above it is rewritten, and no earlier hash is recomputed.
+
+### 12.9.1 `C-8` acknowledgment — error-code vocabulary
+
+**Acknowledged.** `C-8` governs the **closed `QualificationCode` union** in `qualification/types.ts`. **The closed
+qualification vocabulary is unchanged:** the union, the per-code `QUALIFICATION_CODE_SEVERITY` table and every guard
+test are byte-identical to `3d0131e2`; no code was added, renamed or re-levelled. The ingestion escalation codes
+`*_REQUIRES_DATASET_SCHEMA_V2` / `_V4` / `_V5` / `_V6` are an **extensible string family**, not union members:
+`IngestionIssue.code` is typed `string` (`fundamentals/types.ts`) and the `issue()` helper takes `code: string`, so the
+`V6` suffix follows the pre-existing pattern (`LINE_ITEM_REQUIRES_DATASET_SCHEMA_V2/V4/V5`,
+`METRIC_REQUIRES_DATASET_SCHEMA_V4/V5`, `ISSUER_ATTRIBUTE_REQUIRES_DATASET_SCHEMA_V5`) rather than extending a closed
+set. `C-8` therefore stands satisfied in substance; the "no new error-code vocabulary" clause is read against the
+closed union, not against open ingestion strings.
+
+### 12.9.2 `C-1` disposition — `V1`..`V5` semantic identity
+
+**Accepted.** `C-1` is satisfied by **semantic identity** of the `V1`..`V5` permitted item and metric sets, not by
+byte-identity of the four pre-existing schema test files. Those files' cardinality literals moved with the registry's
+cardinality (`57 → 61` items, `51 → 59` metrics) because `V6` became representable; no `itemsPermittedBy(V1..V5)` or
+`metricsPermittedBy(V1..V5)` assertion was relaxed anywhere.
+
+The disposition is proven going forward by a **new, independent** suite —
+`tests/investment/dataset-schema-v1-v5-identity.test.ts` — which asserts:
+
+- the historical permit counts `52 / 53 / 53 / 54 / 57` items and `33 / 33 / 33 / 40 / 51` metrics;
+- closed-set membership and uniqueness of every permit;
+- the **absence** of every `V6`-only identifier from all five `V1`..`V5` permits, and its presence at `V6`;
+- the unchanged `V2` / `V4` / `V5` introduction cascades;
+- `CURRENT_DATASET_SCHEMA === IIPS_INVESTMENT_FUNDAMENTALS_V5` with `V6` representable but not current;
+- the approved `requiresBoundNil` outcomes `false / false / true / true / true / true`;
+- that the registry surplus over the `V5` permits is **exactly** the `V6` set.
+
+**Provenance is prospective.** The suite does **not** reconstruct historical digests, and it makes no claim that the
+original test files were unmodified. No historical evidence was rewritten, and the four pre-existing schema suites stay
+as executed. A future schema addition that moves one of these numbers now fails an untouched proof surface.
+
+### 12.9.3 `SD-9(b)` confirmation — negative-earnings refusal
+
+**Confirmed, unchanged.** Exactly-zero earnings in `PE_RATIO_X` refuse `DERIVATION_BLOCKED` +
+`FIELD_ZERO_DENOMINATOR`; negative earnings refuse `DERIVATION_BLOCKED` + `FIELD_NEGATIVE_BASE`; both are `BLOCKING`
+in the closed severity table, and the ratio is never inverted into a "cheap" multiple. Verification found **no
+discrepancy**, so **no code changed**. `FIELD_NEGATIVE_BASE` keeps its established meaning — a negative *denominator*
+makes the ratio undefined — which is why the `fcfYield` derivations, whose sign risk is in the *numerator*, still
+resolve a signed negative yield rather than refusing.
+
+### 12.9.4 `G-2c` grant scope (as authorised)
+
+`G-2c` is a single-purpose implementation grant. It authorises exactly: a `sector.materials` branch in
+`resolveArchetype`; the materials archetype mapping-row correction (including the two generated description strings
+that described the row as a Technology 9-enum with a `revenueMixPct` cross-check); regeneration of the W10
+issuer-to-engine mapping document; one focused new Materials archetype test file; and directly necessary execution
+assertions. It does **not** authorise any engine or calibration edit, any pin change, any `revenueMixPct` inference for
+materials, or any widening of the materials blocker set.
+
+### 12.9.5 `G-2c` execution record
+
+| File | Change |
+| :--- | :--- |
+| `iips-platform/src/investment/qualification/resolve.ts` | one `sector.materials` branch in `resolveArchetype`; imports `V5_DATASET_SCHEMA` / `V6_DATASET_SCHEMA` |
+| `iips-platform/src/investment/qualification/mapping.ts` | materials archetype row: DEVIATION paragraph replaced by the implemented resolution contract; evidence-source and transformation strings corrected for the 4-value materials vocabulary **only** (industrials/technology output unchanged, verified) |
+| `docs/integration/W10-ISSUER-TO-ENGINE-MAPPING-2026-11-12.md` | regenerated — diff confined to the materials `archetype` row |
+| `iips-platform/tests/investment/phase-a-materials-archetype.test.ts` | **new**, 10 tests |
+| `iips-platform/tests/investment/dataset-schema-v1-v5-identity.test.ts` | **new**, 8 tests (`C-1` evidence) |
+
+Resolver semantics as implemented:
+
+| Condition | Outcome | Code |
+| :--- | :--- | :--- |
+| Schema `V5` or opt-in `V6`, archetype in `{integrated, producer, processor, hybrid}` | `RESOLVED`, `unit: ENUM`, evidence `roster.archetype` | — |
+| Case/separator variant (`Producer`, `PROCESSOR`, padded) | normalised via `normaliseClassification`, then `RESOLVED` | — |
+| Schema `V1`..`V4` (attribute not representable) | `UNSUPPORTED` | `FIELD_SOURCE_UNSUPPORTED` |
+| Attribute absent (including with `revenueMixPct` present) | `SELECTOR_UNRESOLVED` | `FIELD_SELECTOR_UNRESOLVED` |
+| Attribute present but unlisted (`refiner`, `diversified`, `upstream`, empty) | `SELECTOR_UNRESOLVED` | `FIELD_SELECTOR_UNRESOLVED` |
+
+`revenueMixPct` is never consulted for materials, and no cross-field violation rule was invented for it. The frozen
+scorer's `?? integrated` fallback is untouched and remains unreachable on the governed path, because the row must
+resolve before execution.
+
+**No qualification total moved:** the row was already `REQUIRED` / `MAPPED`, so the published matrix keeps
+`192` fields / `116` required / `87` mapped-or-derived / `29` blocked. The four remaining materials blockers are
+unchanged — `MM-002: CONFLICT`, `MM-004: UNMAPPED`, `MM-007: CONFLICT`, `MM-008: UNMAPPED` — and the Materials engine
+therefore stays `NOT_QUALIFIED`. **Archetype resolution is not Materials engine qualification.**
+
+### 12.9.6 Verification after execution
+
+| Check | Result |
+| :--- | :--- |
+| Focused Materials archetype suite | `10 / 10` — four values, normalisation, invalid, absent, `V4` refusal, `V5`+`V6` acceptance, no mix substitution, engine still `NOT_QUALIFIED`, row-text guard |
+| `C-1` identity suite | `8 / 8` |
+| `npm test` | `684 / 684` |
+| `npm run test:iid` | `1817 / 1817` |
+| `np12-n4` (A13 surface + 70 pins) | `51 / 51` |
+| `tests/validation` | `34 / 34` |
+| `tsc --noEmit` / `lint:rosters` | clean / `PASS` |
+| Stage-2 pins | `70 / 70` approved values; no pinned path touched |
+| Engine surface | `src/sector-engines` diff vs `3d0131e2`: **0 lines**; `MaterialsScoreEngineV2.ts` = `4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` |
+| Document regeneration | idempotent; diff confined to the materials `archetype` row |
+
+### 12.9.7 Boundaries after `G-2c`
+
+`G-2c` is fully consumed. No `G-3.<sector>` (including the named Telecom tranche), no scoring band, no certification,
+live qualification or release work was performed or is authorised. `C-1` and `C-8` are closed as recorded above;
+`SD-9(b)` is closed by confirmation. The materials blocker rows remain outside this grant, and PR #699 stays **OPEN**
+and **unmerged**.
