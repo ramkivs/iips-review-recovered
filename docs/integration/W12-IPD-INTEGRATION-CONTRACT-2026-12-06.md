@@ -1,8 +1,20 @@
 # W12 — IRR ↔ IPD integration contract and dependency note (2026-12-06)
 
-**Status: integration dependency record. IRR-side consumption is ready only for the contract that already exists; everything else is pending IPD.**
-**Companion to:** `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.md` (§12) and `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` (PROPOSED; `approvalState: PROPOSED_PENDING_OWNER_REVIEW`).
-**Controlling record for the owner decisions recorded here:** `W12-ODR-GROUP1-2026-12-06` (RATIFIED — CONTROLLING RECORD). The ODR file itself is not present in this checkout or on GitHub at the time of writing; decisions D1–D7 are not reopened here.
+**Status: integration dependency record. (2026-12-06, third pass): the IPD governed overlay is now PUBLISHED and was CONSUMED read-only by IRR; see the addendum below. Installation remains blocked on the owner acceptance act and the `provision-identity` preflight; nothing in this note authorises it.**
+**Companion to:** `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.md` (§13) and `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` (PROPOSED; `approvalState: PROPOSED_PENDING_OWNER_REVIEW`).
+**Controlling record for the owner decisions recorded here:** `W12-ODR-GROUP1-2026-12-06` (RATIFIED — CONTROLLING RECORD), published at IPD branch `arena/27be6d6d-iips-production-market-data`, commit `c9610856182cdff50a1d0d0b945947d33f7bfadb`, path `docs/integration/W12-ODR-GROUP1-2026-12-06.md`, sha256 `aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f` (hash-verified in IRR 2026-12-06; see `W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md`). Decisions D1–D7 are not reopened here.
+
+## Status addendum (2026-12-06, third pass — overlay published and reconciled)
+
+The previously unpublished item **(b)** in §3 is now published by IPD at `ramkivs/iips-production-market-data` branch `arena/27be6d6d-iips-production-market-data`, commit **`c9610856182cdff50a1d0d0b945947d33f7bfadb`** (parent `9f69e7b9b100e139a9b73fdcaf0531fedb540fcb`; 18 files), specifically:
+
+- `evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json` — schema `IPD_W12_GOVERNED_OVERLAY_V1`, version `W12-OVERLAY-2026-12-06-V1`, sha256 **`3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346`** (hash-verified in IRR 2026-12-06): 65 records with verified issuer identities (64 CIN-keyed + BANKBARODA `IN:EQISIN:INE028A01039`; JPL `U72900GJ2019PLC110816` pre-listing U-prefix).
+- `…/w12_irr_issuer_key_supplement_v1.json` (64-entry IRR issuer-key supplement; sha256 field `3621fead…`) and `…/w12_irr_issuer_key_supplement_odr3_v1.json` (3-entry owner-ratified set INFY/RATEGAIN/GRAUWEIL; sha256 field `aced990c…`).
+- `…/manifest.json`, `…/pa_decisions_w12_supplement.json`, the `W12-CIN-VERIFICATION-STATUS-REPORT-2026-12-06.md` and `W12-L1-L4-CLASSIFICATION-REMEDIATION-REPORT-2026-12-06.md` reports, the overlay generator `scripts/build_w12_governed_overlay.py`, and additive IPD identity wiring (`src/identity/d05_w12_overlay*.ts`, `governed_fixture_master.ts`, object resolver).
+
+**What changed in IRR in response (2026-12-06):** `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` was reconciled against the overlay — **62 rows corrected**, three owner-ratified rows unchanged (INFY/RATEGAIN/GRAUWEIL), `ipdGovernedOverlay` provenance block added, `counts` extended (`cinCorrectedByIpdGovernedOverlay2026_12_06: 62`). The IRR-side read-only ODR reference `W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md` was added. Tests were extended (`tests/investment/w12EligibleRosterProposal.test.ts`: 24 tests). **No IPD write path was used; no IPD/D05 file was modified; the overlay is consumed read-only; the D05 master remains IPD-owned; the three open IPD correction flags remain open.**
+
+**What has NOT changed:** (a) no installation/provisioning — `provision-identity` remains unrun; (b) roster statuses remain `PROPOSED` / `PROPOSED_PENDING_OWNER_REVIEW`; (c) the W20 monetary-coverage gate remains blocked; (d) item (a) (a contract IPD actually publishes for IRR consumption) is partially addressed: the overlay supplements name themselves as IRR-consumable key supplements, but the overlay is an IPD-side governed artifact, and the IRR-side installation still requires the owner acceptance act plus the `provision-identity` preflight (`--preflight`, no writes) executed and reported before any `--execute`; (e) the IRR sector governance for the 55 null-sector rows remains open under the governed classification process.
 
 ## 1. What this note pins down
 

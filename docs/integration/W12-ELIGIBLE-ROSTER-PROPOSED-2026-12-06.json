@@ -33,7 +33,7 @@
     "WI8  (KEC)       evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/identity/eligible-roster.json — unchanged; not held in portfolio"
   ],
   "exactlyOnceCheck": {
-    "method": "unique ISINs (65), unique D05 companyIds (65), unique issuerIds (65: 65 CIN-keyed incl. INFY, RATEGAIN and GRAUWEIL); broker row indices 0..64 disjoint; INFY present once; re-verified after 2026-12-06 GRAUWEIL owner-CIN and ODR sector-mapping amendments",
+    "method": "unique ISINs (65), unique D05 companyIds (65), unique issuerIds (65: 64 CIN-keyed incl. INFY, RATEGAIN, GRAUWEIL and JPL (pre-listing U-prefix); 1 EQUITY_ISIN-keyed BANKBARODA — statutory body, no MCA CIN); broker row indices 0..64 disjoint; INFY present once; re-verified after the 2026-12-06 IPD-governed-overlay reconciliation (62 corrections applied)",
     "result": "PASS"
   },
   "counts": {
@@ -51,7 +51,12 @@
     "closedExceptions": 2,
     "cinOwnerConfirmed2026_12_06": 2,
     "ownerApprovedSectorMappings": 5,
-    "explicitlyUnclassified": 4
+    "explicitlyUnclassified": 4,
+    "cinCorrectedByIpdGovernedOverlay2026_12_06": 62,
+    "statutoryNoMcaCin": 1,
+    "preListingUPrefixPendingMcaUpdate": 1,
+    "unchangedOwnerVerifiedRows": 3,
+    "nullSectorUnverified": 55
   },
   "exceptions": [
     {
@@ -97,7 +102,7 @@
   ],
   "limitations": [
     "PROPOSED only: statuses flip to ELIGIBLE/ASSESSABLE solely by owner acceptance act; nothing here is accepted, qualified or production-ready.",
-    "Sector UNVERIFIED for every entry except the five ODR-approved mappings (SIYSIL/MATRIMONY/MUFTI/VMM→Consumer, LANDMARK→Auto) and the four explicit UNCLASSIFIED (ECOSMOBLTY/GATEWAY/GPPL/IGIL); D05 master sector fields misalign for many rows (BANKBARODA→Capital Goods; RATEGAIN industry→Power Generation). Do not feed sector-based engine logic from this file.",
+    "Sector/subSegment UNVERIFIED except: INFY (Technology — REL-1 accepted, preserved); five ODR-approved mappings (SIYSIL/MATRIMONY/MUFTI/VMM→Consumer, LANDMARK→Auto); four explicit UNCLASSIFIED (ECOSMOBLTY/GATEWAY/GPPL/IGIL). The remaining 55 rows stay null/UNVERIFIED (INFY not counted — its sector comes from REL-1; ODR Group 1 recorded INFY sector mapping as NOT_DECIDED_IN_GROUP1_ODR). Assign only under the governed classification process before any engine use.",
     "Exchange per holding originates in the owner-local capture (LOCAL-ONLY); individually published only for INFY (BSE_EQ, W06). Per-row captured exchange is not re-verifiable from this repository.",
     "No eligibility beyond inclusion is granted: no quote eligibility, no valuation use, no coverage credit, no threshold inference, no W20 effect.",
     "This file is derived from the SANITIZED publication, not the raw capture; raw capture remains authoritative for quantities/prices.",
@@ -107,10 +112,10 @@
   ],
   "issuers": [
     {
-      "issuerId": "IN:CIN:L85548MH1981PLC810536",
+      "issuerId": "IN:CIN:L51433WB1960PLC024539",
       "issuerKeyBasis": "CIN",
       "legalName": "AGI Greenpac Limited",
-      "cin": "L85548MH1981PLC810536",
+      "cin": "L51433WB1960PLC024539",
       "companyId": "EQ_AGI_IN",
       "equityIsin": "INE415A01038",
       "sector": null,
@@ -147,15 +152,35 @@
         "brokerSymbol": "AGI",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L85548MH1981PLC810536",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-08-31",
+          "primaryFilingUrl": "https://www.bseindia.com/XBRLFILES/BRSRPDFUploadDocument/BRSR_500187_31082026182109.pdf",
+          "effectiveDate": "2026-08-31",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L98623MH1997PLC639090",
+      "issuerId": "IN:CIN:L28245KA1992PLC013306",
       "issuerKeyBasis": "CIN",
       "legalName": "Ajax Engineering Limited",
-      "cin": "L98623MH1997PLC639090",
+      "cin": "L28245KA1992PLC013306",
       "companyId": "EQ_AJAXENGG_IN",
       "equityIsin": "INE274Y01021",
       "sector": null,
@@ -192,15 +217,35 @@
         "brokerSymbol": "AJAXENGG",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L98623MH1997PLC639090",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Corporate Filing",
+          "primaryFilingDate": "2026-05-27",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6ba52bf2-2f42-4c03-beef-227673986d01.pdf",
+          "effectiveDate": "2026-05-27",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L97525MH1980PLC136821",
+      "issuerId": "IN:CIN:L66120MP1992PLC007182",
       "issuerKeyBasis": "CIN",
       "legalName": "Arihant Capital Markets Limited",
-      "cin": "L97525MH1980PLC136821",
+      "cin": "L66120MP1992PLC007182",
       "companyId": "EQ_ARIHANTCAP_IN",
       "equityIsin": "INE420B01036",
       "sector": null,
@@ -237,15 +282,35 @@
         "brokerSymbol": "ARIHANTCAP",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L97525MH1980PLC136821",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 33 Results / Limited Review Filing",
+          "primaryFilingDate": "2026-10-24",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/72f3936e-6825-40ca-97e5-ed4bc5c24d02.pdf",
+          "effectiveDate": "2026-10-24",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L72699MH1980PLC443530",
+      "issuerId": "IN:CIN:L21010MH1992PLC069281",
       "issuerKeyBasis": "CIN",
       "legalName": "Arrow Greentech Limited",
-      "cin": "L72699MH1980PLC443530",
+      "cin": "L21010MH1992PLC069281",
       "companyId": "EQ_ARROWGREEN_IN",
       "equityIsin": "INE570D01018",
       "sector": null,
@@ -282,15 +347,35 @@
         "brokerSymbol": "ARROWGREEN",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L72699MH1980PLC443530",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 47 Corporate Filing",
+          "primaryFilingDate": "2026-11-06",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/53444c86-b14c-40a1-abae-8fc2df9732ba.pdf",
+          "effectiveDate": "2026-11-06",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L78548MH2007PLC199531",
+      "issuerId": "IN:CIN:L45200MH1993PLC071970",
       "issuerKeyBasis": "CIN",
       "legalName": "Ashoka Buildcon Limited",
-      "cin": "L78548MH2007PLC199531",
+      "cin": "L45200MH1993PLC071970",
       "companyId": "EQ_ASHOKA_IN",
       "equityIsin": "INE442H01029",
       "sector": null,
@@ -327,15 +412,35 @@
         "brokerSymbol": "ASHOKA",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L78548MH2007PLC199531",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Annual Report / Corporate Filing",
+          "primaryFilingDate": "2026-09-02",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/108ab479-291c-4200-b846-fa318adcd757.pdf",
+          "effectiveDate": "2026-09-02",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L96396MH1989PLC942269",
+      "issuerId": "IN:CIN:L34300DL1988PLC030342",
       "issuerKeyBasis": "CIN",
       "legalName": "ASK Automotive Limited",
-      "cin": "L96396MH1989PLC942269",
+      "cin": "L34300DL1988PLC030342",
       "companyId": "EQ_ASKAUTOLTD_IN",
       "equityIsin": "INE491J01022",
       "sector": null,
@@ -376,7 +481,8 @@
         "flags": [
           "BROKER_SERIES_B",
           "SERIES_EQ_SET_BY_OWNER_DECISION",
-          "SERIES_DISCREPANCY_FLAGGED"
+          "SERIES_DISCREPANCY_FLAGGED",
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
         ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "governedSeries": "EQ",
@@ -388,14 +494,32 @@
           "ownerDecision": "2026-12-06 owner decision: NSE series set to EQ (governed master EQ_ASKAUTOLTD_IN). Broker-reported :B is preserved verbatim in lineage; discrepancy flagged for review.",
           "discrepancy": "BROKER_SERIES_B_VS_GOVERNED_EQ",
           "status": "FLAGGED_DISCREPANCY_PRESERVED_IN_LINEAGE"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L96396MH1989PLC942269",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Earnings / Corporate Filing",
+          "primaryFilingDate": "2026-11-09",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8dab0591-1a7c-4196-9e0c-9f02baf6a55a.pdf",
+          "effectiveDate": "2026-11-09",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L98097MH2016PLC861113",
-      "issuerKeyBasis": "CIN",
+      "issuerId": "IN:EQISIN:INE028A01039",
+      "issuerKeyBasis": "EQUITY_ISIN",
       "legalName": "Bank of Baroda",
-      "cin": "L98097MH2016PLC861113",
+      "cin": null,
       "companyId": "EQ_BANKBARODA_IN",
       "equityIsin": "INE028A01039",
       "sector": null,
@@ -432,15 +556,36 @@
         "brokerSymbol": "BANKBARODA",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06",
+          "STATUTORY_BODY_NO_MCA_CIN"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "EXEMPT_STATUTORY_BODY_NO_MCA_CIN",
+          "issuerKeyScheme": "IN:EQISIN",
+          "priorD05Cin": "L98097MH2016PLC861113",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_ON_STATUTORY_BANK",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": "Nationalised public sector bank constituted under the Banking Companies (Acquisition and Transfer of Undertakings) Act, 1970 (RBI Reg. BOM.6; PAN AAACB1534F). Not incorporated under the Companies Act; no MCA CIN exists. D05 synthetic CIN L98097MH2016PLC861113 is erroneous and cleared by this overlay.",
+          "evidenceGap": "Statutory bank exempt from MCA CIN; raw BSE bond PPM PDF bytes not locally custodied (primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_BOND_PPM",
+          "primaryFilingType": "BSE Bond Placement Memorandum (Statutory Body)",
+          "primaryFilingDate": "2022-08-17",
+          "primaryFilingUrl": "https://bond.bseindia.com/PPMFiles/2022/AUG/PPM/119/5601.pdf",
+          "effectiveDate": "2022-08-17",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L82073MH1985PLC488573",
+      "issuerId": "IN:CIN:L10101JH1972GOI000918",
       "issuerKeyBasis": "CIN",
       "legalName": "Bharat Coking Coal Limited",
-      "cin": "L82073MH1985PLC488573",
+      "cin": "L10101JH1972GOI000918",
       "companyId": "EQ_BHARATCOAL_IN",
       "equityIsin": "INE05XR01022",
       "sector": null,
@@ -477,15 +622,35 @@
         "brokerSymbol": "BHARATCOAL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L82073MH1985PLC488573",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 Intimation of CIN Update (U to L)",
+          "primaryFilingDate": "2026-03-20",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/b3c5cb40-671b-4c94-beb6-d06f1c42de48.pdf",
+          "effectiveDate": "2026-03-20",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L91168MH1999PLC996166",
+      "issuerId": "IN:CIN:L99999MH1968PLC014154",
       "issuerKeyBasis": "CIN",
       "legalName": "Blue Jet Healthcare Limited",
-      "cin": "L91168MH1999PLC996166",
+      "cin": "L99999MH1968PLC014154",
       "companyId": "EQ_BLUEJET_IN",
       "equityIsin": "INE0KBH01020",
       "sector": null,
@@ -522,15 +687,35 @@
         "brokerSymbol": "BLUEJET",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L91168MH1999PLC996166",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-08-18",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/eff62bdb-9f67-4fc8-b4f7-58bac6fb844f.pdf",
+          "effectiveDate": "2026-08-18",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L95094MH2012PLC700196",
+      "issuerId": "IN:CIN:L65990MH1993PLC071003",
       "issuerKeyBasis": "CIN",
       "legalName": "Canara Robeco Asset Management Company Limited",
-      "cin": "L95094MH2012PLC700196",
+      "cin": "L65990MH1993PLC071003",
       "companyId": "EQ_CRAMC_IN",
       "equityIsin": "INE218I01013",
       "sector": null,
@@ -567,15 +752,35 @@
         "brokerSymbol": "CRAMC",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L95094MH2012PLC700196",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Q2 Investor Presentation / Filing",
+          "primaryFilingDate": "2026-10-10",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8b43800a-181b-455c-93df-1c23bb6f18ed.pdf",
+          "effectiveDate": "2026-10-10",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L71154MH2003PLC376852",
+      "issuerId": "IN:CIN:L99999MH1993PLC071865",
       "issuerKeyBasis": "CIN",
       "legalName": "Dam Capital Advisors Limited",
-      "cin": "L71154MH2003PLC376852",
+      "cin": "L99999MH1993PLC071865",
       "companyId": "EQ_DAMCAPITAL_IN",
       "equityIsin": "INE284H01025",
       "sector": null,
@@ -612,15 +817,35 @@
         "brokerSymbol": "DAMCAPITAL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L71154MH2003PLC376852",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Corporate Filing",
+          "primaryFilingDate": "2026-09-25",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/b2e4b789-7d53-472c-8774-508712be41a8.pdf",
+          "effectiveDate": "2026-09-25",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L97424MH1990PLC519030",
+      "issuerId": "IN:CIN:L74999DL1996PLC076375",
       "issuerKeyBasis": "CIN",
       "legalName": "Ecos (India) Mobility & Hospitality Limited",
-      "cin": "L97424MH1990PLC519030",
+      "cin": "L74999DL1996PLC076375",
       "companyId": "EQ_ECOSMOBLTY_IN",
       "equityIsin": "INE06HJ01020",
       "sector": "UNCLASSIFIED",
@@ -657,21 +882,41 @@
         "brokerSymbol": "ECOSMOBLTY",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "UNCLASSIFIED",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L97424MH1990PLC519030",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE FY26 Financial Results Press Release",
+          "primaryFilingDate": "2026-05-29",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/7303087361_29052026103837_1_new_2-3_merged.pdf",
+          "effectiveDate": "2026-05-29",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L89608MH2018PLC871770",
+      "issuerId": "IN:CIN:L29100GJ1960PLC001082",
       "issuerKeyBasis": "CIN",
       "legalName": "Elecon Engineering Company Limited",
-      "cin": "L89608MH2018PLC871770",
+      "cin": "L29100GJ1960PLC001082",
       "companyId": "EQ_ELECON_IN",
       "equityIsin": "INE205B01031",
       "sector": null,
@@ -708,15 +953,35 @@
         "brokerSymbol": "ELECON",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L89608MH2018PLC871770",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Dividend TDS Communication",
+          "primaryFilingDate": "2026-05-20",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/a012e638-64ef-4c18-b480-1c8c77e95157.pdf",
+          "effectiveDate": "2026-05-20",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L73544MH1982PLC334221",
+      "issuerId": "IN:CIN:L63993WB1983PLC036030",
       "issuerKeyBasis": "CIN",
       "legalName": "Emami Limited",
-      "cin": "L73544MH1982PLC334221",
+      "cin": "L63993WB1983PLC036030",
       "companyId": "EQ_EMAMILTD_IN",
       "equityIsin": "INE548C01032",
       "sector": null,
@@ -753,15 +1018,35 @@
         "brokerSymbol": "EMAMILTD",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L73544MH1982PLC334221",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-07-30",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/97f72dbd-c114-4927-951b-12a110d60509.pdf",
+          "effectiveDate": "2026-07-30",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L84643MH2005PLC183768",
+      "issuerId": "IN:CIN:L45205DL2010PLC211609",
       "issuerKeyBasis": "CIN",
       "legalName": "EMS Limited",
-      "cin": "L84643MH2005PLC183768",
+      "cin": "L45205DL2010PLC211609",
       "companyId": "EQ_EMSLIMITED_IN",
       "equityIsin": "INE0OV601013",
       "sector": null,
@@ -798,15 +1083,35 @@
         "brokerSymbol": "EMSLIMITED",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L84643MH2005PLC183768",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE 16th AGM Notice & Integrated AR FY2025-26",
+          "primaryFilingDate": "2026-09-01",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/8572ba13-0a4e-4173-adfd-7e51fc411cb1.pdf",
+          "effectiveDate": "2026-09-01",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L74526MH2014PLC400570",
+      "issuerId": "IN:CIN:L74899DL1965GOI004352",
       "issuerKeyBasis": "CIN",
       "legalName": "Engineers India Limited",
-      "cin": "L74526MH2014PLC400570",
+      "cin": "L74899DL1965GOI004352",
       "companyId": "EQ_ENGINERSIN_IN",
       "equityIsin": "INE510A01028",
       "sector": null,
@@ -843,15 +1148,35 @@
         "brokerSymbol": "ENGINERSIN",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L74526MH2014PLC400570",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-08-26",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/699dd1cf-5a38-424b-9e53-5ea261d13c26.pdf",
+          "effectiveDate": "2026-08-26",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L87045MH2016PLC388811",
+      "issuerId": "IN:CIN:L74999UP1999PLC116066",
       "issuerKeyBasis": "CIN",
       "legalName": "EPack Prefab Technologies Limited",
-      "cin": "L87045MH2016PLC388811",
+      "cin": "L74999UP1999PLC116066",
       "companyId": "EQ_EPACKPEB_IN",
       "equityIsin": "INE0MLS01022",
       "sector": null,
@@ -888,15 +1213,35 @@
         "brokerSymbol": "EPACKPEB",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L87045MH2016PLC388811",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 Corporate Filing",
+          "primaryFilingDate": "2026-11-09",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6c8292f9-22ad-4466-a6f5-db447892b4ff.pdf",
+          "effectiveDate": "2026-11-09",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L96503MH1982PLC582618",
+      "issuerId": "IN:CIN:L24100MH2004PLC144295",
       "issuerKeyBasis": "CIN",
       "legalName": "Fineotex Chemical Limited",
-      "cin": "L96503MH1982PLC582618",
+      "cin": "L24100MH2004PLC144295",
       "companyId": "EQ_FCL_IN",
       "equityIsin": "INE045J01034",
       "sector": null,
@@ -933,15 +1278,35 @@
         "brokerSymbol": "FCL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L96503MH1982PLC582618",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE BRSR FY2023-24",
+          "primaryFilingDate": "2024-08-18",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/FCL_18082024130605_BRSR202324.pdf",
+          "effectiveDate": "2024-08-18",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L97750MH1991PLC910279",
+      "issuerId": "IN:CIN:L60231MH2005PLC344764",
       "issuerKeyBasis": "CIN",
       "legalName": "Gateway Distriparks Limited",
-      "cin": "L97750MH1991PLC910279",
+      "cin": "L60231MH2005PLC344764",
       "companyId": "EQ_GATEWAY_IN",
       "equityIsin": "INE079J01017",
       "sector": "UNCLASSIFIED",
@@ -978,21 +1343,41 @@
         "brokerSymbol": "GATEWAY",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "UNCLASSIFIED",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L97750MH1991PLC910279",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE 21st AGM Notice / Reg 30",
+          "primaryFilingDate": "2026-09-03",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/c7463313-61de-4de6-a51b-179d9724dc1e.pdf",
+          "effectiveDate": "2026-09-03",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L98056MH2000PLC871235",
+      "issuerId": "IN:CIN:L63000TG1989PLC010271",
       "issuerKeyBasis": "CIN",
       "legalName": "Geekay Wires Limited",
-      "cin": "L98056MH2000PLC871235",
+      "cin": "L63000TG1989PLC010271",
       "companyId": "EQ_GEEKAYWIRE_IN",
       "equityIsin": "INE669X01032",
       "sector": null,
@@ -1023,19 +1408,38 @@
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [
           "BSE_LISTING_ABSENT",
-          "NSE_ONLY_LISTING_RECORDED"
+          "NSE_ONLY_LISTING_RECORDED",
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
         ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "listingScope": "NSE_ONLY",
         "bseListing": "ABSENT_DO_NOT_CREATE",
-        "ownerDecision": "2026-12-06 owner decision: NSE-only listing recorded as the correct scope for this holding. No BSE listing exists in the governed master (UNLISTED-BSE) and none is to be created in this roster."
+        "ownerDecision": "2026-12-06 owner decision: NSE-only listing recorded as the correct scope for this holding. No BSE listing exists in the governed master (UNLISTED-BSE) and none is to be created in this roster.",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L98056MH2000PLC871235",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Reg 30 Disclosure (digital text)",
+          "primaryFilingDate": "2025-09-15",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/GEEKAYWIRE_15092025155203_ilovepdf_merged__5_.pdf",
+          "effectiveDate": "2025-09-15",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L77604MH2001PLC640929",
+      "issuerId": "IN:CIN:L51909UP1992PLC051997",
       "issuerKeyBasis": "CIN",
       "legalName": "Genus Power Infrastructures Limited",
-      "cin": "L77604MH2001PLC640929",
+      "cin": "L51909UP1992PLC051997",
       "companyId": "EQ_GENUSPOWER_IN",
       "equityIsin": "INE955D01029",
       "sector": null,
@@ -1072,15 +1476,35 @@
         "brokerSymbol": "GENUSPOWER",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L77604MH2001PLC640929",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Signed Press Release",
+          "primaryFilingDate": "2026-11-16",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/GENUSPOWER_16112026173142_Press_Release_Signed.pdf",
+          "effectiveDate": "2026-11-16",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L78264MH1989PLC367327",
+      "issuerId": "IN:CIN:L24100GJ1983PLC006513",
       "issuerKeyBasis": "CIN",
       "legalName": "GHCL Limited",
-      "cin": "L78264MH1989PLC367327",
+      "cin": "L24100GJ1983PLC006513",
       "companyId": "EQ_GHCL_IN",
       "equityIsin": "INE539A01019",
       "sector": null,
@@ -1117,15 +1541,35 @@
         "brokerSymbol": "GHCL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L78264MH1989PLC367327",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-06-01",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/5f413c19-df2e-4514-982d-2e426163accf.pdf",
+          "effectiveDate": "2026-06-01",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L88150MH2005PLC442450",
+      "issuerId": "IN:CIN:L45400HR2019PLC125712",
       "issuerKeyBasis": "CIN",
       "legalName": "GMR Power and Urban Infra Limited",
-      "cin": "L88150MH2005PLC442450",
+      "cin": "L45400HR2019PLC125712",
       "companyId": "EQ_GMRPUI_IN",
       "equityIsin": "INE0CU601026",
       "sector": null,
@@ -1162,15 +1606,35 @@
         "brokerSymbol": "GMRP&UI",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L88150MH2005PLC442450",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Reg 30 Subsidiary Incorporation Filing",
+          "primaryFilingDate": "2026-03-01",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/GPUIL_01032026182059_Announcementincorporationofsubs.pdf",
+          "effectiveDate": "2026-03-01",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L75891MH2015PLC372163",
+      "issuerId": "IN:CIN:L63010GJ1992PLC018106",
       "issuerKeyBasis": "CIN",
       "legalName": "Gujarat Pipavav Port Limited",
-      "cin": "L75891MH2015PLC372163",
+      "cin": "L63010GJ1992PLC018106",
       "companyId": "EQ_GPPL_IN",
       "equityIsin": "INE517F01014",
       "sector": "UNCLASSIFIED",
@@ -1207,13 +1671,33 @@
         "brokerSymbol": "GPPL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "UNCLASSIFIED",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L75891MH2015PLC372163",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Q2 Financial Results",
+          "primaryFilingDate": "2026-11-04",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/aeee0722-044f-4747-8b54-3c44fb4b4619.pdf",
+          "effectiveDate": "2026-11-04",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
@@ -1270,15 +1754,33 @@
           "state": "OPEN_IPD_ACTION",
           "owner": "IPD master maintainer"
         },
-        "cinEvidence": "Owner-confirmed 2026-12-06 per controlling owner-decision record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD); IPD D05 master carries non-CIN marker EXEMPT-STRUCT-GRAUWEIL; the owner-confirmed value passes the IRR structural CIN pattern. IPD master population still required."
+        "cinEvidence": "Owner-confirmed 2026-12-06 per controlling owner-decision record W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD); IPD D05 master carries non-CIN marker EXEMPT-STRUCT-GRAUWEIL; the owner-confirmed value passes the IRR structural CIN pattern. IPD master population still required.",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_OWNER_SUPPLIED_AND_PRIMARY_FILING",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "EXEMPT-STRUCT-GRAUWEIL",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "ERRONEOUS_STRUCTURAL_EXEMPTION_PLACEHOLDER",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE PDF bytes not locally custodied (outbound sandbox excludes bseindia.com; primaryFilingPdfSha256 is null). Owner-cited FY2023-24 Annual Report and director-eligibility certificate PDFs were not retrieved in this session; independent BSE FY2025-26 audited financial results and prior ARs corroborate L74999MH1957PLC010975.",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE FY2025-26 Audited Financial Results",
+          "primaryFilingDate": "2026-05-26",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/0427f7e5-4052-4525-80bc-fc29c7db727b.pdf",
+          "effectiveDate": "2026-05-26",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": false
+        }
       },
       "masterRecordedCin": "EXEMPT-STRUCT-GRAUWEIL"
     },
     {
-      "issuerId": "IN:CIN:L90490MH1986PLC796526",
+      "issuerId": "IN:CIN:L27106WB1987PLC042756",
       "issuerKeyBasis": "CIN",
       "legalName": "Himadri Speciality Chemical Limited",
-      "cin": "L90490MH1986PLC796526",
+      "cin": "L27106WB1987PLC042756",
       "companyId": "EQ_HSCL_IN",
       "equityIsin": "INE019C01026",
       "sector": null,
@@ -1315,15 +1817,35 @@
         "brokerSymbol": "HSCL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L90490MH1986PLC796526",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Annual Report FY2024-25 & 37th AGM Notice",
+          "primaryFilingDate": "2025-05-20",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/annual_reports/AR_26439_HSCL_2024_2025_A_20052025140240.pdf",
+          "effectiveDate": "2025-05-20",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L98022MH2004PLC603752",
+      "issuerId": "IN:CIN:L65110TN2014PLC097792",
       "issuerKeyBasis": "CIN",
       "legalName": "IDFC First Bank Limited",
-      "cin": "L98022MH2004PLC603752",
+      "cin": "L65110TN2014PLC097792",
       "companyId": "EQ_IDFCFIRSTB_IN",
       "equityIsin": "INE092T01019",
       "sector": null,
@@ -1360,15 +1882,35 @@
         "brokerSymbol": "IDFCFIRSTB",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L98022MH2004PLC603752",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Q2 FY27 Investor Presentation",
+          "primaryFilingDate": "2026-10-24",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/IDFCFIRSTB_24102026172636_Investor_Presentation_Q2FY27.pdf",
+          "effectiveDate": "2026-10-24",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L90652MH2017PLC411627",
+      "issuerId": "IN:CIN:L46591MH1999PLC118476",
       "issuerKeyBasis": "CIN",
       "legalName": "International Gemological Institute Limited",
-      "cin": "L90652MH2017PLC411627",
+      "cin": "L46591MH1999PLC118476",
       "companyId": "EQ_IGIL_IN",
       "equityIsin": "INE0Q9301021",
       "sector": "UNCLASSIFIED",
@@ -1405,21 +1947,41 @@
         "brokerSymbol": "IGIL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "UNCLASSIFIED",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L90652MH2017PLC411627",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Q3 CY25 Board Outcome / Results",
+          "primaryFilingDate": "2025-11-05",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/3c99ae68-37ce-4bef-9f0b-166e3d671280.pdf",
+          "effectiveDate": "2025-11-05",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L86137MH2005PLC291839",
+      "issuerId": "IN:CIN:L99999MH1996PLC132983",
       "issuerKeyBasis": "CIN",
       "legalName": "IIFL Capital Services Limited",
-      "cin": "L86137MH2005PLC291839",
+      "cin": "L99999MH1996PLC132983",
       "companyId": "EQ_IIFLCAPS_IN",
       "equityIsin": "INE489L01022",
       "sector": null,
@@ -1456,15 +2018,35 @@
         "brokerSymbol": "IIFLCAPS",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L86137MH2005PLC291839",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-08-17",
+          "primaryFilingUrl": "https://www.bseindia.com/XBRLFILES/BRSRPDFUploadDocument/BRSR_542773_17082026172457.pdf",
+          "effectiveDate": "2026-08-17",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L98854MH1997PLC881957",
+      "issuerId": "IN:CIN:L24232DL1988PLC030958",
       "issuerKeyBasis": "CIN",
       "legalName": "Indraprastha Medical Corporation Limited",
-      "cin": "L98854MH1997PLC881957",
+      "cin": "L24232DL1988PLC030958",
       "companyId": "EQ_INDRAMEDCO_IN",
       "equityIsin": "INE681B01017",
       "sector": null,
@@ -1501,8 +2083,28 @@
         "brokerSymbol": "INDRAMEDCO",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L98854MH1997PLC881957",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Annual Report FY2025-26",
+          "primaryFilingDate": "2026-09-01",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/0e0580f6-2402-4725-b541-da78000801e8.pdf",
+          "effectiveDate": "2026-09-01",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
@@ -1512,9 +2114,9 @@
       "cin": "L85110KA1981PLC013115",
       "companyId": "EQ_INFY_IN",
       "equityIsin": "INE009A01021",
-      "sector": null,
+      "sector": "Technology",
       "subSegment": null,
-      "sectorNote": "Sector/industry not verified; D05 master sector fields are unreliable for this portfolio (41/65 labelled Capital Goods; e.g. BANKBARODA 'Capital Goods', RATEGAIN industry 'Power Generation'). Assign under the governed classification process before any engine use.",
+      "sectorNote": "Sector preserved from the accepted REL-1 roster verbatim (`evidence/real-issuer/REL-1-INFOSYS-2026-11-06/identity/eligible-roster.json`: sector = 'Technology', status ELIGIBLE/ASSESSABLE). Not re-derived from IPD master or overlay; REL-1 accepted identity treatment retained (CIN L85110KA1981PLC013115; corroborated by IPD overlay VERIFIED_REL1_ACCEPTED_AND_PRIMARY_FILING).",
       "status": "PROPOSED",
       "statusReason": "Proposed for owner review; acceptance flips status only via owner act",
       "foreignIssuer": false,
@@ -1557,14 +2159,38 @@
           "action": "CORRECT to L85110KA1981PLC013115 after confirmation against REL-1 evidence",
           "state": "OPEN_IPD_ACTION",
           "owner": "IPD master maintainer"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_REL1_ACCEPTED_AND_PRIMARY_FILING",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L86033MH2008PLC368891",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "CONFLICTING_SYNTHETIC_D05_CIN_VS_REL1",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Accepted REL-1 historical bundle is locally hashed (6 immutable SHA-256 digests in ODR s5.3). Raw BSE 45th AGM Notice PDF bytes are not locally custodied (primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE 45th AGM Notice (corroborating immutable REL-1)",
+          "primaryFilingDate": "2026-05-28",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9af359a1-6914-47eb-bfca-bae7417f6924.pdf",
+          "effectiveDate": "2026-05-28",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": false
+        },
+        "sectorMapping": {
+          "irrSector": "Technology",
+          "basis": "REL-1 accepted roster (REL-1-INFOSYS-2026-11-06) — accepted sector preserved verbatim",
+          "masterSectorStatus": "UNVERIFIED",
+          "nseHierarchy": "preserved-separately"
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L82485MH1990PLC281978",
+      "issuerId": "IN:CIN:L21300WB1973PLC028854",
       "issuerKeyBasis": "CIN",
       "legalName": "International Conveyors Limited",
-      "cin": "L82485MH1990PLC281978",
+      "cin": "L21300WB1973PLC028854",
       "companyId": "EQ_INTLCONV_IN",
       "equityIsin": "INE575C01027",
       "sector": null,
@@ -1601,15 +2227,35 @@
         "brokerSymbol": "INTLCONV",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L82485MH1990PLC281978",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE 53rd AGM Notice",
+          "primaryFilingDate": "2026-08-14",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/b0af4a13-c4f3-4574-a8b6-4f143924f404.pdf",
+          "effectiveDate": "2026-08-14",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L90045MH2007PLC320024",
+      "issuerId": "IN:CIN:L27102WB1999PLC089755",
       "issuerKeyBasis": "CIN",
       "legalName": "Jai Balaji Industries Limited",
-      "cin": "L90045MH2007PLC320024",
+      "cin": "L27102WB1999PLC089755",
       "companyId": "EQ_JAIBALAJI_IN",
       "equityIsin": "INE091G01026",
       "sector": null,
@@ -1646,15 +2292,35 @@
         "brokerSymbol": "JAIBALAJI",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L90045MH2007PLC320024",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Corporate Filing",
+          "primaryFilingDate": "2026-11-17",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/47172455-5376-45e0-a98a-440294fb9a1a.pdf",
+          "effectiveDate": "2026-11-17",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L72977MH1980PLC889961",
+      "issuerId": "IN:CIN:L35911HR1965PLC004485",
       "issuerKeyBasis": "CIN",
       "legalName": "Jamna Auto Industries Limited",
-      "cin": "L72977MH1980PLC889961",
+      "cin": "L35911HR1965PLC004485",
       "companyId": "EQ_JAMNAAUTO_IN",
       "equityIsin": "INE039C01032",
       "sector": null,
@@ -1691,15 +2357,35 @@
         "brokerSymbol": "JAMNAAUTO",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L72977MH1980PLC889961",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Reg 30 Disclosure",
+          "primaryFilingDate": "2026-11-14",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/JAMNAAUTO_14112026141948_Reg30.pdf",
+          "effectiveDate": "2026-11-14",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L94788MH2012PLC990938",
+      "issuerId": "IN:CIN:L74210MH1999PLC122886",
       "issuerKeyBasis": "CIN",
       "legalName": "J.Kumar Infraprojects Limited",
-      "cin": "L94788MH2012PLC990938",
+      "cin": "L74210MH1999PLC122886",
       "companyId": "EQ_JKIL_IN",
       "equityIsin": "INE576I01022",
       "sector": null,
@@ -1736,15 +2422,35 @@
         "brokerSymbol": "JKIL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L94788MH2012PLC990938",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-08-27",
+          "primaryFilingUrl": "https://www.bseindia.com/XBRLFILES/BRSRPDFUploadDocument/BRSR_532940_27082026165146.pdf",
+          "effectiveDate": "2026-08-27",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L94113MH2015PLC700192",
+      "issuerId": "IN:CIN:U72900GJ2019PLC110816",
       "issuerKeyBasis": "CIN",
       "legalName": "Jio Platforms Limited",
-      "cin": "L94113MH2015PLC700192",
+      "cin": "U72900GJ2019PLC110816",
       "companyId": "EQ_JPL_IN",
       "equityIsin": "INE0BJO01010",
       "sector": null,
@@ -1782,16 +2488,36 @@
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
         "flags": [
-          "NEW_LISTING_2026_10"
+          "NEW_LISTING_2026_10",
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06",
+          "PRE_LISTING_U_PREFIX_CIN"
         ],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_PRE_LISTING_U_PREFIX",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L94113MH2015PLC700192",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": true,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Listed on NSE on 2026-10-28; latest post-IPO Q2 FY27 results filing (2026-10-30) still carries pre-listing U-prefix CIN U72900GJ2019PLC110816. Do NOT infer or fabricate an L-prefix until MCA publishes the updated listed CIN via Reg 30 / MCA master data. Raw NSE PDF bytes also not locally custodied (primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Q2 FY27 Financial Results (post-IPO)",
+          "primaryFilingDate": "2026-10-30",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/JPL2026_30102026190640_SE_Financial_Results.pdf",
+          "effectiveDate": "2026-10-30",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L92740MH2008PLC586969",
+      "issuerId": "IN:CIN:L15421UP1971PLC003492",
       "issuerKeyBasis": "CIN",
       "legalName": "K.M.Sugar Mills Limited",
-      "cin": "L92740MH2008PLC586969",
+      "cin": "L15421UP1971PLC003492",
       "companyId": "EQ_KMSUGAR_IN",
       "equityIsin": "INE157H01023",
       "sector": null,
@@ -1828,15 +2554,35 @@
         "brokerSymbol": "KMSUGAR",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L92740MH2008PLC586969",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 Filing",
+          "primaryFilingDate": "2026-11-05",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eafb530e-c0a6-4346-adc7-082b58238869.pdf",
+          "effectiveDate": "2026-11-05",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L96561MH1985PLC675235",
+      "issuerId": "IN:CIN:L40100GJ2010PLC059169",
       "issuerKeyBasis": "CIN",
       "legalName": "K.P. Energy Limited",
-      "cin": "L96561MH1985PLC675235",
+      "cin": "L40100GJ2010PLC059169",
       "companyId": "EQ_KPEL_IN",
       "equityIsin": "INE127T01021",
       "sector": null,
@@ -1873,15 +2619,35 @@
         "brokerSymbol": "KPEL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L96561MH1985PLC675235",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-09-05",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/11e5d08a-7b95-442e-aee4-2e5b42a543b2.pdf",
+          "effectiveDate": "2026-09-05",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L95403MH2007PLC513391",
+      "issuerId": "IN:CIN:L29100JH1991PLC004465",
       "issuerKeyBasis": "CIN",
       "legalName": "Kross Limited",
-      "cin": "L95403MH2007PLC513391",
+      "cin": "L29100JH1991PLC004465",
       "companyId": "EQ_KROSS_IN",
       "equityIsin": "INE0O6601022",
       "sector": null,
@@ -1918,15 +2684,35 @@
         "brokerSymbol": "KROSS",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L95403MH2007PLC513391",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Postal Ballot Notice",
+          "primaryFilingDate": "2026-08-31",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4f959317-5b21-49c3-80e2-835d98b97502.pdf",
+          "effectiveDate": "2026-08-31",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L97054MH1986PLC822903",
+      "issuerId": "IN:CIN:L50100GJ2006PLC058553",
       "issuerKeyBasis": "CIN",
       "legalName": "Landmark Cars Limited",
-      "cin": "L97054MH1986PLC822903",
+      "cin": "L50100GJ2006PLC058553",
       "companyId": "EQ_LANDMARK_IN",
       "equityIsin": "INE559R01029",
       "sector": "Auto",
@@ -1963,21 +2749,41 @@
         "brokerSymbol": "LANDMARK",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "Auto",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L97054MH1986PLC822903",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-09-02",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/7ceac30f-8905-4303-b7b5-e36427e2bf69.pdf",
+          "effectiveDate": "2026-09-02",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L80831MH1980PLC449239",
+      "issuerId": "IN:CIN:L63090TN2001PLC047432",
       "issuerKeyBasis": "CIN",
       "legalName": "Matrimony.Com Limited",
-      "cin": "L80831MH1980PLC449239",
+      "cin": "L63090TN2001PLC047432",
       "companyId": "EQ_MATRIMONY_IN",
       "equityIsin": "INE866R01028",
       "sector": "Consumer",
@@ -2014,21 +2820,41 @@
         "brokerSymbol": "MATRIMONY",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "Consumer",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L80831MH1980PLC449239",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Large Corporate Non-Applicability Filing",
+          "primaryFilingDate": "2026-04-28",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6024be0f-d267-437a-9e16-f67cdaf38088.pdf",
+          "effectiveDate": "2026-04-28",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L85336MH1999PLC230179",
+      "issuerId": "IN:CIN:L64990GJ1993PLC120014",
       "issuerKeyBasis": "CIN",
       "legalName": "Monarch Networth Capital Limited",
-      "cin": "L85336MH1999PLC230179",
+      "cin": "L64990GJ1993PLC120014",
       "companyId": "EQ_MONARCH_IN",
       "equityIsin": "INE903D01011",
       "sector": null,
@@ -2065,15 +2891,35 @@
         "brokerSymbol": "MONARCH",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L85336MH1999PLC230179",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Secretarial Compliance Filing",
+          "primaryFilingDate": "2026-05-27",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/04f40538-f949-469a-b89e-9977e664bb5d.pdf",
+          "effectiveDate": "2026-05-27",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L71858MH1986PLC642564",
+      "issuerId": "IN:CIN:L18101MH1999PLC119669",
       "issuerKeyBasis": "CIN",
       "legalName": "Credo Brands Marketing Limited",
-      "cin": "L71858MH1986PLC642564",
+      "cin": "L18101MH1999PLC119669",
       "companyId": "EQ_MUFTI_IN",
       "equityIsin": "INE220Q01020",
       "sector": "Consumer",
@@ -2110,21 +2956,41 @@
         "brokerSymbol": "MUFTI",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "Consumer",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L71858MH1986PLC642564",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Q2 FY26 Financial Results Press Release",
+          "primaryFilingDate": "2025-11-07",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1a502ea9-4040-4a89-81ba-9727bfe246e8.pdf",
+          "effectiveDate": "2025-11-07",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L99136MH1994PLC943727",
+      "issuerId": "IN:CIN:L74999HR2003PLC124254",
       "issuerKeyBasis": "CIN",
       "legalName": "Oswal Pumps Limited",
-      "cin": "L99136MH1994PLC943727",
+      "cin": "L74999HR2003PLC124254",
       "companyId": "EQ_OSWALPUMPS_IN",
       "equityIsin": "INE0BYP01024",
       "sector": null,
@@ -2161,15 +3027,35 @@
         "brokerSymbol": "OSWALPUMPS",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L99136MH1994PLC943727",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Shareholder Notice",
+          "primaryFilingDate": "2026-10-12",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e07bb04a-ad78-4016-ab2c-7298b5a0876b.pdf",
+          "effectiveDate": "2026-10-12",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L91854MH2016PLC778741",
+      "issuerId": "IN:CIN:L23209GJ1982PLC005062",
       "issuerKeyBasis": "CIN",
       "legalName": "Panama Petrochem Limited",
-      "cin": "L91854MH2016PLC778741",
+      "cin": "L23209GJ1982PLC005062",
       "companyId": "EQ_PANAMAPET_IN",
       "equityIsin": "INE305C01029",
       "sector": null,
@@ -2206,15 +3092,35 @@
         "brokerSymbol": "PANAMAPET",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L91854MH2016PLC778741",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE 44th AGM Notice (digital text)",
+          "primaryFilingDate": "2026-07-28",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/9d92fd8c-e7e2-41f4-9575-9572b1768802.pdf",
+          "effectiveDate": "2026-07-28",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L97889MH1998PLC945175",
+      "issuerId": "IN:CIN:L20122OR1981PLC001020",
       "issuerKeyBasis": "CIN",
       "legalName": "Paradeep Phosphates Limited",
-      "cin": "L97889MH1998PLC945175",
+      "cin": "L20122OR1981PLC001020",
       "companyId": "EQ_PARADEEP_IN",
       "equityIsin": "INE088F01024",
       "sector": null,
@@ -2251,15 +3157,35 @@
         "brokerSymbol": "PARADEEP",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L97889MH1998PLC945175",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Reg 30 Intimation of Change of CIN",
+          "primaryFilingDate": "2026-03-26",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/PPLTD_26032026164012_PPLLettertoSE.pdf",
+          "effectiveDate": "2026-03-26",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L95044MH2019PLC950264",
+      "issuerId": "IN:CIN:L21098PN2015PLC153717",
       "issuerKeyBasis": "CIN",
       "legalName": "Pudumjee Paper Products Limited",
-      "cin": "L95044MH2019PLC950264",
+      "cin": "L21098PN2015PLC153717",
       "companyId": "EQ_PDMJEPAPER_IN",
       "equityIsin": "INE865T01018",
       "sector": null,
@@ -2296,15 +3222,35 @@
         "brokerSymbol": "PDMJEPAPER",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L95044MH2019PLC950264",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Reg 30 Credit Rating Disclosure",
+          "primaryFilingDate": "2026-06-05",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/PDMJEPAPER_05062026154858_PPPLReg30CreditRating05062026.pdf",
+          "effectiveDate": "2026-06-05",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L90425MH2007PLC447087",
+      "issuerId": "IN:CIN:L27320MH1989PLC054356",
       "issuerKeyBasis": "CIN",
       "legalName": "Precision Wires India Limited",
-      "cin": "L90425MH2007PLC447087",
+      "cin": "L27320MH1989PLC054356",
       "companyId": "EQ_PRECWIRE_IN",
       "equityIsin": "INE372C01037",
       "sector": null,
@@ -2341,15 +3287,35 @@
         "brokerSymbol": "PRECWIRE",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L90425MH2007PLC447087",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE PDF bytes not locally custodied (primaryFilingPdfSha256 is null). Additionally, standalone Reg 30 CIN-change circular for the 2026 NIC update (L31300 -> L27320) was not retrieved; L27320MH1989PLC054356 is corroborated across consecutive Oct-Nov 2026 BSE filings.",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Q2 FY27 Board Outcome",
+          "primaryFilingDate": "2026-11-06",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4b993254-78fa-4fcc-97fe-8689e9bdf67f.pdf",
+          "effectiveDate": "2026-11-06",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L96035MH1991PLC767361",
+      "issuerId": "IN:CIN:L52109DL1992PLC049590",
       "issuerKeyBasis": "CIN",
       "legalName": "Premier Polyfilm Limited",
-      "cin": "L96035MH1991PLC767361",
+      "cin": "L52109DL1992PLC049590",
       "companyId": "EQ_PREMIERPOL_IN",
       "equityIsin": "INE309M01020",
       "sector": null,
@@ -2386,15 +3352,35 @@
         "brokerSymbol": "PREMIERPOL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L96035MH1991PLC767361",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE PDF bytes not locally custodied (primaryFilingPdfSha256 is null). Additionally, standalone Reg 30 CIN-change circular for the 2026 NIC update (L25209 -> L52109) was not retrieved; L52109DL1992PLC049590 is corroborated across Feb-Oct 2026 BSE filings.",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Corporate Filing",
+          "primaryFilingDate": "2026-10-28",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/E24D5A34_9B10_49A6_8A18_64D6B4BC4064_142626.pdf",
+          "effectiveDate": "2026-10-28",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L97151MH2005PLC669963",
+      "issuerId": "IN:CIN:L27100GJ1986PLC009212",
       "issuerKeyBasis": "CIN",
       "legalName": "Rajoo Engineers Limited",
-      "cin": "L97151MH2005PLC669963",
+      "cin": "L27100GJ1986PLC009212",
       "companyId": "EQ_RAJOOENG_IN",
       "equityIsin": "INE535F01024",
       "sector": null,
@@ -2431,8 +3417,28 @@
         "brokerSymbol": "RAJOOENG",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L97151MH2005PLC669963",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE 39th AGM Notice / Corporate Filing",
+          "primaryFilingDate": "2026-09-02",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/39ede535-8d0b-4930-a3d3-4e5fa23805db.pdf",
+          "effectiveDate": "2026-09-02",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
@@ -2495,14 +3501,32 @@
           "action": "POPULATE CIN L72900DL2012PLC244966 (confirm against the same authoritative filing)",
           "state": "OPEN_IPD_ACTION",
           "owner": "IPD master maintainer"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_OWNER_CONFIRMED_AND_PRIMARY_FILING",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": null,
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "OMITTED_D05_CIN",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw NSE/BSE PDF bytes not locally custodied (outbound sandbox excludes nseindia.com/bseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-08-24",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/BRSR_543417_24082026171200.pdf",
+          "effectiveDate": "2026-08-24",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": false
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L74072MH2009PLC488664",
+      "issuerId": "IN:CIN:L23201UP2001PLC209751",
       "issuerKeyBasis": "CIN",
       "legalName": "Salasar Techno Engineering Limited",
-      "cin": "L74072MH2009PLC488664",
+      "cin": "L23201UP2001PLC209751",
       "companyId": "EQ_SALASAR_IN",
       "equityIsin": "INE170V01027",
       "sector": null,
@@ -2539,15 +3563,35 @@
         "brokerSymbol": "SALASAR",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L74072MH2009PLC488664",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 NCLT Amalgamation Order",
+          "primaryFilingDate": "2026-05-23",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/6a76a756-e800-4554-924c-39e09e3e9733.pdf",
+          "effectiveDate": "2026-05-23",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L81749MH2016PLC602089",
+      "issuerId": "IN:CIN:L29120MP1995PLC009327",
       "issuerKeyBasis": "CIN",
       "legalName": "Shakti Pumps (India) Limited",
-      "cin": "L81749MH2016PLC602089",
+      "cin": "L29120MP1995PLC009327",
       "companyId": "EQ_SHAKTIPUMP_IN",
       "equityIsin": "INE908D01010",
       "sector": null,
@@ -2584,15 +3628,35 @@
         "brokerSymbol": "SHAKTIPUMP",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L81749MH2016PLC602089",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 Empanelment Press Release",
+          "primaryFilingDate": "2025-09-13",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ccab034a-f59d-4f32-99c0-498c3e28aef1.pdf",
+          "effectiveDate": "2025-09-13",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L73268MH1990PLC888179",
+      "issuerId": "IN:CIN:L74899DL1986PLC023202",
       "issuerKeyBasis": "CIN",
       "legalName": "Sharda Motor Industries Limited",
-      "cin": "L73268MH1990PLC888179",
+      "cin": "L74899DL1986PLC023202",
       "companyId": "EQ_SHARDAMOTR_IN",
       "equityIsin": "INE597I01028",
       "sector": null,
@@ -2629,15 +3693,35 @@
         "brokerSymbol": "SHARDAMOTR",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L73268MH1990PLC888179",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-09-01",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/ea422032-60a3-4a7a-8038-9fcd067e72f8.pdf",
+          "effectiveDate": "2026-09-01",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L96271MH1992PLC788028",
+      "issuerId": "IN:CIN:L72200GJ2010PLC060478",
       "issuerKeyBasis": "CIN",
       "legalName": "Sigma Solve Limited",
-      "cin": "L96271MH1992PLC788028",
+      "cin": "L72200GJ2010PLC060478",
       "companyId": "EQ_SIGMA_IN",
       "equityIsin": "INE0A0S01028",
       "sector": null,
@@ -2674,15 +3758,35 @@
         "brokerSymbol": "SIGMA",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L96271MH1992PLC788028",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 42 Dividend Record Date Filing",
+          "primaryFilingDate": "2026-08-31",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/e72078f5-d6f1-4fc6-9de0-fc58ae7ec5a2.pdf",
+          "effectiveDate": "2026-08-31",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L92718MH1989PLC398605",
+      "issuerId": "IN:CIN:L17116MH1978PLC020451",
       "issuerKeyBasis": "CIN",
       "legalName": "Siyaram Silk Mills Limited",
-      "cin": "L92718MH1989PLC398605",
+      "cin": "L17116MH1978PLC020451",
       "companyId": "EQ_SIYSIL_IN",
       "equityIsin": "INE076B01028",
       "sector": "Consumer",
@@ -2719,21 +3823,41 @@
         "brokerSymbol": "SIYSIL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "Consumer",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L92718MH1989PLC398605",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 Earnings Call Filing",
+          "primaryFilingDate": "2026-10-28",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/07dead8e-ab4d-48be-8b8e-6a3e14f88a5c.pdf",
+          "effectiveDate": "2026-10-28",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L93400MH2000PLC322000",
+      "issuerId": "IN:CIN:L27310GJ1972PLC002033",
       "issuerKeyBasis": "CIN",
       "legalName": "Steelcast Limited",
-      "cin": "L93400MH2000PLC322000",
+      "cin": "L27310GJ1972PLC002033",
       "companyId": "EQ_STEELCAS_IN",
       "equityIsin": "INE124E01038",
       "sector": null,
@@ -2770,15 +3894,35 @@
         "brokerSymbol": "STEELCAS",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L93400MH2000PLC322000",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-07-06",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/5d52ede6-ddb1-4df0-9edb-e95127d07ccb.pdf",
+          "effectiveDate": "2026-07-06",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L81574MH1996PLC745480",
+      "issuerId": "IN:CIN:L40100GJ1995PLC025447",
       "issuerKeyBasis": "CIN",
       "legalName": "Suzlon Energy Limited",
-      "cin": "L81574MH1996PLC745480",
+      "cin": "L40100GJ1995PLC025447",
       "companyId": "EQ_SUZLON_IN",
       "equityIsin": "INE040H01021",
       "sector": null,
@@ -2815,15 +3959,35 @@
         "brokerSymbol": "SUZLON",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L81574MH1996PLC745480",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Annual Report FY2025-26",
+          "primaryFilingDate": "2026-08-20",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/1d41d664-90b2-423e-87eb-7312e4c75f4a.pdf",
+          "effectiveDate": "2026-08-20",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L84677MH1998PLC778334",
+      "issuerId": "IN:CIN:L86905MH2000PLC123882",
       "issuerKeyBasis": "CIN",
       "legalName": "Thyrocare Technologies Limited",
-      "cin": "L84677MH1998PLC778334",
+      "cin": "L86905MH2000PLC123882",
       "companyId": "EQ_THYROCARE_IN",
       "equityIsin": "INE594H01019",
       "sector": null,
@@ -2860,15 +4024,35 @@
         "brokerSymbol": "THYROCARE",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L84677MH1998PLC778334",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE PDF bytes not locally custodied (primaryFilingPdfSha256 is null). Additionally, standalone Reg 30 CIN-change circular for the 2026 NIC update (L85110 -> L86905) was not retrieved; L86905MH2000PLC123882 is corroborated across Sep-Nov 2026 BSE filings.",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 Filing",
+          "primaryFilingDate": "2026-11-06",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f9f85645-12d1-4b76-a62f-301ce401d756.pdf",
+          "effectiveDate": "2026-11-06",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L73172MH2019PLC435046",
+      "issuerId": "IN:CIN:L27320WB1997PLC084819",
       "issuerKeyBasis": "CIN",
       "legalName": "TITAGARH RAIL SYSTEMS LIMITED",
-      "cin": "L73172MH2019PLC435046",
+      "cin": "L27320WB1997PLC084819",
       "companyId": "EQ_TITAGARH_IN",
       "equityIsin": "INE615H01020",
       "sector": null,
@@ -2905,15 +4089,35 @@
         "brokerSymbol": "TITAGARH",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L73172MH2019PLC435046",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 Order Disclosure",
+          "primaryFilingDate": "2026-10-28",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8d5490c1-ed3b-46f4-8268-ab78d9202b00.pdf",
+          "effectiveDate": "2026-10-28",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L74035MH1989PLC497226",
+      "issuerId": "IN:CIN:L85200TG1993PLC046359",
       "issuerKeyBasis": "CIN",
       "legalName": "Vishnu Chemicals Limited",
-      "cin": "L74035MH1989PLC497226",
+      "cin": "L85200TG1993PLC046359",
       "companyId": "EQ_VISHNU_IN",
       "equityIsin": "INE270I01022",
       "sector": null,
@@ -2950,15 +4154,35 @@
         "brokerSymbol": "VISHNU",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L74035MH1989PLC497226",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "NSE_CORPORATE_FILING",
+          "primaryFilingType": "NSE Board Outcome / Audited FY26 Results",
+          "primaryFilingDate": "2026-05-30",
+          "primaryFilingUrl": "https://nsearchives.nseindia.com/corporate/VISHNU_30052026191101_VCL_BoardOutcome_dt30052026_Final_Signed.pdf",
+          "effectiveDate": "2026-05-30",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L73577MH1987PLC821684",
+      "issuerId": "IN:CIN:L51909HR2018PLC073282",
       "issuerKeyBasis": "CIN",
       "legalName": "Vishal Mega Mart Limited",
-      "cin": "L73577MH1987PLC821684",
+      "cin": "L51909HR2018PLC073282",
       "companyId": "EQ_VMM_IN",
       "equityIsin": "INE01EA01019",
       "sector": "Consumer",
@@ -2995,21 +4219,41 @@
         "brokerSymbol": "VMM",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
         "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
         "sectorMapping": {
           "irrSector": "Consumer",
           "basis": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
           "masterSectorStatus": "UNVERIFIED",
           "nseHierarchy": "preserved-separately"
+        },
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L73577MH1987PLC821684",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Reg 30 RTA Address Filing",
+          "primaryFilingDate": "2026-12-01",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/162e3c91-4df4-462b-8f23-7a8c3eb8e4f9.pdf",
+          "effectiveDate": "2026-12-01",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
         }
       }
     },
     {
-      "issuerId": "IN:CIN:L92452MH2013PLC209234",
+      "issuerId": "IN:CIN:L27100PB2010PLC033930",
       "issuerKeyBasis": "CIN",
       "legalName": "Vardhman Special Steels Limited",
-      "cin": "L92452MH2013PLC209234",
+      "cin": "L27100PB2010PLC033930",
       "companyId": "EQ_VSSL_IN",
       "equityIsin": "INE050M01012",
       "sector": null,
@@ -3046,15 +4290,35 @@
         "brokerSymbol": "VSSL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L92452MH2013PLC209234",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Earnings Call Filing",
+          "primaryFilingDate": "2026-10-28",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/4f447cd0-7564-4fe5-ac26-a83010bf3a80.pdf",
+          "effectiveDate": "2026-10-28",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L95969MH2018PLC524804",
+      "issuerId": "IN:CIN:L93000MH1999PLC120470",
       "issuerKeyBasis": "CIN",
       "legalName": "Waaree Renewable Technologies Limited",
-      "cin": "L95969MH2018PLC524804",
+      "cin": "L93000MH1999PLC120470",
       "companyId": "EQ_WAAREERTL_IN",
       "equityIsin": "INE299N01021",
       "sector": null,
@@ -3091,15 +4355,35 @@
         "brokerSymbol": "WAAREERTL",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L95969MH2018PLC524804",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE Q2 FY27 Press Release",
+          "primaryFilingDate": "2026-10-19",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/c578a915-f24b-4e7b-bf9e-fcc9b81c1846.pdf",
+          "effectiveDate": "2026-10-19",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     },
     {
-      "issuerId": "IN:CIN:L74481MH2001PLC934111",
+      "issuerId": "IN:CIN:L29307WB1990PLC048350",
       "issuerKeyBasis": "CIN",
       "legalName": "Websol Energy System Limited",
-      "cin": "L74481MH2001PLC934111",
+      "cin": "L29307WB1990PLC048350",
       "companyId": "EQ_WEBELSOLAR_IN",
       "equityIsin": "INE855C01023",
       "sector": null,
@@ -3136,15 +4420,35 @@
         "brokerSymbol": "WEBELSOLAR",
         "brokerSeries": "EQ",
         "brokerSymbolMatchesMasterNseSymbol": true,
-        "flags": [],
-        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)"
+        "flags": [
+          "D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06"
+        ],
+        "provenance": "IPD D05 authenticated universe, src/identity/d05_authenticated_universe_data.ts @ main 9f69e7b9b100e139a9b73fdcaf0531fedb540fcb (blob b8f0ec8da046b66768f265f649476a819de67b65; sha256 f886e6c9a31beb9e84e0dfa6d2e62d315cf7cc242a57132159f373ee247eabba; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; universe checksum b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4)",
+        "overlayCin": {
+          "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+          "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+          "issuerKeyScheme": "IN:CIN",
+          "priorD05Cin": "L74481MH2001PLC934111",
+          "d05ConflictDetected": true,
+          "d05ConflictReason": "SYNTHETIC_D05_CIN_REPLACED_BY_PRIMARY_FILING",
+          "preListingUPrefixPendingMcaUpdate": false,
+          "statutoryAuthorityNote": null,
+          "evidenceGap": "Raw BSE/NSE corporate filing PDF bytes not locally custodied (sandbox outbound policy excludes bseindia.com/nseindia.com; primaryFilingPdfSha256 is null).",
+          "primaryFilingSource": "BSE_CORPORATE_FILING",
+          "primaryFilingType": "BSE BRSR FY2025-26",
+          "primaryFilingDate": "2026-08-29",
+          "primaryFilingUrl": "https://www.bseindia.com/xml-data/corpfiling/AttachHis/0773ebcc-1947-49ba-a7af-ceb7b1618d4d.pdf",
+          "effectiveDate": "2026-08-29",
+          "verifiedAt": "2026-12-06",
+          "d05PriorValueSuperseded": true
+        }
       }
     }
   ],
   "securities": [
     {
       "securityId": "IN:ISIN:INE415A01038",
-      "issuerId": "IN:CIN:L85548MH1981PLC810536",
+      "issuerId": "IN:CIN:L51433WB1960PLC024539",
       "isin": "INE415A01038",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3172,7 +4476,7 @@
     },
     {
       "securityId": "IN:ISIN:INE274Y01021",
-      "issuerId": "IN:CIN:L98623MH1997PLC639090",
+      "issuerId": "IN:CIN:L28245KA1992PLC013306",
       "isin": "INE274Y01021",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3200,7 +4504,7 @@
     },
     {
       "securityId": "IN:ISIN:INE420B01036",
-      "issuerId": "IN:CIN:L97525MH1980PLC136821",
+      "issuerId": "IN:CIN:L66120MP1992PLC007182",
       "isin": "INE420B01036",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3228,7 +4532,7 @@
     },
     {
       "securityId": "IN:ISIN:INE570D01018",
-      "issuerId": "IN:CIN:L72699MH1980PLC443530",
+      "issuerId": "IN:CIN:L21010MH1992PLC069281",
       "isin": "INE570D01018",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3256,7 +4560,7 @@
     },
     {
       "securityId": "IN:ISIN:INE442H01029",
-      "issuerId": "IN:CIN:L78548MH2007PLC199531",
+      "issuerId": "IN:CIN:L45200MH1993PLC071970",
       "isin": "INE442H01029",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3284,7 +4588,7 @@
     },
     {
       "securityId": "IN:ISIN:INE491J01022",
-      "issuerId": "IN:CIN:L96396MH1989PLC942269",
+      "issuerId": "IN:CIN:L34300DL1988PLC030342",
       "isin": "INE491J01022",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3327,7 +4631,7 @@
     },
     {
       "securityId": "IN:ISIN:INE028A01039",
-      "issuerId": "IN:CIN:L98097MH2016PLC861113",
+      "issuerId": "IN:EQISIN:INE028A01039",
       "isin": "INE028A01039",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3355,7 +4659,7 @@
     },
     {
       "securityId": "IN:ISIN:INE05XR01022",
-      "issuerId": "IN:CIN:L82073MH1985PLC488573",
+      "issuerId": "IN:CIN:L10101JH1972GOI000918",
       "isin": "INE05XR01022",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3383,7 +4687,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0KBH01020",
-      "issuerId": "IN:CIN:L91168MH1999PLC996166",
+      "issuerId": "IN:CIN:L99999MH1968PLC014154",
       "isin": "INE0KBH01020",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3411,7 +4715,7 @@
     },
     {
       "securityId": "IN:ISIN:INE218I01013",
-      "issuerId": "IN:CIN:L95094MH2012PLC700196",
+      "issuerId": "IN:CIN:L65990MH1993PLC071003",
       "isin": "INE218I01013",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3439,7 +4743,7 @@
     },
     {
       "securityId": "IN:ISIN:INE284H01025",
-      "issuerId": "IN:CIN:L71154MH2003PLC376852",
+      "issuerId": "IN:CIN:L99999MH1993PLC071865",
       "isin": "INE284H01025",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3467,7 +4771,7 @@
     },
     {
       "securityId": "IN:ISIN:INE06HJ01020",
-      "issuerId": "IN:CIN:L97424MH1990PLC519030",
+      "issuerId": "IN:CIN:L74999DL1996PLC076375",
       "isin": "INE06HJ01020",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3495,7 +4799,7 @@
     },
     {
       "securityId": "IN:ISIN:INE205B01031",
-      "issuerId": "IN:CIN:L89608MH2018PLC871770",
+      "issuerId": "IN:CIN:L29100GJ1960PLC001082",
       "isin": "INE205B01031",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3523,7 +4827,7 @@
     },
     {
       "securityId": "IN:ISIN:INE548C01032",
-      "issuerId": "IN:CIN:L73544MH1982PLC334221",
+      "issuerId": "IN:CIN:L63993WB1983PLC036030",
       "isin": "INE548C01032",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3551,7 +4855,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0OV601013",
-      "issuerId": "IN:CIN:L84643MH2005PLC183768",
+      "issuerId": "IN:CIN:L45205DL2010PLC211609",
       "isin": "INE0OV601013",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3579,7 +4883,7 @@
     },
     {
       "securityId": "IN:ISIN:INE510A01028",
-      "issuerId": "IN:CIN:L74526MH2014PLC400570",
+      "issuerId": "IN:CIN:L74899DL1965GOI004352",
       "isin": "INE510A01028",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3607,7 +4911,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0MLS01022",
-      "issuerId": "IN:CIN:L87045MH2016PLC388811",
+      "issuerId": "IN:CIN:L74999UP1999PLC116066",
       "isin": "INE0MLS01022",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3635,7 +4939,7 @@
     },
     {
       "securityId": "IN:ISIN:INE045J01034",
-      "issuerId": "IN:CIN:L96503MH1982PLC582618",
+      "issuerId": "IN:CIN:L24100MH2004PLC144295",
       "isin": "INE045J01034",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3663,7 +4967,7 @@
     },
     {
       "securityId": "IN:ISIN:INE079J01017",
-      "issuerId": "IN:CIN:L97750MH1991PLC910279",
+      "issuerId": "IN:CIN:L60231MH2005PLC344764",
       "isin": "INE079J01017",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3691,7 +4995,7 @@
     },
     {
       "securityId": "IN:ISIN:INE669X01032",
-      "issuerId": "IN:CIN:L98056MH2000PLC871235",
+      "issuerId": "IN:CIN:L63000TG1989PLC010271",
       "isin": "INE669X01032",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3716,7 +5020,7 @@
     },
     {
       "securityId": "IN:ISIN:INE955D01029",
-      "issuerId": "IN:CIN:L77604MH2001PLC640929",
+      "issuerId": "IN:CIN:L51909UP1992PLC051997",
       "isin": "INE955D01029",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3744,7 +5048,7 @@
     },
     {
       "securityId": "IN:ISIN:INE539A01019",
-      "issuerId": "IN:CIN:L78264MH1989PLC367327",
+      "issuerId": "IN:CIN:L24100GJ1983PLC006513",
       "isin": "INE539A01019",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3772,7 +5076,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0CU601026",
-      "issuerId": "IN:CIN:L88150MH2005PLC442450",
+      "issuerId": "IN:CIN:L45400HR2019PLC125712",
       "isin": "INE0CU601026",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3800,7 +5104,7 @@
     },
     {
       "securityId": "IN:ISIN:INE517F01014",
-      "issuerId": "IN:CIN:L75891MH2015PLC372163",
+      "issuerId": "IN:CIN:L63010GJ1992PLC018106",
       "isin": "INE517F01014",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3859,7 +5163,7 @@
     },
     {
       "securityId": "IN:ISIN:INE019C01026",
-      "issuerId": "IN:CIN:L90490MH1986PLC796526",
+      "issuerId": "IN:CIN:L27106WB1987PLC042756",
       "isin": "INE019C01026",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3887,7 +5191,7 @@
     },
     {
       "securityId": "IN:ISIN:INE092T01019",
-      "issuerId": "IN:CIN:L98022MH2004PLC603752",
+      "issuerId": "IN:CIN:L65110TN2014PLC097792",
       "isin": "INE092T01019",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3915,7 +5219,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0Q9301021",
-      "issuerId": "IN:CIN:L90652MH2017PLC411627",
+      "issuerId": "IN:CIN:L46591MH1999PLC118476",
       "isin": "INE0Q9301021",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3943,7 +5247,7 @@
     },
     {
       "securityId": "IN:ISIN:INE489L01022",
-      "issuerId": "IN:CIN:L86137MH2005PLC291839",
+      "issuerId": "IN:CIN:L99999MH1996PLC132983",
       "isin": "INE489L01022",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -3971,7 +5275,7 @@
     },
     {
       "securityId": "IN:ISIN:INE681B01017",
-      "issuerId": "IN:CIN:L98854MH1997PLC881957",
+      "issuerId": "IN:CIN:L24232DL1988PLC030958",
       "isin": "INE681B01017",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4029,7 +5333,7 @@
     },
     {
       "securityId": "IN:ISIN:INE575C01027",
-      "issuerId": "IN:CIN:L82485MH1990PLC281978",
+      "issuerId": "IN:CIN:L21300WB1973PLC028854",
       "isin": "INE575C01027",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4057,7 +5361,7 @@
     },
     {
       "securityId": "IN:ISIN:INE091G01026",
-      "issuerId": "IN:CIN:L90045MH2007PLC320024",
+      "issuerId": "IN:CIN:L27102WB1999PLC089755",
       "isin": "INE091G01026",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4085,7 +5389,7 @@
     },
     {
       "securityId": "IN:ISIN:INE039C01032",
-      "issuerId": "IN:CIN:L72977MH1980PLC889961",
+      "issuerId": "IN:CIN:L35911HR1965PLC004485",
       "isin": "INE039C01032",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4113,7 +5417,7 @@
     },
     {
       "securityId": "IN:ISIN:INE576I01022",
-      "issuerId": "IN:CIN:L94788MH2012PLC990938",
+      "issuerId": "IN:CIN:L74210MH1999PLC122886",
       "isin": "INE576I01022",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4141,7 +5445,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0BJO01010",
-      "issuerId": "IN:CIN:L94113MH2015PLC700192",
+      "issuerId": "IN:CIN:U72900GJ2019PLC110816",
       "isin": "INE0BJO01010",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4171,7 +5475,7 @@
     },
     {
       "securityId": "IN:ISIN:INE157H01023",
-      "issuerId": "IN:CIN:L92740MH2008PLC586969",
+      "issuerId": "IN:CIN:L15421UP1971PLC003492",
       "isin": "INE157H01023",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4199,7 +5503,7 @@
     },
     {
       "securityId": "IN:ISIN:INE127T01021",
-      "issuerId": "IN:CIN:L96561MH1985PLC675235",
+      "issuerId": "IN:CIN:L40100GJ2010PLC059169",
       "isin": "INE127T01021",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4227,7 +5531,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0O6601022",
-      "issuerId": "IN:CIN:L95403MH2007PLC513391",
+      "issuerId": "IN:CIN:L29100JH1991PLC004465",
       "isin": "INE0O6601022",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4255,7 +5559,7 @@
     },
     {
       "securityId": "IN:ISIN:INE559R01029",
-      "issuerId": "IN:CIN:L97054MH1986PLC822903",
+      "issuerId": "IN:CIN:L50100GJ2006PLC058553",
       "isin": "INE559R01029",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4283,7 +5587,7 @@
     },
     {
       "securityId": "IN:ISIN:INE866R01028",
-      "issuerId": "IN:CIN:L80831MH1980PLC449239",
+      "issuerId": "IN:CIN:L63090TN2001PLC047432",
       "isin": "INE866R01028",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4311,7 +5615,7 @@
     },
     {
       "securityId": "IN:ISIN:INE903D01011",
-      "issuerId": "IN:CIN:L85336MH1999PLC230179",
+      "issuerId": "IN:CIN:L64990GJ1993PLC120014",
       "isin": "INE903D01011",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4339,7 +5643,7 @@
     },
     {
       "securityId": "IN:ISIN:INE220Q01020",
-      "issuerId": "IN:CIN:L71858MH1986PLC642564",
+      "issuerId": "IN:CIN:L18101MH1999PLC119669",
       "isin": "INE220Q01020",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4367,7 +5671,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0BYP01024",
-      "issuerId": "IN:CIN:L99136MH1994PLC943727",
+      "issuerId": "IN:CIN:L74999HR2003PLC124254",
       "isin": "INE0BYP01024",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4395,7 +5699,7 @@
     },
     {
       "securityId": "IN:ISIN:INE305C01029",
-      "issuerId": "IN:CIN:L91854MH2016PLC778741",
+      "issuerId": "IN:CIN:L23209GJ1982PLC005062",
       "isin": "INE305C01029",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4423,7 +5727,7 @@
     },
     {
       "securityId": "IN:ISIN:INE088F01024",
-      "issuerId": "IN:CIN:L97889MH1998PLC945175",
+      "issuerId": "IN:CIN:L20122OR1981PLC001020",
       "isin": "INE088F01024",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4451,7 +5755,7 @@
     },
     {
       "securityId": "IN:ISIN:INE865T01018",
-      "issuerId": "IN:CIN:L95044MH2019PLC950264",
+      "issuerId": "IN:CIN:L21098PN2015PLC153717",
       "isin": "INE865T01018",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4479,7 +5783,7 @@
     },
     {
       "securityId": "IN:ISIN:INE372C01037",
-      "issuerId": "IN:CIN:L90425MH2007PLC447087",
+      "issuerId": "IN:CIN:L27320MH1989PLC054356",
       "isin": "INE372C01037",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4507,7 +5811,7 @@
     },
     {
       "securityId": "IN:ISIN:INE309M01020",
-      "issuerId": "IN:CIN:L96035MH1991PLC767361",
+      "issuerId": "IN:CIN:L52109DL1992PLC049590",
       "isin": "INE309M01020",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4535,7 +5839,7 @@
     },
     {
       "securityId": "IN:ISIN:INE535F01024",
-      "issuerId": "IN:CIN:L97151MH2005PLC669963",
+      "issuerId": "IN:CIN:L27100GJ1986PLC009212",
       "isin": "INE535F01024",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4594,7 +5898,7 @@
     },
     {
       "securityId": "IN:ISIN:INE170V01027",
-      "issuerId": "IN:CIN:L74072MH2009PLC488664",
+      "issuerId": "IN:CIN:L23201UP2001PLC209751",
       "isin": "INE170V01027",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4622,7 +5926,7 @@
     },
     {
       "securityId": "IN:ISIN:INE908D01010",
-      "issuerId": "IN:CIN:L81749MH2016PLC602089",
+      "issuerId": "IN:CIN:L29120MP1995PLC009327",
       "isin": "INE908D01010",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4650,7 +5954,7 @@
     },
     {
       "securityId": "IN:ISIN:INE597I01028",
-      "issuerId": "IN:CIN:L73268MH1990PLC888179",
+      "issuerId": "IN:CIN:L74899DL1986PLC023202",
       "isin": "INE597I01028",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4678,7 +5982,7 @@
     },
     {
       "securityId": "IN:ISIN:INE0A0S01028",
-      "issuerId": "IN:CIN:L96271MH1992PLC788028",
+      "issuerId": "IN:CIN:L72200GJ2010PLC060478",
       "isin": "INE0A0S01028",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4706,7 +6010,7 @@
     },
     {
       "securityId": "IN:ISIN:INE076B01028",
-      "issuerId": "IN:CIN:L92718MH1989PLC398605",
+      "issuerId": "IN:CIN:L17116MH1978PLC020451",
       "isin": "INE076B01028",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4734,7 +6038,7 @@
     },
     {
       "securityId": "IN:ISIN:INE124E01038",
-      "issuerId": "IN:CIN:L93400MH2000PLC322000",
+      "issuerId": "IN:CIN:L27310GJ1972PLC002033",
       "isin": "INE124E01038",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4762,7 +6066,7 @@
     },
     {
       "securityId": "IN:ISIN:INE040H01021",
-      "issuerId": "IN:CIN:L81574MH1996PLC745480",
+      "issuerId": "IN:CIN:L40100GJ1995PLC025447",
       "isin": "INE040H01021",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4790,7 +6094,7 @@
     },
     {
       "securityId": "IN:ISIN:INE594H01019",
-      "issuerId": "IN:CIN:L84677MH1998PLC778334",
+      "issuerId": "IN:CIN:L86905MH2000PLC123882",
       "isin": "INE594H01019",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4818,7 +6122,7 @@
     },
     {
       "securityId": "IN:ISIN:INE615H01020",
-      "issuerId": "IN:CIN:L73172MH2019PLC435046",
+      "issuerId": "IN:CIN:L27320WB1997PLC084819",
       "isin": "INE615H01020",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4846,7 +6150,7 @@
     },
     {
       "securityId": "IN:ISIN:INE270I01022",
-      "issuerId": "IN:CIN:L74035MH1989PLC497226",
+      "issuerId": "IN:CIN:L85200TG1993PLC046359",
       "isin": "INE270I01022",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4874,7 +6178,7 @@
     },
     {
       "securityId": "IN:ISIN:INE01EA01019",
-      "issuerId": "IN:CIN:L73577MH1987PLC821684",
+      "issuerId": "IN:CIN:L51909HR2018PLC073282",
       "isin": "INE01EA01019",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4902,7 +6206,7 @@
     },
     {
       "securityId": "IN:ISIN:INE050M01012",
-      "issuerId": "IN:CIN:L92452MH2013PLC209234",
+      "issuerId": "IN:CIN:L27100PB2010PLC033930",
       "isin": "INE050M01012",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4930,7 +6234,7 @@
     },
     {
       "securityId": "IN:ISIN:INE299N01021",
-      "issuerId": "IN:CIN:L95969MH2018PLC524804",
+      "issuerId": "IN:CIN:L93000MH1999PLC120470",
       "isin": "INE299N01021",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -4958,7 +6262,7 @@
     },
     {
       "securityId": "IN:ISIN:INE855C01023",
-      "issuerId": "IN:CIN:L74481MH2001PLC934111",
+      "issuerId": "IN:CIN:L29307WB1990PLC048350",
       "isin": "INE855C01023",
       "instrumentType": "EQUITY",
       "status": "PROPOSED",
@@ -5015,12 +6319,18 @@
       "subject": "24:GRAUWEIL",
       "change": "CIN recorded as L74999MH1957PLC010975 (owner-confirmed 2026-12-06); issuer keyed IN:CIN:L74999MH1957PLC010975; IPD master non-CIN marker flagged for replacement.",
       "evidence": "Owner decision 2026-12-06 via W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD); IPD D05 authenticated universe EQ_GRAUWEIL_IN carries EXEMPT-STRUCT-GRAUWEIL (flagged)"
+    },
+    {
+      "id": "C6",
+      "subject": "62 rows — all CIN/key differences vs IPD governed overlay",
+      "change": "62 CINs/issuer keys corrected to IPD governed overlay W12-OVERLAY-2026-12-06-V1 (commit c9610856182cdff50a1d0d0b945947d33f7bfadb, path evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json, sha256 3621fead...85346). BANKBARODA recorded cin:null with issuer key IN:EQISIN:INE028A01039 (statutory body, no MCA CIN; D05 synthetic CIN cleared). JPL recorded U72900GJ2019PLC110816 (pre-listing U-prefix; do NOT infer an L-prefix until MCA publishes the update). INFY/RATEGAIN/GRAUWEIL unchanged (owner-ratified/REL-1). No sector values were adopted from the overlay L1–L4 for IRR sectors.",
+      "evidence": "IPD governed overlay commit c9610856 (recovery commit on arena/27be6d6d-iips-production-market-data, parent 9f69e7b9); overlay sha256 verified 2026-12-06; supplements w12_irr_issuer_key_supplement_v1.json (64 entries) and _odr3_v1.json (3 entries); controlling ODR W12-ODR-GROUP1-2026-12-06 v1.0 sha256 aced990c..."
     }
   ],
   "ipdCorrectionsFlagged": [
-    "IPD D05 authenticated universe EQ_INFY_IN: correct CIN L86033MH2008PLC368891 -> L85110KA1981PLC013115 (confirm against REL-1 before merge)",
-    "IPD D05 authenticated universe EQ_RATEGAIN_IN: populate CIN L72900DL2012PLC244966 (confirm against owner-supplied company filing)",
-    "IPD D05 authenticated universe EQ_GRAUWEIL_IN: replace non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-confirmed CIN L74999MH1957PLC010975 (owner decision 2026-12-06, W12-ODR-GROUP1-2026-12-06)"
+    "IPD D05 authenticated universe EQ_INFY_IN: correct CIN L86033MH2008PLC368891 -> L85110KA1981PLC013115 (REL-1 accepted value; VERIFIED in IPD overlay W12-OVERLAY-2026-12-06-V1 sha256 3621fead...; REL-1 sector Technology preserved)",
+    "IPD D05 authenticated universe EQ_RATEGAIN_IN: populate CIN L72900DL2012PLC244966 (VERIFIED in overlay: NSE BRSR filing 2026-08-24 + BSE AGM notice 2026-08-19; master application pending)",
+    "IPD D05 authenticated universe EQ_GRAUWEIL_IN: replace non-CIN marker EXEMPT-STRUCT-GRAUWEIL with owner-confirmed CIN L74999MH1957PLC010975 (VERIFIED in overlay: BSE FY2025-26 audited results 2026-05-26; ODR D6b)"
   ],
   "ownerApprovedSectorMappings": {
     "source": "W12-ODR-GROUP1-2026-12-06 (RATIFIED — CONTROLLING RECORD) §3/§4",
@@ -5041,5 +6351,56 @@
     "separation": "The NSE L1–L4 hierarchy is retained separately as master evidence (verification.masterRecordedSector/masterRecordedIndustry, status UNVERIFIED) and is never collapsed into the IRR sector.",
     "vocabulary": "Only existing SECTOR_NAMES values are used; SECTOR_NAMES, SECTOR_METHODS and valuation methodology are unchanged.",
     "denominator": "All 65 active holdings remain represented exactly once; UNCLASSIFIED holdings stay visible in the denominator."
+  },
+  "ipdGovernedOverlay": {
+    "repository": "ramkivs/iips-production-market-data",
+    "origin": "https://github.com/ramkivs/iips-production-market-data.git",
+    "commit": "c9610856182cdff50a1d0d0b945947d33f7bfadb",
+    "overlayPath": "evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json",
+    "overlaySha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346",
+    "overlayVersion": "W12-OVERLAY-2026-12-06-V1",
+    "generatedDate": "2026-12-06",
+    "schemaVersion": "IPD_W12_GOVERNED_OVERLAY_V1",
+    "recordCount": 65,
+    "correctedRows": 62,
+    "unchangedRows": [
+      "INFY",
+      "RATEGAIN",
+      "GRAUWEIL"
+    ],
+    "controllingOdr": {
+      "repository": "ramkivs/iips-production-market-data",
+      "origin": "https://github.com/ramkivs/iips-production-market-data.git",
+      "commit": "c9610856182cdff50a1d0d0b945947d33f7bfadb",
+      "path": "docs/integration/W12-ODR-GROUP1-2026-12-06.md",
+      "sha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f",
+      "approvalDate": "2026-12-06",
+      "status": "RATIFIED — CONTROLLING RECORD (D1–D7)"
+    },
+    "supplements": [
+      {
+        "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_irr_issuer_key_supplement_v1.json",
+        "schemaVersion": "IPD_IRR_ISSUER_KEY_SUPPLEMENT_V1",
+        "sha256Field": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346",
+        "entries": 64,
+        "role": "64 CQ-verified CINs for IRR consumption; BANKBARODA excluded (statutory body); JPL U-prefix pre-listing"
+      },
+      {
+        "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_irr_issuer_key_supplement_odr3_v1.json",
+        "schemaVersion": "IPD_IRR_ISSUER_KEY_SUPPLEMENT_V1",
+        "sha256Field": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f",
+        "entries": 3,
+        "role": "owner-ratified set: INFY (REL-1), RATEGAIN (D6c), GRAUWEIL (D6b)"
+      }
+    ],
+    "manifest": "evidence/integration/w12-governed-overlay-2026-12-06/manifest.json",
+    "baseDeposit": {
+      "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.json",
+      "sha256": "b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4",
+      "recordCount": 2390,
+      "mutated": false
+    },
+    "consumedBy": "IRR W12 eligible-roster proposal reconciliation, 2026-12-06; overlay consumed read-only (no IPD file modified, no IPD write path exists in this task)",
+    "verifiedUtc": "2026-12-06"
   }
 }

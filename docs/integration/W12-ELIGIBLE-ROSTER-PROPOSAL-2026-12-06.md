@@ -247,3 +247,30 @@ The full platform suite **was** re-run after the ODR Group 1 amendment (§12); f
 - Frontend suites not run (`frontend/node_modules` absent in this checkout).
 
 See `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` for the exact IPD dependency contract (what IRR expects from the forthcoming IPD governed export/overlay, and what remains pending on it).
+
+---
+
+## 13. Addendum (2026-12-06, third pass — IPD governed overlay reconciliation, Orders 3 & 4)
+
+The IPD governed overlay was published at IPD `ramkivs/iips-production-market-data` branch `arena/27be6d6d-iips-production-market-data`, commit **`c9610856182cdff50a1d0d0b945947d33f7bfadb`** (recovery commit; parent `9f69e7b9b100e139a9b73fdcaf0531fedb540fcb`; 18 files). IRR consumed it **read-only** and reconciled the proposed artifact against it in full. The artifact at `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` is the amended, reconciled version; the tables above (§2, §6) are preserved for history and are superseded by this addendum where they differ.
+
+**Overlay as pinned:**
+
+- Path: `evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json`; sha256 **`3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346`** (verified byte-exact on 2026-12-06); schema `IPD_W12_GOVERNED_OVERLAY_V1`; version `W12-OVERLAY-2026-12-06-V1`; 65 records.
+- Controlling ODR (referenced, not reproduced): `docs/integration/W12-ODR-GROUP1-2026-12-06.md` at the same commit; sha256 **`aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f`** (verified byte-exact 2026-12-06); `RATIFIED — CONTROLLING RECORD` (D1–D7). IRR-side read-only pointer: `docs/integration/W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md`.
+
+**62 of 65 rows corrected** to the overlay's verified identities (each carries `D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06` and an `overlayCin` pin with prior D05 value, overlay status and verification date). The three unchanged rows are the owner-ratified set: **INFY** (REL-1 `L85110KA1981PLC013115`; REL-1 sector `Technology` preserved verbatim — the overlay records INFY's IRR sector mapping as `NOT_DECIDED_IN_GROUP1_ODR`/null and that does **not** supersede REL-1), **RATEGAIN** (`L72900DL2012PLC244966`, ODR D6c), **GRAUWEIL** (`L74999MH1957PLC010975`, ODR D6b; `masterRecordedCin: EXEMPT-STRUCT-GRAUWEIL` preserved as lineage).
+
+Special records:
+
+- **BANKBARODA** — recorded `cin: null`, issuer key **`IN:EQISIN:INE028A01039`** (overlay status `EXEMPT_STATUTORY_BODY_NO_MCA_CIN`; statutory body, no MCA CIN exists; D05 synthetic CIN `L98097MH2016PLC861113` cleared by the overlay). The prior "CIN-keyed 65" phrasing above is superseded: 64 CIN-keyed + 1 EQUITY_ISIN-keyed (BANKBARODA) = 65 unique issuerIds.
+- **JPL** — recorded **`U72900GJ2019PLC110816`** (pre-listing U-prefix; `preListingUPrefixPendingMcaUpdate: true`; do **not** infer or fabricate an L-prefix until MCA publishes the update).
+- **GRAUWEIL** — `masterRecordedCin` retained; `overlayCin.d05PriorValueSuperseded = false`.
+
+Sector census after the reconciliation: **10 non-null** (INFY `Technology` + 5 ODR mappings + 4 explicit `UNCLASSIFIED`), **exactly 55 null** (the earlier "remaining 56 `null`" phrasing counted INFY, whose REL-1 sector is preserved, as undecided; the artifact counts only actual nulls = 55). All 65 remain visible in the denominator. Five ODR-approved mappings and four `UNCLASSIFIED` are unchanged and unreopened.
+
+Statuses remain **`PROPOSED`**; `approvalState` remains **`PROPOSED_PENDING_OWNER_REVIEW`**. Nothing was installed, provisioned or enabled; the W20 gate stays blocked; the IPD D05 master remains owned by IPD (the three open IPD correction flags remain open — the overlay is an overlay, not a master edit). Verified counts (`counts` block): `cinCorrectedByIpdGovernedOverlay2026_12_06: 62`, `statutoryNoMcaCin: 1`, `preListingUPrefixPendingMcaUpdate: 1`, `nullSectorUnverified: 55`.
+
+Validation after the reconciliation: `iips-platform` identity/roster suites **206/206 pass**; `lint:rosters` **PASS** (19 rosters, 0 failed); `npm test` unchanged at **648 pass / 30 fail** (all 30 pre-existing `np12-n4-screen-producer` A13 guard cases, unrelated to W12); `tsc --noEmit` clean; overlay-conformance invariant check **PASS (0 differences vs the overlay across all 65 holdings)**. Exact curves and results are recorded in the W12 ODR-GROUP1 completion addendum and the 2026-12-06 completion report for this pass.
+
+*2026-12-06, third pass. This addendum supersedes §2/§6 table rows where they differ; it does not rewrite them.*

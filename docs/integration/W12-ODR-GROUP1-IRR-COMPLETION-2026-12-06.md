@@ -50,3 +50,13 @@ Plus this report. Nothing else in the tree was modified; accepted REL-1/WI7/WI8 
 ## 5. Honest limitations
 
 The controlling ODR file is absent from this checkout and from GitHub; the decisions were applied as communicated by the owner (this report and the ODR references in artifacts state that provenance explicitly). The `b0f8ae6`→`11e1761` re-creation asymmetry is recorded in §0. Frontend verification is untested in this checkout.
+
+---
+
+## 6. Addendum (2026-12-06, third pass — IPD overlay published; IRR reconciliation complete)
+
+The blocker recorded in §5 ("the controlling ODR file is absent … and from GitHub") is **resolved for provenance purposes**: the ODR is published at IPD `ramkivs/iips-production-market-data` branch `arena/27be6d6d-iips-production-market-data`, commit **`c9610856182cdff50a1d0d0b945947d33f7bfadb`**, path `docs/integration/W12-ODR-GROUP1-2026-12-06.md`, v1.0 **RATIFIED — CONTROLLING RECORD**, sha256 **`aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f`** (hash-verified in IRR on 2026-12-06). An **IRR-side read-only reference** was added: `docs/integration/W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md` (canonical origin, commit, path, exact sha256, plus the overlay/manifest/supplement pins).
+
+**What this pass did (Orders 3 & 4, authorized):** reconciled all 65 proposal rows against the published overlay `w12_governed_overlay_65.json` (sha256 `3621fead…`): **62 rows corrected**, three owner-ratified rows unchanged (INFY/RATEGAIN/GRAUWEIL); BANKBARODA recorded `cin: null` keyed `IN:EQISIN:INE028A01039` (statutory body); JPL recorded `U72900GJ2019PLC110816` (pre-listing U-prefix, MCA update pending); INFY preserved with REL-1 CIN and `Technology` sector; 55 rows remain null-sector (10 non-null in total); statuses remain `PROPOSED`; `approvalState` unchanged. Tests extended; suites green (206/206 identity/roster; 30 pre-existing A13 failures unchanged; typecheck clean). No IPD file was written; nothing was installed or provisioned; the controlling record is referenced, not replaced.
+
+**Still awaiting (unchanged):** owner acceptance act; `provision-identity --preflight` then (only if owner authorizes) `--execute`; governed classification of the 55 null-sector rows; IPD D05 master corrections (INFY/RATEGAIN/GRAUWEIL flags remain open); frontend verification untested in this checkout. See `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSAL-2026-12-06.md` §13 and the 2026-12-06 completion report for this pass.

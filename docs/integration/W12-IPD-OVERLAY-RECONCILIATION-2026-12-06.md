@@ -1,0 +1,146 @@
+# W12 — Eligible-roster proposal reconciled against the published IPD governed overlay (2026-12-06)
+
+**Branch:** `arena/89059f91-iips-review-recovered` · **Starting HEAD:** `67d775a2fce01c7ac608c9b5b503a969c7539194` (verified at task start) · **Authorized:** W12 Orders 3 & 4 (inventory + reconciliation pass; not read-only).
+**Companions:** `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.{json,md}` (§13) · `docs/integration/W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md` (NEW, IRR-side read-only ODR pointer) · `docs/integration/W12-ODR-GROUP1-IRR-COMPLETION-2026-12-06.md` (§6) · `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` (status addendum) · tracker §16.390.
+
+**Authorization boundary respected:** commit + push on `arena/89059f91-iips-review-recovered` only. No IPD file was written, no IPD master modification was attempted, no installation/provisioning was run, no status was flipped. The overlay and ODR were consumed **read-only**.
+
+---
+
+## 1. What was published (IPD side) and how it was verified in IRR
+
+IPD `ramkivs/iips-production-market-data`, branch **`arena/27be6d6d-iips-production-market-data`**, commit **`c9610856182cdff50a1d0d0b945947d33f7bfadb`** ("recovery(w12): publish verified 18-file W12 governed overlay and ODR v1.0"; parent `9f69e7b9b100e139a9b73fdcaf0531fedb540fcb`; 18 files, +13,634/−6; recovery replacement for the lost `7801f7da…`, not the same Git object). Fetched 2026-12-06 via `gh api …/contents/<path>?ref=c9610856…` with `Accept: application/vnd.github.raw`; byte-exact `sha256sum` verification:
+
+| IPD artifact (at `c9610856…`) | sha256 (verified locally 2026-12-06) |
+|---|---|
+| `evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json` (schema `IPD_W12_GOVERNED_OVERLAY_V1`, version `W12-OVERLAY-2026-12-06-V1`, 65 records) | **`3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346`** — matches the digest pinned in the task instruction ✔ |
+| `docs/integration/W12-ODR-GROUP1-2026-12-06.md` (v1.0 RATIFIED — CONTROLLING RECORD; D1–D7 APPROVED/CONFIRMED) | **`aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f`** — matches the pinned digest ✔ |
+| `evidence/integration/w12-governed-overlay-2026-12-06/manifest.json` | `95451d45867a1a74c22a474c7bd0caabbba099517b537c675e6d06902a0987ea` ✔ |
+| `evidence/integration/w12-governed-overlay-2026-12-06/w12_irr_issuer_key_supplement_v1.json` (64 CIN rows; BANKBARODA excluded; `sha256` field = overlay digest) | `6766005812b71a0437893e0afc916bb7f79349e9252b2ed6800370cf98fe8351` ✔ |
+| `evidence/integration/w12-governed-overlay-2026-12-06/w12_irr_issuer_key_supplement_odr3_v1.json` (INFY/RATEGAIN/GRAUWEIL; `sha256` field = ODR digest) | `122d9a13c8c7799819e4aa08294c2e5f7635da76e29d259dbd5244e3e2727fcb` ✔ |
+| `evidence/integration/w12-governed-overlay-2026-12-06/pa_decisions_w12_supplement.json` | `b4de7ca2824f954057d2bf556a4faa49cbbc41780b6318bb95653cb2abd55431` ✔ |
+
+The overlay itself carries: `summary.d05CinConflictsDetected = 65` (D05 was systematically wrong for this population); 64 verified CINs (63 L-prefix + 1 U-prefix `VERIFIED_PRIMARY_FILING_PRE_LISTING_U_PREFIX` for JPL) and 1 `EXEMPT_STATUTORY_BODY_NO_MCA_CIN` (BANKBARODA); `derivedCsvMismatchSymbols` = ARIHANTCAP, ELECON, GATEWAY, GRAUWEIL, JAMNAAUTO, VISHNU, VMM; 5 owner-approved mappings; 4 explicit unclassified; 44 distinct L4 industries. INFY's overlay `irrSectorMapping` is `NOT_DECIDED_IN_GROUP1_ODR` with `sector: null` — **not adopted**; IRR preserves the REL-1 sector `Technology` per task instruction and REL-1 primacy.
+
+## 2. Files changed in this pass
+
+| File | Change |
+|---|---|
+| `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json` | **62 rows corrected** to overlay identities (CIN, `issuerKeyBasis`, `issuerId`; per-row `verification.overlayCin` pin: overlay version/status, prior D05 value, conflict reason, primary filing, effective/verified dates, `d05PriorValueSuperseded`); BANKBARODA → `cin: null`, `IN:EQISIN:INE028A01039`, flags `STATUTORY_BODY_NO_MCA_CIN` + `D05_CIN_CORRECTED_BY_IPD_GOVERNED_OVERLAY_2026-12-06`; JPL → `U72900GJ2019PLC110816`, `PRE_LISTING_U_PREFIX_CIN` flag (no L-prefix inferred); INFY/RATEGAIN/GRAUWEIL **unchanged**; INFY `Technology` preserved + `sectorNote`; `ipdGovernedOverlay` provenance block added (origin, commit `c9610856…`, overlay & ODR paths + pinned sha256, supplements, manifest); `counts` extended (`cinCorrectedByIpdGovernedOverlay2026_12_06: 62`, `statutoryNoMcaCin: 1`, `preListingUPrefixPendingMcaUpdate: 1`, `unchangedOwnerVerifiedRows: 3`, `nullSectorUnverified: 55`); `exactlyOnceCheck.method` re-verified wording; `ownerApprovedCorrections` gains `C6` (overlay reconciliation); `ipdCorrectionsFlagged` annotated VERIFIED (still open for IPD D05 itself); `limitations` amended (55 null, INFY preserved); securities re-keyed to match issuers. |
+| `docs/integration/W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md` | **NEW** — IRR-side read-only pointer: canonical IPD repository origin, commit `c9610856…`, document path `docs/integration/W12-ODR-GROUP1-2026-12-06.md`, exact SHA-256 `aced990c…`, hash-verification note, read-only boundary, supplement/manifest pins, overlay-null-INFY-sector disclaimer. |
+| `iips-platform/tests/investment/w12EligibleRosterProposal.test.ts` | Extended **14 → 24 tests**: overlay block pins (commit/path/sha256/version/corrected counts), per-issuer `overlayCin` pin (all 65), exactly-62 correction census + `D05_CIN_CORRECTED…` flag census + unchanged-set check, BANKBARODA null-CIN/EQISIN key + statutory note, JPL U-prefix + MCA-pending, INFY REL-1/`Technology` preservation + overlay status, sector census (10 non-null/55 null), re-keyed securities, ODR-reference file content assertions (origin/commit/path/sha256/PROPOSED boundary). |
+| `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSAL-2026-12-06.md` | §13 addendum (supersession notice; 62 corrections; BANKBARODA/JPL/INFY; sector census 10/55; validation results). |
+| `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` | Status addendum: item (b) now published & consumed read-only; what changed / what has not (install still blocked). |
+| `docs/integration/W12-ODR-GROUP1-IRR-COMPLETION-2026-12-06.md` | §6 addendum (ODR published + hash-verified; third pass summary). |
+| `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` | §16.390 appended. |
+| `docs/integration/W12-IPD-OVERLAY-RECONCILIATION-2026-12-06.md` | **NEW** (this report). |
+
+## 3. All 65 reconciliation results (exactly-once, by overlay order)
+
+Legend: **C** = CIN/issuer key corrected to the overlay; **U** = unchanged (owner-ratified set).
+
+| # | Symbol | companyId | Old identity (pre-pass) | Final identity (this pass = overlay) | Result |
+|---|---|---|---|---|---|
+| 1 | INFY | EQ_INFY_IN | L85110KA1981PLC013115 | `IN:CIN:L85110KA1981PLC013115` | **U** (REL-1 preserved; sector `Technology`) |
+| 2 | HSCL | EQ_HSCL_IN | L90490MH1986PLC796526 | `IN:CIN:L27106WB1987PLC042756` | **C** |
+| 3 | VMM | EQ_VMM_IN | L73577MH1987PLC821684 | `IN:CIN:L51909HR2018PLC073282` | **C** |
+| 4 | BANKBARODA | EQ_BANKBARODA_IN | L98097MH2016PLC861113 | `IN:EQISIN:INE028A01039` (cin `null`) | **C** (statutory body, no MCA CIN) |
+| 5 | JAMNAAUTO | EQ_JAMNAAUTO_IN | L72977MH1980PLC889961 | `IN:CIN:L35911HR1965PLC004485` | **C** |
+| 6 | SUZLON | EQ_SUZLON_IN | L81574MH1996PLC745480 | `IN:CIN:L40100GJ1995PLC025447` | **C** |
+| 7 | FCL | EQ_FCL_IN | L96503MH1982PLC582618 | `IN:CIN:L24100MH2004PLC144295` | **C** |
+| 8 | VSSL | EQ_VSSL_IN | L92452MH2013PLC209234 | `IN:CIN:L27100PB2010PLC033930` | **C** |
+| 9 | BHARATCOAL | EQ_BHARATCOAL_IN | L82073MH1985PLC488573 | `IN:CIN:L10101JH1972GOI000918` | **C** |
+| 10 | ECOSMOBLTY | EQ_ECOSMOBLTY_IN | L97424MH1990PLC519030 | `IN:CIN:L74999DL1996PLC076375` | **C** (UNCLASSIFIED sector kept) |
+| 11 | SIYSIL | EQ_SIYSIL_IN | L92718MH1989PLC398605 | `IN:CIN:L17116MH1978PLC020451` | **C** (Consumer mapping kept) |
+| 12 | GATEWAY | EQ_GATEWAY_IN | L97750MH1991PLC910279 | `IN:CIN:L60231MH2005PLC344764` | **C** (UNCLASSIFIED sector kept) |
+| 13 | PARADEEP | EQ_PARADEEP_IN | L97889MH1998PLC945175 | `IN:CIN:L20122OR1981PLC001020` | **C** |
+| 14 | JAIBALAJI | EQ_JAIBALAJI_IN | L90045MH2007PLC320024 | `IN:CIN:L27102WB1999PLC089755` | **C** |
+| 15 | IDFCFIRSTB | EQ_IDFCFIRSTB_IN | L98022MH2004PLC603752 | `IN:CIN:L65110TN2014PLC097792` | **C** |
+| 16 | SIGMA | EQ_SIGMA_IN | L96271MH1992PLC788028 | `IN:CIN:L72200GJ2010PLC060478` | **C** |
+| 17 | JPL | EQ_JPL_IN | L94113MH2015PLC700192 | `IN:CIN:U72900GJ2019PLC110816` | **C** (pre-listing U-prefix; MCA update pending) |
+| 18 | OSWALPUMPS | EQ_OSWALPUMPS_IN | L99136MH1994PLC943727 | `IN:CIN:L74999HR2003PLC124254` | **C** |
+| 19 | RATEGAIN | EQ_RATEGAIN_IN | L72900DL2012PLC244966 | `IN:CIN:L72900DL2012PLC244966` | **U** (D6c, owner-confirmed) |
+| 20 | GMRP&UI | EQ_GMRPUI_IN | L88150MH2005PLC442450 | `IN:CIN:L45400HR2019PLC125712` | **C** |
+| 21 | BLUEJET | EQ_BLUEJET_IN | L91168MH1999PLC996166 | `IN:CIN:L99999MH1968PLC014154` | **C** |
+| 22 | EPACKPEB | EQ_EPACKPEB_IN | L87045MH2016PLC388811 | `IN:CIN:L74999UP1999PLC116066` | **C** |
+| 23 | KROSS | EQ_KROSS_IN | L95403MH2007PLC513391 | `IN:CIN:L29100JH1991PLC004465` | **C** |
+| 24 | EMSLIMITED | EQ_EMSLIMITED_IN | L84643MH2005PLC183768 | `IN:CIN:L45205DL2010PLC211609` | **C** |
+| 25 | IGIL | EQ_IGIL_IN | L90652MH2017PLC411627 | `IN:CIN:L46591MH1999PLC118476` | **C** (UNCLASSIFIED sector kept) |
+| 26 | STEELCAS | EQ_STEELCAS_IN | L93400MH2000PLC322000 | `IN:CIN:L27310GJ1972PLC002033` | **C** |
+| 27 | KPEL | EQ_KPEL_IN | L96561MH1985PLC675235 | `IN:CIN:L40100GJ2010PLC059169` | **C** |
+| 28 | KMSUGAR | EQ_KMSUGAR_IN | L92740MH2008PLC586969 | `IN:CIN:L15421UP1971PLC003492` | **C** |
+| 29 | SALASAR | EQ_SALASAR_IN | L74072MH2009PLC488664 | `IN:CIN:L23201UP2001PLC209751` | **C** |
+| 30 | ELECON | EQ_ELECON_IN | L89608MH2018PLC871770 | `IN:CIN:L29100GJ1960PLC001082` | **C** |
+| 31 | CRAMC | EQ_CRAMC_IN | L95094MH2012PLC700196 | `IN:CIN:L65990MH1993PLC071003` | **C** |
+| 32 | MUFTI | EQ_MUFTI_IN | L71858MH1986PLC642564 | `IN:CIN:L18101MH1999PLC119669` | **C** (Consumer mapping kept) |
+| 33 | GRAUWEIL | EQ_GRAUWEIL_IN | L74999MH1957PLC010975 | `IN:CIN:L74999MH1957PLC010975` | **U** (D6b; `masterRecordedCin` preserved) |
+| 34 | VISHNU | EQ_VISHNU_IN | L74035MH1989PLC497226 | `IN:CIN:L85200TG1993PLC046359` | **C** |
+| 35 | AJAXENGG | EQ_AJAXENGG_IN | L98623MH1997PLC639090 | `IN:CIN:L28245KA1992PLC013306` | **C** |
+| 36 | DAMCAPITAL | EQ_DAMCAPITAL_IN | L71154MH2003PLC376852 | `IN:CIN:L99999MH1993PLC071865` | **C** |
+| 37 | WAAREERTL | EQ_WAAREERTL_IN | L95969MH2018PLC524804 | `IN:CIN:L93000MH1999PLC120470` | **C** |
+| 38 | PANAMAPET | EQ_PANAMAPET_IN | L91854MH2016PLC778741 | `IN:CIN:L23209GJ1982PLC005062` | **C** |
+| 39 | PREMIERPOL | EQ_PREMIERPOL_IN | L96035MH1991PLC767361 | `IN:CIN:L52109DL1992PLC049590` | **C** |
+| 40 | PRECWIRE | EQ_PRECWIRE_IN | L90425MH2007PLC447087 | `IN:CIN:L27320MH1989PLC054356` | **C** |
+| 41 | AGI | EQ_AGI_IN | L85548MH1981PLC810536 | `IN:CIN:L51433WB1960PLC024539` | **C** |
+| 42 | ARIHANTCAP | EQ_ARIHANTCAP_IN | L97525MH1980PLC136821 | `IN:CIN:L66120MP1992PLC007182` | **C** |
+| 43 | ASHOKA | EQ_ASHOKA_IN | L78548MH2007PLC199531 | `IN:CIN:L45200MH1993PLC071970` | **C** |
+| 44 | IIFLCAPS | EQ_IIFLCAPS_IN | L86137MH2005PLC291839 | `IN:CIN:L99999MH1996PLC132983` | **C** |
+| 45 | ASKAUTOLTD | EQ_ASKAUTOLTD_IN | L96396MH1989PLC942269 | `IN:CIN:L34300DL1988PLC030342` | **C** (governed EQ kept; broker `:B` lineage/flag kept) |
+| 46 | ENGINERSIN | EQ_ENGINERSIN_IN | L74526MH2014PLC400570 | `IN:CIN:L74899DL1965GOI004352` | **C** |
+| 47 | GPPL | EQ_GPPL_IN | L75891MH2015PLC372163 | `IN:CIN:L63010GJ1992PLC018106` | **C** (UNCLASSIFIED sector kept) |
+| 48 | RAJOOENG | EQ_RAJOOENG_IN | L97151MH2005PLC669963 | `IN:CIN:L27100GJ1986PLC009212` | **C** |
+| 49 | GHCL | EQ_GHCL_IN | L78264MH1989PLC367327 | `IN:CIN:L24100GJ1983PLC006513` | **C** |
+| 50 | EMAMILTD | EQ_EMAMILTD_IN | L73544MH1982PLC334221 | `IN:CIN:L63993WB1983PLC036030` | **C** |
+| 51 | LANDMARK | EQ_LANDMARK_IN | L97054MH1986PLC822903 | `IN:CIN:L50100GJ2006PLC058553` | **C** (Auto mapping kept) |
+| 52 | ARROWGREEN | EQ_ARROWGREEN_IN | L72699MH1980PLC443530 | `IN:CIN:L21010MH1992PLC069281` | **C** |
+| 53 | INTLCONV | EQ_INTLCONV_IN | L82485MH1990PLC281978 | `IN:CIN:L21300WB1973PLC028854` | **C** |
+| 54 | JKIL | EQ_JKIL_IN | L94788MH2012PLC990938 | `IN:CIN:L74210MH1999PLC122886` | **C** |
+| 55 | THYROCARE | EQ_THYROCARE_IN | L84677MH1998PLC778334 | `IN:CIN:L86905MH2000PLC123882` | **C** |
+| 56 | SHARDAMOTR | EQ_SHARDAMOTR_IN | L73268MH1990PLC888179 | `IN:CIN:L74899DL1986PLC023202` | **C** |
+| 57 | TITAGARH | EQ_TITAGARH_IN | L73172MH2019PLC435046 | `IN:CIN:L27320WB1997PLC084819` | **C** |
+| 58 | GEEKAYWIRE | EQ_GEEKAYWIRE_IN | L98056MH2000PLC871235 | `IN:CIN:L63000TG1989PLC010271` | **C** (NSE-only kept) |
+| 59 | INDRAMEDCO | EQ_INDRAMEDCO_IN | L98854MH1997PLC881957 | `IN:CIN:L24232DL1988PLC030958` | **C** |
+| 60 | WEBELSOLAR | EQ_WEBELSOLAR_IN | L74481MH2001PLC934111 | `IN:CIN:L29307WB1990PLC048350` | **C** |
+| 61 | PDMJEPAPER | EQ_PDMJEPAPER_IN | L95044MH2019PLC950264 | `IN:CIN:L21098PN2015PLC153717` | **C** |
+| 62 | MATRIMONY | EQ_MATRIMONY_IN | L80831MH1980PLC449239 | `IN:CIN:L63090TN2001PLC047432` | **C** (Consumer mapping kept) |
+| 63 | MONARCH | EQ_MONARCH_IN | L85336MH1999PLC230179 | `IN:CIN:L64990GJ1993PLC120014` | **C** |
+| 64 | SHAKTIPUMP | EQ_SHAKTIPUMP_IN | L81749MH2016PLC602089 | `IN:CIN:L29120MP1995PLC009327` | **C** |
+| 65 | GENUSPOWER | EQ_GENUSPOWER_IN | L77604MH2001PLC640929 | `IN:CIN:L51909UP1992PLC051997` | **C** |
+
+**Totals: 62 CORRECTED, 3 UNCHANGED (INFY, RATEGAIN, GRAUWEIL), 0 residual differences vs the overlay** (machine-checked: `cin`, `issuerKeyBasis`, `issuerId`, `securityId` re-keying, ISIN structural validity, CIN structural validity, exactly-once over ISIN/companyId/issuerId, statuses all `PROPOSED`, `approvalState` unchanged).
+
+## 4. INFY — REL-1 preservation evidence (explicit)
+
+- Accepted REL-1 roster `evidence/real-issuer/REL-1-INFOSYS-2026-11-06/identity/eligible-roster.json`: `issuerId: IN:CIN:L85110KA1981PLC013115`, `sector: Technology`, `status: ELIGIBLE` — referenced as the primary provenance source; the REL-1 roster file itself was not modified.
+- Overlay `cinGovernance.status = VERIFIED_REL1_ACCEPTED_AND_PRIMARY_FILING`; `verifiedCin = L85110KA1981PLC013115`; corroborating refs incl. REL-1 digests (`f38334a4…`, `a5c964c8…`).
+- This pass: `cin`, `issuerId`, `issuerKeyBasis` **identical** to the pre-pass artifact; `sectorNote` records REL-1 provenance; `verification.sectorMapping` = REL-1 verbatim; D05 divergence flag `CIN_DIVERGENCE_REL1_VS_MASTER` **retained** (master still wrong); overlay `INFY` sector (`NOT_DECIDED_IN_GROUP1_ODR`, `null`) **not** adopted.
+
+## 5. Validation and test results (all actually run, 2026-12-06, post-change)
+
+| Check | Result |
+|---|---|
+| Proposal ↔ overlay invariant verifier (`/tmp/verify_w12_proposal2.ts`: 65 rows, cin/basis/issuerId/security re-key/ISIN/CIN/sector/exactly-once/pins/BANKBARODA/JPL/INFY/ODR-refs/statuses) | **ALL OVERLAY RECONCILIATION CHECKS PASS** |
+| `w12EligibleRosterProposal.test.ts` (via `npx tsx --test`) | **24/24 PASS** |
+| Identity/roster suites incl. w12 (`identity-*`, `identityProvision`, `rosterSectorLint`, `w05CensusD114Projection`, `dataset-identity`, `w12…`) | **206/206 PASS** (baseline before this pass: 196/196 + the 10 new w12 tests) |
+| `npm run lint:rosters` | **PASS** (19 committed rosters, 0 failed, read-only) |
+| `npm test` (platform suite) | **648 pass / 30 fail — byte-identical to the pre-change baseline; all 30 are the pre-existing `tests/regression/np12-n4-screen-producer.test.ts` A13 "protected path" guard cases; none touch W12 or identity** |
+| `tsc --noEmit` | **clean** |
+| `validateRoster(proposal)` semantics | unchanged — proposal remains **not loadable as a runtime eligible roster** (fail-closed); never coerced to pass |
+| Frontend suites | **NOT run** (`frontend/node_modules` absent in this checkout) — not claimed |
+| Note on `node_modules` | this re-cloned checkout had an incomplete `npm ci --ignore-scripts` result (7 packages, `.bin` missing); a clean `npm ci --ignore-scripts` was run in `iips-platform/` (6 packages: tsx/typescript/@types/node/esbuild/@esbuild/*/undici-types) before re-running suites; the 7 `rosterSectorLint` child-process failures observed with the broken install are environmental, and with the clean install the suites are 206/206 |
+
+## 6. Statuses and authority (unchanged by this pass)
+
+- `approvalState: PROPOSED_PENDING_OWNER_REVIEW`; every issuer/security status `PROPOSED`. **No status flips, ever, by this work — owner act only.**
+- Installation/provisioning NOT run; `provision-identity --preflight` (no writes) is the next executable step after the owner-side inputs land (see §7) and in no case before the owner acceptance act.
+- W20 monetary-coverage gate: still blocked; nothing here unblocks it.
+- IPD D05 master: unchanged (overlay is an overlay); the three open flags (INFY CIN, RATEGAIN CIN populate, GRAUWEIL marker) remain open IPD actions, now corroborated VERIFIED by the overlay.
+- REL-1/WI7/WI8 accepted rosters, REL-1/WI7/WI8 sealed evidence, valuation/coverage/qualification logic: untouched.
+- ODR decisions D1–D7: not reopened; reference added, not reissued.
+
+## 7. Updated W12 tracker pointer and next executable step
+
+- Tracker: `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` **§16.390** (appended in this pass).
+- Next executable step (nothing before it is authorized): **on receipt of the owner acceptance act** for the W12 ODR Group 1 / overlay-reconciled proposal — run `provision-identity --preflight` (`--preflight`, no writes) against the operator-supplied identity source set derived from this proposal, and report the preflight output; `--execute` only under a separate explicit owner authorization. Until that act, W12 stays `PROPOSED` and the runtime remains unchanged. The remaining open items (55 null-sector rows under the governed classification process; IPD D05 master corrections; frontend verification) are tracked, not advanced.
+
+*2026-12-06 · IRR branch `arena/89059f91-iips-review-recovered` · consumes IPD commit `c9610856182cdff50a1d0d0b945947d33f7bfadb` read-only · no IPD modified · statuses PROPOSED · this pass authorizes nothing beyond reconciliation and publication of its records.*
