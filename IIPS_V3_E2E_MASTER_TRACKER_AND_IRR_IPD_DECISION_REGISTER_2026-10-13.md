@@ -26407,3 +26407,26 @@ Not executed here: the Windows-only Pester suite (`tools/windows/W05-SCRIPTS.Tes
 **Statuses after this entry.** **W05:** no status statement introduced or changed — the standing W05 status in §16.383 is untouched and nothing here is a completion or acceptance claim; the single stale platform assertion is corrected and the complete IID suite is at zero failures. **W19:** **OPEN / NOT ACCEPTED — unchanged.** §16.392 outstanding item (5) ("W05 test-G correction + `test:iid` re-run") is **discharged** by this entry. The IPD-owned items (execution record; four protected-file before/after SHA-256 pairs at pin `0071980f`) remain outstanding: IPD `main` re-read read-only at `9f69e7b9` on 2026-12-06 — no preservation/regression execution record and no hash pairs in any IPD branch, PR, issue, release or artifact; the only `W-19` record in IPD is the unrelated Dhan W-19 (D02 cache / four-timestamp freshness). IPD-attributed figures remain attributed, never reproduced. W12/W13/W14/W18 statuses unchanged.
 
 **Next executable actions.** (1) W05: owner review of `bd46f7f6` (test-only); the Windows Pester suite and a strict-mode STEP1 host run remain the operator-side checks and are not claimed here. (2) W19: IPD-owned record + four hash pairs still to be produced (owner: IPD, current-portfolio W19 row of IPD `IIPS-CURRENT-PORTFOLIO-EXECUTION-ROADMAP.md`); W19 re-runs `test:iid` on the IPD-evidence PR only if platform tests change there. Next free line: §16.394.
+
+## 16.394 Snapshot-to-Live W05 — **ACCEPTED / COMPLETE** re-affirmed by explicit owner direction on the completed, published verification: PR #705 MERGED (`8024b0d3`, 2026-12-06T06:45:44Z) — test G 11/11, `test:iid` 1,727/1,727, `npm test` 678/678, mutation checks 5/5, `SHA256SUMS` 6/6, Windows Pester 52/52 owner-reported; §16.383 scope, waivers and limitations unchanged; no other status change (2026-12-06)
+
+**Authoritative disposition.** By explicit owner direction given on 2026-12-06, W05 is recorded as **ACCEPTED / COMPLETE**. The disposition stands on the 2026-11-23 Principal decision (§16.383; `docs/integration/W05-PRINCIPAL-ACCEPTANCE-RECORD-2026-11-23.md`) and on the verification already completed and published since; **no new evidence package was created, no further testing was requested or run, and no completed W05 activity was reopened** for this entry. The record's status line now carries the re-affirmation and a dated "Status update — 2026-12-06" section; its 2026-11-23 text, scope, explicit waivers and every limitation are preserved verbatim and remain in force (no financial-coverage figure established; D1 rights evidence limited; D2 captures not substantive coverage; manual review waived, not performed).
+
+**Publication confirmed.** PR [#705](https://github.com/ramkivs/iips-review-recovered/pull/705) **MERGED** into `main` by `ramkivs` at `2026-12-06T06:45:44Z`, merge commit `8024b0d324e0`; `bd46f7f6` (test-G correction, test file only) and `d8a22c12` (correction record, evidence bundle, §16.393) are both ancestors of `main` (verified 2026-12-06). No production code changed (`tools/windows/W05-SCRIPT-HELPERS.psm1` blob `451dd93b` unchanged).
+
+**Verification basis (as published — nothing re-run for this entry).**
+
+| Item | Result | Source |
+|---|---|---|
+| Windows Pester verification (`tools/windows/W05-SCRIPTS.Tests.ps1`) | **52/52 PASS — owner-reported** (2026-12-06). No Pester transcript is published in the repository; the committed file at `8024b0d3` statically contains 58 `It` blocks in 10 `Describe` blocks (no tags/skips) and no committed revision contains exactly 52 — recorded as reported, not reconciled against a committed artifact | owner statement |
+| Test-G correction | merged, PR #705 (`8024b0d3`): `bd46f7f6`, `d8a22c12` on `main` | `gh pr view 705`; ancestry |
+| `w05Step1Capture.test.ts` | **11/11 PASS**, exit 0 (was 11 · 10 · 1 fail) | `evidence/integration/w05-step1-capture-test-g-correction-2026-12-06/platform-iid-w05Step1Capture-single.tap` |
+| Complete IID suite (`npm run test:iid`) | **1,727/1,727 PASS**, 0 fail, exit 0 (was 1,726/1,727) | `…/platform-iid.tap` |
+| Platform regression (`npm test`) | **678/678 PASS**, 0 fail, exit 0 | `…/platform-regression.tap` |
+| Mutation checks | **5/5** detected by test G alone; helpers restored to blob `451dd93b` each time | `…/test-g-mutation-proof.txt` |
+| Evidence bundle | `SHA256SUMS` **6/6 OK** | `evidence/integration/w05-step1-capture-test-g-correction-2026-12-06/` |
+| Records | correction record `docs/integration/W05-STEP1-CAPTURE-TEST-G-STRICT-MODE-ASSERTION-CORRECTION-2026-12-06.md`; tracker §16.393 (correction), §16.394 (this entry) | repository |
+
+**Statuses after this entry.** **W05: ACCEPTED / COMPLETE** (bounded single-user personal non-production scope, as in §16.383). W19 §16.392 outstanding item (5) remains discharged (§16.393); **W19 remains OPEN / NOT ACCEPTED** on its IPD-owned items. W12, W13, W14 and W18 unchanged.
+
+**Next executable actions.** None for W05 — no further W05 evidence collection or repeat qualification is required for this bounded acceptance (as in §16.383). Next free line: §16.395.
