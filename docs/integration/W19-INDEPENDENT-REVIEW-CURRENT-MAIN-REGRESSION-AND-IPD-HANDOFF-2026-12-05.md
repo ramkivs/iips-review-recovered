@@ -79,7 +79,7 @@ S4-R3 (the canonical-path manifest suite that failed once at D-5) **passes** in 
 
 ### 3.3 Frontend suite — by CI, not in the sandbox
 
-The frontend suite needs the three private IPD git packages and cannot be installed in the preparing sandbox. Evidence: (a) `main` CI run `47117344872` at `4747bdcb` (2026-12-03) — `Typecheck · Test · Build` **success**, with **0** source/test/pin changes on `main` since; (b) the CI run on the PR that introduces this record (head recorded in tracker §16.390). CI does **not** run `npm test` / `test:iid` for `iips-platform` — recorded as a W19 recommendation (§8).
+The frontend suite needs the three private IPD git packages and cannot be installed in the preparing sandbox. Evidence: (a) `main` CI run `47117344872` at `4747bdcb` (2026-12-03) — `Typecheck · Test · Build` **success**, with **0** source/test/pin changes on `main` since; (b) PR #703's CI run [`47616033577`](https://github.com/ramkivs/iips-review-recovered/actions/runs/47616033577) at head `40c3e164` — `Typecheck · Test · Build` success, i.e. `npm run test:ci` + non-zero/fully-passing guard green at a tree whose frontend source differs from `main@c57fc3f9` only by the two W18 inventory files (one data module, one test); the platform TAPs in the bundle were produced against `c57fc3f9` itself (§3.2). CI does **not** run `npm test` / `test:iid` for `iips-platform` — recorded as a W19 recommendation (§8).
 
 ---
 

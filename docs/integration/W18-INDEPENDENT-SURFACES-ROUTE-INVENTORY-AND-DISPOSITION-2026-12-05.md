@@ -249,7 +249,7 @@ The roadmap names "Watchlists/Alerts" and RA-13 (*"Optional watchlist/alert deci
 
 **New contract test:** `frontend/src/app/w18SurfaceInventory.test.ts` (10 assertions; see §2 item 4). It is the per-surface test that keeps this disposition truthful over time: a new route cannot ship without an inventory entry carrying a label, a disposition, a source, a scope note and existing tests.
 
-**Execution evidence:** frontend suites cannot be executed in the preparing sandbox (private IPD git dependencies). Evidence is the CI run on the PR that introduces this record — recorded in tracker **§16.391** (run id, head SHA, `test:ci` + guard + typecheck results) once complete. The latest `main` CI run before this change, `47117344872` at `4747bdcb` (2026-12-03), passed the full frontend suite with 0 source changes since.
+**Execution evidence:** the full frontend suite cannot be executed in the preparing sandbox (private IPD git dependencies); the contract test alone was executed there with vitest 2.1.9 (10/10). Repository evidence is PR #703's CI run [`47616033577`](https://github.com/ramkivs/iips-review-recovered/actions/runs/47616033577) at head `40c3e164`: `Typecheck · Test · Build` **success** (typecheck, `npm run test:ci` + guard — which runs `w18SurfaceInventory.test.ts` and every existing per-surface test — and the production build). The first push (`138366d1`, run [`47615688163`](https://github.com/ramkivs/iips-review-recovered/actions/runs/47615688163)) failed the Vitest step on exactly one assertion of the new contract test (the `/dhan/connection-status` entry's source did not name IPD); corrected in `40c3e164`. The latest `main` CI run before this change, `47117344872` at `4747bdcb` (2026-12-03), passed with 0 source changes since.
 
 ---
 
