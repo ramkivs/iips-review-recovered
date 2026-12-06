@@ -21,7 +21,7 @@ import {
   validateMetricValue,
 } from '../contracts/operatingMetrics';
 import type { LineItemId } from '../contracts/lineItems';
-import { ITEMS_INTRODUCED_BY_V5, assertSupportedDatasetSchema, itemsPermittedBy, requiresBoundNil } from '../contracts/lineItems';
+import { ITEMS_INTRODUCED_BY_V5, assertSupportedDatasetSchema, itemsPermittedBy, requiresBoundNil, smuggleProbeV6 } from '../contracts/lineItems';
 import type { NumericObservation } from '../contracts/observation';
 import { isPresent } from '../contracts/observation';
 import { periodObservation } from '../assessment/periods';
@@ -2064,6 +2064,436 @@ export class FieldResolver {
         'TIMES',
         `((price ${priceValue} @ ${priceAsOf} × SHARES_OUTSTANDING ${sharesValue} = ${marketCap}) + netDebt ${netDebtValue} + minority ${minorityResolved.value} + preference ${preferenceResolved.value} − associatesAndJV ${associatesValue}) ÷ EBITDA ${ebitdaValue} at ${view.periodEnd}.`,
         ebitda,
+      );
+    }
+
+    /* ---- Phase A derivations (PA-PH-A-03, -04, -05, -09, -11, -16) ---------------------------------- */
+
+    if (
+      derivationId === 'FCF_YIELD_MCAP_PCT' ||
+      derivationId === 'TELECOM_FCF_YIELD_MCAP_PCT' ||
+      derivationId === 'PE_RATIO_X'
+    ) {
+      if (view.statementScope !== 'CONSOLIDATED') {
+        return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', `${derivationId} requires CONSOLIDATED scope (found ${view.statementScope}).`);
+      }
+      const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
+      const smuggled = smuggleProbeV6(datasetSchema, view.values);
+      if (smuggled.length > 0) {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `${smuggled.join(', ')} introduced in dataset schema V6 but this dataset declares ${datasetSchema}.`,
+        );
+      }
+      if (!itemsPermittedBy(datasetSchema).includes('SHARES_OUTSTANDING') && view.values.SHARES_OUTSTANDING !== undefined) {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `SHARES_OUTSTANDING was introduced in dataset schema V5 but this dataset declares ${datasetSchema}.`,
+        );
+      }
+
+      const age = daysBetween(view.periodEnd, this.context.asOf);
+      if (age === null) {
+        return refuse('INVALID', 'FIELD_PERIOD_MISMATCH', `The period end '${view.periodEnd}' is not a usable ISO date.`);
+      }
+      if (age < 0) {
+        return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
+      }
+      if (age > this.context.policy.pnlFreshnessDays) {
+        return refuse(
+          'STALE',
+          'FIELD_STALE',
+          `${derivationId} period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`,
+        );
+      }
+
+      const shares = input('SHARES_OUTSTANDING');
+      snapshotOf('SHARES_OUTSTANDING', shares);
+      const sharesRefusal = observationRefusal(shares, this.context.policy);
+      if (sharesRefusal !== null) {
+        return refuse(
+          sharesRefusal === 'FIELD_NIL_NOT_ZERO' ? 'NIL_NOT_ZERO' : 'INVALID',
+          sharesRefusal,
+          sharesRefusal === 'FIELD_NIL_NOT_ZERO'
+            ? 'SHARES_OUTSTANDING is declared nil; a nil closing share count cannot form market capitalisation.'
+            : 'SHARES_OUTSTANDING is imputed; the qualification policy refuses imputed observations.',
+        );
+      }
+      if (!usable(shares, 'SHARES_OUTSTANDING')) {
+        return blocked(`SHARES_OUTSTANDING is not present as a finite number in ${view.periodEnd}; DILUTED_SHARES is never substituted (PA 036).`);
+      }
+      if (shares.periodEnd !== undefined && shares.periodEnd !== view.periodEnd) {
+        return refuse(
+          'PERIOD_MISMATCH',
+          'FIELD_PERIOD_MISMATCH',
+          `SHARES_OUTSTANDING is evidenced at ${shares.periodEnd} while ${derivationId} is for ${view.periodEnd}; closing share count must match the pinned period end.`,
+        );
+      }
+      const sharesValue = shares.value as number;
+      if (sharesValue === 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `SHARES_OUTSTANDING is zero in ${view.periodEnd}; a positive ordinary share count is required.`);
+      }
+      if (sharesValue < 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `SHARES_OUTSTANDING is negative (${sharesValue}).`);
+      }
+
+      const assessableEquities = this.content.securities.filter(
+        (security) => security.issuerId === this.context.issuerId && security.status === 'ASSESSABLE' && security.instrumentType === 'EQUITY',
+      );
+      if (assessableEquities.length === 0) {
+        return blocked(`no ASSESSABLE EQUITY security exists for issuer ${this.context.issuerId}.`);
+      }
+      if (assessableEquities.length > 1) {
+        return refuse(
+          'INVALID',
+          'FIELD_METRIC_AMBIGUOUS',
+          `issuer carries ${assessableEquities.length} ASSESSABLE EQUITY securities (${assessableEquities.map((s) => s.securityId).join(', ')}); ${derivationId} refuses ambiguous multi-equity share counts.`,
+        );
+      }
+      const security = assessableEquities[0]!;
+      const priceSelection = selectPrice({
+        issuerId: this.context.issuerId,
+        securityId: security.securityId,
+        prices: this.content.prices,
+        corporateActions: this.content.corporateActions,
+        knownAsOf: view.filedAt,
+        generatedAt: this.context.asOf,
+        dataAsOf: view.periodEnd,
+      });
+      components.push(snapshotObservation('MARKET_PRICE', priceSelection.observation));
+
+      if (priceSelection.refusal !== null) {
+        if (priceSelection.refusal === 'NO_PRICE_OBSERVATION') {
+          return blocked(`no R-6 price observation is available for ${security.securityId} on or before ${this.context.asOf}.`);
+        }
+        if (priceSelection.refusal === 'INADMISSIBLE_PRICE_SOURCE') {
+          return refuse(
+            'INVALID',
+            'FIELD_SOURCE_CLASS_TOO_WEAK',
+            `market price for ${security.securityId} carries an inadmissible source (${priceSelection.observation.note ?? priceSelection.refusal}).`,
+          );
+        }
+        return refuse(
+          'STALE',
+          'FIELD_STALE',
+          `market price for ${security.securityId} failed R-6 alignment (${priceSelection.refusal}: ${priceSelection.observation.note ?? ''}).`.trim(),
+        );
+      }
+
+      const priceAsOf = priceSelection.asOf!;
+      const generatedDate = this.context.asOf.slice(0, 10);
+      const matchedPrice = this.content.prices
+        .filter((price) => price.securityId === security.securityId && price.asOf <= generatedDate)
+        .sort((a, b) => (a.asOf < b.asOf ? 1 : a.asOf > b.asOf ? -1 : 0))[0];
+      if (matchedPrice === undefined || !isFiniteNumber(priceSelection.observation.value)) {
+        return blocked(`resolved market price for ${security.securityId} is missing a finite numeric value.`);
+      }
+      if (matchedPrice.currency !== 'INR') {
+        return refuse(
+          'INVALID',
+          'FIELD_UNIT_MISMATCH',
+          `market price currency for ${security.securityId} is '${matchedPrice.currency}'; INR is required to combine with INR filings.`,
+        );
+      }
+      const priceValue = priceSelection.observation.value as number;
+      if (priceValue === 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `market price for ${security.securityId} is zero.`);
+      }
+      if (priceValue < 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `market price for ${security.securityId} is negative (${priceValue}).`);
+      }
+
+      const unadjustedBoundaryActions = this.content.corporateActions.filter(
+        (action) =>
+          (action.subjectSecurityId === security.securityId ||
+            (action.subjectSecurityId === null && action.subjectIssuerId === this.context.issuerId)) &&
+          action.effectiveDate > view.periodEnd &&
+          action.effectiveDate <= priceAsOf &&
+          ADJUSTING_ACTION_TYPES.includes(action.type) &&
+          action.adjustmentFactor !== null &&
+          matchedPrice.adjustment === null,
+      );
+      if (unadjustedBoundaryActions.length > 0) {
+        return refuse(
+          'STALE',
+          'FIELD_STALE',
+          `closing SHARES_OUTSTANDING (${view.periodEnd}) and price (${priceAsOf}) cross corporate action(s) [${unadjustedBoundaryActions.map((a) => a.actionId).join(', ')}] without an applied adjustment factor.`,
+        );
+      }
+
+      const marketCap = priceValue * sharesValue;
+
+      if (derivationId === 'PE_RATIO_X') {
+        const earnings = input('NET_PROFIT_ATTRIBUTABLE_TO_OWNERS');
+        snapshotOf('NET_PROFIT_ATTRIBUTABLE_TO_OWNERS', earnings);
+        const earningsRefusal = observationRefusal(earnings, this.context.policy);
+        if (earningsRefusal !== null) {
+          return refuse(
+            earningsRefusal === 'FIELD_NIL_NOT_ZERO' ? 'NIL_NOT_ZERO' : 'INVALID',
+            earningsRefusal,
+            earningsRefusal === 'FIELD_NIL_NOT_ZERO'
+              ? 'NET_PROFIT_ATTRIBUTABLE_TO_OWNERS is declared nil; a nil is not an earnings denominator.'
+              : 'NET_PROFIT_ATTRIBUTABLE_TO_OWNERS is imputed; the qualification policy refuses imputed observations.',
+          );
+        }
+        if (!usable(earnings, 'NET_PROFIT_ATTRIBUTABLE_TO_OWNERS')) {
+          return blocked(`NET_PROFIT_ATTRIBUTABLE_TO_OWNERS is not present as a finite number in ${view.periodEnd}.`);
+        }
+        const earningsValue = earnings.value as number;
+        if (earningsValue === 0) {
+          return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `${derivationId} divides by NET_PROFIT_ATTRIBUTABLE_TO_OWNERS, which is zero.`);
+        }
+        if (earningsValue < 0) {
+          return refuse(
+            'DERIVATION_BLOCKED',
+            'FIELD_NEGATIVE_BASE',
+            `${derivationId} refuses negative earnings (${earningsValue}); a loss-making issuer has no meaningful P/E multiple and the ratio is never inverted.`,
+          );
+        }
+        return finish(
+          marketCap / earningsValue,
+          'TIMES',
+          `(price ${priceValue} @ ${priceAsOf} × SHARES_OUTSTANDING ${sharesValue} = ${marketCap}) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS ${earningsValue} at ${view.periodEnd}.`,
+          shares,
+        );
+      }
+
+      const ocf = input('OPERATING_CASH_FLOW');
+      const capex = input('CAPITAL_EXPENDITURE');
+      snapshotOf('OPERATING_CASH_FLOW', ocf);
+      snapshotOf('CAPITAL_EXPENDITURE', capex);
+      const ocfRefusal = observationRefusal(ocf, this.context.policy);
+      if (ocfRefusal !== null) {
+        return refuse(
+          ocfRefusal === 'FIELD_NIL_NOT_ZERO' ? 'NIL_NOT_ZERO' : 'INVALID',
+          ocfRefusal,
+          ocfRefusal === 'FIELD_NIL_NOT_ZERO'
+            ? 'OPERATING_CASH_FLOW is declared nil; a nil is not a cash-flow figure.'
+            : 'OPERATING_CASH_FLOW is imputed; the qualification policy refuses imputed observations.',
+        );
+      }
+      if (!usable(ocf, 'OPERATING_CASH_FLOW')) {
+        return blocked(`OPERATING_CASH_FLOW is not present as a finite number in ${view.periodEnd}.`);
+      }
+      if (!usable(capex, 'CAPITAL_EXPENDITURE')) {
+        return blocked(`CAPITAL_EXPENDITURE is not present as a finite number in ${view.periodEnd}; absence is never zero.`);
+      }
+      let freeCashFlow = (ocf.value as number) - (capex.value as number);
+      let leaseNote = '';
+
+      if (derivationId === 'TELECOM_FCF_YIELD_MCAP_PCT') {
+        const lease = input('LEASE_PRINCIPAL_PAID');
+        snapshotOf('LEASE_PRINCIPAL_PAID', lease);
+        const leaseRefusal = observationRefusal(lease, this.context.policy);
+        if (leaseRefusal !== null) {
+          return refuse(
+            leaseRefusal === 'FIELD_NIL_NOT_ZERO' ? 'NIL_NOT_ZERO' : 'INVALID',
+            leaseRefusal,
+            leaseRefusal === 'FIELD_NIL_NOT_ZERO'
+              ? 'LEASE_PRINCIPAL_PAID is declared nil; a nil repayment is not zero and is not assumed.'
+              : 'LEASE_PRINCIPAL_PAID is imputed; the qualification policy refuses imputed observations.',
+          );
+        }
+        if (!usable(lease, 'LEASE_PRINCIPAL_PAID')) {
+          return blocked(`LEASE_PRINCIPAL_PAID is not present as a finite number in ${view.periodEnd}; the Ind AS 116 principal outflow is deducted, never assumed to be zero.`);
+        }
+        freeCashFlow -= lease.value as number;
+        leaseNote = ` − LEASE_PRINCIPAL_PAID ${lease.value}`;
+      }
+
+      return finish(
+        (100 * freeCashFlow) / marketCap,
+        'PERCENT',
+        `100 × (OPERATING_CASH_FLOW ${ocf.value} − CAPITAL_EXPENDITURE ${capex.value}${leaseNote} = ${freeCashFlow}) ÷ market capitalisation ${marketCap} (price ${priceValue} @ ${priceAsOf} × SHARES_OUTSTANDING ${sharesValue}) at ${view.periodEnd}; a negative numerator is preserved and never floored.`,
+        ocf,
+      );
+    }
+
+    if (derivationId === 'FFO_TO_GROSS_DEBT_PCT') {
+      if (view.statementScope !== 'CONSOLIDATED') {
+        return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', `${derivationId} requires CONSOLIDATED scope (found ${view.statementScope}).`);
+      }
+      const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
+      const smuggled = smuggleProbeV6(datasetSchema, view.values);
+      if (smuggled.length > 0) {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `${smuggled.join(', ')} introduced in dataset schema V6 but this dataset declares ${datasetSchema}.`,
+        );
+      }
+      const age = daysBetween(view.periodEnd, this.context.asOf);
+      if (age === null) {
+        return refuse('INVALID', 'FIELD_PERIOD_MISMATCH', `The period end '${view.periodEnd}' is not a usable ISO date.`);
+      }
+      if (age < 0) {
+        return refuse('INVALID', 'FIELD_OBSERVED_IN_FUTURE', `The period end ${view.periodEnd} is after the evaluation clock ${this.context.asOf}.`);
+      }
+      if (age > this.context.policy.pnlFreshnessDays) {
+        return refuse(
+          'STALE',
+          'FIELD_STALE',
+          `${derivationId} period end ${view.periodEnd} is ${age} days before ${this.context.asOf}; the P&L window is ${this.context.policy.pnlFreshnessDays} days.`,
+        );
+      }
+
+      const ocfBeforeWc = input('OCF_BEFORE_WORKING_CAPITAL');
+      const taxPaid = input('INCOME_TAX_PAID');
+      const interestPaid = input('INTEREST_PAID');
+      snapshotOf('OCF_BEFORE_WORKING_CAPITAL', ocfBeforeWc);
+      snapshotOf('INCOME_TAX_PAID', taxPaid);
+      snapshotOf('INTEREST_PAID', interestPaid);
+
+      const missingInputs = [
+        ...(usable(ocfBeforeWc, 'OCF_BEFORE_WORKING_CAPITAL') ? [] : ['OCF_BEFORE_WORKING_CAPITAL']),
+        ...(usable(taxPaid, 'INCOME_TAX_PAID') ? [] : ['INCOME_TAX_PAID']),
+        ...(usable(interestPaid, 'INTEREST_PAID') ? [] : ['INTEREST_PAID']),
+      ];
+      if (missingInputs.length > 0) {
+        return blocked(`input(s) ${missingInputs.join(', ')} are not present as numbers in ${view.periodEnd}.`);
+      }
+
+      const structure = this.structure();
+      if (structure === null) return blocked('the W07 capital-structure block could not be built from this dataset.');
+      const grossDebt = structure.grossDebt;
+      components.push(snapshotObservation('GROSS_DEBT', grossDebt));
+
+      if (grossDebt.presence === 'NOT_COMPUTABLE' && grossDebt.reason === 'PERIOD_MISMATCH') {
+        return refuse(
+          'PERIOD_MISMATCH',
+          'FIELD_PERIOD_MISMATCH',
+          `W07 gross-debt components span incompatible balance-sheet instants (${grossDebt.note ?? 'mixed period ends'}) while ${derivationId} requires ${view.periodEnd}.`,
+          { ...EMPTY_EVIDENCE, periodEnd: view.periodEnd, statementScope: view.statementScope, basis: 'DERIVED', presence: grossDebt.presence, reason: grossDebt.reason, components },
+        );
+      }
+      if (grossDebt.presence !== 'PRESENT' || !isFiniteNumber(grossDebt.value)) {
+        return refuse(
+          'DERIVATION_BLOCKED',
+          'FIELD_DERIVATION_INPUT_MISSING',
+          `The W07 gross-debt aggregate is ${grossDebt.presence}${grossDebt.reason === undefined ? '' : ` (${grossDebt.reason})`}; absence is never zero, and net debt is not substituted. ${grossDebt.note ?? ''}`.trim(),
+          { ...EMPTY_EVIDENCE, periodEnd: view.periodEnd, statementScope: view.statementScope, basis: 'DERIVED', presence: grossDebt.presence, reason: grossDebt.reason ?? null, components },
+        );
+      }
+      const debtInstants = ['shortTermBorrowings', 'currentMaturities', 'longTermBorrowings', 'leaseLiabilities'].map(
+        (name) => structure.components[name]?.periodEnd ?? null,
+      );
+      const debtInstant = new Set(debtInstants).size === 1 ? debtInstants[0] ?? null : null;
+      if (debtInstant !== view.periodEnd) {
+        return refuse(
+          'PERIOD_MISMATCH',
+          'FIELD_PERIOD_MISMATCH',
+          `The gross-debt aggregate is evidenced at ${debtInstant ?? 'no single balance-sheet instant'} while ${derivationId} is for ${view.periodEnd}; the W07 one-instant rule refuses to mix balance sheets.`,
+          { ...EMPTY_EVIDENCE, periodEnd: view.periodEnd, statementScope: view.statementScope, basis: 'DERIVED', presence: grossDebt.presence, reason: grossDebt.reason ?? null, components },
+        );
+      }
+
+      const grossDebtValue = grossDebt.value as number;
+      const fundsFromOperations =
+        (ocfBeforeWc.value as number) - (taxPaid.value as number) - (interestPaid.value as number);
+      if (grossDebtValue === 0) {
+        return refuse(
+          'DERIVATION_BLOCKED',
+          'FIELD_ZERO_DENOMINATOR',
+          `${derivationId} refuses GROSS_DEBT = 0 at ${view.periodEnd}: a debt-free issuer is not a 90-score capital-efficiency case.`,
+        );
+      }
+      if (grossDebtValue < 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `${derivationId} divides by negative W07 GROSS_DEBT (${grossDebtValue}).`);
+      }
+
+      return finish(
+        (100 * fundsFromOperations) / grossDebtValue,
+        'PERCENT',
+        `100 × (OCF_BEFORE_WORKING_CAPITAL ${ocfBeforeWc.value} − INCOME_TAX_PAID ${taxPaid.value} − INTEREST_PAID ${interestPaid.value} = ${fundsFromOperations}) ÷ W07 GROSS_DEBT ${grossDebtValue} at ${view.periodEnd}. ${grossDebt.note ?? ''}`.trim(),
+        ocfBeforeWc,
+      );
+    }
+
+    if (derivationId === 'IN_ORDER_GROWTH_YOY_PCT') {
+      if (view.statementScope !== 'CONSOLIDATED') {
+        return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', `${derivationId} requires CONSOLIDATED scope (found ${view.statementScope}).`);
+      }
+      const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
+      const smuggled = smuggleProbeV6(datasetSchema, view.values);
+      if (smuggled.length > 0) {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `${smuggled.join(', ')} introduced in dataset schema V6 but this dataset declares ${datasetSchema}.`,
+        );
+      }
+      const intake = input('IN_ORDER_INTAKE');
+      snapshotOf('IN_ORDER_INTAKE', intake);
+      if (!usable(intake, 'IN_ORDER_INTAKE')) {
+        return blocked(`IN_ORDER_INTAKE is not present as a number in ${view.periodEnd}.`);
+      }
+      const previous = this.prior;
+      if (previous === null) return blocked(`no prior annual period is available for ${view.periodEnd}.`);
+      const previousIntake = periodObservation(previous, 'IN_ORDER_INTAKE');
+      snapshotOf('IN_ORDER_INTAKE', previousIntake);
+      if (previous.fiscalYear !== view.fiscalYear - 1) {
+        return blocked(`the prior annual period ends ${previous.periodEnd} (FY${previous.fiscalYear}), which is not the immediately preceding fiscal year of FY${view.fiscalYear}.`);
+      }
+      if (previous.statementScope !== view.statementScope) {
+        return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', `${derivationId} would mix ${view.statementScope} and ${previous.statementScope} periods.`);
+      }
+      if (!usable(previousIntake, 'IN_ORDER_INTAKE')) {
+        return blocked(`prior-period order intake (${previous.periodEnd}) is not present as a number.`);
+      }
+      const previousValue = previousIntake.value as number;
+      if (previousValue === 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `${derivationId} divides by prior order intake, which is reported as zero.`);
+      }
+      if (previousValue < 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `${derivationId} divides by a negative prior order-intake base (${previousValue}).`);
+      }
+      const growth = (100 * ((intake.value as number) - previousValue)) / previousValue;
+      return finish(
+        growth,
+        'PERCENT',
+        `100 × (IN_ORDER_INTAKE ${intake.value} − ${previousValue}) ÷ ${previousValue} across ${previous.periodEnd} → ${view.periodEnd} on the approved intake basis (binding value, net of cancellations, consolidated).`,
+        intake,
+      );
+    }
+
+    if (derivationId === 'PROJECT_RISK_EXPOSURE_PCT') {
+      if (view.statementScope !== 'CONSOLIDATED') {
+        return refuse('SCOPE_MISMATCH', 'FIELD_SCOPE_MISMATCH', `${derivationId} requires CONSOLIDATED scope (found ${view.statementScope}).`);
+      }
+      const datasetSchema = assertSupportedDatasetSchema(this.content.datasetSchema);
+      const smuggled = smuggleProbeV6(datasetSchema, view.values);
+      if (smuggled.length > 0) {
+        return refuse(
+          'UNSUPPORTED',
+          'FIELD_SOURCE_UNSUPPORTED',
+          `${smuggled.join(', ')} introduced in dataset schema V6 but this dataset declares ${datasetSchema}.`,
+        );
+      }
+      const unbilled = input('CONTRACT_ASSETS_UNBILLED');
+      const revenue = input('REVENUE_FROM_OPERATIONS');
+      snapshotOf('CONTRACT_ASSETS_UNBILLED', unbilled);
+      snapshotOf('REVENUE_FROM_OPERATIONS', revenue);
+      const missingInputs = [
+        ...(usable(unbilled, 'CONTRACT_ASSETS_UNBILLED') ? [] : ['CONTRACT_ASSETS_UNBILLED']),
+        ...(usable(revenue, 'REVENUE_FROM_OPERATIONS') ? [] : ['REVENUE_FROM_OPERATIONS']),
+      ];
+      if (missingInputs.length > 0) {
+        return blocked(`input(s) ${missingInputs.join(', ')} are not present as numbers in ${view.periodEnd}.`);
+      }
+      const revenueValue = revenue.value as number;
+      if (revenueValue === 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_ZERO_DENOMINATOR', `${derivationId} divides by REVENUE_FROM_OPERATIONS, which is zero.`);
+      }
+      if (revenueValue < 0) {
+        return refuse('DERIVATION_BLOCKED', 'FIELD_NEGATIVE_BASE', `${derivationId} divides by negative REVENUE_FROM_OPERATIONS (${revenueValue}).`);
+      }
+      return finish(
+        (100 * (unbilled.value as number)) / revenueValue,
+        'PERCENT',
+        `100 × CONTRACT_ASSETS_UNBILLED ${unbilled.value} ÷ REVENUE_FROM_OPERATIONS ${revenueValue} at ${view.periodEnd}; the unbilled subset is taken as disclosed and never inferred from total contract assets.`,
+        unbilled,
       );
     }
 

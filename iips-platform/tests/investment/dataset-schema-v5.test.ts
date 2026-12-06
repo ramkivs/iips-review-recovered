@@ -168,13 +168,16 @@ describe('V5 — schema constants, closed contracts, and V1–V4 backward preser
     assert.equal(V5_DATASET_SCHEMA, 'IIPS_INVESTMENT_FUNDAMENTALS_V5');
     assert.equal(CURRENT_DATASET_SCHEMA, V5);
     assert.equal(NIL_BOUND_DATASET_SCHEMA, V3);
-    assert.deepEqual(SUPPORTED_DATASET_SCHEMAS, [V1, V2, V3, V4, V5]);
+    // G-1 (PA-PH-A-21) adds V6 as an OPT-IN schema: it joins the supported list, but the current
+    // schema pointer above stays V5 so no existing dataset changes meaning.
+    assert.deepEqual(SUPPORTED_DATASET_SCHEMAS, [V1, V2, V3, V4, V5, 'IIPS_INVESTMENT_FUNDAMENTALS_V6']);
     assert.equal(assertSupportedDatasetSchema(V5), V5);
     assert.equal(requiresBoundNil(V1), false);
     assert.equal(requiresBoundNil(V2), false);
     assert.equal(requiresBoundNil(V3), true);
     assert.equal(requiresBoundNil(V4), true);
     assert.equal(requiresBoundNil(V5), true);
+    assert.equal(requiresBoundNil('IIPS_INVESTMENT_FUNDAMENTALS_V6'), true);
   });
 
   test('V5 adds 3 closed line items (total 57) with exact unit/nil bindings and leaves V1–V4 untouched', () => {
@@ -184,12 +187,14 @@ describe('V5 — schema constants, closed contracts, and V1–V4 backward preser
       'RD_DEVELOPMENT_CAPITALISED',
     ]);
     assert.deepEqual(ITEMS_INTRODUCED_BY_V4, ['MANAGEMENT_AND_FRANCHISE_FEE_REVENUE']);
-    assert.equal(LINE_ITEM_IDS.length, 57);
+    // 57 closed items through V5; G-1 adds 4 V6-gated items for 61 in the canonical registry.
+    assert.equal(LINE_ITEM_IDS.length, 61);
     assert.equal(itemsPermittedBy(V1).length, 52);
     assert.equal(itemsPermittedBy(V2).length, 53);
     assert.equal(itemsPermittedBy(V3).length, 53);
     assert.equal(itemsPermittedBy(V4).length, 54);
     assert.equal(itemsPermittedBy(V5).length, 57);
+    assert.equal(itemsPermittedBy('IIPS_INVESTMENT_FUNDAMENTALS_V6').length, 61);
 
     assert.equal(LINE_ITEMS.SHARES_OUTSTANDING.statement, 'BS');
     assert.equal(LINE_ITEMS.SHARES_OUTSTANDING.duration, 'INSTANT');
@@ -209,7 +214,9 @@ describe('V5 — schema constants, closed contracts, and V1–V4 backward preser
 
   test('V5 adds 11 metrics (total 51) + MINUTES unit while preserving V1–V4 metric sets', () => {
     assert.equal(METRICS_INTRODUCED_BY_V5.length, 11);
-    assert.equal(METRIC_IDS.length, 51);
+    // The canonical registry is now 59 because Phase A added eight V6-gated metrics (PA-PH-A-21 / G-1).
+    // V5 still permits exactly its own 51: the V6 additions are filtered out of every pre-V6 schema below.
+    assert.equal(METRIC_IDS.length, 59);
     assert.equal(metricsPermittedBy(V1).length, 33);
     assert.equal(metricsPermittedBy(V2).length, 33);
     assert.equal(metricsPermittedBy(V3).length, 33);

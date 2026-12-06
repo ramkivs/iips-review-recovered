@@ -146,8 +146,9 @@ describe('S4-R6: the metric-gated slots are derived from the matrix, not from a 
       assert.ok(definition.minimumSourceClass === 'OPERATOR_ENTERED', `${id} declares its source floor`);
       assert.ok(definition.definition.length > 0);
     }
-    assert.equal(METRIC_IDS.length, 51);
-    // Twenty-seven ids are defined (9 V1-V3 + 7 V4 Batch 2 + 11 V5 Batch 3 metrics) and required by no method in SECTOR_METHODS.
+    // 59 canonical metrics: G-1 added eight V6-gated metrics (none required by a SECTOR_METHODS entry yet).
+    assert.equal(METRIC_IDS.length, 59);
+    // Thirty-five ids are defined (9 V1-V3 + 7 V4 Batch 2 + 11 V5 Batch 3 + 8 V6) and required by no method in SECTOR_METHODS.
     assert.deepEqual(
       METRIC_IDS.filter((id) => !declared.has(id)).sort(),
       [
@@ -161,22 +162,30 @@ describe('S4-R6: the metric-gated slots are derived from the matrix, not from a 
         'EM_LIFTING_COST_USD_BOE',
         'EM_PRODUCTION_GROWTH_PCT',
         'EM_TRANSITION_MIX_PCT',
+        'FCF_YIELD_MCAP_PCT',
+        'FFO_TO_GROSS_DEBT_PCT',
         'HM_ADR',
         'HM_GOP_MARGIN_PCT',
         'HM_LFL_REVPAR_GROWTH_PCT',
         'HM_OCCUPANCY',
         'IM_APE',
         'IM_COMBINED_RATIO',
+        'IM_EXPENSE_RATIO_PCT',
         'IM_PERSISTENCY',
         'IM_VNB',
         'IN_AFTERMARKET_SHARE_PCT',
         'IN_ORDER_BOOK',
+        'IN_ORDER_GROWTH_YOY_PCT',
         'MM_ALUMINIUM_PRODUCTION_KT',
         'MM_CEMENT_PRODUCTION_KT',
         'MM_COMMODITY_PRICE_INDEX',
         'MM_STEEL_PRODUCTION_KT',
+        'PE_RATIO_X',
+        'PROJECT_RISK_EXPOSURE_PCT',
+        'TELECOM_FCF_YIELD_MCAP_PCT',
         'TM_GROSS_MARGIN_PCT',
         'TM_TOP10_CUSTOMER_PCT',
+        'UM_OM_EFFICIENCY_PCT',
         'UM_SAIDI',
       ],
     );

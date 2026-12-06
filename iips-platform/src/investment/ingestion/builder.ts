@@ -14,6 +14,7 @@
 import {
   ITEMS_INTRODUCED_BY_V4,
   ITEMS_INTRODUCED_BY_V5,
+  ITEMS_INTRODUCED_BY_V6,
   LEGACY_DATASET_SCHEMA,
   LINE_ITEMS,
   assertSupportedDatasetSchema,
@@ -27,6 +28,7 @@ import {
 import { checkNilBinding, parseNilDeclaration } from '../contracts/nilBinding';
 import {
   METRICS_INTRODUCED_BY_V5,
+  METRICS_INTRODUCED_BY_V6,
   isMetricId,
   metricsPermittedBy,
   OPERATING_METRICS,
@@ -303,17 +305,20 @@ export function parsePeriodCsv(
       // `L-036` / V2 & Batch 2 / V4 & Batch 3 / V5 — items introduced by V2, V4, or V5 may not appear in an older
       // dataset schema. Silently reading them would let a dataset claim a schema that cannot represent the figure.
       if (!itemsPermittedBy(datasetSchema).includes(column)) {
+        const requiresV6 = ITEMS_INTRODUCED_BY_V6.includes(column);
         const requiresV5 = ITEMS_INTRODUCED_BY_V5.includes(column);
         const requiresV4 = ITEMS_INTRODUCED_BY_V4.includes(column);
-        const minSchema = requiresV5 ? 'V5' : requiresV4 ? 'V4' : 'V2';
+        const minSchema = requiresV6 ? 'V6' : requiresV5 ? 'V5' : requiresV4 ? 'V4' : 'V2';
         issues.push(
           issue(
             'ERROR',
-            requiresV5
-              ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V5'
-              : requiresV4
-                ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V4'
-                : 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V2',
+            requiresV6
+              ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V6'
+              : requiresV5
+                ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V5'
+                : requiresV4
+                  ? 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V4'
+                  : 'LINE_ITEM_REQUIRES_DATASET_SCHEMA_V2',
             subject,
             `column "${column}" is introduced by dataset schema ${minSchema} but this dataset declares ${datasetSchema}`,
           ),
@@ -505,13 +510,19 @@ export function parseOperatingMetricsCsv(
     }
     const metricId = record.metric_id as MetricId;
     if (!permittedMetrics.has(metricId)) {
+      const requiresV6 = METRICS_INTRODUCED_BY_V6.includes(metricId);
       const requiresV5 = METRICS_INTRODUCED_BY_V5.includes(metricId);
+      const minSchema = requiresV6 ? 'V6' : requiresV5 ? 'V5' : 'V4';
       issues.push(
         issue(
           'ERROR',
-          requiresV5 ? 'METRIC_REQUIRES_DATASET_SCHEMA_V5' : 'METRIC_REQUIRES_DATASET_SCHEMA_V4',
+          requiresV6
+            ? 'METRIC_REQUIRES_DATASET_SCHEMA_V6'
+            : requiresV5
+              ? 'METRIC_REQUIRES_DATASET_SCHEMA_V5'
+              : 'METRIC_REQUIRES_DATASET_SCHEMA_V4',
           subject,
-          `metric "${metricId}" is introduced by dataset schema ${requiresV5 ? 'V5' : 'V4'} but this dataset declares ${datasetSchema}`,
+          `metric "${metricId}" is introduced by dataset schema ${minSchema} but this dataset declares ${datasetSchema}`,
         ),
       );
       continue;

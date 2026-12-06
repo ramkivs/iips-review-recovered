@@ -544,7 +544,8 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     assert.equal(record.output.provenance?.calibrationProfile, 'banking-calibration-1.0.0');
     assert.equal(report.note.includes('Compatible execution only'), true);
     assert.ok(report.limitations.some((line) => /adds no score, rank, recommendation or issuer approval/.test(line)));
-    assert.ok(report.limitations.some((line) => /35 required inputs lack authorised sources/.test(line)));
+    // G-2a/G-2b resolved three REQUIRED rows to closed derivations and mapped materials archetype: 35 -> 32.
+    assert.ok(report.limitations.some((line) => /32 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {

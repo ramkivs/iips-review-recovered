@@ -135,7 +135,16 @@ export type MetricId =
   | 'MM_CEMENT_PRODUCTION_KT'
   | 'MM_ALUMINIUM_PRODUCTION_KT'
   | 'MM_RESERVE_LIFE'
-  | 'MM_COST_POSITION';
+  | 'MM_COST_POSITION'
+  // ---- Phase A additions (PA-PH-A-03, -04, -05, -07, -09, -10, -11, -16) ----
+  | 'FCF_YIELD_MCAP_PCT'
+  | 'TELECOM_FCF_YIELD_MCAP_PCT'
+  | 'PE_RATIO_X'
+  | 'FFO_TO_GROSS_DEBT_PCT'
+  | 'UM_OM_EFFICIENCY_PCT'
+  | 'IN_ORDER_GROWTH_YOY_PCT'
+  | 'PROJECT_RISK_EXPOSURE_PCT'
+  | 'IM_EXPENSE_RATIO_PCT';
 
 export interface MetricDefinition {
   readonly id: MetricId;
@@ -211,6 +220,17 @@ export const OPERATING_METRICS: Readonly<Record<MetricId, MetricDefinition>> = O
   MM_ALUMINIUM_PRODUCTION_KT: def('MM_ALUMINIUM_PRODUCTION_KT', 'Annual primary aluminium production (kt)', 'Materials', 'COUNT', 0, null, 'OPERATOR_ENTERED', 'Annual aluminium production in thousand tonnes (kt) for v2.0.0 normalised Materials engine (V5)'),
   MM_RESERVE_LIFE: def('MM_RESERVE_LIFE', 'Reserve life', 'Materials', 'YEARS', 0, 200, 'OPERATOR_ENTERED', 'Reserves / annual production'),
   MM_COST_POSITION: def('MM_COST_POSITION', 'Cost position quartile', 'Materials', 'INDEX', 1, 4, 'OPERATOR_ENTERED', '1 = lowest-cost quartile'),
+  // Phase A (§16.435 / packet §24). Ranges are deliberately unpinned: the PA rulings fixed each
+  // formula and source basis but no numeric bands, and a plausibility window is a number. `null` means
+  // "no bound claimed by this contract", so nothing here can be mistaken for a scoring band.
+  FCF_YIELD_MCAP_PCT: def('FCF_YIELD_MCAP_PCT', 'FCF yield on market capitalisation', 'Industrials', 'PERCENT', null, null, 'COMPUTED_FROM_STATEMENTS', '100 × (OCF − capex) ÷ (R-6 price × closing SHARES_OUTSTANDING); closing share count only, signed negative free cash flow preserved (PA-PH-A-03)'),
+  TELECOM_FCF_YIELD_MCAP_PCT: def('TELECOM_FCF_YIELD_MCAP_PCT', 'Telecom FCF yield on market capitalisation', 'Telecom', 'PERCENT', null, null, 'COMPUTED_FROM_STATEMENTS', '100 × (OCF − capex − LEASE_PRINCIPAL_PAID) ÷ (R-6 price × closing SHARES_OUTSTANDING); spectrum/licence capex stays inside capex (PA-PH-A-04)'),
+  PE_RATIO_X: def('PE_RATIO_X', 'Price/earnings multiple', 'Utilities', 'TIMES', null, null, 'COMPUTED_FROM_STATEMENTS', '(R-6 price × closing SHARES_OUTSTANDING) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS; non-positive earnings are refused (PA-PH-A-05)'),
+  FFO_TO_GROSS_DEBT_PCT: def('FFO_TO_GROSS_DEBT_PCT', 'FFO / gross debt', 'Utilities', 'PERCENT', null, null, 'COMPUTED_FROM_STATEMENTS', '100 × (OCF_BEFORE_WORKING_CAPITAL − INCOME_TAX_PAID − INTEREST_PAID) ÷ W07 GROSS_DEBT; GROSS_DEBT ≤ 0 refused (PA-PH-A-09)'),
+  UM_OM_EFFICIENCY_PCT: def('UM_OM_EFFICIENCY_PCT', 'O&M efficiency', 'Utilities', 'PERCENT', null, null, 'OPERATOR_ENTERED', '(Employee expenses + repairs & maintenance + administration & general expenses, excluding fuel and impairment) ÷ revenue × 100, on the CERC/SERC non-fuel O&M basis (PA-PH-A-10)'),
+  IN_ORDER_GROWTH_YOY_PCT: def('IN_ORDER_GROWTH_YOY_PCT', 'Order growth', 'Industrials', 'PERCENT', null, null, 'COMPUTED_FROM_STATEMENTS', '100 × (IN_ORDER_INTAKE_t − IN_ORDER_INTAKE_t−1) ÷ IN_ORDER_INTAKE_t−1 on the approved order-intake basis: binding order value, net of cancellations, consolidated (PA-PH-A-11)'),
+  PROJECT_RISK_EXPOSURE_PCT: def('PROJECT_RISK_EXPOSURE_PCT', 'Project risk exposure', 'Industrials', 'PERCENT', null, null, 'COMPUTED_FROM_STATEMENTS', '100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS; applicable strictly to eandc/epc (PA-PH-A-16)'),
+  IM_EXPENSE_RATIO_PCT: def('IM_EXPENSE_RATIO_PCT', 'Insurance expense ratio', 'Insurance', 'PERCENT', null, null, 'OPERATOR_ENTERED', '(Operating expenses + commission) ÷ gross written premium × 100 on the IRDAI Total EoM basis (L-22 life / NL-30 non-life) (PA-PH-A-07)'),
 });
 
 export const METRIC_IDS = Object.keys(OPERATING_METRICS) as readonly MetricId[];
@@ -241,12 +261,35 @@ export const METRICS_INTRODUCED_BY_V5: readonly MetricId[] = Object.freeze([
   'MM_ALUMINIUM_PRODUCTION_KT',
 ]);
 
+/**
+ * Operating metrics introduced by dataset schema V6 (Phase A). V1–V5 datasets may not carry them.
+ *
+ * These eight are the metrics the Phase A rulings added (`PA-PH-A-03`, `-04`, `-05`, `-07`, `-09`,
+ * `-10`, `-11`, `-16`). V6 is opt-in, so `CURRENT_DATASET_SCHEMA` stays V5 and a V5 dataset still
+ * permits exactly the 51 metrics it always did.
+ */
+export const METRICS_INTRODUCED_BY_V6: readonly MetricId[] = Object.freeze([
+  'FCF_YIELD_MCAP_PCT',
+  'TELECOM_FCF_YIELD_MCAP_PCT',
+  'PE_RATIO_X',
+  'FFO_TO_GROSS_DEBT_PCT',
+  'UM_OM_EFFICIENCY_PCT',
+  'IN_ORDER_GROWTH_YOY_PCT',
+  'PROJECT_RISK_EXPOSURE_PCT',
+  'IM_EXPENSE_RATIO_PCT',
+]);
+
 export function metricsPermittedBy(schema: DatasetSchema): readonly MetricId[] {
-  if (schema === 'IIPS_INVESTMENT_FUNDAMENTALS_V5') return METRIC_IDS;
+  const withoutV6 = (ids: readonly MetricId[]): readonly MetricId[] =>
+    ids.filter((id) => !METRICS_INTRODUCED_BY_V6.includes(id));
+  if (schema === 'IIPS_INVESTMENT_FUNDAMENTALS_V6') return METRIC_IDS;
+  if (schema === 'IIPS_INVESTMENT_FUNDAMENTALS_V5') return withoutV6(METRIC_IDS);
   if (schema === 'IIPS_INVESTMENT_FUNDAMENTALS_V4') {
-    return METRIC_IDS.filter((id) => !METRICS_INTRODUCED_BY_V5.includes(id));
+    return withoutV6(METRIC_IDS.filter((id) => !METRICS_INTRODUCED_BY_V5.includes(id)));
   }
-  return METRIC_IDS.filter((id) => !METRICS_INTRODUCED_BY_V4.includes(id) && !METRICS_INTRODUCED_BY_V5.includes(id));
+  return withoutV6(
+    METRIC_IDS.filter((id) => !METRICS_INTRODUCED_BY_V4.includes(id) && !METRICS_INTRODUCED_BY_V5.includes(id)),
+  );
 }
 
 export function isMetricId(value: unknown): value is MetricId {

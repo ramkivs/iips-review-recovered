@@ -139,6 +139,13 @@ export const NIL_BINDING_CLASS_OF: Readonly<Record<LineItemId, NilBindingClass>>
   NET_DEBT: 'BORROWINGS',
   DILUTED_SHARES: 'SHARE_COUNT',
   BOOK_VALUE_PER_SHARE: 'PER_SHARE',
+  // V6 (Phase A) — each new item keeps an existing closed class; no new class vocabulary is introduced.
+  // `IN_ORDER_INTAKE` is a supplementary operating inflow; `CONTRACT_ASSETS_UNBILLED` belongs with the
+  // trade-balance family; the two V6 cash-flow derivations stay on `CASH_FLOW`.
+  IN_ORDER_INTAKE: 'INCOME',
+  CONTRACT_ASSETS_UNBILLED: 'TRADE_BALANCES',
+  OCF_BEFORE_WORKING_CAPITAL: 'CASH_FLOW',
+  LEASE_PRINCIPAL_PAID: 'CASH_FLOW',
 });
 
 /** A binding as it is stored on the observation, and therefore as it travels into the payload. */

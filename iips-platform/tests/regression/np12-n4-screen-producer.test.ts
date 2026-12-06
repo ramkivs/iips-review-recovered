@@ -1198,7 +1198,9 @@ const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze
   'iips-platform/src/sector-engines/materials/materials-metals-expected-outputs-2.0.0.json': '4d4a11c2274e1d1e8ed2bdf53354bfdb24391590',
   'iips-platform/src/sector-engines/materials/materials-metals-validation-fixtures-2.0.0.json': 'e19c7af087152929b5fb363a2ed445f33d2cb7e4',
   'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV2.ts': '1389c846e1fec65045e8e69aa97dfc90675367b9',
-  'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV2.ts': '4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd',
+  // Re-anchored by G-2b (PA-PH-A-20): the silent `?? 'integrated'` default was withdrawn in this file,
+  // so its approved blob advances 4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd -> 036ba951bc5280f2c002d7e60a738a3b19071670.
+  'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV2.ts': '036ba951bc5280f2c002d7e60a738a3b19071670',
   'iips-platform/src/sector-engines/materials/evidence/MaterialsEvidenceV2.ts': '71c109f917937570b9cd780162c4592efcdf741f',
   'iips-platform/src/sector-engines/materials/MaterialsEngineV2.ts': '26a513038f89a5041e6d1d1c5525e976896e6370',
   'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-2.0.0.json': '115d5586e251d1040b75ee32da3ca6eaa6d2032f',

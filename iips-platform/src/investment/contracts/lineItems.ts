@@ -44,6 +44,13 @@ export type LineItemId =
    * Dataset schema **V5** only. R&D expense recognised in profit and loss (Technology PA `047`, Auto PA `056`).
    */
   | 'RD_EXPENSE_RECOGNISED'
+  /**
+   * Dataset schema **V6** only. Industrials order intake (PA-PH-A-11): binding order value, net of
+   * cancellations, consolidated scope, declared in `INR_CRORE` and normalised to `INR` at ingest like
+   * every other money item. Supplementary operating line carried with the P&L period; the frozen
+   * statement set has no separate operating-schedule statement.
+   */
+  | 'IN_ORDER_INTAKE'
   // Balance sheet (instant)
   | 'TOTAL_ASSETS'
   | 'TOTAL_EQUITY'
@@ -58,6 +65,11 @@ export type LineItemId =
   | 'CURRENT_INVESTMENTS'
   | 'INVENTORIES'
   | 'TRADE_RECEIVABLES'
+  /**
+   * Dataset schema **V6** only. Unbilled portion of Ind AS 115 contract assets (PA-PH-A-16); the
+   * numerator of `PROJECT_RISK_EXPOSURE_PCT = CONTRACT_ASSETS_UNBILLED ÷ REVENUE × 100`.
+   */
+  | 'CONTRACT_ASSETS_UNBILLED'
   | 'TRADE_PAYABLES'
   | 'PROPERTY_PLANT_AND_EQUIPMENT'
   | 'CAPITAL_WORK_IN_PROGRESS'
@@ -82,6 +94,13 @@ export type LineItemId =
   | 'DIVIDENDS_PAID'
   | 'INTEREST_PAID'
   | 'INCOME_TAX_PAID'
+  /**
+   * Dataset schema **V6** only. Operating cash flow before working-capital movements (PA-PH-A-09),
+   * the funds-from-operations base consumed by `FFO_TO_GROSS_DEBT_PCT`.
+   */
+  | 'OCF_BEFORE_WORKING_CAPITAL'
+  /** Dataset schema **V6** only. Lease principal repaid, Ind AS 7 financing section (PA-PH-A-04). */
+  | 'LEASE_PRINCIPAL_PAID'
   | 'NET_CASH_FLOW'
   /**
    * Dataset schema **V5** only. Development expenditure capitalised during the period (Technology PA `047`,
@@ -148,6 +167,8 @@ export const LINE_ITEMS: Readonly<Record<LineItemId, LineItemMeta>> = Object.fre
   EPS_DILUTED: item('EPS_DILUTED', PNL, DURATION, 'INR_PER_SHARE', SIGNED),
   MANAGEMENT_AND_FRANCHISE_FEE_REVENUE: item('MANAGEMENT_AND_FRANCHISE_FEE_REVENUE', PNL, DURATION, 'INR'),
   RD_EXPENSE_RECOGNISED: item('RD_EXPENSE_RECOGNISED', PNL, DURATION, 'INR'),
+  // V6 (PA-PH-A-11) — declared and consumed in INR_CRORE; ingest applies the crore scale factor.
+  IN_ORDER_INTAKE: item('IN_ORDER_INTAKE', PNL, DURATION, 'INR'),
   TOTAL_ASSETS: item('TOTAL_ASSETS', BS, INSTANT, 'INR'),
   TOTAL_EQUITY: item('TOTAL_EQUITY', BS, INSTANT, 'INR'),
   EQUITY_ATTRIBUTABLE_TO_OWNERS: item('EQUITY_ATTRIBUTABLE_TO_OWNERS', BS, INSTANT, 'INR'),
@@ -161,6 +182,8 @@ export const LINE_ITEMS: Readonly<Record<LineItemId, LineItemMeta>> = Object.fre
   CURRENT_INVESTMENTS: item('CURRENT_INVESTMENTS', BS, INSTANT, 'INR'),
   INVENTORIES: item('INVENTORIES', BS, INSTANT, 'INR'),
   TRADE_RECEIVABLES: item('TRADE_RECEIVABLES', BS, INSTANT, 'INR'),
+  // V6 (PA-PH-A-16) — unbilled contract assets are a disclosed subset of Ind AS 115 contract assets.
+  CONTRACT_ASSETS_UNBILLED: item('CONTRACT_ASSETS_UNBILLED', BS, INSTANT, 'INR'),
   TRADE_PAYABLES: item('TRADE_PAYABLES', BS, INSTANT, 'INR'),
   PROPERTY_PLANT_AND_EQUIPMENT: item('PROPERTY_PLANT_AND_EQUIPMENT', BS, INSTANT, 'INR'),
   CAPITAL_WORK_IN_PROGRESS: item('CAPITAL_WORK_IN_PROGRESS', BS, INSTANT, 'INR'),
@@ -182,6 +205,11 @@ export const LINE_ITEMS: Readonly<Record<LineItemId, LineItemMeta>> = Object.fre
   DIVIDENDS_PAID: item('DIVIDENDS_PAID', CF, DURATION, 'INR'),
   INTEREST_PAID: item('INTEREST_PAID', CF, DURATION, 'INR'),
   INCOME_TAX_PAID: item('INCOME_TAX_PAID', CF, DURATION, 'INR'),
+  // V6 (PA-PH-A-09) — funds from operations are not operating cash flow; the working-capital swing is
+  // excluded here rather than netted out of OCF, so the declared FFO formula stays re-performable.
+  OCF_BEFORE_WORKING_CAPITAL: item('OCF_BEFORE_WORKING_CAPITAL', CF, DURATION, 'INR', SIGNED),
+  // V6 (PA-PH-A-04) — Ind AS 7 financing outflow; a repayment is a positive magnitude.
+  LEASE_PRINCIPAL_PAID: item('LEASE_PRINCIPAL_PAID', CF, DURATION, 'INR'),
   NET_CASH_FLOW: item('NET_CASH_FLOW', CF, DURATION, 'INR', SIGNED),
   RD_DEVELOPMENT_CAPITALISED: item('RD_DEVELOPMENT_CAPITALISED', CF, DURATION, 'INR'),
   EBITDA: item('EBITDA', PNL, DURATION, 'INR', SIGNED, false),
@@ -208,20 +236,29 @@ export const LINE_ITEM_IDS = Object.keys(LINE_ITEMS) as readonly LineItemId[];
  * V3 bound-nil rules. V5 is additive over V4 and adds `SHARES_OUTSTANDING`, `RD_EXPENSE_RECOGNISED`,
  * `RD_DEVELOPMENT_CAPITALISED`, Batch 3 operating metrics, unit `MINUTES`, and optional V5 `IssuerRecord`
  * classification attributes (`clinicalQuality`, `businessModel`, `archetype`, `hybridDominant`, `commodityBasketWeights`).
- * Nothing is ever backfilled: V1–V4 datasets keep their version, bytes, and digests.
+ * V6 is additive over V5 and adds exactly four operating/cash-flow items approved in Phase A
+ * (`LEASE_PRINCIPAL_PAID`, `OCF_BEFORE_WORKING_CAPITAL`, `IN_ORDER_INTAKE`, `CONTRACT_ASSETS_UNBILLED`) while
+ * retaining the V3 bound-nil rule. V6 is **opt-in**: `CURRENT_DATASET_SCHEMA` remains V5.
+ * Nothing is ever backfilled: V1–V5 datasets keep their version, bytes, and digests.
  */
 export type DatasetSchema =
   | 'IIPS_INVESTMENT_FUNDAMENTALS_V1'
   | 'IIPS_INVESTMENT_FUNDAMENTALS_V2'
   | 'IIPS_INVESTMENT_FUNDAMENTALS_V3'
   | 'IIPS_INVESTMENT_FUNDAMENTALS_V4'
-  | 'IIPS_INVESTMENT_FUNDAMENTALS_V5';
+  | 'IIPS_INVESTMENT_FUNDAMENTALS_V5'
+  | 'IIPS_INVESTMENT_FUNDAMENTALS_V6';
 
 /** The schema that first requires every nil declaration to carry a binding (`L-035`). */
 export const NIL_BOUND_DATASET_SCHEMA: DatasetSchema = 'IIPS_INVESTMENT_FUNDAMENTALS_V3';
 export const V4_DATASET_SCHEMA: DatasetSchema = 'IIPS_INVESTMENT_FUNDAMENTALS_V4';
 export const V5_DATASET_SCHEMA: DatasetSchema = 'IIPS_INVESTMENT_FUNDAMENTALS_V5';
 export const CURRENT_DATASET_SCHEMA: DatasetSchema = V5_DATASET_SCHEMA;
+/**
+ * V6 is **opt-in** (`PA-PH-A-21` implementation ruling D-6): `CURRENT_DATASET_SCHEMA` stays V5, so no
+ * existing caller changes behaviour merely because V6 became representable in this build.
+ */
+export const V6_DATASET_SCHEMA: DatasetSchema = 'IIPS_INVESTMENT_FUNDAMENTALS_V6';
 export const LEGACY_DATASET_SCHEMA: DatasetSchema = 'IIPS_INVESTMENT_FUNDAMENTALS_V1';
 export const SUPPORTED_DATASET_SCHEMAS: readonly DatasetSchema[] = Object.freeze([
   LEGACY_DATASET_SCHEMA,
@@ -229,11 +266,17 @@ export const SUPPORTED_DATASET_SCHEMAS: readonly DatasetSchema[] = Object.freeze
   NIL_BOUND_DATASET_SCHEMA,
   V4_DATASET_SCHEMA,
   V5_DATASET_SCHEMA,
+  V6_DATASET_SCHEMA,
 ]);
 
-/** True for schemas that refuse an unbound nil (V3, V4, and V5). V1 and V2 keep the legacy grammar and meaning. */
+/** True for schemas that refuse an unbound nil (V3, V4, V5, and V6). V1 and V2 keep the legacy grammar and meaning. */
 export function requiresBoundNil(schema: DatasetSchema): boolean {
-  return schema === NIL_BOUND_DATASET_SCHEMA || schema === V4_DATASET_SCHEMA || schema === V5_DATASET_SCHEMA;
+  return (
+    schema === NIL_BOUND_DATASET_SCHEMA ||
+    schema === V4_DATASET_SCHEMA ||
+    schema === V5_DATASET_SCHEMA ||
+    schema === V6_DATASET_SCHEMA
+  );
 }
 
 /** The only item V2 introduces. A V1 dataset may not carry it; V2–V5 datasets may. */
@@ -249,14 +292,39 @@ export const ITEMS_INTRODUCED_BY_V5: readonly LineItemId[] = Object.freeze([
   'RD_DEVELOPMENT_CAPITALISED',
 ]);
 
+/**
+ * Items introduced by V6 (Phase A). V1–V5 datasets may not carry them; a V6 dataset may.
+ *
+ * Only the four items approved under `PA-PH-A-04` (`LEASE_PRINCIPAL_PAID`), `PA-PH-A-09`
+ * (`OCF_BEFORE_WORKING_CAPITAL`), `PA-PH-A-11` (`IN_ORDER_INTAKE`) and `PA-PH-A-16`
+ * (`CONTRACT_ASSETS_UNBILLED`) are here. Nothing else is representable at V6 (`PA-PH-A-21`).
+ */
+export const ITEMS_INTRODUCED_BY_V6: readonly LineItemId[] = Object.freeze([
+  'LEASE_PRINCIPAL_PAID',
+  'OCF_BEFORE_WORKING_CAPITAL',
+  'IN_ORDER_INTAKE',
+  'CONTRACT_ASSETS_UNBILLED',
+]);
+
+/** V6 items carried by `values` that the declared schema does not permit (anti-smuggling probe). */
+export function smuggleProbeV6(
+  schema: DatasetSchema,
+  values: Partial<Record<LineItemId, unknown>>,
+): readonly LineItemId[] {
+  const permitted = itemsPermittedBy(schema);
+  return ITEMS_INTRODUCED_BY_V6.filter((item) => !permitted.includes(item) && values[item] !== undefined);
+}
+
 export function itemsPermittedBy(schema: DatasetSchema): readonly LineItemId[] {
   const allowV2 = schema !== LEGACY_DATASET_SCHEMA;
-  const allowV4 = schema === V4_DATASET_SCHEMA || schema === V5_DATASET_SCHEMA;
-  const allowV5 = schema === V5_DATASET_SCHEMA;
+  const allowV4 = schema === V4_DATASET_SCHEMA || schema === V5_DATASET_SCHEMA || schema === V6_DATASET_SCHEMA;
+  const allowV5 = schema === V5_DATASET_SCHEMA || schema === V6_DATASET_SCHEMA;
+  const allowV6 = schema === V6_DATASET_SCHEMA;
   return LINE_ITEM_IDS.filter((id) => {
     if (ITEMS_INTRODUCED_BY_V2.includes(id)) return allowV2;
     if (ITEMS_INTRODUCED_BY_V4.includes(id)) return allowV4;
     if (ITEMS_INTRODUCED_BY_V5.includes(id)) return allowV5;
+    if (ITEMS_INTRODUCED_BY_V6.includes(id)) return allowV6;
     return true;
   });
 }

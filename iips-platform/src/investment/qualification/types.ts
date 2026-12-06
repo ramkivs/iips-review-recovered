@@ -184,7 +184,15 @@ export type DerivationId =
   | 'FEE_MIX_PCT'
   | 'RAB_GROWTH_YOY_PCT'
   | 'EV_TO_TRAILING_EBITDA_X'
-  | 'RD_INTENSITY_PCT';
+  | 'RD_INTENSITY_PCT'
+  // Phase A (PA-PH-A-03, -04, -05, -09, -11, -16). Each formula is the approved text; unit and
+  // required inputs are declared in `mapping.ts` so the derivation can be re-performed from filings.
+  | 'FCF_YIELD_MCAP_PCT'
+  | 'TELECOM_FCF_YIELD_MCAP_PCT'
+  | 'PE_RATIO_X'
+  | 'FFO_TO_GROSS_DEBT_PCT'
+  | 'IN_ORDER_GROWTH_YOY_PCT'
+  | 'PROJECT_RISK_EXPOSURE_PCT';
 
 /** Closed-rule subsector applicability for inputs valid only in certain subsegments of a sector. */
 export interface SubsectorApplicabilityRule {

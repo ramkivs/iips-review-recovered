@@ -515,3 +515,92 @@ These hold for **every** package and are gate conditions, not advice.
 ---
 
 *Prepared as a documentation-only artifact on `arena/04f25b84-iips-review-recovered` at `0a943b96`. No source, schema, test, calibration, registry or sealed-governance file was modified. Implementation authority: `ZERO`.*
+
+---
+
+## § 12. Ruling Record (`D-1` .. `D-9`) and Execution Under the Grants
+
+Recorded on `arena/04f25b84-iips-review-recovered` after the PA signed § 11. This section is additive: § 0 .. § 11
+are unchanged, and no historical preparation hash is rewritten. Where the PA's ruling differs from a request, the
+ruling is recorded as given and the deviation is named.
+
+### 12.1 Rulings as received
+
+| # | Request (§ 11.2) | Ruling recorded | Consequence |
+| :--- | :--- | :--- | :--- |
+| `D-1` | Approve this packet as the governing implementation plan | **APPROVED** | This packet governs the named grants only; every other package in § 7 stays `DENY` |
+| `D-2` | Grant `G-1` (`V6` contract + guards) | **GRANTED** | `V6` typing, four closed line items, eight gated metrics, guards; `V5` stays current |
+| `D-3` | Grant `G-2b` (materials archetype) | **GRANTED** | `sector.materials::archetype` becomes `REQUIRED`/`MAPPED`; the silent `integrated` default is withdrawn |
+| `D-4` | Grant `G-2a` (mapping + derivations) | **GRANTED** | Closed derivations may be wired to declared engine inputs; no band value is asserted |
+| `D-5` | Name the first `G-3.<sector>` tranche | **Telecom selected; no `G-3` authority granted** | Telecom is the first tranche *in principle*; no `G-3` work is authorised by this record |
+| `D-6` | Resolve `SD-1` (`V6` default) | **`opt-in` - `V5` remains `CURRENT_DATASET_SCHEMA`** | No existing dataset changes meaning; `V6` is reachable only by explicit declaration |
+| `D-7` | Resolve `SD-2` (registry/pin handling) | **separate `V3` registry module**, conditional on proof that all `70` Stage-2 pins stay preserved | Design direction only; the module is not created while `G-3` is ungranted |
+| `D-8` | Decide `SD-6` pillar re-normalisation rows (3 sectors) | **principle APPROVED** - re-normalise the remaining valid constituents to 100% preserving relative proportions | The three sector rows may **not** be finalised until their exact contents are inspected and reconciled with `PA-PH-A-17`, `PA-PH-A-18`, `PA-PH-A-19` |
+| `D-9` | Decide `SD-3` outstanding band values | **evidence-first, field by field; no band may be invented or implemented** | Unapproved band sets stay `null` / `UNMAPPED`; only formulas and mappings move |
+
+**Tally after the rulings:** `PA-PH-A-00..21` = `19` approved / `0` pending / `3` reserved, unchanged. The grants
+`G-1`, `G-2a`, `G-2b` are implementation authority for the work recorded in § 12.4 and for nothing else.
+Certification, `live` qualification, `v3.0.0` registration, scoring-band values and release activity remain at
+`ZERO`. `D-1` approval of the plan is not approval of any ungranted package in § 7.
+
+### 12.2 `SD-9` resolution (`PE_RATIO_X` and every ratio with a non-positive base)
+
+`FIELD_ZERO_DENOMINATOR` is a **derivation-level** code: `computeDerivation` emits it as
+`DERIVATION_BLOCKED` + `FIELD_ZERO_DENOMINATOR` only after a presence / `NIL_BY_DISCLOSURE` check and before a
+negative-base check. Its documented meaning is "the denominator is exactly zero, so the ratio is undefined".
+
+- **Zero earnings** (`NET_PROFIT_ATTRIBUTABLE_TO_OWNERS = 0`): the existing semantics cover the refusal exactly. `FIELD_ZERO_DENOMINATOR` is reused. No new code.
+- **Negative earnings**: a zero-denominator code would misdescribe the refusal, because the denominator is not zero. The refusal is a negative base, and the derivation chain already carries `FIELD_NEGATIVE_BASE` for precisely that meaning, used by every other ratio derivation. `PE_RATIO_X` therefore refuses negative earnings with `FIELD_NEGATIVE_BASE` and never inverts the ratio into a cheap multiple.
+- **Open item `SD-9(b)`:** because `D-9` named only `FIELD_ZERO_DENOMINATOR` for the non-positive case, the reuse of `FIELD_NEGATIVE_BASE` for the negative branch is recorded here as an **evidence-backed choice pending PA confirmation**, not as settled authority. Reverting it requires one line in `resolve.ts` plus the `d9-*` test expectation; nothing else depends on it.
+- No new refusal code was introduced anywhere. `no band, threshold or score was asserted` by this resolution.
+
+### 12.3 `SD-2` / `D-7` - separate `V3` registry module (design only)
+
+The approved architecture is a **separate `V3` registry module**: `v3.0.0` engines register in their own module and
+ledger, leaving `CERTIFIED_ENGINES_V2` and the Stage-2 pin set byte-identical. The condition attached to `D-7` is
+proven rather than asserted: because `G-3` is ungranted, **no registry file was touched in this record**, so the pin
+set is preserved trivially and exactly - `70 / 70` (65 sector + 5 integration) with `8 / 8`
+`PENDING_VERIFICATION` and `liveQualificationAllowed: false`. When `G-3` is granted, the proof obligation is to show
+that the separate module adds `v3.0.0` ids without rewriting any `v2.0.0` pin entry, and to stop and present the
+evidence if it cannot.
+
+### 12.4 Executed work (grants `G-1`, `G-2b`, `G-2a` only)
+
+| Package | Change | Evidence |
+| :--- | :--- | :--- |
+| `G-1` | `V6` added to `DatasetSchema` / `SUPPORTED_DATASET_SCHEMAS`; `V5` keeps `CURRENT_DATASET_SCHEMA`; four closed line items (`IN_ORDER_INTAKE`, `CONTRACT_ASSETS_UNBILLED`, `OCF_BEFORE_WORKING_CAPITAL`, `LEASE_PRINCIPAL_PAID`) with step, duration, unit and nil-binding class; `requiresBoundNil(V6) === true`; `ITEMS_INTRODUCED_BY_V6` and `smuggleProbeV6`; `itemsPermittedBy` cascade; eight `V6`-gated metrics with `null` ranges | `tests/investment/dataset-schema-v6.test.ts` |
+| `G-1` | Ingestion escalation is version-aware: a `V6` item or metric on `V1`..`V5` raises `LINE_ITEM_REQUIRES_DATASET_SCHEMA_V6` / `METRIC_REQUIRES_DATASET_SCHEMA_V6` and is not retained | same test file, ingestion block |
+| `G-1` | Derivation-level anti-smuggling: the market-cap, FFO, order-growth and project-risk derivations call `smuggleProbeV6` and refuse `FIELD_SOURCE_UNSUPPORTED` when a `V6` item appears in a pre-`V6` dataset | same test file, smuggled-`V5` case |
+| `G-2b` | `materials archetype` promoted from `CONDITIONAL`/`UNMAPPED` to `REQUIRED`/`MAPPED` on `ISSUER_ARCHETYPE` over `integrated` \| `producer` \| `processor` \| `hybrid`; the silent `?? 'integrated'` default in `MaterialsScoreEngineV2` is withdrawn and absence now fails closed | mapping totals move from `115`/`80` to `116`/`84` |
+| `G-2a` | `FFO_TO_GROSS_DEBT_PCT`, `IN_ORDER_GROWTH_YOY_PCT` and `PROJECT_RISK_EXPOSURE_PCT` implemented as closed derivations and wired to the utilities `ffoDebt`, industrials `orderGrowth` and industrials `projectRiskExposure` rows; `PROJECT_RISK_EXPOSURE_PCT` is `SUBSECTOR`-limited to `eandc`/`epc` per `PA-PH-A-16` | `DERIVATIONS` 14 -> 20; resolved values asserted in the new test file |
+| `G-2a` | Disclosure honesty kept for the unapproved rows: `fcfYield` stays `UNMAPPED`/`CONFLICT` (its band set is not approved), `peRatio` stays `CONFLICT`, `omEfficiency` and `IM`-expense rows stay `UNMAPPED` because no band or curve is authorised | `D-9` boundary |
+
+### 12.5 Invariants re-verified after the execution
+
+| Invariant | Result |
+| :--- | :--- |
+| `CURRENT_DATASET_SCHEMA` | `IIPS_INVESTMENT_FUNDAMENTALS_V5` (unchanged) |
+| `V1`..`V5` permitted sets | `52 / 53 / 53 / 54 / 57` closed items and `33 / 33 / 33 / 40 / 51` metrics (unchanged) |
+| `requiresBoundNil` | `false / false / true / true / true / true` for `V1`..`V6` |
+| Stage-2 pins | `70 / 70` preserved (no registry file touched) |
+| `CERTIFIED_ENGINES_V2` | `8 / 8` `PENDING_VERIFICATION`, `liveQualificationAllowed: false` |
+| Scoring bands | no band added, no `null` range filled, no score changed |
+| Suites | `npm test` `684 / 684`; `npm run test:iid` `1790 / 1790`; `np12-n4` `51 / 51`; `tests/validation` `34 / 34`; `tsc --noEmit` clean; `lint:rosters` `PASS` |
+
+One protected-surface anchor moved and only one: `A13` pins the blob of
+`MaterialsScoreEngineV2.ts`, which `G-2b` must edit. The manifest was advanced from
+`4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd` to `036ba951bc5280f2c002d7e60a738a3b19071670` with the reason stated in
+place. No other pin, registry entry, golden fixture or sealed governance document was modified.
+
+### 12.6 Baseline advancement (recorded, not rewritten)
+
+| Anchor | Value |
+| :--- | :--- |
+| Packet at § 11 preparation | `13a37f02029798f3385f988e18a429a026c04c0f70ac23f48e68b27f0393c38f` (`517` lines, `60,634` bytes) - historical |
+| Packet including this § 12 | see the re-anchor line published with the PR head |
+| Phase A packet | `f791dd2d...` (unchanged) |
+| Master Tracker at preparation | `1ec411c03d3095f011e2319222fa78c95c0668dd611ce44ed7dc1c62ef496654` (`27,226` lines, `4,867,272` bytes) - historical |
+| Master Tracker after `§16.438` | recorded in `§16.438` |
+
+Historical preparation hashes above are the bytes as they stood when each section was prepared. They are retained
+so that the seal chain stays auditable; the current bytes are published in the tracker entry and in the PR report.

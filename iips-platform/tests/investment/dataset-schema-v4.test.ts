@@ -71,7 +71,8 @@ describe('V4 — schema constants, closed vocabularies, and V3 bound-nil preserv
 
   test('V4 adds MANAGEMENT_AND_FRANCHISE_FEE_REVENUE cleanly without changing V1/V2/V3 sets', () => {
     assert.deepEqual(ITEMS_INTRODUCED_BY_V4, [FEE_ITEM]);
-    assert.equal(LINE_ITEM_IDS.length, 57);
+    // The canonical registry now has 61 closed items: G-1 added four V6-gated items (PA-PH-A-21).
+    assert.equal(LINE_ITEM_IDS.length, 61);
     assert.equal(itemsPermittedBy(V1).length, 52);
     assert.equal(itemsPermittedBy(V2).length, 53);
     assert.equal(itemsPermittedBy(V3).length, 53);
@@ -96,7 +97,8 @@ describe('V4 — schema constants, closed vocabularies, and V3 bound-nil preserv
       'EM_LIFTING_COST_USD_BOE',
       'TM_TOP10_CUSTOMER_PCT',
     ]);
-    assert.equal(METRIC_IDS.length, 51);
+    // 59 canonical metrics: G-1 added eight V6-gated metrics; V4 still permits exactly its own 40.
+    assert.equal(METRIC_IDS.length, 59);
     assert.equal(metricsPermittedBy(V1).length, 33);
     assert.equal(metricsPermittedBy(V2).length, 33);
     assert.equal(metricsPermittedBy(V3).length, 33);

@@ -208,6 +208,79 @@ export const DERIVATIONS: Readonly<Record<DerivationId, DerivationDefinition>> =
       'bound NIL_BY_DISCLOSURE on RD_EXPENSE_RECOGNISED or RD_DEVELOPMENT_CAPITALISED is explicitly permitted to contribute 0; blank/omitted items remain MISSING (`FIELD_DERIVATION_INPUT_MISSING`) and unbound NIL cells refuse (`FIELD_NIL_NOT_ZERO`).',
     policyGate: 'NONE',
   },
+  FCF_YIELD_MCAP_PCT: {
+    id: 'FCF_YIELD_MCAP_PCT',
+    label: 'FCF yield on market capitalisation',
+    formula:
+      '100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 closing price × SHARES_OUTSTANDING), closing SHARES_OUTSTANDING only (DILUTED_SHARES is never substituted, PA 036), signed free cash flow preserved (PA-PH-A-03)',
+    requires: ['OPERATING_CASH_FLOW', 'CAPITAL_EXPENDITURE', 'SHARES_OUTSTANDING'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: as-filed OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE for the period, one ASSESSABLE EQUITY security with an admissible R-6 price on or before the evaluation clock, and closing SHARES_OUTSTANDING evidenced at the same period end (dataset schema V5+). A negative numerator stays negative and is carried into the lowest band rather than floored at zero.',
+    deviation:
+      'Market capitalisation is computed from a closing share count and a point-in-time R-6 price; the engine’s bands were calibrated on reported FCF yield, so the ratio basis is declared here rather than averaged.',
+    policyGate: 'NONE',
+  },
+  TELECOM_FCF_YIELD_MCAP_PCT: {
+    id: 'TELECOM_FCF_YIELD_MCAP_PCT',
+    label: 'Telecom FCF yield on market capitalisation',
+    formula:
+      '100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE − LEASE_PRINCIPAL_PAID) ÷ (R-6 closing price × SHARES_OUTSTANDING); spectrum/licence payments stay inside CAPITAL_EXPENDITURE (PA-PH-A-04)',
+    requires: ['OPERATING_CASH_FLOW', 'CAPITAL_EXPENDITURE', 'LEASE_PRINCIPAL_PAID', 'SHARES_OUTSTANDING'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: as-filed OPERATING_CASH_FLOW, CAPITAL_EXPENDITURE and Ind AS 7 LEASE_PRINCIPAL_PAID for the same period, one ASSESSABLE EQUITY security with an admissible R-6 price, and closing SHARES_OUTSTANDING at the same period end (dataset schema V6). Ind AS 116 tower-lease principal is deducted once and is never netted into operating cash flow.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  PE_RATIO_X: {
+    id: 'PE_RATIO_X',
+    label: 'Price/earnings multiple',
+    formula:
+      '(R-6 closing price × SHARES_OUTSTANDING) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS; earnings ≤ 0 are refused, never inverted into a cheap multiple (PA-PH-A-05)',
+    requires: ['SHARES_OUTSTANDING', 'NET_PROFIT_ATTRIBUTABLE_TO_OWNERS'],
+    unit: 'TIMES',
+    evidence:
+      'CONSOLIDATED annual period: one ASSESSABLE EQUITY security with an admissible R-6 price on or before the evaluation clock, closing SHARES_OUTSTANDING at the period end (dataset schema V5+), and net profit attributable to owners of the same period and scope. Zero earnings refuse with FIELD_ZERO_DENOMINATOR; negative earnings refuse with FIELD_NEGATIVE_BASE — the two existing refusal codes, whose meanings already cover this boundary.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  FFO_TO_GROSS_DEBT_PCT: {
+    id: 'FFO_TO_GROSS_DEBT_PCT',
+    label: 'FFO / gross debt',
+    formula:
+      '100 × (OCF_BEFORE_WORKING_CAPITAL − INCOME_TAX_PAID − INTEREST_PAID) ÷ GROSS_DEBT, where GROSS_DEBT is the W07 aggregate; GROSS_DEBT ≤ 0 refuses with FIELD_ZERO_DENOMINATOR rather than scoring a debt-free issuer (PA-PH-A-09)',
+    requires: ['OCF_BEFORE_WORKING_CAPITAL', 'INCOME_TAX_PAID', 'INTEREST_PAID'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: Ind AS 7 OCF_BEFORE_WORKING_CAPITAL (V6), INCOME_TAX_PAID and INTEREST_PAID of the same period, and the W07 gross-debt aggregate evidenced at one balance-sheet instant matching the period end. FFO is not operating cash flow: the working-capital swing is excluded at the source instead of being netted out of OCF.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  IN_ORDER_GROWTH_YOY_PCT: {
+    id: 'IN_ORDER_GROWTH_YOY_PCT',
+    label: 'Order growth (year on year)',
+    formula:
+      '100 × (IN_ORDER_INTAKE_t − IN_ORDER_INTAKE_t−1) ÷ IN_ORDER_INTAKE_t−1 on the approved order-intake basis: binding order value only, net of cancellations, consolidated scope (PA-PH-A-11)',
+    requires: ['IN_ORDER_INTAKE'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period and the immediately preceding fiscal year of the same scope: IN_ORDER_INTAKE (V6) present as a number in both. The prior base must be positive; a zero prior base refuses with FIELD_ZERO_DENOMINATOR and a negative one with FIELD_NEGATIVE_BASE. No substitute intake measure, cancellation adjustment or vendor order series is used.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  PROJECT_RISK_EXPOSURE_PCT: {
+    id: 'PROJECT_RISK_EXPOSURE_PCT',
+    label: 'Project risk exposure',
+    formula:
+      '100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS (PA-PH-A-16); applicable strictly to Industrials eandc/epc, NOT_APPLICABLE elsewhere with the risk pillar renormalised to 100% IM-003',
+    requires: ['CONTRACT_ASSETS_UNBILLED', 'REVENUE_FROM_OPERATIONS'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: the disclosed unbilled portion of Ind AS 115 contract assets (V6) and revenue from operations of the same period and scope. The unbilled subset is never inferred from the contract-asset total, and no fallback order-book or receivables proxy is substituted.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
 });
 
 /* ----------------------------------------------------------------- helpers */
@@ -1925,14 +1998,19 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Year-on-year growth in orders received.',
+    status: 'DERIVED',
+    meaning: 'Year-on-year growth in orders received on the approved order-intake basis (binding order value net of cancellations).',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen bands <0 / 0–5 / 5–10 / ≥10',
-    sourceUnit: null,
-    calibration: 'Weight 0.35 of growth. Order intake is not a statement line item.',
-    source: none('no canonical order-growth metric'),
+    sourceUnit: 'PERCENT; derived 100 × (IN_ORDER_INTAKE_t − IN_ORDER_INTAKE_t−1) ÷ IN_ORDER_INTAKE_t−1 on the approved intake basis (V6)',
+    calibration:
+      'Weight 0.35 of growth. PA-PH-A-11 authorizes IN_ORDER_GROWTH_YOY_PCT over two consecutive CONSOLIDATED annual periods of IN_ORDER_INTAKE (V6) on the approved order-intake basis: binding order value only, net of cancellations. A zero prior base refuses with FIELD_ZERO_DENOMINATOR and a negative one with FIELD_NEGATIVE_BASE; vendor order series, book-to-bill and revenue are never substituted for intake.',
+    source: derived('IN_ORDER_GROWTH_YOY_PCT'),
+    period: 'IN_ORDER_INTAKE duration at the pinned annual period end and the immediately preceding fiscal year, same scope',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V6, CONSOLIDATED: IN_ORDER_INTAKE PRESENT as a finite number at t and t−1 with the preceding fiscal year exactly one year earlier, prior base > 0. An absent or omitted intake row blocks the derivation and is never read as zero.',
   },
   {
     field: 'operatingMargin',
@@ -1956,14 +2034,38 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of revenue exposed to fixed-price / project risk.',
+    status: 'DERIVED',
+    meaning: 'Share of revenue represented by the unbilled portion of Ind AS 115 contract assets (project risk exposure).',
     engineUnit: 'PERCENT',
     currency: null,
     scale: '1 = one percentage point; frozen bands <15 / 15–30 / 30–50 / ≥50 (descending score)',
-    sourceUnit: null,
-    calibration: 'Weight 0.30 of risk. A contract-mix measure with no canonical metric.',
-    source: none('no canonical project-risk metric'),
+    sourceUnit: 'PERCENT; derived 100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS (V6)',
+    calibration:
+      'Weight 0.30 of risk. PA-PH-A-16 authorizes PROJECT_RISK_EXPOSURE_PCT as 100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS and applies it strictly to E&C/EPC. The unbilled subset is taken as disclosed and is never inferred from total contract assets, order book or receivables; revenue ≤ 0 refuses instead of producing a multiple.',
+    source: derived('PROJECT_RISK_EXPOSURE_PCT'),
+    applicability: Object.freeze({
+      kind: 'SUBSECTOR',
+      applicableSubsectors: Object.freeze(['eandc', 'epc']),
+      notApplicableSubsectors: Object.freeze([
+        'capital-goods',
+        'aero-defense',
+        'electrical-equipment',
+        'diversified',
+        'transportation',
+        'distributor',
+        'logistics',
+        'trading',
+        'oem',
+        'aftermarket',
+      ]),
+      engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+      rationale:
+        'PA-PH-A-16: project risk exposure applies to E&C/EPC only; every other Industrials subsector resolves to NOT_APPLICABLE and the frozen IndustrialsScoreEngine renormalises the risk pillar to 100% IM-003 (`renorm(pair(IM-003, 0.70), pair(IM-012, 0.30))`).',
+    }),
+    period: 'CONTRACT_ASSETS_UNBILLED instant and REVENUE_FROM_OPERATIONS duration at the same pinned annual period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V6, CONSOLIDATED: the disclosed unbilled contract-asset balance PRESENT as a finite number, REVENUE_FROM_OPERATIONS PRESENT and > 0 at the same period end. No balance-sheet fallback is used.',
   },
   flag('governance', 'Governance flag', 'Industrials decision `governance` override'),
   flag('orderCancellation', 'Order cancellation', 'Industrials decision `orderCancellation` override'),
@@ -2281,18 +2383,19 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     field: 'archetype',
     label: 'Materials archetype',
     type: 'string',
-    optional: true,
-    requirement: 'CONDITIONAL',
-    status: 'UNMAPPED',
+    optional: false,
+    requirement: 'REQUIRED',
+    status: 'MAPPED',
     meaning: 'Archetype multiplying the risk weight (integrated | producer | processor | hybrid).',
     engineUnit: 'ENUM',
     currency: null,
     scale: 'multiplier 1.0 / 1.1 / 1.0 / 1.0 applied to the risk weight',
-    sourceUnit: null,
+    sourceUnit: 'ENUM from V5 IssuerRecord.archetype',
     calibration:
-      'Multiplies the risk weight (producer 1.1) without renormalisation and silently defaults to 1.0. The dataset contract has no archetype field; the default is recorded as a limitation rather than treated as a classification.',
-    source: none('the dataset contract has no archetype field'),
-    missing: 'Absent archetype defaults to a 1.0 risk multiplier. That default is published as FIELD_CONDITIONAL_INPUT_DEFAULTED and is not read as evidence of the issuer’s archetype.',
+      'Multiplies the risk weight (producer 1.1) without renormalisation. PA-PH-A-20 makes `sector.materials::archetype` REQUIRED for the frozen v2.0.0/v3.0.0 Materials contract and maps it to IssuerRecord.archetype over the closed four-value vocabulary; the previous silent default to integrated is withdrawn, so an absent or unlisted archetype fails closed instead of being scored as integrated.',
+    source: archetypeSource(['integrated', 'producer', 'processor', 'hybrid']),
+    dataQuality:
+      'V5 IssuerRecord.archetype in the closed four-value materials vocabulary (integrated | producer | processor | hybrid); the arbitration multiplier comes from materials-metals-calibration-2.0.0 array `archetypeRisk`.',
   },
   flag('governance', 'Governance flag', 'Materials decision `governance` override'),
   flag('commodityShock', 'Commodity shock', 'Materials decision `commodityShock` override'),
@@ -2834,15 +2937,19 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Funds from operations over debt.',
+    status: 'DERIVED',
+    meaning: 'Funds from operations over gross debt, where FFO is operating cash flow before working capital less tax and interest paid.',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen bands <10 / 10–15 / 15–20 / >20',
-    sourceUnit: null,
+    sourceUnit: 'PERCENT; derived 100 × (OCF_BEFORE_WORKING_CAPITAL − INCOME_TAX_PAID − INTEREST_PAID) ÷ W07 GROSS_DEBT (V6)',
     calibration:
-      'Weight 0.3 of quality, 0.4 of profitability and the whole capital-efficiency pillar. Funds from operations is not operating cash flow: FFO adds back non-cash items and excludes working-capital swings, and the dataset carries only OPERATING_CASH_FLOW. Equating them would be a false mapping.',
-    source: none('no canonical FFO metric; operating cash flow is not FFO'),
+      'Weight 0.3 of quality, 0.4 of profitability and the whole capital-efficiency pillar. PA-PH-A-09 authorizes FFO_TO_GROSS_DEBT_PCT using the Ind AS 7 operating cash flow before working-capital changes, less tax paid and interest paid, over the W07 gross-debt aggregate at one balance-sheet instant. Operating cash flow is never equated with FFO, and GROSS_DEBT ≤ 0 refuses instead of scoring a debt-free issuer as maximally efficient.',
+    source: derived('FFO_TO_GROSS_DEBT_PCT'),
+    period: 'OCF_BEFORE_WORKING_CAPITAL / INCOME_TAX_PAID / INTEREST_PAID duration and the closing W07 GROSS_DEBT instant at the same pinned annual period end (W07 one-instant rule)',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V6, CONSOLIDATED: the three cash-flow lines PRESENT as finite numbers for the pinned annual period, W07 grossDebt PRESENT at the same instant with GROSS_DEBT > 0. A missing debt component refuses; absence is never zero and net debt is never substituted.',
   },
   {
     field: 'omEfficiency',
