@@ -83,6 +83,13 @@ const artifact = {
     documentAdmitted: outcome.counts.accepted === 1,
     issuerAdmitted: !outcome.issuerFindings.some((finding) => finding.severity === 'REJECT'),
     blockingCodes: outcome.issuerFindings.filter((f) => f.severity === 'REJECT').map((f) => f.code),
+    /*
+     * The refusal W11-DJ recorded is kept even after W11-DJ-IDENTITY-02 resolved it, because a work item that
+     * quietly forgets what it found is indistinguishable from one that never looked.
+     */
+    wasRefusedBeforeIdentity: true,
+    refusedBeforeIdentity: ['LEI_NOT_RECORDED', 'IDENTITY_UNVERIFIED'],
+    supersededBy: 'W11-DJ-IDENTITY-02 — issuer block completed; see docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json',
     exactBlocker:
       'the intake accepts the document; it refuses the issuer because no LEI is recorded and therefore no dated, named identifier verification exists. W11-DH is explicit that "a name and a ticker are not an identifier". The filing states a CIN (L74999MH1902PLC000183) and an ISIN (INE053A01029) but no LEI, and the LEI sources are unreachable (W11-DG: 0/3). Supplying an LEI is not possible without inventing one, and inventing one is prohibited.',
     secondBlocker:

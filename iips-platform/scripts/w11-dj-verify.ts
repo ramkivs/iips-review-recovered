@@ -97,8 +97,13 @@ check('no observation was created', extraction.determination.observationCreated 
 /* ---- 5. The intake artifact ---- */
 const intake = JSON.parse(readFileSync(resolve(REPO, `${OUT}/intake.json`), 'utf8'));
 check('the intake accepted the document', intake.outcome.status === 'ACCEPTED' && intake.outcome.counts.accepted === 1);
-check('the intake refused the issuer on LEI', intake.blocker.blockingCodes.includes('LEI_NOT_RECORDED'));
-check('the intake refused the issuer on verification', intake.blocker.blockingCodes.includes('IDENTITY_UNVERIFIED'));
+/*
+ * W11-DJ originally found the issuer refused on `LEI_NOT_RECORDED` / `IDENTITY_UNVERIFIED`. W11-DJ-IDENTITY-02
+ * completed the issuer block, so the refusal is gone — but the *record* of it is not, and the issuer is still
+ * not ready. This asserts the documented progression rather than the superseded state.
+ */
+check('the issuer is now admitted, and was refused before identity was completed', intake.blocker.issuerAdmitted === true && intake.blocker.wasRefusedBeforeIdentity === true);
+check('the historical refusal codes are preserved in the artifact', JSON.stringify(intake.blocker.refusedBeforeIdentity).includes('LEI_NOT_RECORDED') && JSON.stringify(intake.blocker.refusedBeforeIdentity).includes('IDENTITY_UNVERIFIED'));
 check('the intake records FY2025 missing', intake.outcome.missingFiscalYears.includes('FY2025'));
 check('the intake did not become ready for observation', intake.outcome.readyForObservation === false);
 check('the intake predicted more than the document delivered', intake.extractionPredictionVersusMeasurement.claimedExtractable > intake.extractionPredictionVersusMeasurement.measuredSupplied);
@@ -119,4 +124,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`  x ${failure}`);
   process.exit(1);
 }
-console.log(`PASS — ${total} checks: the IHCL PDF reproduces at 29,439,451 bytes / 6c6e745b…4428d, every quoted line re-read from its cited page, three of nine inputs supplied, the seal validated and audited at 100 %, the issuer refused for want of an LEI, nothing admitted, gate not entered.`);
+console.log(`PASS — ${total} checks: the IHCL PDF reproduces at 29,439,451 bytes / 6c6e745b…4428d, every quoted line re-read from its cited page, three of nine inputs supplied, the seal validated and audited at 100 %, the issuer later admitted on a completed identity that is still externally unverified, nothing admitted, gate not entered.`);

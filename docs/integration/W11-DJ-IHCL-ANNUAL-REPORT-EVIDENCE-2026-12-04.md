@@ -14,6 +14,7 @@
 | Page text | `docs/integration/artifacts/w11-dj-2026-12-04/pages.json` (348 pages, pypdf 7.3.0) |
 | Enforced by | `scripts/w11-dj-verify.ts` — 51 independent checks |
 | Reproduce | `python3 iips-platform/scripts/w11-dj-pages.py` → `npx tsx scripts/w11-dj-inspect.ts` → `w11-dj-intake.ts` → `w11-dj-extract.ts` → `w11-dj-verify.ts` |
+| Follow-up | **`W11-DJ-IDENTITY-02`** completed the issuer block — see §11 and `docs/integration/W11-DJ-IDENTITY-02-IHCL-ISSUER-IDENTITY-2026-12-04.md` |
 
 ---
 
@@ -65,6 +66,8 @@ issuer findings     [REJECT] LEI_NOT_RECORDED
 ```
 
 The document-level checks all pass: hash, size, twelve-month period, publication after period end, retrieval after publication, `ISSUER_PRIMARY` provenance, `PRIMARY_BYTES`, path inside the evidence root. **[The exact blocker is the issuer block.]** W11-DH refuses an issuer with no LEI because "a name and a ticker are not an identifier", and it requires a dated, named verification of that identifier.
+
+> **Amended by `W11-DJ-IDENTITY-02`.** An LEI (`33580076CH5SBY5HWA22`) was subsequently supplied and the issuer block completed. The intake now admits the issuer with zero rejections. **The refusal above is kept in the record** because a work item that forgets what it found is indistinguishable from one that never looked. Note what did *not* change: the LEI could not be corroborated against any registrar source, and `readyForObservation` is still `false` for want of FY2025. See §11.
 
 IHCL's filing prints a **CIN** (`L74999MH1902PLC000183`) and an **ISIN** (`INE053A01029`). It does not print an LEI, and neither does it need to. The LEI registries are unreachable from this environment (W11-DG measured 0 of 3, `ECONNRESET`). So the identifier cannot be obtained, and **it was not invented**. That is the stopping point W11-DH was built to enforce, and it held.
 
@@ -156,3 +159,32 @@ npx tsx scripts/w11-dj-verify.ts
 ```
 
 The verifier re-reads every quoted line from its cited page, recomputes all four seal digests under its own canonicaliser, and exits non-zero on any disagreement. It reports **51 checks**.
+
+## 11. Follow-up: `W11-DJ-IDENTITY-02` (2026-12-04)
+
+The LEI blocker recorded in §4 was addressed in a follow-up work item. The full record is
+`docs/integration/W11-DJ-IDENTITY-02-IHCL-ISSUER-IDENTITY-2026-12-04.md`; the summary:
+
+| | Before (W11-DJ) | After (W11-DJ-IDENTITY-02) |
+| :--- | :--- | :--- |
+| Manifest `issuer.lei` | `null` | `33580076CH5SBY5HWA22` |
+| Issuer findings | `LEI_NOT_RECORDED`, `IDENTITY_UNVERIFIED` | **none** |
+| Issuer admitted | no | **yes** |
+| Document admitted | yes | yes |
+| `readyForObservation` | `false` (FY2025 missing) | `false` (FY2025 still missing) |
+| Observation-qualified | no | **no** |
+| Certified | no | **no** |
+
+**What was verified, and against what.** The legal name (223 pages), the CIN (pp. 94, 101, 106, 247, 341, 343) and
+the ISIN (p. 94) were all re-read from the archived filing. The LEI passed an independent ISO 17442 / ISO 7064
+MOD 97-10 checksum, which establishes that it is a **well-formed** identifier and nothing more.
+
+**What was not verified.** All four supplied sources — the Bloomberg LEI registry, the IHCL application form, the
+IHCL BRSR and the SEC cross-reference — were **unreachable** from this environment (`ECONNRESET` at TLS connect,
+0 bytes obtained, while control hosts returned `HTTP 200`). So `LEI ↔ legal name`, `LEI ↔ CIN` and `LEI ↔ ISIN`
+remain **unverified against any external record**, and the artifact says so in those words. The manifest's
+`leiVerifiedBy` field states the limitation rather than naming a person who did not perform the check.
+
+**What this does not mean.** Identity being established is not observation qualification and is not certification.
+The issuer is admitted to the intake; it is not observation-qualified (three of nine inputs, one fiscal year) and
+it is not certified (no registry entry, no certification constant, gate `NOT PASSED — GATE NOT ENTERED`).
