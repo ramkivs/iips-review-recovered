@@ -2,4 +2,5 @@ W15 successor 65-holding identity resolution — asOf 2026-11-27
 predecessor (frozen, untouched): evidence/w15-candidate-o1-roster-impact-2026-11-27/
 successor sources: identity-sources/reconstructed-{roster,listing-map,corporate-actions}.json
 rows=65 resolved=65 unresolved=0
+issuerKeyBasis cinKeyed=64 equityIsinKeyed=1 reExpressed=63 resolutionDrift=0 resolutionChanges=1
 ASK isin=INE491J01022 state=RESOLVED listing=IN:BSE:544022:B:EQUITY seriesVariantUsed=-

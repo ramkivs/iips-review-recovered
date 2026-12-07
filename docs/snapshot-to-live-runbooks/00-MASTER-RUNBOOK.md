@@ -1084,6 +1084,25 @@ The frozen 2026-11-27 package is untouched and its `SHA256SUMS.txt` re-verifies.
 reconstructed from the frozen outcome record. It proves the resolver behaviour and the single-row
 correction; it is **not** a roster-sourced re-proof of coverage, and no host run was performed.
 
+**Published (operator-reported, 2026-12-07).** The owner ran the correction against
+`C:\iips-data\investment\identity`: `RESULT PASS`, 65 issuers / 65 securities / **65 → 66 listings**,
+corporate actions unchanged. Two facts from that run belong here rather than in the record:
+`publishIdentitySources` **deletes** the moved-aside previous set on success, so take a copy before any
+further `--execute`; and the composed `rosterLabel` names the *source directory*, so publishing from a
+scratch path replaces the handoff provenance with that path — name the source directory for the lineage if
+the label matters. The governed set at that path holds **65 issuers**, not the 2,388 of the runtime roster
+under `H:\IIPS\runtime\…`, which this run did not touch. Verified afterwards by a read-only `--verify-only --probe`
+(**131/131 resolved, 0 conflicts**; `IN:BSE:544022:B:EQUITY` and `IN:NSE:ASKAUTOLTD:EQ:EQUITY` both resolve to
+`IN:CIN:L34300DL1988PLC030342`), which also showed that 64 of the 65 governed issuers are CIN-keyed while both W15
+packages key 64 rows `IN:EQISIN:` — see the record §4c before treating a package `issuerId` as a governed one.
+Details: record §4c, tracker §16.397–§16.399.
+
+**Operative set, and the dependency that remains.** The governed set at
+`C:\iips-data\investment\identity` (65 issuers / 65 securities / 66 listings) is operative **for this correction
+only**. The 2,388-issuer runtime roster under `H:\IIPS\runtime\…` was not read, probed or modified. If IRR's runtime
+reads that roster instead, ASK's BSE listing is not in the runtime identity set and the same correction would have to
+be applied there as a separate provisioning act — not authorised by this work. Record §7.
+
 ## 7. Host-side script validation
 
 `STL-SCRIPTS.Tests.ps1` (Pester) enforces the script rules on the laptop:

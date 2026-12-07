@@ -10,6 +10,16 @@
  * from exactly those recorded identities — nothing is invented, and every rebuilt record names its
  * provenance in `sourceRef` — and then adds the ASK Automotive listings.
  *
+ * ISSUER KEY BASIS. The frozen record keys its issuers `IN:EQISIN:<ISIN>`, which is not the form the
+ * governed identity set uses: a read-only probe of the published set (131/131 resolved, 2026-12-07)
+ * shows 64 of its 65 issuers keyed `IN:CIN:<CIN>` and only one `IN:EQISIN:` (Bank of Baroda). This
+ * generator therefore takes the issuer IDs from that probe
+ * (`evidence/governed-issuer-key-basis-2026-12-07/probe-isin-to-issuer-2026-12-07.json`) instead of
+ * inventing them, so every `issuerId` here is an ID the governed set actually carries. The consequence
+ * is deliberate and is reported as such: 64 rows differ from the frozen record in the issuer ID **key
+ * form only** — same security, same listing, same state. That is a key-basis re-expression, never an
+ * identity regression.
+ *
  * ASK. The frozen package recorded ASK as `AMBIGUOUS_LISTING` (broker series `B`, no listing). The
  * owner has confirmed ASK is BSE-held, with scrip `544022` in group `B`; the NSE listing is retained
  * independently. Both listings are emitted here, and the venue-selection rule added to the resolver
@@ -33,6 +43,18 @@ const REPO_ROOT = resolve(__dirname, '..', '..');
 const FROZEN_DIR = join(REPO_ROOT, 'evidence', 'w15-candidate-o1-roster-impact-2026-11-27');
 const DEFAULT_OUT = join(REPO_ROOT, 'evidence', 'w15-candidate-o1-roster-impact-2026-12-07');
 const SCHEMA = 'IIPS_INVESTMENT_IDENTITY_V1';
+/** ISIN -> issuerId as the governed identity set actually keys them (operator-reported probe, 2026-12-07). */
+const KEY_BASIS_FILE = join(
+  REPO_ROOT,
+  'evidence',
+  'governed-issuer-key-basis-2026-12-07',
+  'probe-isin-to-issuer-2026-12-07.json',
+);
+/** Names the lineage the reconstruction stands in for, and says plainly that it is not the handoff bytes. */
+const ROSTER_LABEL =
+  'Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06 '
+  + '(W15 successor reconstruction: records rebuilt from the frozen outcomes record, issuer keys from the '
+  + 'governed identity set; not the handoff bytes)';
 
 /** ASK Automotive — owner-confirmed BSE holding; the NSE listing is retained independently. */
 const ASK = {
@@ -106,6 +128,25 @@ function main(): void {
     throw new Error(`a package already exists at ${OUT_DIR}; remove it deliberately before regenerating`);
   }
 
+  if (!existsSync(KEY_BASIS_FILE)) throw new Error(`governed issuer key basis missing: ${KEY_BASIS_FILE}`);
+  const keyBasisText = readFileSync(KEY_BASIS_FILE, 'utf8');
+  const keyBasis = JSON.parse(keyBasisText) as {
+    counts: { entries: number; cinKeyed: number; equityIsinKeyed: number };
+    byIsin: Readonly<Record<string, string>>;
+  };
+  if (keyBasis.counts.entries !== keyBasis.counts.cinKeyed + keyBasis.counts.equityIsinKeyed) {
+    throw new Error('governed issuer key basis does not reconcile: entries ≠ CIN-keyed + equity-ISIN-keyed');
+  }
+  if (keyBasis.byIsin[ASK.isin] !== ASK.issuerId) {
+    throw new Error(`governed key basis disagrees with the runtime record for ASK: ${keyBasis.byIsin[ASK.isin] ?? 'absent'}`);
+  }
+  /** The governed issuer ID for an ISIN. Refuses rather than inventing one. */
+  const governedIssuerId = (isin: string): string => {
+    const id = keyBasis.byIsin[isin];
+    if (id === undefined) throw new Error(`governed issuer key missing for ISIN ${isin}; refusing to invent one`);
+    return id;
+  };
+
   const frozenInputText = readFileSync(join(FROZEN_DIR, 'resolver-input-65.json'), 'utf8');
   const frozenOutcomeText = readFileSync(join(FROZEN_DIR, 'outcomes-65.json'), 'utf8');
   const sealed = JSON.parse(frozenInputText) as { source: string; rows: SealedRow[] };
@@ -125,7 +166,10 @@ function main(): void {
           status: 'ELIGIBLE',
         }
       : {
-          issuerId: `IN:EQISIN:${row.isin}`,
+          /* Governed key: `IN:CIN:<CIN>` for all but one issuer; the CIN is the key's own suffix. */
+          ...(governedIssuerId(row.isin).startsWith('IN:CIN:')
+            ? { issuerId: governedIssuerId(row.isin), cin: governedIssuerId(row.isin).slice('IN:CIN:'.length) }
+            : { issuerId: governedIssuerId(row.isin) }),
           equityIsin: row.isin,
           legalName: `${row.symbol} (identity label reconstructed from the sealed outcome; not a legal name)`,
           sector: 'UNCLASSIFIED',
@@ -134,7 +178,7 @@ function main(): void {
   );
   const securities = rows.map((row) => ({
     securityId: `IN:ISIN:${row.isin}`,
-    issuerId: row.isin === ASK.isin ? ASK.issuerId : `IN:EQISIN:${row.isin}`,
+    issuerId: governedIssuerId(row.isin),
     isin: row.isin,
     instrumentType: 'EQUITY',
     status: 'ASSESSABLE',
@@ -151,7 +195,7 @@ function main(): void {
     entries.push({
       listingId,
       securityId: `IN:ISIN:${row.isin}`,
-      issuerId: `IN:EQISIN:${row.isin}`,
+      issuerId: governedIssuerId(row.isin),
       exchange,
       symbol,
       series,
@@ -195,7 +239,7 @@ function main(): void {
   } as ListingMapEntry);
 
   const texts: IdentitySourceTexts = {
-    roster: JSON.stringify({ schemaVersion: SCHEMA, rosterLabel: 'w15-successor-reconstructed-65', issuers, securities }, null, 2),
+    roster: JSON.stringify({ schemaVersion: SCHEMA, rosterLabel: ROSTER_LABEL, issuers, securities }, null, 2),
     listingMap: JSON.stringify({ schemaVersion: SCHEMA, entries }, null, 2),
     corporateActions: JSON.stringify({ schemaVersion: SCHEMA, actions: [] }, null, 2),
   };
@@ -239,19 +283,58 @@ function main(): void {
   /* The reconstruction must be faithful: every row the frozen package resolved has to resolve to
    * the same issuer, security and listing here. Only ASK may change. */
   const frozenByIndex = new Map(frozenOutcomes.map((row) => [row.holdingIndex, row]));
-  const drift: string[] = [];
+  /* Two different things, kept apart on purpose.
+   *
+   * RESOLUTION DRIFT is a change of substance — a different security, listing or state for a row the
+   * frozen record resolved. It must be zero.
+   *
+   * KEY-BASIS RE-EXPRESSION is a change of form: the same row, same security, same listing, same state,
+   * with the issuer named by the governed CIN key instead of the frozen record's equity-ISIN key. It is
+   * expected here, it is counted, and it is never called a regression. */
+  const resolutionDrift: string[] = [];
+  /** Rows whose issuerId differs from the frozen record's — see the composition in the manifest. */
+  let issuerIdDiffering = 0;
+  const keyBasisReExpressions: { holdingIndex: number; symbol: string; isin: string; from: string; to: string }[] = [];
   for (const outcome of outcomes) {
     const frozen = frozenByIndex.get(outcome.holdingIndex);
     if (frozen === undefined || frozen.current.state !== 'RESOLVED') continue;
-    const same =
-      frozen.current.issuerId === outcome.issuerId &&
-      frozen.current.securityId === outcome.securityId &&
-      frozen.current.listingId === outcome.listingId;
-    if (!same) drift.push(`${outcome.holdingIndex} ${outcome.symbol}`);
+    const resolutionSame =
+      frozen.current.securityId === outcome.securityId
+      && frozen.current.listingId === outcome.listingId
+      && frozen.current.state === outcome.state;
+    if (!resolutionSame) {
+      resolutionDrift.push(`${outcome.holdingIndex} ${outcome.symbol}`);
+      continue;
+    }
+    if (frozen.current.issuerId !== outcome.issuerId) {
+      issuerIdDiffering += 1;
+      const expectedFrom = frozen.current.issuerId ?? '';
+      if (expectedFrom !== `IN:EQISIN:${outcome.isin}`) {
+        throw new Error(
+          `unexpected issuer change for ${outcome.symbol}: ${expectedFrom} -> ${outcome.issuerId} is not an `
+          + 'equity-ISIN-key to governed-key re-expression',
+        );
+      }
+      keyBasisReExpressions.push({
+        holdingIndex: outcome.holdingIndex,
+        symbol: outcome.symbol,
+        isin: outcome.isin,
+        from: expectedFrom,
+        to: outcome.issuerId,
+      });
+    }
   }
-  if (drift.length > 0) {
-    throw new Error(`reconstruction drifted from the frozen record for: ${drift.join(', ')}`);
+  if (resolutionDrift.length > 0) {
+    throw new Error(`reconstruction drifted from the frozen record for: ${resolutionDrift.join(', ')}`);
   }
+  /* Rows the frozen record left unresolved and this package resolves: their issuerId goes null -> governed.
+   * ASK is the only one, and it is the row this whole package exists to correct. */
+  const newlyResolvedIssuerRows = outcomes.filter((outcome) => {
+    const frozen = frozenByIndex.get(outcome.holdingIndex);
+    return frozen !== undefined && frozen.current.state !== 'RESOLVED' && outcome.issuerId !== null;
+  });
+  const issuerIdDifferingFromFrozen = issuerIdDiffering + newlyResolvedIssuerRows.length;
+
   const stateChanges = outcomes.filter((outcome) => {
     const frozen = frozenByIndex.get(outcome.holdingIndex);
     return frozen !== undefined && (frozen.current.state !== outcome.state || frozen.current.listingId !== outcome.listingId);
@@ -303,6 +386,8 @@ function main(): void {
     `predecessor (frozen, untouched): evidence/w15-candidate-o1-roster-impact-2026-11-27/`,
     `successor sources: identity-sources/reconstructed-{roster,listing-map,corporate-actions}.json`,
     `rows=${outcomes.length} resolved=${resolved.length} unresolved=${unresolved.length}`,
+    `issuerKeyBasis cinKeyed=${keyBasis.counts.cinKeyed} equityIsinKeyed=${keyBasis.counts.equityIsinKeyed} `
+    + `reExpressed=${keyBasisReExpressions.length} resolutionDrift=${resolutionDrift.length} resolutionChanges=${stateChanges.length}`,
     `ASK isin=${ASK.isin} state=${ask.state} listing=${ask.listingId ?? '-'} seriesVariantUsed=${ask.seriesVariantUsed ?? '-'}`,
     ...unresolved.map((item) => `UNRESOLVED ${item.holdingIndex} ${item.symbol} ${item.state} ${item.reason ?? ''} ${item.detail ?? ''}`),
   ];
@@ -359,7 +444,27 @@ function main(): void {
     unresolved: unresolved.map((item) => ({ holdingIndex: item.holdingIndex, symbol: item.symbol, state: item.state, reason: item.reason })),
     reconstructionCheck: {
       previouslyResolvedRows: frozenOutcomes.filter((row) => row.current.state === 'RESOLVED').length,
-      identityDrift: drift.length,
+      resolutionDrift: resolutionDrift.length,
+      resolutionChanges: stateChanges.length,
+      issuerKeyBasis: {
+        source: 'evidence/governed-issuer-key-basis-2026-12-07/probe-isin-to-issuer-2026-12-07.json',
+        sourceSha256: sha256(keyBasisText),
+        entries: keyBasis.counts.entries,
+        cinKeyed: keyBasis.counts.cinKeyed,
+        equityIsinKeyed: keyBasis.counts.equityIsinKeyed,
+        /* The honest composition of "every row whose issuerId differs from the frozen record":
+         * ${keyBasisReExpressions.length} previously-resolved rows whose key form changed, plus the
+         * ${newlyResolvedIssuerRows.length} row(s) the frozen record left unresolved (ASK, whose correction this package is).
+         * Reporting one number without the other hides ASK inside a key-basis count. */
+        rowsDifferingFromFrozen: issuerIdDifferingFromFrozen,
+        reExpressed: keyBasisReExpressions.length,
+        newlyResolved: newlyResolvedIssuerRows.map((item) => ({ holdingIndex: item.holdingIndex, symbol: item.symbol, issuerId: item.issuerId })),
+        unchanged: outcomes.length - issuerIdDifferingFromFrozen,
+        reExpressions: keyBasisReExpressions,
+        note:
+          'a key-basis re-expression is not an identity regression: the security, the listing, the state and the '
+          + 'resolution basis are unchanged; only the issuer ID form differs (frozen IN:EQISIN:<ISIN> -> governed IN:CIN:<CIN>)',
+      },
       changedRows: stateChanges.map((item) => ({ holdingIndex: item.holdingIndex, symbol: item.symbol, state: item.state, listingId: item.listingId })),
     },
     files,
@@ -391,6 +496,26 @@ issuers/securities/listings) is a host artifact that is not published in this re
 the 64 rows that resolved, the frozen \`outcomes-65.json\` carries the \`issuerId\`, \`securityId\` and
 \`listingId\` the runtime roster produced; those recorded identities are what this package rebuilds.
 No identity here is invented, and every rebuilt listing carries its provenance in \`sourceRef\`.
+
+**Issuer key basis.** The frozen record names issuers \`IN:EQISIN:<ISIN>\`, which is not the form the
+governed identity set uses. The issuer IDs here therefore come from a read-only probe of the governed set
+(\`--verify-only --probe\`, 2026-12-07, **131 observed / 131 resolved / 0 unresolved / 0 issuer-key
+conflicts**), transcribed to
+\`evidence/governed-issuer-key-basis-2026-12-07/probe-isin-to-issuer-2026-12-07.json\`: **${keyBasis.counts.cinKeyed}
+CIN-keyed and ${keyBasis.counts.equityIsinKeyed} equity-ISIN-keyed** (Bank of Baroda). Every \`issuerId\` below is
+an ID the governed set actually carries.
+
+**${issuerIdDifferingFromFrozen} of the ${outcomes.length} rows carry an issuerId different from the frozen record**,
+and the composition matters: **${keyBasisReExpressions.length}** previously-resolved rows are pure key-basis
+re-expressions — same security, same listing, same state, same resolution basis, only the key form differs — plus
+**${newlyResolvedIssuerRows.length}** row the frozen record left unresolved (ASK, whose correction this package is),
+whose issuerId goes null → governed key. The remaining **${outcomes.length - issuerIdDifferingFromFrozen}** rows keep
+the frozen issuerId as it stands (Bank of Baroda, whose governed key is itself the equity-ISIN form).
+
+**A key-basis re-expression is not an identity regression.** Resolution drift against the frozen record is
+**${resolutionDrift.length}**; the only row whose resolution changed is ASK
+(\`AMBIGUOUS_LISTING\` → \`${ASK.bseListingId}\`), which is the accepted correction. The roster label names the
+handoff this package stands in for and says what it is: \`${ROSTER_LABEL}\`.
 
 \`effectiveFrom\` on every listing is the sealed observation date. It is **not** a listing-history
 date: no listing-history evidence is in the repository, and this package is valid at its as-of date

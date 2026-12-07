@@ -47,19 +47,40 @@ describe('W15 successor 65-holding package', () => {
     const manifest = JSON.parse(readFileSync(join(SUCCESSOR, 'manifest.json'), 'utf8')) as {
       counts: { total: number; resolved: number; unresolved: number };
       ask: { state: string; listingId: string; seriesVariantUsed: string | null; issuerId: string };
-      reconstructionCheck: { identityDrift: number };
+      reconstructionCheck: {
+        resolutionDrift: number;
+        resolutionChanges: number;
+        issuerKeyBasis: {
+          entries: number;
+          cinKeyed: number;
+          equityIsinKeyed: number;
+          rowsDifferingFromFrozen: number;
+          reExpressed: number;
+          unchanged: number;
+          newlyResolved: { holdingIndex: number; symbol: string; issuerId: string }[];
+          reExpressions: { holdingIndex: number; symbol: string; isin: string; from: string; to: string }[];
+        };
+      };
     };
     assert.deepEqual(manifest.counts, { total: 65, resolved: 65, unresolved: 0, assessable: 65 });
     assert.equal(manifest.ask.state, 'RESOLVED');
     assert.equal(manifest.ask.listingId, 'IN:BSE:544022:B:EQUITY');
     assert.equal(manifest.ask.seriesVariantUsed, null, 'the BSE group B listing is an exact match, not a variant');
     assert.equal(manifest.ask.issuerId, 'IN:CIN:L34300DL1988PLC030342', 'ASK is CIN-keyed in the runtime records');
-    assert.equal(manifest.reconstructionCheck.identityDrift, 0, 'the reconstruction must not move a resolved identity');
+    assert.equal(
+      manifest.reconstructionCheck.resolutionDrift,
+      0,
+      'the reconstruction must not move a resolved identity: security, listing and state are unchanged',
+    );
   });
 
   test('ASK is the only row that changed against the frozen record, and its NSE listing is retained', () => {
     const frozen = JSON.parse(readFileSync(join(FROZEN, 'outcomes-65.json'), 'utf8')) as {
-      outcomes: { holdingIndex: number; symbol: string; current: { state: string; listingId: string | null } }[];
+      outcomes: {
+        holdingIndex: number;
+        symbol: string;
+        current: { state: string; securityId: string | null; listingId: string | null };
+      }[];
     };
     const successor = JSON.parse(readFileSync(join(SUCCESSOR, 'outcomes-65.json'), 'utf8')) as {
       rows: SuccessorOutcome[];
@@ -67,7 +88,11 @@ describe('W15 successor 65-holding package', () => {
     assert.equal(successor.rows.length, 65);
     const changed = frozen.outcomes.filter((row) => {
       const now = successor.rows.find((item) => item.holdingIndex === row.holdingIndex)!;
-      return row.current.state !== now.state || row.current.listingId !== now.listingId;
+      return (
+        row.current.state !== now.state
+        || row.current.listingId !== now.listingId
+        || row.current.securityId !== now.securityId
+      );
     });
     assert.deepEqual(changed.map((row) => row.symbol), ['ASKAUTOLTD']);
 
@@ -97,5 +122,96 @@ describe('W15 successor 65-holding package', () => {
     assert.equal(bse.effectiveFrom, '2023-11-15', 'the owner-supplied BSE effective date');
     assert.equal(bse.issuerId, 'IN:CIN:L34300DL1988PLC030342', 'the BSE listing hangs off the existing CIN-keyed issuer');
     assert.equal(askListings.find((entry) => entry.exchange === 'NSE')!.issuerId, 'IN:CIN:L34300DL1988PLC030342');
+  });
+
+  test('every issuerId is a key the governed identity set actually carries', () => {
+    const keyBasis = JSON.parse(
+      readFileSync(join(ROOT, 'evidence', 'governed-issuer-key-basis-2026-12-07', 'probe-isin-to-issuer-2026-12-07.json'), 'utf8'),
+    ) as { counts: { entries: number; cinKeyed: number; equityIsinKeyed: number }; byIsin: Record<string, string> };
+    const successor = JSON.parse(readFileSync(join(SUCCESSOR, 'outcomes-65.json'), 'utf8')) as { rows: SuccessorOutcome[] };
+
+    assert.equal(keyBasis.counts.entries, 65);
+    assert.equal(keyBasis.counts.cinKeyed, 64, 'the governed set keys 64 of its 65 issuers by CIN');
+    assert.equal(keyBasis.counts.equityIsinKeyed, 1, 'exactly one governed issuer is equity-ISIN-keyed (Bank of Baroda)');
+    assert.equal(
+      keyBasis.counts.entries,
+      keyBasis.counts.cinKeyed + keyBasis.counts.equityIsinKeyed,
+      'the key-basis counts must reconcile',
+    );
+
+    for (const row of successor.rows) {
+      assert.equal(row.isin === null ? null : keyBasis.byIsin[row.isin], row.issuerId, `${row.symbol} must use its governed issuer ID`);
+    }
+    const eqisinRows = successor.rows.filter((row) => (row.issuerId ?? '').startsWith('IN:EQISIN:'));
+    assert.deepEqual(
+      eqisinRows.map((row) => row.symbol),
+      ['BANKBARODA'],
+      'no issuer is invented with an equity-ISIN key: only the one issuer the governed set keys that way',
+    );
+    assert.equal(
+      successor.rows.filter((row) => (row.issuerId ?? '').startsWith('IN:CIN:')).length,
+      64,
+      'the other 64 rows carry governed CIN keys',
+    );
+  });
+
+  test('key-basis re-expression is not identity regression', () => {
+    const manifest = JSON.parse(readFileSync(join(SUCCESSOR, 'manifest.json'), 'utf8')) as {
+      reconstructionCheck: {
+        resolutionDrift: number;
+        resolutionChanges: number;
+        issuerKeyBasis: {
+          rowsDifferingFromFrozen: number;
+          reExpressed: number;
+          unchanged: number;
+          newlyResolved: { symbol: string }[];
+          reExpressions: { holdingIndex: number; symbol: string; isin: string; from: string; to: string }[];
+        };
+      };
+    };
+    const kb = manifest.reconstructionCheck.issuerKeyBasis;
+    const frozen = JSON.parse(readFileSync(join(FROZEN, 'outcomes-65.json'), 'utf8')) as {
+      outcomes: {
+        holdingIndex: number;
+        current: { state: string; issuerId: string | null; securityId: string | null; listingId: string | null };
+      }[];
+    };
+    const successor = JSON.parse(readFileSync(join(SUCCESSOR, 'outcomes-65.json'), 'utf8')) as { rows: SuccessorOutcome[] };
+
+    assert.equal(kb.rowsDifferingFromFrozen, 64, '64 of 65 rows carry a different issuerId from the frozen record');
+    assert.equal(kb.reExpressed, 63, '63 of those are previously-resolved rows whose key form changed and nothing else');
+    assert.equal(kb.unchanged, 1, 'Bank of Baroda keeps the frozen issuerId: its governed key is the equity-ISIN form');
+    assert.deepEqual(kb.newlyResolved.map((item) => item.symbol), ['ASKAUTOLTD']);
+    assert.equal(
+      kb.reExpressed + kb.newlyResolved.length + kb.unchanged,
+      65,
+      'the three categories must account for every row, so no change hides inside another category',
+    );
+
+    for (const item of kb.reExpressions) {
+      const before = frozen.outcomes.find((row) => row.holdingIndex === item.holdingIndex)!;
+      const after = successor.rows.find((row) => row.holdingIndex === item.holdingIndex)!;
+      assert.equal(item.from, `IN:EQISIN:${item.isin}`, 'the frozen record named this issuer by equity ISIN');
+      assert.ok(item.to.startsWith('IN:CIN:'), 'the governed key is a CIN key');
+      assert.equal(before.current.securityId, after.securityId, `${item.symbol}: security unchanged`);
+      assert.equal(before.current.listingId, after.listingId, `${item.symbol}: listing unchanged`);
+      assert.equal(before.current.state, after.state, `${item.symbol}: state unchanged`);
+    }
+
+    assert.equal(manifest.reconstructionCheck.resolutionDrift, 0, 'no resolved identity moved');
+    assert.equal(
+      manifest.reconstructionCheck.resolutionChanges,
+      1,
+      'exactly one row resolution changed, and it is the accepted ASK correction',
+    );
+  });
+
+  test('the roster label names the handoff lineage and says the package is a reconstruction', () => {
+    const roster = JSON.parse(readFileSync(join(SUCCESSOR, 'identity-sources', 'reconstructed-roster.json'), 'utf8')) as {
+      rosterLabel: string;
+    };
+    assert.match(roster.rosterLabel, /w12-order8-identity-handoff-2026-12-06/, 'the W12 order-8 handoff provenance is named');
+    assert.match(roster.rosterLabel, /reconstruction/i, 'and it does not claim to be the handoff bytes');
+    assert.doesNotMatch(roster.rosterLabel, /synthetic/i, 'a roster label may never classify the set as a synthetic fixture');
   });
 });

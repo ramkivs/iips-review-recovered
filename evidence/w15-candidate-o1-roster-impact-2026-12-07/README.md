@@ -24,6 +24,26 @@ the 64 rows that resolved, the frozen `outcomes-65.json` carries the `issuerId`,
 `listingId` the runtime roster produced; those recorded identities are what this package rebuilds.
 No identity here is invented, and every rebuilt listing carries its provenance in `sourceRef`.
 
+**Issuer key basis.** The frozen record names issuers `IN:EQISIN:<ISIN>`, which is not the form the
+governed identity set uses. The issuer IDs here therefore come from a read-only probe of the governed set
+(`--verify-only --probe`, 2026-12-07, **131 observed / 131 resolved / 0 unresolved / 0 issuer-key
+conflicts**), transcribed to
+`evidence/governed-issuer-key-basis-2026-12-07/probe-isin-to-issuer-2026-12-07.json`: **64
+CIN-keyed and 1 equity-ISIN-keyed** (Bank of Baroda). Every `issuerId` below is
+an ID the governed set actually carries.
+
+**64 of the 65 rows carry an issuerId different from the frozen record**,
+and the composition matters: **63** previously-resolved rows are pure key-basis
+re-expressions — same security, same listing, same state, same resolution basis, only the key form differs — plus
+**1** row the frozen record left unresolved (ASK, whose correction this package is),
+whose issuerId goes null → governed key. The remaining **1** rows keep
+the frozen issuerId as it stands (Bank of Baroda, whose governed key is itself the equity-ISIN form).
+
+**A key-basis re-expression is not an identity regression.** Resolution drift against the frozen record is
+**0**; the only row whose resolution changed is ASK
+(`AMBIGUOUS_LISTING` → `IN:BSE:544022:B:EQUITY`), which is the accepted correction. The roster label names the
+handoff this package stands in for and says what it is: `Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06 (W15 successor reconstruction: records rebuilt from the frozen outcomes record, issuer keys from the governed identity set; not the handoff bytes)`.
+
 `effectiveFrom` on every listing is the sealed observation date. It is **not** a listing-history
 date: no listing-history evidence is in the repository, and this package is valid at its as-of date
 only. It is not a substitute for a roster-sourced run.
