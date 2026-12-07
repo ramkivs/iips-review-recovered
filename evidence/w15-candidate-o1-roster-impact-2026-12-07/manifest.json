@@ -35,7 +35,469 @@
   "unresolved": [],
   "reconstructionCheck": {
     "previouslyResolvedRows": 64,
-    "identityDrift": 0,
+    "resolutionDrift": 0,
+    "resolutionChanges": 1,
+    "issuerKeyBasis": {
+      "source": "evidence/governed-issuer-key-basis-2026-12-07/probe-isin-to-issuer-2026-12-07.json",
+      "sourceSha256": "90edfe074a0e8f478cba1c4055cab6b14c1d56eb8fe406b0ce8ebd9b926f1107",
+      "entries": 65,
+      "cinKeyed": 64,
+      "equityIsinKeyed": 1,
+      "rowsDifferingFromFrozen": 64,
+      "reExpressed": 63,
+      "newlyResolved": [
+        {
+          "holdingIndex": 5,
+          "symbol": "ASKAUTOLTD",
+          "issuerId": "IN:CIN:L34300DL1988PLC030342"
+        }
+      ],
+      "unchanged": 1,
+      "reExpressions": [
+        {
+          "holdingIndex": 0,
+          "symbol": "AGI",
+          "isin": "INE415A01038",
+          "from": "IN:EQISIN:INE415A01038",
+          "to": "IN:CIN:L51433WB1960PLC024539"
+        },
+        {
+          "holdingIndex": 1,
+          "symbol": "AJAXENGG",
+          "isin": "INE274Y01021",
+          "from": "IN:EQISIN:INE274Y01021",
+          "to": "IN:CIN:L28245KA1992PLC013306"
+        },
+        {
+          "holdingIndex": 2,
+          "symbol": "ARIHANTCAP",
+          "isin": "INE420B01036",
+          "from": "IN:EQISIN:INE420B01036",
+          "to": "IN:CIN:L66120MP1992PLC007182"
+        },
+        {
+          "holdingIndex": 3,
+          "symbol": "ARROWGREEN",
+          "isin": "INE570D01018",
+          "from": "IN:EQISIN:INE570D01018",
+          "to": "IN:CIN:L21010MH1992PLC069281"
+        },
+        {
+          "holdingIndex": 4,
+          "symbol": "ASHOKA",
+          "isin": "INE442H01029",
+          "from": "IN:EQISIN:INE442H01029",
+          "to": "IN:CIN:L45200MH1993PLC071970"
+        },
+        {
+          "holdingIndex": 7,
+          "symbol": "BHARATCOAL",
+          "isin": "INE05XR01022",
+          "from": "IN:EQISIN:INE05XR01022",
+          "to": "IN:CIN:L10101JH1972GOI000918"
+        },
+        {
+          "holdingIndex": 8,
+          "symbol": "BLUEJET",
+          "isin": "INE0KBH01020",
+          "from": "IN:EQISIN:INE0KBH01020",
+          "to": "IN:CIN:L99999MH1968PLC014154"
+        },
+        {
+          "holdingIndex": 9,
+          "symbol": "CRAMC",
+          "isin": "INE218I01013",
+          "from": "IN:EQISIN:INE218I01013",
+          "to": "IN:CIN:L65990MH1993PLC071003"
+        },
+        {
+          "holdingIndex": 10,
+          "symbol": "DAMCAPITAL",
+          "isin": "INE284H01025",
+          "from": "IN:EQISIN:INE284H01025",
+          "to": "IN:CIN:L99999MH1993PLC071865"
+        },
+        {
+          "holdingIndex": 11,
+          "symbol": "ECOSMOBLTY",
+          "isin": "INE06HJ01020",
+          "from": "IN:EQISIN:INE06HJ01020",
+          "to": "IN:CIN:L74999DL1996PLC076375"
+        },
+        {
+          "holdingIndex": 12,
+          "symbol": "ELECON",
+          "isin": "INE205B01031",
+          "from": "IN:EQISIN:INE205B01031",
+          "to": "IN:CIN:L29100GJ1960PLC001082"
+        },
+        {
+          "holdingIndex": 13,
+          "symbol": "EMAMILTD",
+          "isin": "INE548C01032",
+          "from": "IN:EQISIN:INE548C01032",
+          "to": "IN:CIN:L63993WB1983PLC036030"
+        },
+        {
+          "holdingIndex": 14,
+          "symbol": "EMSLIMITED",
+          "isin": "INE0OV601013",
+          "from": "IN:EQISIN:INE0OV601013",
+          "to": "IN:CIN:L45205DL2010PLC211609"
+        },
+        {
+          "holdingIndex": 15,
+          "symbol": "ENGINERSIN",
+          "isin": "INE510A01028",
+          "from": "IN:EQISIN:INE510A01028",
+          "to": "IN:CIN:L74899DL1965GOI004352"
+        },
+        {
+          "holdingIndex": 16,
+          "symbol": "EPACKPEB",
+          "isin": "INE0MLS01022",
+          "from": "IN:EQISIN:INE0MLS01022",
+          "to": "IN:CIN:L74999UP1999PLC116066"
+        },
+        {
+          "holdingIndex": 17,
+          "symbol": "FCL",
+          "isin": "INE045J01034",
+          "from": "IN:EQISIN:INE045J01034",
+          "to": "IN:CIN:L24100MH2004PLC144295"
+        },
+        {
+          "holdingIndex": 18,
+          "symbol": "GATEWAY",
+          "isin": "INE079J01017",
+          "from": "IN:EQISIN:INE079J01017",
+          "to": "IN:CIN:L60231MH2005PLC344764"
+        },
+        {
+          "holdingIndex": 19,
+          "symbol": "GEEKAYWIRE",
+          "isin": "INE669X01032",
+          "from": "IN:EQISIN:INE669X01032",
+          "to": "IN:CIN:L63000TG1989PLC010271"
+        },
+        {
+          "holdingIndex": 20,
+          "symbol": "GENUSPOWER",
+          "isin": "INE955D01029",
+          "from": "IN:EQISIN:INE955D01029",
+          "to": "IN:CIN:L51909UP1992PLC051997"
+        },
+        {
+          "holdingIndex": 21,
+          "symbol": "GHCL",
+          "isin": "INE539A01019",
+          "from": "IN:EQISIN:INE539A01019",
+          "to": "IN:CIN:L24100GJ1983PLC006513"
+        },
+        {
+          "holdingIndex": 22,
+          "symbol": "GMRP&UI",
+          "isin": "INE0CU601026",
+          "from": "IN:EQISIN:INE0CU601026",
+          "to": "IN:CIN:L45400HR2019PLC125712"
+        },
+        {
+          "holdingIndex": 23,
+          "symbol": "GPPL",
+          "isin": "INE517F01014",
+          "from": "IN:EQISIN:INE517F01014",
+          "to": "IN:CIN:L63010GJ1992PLC018106"
+        },
+        {
+          "holdingIndex": 24,
+          "symbol": "GRAUWEIL",
+          "isin": "INE266D01021",
+          "from": "IN:EQISIN:INE266D01021",
+          "to": "IN:CIN:L74999MH1957PLC010975"
+        },
+        {
+          "holdingIndex": 25,
+          "symbol": "HSCL",
+          "isin": "INE019C01026",
+          "from": "IN:EQISIN:INE019C01026",
+          "to": "IN:CIN:L27106WB1987PLC042756"
+        },
+        {
+          "holdingIndex": 26,
+          "symbol": "IDFCFIRSTB",
+          "isin": "INE092T01019",
+          "from": "IN:EQISIN:INE092T01019",
+          "to": "IN:CIN:L65110TN2014PLC097792"
+        },
+        {
+          "holdingIndex": 27,
+          "symbol": "IGIL",
+          "isin": "INE0Q9301021",
+          "from": "IN:EQISIN:INE0Q9301021",
+          "to": "IN:CIN:L46591MH1999PLC118476"
+        },
+        {
+          "holdingIndex": 28,
+          "symbol": "IIFLCAPS",
+          "isin": "INE489L01022",
+          "from": "IN:EQISIN:INE489L01022",
+          "to": "IN:CIN:L99999MH1996PLC132983"
+        },
+        {
+          "holdingIndex": 29,
+          "symbol": "INDRAMEDCO",
+          "isin": "INE681B01017",
+          "from": "IN:EQISIN:INE681B01017",
+          "to": "IN:CIN:L24232DL1988PLC030958"
+        },
+        {
+          "holdingIndex": 30,
+          "symbol": "INFY",
+          "isin": "INE009A01021",
+          "from": "IN:EQISIN:INE009A01021",
+          "to": "IN:CIN:L85110KA1981PLC013115"
+        },
+        {
+          "holdingIndex": 31,
+          "symbol": "INTLCONV",
+          "isin": "INE575C01027",
+          "from": "IN:EQISIN:INE575C01027",
+          "to": "IN:CIN:L21300WB1973PLC028854"
+        },
+        {
+          "holdingIndex": 32,
+          "symbol": "JAIBALAJI",
+          "isin": "INE091G01026",
+          "from": "IN:EQISIN:INE091G01026",
+          "to": "IN:CIN:L27102WB1999PLC089755"
+        },
+        {
+          "holdingIndex": 33,
+          "symbol": "JAMNAAUTO",
+          "isin": "INE039C01032",
+          "from": "IN:EQISIN:INE039C01032",
+          "to": "IN:CIN:L35911HR1965PLC004485"
+        },
+        {
+          "holdingIndex": 34,
+          "symbol": "JKIL",
+          "isin": "INE576I01022",
+          "from": "IN:EQISIN:INE576I01022",
+          "to": "IN:CIN:L74210MH1999PLC122886"
+        },
+        {
+          "holdingIndex": 35,
+          "symbol": "JPL",
+          "isin": "INE0BJO01010",
+          "from": "IN:EQISIN:INE0BJO01010",
+          "to": "IN:CIN:U72900GJ2019PLC110816"
+        },
+        {
+          "holdingIndex": 36,
+          "symbol": "KMSUGAR",
+          "isin": "INE157H01023",
+          "from": "IN:EQISIN:INE157H01023",
+          "to": "IN:CIN:L15421UP1971PLC003492"
+        },
+        {
+          "holdingIndex": 37,
+          "symbol": "KPEL",
+          "isin": "INE127T01021",
+          "from": "IN:EQISIN:INE127T01021",
+          "to": "IN:CIN:L40100GJ2010PLC059169"
+        },
+        {
+          "holdingIndex": 38,
+          "symbol": "KROSS",
+          "isin": "INE0O6601022",
+          "from": "IN:EQISIN:INE0O6601022",
+          "to": "IN:CIN:L29100JH1991PLC004465"
+        },
+        {
+          "holdingIndex": 39,
+          "symbol": "LANDMARK",
+          "isin": "INE559R01029",
+          "from": "IN:EQISIN:INE559R01029",
+          "to": "IN:CIN:L50100GJ2006PLC058553"
+        },
+        {
+          "holdingIndex": 40,
+          "symbol": "MATRIMONY",
+          "isin": "INE866R01028",
+          "from": "IN:EQISIN:INE866R01028",
+          "to": "IN:CIN:L63090TN2001PLC047432"
+        },
+        {
+          "holdingIndex": 41,
+          "symbol": "MONARCH",
+          "isin": "INE903D01011",
+          "from": "IN:EQISIN:INE903D01011",
+          "to": "IN:CIN:L64990GJ1993PLC120014"
+        },
+        {
+          "holdingIndex": 42,
+          "symbol": "MUFTI",
+          "isin": "INE220Q01020",
+          "from": "IN:EQISIN:INE220Q01020",
+          "to": "IN:CIN:L18101MH1999PLC119669"
+        },
+        {
+          "holdingIndex": 43,
+          "symbol": "OSWALPUMPS",
+          "isin": "INE0BYP01024",
+          "from": "IN:EQISIN:INE0BYP01024",
+          "to": "IN:CIN:L74999HR2003PLC124254"
+        },
+        {
+          "holdingIndex": 44,
+          "symbol": "PANAMAPET",
+          "isin": "INE305C01029",
+          "from": "IN:EQISIN:INE305C01029",
+          "to": "IN:CIN:L23209GJ1982PLC005062"
+        },
+        {
+          "holdingIndex": 45,
+          "symbol": "PARADEEP",
+          "isin": "INE088F01024",
+          "from": "IN:EQISIN:INE088F01024",
+          "to": "IN:CIN:L20122OR1981PLC001020"
+        },
+        {
+          "holdingIndex": 46,
+          "symbol": "PDMJEPAPER",
+          "isin": "INE865T01018",
+          "from": "IN:EQISIN:INE865T01018",
+          "to": "IN:CIN:L21098PN2015PLC153717"
+        },
+        {
+          "holdingIndex": 47,
+          "symbol": "PRECWIRE",
+          "isin": "INE372C01037",
+          "from": "IN:EQISIN:INE372C01037",
+          "to": "IN:CIN:L27320MH1989PLC054356"
+        },
+        {
+          "holdingIndex": 48,
+          "symbol": "PREMIERPOL",
+          "isin": "INE309M01020",
+          "from": "IN:EQISIN:INE309M01020",
+          "to": "IN:CIN:L52109DL1992PLC049590"
+        },
+        {
+          "holdingIndex": 49,
+          "symbol": "RAJOOENG",
+          "isin": "INE535F01024",
+          "from": "IN:EQISIN:INE535F01024",
+          "to": "IN:CIN:L27100GJ1986PLC009212"
+        },
+        {
+          "holdingIndex": 50,
+          "symbol": "RATEGAIN",
+          "isin": "INE0CLI01024",
+          "from": "IN:EQISIN:INE0CLI01024",
+          "to": "IN:CIN:L72900DL2012PLC244966"
+        },
+        {
+          "holdingIndex": 51,
+          "symbol": "SALASAR",
+          "isin": "INE170V01027",
+          "from": "IN:EQISIN:INE170V01027",
+          "to": "IN:CIN:L23201UP2001PLC209751"
+        },
+        {
+          "holdingIndex": 52,
+          "symbol": "SHAKTIPUMP",
+          "isin": "INE908D01010",
+          "from": "IN:EQISIN:INE908D01010",
+          "to": "IN:CIN:L29120MP1995PLC009327"
+        },
+        {
+          "holdingIndex": 53,
+          "symbol": "SHARDAMOTR",
+          "isin": "INE597I01028",
+          "from": "IN:EQISIN:INE597I01028",
+          "to": "IN:CIN:L74899DL1986PLC023202"
+        },
+        {
+          "holdingIndex": 54,
+          "symbol": "SIGMA",
+          "isin": "INE0A0S01028",
+          "from": "IN:EQISIN:INE0A0S01028",
+          "to": "IN:CIN:L72200GJ2010PLC060478"
+        },
+        {
+          "holdingIndex": 55,
+          "symbol": "SIYSIL",
+          "isin": "INE076B01028",
+          "from": "IN:EQISIN:INE076B01028",
+          "to": "IN:CIN:L17116MH1978PLC020451"
+        },
+        {
+          "holdingIndex": 56,
+          "symbol": "STEELCAS",
+          "isin": "INE124E01038",
+          "from": "IN:EQISIN:INE124E01038",
+          "to": "IN:CIN:L27310GJ1972PLC002033"
+        },
+        {
+          "holdingIndex": 57,
+          "symbol": "SUZLON",
+          "isin": "INE040H01021",
+          "from": "IN:EQISIN:INE040H01021",
+          "to": "IN:CIN:L40100GJ1995PLC025447"
+        },
+        {
+          "holdingIndex": 58,
+          "symbol": "THYROCARE",
+          "isin": "INE594H01019",
+          "from": "IN:EQISIN:INE594H01019",
+          "to": "IN:CIN:L86905MH2000PLC123882"
+        },
+        {
+          "holdingIndex": 59,
+          "symbol": "TITAGARH",
+          "isin": "INE615H01020",
+          "from": "IN:EQISIN:INE615H01020",
+          "to": "IN:CIN:L27320WB1997PLC084819"
+        },
+        {
+          "holdingIndex": 60,
+          "symbol": "VISHNU",
+          "isin": "INE270I01022",
+          "from": "IN:EQISIN:INE270I01022",
+          "to": "IN:CIN:L85200TG1993PLC046359"
+        },
+        {
+          "holdingIndex": 61,
+          "symbol": "VMM",
+          "isin": "INE01EA01019",
+          "from": "IN:EQISIN:INE01EA01019",
+          "to": "IN:CIN:L51909HR2018PLC073282"
+        },
+        {
+          "holdingIndex": 62,
+          "symbol": "VSSL",
+          "isin": "INE050M01012",
+          "from": "IN:EQISIN:INE050M01012",
+          "to": "IN:CIN:L27100PB2010PLC033930"
+        },
+        {
+          "holdingIndex": 63,
+          "symbol": "WAAREERTL",
+          "isin": "INE299N01021",
+          "from": "IN:EQISIN:INE299N01021",
+          "to": "IN:CIN:L93000MH1999PLC120470"
+        },
+        {
+          "holdingIndex": 64,
+          "symbol": "WEBELSOLAR",
+          "isin": "INE855C01023",
+          "from": "IN:EQISIN:INE855C01023",
+          "to": "IN:CIN:L29307WB1990PLC048350"
+        }
+      ],
+      "note": "a key-basis re-expression is not an identity regression: the security, the listing, the state and the resolution basis are unchanged; only the issuer ID form differs (frozen IN:EQISIN:<ISIN> -> governed IN:CIN:<CIN>)"
+    },
     "changedRows": [
       {
         "holdingIndex": 5,

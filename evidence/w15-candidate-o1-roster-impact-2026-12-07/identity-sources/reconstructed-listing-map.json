@@ -4,7 +4,7 @@
     {
       "listingId": "IN:NSE:AGI:EQ:EQUITY",
       "securityId": "IN:ISIN:INE415A01038",
-      "issuerId": "IN:EQISIN:INE415A01038",
+      "issuerId": "IN:CIN:L51433WB1960PLC024539",
       "exchange": "NSE",
       "symbol": "AGI",
       "series": "EQ",
@@ -16,7 +16,7 @@
     {
       "listingId": "IN:NSE:AJAXENGG:EQ:EQUITY",
       "securityId": "IN:ISIN:INE274Y01021",
-      "issuerId": "IN:EQISIN:INE274Y01021",
+      "issuerId": "IN:CIN:L28245KA1992PLC013306",
       "exchange": "NSE",
       "symbol": "AJAXENGG",
       "series": "EQ",
@@ -28,7 +28,7 @@
     {
       "listingId": "IN:NSE:ARIHANTCAP:EQ:EQUITY",
       "securityId": "IN:ISIN:INE420B01036",
-      "issuerId": "IN:EQISIN:INE420B01036",
+      "issuerId": "IN:CIN:L66120MP1992PLC007182",
       "exchange": "NSE",
       "symbol": "ARIHANTCAP",
       "series": "EQ",
@@ -40,7 +40,7 @@
     {
       "listingId": "IN:NSE:ARROWGREEN:EQ:EQUITY",
       "securityId": "IN:ISIN:INE570D01018",
-      "issuerId": "IN:EQISIN:INE570D01018",
+      "issuerId": "IN:CIN:L21010MH1992PLC069281",
       "exchange": "NSE",
       "symbol": "ARROWGREEN",
       "series": "EQ",
@@ -52,7 +52,7 @@
     {
       "listingId": "IN:NSE:ASHOKA:EQ:EQUITY",
       "securityId": "IN:ISIN:INE442H01029",
-      "issuerId": "IN:EQISIN:INE442H01029",
+      "issuerId": "IN:CIN:L45200MH1993PLC071970",
       "exchange": "NSE",
       "symbol": "ASHOKA",
       "series": "EQ",
@@ -76,7 +76,7 @@
     {
       "listingId": "IN:NSE:BHARATCOAL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE05XR01022",
-      "issuerId": "IN:EQISIN:INE05XR01022",
+      "issuerId": "IN:CIN:L10101JH1972GOI000918",
       "exchange": "NSE",
       "symbol": "BHARATCOAL",
       "series": "EQ",
@@ -88,7 +88,7 @@
     {
       "listingId": "IN:NSE:BLUEJET:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0KBH01020",
-      "issuerId": "IN:EQISIN:INE0KBH01020",
+      "issuerId": "IN:CIN:L99999MH1968PLC014154",
       "exchange": "NSE",
       "symbol": "BLUEJET",
       "series": "EQ",
@@ -100,7 +100,7 @@
     {
       "listingId": "IN:NSE:CRAMC:EQ:EQUITY",
       "securityId": "IN:ISIN:INE218I01013",
-      "issuerId": "IN:EQISIN:INE218I01013",
+      "issuerId": "IN:CIN:L65990MH1993PLC071003",
       "exchange": "NSE",
       "symbol": "CRAMC",
       "series": "EQ",
@@ -112,7 +112,7 @@
     {
       "listingId": "IN:NSE:DAMCAPITAL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE284H01025",
-      "issuerId": "IN:EQISIN:INE284H01025",
+      "issuerId": "IN:CIN:L99999MH1993PLC071865",
       "exchange": "NSE",
       "symbol": "DAMCAPITAL",
       "series": "EQ",
@@ -124,7 +124,7 @@
     {
       "listingId": "IN:NSE:ECOSMOBLTY:EQ:EQUITY",
       "securityId": "IN:ISIN:INE06HJ01020",
-      "issuerId": "IN:EQISIN:INE06HJ01020",
+      "issuerId": "IN:CIN:L74999DL1996PLC076375",
       "exchange": "NSE",
       "symbol": "ECOSMOBLTY",
       "series": "EQ",
@@ -136,7 +136,7 @@
     {
       "listingId": "IN:NSE:ELECON:EQ:EQUITY",
       "securityId": "IN:ISIN:INE205B01031",
-      "issuerId": "IN:EQISIN:INE205B01031",
+      "issuerId": "IN:CIN:L29100GJ1960PLC001082",
       "exchange": "NSE",
       "symbol": "ELECON",
       "series": "EQ",
@@ -148,7 +148,7 @@
     {
       "listingId": "IN:NSE:EMAMILTD:EQ:EQUITY",
       "securityId": "IN:ISIN:INE548C01032",
-      "issuerId": "IN:EQISIN:INE548C01032",
+      "issuerId": "IN:CIN:L63993WB1983PLC036030",
       "exchange": "NSE",
       "symbol": "EMAMILTD",
       "series": "EQ",
@@ -160,7 +160,7 @@
     {
       "listingId": "IN:NSE:EMSLIMITED:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0OV601013",
-      "issuerId": "IN:EQISIN:INE0OV601013",
+      "issuerId": "IN:CIN:L45205DL2010PLC211609",
       "exchange": "NSE",
       "symbol": "EMSLIMITED",
       "series": "EQ",
@@ -172,7 +172,7 @@
     {
       "listingId": "IN:NSE:ENGINERSIN:EQ:EQUITY",
       "securityId": "IN:ISIN:INE510A01028",
-      "issuerId": "IN:EQISIN:INE510A01028",
+      "issuerId": "IN:CIN:L74899DL1965GOI004352",
       "exchange": "NSE",
       "symbol": "ENGINERSIN",
       "series": "EQ",
@@ -184,7 +184,7 @@
     {
       "listingId": "IN:NSE:EPACKPEB:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0MLS01022",
-      "issuerId": "IN:EQISIN:INE0MLS01022",
+      "issuerId": "IN:CIN:L74999UP1999PLC116066",
       "exchange": "NSE",
       "symbol": "EPACKPEB",
       "series": "EQ",
@@ -196,7 +196,7 @@
     {
       "listingId": "IN:NSE:FCL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE045J01034",
-      "issuerId": "IN:EQISIN:INE045J01034",
+      "issuerId": "IN:CIN:L24100MH2004PLC144295",
       "exchange": "NSE",
       "symbol": "FCL",
       "series": "EQ",
@@ -208,7 +208,7 @@
     {
       "listingId": "IN:NSE:GATEWAY:EQ:EQUITY",
       "securityId": "IN:ISIN:INE079J01017",
-      "issuerId": "IN:EQISIN:INE079J01017",
+      "issuerId": "IN:CIN:L60231MH2005PLC344764",
       "exchange": "NSE",
       "symbol": "GATEWAY",
       "series": "EQ",
@@ -220,7 +220,7 @@
     {
       "listingId": "IN:NSE:GEEKAYWIRE:EQ:EQUITY",
       "securityId": "IN:ISIN:INE669X01032",
-      "issuerId": "IN:EQISIN:INE669X01032",
+      "issuerId": "IN:CIN:L63000TG1989PLC010271",
       "exchange": "NSE",
       "symbol": "GEEKAYWIRE",
       "series": "EQ",
@@ -232,7 +232,7 @@
     {
       "listingId": "IN:NSE:GENUSPOWER:EQ:EQUITY",
       "securityId": "IN:ISIN:INE955D01029",
-      "issuerId": "IN:EQISIN:INE955D01029",
+      "issuerId": "IN:CIN:L51909UP1992PLC051997",
       "exchange": "NSE",
       "symbol": "GENUSPOWER",
       "series": "EQ",
@@ -244,7 +244,7 @@
     {
       "listingId": "IN:NSE:GHCL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE539A01019",
-      "issuerId": "IN:EQISIN:INE539A01019",
+      "issuerId": "IN:CIN:L24100GJ1983PLC006513",
       "exchange": "NSE",
       "symbol": "GHCL",
       "series": "EQ",
@@ -256,7 +256,7 @@
     {
       "listingId": "IN:NSE:GMRP&UI:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0CU601026",
-      "issuerId": "IN:EQISIN:INE0CU601026",
+      "issuerId": "IN:CIN:L45400HR2019PLC125712",
       "exchange": "NSE",
       "symbol": "GMRP&UI",
       "series": "EQ",
@@ -268,7 +268,7 @@
     {
       "listingId": "IN:NSE:GPPL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE517F01014",
-      "issuerId": "IN:EQISIN:INE517F01014",
+      "issuerId": "IN:CIN:L63010GJ1992PLC018106",
       "exchange": "NSE",
       "symbol": "GPPL",
       "series": "EQ",
@@ -280,7 +280,7 @@
     {
       "listingId": "IN:NSE:GRAUWEIL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE266D01021",
-      "issuerId": "IN:EQISIN:INE266D01021",
+      "issuerId": "IN:CIN:L74999MH1957PLC010975",
       "exchange": "NSE",
       "symbol": "GRAUWEIL",
       "series": "EQ",
@@ -292,7 +292,7 @@
     {
       "listingId": "IN:NSE:HSCL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE019C01026",
-      "issuerId": "IN:EQISIN:INE019C01026",
+      "issuerId": "IN:CIN:L27106WB1987PLC042756",
       "exchange": "NSE",
       "symbol": "HSCL",
       "series": "EQ",
@@ -304,7 +304,7 @@
     {
       "listingId": "IN:NSE:IDFCFIRSTB:EQ:EQUITY",
       "securityId": "IN:ISIN:INE092T01019",
-      "issuerId": "IN:EQISIN:INE092T01019",
+      "issuerId": "IN:CIN:L65110TN2014PLC097792",
       "exchange": "NSE",
       "symbol": "IDFCFIRSTB",
       "series": "EQ",
@@ -316,7 +316,7 @@
     {
       "listingId": "IN:NSE:IGIL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0Q9301021",
-      "issuerId": "IN:EQISIN:INE0Q9301021",
+      "issuerId": "IN:CIN:L46591MH1999PLC118476",
       "exchange": "NSE",
       "symbol": "IGIL",
       "series": "EQ",
@@ -328,7 +328,7 @@
     {
       "listingId": "IN:NSE:IIFLCAPS:EQ:EQUITY",
       "securityId": "IN:ISIN:INE489L01022",
-      "issuerId": "IN:EQISIN:INE489L01022",
+      "issuerId": "IN:CIN:L99999MH1996PLC132983",
       "exchange": "NSE",
       "symbol": "IIFLCAPS",
       "series": "EQ",
@@ -340,7 +340,7 @@
     {
       "listingId": "IN:NSE:INDRAMEDCO:EQ:EQUITY",
       "securityId": "IN:ISIN:INE681B01017",
-      "issuerId": "IN:EQISIN:INE681B01017",
+      "issuerId": "IN:CIN:L24232DL1988PLC030958",
       "exchange": "NSE",
       "symbol": "INDRAMEDCO",
       "series": "EQ",
@@ -352,7 +352,7 @@
     {
       "listingId": "IN:NSE:INFY:EQ:EQUITY",
       "securityId": "IN:ISIN:INE009A01021",
-      "issuerId": "IN:EQISIN:INE009A01021",
+      "issuerId": "IN:CIN:L85110KA1981PLC013115",
       "exchange": "NSE",
       "symbol": "INFY",
       "series": "EQ",
@@ -364,7 +364,7 @@
     {
       "listingId": "IN:NSE:INTLCONV:EQ:EQUITY",
       "securityId": "IN:ISIN:INE575C01027",
-      "issuerId": "IN:EQISIN:INE575C01027",
+      "issuerId": "IN:CIN:L21300WB1973PLC028854",
       "exchange": "NSE",
       "symbol": "INTLCONV",
       "series": "EQ",
@@ -376,7 +376,7 @@
     {
       "listingId": "IN:NSE:JAIBALAJI:EQ:EQUITY",
       "securityId": "IN:ISIN:INE091G01026",
-      "issuerId": "IN:EQISIN:INE091G01026",
+      "issuerId": "IN:CIN:L27102WB1999PLC089755",
       "exchange": "NSE",
       "symbol": "JAIBALAJI",
       "series": "EQ",
@@ -388,7 +388,7 @@
     {
       "listingId": "IN:NSE:JAMNAAUTO:EQ:EQUITY",
       "securityId": "IN:ISIN:INE039C01032",
-      "issuerId": "IN:EQISIN:INE039C01032",
+      "issuerId": "IN:CIN:L35911HR1965PLC004485",
       "exchange": "NSE",
       "symbol": "JAMNAAUTO",
       "series": "EQ",
@@ -400,7 +400,7 @@
     {
       "listingId": "IN:NSE:JKIL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE576I01022",
-      "issuerId": "IN:EQISIN:INE576I01022",
+      "issuerId": "IN:CIN:L74210MH1999PLC122886",
       "exchange": "NSE",
       "symbol": "JKIL",
       "series": "EQ",
@@ -412,7 +412,7 @@
     {
       "listingId": "IN:NSE:JPL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0BJO01010",
-      "issuerId": "IN:EQISIN:INE0BJO01010",
+      "issuerId": "IN:CIN:U72900GJ2019PLC110816",
       "exchange": "NSE",
       "symbol": "JPL",
       "series": "EQ",
@@ -424,7 +424,7 @@
     {
       "listingId": "IN:NSE:KMSUGAR:EQ:EQUITY",
       "securityId": "IN:ISIN:INE157H01023",
-      "issuerId": "IN:EQISIN:INE157H01023",
+      "issuerId": "IN:CIN:L15421UP1971PLC003492",
       "exchange": "NSE",
       "symbol": "KMSUGAR",
       "series": "EQ",
@@ -436,7 +436,7 @@
     {
       "listingId": "IN:NSE:KPEL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE127T01021",
-      "issuerId": "IN:EQISIN:INE127T01021",
+      "issuerId": "IN:CIN:L40100GJ2010PLC059169",
       "exchange": "NSE",
       "symbol": "KPEL",
       "series": "EQ",
@@ -448,7 +448,7 @@
     {
       "listingId": "IN:NSE:KROSS:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0O6601022",
-      "issuerId": "IN:EQISIN:INE0O6601022",
+      "issuerId": "IN:CIN:L29100JH1991PLC004465",
       "exchange": "NSE",
       "symbol": "KROSS",
       "series": "EQ",
@@ -460,7 +460,7 @@
     {
       "listingId": "IN:NSE:LANDMARK:EQ:EQUITY",
       "securityId": "IN:ISIN:INE559R01029",
-      "issuerId": "IN:EQISIN:INE559R01029",
+      "issuerId": "IN:CIN:L50100GJ2006PLC058553",
       "exchange": "NSE",
       "symbol": "LANDMARK",
       "series": "EQ",
@@ -472,7 +472,7 @@
     {
       "listingId": "IN:NSE:MATRIMONY:EQ:EQUITY",
       "securityId": "IN:ISIN:INE866R01028",
-      "issuerId": "IN:EQISIN:INE866R01028",
+      "issuerId": "IN:CIN:L63090TN2001PLC047432",
       "exchange": "NSE",
       "symbol": "MATRIMONY",
       "series": "EQ",
@@ -484,7 +484,7 @@
     {
       "listingId": "IN:NSE:MONARCH:EQ:EQUITY",
       "securityId": "IN:ISIN:INE903D01011",
-      "issuerId": "IN:EQISIN:INE903D01011",
+      "issuerId": "IN:CIN:L64990GJ1993PLC120014",
       "exchange": "NSE",
       "symbol": "MONARCH",
       "series": "EQ",
@@ -496,7 +496,7 @@
     {
       "listingId": "IN:NSE:MUFTI:EQ:EQUITY",
       "securityId": "IN:ISIN:INE220Q01020",
-      "issuerId": "IN:EQISIN:INE220Q01020",
+      "issuerId": "IN:CIN:L18101MH1999PLC119669",
       "exchange": "NSE",
       "symbol": "MUFTI",
       "series": "EQ",
@@ -508,7 +508,7 @@
     {
       "listingId": "IN:NSE:OSWALPUMPS:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0BYP01024",
-      "issuerId": "IN:EQISIN:INE0BYP01024",
+      "issuerId": "IN:CIN:L74999HR2003PLC124254",
       "exchange": "NSE",
       "symbol": "OSWALPUMPS",
       "series": "EQ",
@@ -520,7 +520,7 @@
     {
       "listingId": "IN:NSE:PANAMAPET:EQ:EQUITY",
       "securityId": "IN:ISIN:INE305C01029",
-      "issuerId": "IN:EQISIN:INE305C01029",
+      "issuerId": "IN:CIN:L23209GJ1982PLC005062",
       "exchange": "NSE",
       "symbol": "PANAMAPET",
       "series": "EQ",
@@ -532,7 +532,7 @@
     {
       "listingId": "IN:NSE:PARADEEP:EQ:EQUITY",
       "securityId": "IN:ISIN:INE088F01024",
-      "issuerId": "IN:EQISIN:INE088F01024",
+      "issuerId": "IN:CIN:L20122OR1981PLC001020",
       "exchange": "NSE",
       "symbol": "PARADEEP",
       "series": "EQ",
@@ -544,7 +544,7 @@
     {
       "listingId": "IN:NSE:PDMJEPAPER:EQ:EQUITY",
       "securityId": "IN:ISIN:INE865T01018",
-      "issuerId": "IN:EQISIN:INE865T01018",
+      "issuerId": "IN:CIN:L21098PN2015PLC153717",
       "exchange": "NSE",
       "symbol": "PDMJEPAPER",
       "series": "EQ",
@@ -556,7 +556,7 @@
     {
       "listingId": "IN:NSE:PRECWIRE:EQ:EQUITY",
       "securityId": "IN:ISIN:INE372C01037",
-      "issuerId": "IN:EQISIN:INE372C01037",
+      "issuerId": "IN:CIN:L27320MH1989PLC054356",
       "exchange": "NSE",
       "symbol": "PRECWIRE",
       "series": "EQ",
@@ -568,7 +568,7 @@
     {
       "listingId": "IN:NSE:PREMIERPOL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE309M01020",
-      "issuerId": "IN:EQISIN:INE309M01020",
+      "issuerId": "IN:CIN:L52109DL1992PLC049590",
       "exchange": "NSE",
       "symbol": "PREMIERPOL",
       "series": "EQ",
@@ -580,7 +580,7 @@
     {
       "listingId": "IN:NSE:RAJOOENG:EQ:EQUITY",
       "securityId": "IN:ISIN:INE535F01024",
-      "issuerId": "IN:EQISIN:INE535F01024",
+      "issuerId": "IN:CIN:L27100GJ1986PLC009212",
       "exchange": "NSE",
       "symbol": "RAJOOENG",
       "series": "EQ",
@@ -592,7 +592,7 @@
     {
       "listingId": "IN:NSE:RATEGAIN:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0CLI01024",
-      "issuerId": "IN:EQISIN:INE0CLI01024",
+      "issuerId": "IN:CIN:L72900DL2012PLC244966",
       "exchange": "NSE",
       "symbol": "RATEGAIN",
       "series": "EQ",
@@ -604,7 +604,7 @@
     {
       "listingId": "IN:NSE:SALASAR:EQ:EQUITY",
       "securityId": "IN:ISIN:INE170V01027",
-      "issuerId": "IN:EQISIN:INE170V01027",
+      "issuerId": "IN:CIN:L23201UP2001PLC209751",
       "exchange": "NSE",
       "symbol": "SALASAR",
       "series": "EQ",
@@ -616,7 +616,7 @@
     {
       "listingId": "IN:NSE:SHAKTIPUMP:EQ:EQUITY",
       "securityId": "IN:ISIN:INE908D01010",
-      "issuerId": "IN:EQISIN:INE908D01010",
+      "issuerId": "IN:CIN:L29120MP1995PLC009327",
       "exchange": "NSE",
       "symbol": "SHAKTIPUMP",
       "series": "EQ",
@@ -628,7 +628,7 @@
     {
       "listingId": "IN:NSE:SHARDAMOTR:EQ:EQUITY",
       "securityId": "IN:ISIN:INE597I01028",
-      "issuerId": "IN:EQISIN:INE597I01028",
+      "issuerId": "IN:CIN:L74899DL1986PLC023202",
       "exchange": "NSE",
       "symbol": "SHARDAMOTR",
       "series": "EQ",
@@ -640,7 +640,7 @@
     {
       "listingId": "IN:NSE:SIGMA:EQ:EQUITY",
       "securityId": "IN:ISIN:INE0A0S01028",
-      "issuerId": "IN:EQISIN:INE0A0S01028",
+      "issuerId": "IN:CIN:L72200GJ2010PLC060478",
       "exchange": "NSE",
       "symbol": "SIGMA",
       "series": "EQ",
@@ -652,7 +652,7 @@
     {
       "listingId": "IN:NSE:SIYSIL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE076B01028",
-      "issuerId": "IN:EQISIN:INE076B01028",
+      "issuerId": "IN:CIN:L17116MH1978PLC020451",
       "exchange": "NSE",
       "symbol": "SIYSIL",
       "series": "EQ",
@@ -664,7 +664,7 @@
     {
       "listingId": "IN:NSE:STEELCAS:EQ:EQUITY",
       "securityId": "IN:ISIN:INE124E01038",
-      "issuerId": "IN:EQISIN:INE124E01038",
+      "issuerId": "IN:CIN:L27310GJ1972PLC002033",
       "exchange": "NSE",
       "symbol": "STEELCAS",
       "series": "EQ",
@@ -676,7 +676,7 @@
     {
       "listingId": "IN:NSE:SUZLON:EQ:EQUITY",
       "securityId": "IN:ISIN:INE040H01021",
-      "issuerId": "IN:EQISIN:INE040H01021",
+      "issuerId": "IN:CIN:L40100GJ1995PLC025447",
       "exchange": "NSE",
       "symbol": "SUZLON",
       "series": "EQ",
@@ -688,7 +688,7 @@
     {
       "listingId": "IN:NSE:THYROCARE:EQ:EQUITY",
       "securityId": "IN:ISIN:INE594H01019",
-      "issuerId": "IN:EQISIN:INE594H01019",
+      "issuerId": "IN:CIN:L86905MH2000PLC123882",
       "exchange": "NSE",
       "symbol": "THYROCARE",
       "series": "EQ",
@@ -700,7 +700,7 @@
     {
       "listingId": "IN:NSE:TITAGARH:EQ:EQUITY",
       "securityId": "IN:ISIN:INE615H01020",
-      "issuerId": "IN:EQISIN:INE615H01020",
+      "issuerId": "IN:CIN:L27320WB1997PLC084819",
       "exchange": "NSE",
       "symbol": "TITAGARH",
       "series": "EQ",
@@ -712,7 +712,7 @@
     {
       "listingId": "IN:NSE:VISHNU:EQ:EQUITY",
       "securityId": "IN:ISIN:INE270I01022",
-      "issuerId": "IN:EQISIN:INE270I01022",
+      "issuerId": "IN:CIN:L85200TG1993PLC046359",
       "exchange": "NSE",
       "symbol": "VISHNU",
       "series": "EQ",
@@ -724,7 +724,7 @@
     {
       "listingId": "IN:NSE:VMM:EQ:EQUITY",
       "securityId": "IN:ISIN:INE01EA01019",
-      "issuerId": "IN:EQISIN:INE01EA01019",
+      "issuerId": "IN:CIN:L51909HR2018PLC073282",
       "exchange": "NSE",
       "symbol": "VMM",
       "series": "EQ",
@@ -736,7 +736,7 @@
     {
       "listingId": "IN:NSE:VSSL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE050M01012",
-      "issuerId": "IN:EQISIN:INE050M01012",
+      "issuerId": "IN:CIN:L27100PB2010PLC033930",
       "exchange": "NSE",
       "symbol": "VSSL",
       "series": "EQ",
@@ -748,7 +748,7 @@
     {
       "listingId": "IN:NSE:WAAREERTL:EQ:EQUITY",
       "securityId": "IN:ISIN:INE299N01021",
-      "issuerId": "IN:EQISIN:INE299N01021",
+      "issuerId": "IN:CIN:L93000MH1999PLC120470",
       "exchange": "NSE",
       "symbol": "WAAREERTL",
       "series": "EQ",
@@ -760,7 +760,7 @@
     {
       "listingId": "IN:NSE:WEBELSOLAR:EQ:EQUITY",
       "securityId": "IN:ISIN:INE855C01023",
-      "issuerId": "IN:EQISIN:INE855C01023",
+      "issuerId": "IN:CIN:L29307WB1990PLC048350",
       "exchange": "NSE",
       "symbol": "WEBELSOLAR",
       "series": "EQ",

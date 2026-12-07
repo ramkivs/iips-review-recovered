@@ -1095,7 +1095,13 @@ under `H:\IIPS\runtime\…`, which this run did not touch. Verified afterwards b
 (**131/131 resolved, 0 conflicts**; `IN:BSE:544022:B:EQUITY` and `IN:NSE:ASKAUTOLTD:EQ:EQUITY` both resolve to
 `IN:CIN:L34300DL1988PLC030342`), which also showed that 64 of the 65 governed issuers are CIN-keyed while both W15
 packages key 64 rows `IN:EQISIN:` — see the record §4c before treating a package `issuerId` as a governed one.
-Details: record §4c, tracker §16.397–§16.398.
+Details: record §4c, tracker §16.397–§16.399.
+
+**Operative set, and the dependency that remains.** The governed set at
+`C:\iips-data\investment\identity` (65 issuers / 65 securities / 66 listings) is operative **for this correction
+only**. The 2,388-issuer runtime roster under `H:\IIPS\runtime\…` was not read, probed or modified. If IRR's runtime
+reads that roster instead, ASK's BSE listing is not in the runtime identity set and the same correction would have to
+be applied there as a separate provisioning act — not authorised by this work. Record §7.
 
 ## 7. Host-side script validation
 

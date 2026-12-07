@@ -151,19 +151,32 @@ record is `IN:BSE:544022:B:EQUITY` — that needs the record-level comparison at
    (`provision.ts:1058`, `provision.ts:1119`). The pre-publish bytes therefore exist only in
    `C:\tmp\ask-bse-candidate` and in the report file.
 
-**Two byte-level facts to reconcile before any further write.** The published roster is 21 B shorter than the
-source roster while the composed label is 19 B shorter, and the published listing map has the same byte
-length as the candidate's but a different digest. Both are consistent with re-serialisation — a label rewrite,
-and entry ordering — and neither is accounted for record-by-record from the run transcript. Comparing the
-retained candidate against the published files settles both, and is also the record-level proof that only the
-one listing changed:
+### Byte-level reconciliation of the published set
 
-```powershell
-Compare-Object (Get-Content C:\tmp\ask-bse-candidate\eligible-roster.json) `
-               (Get-Content C:\iips-data\investment\identity\eligible-roster.json)
-Compare-Object (Get-Content C:\tmp\ask-bse-candidate\listing-map.json) `
-               (Get-Content C:\iips-data\investment\identity\listing-map.json)
-```
+Both open byte facts are resolved, by reproducing the publish sequence in Arena with the same code and
+comparing the results. Transcript: `evidence/w15-ask-bse-byte-comparison-2026-12-07/`.
+
+| Question | Answer |
+|---|---|
+| Roster was 21 B shorter than its source | **Entirely the composed label.** `rosterLabel` goes 94 chars → 73 chars:
+`…: w12-order8-identity-handoff-2026-12-06` → `…: ask-bse-candidate`; 94 − 73 = **21**. The reproduction shows the
+same mechanism (a 94 → 65 char label gives exactly −29) and everything in the roster except `rosterLabel` is
+deep-equal: 65 issuers, 65 securities, unchanged. |
+| Listing map: same length, different digest | **Key canonicalisation of the one appended entry.** `serializeIdentityFile`
+(`provision.ts`) writes canonical bytes — keys sorted, two-space indent, trailing newline — while the preparation
+script writes the appended entry in its own key order. Byte length is order-independent, so the digest moves and the
+size does not. The reproduction shows 66 entries, deep-equal, same order, same listing IDs; the only changed lines are
+that entry's own keys. |
+
+Note the correction to an earlier figure in this record: the label difference was stated as 19 B. It is **21** —
+`2026-12-06` is ten characters, not eight — and with that the roster delta is fully accounted for.
+
+**What this establishes:** no identity record was added, removed, renamed or re-keyed by the publication. The one
+record-level change is the appended `IN:BSE:544022:B:EQUITY`, which the 131/131 probe confirms independently.
+
+**What it does not:** the host files are not in this repository, so this is a reproduction of the mechanism, not a
+diff of the host bytes. A direct `Compare-Object` on the host confirms both in one step — left-hand side
+`C:\tmp\ask-bse-candidate`, which still exists, because the provisioner deletes `<target>.iips-previous` on success.
 
 ### Probe result (2026-12-07, operator-reported)
 
@@ -197,11 +210,23 @@ as `IN:EQISIN:<ISIN>` (ASK being the one unresolved row), and the 2026-12-07 suc
 for 64 of 65 rows the packages' `issuerId` is **not** the governed issuer ID, even though `securityId` and
 `listingId` match exactly.
 
-The successor's `drift 0` claim is therefore true *against its declared source* and does not mean the successor's
-issuer IDs equal the governed set's. Closing this is a decision, not a correction: either keep the successor
-faithful to the frozen record and carry this paragraph as the stated limitation, or regenerate it with the CIN keys
-this probe supplies — which would report 64 key-basis re-expressions where it now reports 0 drift, and needs to be
-labelled as such so it cannot be read as 64 identity regressions. **Neither has been done.**
+**Closed by regenerating the successor against the governed keys.** The successor now takes its issuer IDs from
+`evidence/governed-issuer-key-basis-2026-12-07/probe-isin-to-issuer-2026-12-07.json`, transcribed from this probe and
+pinned by `tests/investment/governedIssuerKeyBasis.test.ts`. Every one of its 65 `issuerId` values is now an ID the
+governed set actually carries, and the drift report was split so the two kinds of change can never be confused:
+
+| | |
+|---|---|
+| Rows whose `issuerId` differs from the frozen record | **64 of 65** — 63 previously-resolved rows re-expressed
+(frozen `IN:EQISIN:<ISIN>` → governed `IN:CIN:<CIN>`) plus ASK, which the frozen record left unresolved and which is
+the row this correction exists for |
+| Rows keeping the frozen issuer ID | **1** — Bank of Baroda, whose governed key *is* `IN:EQISIN:INE028A01039` |
+| Resolution drift | **0** — same security, same listing, same state, same resolution basis for every previously
+resolved row |
+| Resolution changes | **1** — ASK, `AMBIGUOUS_LISTING` → `IN:BSE:544022:B:EQUITY`, the accepted correction |
+
+The frozen predecessor is untouched: it keeps its `IN:EQISIN:` keys and remains byte-identical to its
+`SHA256SUMS.txt`. A key-basis re-expression is recorded here as exactly that, never as an identity regression.
 
 ## 5. The successor package
 
@@ -217,31 +242,64 @@ certified sector data, so they are deliberately not named `eligible-roster.json`
 | Resolved | **65** |
 | Unresolved | **0** |
 | ASK | `RESOLVED` → `IN:BSE:544022:B:EQUITY` (basis `ISIN`, no variant used) |
-| Identity drift vs the frozen record | **0** of the 64 previously-resolved rows |
-| Changed rows | exactly 1 — ASK |
+| Resolution drift vs the frozen record | **0** of the 64 previously-resolved rows |
+| Resolution changes | exactly 1 — ASK |
+| Rows whose `issuerId` differs from the frozen record | **64** — 63 key-basis re-expressions + ASK (null → governed key) |
+| Rows keeping the frozen `issuerId` | **1** — Bank of Baroda, whose governed key is the equity-ISIN form |
+| Issuer keys | **64 `IN:CIN:`, 1 `IN:EQISIN:`** — the governed mix, every ID taken from the governed set |
+| `rosterLabel` | names `w12-order8-identity-handoff-2026-12-06` **and** says it is a reconstruction |
+
+**Issuer key basis.** The package no longer invents `IN:EQISIN:<ISIN>` keys. It reads
+`evidence/governed-issuer-key-basis-2026-12-07/probe-isin-to-issuer-2026-12-07.json` — the ISIN → `issuerId`
+mapping of the governed set, transcribed from the 131/131 read-only probe (§4c) — and the generator refuses to run
+if any of the 65 ISINs is missing from it. The drift report separates *resolution drift* (substance: security,
+listing, state — must be 0) from *key-basis re-expression* (form: the same row named by its governed CIN key), so
+the 64-row change is reported as what it is and cannot be read as 64 identity regressions. The frozen predecessor
+keeps its `IN:EQISIN:` keys untouched.
 
 **Limitation, stated plainly.** The revision-4/5 runtime roster
 (`H:\IIPS\runtime\iips-data\investment\identity`, rosterVersion `sha256:4baa4e59…e7199`, 2388
-issuers/securities/listings) is a host artifact and is not published in this repository. The successor's
-identity source set is therefore **reconstructed from the frozen package's own outcome record** — the
-`issuerId`/`securityId`/`listingId` each resolved row recorded — with the ASK listings added from the
-evidence in §2. Every rebuilt listing names its provenance in `sourceRef`; `effectiveFrom` is the sealed
-observation date, not a listing-history date.
+issuers/securities/listings) is a host artifact and is not published in this repository, and **the 2026-12-07
+publication did not touch it**. The successor's identity source set is therefore **reconstructed from the frozen
+package's own outcome record** for securities and listings — the `securityId`/`listingId` each resolved row
+recorded — with issuer IDs from the governed `C:` set and the ASK listings from the evidence in §2. Every rebuilt
+listing names its provenance in `sourceRef`; `effectiveFrom` is the sealed observation date, not a listing-history
+date, except ASK's BSE listing, which carries the owner-supplied `2023-11-15`.
 
-What that means: the package proves the **resolver behaviour** (including ASK → BSE) and that the
-correction moved exactly one row. It does **not** independently re-prove roster coverage of the 65 ISINs
-against a governed roster.
-
-The run in §4c narrows this. The governed set that was actually published holds **65 issuers / 65 securities
-/ 66 listings** — the same scale as this package — so a roster-sourced regeneration from
-`C:\iips-data\investment\identity` is now possible and is the natural next step; it has not been run. It
-also shows the record's own 2,388-issuer roster is a *different* set under a different data root, so a
-regeneration from `C:` would prove coverage of that set, not of the 2,388 one.
+What that means: the package proves the **resolver behaviour** (including ASK → BSE), that the correction moved
+exactly one row, and that its issuer IDs are governed ones. It does **not** re-resolve the 65 holdings *from* the
+governed roster — that needs the generator run against `C:\iips-data\investment\identity`, which is not in this
+repository and has not been done.
 
 ## 6. Not claimed
 
-- No host execution, no roster-sourced resolution, no W15 package published outside this repository.
+- **No host execution by Arena.** The publication and the probe in §4c are operator-reported; the governed
+  directory is not in this repository and nothing here was run against it.
+- No roster-sourced re-resolution of the 65 holdings from the governed set (§5), and no observation of, or claim
+  about, the 2,388-issuer runtime roster under `H:\IIPS\runtime\…`.
 - No change to D4-c sets, the W12 variant mechanism, the W10/W11 scripts, `seriesVariants` semantics, or
   any NSE-only behaviour.
 - `IN:BSE:544022:EQ:EQUITY` is not emitted; the P7 record stating `EQ` remains a preserved, conflicting
   source record.
+- The published host set's `rosterLabel` still names the scratch source directory (§4c, fact 2). It was **not**
+  republished to change it; only the package's own label carries the lineage.
+
+## 7. Operative identity set — scope and the remaining integration dependency
+
+Two identity sets exist on the host and they are not the same artifact.
+
+| Set | Path | Scale | Status after 2026-12-07 |
+|---|---|---|---|
+| Governed `C:` set | `C:\iips-data\investment\identity` | 65 issuers / 65 securities / **66** listings / 0 actions | **Operative for the bounded ASK/W15 correction.** Carries the appended BSE listing; read by the 131/131 probe |
+| Runtime `H:` roster | `H:\IIPS\runtime\iips-data\investment\identity` | 2,388 issuers / securities / listings (revision 4/5, rosterVersion `sha256:4baa4e59…e7199`) | **Not modified, not probed, not verified** by any part of this work |
+
+The `C:` set is operative **for this correction** because it is the only set observed to meet the correction's
+precondition — ASK's CIN issuer and its NSE listing already present, so the change is one appended listing and
+nothing else — because it is the set the owner's own publish and verify commands targeted, and because its scale is
+the 65-holding scale the W15 package describes.
+
+**Remaining integration dependency.** Whether IRR's runtime reads the `C:` set or the `H:` roster is an owner
+decision this record does not make. If the runtime source is the `H:` roster, then ASK's BSE listing is **not** in the
+runtime identity set, and closing that needs the same correction applied there — a separate provisioning act against a
+set that has not been read, probed or modified here, and one that this work does not authorise. Until that is answered,
+the claim is scoped exactly: *ASK's BSE listing is published in `C:\iips-data\investment\identity`.*
