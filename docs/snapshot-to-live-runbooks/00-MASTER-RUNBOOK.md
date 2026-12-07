@@ -941,10 +941,12 @@ is authoritative.**
 ## 6aa. W04 D4-c contract suite and the full STL Pester suite on the Windows host (2026-12-07)
 
 Two host runs were supplied this round, followed by a captured environment. Everything in this section is
-**operator-reported**: Arena did not execute these Windows tests and did not re-read the host. The runs
-close the outstanding 43-It host re-run recorded in §6y and the PowerShell-parity skip that §6z recorded as
-Arena-unverifiable. They do **not** close §6z's own open item — which Pester version executed the W10 14/14
-run — and that remains unestablished rather than inferred.
+**operator-reported**: Arena did not execute these Windows tests and did not re-read the host. The supplied
+43-It paste answers §6y's request for a corrected-build re-run **as an operator-reported result**; its
+execution-time environment and its exact commit are not established (below). The PowerShell-parity skip
+that §6z recorded as Arena-unverifiable is closed, because that block spawns `powershell.exe` and so
+compares against the 5.1 engine whatever the runner. §6z's own open item — which Pester version executed
+the W10 14/14 run — remains unestablished rather than inferred.
 
 - **W04 D4-c listing-series contract (TypeScript, host) — 65 tests / 65 passed / 0 failed / 0 skipped /
   0 todo** (seven suites, 2.34 s): closed per-exchange sets (NSE `EQ, BE, BZ, N1, W1, SM, IT, MT`; BSE
@@ -997,15 +999,16 @@ run — and that remains unestablished rather than inferred.
   is established for that run. **Which version executed the W10 14/14 is not established**: the query was
   performed afterwards, and the module loaded at query time says nothing about the module that ran. It is
   not asserted in either direction.
-- **Earlier paste versus this follow-up — recorded, not silently reconciled.** An earlier attribution
-  paste from this host reported PowerShell **7.7.0 / `PSEdition` Core**; this follow-up establishes the
-  host baseline as **Windows PowerShell 5.1.26100.9818 / Desktop**. The 7.7.0 reading belongs to the query
-  shell that produced it, not to the documented baseline. Both pastes are preserved as supplied.
-- **Withdrawal on this evidence.** The first version of this section cautioned that the 43/43 might be "a
-  PowerShell 7 result" that does not exercise the 5.1-only `Write-Output -NoEnumerate` defect §6x is about.
-  With the baseline at 5.1 Desktop that caution does not apply: the 43/43 exercises the 5.1 code paths
-  (`Read-StlJson`, `P0b`) and §6y's outstanding re-run is satisfied **as operator-reported**. It remains
-  operator-reported, not Arena-executed.
+- **PowerShell version — a later capture is not execution evidence.** The 5.1.26100.9818 / `Desktop`
+  values in the table were captured **during this follow-up**, not by either run. The one earlier paste
+  from this host reported **7.7.0 / `PSEdition` Core**. Both readings belong to the shells that produced
+  them, and neither establishes the PowerShell version that executed the D4-c 65/65 or the 43/43.
+  **Pester 5.7.1 is established for the 43/43 run** by its own output; **the execution-time PowerShell
+  version for that run is unconfirmed**, so the **5.1-specific 43-It re-run is not conclusively
+  satisfied** and the 43/43 stands as an operator-reported result only. The caution that it might be a
+  PowerShell 7 result is therefore **not withdrawn — it is undetermined**. The one exception is the D4-c
+  parity block, whose own source spawns `powershell.exe` on win32, so the engine it compared against is
+  5.1 by construction.
 - **The checkout was not pristine.** `git status --porcelain` reported
   `?? evidence/real-issuer/W11-DJ-IDENTITY-03/` and `?? host-verification-20261207-165308.txt`. Untracked
   paths cannot alter tracked code, so the code under test is unchanged by them — but the tree was not
@@ -1013,8 +1016,9 @@ run — and that remains unestablished rather than inferred.
   16:53:08) is presumably the capture of these runs and is **unpublished**;
   `evidence/real-issuer/W11-DJ-IDENTITY-03/` has **no repository record** — the string `DJ-IDENTITY`
   appears nowhere in this repository, and `evidence/` is otherwise a tracked tree.
-- **Still not supplied:** the exact command line of either run; the identity and disposition of the two
-  untracked paths; a timestamped capture of the working tree at each run.
+- **Still not supplied:** the exact command line of either run; the execution-time PowerShell version of
+  the 43/43 and W10 runs; the identity and disposition of the two untracked paths; a timestamped capture
+  of the working tree at each run.
 
 - **Not claimed:** no W10 execution, qualification outcome, evidence-package, manifest or hash
   verification. W10 qualification remains `NOT SUFFICIENT` (53/115 authorized) and W11 actual execution
