@@ -941,7 +941,10 @@ is authoritative.**
 ## 6aa. W04 D4-c contract suite and the full STL Pester suite on the Windows host (2026-12-07)
 
 Two host runs were supplied this round. Both are **operator-reported**: Arena did not execute them and
-did not re-read the host. Between them they close the two verification gaps left open by §6y and §6z.
+did not re-read the host. Between them they close the outstanding 43-It host re-run recorded in §6y and
+the PowerShell-parity skip that §6z recorded as Arena-unverifiable. They do **not** close §6z's own open
+item — the build numbers behind the W10 14/14 run — which the runner-identification bullet below only
+partly addresses.
 
 - **W04 D4-c listing-series contract (TypeScript, host) — 65 tests / 65 passed / 0 failed /
   0 skipped / 0 todo** (seven suites, 2.34 s): closed per-exchange sets (NSE `EQ, BE, BZ, N1, W1, SM,
@@ -953,10 +956,14 @@ did not re-read the host. Between them they close the two verification gaps left
   **ran and passed** (`the script function and the contract agree on every exchange/series
   combination`, 660 ms), so the JS↔PowerShell parity is now verified on a real host; the Arena skip is
   no longer the last word on it. The 65-holding row check also re-confirms that ASKAUTOLTD's broker
-  `B` is **not** an NSE series and is admitted only through the Order 7 declaration.
+  `B` is **not** an NSE series and that the per-exchange sets must not admit it. Admission through the
+  W12 Order 7 listing declaration is a **separate** guarantee, verified by `listingSeriesVariant.test.ts`
+  in Arena — this host run covers only the refusal, not the declaration path.
 - **Full STL Pester suite (host) — 43 discovered / 43 passed / 0 failed / 0 skipped**
-  (`Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1`, run from
-  `C:\tmp\iips-review-recovered`, **Pester v5.7.1**, 8.17 s). This is the "separate paste of the
+  (run from `C:\tmp\iips-review-recovered` under **Pester v5.7.1**, 8.17 s). The pasted output does not
+  include the command line; the documented form per §7 is
+  `Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed`, and the
+  exact invocation is to be confirmed. This is the "separate paste of the
   corrected-build host Pester re-run (43 Its)" left outstanding in §6y. It includes
   `P0b: STL-HELPERS.psm1 imports and exports every one of the 32 shared helpers` — the same
   module-import path §6z relies on. Note that the 43-test package suite is a **different file** from
@@ -965,12 +972,27 @@ did not re-read the host. Between them they close the two verification gaps left
   `C:\Program Files\WindowsPowerShell\Modules\Pester\3.4.0`, and the pasted runs execute under
   **Pester v5.7.1**. §6z's W10 14/14 line was pasted without a version; the version of that specific
   run remains unstated.
-- **Not established by these pastes — both remain open:**
+- **Not established by these pastes — open:**
   (a) the **commit checked out for either run** — the suite path is `C:\tmp\iips-review-recovered` but
   no `git rev-parse HEAD` accompanied the output, so neither run is bound to `main@1aa833b2`;
-  (b) the **Windows PowerShell version** (`$PSVersionTable.PSVersion`).
-  Exact next action: paste `git rev-parse HEAD` and `$PSVersionTable.PSVersion` from the same shell,
-  which binds both runs to a commit and completes the record.
+  (b) the **Windows PowerShell version** (`$PSVersionTable.PSVersion`);
+  (c) the **exact command line** of either run, and their **UTC timestamps**;
+  (d) the **Pester version used for the W10 run** in §6z (the 5.7.1 above is the 43-test run).
+  Exact next action — supply the following from the same checkout and shell, alongside each run:
+
+  - `git rev-parse HEAD` (full SHA, for both runs);
+  - `git status --porcelain` — proof the tree was clean, which `HEAD` alone does not establish;
+  - `git log -1 --format='%H %cI'` plus the UTC start/finish time of each run;
+  - the exact command line used for each run (for the TypeScript run: file-scoped
+    `npx tsx --test tests/investment/listingSeriesExchangeContract.test.ts`, or something else?);
+  - `$PSVersionTable.PSVersion.ToString()` with `$PSVersionTable.PSEdition`;
+  - the Pester version actually imported for each Pester run (the 43-test run and §6z's W10 run);
+  - `node -v`, since the TypeScript run is Node/tsx-gated;
+  - `(Get-Command powershell).Source` — the parity block spawns `powershell.exe` on Windows, so the
+    host executable it actually compared against should be named.
+
+  Any one paste covering these binds both runs to a commit and an environment.
+
 - **Not claimed:** no W10 execution, qualification outcome, evidence-package, manifest or hash
   verification. W10 qualification remains `NOT SUFFICIENT` (53/115 authorized) and W11 actual
   execution remains prohibited. Nothing here authorizes the deferred decisions — BSE row emission
