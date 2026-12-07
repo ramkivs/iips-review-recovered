@@ -942,8 +942,9 @@ is authoritative.**
 
 Two host runs were supplied this round, followed by a captured environment. Everything in this section is
 **operator-reported**: Arena did not execute these Windows tests and did not re-read the host. The supplied
-43-It paste answers §6y's request for a corrected-build re-run **as an operator-reported result**; its
-execution-time environment and its exact commit are not established (below). The PowerShell-parity skip
+43-It paste answers §6y's request for a corrected-build re-run **as an operator-reported result**; the
+**version-attributed re-run** below puts both suites on a Windows PowerShell 5.1 host under Pester 5.7.1,
+while the *original* pastes carry no execution-time version and no exact commit (below). The PowerShell-parity skip
 that §6z recorded as Arena-unverifiable is closed, because that block spawns `powershell.exe` and so
 compares against the 5.1 engine whatever the runner. §6z's own open item — which Pester version executed
 the W10 14/14 run — remains unestablished rather than inferred.
@@ -981,7 +982,7 @@ the W10 14/14 run — remains unestablished rather than inferred.
 | PowerShell version | **5.1.26100.9818** |
 | PowerShell edition | **Desktop** |
 | Pester available | **5.7.1**, **3.4.0** |
-| Pester loaded when queried | **3.4.0** |
+| Pester loaded when queried | **3.4.0** (interactive shell; the `powershell.exe` child resolved **5.7.1**) |
 | Node (captured at follow-up) | v24.14.0 |
 
 - **Commit attribution — bounded by what was captured.** The HEAD above is the checkout HEAD captured
@@ -994,21 +995,30 @@ the W10 14/14 run — remains unestablished rather than inferred.
   `044dfa03`, `STL-HELPERS.psm1` `c55c760c`, `listingSeriesExchangeContract.test.ts` `ace9d24a`,
   `contracts/ids.ts` `d290bf97` (`git diff c415871f main` is this runbook only). The results are
   consistent with either checkout; they are not pinned to one.
-- **Version attribution — bounded.** Both Pester **5.7.1** and **3.4.0** are installed, and **3.4.0 was
-  the module loaded when queried**. The 43/43 run names Pester v5.7.1 in its own output, so that version
-  is established for that run. **Which version executed the W10 14/14 is not established**: the query was
-  performed afterwards, and the module loaded at query time says nothing about the module that ran. It is
-  not asserted in either direction.
-- **PowerShell version — a later capture is not execution evidence.** The 5.1.26100.9818 / `Desktop`
-  values in the table were captured **during this follow-up**, not by either run. The one earlier paste
-  from this host reported **7.7.0 / `PSEdition` Core**. Both readings belong to the shells that produced
-  them, and neither establishes the PowerShell version that executed the D4-c 65/65 or the 43/43.
-  **Pester 5.7.1 is established for the 43/43 run** by its own output; **the execution-time PowerShell
-  version for that run is unconfirmed**, so the **5.1-specific 43-It re-run is not conclusively
-  satisfied** and the 43/43 stands as an operator-reported result only. The caution that it might be a
-  PowerShell 7 result is therefore **not withdrawn — it is undetermined**. The one exception is the D4-c
-  parity block, whose own source spawns `powershell.exe` on win32, so the engine it compared against is
-  5.1 by construction.
+- **Version-attributed re-run — 2026-12-07, 12:37:06Z to 12:39:50Z.** Issued from a **PowerShell 7.7.0 /
+  `PSEdition` Core** interactive shell as
+  `powershell.exe -NoProfile -Command "cd C:\tmp\iips-review-recovered; (Get-Module Pester -ListAvailable | Select-Object -First 1).Version; Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed; Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS-W10.Tests.ps1 -Output Detailed; Get-Date -Format o"`,
+  so **both suites executed inside the Windows PowerShell 5.1 host** (`powershell.exe` from
+  `%SystemRoot%\System32\WindowsPowerShell\v1.0\`, captured earlier via `(Get-Command powershell).Source`),
+  with **Pester 5.7.1** resolved *inside that child* (its first output line is the 5.7.1 version table).
+  Results: `STL-SCRIPTS.Tests.ps1` **43 discovered / 43 passed / 0 failed / 0 skipped** in 5.99 s;
+  `STL-SCRIPTS-W10.Tests.ps1` **14 discovered / 14 passed / 0 failed / 0 skipped** in 1.47 s. HEAD
+  `c415871f` and `git status --porcelain` were captured at 12:37:06Z, immediately before the run, and the
+  tree state was unchanged at finish (the same two untracked paths). Still **operator-reported**.
+  This is the run that puts a **5.1-specific 43-It re-run** and a **version-attributed W10 14/14** on
+  record; the original pastes in the two bullets above were not captured that way.
+- **Bounded readings that this does not retroactively fix.** The `5.1.26100.9818 / Desktop` values in the
+  table and the **7.7.0 / Core** reading from the earlier paste are both *shell* readings: 7.7.0 was the
+  interactive shell, 5.1 the child the suites ran in. Neither tells us the version that executed the
+  **D4-c 65/65** or the **original 43/43** paste, and neither identifies their commit — those remain
+  **evidence-unconfirmed**. The **W10 14/14 reported in §6z** is in the same position: it is now
+  *corroborated* by the version-attributed 14/14 above, but its own execution-time Pester and PowerShell
+  versions are still not retro-attributed. The D4-c parity block is independently 5.1 by construction,
+  because its own source spawns `powershell.exe` on win32.
+- **One formality open on the re-run.** `$PSVersionTable` was not printed *inside* the `powershell.exe`
+  child; PS 5.1 there is established by the **binary** (`powershell.exe`, which is the 5.1 host) and by
+  the Pester 5.7.1 module it resolved, not by a version string emitted in that child. Printing
+  `$PSVersionTable.PSVersion` from inside the same child would close it.
 - **The checkout was not pristine.** `git status --porcelain` reported
   `?? evidence/real-issuer/W11-DJ-IDENTITY-03/` and `?? host-verification-20261207-165308.txt`. Untracked
   paths cannot alter tracked code, so the code under test is unchanged by them — but the tree was not
@@ -1016,9 +1026,9 @@ the W10 14/14 run — remains unestablished rather than inferred.
   16:53:08) is presumably the capture of these runs and is **unpublished**;
   `evidence/real-issuer/W11-DJ-IDENTITY-03/` has **no repository record** — the string `DJ-IDENTITY`
   appears nowhere in this repository, and `evidence/` is otherwise a tracked tree.
-- **Still not supplied:** the exact command line of either run; the execution-time PowerShell version of
-  the 43/43 and W10 runs; the identity and disposition of the two untracked paths; a timestamped capture
-  of the working tree at each run.
+- **Still not supplied:** the exact command line and timestamps of the **original** D4-c and 43/43 pastes
+  (the re-run above supplies its own); `$PSVersionTable` from inside the child shell; the identity and
+  disposition of the two untracked paths.
 
 - **Not claimed:** no W10 execution, qualification outcome, evidence-package, manifest or hash
   verification. W10 qualification remains `NOT SUFFICIENT` (53/115 authorized) and W11 actual execution
