@@ -1,7 +1,7 @@
 # W12 — Eligible-roster proposal reconciled against the published IPD governed overlay (2026-12-06)
 
 **Branch:** `arena/89059f91-iips-review-recovered` · **Starting HEAD:** `67d775a2fce01c7ac608c9b5b503a969c7539194` (verified at task start) · **Authorized:** W12 Orders 3 & 4 (inventory + reconciliation pass; not read-only).
-**Companions:** `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.{json,md}` (§13) · `docs/integration/W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md` (NEW, IRR-side read-only ODR pointer) · `docs/integration/W12-ODR-GROUP1-IRR-COMPLETION-2026-12-06.md` (§6) · `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` (status addendum) · tracker §16.390.
+**Companions:** `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.{json,md}` (§13) · `docs/integration/W12-ODR-GROUP1-IPD-REFERENCE-2026-12-06.md` (NEW, IRR-side read-only ODR pointer) · `docs/integration/W12-ODR-GROUP1-IRR-COMPLETION-2026-12-06.md` (§6) · `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` (status addendum) · tracker §16.402.
 
 **Authorization boundary respected:** commit + push on `arena/89059f91-iips-review-recovered` only. No IPD file was written, no IPD master modification was attempted, no installation/provisioning was run, no status was flipped. The overlay and ODR were consumed **read-only**.
 
@@ -32,7 +32,7 @@ The overlay itself carries: `summary.d05CinConflictsDetected = 65` (D05 was syst
 | `docs/integration/W12-ELIGIBLE-ROSTER-PROPOSAL-2026-12-06.md` | §13 addendum (supersession notice; 62 corrections; BANKBARODA/JPL/INFY; sector census 10/55; validation results). |
 | `docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` | Status addendum: item (b) now published & consumed read-only; what changed / what has not (install still blocked). |
 | `docs/integration/W12-ODR-GROUP1-IRR-COMPLETION-2026-12-06.md` | §6 addendum (ODR published + hash-verified; third pass summary). |
-| `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` | §16.390 appended. |
+| `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` | §16.402 appended (numbered §16.390 when written; renumbered at the 2026-12-07 merge of `main`). |
 | `docs/integration/W12-IPD-OVERLAY-RECONCILIATION-2026-12-06.md` | **NEW** (this report). |
 
 ## 3. All 65 reconciliation results (exactly-once, by overlay order)
@@ -140,7 +140,7 @@ Legend: **C** = CIN/issuer key corrected to the overlay; **U** = unchanged (owne
 
 ## 7. Updated W12 tracker pointer and next executable step
 
-- Tracker: `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` **§16.390** (appended in this pass).
+- Tracker: `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` **§16.402** (appended in this pass as §16.390; renumbered at the 2026-12-07 merge of `main`).
 - Next executable step (nothing before it is authorized): **on receipt of the owner acceptance act** for the W12 ODR Group 1 / overlay-reconciled proposal — run `provision-identity --preflight` (`--preflight`, no writes) against the operator-supplied identity source set derived from this proposal, and report the preflight output; `--execute` only under a separate explicit owner authorization. Until that act, W12 stays `PROPOSED` and the runtime remains unchanged. The remaining open items (55 null-sector rows under the governed classification process; IPD D05 master corrections; frontend verification) are tracked, not advanced.
 
 *2026-12-06 · IRR branch `arena/89059f91-iips-review-recovered` · consumes IPD commit `c9610856182cdff50a1d0d0b945947d33f7bfadb` read-only · no IPD modified · statuses PROPOSED · this pass authorizes nothing beyond reconciliation and publication of its records.*
@@ -170,6 +170,23 @@ Later on 2026-12-06 IPD published Order 7 ("w12(order-7): reconcile 6 special is
 
 **Conditions that must each hold before any 65/65 runtime claim (none satisfied yet):** (i) a W04 Mapping-2 export carrying the declared ASKAUTOLTD listing variant must be generated (three-file identity handoff — not generated, not authorized in this pass); (ii) `provision-identity --preflight` has not been run; (iii) the owner acceptance act is pending; (iv) the provisioned/installed identity bundle must load the declaration (`seriesVariants`) — frontend never run; (v) re-verification of the intake observation against the capture (binding digest changes flow from `seriesVariantUsed`); (vi) W20 gate stays blocked.
 
-**Statuses unchanged:** all 130 records `PROPOSED`; `approvalState: PROPOSED_PENDING_OWNER_REVIEW`. Dated 2026-12-06 records (§1 table, §8 addendum, tracker §16.391) retain their original values marked as consumed at the time; this §9 does not rewrite them.
+**Statuses unchanged:** all 130 records `PROPOSED`; `approvalState: PROPOSED_PENDING_OWNER_REVIEW`. Dated 2026-12-06 records (§1 table, §8 addendum, tracker §16.403) retain their original values marked as consumed at the time; this §9 does not rewrite them.
 
 **Exact remaining Order 8 prerequisites (in order, none authorized by this addendum):** (1) owner acceptance act for the overlay-reconciled proposal; (2) generation of the three-file `IIPS_INVESTMENT_IDENTITY_V1` identity handoff (roster/listing/corporate-actions) from the IPD Mapping-2 export, with the `FULL_UNIVERSE` vs `PORTFOLIO_SUBSET` delivery-scope decision recorded, carrying the ASKAUTOLTD `seriesVariants: ["B"]` declaration; (3) `provision-identity --preflight` (no writes) and review of the refusal list; (4) explicit `--execute` authorization, install and `--verify-only --probe`; (5) re-verification of the W15 ASKAUTOLTD row (and the 65-row probe) after installation; (6) IPD D05 master corrections (INFY CIN, RATEGAIN CIN population, GRAUWEIL marker) — IPD-owned and still open; (7) symbol-path permissive-fallback owner decision; (8) governed sector ratification for the 55 null rows; (9) frontend verification (`frontend/node_modules` absent).
+
+## Addendum — 2026-12-07 (IRR `main` @ `dfb3e915…`; merge reconciliation): Order 8 delivered IPD-side; IRR records receipt only
+
+Dated statements in this document that IPD is "not merged to `main`", that the three-file identity handoff
+"has not been generated" / "Orders 8–13 remain", and the requirement-list items phrased as "not authorized"
+were accurate **when written (2026-12-06)** and are superseded here — nothing above is rewritten.
+
+**Current state, read-only verified 2026-12-07:**
+
+- IPD **PR #269 merged 2026-12-07T17:40:53Z** as IPD `main` **`ade54a3e5fae883103362b3bbcd49df27a8b9610`**, carrying the W12 Order 1–8 commits including Order 7 (`d3a4e200c7a4…`) and Order 8 (**`d3ed592e4fc74a15e77275f5a1703bc90b754aee`**, 2026-12-06T16:50:20Z: listing-variant supplement + 65-holding handoff publication).
+- The three-file `IIPS_INVESTMENT_IDENTITY_V1` handoff **is generated and preserved in IPD** at `evidence/integration/w12-order8-identity-handoff-2026-12-06/`: scope **`PORTFOLIO_SUBSET`**, **65** holdings, status **`STAGED_FOR_IRR_PREFLIGHT_NOT_INSTALLED`**, mapping `IPD-IRR-IDENTITY-EXPORT-MAPPING-2`; manifest `IPD_W12_ORDER8_IDENTITY_HANDOFF_MANIFEST_V1` sha256 `e5c81b47079c203cbbd31c91d3f9479e4708c82980cb894dc500660d7d317c12`; three-file digests `2274784b…` (eligible-roster, 38,407 B, 65/65), `5bf86195…` (listing-map, 35,896 B, 65 entries, 1 `seriesVariants`), `d6bc14d1…` (corporate-actions, 70 B, 0 actions). The ASKAUTOLTD NSE `EQ` listing carries the declared `seriesVariants: ["B"]` in the handoff.
+- IRR records **RECEIPT only** — `evidence/w12-order8-identity-handoff-receipt-2026-12-07/` (merged to IRR `main` via PR #713, `dfb3e915…`). The bundle was **not** copied into IRR; no digest was recomputed here from IPD bytes beyond the read-only verification recorded in the receipt.
+- **Receipt ≠ preflight ≠ installation ≠ runtime acceptance.** `provision-identity --preflight` has **not** been run; no `--execute`, install, `--verify-only --probe` or runtime acceptance has been performed or authorized; W20 remains blocked; the published-set figures (65 / 66 listings) remain operator-reported. Order-8 delivery does **not** constitute the owner acceptance act: all 130 proposal records remain `PROPOSED` with `approvalState: PROPOSED_PENDING_OWNER_REVIEW`; the owner acceptance act remains the only authority for any status flip.
+- Where the "exact remaining Order 8 prerequisites" lists above number the steps, step (2)-style items (handoff from IPD Mapping-2 carrying the ASKAUTOLTD `seriesVariants: ["B"]` declaration, `PORTFOLIO_SUBSET` decision recorded) are **delivered IPD-side**; prerequisite (1) (owner acceptance act) remains pending and gates everything after it; prerequisites (3)+ (`--preflight`, `--execute`, install, verify, re-verification, D05 master corrections, symbol-path permissive-fallback decision, 55 null-sector ratification, frontend verification) remain **unauthorized and unexecuted**.
+- Tracker references written as §§16.390/16.391/16.392 in the 2026-12-06 records are renumbered **§16.402/§16.403/§16.404** in the 2026-12-07 merge reconciliation; references to main's own §16.400/§16.401 (Order-8 receipt correction) are unchanged.
+
+Order-7 remains distinct from Order-8 acceptance and ASK Automotive runtime claims; nothing in this addendum authorizes, executes or implies any of them.
