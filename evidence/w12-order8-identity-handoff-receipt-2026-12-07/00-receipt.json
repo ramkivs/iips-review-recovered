@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "IRR_W12_ORDER8_IDENTITY_HANDOFF_RECEIPT_V1",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T17:45:00Z",
+  "subject": "W12 Order-8 three-file identity handoff of 2026-12-06 (source of the governed C: identity set and the W15 successor lineage)",
+  "sourceRepository": "ramkivs/iips-production-market-data",
+  "sourceCommit": "d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+  "sourceCommitDateUtc": "2026-12-06T16:50:20Z",
+  "sourceBundlePath": "evidence/integration/w12-order8-identity-handoff-2026-12-06",
+  "repositoryBoundary": "The bundle lives in IPD only. IRR records RECEIPT of it here; it does NOT copy, vendor, regenerate or recreate the bundle, and no file under sourceBundlePath appears in this repository.",
+  "introducedOnIpdMainBy": {
+    "ipdPullRequest": 269,
+    "ipdMainMergeCommit": "ade54a3e5fae883103362b3bbcd49df27a8b9610",
+    "ipdMainMergedAtUtc": "2026-12-07T17:40:53Z",
+    "note": "The commit d3ed592e existed on IPD before the merge (branch arena/27be6d6d-iips-production-market-data); it became an ancestor of IPD main only at the PR #269 merge. Read-only verification was performed at ref d3ed592e and repeated at main; every file below is byte-identical in both refs."
+  },
+  "mappingVersion": "IPD-IRR-IDENTITY-EXPORT-MAPPING-2",
+  "deliveryScope": "PORTFOLIO_SUBSET",
+  "holdingCount": 65,
+  "status": "STAGED_FOR_IRR_PREFLIGHT_NOT_INSTALLED",
+  "manifest": {
+    "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/manifest.json",
+    "schemaVersion": "IPD_W12_ORDER8_IDENTITY_HANDOFF_MANIFEST_V1",
+    "generatedDate": "2026-12-06",
+    "sha256": "e5c81b47079c203cbbd31c91d3f9479e4708c82980cb894dc500660d7d317c12",
+    "byteLength": 4493,
+    "gitBlobSha": "cf182f02e25dcf0c3aa395d9f70a05fa9a35449d"
+  },
+  "handoffFiles": {
+    "identity/eligible-roster.json": {
+      "sha256": "2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b",
+      "byteLength": 38407,
+      "issuerCount": 65,
+      "securityCount": 65,
+      "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+      "gitBlobSha": "b9276aa7a4864f7ed01c8fa315693efac505333d"
+    },
+    "identity/listing-map.json": {
+      "sha256": "5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2",
+      "byteLength": 35896,
+      "entryCount": 65,
+      "entriesWithSeriesVariants": 1,
+      "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+      "gitBlobSha": "c326d8eebe6db8ea571a82fb6e4b332350973faf"
+    },
+    "identity/corporate-actions.json": {
+      "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
+      "byteLength": 70,
+      "actionCount": 0,
+      "schemaVersion": "IIPS_INVESTMENT_IDENTITY_V1",
+      "gitBlobSha": "3b0f1c8ee7ecec2915329d1eb4181a8abe33481e"
+    }
+  },
+  "supportingFiles": {
+    "provisioning-report.json": {
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/provisioning-report.json",
+      "sha256": "e01e963cb65c3ed7e7d47bb31a210538bb83e2c1972de9f1c3879bc3e9a069d0",
+      "byteLength": 10598,
+      "schemaVersion": "IPD_IRR_IDENTITY_SOURCE_EXPORT_V1",
+      "result": "PASS",
+      "identityFilesProduced": true,
+      "refusals": 0,
+      "incomplete": 0,
+      "acknowledgements": { "acceptedWithheld": 2, "acceptedUncovered": 0 },
+      "gitBlobSha": "194890bef96e2267dcf1918618716e0ced8f9a5b"
+    },
+    "scope-65-isins.txt": {
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/scope-65-isins.txt",
+      "sha256": "0f9dd16cb545eba862b10dd7c9e28008b0d5e049664af7e7649f0e99411b80c1",
+      "byteLength": 845,
+      "isinCount": 65,
+      "gitBlobSha": "f0d0caaca11be3d244a76d04b70ef33ef1c6aa09"
+    },
+    "README.md": {
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/README.md",
+      "sha256": "57f5261290343ebeccbd7e5ae9e69f6247d73deff59795455e6c0b43c190c8fa",
+      "byteLength": 2899,
+      "gitBlobSha": "ca7fc72e0d7ed2d317c70ef6e2288a4d259d10fb"
+    }
+  },
+  "irrProposalReference": {
+    "repository": "ramkivs/iips-review-recovered",
+    "branch": "arena/89059f91-iips-review-recovered",
+    "commit": "639f4a4f593e371f1f77760f8e999e8918bd7532",
+    "proposalFile": "docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json",
+    "proposalSha256": "bb06eead04e2dcdd3e5f17951b54ce76054ccb4e0b38884a0915bc8ddc822d0e",
+    "coreIdentityFieldDiffs": 0,
+    "verifiedAgainstLocalProposalFile": true,
+    "note": "The proposalSha256 recorded by the handoff manifest was recomputed locally against docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json and matches. The manifest names the proposal branch and commit, not this PR's branch; the proposal file itself is unchanged."
+  },
+  "issuerKeyBasis": {
+    "keyedByCin": 64,
+    "keyedByEquityIsin": 1,
+    "equityIsinKeyedIssuer": "Bank of Baroda IN:EQISIN:INE028A01039 (cin null in the export)",
+    "note": "Consistent with evidence/governed-issuer-key-basis-2026-12-07/ (64 CIN + 1 equity-ISIN) for the same 65 ISINs."
+  },
+  "authorityBoundary": "Generated and staged only. IPD's manifest states: IRR loader validation, provision-identity --preflight, --execute, installation, --verify-only, runtime probes, and activation were NOT executed. This receipt records exactly that state and does not advance it.",
+  "verification": {
+    "method": "Read-only fetch of the seven files at ref d3ed592e4fc74a15e77275f5a1703bc90b754aee via the GitHub contents API (raw accept header); SHA-256 and byte length recomputed locally and compared against manifest.json (handoffFiles, provisioningReport, scopeIsins) and the README.md table; the same fetch repeated at ref main after the PR #269 merge — all digests byte-identical. Git blob SHAs compared against the commit's file list.",
+    "verifiedAtUtc": "2026-12-07T17:38:00Z–2026-12-07T17:44:00Z",
+    "observedBy": "Arena (read-only; zero IPD writes, zero host writes, zero network calls to any non-GitHub host)",
+    "ipdWriteOperations": 0,
+    "notVerifiedHere": [
+      "The Windows host filesystem (C:\\iips-data) — never touched from this session; the 65/66-listing figures associated with the governed set remain operator-reported.",
+      "IRR runtime behaviour against the bundle — nothing was installed, provisioned or activated."
+    ]
+  },
+  "receiptMeaning": {
+    "preflightExecuted": false,
+    "installationPerformed": false,
+    "runtimeAcceptance": "NOT_RENDERED",
+    "activationPerformed": false,
+    "distinction": "Receipt means this repository can now name the exact bytes IRR would consume. It is not a preflight result, not an installation, not a runtime acceptance, and not an activation. Any of those is a separate, authorised act that has not happened."
+  },
+  "nonClaims": [
+    "No claim that the bundle was executed, installed, activated or runtime-accepted.",
+    "No claim that IRR vendored or recreated the bundle (repository boundaries — the bundle lives in IPD).",
+    "No claim that the W15 successor package is installable or resolved by the runtime.",
+    "No change to W12, W13, W14, W15, W18, W19 or IID stage status; roster remains PROPOSED with approvalState PROPOSED_PENDING_OWNER_REVIEW."
+  ]
+}

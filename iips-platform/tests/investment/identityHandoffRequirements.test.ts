@@ -3,16 +3,19 @@
  * the 2026-12-06 handoff.
  *
  * WHY THIS EXISTS. The governed three-file identity handoff of 2026-12-06 (the set whose roster label names
- * `w12-order8-identity-handoff-2026-12-06`) is a **host artifact**: `eligible-roster.json`,
- * `listing-map.json` and `corporate-actions.json` are not committed anywhere in this repository. Its bytes
- * therefore cannot be verified from here. What CAN be pinned is the requirement set itself — the rules the
- * provisioner, the loader and the W04 D4-c contract impose on any three-file set — and that is what this
- * suite does, using the only committed 65-holding three-file set as the exercised subject.
+ * `w12-order8-identity-handoff-2026-12-06`) is preserved in the IPD repository at commit
+ * `d3ed592e4fc74a15e77275f5a1703bc90b754aee` (merged to IPD `main` at `ade54a3e5fae883103362b3bbcd49df27a8b9610`
+ * on 2026-12-07T17:40:53Z via IPD PR #269). IRR records RECEIPT of it — pinned digests and a receipt evidence
+ * directory — and deliberately does **not** copy the bundle into this repository (repository boundaries). The
+ * requirement set itself — the rules the provisioner, the loader and the W04 D4-c contract impose on any
+ * three-file set — is what this suite exercises, using the only committed 65-holding three-file set as the
+ * subject.
  *
  * The subject here is the W15 successor's `identity-sources/`, which is explicitly a **stand-in**: it is a
  * reconstruction, it deliberately does not use the canonical file names, and passing this checklist says
- * nothing about the host handoff. The final test states that position as an assertion, so that depositing the
- * real bundle forces this suite to be updated rather than silently assumed verified.
+ * nothing about the real handoff's behaviour. The handoff's bytes are pinned by
+ * `evidence/w12-order8-identity-handoff-receipt-2026-12-07/` instead; the final tests assert that boundary and
+ * that receipt.
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -121,24 +124,66 @@ describe('Identity handoff requirements', () => {
     assert.doesNotMatch(label, /synthetic/i, 'a synthetic classification is refused by the provisioner and must never appear');
   });
 
-  test('the 2026-12-06 handoff bundle itself is NOT in the repository, so its bytes are unverified here', () => {
-    /* This assertion is deliberate and is meant to break when the bundle is deposited. Until then, no claim
-     * about the host handoff's bytes, names, sector data or corporate actions may rest on this repository. */
+  test('IRR records RECEIPT of the IPD handoff without vendoring its bytes (repository boundary)', () => {
+    /* The bundle lives in IPD (ramkivs/iips-production-market-data @ d3ed592e4fc74a15e77275f5a1703bc90b754aee,
+     * merged to IPD main as ade54a3e5fae883103362b3bbcd49df27a8b9610 on 2026-12-07T17:40:53Z). IRR must not
+     * copy or recreate it; the receipt evidence pins the digests instead. */
     const candidates = ['w12-order8-identity-handoff-2026-12-06', 'w12-order8', 'order-8'];
     for (const name of candidates) {
-      assert.equal(existsSync(join(EVIDENCE, name)), false, `unexpected handoff bundle ${name}: deposit it and update the W12 record`);
+      assert.equal(
+        existsSync(join(EVIDENCE, name)),
+        false,
+        `the IPD handoff bundle must not be vendored into IRR (found evidence/${name}): the receipt records digests, not bytes`,
+      );
     }
     for (const fileName of Object.values(IDENTITY_FILE_NAMES)) {
       assert.equal(
         existsSync(join(EVIDENCE, fileName)),
         false,
-        `${fileName} at the evidence root would be a second, uncoordinated handoff: deposit it under a dated bundle instead`,
+        `${fileName} at the evidence root would vendor the bundle or fork it: the receipt pins digests instead`,
       );
     }
+    assert.equal(
+      existsSync(join(EVIDENCE, 'integration', 'w12-order8-identity-handoff-2026-12-06')),
+      false,
+      'the IPD bundle path must not be copied under evidence/integration/ either',
+    );
     const keyBasis = JSON.parse(
       readFileSync(join(EVIDENCE, 'governed-issuer-key-basis-2026-12-07', 'probe-isin-to-issuer-2026-12-07.json'), 'utf8'),
     ) as { provenance: { limitation: string; kind: string } };
     assert.match(keyBasis.provenance.kind, /operator-reported/i, 'the only committed handoff-derived artifact declares its provenance');
     assert.match(keyBasis.provenance.limitation, /transcribed/i, 'and states that it is transcribed, not captured');
+  });
+
+  test('the receipt evidence pins the exact source commit, manifest and three-file digests, and asserts non-execution', () => {
+    const receipt = JSON.parse(
+      readFileSync(join(EVIDENCE, 'w12-order8-identity-handoff-receipt-2026-12-07', '00-receipt.json'), 'utf8'),
+    ) as {
+      schemaVersion: string;
+      sourceRepository: string;
+      sourceCommit: string;
+      deliveryScope: string;
+      holdingCount: number;
+      status: string;
+      manifest: { sha256: string };
+      handoffFiles: Record<string, { sha256: string }>;
+      receiptMeaning: { preflightExecuted: boolean; installationPerformed: boolean; activationPerformed: boolean; runtimeAcceptance: string };
+      authorityBoundary: string;
+    };
+    assert.equal(receipt.schemaVersion, 'IRR_W12_ORDER8_IDENTITY_HANDOFF_RECEIPT_V1');
+    assert.equal(receipt.sourceRepository, 'ramkivs/iips-production-market-data');
+    assert.equal(receipt.sourceCommit, 'd3ed592e4fc74a15e77275f5a1703bc90b754aee');
+    assert.equal(receipt.deliveryScope, 'PORTFOLIO_SUBSET');
+    assert.equal(receipt.holdingCount, 65);
+    assert.equal(receipt.status, 'STAGED_FOR_IRR_PREFLIGHT_NOT_INSTALLED');
+    assert.equal(receipt.manifest.sha256, 'e5c81b47079c203cbbd31c91d3f9479e4708c82980cb894dc500660d7d317c12');
+    assert.equal(receipt.handoffFiles['identity/eligible-roster.json']?.sha256, '2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b');
+    assert.equal(receipt.handoffFiles['identity/listing-map.json']?.sha256, '5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2');
+    assert.equal(receipt.handoffFiles['identity/corporate-actions.json']?.sha256, 'd6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd');
+    assert.equal(receipt.receiptMeaning.preflightExecuted, false, 'receipt is not a preflight');
+    assert.equal(receipt.receiptMeaning.installationPerformed, false, 'receipt is not an installation');
+    assert.equal(receipt.receiptMeaning.activationPerformed, false, 'receipt is not an activation');
+    assert.equal(receipt.receiptMeaning.runtimeAcceptance, 'NOT_RENDERED');
+    assert.match(receipt.authorityBoundary, /NOT executed/i, 'the boundary records that preflight/install were not executed');
   });
 });
