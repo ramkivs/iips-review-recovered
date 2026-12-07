@@ -1,7 +1,7 @@
 # W05 Principal Acceptance Record — bounded personal non-production scope
 
 **Record date:** 2026-11-23 (this review session; source timestamps are preserved as supplied below)
-**Authoritative status:** **W05 COMPLETE — ACCEPTED**
+**Authoritative status:** **W05 COMPLETE — ACCEPTED** — re-affirmed **ACCEPTED / COMPLETE** on 2026-12-06 by explicit owner direction on the published verification (PR #705 merged `8024b0d3`); see "Status update — 2026-12-06" at the end of this record. The 2026-11-23 decision, scope, waivers and limitations below are preserved verbatim.
 **Scope:** strictly single-user, locally hosted, non-production application for the Principal's personal use.
 
 ## Principal decision
@@ -32,3 +32,22 @@ The 2026-11-29 dossier/checker records remain as historical evidence and are not
 The repository records the W05 publication as dated 2026-11-29 and PR #670 as merged 2026-12-02. Those timestamps are later than the 2026-11-23 session date used for this acceptance record. They are retained verbatim and were not independently time-reconciled; the remote refs and publication contents are present. This chronology qualification does not change the Principal's stated acceptance, and no date has been fabricated or edited to reconcile it.
 
 This W05 disposition changes no other work-item status. W06, W13, W15, and W17 remain unchanged. The acceptance is limited to the stated single-user personal non-production scope; no redistribution or live-market qualification is granted.
+
+## Status update — 2026-12-06: ACCEPTED / COMPLETE re-affirmed on the published verification
+
+By explicit owner direction given on 2026-12-06, W05 is recorded as **ACCEPTED / COMPLETE**. The acceptance stands on the 2026-11-23 Principal decision above and on the verification completed and published since that date; **no new evidence package was created, no further testing was requested or run, and no completed W05 activity was reopened for this update.** The bounded single-user personal non-production scope, the explicit waivers and every limitation recorded above remain in force unchanged.
+
+**Publication confirmed.** IRR PR [#705](https://github.com/ramkivs/iips-review-recovered/pull/705) **MERGED** into `main` by `ramkivs` at `2026-12-06T06:45:44Z`, merge commit `8024b0d324e0`; its two commits — `bd46f7f6` (test-G correction, `iips-platform/tests/investment/w05Step1Capture.test.ts` only) and `d8a22c12` (correction record, evidence bundle, tracker §16.393) — are both ancestors of `main` (`git merge-base --is-ancestor`, 2026-12-06). No production code was changed by the correction (`tools/windows/W05-SCRIPT-HELPERS.psm1` blob `451dd93b` unchanged).
+
+| Verification item | Result | Published source |
+|---|---|---|
+| Windows Pester verification (`tools/windows/W05-SCRIPTS.Tests.ps1`) | **52/52 PASS — owner-reported** (2026-12-06). No Pester transcript is published in the repository; the committed file at `8024b0d3` statically contains 58 `It` blocks in 10 `Describe` blocks (no tags, no skips) and no committed revision contains exactly 52 — the figure is recorded as reported and is not reconciled against a committed artifact | owner statement, this session |
+| Step 1 capture test-G correction | merged through PR #705 (`8024b0d3`); commits `bd46f7f6`, `d8a22c12` on `main` | `gh pr view 705`; `main` ancestry |
+| W05 test file — `npx tsx --test tests/investment/w05Step1Capture.test.ts` | **11/11 PASS**, exit 0 (was 11 · 10 · 1 fail) | `evidence/integration/w05-step1-capture-test-g-correction-2026-12-06/platform-iid-w05Step1Capture-single.tap` |
+| Complete IID suite — `npm run test:iid` | **1,727/1,727 PASS**, 0 fail, exit 0 (was 1,726/1,727) | `…/platform-iid.tap` |
+| Platform regression suite — `npm test` | **678/678 PASS**, 0 fail, exit 0 | `…/platform-regression.tap` |
+| Mutation checks | **5/5** single-defect mutations of the helpers module detected by test G alone (direct read; wrong property name; carriage dropped; non-strict accessor; reason reverted); module restored to blob `451dd93b` after each | `…/test-g-mutation-proof.txt` |
+| Evidence bundle integrity | `SHA256SUMS` **6/6 OK** | `evidence/integration/w05-step1-capture-test-g-correction-2026-12-06/SHA256SUMS` |
+| Correction record / tracker | `docs/integration/W05-STEP1-CAPTURE-TEST-G-STRICT-MODE-ASSERTION-CORRECTION-2026-12-06.md`; tracker §16.393 (correction) and §16.394 (this acceptance update) | repository |
+
+**What this update does and does not change.** It discharges the single outstanding platform test failure (W19 §16.392 item (5)) and records the resulting W05 status. It does not establish a financial-coverage figure, verify additional source rights, or perform the manual review waived above; those limitations stand as written. No other work-item status changes — W12, W13, W14, W18 and W19 are unchanged, and W19 remains OPEN / NOT ACCEPTED on its own IPD-owned items.

@@ -209,7 +209,13 @@ export interface ListingMapEntry {
   readonly issuerId: string;
   readonly exchange: string;
   readonly symbol: string;
+  /** Canonical series for `exchange` — the value the closed, per-exchange vocabulary admits. */
   readonly series: string;
+  /**
+   * VERBATIM raw source series/group token, present only when normalization changed it (for example a
+   * BSE export's `'B '` for canonical `B`). Provenance only: nothing resolves against this field.
+   */
+  readonly rawSeries?: string;
   readonly instrumentType: string;
   readonly effectiveFrom: string;
   readonly effectiveTo: string | null;
@@ -218,10 +224,14 @@ export interface ListingMapEntry {
    * Broker-observation series variants of THIS listing's governed series, declared only by an
    * owner-authorized special treatment (e.g. ASKAUTOLTD NSE `EQ` with broker-reported `:B` — ODR
    * D5). An observation carrying one of these variants resolves to this listing via an explicit,
-   * audited matching rule (see resolver) — never as an implicit `EQ`/`BE` interchange. Variant
-   * members are NOT restricted to the governed `LISTING_SERIES` vocabulary; they exist precisely
-   * because brokers emit symbols outside it. A listing with no declared variants never matches a
-   * variant observation.
+   * audited matching rule (see resolver) — never as an implicit `EQ`/`BE` interchange.
+   *
+   * Since W04 D4-c the governed vocabulary is PER EXCHANGE: `B` is a governed **BSE** series and is
+   * never a governed **NSE** series, so ASK's governed NSE `EQ` listing may still admit an observed
+   * `B` only through a declaration like this one. Variant membership is therefore NOT limited to
+   * (nor derived from) the governed sets — a variant is admissible when it is 1-4 alphanumerics,
+   * differs from the listing's own series and is not duplicated. A listing with no declared
+   * variants never matches a variant observation.
    */
   readonly seriesVariants?: readonly string[];
 }

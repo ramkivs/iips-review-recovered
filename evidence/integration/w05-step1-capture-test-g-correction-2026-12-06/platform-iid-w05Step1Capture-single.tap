@@ -1,0 +1,91 @@
+TAP version 13
+# Subtest: W05 Step 1 capture corrections are pinned, and the pinning is real
+    # Subtest: every defect detector fires on the exact pinned-defect shapes (non-vacuous)
+    ok 1 - every defect detector fires on the exact pinned-defect shapes (non-vacuous)
+      ---
+      duration_ms: 0.883712
+      type: 'test'
+      ...
+    # Subtest: A — the stored identity comes from the served securityIdentity.securityId field, never inferred
+    ok 2 - A — the stored identity comes from the served securityIdentity.securityId field, never inferred
+      ---
+      duration_ms: 4.540108
+      type: 'test'
+      ...
+    # Subtest: B — census rows are scoped to the target portfolio; other portfolios are excluded and recorded
+    ok 3 - B — census rows are scoped to the target portfolio; other portfolios are excluded and recorded
+      ---
+      duration_ms: 0.428675
+      type: 'test'
+      ...
+    # Subtest: C — the real portfolio revision is projected and recorded, never fabricated
+    ok 4 - C — the real portfolio revision is projected and recorded, never fabricated
+      ---
+      duration_ms: 0.460331
+      type: 'test'
+      ...
+    # Subtest: D — every JSON file Step 1 writes is UTF-8 without BOM, never Set-Content
+    ok 5 - D — every JSON file Step 1 writes is UTF-8 without BOM, never Set-Content
+      ---
+      duration_ms: 0.382498
+      type: 'test'
+      ...
+    # Subtest: the extraction and write helpers keep the mandatory coding rules
+    ok 6 - the extraction and write helpers keep the mandatory coding rules
+      ---
+      duration_ms: 5.318137
+      type: 'test'
+      ...
+    1..6
+ok 1 - W05 Step 1 capture corrections are pinned, and the pinning is real
+  ---
+  duration_ms: 13.028576
+  type: 'suite'
+  ...
+# Subtest: W05 Step 1 capture — contract v2 (2026-11-28): baseline vs current census, resolver-state carriage, provenance
+    # Subtest: E — the historical W04 baseline is recorded, never the pass/fail bar
+    ok 1 - E — the historical W04 baseline is recorded, never the pass/fail bar
+      ---
+      duration_ms: 1.553145
+      type: 'test'
+      ...
+    # Subtest: F — category counts are asserted only with a category source; never derived from resolver state
+    ok 2 - F — category counts are asserted only with a category source; never derived from resolver state
+      ---
+      duration_ms: 2.323656
+      type: 'test'
+      ...
+    # Subtest: G — stored identity and resolver state travel side by side, divergence recorded
+    ok 3 - G — stored identity and resolver state travel side by side, divergence recorded
+      ---
+      duration_ms: 1.530436
+      type: 'test'
+      ...
+    # Subtest: H — the served revision is cross-checked against the authoritative portfolio route
+    ok 4 - H — the served revision is cross-checked against the authoritative portfolio route
+      ---
+      duration_ms: 0.560308
+      type: 'test'
+      ...
+    # Subtest: I — transport provenance surfaces the git exit code, stderr and safe.directory
+    ok 5 - I — transport provenance surfaces the git exit code, stderr and safe.directory
+      ---
+      duration_ms: 0.275549
+      type: 'test'
+      ...
+    1..5
+ok 2 - W05 Step 1 capture — contract v2 (2026-11-28): baseline vs current census, resolver-state carriage, provenance
+  ---
+  duration_ms: 6.706436
+  type: 'suite'
+  ...
+1..2
+# tests 11
+# suites 2
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 146.24347
+exit_code=0
