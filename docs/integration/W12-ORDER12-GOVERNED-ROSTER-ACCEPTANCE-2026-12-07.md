@@ -67,6 +67,12 @@ The IRR-side proposal (`docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06
 
 ## 7. Next step
 
-The next step in the recorded sequence is **D6 — runtime installation of the accepted roster** under `<IIPS_DATA_DIR>/investment/identity` via the provisioning CLI, `replace-all`, with rollback. **It is not authorised and not performed.** No other order name, step or authorisation requirement is invented by this record.
+The next step in the recorded sequence is **D6 — runtime installation of the accepted roster** under `<IIPS_DATA_DIR>/investment/identity` via the provisioning CLI, `replace-all`, with rollback.
+
+> **Update (2026-12-07): D6 is now authorised and prepared, still not executed.** See
+> `W12-D6-RECONCILIATION-AND-INSTALLATION-RUNBOOK-2026-12-07.md` and `evidence/w12-d6-2026-12-07/`. The installation
+> source is these accepted bytes **composed** with the separately accepted ASK Automotive BSE listing
+> (`IN:BSE:544022:B:EQUITY`), because a bare replace-all would delete an accepted listing; the accepted source itself is
+> unchanged. No other order name, step or authorisation requirement is invented by this record.
 
 **Machine-readable record:** `evidence/w12-order11-12-2026-12-07/01-order12-acceptance-record.json`.

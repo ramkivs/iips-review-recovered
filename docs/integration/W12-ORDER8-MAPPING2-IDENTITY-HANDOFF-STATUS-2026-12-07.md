@@ -150,8 +150,10 @@ here would duplicate the authority artefact and is not done.
    `seriesVariants: ["B"]` resolution passed.
 3. ~~Merge vs replace-all selection~~ — **done (Order 11):** `replace-all`.
 4. ~~Owner acceptance act~~ — **done (Order 12):** the 65-holding roster is accepted.
-5. **The next recorded step is integration-contract `D6` — runtime installation of the accepted roster**, `replace-all`,
-   with rollback. It is **not authorised and not performed**; no other order name or authorisation requirement is
+5. **Integration-contract `D6` — runtime installation of the accepted roster**, `replace-all`, with rollback:
+   **authorised and prepared on 2026-12-07, not executed** (the host runs it). The install source is the accepted bytes
+   composed with the separately accepted ASK BSE listing, since a bare replace-all would delete it. See
+   `W12-D6-RECONCILIATION-AND-INSTALLATION-RUNBOOK-2026-12-07.md`; no other order name or authorisation requirement is
    invented here.
 6. **O4 stays closed until explicitly authorised.** No republish, no host write.
 
