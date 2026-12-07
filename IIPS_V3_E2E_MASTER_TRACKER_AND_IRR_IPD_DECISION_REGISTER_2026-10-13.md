@@ -26429,4 +26429,38 @@ Not executed here: the Windows-only Pester suite (`tools/windows/W05-SCRIPTS.Tes
 
 **Statuses after this entry.** **W05: ACCEPTED / COMPLETE** (bounded single-user personal non-production scope, as in §16.383). W19 §16.392 outstanding item (5) remains discharged (§16.393); **W19 remains OPEN / NOT ACCEPTED** on its IPD-owned items. W12, W13, W14 and W18 unchanged.
 
-**Next executable actions.** None for W05 — no further W05 evidence collection or repeat qualification is required for this bounded acceptance (as in §16.383). Next free line: §16.395.
+**Next executable actions.** None for W05 — no further W05 evidence collection or repeat qualification is required for this bounded acceptance (as in §16.383). Next free line: §16.397.
+
+## 16.395 Identity — ASK Automotive resolved to its BSE listing; W15 successor 65-holding package is 65/65 with 0 identity drift (2026-12-07)
+
+**Decision implemented.** The owner confirmed ASK Automotive is a BSE holding (ISIN `INE491J01022`, BSE scrip `544022`, group `B`, listing `IN:BSE:544022:B:EQUITY`) and directed that the NSE listing be retained independently. Record: `docs/integration/W04-D5A-ASK-BSE-VENUE-SELECTION-AND-W15-SUCCESSOR-2026-12-07.md`; runbook §6ab.
+
+**Why it was needed.** The frozen W15 package (2026-11-27) recorded ASK as `AMBIGUOUS_LISTING` — broker series `B`, no listing — because the ISIN path narrowed by series first, and `B` is a BSE group rather than an NSE series (W04 D4-c). **Provenance corrected on review (see §16.396):** there is no Dhan P7 capture in this repository. The broker export says `Exchange = NSE` and is the only ASK source record; the `IN:BSE:544022:EQ:EQUITY` value exists only inside a synthetic offline test fixture (`w06CoverageHandoff.test.ts:145`), which establishes nothing and is no longer cited as evidence. The BSE identity rests on the owner's confirmation alone; the `B`/`EQ` conflict is unresolved in the repository.
+
+**Change.** `resolver.ts` ISIN path, venue-selection rule: an observed `exchange` narrows the venue before series is consulted (narrowing can only remove candidates, so existing diagnostics are unchanged); series matching then runs over that set; a series present on more than one venue is disambiguated by the venue symbol or refused with `supply exchange or the venue symbol to disambiguate`. An observation with no series keeps the documented EQ preference. D4-c sets, the W12 `seriesVariants` mechanism and the W10/W11 scripts are unchanged.
+
+**Validation (Arena, `main@9fbfcb6` + change).** `listingVenueSelection.test.ts` 13/13 (new); `w15SuccessorPackage.test.ts` 3/3 (new); `npm run test:iid` **1811 tests / 1810 passed / 0 failed / 1 skipped** (the `pwsh`-dependent Windows-parity case); `tsc --noEmit` clean.
+
+**Successor package.** `evidence/w15-candidate-o1-roster-impact-2026-12-07/` (generator `iips-platform/scripts/generate-w15-successor-package.ts`): **65 rows, 65 resolved, 0 unresolved, 65 assessable**; ASK `RESOLVED → IN:BSE:544022:B:EQUITY` (basis `ISIN`, `seriesVariantUsed: null`); **identity drift 0** across the 64 previously-resolved rows; exactly one row changed (ASK). The frozen `…2026-11-27/` package is untouched and its `SHA256SUMS.txt` re-verifies inside the new test.
+
+**Stated limitation.** The revision-4/5 runtime roster (`sha256:4baa4e59…e7199`, 2388 issuers/securities/listings) is host-only and unpublished, so the successor's identity source set is reconstructed from the frozen package's own outcome record, with `effectiveFrom` anchored to the sealed observation date. The result proves the resolver behaviour and the single-row correction; it is **not** a roster-sourced re-proof of coverage and no host run was performed. A roster-sourced run remains the outstanding operator act.
+
+**Statuses after this entry.** W12, W13, W14, W18, W19 unchanged; no acceptance or qualification status is altered by this entry. Next free line: §16.397.
+
+## 16.396 Identity — ASK BSE correction reviewed and made one-time-provisioning-shaped; provenance claim withdrawn (2026-12-07)
+
+**What was wrong in §16.395 / PR #711 (first version).** The record cited a "W06/P7 dual-listing record" as source evidence for BSE scrip `544022`. No Dhan P7 capture exists in this repository: `544022` occurred only inside `frontend/server/market-data/w06CoverageHandoff.test.ts:145`, a hand-written constant in a suite whose header says *"Strictly offline: uses synthetic/stubbed fetch handlers"*. The claim is withdrawn; the BSE identity rests on the owner's confirmation alone. The package also used an observation-anchored `effectiveFrom` instead of the owner-supplied BSE listing date.
+
+**Corrections.**
+1. Owner-supplied BSE listing `effectiveFrom` **`2023-11-15`** applied to `IN:BSE:544022:B:EQUITY` in the successor package (regenerated). The NSE listing keeps the observation anchor because no listing-history evidence for it exists.
+2. Provenance corrected in the record doc, runbook §6ab, this tracker and the PR body: the synthetic fixture is labelled as such everywhere and is no longer cited as evidence.
+3. New `iips-platform/scripts/prepare-ask-bse-correction.ts` defines the **one-time identity-data change**: a candidate identity directory that differs from a published set by exactly one appended listing entry; the roster and corporate-action files are copied byte-for-byte and their hashes asserted equal; it refuses non-canonical bytes, a roster lacking ASK's issuer/security (that would be provisioning, not this correction), an already-present BSE listing, and any candidate that fails the identity loader.
+4. `askBseCorrection.test.ts` proves the change set on a **host-shaped** set (2,388 issuers / 2,388 securities / 2,388 listings): after the correction 2,388 / 2,388 / 2,389, roster and action hashes unchanged, pre-existing entries unchanged and ordered, ASK keeps `IN:NSE:ASKAUTOLTD:EQ:EQUITY` and gains `IN:BSE:544022:B:EQUITY` (symbol `544022`, series `B`, effective `2023-11-15`), the corrected set loads, a second run refuses.
+
+**Separated in the assessment.** (A) The venue-first resolver rule is a **general** enhancement that stands on its own (a series present on several venues cannot select a venue; exchange narrows first; symbol or refusal otherwise). (B) The ASK row is a **one-time data correction** for one security, resting on an unpublished owner decision, with no repository source record behind its scrip code.
+
+**Not done.** No published identity directory was modified; the successor package is not installed; no host run was performed. The live 2,388-issuer set's before/after hashes cannot be produced from Arena — the operator's `prepare-ask-bse-correction.ts --published <runtimeIdentityDir>` run produces them, and `provision-identity.ts --preflight` re-reports them without writing.
+
+**Validation.** `askBseCorrection.test.ts` 5/5 · `listingVenueSelection.test.ts` 13/13 · `w15SuccessorPackage.test.ts` 3/3 · `npm run test:iid` 1832 tests, 1831 passed, 0 failed, 1 skipped · `tsc --noEmit` clean · `lint:rosters` PASS.
+
+**Statuses.** No qualification, acceptance or provisioning status changes. Next free line: §16.397.

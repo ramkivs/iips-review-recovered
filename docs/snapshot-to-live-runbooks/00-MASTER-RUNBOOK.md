@@ -1046,6 +1046,43 @@ the W10 14/14 run — remains unestablished rather than inferred.
   remains prohibited. Nothing here authorizes the deferred decisions — BSE row emission (D5-A), ASK venue
   selection, the BSE symbol convention, or MAPPING-3.
 
+## 6ab. ASK Automotive venue selection — the deferred decisions in 6aa are now decided (2026-12-07)
+
+§6aa closed with: *"Nothing here authorizes the deferred decisions — BSE row emission (D5-A), ASK venue
+selection, the BSE symbol convention, or MAPPING-3."* All four are now settled, by one owner decision and
+one resolver rule:
+
+- **ASK venue selection:** ASK Automotive is a **BSE** holding — ISIN `INE491J01022`, scrip `544022`,
+  group `B`. The NSE listing `IN:NSE:ASKAUTOLTD:EQ:EQUITY` is retained independently.
+- **D5-A (BSE row emission):** authorized by that confirmation and emitted as
+  `IN:BSE:544022:B:EQUITY`. The name `D5-A` has no other repository definition and is not given a new
+  framework; the record is `docs/integration/W04-D5A-ASK-BSE-VENUE-SELECTION-AND-W15-SUCCESSOR-2026-12-07.md`.
+- **BSE symbol convention:** unchanged and already authoritative — the listing `symbol` slot carries the
+  **numeric BSE scrip code** (`IN:BSE:500209:EQ:EQUITY` in the sealed packs), never a BOLT ticker. No
+  field exists for a BOLT identifier and none was added.
+- **MAPPING-3:** no such artifact exists in the repository; the actual change is the resolver's
+  venue-selection rule (`resolver.ts`, ISIN path): exchange narrows before series, a series present on
+  several venues is disambiguated by the venue symbol or refused.
+
+**Evidence, corrected on review.** The only ASK *source* record in the repository is the broker export
+`evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv`, which says `Exchange = NSE` for
+`ASKAUTOLTD` (that column is the broker's own holding venue and the file has no BSE field, so it neither
+witnesses nor denies a BSE listing). **There is no Dhan P7 capture in this repository.** The
+`IN:BSE:544022:EQ:EQUITY` value lives only in `w06CoverageHandoff.test.ts:145`, a synthetic offline
+fixture — it is not evidence and is no longer cited as such. The BSE row rests on the owner's
+confirmation: scrip `544022`, group `B`, effective **`2023-11-15`**. The synthetic `EQ` form is recorded,
+not emitted; the `B`/`EQ` conflict is unresolved in the repository.
+
+**Results (Arena, `main@9fbfcb6` + this change):** new suites `listingVenueSelection.test.ts` 13/13 and
+`w15SuccessorPackage.test.ts` 3/3; `npm run test:iid` **1810 passed / 0 failed / 1 skipped**; `tsc`
+clean. Successor package `evidence/w15-candidate-o1-roster-impact-2026-12-07/`: **65 rows, 65 resolved,
+0 unresolved**, ASK → `IN:BSE:544022:B:EQUITY`, identity drift on the 64 previously-resolved rows **0**.
+The frozen 2026-11-27 package is untouched and its `SHA256SUMS.txt` re-verifies.
+
+**Limit of that result:** the runtime roster is host-only, so the successor's source set is
+reconstructed from the frozen outcome record. It proves the resolver behaviour and the single-row
+correction; it is **not** a roster-sourced re-proof of coverage, and no host run was performed.
+
 ## 7. Host-side script validation
 
 `STL-SCRIPTS.Tests.ps1` (Pester) enforces the script rules on the laptop:

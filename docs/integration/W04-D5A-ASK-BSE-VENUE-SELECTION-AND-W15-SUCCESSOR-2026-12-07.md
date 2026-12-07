@@ -1,0 +1,124 @@
+# W04 D5-A / D4-c — ASK Automotive venue selection and the W15 successor 65-holding identity package
+
+**Date:** 2026-12-07 · **Branch base:** `main@9fbfcb6` · **Scope:** ASK BSE identity, venue selection in
+the investment identity resolver, W15 successor package. D4-c (PR #707) and W12 Order 7 (PR #708) are
+**not** reopened: their contracts and tests are unchanged.
+
+## 1. The decision this implements
+
+The owner confirmed that **ASK Automotive is a BSE holding**: ISIN `INE491J01022`, issuer
+`IN:EQISIN:INE491J01022`, BSE scrip code `544022`, BSE group `B`, listing `IN:BSE:544022:B:EQUITY`,
+**BSE listing effective `2023-11-15`** (owner-supplied; no repository record dates the listing). The genuine NSE listing is retained
+independently. This supersedes the reading that ASK's broker series `B` was an NSE observation needing a
+declared variant.
+
+The name `D5-A` appears nowhere else in the repository (runbook §6aa line 1047 only, in the sentence
+listing it as a deferred decision). It is therefore recorded here as what it is: **the decision to emit
+ASK's BSE listing**, taken by the owner on 2026-12-07. No separate MAPPING-3 framework is introduced;
+the mapping change is the resolver change in §3.
+
+## 2. Source provenance — what is evidence and what is not
+
+This is the correction made on review of the first version of this record, which cited a "W06/P7
+dual-listing record". **No Dhan P7 capture exists in this repository.** The `544022` value survives in
+exactly one place before this work, and it is not a source record:
+
+| Record | What it is | What it establishes |
+|---|---|---|
+| `evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv` | **The only ASK source record in the repository.** Row: `ASKAUTOLTD, INE491J01022, NSE, 7, …` | The broker holds ASK on **NSE**. Its `Exchange` column is the venue of the broker's own holding line; the file has no BSE column at all, so it can neither witness nor deny a BSE listing. This is why the frozen 2026-11-27 package never established one. Preserved unchanged. |
+| `frontend/server/market-data/w06CoverageHandoff.test.ts:145` (`makeAskAutoAmbiguousItem`) | **A synthetic fixture, not evidence.** The suite's own header: *"Strictly offline: uses synthetic/stubbed fetch handlers and temporary directories only."* | Nothing about ASK's identity. `IN:BSE:544022:EQ:EQUITY` there is a hand-written test constant, not a Dhan capture, and it records the BSE series as `EQ`. It is **not** the source of this package's scrip code, and it was wrongly cited as such in the first version. |
+| Owner confirmation, 2026-12-07 | Decision | ISIN `INE491J01022`, issuer `IN:EQISIN:INE491J01022`, BSE scrip `544022`, group `B`, effective `2023-11-15`. **The BSE row rests on this alone.** |
+| Dhan P7 | **Absent** | `git grep` finds no `P7` record, no capture directory, and no `544022` outside the synthetic fixture and this work's own artifacts. |
+
+The `B` versus `EQ` conflict therefore stands as an **unresolved evidence conflict**: nothing in the
+repository adjudicates it, the owner's `B` is what is emitted, and the synthetic `EQ` form is recorded
+here and in the package rather than resolved away.
+
+## 3. The resolver change (`iips-platform/src/investment/identity/resolver.ts`)
+
+Rule, in the ISIN path:
+
+1. **Venue first.** An observed `exchange` narrows the candidate set to that venue *before* series is
+   consulted. Narrowing only removes candidates; if it leaves nothing the full active set is restored, so
+   every pre-existing diagnostic keeps its behaviour.
+2. **Series second.** Exact series match, then listing-declared variants — unchanged, and now evaluated
+   only over the venue-narrowed set.
+3. **Cross-venue refusal.** If an *observed* series exists on more than one venue, the series identified
+   nothing: the venue symbol breaks the tie, and without one the resolution fails closed with
+   `AMBIGUOUS_LISTING` and the text `supply exchange or the venue symbol to disambiguate`. An observation
+   that declares no series carries no series/venue conflict and keeps the documented EQ preference
+   (the ISIN-only declared-identifier probe depends on it).
+
+Why this shape: the broker symbol for ASK is the NSE ticker (`ASKAUTOLTD`), while the BSE listing carries
+the numeric scrip code in its `symbol` slot. A symbol-first rule would therefore have excluded the BSE
+listing and forced the very NSE reading this change removes. Series is exchange-typed since D4-c — `B` is
+a BSE group and never an NSE series — so an exact `B` match can only select the BSE listing.
+
+## 4. Tests
+
+| Suite | Result |
+|---|---|
+| `tests/investment/listingVenueSelection.test.ts` (new, 13 tests) | 13/13 — BSE evidence → BSE listing; NSE evidence → NSE listing via the declared variant; `B` without an exchange → BSE; conflicting venue evidence fails closed; dual same-series listing fails closed and names the remedy; symbol and exchange each disambiguate; single-venue behaviour unchanged |
+| `tests/investment/w15SuccessorPackage.test.ts` (new, 3 tests) | 3/3 — frozen package digests unchanged; 65/65 with ASK on BSE; only ASK changed |
+| `npm run test:iid` | **1811 tests, 1810 passed, 0 failed, 1 skipped** (the `pwsh`-dependent Windows-parity case) |
+| `tsc --noEmit` | clean |
+
+The D4-c contract suite (`listingSeriesExchangeContract.test.ts`, 65 tests) and the W12 variant suite
+(`listingSeriesVariant.test.ts`, 19 tests) run inside `test:iid` and are unchanged.
+
+## 4a. One-time identity correction (review of the first publication)
+
+`iips-platform/scripts/prepare-ask-bse-correction.ts` prepares the exact minimal identity-data change:
+a candidate directory that differs from a published identity set by **one appended listing entry**.
+
+| | |
+|---|---|
+| Appended | `IN:BSE:544022:B:EQUITY` — `securityId IN:ISIN:INE491J01022`, `issuerId IN:EQISIN:INE491J01022`, `symbol 544022`, `series B`, `instrumentType EQUITY`, `effectiveFrom 2023-11-15` |
+| Untouched | `eligible-roster.json` (all 2,388 issuers and their securities) and `corporate-actions.json` — copied byte-for-byte, hashes asserted equal |
+| Listing map | every pre-existing entry keeps its order and content; one entry is appended |
+| Refusals | non-canonical published bytes; a roster without ASK's issuer or security (that would be a provisioning act, not this correction); an already-present BSE listing (one-time, not repeatable); a candidate that fails the identity loader |
+| Verified in Arena on a host-shaped set | 2,388 issuers / 2,388 securities / 2,388 listings → 2,388 / 2,388 / 2,389, roster and action hashes unchanged, corrected set loads, second run refuses (`askBseCorrection.test.ts`, 5/5) |
+
+**Before/after hashes of the live set cannot be established from Arena** — the 2,388-issuer identity
+directory is a host artifact and its largest in-repository analogue holds 8 issuers. The operator's run
+produces them: `prepare-ask-bse-correction.ts --published <runtimeIdentityDir> --out <candidate>` prints
+per-file SHA-256 before and after, and `provision-identity.ts --preflight` re-reports them and writes
+nothing.
+
+## 5. The successor package
+
+`evidence/w15-candidate-o1-roster-impact-2026-12-07/` — generated by
+`iips-platform/scripts/generate-w15-successor-package.ts`. The identity sources are named
+`reconstructed-*` on purpose: they are a reconstruction, not a governed deposition, and they carry no
+certified sector data, so they are deliberately not named `eligible-roster.json`. The predecessor
+`evidence/w15-candidate-o1-roster-impact-2026-11-27/` is **untouched** and its `SHA256SUMS.txt` re-verifies.
+
+| | |
+|---|---|
+| Rows | **65** |
+| Resolved | **65** |
+| Unresolved | **0** |
+| ASK | `RESOLVED` → `IN:BSE:544022:B:EQUITY` (basis `ISIN`, no variant used) |
+| Identity drift vs the frozen record | **0** of the 64 previously-resolved rows |
+| Changed rows | exactly 1 — ASK |
+
+**Limitation, stated plainly.** The revision-4/5 runtime roster
+(`H:\IIPS\runtime\iips-data\investment\identity`, rosterVersion `sha256:4baa4e59…e7199`, 2388
+issuers/securities/listings) is a host artifact and is not published in this repository. The successor's
+identity source set is therefore **reconstructed from the frozen package's own outcome record** — the
+`issuerId`/`securityId`/`listingId` each resolved row recorded — with the ASK listings added from the
+evidence in §2. Every rebuilt listing names its provenance in `sourceRef`; `effectiveFrom` is the sealed
+observation date, not a listing-history date.
+
+What that means: the package proves the **resolver behaviour** (including ASK → BSE) and that the
+correction moved exactly one row. It does **not** independently re-prove roster coverage of the 65 ISINs
+against the runtime roster. A roster-sourced run on the host is still the only way to claim that, and it
+has not been done.
+
+## 6. Not claimed
+
+- No host execution, no roster-sourced resolution, no W15 package published outside this repository.
+- No change to D4-c sets, the W12 variant mechanism, the W10/W11 scripts, `seriesVariants` semantics, or
+  any NSE-only behaviour.
+- `IN:BSE:544022:EQ:EQUITY` is not emitted; the P7 record stating `EQ` remains a preserved, conflicting
+  source record.
