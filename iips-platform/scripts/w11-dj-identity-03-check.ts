@@ -124,9 +124,12 @@ try {
    * IDENTITY-04 recorded a custody entry. It is narrowed, not deleted: an unrecorded evidence file still
    * fails, and the GLEIF directory is still forbidden from holding an archive. */
   const sourcesEntries = readdirSync(resolve(REPO, 'evidence/real-issuer/W11-DJ-IDENTITY-02/sources'));
+  /* W11-DJ-IDENTITY-05 added `ihcl-fy2025/` — the FY2025 annual report PDF, its text extraction and a source
+   * bundle — to this directory. The check is widened to name the permitted subdirectories explicitly rather
+   * than loosened to "anything goes", so an unrecorded evidence file still fails. */
   check(
-    'the identity-02 sources directory holds only its README and the GLEIF custody scaffold',
-    sourcesEntries.filter((n) => n !== 'README.md' && n !== 'gleif').length === 0,
+    'the identity-02 sources directory holds only its README and the recorded source subdirectories',
+    sourcesEntries.filter((n) => n !== 'README.md' && n !== 'gleif' && n !== 'ihcl-fy2025').length === 0,
   );
   const gleifEntries = readdirSync(resolve(REPO, 'evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif'));
   /* IDENTITY-04 has since completed custody. The directory may now hold exactly the archive its custody record
@@ -149,7 +152,7 @@ try {
   check('identity-02 records the LEI as externally corroborated', identity02.determination.identityVerifiedExternal === true);
   check('identity-02 still records the issuer as not observation-qualified', identity02.determination.observationQualified === false);
   check('identity-02 still records the issuer as not certified', identity02.determination.certified === false);
-  check('the identity-02 digest is the post-GLEIF digest', identity02.digest === '85fa7328debceff217375b983ce137ec1480ab58a818c9517dd16a962d4f46d3');
+  check('the identity-02 digest is the post-GLEIF digest', identity02.digest === 'b83efb4b40f83ec5ec86c39d38547e947189b73f613a212d2cdee057cb4a5c3e');
 
   check('the registry still has no v3 entry', !/V3/.test(read('iips-platform/src/integration/EngineRegistry.ts')));
   check('no certification constant exists', !existsSync(resolve(REPO, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));

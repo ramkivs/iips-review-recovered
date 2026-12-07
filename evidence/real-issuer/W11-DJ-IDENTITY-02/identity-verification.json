@@ -214,6 +214,20 @@
       ],
       "after": [],
       "resolved": true
+    },
+    "current": {
+      "date": "2026-12-07",
+      "workItem": "W11-DJ-IDENTITY-05",
+      "status": "ACCEPTED",
+      "counts": {
+        "received": 2,
+        "accepted": 2,
+        "rejected": 0
+      },
+      "readyForObservation": true,
+      "missingFiscalYears": [],
+      "issuerFindings": [],
+      "note": "The intakeRerun block above is the IDENTITY-02 snapshot and is preserved unedited. This block records the state after the FY2025 annual report was added."
     }
   },
   "statusByQuestion": [
@@ -257,9 +271,13 @@
     {
       "id": "BLOCKER-EVIDENCE-01",
       "what": "the second fiscal year is absent",
-      "detail": "one annual report covers FY2026 only; readyForObservation is false by design until FY2025 arrives",
+      "detail": "The second fiscal year is present. IHCL-IAR-FY2025 (43,663,104 bytes, SHA-256 478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d) covers 2024-04-01 to 2025-03-31 and is accepted alongside IHCL-IAR-FY2026. The intake now reports ACCEPTED 2/2/0 with readyForObservation true and no missing fiscal year.",
       "clears": "the FY2025 integrated annual report, same route as FY2026",
-      "severity": "HIGH"
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-IDENTITY-05 — the IHCL Integrated Annual Report FY2024-25 PDF archived as ISSUER_PRIMARY / PRIMARY_BYTES and admitted by the unmodified intake",
+      "residualLimitation": "readyForObservation true means the intake is satisfied, not that the engine can produce a full nine-input assessment. BLOCKER-OBSERVATION-01 remains open: IHCL discloses occupancy, RevPAR and RevPAR growth but not gopMargin, ROIC or demandQualityMix, and debtEbitda is INCOMPUTABLE on a net-cash balance sheet."
     },
     {
       "id": "BLOCKER-OBSERVATION-01",
@@ -285,5 +303,5 @@
     "admissibleObservationsAdded": 0,
     "headline": "Identity is established from the issuer's own filing and the LEI is now externally corroborated by a GLEIF registry record archived with a verified digest. The entity is real, the LEI is bound to the CIN, and neither fact is certified, qualified for observation, or admitted to any engine."
   },
-  "digest": "85fa7328debceff217375b983ce137ec1480ab58a818c9517dd16a962d4f46d3"
+  "digest": "b83efb4b40f83ec5ec86c39d38547e947189b73f613a212d2cdee057cb4a5c3e"
 }

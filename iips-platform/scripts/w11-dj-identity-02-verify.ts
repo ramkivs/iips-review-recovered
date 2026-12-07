@@ -114,11 +114,20 @@ const outcome = validateIntake(manifest, context);
 check('the manifest now carries the LEI', manifest.issuer?.lei === '33580076CH5SBY5HWA22');
 check('the manifest names a source for the LEI', /^https:\/\//.test(manifest.issuer?.leiSourceUrl ?? ''));
 check('the manifest records the LEI limitation rather than a false attribution', /NOT independently retrieved/.test(manifest.issuer?.leiVerifiedBy ?? ''));
-check('the document is still accepted', outcome.status === 'ACCEPTED' && outcome.counts.accepted === 1);
+/* W11-DJ-IDENTITY-05 added the FY2025 annual report, so the bundle now carries two documents and both
+ * fiscal years. These assertions were written when only FY2026 existed; they are updated to the new state
+ * rather than deleted, and the identity facts they protect (accepted, zero issuer rejections) are unchanged. */
+check('both annual reports are accepted', outcome.status === 'ACCEPTED' && outcome.counts.accepted === 2);
 check('the issuer block now produces zero rejections', outcome.issuerFindings.filter((f) => f.severity === 'REJECT').length === 0, outcome.issuerFindings.map((f) => f.code).join(','));
-check('the intake still refuses to call it ready', outcome.readyForObservation === false);
-check('FY2025 is still missing', outcome.missingFiscalYears.includes('FY2025'));
-check('the artifact matches the re-run', artifact.intakeRerun.status === outcome.status && artifact.intakeRerun.readyForObservation === outcome.readyForObservation);
+check('the intake now calls the bundle ready', outcome.readyForObservation === true);
+check('no required fiscal year is missing', outcome.missingFiscalYears.length === 0);
+/* The artifact records the state at the time IDENTITY-02 was written: one document, FY2025 missing.
+ * It is a historical record and must NOT be silently rewritten to match today's bundle. What must hold is
+ * that the artifact's own recorded re-run is internally consistent, and that it is a strict subset of the
+ * present state — the progression is one-way. */
+check('the artifact records its own historical re-run', artifact.intakeRerun.status === 'ACCEPTED' && artifact.intakeRerun.counts.accepted === 1);
+check('the artifact records FY2025 as missing at that time', artifact.intakeRerun.missingFiscalYears.includes('FY2025'));
+check('the present bundle is a superset of the artifact state', outcome.counts.accepted === artifact.intakeRerun.counts.accepted + 1);
 
 /* 7. Posture */
 check('the artifact records no admissible observation added', artifact.determination.admissibleObservationsAdded === 0);
