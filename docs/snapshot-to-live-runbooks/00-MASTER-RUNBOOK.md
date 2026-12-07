@@ -1007,11 +1007,22 @@ the W10 14/14 run — remains unestablished rather than inferred.
   tree state was unchanged at finish (the same two untracked paths). Still **operator-reported**.
   This is the run that puts a **5.1-specific 43-It re-run** and a **version-attributed W10 14/14** on
   record; the original pastes in the two bullets above were not captured that way.
+- **D4-c re-run, bound — 2026-12-07, from 12:44:02Z.** Executed from the repository root as
+  `npx tsx --test iips-platform/tests/investment/listingSeriesExchangeContract.test.ts` under
+  **Node v24.14.0**, with HEAD `c415871f` and `git status --porcelain` captured at 12:44:02Z
+  immediately before (same two untracked paths — the tree was still not pristine). Result:
+  **65 tests / 7 suites / 65 passed / 0 failed / 0 skipped / 0 todo**, 1.90 s by the harness. The
+  `Windows PowerShell validator parity` block **ran and passed in this bound run** (835.56 ms, all
+  exchange/series combinations), so the parity result no longer rests on construction alone — it was
+  observed, with the probe spawning `powershell.exe` as the test source requires. No finish timestamp
+  was printed; the harness duration is the only end marker. Still **operator-reported**.
 - **Bounded readings that this does not retroactively fix.** The `5.1.26100.9818 / Desktop` values in the
   table and the **7.7.0 / Core** reading from the earlier paste are both *shell* readings: 7.7.0 was the
   interactive shell, 5.1 the child the suites ran in. Neither tells us the version that executed the
   **D4-c 65/65** or the **original 43/43** paste, and neither identifies their commit — those remain
-  **evidence-unconfirmed**. The **W10 14/14 reported in §6z** is in the same position: it is now
+  **evidence-unconfirmed**, though the D4-c re-run bullet above supersedes the original packet for
+  evidential purposes without retro-attributing it. The **W10 14/14 reported in §6z** is in the same
+  position: it is now
   *corroborated* by the version-attributed 14/14 above, but its own execution-time Pester and PowerShell
   versions are still not retro-attributed. The D4-c parity block is independently 5.1 by construction,
   because its own source spawns `powershell.exe` on win32.
@@ -1027,8 +1038,8 @@ the W10 14/14 run — remains unestablished rather than inferred.
   `evidence/real-issuer/W11-DJ-IDENTITY-03/` has **no repository record** — the string `DJ-IDENTITY`
   appears nowhere in this repository, and `evidence/` is otherwise a tracked tree.
 - **Still not supplied:** the exact command line and timestamps of the **original** D4-c and 43/43 pastes
-  (the re-run above supplies its own); `$PSVersionTable` from inside the child shell; the identity and
-  disposition of the two untracked paths.
+  (the re-runs above supply their own); `$PSVersionTable` from inside the `powershell.exe` child; a finish
+  timestamp for the D4-c re-run; the identity and disposition of the two untracked paths.
 
 - **Not claimed:** no W10 execution, qualification outcome, evidence-package, manifest or hash
   verification. W10 qualification remains `NOT SUFFICIENT` (53/115 authorized) and W11 actual execution
