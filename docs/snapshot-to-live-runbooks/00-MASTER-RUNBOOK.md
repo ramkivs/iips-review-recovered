@@ -1064,10 +1064,14 @@ one resolver rule:
   venue-selection rule (`resolver.ts`, ISIN path): exchange narrows before series, a series present on
   several venues is disambiguated by the venue symbol or refused.
 
-**Evidence that conflicts, preserved:** the broker export
-`evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv` says `Exchange = NSE` for
-`ASKAUTOLTD`, and the W06/P7 record carries `IN:BSE:544022:EQ:EQUITY` (series `EQ`). Both are kept
-verbatim; neither is edited. The BSE group emitted is `B`, per the owner.
+**Evidence, corrected on review.** The only ASK *source* record in the repository is the broker export
+`evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv`, which says `Exchange = NSE` for
+`ASKAUTOLTD` (that column is the broker's own holding venue and the file has no BSE field, so it neither
+witnesses nor denies a BSE listing). **There is no Dhan P7 capture in this repository.** The
+`IN:BSE:544022:EQ:EQUITY` value lives only in `w06CoverageHandoff.test.ts:145`, a synthetic offline
+fixture — it is not evidence and is no longer cited as such. The BSE row rests on the owner's
+confirmation: scrip `544022`, group `B`, effective **`2023-11-15`**. The synthetic `EQ` form is recorded,
+not emitted; the `B`/`EQ` conflict is unresolved in the repository.
 
 **Results (Arena, `main@9fbfcb6` + this change):** new suites `listingVenueSelection.test.ts` 13/13 and
 `w15SuccessorPackage.test.ts` 3/3; `npm run test:iid` **1810 passed / 0 failed / 1 skipped**; `tsc`

@@ -34,7 +34,7 @@ only. It is not a substitute for a roster-sourced run.
 |---|---|
 | ISIN | `INE491J01022` |
 | NSE listing (retained) | `IN:NSE:ASKAUTOLTD:EQ:EQUITY` |
-| BSE listing (added) | `IN:BSE:544022:B:EQUITY` — scrip `544022`, group `B` |
+| BSE listing (added) | `IN:BSE:544022:B:EQUITY` — scrip `544022`, group `B`, effective **2023-11-15** (owner-supplied) |
 | Resolution here | `RESOLVED` → `IN:BSE:544022:B:EQUITY` (basis `ISIN`, seriesVariantUsed `-`) |
 
 The broker series `B` is answered by the BSE group `B` listing as an **exact** series match. No
@@ -43,16 +43,21 @@ terms and is not a substitute for the BSE listing.
 
 ### Preserved source conflict — not resolved away
 
-Two records disagree about ASK and both are retained verbatim:
+Three records touch ASK and all three are retained. Only the first is a source record:
 
-1. `evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv` reports
-   `Exchange = NSE` for `ASKAUTOLTD`. This is why the frozen package never established a BSE listing,
-   and it is why the BSE row here rests on the owner's confirmation, not on the broker export. The
-   CSV is preserved unchanged; it is not treated as the authority for the venue.
-2. The W06/P7 dual-listing evidence records the BSE listing as `IN:BSE:544022:EQ:EQUITY` (series
-   `EQ`). The owner-confirmed BSE group is `B`, which is what this package emits. The `EQ` form is
-   preserved here as a conflicting source record and is **not** emitted; a security has one BSE group
-   at a time, and the two records cannot both be true.
+1. **Broker export — the only source record.** `evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv`
+   reports `ASKAUTOLTD, INE491J01022, Exchange = NSE`. Its `Exchange` column is the venue of the broker's
+   own holding line, so it can neither witness nor deny a BSE listing — it simply carries no BSE field.
+   This is why the frozen package never established a BSE listing. Preserved unchanged; not treated as
+   the venue authority.
+2. **Synthetic fixture — NOT evidence.** `frontend/server/market-data/w06CoverageHandoff.test.ts:145`
+   (`makeAskAutoAmbiguousItem`) is a hand-written stub in a suite whose own header reads *"Strictly
+   offline: uses synthetic/stubbed fetch handlers"*. Its `IN:BSE:544022:EQ:EQUITY` string is a test
+   constant: it establishes nothing, it is not a Dhan capture, and it is not the source of this
+   package's scrip code. It also records the BSE series as `EQ`, which conflicts with the confirmed
+   group `B`; that conflict is preserved here rather than resolved.
+3. **Owner confirmation.** Scrip `544022`, group `B`, effective `2023-11-15`. This is the authority for
+   the BSE row. A security has one BSE group at a time, so `B` is emitted and `EQ` is not.
 
 ## Files
 

@@ -779,7 +779,7 @@
       "instrumentType": "EQUITY",
       "effectiveFrom": "2026-11-27",
       "effectiveTo": null,
-      "sourceRef": "broker export evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv (Exchange=NSE) and the W06/P7 dual-listing evidence; effectiveFrom is the sealed observation date, not a listing-history date: no listing-history evidence is in the repository"
+      "sourceRef": "retained independently of the BSE listing: the broker export evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv records ASK as Exchange=NSE; effectiveFrom is the sealed observation date, not a listing-history date: no listing-history evidence is in the repository"
     },
     {
       "listingId": "IN:BSE:544022:B:EQUITY",
@@ -789,9 +789,9 @@
       "symbol": "544022",
       "series": "B",
       "instrumentType": "EQUITY",
-      "effectiveFrom": "2026-11-27",
+      "effectiveFrom": "2023-11-15",
       "effectiveTo": null,
-      "sourceRef": "owner-confirmed BSE holding for ASK Automotive: BSE scrip 544022, group B (P7/W06 evidence records the same scrip as IN:BSE:544022:EQ:EQUITY); effectiveFrom is the sealed observation date, not a listing-history date: no listing-history evidence is in the repository"
+      "sourceRef": "owner-confirmed BSE listing for ASK Automotive: scrip 544022, group B, effective 2023-11-15 (owner-supplied). No repository source record establishes the scrip code or the group: the IN:BSE:544022:EQ:EQUITY value in the W06 handoff suite is a synthetic offline fixture, not a Dhan capture; effectiveFrom is the sealed observation date, not a listing-history date: no listing-history evidence is in the repository"
     }
   ]
 }

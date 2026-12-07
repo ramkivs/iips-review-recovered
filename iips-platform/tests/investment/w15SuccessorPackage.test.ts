@@ -71,7 +71,7 @@ describe('W15 successor 65-holding package', () => {
     assert.deepEqual(changed.map((row) => row.symbol), ['ASKAUTOLTD']);
 
     const listingMap = JSON.parse(readFileSync(join(SUCCESSOR, 'identity-sources', 'reconstructed-listing-map.json'), 'utf8')) as {
-      entries: { listingId: string; exchange: string; symbol: string; series: string; securityId: string }[];
+      entries: { listingId: string; exchange: string; symbol: string; series: string; securityId: string; effectiveFrom: string }[];
     };
     const askListings = listingMap.entries.filter((entry) => entry.securityId === 'IN:ISIN:INE491J01022');
     assert.deepEqual(
@@ -85,5 +85,6 @@ describe('W15 successor 65-holding package', () => {
     const bse = askListings.find((entry) => entry.exchange === 'BSE')!;
     assert.equal(bse.series, 'B');
     assert.equal(bse.symbol, '544022', 'the BSE listing carries the numeric scrip code, per the repository convention');
+    assert.equal((bse as { effectiveFrom?: string }).effectiveFrom, '2023-11-15', 'the owner-supplied BSE effective date');
   });
 });

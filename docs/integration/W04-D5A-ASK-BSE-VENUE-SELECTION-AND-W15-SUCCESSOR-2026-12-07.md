@@ -6,8 +6,9 @@ the investment identity resolver, W15 successor package. D4-c (PR #707) and W12 
 
 ## 1. The decision this implements
 
-The owner confirmed that **ASK Automotive is a BSE holding**: ISIN `INE491J01022`, BSE scrip code
-`544022`, BSE group `B`, expected listing `IN:BSE:544022:B:EQUITY`. The genuine NSE listing is retained
+The owner confirmed that **ASK Automotive is a BSE holding**: ISIN `INE491J01022`, issuer
+`IN:EQISIN:INE491J01022`, BSE scrip code `544022`, BSE group `B`, listing `IN:BSE:544022:B:EQUITY`,
+**BSE listing effective `2023-11-15`** (owner-supplied; no repository record dates the listing). The genuine NSE listing is retained
 independently. This supersedes the reading that ASK's broker series `B` was an NSE observation needing a
 declared variant.
 
@@ -16,16 +17,22 @@ listing it as a deferred decision). It is therefore recorded here as what it is:
 ASK's BSE listing**, taken by the owner on 2026-12-07. No separate MAPPING-3 framework is introduced;
 the mapping change is the resolver change in §3.
 
-## 2. Conflicting source records — both preserved, neither overwritten
+## 2. Source provenance — what is evidence and what is not
 
-| Record | Says | Disposition |
+This is the correction made on review of the first version of this record, which cited a "W06/P7
+dual-listing record". **No Dhan P7 capture exists in this repository.** The `544022` value survives in
+exactly one place before this work, and it is not a source record:
+
+| Record | What it is | What it establishes |
 |---|---|---|
-| `evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv` | `ASKAUTOLTD, INE491J01022, Exchange = NSE` | **Preserved unchanged.** It is why the frozen 2026-11-27 package never established a BSE listing. It is not the venue authority: the owner's confirmation is. |
-| W06/P7 dual-listing evidence (`frontend/server/market-data/w06CoverageHandoff.test.ts:145`) | `IN:BSE:544022:EQ:EQUITY` and `IN:NSE:ASKAUTOLTD:EQ:EQUITY`, ambiguity "supply exchange or symbol to disambiguate" | **Preserved as-is.** It establishes the scrip code `544022` and the dual listing, but records the BSE series as `EQ`. |
-| Owner confirmation, 2026-12-07 | BSE scrip `544022`, group `B` | **Implemented.** A security has one BSE group at a time, so `B` and `EQ` cannot both be true; the `EQ` form is recorded as a conflicting source record and is not emitted. |
+| `evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv` | **The only ASK source record in the repository.** Row: `ASKAUTOLTD, INE491J01022, NSE, 7, …` | The broker holds ASK on **NSE**. Its `Exchange` column is the venue of the broker's own holding line; the file has no BSE column at all, so it can neither witness nor deny a BSE listing. This is why the frozen 2026-11-27 package never established one. Preserved unchanged. |
+| `frontend/server/market-data/w06CoverageHandoff.test.ts:145` (`makeAskAutoAmbiguousItem`) | **A synthetic fixture, not evidence.** The suite's own header: *"Strictly offline: uses synthetic/stubbed fetch handlers and temporary directories only."* | Nothing about ASK's identity. `IN:BSE:544022:EQ:EQUITY` there is a hand-written test constant, not a Dhan capture, and it records the BSE series as `EQ`. It is **not** the source of this package's scrip code, and it was wrongly cited as such in the first version. |
+| Owner confirmation, 2026-12-07 | Decision | ISIN `INE491J01022`, issuer `IN:EQISIN:INE491J01022`, BSE scrip `544022`, group `B`, effective `2023-11-15`. **The BSE row rests on this alone.** |
+| Dhan P7 | **Absent** | `git grep` finds no `P7` record, no capture directory, and no `544022` outside the synthetic fixture and this work's own artifacts. |
 
-Nothing in the repository supplies a BSE scrip code, BSE group or BOLT identifier for ASK other than the
-P7 record above; the broker export carries no BSE field at all.
+The `B` versus `EQ` conflict therefore stands as an **unresolved evidence conflict**: nothing in the
+repository adjudicates it, the owner's `B` is what is emitted, and the synthetic `EQ` form is recorded
+here and in the package rather than resolved away.
 
 ## 3. The resolver change (`iips-platform/src/investment/identity/resolver.ts`)
 
@@ -58,6 +65,25 @@ a BSE group and never an NSE series — so an exact `B` match can only select th
 
 The D4-c contract suite (`listingSeriesExchangeContract.test.ts`, 65 tests) and the W12 variant suite
 (`listingSeriesVariant.test.ts`, 19 tests) run inside `test:iid` and are unchanged.
+
+## 4a. One-time identity correction (review of the first publication)
+
+`iips-platform/scripts/prepare-ask-bse-correction.ts` prepares the exact minimal identity-data change:
+a candidate directory that differs from a published identity set by **one appended listing entry**.
+
+| | |
+|---|---|
+| Appended | `IN:BSE:544022:B:EQUITY` — `securityId IN:ISIN:INE491J01022`, `issuerId IN:EQISIN:INE491J01022`, `symbol 544022`, `series B`, `instrumentType EQUITY`, `effectiveFrom 2023-11-15` |
+| Untouched | `eligible-roster.json` (all 2,388 issuers and their securities) and `corporate-actions.json` — copied byte-for-byte, hashes asserted equal |
+| Listing map | every pre-existing entry keeps its order and content; one entry is appended |
+| Refusals | non-canonical published bytes; a roster without ASK's issuer or security (that would be a provisioning act, not this correction); an already-present BSE listing (one-time, not repeatable); a candidate that fails the identity loader |
+| Verified in Arena on a host-shaped set | 2,388 issuers / 2,388 securities / 2,388 listings → 2,388 / 2,388 / 2,389, roster and action hashes unchanged, corrected set loads, second run refuses (`askBseCorrection.test.ts`, 5/5) |
+
+**Before/after hashes of the live set cannot be established from Arena** — the 2,388-issuer identity
+directory is a host artifact and its largest in-repository analogue holds 8 issuers. The operator's run
+produces them: `prepare-ask-bse-correction.ts --published <runtimeIdentityDir> --out <candidate>` prints
+per-file SHA-256 before and after, and `provision-identity.ts --preflight` re-reports them and writes
+nothing.
 
 ## 5. The successor package
 
