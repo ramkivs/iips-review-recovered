@@ -334,6 +334,15 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
      */
     const activeAll = listings.filter((entry) => activeAt(entry, asOf));
     /*
+     * VENUE FIRST. A security may be listed on both exchanges (ASKAUTOLTD: NSE `EQ` and BSE `B`), so
+     * series alone must never be what decides the venue. An observed `exchange` narrows to that
+     * venue before series is consulted. Narrowing only ever removes candidates: when it leaves
+     * nothing the full active set is restored, so every existing diagnostic keeps its behaviour.
+     */
+    const venueCandidates =
+      input.exchange === null ? activeAll : activeAll.filter((entry) => entry.exchange === input.exchange);
+    const seriesBase = venueCandidates.length > 0 ? venueCandidates : activeAll;
+    /*
      * Declared broker-observation variants (e.g. ASKAUTOLTD NSE `EQ` carrying ODR-D5-flagged broker
      * series `:B`): an observation series is honoured exactly when a listing declares it as a
      * variant of its own governed series. This is the ONLY widening of series matching, it is
@@ -341,13 +350,40 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
      * Exact series matches always win over variants; an unrecognised series still fails closed.
      */
     const exactSeriesCandidates =
-      input.series === null ? activeAll : activeAll.filter((entry) => entry.series === input.series);
+      input.series === null ? seriesBase : seriesBase.filter((entry) => entry.series === input.series);
     const variantSeriesCandidates =
-      input.series === null ? [] : declaredVariantCandidates(activeAll, input.series);
-    const seriesCandidates =
+      input.series === null ? [] : declaredVariantCandidates(seriesBase, input.series);
+    let seriesCandidates =
       input.series === null || exactSeriesCandidates.length > 0
         ? exactSeriesCandidates
         : variantSeriesCandidates;
+    /*
+     * If an OBSERVED series exists on more than one venue, the series did not identify a listing —
+     * the venue symbol may. A symbol that matches on exactly one venue is venue evidence and wins;
+     * anything else (no symbol, a symbol matching several venues, or a symbol matching none) fails
+     * closed rather than letting a preference rule choose a venue for the holding. An observation
+     * that declares no series at all carries no series/venue conflict to resolve and keeps the
+     * documented EQ-preference behaviour (ISIN-only declared-identifier probes depend on it).
+     */
+    const seriesVenues = [...new Set(seriesCandidates.map((entry) => entry.exchange))].sort();
+    if (input.series !== null && seriesVenues.length > 1) {
+      const bySymbol =
+        input.symbol === null ? [] : seriesCandidates.filter((entry) => entry.symbol === input.symbol);
+      const symbolVenues = [...new Set(bySymbol.map((entry) => entry.exchange))];
+      if (symbolVenues.length !== 1) {
+        const observed = seriesCandidates.map((entry) => `${entry.exchange}:${entry.symbol}:${entry.series}`);
+        return withObservationId(
+          failure(
+            'AMBIGUOUS_LISTING',
+            'MULTIPLE_SECURITIES_SHARE_LISTING',
+            `security ${security.securityId} is listed in series ${input.series === null ? 'multiple' : input.series} on more than one exchange at ${asOf} (${observed.join(', ')}); supply exchange or the venue symbol to disambiguate`,
+            [...new Set(seriesCandidates.map((entry) => entry.listingId))],
+          ),
+          input.observationId,
+        );
+      }
+      seriesCandidates = bySymbol;
+    }
     const seriesVariantUsed =
       input.series !== null && exactSeriesCandidates.length === 0 && variantSeriesCandidates.length > 0
         ? input.series
