@@ -26475,4 +26475,14 @@ published files (merged `rosterLabel`), so the *bytes* of the roster and corpora
 publish even though no issuer, security, action or unrelated listing record does — `--preflight` prints
 both digest sets.
 
-**Statuses.** No qualification, acceptance or provisioning status changes. Next free line: §16.397.
+**Statuses.** No qualification, acceptance or provisioning status changes. Next free line: §16.398.
+
+## 16.397 Identity — ASK BSE correction PUBLISHED to `C:\iips-data\investment\identity` (operator-reported, 2026-12-07)
+
+**What ran.** `provision-identity.ts --source C:\tmp\ask-bse-candidate --data-root C:\iips-data --execute --as-of 2026-11-27 --report C:\tmp\ask-bse-execution.json`. **`RESULT PASS`**: published, re-loaded through the identity loader, `rolledBack false`, `replacedExisting true`. Operator-reported; the governed directory is a host artifact and no part of this entry is Arena-verified.
+
+**What it changed.** 65 issuers / 65 securities / **65 → 66 listings** / 0 corporate actions. `listing-map.json` `81ac4c41…` 35,896 B → published `7d2eb732…` 36,567 B; `corporate-actions.json` `1d5ef030…` unchanged; roster published as `d25d25cc…` 37,842 B from a source roster byte-identical to the pre-existing published one (`42b44b17…` 37,863 B). The one-listing increase with unchanged issuer/security counts and an untouched action table is the correction's intended shape; the record-level identity of the appended listing, and the 21 B roster delta (19 B of it the composed label), still need the `Compare-Object` run recorded in the D5-A record §4c.
+
+**Two things the run exposed.** (1) **The governed set at this path holds 65 issuers, not 2,388** — its supplied label names the handoff `w12-order8-identity-handoff-2026-12-06`; the 2,388-issuer revision-4/5 roster of §16.395 lives under `H:\IIPS\runtime\…` and was **not** touched. Which set IRR reads is an owner decision, and until it is answered the publication claim is scoped to the `C:` set. (2) **The published `rosterLabel` now names the scratch source directory** (`…: ask-bse-candidate`) because the provisioner composes the label from source set names, so the handoff provenance survives only in the run's disclosure line; re-publishing the same records from a lineage-named directory would restore it without changing a record. Also recorded: `publishIdentitySources` deletes `<target>.iips-previous` on success, so no rollback copy of the pre-publish bytes is retained beyond `C:\tmp\ask-bse-candidate` and the report file.
+
+**Statuses.** No qualification, acceptance or provisioning status changes. W15 remains reconstructed-package-only pending a roster-sourced regeneration from the published set. Next free line: §16.398.

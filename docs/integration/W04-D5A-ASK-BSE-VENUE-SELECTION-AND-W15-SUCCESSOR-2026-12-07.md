@@ -76,16 +76,15 @@ a candidate directory that differs from a published identity set by **one append
 | | |
 |---|---|
 | Appended | `IN:BSE:544022:B:EQUITY` — `securityId IN:ISIN:INE491J01022`, `issuerId IN:CIN:L34300DL1988PLC030342`, `symbol 544022`, `series B`, `instrumentType EQUITY`, `effectiveFrom 2023-11-15` |
-| Untouched | `eligible-roster.json` (all 2,388 issuers and their securities) and `corporate-actions.json` — copied byte-for-byte, hashes asserted equal |
+| Untouched | `eligible-roster.json` (every issuer and security it carries, at whatever scale) and `corporate-actions.json` — copied byte-for-byte, hashes asserted equal; the published run in §4c confirms it on a 65-issuer set |
 | Listing map | every pre-existing entry keeps its order and content; one entry is appended |
 | Refusals | non-canonical published bytes; a roster without ASK's issuer or security (that would be a provisioning act, not this correction); an already-present BSE listing (one-time, not repeatable); a candidate that fails the identity loader |
-| Verified in Arena on a host-shaped set | 2,388 issuers / 2,388 securities / 2,388 listings → 2,388 / 2,388 / 2,389, roster and action hashes unchanged, corrected set loads, second run refuses (`askBseCorrection.test.ts`, 5/5) |
+| Verified in Arena on a host-shaped fixture | 2,388 issuers / 2,388 securities / 2,388 listings → 2,388 / 2,388 / 2,389, roster and action hashes unchanged, corrected set loads, refusal cases refuse (`askBseCorrection.test.ts`, 7/7). The fixture scale is a test parameter, **not** the governed set's size — see §4c |
 
-**Before/after hashes of the live set cannot be established from Arena** — the 2,388-issuer identity
-directory is a host artifact and its largest in-repository analogue holds 8 issuers. The operator's run
-produces them: `prepare-ask-bse-correction.ts --published <runtimeIdentityDir> --out <candidate>` prints
-per-file SHA-256 before and after, and `provision-identity.ts --preflight` re-reports them and writes
-nothing.
+**Before/after hashes of the governed set cannot be established from Arena** — the identity directory is a
+host artifact. The operator's run produces them: `prepare-ask-bse-correction.ts --published
+<runtimeIdentityDir> --out <candidate>` prints per-file SHA-256 before and after, and `provision-identity.ts
+--preflight` re-reports them and writes nothing. That run was made on 2026-12-07 and is recorded in §4c.
 
 ## 4b. Issuer key basis — corrected against the runtime identity records
 
@@ -112,6 +111,62 @@ files byte-identically, and the correction suite asserts their SHA-256 are uncha
 `--execute` then re-merges and rewrites all three files with a merged `rosterLabel`, so the *published*
 bytes of all three change even though no issuer, security, corporate action or unrelated listing record
 changes. `--preflight` prints both digest sets for exactly this reason.
+
+## 4c. Publication to the governed set (2026-12-07, operator-reported)
+
+The owner ran the publish step against `C:\iips-data\investment\identity`. This section records what the run
+reported. It is **operator-reported, not Arena-verified**: that directory is a host artifact and does not
+exist in this repository.
+
+| | |
+|---|---|
+| Command | `provision-identity.ts --source C:\tmp\ask-bse-candidate --data-root C:\iips-data --execute --as-of 2026-11-27 --report C:\tmp\ask-bse-execution.json` |
+| Result | `RESULT PASS` — published, then re-loaded through the identity loader; `rolledBack false`, `replacedExisting true` |
+| Counts | 65 issuers / 65 securities / **65 → 66 listings** / 0 corporate actions |
+| `eligible-roster.json` | source `42b44b17…` 37,863 B — identical to the pre-existing published roster, so the preparation step changed nothing in it → published `d25d25cc…` 37,842 B |
+| `listing-map.json` | existing `81ac4c41…` 35,896 B → published `7d2eb732…` 36,567 B |
+| `corporate-actions.json` | `1d5ef030…` 70 B, **unchanged** |
+| Versions after publishing | roster `08cc2e02…`, listing map `d67757c9…`, corporate actions `0b1d3cbf…` |
+
+**What the counts establish.** The listing count rose by exactly one while the issuer and security counts did
+not move, and the corporate-action table was not rewritten. That is the shape the correction was built for:
+ASK's BSE listing appended to a set whose NSE listing stays. It does not, by itself, prove the appended
+record is `IN:BSE:544022:B:EQUITY` — that needs the record-level comparison at the end of this section.
+
+**Three facts this run exposes that were not known before it.**
+
+1. **The governed set at this path holds 65 issuers, not 2,388.** Its own supplied label names the handoff it
+   was published from (`w12-order8-identity-handoff-2026-12-06`). The 2,388-issuer revision-4/5 roster of §5
+   lives under a different data root (`H:\IIPS\runtime\…`) and **was not touched by this run**. Whether IRR
+   reads this set or that one is an owner decision; until it is answered, "ASK's BSE listing is published" is
+   true of `C:\iips-data\investment\identity` only.
+2. **The published provenance label now names the scratch source directory.** The provisioner composes
+   `rosterLabel` from the source *set names* (`src/investment/identity/provision.ts`: `Merged from N
+   operator-supplied identity source set(s): <names>`), so publishing from `C:\tmp\ask-bse-candidate`
+   produced `Merged from 1 operator-supplied identity source set(s): ask-bse-candidate`. The handoff name
+   survives only in the run's disclosure line. Publishing the same records from a directory named for the
+   lineage would restore a meaningful label without changing a single record.
+3. **No rollback copy is retained.** `publishIdentitySources` moves the previous set to
+   `<target>.iips-previous`, renames the staged files in, verifies, then deletes that directory on success
+   (`provision.ts:1058`, `provision.ts:1119`). The pre-publish bytes therefore exist only in
+   `C:\tmp\ask-bse-candidate` and in the report file.
+
+**Two byte-level facts to reconcile before any further write.** The published roster is 21 B shorter than the
+source roster while the composed label is 19 B shorter, and the published listing map has the same byte
+length as the candidate's but a different digest. Both are consistent with re-serialisation — a label rewrite,
+and entry ordering — and neither is accounted for record-by-record from the run transcript. Comparing the
+retained candidate against the published files settles both, and is also the record-level proof that only the
+one listing changed:
+
+```powershell
+Compare-Object (Get-Content C:\tmp\ask-bse-candidate\eligible-roster.json) `
+               (Get-Content C:\iips-data\investment\identity\eligible-roster.json)
+Compare-Object (Get-Content C:\tmp\ask-bse-candidate\listing-map.json) `
+               (Get-Content C:\iips-data\investment\identity\listing-map.json)
+```
+
+**Still outstanding.** The loader probe on the published set (`--verify-only --probe`), and a resolution probe
+showing ASK resolving to `IN:BSE:544022:B:EQUITY` with its NSE listing still resolvable and unchanged.
 
 ## 5. The successor package
 
@@ -140,8 +195,13 @@ observation date, not a listing-history date.
 
 What that means: the package proves the **resolver behaviour** (including ASK → BSE) and that the
 correction moved exactly one row. It does **not** independently re-prove roster coverage of the 65 ISINs
-against the runtime roster. A roster-sourced run on the host is still the only way to claim that, and it
-has not been done.
+against a governed roster.
+
+The run in §4c narrows this. The governed set that was actually published holds **65 issuers / 65 securities
+/ 66 listings** — the same scale as this package — so a roster-sourced regeneration from
+`C:\iips-data\investment\identity` is now possible and is the natural next step; it has not been run. It
+also shows the record's own 2,388-issuer roster is a *different* set under a different data root, so a
+regeneration from `C:` would prove coverage of that set, not of the 2,388 one.
 
 ## 6. Not claimed
 

@@ -1084,6 +1084,15 @@ The frozen 2026-11-27 package is untouched and its `SHA256SUMS.txt` re-verifies.
 reconstructed from the frozen outcome record. It proves the resolver behaviour and the single-row
 correction; it is **not** a roster-sourced re-proof of coverage, and no host run was performed.
 
+**Published (operator-reported, 2026-12-07).** The owner ran the correction against
+`C:\iips-data\investment\identity`: `RESULT PASS`, 65 issuers / 65 securities / **65 → 66 listings**,
+corporate actions unchanged. Two facts from that run belong here rather than in the record:
+`publishIdentitySources` **deletes** the moved-aside previous set on success, so take a copy before any
+further `--execute`; and the composed `rosterLabel` names the *source directory*, so publishing from a
+scratch path replaces the handoff provenance with that path — name the source directory for the lineage if
+the label matters. The governed set at that path holds **65 issuers**, not the 2,388 of the runtime roster
+under `H:\IIPS\runtime\…`, which this run did not touch. Details: record §4c, tracker §16.397.
+
 ## 7. Host-side script validation
 
 `STL-SCRIPTS.Tests.ps1` (Pester) enforces the script rules on the laptop:
