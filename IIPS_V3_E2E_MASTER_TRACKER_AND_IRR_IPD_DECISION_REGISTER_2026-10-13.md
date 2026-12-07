@@ -26429,4 +26429,20 @@ Not executed here: the Windows-only Pester suite (`tools/windows/W05-SCRIPTS.Tes
 
 **Statuses after this entry.** **W05: ACCEPTED / COMPLETE** (bounded single-user personal non-production scope, as in §16.383). W19 §16.392 outstanding item (5) remains discharged (§16.393); **W19 remains OPEN / NOT ACCEPTED** on its IPD-owned items. W12, W13, W14 and W18 unchanged.
 
-**Next executable actions.** None for W05 — no further W05 evidence collection or repeat qualification is required for this bounded acceptance (as in §16.383). Next free line: §16.395.
+**Next executable actions.** None for W05 — no further W05 evidence collection or repeat qualification is required for this bounded acceptance (as in §16.383). Next free line: §16.396.
+
+## 16.395 Identity — ASK Automotive resolved to its BSE listing; W15 successor 65-holding package is 65/65 with 0 identity drift (2026-12-07)
+
+**Decision implemented.** The owner confirmed ASK Automotive is a BSE holding (ISIN `INE491J01022`, BSE scrip `544022`, group `B`, listing `IN:BSE:544022:B:EQUITY`) and directed that the NSE listing be retained independently. Record: `docs/integration/W04-D5A-ASK-BSE-VENUE-SELECTION-AND-W15-SUCCESSOR-2026-12-07.md`; runbook §6ab.
+
+**Why it was needed.** The frozen W15 package (2026-11-27) recorded ASK as `AMBIGUOUS_LISTING` — broker series `B`, no listing — because the ISIN path narrowed by series first, and `B` is a BSE group rather than an NSE series (W04 D4-c). The broker export says `Exchange = NSE`; the W06/P7 record carries the BSE scrip but with series `EQ`. Both records are preserved verbatim; the owner's `B` is what was emitted.
+
+**Change.** `resolver.ts` ISIN path, venue-selection rule: an observed `exchange` narrows the venue before series is consulted (narrowing can only remove candidates, so existing diagnostics are unchanged); series matching then runs over that set; a series present on more than one venue is disambiguated by the venue symbol or refused with `supply exchange or the venue symbol to disambiguate`. An observation with no series keeps the documented EQ preference. D4-c sets, the W12 `seriesVariants` mechanism and the W10/W11 scripts are unchanged.
+
+**Validation (Arena, `main@9fbfcb6` + change).** `listingVenueSelection.test.ts` 13/13 (new); `w15SuccessorPackage.test.ts` 3/3 (new); `npm run test:iid` **1811 tests / 1810 passed / 0 failed / 1 skipped** (the `pwsh`-dependent Windows-parity case); `tsc --noEmit` clean.
+
+**Successor package.** `evidence/w15-candidate-o1-roster-impact-2026-12-07/` (generator `iips-platform/scripts/generate-w15-successor-package.ts`): **65 rows, 65 resolved, 0 unresolved, 65 assessable**; ASK `RESOLVED → IN:BSE:544022:B:EQUITY` (basis `ISIN`, `seriesVariantUsed: null`); **identity drift 0** across the 64 previously-resolved rows; exactly one row changed (ASK). The frozen `…2026-11-27/` package is untouched and its `SHA256SUMS.txt` re-verifies inside the new test.
+
+**Stated limitation.** The revision-4/5 runtime roster (`sha256:4baa4e59…e7199`, 2388 issuers/securities/listings) is host-only and unpublished, so the successor's identity source set is reconstructed from the frozen package's own outcome record, with `effectiveFrom` anchored to the sealed observation date. The result proves the resolver behaviour and the single-row correction; it is **not** a roster-sourced re-proof of coverage and no host run was performed. A roster-sourced run remains the outstanding operator act.
+
+**Statuses after this entry.** W12, W13, W14, W18, W19 unchanged; no acceptance or qualification status is altered by this entry. Next free line: §16.396.
