@@ -26463,4 +26463,16 @@ Not executed here: the Windows-only Pester suite (`tools/windows/W05-SCRIPTS.Tes
 
 **Validation.** `askBseCorrection.test.ts` 5/5 · `listingVenueSelection.test.ts` 13/13 · `w15SuccessorPackage.test.ts` 3/3 · `npm run test:iid` 1832 tests, 1831 passed, 0 failed, 1 skipped · `tsc --noEmit` clean · `lint:rosters` PASS.
 
+**Correction (issuer key basis).** The runtime identity records key ASK by **CIN**: issuer
+`IN:CIN:L34300DL1988PLC030342` (CIN `L34300DL1988PLC030342`), security `IN:ISIN:INE491J01022`, existing
+listing `IN:NSE:ASKAUTOLTD:EQ:EQUITY`. The correction script's first version expected
+`IN:EQISIN:INE491J01022` and would have refused on the real roster; it now expects the CIN issuer and
+additionally refuses an issuer whose `cin` member disagrees, a security bound to another issuer, and the
+old equity-ISIN-keyed shape. The successor package's ASK records and both focused suites were regenerated
+against the CIN issuer; the appended listing is unchanged (`IN:BSE:544022:B:EQUITY`, series `B`,
+effective `2023-11-15`). One publish-step caveat: the provisioner re-merges and rewrites all three
+published files (merged `rosterLabel`), so the *bytes* of the roster and corporate-action files change at
+publish even though no issuer, security, action or unrelated listing record does — `--preflight` prints
+both digest sets.
+
 **Statuses.** No qualification, acceptance or provisioning status changes. Next free line: §16.397.

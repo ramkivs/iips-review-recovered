@@ -60,10 +60,18 @@ function buildHostShapedSet(root: string): PublishedSet {
 
   for (let index = 0; index < HOST_SCALE; index += 1) {
     const isin = index === 0 ? ASK_ISIN : isinFrom('IN', index);
-    const issuerId = `IN:EQISIN:${isin}`;
+    /* ASK is CIN-keyed in the runtime records; every other issuer is equity-ISIN-keyed. */
+    const issuerId = index === 0 ? 'IN:CIN:L34300DL1988PLC030342' : `IN:EQISIN:${isin}`;
     const securityId = `IN:ISIN:${isin}`;
     const symbol = index === 0 ? 'ASKAUTOLTD' : `S${String(index).padStart(5, '0')}`;
-    issuers.push({ issuerId, equityIsin: isin, legalName: `${symbol} Limited`, sector: 'Industrials', status: 'ELIGIBLE' });
+    issuers.push({
+      issuerId,
+      ...(index === 0 ? { cin: 'L34300DL1988PLC030342' } : {}),
+      equityIsin: isin,
+      legalName: `${symbol} Limited`,
+      sector: 'Industrials',
+      status: 'ELIGIBLE',
+    });
     securities.push({ securityId, issuerId, isin, instrumentType: 'EQUITY', status: 'ASSESSABLE' });
     entries.push({
       listingId: `IN:NSE:${symbol}:EQ:EQUITY`,
@@ -149,7 +157,7 @@ describe('one-time ASK BSE correction — the change set', () => {
       assert.equal(bse.symbol, '544022', 'the BSE listing carries the numeric scrip code, per the repository convention');
       assert.equal(bse.series, 'B');
       assert.equal(bse.effectiveFrom, '2023-11-15');
-      assert.equal(bse.issuerId, 'IN:EQISIN:INE491J01022');
+      assert.equal(bse.issuerId, 'IN:CIN:L34300DL1988PLC030342', 'attached to the existing CIN-keyed issuer');
       assert.equal(bse.instrumentType, 'EQUITY');
       assert.equal(bse.effectiveTo, null);
 
@@ -191,14 +199,57 @@ describe('one-time ASK BSE correction — the change set', () => {
     }
   });
 
+  test('an equity-ISIN-keyed ASK issuer is refused — the runtime record is CIN-keyed', () => {
+    const root = mkdtempSync(join(tmpdir(), 'ask-bse-correction-'));
+    try {
+      const published = buildHostShapedSet(root);
+      /* Re-key ASK to IN:EQISIN:INE491J01022, the shape assumed before the runtime records were supplied. */
+      const roster = JSON.parse(published.texts.roster) as {
+        issuers: { issuerId: string; cin?: string; equityIsin?: string }[];
+        securities: { securityId: string; issuerId: string }[];
+      };
+      for (const issuer of roster.issuers) {
+        if (issuer.issuerId === 'IN:CIN:L34300DL1988PLC030342') {
+          issuer.issuerId = 'IN:EQISIN:INE491J01022';
+          delete issuer.cin;
+        }
+      }
+      for (const security of roster.securities) {
+        if (security.issuerId === 'IN:CIN:L34300DL1988PLC030342') security.issuerId = 'IN:EQISIN:INE491J01022';
+      }
+      writeFileSync(join(published.dir, IDENTITY_FILE_NAMES.roster), canonical(roster), 'utf8');
+      assert.throws(
+        () => prepareAskBseCorrection(published.dir, join(root, 'candidate')),
+        /does not carry IN:CIN:L34300DL1988PLC030342/,
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('a security bound to a different issuer is refused', () => {
+    const root = mkdtempSync(join(tmpdir(), 'ask-bse-correction-'));
+    try {
+      const published = buildHostShapedSet(root);
+      const roster = JSON.parse(published.texts.roster) as { securities: { securityId: string; issuerId: string }[] };
+      for (const security of roster.securities) {
+        if (security.securityId === 'IN:ISIN:INE491J01022') security.issuerId = 'IN:EQISIN:INE491J01022';
+      }
+      writeFileSync(join(published.dir, IDENTITY_FILE_NAMES.roster), canonical(roster), 'utf8');
+      assert.throws(() => prepareAskBseCorrection(published.dir, join(root, 'candidate')), /is bound to IN:EQISIN:INE491J01022/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   test('a set without ASK\'s issuer is refused — adding an issuer is a different act', () => {
     const root = mkdtempSync(join(tmpdir(), 'ask-bse-correction-'));
     try {
       const published = buildHostShapedSet(root);
       const roster = JSON.parse(published.texts.roster) as { issuers: { issuerId: string }[] };
-      roster.issuers = roster.issuers.filter((issuer) => issuer.issuerId !== 'IN:EQISIN:INE491J01022');
+      roster.issuers = roster.issuers.filter((issuer) => issuer.issuerId !== 'IN:CIN:L34300DL1988PLC030342');
       writeFileSync(join(published.dir, IDENTITY_FILE_NAMES.roster), canonical(roster), 'utf8');
-      assert.throws(() => prepareAskBseCorrection(published.dir, join(root, 'candidate')), /does not carry IN:EQISIN:INE491J01022/);
+      assert.throws(() => prepareAskBseCorrection(published.dir, join(root, 'candidate')), /does not carry IN:CIN:L34300DL1988PLC030342/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

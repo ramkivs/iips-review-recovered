@@ -8,7 +8,9 @@ the investment identity resolver, W15 successor package. D4-c (PR #707) and W12 
 
 The owner confirmed that **ASK Automotive is a BSE holding**: ISIN `INE491J01022`, issuer
 `IN:EQISIN:INE491J01022`, BSE scrip code `544022`, BSE group `B`, listing `IN:BSE:544022:B:EQUITY`,
-**BSE listing effective `2023-11-15`** (owner-supplied; no repository record dates the listing). The genuine NSE listing is retained
+**BSE listing effective `2023-11-15`** (owner-supplied; no repository record dates the listing). The
+runtime identity records key ASK's issuer by **CIN** — `IN:CIN:L34300DL1988PLC030342` (CIN
+`L34300DL1988PLC030342`) — not by equity ISIN; see §4b. The genuine NSE listing is retained
 independently. This supersedes the reading that ASK's broker series `B` was an NSE observation needing a
 declared variant.
 
@@ -73,7 +75,7 @@ a candidate directory that differs from a published identity set by **one append
 
 | | |
 |---|---|
-| Appended | `IN:BSE:544022:B:EQUITY` — `securityId IN:ISIN:INE491J01022`, `issuerId IN:EQISIN:INE491J01022`, `symbol 544022`, `series B`, `instrumentType EQUITY`, `effectiveFrom 2023-11-15` |
+| Appended | `IN:BSE:544022:B:EQUITY` — `securityId IN:ISIN:INE491J01022`, `issuerId IN:CIN:L34300DL1988PLC030342`, `symbol 544022`, `series B`, `instrumentType EQUITY`, `effectiveFrom 2023-11-15` |
 | Untouched | `eligible-roster.json` (all 2,388 issuers and their securities) and `corporate-actions.json` — copied byte-for-byte, hashes asserted equal |
 | Listing map | every pre-existing entry keeps its order and content; one entry is appended |
 | Refusals | non-canonical published bytes; a roster without ASK's issuer or security (that would be a provisioning act, not this correction); an already-present BSE listing (one-time, not repeatable); a candidate that fails the identity loader |
@@ -84,6 +86,32 @@ directory is a host artifact and its largest in-repository analogue holds 8 issu
 produces them: `prepare-ask-bse-correction.ts --published <runtimeIdentityDir> --out <candidate>` prints
 per-file SHA-256 before and after, and `provision-identity.ts --preflight` re-reports them and writes
 nothing.
+
+## 4b. Issuer key basis — corrected against the runtime identity records
+
+The first version of the correction script expected `IN:EQISIN:INE491J01022` and would have **refused on
+the real roster**, where ASK's issuer is CIN-keyed. The supplied runtime records are:
+
+| Record | Value |
+|---|---|
+| Issuer | `IN:CIN:L34300DL1988PLC030342` — CIN `L34300DL1988PLC030342`, key basis `CIN` |
+| Security | `IN:ISIN:INE491J01022` (ISIN `INE491J01022`), bound to that issuer |
+| Existing listing | `IN:NSE:ASKAUTOLTD:EQ:EQUITY` |
+| Added listing | `IN:BSE:544022:B:EQUITY` — same issuer, same security, series `B`, effective `2023-11-15` |
+
+The script now refuses, rather than silently mis-binding:
+
+- a roster that does not carry `IN:CIN:L34300DL1988PLC030342`;
+- an issuer whose `cin` member is not `L34300DL1988PLC030342` (the key basis would not match the record);
+- a security `IN:ISIN:INE491J01022` bound to any issuer other than that CIN issuer;
+- an equity-ISIN-keyed ASK issuer (`IN:EQISIN:INE491J01022`), which is the shape this correction
+  previously — wrongly — assumed.
+
+**One caveat on the publish step.** `prepare-ask-bse-correction.ts` writes the roster and corporate-action
+files byte-identically, and the correction suite asserts their SHA-256 are unchanged. The provisioner's
+`--execute` then re-merges and rewrites all three files with a merged `rosterLabel`, so the *published*
+bytes of all three change even though no issuer, security, corporate action or unrelated listing record
+changes. `--preflight` prints both digest sets for exactly this reason.
 
 ## 5. The successor package
 

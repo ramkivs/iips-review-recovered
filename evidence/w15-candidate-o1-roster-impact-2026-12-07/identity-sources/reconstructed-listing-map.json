@@ -772,7 +772,7 @@
     {
       "listingId": "IN:NSE:ASKAUTOLTD:EQ:EQUITY",
       "securityId": "IN:ISIN:INE491J01022",
-      "issuerId": "IN:EQISIN:INE491J01022",
+      "issuerId": "IN:CIN:L34300DL1988PLC030342",
       "exchange": "NSE",
       "symbol": "ASKAUTOLTD",
       "series": "EQ",
@@ -784,14 +784,14 @@
     {
       "listingId": "IN:BSE:544022:B:EQUITY",
       "securityId": "IN:ISIN:INE491J01022",
-      "issuerId": "IN:EQISIN:INE491J01022",
+      "issuerId": "IN:CIN:L34300DL1988PLC030342",
       "exchange": "BSE",
       "symbol": "544022",
       "series": "B",
       "instrumentType": "EQUITY",
       "effectiveFrom": "2023-11-15",
       "effectiveTo": null,
-      "sourceRef": "owner-confirmed BSE listing for ASK Automotive: scrip 544022, group B, effective 2023-11-15 (owner-supplied). No repository source record establishes the scrip code or the group: the IN:BSE:544022:EQ:EQUITY value in the W06 handoff suite is a synthetic offline fixture, not a Dhan capture; effectiveFrom is the sealed observation date, not a listing-history date: no listing-history evidence is in the repository"
+      "sourceRef": "owner-confirmed BSE listing for ASK Automotive: scrip 544022, group B, effective 2023-11-15 (owner-supplied). No repository source record establishes the scrip code or the group: the IN:BSE:544022:EQ:EQUITY value in the W06 handoff suite is a synthetic offline fixture, not a Dhan capture. effectiveFrom is the owner-supplied BSE listing date, not the observation date."
     }
   ]
 }

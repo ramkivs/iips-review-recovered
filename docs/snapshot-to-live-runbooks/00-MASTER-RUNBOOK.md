@@ -1070,8 +1070,9 @@ one resolver rule:
 witnesses nor denies a BSE listing). **There is no Dhan P7 capture in this repository.** The
 `IN:BSE:544022:EQ:EQUITY` value lives only in `w06CoverageHandoff.test.ts:145`, a synthetic offline
 fixture — it is not evidence and is no longer cited as such. The BSE row rests on the owner's
-confirmation: scrip `544022`, group `B`, effective **`2023-11-15`**. The synthetic `EQ` form is recorded,
-not emitted; the `B`/`EQ` conflict is unresolved in the repository.
+confirmation: scrip `544022`, group `B`, effective **`2023-11-15`**, against the existing **CIN-keyed**
+issuer `IN:CIN:L34300DL1988PLC030342` and security `IN:ISIN:INE491J01022`. The synthetic `EQ` form is
+recorded, not emitted; the `B`/`EQ` conflict is unresolved in the repository.
 
 **Results (Arena, `main@9fbfcb6` + this change):** new suites `listingVenueSelection.test.ts` 13/13 and
 `w15SuccessorPackage.test.ts` 3/3; `npm run test:iid` **1810 passed / 0 failed / 1 skipped**; `tsc`

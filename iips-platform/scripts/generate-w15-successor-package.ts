@@ -37,6 +37,9 @@ const SCHEMA = 'IIPS_INVESTMENT_IDENTITY_V1';
 /** ASK Automotive — owner-confirmed BSE holding; the NSE listing is retained independently. */
 const ASK = {
   isin: 'INE491J01022',
+  /** ASK is CIN-keyed in the runtime identity records; it is not an equity-ISIN-keyed issuer. */
+  cin: 'L34300DL1988PLC030342',
+  issuerId: 'IN:CIN:L34300DL1988PLC030342',
   nseSymbol: 'ASKAUTOLTD',
   bseSymbol: 'ASKAUTOLTD',
   bseScripCode: '544022',
@@ -111,16 +114,27 @@ function main(): void {
   const rows = sealed.rows;
 
   /* ---------------------------------------------------------------- sources */
-  const issuers = rows.map((row) => ({
-    issuerId: `IN:EQISIN:${row.isin}`,
-    equityIsin: row.isin,
-    legalName: `${row.symbol} (identity label reconstructed from the sealed outcome; not a legal name)`,
-    sector: 'UNCLASSIFIED',
-    status: 'ELIGIBLE',
-  }));
+  const issuers = rows.map((row) =>
+    row.isin === ASK.isin
+      ? {
+          issuerId: ASK.issuerId,
+          cin: ASK.cin,
+          equityIsin: row.isin,
+          legalName: 'ASK Automotive Limited (CIN-keyed, per the runtime identity records)',
+          sector: 'UNCLASSIFIED',
+          status: 'ELIGIBLE',
+        }
+      : {
+          issuerId: `IN:EQISIN:${row.isin}`,
+          equityIsin: row.isin,
+          legalName: `${row.symbol} (identity label reconstructed from the sealed outcome; not a legal name)`,
+          sector: 'UNCLASSIFIED',
+          status: 'ELIGIBLE',
+        },
+  );
   const securities = rows.map((row) => ({
     securityId: `IN:ISIN:${row.isin}`,
-    issuerId: `IN:EQISIN:${row.isin}`,
+    issuerId: row.isin === ASK.isin ? ASK.issuerId : `IN:EQISIN:${row.isin}`,
     isin: row.isin,
     instrumentType: 'EQUITY',
     status: 'ASSESSABLE',
@@ -153,7 +167,7 @@ function main(): void {
   entries.push({
     listingId: ASK.nseListingId,
     securityId: `IN:ISIN:${ASK.isin}`,
-    issuerId: `IN:EQISIN:${ASK.isin}`,
+    issuerId: ASK.issuerId,
     exchange: 'NSE',
     symbol: ASK.nseSymbol,
     series: 'EQ',
@@ -167,7 +181,7 @@ function main(): void {
   entries.push({
     listingId: ASK.bseListingId,
     securityId: `IN:ISIN:${ASK.isin}`,
-    issuerId: `IN:EQISIN:${ASK.isin}`,
+    issuerId: ASK.issuerId,
     exchange: 'BSE',
     symbol: ASK.bseScripCode,
     series: ASK.bseSeries,
@@ -176,8 +190,8 @@ function main(): void {
     effectiveTo: null,
     sourceRef:
       'owner-confirmed BSE listing for ASK Automotive: scrip 544022, group B, effective 2023-11-15 (owner-supplied). ' +
-      'No repository source record establishes the scrip code or the group: the IN:BSE:544022:EQ:EQUITY value in the W06 handoff suite is a synthetic offline fixture, not a Dhan capture; ' +
-      PROVENANCE_NOTE,
+      'No repository source record establishes the scrip code or the group: the IN:BSE:544022:EQ:EQUITY value in the W06 handoff suite is a synthetic offline fixture, not a Dhan capture. ' +
+      'effectiveFrom is the owner-supplied BSE listing date, not the observation date.',
   } as ListingMapEntry);
 
   const texts: IdentitySourceTexts = {
@@ -333,6 +347,8 @@ function main(): void {
     },
     ask: {
       isin: ASK.isin,
+      issuerId: ASK.issuerId,
+      cin: ASK.cin,
       state: ask.state,
       listingId: ask.listingId,
       resolutionBasis: ask.resolutionBasis,
@@ -385,6 +401,7 @@ only. It is not a substitute for a roster-sourced run.
 | Field | Value |
 |---|---|
 | ISIN | \`${ASK.isin}\` |
+| Issuer | \`${ASK.issuerId}\` (CIN \`${ASK.cin}\` — CIN-keyed in the runtime records) |
 | NSE listing (retained) | \`${ASK.nseListingId}\` |
 | BSE listing (added) | \`${ASK.bseListingId}\` — scrip \`${ASK.bseScripCode}\`, group \`${ASK.bseSeries}\`, effective **${ASK.bseEffectiveFrom}** (owner-supplied) |
 | Resolution here | \`${ask.state}\` → \`${ask.listingId ?? '-'}\` (basis \`${ask.resolutionBasis ?? '-'}\`, seriesVariantUsed \`${ask.seriesVariantUsed ?? '-'}\`) |
