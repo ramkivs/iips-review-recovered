@@ -19,13 +19,16 @@ import {
   IdError,
   EXCHANGES,
   INSTRUMENT_TYPES,
-  LISTING_SERIES,
+  isKnownListingSeries,
+  isListingSeriesForExchange,
   isValidCin,
   isValidIsin,
   listingId as composeListingId,
+  listingSeriesForExchange,
   parseIssuerId,
   parseListingId,
   parseSecurityId,
+  type ListingSeries,
 } from '../contracts/ids';
 import type { CorporateActionRecord } from '../fundamentals/types';
 import {
@@ -460,6 +463,38 @@ export function validateRoster(text: string): { roster: EligibleRoster | null; i
   };
 }
 
+/**
+ * The SOURCE-MAPPING BOUNDARY for raw listing series tokens (W04 D4-c).
+ *
+ * Exchanges publish their series/group as a padded and sometimes lower-cased field — BSE emits group
+ * `'B '`, and a host export can emit `'b'`. This function is the ONLY place such a raw token is turned
+ * into a canonical series, and all it does is `trim` + upper-case: it never widens the vocabulary, never
+ * maps one series onto another and never rescues an unknown token. A raw value that does not canonicalise
+ * to a series valid FOR that exchange returns `null`, which the caller reports and refuses.
+ *
+ * The returned object keeps `rawSeries` VERBATIM, so the listing that is admitted for `'B '` records
+ * `rawSeries: 'B '` as provenance: the canonical `ListingId` says `B`, and the evidence still shows
+ * exactly what the source said.
+ *
+ * This deliberately does NOT relax the contract parser. `parseListingId`/`listingId` in
+ * `contracts/ids.ts` stay byte-exact, so `IN:BSE:500209:B :EQUITY` is never a valid canonical listing —
+ * only a value normalized here and then composed through `listingId()` can become one.
+ */
+export function normalizeSourceListingSeries(
+  exchange: string,
+  rawSeries: string,
+): { readonly series: ListingSeries; readonly rawSeries: string } | null {
+  if (typeof rawSeries !== 'string') return null;
+  const canonical = rawSeries.trim().toUpperCase();
+  if (canonical === '') return null;
+  if (!isKnownListingSeries(canonical)) return null;
+  if (!isListingSeriesForExchange(exchange, canonical)) return null;
+  return { series: canonical, rawSeries };
+}
+
+/** Raw series/group fields a source export may carry on a listing entry, in precedence order. */
+const RAW_SERIES_FIELDS = ['series', 'group'] as const;
+
 export function validateListingMap(
   text: string,
   roster: EligibleRoster,
@@ -529,8 +564,22 @@ export function validateListingMap(
       issues.push(issue(file, 'EXCHANGE_NOT_SUPPORTED', subject, exchange));
       continue;
     }
-    if (!(LISTING_SERIES as readonly string[]).includes(series)) {
+    // Exchange and series are validated together (W04 D4-c): `A`/`B` are BSE series, never NSE; `BE`/`BZ`/
+    // `N1`/`W1`/`SM`/`IT`/`MT` are NSE series, never BSE; `EQ` is accepted on BSE only as grandfathered
+    // historical compatibility.
+    if (!isKnownListingSeries(series)) {
       issues.push(issue(file, 'INVALID_SERIES', subject, series));
+      continue;
+    }
+    if (!isListingSeriesForExchange(exchange, series)) {
+      issues.push(
+        issue(
+          file,
+          'INVALID_SERIES_FOR_EXCHANGE',
+          subject,
+          `series ${series} is not a ${exchange} listing series (allowed: ${(listingSeriesForExchange(exchange) ?? []).join(', ')})`,
+        ),
+      );
       continue;
     }
     if (listingId !== composeListingId({ exchange: exchange as never, symbol, series: series as never, instrumentType: instrumentType as never })) {
@@ -574,6 +623,39 @@ export function validateListingMap(
       continue;
     }
 
+    // Raw source series/group token (`'B '` from BSE). Normalized at THIS boundary only; the canonical
+    // listing id above is never rewritten, and a raw value that does not agree with the id fails closed.
+    const rawSeriesField = RAW_SERIES_FIELDS.map((field) => record[field]).find(
+      (value): value is string => typeof value === 'string' && value !== '',
+    );
+    let rawSeries: string | undefined;
+    if (rawSeriesField !== undefined) {
+      const normalized = normalizeSourceListingSeries(exchange, rawSeriesField);
+      if (normalized === null) {
+        issues.push(
+          issue(
+            file,
+            'SERIES_NOT_VALID_FOR_EXCHANGE',
+            subject,
+            `raw source series "${rawSeriesField}" does not normalize to a ${exchange} listing series`,
+          ),
+        );
+        continue;
+      }
+      if (normalized.series !== series) {
+        issues.push(
+          issue(
+            file,
+            'SERIES_CONFLICT',
+            subject,
+            `raw source series "${rawSeriesField}" normalizes to ${normalized.series} but the listing id declares ${series}`,
+          ),
+        );
+        continue;
+      }
+      if (normalized.rawSeries !== series) rawSeries = normalized.rawSeries;
+    }
+
     const entry: ListingMapEntry = {
       listingId,
       securityId: security.securityId,
@@ -585,6 +667,7 @@ export function validateListingMap(
       effectiveFrom,
       effectiveTo,
       sourceRef: readString(record, 'sourceRef') ?? 'listing-map',
+      ...(rawSeries === undefined ? {} : { rawSeries }),
     };
     entries.push(entry);
     const bucket = byKey.get(listingId) ?? [];

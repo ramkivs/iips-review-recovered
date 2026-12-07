@@ -200,7 +200,13 @@ export interface ListingMapEntry {
   readonly issuerId: string;
   readonly exchange: string;
   readonly symbol: string;
+  /** Canonical series for `exchange` — the value the closed, per-exchange vocabulary admits. */
   readonly series: string;
+  /**
+   * VERBATIM raw source series/group token, present only when normalization changed it (for example a
+   * BSE export's `'B '` for canonical `B`). Provenance only: nothing resolves against this field.
+   */
+  readonly rawSeries?: string;
   readonly instrumentType: string;
   readonly effectiveFrom: string;
   readonly effectiveTo: string | null;
