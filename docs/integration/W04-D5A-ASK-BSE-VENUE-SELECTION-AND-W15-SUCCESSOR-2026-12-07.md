@@ -165,8 +165,43 @@ Compare-Object (Get-Content C:\tmp\ask-bse-candidate\listing-map.json) `
                (Get-Content C:\iips-data\investment\identity\listing-map.json)
 ```
 
-**Still outstanding.** The loader probe on the published set (`--verify-only --probe`), and a resolution probe
-showing ASK resolving to `IN:BSE:544022:B:EQUITY` with its NSE listing still resolvable and unchanged.
+### Probe result (2026-12-07, operator-reported)
+
+`provision-identity --verify-only --probe --data-root C:\iips-data --as-of 2026-11-27` — read-only, `RESULT
+PASS`, `attestation READ_ONLY`.
+
+| | |
+|---|---|
+| Records | 65 issuers / 65 securities / 66 listings / 0 corporate actions — unchanged from the publication |
+| Probe class | `DECLARED_IDENTIFIER_SELF_CONSISTENCY` — one observation per roster security (ISIN path) and one per listing (exchange/symbol path) |
+| Counts | **131 observed, 131 resolved, 0 unresolved, 0 `ISSUER_KEY_CONFLICT`** (65 + 66 = 131) |
+| ASK security | `probe-isin:IN:ISIN:INE491J01022` → `IN:CIN:L34300DL1988PLC030342`, basis `ISIN` |
+| ASK listings | `IN:BSE:544022:B:EQUITY` → **RESOLVED**, basis `EXCHANGE_SYMBOL`; `IN:NSE:ASKAUTOLTD:EQ:EQUITY` → **RESOLVED**, same issuer |
+
+**What this closes.** The appended record is exactly `IN:BSE:544022:B:EQUITY`, on the CIN issuer, and ASK's NSE
+listing is still present and still resolves. The 66 listing probes are 65 NSE entries plus the one BSE entry, and
+the 65 NSE symbols and 65 ISINs are the same sets the W15 reconstruction carries — so no listing or security was
+lost, replaced or re-keyed by the publication.
+
+**What it does not close, and does not claim.** The probe class is self-consistency: it proves the published set
+resolves *its own declared identifiers*. It is **not** a reading of holdings and establishes nothing about any
+portfolio, watchlist or broker surface. The two byte-level questions above also remain open — the probe enumerates
+listings but does not explain the roster's 2 unexplained bytes or the listing map's equal-length, different digest.
+
+### Fidelity gap this probe exposes: issuer key basis in the W15 packages
+
+The same output names the governed issuer for all 65 securities, and **64 of them are CIN-keyed**; the only
+`IN:EQISIN:`-keyed issuer in the governed set is Bank of Baroda (`IN:EQISIN:INE028A01039`). Both W15 packages key
+the opposite way: `evidence/w15-candidate-o1-roster-impact-2026-11-27/outcomes-65.json` records 64 resolved rows
+as `IN:EQISIN:<ISIN>` (ASK being the one unresolved row), and the 2026-12-07 successor inherits that convention. So
+for 64 of 65 rows the packages' `issuerId` is **not** the governed issuer ID, even though `securityId` and
+`listingId` match exactly.
+
+The successor's `drift 0` claim is therefore true *against its declared source* and does not mean the successor's
+issuer IDs equal the governed set's. Closing this is a decision, not a correction: either keep the successor
+faithful to the frozen record and carry this paragraph as the stated limitation, or regenerate it with the CIN keys
+this probe supplies — which would report 64 key-basis re-expressions where it now reports 0 drift, and needs to be
+labelled as such so it cannot be read as 64 identity regressions. **Neither has been done.**
 
 ## 5. The successor package
 

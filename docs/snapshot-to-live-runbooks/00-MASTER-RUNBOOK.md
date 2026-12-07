@@ -1091,7 +1091,11 @@ corporate actions unchanged. Two facts from that run belong here rather than in 
 further `--execute`; and the composed `rosterLabel` names the *source directory*, so publishing from a
 scratch path replaces the handoff provenance with that path — name the source directory for the lineage if
 the label matters. The governed set at that path holds **65 issuers**, not the 2,388 of the runtime roster
-under `H:\IIPS\runtime\…`, which this run did not touch. Details: record §4c, tracker §16.397.
+under `H:\IIPS\runtime\…`, which this run did not touch. Verified afterwards by a read-only `--verify-only --probe`
+(**131/131 resolved, 0 conflicts**; `IN:BSE:544022:B:EQUITY` and `IN:NSE:ASKAUTOLTD:EQ:EQUITY` both resolve to
+`IN:CIN:L34300DL1988PLC030342`), which also showed that 64 of the 65 governed issuers are CIN-keyed while both W15
+packages key 64 rows `IN:EQISIN:` — see the record §4c before treating a package `issuerId` as a governed one.
+Details: record §4c, tracker §16.397–§16.398.
 
 ## 7. Host-side script validation
 
