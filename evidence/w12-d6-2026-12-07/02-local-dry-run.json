@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "IRR_W12_D6_LOCAL_DRY_RUN_V1",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T18:45:00Z",
+  "whatItIs": "Arena-observed dry run of the exact command sequence in the runbook, executed against a SCRATCH data root in the Arena sandbox (Linux, /tmp). It proves the commands, digests, label and verification behave as the runbook states. It is NOT the host installation: C: and H: were not touched.",
+  "scratchDataRoot": "/tmp/d6/dataRoot",
+  "commands": [
+    {
+      "step": "compose",
+      "argv": [
+        "npx",
+        "tsx",
+        "scripts/prepare-ask-bse-correction.ts",
+        "--published",
+        "<accepted>",
+        "--out",
+        "<composed>"
+      ],
+      "exitCode": 0,
+      "result": "listings 65 -> 66; roster and corporate-actions unchanged"
+    },
+    {
+      "step": "preflight",
+      "argv": [
+        "npx",
+        "tsx",
+        "src/investment/cli/provision-identity.ts",
+        "--preflight",
+        "--source",
+        "<composed>",
+        "--data-root",
+        "<scratch>",
+        "--report",
+        "<preflight.json>"
+      ],
+      "exitCode": 0,
+      "result": "PASS; refusals 0; plan.wouldChange true; three files CREATED (empty target)"
+    },
+    {
+      "step": "execute",
+      "argv": [
+        "npx",
+        "tsx",
+        "src/investment/cli/provision-identity.ts",
+        "--execute",
+        "--probe",
+        "--source",
+        "<composed>",
+        "--data-root",
+        "<scratch>",
+        "--report",
+        "<execute.json>"
+      ],
+      "exitCode": 0,
+      "result": "PASS; published true; rolledBack false; probe resolved every declared listing"
+    },
+    {
+      "step": "re-preflight",
+      "argv": [
+        "same as preflight"
+      ],
+      "exitCode": 0,
+      "result": "PASS; plan.wouldChange false; all three files UNCHANGED (idempotent)"
+    },
+    {
+      "step": "verify-only",
+      "argv": [
+        "npx",
+        "tsx",
+        "src/investment/cli/provision-identity.ts",
+        "--verify-only",
+        "--data-root",
+        "<scratch>"
+      ],
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "step": "semantic-verification",
+      "argv": [
+        "npx",
+        "tsx",
+        "scripts/verify-w12-d6-install.ts",
+        "--identity-dir",
+        "<scratch>/investment/identity"
+      ],
+      "exitCode": 0,
+      "result": "PASS; 17 of 17 checks"
+    }
+  ],
+  "candidateAndPublishedPins": {
+    "eligible-roster.json": {
+      "sha256": "e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310",
+      "byteLength": 37884
+    },
+    "listing-map.json": {
+      "sha256": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+      "byteLength": 36567
+    },
+    "corporate-actions.json": {
+      "sha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+      "byteLength": 70
+    }
+  },
+  "publishedLabel": "Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing",
+  "publishedCounts": {
+    "issuers": 65,
+    "securities": 65,
+    "listings": 66,
+    "corporateActions": 0
+  },
+  "rosterSemanticsVsAccepted": "Identical to the accepted roster payload except rosterLabel, which provision-identity composes (verified by comparing the parsed documents with rosterLabel excluded; key order is canonicalised on write).",
+  "askResolutionsAfterInstall": [
+    {
+      "observation": "BSE scrip 544022, series B",
+      "state": "RESOLVED",
+      "listingId": "IN:BSE:544022:B:EQUITY",
+      "seriesVariantUsed": null
+    },
+    {
+      "observation": "NSE ASKAUTOLTD, broker series B",
+      "state": "RESOLVED",
+      "listingId": "IN:NSE:ASKAUTOLTD:EQ:EQUITY",
+      "seriesVariantUsed": "B"
+    },
+    {
+      "observation": "NSE ASKAUTOLTD, series EQ",
+      "state": "RESOLVED",
+      "listingId": "IN:NSE:ASKAUTOLTD:EQ:EQUITY",
+      "seriesVariantUsed": null
+    }
+  ],
+  "hostUntouched": {
+    "C:": "not accessed",
+    "H:": "not accessed",
+    "writesOutsideSandbox": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "IRR_W12_D6_AUTHORIZATION_V1",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T18:45:00Z",
+  "order": "D6",
+  "reference": "IRR W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md \u00a75 item D6 \u2014 \"Runtime installation of the accepted roster under <IIPS_DATA_DIR>/investment/identity (via the provisioning CLI, with rollback)\"",
+  "authorization": {
+    "authorisedBy": "Owner / Sole Principal (single-user personal IIPS), direct session instruction",
+    "authorisedDateUtc": "2026-12-07",
+    "scope": "Runtime installation of the accepted W12 Order-12 roster (PORTFOLIO_SUBSET, 65 issuers / 65 securities), replace-all, into C:\\iips-data\\investment\\identity",
+    "strategy": "REPLACE_ALL",
+    "source": "receipted IPD Order-8 handoff at d3ed592e4fc74a15e77275f5a1703bc90b754aee, composed with the accepted ASK BSE listing per 00-reconciliation.json",
+    "target": "C:\\iips-data\\investment\\identity",
+    "dataRoot": "C:\\iips-data",
+    "strategyReference": "Order 11, Path A (see docs/integration/W12-ORDER11-DELIVERY-SCOPE-AND-INSTALL-STRATEGY-DECISION-2026-12-07.md)"
+  },
+  "executionModel": {
+    "executor": "OWNER",
+    "arenaExecutedAgainstHost": false,
+    "reason": "Arena cannot reach the local data directory; D6 is a host filesystem act.",
+    "runbook": "tools/windows/w12-d6-install-accepted-roster.ps1",
+    "documentation": "docs/integration/W12-D6-RECONCILIATION-AND-INSTALLATION-RUNBOOK-2026-12-07.md",
+    "executorDetail": "Owner / Sole Principal, on the Windows host holding C:\\iips-data"
+  },
+  "status": "AUTHORISED_PREPARED_NOT_EXECUTED",
+  "notClaimed": [
+    "installation completed",
+    "installation verified on the host",
+    "runtime activation",
+    "any host write by Arena",
+    "any change to H:",
+    "the rosterLabel provenance restoration as separate work (it follows from the install itself)"
+  ]
+}
