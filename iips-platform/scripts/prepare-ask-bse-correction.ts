@@ -27,10 +27,14 @@ import { join, resolve } from 'node:path';
 
 import { IDENTITY_FILE_NAMES, loadIdentitySources } from '../src/investment/identity/sources';
 
+/** ASK's issuer as the runtime identity records carry it: CIN-keyed, not equity-ISIN-keyed. */
+export const ASK_ISSUER_ID = 'IN:CIN:L34300DL1988PLC030342';
+export const ASK_CIN = 'L34300DL1988PLC030342';
+
 export const ASK_BSE_ENTRY = {
   listingId: 'IN:BSE:544022:B:EQUITY',
   securityId: 'IN:ISIN:INE491J01022',
-  issuerId: 'IN:EQISIN:INE491J01022',
+  issuerId: ASK_ISSUER_ID,
   exchange: 'BSE',
   symbol: '544022',
   series: 'B',
@@ -95,15 +99,30 @@ export function prepareAskBseCorrection(publishedDir: string, outDir: string): A
   /* ASK's issuer and security must already be present: this correction adds a LISTING, not an issuer. */
   const issuers = (roster.parsed.issuers ?? []) as { issuerId?: string }[];
   const securities = (roster.parsed.securities ?? []) as { securityId?: string }[];
-  if (!issuers.some((issuer) => issuer.issuerId === ASK_BSE_ENTRY.issuerId)) {
+  const askIssuer = issuers.find((issuer) => issuer.issuerId === ASK_BSE_ENTRY.issuerId);
+  if (askIssuer === undefined) {
     throw new Error(
       `the published roster does not carry ${ASK_BSE_ENTRY.issuerId}; this correction adds a listing only — ` +
         'an absent issuer is a separate provisioning act and is out of scope here',
     );
   }
-  if (!securities.some((security) => security.securityId === ASK_BSE_ENTRY.securityId)) {
+  if ((askIssuer as { cin?: string }).cin !== ASK_CIN) {
+    throw new Error(
+      `${ASK_BSE_ENTRY.issuerId} does not declare cin ${ASK_CIN}; the issuer key basis would not match the runtime record`,
+    );
+  }
+  const askSecurity = securities.find((security) => security.securityId === ASK_BSE_ENTRY.securityId) as
+    | { issuerId?: string }
+    | undefined;
+  if (askSecurity === undefined) {
     throw new Error(
       `the published roster does not carry ${ASK_BSE_ENTRY.securityId}; this correction adds a listing only`,
+    );
+  }
+  if (askSecurity.issuerId !== ASK_BSE_ENTRY.issuerId) {
+    throw new Error(
+      `${ASK_BSE_ENTRY.securityId} is bound to ${String(askSecurity.issuerId)}, not ${ASK_BSE_ENTRY.issuerId}; ` +
+        'the listing must be attached to the issuer the runtime records already bind it to',
     );
   }
 

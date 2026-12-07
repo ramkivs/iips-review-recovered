@@ -23,6 +23,8 @@
   },
   "ask": {
     "isin": "INE491J01022",
+    "issuerId": "IN:CIN:L34300DL1988PLC030342",
+    "cin": "L34300DL1988PLC030342",
     "state": "RESOLVED",
     "listingId": "IN:BSE:544022:B:EQUITY",
     "resolutionBasis": "ISIN",

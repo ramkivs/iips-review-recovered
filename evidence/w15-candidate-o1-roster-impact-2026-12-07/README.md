@@ -33,6 +33,7 @@ only. It is not a substitute for a roster-sourced run.
 | Field | Value |
 |---|---|
 | ISIN | `INE491J01022` |
+| Issuer | `IN:CIN:L34300DL1988PLC030342` (CIN `L34300DL1988PLC030342` — CIN-keyed in the runtime records) |
 | NSE listing (retained) | `IN:NSE:ASKAUTOLTD:EQ:EQUITY` |
 | BSE listing (added) | `IN:BSE:544022:B:EQUITY` — scrip `544022`, group `B`, effective **2023-11-15** (owner-supplied) |
 | Resolution here | `RESOLVED` → `IN:BSE:544022:B:EQUITY` (basis `ISIN`, seriesVariantUsed `-`) |

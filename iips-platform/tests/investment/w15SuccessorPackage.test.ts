@@ -46,13 +46,14 @@ describe('W15 successor 65-holding package', () => {
     assert.ok(existsSync(join(SUCCESSOR, 'manifest.json')), 'the successor package must be generated');
     const manifest = JSON.parse(readFileSync(join(SUCCESSOR, 'manifest.json'), 'utf8')) as {
       counts: { total: number; resolved: number; unresolved: number };
-      ask: { state: string; listingId: string; seriesVariantUsed: string | null };
+      ask: { state: string; listingId: string; seriesVariantUsed: string | null; issuerId: string };
       reconstructionCheck: { identityDrift: number };
     };
     assert.deepEqual(manifest.counts, { total: 65, resolved: 65, unresolved: 0, assessable: 65 });
     assert.equal(manifest.ask.state, 'RESOLVED');
     assert.equal(manifest.ask.listingId, 'IN:BSE:544022:B:EQUITY');
     assert.equal(manifest.ask.seriesVariantUsed, null, 'the BSE group B listing is an exact match, not a variant');
+    assert.equal(manifest.ask.issuerId, 'IN:CIN:L34300DL1988PLC030342', 'ASK is CIN-keyed in the runtime records');
     assert.equal(manifest.reconstructionCheck.identityDrift, 0, 'the reconstruction must not move a resolved identity');
   });
 
@@ -71,7 +72,15 @@ describe('W15 successor 65-holding package', () => {
     assert.deepEqual(changed.map((row) => row.symbol), ['ASKAUTOLTD']);
 
     const listingMap = JSON.parse(readFileSync(join(SUCCESSOR, 'identity-sources', 'reconstructed-listing-map.json'), 'utf8')) as {
-      entries: { listingId: string; exchange: string; symbol: string; series: string; securityId: string; effectiveFrom: string }[];
+      entries: {
+        listingId: string;
+        exchange: string;
+        symbol: string;
+        series: string;
+        securityId: string;
+        effectiveFrom: string;
+        issuerId: string;
+      }[];
     };
     const askListings = listingMap.entries.filter((entry) => entry.securityId === 'IN:ISIN:INE491J01022');
     assert.deepEqual(
@@ -85,6 +94,8 @@ describe('W15 successor 65-holding package', () => {
     const bse = askListings.find((entry) => entry.exchange === 'BSE')!;
     assert.equal(bse.series, 'B');
     assert.equal(bse.symbol, '544022', 'the BSE listing carries the numeric scrip code, per the repository convention');
-    assert.equal((bse as { effectiveFrom?: string }).effectiveFrom, '2023-11-15', 'the owner-supplied BSE effective date');
+    assert.equal(bse.effectiveFrom, '2023-11-15', 'the owner-supplied BSE effective date');
+    assert.equal(bse.issuerId, 'IN:CIN:L34300DL1988PLC030342', 'the BSE listing hangs off the existing CIN-keyed issuer');
+    assert.equal(askListings.find((entry) => entry.exchange === 'NSE')!.issuerId, 'IN:CIN:L34300DL1988PLC030342');
   });
 });
