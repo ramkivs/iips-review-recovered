@@ -11,7 +11,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { computeOutputs, recomputeOutputs } from '../../src/qualification/observations/engineMapping';
+import { computeOutputs, recomputeOutputs, PARTIAL_VERDICT } from '../../src/qualification/observations/engineMapping';
 import { dataQualityIssues } from '../../src/qualification/observations/periodAlignment';
 import { FIELD_TO_METRIC, type HospitalityObservationRecord } from '../../src/qualification/observations/hospitalityObservation';
 
@@ -107,8 +107,63 @@ test('the demand pillar records demandQualityMix as missing and revpar as the ba
 
 test('a partial record is never presented under an unqualified verdict', () => {
   const out = computeOutputs(buildRecord(PARTIAL), calibration);
-  assert.match(out.qualifiedVerdict, /PARTIAL: 6\/9/);
+  assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);
   assert.notEqual(out.qualifiedVerdict, out.verdict);
+});
+
+test('PARTIAL is the ceiling: no band name survives into the qualified verdict', () => {
+  /* The requirement is that an incomplete record cannot communicate a complete assessment. A suffix such as
+     "Buy (PARTIAL: 6/9 inputs)" keeps the band name in front, which is the part a reader takes away. */
+  const out = computeOutputs(buildRecord(PARTIAL), calibration);
+  for (const band of ['Strong Buy', 'Buy', 'Accumulate', 'Hold', 'Watch', 'Avoid']) {
+    assert.ok(
+      !out.qualifiedVerdict.includes(band),
+      `qualified verdict "${out.qualifiedVerdict}" must not contain the band name "${band}"`,
+    );
+  }
+});
+
+test('the composite and the raw banded verdict survive the cap, for transparency', () => {
+  const out = computeOutputs(buildRecord(PARTIAL), calibration);
+  /* 79.8 is a Buy band on the calibration as it stands. Both numbers stay visible and unchanged. */
+  assert.equal(out.composite, 79.8);
+  assert.equal(out.verdict, 'Buy');
+  assert.equal(out.qualifiedVerdict, 'PARTIAL');
+});
+
+test('the cap holds regardless of the raw score, including a Strong Buy composite', () => {
+  /* Build a record whose present inputs all score at the top of their bands, so the composite clears 80 and
+     the raw verdict is Strong Buy. The qualified verdict must still be PARTIAL, not "Strong Buy (PARTIAL)". */
+  const strong: readonly Spec[] = PARTIAL.map((s) => {
+    if (s.field === 'occupancy') return { field: 'occupancy', value: 92 };
+    if (s.field === 'revpar') return { field: 'revpar', value: 20000 };
+    if (s.field === 'revparGrowth') return { field: 'revparGrowth', value: 18 };
+    if (s.field === 'ebitdaMargin') return { field: 'ebitdaMargin', value: 38 };
+    if (s.field === 'roic') return { field: 'roic', value: 30 };
+    return s;
+  });
+  const out = computeOutputs(buildRecord(strong), calibration);
+  assert.ok(out.composite >= 80, `expected a Strong Buy composite, got ${out.composite}`);
+  assert.equal(out.verdict, 'Strong Buy');
+  assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);
+  assert.equal(out.coverage.present, 6);
+});
+
+test('the cap applies to every shortfall, not only the 6/9 case', () => {
+  /* Fill two of the three gaps, leaving demandQualityMix absent. */
+  const eightOfNine = PARTIAL.map((s) =>
+    s.field === 'gopMargin' ? { field: 'gopMargin', value: 22 } : s.field === 'feeMix' ? { field: 'feeMix', value: 35 } : s,
+  );
+  const out = computeOutputs(buildRecord(eightOfNine), calibration);
+  assert.equal(out.coverage.present, 8);
+  assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);
+});
+
+test('the missing inputs are still named while the verdict is capped', () => {
+  const out = computeOutputs(buildRecord(PARTIAL), calibration);
+  assert.deepEqual([...out.coverage.missingFields].sort(), ['demandQualityMix', 'feeMix', 'gopMargin']);
+  assert.equal(out.coverage.ratio, 6 / 9);
+  assert.deepEqual(out.absences.map((a) => a.missingInput).sort(), ['demandQualityMix', 'gopMargin']);
 });
 
 test('a complete record carries an unqualified verdict', () => {
@@ -118,6 +173,7 @@ test('a complete record carries an unqualified verdict', () => {
   const out = computeOutputs(buildRecord(full), calibration);
   assert.equal(out.coverage.ratio, 1);
   assert.equal(out.qualifiedVerdict, out.verdict);
+  assert.notEqual(out.qualifiedVerdict, PARTIAL_VERDICT);
   assert.equal(out.absences.length, 0);
 });
 

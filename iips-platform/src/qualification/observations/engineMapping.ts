@@ -175,6 +175,13 @@ function demandQualityOf(calibration: HospitalityCalibrationProfileV3, mix: numb
   return table.weak.score;
 }
 
+/**
+ * The qualified verdict for any record that is short of required inputs. A single closed token rather than a
+ * band name with a suffix: a suffix leaves the band name intact and in front, which is what a reader takes
+ * away. The score and coverage travel beside it in `composite`, `verdict` and `coverage`.
+ */
+export const PARTIAL_VERDICT = 'PARTIAL';
+
 function verdictOf(mapping: readonly { readonly min: number; readonly max: number; readonly verdict: string }[], composite: number): string {
   for (const band of mapping) if (composite >= band.min && composite <= band.max) return band.verdict;
   return mapping[mapping.length - 1]?.verdict ?? 'UNRATED';
@@ -323,12 +330,22 @@ export function recomputeOutputs(record: HospitalityObservationRecord, calibrati
   const composite = weightSum === 0 ? 0 : round1(applicable.reduce((sum, [score, weight]) => sum + score * weight, 0) / weightSum);
 
   /* --- Verdict ------------------------------------------------------------------------------------
-   * The banded verdict is taken on the composite as computed. It is not capped or downgraded by anything
-   * here: the calibration owns the number-to-verdict mapping and this function will not silently rewrite
-   * it. What the absence of inputs does is *qualify* the verdict, so an incomplete record can never be
-   * read as though it had full coverage. `qualifiedVerdict` is the one that must be displayed. */
+   * Two distinct values, and the distinction is the whole point of the record.
+   *
+   * `verdict` is the banded reading of the composite exactly as computed. It is NOT capped: the calibration
+   * owns the number-to-verdict mapping and this function will not rewrite a score it did not sanction
+   * changing. It is retained for transparency and is not the recommendation.
+   *
+   * `qualifiedVerdict` is the recommendation, and PARTIAL is its CEILING whenever a required input is
+   * absent. Appending a qualifier to a band name was not enough: "Buy (PARTIAL: 6/9 inputs)" still reads as
+   * a Buy, and the approved requirement is that an incomplete record may never communicate a complete
+   * assessment. So the band name is withheld entirely — not downgraded to the next band, which would
+   * assert a weaker judgement the missing inputs do not license either. A record that is short of required
+   * inputs carries the verdict PARTIAL, whatever its composite, and the composite is the thing that stays
+   * visible beside it.
+   */
   const banded = verdictOf(calibration.verdictMapping, composite);
-  const qualifiedVerdict = coverage.ratio < 1 ? `${banded} (PARTIAL: ${coverage.present}/${coverage.required} inputs)` : banded;
+  const qualifiedVerdict = coverage.ratio < 1 ? PARTIAL_VERDICT : banded;
 
   const netCash = buildNetCashPosition(record);
 

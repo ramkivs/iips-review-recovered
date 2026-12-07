@@ -218,13 +218,16 @@ export interface EngineOutputs {
   readonly composite: number;
   readonly notApplicable: readonly string[];
   /**
-   * The composite computed on the inputs that are present, and banded as usual. It is NOT capped — capping
-   * would change a score that the calibration did not sanction changing.
+   * The composite computed on the inputs that are present, banded as usual. It is NOT capped — capping
+   * would change a score that the calibration did not sanction changing. Retained for transparency; it is
+   * a description of the score, not the recommendation.
    */
   readonly verdict: string;
   /**
-   * `verdict` with any confidence-limiting qualifier applied. When coverage is incomplete this is the
-   * partial form; only a complete record may carry an unqualified verdict.
+   * The recommendation. It equals `verdict` only when every required input is present. When any is absent
+   * it is the closed token `PARTIAL` — band names such as `Buy` are withheld entirely, because a complete
+   * assessment is not available and no part of the verdict may imply one. `composite`, `verdict` and
+   * `coverage` carry the score and the shortfall alongside it.
    */
   readonly qualifiedVerdict: string;
   readonly coverage: InputCoverage;

@@ -309,7 +309,7 @@
     "observationQualified": true,
     "certified": false,
     "admissibleObservationsAdded": 1,
-    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Six of nine engine inputs are representable from the filing. The observation is admissible as partial and is NOT certified, not admitted to any engine, and its verdict carries the PARTIAL qualifier.",
+    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Six of nine engine inputs are representable from the filing. Because three required inputs are absent, the qualified verdict is PARTIAL and no band name is carried: the composite 79.8 and its raw band Buy are retained separately for transparency. The observation is admissible as partial and is NOT certified, not admitted to any engine.",
     "observation": {
       "recordId": "IHCL-FY2026-OBSERVATION-01",
       "artifact": "docs/integration/artifacts/w11-dj-observation-01-2026-12-07/observation.json",
@@ -318,9 +318,10 @@
       "coverage": "6/9",
       "composite": 79.8,
       "verdict": "Buy",
-      "qualifiedVerdict": "Buy (PARTIAL: 6/9 inputs)",
-      "auditAgreementPercent": 100
+      "qualifiedVerdict": "PARTIAL",
+      "auditAgreementPercent": 100,
+      "rawBandedVerdict": "Buy"
     }
   },
-  "digest": "1e6efde7886dcd36cacc5ea529db7c4fdeef320f3719a6c5b637a3b08cc6f9fd"
+  "digest": "f642e6c20e9adaabed61b66439c99586149402893f9de1335602b883b910a4b5"
 }

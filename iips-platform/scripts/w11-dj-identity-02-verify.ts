@@ -135,7 +135,8 @@ check('the present bundle is a superset of the artifact state', outcome.counts.a
  * the certification refusal that follows is unchanged. */
 check('the artifact records one admissible observation added', artifact.determination.admissibleObservationsAdded === 1);
 check('the artifact records the issuer as observation-qualified, on a PARTIAL record', artifact.determination.observationQualified === true);
-check('the qualified observation is marked partial and capped', /PARTIAL: 6\/9/.test(artifact.determination.observation.qualifiedVerdict));
+check('the qualified observation is capped at PARTIAL, with no band name carried', artifact.determination.observation.qualifiedVerdict === 'PARTIAL');
+check('the raw banded verdict is retained separately for transparency', artifact.determination.observation.rawBandedVerdict === 'Buy' && artifact.determination.observation.composite === 79.8);
 check('the artifact records the issuer as not certified', artifact.determination.certified === false);
 check('the artifact distinguishes the four questions', artifact.statusByQuestion.length === 4);
 check('no schema field was added to W11-DH', Array.isArray(artifact.governedIdentity.newSchemaFields) && artifact.governedIdentity.newSchemaFields.length === 0);

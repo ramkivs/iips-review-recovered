@@ -81,8 +81,8 @@
       "sealedBy": "W11-DJ-OBSERVATION-01 — operator extraction, reviewed against the archived filing",
       "documentSetDigest": "155757271d62c82d718622289aa4d70f83e6f89e0aec5dfed17b0e96c2ee0e1f",
       "extractionSetDigest": "8ef8cffce47c8410ea883787f92d74c439e1f326169e78dbd4cda2ba306c2bf0",
-      "recordDigest": "bd48e7114020636db5ac28df390dd7aa800cc4064f1f612dd4477838ee499eea",
-      "provenanceDigest": "e73f89d749b1c06e750068e3d497a289c6a9f3b2a603329bf5e1f38e72918436",
+      "recordDigest": "5d3adcbc709a45c5f4e821eae7245891a53b3127fc4d9f4764bd3e1cdf9d589e",
+      "provenanceDigest": "91c7a09580ace6604702ad2c4119606f6005dff455a8c60e9692d2c5000212be",
       "extractions": 6,
       "derived": 3,
       "direct": 3,
@@ -104,7 +104,7 @@
       "earnings-quality"
     ],
     "verdict": "Buy",
-    "qualifiedVerdict": "Buy (PARTIAL: 6/9 inputs)",
+    "qualifiedVerdict": "PARTIAL",
     "coverage": {
       "present": 6,
       "required": 9,
@@ -162,5 +162,5 @@
     "engineAgrees": true,
     "rehearsal": false
   },
-  "digest": "7fc3109b1b88b556d85770ca827cd702553bb219bbf581170b87419932cfe8dc"
+  "digest": "dbdef00c4e3a563daeac4be3252d4b82c5bed2674ab6dcde3f0a9e2e1eb6846a"
 }
