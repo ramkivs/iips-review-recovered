@@ -69,7 +69,9 @@ The IRR-side proposal (`docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06
 
 The next step in the recorded sequence is **D6 — runtime installation of the accepted roster** under `<IIPS_DATA_DIR>/investment/identity` via the provisioning CLI, `replace-all`, with rollback.
 
-> **Update (2026-12-07): D6 is now authorised and prepared, still not executed.** See
+> **Update (2026-12-07/08): D6 was authorised, prepared, and then EXECUTED AND VERIFIED on the host** — the installed
+> set is 65 issuers / 65 securities / 66 listings, the only file change being the roster label, which now names the
+> accepted lineage (`evidence/w12-d6-2026-12-07/03-d6-completion.json`). The earlier preparation note follows. See
 > `W12-D6-RECONCILIATION-AND-INSTALLATION-RUNBOOK-2026-12-07.md` and `evidence/w12-d6-2026-12-07/`. The installation
 > source is these accepted bytes **composed** with the separately accepted ASK Automotive BSE listing
 > (`IN:BSE:544022:B:EQUITY`), because a bare replace-all would delete an accepted listing; the accepted source itself is

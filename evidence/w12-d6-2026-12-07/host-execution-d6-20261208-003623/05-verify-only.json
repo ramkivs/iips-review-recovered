@@ -1,0 +1,44 @@
+{
+  "reportVersion": 1,
+  "mode": "VERIFY_ONLY",
+  "asOf": "2026-12-07",
+  "targetDir": "C:\\iips-data\\investment\\identity",
+  "governed": true,
+  "sources": [],
+  "merge": {
+    "attempted": false,
+    "ok": false,
+    "counts": {
+      "sources": 0,
+      "issuers": 0,
+      "securities": 0,
+      "listings": 0,
+      "actions": 0
+    },
+    "rosterLabel": null,
+    "candidateSha256": null,
+    "candidateBytes": null,
+    "sourceRosterLabels": [],
+    "disclosures": []
+  },
+  "plan": null,
+  "publication": null,
+  "verification": {
+    "available": true,
+    "issues": [],
+    "rosterVersion": "sha256:86b717c0a6f412b7c35aa523db2b0b19be19bed278d5baea1e31bd41a51585b5",
+    "listingMapVersion": "sha256:d67757c98c5d3fbf0839c58de28abac9cdc1f71341e07be4b23cb5a521a051ad",
+    "corporateActionTableVersion": "sha256:0b1d3cbfe52c62afbfabffe2a8ed66dd4a0812ca712f05e1ed9a58caa4b75819",
+    "rosterDataClass": "OPERATOR_SUPPLIED",
+    "rosterLabel": "Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing",
+    "issuers": 65,
+    "securities": 65,
+    "listings": 66,
+    "actions": 0
+  },
+  "probe": null,
+  "refusals": [],
+  "readOnlyAttestation": "READ-ONLY RUN toward the identity target: nothing under it was created, modified, moved or deleted. The one write performed was the report file C:\\iips-data\\d6-work\\d6-20261208-003623\\05-verify-only.json.",
+  "attestationClass": "READ_ONLY",
+  "ok": true
+}
