@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "IRR_W12_ORDER9_PARITY_CHECK_V1",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T18:24:37Z",
+  "purpose": "Prerequisite P1 of W12 Order 12 \u2014 independent re-verification of the Order 9 comparison (IPD Mapping-2 export vs IRR eligible-roster proposal), read-only.",
+  "method": "Read-only. The IPD Order-8 handoff three files were extracted with `git cat-file -p d3ed592:evidence/integration/w12-order8-identity-handoff-2026-12-06/identity/<file>.json` from a bare clone of ramkivs/iips-production-market-data; the IRR proposal was extracted with `git cat-file -p <ref>:docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json`. SHA-256 recomputed and compared against the receipt pins before comparison; per-issuer core-field comparison performed in-process. No file in either repository was modified; no host path was touched.",
+  "inputs": {
+    "ipdSide": {
+      "repository": "ramkivs/iips-production-market-data",
+      "ref": "d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+      "bundlePath": "evidence/integration/w12-order8-identity-handoff-2026-12-06",
+      "files": {
+        "identity/eligible-roster.json": {
+          "sha256": "2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b",
+          "byteLength": 38407,
+          "issuerCount": 65,
+          "securityCount": 65,
+          "statusValues": [
+            "ELIGIBLE"
+          ]
+        },
+        "identity/listing-map.json": {
+          "sha256": "5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2",
+          "byteLength": 35896,
+          "entryCount": 65,
+          "entriesWithSeriesVariants": 1
+        },
+        "identity/corporate-actions.json": {
+          "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
+          "byteLength": 70,
+          "actionCount": 0
+        }
+      }
+    },
+    "irrSide": {
+      "repository": "ramkivs/iips-review-recovered",
+      "branch": "arena/89059f91-iips-review-recovered",
+      "commit": "639f4a4f593e371f1f77760f8e999e8918bd7532",
+      "path": "docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json",
+      "sha256": "bb06eead04e2dcdd3e5f17951b54ce76054ccb4e0b38884a0915bc8ddc822d0e",
+      "byteLength": 285079,
+      "issuerCount": 65,
+      "securityCount": 65,
+      "approvalState": "PROPOSED_PENDING_OWNER_REVIEW",
+      "statusValues": [
+        "PROPOSED"
+      ]
+    }
+  },
+  "comparison": {
+    "issuerIdSetsEqual": true,
+    "securityIdSetsEqual": true,
+    "fieldsCompared": [
+      "issuerId",
+      "legalName",
+      "cin",
+      "equityIsin",
+      "issuerKeyBasis",
+      "sector",
+      "subSegment",
+      "foreignIssuer"
+    ],
+    "diffCountPerField": {
+      "issuerId": 0,
+      "legalName": 0,
+      "cin": 0,
+      "equityIsin": 0,
+      "issuerKeyBasis": 0,
+      "sector": 0,
+      "subSegment": 0,
+      "foreignIssuer": 0
+    },
+    "totalCoreFieldDiffs": 0
+  },
+  "result": "PASS",
+  "interpretation": {
+    "identityParity": "Zero core identity field differences across all 65 issuers; the issuer and security identifier sets are identical.",
+    "statusDifferenceIsExpected": "The only intentional difference is the status field: IPD emits ELIGIBLE for staging/loader compatibility, the IRR proposal carries PROPOSED. This difference is what the W12 Order 12 acceptance act resolves; it is not an identity regression.",
+    "keyBasisNotIdentityRegression": "Issuer keys are 64 CIN + 1 equity-ISIN (BANKBARODA) on both sides; key basis is compared as a field, and equality of key basis is not re-expressed as an identity claim."
+  }
+}

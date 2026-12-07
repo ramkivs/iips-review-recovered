@@ -1,6 +1,6 @@
 # W12 Order-8 / Mapping-2 — identity handoff: what exists, what is verified, what is outstanding
 
-**Date:** 2026-12-07 · **Corrected:** 2026-12-07T17:45Z · **Repository:** IRR `ramkivs/iips-review-recovered` · **Base:** `main@ffe215a` + this branch (PR #713)
+**Date:** 2026-12-07 · **Corrected:** 2026-12-07T17:45Z · **Updated:** 2026-12-07T18:24Z (Order 11 decided; Order 12 acceptance recorded) · **Repository:** IRR `ramkivs/iips-review-recovered` · **Base:** `main@ffe215a` + this branch (PR #713)
 **Subject:** the three-file, 65-holding identity handoff dated 2026-12-06, and the workstream label it is referred to by
 (`W12 Order-8`, `Mapping-2`).
 
@@ -11,6 +11,15 @@
 > exists and is linked below. The earlier text is superseded by this version and by tracker §16.401; it is retained
 > in git history (`71dc16f`) and in tracker §16.400, which is likewise corrected there. What did **not** change:
 > nothing in this record executes, installs or activates anything, and all W12/IID statuses are unchanged.
+
+> **Order 11 / Order 12 update (2026-12-07T18:24Z).** The two owner acts downstream of this handoff are now recorded.
+> **Order 11 — DECIDED:** Path A, `PORTFOLIO_SUBSET` (65 holdings) with the `replace-all` installation strategy; the
+> runtime governed identity source is the governed `C:\iips-data\investment\identity` set (O2 closed). See
+> `W12-ORDER11-DELIVERY-SCOPE-AND-INSTALL-STRATEGY-DECISION-2026-12-07.md`.
+> **Order 12 — ACCEPTED:** the owner acceptance act on the governed 65-holding roster (`PROPOSED` → accepted;
+> integration-contract D5 closed). See `W12-ORDER12-GOVERNED-ROSTER-ACCEPTANCE-2026-12-07.md`; machine-readable
+> records in `evidence/w12-order11-12-2026-12-07/`. **Nothing was installed, published or republished**, no host
+> path was touched, and O4 remains open — acceptance is not installation and not activation.
 
 ---
 
@@ -116,7 +125,7 @@ That is the whole of the relationship between the two pieces of work, and it is 
 
 | # | Item | Why it is outstanding |
 |---|---|---|
-| O2 | **Decide which set IRR's runtime reads** — the governed `C:` set (65) or the runtime `H:` roster (2,388) | Owner decision, not an engineering one. If `H:` is operative, the 65-holding handoff is a *subset* of the runtime population and the relationship between the two is undefined in this repository (record §7 of the D5-A record) |
+| O2 | ~~Decide which set IRR's runtime reads~~ **RESOLVED 2026-12-07 — the governed `C:` set (65)** | Owner decision, recorded in the Order 11 decision and in the Order 12 acceptance record: the runtime governed identity source is `C:\iips-data\investment\identity`; `H:` (2,388) is **not** the runtime source and is not reconciled into it. The subset/population question is answered by decision, not inferred. `FULL_UNIVERSE` remains a defined Mapping-2 mode that was never materialised as an export |
 | O3 | ~~Write down the W12 Order-8 / Mapping-2 requirement set~~ **ANSWERED** | The requirement set exists on the IPD side and is linked in §1: the Mapping-2 contract (`W12-W04-MAPPING-2-AND-DELIVERY-SCOPE-CONTRACT-2026-12-06.md`), the `IPD_IRR_IDENTITY_SOURCE_EXPORT_V1` implementation and the provisioning CLI. IRR has no local definition, and this record now states that precisely |
 | O4 | **Restore the handoff's provenance in the published set** (`rosterLabel` names `ask-bse-candidate` today) | A label-only republish, impact documented, **not executed** — no host write is authorised by this record |
 
@@ -126,19 +135,25 @@ here would duplicate the authority artefact and is not done.
 
 ### Blocked, and on what
 
-- **Authorised preflight.** Running `provision-identity --preflight --source <bundle> --data-root <scratch>` is the
-  only step that can mechanically check R1–R7, R10 and R11 against the handoff's own bytes. It is read-only but it is
-  a host/runtime-facing act that this record does not authorise; it needs explicit owner authorisation and the host.
-- **Owner decision.** O2 is a population/scope decision, not an engineering one; every downstream claim is scoped
-  until it is made.
+- ~~**Authorised preflight.**~~ **Completed 2026-12-07 — owner-reported.** The read-only `provision-identity --preflight`
+  was executed on the host against the real bundle: the functional CLI preflight passed and the ASK Automotive
+  `seriesVariants: ["B"]` resolution passed. Two branch/commit assertions in `scripts/Test-W12Order8IrrPreflight.ps1`
+  reflect stale provenance pins; the owner reports these as the only failures and requests no script correction. The
+  result is recorded as **operator-reported** — no Arena-observed preflight exists in this repository.
+- ~~**Owner decision.**~~ **Made 2026-12-07.** O2 is resolved (§4 table) and the acceptance act is recorded; nothing
+  downstream is scoped away any more, except that installation (D6) remains unauthorised.
 
 ## 5. Next step
 
-1. **Owner decision on O2** (which set IRR's runtime reads). Nothing else unblocks cleanly without it.
-2. **If authorised, run the read-only preflight** against the IPD bundle bytes (copied to a scratch path, or read
-   from an IPD checkout) with a scratch `--data-root`. Then R1–R7, R10 and R11 can be checked against the real
-   handoff, and this record's §3 table gains measured rows instead of digest pins alone.
-3. **O4 stays closed until explicitly authorised.** No republish, no host write.
+1. ~~Owner decision on O2~~ — **done (2026-12-07):** the governed `C:` 65-holding set is the runtime source.
+2. ~~Read-only preflight~~ — **done (2026-12-07, owner-reported):** functional CLI preflight and the ASK
+   `seriesVariants: ["B"]` resolution passed.
+3. ~~Merge vs replace-all selection~~ — **done (Order 11):** `replace-all`.
+4. ~~Owner acceptance act~~ — **done (Order 12):** the 65-holding roster is accepted.
+5. **The next recorded step is integration-contract `D6` — runtime installation of the accepted roster**, `replace-all`,
+   with rollback. It is **not authorised and not performed**; no other order name or authorisation requirement is
+   invented here.
+6. **O4 stays closed until explicitly authorised.** No republish, no host write.
 
 No W12 valuation status, no W13/W14/W15 status, and no IID stage status is changed by this record. Receipt means
 IRR can now name the exact bytes it would consume — no more, no less.
