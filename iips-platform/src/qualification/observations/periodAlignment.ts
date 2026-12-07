@@ -161,7 +161,10 @@ export const FIELD_RANGES: Readonly<Record<string, { readonly min: number; reado
   ebitdaMargin: { min: -200, max: 100 },
   feeMix: { min: 0, max: 100 },
   demandQualityMix: { min: 0, max: 100 },
-  debtEbitda: { min: 0, max: 100 },
+  /* Negative is a valid financial condition, not a data error: a net-cash balance sheet produces a negative
+     net-debt/EBITDA. The positive-only bound silently converted net cash into VALUE_OUT_OF_RANGE, which reads
+     as a torn figure. Gross and net bases are distinguished by the observation's basis note, not by sign. */
+  debtEbitda: { min: -100, max: 100 },
   roic: { min: -200, max: 500 },
 });
 

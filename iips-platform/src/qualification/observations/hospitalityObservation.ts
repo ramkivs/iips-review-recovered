@@ -167,10 +167,70 @@ export interface InputObservation {
   };
 }
 
+/**
+ * One component that the methodology expected but the issuer did not disclose.
+ *
+ * The score is computed on whatever basis survived — the pillar still has a number — and this register is
+ * what stops that number from being read as full coverage. Without it, a renormalised pillar and a fully
+ * populated one are indistinguishable to every downstream reader.
+ */
+export interface AbsenceEntry {
+  /** Pillar in `EngineOutputs.pillars` whose score was computed without this input. */
+  readonly pillar: string;
+  /** The input that is missing. */
+  readonly missingInput: HospitalityInputField;
+  /** What the pillar was actually scored on. Empty only when nothing usable remained. */
+  readonly basisUsed: readonly HospitalityInputField[];
+  /** The weight the missing input would have carried, so a reader can see what was renormalised away. */
+  readonly expectedWeight: number;
+  /** Closed-vocabulary reason, taken from the input's own decision. */
+  readonly reason: MissingReason | null;
+}
+
+/** What fraction of the nine declared inputs the record actually supplies. */
+export interface InputCoverage {
+  readonly present: number;
+  readonly required: number;
+  readonly ratio: number;
+  readonly missingFields: readonly HospitalityInputField[];
+}
+
+/**
+ * A net-cash balance sheet is a *condition*, not a missing measurement. Where `debtEbitda` is negative the
+ * record carries this block so that gross debt, net debt and the lease treatment stay separable and the
+ * negative ratio is not read as a contradiction.
+ */
+export interface NetCashPosition {
+  readonly marker: 'NET_CASH_POSITION';
+  readonly grossDebt: number;
+  readonly netDebt: number;
+  readonly cashAndBalances: number;
+  readonly netDebtToEbitda: number;
+  /** Whether lease liabilities are inside `grossDebt`. Stated, never implied. */
+  readonly leaseLiabilitiesIncluded: boolean;
+  readonly leaseLiabilities: number;
+  readonly currency: string;
+  readonly note: string;
+}
+
 export interface EngineOutputs {
   readonly pillars: Readonly<Record<string, number>>;
   readonly composite: number;
   readonly notApplicable: readonly string[];
+  /**
+   * The composite computed on the inputs that are present, and banded as usual. It is NOT capped — capping
+   * would change a score that the calibration did not sanction changing.
+   */
+  readonly verdict: string;
+  /**
+   * `verdict` with any confidence-limiting qualifier applied. When coverage is incomplete this is the
+   * partial form; only a complete record may carry an unqualified verdict.
+   */
+  readonly qualifiedVerdict: string;
+  readonly coverage: InputCoverage;
+  readonly absences: readonly AbsenceEntry[];
+  /** Present only when the leverage input is negative. */
+  readonly netCash?: NetCashPosition;
   readonly inputDigest: string;
 }
 

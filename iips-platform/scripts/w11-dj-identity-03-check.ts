@@ -150,9 +150,11 @@ try {
    * two that matter for this work item (not qualified, not certified) are unchanged. */
   check('identity-02 records external verification as performed via GLEIF', identity02.externalVerification.status === 'PERFORMED_VIA_GLEIF');
   check('identity-02 records the LEI as externally corroborated', identity02.determination.identityVerifiedExternal === true);
-  check('identity-02 still records the issuer as not observation-qualified', identity02.determination.observationQualified === false);
+  /* W11-DJ-OBSERVATION-01 sealed a real PARTIAL observation, so the issuer is now observation-qualified.
+   * The certification refusal below is unchanged and is the assertion that still guards the gate. */
+  check('identity-02 records the issuer as observation-qualified on a PARTIAL record', identity02.determination.observationQualified === true && /PARTIAL/.test(identity02.determination.observation.qualifiedVerdict));
   check('identity-02 still records the issuer as not certified', identity02.determination.certified === false);
-  check('the identity-02 digest is the post-GLEIF digest', identity02.digest === 'b83efb4b40f83ec5ec86c39d38547e947189b73f613a212d2cdee057cb4a5c3e');
+  check('the identity-02 digest is the post-GLEIF digest', identity02.digest === '1e6efde7886dcd36cacc5ea529db7c4fdeef320f3719a6c5b637a3b08cc6f9fd');
 
   check('the registry still has no v3 entry', !/V3/.test(read('iips-platform/src/integration/EngineRegistry.ts')));
   check('no certification constant exists', !existsSync(resolve(REPO, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));

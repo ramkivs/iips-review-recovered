@@ -1,0 +1,166 @@
+{
+  "workItem": "W11-DJ-OBSERVATION-01",
+  "date": "2026-12-07",
+  "document": {
+    "docId": "IHCL-IAR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "The Indian Hotels Company Limited Integrated Annual Report 2025-26",
+    "publisher": "The Indian Hotels Company Limited",
+    "publishedAt": "2026-05-11",
+    "retrievedAt": "2026-12-04",
+    "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+    "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+    "bytes": 29439451,
+    "locator": "Consolidated financial statements pp.250-251; MD&A statistical information p.62"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1) with the three approved methodology changes",
+  "revparGrowthBasis": {
+    "input": 8,
+    "note": "The FY2026 report prints \"RevPAR of ₹14,390 (PY: ₹13,368) increased by 8%\". 14,390 / 13,368 − 1 = 7.65%, which rounds to 8%. The FY2025 report printed ₹13,448 on its own like-for-like perimeter (hotels opened after 1 April 2022 excluded). The FY2026 report restates the comparative to ₹13,368, consistent with its own ARR restatement (FY2025 report: ₹17,216; FY2026 comparative: ₹17,315). The basis changed, not the arithmetic: 8% is correct on the reporting issuer's like-for-like base. Input retained at 8% with the basis recorded.",
+    "crossPeriodArithmetic": "14390 / 13448 - 1 = 7.00% (the figure under the earlier perimeter)",
+    "withinPeriodArithmetic": "14390 / 13368 - 1 = 7.65%, printed as 8%",
+    "conclusion": "NOT AN ERROR. Like-for-like perimeter restatement. No correction to the input."
+  },
+  "extractions": [
+    {
+      "extractionId": "IHCL-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 78,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 14390,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DIRECT",
+      "value": 8,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 34.868218500255225,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL-05-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 12.644935606010979,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL-06-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": -0.5119303049303107,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "IHCL-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-07",
+      "sealedBy": "W11-DJ-OBSERVATION-01 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "155757271d62c82d718622289aa4d70f83e6f89e0aec5dfed17b0e96c2ee0e1f",
+      "extractionSetDigest": "8ef8cffce47c8410ea883787f92d74c439e1f326169e78dbd4cda2ba306c2bf0",
+      "recordDigest": "bd48e7114020636db5ac28df390dd7aa800cc4064f1f612dd4477838ee499eea",
+      "provenanceDigest": "e73f89d749b1c06e750068e3d497a289c6a9f3b2a603329bf5e1f38e72918436",
+      "extractions": 6,
+      "derived": 3,
+      "direct": 3,
+      "quotesVerified": 6,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 90,
+      "growth": 75,
+      "profitability": 75,
+      "earningsQuality": 0,
+      "capitalRisk": 85.5
+    },
+    "composite": 79.8,
+    "notApplicable": [
+      "earnings-quality"
+    ],
+    "verdict": "Buy",
+    "qualifiedVerdict": "Buy (PARTIAL: 6/9 inputs)",
+    "coverage": {
+      "present": 6,
+      "required": 9,
+      "ratio": 0.6666666666666666,
+      "missingFields": [
+        "gopMargin",
+        "feeMix",
+        "demandQualityMix"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "demand-revpar",
+        "missingInput": "demandQualityMix",
+        "basisUsed": [
+          "revpar"
+        ],
+        "expectedWeight": 0.3,
+        "reason": "DERIVATION_NOT_SUPPORTED"
+      },
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "netCash": {
+      "marker": "NET_CASH_POSITION",
+      "grossDebt": 51.28,
+      "netDebt": -1779.91,
+      "cashAndBalances": 1831.19,
+      "netDebtToEbitda": -0.5119303049303107,
+      "leaseLiabilitiesIncluded": false,
+      "leaseLiabilities": 2785.27,
+      "currency": "INR crore",
+      "note": "Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x."
+    },
+    "inputDigest": "5e267d66a23a631235252349968169b7278b26b5b4fc2607c88a007bb015caf0"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "digest": "7fc3109b1b88b556d85770ca827cd702553bb219bbf581170b87419932cfe8dc"
+}

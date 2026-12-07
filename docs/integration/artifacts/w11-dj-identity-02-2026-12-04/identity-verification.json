@@ -282,26 +282,45 @@
     {
       "id": "BLOCKER-OBSERVATION-01",
       "what": "three of nine engine inputs are supplied",
-      "detail": "occupancy, revpar and revparGrowth are extractable on a standalone basis; gopMargin, demandQualityMix, debtEbitda and roic are not disclosed at all, and ebitdaMargin and feeMix cannot be mapped without a definitional choice",
+      "detail": "Three methodology changes were approved and implemented: an absence register naming the pillar, the missing input, the basis actually used and the weight that was renormalised away; an explicit input-coverage block; and a qualified verdict that cannot be read as full coverage. A net-cash balance sheet is now a valid observation (NET_CASH_POSITION) instead of an out-of-range error. No scoring weight or calibration band was changed.",
       "clears": "a governance decision on proxies, or acceptance that some issuers yield fewer than nine inputs",
-      "severity": "HIGH"
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-OBSERVATION-01 — the absence register, input coverage and the qualified verdict make a six-of-nine observation legible without pretending it is a nine-of-nine one",
+      "disposition": "Six of nine inputs are now representable from the filing: occupancy 78%, RevPAR ₹14,390, RevPAR growth 8%, EBITDA margin 34.87% and ROIC 12.64% derived, and net debt/EBITDA −0.512x as net cash. GOP margin, fee mix and demand quality mix remain genuinely unavailable and are declared, not approximated."
     },
     {
       "id": "BLOCKER-OBSERVATION-02",
       "what": "no observation record exists",
-      "detail": "identity being established does not create an observation, and no record was written",
+      "detail": "The record IHCL-FY2026-OBSERVATION-01 sealed with 0 findings, 6 extractions (3 direct, 3 derived), validateObservation admissible:true with 0 issues, dataQualityIssues 0, and auditSeal passed at 100% agreement with digests reproducing. Composite 79.8, verdict Buy, qualified \"Buy (PARTIAL: 6/9 inputs)\".",
       "clears": "not applicable by design for this work item",
-      "severity": "INFO"
+      "severity": "INFO",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-OBSERVATION-01 — observation record IHCL-FY2026-OBSERVATION-01 sealed, validated and audited",
+      "disposition": "The record is admissible as a PARTIAL observation. It is not certified, not admitted to any engine, and its verdict is qualified by construction."
     }
   ],
   "determination": {
     "identityVerifiedInternal": true,
     "identityVerifiedExternal": true,
     "issuerAcceptedByIntake": true,
-    "observationQualified": false,
+    "observationQualified": true,
     "certified": false,
-    "admissibleObservationsAdded": 0,
-    "headline": "Identity is established from the issuer's own filing and the LEI is now externally corroborated by a GLEIF registry record archived with a verified digest. The entity is real, the LEI is bound to the CIN, and neither fact is certified, qualified for observation, or admitted to any engine."
+    "admissibleObservationsAdded": 1,
+    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Six of nine engine inputs are representable from the filing. The observation is admissible as partial and is NOT certified, not admitted to any engine, and its verdict carries the PARTIAL qualifier.",
+    "observation": {
+      "recordId": "IHCL-FY2026-OBSERVATION-01",
+      "artifact": "docs/integration/artifacts/w11-dj-observation-01-2026-12-07/observation.json",
+      "admissible": true,
+      "partial": true,
+      "coverage": "6/9",
+      "composite": 79.8,
+      "verdict": "Buy",
+      "qualifiedVerdict": "Buy (PARTIAL: 6/9 inputs)",
+      "auditAgreementPercent": 100
+    }
   },
-  "digest": "b83efb4b40f83ec5ec86c39d38547e947189b73f613a212d2cdee057cb4a5c3e"
+  "digest": "1e6efde7886dcd36cacc5ea529db7c4fdeef320f3719a6c5b637a3b08cc6f9fd"
 }

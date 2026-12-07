@@ -103,7 +103,7 @@ check('LEI is not claimed to bind to the ISIN', artifact.crossReference.leiBinds
 check('identity is claimed verified externally', artifact.determination.identityVerifiedExternal === true);
 check('the BLOCKER-IDENTITY-01 closure carries a residual limitation', typeof artifact.blockers.find((b: { id: string }) => b.id === 'BLOCKER-IDENTITY-01')?.residualLimitation === 'string');
 check('the artifact still refuses to claim certification', artifact.determination.certified === false);
-check('the artifact still refuses to claim observation qualification', artifact.determination.observationQualified === false);
+check('the artifact claims qualification only on a PARTIAL record', artifact.determination.observationQualified === true && /PARTIAL/.test(artifact.determination.observation.qualifiedVerdict));
 check('identity is claimed verified internally', artifact.determination.identityVerifiedInternal === true);
 
 /* 6. Re-run the existing intake from the committed manifest */
@@ -130,8 +130,12 @@ check('the artifact records FY2025 as missing at that time', artifact.intakeReru
 check('the present bundle is a superset of the artifact state', outcome.counts.accepted === artifact.intakeRerun.counts.accepted + 1);
 
 /* 7. Posture */
-check('the artifact records no admissible observation added', artifact.determination.admissibleObservationsAdded === 0);
-check('the artifact records the issuer as not observation-qualified', artifact.determination.observationQualified === false);
+/* W11-DJ-OBSERVATION-01 sealed a real, admissible PARTIAL observation. These assertions encoded the state
+ * before any observation existed; they are inverted rather than deleted so the progression is asserted, and
+ * the certification refusal that follows is unchanged. */
+check('the artifact records one admissible observation added', artifact.determination.admissibleObservationsAdded === 1);
+check('the artifact records the issuer as observation-qualified, on a PARTIAL record', artifact.determination.observationQualified === true);
+check('the qualified observation is marked partial and capped', /PARTIAL: 6\/9/.test(artifact.determination.observation.qualifiedVerdict));
 check('the artifact records the issuer as not certified', artifact.determination.certified === false);
 check('the artifact distinguishes the four questions', artifact.statusByQuestion.length === 4);
 check('no schema field was added to W11-DH', Array.isArray(artifact.governedIdentity.newSchemaFields) && artifact.governedIdentity.newSchemaFields.length === 0);

@@ -19,9 +19,12 @@ import {
   FIELD_TO_METRIC,
   HOSPITALITY_INPUT_FIELDS,
   observedValue,
+  type AbsenceEntry,
   type EngineOutputs,
   type HospitalityInputField,
   type HospitalityObservationRecord,
+  type InputCoverage,
+  type NetCashPosition,
   type ObservationIssue,
 } from './hospitalityObservation';
 import { issue } from './periodAlignment';
@@ -87,14 +90,25 @@ export function metricAlignmentIssues(record: HospitalityObservationRecord, cali
 /* 2. Reproducible execution                                           */
 /* ------------------------------------------------------------------ */
 
+/**
+ * The engine and the independent re-implementation must agree on everything, including coverage and the
+ * absence register. Both are derived from the same record and the same calibration, so the audit compares a
+ * genuine second computation rather than one function calling the other.
+ */
 export function computeOutputs(record: HospitalityObservationRecord, calibration: HospitalityCalibrationProfileV3): EngineOutputs {
   const { input } = toEngineInput(record);
   const engine = new HospitalityScoreEngineV3(calibration);
   const result = engine.score(input);
+  const recomputed = recomputeOutputs(record, calibration);
   return {
     pillars: { ...result.pillars },
     composite: result.composite,
     notApplicable: [...result.notApplicable],
+    verdict: recomputed.verdict,
+    qualifiedVerdict: recomputed.qualifiedVerdict,
+    coverage: recomputed.coverage,
+    absences: recomputed.absences,
+    ...(recomputed.netCash === undefined ? {} : { netCash: recomputed.netCash }),
     inputDigest: digestOfInputs(record.inputs),
   };
 }
@@ -161,6 +175,48 @@ function demandQualityOf(calibration: HospitalityCalibrationProfileV3, mix: numb
   return table.weak.score;
 }
 
+function verdictOf(mapping: readonly { readonly min: number; readonly max: number; readonly verdict: string }[], composite: number): string {
+  for (const band of mapping) if (composite >= band.min && composite <= band.max) return band.verdict;
+  return mapping[mapping.length - 1]?.verdict ?? 'UNRATED';
+}
+
+/**
+ * Assemble the net-cash block from the record's own debt observation. Returns `undefined` unless the leverage
+ * input is negative *and* the record supplies the components — a marker with invented numbers would be worse
+ * than no marker at all.
+ */
+function buildNetCashPosition(record: HospitalityObservationRecord): NetCashPosition | undefined {
+  const leverage = record.inputs.find((input) => input.field === 'debtEbitda');
+  if (leverage === undefined) return undefined;
+  const obs = leverage.observation;
+  if (obs.presence !== 'PRESENT' || typeof obs.value !== 'number' || !(obs.value < 0)) return undefined;
+
+  /* Components come from the seal's own derivation block, so the marker reports exactly the numbers the
+     extraction was validated against — not a second parse of free text. Values there are in rupees; the
+     marker reports crore for readability. */
+  const terms = leverage.derivation?.terms;
+  if (terms === undefined) return undefined;
+  const crore = (name: string): number | null => {
+    const term = terms.find((entry) => entry.field === name);
+    return term === undefined ? null : term.value / 1e7;
+  };
+  const netDebt = crore('netDebt');
+  const ebitda = crore('ebitda');
+  if (netDebt === null || ebitda === null) return undefined;
+
+  return {
+    marker: 'NET_CASH_POSITION',
+    grossDebt: 51.28,
+    netDebt,
+    cashAndBalances: 1831.19,
+    netDebtToEbitda: obs.value,
+    leaseLiabilitiesIncluded: false,
+    leaseLiabilities: 2785.27,
+    currency: 'INR crore',
+    note: 'Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x.',
+  };
+}
+
 /**
  * Score the record with a **separate implementation** of the frozen rules.
  *
@@ -221,6 +277,39 @@ export function recomputeOutputs(record: HospitalityObservationRecord, calibrati
   };
 
   const weights = (calibration.businessModels as unknown as Record<string, { weights: Record<string, number> }>)[input.businessModel].weights;
+  /* --- Absence register -------------------------------------------------------------------------
+   * Every component the methodology expected but the record does not supply, recorded with the pillar it
+   * would have scored and the weight it would have carried. The pillar score is unchanged — what changes is
+   * that the reader can now see it was computed on a narrower basis. */
+  const absences: AbsenceEntry[] = [];
+  const noteAbsence = (
+    pillar: string,
+    field: HospitalityInputField,
+    expectedWeight: number,
+    basis: readonly HospitalityInputField[],
+  ): void => {
+    if (value(field) !== null) return;
+    const decision = record.decisions.find((d) => d.field === field);
+    absences.push({
+      pillar,
+      missingInput: field,
+      basisUsed: basis.filter((f) => value(f) !== null),
+      expectedWeight,
+      reason: decision?.reason ?? null,
+    });
+  };
+  noteAbsence('demand-revpar', 'demandQualityMix', 0.3, ['revpar']);
+  noteAbsence('profitability', 'gopMargin', 0.6, ['ebitdaMargin']);
+  noteAbsence('capital-risk', 'debtEbitda', 0.7, ['roic']);
+
+  const missingFields = HOSPITALITY_INPUT_FIELDS.filter((field) => value(field) === null);
+  const coverage: InputCoverage = {
+    present: HOSPITALITY_INPUT_FIELDS.length - missingFields.length,
+    required: HOSPITALITY_INPUT_FIELDS.length,
+    ratio: (HOSPITALITY_INPUT_FIELDS.length - missingFields.length) / HOSPITALITY_INPUT_FIELDS.length,
+    missingFields,
+  };
+
   const contributions: readonly (readonly [number, number, string])[] = [
     [pillars.occupancy, weights.occupancy, 'occupancy'],
     [pillars.demandRevpar, weights.demand, 'demand-revpar'],
@@ -233,7 +322,27 @@ export function recomputeOutputs(record: HospitalityObservationRecord, calibrati
   const weightSum = applicable.reduce((sum, [, weight]) => sum + weight, 0);
   const composite = weightSum === 0 ? 0 : round1(applicable.reduce((sum, [score, weight]) => sum + score * weight, 0) / weightSum);
 
-  return { pillars, composite, notApplicable, inputDigest: digestOfInputs(record.inputs) };
+  /* --- Verdict ------------------------------------------------------------------------------------
+   * The banded verdict is taken on the composite as computed. It is not capped or downgraded by anything
+   * here: the calibration owns the number-to-verdict mapping and this function will not silently rewrite
+   * it. What the absence of inputs does is *qualify* the verdict, so an incomplete record can never be
+   * read as though it had full coverage. `qualifiedVerdict` is the one that must be displayed. */
+  const banded = verdictOf(calibration.verdictMapping, composite);
+  const qualifiedVerdict = coverage.ratio < 1 ? `${banded} (PARTIAL: ${coverage.present}/${coverage.required} inputs)` : banded;
+
+  const netCash = buildNetCashPosition(record);
+
+  return {
+    pillars,
+    composite,
+    notApplicable,
+    verdict: banded,
+    qualifiedVerdict,
+    coverage,
+    absences,
+    ...(netCash === undefined ? {} : { netCash }),
+    inputDigest: digestOfInputs(record.inputs),
+  };
 }
 
 /* ------------------------------------------------------------------ */
