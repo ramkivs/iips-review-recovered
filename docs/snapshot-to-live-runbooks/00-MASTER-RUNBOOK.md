@@ -938,6 +938,114 @@ is authoritative.**
 - **Not claimed:** this record does not claim any W10 *execution* result, qualification outcome, or
   evidence-package verification. It records a test-setup correction and its host Pester result.
 
+## 6aa. W04 D4-c contract suite and the full STL Pester suite on the Windows host (2026-12-07)
+
+Two host runs were supplied this round, followed by a captured environment. Everything in this section is
+**operator-reported**: Arena did not execute these Windows tests and did not re-read the host. The supplied
+43-It paste answers §6y's request for a corrected-build re-run **as an operator-reported result**; the
+**version-attributed re-run** below puts both suites on a Windows PowerShell 5.1 host under Pester 5.7.1,
+while the *original* pastes carry no execution-time version and no exact commit (below). The PowerShell-parity skip
+that §6z recorded as Arena-unverifiable is closed, because that block spawns `powershell.exe` and so
+compares against the 5.1 engine whatever the runner. §6z's own open item — which Pester version executed
+the W10 14/14 run — remains unestablished rather than inferred.
+
+- **W04 D4-c listing-series contract (TypeScript, host) — 65 tests / 65 passed / 0 failed / 0 skipped /
+  0 todo** (seven suites, 2.34 s): closed per-exchange sets (NSE `EQ, BE, BZ, N1, W1, SM, IT, MT`; BSE
+  `A`, `B`, and grandfathered `EQ`), exchange+series validated together, raw-series normalization at the
+  source-mapping boundary, listing-map validation, sealed-pack historical compatibility, the sealed
+  65-holding observation set, and **Windows PowerShell validator parity**. In Arena the same file runs 65
+  tests with **1 skip** — `Windows PowerShell validator parity`,
+  `listingSeriesExchangeContract.test.ts:570`, `skip: 'no PowerShell host …'`. On the host that block **ran
+  and passed** (`the script function and the contract agree on every exchange/series combination`,
+  660 ms), and it spawns `powershell.exe` (`C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe`)
+  explicitly, so the comparison was made against the **Windows PowerShell 5.1 engine**; the Arena skip is
+  no longer the last word on it. The 65-holding row check also re-confirms that ASKAUTOLTD's broker `B` is
+  **not** an NSE series and that the per-exchange sets must not admit it. Admission through the W12
+  Order 7 listing declaration is a **separate** guarantee, verified by `listingSeriesVariant.test.ts` in
+  Arena — this host run covers only the refusal, not the declaration path.
+- **Full STL Pester suite (host) — 43 discovered / 43 passed / 0 failed / 0 skipped** (run from
+  `C:\tmp\iips-review-recovered`, reporting **Pester v5.7.1**, 8.17 s). The pasted output does not include
+  the command line; the documented form per §7 is
+  `Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed`, and the
+  exact invocation is to be confirmed. This is the "separate paste of the corrected-build host Pester
+  re-run (43 Its)" left outstanding in §6y, and it includes
+  `P0b: STL-HELPERS.psm1 imports and exports every one of the 32 shared helpers` — the same module-import
+  path §6z relies on. The 43-test package suite is a **different file** from the 14-test W10 contract
+  suite: it does not re-run W10-10.
+
+**Host environment (operator-reported, captured during this evidence follow-up):**
+
+| Item | Value |
+|---|---|
+| Git HEAD captured on host | `c415871fcc1309c11e778936a353ace5bf3613c6` |
+| Host branch | `arena/13e35632-iips-review-recovered` |
+| PowerShell version | **5.1.26100.9818** |
+| PowerShell edition | **Desktop** |
+| Pester available | **5.7.1**, **3.4.0** |
+| Pester loaded when queried | **3.4.0** (interactive shell; the `powershell.exe` child resolved **5.7.1**) |
+| Node (captured at follow-up) | v24.14.0 |
+
+- **Commit attribution — bounded by what was captured.** The HEAD above is the checkout HEAD captured
+  **during this follow-up**; it is not a timestamped record of the tree as it stood when either run
+  executed, and **no claim is made that it identifies the commit used for the D4-c 65/65 or the 43/43
+  run**. For the **W10 14/14** the operator reported the result against `c415871f` when supplying it
+  (§6z), so that binding rests on that report alone. What is independently established is compatibility,
+  not identity: `c415871f` is an ancestor of `main@1aa833b2`, and every file these runs exercise is
+  byte-identical between the two — `STL-SCRIPTS-W10.Tests.ps1` `abc0e395`, `STL-SCRIPTS.Tests.ps1`
+  `044dfa03`, `STL-HELPERS.psm1` `c55c760c`, `listingSeriesExchangeContract.test.ts` `ace9d24a`,
+  `contracts/ids.ts` `d290bf97` (`git diff c415871f main` is this runbook only). The results are
+  consistent with either checkout; they are not pinned to one.
+- **Version-attributed re-run — 2026-12-07, 12:37:06Z to 12:39:50Z.** Issued from a **PowerShell 7.7.0 /
+  `PSEdition` Core** interactive shell as
+  `powershell.exe -NoProfile -Command "cd C:\tmp\iips-review-recovered; (Get-Module Pester -ListAvailable | Select-Object -First 1).Version; Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed; Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS-W10.Tests.ps1 -Output Detailed; Get-Date -Format o"`,
+  so **both suites executed inside the Windows PowerShell 5.1 host** (`powershell.exe` from
+  `%SystemRoot%\System32\WindowsPowerShell\v1.0\`, captured earlier via `(Get-Command powershell).Source`),
+  with **Pester 5.7.1** resolved *inside that child* (its first output line is the 5.7.1 version table).
+  Results: `STL-SCRIPTS.Tests.ps1` **43 discovered / 43 passed / 0 failed / 0 skipped** in 5.99 s;
+  `STL-SCRIPTS-W10.Tests.ps1` **14 discovered / 14 passed / 0 failed / 0 skipped** in 1.47 s. HEAD
+  `c415871f` and `git status --porcelain` were captured at 12:37:06Z, immediately before the run, and the
+  tree state was unchanged at finish (the same two untracked paths). Still **operator-reported**.
+  This is the run that puts a **5.1-specific 43-It re-run** and a **version-attributed W10 14/14** on
+  record; the original pastes in the two bullets above were not captured that way.
+- **D4-c re-run, bound — 2026-12-07, from 12:44:02Z.** Executed from the repository root as
+  `npx tsx --test iips-platform/tests/investment/listingSeriesExchangeContract.test.ts` under
+  **Node v24.14.0**, with HEAD `c415871f` and `git status --porcelain` captured at 12:44:02Z
+  immediately before (same two untracked paths — the tree was still not pristine). Result:
+  **65 tests / 7 suites / 65 passed / 0 failed / 0 skipped / 0 todo**, 1.90 s by the harness. The
+  `Windows PowerShell validator parity` block **ran and passed in this bound run** (835.56 ms, all
+  exchange/series combinations), so the parity result no longer rests on construction alone — it was
+  observed, with the probe spawning `powershell.exe` as the test source requires. No finish timestamp
+  was printed; the harness duration is the only end marker. Still **operator-reported**.
+- **Bounded readings that this does not retroactively fix.** The `5.1.26100.9818 / Desktop` values in the
+  table and the **7.7.0 / Core** reading from the earlier paste are both *shell* readings: 7.7.0 was the
+  interactive shell, 5.1 the child the suites ran in. Neither tells us the version that executed the
+  **D4-c 65/65** or the **original 43/43** paste, and neither identifies their commit — those remain
+  **evidence-unconfirmed**, though the D4-c re-run bullet above supersedes the original packet for
+  evidential purposes without retro-attributing it. The **W10 14/14 reported in §6z** is in the same
+  position: it is now
+  *corroborated* by the version-attributed 14/14 above, but its own execution-time Pester and PowerShell
+  versions are still not retro-attributed. The D4-c parity block is independently 5.1 by construction,
+  because its own source spawns `powershell.exe` on win32.
+- **One formality open on the re-run.** `$PSVersionTable` was not printed *inside* the `powershell.exe`
+  child; PS 5.1 there is established by the **binary** (`powershell.exe`, which is the 5.1 host) and by
+  the Pester 5.7.1 module it resolved, not by a version string emitted in that child. Printing
+  `$PSVersionTable.PSVersion` from inside the same child would close it.
+- **The checkout was not pristine.** `git status --porcelain` reported
+  `?? evidence/real-issuer/W11-DJ-IDENTITY-03/` and `?? host-verification-20261207-165308.txt`. Untracked
+  paths cannot alter tracked code, so the code under test is unchanged by them — but the tree was not
+  clean. Both paths need identification: `host-verification-20261207-165308.txt` (name suggests local
+  16:53:08) is presumably the capture of these runs and is **unpublished**;
+  `evidence/real-issuer/W11-DJ-IDENTITY-03/` has **no repository record** — the string `DJ-IDENTITY`
+  appears nowhere in this repository, and `evidence/` is otherwise a tracked tree.
+- **Still not supplied:** the exact command line and timestamps of the **original** D4-c and 43/43 pastes
+  (the re-runs above supply their own); `$PSVersionTable` from inside the `powershell.exe` child; a finish
+  timestamp for the D4-c re-run; the identity and disposition of the two untracked paths.
+
+- **Not claimed:** no W10 execution, qualification outcome, evidence-package, manifest or hash
+  verification. W10 qualification remains `NOT SUFFICIENT` (53/115 authorized) and W11 actual execution
+  remains prohibited. Nothing here authorizes the deferred decisions — BSE row emission (D5-A), ASK venue
+  selection, the BSE symbol convention, or MAPPING-3.
+
 ## 7. Host-side script validation
 
 `STL-SCRIPTS.Tests.ps1` (Pester) enforces the script rules on the laptop:
