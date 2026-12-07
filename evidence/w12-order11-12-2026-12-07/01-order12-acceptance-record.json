@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "IRR_W12_ORDER12_ROSTER_ACCEPTANCE_V1",
+  "documentId": "W12-ORDER12-GOVERNED-ROSTER-ACCEPTANCE-2026-12-07",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T18:24:37Z",
+  "order": 12,
+  "act": "OWNER_ACCEPTANCE_OF_GOVERNED_ROSTER",
+  "definitionBasis": {
+    "ipdStatement": "docs/integration/W12-ORDER7-SPECIAL-ISSUER-AND-LISTING-RECONCILIATION-2026-12-06.md \u00a74.5 at d3ed592e: \"W04 exports ELIGIBLE / ASSESSABLE for staging only until owner acceptance (Order 12).\"",
+    "irrStatement": "docs/integration/W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md \u00a75 D5 at 639f4a4f: \"Owner acceptance act (status flips PROPOSED -> ELIGIBLE/ASSESSABLE)\".",
+    "sequence": [
+      "Order 9 comparison",
+      "Order 10 IRR preflight",
+      "Order 11 merge vs replace-all selection",
+      "D5 / Order 12 owner acceptance",
+      "D6 runtime installation"
+    ]
+  },
+  "decisionAuthority": "Owner / Sole Principal (single-user personal IIPS), direct session instruction",
+  "acceptance": {
+    "population": {
+      "issuers": 65,
+      "securities": 65,
+      "issuerKeyBasis": {
+        "CIN": 64,
+        "EQUITY_ISIN": 1
+      }
+    },
+    "deliveryScope": "PORTFOLIO_SUBSET",
+    "mappingVersion": "IPD-IRR-IDENTITY-EXPORT-MAPPING-2",
+    "installStrategy": "REPLACE_ALL",
+    "statusTransition": {
+      "from": "PROPOSED",
+      "to": "ACCEPTED",
+      "governingStatusValuesInAcceptedBytes": [
+        "ELIGIBLE"
+      ]
+    },
+    "acceptedArtifact": {
+      "repository": "ramkivs/iips-production-market-data",
+      "ref": "d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+      "onIpdMainSince": "ade54a3e5fae883103362b3bbcd49df27a8b9610",
+      "ipdPullRequest": 269,
+      "bundlePath": "evidence/integration/w12-order8-identity-handoff-2026-12-06",
+      "files": {
+        "identity/eligible-roster.json": {
+          "sha256": "2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b",
+          "byteLength": 38407,
+          "issuerCount": 65,
+          "securityCount": 65
+        },
+        "identity/listing-map.json": {
+          "sha256": "5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2",
+          "byteLength": 35896,
+          "entryCount": 65,
+          "entriesWithSeriesVariants": 1,
+          "seriesVariantsIssuer": "ASKAUTOLTD",
+          "brokerLineage": "ISIN:INE491J01022:B"
+        },
+        "identity/corporate-actions.json": {
+          "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
+          "byteLength": 70,
+          "actionCount": 0
+        }
+      },
+      "supporting": {
+        "manifest.json": {
+          "sha256": "e5c81b47079c203cbbd31c91d3f9479e4708c82980cb894dc500660d7d317c12",
+          "byteLength": 4493
+        },
+        "provisioning-report.json": {
+          "sha256": "e01e963cb65c3ed7e7d47bb31a210538bb83e2c1972de9f1c3879bc3e9a069d0",
+          "byteLength": 10598
+        },
+        "scope-65-isins.txt": {
+          "sha256": "0f9dd16cb545eba862b10dd7c9e28008b0d5e049664af7e7649f0e99411b80c1",
+          "byteLength": 845,
+          "count": 65
+        }
+      }
+    },
+    "irrProposalOfRecord": {
+      "branch": "arena/89059f91-iips-review-recovered",
+      "commit": "639f4a4f593e371f1f77760f8e999e8918bd7532",
+      "path": "docs/integration/W12-ELIGIBLE-ROSTER-PROPOSED-2026-12-06.json",
+      "sha256": "bb06eead04e2dcdd3e5f17951b54ce76054ccb4e0b38884a0915bc8ddc822d0e",
+      "approvalState": "PROPOSED_PENDING_OWNER_REVIEW",
+      "rewrittenByThisRecord": false
+    }
+  },
+  "prerequisites": [
+    {
+      "id": "P1_ORDER9_COMPARISON",
+      "result": "PASS",
+      "provenance": "ARENA_OBSERVED_READ_ONLY",
+      "detail": "0 core identity field diffs across 65 issuers; issuer and security ID sets identical",
+      "evidence": "02-order9-parity-check.json"
+    },
+    {
+      "id": "P2_ORDER10_PREFLIGHT",
+      "result": "PASS",
+      "provenance": "OWNER_REPORTED",
+      "detail": "Functional CLI preflight succeeded and ASK Automotive seriesVariants [\"B\"] resolution passed. Two branch/commit assertions in scripts/Test-W12Order8IrrPreflight.ps1 reflect stale provenance pins; the owner reports these as the only failures and no script correction is requested.",
+      "evidence": "owner statement 2026-12-07; not re-run in this repository"
+    },
+    {
+      "id": "P3_ORDER11_DECISION",
+      "result": "DECIDED",
+      "provenance": "OWNER_DECISION_RECORDED",
+      "detail": "Path A - PORTFOLIO_SUBSET, replace-all",
+      "evidence": "00-order11-decision.json"
+    },
+    {
+      "id": "P4_HANDOFF_PINNED",
+      "result": "PASS",
+      "provenance": "ARENA_OBSERVED_READ_ONLY",
+      "detail": "Source commit, manifest and three-file digests verified and pinned",
+      "evidence": "evidence/w12-order8-identity-handoff-receipt-2026-12-07/00-receipt.json"
+    }
+  ],
+  "effects": [
+    "roster accepted (PROPOSED -> accepted)",
+    "integration-contract D5 closed",
+    "runtime governed identity source fixed to the governed C: 65-holding set (O2 closed)",
+    "installation strategy fixed to replace-all for any later authorised install"
+  ],
+  "notEffects": {
+    "installationPerformed": false,
+    "installationAuthorisedByThisRecord": false,
+    "publicationPerformed": false,
+    "republishPerformed": false,
+    "hostWrites": 0,
+    "hostAccess": "NONE (C: and H: untouched)",
+    "bundleRegenerated": false,
+    "bundleVendoredIntoIrr": false,
+    "scopeWidened": false,
+    "o4RosterLabelRestoration": "STILL_OPEN_UNAUTHORISED",
+    "d6Installation": "OPEN_UNAUTHORISED",
+    "w12ValuationD1D3": "UNDECIDED_UNCHANGED",
+    "sectorGovernance": "UNCHANGED (5 approved + 1 REL-1 + 4 UNCLASSIFIED + 55 null)",
+    "waveStatuses": "W13, W14, W15, W18, W19 and every IID stage unchanged"
+  },
+  "limitations": [
+    "Sector classification is not accepted: 55 rows remain null/undecided, 4 explicit UNCLASSIFIED, 5 owner-approved, 1 REL-1 Technology.",
+    "Published-set figures (65 issuers / 65->66 listings at the runtime root) remain operator-reported; the Arena-observed content is limited to the IPD bundle bytes and the Order 9 parity comparison.",
+    "The Order 10 preflight result is owner-reported and carries the stale-wrapper-pin caveat.",
+    "Corporate actions are an explicit empty table, not a missing file.",
+    "Acceptance is not activation: nothing reads this roster at runtime as a result of this record."
+  ],
+  "authorityBoundary": "Acceptance recorded only. provision-identity --preflight was not run here; --execute, installation, --verify-only, runtime probes, activation, publication and republish were NOT executed. No file in IPD was modified, regenerated or republished.",
+  "governanceDocPath": "docs/integration/W12-ORDER12-GOVERNED-ROSTER-ACCEPTANCE-2026-12-07.md"
+}
