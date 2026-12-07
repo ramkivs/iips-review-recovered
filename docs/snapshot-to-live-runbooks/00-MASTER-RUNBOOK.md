@@ -903,6 +903,41 @@ re-baselining as qualification authority. **Execution leg completed on the host 
 re-run (43 Its) is still outstanding and is not claimed; the sandbox has no PowerShell runtime — host
 is authoritative.**
 
+## 6z. W10 Pester setup — suite now imports STL-HELPERS (host Pester run on `c415871f`: W10 suite **14 passed / 0 failed / 0 skipped**)
+
+- **Host evidence (operator-reported; verification date 2026-12-07):**
+  `Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS-W10.Tests.ps1 -Output Detailed`
+  on commit `c415871f` => **14 passed, 0 failed, 0 skipped** (14 discovered — all fourteen `It`
+  blocks, W10-10 included). Host build numbers (Windows PowerShell / Pester) were not supplied with
+  the report; Arena has **no** PowerShell runtime and did **not** execute the suite.
+- **Failure corrected:** W10-10 threw `The term 'Read-StlJson' is not recognized ...` at
+  `STL-SCRIPTS-W10.Tests.ps1:247` (`$item = Read-StlJson -Path $fx`). `Read-StlJson` is defined
+  only in `STL-HELPERS.psm1:105`. The W10 suite reads the script under test as TEXT and via the
+  AST, so the script's own run-time import (`07-w10-mapping-qualify.ps1:95`,
+  `Import-Module (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force`) never executes in the
+  Pester session; the test file had no `Import-Module` and no `BeforeAll`, so the command could not
+  bind. Latent since `178cf61b`, which introduced that call — unrelated to the W04 D4-c
+  exchange-contract change (PR #707) and to PR #708.
+- **Correction (test setup only — 10 added lines, 0 deletions, one file):** a `BeforeAll` at the top
+  of the `Describe`, mirroring `STL-SCRIPTS-W03.Tests.ps1:37-39`:
+  `Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ } | Remove-Module -Force -ErrorAction SilentlyContinue`,
+  then `$script:StlModule = Import-Module -Name (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force -PassThru -DisableNameChecking`.
+  The `Remove-Module` keeps the session deterministic when several STL suites run in one
+  `Invoke-Pester`. `Read-StlJson` remains the reader, so W10-10 still parses the captured fixture
+  with the same helper the script under test uses.
+- **Preserved unchanged:** `07-w10-mapping-qualify.ps1`, `STL-HELPERS.psm1`, the fixture
+  `tests/fixtures/w10/identities-route-item-infy.json`, and all fourteen `It` blocks / every
+  assertion — including the W04 D4-c per-exchange listing-ID cases inside W10-10. `STL-HELPERS.psm1`
+  carries no top-level executable code (32 functions), so the import is side-effect free for the
+  twelve static tests.
+- **Repository-side validation (Arena, commit `c415871f`):** `npm run test:iid` **1811 tests /
+  1810 passed / 0 failed / 1 skipped**, identical before and after the edit (the single skip is the
+  `pwsh`-dependent JS parity case at `listingSeriesExchangeContract.test.ts`, unrelated);
+  `npx tsc --noEmit` clean at the merged-`main` baseline `a144e32e`. Diff `a144e32e..c415871f` =
+  **1 file, +10 lines**.
+- **Not claimed:** this record does not claim any W10 *execution* result, qualification outcome, or
+  evidence-package verification. It records a test-setup correction and its host Pester result.
+
 ## 7. Host-side script validation
 
 `STL-SCRIPTS.Tests.ps1` (Pester) enforces the script rules on the laptop:
