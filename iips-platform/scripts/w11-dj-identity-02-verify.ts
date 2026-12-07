@@ -83,15 +83,27 @@ check('a corrupted LEI fails, so the check has teeth', !iso17442('33580076CH5SBY
 check('the artifact records the checksum as well-formed', artifact.internalVerification.leiShape.status === 'VERIFIED_STRUCTURALLY');
 check('the artifact says the checksum proves nothing about ownership', /proves nothing about whose LEI it is/.test(artifact.internalVerification.leiShape.note));
 
-/* 5. The artifact must not overstate external verification */
-check('external verification is recorded as NOT performed', artifact.externalVerification.status === 'NOT_PERFORMED');
+/* 5. The artifact must not overstate external verification.
+ *
+ * W11-DJ-IDENTITY-04 established external corroboration through the GLEIF Golden Copy record. These assertions were
+ * written when external verification had NOT been performed; they are inverted rather than deleted, so that the
+ * progression itself is asserted. The refusal to overclaim is preserved by the four guards that follow: the record
+ * is a LOU assertion, not an MCA attestation, and not independent corroboration of Bloomberg. */
+check('external verification is recorded as performed via GLEIF', artifact.externalVerification.status === 'PERFORMED_VIA_GLEIF');
+check('the GLEIF record is recorded with a verified digest', artifact.externalVerification.gleifRecord?.sha256 === 'a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914' && artifact.externalVerification.gleifRecord?.bytes === 3094 && artifact.externalVerification.gleifRecord?.custody === 'CUSTODY_VERIFIED');
+check('the GLEIF journal does not claim independent MCA verification', /NOT independent MCA verification/i.test(artifact.externalVerification.consequence));
+check('the GLEIF journal does not claim independent corroboration of Bloomberg', /NOT independent corroboration of Bloomberg/i.test(artifact.externalVerification.consequence));
 check('all four sources are recorded as unreachable', artifact.externalVerification.sources.length === 4 && artifact.externalVerification.sources.every((s: { status: string }) => s.status === 'SOURCE_UNREACHABLE'));
 check('zero bytes were obtained from any source', artifact.externalVerification.sources.every((s: { bytesObtained: number }) => s.bytesObtained === 0));
 check('no source is marked archived', artifact.externalVerification.sources.every((s: { archived: boolean }) => s.archived === false));
 check('the sources directory holds no evidence file', existsSync(resolve(REPO, 'evidence/real-issuer/W11-DJ-IDENTITY-02/sources/README.md')));
-check('LEI is not claimed to bind to the CIN', artifact.crossReference.leiBindsToCin === false);
+check('LEI is claimed to bind to the CIN, on the LOU assertion', artifact.crossReference.leiBindsToCin === true);
+check('the LEI-CIN binding is qualified as the LOU assertion', /LOU's assertion/.test(artifact.crossReference.summary));
 check('LEI is not claimed to bind to the ISIN', artifact.crossReference.leiBindsToIsin === false);
-check('identity is not claimed verified externally', artifact.determination.identityVerifiedExternal === false);
+check('identity is claimed verified externally', artifact.determination.identityVerifiedExternal === true);
+check('the BLOCKER-IDENTITY-01 closure carries a residual limitation', typeof artifact.blockers.find((b: { id: string }) => b.id === 'BLOCKER-IDENTITY-01')?.residualLimitation === 'string');
+check('the artifact still refuses to claim certification', artifact.determination.certified === false);
+check('the artifact still refuses to claim observation qualification', artifact.determination.observationQualified === false);
 check('identity is claimed verified internally', artifact.determination.identityVerifiedInternal === true);
 
 /* 6. Re-run the existing intake from the committed manifest */

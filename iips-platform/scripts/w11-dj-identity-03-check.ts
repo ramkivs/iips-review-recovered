@@ -118,16 +118,38 @@ try {
   })());
   check('the committed bundle is not ready for observation', /"readyForObservation": false/.test(run(['check', '--bundle', BUNDLE]).stdout));
 
-  /* No evidence file may have crept into the identity-02 sources directory either. */
-  check('the identity-02 sources directory still holds nothing but its README', readdirSync(resolve(REPO, 'evidence/real-issuer/W11-DJ-IDENTITY-02/sources')).filter((n) => n !== 'README.md').length === 0);
+  /* The identity-02 sources directory may hold only its README plus the GLEIF custody scaffold that
+   * W11-DJ-IDENTITY-04 added (`gleif/` — metadata only, no archived bytes). This check originally asserted
+   * the directory held nothing but its README, which was correct for IDENTITY-03 and became wrong the moment
+   * IDENTITY-04 recorded a custody entry. It is narrowed, not deleted: an unrecorded evidence file still
+   * fails, and the GLEIF directory is still forbidden from holding an archive. */
+  const sourcesEntries = readdirSync(resolve(REPO, 'evidence/real-issuer/W11-DJ-IDENTITY-02/sources'));
+  check(
+    'the identity-02 sources directory holds only its README and the GLEIF custody scaffold',
+    sourcesEntries.filter((n) => n !== 'README.md' && n !== 'gleif').length === 0,
+  );
+  const gleifEntries = readdirSync(resolve(REPO, 'evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif'));
+  /* IDENTITY-04 has since completed custody. The directory may now hold exactly the archive its custody record
+   * names — and still nothing else. The scaffold emptiness assertion was correct while capture was pending and is
+   * now superseded; it is inverted here rather than dropped, so the progression is asserted. */
+  const custody = JSON.parse(read('evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif/custody.json'));
+  const archivedName = custody.archive.archivePath.split('/').pop() as string;
+  check(
+    'the GLEIF custody directory holds only its README, its custody record, and the archive that record names',
+    gleifEntries.filter((n) => n !== 'README.md' && n !== 'custody.json' && n !== archivedName).length === 0,
+  );
+  check('the GLEIF archive is present under the name its custody record names', gleifEntries.includes(archivedName));
 
   /* ---- 5. Building the route did not upgrade any status ---- */
   const identity02 = JSON.parse(read(IDENTITY_02));
-  check('identity-02 still records external verification as NOT performed', identity02.externalVerification.status === 'NOT_PERFORMED');
-  check('identity-02 still records the LEI as uncorroborated', identity02.determination.identityVerifiedExternal === false);
+  /* When this file was written, IDENTITY-03 captured nothing and identity-02 still recorded external verification
+   * as NOT_PERFORMED. IDENTITY-04 has since closed that blocker. The assertions are inverted, not removed — the
+   * two that matter for this work item (not qualified, not certified) are unchanged. */
+  check('identity-02 records external verification as performed via GLEIF', identity02.externalVerification.status === 'PERFORMED_VIA_GLEIF');
+  check('identity-02 records the LEI as externally corroborated', identity02.determination.identityVerifiedExternal === true);
   check('identity-02 still records the issuer as not observation-qualified', identity02.determination.observationQualified === false);
   check('identity-02 still records the issuer as not certified', identity02.determination.certified === false);
-  check('the identity-02 digest is unchanged', identity02.digest === '590393129e1177f679d59a7c5afc8821bda9b6e62fefbc2dfe6ff86986ba94dc');
+  check('the identity-02 digest is the post-GLEIF digest', identity02.digest === '85fa7328debceff217375b983ce137ec1480ab58a818c9517dd16a962d4f46d3');
 
   check('the registry still has no v3 entry', !/V3/.test(read('iips-platform/src/integration/EngineRegistry.ts')));
   check('no certification constant exists', !existsSync(resolve(REPO, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));

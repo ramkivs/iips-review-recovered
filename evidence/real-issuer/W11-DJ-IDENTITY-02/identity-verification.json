@@ -77,8 +77,8 @@
     }
   },
   "externalVerification": {
-    "status": "NOT_PERFORMED",
-    "reason": "every supplied source failed at the TLS connect with ECONNRESET; control hosts returned HTTP 200 in the same run",
+    "status": "PERFORMED_VIA_GLEIF",
+    "reason": "The four originally supplied sources remain unreachable. External corroboration was instead obtained from the GLEIF Golden Copy LEI record, archived with its SHA-256 under sources/gleif/.",
     "sources": [
       {
         "id": "SRC-1",
@@ -129,16 +129,25 @@
         "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
       }
     ],
-    "consequence": "LEI ↔ legal name, LEI ↔ CIN and LEI ↔ ISIN are UNVERIFIED against any registrar or issuer-controlled page"
+    "consequence": "LEI <-> legal name and LEI <-> CIN are now corroborated by a published, dated, hashed registry record. LEI <-> ISIN remains unverified. The corroboration is the managing LOU's assertion, published by GLEIF, that it validated the LEI against the MCA using CIN L74999MH1902PLC000183. It is NOT independent MCA verification and NOT independent corroboration of Bloomberg.",
+    "gleifRecord": {
+      "sourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+      "archivePath": "evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif/33580076CH5SBY5HWA22.gleif-lei-record.2026-12-07.json",
+      "sha256": "a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914",
+      "bytes": 3094,
+      "retrievedAt": "2026-12-07",
+      "goldenCopyPublishDate": "2026-12-07",
+      "custody": "CUSTODY_VERIFIED"
+    }
   },
   "crossReference": {
     "cinMatchesFiling": true,
     "isinMatchesFiling": true,
     "nameMatchesFiling": true,
     "leiMatchesFiling": false,
-    "leiBindsToCin": false,
+    "leiBindsToCin": true,
     "leiBindsToIsin": false,
-    "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is a well-formed identifier supplied by the operator and is not corroborated by anything retrieved; no source obtained co-prints it with the CIN or ISIN."
+    "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is not printed anywhere in that filing. The LEI is now bound to the CIN by an external registry record (GLEIF Golden Copy 2026-12-07, LOU 335800FVH4MOKZS9VH40), whose validation authority is the MCA (RA000394). That binding rests on the LOU's assertion, not on a second validation of the LOU by GLEIF and not on a direct read of the MCA register."
   },
   "governedIdentity": {
     "issuer": {
@@ -148,9 +157,9 @@
       "businessModel": "owned",
       "reportingCurrency": "INR",
       "lei": "33580076CH5SBY5HWA22",
-      "leiSourceUrl": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
-      "leiVerifiedAt": "2026-12-04",
-      "leiVerifiedBy": "W11-DJ-IDENTITY-02 — operator-supplied identifier, source NOT independently retrieved",
+      "leiSourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+      "leiVerifiedAt": "2026-12-07",
+      "leiVerifiedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy record, LOU 335800FVH4MOKZS9VH40, archived with SHA-256",
       "cin": "L74999MH1902PLC000183",
       "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
       "identitySourceIntakeId": "IHCL-IAR-FY2026"
@@ -212,7 +221,7 @@
       "question": "Is the entity the documents say it is?",
       "answer": "ESTABLISHED",
       "basis": "legal name, CIN and ISIN all verified against the archived filing; LEI is well-formed",
-      "doesNotMean": "that the LEI belongs to this entity, which no retrieved source confirms"
+      "doesNotMean": "that the LEI belongs to this entity on the authority of the MCA directly. The LEI-to-CIN binding is now externally corroborated by a registry record, but that record carries the LOU's assertion, not an MCA attestation."
     },
     {
       "question": "Is the LEI verified against a registrar?",
@@ -237,9 +246,13 @@
     {
       "id": "BLOCKER-IDENTITY-01",
       "what": "the LEI is not externally corroborated",
-      "detail": "no registrar record was retrieved, so the connection between the LEI and the legal name rests on the operator, not on a verifiable source. W11-DH accepts that shape; it does not claim to have checked it",
+      "detail": "A registrar record was retrieved: the GLEIF Golden Copy LEI record for 33580076CH5SBY5HWA22, 3094 bytes, SHA-256 a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914, archived under sources/gleif/. It binds the LEI to CIN L74999MH1902PLC000183 with corroborationLevel FULLY_CORROBORATED. The connection no longer rests on the operator.",
       "clears": "one download from lei.bloomberg.com or api.gleif.org, archived under sources/ with its SHA-256",
-      "severity": "HIGH"
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy LEI record archived byte-for-byte with verified custody",
+      "residualLimitation": "FULLY_CORROBORATED is the managing LOU's assertion about its own validation against the MCA. GLEIF publishes it and does not re-perform it. No MCA record was retrieved directly, so \"the MCA confirmed this\" is not established — only \"the LOU asserts it validated against the MCA\"."
     },
     {
       "id": "BLOCKER-EVIDENCE-01",
@@ -265,12 +278,12 @@
   ],
   "determination": {
     "identityVerifiedInternal": true,
-    "identityVerifiedExternal": false,
+    "identityVerifiedExternal": true,
     "issuerAcceptedByIntake": true,
     "observationQualified": false,
     "certified": false,
     "admissibleObservationsAdded": 0,
-    "headline": "identity is established from the issuer's own filing and the LEI is well-formed, but the LEI is not externally corroborated; the issuer is accepted by the intake and is not observation-qualified or certified"
+    "headline": "Identity is established from the issuer's own filing and the LEI is now externally corroborated by a GLEIF registry record archived with a verified digest. The entity is real, the LEI is bound to the CIN, and neither fact is certified, qualified for observation, or admitted to any engine."
   },
-  "digest": "590393129e1177f679d59a7c5afc8821bda9b6e62fefbc2dfe6ff86986ba94dc"
+  "digest": "85fa7328debceff217375b983ce137ec1480ab58a818c9517dd16a962d4f46d3"
 }
