@@ -941,10 +941,10 @@ is authoritative.**
 ## 6aa. W04 D4-c contract suite and the full STL Pester suite on the Windows host (2026-12-07)
 
 Two host runs were supplied this round. Both are **operator-reported**: Arena did not execute them and
-did not re-read the host. Between them they close the outstanding 43-It host re-run recorded in §6y and
-the PowerShell-parity skip that §6z recorded as Arena-unverifiable. They do **not** close §6z's own open
-item — the build numbers behind the W10 14/14 run — which the runner-identification bullet below only
-partly addresses.
+did not re-read the host. Between them they close the outstanding 43-It host re-run recorded in §6y —
+**for PowerShell 7 only**; see the environment correction below — and the PowerShell-parity skip that §6z
+recorded as Arena-unverifiable. They do **not** close §6z's own open item (the build numbers behind the
+W10 14/14 run), which the runner-identification bullet only partly addresses.
 
 - **W04 D4-c listing-series contract (TypeScript, host) — 65 tests / 65 passed / 0 failed /
   0 skipped / 0 todo** (seven suites, 2.34 s): closed per-exchange sets (NSE `EQ, BE, BZ, N1, W1, SM,
@@ -972,26 +972,43 @@ partly addresses.
   `C:\Program Files\WindowsPowerShell\Modules\Pester\3.4.0`, and the pasted runs execute under
   **Pester v5.7.1**. §6z's W10 14/14 line was pasted without a version; the version of that specific
   run remains unstated.
-- **Not established by these pastes — open:**
-  (a) the **commit checked out for either run** — the suite path is `C:\tmp\iips-review-recovered` but
-  no `git rev-parse HEAD` accompanied the output, so neither run is bound to `main@1aa833b2`;
-  (b) the **Windows PowerShell version** (`$PSVersionTable.PSVersion`);
-  (c) the **exact command line** of either run, and their **UTC timestamps**;
-  (d) the **Pester version used for the W10 run** in §6z (the 5.7.1 above is the 43-test run).
-  Exact next action — supply the following from the same checkout and shell, alongside each run:
-
-  - `git rev-parse HEAD` (full SHA, for both runs);
-  - `git status --porcelain` — proof the tree was clean, which `HEAD` alone does not establish;
-  - `git log -1 --format='%H %cI'` plus the UTC start/finish time of each run;
-  - the exact command line used for each run (for the TypeScript run: file-scoped
-    `npx tsx --test tests/investment/listingSeriesExchangeContract.test.ts`, or something else?);
-  - `$PSVersionTable.PSVersion.ToString()` with `$PSVersionTable.PSEdition`;
-  - the Pester version actually imported for each Pester run (the 43-test run and §6z's W10 run);
-  - `node -v`, since the TypeScript run is Node/tsx-gated;
-  - `(Get-Command powershell).Source` — the parity block spawns `powershell.exe` on Windows, so the
-    host executable it actually compared against should be named.
-
-  Any one paste covering these binds both runs to a commit and an environment.
+- **Attribution supplied (2026-12-07, same checkout `C:\tmp\iips-review-recovered`):**
+  - **HEAD `c415871fcc1309c11e778936a353ace5bf3613c6`** — the W10 fix commit, *not* the merged `main`.
+    Both runs therefore executed from `c415871f`, which **is** an ancestor of `main@1aa833b2`, and every
+    code path they exercised is byte-identical between the two: `STL-SCRIPTS-W10.Tests.ps1` `abc0e395`,
+    `STL-SCRIPTS.Tests.ps1` `044dfa03`, `STL-HELPERS.psm1` `c55c760c`,
+    `listingSeriesExchangeContract.test.ts` `ace9d24a`, `contracts/ids.ts` `d290bf97` —
+    `git diff c415871f main` contains **only this runbook**. The runs are bound to code equal to merged
+    `main`, **not** to the merge commit itself.
+  - Commit time `2026-12-07T10:57:17Z`; the attribution shell read `2026-12-07T16:56:56+05:30`
+    (= **11:26:56Z**), so both runs fall in the window **10:57:17Z – 11:26:56Z**. The exact start/finish
+    times were not supplied.
+  - **The working tree was NOT clean.** `git status --porcelain` reported
+    `?? evidence/real-issuer/W11-DJ-IDENTITY-03/` and `?? host-verification-20261207-165308.txt`.
+    Untracked paths cannot change tracked code, so the code under test is still exactly `c415871f` — but
+    the runs were not made from a pristine checkout. Both untracked paths need identification:
+    `host-verification-20261207-165308.txt` (name suggests local 16:53:08 = 11:23:38Z) is presumably the
+    capture of these runs and is **unpublished**; `evidence/real-issuer/W11-DJ-IDENTITY-03/` has **no
+    repository record** — the string `DJ-IDENTITY` appears nowhere in this repository, and `evidence/`
+    is otherwise a tracked tree. Its provenance and status must be established separately.
+  - **Node v24.14.0** for the TypeScript run. The parity block spawned **Windows PowerShell 5.1**
+    (`C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe`), so the parity comparison ran against
+    the 5.1 engine.
+- **Environment correction — this limits BOTH results.** The shell that ran them reports
+  **PowerShell 7.7.0, `PSEdition` Core**, *not* the **Windows PowerShell 5.1** baseline every STL
+  runbook targets. Therefore:
+  - the **43/43 Pester result is a PowerShell 7 result**. It does **not** exercise the 5.1-only
+    `Write-Output -NoEnumerate` defect that §6x is about, so 5.1 behaviour of `Read-StlJson` and of the
+    package suite is **not verified by this run**;
+  - §6z's W10 14/14 was pasted without a version. If it came from this same shell it was also PS 7.7;
+    Windows PowerShell 5.1 execution of the W10 suite remains **unverified**;
+  - the one 5.1 execution that *is* evidenced here is the parity probe (explicit `powershell.exe`),
+    which is why that block's result stands on 5.1 semantics even though the runner was PS 7.7.
+  Exact next action: re-run both Pester files **inside Windows PowerShell 5.1**
+  (`powershell.exe -NoProfile -Command "Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed"`,
+  and the same for the W10 suite), recording `$PSVersionTable.PSVersion` from that shell.
+- **Still not supplied:** the exact command line of either run; the Pester version behind §6z's W10 run;
+  the identity of the two untracked paths.
 
 - **Not claimed:** no W10 execution, qualification outcome, evidence-package, manifest or hash
   verification. W10 qualification remains `NOT SUFFICIENT` (53/115 authorized) and W11 actual
