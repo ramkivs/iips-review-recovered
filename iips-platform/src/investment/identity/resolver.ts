@@ -11,6 +11,8 @@
  *   3. ISIN present but absent from the roster               → UNMATCHED (never a symbol fallback)
  *   4. ISIN resolves but a CIN/company hint disagrees        → ISSUER_KEY_CONFLICT
  *   5. ISIN resolves, listing established (or stale)         → RESOLVED / STALE_REFERENCE / AMBIGUOUS_LISTING
+ *      (an observation series matching a listing-DECLARED broker variant, e.g. ODR-D5 `:B` for
+ *      governed NSE `EQ`, resolves via that declared variant and records `seriesVariantUsed`)
  *   6. no ISIN: exchange+symbol resolves                     → RESOLVED / AMBIGUOUS / AMBIGUOUS_LISTING
  *   7. no ISIN and no usable symbol                          → UNMATCHED
  *   8. identity established but not assessable in v1         → INELIGIBLE / OUT_OF_SCOPE_SECURITY
@@ -65,6 +67,7 @@ function failure(
     securityId: null,
     listingId: null,
     resolutionBasis: null,
+    seriesVariantUsed: null,
     failure: { state, reason, detail, candidates },
   };
 }
@@ -154,11 +157,20 @@ function assess(issuer: RosterIssuer, security: RosterSecurity): AssessabilityDe
   return { state: RESOLVED, reason: null, detail: 'identity established' };
 }
 
+/** Listings that declare `series` as a broker-observation variant of their own governed series. */
+function declaredVariantCandidates(
+  listings: readonly ListingMapEntry[],
+  series: string,
+): ListingMapEntry[] {
+  return listings.filter((entry) => entry.seriesVariants?.includes(series) === true);
+}
+
 function resolvedWith(
   issuer: RosterIssuer,
   security: RosterSecurity,
   listing: ListingMapEntry | null,
   basis: 'ISIN' | 'EXCHANGE_SYMBOL',
+  seriesVariantUsed: string | null = null,
 ): IdentityResolution {
   const decision = assess(issuer, security);
   return {
@@ -168,6 +180,7 @@ function resolvedWith(
     securityId: security.securityId,
     listingId: listing === null ? null : listing.listingId,
     resolutionBasis: basis,
+    seriesVariantUsed,
     failure:
       decision.reason === null
         ? null
@@ -320,8 +333,25 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
      * series is never overridden by a preference rule.
      */
     const activeAll = listings.filter((entry) => activeAt(entry, asOf));
-    const seriesCandidates =
+    /*
+     * Declared broker-observation variants (e.g. ASKAUTOLTD NSE `EQ` carrying ODR-D5-flagged broker
+     * series `:B`): an observation series is honoured exactly when a listing declares it as a
+     * variant of its own governed series. This is the ONLY widening of series matching, it is
+     * per-listing and owner-declared, and it is recorded on the resolution as `seriesVariantUsed`.
+     * Exact series matches always win over variants; an unrecognised series still fails closed.
+     */
+    const exactSeriesCandidates =
       input.series === null ? activeAll : activeAll.filter((entry) => entry.series === input.series);
+    const variantSeriesCandidates =
+      input.series === null ? [] : declaredVariantCandidates(activeAll, input.series);
+    const seriesCandidates =
+      input.series === null || exactSeriesCandidates.length > 0
+        ? exactSeriesCandidates
+        : variantSeriesCandidates;
+    const seriesVariantUsed =
+      input.series !== null && exactSeriesCandidates.length === 0 && variantSeriesCandidates.length > 0
+        ? input.series
+        : null;
     if (input.series !== null && seriesCandidates.length === 0 && activeAll.length > 0) {
       // The security is listed and active, but not in the series the observation names.
       const available = [...new Set(activeAll.map((entry) => entry.series))].sort();
@@ -409,7 +439,7 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
       );
     }
 
-    return withObservationId(resolvedWith(issuer, security, preferListing(active), 'ISIN'), input.observationId);
+    return withObservationId(resolvedWith(issuer, security, preferListing(active), 'ISIN', seriesVariantUsed), input.observationId);
   }
 
   /* ---------------------------------------------------------- symbol path */
@@ -438,7 +468,12 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
 
   const seriesFiltered =
     input.series === null ? sameSymbol : sameSymbol.filter((entry) => entry.series === input.series);
-  const windowCandidates = seriesFiltered.length > 0 ? seriesFiltered : sameSymbol;
+  const variantFiltered =
+    input.series === null ? [] : declaredVariantCandidates(sameSymbol, input.series);
+  const windowCandidates =
+    seriesFiltered.length > 0 ? seriesFiltered : variantFiltered.length > 0 ? variantFiltered : sameSymbol;
+  const seriesVariantUsed =
+    input.series !== null && seriesFiltered.length === 0 && variantFiltered.length > 0 ? input.series : null;
   const active = windowCandidates.filter((entry) => activeAt(entry, asOf));
 
   if (active.length === 0) {
@@ -503,7 +538,7 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
     );
   }
   const listing = preferListing(active.filter((entry) => entry.securityId === security.securityId));
-  return withObservationId(resolvedWith(issuer, security, listing, 'EXCHANGE_SYMBOL'), input.observationId);
+  return withObservationId(resolvedWith(issuer, security, listing, 'EXCHANGE_SYMBOL', seriesVariantUsed), input.observationId);
 }
 
 /** Extract exactly the identity-bearing fields. Presentation fields stop here. */
@@ -547,6 +582,7 @@ export function buildBinding(
     securityId: resolution.securityId,
     listingId: resolution.listingId,
     resolutionBasis: resolution.resolutionBasis,
+    seriesVariantUsed: resolution.seriesVariantUsed,
     assessable: resolution.state === 'RESOLVED',
     effectiveFrom: listing === null ? null : listing.effectiveFrom,
     effectiveTo: listing === null ? null : listing.effectiveTo,
