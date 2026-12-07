@@ -41,7 +41,9 @@ const PUBLISHED = {
 const COMPOSED_MAP = '67b9c1d43133e579d183266b73696667c5b79ca42a6f99212b4eb8f5b678541f';
 
 function readJson<T>(path: string): T {
-  return JSON.parse(readFileSync(path, 'utf8')) as T;
+  // Operator-supplied PowerShell reports carry a UTF-8 BOM; the bytes are kept verbatim on disk, the BOM is
+  // stripped only for parsing.
+  return JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, '')) as T;
 }
 
 describe('W12 D6 — reconciliation ruling', () => {
@@ -184,7 +186,7 @@ describe('W12 D6 — semantic verifier and evidence bundle', () => {
 
   test('the evidence bundle matches its own SHA256SUMS.txt', () => {
     const sums = readFileSync(join(EVIDENCE, 'SHA256SUMS.txt'), 'utf8').trim().split('\n');
-    assert.equal(sums.length, 4);
+    assert.equal(sums.length, 5, 'four records plus 03-d6-completion.json');
     for (const line of sums) {
       const [expected, name] = line.split(/\s+/);
       const actual = createHash('sha256').update(readFileSync(join(EVIDENCE, name))).digest('hex');
@@ -195,8 +197,152 @@ describe('W12 D6 — semantic verifier and evidence bundle', () => {
   test('the runbook record exists, states the stop conditions and does not claim completion', () => {
     assert.ok(existsSync(DOC));
     const doc = readFileSync(DOC, 'utf8');
-    assert.match(doc, /D6 is not complete/i);
+    assert.match(doc, /EXECUTED AND VERIFIED/, 'the record now reports the executed installation');
+    assert.match(doc, /Arena never read or wrote/, 'and preserves the claim boundary: the evidence is operator-supplied');
     assert.match(doc, /Stop conditions/);
-    assert.match(doc, /AUTHORISED — PREPARED, NOT EXECUTED|AUTHORISED .* PREPARED, NOT EXECUTED/);
+    assert.match(doc, /Status: EXECUTED AND VERIFIED/, 'the header states the executed state');
+  });
+});
+
+describe('W12 D6 — host execution evidence (d6-20261208-003623)', () => {
+  const HOST = join(EVIDENCE, 'host-execution-d6-20261208-003623');
+  interface Before {
+    exists: boolean;
+    target: string;
+    sha256: Record<string, string>;
+    counts: { issuers: number; securities: number; listings: number; corporateActions: number; rosterLabel: string; statuses: string };
+    askListings: { listingId: string; exchange: string; series: string; effectiveFrom: string }[];
+  }
+  interface CliReport {
+    ok: boolean;
+    mode: string;
+    governed: boolean;
+    refusals: unknown[];
+    merge?: { counts: { sources: number; issuers: number; securities: number; listings: number; actions: number } };
+    plan?: { wouldChange: boolean; files: { fileName: string; action: string; candidateSha256: string; candidateBytes: number; existingSha256: string | null }[] };
+    publication?: { published: boolean; replacedExisting: boolean; rolledBack: boolean; files: { fileName: string; action: string; sha256: string; bytes: number }[] };
+    verification?: { available: boolean; issues: unknown[]; rosterLabel: string; issuers: number; securities: number; listings: number; actions: number };
+    probe?: { observed: number; resolved: number; unresolved: number };
+  }
+
+  const before = readJson<Before>(join(HOST, '01-target-before.json'));
+  const preflight = readJson<CliReport>(join(HOST, '03-preflight.json'));
+  const execute = readJson<CliReport>(join(HOST, '04-execute.json'));
+  const verify = readJson<CliReport>(join(HOST, '05-verify-only.json'));
+  const semantic = readJson<{ result: string; counts: Record<string, number>; checks: { name: string; ok: boolean }[] }>(
+    join(HOST, '06-semantic-verification.json'),
+  );
+
+  test('the pre-install target already carried the accepted composition plus the ASK BSE listing', () => {
+    assert.equal(before.exists, true);
+    assert.deepEqual(
+      { i: before.counts.issuers, s: before.counts.securities, l: before.counts.listings, a: before.counts.corporateActions },
+      { i: 65, s: 65, l: 66, a: 0 },
+    );
+    assert.equal(before.counts.statuses, 'ELIGIBLE');
+    assert.equal(before.sha256['listing-map.json'], PUBLISHED['listing-map.json'], 'the listing map was already the accepted composition');
+    assert.equal(before.sha256['corporate-actions.json'], PUBLISHED['corporate-actions.json']);
+    assert.notEqual(before.sha256['eligible-roster.json'], PUBLISHED['eligible-roster.json'], 'only the roster differed');
+    assert.match(before.counts.rosterLabel, /ask-bse-candidate/, 'the pre-install label was the internal candidate');
+    const askIds = before.askListings.map((entry) => entry.listingId).sort();
+    assert.deepEqual(askIds, ['IN:BSE:544022:B:EQUITY', 'IN:NSE:ASKAUTOLTD:EQ:EQUITY']);
+    for (const listing of before.askListings) assert.equal(listing.effectiveFrom, '2023-11-15');
+  });
+
+  test('the preflight was read-only, refused nothing, and proposed exactly the pinned candidates', () => {
+    assert.equal(preflight.ok, true);
+    assert.equal(preflight.mode, 'PREFLIGHT');
+    assert.equal(preflight.governed, true);
+    assert.equal(preflight.refusals?.length, 0);
+    assert.deepEqual(preflight.merge?.counts, { sources: 1, issuers: 65, securities: 65, listings: 66, actions: 0 });
+    assert.equal(preflight.plan?.wouldChange, true);
+    const planned = new Map((preflight.plan?.files ?? []).map((file) => [file.fileName, file]));
+    assert.equal(planned.get('eligible-roster.json')?.action, 'REPLACED');
+    assert.equal(planned.get('listing-map.json')?.action, 'UNCHANGED');
+    assert.equal(planned.get('corporate-actions.json')?.action, 'UNCHANGED');
+    for (const [name, digest] of Object.entries(PUBLISHED)) {
+      assert.equal(planned.get(name)?.candidateSha256, digest, `${name} candidate digest is the pinned one`);
+    }
+    assert.equal(planned.get('eligible-roster.json')?.candidateBytes, 37884);
+  });
+
+  test('the publication reported published with no rollback, and matches the pinned bytes', () => {
+    assert.equal(execute.ok, true);
+    assert.equal(execute.mode, 'EXECUTE');
+    assert.equal(execute.publication?.published, true);
+    assert.equal(execute.publication?.replacedExisting, true);
+    assert.equal(execute.publication?.rolledBack, false);
+    const published = new Map((execute.publication?.files ?? []).map((file) => [file.fileName, file]));
+    for (const [name, digest] of Object.entries(PUBLISHED)) {
+      assert.equal(published.get(name)?.sha256, digest, `${name} published digest is the pinned one`);
+    }
+    assert.equal(published.get('eligible-roster.json')?.bytes, 37884);
+    assert.equal(execute.probe?.unresolved, 0);
+    assert.equal(execute.probe?.observed, execute.probe?.resolved);
+    assert.ok((execute.probe?.observed ?? 0) > 0);
+  });
+
+  test('verify-only re-read the installed set with no issues and the composed label', () => {
+    assert.equal(verify.ok, true);
+    assert.equal(verify.mode, 'VERIFY_ONLY');
+    assert.equal(verify.verification?.available, true);
+    assert.deepEqual(verify.verification?.issues, []);
+    assert.deepEqual(
+      { i: verify.verification?.issuers, s: verify.verification?.securities, l: verify.verification?.listings, a: verify.verification?.actions },
+      { i: 65, s: 65, l: 66, a: 0 },
+    );
+    assert.equal(
+      verify.verification?.rosterLabel,
+      'Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing',
+    );
+  });
+
+  test('the semantic verification passed every check', () => {
+    assert.equal(semantic.result, 'PASS');
+    assert.equal(semantic.checks.length, 17);
+    for (const check of semantic.checks) assert.equal(check.ok, true, `${check.name} passed`);
+    assert.deepEqual(semantic.counts, { issuers: 65, securities: 65, listings: 66, corporateActions: 0 });
+  });
+
+  test('the operator-supplied files are committed verbatim and match the operator index', () => {
+    const supplied = readFileSync(join(HOST, 'SHA256SUMS.operator.txt'), 'utf8');
+    for (const line of supplied.split(/\r?\n/)) {
+      if (line.trim() === '') continue;
+      const [expected, name] = line.trim().split(/\s+/);
+      const actual = createHash('sha256').update(readFileSync(join(HOST, name))).digest('hex');
+      assert.equal(actual, expected, `${name} matches the operator's own digest`);
+    }
+  });
+
+  test('the completion record states executed-and-verified without claiming host access', () => {
+    const completion = readJson<{
+      status: string;
+      executionModel?: { arenaAccessedHostFilesystem: boolean };
+      claims: { executedOnHostBy: string; arenaAccessedHostFilesystem: boolean; arenaVerified: string };
+      byteLevelOutcome: { changedFile: string; unchangedFiles: string[] };
+      closedByThisExecution: string[];
+      rollback: { needed: boolean };
+    }>(join(EVIDENCE, '03-d6-completion.json'));
+    assert.equal(completion.status, 'EXECUTED_AND_VERIFIED');
+    assert.equal(completion.claims.executedOnHostBy, 'OWNER');
+    assert.equal(completion.claims.arenaAccessedHostFilesystem, false);
+    assert.match(completion.claims.arenaVerified, /supplied evidence/i);
+    assert.equal(completion.byteLevelOutcome.changedFile, 'eligible-roster.json');
+    assert.equal(completion.byteLevelOutcome.unchangedFiles.length, 2);
+    assert.ok(completion.closedByThisExecution.some((item) => /^D6/.test(item)));
+    assert.ok(completion.closedByThisExecution.some((item) => /^O4/.test(item)), 'O4 is closed by the installation');
+    assert.equal(completion.rollback.needed, false);
+  });
+
+  test('both evidence indexes match what is committed', () => {
+    for (const dir of [EVIDENCE, HOST]) {
+      const sums = readFileSync(join(dir, 'SHA256SUMS.txt'), 'utf8').trim().split('\n');
+      assert.ok(sums.length >= 4, `${dir} indexes its files`);
+      for (const line of sums) {
+        const [expected, name] = line.split(/\s+/);
+        const actual = createHash('sha256').update(readFileSync(join(dir, name))).digest('hex');
+        assert.equal(actual, expected, `${name} matches its recorded digest`);
+      }
+    }
   });
 });

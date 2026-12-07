@@ -1,0 +1,48 @@
+﻿{
+    "exists":  true,
+    "files":  [
+                  {
+                      "fileName":  "eligible-roster.json",
+                      "sha256":  "d25d25cc4d7b0e106abcdf8d52b5825e9b22f1d22bc35b9cd9e550cb1d450357",
+                      "bytes":  37842
+                  },
+                  {
+                      "fileName":  "listing-map.json",
+                      "sha256":  "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+                      "bytes":  36567
+                  },
+                  {
+                      "fileName":  "corporate-actions.json",
+                      "sha256":  "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+                      "bytes":  70
+                  }
+              ],
+    "sha256":  {
+                   "eligible-roster.json":  "d25d25cc4d7b0e106abcdf8d52b5825e9b22f1d22bc35b9cd9e550cb1d450357",
+                   "corporate-actions.json":  "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+                   "listing-map.json":  "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0"
+               },
+    "askListings":  [
+                        {
+                            "listingId":  "IN:NSE:ASKAUTOLTD:EQ:EQUITY",
+                            "exchange":  "NSE",
+                            "series":  "EQ",
+                            "effectiveFrom":  "2023-11-15"
+                        },
+                        {
+                            "listingId":  "IN:BSE:544022:B:EQUITY",
+                            "exchange":  "BSE",
+                            "series":  "B",
+                            "effectiveFrom":  "2023-11-15"
+                        }
+                    ],
+    "target":  "C:\\iips-data\\investment\\identity",
+    "counts":  {
+                   "securities":  65,
+                   "corporateActions":  0,
+                   "rosterLabel":  "Merged from 1 operator-supplied identity source set(s): ask-bse-candidate",
+                   "issuers":  65,
+                   "statuses":  "ELIGIBLE",
+                   "listings":  66
+               }
+}

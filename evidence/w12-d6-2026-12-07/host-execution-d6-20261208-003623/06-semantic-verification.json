@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "IRR_W12_D6_INSTALL_VERIFICATION_V1",
+  "identityDir": "C:\\iips-data\\investment\\identity",
+  "result": "PASS",
+  "checks": [
+    {
+      "name": "loader-accepted",
+      "ok": true,
+      "detail": "the governed loader accepted the set with no issues"
+    },
+    {
+      "name": "issuer-count",
+      "ok": true,
+      "detail": "65 issuers (expected 65)"
+    },
+    {
+      "name": "security-count",
+      "ok": true,
+      "detail": "65 securities (expected 65)"
+    },
+    {
+      "name": "listing-count",
+      "ok": true,
+      "detail": "66 listings (expected 66: 65 NSE + ASK BSE)"
+    },
+    {
+      "name": "corporate-action-count",
+      "ok": true,
+      "detail": "0 corporate actions (expected 0, explicitly empty)"
+    },
+    {
+      "name": "issuer-status-accepted",
+      "ok": true,
+      "detail": "issuer statuses [\"ELIGIBLE\"]"
+    },
+    {
+      "name": "issuer-key-basis",
+      "ok": true,
+      "detail": "64 CIN + 1 equity-ISIN (expected 64 + 1)"
+    },
+    {
+      "name": "ask-issuer-present",
+      "ok": true,
+      "detail": "issuer IN:CIN:L34300DL1988PLC030342 present"
+    },
+    {
+      "name": "ask-listing-count",
+      "ok": true,
+      "detail": "2 ASK listings (expected 2: NSE EQ + BSE group B)"
+    },
+    {
+      "name": "ask-nse-variant-declared",
+      "ok": true,
+      "detail": "NSE listing series EQ, seriesVariants [\"B\"]"
+    },
+    {
+      "name": "ask-bse-listing-present",
+      "ok": true,
+      "detail": "listing IN:BSE:544022:B:EQUITY present"
+    },
+    {
+      "name": "ask-bse-listing-fields",
+      "ok": true,
+      "detail": "exchange BSE, series B, symbol 544022, effectiveFrom 2023-11-15, issuerId IN:CIN:L34300DL1988PLC030342"
+    },
+    {
+      "name": "listing-series-valid-per-exchange",
+      "ok": true,
+      "detail": "every series is valid for its exchange"
+    },
+    {
+      "name": "no-duplicate-listing-ids",
+      "ok": true,
+      "detail": "listing ids are unique"
+    },
+    {
+      "name": "ask-bse-scrip-resolves",
+      "ok": true,
+      "detail": "state RESOLVED, listing IN:BSE:544022:B:EQUITY, variant -"
+    },
+    {
+      "name": "ask-nse-broker-variant-resolves",
+      "ok": true,
+      "detail": "state RESOLVED, listing IN:NSE:ASKAUTOLTD:EQ:EQUITY, variant B"
+    },
+    {
+      "name": "ask-nse-eq-resolves",
+      "ok": true,
+      "detail": "state RESOLVED, listing IN:NSE:ASKAUTOLTD:EQ:EQUITY, variant -"
+    }
+  ],
+  "counts": {
+    "issuers": 65,
+    "securities": 65,
+    "listings": 66,
+    "corporateActions": 0
+  }
+}

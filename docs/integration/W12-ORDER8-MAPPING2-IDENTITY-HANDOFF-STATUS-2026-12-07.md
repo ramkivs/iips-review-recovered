@@ -151,10 +151,11 @@ here would duplicate the authority artefact and is not done.
 3. ~~Merge vs replace-all selection~~ — **done (Order 11):** `replace-all`.
 4. ~~Owner acceptance act~~ — **done (Order 12):** the 65-holding roster is accepted.
 5. **Integration-contract `D6` — runtime installation of the accepted roster**, `replace-all`, with rollback:
-   **authorised and prepared on 2026-12-07, not executed** (the host runs it). The install source is the accepted bytes
-   composed with the separately accepted ASK BSE listing, since a bare replace-all would delete it. See
-   `W12-D6-RECONCILIATION-AND-INSTALLATION-RUNBOOK-2026-12-07.md`; no other order name or authorisation requirement is
-   invented here.
+   **EXECUTED AND VERIFIED** (host evidence `d6-20261208-003623`; 65 issuers / 65 securities / 66 listings,
+   17/17 semantic checks, only the roster label changed). The install source was the accepted bytes composed with the
+   separately accepted ASK BSE listing, so nothing accepted was deleted. See
+   `W12-D6-RECONCILIATION-AND-INSTALLATION-RUNBOOK-2026-12-07.md` §9 and
+   `evidence/w12-d6-2026-12-07/03-d6-completion.json`; no other order name or authorisation requirement is invented here.
 6. **O4 stays closed until explicitly authorised.** No republish, no host write.
 
 No W12 valuation status, no W13/W14/W15 status, and no IID stage status is changed by this record. Receipt means

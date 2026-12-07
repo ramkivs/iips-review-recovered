@@ -1,8 +1,9 @@
 # W12 D6 — reconciliation and installation runbook (`2026-12-07`)
 
-**Status: AUTHORISED — PREPARED, NOT EXECUTED.** D6 is authorised by the owner (2026-12-07). Arena cannot reach the
-local data directory, so this record prepares the exact host commands. **D6 is not complete** until the owner runs them
-on the Windows host and supplies the resulting evidence files.
+**Status: EXECUTED AND VERIFIED (host evidence `d6-20261208-003623`, §9).** D6 was authorised on 2026-12-07; Arena
+prepared the host commands; the owner ran them on the Windows host and supplied the evidence, which is committed
+verbatim under `evidence/w12-d6-2026-12-07/host-execution-d6-20261208-003623/`. Installation is **D6-complete**;
+runtime activation is a separate matter and is not claimed.
 
 **Authorised act (contract `D6`, `W12-IPD-INTEGRATION-CONTRACT-2026-12-06.md` §5):** *"Runtime installation of the
 accepted roster under `<IIPS_DATA_DIR>/investment/identity` (via the provisioning CLI, with rollback)."*
@@ -196,9 +197,39 @@ the three installed files instead.
 
 ## 8. What is and is not true after this record
 
-- **True now:** D6 is authorised; the reconciliation is decided and evidenced; the runbook, expected values and
-  rollback are prepared; a scratch dry run in Arena proves the commands and digests.
-- **Not true now:** D6 is *not* complete. Nothing was installed, nothing was published, and `C:`/`H:` were not read or
-  written by Arena. Acceptance is not installation; preparation is not execution.
-- **Still open after a successful D6:** sector governance for the 55 undecided rows (identity acceptance is not sector
-  acceptance); the wider `W15` lineage re-measurement, if the owner wants it; W12 valuation (D1–D3) unchanged.
+- **True now:** D6 was authorised, reconciled, prepared — **and then executed by the owner on the host** (§9), with the
+  evidence committed here.
+- **Still true:** every claim in this record about Arena's reach is unchanged — Arena never read or wrote
+  `C:\iips-data` or `H:`, and the evidence is **operator-supplied**. Arena verified the evidence against the pinned
+  expectations; it did not verify the host filesystem itself.
+- **Still open after D6:** sector governance for the 55 undecided rows (identity acceptance is not sector acceptance);
+  any `W15` successor re-measurement against the installed set (not requested); W12 valuation (D1–D3) unchanged.
+
+## 9. Execution result — `d6-20261208-003623` (2026-12-08 host local; 2026-12-07 UTC)
+
+Evidence (verbatim): `evidence/w12-d6-2026-12-07/host-execution-d6-20261208-003623/` — `01-target-before.json`,
+`03-preflight.json`, `04-execute.json`, `05-verify-only.json`, `06-semantic-verification.json`, plus the operator's own
+`SHA256SUMS.operator.txt`. Machine-readable summary: `evidence/w12-d6-2026-12-07/03-d6-completion.json`.
+
+| Stage | Result |
+|---|---|
+| Target before | 65 issuers / 65 securities / **66 listings** / 0 actions, statuses `ELIGIBLE`; roster `d25d25cc…` (37,842 B, label `…: ask-bse-candidate`), listing-map `7d2eb732…`, corporate-actions `1d5ef030…`; both ASK listings present at `2023-11-15` |
+| Preflight | `ok: true`, **0 refusals**, merge 65/65/66/0, candidate digests = the pins, plan `REPLACED` / `UNCHANGED` / `UNCHANGED`, attestation `READ_ONLY` |
+| Execute | `published: true`, `replacedExisting: true`, **`rolledBack: false`**; published digests = `e08bdaad…` / `7d2eb732…` / `1d5ef030…`; probe **131 observed / 131 resolved / 0 unresolved** |
+| Verify-only | available, **0 issues**, 65/65/66/0, roster label = `Merged from 1 …: w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing` |
+| Semantic verification | **PASS — 17/17** checks (counts, statuses, key basis, both ASK listings, per-exchange series validity, unique ids, three ASK resolutions) |
+| Rollback | **not needed**; the backup (`backup-20261208-003623`, derived from the shared runbook stamp) was not supplied as evidence |
+
+**Byte-level outcome — exactly one file changed.** `eligible-roster.json` `d25d25cc…` → `e08bdaad…` (37,842 → 37,884 B)
+because the provisioner composed the roster label from the source directory name: the label grew from
+`Merged from 1 operator-supplied identity source set(s): ask-bse-candidate` (73 chars) to
+`Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing`
+(115 chars) — **+42 bytes**, which is exactly the file-size delta. The listing map and corporate-action table were
+**already byte-identical** to the accepted composition and were reported `UNCHANGED`. So this installation verified the
+full accepted composition and restored its provenance: **no issuer, security, listing or corporate action moved**, and
+**O4 is closed** by the installation itself (§2), not by a separate republish.
+
+**Two honest limits.** (1) The `131/131` probe is the CLI's declared-identifier self-consistency probe, not a
+live-market resolution. (2) The `rosterVersion` / `listingMapVersion` / `corporateActionTableVersion` values in the
+reports are the loader's *content* digests of the parsed documents, not file digests; the file digests are the ones
+tabulated above and in §5.
