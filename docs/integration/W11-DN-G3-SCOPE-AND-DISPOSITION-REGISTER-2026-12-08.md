@@ -1,0 +1,253 @@
+# W11-DN — G-3 Scope Establishment and Disposition Register
+
+**Date:** 2026-12-08
+**Baseline:** `a74e7ad` · branch `arena/04f25b84-iips-review-recovered` · PR #699 OPEN, unmerged
+**Scope of this document:** establish the authoritative `G-3` scope from repository evidence, reconcile the
+12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
+register**, for the reason recorded in §5.
+
+---
+
+## 1. Result
+
+| # | Question | Answer |
+| :-- | :--- | :--- |
+| 1 | Is the 12-item count correct? | **Yes** — 12 `HOLD` rows of the 21 RED inputs; `12 + 3 + 6 = 21` reconciles |
+| 2 | Is `G-3` authorised? | **No.** Three independent records agree: `G-3` was never granted |
+| 3 | Can any of the 12 be implemented today? | **No** — every one requires an ungranted `G-3.<sector>` authority |
+| 4 | Is the Telecom assessment the same scope? | **No** — separate, and itself ungranted; see §6 |
+| 5 | Is the earlier `G3` (Gate 3, IPD) the same scope? | **No** — different repository, different gate, different subsystem; see §6 |
+| 6 | Were any items completed? | **0 of 12** — see §5 for why that is the correct outcome |
+| 7 | What did this pass produce? | An authoritative register, one documentation defect corrected, one blocker-precision fix |
+
+**0 of 12 implemented. The binding constraint is missing authority, not missing work.** §5 sets out why
+implementing any of them from this position would have fabricated the very evidence the record exists to
+protect.
+
+---
+
+## 2. The authoritative 12
+
+Source of truth: `docs/integration/artifacts/w10-reconciliation-2026-12-04/field-reconciliation.csv`
+(the registry `scripts/w10-reconciliation-check.ts` validates against the published document).
+Filter: the 21 `colour = R` rows, partitioned by the `PA nnn` status in the `authority` column.
+
+| PA status | count | disposition bucket |
+| :--- | ---: | :--- |
+| `HOLD` | **12** | **`G-3` implementation queue** |
+| `APPROVE CORRECTION IN A VERSIONED RELEASE` / `APPROVE WITH RESTRICTIONS` | 3 | Batch 4 / Batch 3 approved-not-implemented |
+| `REJECT CURRENT METRIC` / `REJECT AS UNIVERSAL REQUIREMENT` | 6 | Batch 6 rejections pending enactment |
+| **total** | **21** | matches the published `58 / 37 / 21` |
+
+This matches `W11-DB` §7 verbatim: *"The remaining 21 split as **12** approved-but-unimplemented (`G-3`
+territory), **3** Batch 4 approved-not-implemented, **6** Batch 6 rejections pending enactment."*
+
+### 2.1 Item register
+
+`policy` = the PA act that approved the **method**. `authority` = the PA status of the **input**.
+Every row is `HOLD` on the input; the method is approved where noted. That combination is exactly what
+"approved but unimplemented" means here.
+
+| # | engine | input | status | approved method (`policy`) | what implementation needs |
+| --: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `sector.insurance` | `IM-007` Expense ratio | UNMAPPED | `PA-PH-A-07` → `IM_EXPENSE_RATIO_PCT` | v3 insurance engine + v3 bands (frozen transform is an unauthorised `100 − 2x`) |
+| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount |
+| 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands |
+| 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented |
+| 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands |
+| 6 | `sector.utilities` | `peRatio` | CONFLICT | `PA-PH-A-05` → `PE_RATIO_X` | v3 engine; utilities bands unimplemented |
+| 7 | `sector.consumer` | `fcfYield` | CONFLICT | `PA-PH-A-03` | **v3 calibration**: frozen bands are `CM-002-revenue-growth` |
+| 8 | `sector.consumer` | `peRatio` | CONFLICT | `PA-PH-A-05` | **v3 calibration**: frozen bands are `CM-003-leverage` |
+| 9 | `sector.telecom` | `TL-002` Subscribers | CONFLICT | `PA-PH-A-12` | v3 engine + **`EV-1` nine observations (0 of 9 assembled)** |
+| 10 | `sector.telecom` | `TL-006` FCF yield | UNMAPPED | `PA-PH-A-04` → `TELECOM_FCF_YIELD_MCAP_PCT` | v3 engine + telecom v3 bands |
+| 11 | `sector.materials` | `MM-004` ROCE | UNMAPPED | `PA-PH-A-06 §12.1(4)` → `ROCE_CLOSING_PCT` | v3 engine + `MM-004` bands `<8 / 8–14 / 14–20 / ≥20 %` |
+| 12 | `sector.materials` | `MM-008` Valuation | UNMAPPED | `PA-PH-A-06 §12.1(4)` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + subsegment bands (`steel`/`aluminium` vs `cement` vs `diversified`) |
+
+### 2.2 Dependency order
+
+The 12 are **not independent**, but the dependency is the same for all of them and it is at the top:
+
+```
+G-3.<sector> grant  (ungranted, one per sector)
+        │
+        ├── v3.0.0 engine + calibration for that sector
+        │        └── v3 band family for the approved canonical metric
+        │                 └── mapping row flip  (UNMAPPED/CONFLICT → DERIVED/MAPPED)
+        │                          └── input turns GREEN
+        └── (telecom only) EV-1 nine subscriber observations
+```
+
+No item sits at a different level. There is nothing to sequence, because **level 1 is absent for every
+one of the eight sectors involved.**
+
+---
+
+## 3. Why the canonical metrics existing is not sufficient
+
+The metrics are already built and specified — this is the part that makes the queue look closable:
+
+| metric | contract record | state |
+| :--- | :--- | :--- |
+| `IM_EXPENSE_RATIO_PCT` | `operatingMetrics.ts:236` — IRDAI total EoM basis (L-22 / NL-30) | present |
+| `CM_AUM` | `operatingMetrics.ts:188` — `INR_CRORE`, `OPERATOR_ENTERED` | present |
+| `ROCE_CLOSING_PCT` | present, used by energy + materials | present |
+| `EV_TO_TRAILING_EBITDA_X` | present, 6 references | present |
+| `PE_RATIO_X` | `operatingMetrics.ts:231` — `× SHARES_OUTSTANDING ÷ NET_PROFIT`, non-positive refused (`PA-PH-A-05`) | present |
+| `TELECOM_FCF_YIELD_MCAP_PCT` | 7 references | present |
+| `EM-FCF-YIELD` | — | **absent** (energy fcfYield) |
+
+What does **not** exist is the engine that would read them:
+
+```
+src/sector-engines/{insurance, capital-markets, energy, utilities, telecom, materials}/scoring/*V3*  →  0 files
+```
+
+Six of the eight sectors have **no `v3.0.0` engine at all**, and both remaining sectors (consumer) have
+one whose calibration still bands the field to the wrong family. `G-2a` — the grant that flipped the three
+band-free rows in `§ 12.8` — authorises *mapping rows and derivations only*, and explicitly **not** "any
+band value, any `v3.0.0` file, any engine".
+
+**The `§ 12.8` precedent does not extend to any of the 12.** Those three rows (`industrials::fcfYield`,
+`technology::fcfYield`, `utilities::omEfficiency`) were closable because their frozen bands were already
+the correct family, so a source could be attached with **no band change**. Every one of the 12 fails that
+test:
+
+| input | frozen band family | correct family for the canonical metric | closable under `G-2a`? |
+| :--- | :--- | :--- | :--- |
+| consumer `fcfYield` | `CM-002-revenue-growth` (2/5/10) | `FCF_YIELD_MCAP_PCT` | **no** — wrong family |
+| consumer `peRatio` | `CM-003-leverage` (1.5/2.5/3.5) | `PE_RATIO_X` | **no** — wrong family |
+| insurance `IM-007` | `100 − min(100, 2×value)` | `IM_EXPENSE_RATIO_PCT` | **no** — undeclared transform |
+| capital-markets `CM-001` | market-share % bands on a ₹cr amount | `CM_AUM` | **no** — magnitude mismatch |
+| telecom `TL-002` | 1,000/3,000/6,000 unscaled | canonical is an unscaled count | **no** — scale undeclared |
+| materials `MM-004` | `<25 / 25–35 / 35–50 / ≥50` | approved `<8 / 8–14 / 14–20 / ≥20` | **no** — bands differ |
+
+Every remaining item needs a **band or engine change**, which is `G-3.<sector>` and nothing else.
+
+---
+
+## 4. Is any of the 12 implementable without `G-3`?
+
+Checked directly, per item, against the granted authorities (`G-1`, `G-2a`, `G-2b`):
+
+- `G-1` — `V6` contract + guards. **Touches no mapping row, no calibration, no engine.** Excluded by its own text.
+- `G-2b` — materials `archetype` row only. **Excluded by its own text** ("any materials engine/calibration edit").
+- `G-2a` — mapping rows and derivations, "per PA text". Requires the frozen band family already to be correct. **Fails for all 12** (§3).
+
+**Conclusion: 0 of 12 are implementable under existing authority.** This is not an interpretation — it is
+each grant's own exclusion clause applied to each item.
+
+---
+
+## 5. Why not implement anyway
+
+The user's instruction was to implement the approved items. Twelve rows carry an approved *method* and sit
+in a queue whose name is "approved but unimplemented". It is worth stating plainly why that still does not
+authorise a write here.
+
+**A `HOLD` on the input is not an approval of the change.** Each row reads `PA nnn `HOLD``. The policy act
+approved a *metric definition*; the PA status withheld permission to *use it in scoring*. Applying the
+policy without the grant means writing a score band that no act authorises — which is precisely the class
+of change the whole `PA-PH-A-*` chain exists to prevent, and the reason `PA-PH-A-06` had to be issued
+four times over.
+
+Concretely, implementing `MM-004` would require inventing the `<8 / 8–14 / 14–20 / ≥20 %` band values in a
+`materials-…-3.0.0.json` that does not exist. Those values *are* approved (`PA-PH-A-06 §12.1(4)`), but the
+file that would hold them is a `v3.0.0` calibration artifact, and creating one is `G-3.Materials`. The
+distinction is not clerical: a calibration file is what the engine reads to produce a score, and a score
+band that was never granted is an unauthorised scoring change wearing an approved metric's name.
+
+**The disciplined outcome is a register that says so**, not twelve writes that make the counts greener
+than the evidence supports. §7 records what would make them implementable.
+
+---
+
+## 6. Two other things called `G-3` — neither is this scope
+
+The instruction asked specifically whether the Telecom assessment belongs to this scope. It does not, and
+there is a third collision worth recording so the identifier is never ambiguous again.
+
+| identifier | what it is | repository | relation to this queue |
+| :--- | :--- | :--- | :--- |
+| **`G-3` / `G-3.<sector>`** | per-sector `v3.0.0` implementation grant (`PHASEA-IMPL-G3-<SECTOR>-V3`) | IRR (`iips-platform`) | **the scope** — ungranted, 12 rows waiting |
+| **`EV-1` Telecom** | `W10 Phase A` collection of nine subscriber observations for `TL-002` (`PA-PH-A-12`) | IRR | **separate and downstream** — a prerequisite of **one** item (#9), not the scope itself |
+| **`G3` / `Gate 3`** | IPD persistence/IPC implementation act (`G3-D2`…`G3-D7`) | **IPD** (read-only) | **unrelated** — different subsystem, different gate, `NOT GRANTED` independently |
+
+### 6.1 Telecom is one row, not a tranche
+
+`EV-1` supports `TL-002` alone. `TL-006` (#10) does not depend on it. And `EV-1` is itself unassembled —
+**0 of 9 observations**, with nine policy gaps open, one flagged potentially fatal (`G1`) in the collection
+package. So Telecom is *not* "the first tranche ready to go": it is one of the two rows with the **longest**
+dependency chain, because it needs a grant, an engine, bands *and* hand-collected evidence from NSE on the
+owner's own host.
+
+The packet's `D-5` says Telecom was "selected as the first tranche *in principle*" — a naming decision, not
+a readiness finding. Reading it as readiness inverts it.
+
+### 6.2 The IPD `G3` is a different gate entirely
+
+`IIPS-V3-G3-IMPLEMENTATION-AUTHORITY-ACT-2026-10-19-02` authorises IPD `src/persistence/*` and `src/ipc/*`
+files. It has no bearing on scoring bands. The IPD repository is **read-only** for this work and is not
+checked out in this environment; the boundary is preserved by not attempting to touch it.
+
+---
+
+## 7. What would make the 12 implementable
+
+In dependency order — this is the roadmap, and it is short:
+
+1. **The PA issues one `G-3.<sector>` grant.** The packet fixes the shape: new `*V3*` engine files plus a
+   `*-3.0.0.json` calibration for exactly one sector, its approved removals, its **approved bands only**.
+   Recommended first sector is **Materials**, not Telecom, for one reason: Materials is the only sector
+   where the bands are already approved (`PA-PH-A-06 §12.1(4)`), so the grant is sufficient on its own.
+   Telecom additionally needs `EV-1` collected first, and Energy/Utilities/Capital-Markets/Insurance have
+   no approved bands at all yet.
+2. On grant, implement that sector: engine + calibration + band family + mapping flip, in one tranche.
+3. Repeat per sector.
+
+**Items unlockable in the first tranche: 2** (`MM-004`, `MM-008`) — both Materials, both with bands already
+approved. That is the cheapest real movement available, and it is the recommended next action.
+
+---
+
+## 8. Defects found and corrected this pass
+
+### 8.1 `MM-004` / `MM-008` said "Batch 5 ruling required" — the ruling exists
+
+`field-reconciliation.csv` `remaining_action` read:
+
+> `MM-004` → "PA 060 HOLD. ROCE contract/bands for materials unimplemented; **Batch 5 ruling required**."
+> `MM-008` → "PA 062 HOLD. Valuation binding is v2.0.0-only and not accepted; **Batch 5 ruling required**."
+
+Both are wrong. `PA-PH-A-06 §12.1(4)` states its own scope as *"the four Batch 5 `HOLD` inputs — `020`,
+`023`, `060`, `062`"* — so `060`/`062` were ruled, and `W11-DA-B5` already corrected the same misconception
+in the methodology report (§29) and the reconciliation document (§156). The CSV was never updated, so it
+has been telling the reader that a decision is outstanding when it is not.
+
+This matters beyond tidiness: it is the **only reason** `MM-004`/`MM-008` looked like they had a methodology
+dependency. They do not. They have exactly one blocker — the `G-3.Materials` grant — which makes Materials
+the cheapest tranche, and the CSV was hiding that.
+
+**Corrected**, with the authority cited inline so it cannot drift back.
+
+### 8.2 `G-3` scope had no single authoritative register
+
+The 12 were referenced in five places (`W11-DB` §7/§8, `W11-DA-B5` §278, tracker §16.443, the
+reconciliation §3.3, and the gate's exclusion list) but **enumerated in none of them**. Every reference
+re-derived the count from the CSV, and none recorded which 12 rows they were, which policy act approved
+each, or what each needs. §2.1 of this document is that register.
+
+---
+
+## 9. Verification
+
+The registry and the published document are reconciled by `scripts/w10-reconciliation-check.ts`, which
+asserts the counts agree across all three sources. Adding this register does not touch any registry row,
+any mapping file, any calibration, any engine or any test — see §10.
+
+## 10. Boundaries
+
+No `G-3` grant issued or implied. No engine, calibration, band, mapping row, registry entry, dataset or
+pin was touched. No certification, registration, routing, live qualification or release. No real-issuer
+observation claimed — `EV-1` remains **0 of 9**. The IPD repository was not accessed or modified.
+`v1.0.0` engines and calibrations untouched; `70/70` Stage-2 pins hold. **GRA counts unchanged at
+`58 / 37 / 21` because no input changed colour** — and no input may change colour without a grant.
