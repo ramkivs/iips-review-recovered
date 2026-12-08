@@ -1,6 +1,18 @@
 # W11-DW — `SD-3` Auto `AU-002` Capacity-Utilisation Band Proposal
 
-**Status: `INVESTIGATION + PROPOSAL`. NOT approved. Nothing implemented. No implementation authority created.**
+**Status: `INVESTIGATION + PROPOSAL` → **Instrument A APPROVED 2026-12-08 as `PA-W11-SCORE-04`** (see `W11-DX`). Instrument B remains **NOT approved and unexecuted**. Nothing implemented; no implementation authority created.**
+
+> **OUTCOME — 2026-12-08.** **Instrument A was approved** as **`PA-W11-SCORE-04`**
+> (`IRR-W11-SCORE-04-AU002-BAND-CONFIRMATION-2026-12-08`), recorded in
+> **`W11-DX-AU002-CAPACITY-UTILISATION-METHODOLOGY-CONFIRMATION-2026-12-08.md`**. The `PA-B4-CAL-055` ladder is
+> **confirmed** as the `AU-002` method of record. **Instrument B — the `CONFLICT → MAPPED` transition — was NOT
+> approved, NOT authorised and NOT executed**, and remains conditional on `PA-B4-QUAL-01` / `PA-B4-VER-01`.
+>
+> **Evidence qualification correction.** §10's Instrument A wording stated that *"the evidence gap behind `AU-002`
+> is closed."* **That overstates the position and is superseded.** The ICRA series yields **six realised annual
+> observations**, not nine — the three subsequent values are **projections** and are excluded. Six aggregate
+> industry-level points provide **limited historical corroboration**, not closure: **issuer-level and
+> supplier-level validation remain OUTSTANDING**. See `W11-DX` §3.
 
 > **Headline finding, stated first.** `AU-002`'s percentage bands were **already approved on 2026-12-04** by
 > **`PA-B4-CAL-055`** (`<60% → 40 · 60–<75% → 60 · 75–<85% → 75 · ≥85% → 90`) and are **already present** in
@@ -247,6 +259,11 @@ the 2W-segment historical peak (`88%`, FY2019). **All four edges are corroborate
 
 ## 9. Unresolved evidence gaps and confidence limitations
 
+> **Outcome note (`W11-DX`, 2026-12-08).** The bands were **confirmed** as Instrument A. The gaps in this section
+> were **not** thereby closed: **issuer-level and supplier-level validation remain OUTSTANDING**, and the six
+> realised observations give **limited industry-level corroboration only**. The three projected values
+> (FY2023P–FY2025P) are excluded from the historical count.
+
 **[OBSERVED]**
 
 | # | Gap | Severity | Consequence |
@@ -279,7 +296,7 @@ What stands in the way is the **mapping/version transition**, and `PA 055` recor
 
 Two separable questions are presented. They may be decided together or in either order.
 
-### Instrument A — confirm the existing ladder (recommended first)
+### Instrument A — confirm the existing ladder — **APPROVED 2026-12-08 as `PA-W11-SCORE-04`**
 
 > **`AU-002` Capacity-Utilisation Band Confirmation — proposed instrument (NOT APPROVED)**
 >
@@ -306,10 +323,11 @@ Two separable questions are presented. They may be decided together or in either
 > 5. **`AU-007`** — status unchanged (`UNMAPPED`; policy settled by `PA-PH-A-18`, unimplemented).
 > 6. **Any other Auto row or sector.**
 >
-> **Effect:** the evidence gap behind `AU-002` is closed. **No GRA colour and no `G-3` count changes**, because
+> **Effect:** the `PA-B4-CAL-055` ladder is confirmed as the method of record on **limited industry-level
+> corroboration**. **No GRA colour and no `G-3` count changes**, because
 > nothing is implemented and `AU-002` remains `CONFLICT`.
 
-### Instrument B — the actual unblock (recommended separate, and later)
+### Instrument B — the actual unblock — **NOT approved, NOT authorised, NOT executed**
 
 > **`AU-002` `v2.0.0` Activation and Mapping Transition — proposed instrument (NOT APPROVED)**
 >

@@ -6,6 +6,14 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DX` (2026-12-08).** **`AU-002` bands CONFIRMED** as **`PA-W11-SCORE-04`**
+> (`IRR-W11-SCORE-04-AU002-BAND-CONFIRMATION-2026-12-08`) — the `PA-B4-CAL-055` ladder
+> `<60/60–<75/75–<85/≥85 → 40/60/75/90` stands as the method of record, on **six realised ICRA annual
+> observations** (FY2017–FY2022). The three projected values are **excluded** from the historical count, and
+> **issuer-level and supplier-level validation remain OUTSTANDING**. **`AU-002` remains `CONFLICT`; `AU-007`
+> remains `UNMAPPED`; two blocked REQUIRED rows; no `G-3` or GRA movement.** See
+> `W11-DX-AU002-CAPACITY-UTILISATION-METHODOLOGY-CONFIRMATION-2026-12-08.md`.
+>
 > **Update — `W11-DW` (2026-12-08).** `AU-002` was investigated. **Its bands were already approved** by
 > `PA-B4-CAL-055` and are already shipped in `automobile-calibration-2.0.0.json`; it reads `CONFLICT` only because
 > `mapping.ts` is pinned to frozen `v1.0.0`. **`SD-3` is the wrong instrument** — `AU-002` is absent from the
