@@ -6,6 +6,14 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DV` (2026-12-08).** **The `SD-6` Auto row is DECIDED.** `PA-W11-SCORE-03`
+> (`IRR-W11-SCORE-03-SD6-AUTO-PILLAR-WEIGHTS-2026-12-08`) approved the six Auto `v3.0.0` top-level pillar weights —
+> `quality 0.22 · growth 0.18 · risk 0.20 · profitability 0.20 · capitalEfficiency 0.10 · valuation 0.10 = 1.00`,
+> with `profitability = 100% AU-004`. **This closes a methodology row only.** It grants **no** `G-3.Auto`
+> implementation authority, does **not** decide the per-segment weight maps, does **not** touch `AU-002` (still
+> `CONFLICT`), and leaves Telecom/Materials `SD-6` rows open. **`sector.auto` is still not policy-clean.**
+> See `W11-DV-SD6-AUTO-PILLAR-WEIGHT-METHODOLOGY-DECISION-2026-12-08.md`.
+>
 > **Update — `W11-DU` (2026-12-08).** The `SD-6` Auto row was verified in detail and `W11-DT` was **corrected** on two
 > points: Auto has **six** pillars (not five), and the `oem`/`supplier` weight maps are **not** uniform
 > (`supplier` moves 0.03 from `growth` to `quality`, though the engine never reads them). Verified weights:
@@ -15,8 +23,9 @@ register**, for the reason recorded in §5.
 > **Update — `W11-DT` (2026-12-08).** `G-3.Auto` / `SD-6` / `AU-007` was investigated. **`sector.auto` is **not**
 > one of the twelve below** — it carries no `HOLD` row. `AU-007` is a Batch 6 **rejection** (`REJECT CURRENT
 > METRIC`) and `AU-002` a Batch 4 **approval** (`APPROVE CORRECTION IN A VERSIONED RELEASE`); both are `RED` but
-> neither is in the `G-3` queue. `SD-6`'s Auto row is **genuinely open** (`D-8` approved the principle, not the row),
-> and **`AU-002` is a second, unanticipated blocker**: no grant for `AU-007` can make `sector.auto` policy-clean.
+> neither is in the `G-3` queue. `SD-6`'s Auto row was **open at the time of writing** — since **DECIDED** by
+> `PA-W11-SCORE-03` (`W11-DV`, 2026-12-08) — and **`AU-002` is a second, unanticipated blocker** that survives that
+> decision: no grant for `AU-007` can make `sector.auto` policy-clean.
 > See `W11-DT-SD6-AUTO-AU007-READINESS-ASSESSMENT-2026-12-08.md`. **Nothing implemented; counts unchanged.**
 >
 > **Update — `W11-DS` (2026-12-08).** `G-3.Capital-Markets` / `CM-001` is **COMPLETE**. `PA-W11-SCORE-02`
@@ -202,9 +211,11 @@ twelve, and the distinction is load-bearing.**
 
 Both are RED and both are real outstanding work, but **neither is a `G-3` tranche row**. Enacting the six
 rejections and completing the three Batch 4 approvals is tracked separately from the twelve `HOLD` items.
-`sector.auto` is nonetheless reachable — `PA-PH-A-18` is a recorded policy act, and `G-3.Auto` appears as a
-roadmap step in `W10-PHASEA-IMPL-AUTHORITY-DECISION-PACKET` §9 step 5 — which is why the label is used in both
-senses in the record. **Working from this register, the `G-3` count of 3 of 12 is unaffected by anything Auto does.**
+`sector.auto` is nonetheless reachable — `PA-PH-A-18` is a recorded policy act, `PA-W11-SCORE-03` has since
+decided the `SD-6` Auto pillar weights, and `G-3.Auto` appears as a roadmap step in
+`W10-PHASEA-IMPL-AUTHORITY-DECISION-PACKET` §9 step 5 — which is why the label is used in both senses in the record.
+**Working from this register, the `G-3` count of 3 of 12 is unaffected by anything Auto does**, and the `SD-6` Auto
+decision changes it by exactly nothing.
 
 ### 2.2 Dependency order
 

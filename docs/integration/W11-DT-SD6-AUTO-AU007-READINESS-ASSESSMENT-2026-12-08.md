@@ -10,6 +10,12 @@
 | **Verdict** | **`SD-6` is a genuine outstanding authority dependency, and it is *not* the only one.** Recording a `G-3.Auto` grant now would not make `AU-007` implementable, because Auto carries a second blocked row that no grant covers. |
 | **GRA / G-3** | unchanged — **61 / 37 / 18** · **3 of 12** |
 
+> **OUTCOME — 2026-12-08.** The `SD-6` Auto row this document found **open** was **decided** by
+> **`PA-W11-SCORE-03`** (see `W11-DV`): six pillar weights `0.22 / 0.18 / 0.20 / 0.20 / 0.10 / 0.10 = 1.00`, with
+> `profitability = 100% AU-004`. The **policy** finding stands and the **`AU-002` blocker finding stands unchanged**
+> — `sector.auto` is still **not** policy-clean, and no implementation authority was granted. Only the `SD-6`
+> methodology row moved.
+>
 > **CORRECTION — `W11-DU` (2026-12-08).** Two statements in §7.2 item 7 of this document are wrong and have been
 > superseded. (a) It reads *"five unnamed weights … sum to 1.00"*; there are **six** pillars, the six sum to 1.00,
 > and the five unnamed ones sum to 0.80. (b) It claims the weights are *"already uniform across `oem` and

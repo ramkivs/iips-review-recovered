@@ -1,7 +1,15 @@
 # W11-DU — `SD-6` Auto Row: Verified Pillar Weights and Option A
 
-**Status: `INVESTIGATION + PROPOSAL`. Nothing implemented. `Option A` is NOT approved and creates no implementation authority.**
+**Status: `INVESTIGATION + PROPOSAL` → **`Option A` APPROVED 2026-12-08 as `PA-W11-SCORE-03`** (see `W11-DV`). Nothing implemented; **no implementation authority created**.**
 **Corrects a factual inconsistency in `W11-DT` §7.2, item 7. The correction is recorded openly at §3.**
+
+> **OUTCOME — 2026-12-08.** The `SD-6` Auto decision instrument proposed in this document (§6 / Appendix A) was
+> **approved verbatim by the Program Authority** as **`PA-W11-SCORE-03`**
+> (`IRR-W11-SCORE-03-SD6-AUTO-PILLAR-WEIGHTS-2026-12-08`), recorded in
+> **`W11-DV-SD6-AUTO-PILLAR-WEIGHT-METHODOLOGY-DECISION-2026-12-08.md`**. The six weights and the
+> `profitability = 100% AU-004` composition below are now **binding method for the `SD-6` Auto row**. Every
+> exclusion listed in §5.4 and in the Appendix — per-segment maps, `AU-002`, `G-3.Auto` authority, certification —
+> **was carried into the approved instrument intact.** `SD-6` Auto is **closed**; nothing was implemented.
 
 | | |
 | :--- | :--- |
@@ -132,13 +140,13 @@ territory. **This is the one genuinely unresolved ambiguity in the Auto row, and
 
 ## 5. Option A — for decision (NOT approved)
 
-### 5.1 The question
+### 5.1 The question — **ANSWERED: approved as `PA-W11-SCORE-03`**
 
 > On removal of `AU-007`, are the six Auto `v3.0.0` pillar weights confirmed as `quality 0.22`, `growth 0.18`,
 > `risk 0.20`, `profitability 0.20`, `capitalEfficiency 0.10`, `valuation 0.10`, with `profitability` composed of
 > `100% AU-004`?
 
-### 5.2 What Option A does and does not do
+### 5.2 What Option A does and does not do — **as approved**
 
 | | |
 | :--- | :--- |
