@@ -199,12 +199,18 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // W11-DB (Batch 5 methodology, owner-approved 2026-12-04) wires the last eight no-method rows
     // (HC-007, HC-012, hospitality ebitdaMargin/roic, consumer priceContribution/marginResilience/roic,
     // technology evRevenue): 87 -> 95, 29 -> 21 (9 UNMAPPED + 12 CONFLICT).
-    // W11-DO (G-3.Materials, 2026-12-08) resolved MM-004 and MM-008: 95 -> 97, 21 -> 19 (7 UNMAPPED + 12 CONFLICT).
-    assert.equal(totals.requiredMappedOrDerived, 97);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 19);
+    // W11-DO (G-3.Materials, 2026-12-08) resolved MM-004 and MM-008: 95 -> 97, 21 -> 19. W11-DS
+    // (G-3.Capital-Markets, 2026-12-08) resolved CM-001: 97 -> 98, 19 -> 18 (7 UNMAPPED + 11 CONFLICT).
+    assert.equal(totals.requiredMappedOrDerived, 98);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 18);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
-    // no structurally blocked required input: 2 -> 3.
-    assert.equal(totals.enginesWithNoStructuralBlocker, 3, 'Banking (closing-balance ratio gate), Healthcare (after HC-007/HC-012), Industrials');
+    // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
+    // row, so capital markets joins them: 3 -> 4.
+    assert.equal(
+      totals.enginesWithNoStructuralBlocker,
+      4,
+      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Healthcare (after HC-007/HC-012), Industrials',
+    );
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
     assert.equal(indArchetype?.status, 'MAPPED');

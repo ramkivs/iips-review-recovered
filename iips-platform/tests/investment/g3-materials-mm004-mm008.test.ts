@@ -312,7 +312,9 @@ describe('G-3.Materials — scope containment', () => {
   test('every other sector HOLD row is still where W11-DN left it', () => {
     const stillHeld: readonly (readonly [string, string, string])[] = [
       ['sector.insurance', 'IM-007', 'UNMAPPED'],
-      ['sector.capital-markets', 'CM-001', 'CONFLICT'],
+      // W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001 to MAPPED; it is no longer held.
+      // It stays in this list as an explicit assertion that the row did not silently return to CONFLICT.
+      ['sector.capital-markets', 'CM-001', 'MAPPED'],
       ['sector.energy', 'roce', 'CONFLICT'], // PA-PH-A-06 approved the binding; no G-3.Energy grant
       ['sector.energy', 'evEbitda', 'CONFLICT'],
       ['sector.utilities', 'peRatio', 'CONFLICT'],

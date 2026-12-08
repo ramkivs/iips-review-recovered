@@ -6,7 +6,7 @@
   },
   "basis": {
     "acceptance": {
-      "artifact": "docs/integration/artifacts/w11-do-2026-12-08/v3-acceptance-evidence-rev4.json",
+      "artifact": "docs/integration/artifacts/w11-ds-2026-12-08/v3-acceptance-evidence-rev5.json",
       "criteria": 33,
       "digest": "b8de7010d80e4a4cf5d7cdfd6ac5650188ba004d1dd30305e4e171c64e009427",
       "fail": 0,
@@ -14,10 +14,10 @@
       "pass": 33
     },
     "manifest": {
-      "digest": "d55d7faf47be28cab2a7a81a24004beae30c91a9000054c115f8a0744b9888b9",
+      "digest": "48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c",
       "id": "PA-W11-A13-V3-MANIFEST",
-      "paths": 12,
-      "revision": 4
+      "paths": 15,
+      "revision": 5
     },
     "ratification": {
       "instrument": "PA-W11-SCORE-01",
@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "f6afb2cca3f3896e622fcd9e4e8540365f51485d184c7331346ec022864f8044",
+  "digest": "dc12ba7e9f12866c4ee786796589e22f5101adb2e5d81ab6b9f51c649a2f5a95",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -343,21 +343,21 @@
   "enginesVerified": 0,
   "entryCriteria": [
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-do-2026-12-08/v3-acceptance-evidence-rev4.json plus a rebuild log.",
+      "evidenceRequired": "docs/integration/artifacts/w11-ds-2026-12-08/v3-acceptance-evidence-rev5.json plus a rebuild log.",
       "id": "E-01",
       "requirement": "The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.",
       "scope": "common",
       "title": "Acceptance evidence reproduces and is clean"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-do-2026-12-08/v3-a13-pin-manifest-rev4.json plus the guard run.",
+      "evidenceRequired": "docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json plus the guard run.",
       "id": "E-02",
       "requirement": "The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).",
       "scope": "common",
       "title": "A13 manifest reproduces and the pins hold"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-do-2026-12-08/ratified-score-ladder-rev4.json, per-engine section.",
+      "evidenceRequired": "docs/integration/artifacts/w11-ds-2026-12-08/ratified-score-ladder-rev5.json, per-engine section.",
       "id": "E-03",
       "requirement": "The engine's calibration records PA-W11-SCORE-01 with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.",
       "scope": "engine",
@@ -408,7 +408,7 @@
     },
     {
       "id": "E-02",
-      "reason": "digest d55d7faf reproduces; 12 entries, 0 barrels, every content hash matches",
+      "reason": "digest 48e70f91 reproduces; 15 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },

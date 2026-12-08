@@ -1,0 +1,330 @@
+{
+  "$schema": "./capital-markets-calibration.schema.json",
+  "profileId": "capital-markets-calibration",
+  "version": "3.0.0",
+  "engineId": "sector.capital-markets",
+  "sectorFamily": "financial-services",
+  "immutable": true,
+  "publishedAt": "2026-12-08T00:00:00.000Z",
+  "contractVersion": "3.0.0",
+  "bandScores": {
+    "CM-001": [
+      [
+        "lt",
+        50000,
+        40
+      ],
+      [
+        "lt",
+        200000,
+        60
+      ],
+      [
+        "lt",
+        500000,
+        75
+      ],
+      [
+        "gte",
+        500000,
+        90
+      ]
+    ],
+    "CM-002": [
+      [
+        "gt",
+        20,
+        90
+      ],
+      [
+        "gte",
+        10,
+        75
+      ],
+      [
+        "gte",
+        5,
+        60
+      ],
+      [
+        "lt",
+        5,
+        40
+      ]
+    ],
+    "CM-004": [
+      [
+        "lt",
+        50,
+        90
+      ],
+      [
+        "lt",
+        60,
+        75
+      ],
+      [
+        "lt",
+        70,
+        60
+      ],
+      [
+        "gte",
+        70,
+        35
+      ]
+    ],
+    "CM-005": [
+      [
+        "gt",
+        70,
+        90
+      ],
+      [
+        "gte",
+        50,
+        70
+      ],
+      [
+        "lt",
+        50,
+        40
+      ]
+    ],
+    "CM-006": [
+      [
+        "gte",
+        15,
+        90
+      ],
+      [
+        "gte",
+        10,
+        75
+      ],
+      [
+        "gte",
+        5,
+        60
+      ],
+      [
+        "lt",
+        5,
+        40
+      ]
+    ]
+  },
+  "scoreWeights": [
+    {
+      "scoreId": "earnings-quality",
+      "weight": 0.25
+    },
+    {
+      "scoreId": "growth",
+      "weight": 0.2
+    },
+    {
+      "scoreId": "profitability",
+      "weight": 0.2
+    },
+    {
+      "scoreId": "franchise",
+      "weight": 0.2
+    },
+    {
+      "scoreId": "operating-efficiency",
+      "weight": 0.15
+    }
+  ],
+  "subsegments": {
+    "applicable": [
+      "asset-management",
+      "amc",
+      "asset-manager",
+      "mutual-fund"
+    ],
+    "notApplicable": [
+      "brokerage",
+      "broking",
+      "investment-banking",
+      "infrastructure",
+      "exchange",
+      "depository",
+      "distribution-wealth",
+      "wealth-management",
+      "wealth"
+    ]
+  },
+  "naPolicy": {
+    "allowedNaFields": [
+      "CM-001",
+      "CM-002"
+    ],
+    "cm001NonAmcRenormalisation": "franchise = 100% CM-006",
+    "source": "PA-B4-NA-02 (CM-002, approved) extended to CM-001 by PA-PH-A-08 items 5-6 and PA-W11-SCORE-02 section 2(4)"
+  },
+  "metricThresholds": [
+    {
+      "metricId": "CM-004",
+      "name": "Cost-to-Income Ratio",
+      "unit": "%",
+      "bands": [
+        {
+          "label": "Strong",
+          "min": null,
+          "max": 50
+        },
+        {
+          "label": "Good",
+          "min": 50,
+          "max": 60
+        },
+        {
+          "label": "Adequate",
+          "min": 60,
+          "max": 70
+        },
+        {
+          "label": "Weak",
+          "min": 70,
+          "max": null
+        }
+      ]
+    },
+    {
+      "metricId": "CM-005",
+      "name": "Recurring Revenue %",
+      "unit": "%",
+      "bands": [
+        {
+          "label": "High quality",
+          "min": 70,
+          "max": null
+        },
+        {
+          "label": "Moderate",
+          "min": 50,
+          "max": 70
+        },
+        {
+          "label": "Cyclical",
+          "min": null,
+          "max": 50
+        }
+      ]
+    },
+    {
+      "metricId": "CM-002",
+      "name": "AUM Growth",
+      "unit": "%",
+      "bands": [
+        {
+          "label": "Exceptional",
+          "min": 20,
+          "max": null
+        },
+        {
+          "label": "Strong",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "label": "Adequate",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "label": "Weak",
+          "min": null,
+          "max": 5
+        }
+      ]
+    },
+    {
+      "metricId": "CM-001",
+      "name": "Assets under management",
+      "unit": "INR_CRORE",
+      "basis": "FY-end Q4 Quarterly Average AUM (QAAuM), AMC SEBI filings; amfiindia.com prohibited",
+      "bands": [
+        {
+          "label": "Sub-scale",
+          "min": null,
+          "max": 50000,
+          "score": 40
+        },
+        {
+          "label": "Mid-tier",
+          "min": 50000,
+          "max": 200000,
+          "score": 60
+        },
+        {
+          "label": "Large",
+          "min": 200000,
+          "max": 500000,
+          "score": 75
+        },
+        {
+          "label": "Top-tier",
+          "min": 500000,
+          "max": null,
+          "score": 90
+        }
+      ]
+    }
+  ],
+  "penaltyRules": [],
+  "confidenceRules": [],
+  "overrideRules": [],
+  "verdictMapping": [
+    {
+      "minScore": 80,
+      "maxScore": 100,
+      "verdict": "Strong Buy"
+    },
+    {
+      "minScore": 70,
+      "maxScore": 80,
+      "verdict": "Buy"
+    },
+    {
+      "minScore": 60,
+      "maxScore": 70,
+      "verdict": "Accumulate"
+    },
+    {
+      "minScore": 50,
+      "maxScore": 60,
+      "verdict": "Hold"
+    },
+    {
+      "minScore": 40,
+      "maxScore": 50,
+      "verdict": "Watch"
+    },
+    {
+      "minScore": 0,
+      "maxScore": 40,
+      "verdict": "Avoid"
+    }
+  ],
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "authority": "PA-W11-SCORE-02 / IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08 (2026-12-08) implementing PA-PH-A-08 for input 004 (CM-001) only",
+    "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive and covers CM-001 only",
+    "deviations": [
+      "CM-001 replaced the defective inline bandShare (percentage bands 5/10/15 applied to a rupee-crore amount) with explicit INR_CRORE level bands <50000/50000-200000/200000-500000/>=500000 scored 40/60/75/90 (PA-W11-SCORE-02)",
+      "CM-001 declared NOT_APPLICABLE for the PA-B4-NA-02 non-AMC subsegments, renormalising franchise = 100% CM-006; the PA-PH-A-08 section 5.2(3) override is exercised for CM-001 only",
+      "no other Capital Markets row changed: CM-002/CM-004/CM-005/CM-006 keep their v2.0.0 bands and CM-002 keeps its existing NA treatment"
+    ],
+    "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0 and already live in CM-001's own bandShare; no score value is new. Only the threshold structure is new, derived from a 46-AMC QAAuM corpus (W11-DQ). Authorised by PA-W11-SCORE-02, which is distinct from PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin.",
+    "evidence": {
+      "methodologyDecision": "W11-DR-CM001-AUM-BAND-METHODOLOGY-DECISION-2026-12-08.md",
+      "proposal": "W11-DQ-SD3-CAPITAL-MARKETS-AUM-BAND-PROPOSAL-2026-12-08.md",
+      "ev3Status": "NOT COMPLETE - one quarter, AMFI-aggregated corpus; five boundary-adjacent issuers require primary SEBI filings over three years (W11-DQ section 7)"
+    }
+  },
+  "ontologyDimensions": 8
+}

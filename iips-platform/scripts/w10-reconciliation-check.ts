@@ -53,13 +53,15 @@ const clean = [...bySector.entries()].filter(([, v]) => v.blocked === 0).map(([k
 
 // ---- registry expectations -------------------------------------------------
 if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inputs, reconciliation says 116`);
-/* W11-DO / G-3.Materials moved MM-004 and MM-008 to DERIVED, so the blocked set is 19, not 21. */
-if (blocked.length !== 19) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 19`);
+/* W11-DO (Materials) and W11-DS (Capital Markets) moved MM-004/MM-008 and CM-001 to DERIVED, so the
+   blocked set is 18, not the 21 of the W11-DB baseline. */
+if (blocked.length !== 18) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 18`);
 if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 7) fail('registry UNMAPPED count is not 7');
-if (blocked.filter((m) => m.status === 'CONFLICT').length !== 12) fail('registry CONFLICT count is not 12');
-/* Materials still carries MM-002 (Batch 3) and MM-007 (Batch 6), both out of this grant's scope. */
-if (clean.join(',') !== 'sector.banking,sector.healthcare,sector.industrials') {
-  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + healthcare + industrials`);
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 11) fail('registry CONFLICT count is not 11');
+/* Capital Markets is now structurally clean (CM-001 was its only blocked REQUIRED row). Materials still
+   carries MM-002 (Batch 3) and MM-007 (Batch 6), both outside the Materials grant. */
+if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.healthcare,sector.industrials') {
+  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + capital markets + healthcare + industrials`);
 }
 
 // ---- CSV ------------------------------------------------------------------

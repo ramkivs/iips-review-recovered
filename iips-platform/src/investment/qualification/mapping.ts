@@ -847,14 +847,15 @@ const CAPITAL_MARKETS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'MAPPED',
     meaning: 'Closing assets under management.',
     engineUnit: 'INR_CRORE',
     currency: 'INR',
-    scale: '1 = ₹1 crore; the franchise pillar treats ≥5,000 as 90 and otherwise applies market-share bands',
+    scale:
+      '1 = ₹1 crore; `CapitalMarketsScoreEngineV3` bands AUM on the approved INR-crore level ladder <50,000 / 50,000–2,00,000 / 2,00,000–5,00,000 / ≥5,00,000 % → 40 / 60 / 75 / 90 (`PA-W11-SCORE-02`). The v1.0.0/v2.0.0 `bandShare` percentage bands are removed from the consumption path.',
     sourceUnit: 'INR_CRORE; canonical CM_AUM range 0+',
     calibration:
-      'The franchise pillar applies `bandShare` (market-share percentage bands 5/10/15) to an AUM figure in crore, so any AUM above ₹15 crore scores 90 and the magnitude is meaningless. The canonical metric is a monetary amount; the consumption path expects a percentage. That is a calibration conflict, not a source gap.',
+      'Resolved by `PA-W11-SCORE-02` (`IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08`): the franchise pillar no longer applies the market-share percentage bands (5/10/15) to an AUM amount. The approved basis is FY-end Q4 `QAAuM` from AMC SEBI filings (`PA-PH-A-08`), banded on `INR_CRORE` levels derived from a 46-AMC corpus (`W11-DQ`). `CM-001` is `NOT_APPLICABLE` for the `PA-B4-NA-02` non-AMC subsegments, renormalising `franchise = 100% CM-006`.',
     source: metric('CM_AUM'),
   },
   {

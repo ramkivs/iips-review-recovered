@@ -16,6 +16,11 @@ as written — they are not restated here, because a reconciliation that silentl
 worth less than one that shows how it moved. The per-input table below and the summary table carry the live
 colours; `w10-reconciliation-check` validates them against the registry.
 
+**`W11-DS` (tracker §16.473, 2026-12-08) moved `CM-001` from RED to GREEN.** `PA-W11-SCORE-02` approved the
+`INR_CRORE` AUM ladder; `CM-001` is now `MAPPED` against `CapitalMarketsScoreEngineV3` and carries 22 targeted
+tests. **Live GRA: `61 / 37 / 18`.** The `58 / 37 / 21` and `60 / 37 / 19` figures elsewhere in this document are
+the state at their dates and are preserved as written.
+
 Reconciled at branch `arena/04f25b84-iips-review-recovered`, head **`2b94fcbe`** (the EV-1 collection package). The head the request names, `b4031d72`, is that commit's parent; nothing in this reconciliation depends on the difference between them. PR **#699** is **OPEN** and **unmerged**.
 
 ---
@@ -45,12 +50,12 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **60** | 52% |
+| 🟢 GREEN | **61** | 53% |
 | 🟡 AMBER | **37** | 32% |
-| 🔴 RED | **19** | 16% |
+| 🔴 RED | **18** | 16% |
 | **Total** | **116** | 100% |
 
-**Blocked inputs:** 19 — matching the registry (`7 UNMAPPED + 12 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
+**Blocked inputs:** 18 — matching the registry (`7 UNMAPPED + 11 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 
@@ -117,7 +122,7 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 0 | 6 | 4 | 4 |
-| **Total** | | **116** | **60** | **37** | **19** | **19** |
+| **Total** | | **116** | **61** | **37** | **18** | **18** |
 
 Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
 
@@ -154,7 +159,7 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 
 | Blocker | Rows | Inputs |
 | :--- | ---: | :--- |
-| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 12 | `IM-007` (A-07), `CM-001` (A-08), `TL-002` (A-12), `TL-006` (A-04), energy `roce`/`evEbitda` (A-06), energy/consumer `fcfYield` (A-03), consumer `peRatio` + utilities `peRatio` (A-05), `MM-004` (A-06), `MM-008` (A-06) |
+| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 12 | `IM-007` (A-07), ~~`CM-001` (A-08)~~ **done W11-DS**, `TL-002` (A-12), `TL-006` (A-04), energy `roce`/`evEbitda` (A-06), energy/consumer `fcfYield` (A-03), consumer `peRatio` + utilities `peRatio` (A-05), `MM-004` (A-06), `MM-008` (A-06) |
 | **Batch 4 Part A approved, implementation unauthorised** | 3 | `TL-005` (051), `AU-002` (055), `MM-002` (059) |
 | **Batch 6 `REJECT` — replacement/removal not yet enacted** | 6 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `usageGrowth` (049), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
 | **Total** | **21** | |
@@ -197,7 +202,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| 15 | `CM-001` | Assets under management | CONFLICT → CONFLICT | PA 004 `HOLD`; Batch 5 (HOLD) | `mapping.ts:805` · `operatingMetrics.ts:CM_AUM` · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 004 HOLD; `PA-PH-A-08` approved the AUM method (policy only). Implement `CM_AUM` contract + non-AMC `NOT_APPLICABLE` under a v3 grant. |
+| 15 | `CM-001` | Assets under management | CONFLICT → MAPPED | `W11-DS` / `PA-W11-SCORE-02` (2026-12-08) implementing `PA-PH-A-08` for input 004 | `mapping.ts` `CM-001` → `MAPPED CM_AUM`; `CapitalMarketsScoreEngineV3` band `CM-001` | g3-capital-markets-cm001 (22 tests, pinned) | implemented · v3.0.0 calibration · PENDING_VERIFICATION | 🟢 G | Approved INR-crore level ladder `<50,000:40 / 50,000–2,00,000:60 / 2,00,000–5,00,000:75 / ≥5,00,000:90` on FY-end Q4 `QAAuM`; non-AMC `NOT_APPLICABLE` renormalises `franchise = 100% CM-006`. | None at the contract layer. Engine not routable; `EV-3` sealed corpus (5 boundary-adjacent issuers, 3 years) still outstanding. |
 | 16 | `CM-002` | AUM growth | UNMAPPED → DERIVED | PA 005 `APPROVE`; Batch 1A | `mapping.ts:821` · `DERIVATIONS:CM_AUM_GROWTH_YOY_PCT` (L122) · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 17 | `CM-004` | Cost-to-income | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:872` · `operatingMetrics.ts:CM_COST_TO_INCOME` · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 18 | `CM-005` | Recurring revenue share | UNMAPPED → MAPPED | PA 006 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:887` · `operatingMetrics.ts:CM_RECURRING_REVENUE_PCT` · `resolve.ts` | w10map · w10qual · w11exec · capital-markets-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |

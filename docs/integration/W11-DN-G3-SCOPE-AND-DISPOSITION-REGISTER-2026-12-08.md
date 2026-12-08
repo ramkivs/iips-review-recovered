@@ -6,6 +6,11 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DS` (2026-12-08).** `G-3.Capital-Markets` / `CM-001` is **COMPLETE**. `PA-W11-SCORE-02`
+> (`IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08`) approved the `INR_CRORE` AUM ladder, and it is implemented:
+> `CM-001` is `MAPPED`, the `v3.0.0` engine and calibration ship `PENDING_VERIFICATION`, and 22 targeted tests
+> pass. **`G-3` is 3 of 12.** Recorded in §2.6. `EV-3` is **not** certified by this — see that section.
+>
 > **Update — `W11-DQ` (2026-12-08).** The `SD-3` gap for `CM-001` now has a **reviewable proposal**:
 > `W11-DQ-SD3-CAPITAL-MARKETS-AUM-BAND-PROPOSAL-2026-12-08.md` recommends `INR_CRORE` bands
 > `<50,000:40 / 50,000–2,00,000:60 / 2,00,000–5,00,000:75 / ≥5,00,000:90` on a 46-AMC Q4 FY25 `QAAuM` corpus.
@@ -70,7 +75,7 @@ Every row is `HOLD` on the input; the method is approved where noted. That combi
 | # | engine | input | status | approved method (`policy`) | what implementation needs | `W11-DO` |
 | --: | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `sector.insurance` | `IM-007` Expense ratio | UNMAPPED | `PA-PH-A-07` → `IM_EXPENSE_RATIO_PCT` | v3 insurance engine + v3 bands (frozen transform is an unauthorised `100 − 2x`) | | — |
-| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount | ⏳ **proposal ready** — `W11-DQ` §5 (`SD-3` bands recommended, awaiting PA decision) | — |
+| 2 | `sector.capital-markets` | `CM-001` AUM | **MAPPED** (was CONFLICT) | `PA-PH-A-08` → `CM_AUM`, values by **`PA-W11-SCORE-02`** | **done** — v3.0.0 engine + approved `INR_CRORE` ladder `<50,000:40 / 50,000–2,00,000:60 / 2,00,000–5,00,000:75 / ≥5,00,000:90` | **✅ complete** | — |
 | 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands | | — |
 | 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented | | — |
 | 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands | | — |
@@ -129,6 +134,26 @@ policy. The register therefore records the blocker rather than a grant.
 **Unblock condition:** one further authority decision fixing (a) INR-crore band boundaries, (b) their scores, and
 (c) the non-AMC subsegment list. Then `CM-001` executes on the proven `W11-DO` pattern. Full evidence:
 `W11-DP-G3-CAPITAL-MARKETS-READINESS-ASSESSMENT-2026-12-08.md`.
+
+### 2.6 `W11-DS` completion record — `G-3.Capital-Markets`, 3 of 12
+
+Authority: **`PA-W11-SCORE-02`** / `IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08` (2026-12-08), recorded in
+`W11-DR-CM001-AUM-BAND-METHODOLOGY-DECISION-2026-12-08.md`. Scope: **`CM-001` only**.
+
+| Dimension | Status |
+| :--- | :--- |
+| **Methodology** | ✅ **APPROVED** — `PA-W11-SCORE-02`, exact thresholds and scores preserved from the user decision |
+| **Implementation** | ✅ **COMPLETE** — `capital-markets-calibration-3.0.0.json`, `CapitalMarketsCalibrationV3.ts`, `CapitalMarketsScoreEngineV3.ts`; `CM-001` `CONFLICT → MAPPED`; A13 Revision 5, 15 pins |
+| **Tests** | ✅ 22 targeted (`g3-capital-markets-cm001`), including the six mandated boundary values |
+| **`EV-3` corpus** | ❌ **NOT COMPLETE** — one quarter, AMFI-aggregated. Five boundary-adjacent issuers (Kotak, Axis, Tata, Sundaram, Baroda BNP) still require primary SEBI filings over three years |
+| **Qualification / certification** | ❌ **NONE** — engine is `PENDING_VERIFICATION`, `liveQualificationAllowed: false`, not routable; gate remains `NOT PASSED — GATE NOT ENTERED`, `E-06` blocking, 0 of 3 engines entered |
+
+**These four rows must not be conflated.** The methodology decision authorises the *numbers*; implementation
+applies them; neither certifies the evidence corpus nor qualifies the engine.
+
+**Not granted, not touched:** `CM-002`, `CM-003`, `CM-004`, `CM-005`, `CM-006`, `CM-007`, `CM-008` keep their
+existing status and bands; `CM-002`'s `PA-B4-NA-02` treatment is unchanged. No other sector moved. The non-AMC
+enumeration is the already-approved `PA-B4-NA-02` list extended to `CM-001` — no subsegment added or removed.
 
 ### 2.5 `W11-DQ` proposal record — `SD-3` resolved to *proposal*, not to authority
 

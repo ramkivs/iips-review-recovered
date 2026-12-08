@@ -67,8 +67,8 @@ const a13Match = a13Source.match(/A13_W11_(?:DB_V3_ADDITIONS|A13_V3_MANIFEST)_PI
 check('A13 guard still exposes the manifest pins', a13Match !== null);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-/* W11-DO: the manifest is Revision 4 and pins 12 files (9 v3.0.0 + 3 Materials additions). */
-check('the guard now pins twelve files (Revision 4)', Object.keys(a13Pins).length === 12, String(Object.keys(a13Pins).length));
+/* W11-DS: the manifest is Revision 5 and pins 15 files (12 + 3 Capital Markets additions). */
+check('the guard now pins fifteen files (Revision 5)', Object.keys(a13Pins).length === 15, String(Object.keys(a13Pins).length));
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),
@@ -120,8 +120,8 @@ check(
 );
 check('reconciliation still publishes 116 required', /\*\*Total\*\* \| \| \*\*116\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-W11-DO totals 60 / 37 / 19',
-  /\| \*\*116\*\* \| \*\*60\*\* \| \*\*37\*\* \| \*\*19\*\* \|/.test(recon),
+  'reconciliation publishes the post-W11-DS totals 61 / 37 / 18',
+  /\| \*\*116\*\* \| \*\*61\*\* \| \*\*37\*\* \| \*\*18\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));

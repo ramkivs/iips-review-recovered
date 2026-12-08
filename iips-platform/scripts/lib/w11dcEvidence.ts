@@ -1459,6 +1459,12 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment',
   'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
     'W11-DO / G-3.Materials calibration declaration: the two approved ladders, v2.0.0 weights preserved',
+  'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts':
+    'W11-DS / G-3.Capital-Markets: CM-001 level ladder replaces the defective bandShare; every other row preserved',
+  'iips-platform/src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3.ts':
+    'W11-DS / G-3.Capital-Markets loader: asserts the PA-W11-SCORE-02 ladder and the PA-B4-NA-02 enumeration at load',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json':
+    'W11-DS / G-3.Capital-Markets calibration declaration: the approved CM-001 level bands',
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json':
     'CM-005-roic band family; W11-DD / CM-R4 ratification block',
 });
@@ -1525,7 +1531,7 @@ export function buildPinManifest(): PinManifest {
       'no v1.0.0 engine, calibration, golden, expected-output or validation fixture edit',
       'no integration-registry edit: no EngineRegistryEntryV3 and no CERTIFIED_ENGINES_V3 until certification (W-R2)',
       'no change to qualification/mapping.ts, the derivations or the dataset schema',
-      'no telecom, energy, utilities or materials v3.0.0 work (G-3 remains ungranted)',
+      'no telecom, energy, utilities or materials v3.0.0 work beyond the W11-DO Materials generation (G-3 remains granted only for Materials and, from W11-DS, Capital Markets)',
     ],
     appliedChanges: [
       'the A13 guard constant is renamed A13_W11_A13_V3_MANIFEST_PINS and now carries nine paths and the manifest id in its policy assertion',
@@ -1546,8 +1552,8 @@ export function buildPinManifest(): PinManifest {
 /* registry has been lifted by PA decision D-2 (PA-W11-DK-01).          */
 /* ------------------------------------------------------------------ */
 export interface PinManifestCurrent extends Omit<PinManifest, 'revision' | 'workItem' | 'status' | 'supersedes'> {
-  readonly revision: 3;
-  readonly workItem: 'W11-DL';
+  readonly revision: 5;
+  readonly workItem: 'W11-DS';
   readonly status: 'RATIFIED — STAGE 2 RECORDED';
   readonly supersedes: {
     readonly digest: string;
@@ -1560,10 +1566,12 @@ export function buildPinManifestCurrent(): PinManifestCurrent {
   // The superseded digest must be the RATIFIED Revision 2 digest of record, not a
   // recomputation: `buildPinManifest()` recomputes from live code, and the live code has
   // changed under W11-DL. Citing a recomputed value would misstate what was ratified.
-  /* W11-DO: Revision 4 supersedes the RATIFIED Revision 3 manifest. The constant is the
-   * digest of record written to disk at `ec76ff6`, not a recomputation. */
-  const REV3_RATIFIED_DIGEST =
-    'e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b';
+  /* W11-DS: Revision 5 supersedes the Revision 4 manifest of record. The constant is the
+   * digest written to disk by W11-DO (`9a61d67`), not a recomputation: `buildPinManifestCurrent()`
+   * recomputes from live code, and the live code changed under W11-DS. Citing a recomputed value
+   * would misstate what Revision 4 actually recorded. */
+  const REV4_RATIFIED_DIGEST =
+    'd55d7faf47be28cab2a7a81a24004beae30c91a9000054c115f8a0744b9888b9';
   const entries = Object.entries(PIN_ROLES)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, role]) => {
@@ -1580,14 +1588,14 @@ export function buildPinManifestCurrent(): PinManifestCurrent {
 
   const body = {
     manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 4 as const,
-    workItem: 'W11-DO' as const,
+    revision: 5 as const,
+    workItem: 'W11-DS' as const,
     date: EVIDENCE_DATE,
     status: 'RATIFIED — STAGE 2 RECORDED' as const,
     supersedes: {
-      digest: REV3_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-dl-2026-12-07/v3-a13-pin-manifest-rev3.json',
-      workItem: 'W11-DL',
+      digest: REV4_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-do-2026-12-08/v3-a13-pin-manifest-rev4.json',
+      workItem: 'W11-DO',
     },
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
     introducedBy: '627b84f' as const,

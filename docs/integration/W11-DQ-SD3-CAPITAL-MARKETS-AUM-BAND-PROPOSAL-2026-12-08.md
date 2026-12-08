@@ -370,7 +370,7 @@ Prepared and scoped, not executed:
 | `capital-markets-calibration-3.0.0.json` | New; `CM-001` band family `lt/gte` on `CM_AUM` | §5.1 authority |
 | `calibration/CapitalMarketsCalibrationV3.ts` | Loader mirroring `MaterialsCalibrationV3` | §5.1 authority |
 | `scoring/CapitalMarketsScoreEngineV3.ts` | New; reuses `band()`; `notApplicableFields` extended to `CM-001` | §5.1 + §6 authority |
-| `qualification/mapping.ts` | `CM-001`: `CONFLICT` → `DERIVED` (direct operating metric) | §5.1 authority |
+| `qualification/mapping.ts` | `CM-001`: `CONFLICT` → `MAPPED` (direct operating metric, as `CM-004`) | §5.1 authority |
 | A13 manifest | Revision 4 → **5**; new pins for the three files above | Implementation |
 | `np12-n4-screen-producer.test.ts` | Pin count 12 → 15; revision assertion | Implementation |
 | Targeted suite | valid / missing / invalid / boundary (₹49,999 / ₹50,000 / ₹1,99,999 / ₹2,00,000 / ₹4,99,999 / ₹5,00,000) / non-AMC `NA` / renormalise | Implementation |

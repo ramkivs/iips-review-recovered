@@ -180,19 +180,21 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     assert.ok(calibrationFiles.length > 0, 'calibration files must exist for this test to mean anything');
     // W11-DB (owner grant, 2026-12-04) authorised two v3.0.0 calibrations for the Batch 5 corrections; W11-DD
     // (HC-R3) declared the third, so healthcare's bands stop being inlined constants. W11-DO (G-3.Materials,
-    // 2026-12-08) added the fourth for the MM-004/MM-008 grant. All four are additive, PENDING_VERIFICATION and
-    // uncertified — ratification is not certification. No G-3 (Telecom/Energy) calibration may exist: that
-    // tranche remains ungranted.
+    // 2026-12-08) added the fourth for the MM-004/MM-008 grant; W11-DS (G-3.Capital-Markets, 2026-12-08) added
+    // the fifth for CM-001. All five are additive, PENDING_VERIFICATION and uncertified — a calibration decision
+    // is not a certification. No G-3 (Telecom/Energy/Utilities) calibration may exist: those tranches remain
+    // ungranted.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
       [
+        'capital-markets/capital-markets-calibration-3.0.0.json',
         'consumer/consumer-calibration-3.0.0.json',
         'healthcare/healthcare-calibration-3.0.0.json',
         'hospitality/hospitality-calibration-3.0.0.json',
         'materials/materials-metals-calibration-3.0.0.json',
       ],
-      'only the four authorised v3.0.0 calibrations may exist',
+      'only the five authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
       assert.equal(/telecom|energy|utilities/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
@@ -204,11 +206,12 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       // generation is authorised separately by G-3.Materials / PA-PH-A-06 §12.1; it must carry that authority in
       // governance.authority and must NOT claim the W11-DD instrument, which did not cover it.
       const ratification = (json as { ratification?: { instrument?: string; ratifiedScores?: number[] } }).ratification;
-      if (relative(sectorEngines, path).startsWith('materials/')) {
+      if (relative(sectorEngines, path).startsWith('materials/') ||
+          relative(sectorEngines, path).startsWith('capital-markets/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
         assert.match(
           (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '',
-          /G-3\.Materials.*PA-PH-A-06/,
+          /G-3\.Materials.*PA-PH-A-06|PA-W11-SCORE-02/,
           `${path} must cite its own grant authority`,
         );
       } else {
