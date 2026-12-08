@@ -12,11 +12,27 @@ import type { DatasetSchema } from '../contracts/lineItems';
 
 export type InstrumentStatus = 'ASSESSABLE' | 'OUT_OF_SCOPE' | 'INELIGIBLE';
 
+/**
+ * W12 DEP-9 (Option B) — the sector state an issuer carries in a dataset.
+ *
+ * Three states, all explicit:
+ *
+ * - a canonical `SectorName` — measurable by the sector operating-metric engines;
+ * - `'UNCLASSIFIED'` — the owner-ratified explicit absence (`OWNER_APPROVED_UNCLASSIFIED`);
+ * - `null` — the absence of a decision (`UNDECIDED_NULL`).
+ *
+ * The two absence states are governed data, not invalid data and not defects: they are carried,
+ * keyed, listed and reported, and they are never coerced into a canonical sector, into each
+ * other, or into a zero. Neither absence state is a member of the frozen thirteen-sector
+ * vocabulary, and admitting them here widens the *issuer record*, never the vocabulary.
+ */
+export type IssuerSector = SectorName | 'UNCLASSIFIED' | null;
+
 export interface IssuerRecord {
   readonly issuerId: string;
   readonly legalName: string;
   readonly issuerKeyBasis: IssuerKeyBasis;
-  readonly sector: SectorName;
+  readonly sector: IssuerSector;
   readonly subSegment: string | null;
   readonly reportingCurrency: ReportingCurrency;
   readonly fiscalYearEnd: string;

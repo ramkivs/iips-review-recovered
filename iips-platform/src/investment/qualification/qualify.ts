@@ -179,7 +179,7 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
                 unit: null,
                 codes: [],
                 evidence: null,
-                note: `Not evaluated: the issuer’s sector is ${issuer.sector}, not ${profile.sectorFamily}.`,
+                note: `Not evaluated: the issuer’s sector is ${issuer.sector === null ? 'null (an undecided absence)' : issuer.sector}, not ${profile.sectorFamily}.`,
               }),
             ),
           ),

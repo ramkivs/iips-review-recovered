@@ -36,6 +36,7 @@ import { basename, dirname, join, resolve, sep } from 'node:path';
 import { DatasetIntegrityError, DatasetMissingError } from '../fundamentals/errors';
 import { sourceRightsOf, type DatasetInputProvenance, type DatasetManifest } from '../fundamentals/manifest';
 import { investmentCoverageFromLocalDataset } from '../identity/runtime';
+import { isSectorName } from '../contracts/operatingMetrics';
 import { computeInputDigest } from '../ingestion/multiInput';
 import { COVERAGE_FILE_NAME, MANIFEST_FILE_NAME, previousPathOf, readDataset, stagingPathOf } from '../ingestion/writer';
 import type { InvestmentCoverageReport } from '../coverage/investmentCoverage';
@@ -512,7 +513,9 @@ export function run(argv: readonly string[]): number {
           + `${unexpected.length === 0 ? '' : `; unexpected ${unexpected.join(', ')}`}`,
       });
     }
-    const sectors = [...new Set(content.issuers.map((issuer) => issuer.sector))].sort();
+    // Absence states (`UNCLASSIFIED`, `null`) are not sectors; the sector-name expectations apply
+    // to the canonical assignments only (W12 DEP-9).
+    const sectors = [...new Set(content.issuers.map((issuer) => issuer.sector).filter(isSectorName))].sort();
     if (args.expectations.sectors !== null) {
       checks.push({
         id: 'distinct-sectors',
@@ -531,10 +534,27 @@ export function run(argv: readonly string[]): number {
         detail: `found ${sectors.join(', ')}${missing.length === 0 ? '' : `; missing ${missing.join(', ')}`}`,
       });
     }
+    /*
+     * `W12 DEP-9` — an installed dataset may carry governed absence states by design (admission is
+     * explicit and disclosed by the ingestion that wrote it). The check therefore requires that
+     * every issuer's sector is either canonical or a governed absence state — never anything else —
+     * and reports the counts so the position is visible rather than assumed.
+     */
+    const governedAbsence = content.issuers.filter(
+      (issuer) => issuer.sector === null || issuer.sector === 'UNCLASSIFIED',
+    );
     checks.push({
       id: 'issuer-sector-assignment',
-      ok: content.issuers.every((issuer) => issuer.sector.length > 0),
-      detail: content.issuers.map((issuer) => `${issuer.legalName} → ${issuer.sector}`).join('; '),
+      ok: content.issuers.every(
+        (issuer) => isSectorName(issuer.sector) || issuer.sector === null || issuer.sector === 'UNCLASSIFIED',
+      ),
+      detail:
+        content.issuers
+          .map((issuer) => `${issuer.legalName} → ${issuer.sector === null ? 'null (undecided absence)' : issuer.sector}`)
+          .join('; ') +
+        (governedAbsence.length > 0
+          ? ` — ${governedAbsence.length} governed absence holding(s), admitted as unmeasurable (not measurable, not zero)`
+          : ''),
     });
     if (args.expectations.annualPeriods !== null) {
       const annual = annualCount(content);

@@ -41,6 +41,8 @@ import {
   MANIFEST_FILE_NAME,
 } from './writer';
 import type { DatasetInputFile, DatasetInputProvenance } from '../fundamentals/manifest';
+import { isSectorName } from '../contracts/operatingMetrics';
+import type { GovernedRosterAdmission } from './sectorPopulation';
 import {
   operatingMetricCsvFiles,
   periodCsvFiles,
@@ -61,6 +63,13 @@ export interface InputBundle {
   readonly inputs: DatasetInputs;
   /** The files consumed from `dir`, each with the digest of its exact bytes. */
   readonly filesRead: readonly DatasetInputFile[];
+  /**
+   * W12 DEP-9 (Option B) — the admission decision for this bundle's roster: the IPD-exported
+   * measurability partition consumed from `sector-population.json`, and the holdings it admitted
+   * as the named unmeasurable population. `null` population means none was supplied; that is only
+   * legal for a bundle with no governed absence states.
+   */
+  readonly admission: GovernedRosterAdmission;
 }
 
 /** Why an input set was refused. Each code names one way several bundles can fail to form one dataset. */
@@ -116,7 +125,9 @@ export function computeInputDigest(files: readonly DatasetInputFile[]): string {
 
 /** The provenance record of one bundle: its directory, its input digest, and what it contributed. */
 export function bundleProvenance(bundle: InputBundle): DatasetInputProvenance {
-  const sectors = [...new Set(bundle.inputs.issuers.map((issuer) => issuer.sector))] as SectorName[];
+  // Absence states (`UNCLASSIFIED`, `null`) are not sectors and are never named here as if they
+  // were; the provenance lists exactly the canonical sectors the bundle contributed.
+  const sectors = [...new Set(bundle.inputs.issuers.map((issuer) => issuer.sector).filter(isSectorName))];
   return {
     inputDir: bundle.dir,
     inputDigest: computeInputDigest(bundle.filesRead),

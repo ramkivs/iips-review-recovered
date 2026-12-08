@@ -1,7 +1,9 @@
 /**
  * W12 `DEP-6` — the ingestion handling of the two governed *absence* states of `sector`.
  *
- * WHAT DEP-6 DECIDED, AND WHAT THIS FILE PINS. The approved IPD contract
+ * WHAT DEP-6 DECIDED, AND WHAT THIS FILE PINS. Read §`VALUATION INGESTION` below with `DEP-9`
+ * (Option B) in force: admission is defined in the DEP-9 suite; this file pins the vocabulary and
+ * the identity seams, which DEP-9 did not touch. The approved IPD contract
  * `W12-W04-MAPPING-2-AND-DELIVERY-SCOPE-CONTRACT-2026-12-06` §2 serializes a holding's IRR sector
  * in exactly four states: a canonical sector (`D2a`–`D2e`, prior `REL-1`), an owner-ratified
  * explicit `"UNCLASSIFIED"` (`D3` — `ECOSMOBLTY`, `GATEWAY`, `GPPL`, `IGIL`), or JSON `null`
@@ -16,12 +18,13 @@
  *   memory, while the raw bytes keep the two states distinct. This is the seam the W12 handoff
  *   actually travels (`provision-identity`), and refusing there would refuse the governed roster.
  * - VALUATION INGESTION (`ingestion/sectorValidation.ts`, reached by the `ingest` CLI and by
- *   `lint-roster-sectors.ts`) REFUSES both: `null` as `NULL`, `"UNCLASSIFIED"` as
- *   `NOT_IN_VOCABULARY`, naming the issuer, the value and the reason. That refusal is correct and
- *   is NOT relaxed here — an issuer with no sector matches no sector in `measureCoverage`, so
- *   admitting it would recreate the silent-zero defect `S3-D1`/`G-7`/`G-14` closed. Removing the
- *   refusal is a governance act (a sector decision per holding, or a contract for issuers that
- *   cannot be measured), which is `DEP-9`, not this file.
+ *   `lint-roster-sectors.ts`) REPORTS both as not-a-vocabulary-value — `null` as `NULL`,
+ *   `"UNCLASSIFIED"` as `NOT_IN_VOCABULARY` — which is unchanged. What changed is the DECISION on
+ *   top of it: `DEP-9` (Option B, owner decision 2026-12-08) decided the governance act DEP-6 §5
+ *   named — the valuation dataset MAY carry issuers that cannot be measured, as an explicitly
+ *   reported unmeasurable population. Admission, disclosure and the denominator are pinned in
+ *   `tests/investment/w12Dep9UnmeasurablePopulation.test.ts`. The raw vocabulary guard itself is
+ *   not relaxed here and never was: it refuses neither more nor less than it did.
  *
  * WHAT THIS FILE DOES NOT DO. It adds no vocabulary — `SECTOR_NAMES` stays exactly the thirteen and
  * is asserted to be exactly the thirteen; it never coerces an absence into a real sector; it never
@@ -152,7 +155,7 @@ describe('DEP-6 — the thirteen-sector vocabulary is untouched by the absence s
   });
 });
 
-describe('DEP-6 — valuation ingestion refuses governed absence, distinguishes it, and never coerces', () => {
+describe('DEP-6 — the raw vocabulary guards report governed absence distinctly (DEP-9 admits it at the gate, not here)', () => {
   test('"UNCLASSIFIED" is refused as NOT_IN_VOCABULARY and null as NULL — two different reasons', () => {
     const found = findInvalidIssuerSectors(rawIssuers());
     assert.equal(found.length, 2, 'exactly the two absence states are refused; the canonical sector is not');
@@ -180,10 +183,14 @@ describe('DEP-6 — valuation ingestion refuses governed absence, distinguishes 
   });
 
   test('assertValidIssuerSectors refuses the roster before anything is written, naming both issuers', () => {
+    // The raw guard is unchanged and still strict: it is the vocabulary authority that the lint
+    // and the classifier share. The ingest CLI no longer calls it for admission decisions (DEP-9),
+    // and possibly defective rosters are refused there by the same authority before anything is
+    // written; this pin keeps the raw guard's behaviour fixed for every other caller.
     let message = '';
     try {
       assertValidIssuerSectors(rawIssuers(), 'roster.json');
-      assert.fail('a roster carrying governed absence must be refused by the ingestion guard');
+      assert.fail('a roster carrying governed absence must be refused by the raw ingestion guard');
     } catch (error) {
       message = error instanceof Error ? error.message : String(error);
     }

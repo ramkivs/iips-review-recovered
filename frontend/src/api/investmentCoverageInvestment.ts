@@ -29,7 +29,8 @@ export type InvestmentCoverageState =
 export interface InvestmentCoverageIssuerRow {
   readonly issuerId: string;
   readonly legalName: string;
-  readonly sector: string;
+  /** W12 DEP-9 — a canonical sector, or a governed absence state (`'UNCLASSIFIED'` / `null`, an undecided absence). */
+  readonly sector: string | null;
   readonly subSegment: string | null;
   readonly reportingCurrency: string;
   readonly fiscalYearEnd: string;
@@ -200,6 +201,26 @@ export interface InvestmentCoverageReport {
     readonly datasetClass: 'SYNTHETIC_FIXTURE' | 'OPERATOR_SUPPLIED' | 'UNKNOWN' | 'NONE';
     readonly note: string;
   };
+  /**
+   * W12 DEP-9 (Option B) — the named unmeasurable population, reported beside the measurable
+   * coverage. Optional so a report served before the field existed still types; the platform server
+   * always sends it (`null` when the dataset carries no absence state and none was declared). The
+   * denominator and counts are the IPD-exported partition — never derived by the page. The page
+   * renders the disclosure exactly as served, including the `null` counts when undeclared.
+   */
+  readonly unmeasurablePopulation?: {
+    readonly totalIssuers: number | null;
+    readonly measurableIssuerCount: number | null;
+    readonly unmeasurableIssuerCount: number | null;
+    readonly explicitlyUnclassified: number | null;
+    readonly undecidedNull: number | null;
+    readonly issuers: readonly {
+      readonly issuerId: string;
+      readonly legalName: string;
+      readonly state: 'UNCLASSIFIED' | 'NULL';
+    }[];
+    readonly note: string;
+  } | null;
   readonly statusLine: string;
   readonly notes: readonly string[];
   readonly identitySourcesAvailable: boolean;

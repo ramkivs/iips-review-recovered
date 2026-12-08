@@ -37,6 +37,9 @@
  *   prices.json              { prices[] }                               (optional)
  *   xbrl-filings.json        [{ file, issuerId, periodEnd, statementScope, filingRef, filedAt, basis? }] (optional)
  *   xbrl/*.xml               XBRL instance documents                     (optional)
+ *   sector-population.json   the IPD Mapping-2 export's coverage.sectors object (the measurability partition);
+ *                            REQUIRED when the roster carries governed absence states (`UNCLASSIFIED` / `null`),
+ *                            optional otherwise (W12 DEP-9, Option B)
  *
  * No network calls of any kind. Nothing outside the given directories is read or written.
  */
@@ -51,7 +54,12 @@ import {
   type InputBundle,
   type MergedInputSet,
 } from '../ingestion/multiInput';
-import { assertValidIssuerSectors } from '../ingestion/sectorValidation';
+import {
+  SECTOR_POPULATION_FILE_NAME,
+  admitGovernedRoster,
+  parseSectorPopulation,
+  type GovernedRosterAdmission,
+} from '../ingestion/sectorPopulation';
 import { assertSupportedDatasetSchema, type DatasetSchema } from '../contracts/lineItems';
 import {
   COVERAGE_FILE_NAME,
@@ -199,28 +207,41 @@ export function loadInputBundle(inputDir: string, datasetSchema?: DatasetSchema)
     text: consume(path),
   });
 
+  // The declaration is consumed exactly as the files are digested: read once, digested, and the
+  // digest is recorded in this run's provenance. When absent, the bundle is admitted only if its
+  // roster carries no governed absence states (enforced by `admitGovernedRoster` below).
+  const sectorPopulationPath = join(dir, SECTOR_POPULATION_FILE_NAME);
+  const sectorPopulation = existsSync(sectorPopulationPath)
+    ? parseSectorPopulation(consume(sectorPopulationPath), sectorPopulationPath)
+    : null;
+
   const rosterPath = join(dir, 'roster.json');
   if (!existsSync(rosterPath)) throw new Error(`roster.json is required in ${inputDir}`);
   const roster = consumeJson<{ issuers: IssuerRecord[]; securities: SecurityRecord[]; listings: ListingRecord[] }>(rosterPath);
   /**
-   * `S3-D1` — validate the sector vocabulary HERE, before anything is built or written.
+   * `S3-D1` — the sector vocabulary is validated HERE, before anything is built or written.
    *
    * The cast inside `consumeJson` above is an assertion, not a validation: it is `JSON.parse(...) as T`, so
-   * `roster.issuers` is typed `IssuerRecord[]` whether or not the file actually held canonical sectors.
-   * `IssuerRecord.sector` is the closed `SectorName` union, but a type is erased at runtime and coverage
-   * measurement selects issuers by string equality, so an off-vocabulary sector used to make its issuer match no
-   * sector at all — an ingestion that exited `0`, recorded no issue, and measured zero sectors.
+   * `roster.issuers` is typed `IssuerRecord[]` whether or not the file actually held canonical sectors. A
+   * type is erased at runtime and coverage measurement selects issuers by string equality, so an off-vocabulary
+   * sector used to make its issuer match no sector at all — an ingestion that exited `0`, recorded no issue,
+   * and measured zero sectors.
    *
-   * Validating before `buildDatasetContent` is also what makes the failure non-destructive: a roster this build
-   * cannot interpret must never reach the writer at all. Throwing here means an existing valid dataset is left
-   * untouched. Not bypassable by `--allow-errors`, which accepts ingestion issues, not uninterpretable input.
+   * `W12 DEP-9` (Option B, owner decision 2026-12-08) narrows the refusal without weakening it. A value that is
+   * neither a canonical sector nor a governed absence state is still refused exactly as before, by the same
+   * authority, before anything is built or written — a roster this build cannot interpret never reaches the
+   * writer, and `--allow-errors` is not a bypass. The two governed absence states (`'UNCLASSIFIED'`, an
+   * owner-ratified explicit absence, and `null`, an undecided absence) are NO LONGER refused: they are admitted
+   * as the named unmeasurable population, but only together with `sector-population.json` — the IPD-exported
+   * measurability partition — and only when the roster does not contradict it. The run is neither refused
+   * outright nor allowed to zero-fill: the population is reported beside the measurable coverage, with the
+   * denominator the IPD export declares.
    *
-   * `S3-D2` does not relax this: every bundle of a multi-input run is loaded through here, so each one is
-   * sector-validated on its own before the set is merged. The writer now publishes as one unit and would not
-   * partially overwrite a dataset either, but that is a second line of defence, not a licence to hand it input
-   * this build cannot interpret.
+   * Validating before `buildDatasetContent` is also what makes the failure non-destructive: throwing here means
+   * an existing valid dataset is left untouched. `S3-D2` does not relax this: every bundle of a multi-input run
+   * is loaded through here, so each one is admitted on its own before the set is merged.
    */
-  assertValidIssuerSectors(roster.issuers, rosterPath);
+  const admission: GovernedRosterAdmission = admitGovernedRoster(roster.issuers, rosterPath, sectorPopulation);
 
   const optional = (name: string): string | null => {
     const path = join(dir, name);
@@ -257,7 +278,7 @@ export function loadInputBundle(inputDir: string, datasetSchema?: DatasetSchema)
     operatingMetricsCsv: metricsPath === null ? null : consumeTextFile(metricsPath),
     xbrlFiles,
   };
-  return { dir, inputs, filesRead };
+  return { dir, inputs, filesRead, admission };
 }
 
 /**
@@ -374,6 +395,19 @@ export function run(argv: readonly string[]): number {
   const merged = mergeInputBundles(bundles);
 
   /**
+   * `W12 DEP-9` (Option B) — at most ONE bundle of a multi-input run may carry a population declaration, and it
+   * must describe the union being ingested. Two declarations describe two populations; combining them would be
+   * reconstructing one, which is not ours to do. Refused, nothing written.
+   */
+  const declared = bundles.filter((bundle) => bundle.admission.population !== null);
+  if (declared.length > 1) {
+    throw new Error(
+      `${SECTOR_POPULATION_FILE_NAME} supplied by more than one bundle (${declared.map((bundle) => bundle.dir).join(', ')}). ` +
+        'The IPD export declares one population; ingest it on its own. Nothing was written.',
+    );
+  }
+
+  /**
    * `W05` — check a cited authorization record BEFORE the destination is read, recovered or written.
    *
    * A record that does not admit every input bundle of this run is a refusal, not a downgrade: the run stops
@@ -426,7 +460,13 @@ export function run(argv: readonly string[]): number {
    * dataset that verified while its coverage report still described the previous version.
    */
   const datasetVersion = computeContentDigest(content);
-  const report = measureCoverage(content, { datasetVersion, generatedAt: args.now });
+  /**
+   * `W12 DEP-9` — the coverage report travels with the dataset, and it carries the IPD-exported population
+   * partition when one was consumed. The denominator in the report is that declaration, never a count taken
+   * here.
+   */
+  const population = declared.length === 1 ? declared[0]!.admission.population : null;
+  const report = measureCoverage(content, { datasetVersion, generatedAt: args.now, population });
 
   const written = writeDataset({
     dir: args.datasetDir,

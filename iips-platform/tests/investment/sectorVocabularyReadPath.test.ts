@@ -241,7 +241,6 @@ describe('IID Stage 4 — every way untrusted JSON can fail the vocabulary is cl
     ['Telecommunications', 'NOT_IN_VOCABULARY', null],
     ['', 'EMPTY', null],
     ['   ', 'WHITESPACE_ONLY', null],
-    [null, 'NULL', null],
     [42, 'NOT_A_STRING', null],
     [['Hospitality'], 'NOT_A_STRING', null],
   ];
@@ -259,6 +258,23 @@ describe('IID Stage 4 — every way untrusted JSON can fail the vocabulary is cl
       assert.ok(!report.completedMeasurements.includes(SOLE_HOSPITALITY.sector as never));
     });
   }
+
+  it('a JSON null sector is governed absence, not a vocabulary defect — reported as the unmeasurable population (W12 DEP-9)', () => {
+    const report = measureCoverage(withSector(canonical, SOLE_HOSPITALITY.issuerId, null), OPTIONS);
+    assert.equal(report.offVocabularyIssuers.length, 0, 'governed absence is not an off-vocabulary defect');
+    assert.notEqual(report.unmeasurablePopulation, null, 'the absence-state holding is named in the report');
+    assert.deepEqual(report.unmeasurablePopulation!.issuers.map((entry) => entry.state), ['NULL']);
+    // It is never measured: its sector reports UNMEASURED exactly as a sector with no issuers does, and it matches nothing.
+    assert.deepEqual(sectorOf(report, SOLE_HOSPITALITY.sector).issuersConsidered, []);
+    assert.ok(!report.completedMeasurements.includes(SOLE_HOSPITALITY.sector as never));
+  });
+
+  it('an explicit UNCLASSIFIED sector is governed absence too — distinct from null, never measured, never a defect (W12 DEP-9)', () => {
+    const report = measureCoverage(withSector(canonical, SOLE_HOSPITALITY.issuerId, 'UNCLASSIFIED'), OPTIONS);
+    assert.equal(report.offVocabularyIssuers.length, 0);
+    assert.deepEqual(report.unmeasurablePopulation!.issuers.map((entry) => entry.state), ['UNCLASSIFIED']);
+    assert.deepEqual(sectorOf(report, SOLE_HOSPITALITY.sector).issuersConsidered, []);
+  });
 
   it('a missing sector key is reported as MISSING rather than treated as an unnamed sector', () => {
     const content: DatasetContent = {
@@ -285,7 +301,7 @@ describe('IID Stage 4 — every way untrusted JSON can fail the vocabulary is cl
 });
 
 describe('IID Stage 4 — the writer path is unprotected, so the read side is what closes G-14', () => {
-  it('assertValidIssuerSectors has exactly one call site: the ingestion CLI', () => {
+  it('the write-side admission gate has exactly one call site: the ingestion CLI', () => {
     const root = join(__dirname, '..', '..', 'src', 'investment');
     const calls: string[] = [];
     const walk = (dir: string): void => {
@@ -299,8 +315,13 @@ describe('IID Stage 4 — the writer path is unprotected, so the read side is wh
         const lines = readFileSync(path, 'utf8').split('\n');
         lines.forEach((line, index) => {
           const code = line.replace(/\/\/.*$/, '');
-          if (!code.includes('assertValidIssuerSectors(')) return;
-          if (code.includes('function assertValidIssuerSectors')) return;
+          // W12 DEP-9 (Option B): the ingestion CLI decides admission through `admitGovernedRoster`,
+          // which reuses the same vocabulary authority (`findInvalidIssuerSectors`) for defective values and
+          // admits governed absence states only against the IPD-exported partition. The raw guard
+          // `assertValidIssuerSectors` remains exported for the lint and the DEP-6 pins and has no
+          // production call sites by design.
+          if (!code.includes('admitGovernedRoster(')) return;
+          if (code.includes('function admitGovernedRoster')) return;
           if (/^\s*import\b/.test(code) || /^\s*\*/.test(code)) return;
           calls.push(`${path.slice(root.length + 1)}:${index + 1}`);
         });
@@ -310,7 +331,7 @@ describe('IID Stage 4 — the writer path is unprotected, so the read side is wh
     assert.deepEqual(
       calls.map((call) => call.replace(/:\d+$/, '')),
       ['cli/ingest.ts'],
-      'the write-side guard is expected to have exactly one call site — that is WHY the read side must report',
+      'the write-side admission gate is expected to have exactly one call site — that is WHY the read side must report',
     );
   });
 
