@@ -6,6 +6,12 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DQ` (2026-12-08).** The `SD-3` gap for `CM-001` now has a **reviewable proposal**:
+> `W11-DQ-SD3-CAPITAL-MARKETS-AUM-BAND-PROPOSAL-2026-12-08.md` recommends `INR_CRORE` bands
+> `<50,000:40 / 50,000–2,00,000:60 / 2,00,000–5,00,000:75 / ≥5,00,000:90` on a 46-AMC Q4 FY25 `QAAuM` corpus.
+> **It is a proposal, not authority** — no band is active, `CM-001` remains `CONFLICT`, and `G-3` remains 2 of 12.
+> One PA decision (§10 of that document) makes the row implementable.
+>
 > **Update — `W11-DP` (2026-12-08).** `G-3.Capital-Markets` / `CM-001` was **requested and assessed, and found
 > `BLOCKED`** — `PA-PH-A-08` approves the method but explicitly withholds every AUM band boundary and score
 > (`§14.1` Numeric Scope Limit; `§14.2` implementation authority ZERO). **No grant was recorded.** See
@@ -64,7 +70,7 @@ Every row is `HOLD` on the input; the method is approved where noted. That combi
 | # | engine | input | status | approved method (`policy`) | what implementation needs | `W11-DO` |
 | --: | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `sector.insurance` | `IM-007` Expense ratio | UNMAPPED | `PA-PH-A-07` → `IM_EXPENSE_RATIO_PCT` | v3 insurance engine + v3 bands (frozen transform is an unauthorised `100 − 2x`) | | — |
-| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount | ⛔ **blocked** — `W11-DP` (`SD-3` AUM bands not approved) | — |
+| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount | ⏳ **proposal ready** — `W11-DQ` §5 (`SD-3` bands recommended, awaiting PA decision) | — |
 | 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands | | — |
 | 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented | | — |
 | 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands | | — |
@@ -123,6 +129,25 @@ policy. The register therefore records the blocker rather than a grant.
 **Unblock condition:** one further authority decision fixing (a) INR-crore band boundaries, (b) their scores, and
 (c) the non-AMC subsegment list. Then `CM-001` executes on the proven `W11-DO` pattern. Full evidence:
 `W11-DP-G3-CAPITAL-MARKETS-READINESS-ASSESSMENT-2026-12-08.md`.
+
+### 2.5 `W11-DQ` proposal record — `SD-3` resolved to *proposal*, not to authority
+
+`W11-DP` found `CM-001` blocked because `PA-PH-A-08 §14.1` withholds every band boundary and score. `W11-DQ`
+closes the **evidence** half of that requirement and drafts the **decision** half. It does **not** close the
+authority half, and nothing in it is in force.
+
+| `SD-3` requirement | Status after `W11-DQ` |
+| :--- | :--- |
+| Supporting evidence for band boundaries | **SUPPLIED** — 46-AMC `QAAuM` corpus, Q4 FY25, reproducing the ₹67,42,673 cr industry total; every figure in the proposal recomputes from its Appendix A |
+| Reproducible derivation rule | **SUPPLIED** — boundaries anchored on observed discontinuities (1.71× at rank 8→9, 1.44× at 21→22) and tier structure (top-4 = 48.7% of assets) |
+| Numeric band scores | **RECOMMENDED** — `40/60/75/90`, re-used from the existing house ladder; **no new score value introduced** |
+| Non-AMC `NA` treatment | **RECOMMENDED** — extend the already-approved `PA-B4-NA-02` enumeration to `CM-001` |
+| **Formal authority** | **STILL ABSENT** — requires a recorded PA decision; the proposal is addressed to the PA |
+| `EV-3` sealed corpus | **STILL INCOMPLETE** — one period, AMFI-aggregated; five boundary-adjacent issuers need primary filings (§7) |
+
+**Net effect on `G-3`:** none. `CM-001` moves from *blocked on evidence and authority* to *blocked on authority
+alone*, which is a real reduction in the remaining work but not a completion. The register therefore records
+`CM-001` as **proposal ready**, not done.
 
 ### 2.2 Dependency order
 
