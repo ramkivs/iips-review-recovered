@@ -245,3 +245,32 @@ A governed clinical-standing **source** cannot be authored from repository evide
 `certified: false` on all three calibrations · no `EngineRegistryEntryV3` · no `CERTIFIED_ENGINES_V3` · `PA-B4-QUAL-01: NOT PASSED` · gate `NOT PASSED — GATE NOT ENTERED` · `CURRENT_DATASET_SCHEMA = V5` · 70/70 Stage-2 pins · PR **#699** OPEN and unmerged.
 
 **The distance to certification is not acceptance criteria — those are 33/33. It is a verifier, a frozen candidate, 32 real-issuer observations across three engines, six signed residual dispositions, a registry event and a routing rule.** None of those is code that this repository can write for itself.
+
+### 8.8 `W-R5` — opt-in routing: verified state, and the one real defect
+
+`W-R5` was examined for implementable scope. **It was not closed, and deliberately so**; one genuine defect was found and is recorded here rather than fixed, because fixing it is `W-R2` work and is blocked by the ratified A13 surface.
+
+**What already satisfies `W-R5`'s requirement.** The Batch 4 precedent (`Amended Choice 5a`, `C-REG-V2-SCOPE`) is implemented and enforced:
+
+- `MixedVersionMode = 'V1_ONLY' | 'BATCH4_V2_MIXED'`, with `V1_ONLY` the default. Mixed-version dispatch is **opt-in only**.
+- `adapter.executeMixed()` **throws** `ApiValidationError(422, 'live-qualification-blocked: …')` unless `executionScope === 'TEST_HARNESS_VERIFICATION'`. Verification-only scope is enforced by refusal, not convention.
+- The `BATCH4_V2_MIXED` pairing is **declared**, not inferred: the eight Batch 4 profiles resolve to `2.0.0`, and the five unchanged non-Batch-4 profiles — including `Consumer`, `Healthcare` and `Hospitality` — resolve to `1.0.0`. For those five, `v1.0.0` is the *declared target*, not a fallback.
+- `tests/integration/batch4-v2-engines-and-na-guard.test.ts` asserts the pairing, the `LIVE_QUALIFICATION` refusal, and the ban on `v2 → v1` retry.
+
+So the *prohibition* `W-R5` describes — no silent downgrade on a failed or unavailable route — is satisfied for the v1/v2 surface it was written against.
+
+**The defect — `getEngineEntryByVersion` downgrades `v3 → v1` silently.** Measured on the running code, not inferred:
+
+```
+getEngineEntryByVersion('sector.hospitality', '3.0.0')  ->  engineVersion 1.0.0
+```
+
+The signature is typed `'1.0.0' | '2.0.0'`, so TypeScript callers cannot reach it; but the body's final statement is `return getEngineEntry(engineId)`, which answers **any** unrecognised version with the `v1.0.0` entry. An untyped caller — a JSON-driven route, a JavaScript consumer, a `as any` cast — asking for `v3.0.0` receives a v1.0.0 engine and no refusal. That is precisely the "quieter answer from `v1`" rule 4 prohibits, and it sits inside the very function `W-R2` is specified to extend. **It is a latent trap, not an active misroute**: no `v3.0.0` caller exists (§8.6), and the `'3.0.0'` union member does not exist, so nothing in the platform can currently reach it.
+
+**Why it was not fixed in this revision.** Three constraints, each verified:
+
+1. **`EngineRegistry.ts` is a ratified Stage-2 artifact.** Its blob is `39829c2797de7dd05757ce1238950f38ab4a13db`, pinned as `approvedBlob` in `A13_B4_INTEGRATION_UPDATES` and enforced against the working tree by the A13 guard (`np12-n4`, **51 / 51**). Any edit fails the guard until a new `approvedBlob` is ratified.
+2. **The registry may not name `v3` at all.** `scripts/w11-de-check.ts` asserts `!/V3/.test(registry)` and "all eight v2.0.0 entries remain `PENDING_VERIFICATION`" — the gate's proof that the posture did not move. Adding a `'3.0.0'` branch, or even a comment containing `V3`, breaks the gate checker (**94 checks**).
+3. **It is `W-R2`, not `W-R5`.** The correct fix is the same union member `W-R2` will add, and both need one governance event with its own manifest. Fixing it now would edit a pinned blob to add a branch that has no v3 entry to return, trading a ratified pin for a slightly better error message.
+
+**Disposition: `W-R5` remains OPEN, and its residue is narrower than recorded.** The routing *policy* is implemented and tested; the `v1`/`v2` no-fallback boundary is enforced. What remains is (a) this defect, discharged by the `W-R2` governance event, and (b) the absence of any `v3` route, which is correct while no engine is certified. The defect is recorded so `W-R2` cannot be implemented without noticing it.
