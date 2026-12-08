@@ -221,6 +221,50 @@ export default function InvestmentCoveragePage(): JSX.Element {
         </section>
       )}
 
+      {/*
+        W12 DEP-9 — THE UNMEASURABLE POPULATION.
+
+        Reported beside the measurable coverage, with the IPD-exported denominator (never a count
+        taken here), the two distinct absence states and every holding named. An unmeasurable
+        holding is not a zero-coverage holding and is excluded from every sector measurement.
+      */}
+      {report.unmeasurablePopulation && (
+        <section data-testid="unmeasurable-population" className="warn">
+          <h2>Unmeasurable sector population</h2>
+          <p>
+            {report.unmeasurablePopulation.totalIssuers !== null ? (
+              <>
+                <strong>{report.unmeasurablePopulation.totalIssuers}</strong> totalIssuers (IPD-exported
+                denominator): {report.unmeasurablePopulation.measurableIssuerCount} measurable /{' '}
+                {report.unmeasurablePopulation.unmeasurableIssuerCount} unmeasurable (
+                {report.unmeasurablePopulation.explicitlyUnclassified} UNCLASSIFIED,{' '}
+                {report.unmeasurablePopulation.undecidedNull} null).
+              </>
+            ) : (
+              <>
+                Denominator NOT declared (no population declaration consumed);{' '}
+                {report.unmeasurablePopulation.issuers.length} absence-state holding(s) in this dataset.
+              </>
+            )}
+          </p>
+          <p className="muted">
+            Excluded from every sector measurement; not zero-coverage holdings. UNCLASSIFIED is an owner
+            decision; null is the absence of one. They are distinct states and are never coerced into a
+            sector or into each other.
+          </p>
+          {report.unmeasurablePopulation.issuers.length > 0 && (
+            <ul>
+              {report.unmeasurablePopulation.issuers.map((entry) => (
+                <li key={entry.issuerId}>
+                  <code>{entry.issuerId}</code> — {entry.legalName}:{' '}
+                  {entry.state === 'NULL' ? 'null (undecided absence)' : 'UNCLASSIFIED (owner-ratified absence)'}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
       <h2>Dataset</h2>
       <table>
         <tbody>
@@ -397,7 +441,7 @@ export default function InvestmentCoveragePage(): JSX.Element {
                     <code>{row.issuerId}</code>
                   </div>
                 </td>
-                <td>{row.sector}</td>
+                <td>{row.sector === null ? 'null (undecided absence)' : row.sector}</td>
                 <td>
                   {row.annualPeriods} annual / {row.quarterlyPeriods} quarterly
                   {row.latestPeriodEnd !== null && (

@@ -32,6 +32,7 @@ export const EXECUTION_REFUSAL_CODES = [
   'PORTFOLIO_EMPTY',
   'DATASET_DIGEST_MISMATCH',
   'ISSUER_NOT_IN_DATASET',
+  'SECTOR_UNMEASURABLE',
   'HOLDING_IDENTITY_UNRESOLVED',
   'HOLDING_IDENTITY_AMBIGUOUS',
   'HOLDING_IDENTITY_REJECTED',
@@ -153,7 +154,8 @@ export interface EngineExecutionRecord {
   readonly schemaVersion: string;
   readonly issuerId: string;
   readonly legalName: string;
-  readonly sector: string;
+  /** W12 DEP-9 — always a canonical sector in practice (unmeasurable issuers are refused), honestly typed. */
+  readonly sector: string | 'UNCLASSIFIED' | null;
   readonly portfolioId: string;
   readonly portfolioRevision: number;
   readonly portfolioReadSource: string;

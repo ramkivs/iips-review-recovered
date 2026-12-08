@@ -166,7 +166,7 @@ function issuerRows(report: InvestmentCoverageReport): string {
         row.issueCodes.length === 0 ? '' : `<div class="muted">${escapeHtml(row.issueCodes.join(', '))}</div>`
       }</td>
 <td>${escapeHtml(row.legalName)}<div class="muted"><code>${escapeHtml(row.issuerId)}</code></div></td>
-<td>${escapeHtml(row.sector)}</td>
+<td>${escapeHtml(row.sector === null ? 'null (undecided absence)' : row.sector)}</td>
 <td>${row.annualPeriods} annual / ${row.quarterlyPeriods} quarterly${
         row.latestPeriodEnd === null ? '' : `<div class="muted">latest ${escapeHtml(row.latestPeriodEnd)}</div>`
       }</td>

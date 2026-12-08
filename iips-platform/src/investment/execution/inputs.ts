@@ -121,6 +121,20 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     return refused('ISSUER_NOT_IN_DATASET', `Issuer '${issuerId}' is not present in the dataset roster; no financial evidence exists for it.`, { issuerId });
   }
 
+  /*
+   * `W12 DEP-9` — an issuer whose sector is a governed absence state cannot run a sector engine.
+   * Refused by name, before any profile lookup; an unmeasurable holding is never executed and never
+   * treated as a zero or as "the closest engine".
+   */
+  if (issuer.sector === null || issuer.sector === 'UNCLASSIFIED') {
+    return refused(
+      'SECTOR_UNMEASURABLE',
+      `Issuer '${issuerId}' carries ${issuer.sector === null ? 'null (an undecided absence)' : 'UNCLASSIFIED (an owner-ratified absence)'} as its sector. ` +
+        'Governed absence is admitted to the dataset and reported as unmeasurable, but no certified engine is registered for it and none is run.',
+      { issuerId },
+    );
+  }
+
   const profile = input.engineId === undefined ? getEngineProfileForSector(issuer.sector) : getEngineProfile(input.engineId);
   if (profile === undefined) {
     if (input.engineId === undefined) {

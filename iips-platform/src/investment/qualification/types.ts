@@ -29,7 +29,8 @@
  * what W07 blocks and nothing else. Absence is never zero.
  */
 import type { MetricId, MetricSourceClass, MetricUnit, SectorName } from '../contracts/operatingMetrics';
-import type { DatasetContent, NormalizedPeriod } from '../fundamentals/types';
+import type {
+  IssuerSector, DatasetContent, NormalizedPeriod } from '../fundamentals/types';
 import type { LineItemId } from '../contracts/lineItems';
 import type { NumericalObservationSnapshot } from './evidence';
 
@@ -355,7 +356,7 @@ export interface IssuerEngineQualificationReport {
   readonly mappingDigest: string;
   readonly issuerId: string;
   readonly legalName: string | null;
-  readonly sector: SectorName | null;
+  readonly sector: IssuerSector;
   readonly asOf: string;
   readonly datasetVersion: string | null;
   /** Latest (or pinned) annual consolidated period the qualification evaluated. */
@@ -389,7 +390,7 @@ export interface QualificationContext {
   readonly content: DatasetContent;
   readonly issuerId: string;
   readonly legalName: string | null;
-  readonly sector: SectorName | null;
+  readonly sector: IssuerSector;
   readonly asOf: string;
   readonly datasetVersion: string | null;
   readonly period: NormalizedPeriod | null;
