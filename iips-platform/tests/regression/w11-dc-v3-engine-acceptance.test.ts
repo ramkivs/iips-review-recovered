@@ -1,5 +1,5 @@
 /**
- * W11 v3.0.0 engine acceptance suite — guards the live evidence at Revision 2.
+ * W11 v3.0.0 engine acceptance suite — guards the live evidence at Revision 3.
  *
  * `W11-C` built this suite against the Stage-1 world (30 criteria, one declared gap, a seven-path pin
  * proposal). `W11-DD` ratified the manifest, declared the healthcare calibration and made the three
@@ -12,8 +12,13 @@
  *   3. **The manifest** — nine paths at the ratified blobs, Stage 2 recorded, equal to the A13 guard's pins.
  *   4. **The history** — the `W11-C` artifacts are frozen snapshots and must still carry their digests.
  *
- * It still does **not** promote, register or certify anything: `CERTIFIED_ENGINES*` is untouched, no
- * `EngineRegistryEntryV3` exists, and ratification of a score ladder is not certification.
+ * `W11-DL` (`PA-W11-DK-01`) moved the live generation to Revision 3: `D-2` created the v3 registry
+ * entries, `D-3` removed `fcfYield` from the scored path and `D-4` split `peRatio` into its own
+ * valuation family. The Revision 2 artifacts in `w11-dd-2026-12-04/` are FROZEN and digest-asserted.
+ *
+ * It still does **not** promote, register or certify anything: the three `CERTIFIED_ENGINES_V3`
+ * entries are all `PENDING_VERIFICATION` with `routingEligible: false`, nothing is `CERTIFIED`,
+ * and ratification of a score ladder is not certification.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,6 +30,7 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
+  buildPinManifestRev3,
   buildScoreLadder,
   buildValidationEvidence,
   healthcareIdentityGrid,
@@ -37,11 +43,16 @@ import { loadHealthcareCalibrationV3 } from '../../src/sector-engines/healthcare
 
 const PLATFORM = resolve(__dirname, '../..');
 const REPO = resolve(PLATFORM, '..');
-const ARTIFACT_DIR = 'docs/integration/artifacts/w11-dd-2026-12-04';
-const EVIDENCE_PATH = `${ARTIFACT_DIR}/v3-acceptance-evidence.json`;
-const PINS_PATH = `${ARTIFACT_DIR}/v3-a13-pin-manifest-rev2.json`;
-const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder.json`;
-const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence.json`;
+/* W11-DL / PA-W11-DK-01: the live generation is Revision 3. The Revision 2 generation
+ * in `w11-dd-2026-12-04/` stays frozen on disk and is asserted separately below. */
+const ARTIFACT_DIR = 'docs/integration/artifacts/w11-dl-2026-12-07';
+const EVIDENCE_PATH = `${ARTIFACT_DIR}/v3-acceptance-evidence-rev3.json`;
+const PINS_PATH = `${ARTIFACT_DIR}/v3-a13-pin-manifest-rev3.json`;
+const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev3.json`;
+const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev3.json`;
+const REV2_DIR = 'docs/integration/artifacts/w11-dd-2026-12-04';
+const REV2_EVIDENCE_DIGEST = '41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447';
+const REV2_PINS_DIGEST = '78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807';
 const FROZEN_EVIDENCE = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json';
 const FROZEN_PINS = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-a13-pin-manifest.json';
 const FROZEN_EVIDENCE_DIGEST = 'a6d3a307df06349da4b2c1d780176bb21ba9680e967ec1a3d45703ee88030f1f';
@@ -74,7 +85,7 @@ const committedEvidence = JSON.parse(readFileSync(resolve(REPO, EVIDENCE_PATH), 
 const committedPins = JSON.parse(readFileSync(resolve(REPO, PINS_PATH), 'utf8'));
 const committedLadder = JSON.parse(readFileSync(resolve(REPO, LADDER_PATH), 'utf8'));
 const fresh = buildAcceptanceEvidence();
-const freshPins = buildPinManifest();
+const freshPins = buildPinManifestRev3();
 const freshLadder = buildScoreLadder();
 const engine = (id: string) => fresh.engines.find((candidate) => candidate.engineId === id)!;
 const criterion = (id: string, criterionId: string) => engine(id).criteria.find((c) => c.id === criterionId)!;
@@ -90,10 +101,15 @@ describe('W11-DD — the committed evidence is the evidence', () => {
     assert.equal(committedLadder.digest, freshLadder.digest);
   });
 
-  test('Revision 2 supersedes the frozen Stage-1 evidence rather than overwriting it', () => {
-    assert.equal(fresh.revision, 2);
-    assert.equal(fresh.supersedes.digest, FROZEN_EVIDENCE_DIGEST);
-    assert.equal(freshPins.supersedes.digest, FROZEN_PINS_DIGEST);
+  test('Revision 3 supersedes the frozen Revision 2 generation rather than overwriting it', () => {
+    assert.equal(fresh.revision, 3);
+    assert.equal(freshPins.revision, 3);
+    // The Revision 3 manifest must cite the RATIFIED Revision 2 digest of record.
+    assert.equal(freshPins.supersedes.digest, REV2_PINS_DIGEST);
+    // Revision 2 stays on disk, unchanged, at its ratified digest.
+    assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV2_DIR}/v3-acceptance-evidence.json`), 'utf8')).digest, REV2_EVIDENCE_DIGEST);
+    assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV2_DIR}/v3-a13-pin-manifest-rev2.json`), 'utf8')).digest, REV2_PINS_DIGEST);
+    // And the earliest frozen W11-C generation is still untouched.
     assert.equal(JSON.parse(readFileSync(resolve(REPO, FROZEN_EVIDENCE), 'utf8')).digest, FROZEN_EVIDENCE_DIGEST);
     assert.equal(JSON.parse(readFileSync(resolve(REPO, FROZEN_PINS), 'utf8')).digest, FROZEN_PINS_DIGEST);
   });
@@ -240,7 +256,7 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
 
   test('the validation evidence is committed and current', () => {
     const committed = JSON.parse(readFileSync(resolve(REPO, VALIDATION_PATH), 'utf8'));
-    const fresh2 = buildValidationEvidence();
+    const fresh2 = buildValidationEvidence(3);
     assert.equal(committed.digest, fresh2.digest, 're-run `npx tsx scripts/w11-dd-evidence.ts`');
     assert.equal(committed.healthcareIdentity.assertion, 'IDENTICAL');
     assert.equal(committed.healthcareIdentity.divergences, 0);
@@ -327,10 +343,10 @@ describe('W11-DD — what the evidence refuses to bless', () => {
   });
 });
 
-describe('W11-DD — the A13 manifest, Revision 2', () => {
-  test('the manifest is ratified, Revision 2, and proposes zero barrels', () => {
+describe('W11-DL — the A13 manifest, Revision 3', () => {
+  test('the manifest is ratified, Revision 3, and proposes zero barrels', () => {
     assert.equal(freshPins.manifestId, 'PA-W11-A13-V3-MANIFEST');
-    assert.equal(freshPins.revision, 2);
+    assert.equal(freshPins.revision, 3);
     assert.equal(freshPins.status, 'RATIFIED — STAGE 2 RECORDED');
     assert.equal(freshPins.stage.stage1Proposed, true);
     assert.equal(freshPins.stage.stage2Approved, true);
@@ -352,7 +368,7 @@ describe('W11-DD — the A13 manifest, Revision 2', () => {
   test('the A13 guard names the same manifest id and revision as the artifact', () => {
     const source = readFileSync(resolve(REPO, A13_TEST), 'utf8');
     assert.match(source, /A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST'/);
-    assert.match(source, /A13_W11_A13_V3_MANIFEST_REVISION = 2/);
+    assert.match(source, /A13_W11_A13_V3_MANIFEST_REVISION = 3/);
   });
 
   test('each manifest SHA-256 is the working-tree file it claims to pin', () => {
@@ -388,10 +404,15 @@ describe('W11-DD — layering and non-invasiveness', () => {
     }
   });
 
-  test('the v3.0.0 engines are still not reachable from any certified registry', () => {
+  test('the v3.0.0 engines are nameable but none is certified or routable', () => {
     const registry = readFileSync(resolve(PLATFORM, 'src/integration/EngineRegistry.ts'), 'utf8');
-    assert.equal(/V3/.test(registry), false, 'the registry must not mention v3.0.0 at all until certification');
-    assert.equal(/EngineRegistryEntryV3/.test(registry), false);
+    // W11-DL / D-2 replaced an absence assertion with a STRONGER presence-and-posture one.
+    assert.match(registry, /interface EngineRegistryEntryV3\b/, 'the v3 entry type must exist (PA-W11-DK-01 D-2)');
+    assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 3, 'exactly three v3 entries');
+    assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'no entry may be CERTIFIED');
+    assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 3, 'no v3 entry may be routable');
+    const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
+    assert.equal(pending, 11, '8 v2 + 3 v3, all PENDING_VERIFICATION');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {

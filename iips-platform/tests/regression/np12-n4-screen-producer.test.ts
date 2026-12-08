@@ -1167,7 +1167,7 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
   {
     path: 'iips-platform/src/integration/EngineRegistry.ts',
     referenceBlob: 'd3202055a78791d7907f3950cbb423fc404990cf',
-    approvedBlob: '39829c2797de7dd05757ce1238950f38ab4a13db',
+    approvedBlob: '469576677a4a9ecf514f7f24ad6ee4dea9718734',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1252,12 +1252,15 @@ const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS))
  * are its only protected-surface additions, and no v1.0.0 file is touched. Pins are Git blob ids of the
  * reviewed bytes, exactly like the Batch 4 group above.
  *
+ * Revision 3 (W11-DL, PA-W11-DK-01 D-2) records the consumer D-3/D-4 blobs and re-pins the registry
+ * approvedBlob after the W-R5/D-1 fall-through fix. The nine A-only paths are unchanged in membership.
+ *
  * Revision 1 (W11-C, seven paths, Stage 1 proposed) is preserved as history: `647`-era blobs and the Stage-1
  * manifest live in `docs/integration/artifacts/w11-dc-2026-12-04/`. Revision 2 adds the healthcare
  * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
 const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
-const A13_W11_A13_V3_MANIFEST_REVISION = 2;
+const A13_W11_A13_V3_MANIFEST_REVISION = 3;
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
@@ -1265,9 +1268,9 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': 'ac117cd42a7357e72874d89e0571af4a85abc78e',
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': '43c9e35d84e80c71e7ab4364dd3bb917975ae2ac',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
-  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '1808f67c4ca3b6729e418edd4483c7128630e6b3',
+  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '2d731367f9153094b9294b871cdb587dd3d524f5',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
-  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '58cb7e99f6efc8f08f4630a9192f55ae014d2c0e',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': 'd9111614a0b9c393af53c115b72e67a82fc1c833',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1309,8 +1312,8 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
-  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 2, 'Revision 2 is the ratified manifest; a new revision is a governance event');
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 9, 'PA-W11-A13-V3-MANIFEST Revision 2 pins exactly 9 A-only v3.0.0 files');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 3, 'Revision 3 is the ratified manifest (PA-W11-DK-01 D-2); a new revision is a governance event');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 9, 'PA-W11-A13-V3-MANIFEST Revision 3 pins exactly 9 A-only v3.0.0 files (the registry is an M-only file, not an addition)');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

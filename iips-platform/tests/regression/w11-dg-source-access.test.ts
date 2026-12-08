@@ -273,7 +273,11 @@ test('W11-DG — the gate is still not entered and no posture changed', () => {
   assert.equal(gateState.observations.every((entry: any) => entry.realIssuerObservations === 0), true);
   assert.equal(gateState.roles.every((role: any) => role.independenceAttested !== true), true);
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
-  assert.equal(/V3/.test(registry), false);
+  // W11-DL / D-2: v3 entries now exist. The posture assertion is strengthened, not dropped:
+  // nothing may be CERTIFIED and no v3 entry may be routable.
+  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 3);
+  assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing may be CERTIFIED');
+  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 3, 'no v3 entry may be routable');
   const hospitality = JSON.parse(read('iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'));
   assert.equal(hospitality.governance.status, 'PENDING_VERIFICATION');
   assert.equal(hospitality.governance.certified, false);

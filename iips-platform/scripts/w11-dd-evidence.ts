@@ -25,21 +25,34 @@ import {
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
+  buildPinManifestRev3,
 } from './lib/w11dcEvidence';
 
 const REPO = resolve(__dirname, '../..');
-const OUT = resolve(REPO, 'docs/integration/artifacts/w11-dd-2026-12-04');
+
+/*
+ * Two artifact generations coexist, deliberately.
+ *
+ * `w11-dd-2026-12-04/` is the W11-DD evidence of record. It is FROZEN: Revision 2 was
+ * ratified at those digests and `w11-dd-check.ts` re-asserts them so a later change
+ * cannot silently rewrite what was ratified. It is never regenerated here.
+ *
+ * `w11-dl-2026-12-07/` is the Revision 3 generation produced after PA-W11-DK-01
+ * (D-2 registry event, D-3 fcfYield removal, D-4 valuation family). It supersedes the
+ * Revision 2 generation and states the supersession explicitly, as W11-DD did for W11-C.
+ */
+const OUT_REV3 = resolve(REPO, 'docs/integration/artifacts/w11-dl-2026-12-07');
 
 const evidence = buildAcceptanceEvidence();
-const manifest = buildPinManifest();
+const manifest = buildPinManifestRev3();
 const ladder = buildScoreLadder();
-const validation = buildValidationEvidence();
+const validation = buildValidationEvidence(3);
 
-mkdirSync(OUT, { recursive: true });
-writeFileSync(resolve(OUT, 'v3-acceptance-evidence.json'), `${stableStringify(evidence)}\n`, 'utf8');
-writeFileSync(resolve(OUT, 'v3-a13-pin-manifest-rev2.json'), `${stableStringify(manifest)}\n`, 'utf8');
-writeFileSync(resolve(OUT, 'ratified-score-ladder.json'), `${stableStringify(ladder)}\n`, 'utf8');
-writeFileSync(resolve(OUT, 'validation-evidence.json'), `${stableStringify(validation)}\n`, 'utf8');
+mkdirSync(OUT_REV3, { recursive: true });
+writeFileSync(resolve(OUT_REV3, 'v3-acceptance-evidence-rev3.json'), `${stableStringify(evidence)}\n`, 'utf8');
+writeFileSync(resolve(OUT_REV3, 'v3-a13-pin-manifest-rev3.json'), `${stableStringify(manifest)}\n`, 'utf8');
+writeFileSync(resolve(OUT_REV3, 'ratified-score-ladder-rev3.json'), `${stableStringify(ladder)}\n`, 'utf8');
+writeFileSync(resolve(OUT_REV3, 'validation-evidence-rev3.json'), `${stableStringify(validation)}\n`, 'utf8');
 
 const failing = evidence.engines.flatMap((engine) =>
   engine.criteria.filter((criterion) => criterion.status === 'FAIL').map((criterion) => `${engine.engineId} ${criterion.id}`),

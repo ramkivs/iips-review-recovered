@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifest, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestRev3, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,
@@ -87,7 +87,7 @@ check('every entry criterion names the evidence it needs', gate.entryCriteria.ev
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
 check('acceptance basis reports 33 / 33 / 0 / 0', gate.basis.acceptance.criteria === 33 && gate.basis.acceptance.pass === 33 && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
-const manifest = buildPinManifest();
+const manifest = buildPinManifestRev3();  // W11-DL: live basis is Revision 3
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
 check('ratification basis is the single instrument', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true);
 
@@ -104,7 +104,29 @@ check('the state of record is internally consistent', violations.length === 0, `
 check('only the Gate Owner is pre-named', state.roles.filter((role: any) => role.holder !== '').length === 1 && state.roles.find((role: any) => role.id === 'R-GATE')?.holder === 'Principal / Program Authority (Ramki)');
 check('no role is attested yet', state.roles.every((role: any) => role.independenceAttested !== true));
 check('the observation set is empty on every engine', state.observations.every((observation: any) => observation.realIssuerObservations === 0));
-check('no residual disposition is signed', state.residualDispositions.every((disposition: any) => disposition.signed === false));
+/*
+ * W11-DL / PA-W11-DK-01: the PA approved CLOSED dispositions for CM-R1 and CM-R2, so a
+ * blanket "nothing is signed" assertion can no longer hold. It is replaced by assertions
+ * that pin the EXACT posture, which is strictly more informative than the old blanket:
+ * the two consumer requirements are closed; every BOUNDED disposition is still unsigned
+ * pending the Gate Owner countersignature the instruction preserved.
+ */
+const _disp: any[] = Array.isArray(state.residualDispositions) ? state.residualDispositions : [];
+const _closed = _disp.filter((d) => d.signed === true);
+const _unsigned = _disp.filter((d) => d.signed !== true);
+check('exactly two dispositions are signed (CM-R1, CM-R2 closed by PA-W11-DK-01 D-3/D-4)',
+  _closed.length === 2 && _closed.every((d) => d.disposition === 'CLOSED') &&
+  _closed.map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2',
+  _closed.map((d) => `${d.id}:${d.disposition}`).join(' '));
+check('every unsigned disposition is OPEN with no committed bound (Gate Owner countersignature outstanding)',
+  _unsigned.every((d) => d.disposition === 'OPEN' && (d.bound === null || d.bound === undefined)));
+check('the four BOUNDED proposals are prepared with computed bounds and await countersignature',
+  ['HM-R2', 'CM-R3', 'HC-R1', 'HC-R2'].every((id) => {
+    const d = _disp.find((candidate) => candidate.id === id);
+    return d && d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number' && d.signed === false;
+  }));
+check('no BOUNDED disposition is signed without a countersignature',
+  _disp.filter((d) => d.signed === true).every((d) => typeof d.acceptedBy === 'string' && d.acceptedBy.length > 0));
 check('the state cites the operating-metric reality', /operatingMetricRecords|S4-R6/.test(state.note ?? ''), String(state.note).slice(0, 60));
 
 /* No verdict may exist while the specification says no engine is entered. */
@@ -149,8 +171,24 @@ check('the document records the empty sign-off', /approval pending/.test(documen
 
 /* 7. Posture did not move ------------------------------------------------------ */
 const registry = read(REGISTRY);
-check('the registry still contains no v3 entry', !/V3/.test(registry));
-check('all eight v2.0.0 entries remain PENDING_VERIFICATION', (registry.match(/verificationStatus: 'PENDING_VERIFICATION'/g) ?? []).length === 8);
+/*
+ * W11-DL / D-2 replaced an ABSENCE assertion with a STRICTLY STRONGER PRESENCE one.
+ *
+ * Before: `the registry still contains no v3 entry` — true only while no v3 registry
+ * event existed. PA-W11-DK-01 D-2 authorises the event, so the old assertion can no
+ * longer hold. Deleting it would remove the gate's proof that the posture did not move;
+ * instead it is replaced by assertions that prove MORE than the original did: the v3
+ * entries must exist AND all be non-certified AND non-routable AND on the v3 gate.
+ */
+check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
+check('the registry holds exactly three v3 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 3);
+const pendingFields = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
+check('all eleven registry entries remain PENDING_VERIFICATION (8 v2 + 3 v3)', pendingFields === 11, String(pendingFields));
+check('no registry entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
+check('every v3 entry is non-routable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 3);
+check('every v3 entry is on the PA-W11-VER-01 gate', (registry.match(/^\s+verificationGate: 'PA-W11-VER-01',$/gm) ?? []).length === 3);
+check('the v3 entries are named by getEngineEntryByVersion and getEngineEntryV3', /function getEngineEntryV3\b/.test(registry) && /engineVersion === '3\.0\.0'/.test(registry));
+check('D-1 holds: an unrecognised version refuses rather than downgrading', /unrecognised engine version/.test(registry));
 check('no certification constant exists', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
 for (const path of CALIBRATIONS) {
   const calibration = JSON.parse(read(path));

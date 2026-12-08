@@ -494,6 +494,115 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
   },
 ] as const;
 
+/**
+ * `W11-DL` / `D-2` — `PA-W11-A13-V3-MANIFEST` Revision 3 registry event.
+ *
+ * These three entries make the `v3.0.0` engines **nameable**. They do not make them
+ * certified, verified, qualified or routable. Every entry carries
+ * `verificationStatus: 'PENDING_VERIFICATION'` until `PA-W11-VER-01` passes and a
+ * subsequent PA act promotes it; `certified` is not a field this registry may set to
+ * `true` on the strength of an acceptance suite.
+ *
+ * `CERTIFIED_ENGINES_V3` is deliberately NOT a claim that the engines are certified —
+ * the name is fixed by `W-R2`'s requirement text, and the posture is carried by the
+ * per-entry fields, which `w11-de-check` asserts on every entry.
+ */
+export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
+  readonly engineVersion: '3.0.0';
+  readonly calibrationVersion: '3.0.0';
+  readonly verificationStatus: EngineV2VerificationStatus;
+  readonly verificationGate: 'PA-W11-VER-01';
+  readonly frozenBaseline: string;
+  readonly liveQualificationAllowed: false;
+  /** Registry entries never route. Routing is `W-R5`, and is opt-in and separately gated. */
+  readonly routingEligible: false;
+}
+
+export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
+  {
+    engineId: 'sector.hospitality',
+    ies: 'IES-010',
+    iesTitle: 'Hospitality Sector Engine',
+    sectorFamily: 'Hospitality',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'hospitality-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-010 v3.0 (W11-DB / PA-W11-A13-V3-MANIFEST Rev 3)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 3 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+  {
+    engineId: 'sector.consumer',
+    ies: 'IES-013',
+    iesTitle: 'Consumer Sector Engine',
+    sectorFamily: 'Consumer',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'consumer-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-013 v3.0 (W11-DB / PA-W11-A13-V3-MANIFEST Rev 3)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 3 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+  {
+    engineId: 'sector.healthcare',
+    ies: 'IES-009',
+    iesTitle: 'Healthcare Sector Engine',
+    sectorFamily: 'Healthcare',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+    calibrationProfile: 'healthcare-calibration-3.0.0',
+    calibrationVersion: '3.0.0',
+    contractVersion: 'IES-009 v3.0 (W11-DB / PA-W11-A13-V3-MANIFEST Rev 3)',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    ontologyDimensions: 8,
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 3 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED',
+    verificationStatus: 'PENDING_VERIFICATION',
+    verificationGate: 'PA-W11-VER-01',
+    frozenBaseline: 'PENDING PA-W11-VER-01',
+    liveQualificationAllowed: false,
+    routingEligible: false,
+  },
+] as const;
+
+export function isRegisteredEngineV3(engineId: string): boolean {
+  return CERTIFIED_ENGINES_V3.some((e) => e.engineId === engineId);
+}
+
+export function getEngineEntryV3(engineId: string): EngineRegistryEntryV3 | undefined {
+  return CERTIFIED_ENGINES_V3.find((e) => e.engineId === engineId);
+}
+
+export function getEngineForSectorV3(sectorFamily: string): EngineRegistryEntryV3 | undefined {
+  return CERTIFIED_ENGINES_V3.find(
+    (e) => e.sectorFamily.toLowerCase() === sectorFamily.toLowerCase(),
+  );
+}
+
+/** `true` ONLY when a `v3.0.0` entry has been promoted to `CERTIFIED` by a PA act. Never true today. */
+export function isCertifiedV3Engine(engineId: string): boolean {
+  return getEngineEntryV3(engineId)?.verificationStatus === 'CERTIFIED';
+}
+
 export function isRegisteredEngineV2(engineId: string): boolean {
   return CERTIFIED_ENGINES_V2.some((e) => e.engineId === engineId);
 }
@@ -508,12 +617,27 @@ export function getEngineForSectorV2(sectorFamily: string): EngineRegistryEntryV
   );
 }
 
+/**
+ * Version-explicit entry lookup.
+ *
+ * `W11-DL` / `D-1` — an unrecognised engine version **throws**. It must never fall
+ * through to a different version's entry: `PA-W11-VER-01` §8 rule 4 prohibits the
+ * silent `v3 -> v1` downgrade ("a quieter answer from `v1` is a silent downgrade"),
+ * and before `D-1` this function answered *any* unrecognised version with the
+ * `v1.0.0` entry. A caller that asks for a version the registry does not hold gets
+ * a refusal, never a substitute.
+ */
 export function getEngineEntryByVersion(
   engineId: string,
-  engineVersion: '1.0.0' | '2.0.0' = '1.0.0',
-): EngineRegistryEntry | EngineRegistryEntryV2 | undefined {
+  engineVersion: '1.0.0' | '2.0.0' | '3.0.0' = '1.0.0',
+): EngineRegistryEntry | EngineRegistryEntryV2 | EngineRegistryEntryV3 | undefined {
+  // Resolve the requested version first; never substitute.
+  if (engineVersion === '3.0.0') return getEngineEntryV3(engineId);
   if (engineVersion === '2.0.0') return getEngineEntryV2(engineId);
-  return getEngineEntry(engineId);
+  if (engineVersion === '1.0.0') return getEngineEntry(engineId);
+  // Unreachable through the type union; reachable from untyped callers, which is
+  // exactly the case this guard exists for.
+  throw new Error(`unrecognised engine version: ${String(engineVersion)}`);
 }
 
 /** True ONLY after formal PA-B4-VER-01: PASS promotes an entry to verificationStatus === 'CERTIFIED'. */

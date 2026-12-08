@@ -15,6 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { buildPinManifestRev3 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -88,7 +89,7 @@ test('W11-DE — the gate consumes all 33 acceptance criteria', () => {
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  const manifest = buildPinManifest();
+  const manifest = buildPinManifestRev3();  // W11-DL: the gate's live basis is Revision 3
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
   assert.equal(gate.basis.acceptance.criteria, 33);
@@ -158,7 +159,20 @@ test('W11-DE — the state of record is empty in exactly the places that block e
     assert.equal(observation.estimatedObservations, 0);
   }
   assert.equal(state.residualDispositions.length, RESIDUAL_TREATMENTS.length);
-  assert.ok(state.residualDispositions.every((disposition: { signed: boolean; disposition: string }) => disposition.signed === false && disposition.disposition === 'OPEN'));
+  /*
+   * W11-DL / PA-W11-DK-01: the PA closed CM-R1 and CM-R2 by decision (D-3 removal from the
+   * scored path, D-4 dedicated valuation family). A blanket "nothing is signed" assertion
+   * can no longer hold. The replacement pins the EXACT posture instead, which is stronger:
+   * exactly the two consumer requirements are CLOSED; the four BOUNDED ones stay unsigned
+   * and OPEN pending the Gate Owner countersignature the approving instruction preserved.
+   */
+  const signedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed === true);
+  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2']);
+  assert.ok(signedDispositions.every((d: { disposition: string }) => d.disposition === 'CLOSED'));
+  const unsignedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed !== true);
+  assert.equal(unsignedDispositions.length, 4);
+  assert.ok(unsignedDispositions.every((d: { disposition: string; bound: number | null }) => d.disposition === 'OPEN' && d.bound === null));
+  assert.ok(unsignedDispositions.every((d: Record<string, unknown>) => d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number'));
   const holders = state.roles.filter((role: { holder: string }) => role.holder !== '');
   assert.equal(holders.length, 1, 'only the Gate Owner may be named before a verifier is appointed');
   assert.equal(holders[0].id, 'R-GATE');
@@ -208,6 +222,9 @@ test('W11-DE — a signed disposition with no bound, or no countersignature, is 
 
   const withBound = clone(doctored);
   withBound.residualDispositions[0].bound = 3.5;
+  // W11-DL: the prepared state already cites an evidence path for every requirement, so the
+  // negative control must clear it explicitly to exercise the violation it is testing.
+  withBound.residualDispositions[0].evidencePath = '';
   const violations = stateViolations(withBound);
   assert.ok(violations.some((violation) => /no evidence cited/.test(violation)));
 
@@ -279,8 +296,12 @@ test('W11-DE — the gate is downstream of registry eligibility and upstream of 
 
 test('W11-DE — authoring the gate moved no posture', () => {
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
-  assert.equal(/V3/.test(registry), false, 'the registry must not know about v3');
-  assert.equal((registry.match(/verificationStatus: 'PENDING_VERIFICATION'/g) ?? []).length, 8);
+  // W11-DL / D-2: the registry now KNOWS about v3 — but the posture must not have moved.
+  // The original absence assertion is replaced by a presence-plus-posture assertion.
+  assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 3, 'three v3 entries exist');
+  assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
+  assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 3, 'no v3 entry is routable');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 11, '8 v2 + 3 v3');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',

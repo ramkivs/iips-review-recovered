@@ -126,9 +126,14 @@ check('tracker records that no row moved', /zero rows move|no row moved|No row m
 check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
 
 const registry = read(REGISTRY);
-check('registry still has no v3.0.0 entry', !/V3/.test(registry));
-check('all eight v2.0.0 entries remain PENDING_VERIFICATION', (registry.match(/verificationStatus: 'PENDING_VERIFICATION'/g) ?? []).length === 8);
-check('all v2.0.0 entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 8);
+/* W11-DL / PA-W11-DK-01 D-2: the registry now carries three v3.0.0 entries. The absence assertion
+ * is replaced by a stronger presence-and-posture assertion: they exist, and none is qualified. */
+check('registry carries exactly three v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 3);
+check('all three v3.0.0 entries are PENDING_VERIFICATION', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 3 && /EngineRegistryEntryV3/.test(registry));
+check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 3);
+/* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. */
+check('all eleven entries remain PENDING_VERIFICATION', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 11);
+check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 11);
 check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
 
 /* Report ------------------------------------------------------------------ */

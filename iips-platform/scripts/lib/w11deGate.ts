@@ -30,6 +30,7 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
+  buildPinManifestRev3,
   buildScoreLadder,
   SCORE_INSTRUMENT,
   EVIDENCE_DATE,
@@ -37,6 +38,13 @@ import {
 
 const REPO = resolve(__dirname, '../../..');
 const ARTIFACTS_W11DD = 'docs/integration/artifacts/w11-dd-2026-12-04';
+/*
+ * `W11-DL` / D-2 (PA-W11-DK-01) re-issued the acceptance generation at Revision 3.
+ * The Revision 2 artifacts remain frozen on disk as history; the gate's live basis is
+ * the Revision 3 generation, because an entry criterion must measure the candidate the
+ * verifier will actually freeze, not a superseded snapshot.
+ */
+const ARTIFACTS_W11DL = 'docs/integration/artifacts/w11-dl-2026-12-07';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const GATE_ID = 'PA-W11-VER-01';
@@ -126,16 +134,16 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     scope: 'common',
     title: 'Acceptance evidence reproduces and is clean',
     requirement:
-      'The committed Revision 2 acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL.',
-    evidenceRequired: `${ARTIFACTS_W11DD}/v3-acceptance-evidence.json plus a rebuild log.`,
+      'The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.',
+    evidenceRequired: `${ARTIFACTS_W11DL}/v3-acceptance-evidence-rev3.json plus a rebuild log.`,
   },
   {
     id: 'E-02',
     scope: 'common',
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
-      'The Revision 2 pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard.',
-    evidenceRequired: `${ARTIFACTS_W11DD}/v3-a13-pin-manifest-rev2.json plus the guard run.`,
+      'The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).',
+    evidenceRequired: `${ARTIFACTS_W11DL}/v3-a13-pin-manifest-rev3.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -143,7 +151,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'The engine\'s scores are ratified under one instrument',
     requirement:
       `The engine's calibration records ${SCORE_INSTRUMENT} with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.`,
-    evidenceRequired: `${ARTIFACTS_W11DD}/ratified-score-ladder.json, per-engine section.`,
+    evidenceRequired: `${ARTIFACTS_W11DL}/ratified-score-ladder-rev3.json, per-engine section.`,
   },
   {
     id: 'E-04',
@@ -504,7 +512,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e01 = false;
   let e01Reason = 'acceptance evidence artifact missing';
   try {
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DD}/v3-acceptance-evidence.json`));
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DL}/v3-acceptance-evidence-rev3.json`));
     const fresh = buildAcceptanceEvidence();
     const clean = fresh.counts.criteria === 33 && fresh.counts.open === 0 && fresh.counts.fail === 0;
     e01 = committed.digest === fresh.digest && clean;
@@ -520,8 +528,8 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DD}/v3-a13-pin-manifest-rev2.json`));
-    const fresh = buildPinManifest();
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DL}/v3-a13-pin-manifest-rev3.json`));
+    const fresh = buildPinManifestRev3();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === 9 && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -735,7 +743,7 @@ export function digestOf(body: unknown): string {
 
 export function buildVerificationGate() {
   const acceptance = buildAcceptanceEvidence();
-  const manifest = buildPinManifest();
+  const manifest = buildPinManifestRev3();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 
@@ -786,7 +794,7 @@ export function buildVerificationGate() {
     supersedes: null as string | null,
     basis: {
       acceptance: {
-        artifact: `${ARTIFACTS_W11DD}/v3-acceptance-evidence.json`,
+        artifact: `${ARTIFACTS_W11DL}/v3-acceptance-evidence-rev3.json`,
         digest: acceptance.digest,
         criteria: acceptance.counts.criteria,
         pass: acceptance.counts.pass,

@@ -1,0 +1,124 @@
+{
+  "acceptance": {
+    "bandFamilies": 20,
+    "criteria": 33,
+    "engines": 3,
+    "fail": 0,
+    "notApplicablePaths": 17,
+    "open": 0,
+    "pass": 33
+  },
+  "calibrations": [
+    {
+      "engineId": "sector.hospitality",
+      "instrument": "PA-W11-SCORE-01",
+      "posture": {
+        "certified": false,
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "engineId": "sector.consumer",
+      "instrument": "PA-W11-SCORE-01",
+      "posture": {
+        "certified": false,
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "engineId": "sector.healthcare",
+      "instrument": "PA-W11-SCORE-01",
+      "posture": {
+        "certified": false,
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION"
+      },
+      "version": "3.0.0"
+    }
+  ],
+  "classification": "VALIDATION EVIDENCE — PREPARATION ONLY. Measurements re-derivable from the repository; no gate is passed here.",
+  "date": "2026-12-04",
+  "digest": "a508b37b20dcf3acdfe985e0a95e71c7dc9a5e9c41faa931fd03508eb5205ec6",
+  "healthcareIdentity": {
+    "assertion": "IDENTICAL",
+    "checked": 24192,
+    "divergences": 0,
+    "firstDivergence": null,
+    "grid": "24 values x 8 x 7 x 6 x 3 quality standings, including every band threshold ±0.001 and every absent input"
+  },
+  "manifest": {
+    "barrels": 0,
+    "digest": "e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b",
+    "id": "PA-W11-A13-V3-MANIFEST",
+    "newPathsUnderW11DD": [
+      "iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts",
+      "iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json"
+    ],
+    "paths": 9,
+    "revision": 3,
+    "stage2Approved": true,
+    "status": "RATIFIED — STAGE 2 RECORDED"
+  },
+  "ratification": {
+    "engines": [
+      {
+        "engineId": "sector.hospitality",
+        "instrument": "PA-W11-SCORE-01",
+        "ratifiedScores": [
+          30,
+          35,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "thresholdRulings": [
+          "HM-R1"
+        ]
+      },
+      {
+        "engineId": "sector.consumer",
+        "instrument": "PA-W11-SCORE-01",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "thresholdRulings": [
+          "CM-R4"
+        ]
+      },
+      {
+        "engineId": "sector.healthcare",
+        "instrument": "PA-W11-SCORE-01",
+        "ratifiedScores": [
+          35,
+          40,
+          60,
+          70,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "thresholdRulings": [
+          "HC-R3"
+        ]
+      }
+    ],
+    "instrument": "PA-W11-SCORE-01",
+    "laddersMatchEmitted": true,
+    "oneInstrument": true,
+    "oneRatifier": true
+  },
+  "workItem": "W11-DD"
+}

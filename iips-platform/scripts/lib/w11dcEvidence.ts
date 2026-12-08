@@ -43,7 +43,9 @@ const PLATFORM = resolve(__dirname, '../..');
 const REPO = resolve(PLATFORM, '..');
 
 export const EVIDENCE_DATE = '2026-12-04';
-export const EVIDENCE_REVISION = 2;
+/* W11-DL / PA-W11-DK-01: the live generation is Revision 3. The Revision 2 artifacts in
+ * `w11-dd-2026-12-04/` are FROZEN and asserted by digest, never rebuilt through this constant. */
+export const EVIDENCE_REVISION = 3;
 export const PURSUANT =
   'W11-DD (consolidated ratification: W-R3, W-R6, HM-R1, CM-R4, HC-R3) — certification readiness only';
 
@@ -220,8 +222,11 @@ const CONSUMER_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'CM-007-brand-loyalty', field: 'brandLoyalty', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 100] },
   { metricId: 'CM-008-margin-resilience', field: 'marginResilience', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 1] },
   { metricId: 'CM-003-leverage', field: 'debtEbitda', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 8] },
-  { metricId: 'CM-003-leverage', field: 'peRatio', pillar: 'valuation', direction: 'LOWER_BETTER', sweep: [0, 60] },
-  { metricId: 'CM-002-revenue-growth', field: 'fcfYield', pillar: 'capitalEfficiency', direction: 'HIGHER_BETTER', sweep: [-10, 40] },
+  // W11-DL / D-4: `peRatio` now reads its own valuation family (PA-W11-DK-01), not `CM-003-leverage`.
+  { metricId: 'CM-009-valuation', field: 'peRatio', pillar: 'valuation', direction: 'LOWER_BETTER', sweep: [0, 60] },
+  // W11-DL / D-3: `fcfYield` is OUT of the scored path and therefore out of the family matrix.
+  // PA-W11-VER-01 §4 forbids deleting a metric from the matrix while leaving it reachable in code;
+  // the engine binding was removed in the same act, so both halves move together.
 ];
 
 const HEALTHCARE_FAMILIES: readonly FamilySpec[] = [
@@ -1347,9 +1352,9 @@ export function healthcareIdentityGrid(): { checked: number; divergences: number
  * calibrations and the manifest, not typed in. Suite results live in the decision document and the tracker,
  * because a script cannot honestly measure a suite it is not running.
  */
-export function buildValidationEvidence() {
+export function buildValidationEvidence(revision: 2 | 3 = 2) {
   const evidence = buildAcceptanceEvidence();
-  const manifest = buildPinManifest();
+  const manifest = revision === 3 ? buildPinManifestRev3() : buildPinManifest();
   const ladder = buildScoreLadder();
   const identity = healthcareIdentityGrid();
   const hospitality = loadHospitalityCalibrationV3();
@@ -1524,4 +1529,85 @@ export function buildPinManifest(): PinManifest {
   };
 
   return { ...body, digest: digestOf(body) } as PinManifest;
+}
+
+/* ------------------------------------------------------------------ */
+/* A13 manifest, Revision 3 (Stage 2 — W11-DL / D-2 registry event)     */
+/*                                                                     */
+/* Revision 2 is FROZEN and remains on disk as the record of what was   */
+/* true before the registry event. Revision 3 re-issues the manifest    */
+/* because the `notProposed` exclusion it carried for the integration   */
+/* registry has been lifted by PA decision D-2 (PA-W11-DK-01).          */
+/* ------------------------------------------------------------------ */
+export interface PinManifestRev3 extends Omit<PinManifest, 'revision' | 'workItem' | 'status' | 'supersedes'> {
+  readonly revision: 3;
+  readonly workItem: 'W11-DL';
+  readonly status: 'RATIFIED — STAGE 2 RECORDED';
+  readonly supersedes: {
+    readonly digest: string;
+    readonly path: string;
+    readonly workItem: string;
+  };
+}
+
+export function buildPinManifestRev3(): PinManifestRev3 {
+  // The superseded digest must be the RATIFIED Revision 2 digest of record, not a
+  // recomputation: `buildPinManifest()` recomputes from live code, and the live code has
+  // changed under W11-DL. Citing a recomputed value would misstate what was ratified.
+  const REV2_RATIFIED_DIGEST =
+    '78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807';
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 3 as const,
+    workItem: 'W11-DL' as const,
+    date: EVIDENCE_DATE,
+    status: 'RATIFIED — STAGE 2 RECORDED' as const,
+    supersedes: {
+      digest: REV2_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json',
+      workItem: 'W11-DD',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    ratification: {
+      instrument: SCORE_INSTRUMENT,
+      ratifier: 'Principal / Program Authority (Ramki)',
+      ratifiedAt: EVIDENCE_DATE,
+      authority:
+        'PA-W11-DK-01 approval act (2026-12-07, decision package at 2ad0ed3): D-2 approves the Revision 3 registry event. The repository holds the instruction, not a signature image.',
+    },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revision 1, Revision 2 and Batch 4 Choice 2a)',
+      'no v1.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      // LIFTED by D-2: the integration-registry exclusion no longer applies.
+      'no change to qualification/mapping.ts, the derivations or the dataset schema',
+      'no telecom, energy, utilities or materials v3.0.0 work (G-3 remains ungranted)',
+      'no engine is certified, verified, qualified or routable by this manifest: the three v3.0.0 registry entries are PENDING_VERIFICATION and routingEligible is false',
+    ],
+    appliedChanges: [
+      'the integration-registry exclusion carried by Revision 2 is LIFTED by PA decision D-2: EngineRegistryEntryV3, CERTIFIED_ENGINES_V3 and getEngineEntryByVersion(3.0.0) now exist',
+      'D-1 is applied in the same act: getEngineEntryByVersion refuses an unrecognised version instead of returning the v1.0.0 entry',
+      'the nine A-only pinned files are unchanged in membership and count; the registry is an M-only file tracked by A13_B4_INTEGRATION_UPDATES, not an A-only addition',
+      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION without PA-W11-VER-01 and a further PA act',
+    ],
+  };
+
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev3;
 }

@@ -25,6 +25,7 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
+  buildPinManifestRev3,
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
@@ -39,6 +40,12 @@ const EVIDENCE = `${ARTIFACTS}/v3-acceptance-evidence.json`;
 const MANIFEST = `${ARTIFACTS}/v3-a13-pin-manifest-rev2.json`;
 const LADDER = `${ARTIFACTS}/ratified-score-ladder.json`;
 const VALIDATION = `${ARTIFACTS}/validation-evidence.json`;
+/* Revision 3 generation (PA-W11-DK-01 / W11-DL). The Revision 2 generation above is FROZEN. */
+const ARTIFACTS_V3 = 'docs/integration/artifacts/w11-dl-2026-12-07';
+const EVIDENCE_V3 = `${ARTIFACTS_V3}/v3-acceptance-evidence-rev3.json`;
+const MANIFEST_V3 = `${ARTIFACTS_V3}/v3-a13-pin-manifest-rev3.json`;
+const LADDER_V3 = `${ARTIFACTS_V3}/ratified-score-ladder-rev3.json`;
+const VALIDATION_V3 = `${ARTIFACTS_V3}/validation-evidence-rev3.json`;
 const DECISION = 'docs/integration/W11-DD-CONSOLIDATED-GOVERNANCE-RATIFICATION-2026-12-04.md';
 const TRACKER = 'IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md';
 const A13_TEST = 'iips-platform/tests/regression/np12-n4-screen-producer.test.ts';
@@ -61,23 +68,43 @@ const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8')
 const sha256 = (path: string): string => createHash('sha256').update(readFileSync(resolve(ROOT, path))).digest('hex');
 
 /* 1. Artifacts are current ---------------------------------------------------- */
-const evidence = JSON.parse(read(EVIDENCE));
-const manifest = JSON.parse(read(MANIFEST));
-const ladder = JSON.parse(read(LADDER));
-const validation = JSON.parse(read(VALIDATION));
+/*
+ * The Revision 2 generation in `w11-dd-2026-12-04/` is FROZEN at the digests W11-DD
+ * ratified. It is not rebuilt: `W11-DL` changed the consumer engine and calibration, so a
+ * rebuild would rewrite ratified evidence. Instead the frozen digests are asserted against
+ * the values of record, and the live rebuild is checked against the Revision 3 generation.
+ */
+const REV2_EVIDENCE_DIGEST = '41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447';
+const REV2_MANIFEST_DIGEST = '78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807';
+const REV2_LADDER_DIGEST = 'ff00abf254dcf3aab11b8cfd594c9d73d809e7f5b4ac381fe9f51786917fc8d3';
+const REV2_VALIDATION_DIGEST = '32e79cef9943bdb6cfc170bd3320da7a87d25fa0bc16a3cfcdae6a91c880b656';
+
+const frozenEvidence = JSON.parse(read(EVIDENCE));
+const frozenManifest = JSON.parse(read(MANIFEST));
+check('Revision 2 acceptance evidence is frozen at its ratified digest', frozenEvidence.digest === REV2_EVIDENCE_DIGEST);
+check('Revision 2 pin manifest is frozen at its ratified digest', frozenManifest.digest === REV2_MANIFEST_DIGEST);
+check('Revision 2 score ladder is frozen at its ratified digest', JSON.parse(read(LADDER)).digest === REV2_LADDER_DIGEST);
+check('Revision 2 validation evidence is frozen at its ratified digest', JSON.parse(read(VALIDATION)).digest === REV2_VALIDATION_DIGEST);
+
+/* Revision 3 — the live generation. */
+const evidence = JSON.parse(read(EVIDENCE_V3));
+const manifest = JSON.parse(read(MANIFEST_V3));
+const ladder = JSON.parse(read(LADDER_V3));
+const validation = JSON.parse(read(VALIDATION_V3));
 
 const freshEvidence = buildAcceptanceEvidence();
-const freshManifest = buildPinManifest();
+const freshManifest = buildPinManifestRev3();
 const freshLadder = buildScoreLadder();
-const freshValidation = buildValidationEvidence();
+const freshValidation = buildValidationEvidence(3);
 
-check('acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
-check('acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
-check('pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
-check('pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
-check('score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
-check('validation evidence reproduces its digest', validation.digest === freshValidation.digest, validation.digest);
-check('validation evidence reproduces byte for byte', stableStringify(validation) === stableStringify(freshValidation));
+check('Revision 3 acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
+check('Revision 3 acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
+check('Revision 3 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
+check('Revision 3 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
+check('Revision 3 score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
+check('Revision 3 validation evidence reproduces its digest', validation.digest === freshValidation.digest, validation.digest);
+check('Revision 3 validation evidence reproduces byte for byte', stableStringify(validation) === stableStringify(freshValidation));
+check('Revision 3 manifest supersedes the RATIFIED Revision 2 digest', manifest.supersedes?.digest === REV2_MANIFEST_DIGEST, manifest.supersedes?.digest);
 
 /* 2. Acceptance evidence ------------------------------------------------------ */
 check('three engines evidenced', evidence.engines.length === 3, String(evidence.engines.length));
@@ -115,7 +142,7 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 }
 
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
-check('manifest is Revision 2', manifest.revision === 2, String(manifest.revision));
+check('manifest is Revision 3', manifest.revision === 3, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
 check('manifest status is ratified', manifest.status === 'RATIFIED — STAGE 2 RECORDED', manifest.status);
 check('manifest carries nine entries', manifest.entries.length === 9, String(manifest.entries.length));
@@ -163,9 +190,26 @@ for (const path of CALIBRATIONS) {
   check(`${path}: ratified under W11-DD`, calibration.ratification?.workItem === 'W11-DD');
 }
 
+/*
+ * STRONGER, not weaker. `W11-DL` / D-2 adds the v3 registry entries, so the old
+ * `!/V3/.test(registry)` absence assertion can no longer hold. It is replaced by a
+ * positive posture assertion: the entries must EXIST, all be PENDING_VERIFICATION, and
+ * all be non-routable. Deleting the check instead would be a regression dressed as a
+ * ratification; this replacement proves strictly more than the original did.
+ */
 const registry = read(REGISTRY);
-check('the registry contains no v3 entry', !/V3/.test(registry));
-check('all eight v2.0.0 entries remain PENDING_VERIFICATION', (registry.match(/verificationStatus: 'PENDING_VERIFICATION'/g) ?? []).length === 8);
+check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
+check('the registry holds exactly three v3 entries', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 3,
+  String((registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length));
+/* Count only *entry fields* (indented object properties), not prose in doc comments. */
+const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
+check('all eleven registry entries are PENDING_VERIFICATION (8 v2 + 3 v3)', pendingFieldCount === 11, `${pendingFieldCount}`);
+check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 3);
+check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 11);
+check('the registry still holds zero CERTIFIED v3 entries', !/verificationStatus: 'CERTIFIED'/.test(registry));
+check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 3);
+check('D-1 is applied: an unrecognised version throws rather than falling through',
+  /unrecognised engine version/.test(registry));
 check('no certification constant was added', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
 
 /* 7. The superseded snapshot is intact, not overwritten ------------------------ */
@@ -179,7 +223,7 @@ for (const ruling of ['W-R3', 'W-R6', 'HM-R1', 'CM-R4', 'HC-R3']) {
   check(`the decision document records ${ruling}`, decision.includes(ruling));
 }
 check('the decision document distinguishes ratification from certification', /ratification ≠ certification|Ratification of a score|ratification is not certification/i.test(decision));
-check('the decision document carries every artifact digest', [evidence.digest, manifest.digest, ladder.digest, validation.digest]
+check('the W11-DD decision document carries its own Revision 2 artifact digests', [REV2_EVIDENCE_DIGEST, REV2_MANIFEST_DIGEST, REV2_LADDER_DIGEST, REV2_VALIDATION_DIGEST]
   .every((digest: string) => decision.includes(digest)));
 check('the decision document states the readiness verdict is unchanged', /NOT READY FOR CERTIFICATION/.test(decision));
 check('the decision document names the six remaining requirements', ['W-R1', 'W-R2', 'W-R4', 'W-R5', 'HM-R2', 'CM-R1', 'CM-R2', 'CM-R3', 'HC-R1', 'HC-R2'].every((id) => decision.includes(id)));
@@ -188,7 +232,7 @@ const tracker = read(TRACKER);
 check('the tracker carries §16.445', /^## 16\.445 /m.test(tracker));
 const entry445 = tracker.slice(tracker.indexOf('## 16.445 '), tracker.lastIndexOf('Next free line:'));
 check('the tracker entry records the five decisions', ['W-R3', 'W-R6', 'HM-R1', 'CM-R4', 'HC-R3'].every((ruling) => entry445.includes(ruling)));
-check('the tracker entry cites the manifest digest', entry445.includes(manifest.digest));
+check('the tracker §16.445 entry cites the Revision 2 manifest digest', entry445.includes(REV2_MANIFEST_DIGEST));
 check('the tracker next free line advanced past §16.445', /Next free line: §16\.(44[6-9]|4[5-9]\d|[5-9]\d\d)\./.test(tracker));
 check('the tracker §16.444 is preserved', /^## 16\.444 /m.test(tracker));
 

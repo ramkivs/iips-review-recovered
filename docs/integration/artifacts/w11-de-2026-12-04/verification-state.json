@@ -54,54 +54,87 @@
       "bound": null,
       "disposition": "OPEN",
       "engineId": "sector.hospitality",
-      "evidencePath": "",
+      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §7",
       "id": "HM-R2",
-      "signed": false
+      "signed": false,
+      "note": "demandQualityMix is an ungoverned input (no approved method). Absence renormalises demand-revpar 0.7/0.3 to 1.0 rather than scoring 0. Maximum composite movement measured across all five business models: managed 12.5, all others 10.0. PA-approved as BOUNDED under PA-W11-DK-01 D-6 on 2026-12-07.",
+      "paApproved": "PA-W11-DK-01 D-6",
+      "paApprovedAt": "2026-12-07",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedDisposition": "BOUNDED",
+      "proposedBound": 12.5
     },
     {
-      "acceptedBy": "",
-      "bound": null,
-      "disposition": "OPEN",
+      "acceptedBy": "Principal / Program Authority (Ramki)",
+      "bound": 0.0,
+      "disposition": "CLOSED",
       "engineId": "sector.consumer",
-      "evidencePath": "",
+      "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
       "id": "CM-R1",
-      "signed": false
+      "signed": true,
+      "note": "fcfYield has been REMOVED from the scored path under PA-W11-DK-01 D-3. The band call was deleted and the capitalEfficiency pillar now reports NOT_APPLICABLE on every assessment (verified: notApplicable includes capital-efficiency for all six segments). The gate accepts BOUNDED only where the metric is provably out of the scored path; that is now the measured state, and the code change and the matrix removal happened together, so the metric is not reachable in code.",
+      "paApproved": "PA-W11-DK-01 D-3",
+      "paApprovedAt": "2026-12-07",
+      "outstanding": "",
+      "boundBasis": "structural zero: fcfYield is removed from the scored path (D-3), so it can move the composite by 0.000 points"
     },
     {
-      "acceptedBy": "",
-      "bound": null,
-      "disposition": "OPEN",
+      "acceptedBy": "Principal / Program Authority (Ramki)",
+      "bound": 3.0,
+      "disposition": "CLOSED",
       "engineId": "sector.consumer",
-      "evidencePath": "",
+      "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
       "id": "CM-R2",
-      "signed": false
+      "signed": true,
+      "note": "peRatio was banded through CM-003-leverage, whose lt 1.5 -> 90 rule made a P/E below 1.5x the best score (\"cheap because broken\"). Under PA-W11-DK-01 D-4 it now reads its own CM-009-valuation family (lt 12 -> 90, 12-20 -> 75, 20-32 -> 60, gt 32 -> 40), so valuation is no longer read through a debt-multiple ladder. The measured distortion movement of the OLD binding was 3.0 composite points; the new family removes the wrong-direction reading at its root.",
+      "paApproved": "PA-W11-DK-01 D-4",
+      "paApprovedAt": "2026-12-07",
+      "outstanding": ""
     },
     {
       "acceptedBy": "",
       "bound": null,
       "disposition": "OPEN",
       "engineId": "sector.consumer",
-      "evidencePath": "",
+      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §6",
       "id": "CM-R3",
-      "signed": false
+      "signed": false,
+      "note": "brandLoyalty is an ungoverned input (RED). Absence renormalises inside the quality pillar rather than scoring 0. Maximum composite movement measured across all six segments: 5.2 (staples/luxury), 4.5 (dtc), 3.8 (retailer/restaurant), 3.7 (discretionary). PA-approved as BOUNDED under PA-W11-DK-01 D-5 on 2026-12-07.",
+      "paApproved": "PA-W11-DK-01 D-5",
+      "paApprovedAt": "2026-12-07",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedDisposition": "BOUNDED",
+      "proposedBound": 5.2
     },
     {
       "acceptedBy": "",
       "bound": null,
       "disposition": "OPEN",
       "engineId": "sector.healthcare",
-      "evidencePath": "",
+      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §8",
       "id": "HC-R1",
-      "signed": false
+      "signed": false,
+      "note": "Clinical standing is tri-state. Measured on the running engine: PASS composite 72.0, FAIL 54.0, null 67.5 (pillar dropped and renormalised, never scored 0 into the composite). Absence never becomes a pass. Caller implementation deferred: no platform caller of HealthcareScoreEngineV3 exists and HealthcareEngine.ts is byte-identical to baseline 5ca181c7. PA-approved as BOUNDED under PA-W11-DK-01 D-7 on 2026-12-07.",
+      "paApproved": "PA-W11-DK-01 D-7",
+      "paApprovedAt": "2026-12-07",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedDisposition": "BOUNDED",
+      "proposedBound": 5.5
     },
     {
       "acceptedBy": "",
       "bound": null,
       "disposition": "OPEN",
       "engineId": "sector.healthcare",
-      "evidencePath": "",
+      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §9",
       "id": "HC-R2",
-      "signed": false
+      "signed": false,
+      "note": "Efficiency pillar requires a CLOSING receivables balance (RECEIVABLE_DAYS, policy gate CLOSING_BALANCE_DENOMINATOR). Measured: with HC-007 absent the engine drops efficiency and renormalises, composite 78.5 vs 72.0 present (movement 6.5). Usable set capped at qualification. PA-approved as BOUNDED under PA-W11-DK-01 D-8 on 2026-12-07.",
+      "paApproved": "PA-W11-DK-01 D-8",
+      "paApprovedAt": "2026-12-07",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedDisposition": "BOUNDED",
+      "proposedBound": 6.5
     }
   ],
   "revision": 1,
@@ -136,6 +169,6 @@
     }
   ],
   "stateStatus": "SPECIFICATION ONLY — GATE NOT ENTERED",
-  "updatedAt": "2026-12-04",
-  "updatedBy": "W11-DE (publication of the gate)"
+  "updatedAt": "2026-12-07",
+  "updatedBy": "W11-DL preparation (PA-W11-DK-01) — bound + evidence set; countersignature outstanding"
 }

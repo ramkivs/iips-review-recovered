@@ -65,10 +65,20 @@ export class ConsumerScoreEngineV3 {
     const sBl = band('CM-007-brand-loyalty', value('brandLoyalty'));
     const sMr = band('CM-008-margin-resilience', value('marginResilience'));
     const sLev = band('CM-003-leverage', value('debtEbitda'));
-    const sVal = band('CM-003-leverage', value('peRatio'));
+    // W11-DL / D-4 (PA-W11-DK-01): `peRatio` gets its OWN valuation family. It was banded
+    // through `CM-003-leverage`, whose `lt 1.5 -> 90` rule made a P/E below 1.5x score best —
+    // the "cheap because broken" distortion `PA-W11-VER-01` §4 refuses to let be waved away.
+    const sVal = band('CM-009-valuation', value('peRatio'));
     // W11-DB: a return measure gets a return band family.
     const sRoic = band('CM-005-roic', value('roic'));
-    const sFcf = band('CM-002-revenue-growth', value('fcfYield'));
+    // W11-DL / D-3 (PA-W11-DK-01): `fcfYield` is REMOVED from the scored path.
+    // It was banded through `CM-002-revenue-growth` — a yield read through a growth
+    // table, so a higher free-cash-flow yield scored higher purely because the growth
+    // band rewards `>10`. The `capitalEfficiency` pillar therefore carries no input and
+    // is reported NOT_APPLICABLE on every assessment rather than being deleted, so the
+    // absence stays visible (`PA-W11-VER-01` §4 accepts BOUNDED only when the metric is
+    // provably out of the scored path; it also forbids deleting a metric from the
+    // matrix while leaving it reachable in code — here both halves are removed together).
 
     const qualityRaw = renorm(
       sPp === null ? null : [sPp, 0.4],
@@ -83,7 +93,10 @@ export class ConsumerScoreEngineV3 {
     if (profitabilityRaw === null) notApplicable.push('profitability');
     if (sG === null) notApplicable.push('growth');
     if (sLev === null) notApplicable.push('risk');
-    if (sFcf === null) notApplicable.push('capital-efficiency');
+    // D-3: `capitalEfficiency` has no scored input in v3.0.0 and is NOT_APPLICABLE on every
+    // assessment. It stays in the pillar set and in the weight tables so the absence is
+    // visible to the caller rather than silently deleted.
+    notApplicable.push('capital-efficiency');
     if (sVal === null) notApplicable.push('valuation');
 
     const pillars: ConsumerPillarsV3 = {
@@ -91,7 +104,7 @@ export class ConsumerScoreEngineV3 {
       growth: sG ?? 0,
       risk: sLev ?? 0,
       profitability: profitabilityRaw === null ? 0 : r1h2e(profitabilityRaw),
-      capitalEfficiency: sFcf ?? 0,
+      capitalEfficiency: 0,
       valuation: sVal ?? 0,
     };
 

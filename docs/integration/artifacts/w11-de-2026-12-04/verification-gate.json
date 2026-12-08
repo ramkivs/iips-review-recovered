@@ -6,18 +6,18 @@
   },
   "basis": {
     "acceptance": {
-      "artifact": "docs/integration/artifacts/w11-dd-2026-12-04/v3-acceptance-evidence.json",
+      "artifact": "docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
       "criteria": 33,
-      "digest": "41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447",
+      "digest": "b8de7010d80e4a4cf5d7cdfd6ac5650188ba004d1dd30305e4e171c64e009427",
       "fail": 0,
       "open": 0,
       "pass": 33
     },
     "manifest": {
-      "digest": "78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807",
+      "digest": "e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b",
       "id": "PA-W11-A13-V3-MANIFEST",
       "paths": 9,
-      "revision": 2
+      "revision": 3
     },
     "ratification": {
       "instrument": "PA-W11-SCORE-01",
@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "d80fb8d48bbcefe7b16421cf52edb98e6b35c7f6df21e4ea52845e1d4a2cc337",
+  "digest": "c6cfe2711c1997bc02a5f6265233f4d3d2b6439a43ba9227a1ee238f6f5edd59",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -343,21 +343,21 @@
   "enginesVerified": 0,
   "entryCriteria": [
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-dd-2026-12-04/v3-acceptance-evidence.json plus a rebuild log.",
+      "evidenceRequired": "docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json plus a rebuild log.",
       "id": "E-01",
-      "requirement": "The committed Revision 2 acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL.",
+      "requirement": "The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.",
       "scope": "common",
       "title": "Acceptance evidence reproduces and is clean"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json plus the guard run.",
+      "evidenceRequired": "docs/integration/artifacts/w11-dl-2026-12-07/v3-a13-pin-manifest-rev3.json plus the guard run.",
       "id": "E-02",
-      "requirement": "The Revision 2 pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard.",
+      "requirement": "The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).",
       "scope": "common",
       "title": "A13 manifest reproduces and the pins hold"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-dd-2026-12-04/ratified-score-ladder.json, per-engine section.",
+      "evidenceRequired": "docs/integration/artifacts/w11-dl-2026-12-07/ratified-score-ladder-rev3.json, per-engine section.",
       "id": "E-03",
       "requirement": "The engine's calibration records PA-W11-SCORE-01 with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.",
       "scope": "engine",
@@ -402,13 +402,13 @@
   "entryStatus": [
     {
       "id": "E-01",
-      "reason": "digest 41fedd6f reproduces; 33/33 PASS, 0 OPEN, 0 FAIL",
+      "reason": "digest b8de7010 reproduces; 33/33 PASS, 0 OPEN, 0 FAIL",
       "satisfied": true,
       "scope": "common"
     },
     {
       "id": "E-02",
-      "reason": "digest 78b83cdb reproduces; 9 entries, 0 barrels, every content hash matches",
+      "reason": "digest e6f2f3bb reproduces; 9 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },
@@ -469,7 +469,7 @@
     {
       "engineId": "sector.consumer",
       "id": "E-07",
-      "reason": "unsigned: CM-R1, CM-R2, CM-R3",
+      "reason": "unsigned: CM-R3",
       "satisfied": false,
       "scope": "engine"
     },

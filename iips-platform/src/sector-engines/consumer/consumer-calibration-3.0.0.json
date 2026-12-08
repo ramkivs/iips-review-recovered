@@ -171,6 +171,30 @@
         3.5,
         30
       ]
+    ],
+    "CM-009-valuation": [
+      [
+        "lt",
+        12,
+        90
+      ],
+      [
+        "range",
+        12,
+        20,
+        75
+      ],
+      [
+        "range",
+        20,
+        32,
+        60
+      ],
+      [
+        "gt",
+        32,
+        40
+      ]
     ]
   },
   "segments": {
@@ -285,7 +309,7 @@
     "status": "PENDING_VERIFICATION",
     "liveQualificationAllowed": false,
     "certified": false,
-    "authority": "W11-DB Batch 5 methodology implementation \u2014 PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
+    "authority": "W11-DB Batch 5 methodology implementation — PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
     "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified",
     "deviations": [
       "CM-005-roic replaces the v1.0.0 roic read against CM-002-revenue-growth: a return measure is no longer banded with a growth table",

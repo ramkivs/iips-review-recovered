@@ -9,7 +9,8 @@
 | Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare` at calibration `v3.0.0` — three engines, no others |
 | Candidate basis | `fab7d31` (the `W11-DD` commit); the candidate must be re-frozen by the verifier at entry (`E-04`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
-| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `d80fb8d48bbcefe7b16421cf52edb98e6b35c7f6df21e4ea52845e1d4a2cc337` |
+| **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
+| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `c6cfe2711c1997bc02a5f6265233f4d3d2b6439a43ba9227a1ee238f6f5edd59` |
 | Verification record template | `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — digest `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` |
 | State of record | `docs/integration/artifacts/w11-de-2026-12-04/verification-state.json` — **empty by design** (see §4.3) |
 | Enforced by | `iips-platform/scripts/w11-de-check.ts` and `iips-platform/tests/regression/w11-de-verification-gate.test.ts` |
@@ -270,7 +271,7 @@ It does not supply observations. `operatingMetricRecords` is 0; `W-R4` is not cl
 | Item | Value |
 | :--- | :--- |
 | Gate document | this file |
-| Specification digest | `d80fb8d48bbcefe7b16421cf52edb98e6b35c7f6df21e4ea52845e1d4a2cc337` (`verification-gate.json`) |
+| Specification digest | `c6cfe2711c1997bc02a5f6265233f4d3d2b6439a43ba9227a1ee238f6f5edd59` (`verification-gate.json`) |
 | Template digest | `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` (`verification-record-template.json`) |
 | State of record | `verification-state.json` — status `SPECIFICATION ONLY — GATE NOT ENTERED`; 1 of 4 roles holding, 0 attested; 0 observations; 0 of 6 dispositions signed |
 | Entry criteria | 8 (3 common + 5 engine-scoped evaluations per engine) |
