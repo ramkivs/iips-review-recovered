@@ -105,8 +105,10 @@ gap is closed is inaccurate and is corrected by this instrument.
 - **`AU-002` mapping status is unchanged: `CONFLICT`.** No transition to `MAPPED` occurs or is authorised here.
 - **No change to mapping, metric implementation, calibration files, engine code or runtime behaviour.**
 - **No implementation authority.** This is a methodology confirmation, not a build authorisation.
-- **`PA-B4-QUAL-01` and `PA-B4-VER-01` are NOT closed, waived or bypassed.** They remain pending and are
-  prerequisites for any later transition.
+- **`PA-B4-QUAL-01` and `PA-B4-VER-01` are NOT waived or bypassed — and neither is "pending".** **Correction
+  (`W11-DY`, 2026-12-08):** `PA-B4-VER-01` is **`PASS`** (PA signed off 2026-12-04) and `PA-B4-QUAL-01` was
+  **decided** as **Option Q-1 `NOT PASSED`** on 2026-12-04 (`§16.413`). Both are **closed**. Instrument B is blocked
+  by `PA-B4-QUAL-01`'s **decided refusal** (`Q-GAP-1`…`Q-GAP-6`), not by an awaiting queue. See `W11-DY` §1.
 - **No segment-map treatment change.** `segments.oem` / `segments.supplier` remain undecided and reserved
   (`PA-W11-SCORE-03` §3); the ladder is shared across both, per `PA-B4-CAL-055 Option 5-A`.
 - **No `G-3.Auto` authority.**
@@ -122,7 +124,8 @@ gap is closed is inaccurate and is corrected by this instrument.
 Any later `AU-002` **`CONFLICT` → `MAPPED`** transition is a **separate action**, requiring:
 
 1. its **own applicable authority** — it is **not** conferred by this instrument;
-2. the **`PA-B4-QUAL-01`** and **`PA-B4-VER-01`** gates to be **closed and evidenced** first;
+2. the **`PA-B4-QUAL-01`** gate to be **re-decided** — it is already decided `NOT PASSED` (Option Q-1), so this now
+   means reversing a recorded decision, not awaiting one (`W11-DY` §1.2); `PA-B4-VER-01` is already `PASS`;
 3. the governed `v2.0.0` **activation decision** binding `sector.auto` qualification to the `2.0.0` profile
    (`mapping.ts` resolves `sector.auto` against a single profile via `calibrationVersion: entry.calibrationProfile`,
    with no version selector — see `W11-DW` §9.1).
