@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "IRR_W12_DEP7_OD3_CONSUMPTION_ADDENDUM_V1",
+  "date": "2026-12-08",
+  "recordedAtUtc": "2026-12-08T18:58:10Z",
+  "subject": "W12 DEP7-OD-3 — IRR consumption of the merged IPD owner disposition: ALTERNATIVE B — INFY (INE009A01021, EQ_INFY_IN) is held in another account, outside the Dhan demat account represented by the 2026-11-06 export; INFY is retained in the accepted 65-holding population with this account representation recorded",
+  "supersedes": "Only the DEP7-OD-3 status statements in evidence/w12-dep7-export-reconciliation-receipt-2026-12-08/00-receipt.json and README.md (\"DEP7-OD-3 ... DECISION_REQUIRED_NOT_RENDERED\") and the matching references in the receipt document addenda, the 2026-12-08 contract addenda and tracker sections 16.410–16.413. The 2026-12-08 receipt files themselves are preserved byte-identical and otherwise control; this addendum is append-only. With this addendum, all three DEP7 owner decisions are consumed; contract D7 remains OPEN.",
+  "sourceRepository": "ramkivs/iips-production-market-data",
+  "sourceRef": "main",
+  "sourceCommit": "a5c5649471f032b8e217dc31630231bcbec6433d",
+  "sourcePullRequest": {
+    "number": 286,
+    "title": "W12 DEP7-OD-3: Alternative B — INFY held in another account, retained in the 65-holding population (owner attestation)",
+    "state": "MERGED",
+    "mergedAtUtc": "2026-12-08T18:50:28Z",
+    "mergeCommit": "a5c5649471f032b8e217dc31630231bcbec6433d",
+    "headCommit": "dcc13842e228a689f8c11aaac6525ce8edb8a9fd",
+    "headBranch": "arena/b450c6bc-iips-production-market-data",
+    "baseCommit": "207f84a91d821b83b761ddc11ace273ddb2f3bff",
+    "baseNote": "IPD main @ 207f84a9 (includes PR #284 W-17 DPAPI and PR #285 OD-2); PR base branch main",
+    "filesChanged": 5,
+    "additions": 540,
+    "deletions": 6,
+    "checks": [
+      { "name": "typecheck · build · test", "conclusion": "SUCCESS" },
+      { "name": "executed test count", "conclusion": "SUCCESS" }
+    ],
+    "mergedBy": "ramkivs"
+  },
+  "ownerDecisionConsumed": {
+    "decisionId": "DEP7-OD-3",
+    "renderedAtUtc": "2026-12-08",
+    "verbatim": "Alternative B — INFY (`INE009A01021`, `EQ_INFY_IN`) is held in another account, outside the Dhan demat account represented by the 2026-11-06 export. Retain INFY in the accepted 65-holding population with this account representation recorded.",
+    "recordedIn": {
+      "path": "docs/integration/W12-DEP7-OD3-OWNER-DISPOSITION-2026-12-08.md",
+      "sha256": "70784b18b8b7b44cde7dcfb48003ceb3007e0a3d92a645be7eda004578e00ad3",
+      "byteLength": 20774,
+      "gitBlobSha": "15b1c1f9b66b1286928a585412d2dad99e191a75"
+    },
+    "status": "RENDERED_ALTERNATIVE_B_ACCOUNT_REPRESENTATION_2026_12_08",
+    "decisionScope": "Account representation only — membership, not classification, and not verification. The owner attests that INFY is held in another account, outside the Dhan demat account represented by the 2026-11-06 export, and retains INFY in the governed 65-holding population with this account representation recorded. No roster revision is built; no overlay, snapshot, manifest, reconciliation artifact or historical record is modified; no attestation of the other account's existence, identity or contents is made beyond the owner's statement; the attestation is not independently verified broker evidence.",
+    "historicalReasonStated": "UNPROVEN and recorded as unproven: the 2026-11-06 broker export (no INFY row; grep-verified) and the stored application state (a DHAN-labelled INFY position, revision 4) are both preserved as dated, separate observations; which account holds INFY, since when, and by what history — no purchase, sale, transfer, pledge, gift, closure or account change is asserted; no acquisition date or price history is asserted; the DHAN source label on the stored row is recorded as a label on a stored record, not as proof of account location in either direction.",
+    "rowFacts": {
+      "brokerSymbol": "INFY",
+      "isin": "INE009A01021",
+      "companyId": "EQ_INFY_IN",
+      "cin": "L85110KA1981PLC013115 (REL-1 accepted; D05 prior CIN L86033MH2008PLC368891 retained with d05ConflictDetected)",
+      "nseListing": "EQ INFY (BSE scrip 500209)",
+      "storedRowFacts": "holdingIndex 30 (revision 4); quantity 10; averageBuyPrice 1053.86; currentPrice 1096.40; marketValue 10,964.00; weightPercentage 2.2868%; active true; sourceBroker DHAN (a stored label, not an account claim); dpQty/availableQty/profitLoss null; identityStatus RESOLVED; resolutionDisposition CANONICAL_P04; securityIdentity ISIN:INE009A01021:EQ NON_AUTHORITATIVE; lineageDigest 7a257469750a21e508db478cb888f2e4a2d5167d3d060074d44fbb6c879c0acd",
+      "captureBasisCapturedAt": "revision 4 MERGE committed 2026-11-22T15:19:56.714Z; capture 2026-11-26T04:43:41.135Z (provenanceDigest 5c53e6ba…3e5b); revision 5 census re-baselined 2026-12-03 (host-local, LOCAL-ONLY); W13 evaluation 2026-12-01T16:49:34.631Z",
+      "exportPresence": "none — zero INFY / INE009A01021 occurrences in the 2026-11-06 export (2dc1d1fb…), the 2026-11-05 web-UI surface (c44e3cdb…) and the observed-row decomposition (bfd0496e…); all grep-verified IPD-side",
+      "reconciliationClassification": "ACCEPTED_HOLDING_WITHOUT_EXPORT_ROW (population-only entry; not in rows[])",
+      "reconciliationDecisionRequired": "ACCOUNT_REPRESENTATION_CONFIRMATION"
+    }
+  },
+  "ipdRecordsConsumed": [
+    { "path": "docs/integration/W12-DEP7-OD3-OWNER-DISPOSITION-2026-12-08.md", "role": "the owner disposition of record (IPD)", "sha256": "70784b18b8b7b44cde7dcfb48003ceb3007e0a3d92a645be7eda004578e00ad3" },
+    { "path": "docs/integration/W12-COMPLETION-TRACKER-2026-12-08.md", "role": "IPD Strand A tracker: DEP7-OD-3 -> CLOSED 2026-12-08 — ALTERNATIVE B (dated §9 addendum)", "sha256": "f8a90031ad29b36b396aacfd885ce903cabdf3eab0dce24938b345909f537474" },
+    { "path": "tests/w12_dep7_od3_owner_disposition.test.ts", "role": "IPD pinning test (DEP7-OD3-xx)", "sha256": "7745921b6df464f760633c894ebcd3e834b818bdd35163387828cbc98cadaba1" },
+    { "path": "docs/integration/W12-DEP7-68ROW-EXPORT-RECONCILIATION-2026-12-08.md", "role": "the reconciliation record preserved verbatim (§8 posed OD-3; preserved)", "sha256": "e47e9b69e29e77ef826ab0087c72fff0da47ce422a753160308e2fb3810cf46a" }
+  ],
+  "contextPinsNotEdited": {
+    "od1DispositionRecord": { "path": "docs/integration/W12-DEP7-OD1-OWNER-DISPOSITION-2026-12-08.md", "sha256": "5fd6f36bd0c7bcf3412ff1ca88e9a26e440616b9f3c1b9f2deda0af08ce756a8", "note": "OD-1 record unedited at a5c5649e" },
+    "od1PinningTest": { "path": "tests/w12_dep7_od1_owner_disposition.test.ts", "sha256": "2395cded76bc5a01c68ece900d581204be7f4362a0cec5373a9c8ccb1a190ccf", "note": "one incidental assertion (DEP7-OD1-09) widened by IPD PR #286 to accept either the awaiting state or the dated ALTERNATIVE B disposition; every OD-1 assertion unchanged; not an IRR artifact" },
+    "od2DispositionRecord": { "path": "docs/integration/W12-DEP7-OD2-OWNER-DISPOSITION-2026-12-08.md", "sha256": "090562e7f9a4e8cb78091e1943a45c9c8595ff3e40d4f0637aeab7228e805a7f", "note": "OD-2 record unedited at a5c5649e" },
+    "od2PinningTest": { "path": "tests/w12_dep7_od2_owner_disposition.test.ts", "sha256": "a6fa015f5493e42b3a76c767d6e28dd28df9cf1a64e613df8e3657987db0aed6", "note": "one incidental assertion (the DEP7-OD-3 row) widened by IPD PR #286 to accept either the awaiting state or the dated ALTERNATIVE B disposition; every OD-2 assertion unchanged; not an IRR artifact" }
+  },
+  "artifactsUnchangedAtConsumedMain": {
+    "authenticatedUniverse": { "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.json", "sha256": "b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4", "records": 2390 },
+    "universeManifest": { "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.manifest.json", "sha256": "7c5b60221102ff4b0646d89e39c9156eca9bcc4db6d7ed5c3b2d341f5e9b0012" },
+    "overlay65": { "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json", "sha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346", "records": 65 },
+    "reconciliationJson": { "path": "evidence/integration/w12-dep7-export-68-reconciliation-2026-12-08/export-68-to-population-65-reconciliation.json", "sha256": "4207578f5188a9e7a8c394d99e6526da89a9495a41b5610e57ac831223588fb8" },
+    "b06ReassessmentGovernance": { "path": "evidence/cross-repository/IIPS_V3_D05_B06_68ROW_REASSESSMENT_2026-11-08.md", "sha256": "e249cd82a9d353c4d2334db9a1d5f2396bbd8aca8db07e0d02bd4bd990c3090a" },
+    "b06RootCause": { "path": "evidence/cross-repository/IIPS_V3_D05_B06_ROOT_CAUSE_INVESTIGATION_2026-11-08.md", "sha256": "9370900e55c950ab739db8e50ce15b6cc87ef224a214e07cf6da24c8ae3dc11d" },
+    "od1ReassessmentOutcomes": { "path": "evidence/integration/ws-a-dhan-68-row/identity-outcomes-reassessment-2026-11-08.json", "sha256": "e99989b9962a686d33df42b43746f9127929ebced9c0a99690a64e6270ae5c2e" },
+    "odrGroup1": { "path": "docs/integration/W12-ODR-GROUP1-2026-12-06.md", "sha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f" }
+  },
+  "whatIrrConsumes": [
+    "That DEP7-OD-3 is CLOSED by an explicit owner act rendered 2026-12-08 and recorded IPD-side (PR #286, merge a5c56494…): ALTERNATIVE B — INFY is held in another account, outside the Dhan demat account represented by the 2026-11-06 export; INFY is retained in the accepted 65-holding population with this account representation recorded.",
+    "That the account representation is an owner attestation, NOT independently verified broker evidence; the other account remains unidentified by design; no account number, custodian, broker, demat, holder, jurisdiction, ownership structure, account type or instrument detail exists in any artifact and none may be inferred from this or any record.",
+    "That the two observations stand separately and are not reconciled into a narrative — the 2026-11-06 broker export (no INFY row; 2dc1d1fb…) and the stored application state (revision 4: a DHAN-labelled INFY row, quantity 10 at 1053.86, marketValue 10,964.00, weight 2.2868%; published sanitized capture detail 021fd139…, revisions 58323f79…, W13 report a849c2b7…). Neither observation was edited; neither is adjudicated.",
+    "That the DHAN source label on the stored row is recorded as a label on a stored record and is not proof of account location in either direction; the attestation records representation only.",
+    "That INFY's own identity facts are preserved — ISIN INE009A01021, companyId EQ_INFY_IN, CIN L85110KA1981PLC013115 (REL-1 accepted; D05 prior CIN L86033MH2008PLC368891 retained with the d05ConflictDetected flag), NSE EQ / BSE 500209; REL-1 digests unchanged.",
+    "That the governed 65-holding population is unchanged (overlay 3621fead…, 65 records, byte-identical); the 2,390-security authorized universe is unchanged (deposit b555fd28…, manifest 7c5b6022…); the 68-row reconciliation arithmetic is unchanged (matched 64 / export-only 4 / population-only INFY 1; net 3 / gross 5); INFY keeps classification ACCEPTED_HOLDING_WITHOUT_EXPORT_ROW (population-only); B-06 remains OPEN; eligibility NOT_ASSERTED; contract D7 remains OPEN.",
+    "That the attestation does not evidence any purchase, sale, transfer, pledge, gift, closure or account change; no acquisition date or price history is asserted; the account-change history is unproven and uninvestigated.",
+    "That raising contract D7 requires, at minimum: (1) a dated account artifact evidencing the other account's INFY position (owner-supplied; registered under the same evidence rules the 68-row export followed); (2) a re-run of the DEP-7 reconciliation recording the account representation against that artifact; and only then (3) consideration of the exactly-once broker-byte gate for the INFY row.",
+    "The pinned digests above as pointers for any future re-verification (re-fetch at ref a5c5649a or later; re-hash; compare). With OD-1, OD-2 and OD-3 all consumed, no DEP7 owner decision remains open; D7 does NOT close."
+  ],
+  "whatIrrDoesNotConsume": [
+    "No owner decision rendered by IRR: this addendum renders nothing; it records consumption of the owner's act only.",
+    "No claim that the 2026-11-06 export omitted an existing position or was erroneous, or that the later capture was complete; both are preserved as dated evidence of their own dates.",
+    "No claim that the revision-4 DHAN_PORTFOLIO import source file was or was not a genuine Dhan capture.",
+    "No claim identifying the other account; it is unidentified by design and no attribute of it may be inferred.",
+    "No claim of any purchase, sale, transfer, pledge, gift, closure or account change; no date or price history for the position is asserted.",
+    "No upgrade of the owner attestation to independently verified broker evidence; it is admissible only as the owner decision it renders and never as a substitute for a dated account artifact.",
+    "No change to any IPD artifact; zero IPD writes were performed; the 2026-12-08 IRR receipt files are preserved byte-identical (00-receipt.json 4ba1492f…, README.md bdd0dc77…).",
+    "No roster revision, overlay rebuild, deposition, install, probe, activation, runtime acceptance or broker-side interaction is implied; D7 remains open; B-06 remains OPEN; eligibility NOT_ASSERTED.",
+    "No change to DEP-1..9 other than DEP7-OD-3's status; no motion of D1–D3, the 55 UNDECIDED_NULL rows, Option A, REL-1, the four D3-rated UNCLASSIFIED holdings, DEP7-OD-1, DEP7-OD-2, or the two-observation record."
+  ],
+  "receiptMeaning": {
+    "populationAltered": false,
+    "universeScopeChanged": false,
+    "ownerDecisionRenderedByIrr": false,
+    "rosterMembershipChanged": false,
+    "ownerDecisionsConsumed": ["DEP7-OD-3"],
+    "ownerDecisionsOpen": [],
+    "preflightExecuted": false,
+    "installationPerformed": false,
+    "activationPerformed": false,
+    "runtimeAcceptance": "NOT_RENDERED"
+  },
+  "nonClaims": [
+    "No claim that exactly-once broker-byte semantics are established for INFY; contract D7 remains open pending a dated account artifact, a re-run reconciliation and the exactly-once broker-byte gate.",
+    "No claim about the identity of the other account; it is unidentified by design.",
+    "No claim of purchase, sale, transfer, pledge, gift, closure or account change; no acquisition date or price history is asserted.",
+    "No claim that the 2026-11-06 export was erroneous or that the revision-4/5 stored state is incorrect; both are preserved as dated evidence.",
+    "No claim that any gate, admission, qualification, eligibility, B-06 or contract D7 is closed or asserted; eligibility remains NOT_ASSERTED; B-06 remains OPEN; D7 remains OPEN.",
+    "No claim that anything was installed, activated, probed or runtime-accepted; no IPD artifact was written; the 2026-12-08 receipt is preserved unchanged.",
+    "No claim about production systems or live data."
+  ]
+}
