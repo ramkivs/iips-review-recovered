@@ -2,14 +2,17 @@
  * IRR server-side IPD market-data transport configuration (DHAN-P3).
  *
  * Authority:
- *   - IPD `ramkivs/iips-production-market-data` @ `0071980f8d35406ea6388edd413bde597fd65dde`
- *     (the published IPD `main` merge of PR #203 / W-24, adding the v1 trace contract,
+ *   - IPD `ramkivs/iips-production-market-data` @ `97c8194b61a4afd27f54fcdc8ada198ca0891e83`
+ *     (the published IPD `main` 2026-12-08 — merge of PR #280; DEP-8. The 198 commits since
+ *     the prior `0071980f…` pin — PR #203 / W-24, adding the v1 trace contract,
  *     `DhanDiagnosticRing`, `MarketDataTransportClient.getTraceRing()` and D01
- *     `traceId`/`correlationId`). The prior `02786a77…` pin carried W-26
- *     (`getFreshness()`, `MARKET_DATA_ROUTES.freshness` and the fail-closed freshness wire
- *     validator); earlier pins carried W-07/W-08/W-09/W-10 and PR #176 numeric quote
- *     serialization. IRR delegates all loopback, bearer, timeout and response-validation
- *     guards to IPD's client. Consumed through the server-only `./dhan-server` subpath.
+ *     `traceId`/`correlationId` — change no source, test, package or dependency file; they
+ *     add W12 integration records, evidence, exchange-calendar data and one CI/`.gitattributes`
+ *     change). The prior `02786a77…` pin carried W-26 (`getFreshness()`,
+ *     `MARKET_DATA_ROUTES.freshness` and the fail-closed freshness wire validator); earlier
+ *     pins carried W-07/W-08/W-09/W-10 and PR #176 numeric quote serialization. IRR delegates
+ *     all loopback, bearer, timeout and response-validation guards to IPD's client. Consumed
+ *     through the server-only `./dhan-server` subpath.
  *   - The transport credential env name is IPD's own: `MARKET_DATA_TRANSPORT_TOKEN_ENV` =
  *     `IIPS_MARKET_DATA_TRANSPORT_TOKEN`. The transport credential is SEPARATE from the Dhan
  *     API credentials and is never a Dhan credential.

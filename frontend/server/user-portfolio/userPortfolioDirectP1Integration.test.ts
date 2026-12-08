@@ -186,11 +186,13 @@ describe('Direct P1 IRR HTTP-to-IPC integration', () => {
     // `main` merge carrying the W-10 `POST /v1/connection/verify` operation — in coordinated
     // W-10 verify, then -> `26855625…` (IPD PR #176 merge commit, numeric quote
     // security-ID serialization), then -> `02786a77…` (IPD PR #197 merge commit, W-26
-    // `getFreshness()` contract), and now -> `0071980f…` (IPD PR #203 merge commit, W-24
-    // trace contract and bounded ring).
+    // `getFreshness()` contract), then -> `0071980f…` (IPD PR #203 merge commit, W-24
+    // trace contract and bounded ring), and now -> `97c8194b…` (IPD `main` 2026-12-08,
+    // merge of PR #280 — DEP-8; 198 commits since `0071980f…` with zero source/test/
+    // package/dependency changes: docs, evidence, calendars, one CI/`.gitattributes`).
     // The Direct P1 HTTP-to-IPC behaviour asserted below is unchanged: the advance is
     // additive and IPD's Direct P1 surface is untouched by it.
-    const expected = 'github:ramkivs/iips-production-market-data#0071980f8d35406ea6388edd413bde597fd65dde';
+    const expected = 'github:ramkivs/iips-production-market-data#97c8194b61a4afd27f54fcdc8ada198ca0891e83';
     const manifest = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
       dependencies: Record<string, string>;
     };
@@ -200,7 +202,7 @@ describe('Direct P1 IRR HTTP-to-IPC integration', () => {
     expect(manifest.dependencies['iips-production-market-data']).toBe(expected);
     expect(lock.packages[''].dependencies?.['iips-production-market-data']).toBe(expected);
     expect(lock.packages['node_modules/iips-production-market-data'].resolved)
-      .toContain('#0071980f8d35406ea6388edd413bde597fd65dde');
+      .toContain('#97c8194b61a4afd27f54fcdc8ada198ca0891e83');
   });
 
   // Undefined until each resource actually starts: if `startPeer()` throws (e.g. the endpoint
