@@ -6,6 +6,11 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DP` (2026-12-08).** `G-3.Capital-Markets` / `CM-001` was **requested and assessed, and found
+> `BLOCKED`** — `PA-PH-A-08` approves the method but explicitly withholds every AUM band boundary and score
+> (`§14.1` Numeric Scope Limit; `§14.2` implementation authority ZERO). **No grant was recorded.** See
+> `W11-DP-G3-CAPITAL-MARKETS-READINESS-ASSESSMENT-2026-12-08.md` and §2.4 below.
+>
 > **Update — `W11-DO` (2026-12-08).** The `G-3.Materials` tranche has since been granted and implemented:
 > `MM-004` and `MM-008` (items 11 and 12 below) are **complete**. `G-3` status is **2 of 12**. The grant and its
 > evidence are recorded in `W11-DO-G3-MATERIALS-GRANT-2026-12-08.md`; §2.1 carries a per-item status column and
@@ -59,7 +64,7 @@ Every row is `HOLD` on the input; the method is approved where noted. That combi
 | # | engine | input | status | approved method (`policy`) | what implementation needs | `W11-DO` |
 | --: | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | `sector.insurance` | `IM-007` Expense ratio | UNMAPPED | `PA-PH-A-07` → `IM_EXPENSE_RATIO_PCT` | v3 insurance engine + v3 bands (frozen transform is an unauthorised `100 − 2x`) | | — |
-| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount | | — |
+| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount | ⛔ **blocked** — `W11-DP` (`SD-3` AUM bands not approved) | — |
 | 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands | | — |
 | 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented | | — |
 | 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands | | — |
@@ -87,6 +92,37 @@ seven sector engines not named in the grant were not modified. No calibration or
 utilities was created. Certification is **not** claimed: both rows are implemented and evidenced, the engine is
 `PENDING_VERIFICATION`, `routingEligible:false`, and the verification gate remains `NOT PASSED — GATE NOT
 ENTERED` with `E-06` blocking.
+
+### 2.4 `W11-DP` assessment record — `CM-001` requested, BLOCKED
+
+On 2026-12-08 the user authorised the `G-3.Capital-Markets` tranche for **`CM-001` only**, expressly conditioned
+on verification that "approved methodology, band definitions, dependencies and implementation requirements are
+complete."
+
+**That verification failed, and no grant was recorded.** The precise gap:
+
+| Requirement | Status | Authority |
+| :--- | :--- | :--- |
+| Metric definition (`CM_AUM`, `INR_CRORE`) | **approved** | `PA-PH-A-08` item 1 |
+| Source discipline (FY-end Q4 `QAAuM`, AMC SEBI filings; no `amfiindia.com`) | **approved** | `PA-PH-A-08` items 2–3 |
+| `§5.2(3)` override for non-AMC `NA` | **approved** | `PA-PH-A-08` item 6 |
+| **AUM band boundaries (INR crore)** | **NOT APPROVED** | `§14.1` Numeric Scope Limit — "not specified ... require supporting evidence or a separate authority decision" |
+| **AUM band scores** | **NOT APPROVED** | as above |
+| **Non-AMC subsegment enumeration** | **NOT APPROVED** | `§14.1` — bounded by `franchise = 100% CM-006` only; "requires evidence-based confirmation under a separate decision" |
+
+`PA-PH-A-08 §14.2` states implementation authority is **ZERO** for exactly these items. The input's own decision
+record (`W10-62-...-2026-12-05`, `004`) keeps `CM-001` on **`HOLD`**: *"AUM scoring bands are defective. Require
+corrected, versioned calibration."* The Phase A dependency table names the same gap: `G-3.CapitalMarkets` requires
+**`SD-3` AUM bands decided (`EV-3`)**.
+
+**Consequence, and why no grant was written:** the band numbers *are* the deliverable — a
+`capital-markets-calibration-3.0.0.json` would contain almost nothing else. Recording the grant without them
+would have produced a tranche that could not be executed, and inferring them would have manufactured scoring
+policy. The register therefore records the blocker rather than a grant.
+
+**Unblock condition:** one further authority decision fixing (a) INR-crore band boundaries, (b) their scores, and
+(c) the non-AMC subsegment list. Then `CM-001` executes on the proven `W11-DO` pattern. Full evidence:
+`W11-DP-G3-CAPITAL-MARKETS-READINESS-ASSESSMENT-2026-12-08.md`.
 
 ### 2.2 Dependency order
 
