@@ -1,3 +1,5 @@
+> **Update (2026-12-08, owner disposition pass):** the owner decision `DEP-6` §5 required has been taken — it is `DEP-9` **Option B** (owner decision, 2026-12-08; IPD PR #274 / IRR PR #714), recorded for `DEP-6` in `W12-DEP6-OWNER-DISPOSITION-2026-12-08.md`. **`DEP-6` is COMPLETE** (defined, implemented, verified, dispositioned). The two absence states remain distinct and uncoerced; the frozen thirteen-sector vocabulary is untouched; Option A remains unapproved; the 55 `UNDECIDED_NULL` rows remain a separate, outstanding owner-act classification matter; §5's "decision required" boundary is discharged by that record. All other content of this document stands as written.
+
 # W12 `DEP-6` — ingestion handling for the governed `sector` absence states (`2026-12-08`)
 
 | Field | Value |
@@ -8,7 +10,7 @@
 | **Base commit** | `d75018b810e997d5fbc0c6db68290f61eb4e6b32` (merge of PR #717, IRR `main`) |
 | **Subject** | `DEP-6` clause (b): *"define ingestion handling for the 4 `D3` `UNCLASSIFIED` holdings given IRR `sectorValidation.ts` strict 13-sector check"* |
 | **Upstream authority** | IPD `W12-W04-MAPPING-2-AND-DELIVERY-SCOPE-CONTRACT-2026-12-06` §2; `W12-ODR-GROUP1-2026-12-06` (`v1.0`, immutable) |
-| **Status** | **Definition recorded and made executable.** No behaviour, contract, vocabulary or governance value changed. **`DEP-6` remains PARTIAL; `DEP-9` remains OPEN.** |
+| **Status** | **Definition recorded and made executable** (kept as written). **Update (2026-12-08, disposition pass):** `DEP-6` is **COMPLETE** — dispositioned by `DEP-9` Option B; see the note above and `W12-DEP6-OWNER-DISPOSITION-2026-12-08.md`. No behaviour, contract, vocabulary or governance value changed by that pass either. |
 
 > This record answers a question and pins the answer. It does not grant anything: it changes no
 > guard, admits no new value into the vocabulary, makes no sector decision, and installs nothing.
@@ -126,7 +128,7 @@ Until one of them is decided, `UNCLASSIFIED` controls and the refusal stands. IR
 completion record already states the same thing: `stillOpen: "sector governance for the 55 undecided
 rows (identity acceptance is not sector acceptance)"`.
 
-**Recorded positions, unchanged by this document:** `DEP-6` **PARTIAL**; `DEP-9` **OPEN**; `DEP-2`
+**Recorded positions, unchanged by this document:** `DEP-6` **COMPLETE (dispositioned 2026-12-08 — see `W12-DEP6-OWNER-DISPOSITION-2026-12-08.md`; `DEP-9` Option B, owner decision 2026-12-08)**; `DEP-9` **COMPLETE** (both repositories); `DEP-2`
 untouched; NSE `Services` is **not** an IRR sector and was not added to the vocabulary; no approval
 is implied for either act above.
 
