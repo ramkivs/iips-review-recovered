@@ -6,6 +6,14 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-EB` (2026-12-08).** `G-3.Utilities` was **granted** for row #6 only
+> (`PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`), but implementation **stopped before any scoring artefact**:
+> the grant's band scores **ascend** (`>25× → 90`) while this register's item and every v3 valuation
+> family **descend** (cheap = best), and the row exists to remove the "normal utility scores the floor"
+> defect. **Row 6 stays `CONFLICT`; `G-3` remains 3 of 12.** Only the four score integers are open —
+> boundaries, formula and refusal behaviour are approved. Selector dependency was investigated and
+> does **not** block this row. See `W11-EB`.
+>
 > **Update — `W11-EA` (2026-12-08).** **Next `G-3` tranche ranked: #6 `sector.utilities::peRatio`**, the smallest
 > remaining item — bands **already approved** (`PA-PH-A-05`, `UM-PE-RATIO`), no evidence corpus needed, one blocking
 > row. **Telecom `TL-006` is second** only because its sector partner `TL-002` needs `EV-1` (0 of 9). **No
@@ -140,7 +148,7 @@ Every row is `HOLD` on the input; the method is approved where noted. That combi
 | 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands | | — |
 | 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented | | — |
 | 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands | | — |
-| 6 | `sector.utilities` | `peRatio` | CONFLICT | `PA-PH-A-05` → `PE_RATIO_X` | v3 engine; utilities bands unimplemented | | — |
+| 6 | `sector.utilities` | `peRatio` | CONFLICT | `PA-PH-A-05` → `PE_RATIO_X` | **GRANTED** `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3` (`W11-EB`) — **blocked on band-score direction**: grant scores ascend (`<12→40 … >25→90`) while the item register and every v3 valuation family descend; no scoring artefact written | | — |
 | 7 | `sector.consumer` | `fcfYield` | CONFLICT | `PA-PH-A-03` | **v3 calibration**: frozen bands are `CM-002-revenue-growth` | | — |
 | 8 | `sector.consumer` | `peRatio` | CONFLICT | `PA-PH-A-05` | **v3 calibration**: frozen bands are `CM-003-leverage` | | — |
 | 9 | `sector.telecom` | `TL-002` Subscribers | CONFLICT | `PA-PH-A-12` | v3 engine + **`EV-1` nine observations (0 of 9 assembled)** | | — |
