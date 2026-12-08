@@ -379,7 +379,7 @@ check('the tracker entry cites the worked-example digest', entry.includes(worked
 check('the tracker entry cites the evidence-status digest', entry.includes(status.digest));
 check('the tracker entry records the zero again', /0 documents received/i.test(entry) && /no genuine hospitality document/i.test(entry));
 check('the tracker entry keeps W-R4 open', /W-R4/.test(entry));
-check('the tracker next free line advanced past §16.450', /Next free line: §16\.(45[1-9]|[5-9]\d{2})\./.test(tracker));
+check('the tracker next free line advanced past §16.450', /Next free line: §16\.(4[5-9]\d|[5-9]\d{2})\./.test(tracker));
 check('the tracker §16.449 is preserved', /^## 16\.449 /m.test(tracker));
 
 /* ------------------------------------------------------------------ */

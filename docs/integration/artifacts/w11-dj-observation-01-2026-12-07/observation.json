@@ -88,9 +88,9 @@
       "sealedAt": "2026-12-07",
       "sealedBy": "W11-DJ-OBSERVATION-01 — operator extraction, reviewed against the archived filing",
       "documentSetDigest": "155757271d62c82d718622289aa4d70f83e6f89e0aec5dfed17b0e96c2ee0e1f",
-      "extractionSetDigest": "472ce94acc626e3e48b7574b7bf2338ade5052f2394677f1b66ff43c94df0223",
-      "recordDigest": "0f77e92a737060bc9af075524222ae534ea13b521393db3b1d2e5708491c8d55",
-      "provenanceDigest": "0df8ff383cf58218d3db2872a1701396428ae822b662f7f549c2e634620f6400",
+      "extractionSetDigest": "080fa1e7a02326b3fd76e7da24f9cccfdc3630a31c5f5cfafd69992ae1ab16a0",
+      "recordDigest": "d0b5d5c7f8c2e23a3b4333262dd055f5682b51873fe82b4c4591d237736a1626",
+      "provenanceDigest": "8b36282e7040f65ef42f45eb853bfb7e7dce21d1e2885d1167508e587b2fc986",
       "extractions": 7,
       "derived": 4,
       "direct": 3,
@@ -151,7 +151,7 @@
       "currency": "INR crore",
       "note": "Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x."
     },
-    "inputDigest": "89a05b3a038b80b4afbc2b3e14f962e7a80cba8c8cb48d48825fefbb038fa0d2"
+    "inputDigest": "5aef7da31907670fc8c06c11eaa4ac4f33d00616a483549b4222e11e56c4b462"
   },
   "dataQuality": [],
   "validation": {
@@ -167,5 +167,5 @@
     "engineAgrees": true,
     "rehearsal": false
   },
-  "digest": "c0bf61cf510100c51c785751168df822f81458274801a24d12fb630b369237e7"
+  "digest": "5c1ba912ac89286fbb5c4e949683193feb6a819b5d7909bc3775270dbf501e82"
 }

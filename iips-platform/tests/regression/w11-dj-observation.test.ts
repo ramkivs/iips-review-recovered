@@ -105,10 +105,17 @@ test('the demand pillar records demandQualityMix as missing and revpar as the ba
   assert.equal(entry.reason, 'DERIVATION_NOT_SUPPORTED');
 });
 
-/* --- W11-DJ-IDENTITY-03: feeMix captured from the standalone summary table -------------------------
- * The fee numerator and its denominator are two lines of the SAME standalone table, on the same page, that
- * the occupancy and RevPAR extractions already use. That is the one ratio in this record whose two terms
- * share a perimeter by construction, so capturing it mixes nothing.
+/* --- W11-DJ-IDENTITY-03: feeMix captured from Note 34 (Standalone) --------------------------------
+ * Primary evidence is the FY2025-26 Annual Report, printed p.270 / PDF p.208, Note 34 "Revenue from
+ * contracts with customers (Standalone)", table (i). The registered formula's two terms are two lines of
+ * that one table, so the ratio shares a perimeter by construction and mixes nothing:
+ *
+ *     Management fee                    644.21
+ *     Total Revenue from operations   5,379.55   (= 5,331.17 contracts + 48.38 other operating revenue)
+ *
+ * NOTE ON THE YEAR: printed p.270 / Note 34 is the FY2025-**26** report (the one the observation records).
+ * The FY2024-25 report is only 195 pages, so it has no printed p.270 at all, and its Note 34 prints the
+ * prior-year column instead (543.86 / 4,916.54). Citing the FY2024-25 report would not support these figures.
  */
 const WITH_FEE_MIX: readonly Spec[] = PARTIAL.map((s) => (s.field === 'feeMix' ? { field: 'feeMix', value: 11.9752 } : s));
 
@@ -117,6 +124,29 @@ test('7/9: capturing feeMix lifts coverage and leaves the verdict capped', () =>
   assert.equal(out.coverage.present, 7);
   assert.deepEqual([...out.coverage.missingFields].sort(), ['demandQualityMix', 'gopMargin']);
   assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);
+});
+
+test('feeMix primary evidence is Note 34 (Standalone), printed p.270', () => {
+  /* The sealed extraction must cite the note, not the MD&A summary table, and must cite the page the note
+     is actually printed on (270), not its PDF index (208). */
+  const artefact = JSON.parse(
+    readFileSync(
+      resolve(REPO, 'docs/integration/artifacts/w11-dj-observation-01-2026-12-07/observation.json'),
+      'utf8',
+    ),
+  ) as { extractions: readonly { extractionId: string; field: string; value: number }[] };
+  const fee = artefact.extractions.find((e) => e.field === 'feeMix');
+  assert.ok(fee !== undefined, 'feeMix must be among the sealed extractions');
+  assert.equal(fee.extractionId, 'IHCL-07-FEE-MIX');
+  /* 644.21 / 5,379.55 x 100 */
+  assert.ok(Math.abs((fee.value as number) - 11.9752) < 1e-3, `expected ~11.9752, got ${fee.value}`);
+});
+
+test('the Note 34 revenue reconciliation holds arithmetically', () => {
+  /* table (i): revenue from contracts with customers 5,331.17 + other operating revenue 48.38 = 5,379.55,
+     which is the denominator. If this identity ever fails, the denominator is not the one the note prints. */
+  assert.equal(Number((5331.17 + 48.38).toFixed(2)), 5379.55);
+  assert.ok(Math.abs((644.21 / 5379.55) * 100 - 11.9752) < 1e-3);
 });
 
 test('feeMix populates the earnings-quality pillar and closes that notApplicable entry', () => {

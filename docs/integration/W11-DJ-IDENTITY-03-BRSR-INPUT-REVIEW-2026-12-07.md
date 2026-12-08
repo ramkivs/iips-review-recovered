@@ -97,11 +97,16 @@ completeness arises.
 | :--- | :--- |
 | **Required finding** | `feeMix = feeBasedRevenue ÷ totalRevenue × 100` (`DERIVATIONS`, explicitly registered) |
 | **Availability** | **Disclosed and calculable** |
-| **Evidence** | Printed **p.62**, standalone summary table: `Management & Reimbursable Fees 644.21 543.86 18` and `Revenue from Operations  5,379.55  4,916.54`. **Both lines are in the same table, on the same page, on the same basis.** |
-| **Source** | AR printed p.62 (PDF p.62), MD&A — Standalone Performance summary. Cross-checked at printed p.270, Note 34 (Standalone) revenue disaggregation, which prints `Management fee 644.21` and reconciles `5,331.17 + 48.38 = 5,379.55`. |
+| **Evidence** | Printed **p.270**, FY2025-26 Annual Report, **Note 34 — Revenue from contracts with customers (Standalone)**, table (i): `Management fee 644.21 543.86` and `Total Revenue from operations 5,379.55 4,916.54`. **Both lines are in the same table.** |
+| **Source** | **Primary:** printed p.270 (PDF p.208), Note 34 (Standalone), table (i). The note reconciles within itself — revenue from contracts with customers `5,331.17` + other operating revenue `48.38` = `5,379.55` total revenue from operations. **Corroborating:** printed p.62 MD&A standalone summary prints the same 644.21 / 5,379.55. |
 | **Calculation** | `644.21 ÷ 5,379.55 × 100` = **11.9752 %** → band `< 15` (`HM-010-fee-mix`) → **score 40** |
 | **Admissibility** | **Passes.** Registered formula used verbatim; both terms quoted and present on the cited page; both from the **same standalone perimeter**, so the ratio mixes nothing; archived in the repository; seal 0 findings, `admissible: true`. |
 | **Recommendation** | **Capture.** Implemented as `IHCL-07-FEE-MIX`. |
+
+**On the year label.** Printed p.270 / Note 34 is in the **FY2025-26** report — the one the observation records.
+The FY2024-25 report has only **195 pages**, so it has no printed p.270 at all, and its own Note 34 prints the
+*prior-year column* (`543.86` / `4,916.54`). The figures cited here (644.21, 5,331.17, 48.38, 5,379.55) exist only
+in the FY2025-26 report. A locator pointing at the FY2024-25 report would not support them.
 
 **What I got wrong, and why it matters.** The original review refused this on perimeter grounds: a standalone
 numerator (₹5,379.55 crore) over a "consolidated" denominator. That reasoning assumed the whole record was

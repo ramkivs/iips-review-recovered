@@ -250,7 +250,7 @@ check('the tracker entry cites the register digest', entry449.includes(registerD
 check('the tracker entry cites the pilot digest', entry449.includes(pilotDigest));
 check('the tracker entry records the zero intake', /0 documents/i.test(entry449) && /NO_DOCUMENT_SUPPLIED/.test(entry449));
 check('the tracker entry keeps W-R4 open', /W-R4/.test(entry449));
-check('the tracker next free line advanced past §16.449', /Next free line: §16\.(45[0-9]|[5-9]\d{2})\./.test(tracker));
+check('the tracker next free line advanced past §16.449', /Next free line: §16\.(4[5-9]\d|[5-9]\d{2})\./.test(tracker));
 check('the tracker §16.448 is preserved', /^## 16\.448 /m.test(tracker));
 
 /* 6. Report --------------------------------------------------------------- */

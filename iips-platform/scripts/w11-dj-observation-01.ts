@@ -195,20 +195,20 @@ const extractions: ExtractionRecord[] = [
      ratio in the record whose numerator and denominator share a perimeter by construction — unlike EBITDA
      margin (consolidated) it is not mixing scopes. */
   derived(
-    'IHCL-07-FEE-MIX', 'feeMix', 62,
-    'p.62 MD&A — Management & Reimbursable Fees ₹644.21 crore ÷ Revenue from Operations ₹5,379.55 crore, both from the standalone summary table, consistent with the standalone Statistical Information the operating metrics use. Registered formula term "totalRevenue" is bound to revenue from operations (5,379.55), NOT consolidated revenue (9,689.22): fee income is a standalone-statement line and any other denominator would mix perimeters.',
-    'Management & Reimbursable Fees 644.21 543.86 18', 'PERCENT',
+    'IHCL-07-FEE-MIX', 'feeMix', 208,
+    'Printed p.270 (PDF p.208), FY2025-26 Annual Report, Note 34 — Revenue from contracts with customers (Standalone), table (i) "Details of revenue from contracts with customers recognised by the Company". The registered formula terms are the two lines of that table: Management fee 644.21 ÷ Total Revenue from operations 5,379.55. The note reconciles independently — revenue from contracts with customers 5,331.17 + other operating revenue 48.38 = 5,379.55 total revenue from operations — so the denominator is corroborated within the same table rather than taken on trust. Registered formula term "totalRevenue" is bound to standalone revenue from operations, NOT consolidated revenue (9,689.22): the fee line belongs to the standalone statement.',
+    'Management fee 644.21 543.86', 'PERCENT',
     'feeMix = feeBasedRevenue ÷ totalRevenue × 100',
     [
       {
-        term: 'feeBasedRevenue', printedValue: '644.21', unit: 'INR_CRORE', page: 62,
-        locator: 'Management & Reimbursable Fees, standalone summary table. Corroborated by Note 34 (Standalone) revenue-disaggregation table on printed p.270, which prints the same 644.21 as "Management fee" and reconciles 5,331.17 + 48.38 = 5,379.55 to revenue from operations.',
-        quote: 'Management & Reimbursable Fees 644.21 543.86 18',
+        term: 'feeBasedRevenue', printedValue: '644.21', unit: 'INR_CRORE', page: 208,
+        locator: 'Note 34 (Standalone), table (i), line "Management fee" — management and reimbursable fees for FY2025-26. The same note\'s disaggregation table (ii) prints it as "Management fee (including reimbursement) 644.21", confirming the line includes reimbursements.',
+        quote: 'Management fee 644.21 543.86',
       },
       {
-        term: 'totalRevenue', printedValue: '5379.55', unit: 'INR_CRORE', page: 62,
-        locator: 'Revenue from Operations, standalone statement of profit and loss (same page, same basis as the fees numerator)',
-        quote: 'Revenue from Operations  5,379.55  4,916.54 ',
+        term: 'totalRevenue', printedValue: '5379.55', unit: 'INR_CRORE', page: 208,
+        locator: 'Note 34 (Standalone), table (i), line "Total Revenue from operations" — equals revenue from contracts with customers 5,331.17 + other operating revenue 48.38. Standalone perimeter, the same one the fee line belongs to.',
+        quote: 'Total Revenue from operations 5,379.55 4,916.54',
       },
     ],
   ),

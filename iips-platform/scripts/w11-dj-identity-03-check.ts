@@ -177,7 +177,7 @@ try {
   const entry = tracker.slice(tracker.indexOf('## 16.453 '), tracker.lastIndexOf('Next free line:'));
   check('the tracker entry says what was built, not what was obtained', /capture route/i.test(entry) && /0 documents/i.test(entry));
   check('the tracker entry keeps W-R4 open', /W-R4/.test(entry));
-  check('the tracker next free line advanced past §16.453', /Next free line: §16\.(45[4-9]|[5-9]\d{2})\./.test(tracker));
+  check('the tracker next free line advanced past §16.453', /Next free line: §16\.(45[5-9]|4[6-9]\d|[5-9]\d{2})\./.test(tracker));
   check('the tracker §16.452 is preserved', /^## 16\.452 /m.test(tracker));
 } finally {
   rmSync(resolve(REPO, scratchBundle), { recursive: true, force: true });
