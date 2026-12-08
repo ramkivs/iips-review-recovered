@@ -69,6 +69,14 @@
       "value": -0.5119303049303107,
       "passed": true,
       "findings": []
+    },
+    {
+      "extractionId": "IHCL-07-FEE-MIX",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "value": 11.975165208985882,
+      "passed": true,
+      "findings": []
     }
   ],
   "seal": {
@@ -80,13 +88,13 @@
       "sealedAt": "2026-12-07",
       "sealedBy": "W11-DJ-OBSERVATION-01 — operator extraction, reviewed against the archived filing",
       "documentSetDigest": "155757271d62c82d718622289aa4d70f83e6f89e0aec5dfed17b0e96c2ee0e1f",
-      "extractionSetDigest": "8ef8cffce47c8410ea883787f92d74c439e1f326169e78dbd4cda2ba306c2bf0",
-      "recordDigest": "5d3adcbc709a45c5f4e821eae7245891a53b3127fc4d9f4764bd3e1cdf9d589e",
-      "provenanceDigest": "91c7a09580ace6604702ad2c4119606f6005dff455a8c60e9692d2c5000212be",
-      "extractions": 6,
-      "derived": 3,
+      "extractionSetDigest": "472ce94acc626e3e48b7574b7bf2338ade5052f2394677f1b66ff43c94df0223",
+      "recordDigest": "0f77e92a737060bc9af075524222ae534ea13b521393db3b1d2e5708491c8d55",
+      "provenanceDigest": "0df8ff383cf58218d3db2872a1701396428ae822b662f7f549c2e634620f6400",
+      "extractions": 7,
+      "derived": 4,
       "direct": 3,
-      "quotesVerified": 6,
+      "quotesVerified": 7,
       "quotesUnverified": 0
     }
   },
@@ -96,22 +104,19 @@
       "demandRevpar": 90,
       "growth": 75,
       "profitability": 75,
-      "earningsQuality": 0,
+      "earningsQuality": 40,
       "capitalRisk": 85.5
     },
-    "composite": 79.8,
-    "notApplicable": [
-      "earnings-quality"
-    ],
+    "composite": 77.8,
+    "notApplicable": [],
     "verdict": "Buy",
     "qualifiedVerdict": "PARTIAL",
     "coverage": {
-      "present": 6,
+      "present": 7,
       "required": 9,
-      "ratio": 0.6666666666666666,
+      "ratio": 0.7777777777777778,
       "missingFields": [
         "gopMargin",
-        "feeMix",
         "demandQualityMix"
       ]
     },
@@ -146,7 +151,7 @@
       "currency": "INR crore",
       "note": "Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x."
     },
-    "inputDigest": "5e267d66a23a631235252349968169b7278b26b5b4fc2607c88a007bb015caf0"
+    "inputDigest": "89a05b3a038b80b4afbc2b3e14f962e7a80cba8c8cb48d48825fefbb038fa0d2"
   },
   "dataQuality": [],
   "validation": {
@@ -162,5 +167,5 @@
     "engineAgrees": true,
     "rehearsal": false
   },
-  "digest": "dbdef00c4e3a563daeac4be3252d4b82c5bed2674ab6dcde3f0a9e2e1eb6846a"
+  "digest": "c0bf61cf510100c51c785751168df822f81458274801a24d12fb630b369237e7"
 }

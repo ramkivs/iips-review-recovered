@@ -154,7 +154,7 @@ try {
    * The certification refusal below is unchanged and is the assertion that still guards the gate. */
   check('identity-02 records the issuer as observation-qualified on a capped PARTIAL record', identity02.determination.observationQualified === true && identity02.determination.observation.qualifiedVerdict === 'PARTIAL');
   check('identity-02 still records the issuer as not certified', identity02.determination.certified === false);
-  check('the identity-02 digest is the post-GLEIF digest', identity02.digest === 'f642e6c20e9adaabed61b66439c99586149402893f9de1335602b883b910a4b5');
+  check('the identity-02 digest is the post-GLEIF digest', identity02.digest === 'b6743aee695b701b8dd886d09fe025ab84c410fb2e56993d65f56bf7e16fd7cd');
 
   check('the registry still has no v3 entry', !/V3/.test(read('iips-platform/src/integration/EngineRegistry.ts')));
   check('no certification constant exists', !existsSync(resolve(REPO, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));

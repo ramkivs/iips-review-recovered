@@ -105,6 +105,34 @@ test('the demand pillar records demandQualityMix as missing and revpar as the ba
   assert.equal(entry.reason, 'DERIVATION_NOT_SUPPORTED');
 });
 
+/* --- W11-DJ-IDENTITY-03: feeMix captured from the standalone summary table -------------------------
+ * The fee numerator and its denominator are two lines of the SAME standalone table, on the same page, that
+ * the occupancy and RevPAR extractions already use. That is the one ratio in this record whose two terms
+ * share a perimeter by construction, so capturing it mixes nothing.
+ */
+const WITH_FEE_MIX: readonly Spec[] = PARTIAL.map((s) => (s.field === 'feeMix' ? { field: 'feeMix', value: 11.9752 } : s));
+
+test('7/9: capturing feeMix lifts coverage and leaves the verdict capped', () => {
+  const out = computeOutputs(buildRecord(WITH_FEE_MIX), calibration);
+  assert.equal(out.coverage.present, 7);
+  assert.deepEqual([...out.coverage.missingFields].sort(), ['demandQualityMix', 'gopMargin']);
+  assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);
+});
+
+test('feeMix populates the earnings-quality pillar and closes that notApplicable entry', () => {
+  const without = computeOutputs(buildRecord(PARTIAL), calibration);
+  const withFee = computeOutputs(buildRecord(WITH_FEE_MIX), calibration);
+  assert.ok(without.notApplicable.includes('earnings-quality'), 'without feeMix the pillar is not applicable');
+  assert.ok(!withFee.notApplicable.includes('earnings-quality'), 'with feeMix the pillar is scored');
+  /* 11.98% falls in the <15% band, which the calibration scores at 40. */
+  assert.equal(withFee.pillars['earningsQuality'], 40);
+});
+
+test('capturing feeMix does not disturb the two remaining absences', () => {
+  const out = computeOutputs(buildRecord(WITH_FEE_MIX), calibration);
+  assert.deepEqual([...out.absences.map((a) => a.missingInput)].sort(), ['demandQualityMix', 'gopMargin']);
+});
+
 test('a partial record is never presented under an unqualified verdict', () => {
   const out = computeOutputs(buildRecord(PARTIAL), calibration);
   assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);

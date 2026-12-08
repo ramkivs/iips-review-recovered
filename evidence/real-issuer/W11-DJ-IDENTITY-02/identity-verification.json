@@ -309,19 +309,28 @@
     "observationQualified": true,
     "certified": false,
     "admissibleObservationsAdded": 1,
-    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Six of nine engine inputs are representable from the filing. Because three required inputs are absent, the qualified verdict is PARTIAL and no band name is carried: the composite 79.8 and its raw band Buy are retained separately for transparency. The observation is admissible as partial and is NOT certified, not admitted to any engine.",
+    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Seven of nine engine inputs are now representable: feeMix was captured from the standalone summary table on p.62, where the fee numerator and its revenue denominator are two lines of the same table, so the ratio mixes no perimeters. Two required inputs remain genuinely absent (gopMargin, demandQualityMix), so the qualified verdict is PARTIAL and no band name is carried: the composite 77.8 and its raw band Buy are retained separately for transparency. The observation is admissible as partial and is NOT certified, not admitted to any engine.",
     "observation": {
       "recordId": "IHCL-FY2026-OBSERVATION-01",
       "artifact": "docs/integration/artifacts/w11-dj-observation-01-2026-12-07/observation.json",
       "admissible": true,
       "partial": true,
-      "coverage": "6/9",
-      "composite": 79.8,
+      "coverage": "7/9",
+      "composite": 77.8,
       "verdict": "Buy",
       "qualifiedVerdict": "PARTIAL",
       "auditAgreementPercent": 100,
-      "rawBandedVerdict": "Buy"
+      "rawBandedVerdict": "Buy",
+      "capturedOnReview": {
+        "field": "feeMix",
+        "value": 11.9752,
+        "method": "DERIVED (feeBasedRevenue ÷ totalRevenue)",
+        "numerator": "Management & Reimbursable Fees ₹644.21 crore",
+        "denominator": "Revenue from Operations ₹5,379.55 crore",
+        "basis": "both lines from the same standalone summary table, p.62",
+        "score": 40
+      }
     }
   },
-  "digest": "f642e6c20e9adaabed61b66439c99586149402893f9de1335602b883b910a4b5"
+  "digest": "b6743aee695b701b8dd886d09fe025ab84c410fb2e56993d65f56bf7e16fd7cd"
 }

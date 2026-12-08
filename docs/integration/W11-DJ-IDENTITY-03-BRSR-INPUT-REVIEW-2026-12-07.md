@@ -6,6 +6,17 @@
 
 ---
 
+> **CORRECTION (same day, after the file landed).** The PDF was subsequently archived by the operator on
+> `arena/dep6-ingestion-handling-2026-12-08` as `daea13ae` (925,320 bytes, sha256 `8067a73d…5a538`), and I
+> verified its content against this review. **Everything below about `gopMargin` and `demandQualityMix` holds.**
+> **The `feeMix` conclusion does not, and has been superseded** — see §3, rewritten. The error was mine: I
+> assessed `feeMix` against the *consolidated* perimeter on the assumption that the whole record was consolidated.
+> The record's operating metrics were already **standalone** (their own locators say so), and the fee numerator and
+> its denominator are two lines of the **same standalone table on p.62**. Captured. Coverage is now **7/9**.
+>
+> One further finding the original review missed: **this BRSR is already inside the archived 348-page Annual
+> Report** at printed pp.168–212. A separate copy adds a citable document but no new content.
+
 ## 0. What was reviewed, and what was not
 
 **The PDF is not in the repository.** `evidence/real-issuer/W11-DJ-IDENTITY-03/documents/` contains only its own
@@ -27,9 +38,9 @@ Disclosures, and Principle-wise Performance Disclosure for Principles 1–9 plus
    **section and indicator number**, which is a stable, checkable locator in the BRSR's fixed structure. Printed
    page numbers are marked as not recoverable rather than guessed.
 
-**Verdict of the review: the BRSR resolves none of the three outstanding inputs.** It is an ESG report, not a
-financial one, and its reporting boundary is a different perimeter from the observation it would feed. Detail
-follows.
+**Verdict of the review, as corrected: the BRSR resolves one of the three outstanding inputs (`feeMix`) and not the
+other two.** It is an ESG report, not a financial one, and the ratios it does contain are on a standalone perimeter
+that only some of the record's inputs share. Detail follows.
 
 ---
 
@@ -80,19 +91,31 @@ completeness arises.
 
 ---
 
-## 3. `feeMix`
+## 3. `feeMix` — **CAPTURED** (superseding the original finding)
 
 | | |
 | :--- | :--- |
-| **Required finding** | Management and franchise fee income over total revenue — `feeMix = feeBasedRevenue ÷ totalRevenue × 100` (`DERIVATIONS`, terms `feeBasedRevenue`, `totalRevenue`) |
-| **Availability** | **Not disclosed** (numerator absent; denominator present but on the wrong perimeter) |
-| **Evidence** | No management-fee income, no franchise-fee income, no fee-based revenue, and no segment note appear anywhere in the BRSR. |
-| **Source** | **The near-miss to rule out:** Principle 1 disclosure Q17 gives a product/service split — Accommodation Services 44 %, Food and Beverage Services 34 %, Other Services 22 %. This is a **product mix, not a fee mix**, and is not substitutable: fee income is a *revenue type* (management and franchise contracts, largely asset-light), while "Other Services 22 %" is a residual product line that aggregates fees with everything else the hotels sell. Dividing it would report a product mix under a fee-mix label. The denominator, ₹5,379.55 crore, is at Q24(ii) and is **standalone** (§1). |
-| **Calculation** | Not possible for the numerator. For the denominator, the only figure the BRSR offers is ₹5,379.55 crore standalone — which is not the observation's ₹9,689.22 crore consolidated total revenue. |
-| **Admissibility** | Fails. (a) **Numerator not disclosed.** (b) **Boundary mismatch** — a standalone denominator against a consolidated record (`SCOPE_MISMATCH` in the vocabulary). (c) **Not archived**; derivative refused. Separately, the record's existing note stands: the **annual report does disclose fee income of ₹644.21 crore**, but the expected mix denominator is **undefined in the repository**, so that gap is a methodology gap and is *not* resolved by the BRSR. |
-| **Recommendation** | **Retain as unavailable.** Reason `NOT_REPORTED` — unchanged. **No new contract dependency.** The pre-existing blocker (undefined mix denominator) is a methodology question, not an evidence one, and defining it is out of scope for this review. |
+| **Required finding** | `feeMix = feeBasedRevenue ÷ totalRevenue × 100` (`DERIVATIONS`, explicitly registered) |
+| **Availability** | **Disclosed and calculable** |
+| **Evidence** | Printed **p.62**, standalone summary table: `Management & Reimbursable Fees 644.21 543.86 18` and `Revenue from Operations  5,379.55  4,916.54`. **Both lines are in the same table, on the same page, on the same basis.** |
+| **Source** | AR printed p.62 (PDF p.62), MD&A — Standalone Performance summary. Cross-checked at printed p.270, Note 34 (Standalone) revenue disaggregation, which prints `Management fee 644.21` and reconciles `5,331.17 + 48.38 = 5,379.55`. |
+| **Calculation** | `644.21 ÷ 5,379.55 × 100` = **11.9752 %** → band `< 15` (`HM-010-fee-mix`) → **score 40** |
+| **Admissibility** | **Passes.** Registered formula used verbatim; both terms quoted and present on the cited page; both from the **same standalone perimeter**, so the ratio mixes nothing; archived in the repository; seal 0 findings, `admissible: true`. |
+| **Recommendation** | **Capture.** Implemented as `IHCL-07-FEE-MIX`. |
 
----
+**What I got wrong, and why it matters.** The original review refused this on perimeter grounds: a standalone
+numerator (₹5,379.55 crore) over a "consolidated" denominator. That reasoning assumed the whole record was
+consolidated. It was not: the occupancy, RevPAR and RevPAR-growth extractions were **already standalone** —
+their own locators read *"p.62 MD&A — Statistical Information (standalone, like-for-like)"*. Only `ebitdaMargin`,
+`roic` and `debtEbitda` are consolidated. So the denominator was never the consolidated ₹9,689.22 crore; the
+denominator the fee numerator belongs to is the ₹5,379.55 crore printed **three lines above it**.
+
+**This creates a real, recorded cross-perimeter fact that is not hidden:** the record now carries standalone
+operating metrics (occupancy, RevPAR, growth, **feeMix**) and consolidated financial metrics (EBITDA margin,
+ROIC, net debt/EBITDA) side by side. That has been true since the record was first sealed — `feeMix` does not
+introduce it — but it is now one input more visible, and it belongs in the observation's own notes rather than
+only in this review. **The §16.456 RevPAR finding stands independently**: it concerns the FY2025 *comparative
+restatement* (₹13,448 → ₹13,368), not the perimeter.
 
 ## 4. `demandQualityMix`
 
@@ -121,41 +144,38 @@ never LEI verification**, and this document corroborates the CIN only. The ident
 
 ---
 
-## 6. Resulting input coverage
+## 6. Resulting input coverage — **7 of 9**
 
-**Unchanged at 6 of 9.** No input was captured, and none could be.
-
-| Input | Before | After | Reason (unchanged) |
+| Input | Before | After | Reason |
 | :--- | :--- | :--- | :--- |
-| `occupancy` | present | present | — |
-| `revpar` | present | present | — |
-| `revparGrowth` | present | present | — |
-| `gopMargin` | **absent** | **absent** | `NOT_REPORTED` |
-| `ebitdaMargin` | present | present | — |
-| `feeMix` | **absent** | **absent** | `NOT_REPORTED` |
-| `demandQualityMix` | **absent** | **absent** | `DERIVATION_NOT_SUPPORTED` |
-| `debtEbitda` | present | present | — |
-| `roic` | present | present | — |
+| `occupancy` | present | present | standalone, p.62 |
+| `revpar` | present | present | standalone, p.62 |
+| `revparGrowth` | present | present | standalone, p.62 |
+| `gopMargin` | absent | **absent** | `NOT_REPORTED` |
+| `ebitdaMargin` | present | present | consolidated, p.251 |
+| `feeMix` | **absent** | **PRESENT** | **captured — 11.9752 %, score 40, p.62** |
+| `demandQualityMix` | absent | **absent** | `DERIVATION_NOT_SUPPORTED` |
+| `debtEbitda` | present | present | consolidated, p.250/251 |
+| `roic` | present | present | consolidated, p.250/251 |
 
-Composite **79.8**, raw verdict **`Buy`**, qualified verdict **`PARTIAL`** — all unchanged, because no input moved.
-The record was already correct; this review establishes that it is correct against a second filing as well.
+Composite **79.8 → 77.8**. Why it moved *down*: capturing `feeMix` turns the `earnings-quality` pillar from
+`notApplicable` into a scored **40**, which carries weight 0.05 and pulls the weighted average down. That is the
+calibration working as designed — a 12 % fee mix is genuinely a weak fee mix by its own bands — not a regression.
 
----
+Raw verdict **`Buy`**, qualified verdict **`PARTIAL`** — the cap holds, because two required inputs are still
+absent.
 
 ## 7. Why nothing was captured
 
-The three refusals are different in kind, and conflating them would obscure what would actually unblock each:
+Two inputs remain refused, and they are refused for different reasons:
 
 - **`gopMargin` — an evidence gap.** IHCL does not publish a hotel-level operating profit in this filing. A
   different filing might. Retained as `NOT_REPORTED`.
-- **`feeMix` — an evidence gap plus a pre-existing methodology gap.** The numerator is absent here (though present
-  in the annual report at ₹644.21 crore); the denominator's definition is absent from the repository. The
-  methodology gap must close before the evidence gap matters.
 - **`demandQualityMix` — a methodology gap.** There is no defined input. No filing can close this.
 
-In all three cases the observation's existing decisions and absence register were already the truthful
-representation. **No change to the observation was made, because none was supportable**, and manufacturing one
-would have required inventing either a figure or a perimeter.
+`feeMix` was supportable and **was** captured. For the other two the existing decisions and absence register
+remain the truthful representation, and manufacturing a figure would have required inventing either a number or a
+definition.
 
 ---
 

@@ -189,6 +189,29 @@ const extractions: ExtractionRecord[] = [
       { term: 'ebitda', printedValue: '3476.86', unit: 'INR_CRORE', page: 251, locator: 'As above', quote: 'Finance costs 27  221.35  208.38' },
     ],
   ),
+
+  /* feeMix: management & reimbursable fees ÷ revenue from operations, BOTH lines in the same standalone table
+     on p.62. The registered formula is the one used; its two terms are the two printed lines. This is the one
+     ratio in the record whose numerator and denominator share a perimeter by construction — unlike EBITDA
+     margin (consolidated) it is not mixing scopes. */
+  derived(
+    'IHCL-07-FEE-MIX', 'feeMix', 62,
+    'p.62 MD&A — Management & Reimbursable Fees ₹644.21 crore ÷ Revenue from Operations ₹5,379.55 crore, both from the standalone summary table, consistent with the standalone Statistical Information the operating metrics use. Registered formula term "totalRevenue" is bound to revenue from operations (5,379.55), NOT consolidated revenue (9,689.22): fee income is a standalone-statement line and any other denominator would mix perimeters.',
+    'Management & Reimbursable Fees 644.21 543.86 18', 'PERCENT',
+    'feeMix = feeBasedRevenue ÷ totalRevenue × 100',
+    [
+      {
+        term: 'feeBasedRevenue', printedValue: '644.21', unit: 'INR_CRORE', page: 62,
+        locator: 'Management & Reimbursable Fees, standalone summary table. Corroborated by Note 34 (Standalone) revenue-disaggregation table on printed p.270, which prints the same 644.21 as "Management fee" and reconciles 5,331.17 + 48.38 = 5,379.55 to revenue from operations.',
+        quote: 'Management & Reimbursable Fees 644.21 543.86 18',
+      },
+      {
+        term: 'totalRevenue', printedValue: '5379.55', unit: 'INR_CRORE', page: 62,
+        locator: 'Revenue from Operations, standalone statement of profit and loss (same page, same basis as the fees numerator)',
+        quote: 'Revenue from Operations  5,379.55  4,916.54 ',
+      },
+    ],
+  ),
 ];
 
 /* ------------------------------------------------------------------ */
@@ -202,12 +225,6 @@ const DECISIONS = [
     reason: 'NOT_REPORTED' as const,
     note: 'IHCL does not report a USALI-style Gross Operating Profit. Segment PBDIT is not GOP and is not offered as a substitute. EBITDA margin is carried as its own separate input.',
     quote: 'Segment PBDIT is not reported as a GOP measure in this filing.',
-  },
-  {
-    field: 'feeMix' as const,
-    presence: 'MISSING' as const,
-    reason: 'NOT_REPORTED' as const,
-    note: 'Management and reimbursable fees of ₹644.21 crore are disclosed (p.62), but the mix denominator the calibration expects is not reported and is not defined in the repository. A fee-to-revenue ratio would be a different metric.',
   },
   {
     field: 'demandQualityMix' as const,
