@@ -6,6 +6,13 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DT` (2026-12-08).** `G-3.Auto` / `SD-6` / `AU-007` was investigated. **`sector.auto` is **not**
+> one of the twelve below** — it carries no `HOLD` row. `AU-007` is a Batch 6 **rejection** (`REJECT CURRENT
+> METRIC`) and `AU-002` a Batch 4 **approval** (`APPROVE CORRECTION IN A VERSIONED RELEASE`); both are `RED` but
+> neither is in the `G-3` queue. `SD-6`'s Auto row is **genuinely open** (`D-8` approved the principle, not the row),
+> and **`AU-002` is a second, unanticipated blocker**: no grant for `AU-007` can make `sector.auto` policy-clean.
+> See `W11-DT-SD6-AUTO-AU007-READINESS-ASSESSMENT-2026-12-08.md`. **Nothing implemented; counts unchanged.**
+>
 > **Update — `W11-DS` (2026-12-08).** `G-3.Capital-Markets` / `CM-001` is **COMPLETE**. `PA-W11-SCORE-02`
 > (`IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08`) approved the `INR_CRORE` AUM ladder, and it is implemented:
 > `CM-001` is `MAPPED`, the `v3.0.0` engine and calibration ship `PENDING_VERIFICATION`, and 22 targeted tests
@@ -173,6 +180,25 @@ authority half, and nothing in it is in force.
 **Net effect on `G-3`:** none. `CM-001` moves from *blocked on evidence and authority* to *blocked on authority
 alone*, which is a real reduction in the remaining work but not a completion. The register therefore records
 `CM-001` as **proposal ready**, not done.
+
+### 2.7 Why `sector.auto` is outside the twelve (`W11-DT`, 2026-12-08)
+
+A standing W11 request described `G-3.Auto` as one of "the remaining `SD-6` dependencies". **It is not one of the
+twelve, and the distinction is load-bearing.**
+
+`W11-DN` §2 defines the queue as the **`HOLD`** rows among the 21 RED inputs — `12 HOLD + 3 APPROVE + 6 REJECT`.
+`sector.auto` contributes to the *other two* buckets and to neither of the queue's:
+
+| Row | PA category | Bucket | In the twelve? |
+| :--- | :--- | :--- | :--- |
+| `AU-007` Capacity / utilisation proxy | `REJECT CURRENT METRIC` (PA 057, Batch 6) | the **6 rejections** — pending *enactment* | **No** |
+| `AU-002` Capacity utilisation | `APPROVE CORRECTION IN A VERSIONED RELEASE` (PA 055, Batch 4) | the **3 approvals** — approved-not-implemented | **No** |
+
+Both are RED and both are real outstanding work, but **neither is a `G-3` tranche row**. Enacting the six
+rejections and completing the three Batch 4 approvals is tracked separately from the twelve `HOLD` items.
+`sector.auto` is nonetheless reachable — `PA-PH-A-18` is a recorded policy act, and `G-3.Auto` appears as a
+roadmap step in `W10-PHASEA-IMPL-AUTHORITY-DECISION-PACKET` §9 step 5 — which is why the label is used in both
+senses in the record. **Working from this register, the `G-3` count of 3 of 12 is unaffected by anything Auto does.**
 
 ### 2.2 Dependency order
 
