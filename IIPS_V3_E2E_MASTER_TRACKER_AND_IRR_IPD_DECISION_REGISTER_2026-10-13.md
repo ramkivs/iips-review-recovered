@@ -27576,4 +27576,29 @@ Next free line: §16.437.
 - **Verified:** `tsc --noEmit` clean · `npm test` **844 / 882** (was 842/880; +2 tests, the 38 pre-existing A13 pin failures unchanged, **0 new**) · `w11-dj-observation` **20/20** · seal **0 findings**, 7 extractions · `admissible: true`, **0 issues** · `dataQualityIssues` **0** · `auditSeal` **100 %** · `dj-verify` **51** · `identity-02-verify` **51** · `identity-03-check` **43** · `di-check` **118** · `di-verify` **125** · `dh-check` **74**.
 - **Confirmed unchanged:** coverage **7/9** (`gopMargin`, `demandQualityMix` absent) · composite **77.8** · raw verdict **`Buy`** · qualified verdict **`PARTIAL`**. No calibration band, weight or source file touched. `certified: false`, gate **NOT PASSED — GATE NOT ENTERED**, verdict **NOT READY FOR CERTIFICATION**.
 
-Next free line: §16.461.
+## 16.461 W11-DB Re-Verified Complete; 10-File Script-Loop Rewrite Quarantined and Reverted (2026-12-07)
+
+**W11-DB was already complete at §16.443. It was re-verified, not re-implemented, and remains complete. Separately, a loop over the `w11-*` scripts executed six generators and overwrote ten tracked files; all ten are quarantined and authority is restored.**
+
+### W11-DB — verified complete, no duplicate implementation
+
+- `W11-DA-B5` §0 records **"IMPLEMENTED"**, owner-approved with `Q1`–`Q9`. `W11-DB` is §16.443 at `627b84f`/`8dbe9ea`. Re-implementing it would have been duplicate work; nothing was rebuilt.
+- **Verified by execution, not by file existence:** `w11-db-batch5-implementation` **33/33** · `npm test` **882/882** · `test:iid` **1850/1850** · `tsc --noEmit` clean · A13 **51/51** · `w10-reconciliation-check` PASS **G 58 / A 37 / R 21** · `w11-da-b5-check` 122 · `w11-dc-check` 89 · `w11-dd-check` 111 · `w11-de-check` 94 · `w11-df-check` 67 · `w11-dg-check` 56 · `w11-dh-check` 74 · `w11-di-check` 118 · `w11-di-verify` 125 · `w11-dj-verify` 51.
+- **Defect corrections are not vacuous:** the tests assert both sides with exact numbers — hospitality profitability **81 → 69** (`× 2` removed), consumer ROIC **70.5 vs 79.5**, `RECEIVABLE_DAYS` 73 days, `ROIC_PCT` 34.0909 %, `MARGIN_RESILIENCE_INDEX` 0.591752.
+- **Counts unchanged: GREEN 58 / AMBER 37 / RED 21.** Nothing was implemented this turn, so nothing transitions. **`G-3` (12 approved-unimplemented), 3 Batch 4 and 6 Batch 6 rows remain the outstanding Batch 5-adjacent work**; the next roadmap item stays **`W11-DC` certification readiness**, not a further Batch 5 tranche.
+
+### The A13 "baseline failures" were a clone-depth artefact, not a defect
+
+The 38 failures reported as "pre-existing A13 pins" across several turns were **wrong**. The A13 suite pins against baseline commit `5ca181c`, absent from this shallow clone. `git fetch origin 5ca181c…` made the suite **51/51** and the platform suite **882/882**. There is no A13 baseline defect. The earlier reports are corrected here.
+
+### The 10-file rewrite — cause, impact, disposition
+
+- **Cause: our own script loop.** Six `w11-*` scripts are *generators*, not checkers, and a loop executed over every `w11-*` script ran all six: `w11-dj-identity-02`, `w11-dg-pilot`, `w11-dg-reachability`, `w11-di-evidence`, `w11-di-worked-example`, `w11-df-fixtures`.
+- **Proven by deterministic reproduction**, not inference. Each generator was re-run in an isolated `git worktree` at `ccd6685`; every output byte-matched the working tree (`527b5c1d…0228`; `a8214bcc`/`9286b4db`/`4f936d4f`). Independently, `git fsck` listed exactly **ten dangling blobs, one per rewritten file**, all byte-identical.
+- **The identity findings inverted because the generator replays a stale body.** `w11-dj-identity-02` rebuilds from hard-coded state (`date '2026-12-04'`, `identityVerifiedExternal: false`, `observationQualified: false`) that predates `IDENTITY-03/04/05`, `OBSERVATION-01/02` and the BRSR commits. Effect: `PERFORMED_VIA_GLEIF → NOT_PERFORMED`, `leiBindsToCin true → false`, `observationQualified true → false`, `admissibleObservationsAdded 1 → 0`, all four blockers `CLOSED → absent`, `determination.observation` deleted.
+- **Legitimacy is mixed and was judged per file, not wholesale.** The DG/DI artifacts are unrepeatable probe recordings (`measuredAt 2026-12-08T12:55:17Z`) — **not accepted**. The **`ST-*` corpus additions are legitimate in content**: our own `verdict`/`qualifiedVerdict`/`coverage`/`absences` work from `5c218af8`/`7250b96` that was never re-generated and had gone stale (7/9 PARTIAL, 8/9 PARTIAL, 9/9 `Buy`, absences empty). They are **not** carried in via this incident and remain a deliberate corpus refresh still to do.
+- **Preserved:** `evidence/quarantine/FOREIGN-REWRITE-2026-12-07/` — rewritten bytes, the `ccd6685` bytes they replaced, per-file SHA-256, and a `git apply`-verified patch. **Not committed as accepted findings.**
+- **Authority restored** to `ccd6685` for all ten. `w11-dj-identity-02-verify` **51** · `w11-dj-identity-03-check` **43** · `w11-dj-verify` **51** all PASS.
+- **Guard for the future:** never execute a glob over `scripts/w11-*` — run *named* checkers only. Any script whose name is a noun (`-pilot`, `-reachability`, `-evidence`, `-worked-example`, `-fixtures`, `-identity-02`) writes; `-check`/`-verify` read.
+
+Next free line: §16.462.
