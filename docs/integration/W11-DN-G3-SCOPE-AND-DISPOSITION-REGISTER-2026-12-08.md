@@ -6,6 +6,14 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DZ` (2026-12-08).** The Auto `AU_CAPACITY_UTILISATION` evidence attempt **did not produce an
+> admitted dataset**. Disclosures exist (Eicher FY26: capacity ~1.46 mn, production 12,41,256, apparent ~90%
+> utilisation), but **W05 admissibility fails closed** on two counts: the closed `ACQUISITION_METHODS` set forbids
+> claiming `MANUAL_PERSONAL_LOCAL` for automated retrieval, and no ADMITTED source-rights declaration exists
+> (`status: UNKNOWN`). **`Q-GAP-4` NOT reduced.** Next action is a human-operator capture.
+> **`AU-002` still `CONFLICT`. No `G-3` or GRA movement.** See
+> `W11-DZ-AUTO-AU002-EVIDENCE-ACQUISITION-BLOCKER-2026-12-08.md`.
+>
 > **Update — `W11-DY` (2026-12-08).** The `AU-002` qualification prerequisites were investigated. **Both gates are
 > already closed:** `PA-B4-VER-01` is **`PASS`** (2026-12-04) and `PA-B4-QUAL-01` was **decided Option Q-1
 > `NOT PASSED`** (`§16.413`) — so Instrument B is blocked by a **decided refusal**, not a pending queue. All `8`
