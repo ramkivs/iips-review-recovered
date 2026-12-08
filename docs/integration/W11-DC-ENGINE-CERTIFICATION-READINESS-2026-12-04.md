@@ -2,9 +2,11 @@
 
 **Status: EVIDENCE COMPLETE, CERTIFICATION NOT READY. Nothing here is certified, registered, qualified or released.**
 
+**Revision note (2026-12-07): this document is Revision 1, written before `W11-DD` and `W11-DE`. §8 records the later state and governs where the two disagree. The body of §1–§7 is preserved as written, because a readiness report that is quietly edited to match what was subsequently achieved is not evidence of what was missing.** Read §8 first for current status; read §2–§6 for the reasoning that produced the requirements.
+
 This report answers one question per engine: *what exactly is missing between "implemented and tested" and "certified"*. The answer is deliberately a list of named requirements with named owners, not a percentage.
 
-Evidence of record: `docs/integration/artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json` (digest `a6d3a307…`), produced by `iips-platform/scripts/w11-dc-evidence.ts` and enforced by `iips-platform/tests/regression/w11-dc-v3-engine-acceptance.test.ts` (34 tests).
+Evidence of record at Revision 1: `docs/integration/artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json` (digest `a6d3a307…`), produced by `iips-platform/scripts/w11-dc-evidence.ts` and enforced by `iips-platform/tests/regression/w11-dc-v3-engine-acceptance.test.ts`. **Superseded by Revision 2 under `W11-DD` — see §8.**
 
 ---
 
@@ -25,15 +27,19 @@ A `CERTIFIED` transition is a governance event, not a status flag: `EngineRegist
 
 ## 2. Readiness summary
 
+> **Superseded by §8.2.** This table is the *Revision 1* state, taken before `W11-DD` added `AC-11`, ratified `W-R3`/`W-R6`/`HM-R1`/`CM-R4` and closed `HC-R3`. Current state is **33 criteria, 33 `PASS`, 0 `OPEN`, 0 `FAIL`** on all three engines. It is left unaltered so the before/after is legible.
+
 | Engine | Acceptance criteria | Band families | NA paths | Weight tables | Readiness verdict |
 | :--- | :--- | ---: | ---: | :--- | :--- |
 | `sector.hospitality` — `HospitalityScoreEngineV3` | **10 / 10 PASS** | 8 | 6 | 5 business models, all sum to 1 | **EVIDENCE COMPLETE — NOT READY FOR CERTIFICATION** |
 | `sector.consumer` — `ConsumerScoreEngineV3` | **10 / 10 PASS** | 9 | 6 | 6 segments, all sum to 1 | **EVIDENCE COMPLETE — NOT READY FOR CERTIFICATION** |
 | `sector.healthcare` — `HealthcareScoreEngineV3` | **9 / 10 PASS, 1 OPEN** | 4 | 5 | 1 table, sums to 1 | **EVIDENCE INCOMPLETE (HC-R3) — NOT READY** |
 
-Total: **30 criteria** (29 `PASS`, 1 declared `OPEN`, 0 `FAIL`). The single `OPEN` is not a failure being hidden: it is the absence of an artifact, and it is pinned by a test that fails if someone marks it `PASS` without publishing one.
+Total: **30 criteria** (29 `PASS`, 1 declared `OPEN`, 0 `FAIL`) — *Revision 1 count; the checker `w11-dc-check.ts` asserts this figure is still stated, and §8.2 records the supersession to 33.* The single `OPEN` was not a failure being hidden: it was the absence of an artifact, and it is pinned by a test that fails if someone marks it `PASS` without publishing one. `HC-R3` closed on those terms — the artifact was published, not the criterion reinterpreted.
 
 ### 2.1 What the ten criteria measure
+
+> Revision 1 listed ten. `W11-DD` added `AC-11`; the eleven now in force are listed in §8.2. `AC-01`–`AC-10` below are unchanged.
 
 | ID | Criterion | How it is proven |
 | :--- | :--- | :--- |
@@ -64,6 +70,8 @@ Not one correction raises a score. That is the concrete meaning of "no band-scor
 
 ## 3. Requirements common to all three engines
 
+> **Superseded by §8.3 for `W-R3` and `W-R6`** (both ratified under `W11-DD`) and **by §8.4 for `W-R1`** (gate authored under `W11-DE`, not entered). `W-R2`, `W-R4` and `W-R5` are unchanged and remain OPEN. The rows are left as written.
+
 | ID | Requirement | Why it blocks certification | Owner action |
 | :--- | :--- | :--- | :--- |
 | `W-R1` | **A verification gate for `v3.0.0`** — proposed identifier `PA-W11-VER-01`, criteria = the ten `AC` per engine plus explicit PA sign-off (the Batch 4 `PA-B4-VER-01` precedent) | No gate currently covers `v3.0.0`; `PA-B4-VER-01` is `PASS` for Batch 4 `v2.0.0` only and cannot be stretched | Approve the gate and its criteria |
@@ -77,7 +85,9 @@ Not one correction raises a score. That is the concrete meaning of "no band-scor
 
 ## 4. `sector.hospitality` — `HospitalityScoreEngineV3`
 
-**Evidence:** 10/10 `PASS`. 8 band families, all thresholds discovered and agreeing; `HM-011-ebitda-margin` and `HM-012-roic` both present with `15/25/35` and `6/10/15`; 6 NA paths; 5 business-model weight tables sum to 1.
+> **`HM-R1` CLOSED under `W11-DD`** (`HM-011` `15/25/35`, `HM-012` `6/10/15` ratified). **`HM-R2` remains OPEN** — ratifying a band does not supply the missing input. `HM-R3` was already `CLOSED (no action)`.
+
+**Evidence:** 10/10 `PASS` — *Revision 1; 11/11 after `AC-11`.* 8 band families, all thresholds discovered and agreeing; `HM-011-ebitda-margin` and `HM-012-roic` both present with `15/25/35` and `6/10/15`; 6 NA paths; 5 business-model weight tables sum to 1.
 
 | ID | Requirement | Status |
 | :--- | :--- | :--- |
@@ -87,7 +97,9 @@ Not one correction raises a score. That is the concrete meaning of "no band-scor
 
 ## 5. `sector.consumer` — `ConsumerScoreEngineV3`
 
-**Evidence:** 10/10 `PASS`. 9 band families; `CM-005-roic` present with `8/14/22`; 6 NA paths; 6 segment weight tables sum to 1; the 12 % / 45 % collapse is measurably gone.
+> **`CM-R4` CLOSED under `W11-DD`** (`CM-005` `8/14/22`, `CM-008` `0.4/0.6/0.8`, ratified with the `MARGIN_RESILIENCE_INDEX` derivation they consume). **`CM-R1`, `CM-R2`, `CM-R3` remain OPEN** — a band ratification does not adjudicate a scope ruling or a missing input.
+
+**Evidence:** 10/10 `PASS` — *Revision 1; 11/11 after `AC-11`.* 9 band families; `CM-005-roic` present with `8/14/22`; 6 NA paths; 6 segment weight tables sum to 1; the 12 % / 45 % collapse is measurably gone.
 
 | ID | Requirement | Status |
 | :--- | :--- | :--- |
@@ -100,7 +112,9 @@ Not one correction raises a score. That is the concrete meaning of "no band-scor
 
 ## 6. `sector.healthcare` — `HealthcareScoreEngineV3`
 
-**Evidence:** 9/10 `PASS`, **1 `OPEN` (`AC-08`)**. 4 band families discovered against the frozen constants; 5 NA paths; single-read `HC-007` proven; ungoverned clinical standing proven to be a refusal rather than an implied pass.
+> **`HC-R3` CLOSED under `W11-DD`.** `healthcare-calibration-3.0.0.json` was published, `HealthcareScoreEngineV3` became data-driven, and the inlined implementation was retained as a reference and compared over **24,192 boundary combinations with 0 divergences**. `AC-08` moved `OPEN` → `PASS` on the artifact, not on a reinterpretation. **`HC-R1` and `HC-R2` remain OPEN** and are unchanged by it.
+
+**Evidence:** 9/10 `PASS`, **1 `OPEN` (`AC-08`)** — *Revision 1; 11/11 after `AC-11` and the `HC-R3` artifact.* 4 band families discovered against the frozen constants; 5 NA paths; single-read `HC-007` proven; ungoverned clinical standing proven to be a refusal rather than an implied pass.
 
 | ID | Requirement | Status |
 | :--- | :--- | :--- |
@@ -113,6 +127,8 @@ Not one correction raises a score. That is the concrete meaning of "no band-scor
 ---
 
 ## 7. The shortest path to a certification review
+
+> **Steps 1–3 closed under `W11-DD`; step 5 half-closed under `W11-DE` (gate authored, `NOT ENTERED`).** Step 4 (`CM-R1`/`CM-R2`) and steps 6–7 (`W-R2`, `W-R4`) are unchanged. Current per-step status is in §8.5.
 
 | Step | Requirement closed | Prerequisite |
 | :---: | :--- | :--- |
@@ -127,3 +143,105 @@ Not one correction raises a score. That is the concrete meaning of "no band-scor
 Steps 1–3 are documentation and rulings; step 4 is the only one that is engineering. Steps 5–6 are the governance events that make any of it reachable from the platform. Step 7 is the one step no amount of code can substitute for.
 
 **Recommendation:** steps 1–3 in one tranche (`W11-DD`), because they share one ruling; step 4 is already correctly queued as `G-3` work. Certifying before step 7 is legitimate only if the owner records that certification precedes qualification — otherwise `CR-7` is doing its job and the eight AMBER rows stay AMBER, which is what they are.
+
+---
+
+## 8. Revision 2 — state after `W11-DD` and `W11-DE`
+
+**Added 2026-12-07. Where this section and §1–§7 disagree, this section governs; §1–§7 is preserved as the Revision 1 record of what was missing.** Every figure below was re-read from the artifacts named, not carried forward from a tracker entry.
+
+### 8.1 What changed after Revision 1
+
+| Requirement | Revision 1 | Now | Instrument |
+| :--- | :--- | :--- | :--- |
+| `W-R3` A13 manifest | `Revision 1`, `stage2Approved: false` | **`Revision 2`, `RATIFIED — STAGE 2 RECORDED`**, digest `78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807`, 9 `A`-only files, 41,184 B, 0 barrels | `W11-DD` |
+| `W-R6` score ratifier | unnamed (`Q7` partly reconciled) | **`Principal / Program Authority (Ramki)`**, instrument `PA-W11-SCORE-01`, effective `2026-12-04` | `W11-DD` |
+| `HM-R1` hospitality bands | OPEN | **CLOSED** — `HM-011` `15/25/35`, `HM-012` `6/10/15` | `W11-DD` |
+| `CM-R4` consumer bands | OPEN | **CLOSED** — `CM-005` `8/14/22`, `CM-008` `0.4/0.6/0.8` with `MARGIN_RESILIENCE_INDEX` | `W11-DD` |
+| `HC-R3` healthcare calibration | **the one criterion not `PASS`** | **CLOSED** — `healthcare-calibration-3.0.0.json` published, engine data-driven, 24,192 boundary combinations, 0 divergences | `W11-DD` |
+| `W-R1` verification gate | not authored | **AUTHORED — `PA-W11-VER-01` Rev 1 published; gate `NOT ENTERED`** | `W11-DE` |
+
+### 8.2 Acceptance criteria now in force — 33 criteria, 33 `PASS`, 0 `OPEN`, 0 `FAIL`
+
+Evidence: `docs/integration/artifacts/w11-dd-2026-12-04/v3-acceptance-evidence.json`, digest **`41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447`**, Revision 2, 3 engines × 11 criteria. Re-verified this revision by `w11-dd-check` (**111 checks, PASS**) and `tests/regression/w11-dc-v3-engine-acceptance.test.ts` (**45 / 45**), not by trusting the recorded count.
+
+`AC-11` is new: **"Score-ratification authority (one instrument, ladder exactly as ratified)"** — the engine must cite the same instrument and ratifier as its siblings, and its ratified ladder must equal the set it can emit. It exists because `Q7` proved the *substance* (the `v3.0.0` value sets are byte-identical to `v1.0.0`, so no score was inflated) while leaving *authority* unnamed. `AC-01`–`AC-10` are unchanged from §2.1.
+
+| Engine | Criteria | Revision 1 | Now |
+| :--- | ---: | :--- | :--- |
+| `sector.hospitality` | 11 | 10/10 `PASS` | **11/11 `PASS`** |
+| `sector.consumer` | 11 | 10/10 `PASS` | **11/11 `PASS`** |
+| `sector.healthcare` | 11 | 9/10 `PASS` + 1 `OPEN` | **11/11 `PASS`** |
+| **Total** | **33** | 29 `PASS`, 1 `OPEN` | **33 `PASS`, 0 `OPEN`, 0 `FAIL`** |
+
+**33/33 `PASS` is a statement about conformance to a calibration the implementer also wrote.** It is not verification, not certification, and not qualification. That distinction is the entire reason §8.4 exists.
+
+### 8.3 Requirements still open — unchanged by any ratification
+
+| ID | State | What would close it |
+| :--- | :--- | :--- |
+| `W-R2` | **OPEN** | Registry event: `EngineRegistryEntryV3`, `CERTIFIED_ENGINES_V3`, `getEngineEntryByVersion('3.0.0')`. No engine above `2.0.0` exists in `EngineRegistry.ts`. |
+| `W-R4` | **OPEN** | Real-issuer qualification. `operatingMetricRecords: 0` on the installed dataset; `W11-DF`, `W11-DG`, `W11-DH`, `W11-DI` all returned **0 admissible** observations. |
+| `W-R5` | **OPEN** | Opt-in routing with **no `v3 → v1` fallback**. |
+| `HM-R2` | **OPEN** | `demandQualityMix` row still RED — no approved method, 0.3 of the demand/RevPAR pillar. |
+| `CM-R1` | **OPEN** | `fcfYield` scope ruling (banded with `CM-002-revenue-growth`) or a `G-3` fix. |
+| `CM-R2` | **OPEN** | `peRatio` scope ruling — P/E below `1.5×` scores **90**; "cheap because broken" scores best. |
+| `CM-R3` | **OPEN** | `brandLoyalty` remains RED (0.3 of the quality pillar). |
+| `HC-R1` | **OPEN** | Governed clinical-standing source and tri-state caller. The v3 engine already accepts `'PASS'｜'FAIL'｜null`; what is missing is a v3 caller (none exists) and a governed source. **Not implemented in this revision — see §8.6.** |
+| `HC-R2` | **OPEN** | Closing receivables required by `RECEIVABLE_DAYS`; needs a dataset check at qualification. |
+
+### 8.4 `PA-W11-VER-01` is authored but NOT ENTERED — 4 of 8 entry criteria
+
+Re-derived this revision by `scripts/w11-de-gate.ts`; enforced by `scripts/w11-de-check.ts` (**94 checks, PASS**).
+
+| Entry criterion | State |
+| :--- | :--- |
+| `E-01` acceptance evidence reproduces at digest | **SATISFIED** — `41fedd6f…`, 33/33, 0 OPEN, 0 FAIL |
+| `E-02` A13 manifest reproduces at digest | **SATISFIED** — `78b83cdb…`, 9 entries, 0 barrels |
+| `E-03` `PA-W11-SCORE-01` recorded, ladder equals emitted set | **SATISFIED** |
+| `E-08` gate document, spec and template published | **SATISFIED** |
+| `E-04` candidate frozen by the verifier (SHA + four digests, signed `R-VERIFY`) | **NOT SATISFIED** — `candidate.frozen: false`, no verifier |
+| `E-05` all four roles filled, independence attested | **NOT SATISFIED** — 1 of 4 slots holding, 0 attested |
+| `E-06` `W-R4` observation floor met | **NOT SATISFIED** — floor is hospitality 12 / consumer 12 / healthcare 8 issuers over 2 fiscal years with every band family exercised both sides; **actual: 0 / 0 / 0** |
+| `E-07` every residual requirement has a signed disposition | **NOT SATISFIED** — 0 of 6 signed |
+
+Outcome: **`NOT PASSED — GATE NOT ENTERED`**; engines entered **0 of 3**; verified **0**; registry-eligible **0**; routable **0**.
+
+### 8.5 Seven-step path, current position
+
+| Step | Requirement | Status |
+| :---: | :--- | :--- |
+| 1 | `W-R3` — ratify `PA-W11-A13-V3-MANIFEST` | **CLOSED** (`W11-DD`, Rev 2) |
+| 2 | `W-R6` / `HM-R1` / `CM-R4` | **CLOSED** (`W11-DD`) |
+| 3 | `HC-R3` — healthcare calibration | **CLOSED** (`W11-DD`) |
+| 4 | `CM-R1` / `CM-R2` — consumer scope rulings | **OPEN** |
+| 5 | `W-R1` / `W-R5` | **HALF** — `W-R1` authored but `NOT ENTERED`; `W-R5` OPEN |
+| 6 | `W-R2` — registry event | **OPEN** |
+| 7 | `W-R4` — qualification evidence | **OPEN** — `operatingMetricRecords: 0` |
+
+### 8.6 `HC-R1` — why it is recorded open rather than implemented
+
+`HC-R1` has a code dimension, so it was examined for closure rather than deferred. Two findings, both recorded rather than acted on:
+
+1. **The v3 engine already refuses correctly.** `HealthcareScoreEngineV3.score(metrics, quality: ClinicalQualityStanding)` accepts `'PASS' | 'FAIL' | null`, and `null` means the flag is not governed and the pillar is dropped with renormalisation. The `PA 009` defect — unknown silently becoming a pass — is therefore **already removed inside the engine**. Independent measurement in §2.2 and `W11-DD` confirms the refusal path.
+2. **What remains is a caller requirement, and both files it would touch are protected.** Measured, not assumed: **`HealthcareScoreEngineV3` has no platform caller at all.** The only wired caller is `HealthcareEngine.ts` (`v1.0.0`), which runs `input.qualityFlag === 'FAIL'` and therefore maps "not `FAIL`" — including an absent flag — to `false`. So `HC-R1` is not "migrate one call site"; it is "wire a `v3.0.0` caller and give it a governed standing". Both available edit paths are blocked:
+   - `HealthcareScoreEngineV3.ts` (6,374 B) is one of the nine blobs pinned by `PA-W11-A13-V3-MANIFEST` Revision 2 (`78b83cdb…`) and by `A13_W11_A13_V3_MANIFEST_PINS` (**51 / 51**). Any edit moves the manifest digest and requires a **Revision 3** manifest and a fresh Stage-2 ratification.
+   - `HealthcareEngine.ts` is **byte-identical to the protected baseline `5ca181c7`**, which every `v3.0.0` tranche is required to preserve. Migrating it in place would break that invariant for a `v1.0.0` file.
+
+   Wiring a new `v3.0.0` healthcare caller is registry-and-routing work (`W-R2`/`W-R5`), not readiness work, and it is frozen behind a `Revision 3` manifest either way.
+
+A governed clinical-standing **source** cannot be authored from repository evidence — no primary issuer record here supplies a clinical/regulatory standing, and inventing one would violate the no-fabrication rule. `W11-DF`/`W11-DG`/`W11-DH`/`W11-DI` returned 0 admissible observations for exactly this reason.
+
+**Disposition: `HC-R1` stays OPEN. It is discharged by `W-R4` qualification data plus a Revision 3 manifest — not by a code edit made under certification-readiness scope.** Implementing it now would (a) invalidate the ratified `W-R3` evidence that `E-02` depends on, and (b) manufacture a data source that does not exist.
+
+### 8.7 Verdict — unchanged
+
+| Engine | Certified | Gate | Real-issuer observations | Verdict |
+| :--- | :--- | :--- | ---: | :--- |
+| `sector.hospitality` | `false` | `NOT ENTERED` | 0 (floor 12) | **NOT READY FOR CERTIFICATION** |
+| `sector.consumer` | `false` | `NOT ENTERED` | 0 (floor 12) | **NOT READY FOR CERTIFICATION** |
+| `sector.healthcare` | `false` | `NOT ENTERED` | 0 (floor 8) | **NOT READY FOR CERTIFICATION** |
+
+`certified: false` on all three calibrations · no `EngineRegistryEntryV3` · no `CERTIFIED_ENGINES_V3` · `PA-B4-QUAL-01: NOT PASSED` · gate `NOT PASSED — GATE NOT ENTERED` · `CURRENT_DATASET_SCHEMA = V5` · 70/70 Stage-2 pins · PR **#699** OPEN and unmerged.
+
+**The distance to certification is not acceptance criteria — those are 33/33. It is a verifier, a frozen candidate, 32 real-issuer observations across three engines, six signed residual dispositions, a registry event and a routing rule.** None of those is code that this repository can write for itself.
