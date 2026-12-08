@@ -12,7 +12,9 @@
 
 > **OUTCOME — 2026-12-08.** The `SD-6` Auto row this document found **open** was **decided** by
 > **`PA-W11-SCORE-03`** (see `W11-DV`): six pillar weights `0.22 / 0.18 / 0.20 / 0.20 / 0.10 / 0.10 = 1.00`, with
-> `profitability = 100% AU-004`. The **policy** finding stands and the **`AU-002` blocker finding stands unchanged**
+> `profitability = 100% AU-004`. The **policy** finding stands and the **`AU-002` blocker stands** — though `W11-DW`
+> (2026-12-08) shows the blocker is the **`v2.0.0` activation**, not missing bands, which were approved by
+> `PA-B4-CAL-055`. See `W11-DW` §9.1.
 > — `sector.auto` is still **not** policy-clean, and no implementation authority was granted. Only the `SD-6`
 > methodology row moved.
 >
@@ -167,13 +169,13 @@ What else stands between `AU-007` and implementation?
 | 2 | `SD-6` Auto row (confirm the five unnamed pillar weights) | **OPEN** — this document proposes it |
 | 3 | `G-3.Auto` implementation grant | **OPEN** — no grant exists; `PA-PH-A-18 §21.2` = ZERO |
 | 4 | Auto `v3.0.0` engine + calibration | **ABSENT** — no `*3.0.0*` file under `src/sector-engines/auto/`; `AutoEngine.ts` and `AutoEngineV2.ts` only |
-| 5 | `AU-002` band family (`SD-3`) | **OPEN** — and **not in any scope the user has authorised**; PA 055 approves a correction, not its numbers |
+| 5 | `AU-002` band family (`SD-3`) | **MIS-FRAMED — CORRECTED BY `W11-DW` (2026-12-08).** The bands were **already approved** (`PA-B4-CAL-055`, 2026-12-04) and are already shipped in `automobile-calibration-2.0.0.json`. `AU-002` is **absent** from the packet §6.2 `SD-3` table, so `SD-3` never governed it. The real blocker is the governed **`v2.0.0` activation + mapping transition**. See `W11-DW` §§2, 9. |
 | 6 | `W10`/`W11` wiring + `W05` datasets | **OPEN** — per `PA-PH-A-18 §21.2`'s own register milestone: *"Actual engine clearance still requires `W10`/`W11` wiring and `W05` datasets"* |
 | 7 | A13 manifest / Revision 6 | **PENDING** — would follow implementation, not precede it |
 | 8 | Certification / routing | **NOT CLAIMED** — would remain `PENDING_VERIFICATION`, non-routable, as with `W11-DO`/`W11-DS` |
 
 **Condition 5 is the one the standing request does not anticipate.** Authorising `AU-007` does not make Auto
-"policy-clean", because `AU-002` is a `CONFLICT` needing a `v3.0.0` band set that no decision supplies.
+"policy-clean", because `AU-002` is a `CONFLICT`. **Correction (`W11-DW`, 2026-12-08):** a band set **does** exist — `PA-B4-CAL-055` approved `<60/60–<75/75–<85/≥85` and it is already in the `v2.0.0` calibration. What no decision supplies is the **`v2.0.0` activation** binding `sector.auto` qualification away from frozen `v1.0.0`. The conclusion is unchanged; the reason is more precise.
 
 ---
 

@@ -6,6 +6,13 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DW` (2026-12-08).** `AU-002` was investigated. **Its bands were already approved** by
+> `PA-B4-CAL-055` and are already shipped in `automobile-calibration-2.0.0.json`; it reads `CONFLICT` only because
+> `mapping.ts` is pinned to frozen `v1.0.0`. **`SD-3` is the wrong instrument** — `AU-002` is absent from the
+> packet §6.2 unapproved-bands table. The real blocker is the governed **`v2.0.0` activation + mapping transition**
+> (`PA-B4-QUAL-01`/`PA-B4-VER-01`). **Nothing implemented; `AU-002` still `CONFLICT`, `AU-007` still `UNMAPPED`;
+> two blocked REQUIRED rows remain.** See `W11-DW-SD3-AUTO-AU002-CAPACITY-UTILISATION-BAND-PROPOSAL-2026-12-08.md`.
+>
 > **Update — `W11-DV` (2026-12-08).** **The `SD-6` Auto row is DECIDED.** `PA-W11-SCORE-03`
 > (`IRR-W11-SCORE-03-SD6-AUTO-PILLAR-WEIGHTS-2026-12-08`) approved the six Auto `v3.0.0` top-level pillar weights —
 > `quality 0.22 · growth 0.18 · risk 0.20 · profitability 0.20 · capitalEfficiency 0.10 · valuation 0.10 = 1.00`,
