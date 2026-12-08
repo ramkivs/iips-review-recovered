@@ -6,6 +6,14 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-EA` (2026-12-08).** **Next `G-3` tranche ranked: #6 `sector.utilities::peRatio`**, the smallest
+> remaining item — bands **already approved** (`PA-PH-A-05`, `UM-PE-RATIO`), no evidence corpus needed, one blocking
+> row. **Telecom `TL-006` is second** only because its sector partner `TL-002` needs `EV-1` (0 of 9). **No
+> `UtilitiesEngineV3` exists**, so the tranche needs a **grant** — **requested only, not granted, not assumed.** Also
+> recorded: the governed operator-intake path is **hospitality-only** and fixes its archive under
+> `evidence/real-issuer/`, which conflicts with the no-commit rule — see `W11-EA` Part A. **`AU-002` still
+> `CONFLICT`; no `G-3` or GRA movement.**
+>
 > **Update — `W11-DZ` (2026-12-08).** The Auto `AU_CAPACITY_UTILISATION` evidence attempt **did not produce an
 > admitted dataset**. Disclosures exist (Eicher FY26: capacity ~1.46 mn, production 12,41,256, apparent ~90%
 > utilisation), but **W05 admissibility fails closed** on two counts: the closed `ACQUISITION_METHODS` set forbids
