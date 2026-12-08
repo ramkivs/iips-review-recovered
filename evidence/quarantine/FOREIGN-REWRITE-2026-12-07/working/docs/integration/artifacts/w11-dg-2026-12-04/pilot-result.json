@@ -1,0 +1,54 @@
+{
+  "workItem": "W11-DG",
+  "pilot": "first real hospitality issuer",
+  "assessedAt": "2026-12-08T12:55:14.297Z",
+  "bundle": "evidence/real-issuer/W11-DG-HOSPITALITY-PILOT-2026-12-04",
+  "targetIssuer": {
+    "candidate": "Indian Hotels Company Limited (slot 1 of the W11-DF intake list)",
+    "selectionRationale": "largest listed Indian hospitality issuer by room count and the most likely to disclose occupancy and RevPAR in its results release; it was not selected on the basis of any figure, because no figure was obtainable",
+    "identityVerified": false
+  },
+  "accessBlocked": true,
+  "reachabilityArtifact": "docs/integration/artifacts/w11-dg-2026-12-04/source-reachability.json",
+  "status": "BLOCKED_ACCESS",
+  "findings": [
+    {
+      "code": "PILOT_ACCESS_BLOCKED",
+      "detail": "the reachability probe found no identity source and no issuer-document source; nothing is obtainable"
+    },
+    {
+      "code": "PILOT_NO_IDENTITY",
+      "detail": "no authoritative identity evidence is held"
+    },
+    {
+      "code": "PILOT_NO_DOCUMENTS",
+      "detail": "no source document is archived"
+    }
+  ],
+  "blockers": [
+    "PILOT_ACCESS_BLOCKED: the reachability probe found no identity source and no issuer-document source; nothing is obtainable",
+    "PILOT_NO_IDENTITY: no authoritative identity evidence is held",
+    "PILOT_NO_DOCUMENTS: no source document is archived"
+  ],
+  "received": {
+    "identity": false,
+    "documents": 0,
+    "observation": false
+  },
+  "required": {
+    "documents": [
+      "Annual report, first fiscal year (audited statements + segment note)",
+      "Annual report, second fiscal year (audited statements + segment note)",
+      "Results release or investor presentation disclosing occupancy and RevPAR",
+      "Notes carrying the fee-based income split and the demand-quality mix"
+    ],
+    "fiscalYears": [
+      "FY2025",
+      "FY2026"
+    ]
+  },
+  "auditAgreementPercent": null,
+  "nextStep": "obtain an egress grant for one identity source (GLEIF or MCA) and one document source (issuer IR site, NSE or BSE), then re-run the probe and this assessment",
+  "assurance": "This result is a statement about access, not about the issuer. No document was obtained, no identity was verified, no observation exists, and no fixture was substituted for any of them.",
+  "digest": "806d1555a1d0420eed3e1feafc53a1ebaacbad7328ee3c00f8a9d0c4206b2275"
+}

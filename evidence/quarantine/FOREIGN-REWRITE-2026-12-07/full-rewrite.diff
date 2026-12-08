@@ -1,0 +1,789 @@
+diff --git a/docs/integration/artifacts/w11-dg-2026-12-04/pilot-result.json b/docs/integration/artifacts/w11-dg-2026-12-04/pilot-result.json
+index 340e54eb..eedf62e5 100644
+--- a/docs/integration/artifacts/w11-dg-2026-12-04/pilot-result.json
++++ b/docs/integration/artifacts/w11-dg-2026-12-04/pilot-result.json
+@@ -1,7 +1,7 @@
+ {
+   "workItem": "W11-DG",
+   "pilot": "first real hospitality issuer",
+-  "assessedAt": "2026-12-06T17:43:22.892Z",
++  "assessedAt": "2026-12-08T12:55:14.297Z",
+   "bundle": "evidence/real-issuer/W11-DG-HOSPITALITY-PILOT-2026-12-04",
+   "targetIssuer": {
+     "candidate": "Indian Hotels Company Limited (slot 1 of the W11-DF intake list)",
+@@ -50,5 +50,5 @@
+   "auditAgreementPercent": null,
+   "nextStep": "obtain an egress grant for one identity source (GLEIF or MCA) and one document source (issuer IR site, NSE or BSE), then re-run the probe and this assessment",
+   "assurance": "This result is a statement about access, not about the issuer. No document was obtained, no identity was verified, no observation exists, and no fixture was substituted for any of them.",
+-  "digest": "796f28b5956d91541f034dfae3845a65da9b9de5fd17339c228cea05d10992fa"
++  "digest": "806d1555a1d0420eed3e1feafc53a1ebaacbad7328ee3c00f8a9d0c4206b2275"
+ }
+diff --git a/docs/integration/artifacts/w11-dg-2026-12-04/source-reachability.json b/docs/integration/artifacts/w11-dg-2026-12-04/source-reachability.json
+index cde102e0..f9becc2a 100644
+--- a/docs/integration/artifacts/w11-dg-2026-12-04/source-reachability.json
++++ b/docs/integration/artifacts/w11-dg-2026-12-04/source-reachability.json
+@@ -1,7 +1,7 @@
+ {
+   "workItem": "W11-DG",
+   "probe": "source-reachability",
+-  "measuredAt": "2026-12-06T17:43:22.408Z",
++  "measuredAt": "2026-12-08T12:55:17.337Z",
+   "timeoutMs": 8000,
+   "method": "HTTP GET with redirect:manual, 8 s abort; a status of 000 means no connection (DNS blocked, refused or filtered)",
+   "results": [
+@@ -14,8 +14,8 @@
+       "reachable": true,
+       "httpStatus": 200,
+       "transportError": null,
+-      "elapsedMs": 114,
+-      "checkedAt": "2026-12-06T17:43:20.425Z"
++      "elapsedMs": 130,
++      "checkedAt": "2026-12-08T12:55:14.760Z"
+     },
+     {
+       "id": "CTRL-PYPI",
+@@ -26,8 +26,8 @@
+       "reachable": true,
+       "httpStatus": 200,
+       "transportError": null,
+-      "elapsedMs": 47,
+-      "checkedAt": "2026-12-06T17:43:20.539Z"
++      "elapsedMs": 74,
++      "checkedAt": "2026-12-08T12:55:14.890Z"
+     },
+     {
+       "id": "CTRL-GITHUB",
+@@ -38,8 +38,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+-      "elapsedMs": 8,
+-      "checkedAt": "2026-12-06T17:43:20.586Z"
++      "elapsedMs": 17,
++      "checkedAt": "2026-12-08T12:55:14.964Z"
+     },
+     {
+       "id": "ID-GLEIF-WEB",
+@@ -50,8 +50,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ECONNRESET",
+-      "elapsedMs": 144,
+-      "checkedAt": "2026-12-06T17:43:20.594Z"
++      "elapsedMs": 152,
++      "checkedAt": "2026-12-08T12:55:14.981Z"
+     },
+     {
+       "id": "ID-GLEIF-API",
+@@ -62,8 +62,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ECONNRESET",
+-      "elapsedMs": 4,
+-      "checkedAt": "2026-12-06T17:43:20.738Z"
++      "elapsedMs": 5,
++      "checkedAt": "2026-12-08T12:55:15.133Z"
+     },
+     {
+       "id": "ID-MCA-CIN",
+@@ -74,8 +74,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ECONNRESET",
+-      "elapsedMs": 12,
+-      "checkedAt": "2026-12-06T17:43:20.742Z"
++      "elapsedMs": 240,
++      "checkedAt": "2026-12-08T12:55:15.138Z"
+     },
+     {
+       "id": "DOC-NSE",
+@@ -86,8 +86,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ECONNRESET",
+-      "elapsedMs": 10,
+-      "checkedAt": "2026-12-06T17:43:20.754Z"
++      "elapsedMs": 14,
++      "checkedAt": "2026-12-08T12:55:15.378Z"
+     },
+     {
+       "id": "DOC-BSE",
+@@ -99,7 +99,7 @@
+       "httpStatus": null,
+       "transportError": "ECONNRESET",
+       "elapsedMs": 12,
+-      "checkedAt": "2026-12-06T17:43:20.764Z"
++      "checkedAt": "2026-12-08T12:55:15.392Z"
+     },
+     {
+       "id": "DOC-SEC-EDGAR",
+@@ -110,8 +110,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ECONNRESET",
+-      "elapsedMs": 144,
+-      "checkedAt": "2026-12-06T17:43:20.776Z"
++      "elapsedMs": 13,
++      "checkedAt": "2026-12-08T12:55:15.404Z"
+     },
+     {
+       "id": "DOC-IHCL-IR",
+@@ -122,8 +122,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ENOTFOUND",
+-      "elapsedMs": 5,
+-      "checkedAt": "2026-12-06T17:43:20.920Z"
++      "elapsedMs": 75,
++      "checkedAt": "2026-12-08T12:55:15.417Z"
+     },
+     {
+       "id": "DOC-EIH-IR",
+@@ -134,8 +134,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ECONNRESET",
+-      "elapsedMs": 13,
+-      "checkedAt": "2026-12-06T17:43:20.925Z"
++      "elapsedMs": 81,
++      "checkedAt": "2026-12-08T12:55:15.492Z"
+     },
+     {
+       "id": "DOC-LEMONTREE-IR",
+@@ -146,8 +146,8 @@
+       "reachable": false,
+       "httpStatus": null,
+       "transportError": "ENOTFOUND",
+-      "elapsedMs": 13,
+-      "checkedAt": "2026-12-06T17:43:20.938Z"
++      "elapsedMs": 51,
++      "checkedAt": "2026-12-08T12:55:15.573Z"
+     }
+   ],
+   "summary": {
+@@ -294,5 +294,5 @@
+     }
+   ],
+   "conclusion": "Source access is an environment grant, not a data problem. Until at least one identity source and one issuer-document source answer, identity cannot be verified and no observation can be assembled; the pilot remains NOT STARTED and PA-W11-VER-01 E-06 remains unsatisfied.",
+-  "digest": "e2286b4d9aad978fcebf9387ee86a008144d8c99a82b981d6392e42275e24bfe"
++  "digest": "64965ae5024e78f179c0ffbce4732f1e86ebdcaf28eaa8005b694e4ca1a05b2f"
+ }
+diff --git a/docs/integration/artifacts/w11-di-2026-12-04/evidence-status.json b/docs/integration/artifacts/w11-di-2026-12-04/evidence-status.json
+index 09741956..9429570c 100644
+--- a/docs/integration/artifacts/w11-di-2026-12-04/evidence-status.json
++++ b/docs/integration/artifacts/w11-di-2026-12-04/evidence-status.json
+@@ -4,11 +4,11 @@
+   "requirement": "one genuine hospitality issuer annual report or filing, archived with its bytes and its digest, covering a full fiscal year, stating at least: revenue, EBITDA, net debt, room-nights available and sold, and rooms revenue",
+   "evidenceRoot": "evidence/real-issuer/",
+   "scan": {
+-    "filesUnderRoot": 724,
+-    "bookkeepingFiles": 73,
+-    "primaryFilings": 0,
++    "filesUnderRoot": 741,
++    "bookkeepingFiles": 77,
++    "primaryFilings": 4,
+     "textExtractions": 52,
+-    "other": 599,
++    "other": 608,
+     "hospitalityMarkedFiles": 6,
+     "hospitalityMarkedNonFiling": 6,
+     "hospitalityFilingFiles": 0,
+@@ -55,5 +55,5 @@
+     "unblockedBy": "a human downloading one annual report into evidence/real-issuer/documents/ and recording its SHA-256, per W11-DH",
+     "admissibleObservationsAdded": 0
+   },
+-  "digest": "c741a636ad463ec0d0802111b4c7341d176929b4302cffc7f3fbb56d29d13488"
++  "digest": "a3523cf32f8d18946733365e034c43490193db9897d95f840ed7cd1ae6edd081"
+ }
+diff --git a/docs/integration/artifacts/w11-di-2026-12-04/worked-example.json b/docs/integration/artifacts/w11-di-2026-12-04/worked-example.json
+index bc4af199..60756b2e 100644
+--- a/docs/integration/artifacts/w11-di-2026-12-04/worked-example.json
++++ b/docs/integration/artifacts/w11-di-2026-12-04/worked-example.json
+@@ -453,8 +453,8 @@
+     "sealedBy": "W11-DI worked example (synthetic)",
+     "documentSetDigest": "3b405b57b06ce4491b44f846801561b12b48a0cfa0e46c431fe0179c3b2799db",
+     "extractionSetDigest": "908cd7834b965c33e762d9909b8de4f5b725cd890cdcd5684c6ec31c4bcee46f",
+-    "recordDigest": "adf33b11138d1856c4a90052f6e1a3e66f55451665f26252fe726869e2e5f854",
+-    "provenanceDigest": "847f4b990071d75c0a21ac5c77e8f2333be2d3c731943fdeb77ba5d0849eb96a",
++    "recordDigest": "13638a5d2aa3b5dd302f2cb7f2ee497913f32174d1f784470037b47c721cec38",
++    "provenanceDigest": "53fbd1cb85603dcdc2a81d707ab49cefc92a54aabc182096e3801a75a825160b",
+     "extractions": 9,
+     "derived": 7,
+     "direct": 2,
+@@ -825,6 +825,15 @@
+       },
+       "composite": 75,
+       "notApplicable": [],
++      "verdict": "Buy",
++      "qualifiedVerdict": "Buy",
++      "coverage": {
++        "present": 9,
++        "required": 9,
++        "ratio": 1,
++        "missingFields": []
++      },
++      "absences": [],
+       "inputDigest": "1a891bf620e3c329be59fcfa12cfa8b1939e4a8338ac4a541519eacc833f54e9"
+     },
+     "audit": {
+@@ -835,7 +844,7 @@
+       "agreementPercent": null,
+       "findings": []
+     },
+-    "digest": "adf33b11138d1856c4a90052f6e1a3e66f55451665f26252fe726869e2e5f854"
++    "digest": "13638a5d2aa3b5dd302f2cb7f2ee497913f32174d1f784470037b47c721cec38"
+   },
+   "validation": {
+     "admissible": false,
+@@ -861,5 +870,5 @@
+     "reason": "the source document is a synthetic self-test fixture; validateObservation rejects the record with SYNTHETIC_RECORD and nothing else, which is exactly the intended result",
+     "admissibleObservationsAdded": 0
+   },
+-  "digest": "d4d0d8e2fc17e26aa8f273f72938bc0218185680fb6eef939f08712c1201de32"
++  "digest": "0c8cc0f4707e082c905b0c9395a991de8c3b50411625a0fd6cbd68fb223f6669"
+ }
+diff --git a/docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json b/docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json
+index 40b44608..a1c49938 100644
+--- a/docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json
++++ b/docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json
+@@ -77,8 +77,8 @@
+     }
+   },
+   "externalVerification": {
+-    "status": "PERFORMED_VIA_GLEIF",
+-    "reason": "The four originally supplied sources remain unreachable. External corroboration was instead obtained from the GLEIF Golden Copy LEI record, archived with its SHA-256 under sources/gleif/.",
++    "status": "NOT_PERFORMED",
++    "reason": "every supplied source failed at the TLS connect with ECONNRESET; control hosts returned HTTP 200 in the same run",
+     "sources": [
+       {
+         "id": "SRC-1",
+@@ -129,25 +129,16 @@
+         "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+       }
+     ],
+-    "consequence": "LEI <-> legal name and LEI <-> CIN are now corroborated by a published, dated, hashed registry record. LEI <-> ISIN remains unverified. The corroboration is the managing LOU's assertion, published by GLEIF, that it validated the LEI against the MCA using CIN L74999MH1902PLC000183. It is NOT independent MCA verification and NOT independent corroboration of Bloomberg.",
+-    "gleifRecord": {
+-      "sourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+-      "archivePath": "evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif/33580076CH5SBY5HWA22.gleif-lei-record.2026-12-07.json",
+-      "sha256": "a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914",
+-      "bytes": 3094,
+-      "retrievedAt": "2026-12-07",
+-      "goldenCopyPublishDate": "2026-12-07",
+-      "custody": "CUSTODY_VERIFIED"
+-    }
++    "consequence": "LEI ↔ legal name, LEI ↔ CIN and LEI ↔ ISIN are UNVERIFIED against any registrar or issuer-controlled page"
+   },
+   "crossReference": {
+     "cinMatchesFiling": true,
+     "isinMatchesFiling": true,
+     "nameMatchesFiling": true,
+     "leiMatchesFiling": false,
+-    "leiBindsToCin": true,
++    "leiBindsToCin": false,
+     "leiBindsToIsin": false,
+-    "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is not printed anywhere in that filing. The LEI is now bound to the CIN by an external registry record (GLEIF Golden Copy 2026-12-07, LOU 335800FVH4MOKZS9VH40), whose validation authority is the MCA (RA000394). That binding rests on the LOU's assertion, not on a second validation of the LOU by GLEIF and not on a direct read of the MCA register."
++    "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is a well-formed identifier supplied by the operator and is not corroborated by anything retrieved; no source obtained co-prints it with the CIN or ISIN."
+   },
+   "governedIdentity": {
+     "issuer": {
+@@ -157,9 +148,9 @@
+       "businessModel": "owned",
+       "reportingCurrency": "INR",
+       "lei": "33580076CH5SBY5HWA22",
+-      "leiSourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+-      "leiVerifiedAt": "2026-12-07",
+-      "leiVerifiedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy record, LOU 335800FVH4MOKZS9VH40, archived with SHA-256",
++      "leiSourceUrl": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
++      "leiVerifiedAt": "2026-12-04",
++      "leiVerifiedBy": "W11-DJ-IDENTITY-02 — operator-supplied identifier, source NOT independently retrieved",
+       "cin": "L74999MH1902PLC000183",
+       "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
+       "identitySourceIntakeId": "IHCL-IAR-FY2026"
+@@ -185,14 +176,12 @@
+     "protocol": "unmodified W11-DH validateIntake + validateIntakeIssuer",
+     "status": "ACCEPTED",
+     "counts": {
+-      "received": 1,
+-      "accepted": 1,
++      "received": 2,
++      "accepted": 2,
+       "rejected": 0
+     },
+-    "readyForObservation": false,
+-    "missingFiscalYears": [
+-      "FY2025"
+-    ],
++    "readyForObservation": true,
++    "missingFiscalYears": [],
+     "documentDecisions": [
+       {
+         "intakeId": "IHCL-IAR-FY2026",
+@@ -203,6 +192,16 @@
+         "severities": [
+           "WARN"
+         ]
++      },
++      {
++        "intakeId": "IHCL-IAR-FY2025",
++        "accepted": true,
++        "codes": [
++          "DECLARATION_NOT_ATTRIBUTED"
++        ],
++        "severities": [
++          "WARN"
++        ]
+       }
+     ],
+     "issuerFindings": [],
+@@ -214,20 +213,6 @@
+       ],
+       "after": [],
+       "resolved": true
+-    },
+-    "current": {
+-      "date": "2026-12-07",
+-      "workItem": "W11-DJ-IDENTITY-05",
+-      "status": "ACCEPTED",
+-      "counts": {
+-        "received": 2,
+-        "accepted": 2,
+-        "rejected": 0
+-      },
+-      "readyForObservation": true,
+-      "missingFiscalYears": [],
+-      "issuerFindings": [],
+-      "note": "The intakeRerun block above is the IDENTITY-02 snapshot and is preserved unedited. This block records the state after the FY2025 annual report was added."
+     }
+   },
+   "statusByQuestion": [
+@@ -235,7 +220,7 @@
+       "question": "Is the entity the documents say it is?",
+       "answer": "ESTABLISHED",
+       "basis": "legal name, CIN and ISIN all verified against the archived filing; LEI is well-formed",
+-      "doesNotMean": "that the LEI belongs to this entity on the authority of the MCA directly. The LEI-to-CIN binding is now externally corroborated by a registry record, but that record carries the LOU's assertion, not an MCA attestation."
++      "doesNotMean": "that the LEI belongs to this entity, which no retrieved source confirms"
+     },
+     {
+       "question": "Is the LEI verified against a registrar?",
+@@ -260,77 +245,40 @@
+     {
+       "id": "BLOCKER-IDENTITY-01",
+       "what": "the LEI is not externally corroborated",
+-      "detail": "A registrar record was retrieved: the GLEIF Golden Copy LEI record for 33580076CH5SBY5HWA22, 3094 bytes, SHA-256 a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914, archived under sources/gleif/. It binds the LEI to CIN L74999MH1902PLC000183 with corroborationLevel FULLY_CORROBORATED. The connection no longer rests on the operator.",
++      "detail": "no registrar record was retrieved, so the connection between the LEI and the legal name rests on the operator, not on a verifiable source. W11-DH accepts that shape; it does not claim to have checked it",
+       "clears": "one download from lei.bloomberg.com or api.gleif.org, archived under sources/ with its SHA-256",
+-      "severity": "HIGH",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy LEI record archived byte-for-byte with verified custody",
+-      "residualLimitation": "FULLY_CORROBORATED is the managing LOU's assertion about its own validation against the MCA. GLEIF publishes it and does not re-perform it. No MCA record was retrieved directly, so \"the MCA confirmed this\" is not established — only \"the LOU asserts it validated against the MCA\"."
++      "severity": "HIGH"
+     },
+     {
+       "id": "BLOCKER-EVIDENCE-01",
+       "what": "the second fiscal year is absent",
+-      "detail": "The second fiscal year is present. IHCL-IAR-FY2025 (43,663,104 bytes, SHA-256 478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d) covers 2024-04-01 to 2025-03-31 and is accepted alongside IHCL-IAR-FY2026. The intake now reports ACCEPTED 2/2/0 with readyForObservation true and no missing fiscal year.",
++      "detail": "one annual report covers FY2026 only; readyForObservation is false by design until FY2025 arrives",
+       "clears": "the FY2025 integrated annual report, same route as FY2026",
+-      "severity": "HIGH",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-IDENTITY-05 — the IHCL Integrated Annual Report FY2024-25 PDF archived as ISSUER_PRIMARY / PRIMARY_BYTES and admitted by the unmodified intake",
+-      "residualLimitation": "readyForObservation true means the intake is satisfied, not that the engine can produce a full nine-input assessment. BLOCKER-OBSERVATION-01 remains open: IHCL discloses occupancy, RevPAR and RevPAR growth but not gopMargin, ROIC or demandQualityMix, and debtEbitda is INCOMPUTABLE on a net-cash balance sheet."
++      "severity": "HIGH"
+     },
+     {
+       "id": "BLOCKER-OBSERVATION-01",
+       "what": "three of nine engine inputs are supplied",
+-      "detail": "Three methodology changes were approved and implemented: an absence register naming the pillar, the missing input, the basis actually used and the weight that was renormalised away; an explicit input-coverage block; and a qualified verdict that cannot be read as full coverage. A net-cash balance sheet is now a valid observation (NET_CASH_POSITION) instead of an out-of-range error. No scoring weight or calibration band was changed.",
++      "detail": "occupancy, revpar and revparGrowth are extractable on a standalone basis; gopMargin, demandQualityMix, debtEbitda and roic are not disclosed at all, and ebitdaMargin and feeMix cannot be mapped without a definitional choice",
+       "clears": "a governance decision on proxies, or acceptance that some issuers yield fewer than nine inputs",
+-      "severity": "HIGH",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-OBSERVATION-01 — the absence register, input coverage and the qualified verdict make a six-of-nine observation legible without pretending it is a nine-of-nine one",
+-      "disposition": "Six of nine inputs are now representable from the filing: occupancy 78%, RevPAR ₹14,390, RevPAR growth 8%, EBITDA margin 34.87% and ROIC 12.64% derived, and net debt/EBITDA −0.512x as net cash. GOP margin, fee mix and demand quality mix remain genuinely unavailable and are declared, not approximated."
++      "severity": "HIGH"
+     },
+     {
+       "id": "BLOCKER-OBSERVATION-02",
+       "what": "no observation record exists",
+-      "detail": "The record IHCL-FY2026-OBSERVATION-01 sealed with 0 findings, 6 extractions (3 direct, 3 derived), validateObservation admissible:true with 0 issues, dataQualityIssues 0, and auditSeal passed at 100% agreement with digests reproducing. Composite 79.8, verdict Buy, qualified \"Buy (PARTIAL: 6/9 inputs)\".",
++      "detail": "identity being established does not create an observation, and no record was written",
+       "clears": "not applicable by design for this work item",
+-      "severity": "INFO",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-OBSERVATION-01 — observation record IHCL-FY2026-OBSERVATION-01 sealed, validated and audited",
+-      "disposition": "The record is admissible as a PARTIAL observation. It is not certified, not admitted to any engine, and its verdict is qualified by construction."
++      "severity": "INFO"
+     }
+   ],
+   "determination": {
+     "identityVerifiedInternal": true,
+-    "identityVerifiedExternal": true,
++    "identityVerifiedExternal": false,
+     "issuerAcceptedByIntake": true,
+-    "observationQualified": true,
++    "observationQualified": false,
+     "certified": false,
+-    "admissibleObservationsAdded": 1,
+-    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Seven of nine engine inputs are now representable: feeMix was captured from the standalone summary table on p.62, where the fee numerator and its revenue denominator are two lines of the same table, so the ratio mixes no perimeters. Two required inputs remain genuinely absent (gopMargin, demandQualityMix), so the qualified verdict is PARTIAL and no band name is carried: the composite 77.8 and its raw band Buy are retained separately for transparency. The observation is admissible as partial and is NOT certified, not admitted to any engine.",
+-    "observation": {
+-      "recordId": "IHCL-FY2026-OBSERVATION-01",
+-      "artifact": "docs/integration/artifacts/w11-dj-observation-01-2026-12-07/observation.json",
+-      "admissible": true,
+-      "partial": true,
+-      "coverage": "7/9",
+-      "composite": 77.8,
+-      "verdict": "Buy",
+-      "qualifiedVerdict": "PARTIAL",
+-      "auditAgreementPercent": 100,
+-      "rawBandedVerdict": "Buy",
+-      "capturedOnReview": {
+-        "field": "feeMix",
+-        "value": 11.9752,
+-        "method": "DERIVED (feeBasedRevenue ÷ totalRevenue)",
+-        "numerator": "Management & Reimbursable Fees ₹644.21 crore",
+-        "denominator": "Revenue from Operations ₹5,379.55 crore",
+-        "basis": "both lines from the same standalone summary table, p.62",
+-        "score": 40
+-      }
+-    }
++    "admissibleObservationsAdded": 0,
++    "headline": "identity is established from the issuer's own filing and the LEI is well-formed, but the LEI is not externally corroborated; the issuer is accepted by the intake and is not observation-qualified or certified"
+   },
+-  "digest": "b6743aee695b701b8dd886d09fe025ab84c410fb2e56993d65f56bf7e16fd7cd"
++  "digest": "527b5c1df6a0f161a3acceb9631371ba97292db26b2300f6370f8838fe9d0228"
+ }
+diff --git a/evidence/real-issuer/W11-DJ-IDENTITY-02/identity-verification.json b/evidence/real-issuer/W11-DJ-IDENTITY-02/identity-verification.json
+index 40b44608..a1c49938 100644
+--- a/evidence/real-issuer/W11-DJ-IDENTITY-02/identity-verification.json
++++ b/evidence/real-issuer/W11-DJ-IDENTITY-02/identity-verification.json
+@@ -77,8 +77,8 @@
+     }
+   },
+   "externalVerification": {
+-    "status": "PERFORMED_VIA_GLEIF",
+-    "reason": "The four originally supplied sources remain unreachable. External corroboration was instead obtained from the GLEIF Golden Copy LEI record, archived with its SHA-256 under sources/gleif/.",
++    "status": "NOT_PERFORMED",
++    "reason": "every supplied source failed at the TLS connect with ECONNRESET; control hosts returned HTTP 200 in the same run",
+     "sources": [
+       {
+         "id": "SRC-1",
+@@ -129,25 +129,16 @@
+         "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+       }
+     ],
+-    "consequence": "LEI <-> legal name and LEI <-> CIN are now corroborated by a published, dated, hashed registry record. LEI <-> ISIN remains unverified. The corroboration is the managing LOU's assertion, published by GLEIF, that it validated the LEI against the MCA using CIN L74999MH1902PLC000183. It is NOT independent MCA verification and NOT independent corroboration of Bloomberg.",
+-    "gleifRecord": {
+-      "sourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+-      "archivePath": "evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif/33580076CH5SBY5HWA22.gleif-lei-record.2026-12-07.json",
+-      "sha256": "a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914",
+-      "bytes": 3094,
+-      "retrievedAt": "2026-12-07",
+-      "goldenCopyPublishDate": "2026-12-07",
+-      "custody": "CUSTODY_VERIFIED"
+-    }
++    "consequence": "LEI ↔ legal name, LEI ↔ CIN and LEI ↔ ISIN are UNVERIFIED against any registrar or issuer-controlled page"
+   },
+   "crossReference": {
+     "cinMatchesFiling": true,
+     "isinMatchesFiling": true,
+     "nameMatchesFiling": true,
+     "leiMatchesFiling": false,
+-    "leiBindsToCin": true,
++    "leiBindsToCin": false,
+     "leiBindsToIsin": false,
+-    "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is not printed anywhere in that filing. The LEI is now bound to the CIN by an external registry record (GLEIF Golden Copy 2026-12-07, LOU 335800FVH4MOKZS9VH40), whose validation authority is the MCA (RA000394). That binding rests on the LOU's assertion, not on a second validation of the LOU by GLEIF and not on a direct read of the MCA register."
++    "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is a well-formed identifier supplied by the operator and is not corroborated by anything retrieved; no source obtained co-prints it with the CIN or ISIN."
+   },
+   "governedIdentity": {
+     "issuer": {
+@@ -157,9 +148,9 @@
+       "businessModel": "owned",
+       "reportingCurrency": "INR",
+       "lei": "33580076CH5SBY5HWA22",
+-      "leiSourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+-      "leiVerifiedAt": "2026-12-07",
+-      "leiVerifiedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy record, LOU 335800FVH4MOKZS9VH40, archived with SHA-256",
++      "leiSourceUrl": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
++      "leiVerifiedAt": "2026-12-04",
++      "leiVerifiedBy": "W11-DJ-IDENTITY-02 — operator-supplied identifier, source NOT independently retrieved",
+       "cin": "L74999MH1902PLC000183",
+       "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
+       "identitySourceIntakeId": "IHCL-IAR-FY2026"
+@@ -185,14 +176,12 @@
+     "protocol": "unmodified W11-DH validateIntake + validateIntakeIssuer",
+     "status": "ACCEPTED",
+     "counts": {
+-      "received": 1,
+-      "accepted": 1,
++      "received": 2,
++      "accepted": 2,
+       "rejected": 0
+     },
+-    "readyForObservation": false,
+-    "missingFiscalYears": [
+-      "FY2025"
+-    ],
++    "readyForObservation": true,
++    "missingFiscalYears": [],
+     "documentDecisions": [
+       {
+         "intakeId": "IHCL-IAR-FY2026",
+@@ -203,6 +192,16 @@
+         "severities": [
+           "WARN"
+         ]
++      },
++      {
++        "intakeId": "IHCL-IAR-FY2025",
++        "accepted": true,
++        "codes": [
++          "DECLARATION_NOT_ATTRIBUTED"
++        ],
++        "severities": [
++          "WARN"
++        ]
+       }
+     ],
+     "issuerFindings": [],
+@@ -214,20 +213,6 @@
+       ],
+       "after": [],
+       "resolved": true
+-    },
+-    "current": {
+-      "date": "2026-12-07",
+-      "workItem": "W11-DJ-IDENTITY-05",
+-      "status": "ACCEPTED",
+-      "counts": {
+-        "received": 2,
+-        "accepted": 2,
+-        "rejected": 0
+-      },
+-      "readyForObservation": true,
+-      "missingFiscalYears": [],
+-      "issuerFindings": [],
+-      "note": "The intakeRerun block above is the IDENTITY-02 snapshot and is preserved unedited. This block records the state after the FY2025 annual report was added."
+     }
+   },
+   "statusByQuestion": [
+@@ -235,7 +220,7 @@
+       "question": "Is the entity the documents say it is?",
+       "answer": "ESTABLISHED",
+       "basis": "legal name, CIN and ISIN all verified against the archived filing; LEI is well-formed",
+-      "doesNotMean": "that the LEI belongs to this entity on the authority of the MCA directly. The LEI-to-CIN binding is now externally corroborated by a registry record, but that record carries the LOU's assertion, not an MCA attestation."
++      "doesNotMean": "that the LEI belongs to this entity, which no retrieved source confirms"
+     },
+     {
+       "question": "Is the LEI verified against a registrar?",
+@@ -260,77 +245,40 @@
+     {
+       "id": "BLOCKER-IDENTITY-01",
+       "what": "the LEI is not externally corroborated",
+-      "detail": "A registrar record was retrieved: the GLEIF Golden Copy LEI record for 33580076CH5SBY5HWA22, 3094 bytes, SHA-256 a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914, archived under sources/gleif/. It binds the LEI to CIN L74999MH1902PLC000183 with corroborationLevel FULLY_CORROBORATED. The connection no longer rests on the operator.",
++      "detail": "no registrar record was retrieved, so the connection between the LEI and the legal name rests on the operator, not on a verifiable source. W11-DH accepts that shape; it does not claim to have checked it",
+       "clears": "one download from lei.bloomberg.com or api.gleif.org, archived under sources/ with its SHA-256",
+-      "severity": "HIGH",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy LEI record archived byte-for-byte with verified custody",
+-      "residualLimitation": "FULLY_CORROBORATED is the managing LOU's assertion about its own validation against the MCA. GLEIF publishes it and does not re-perform it. No MCA record was retrieved directly, so \"the MCA confirmed this\" is not established — only \"the LOU asserts it validated against the MCA\"."
++      "severity": "HIGH"
+     },
+     {
+       "id": "BLOCKER-EVIDENCE-01",
+       "what": "the second fiscal year is absent",
+-      "detail": "The second fiscal year is present. IHCL-IAR-FY2025 (43,663,104 bytes, SHA-256 478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d) covers 2024-04-01 to 2025-03-31 and is accepted alongside IHCL-IAR-FY2026. The intake now reports ACCEPTED 2/2/0 with readyForObservation true and no missing fiscal year.",
++      "detail": "one annual report covers FY2026 only; readyForObservation is false by design until FY2025 arrives",
+       "clears": "the FY2025 integrated annual report, same route as FY2026",
+-      "severity": "HIGH",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-IDENTITY-05 — the IHCL Integrated Annual Report FY2024-25 PDF archived as ISSUER_PRIMARY / PRIMARY_BYTES and admitted by the unmodified intake",
+-      "residualLimitation": "readyForObservation true means the intake is satisfied, not that the engine can produce a full nine-input assessment. BLOCKER-OBSERVATION-01 remains open: IHCL discloses occupancy, RevPAR and RevPAR growth but not gopMargin, ROIC or demandQualityMix, and debtEbitda is INCOMPUTABLE on a net-cash balance sheet."
++      "severity": "HIGH"
+     },
+     {
+       "id": "BLOCKER-OBSERVATION-01",
+       "what": "three of nine engine inputs are supplied",
+-      "detail": "Three methodology changes were approved and implemented: an absence register naming the pillar, the missing input, the basis actually used and the weight that was renormalised away; an explicit input-coverage block; and a qualified verdict that cannot be read as full coverage. A net-cash balance sheet is now a valid observation (NET_CASH_POSITION) instead of an out-of-range error. No scoring weight or calibration band was changed.",
++      "detail": "occupancy, revpar and revparGrowth are extractable on a standalone basis; gopMargin, demandQualityMix, debtEbitda and roic are not disclosed at all, and ebitdaMargin and feeMix cannot be mapped without a definitional choice",
+       "clears": "a governance decision on proxies, or acceptance that some issuers yield fewer than nine inputs",
+-      "severity": "HIGH",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-OBSERVATION-01 — the absence register, input coverage and the qualified verdict make a six-of-nine observation legible without pretending it is a nine-of-nine one",
+-      "disposition": "Six of nine inputs are now representable from the filing: occupancy 78%, RevPAR ₹14,390, RevPAR growth 8%, EBITDA margin 34.87% and ROIC 12.64% derived, and net debt/EBITDA −0.512x as net cash. GOP margin, fee mix and demand quality mix remain genuinely unavailable and are declared, not approximated."
++      "severity": "HIGH"
+     },
+     {
+       "id": "BLOCKER-OBSERVATION-02",
+       "what": "no observation record exists",
+-      "detail": "The record IHCL-FY2026-OBSERVATION-01 sealed with 0 findings, 6 extractions (3 direct, 3 derived), validateObservation admissible:true with 0 issues, dataQualityIssues 0, and auditSeal passed at 100% agreement with digests reproducing. Composite 79.8, verdict Buy, qualified \"Buy (PARTIAL: 6/9 inputs)\".",
++      "detail": "identity being established does not create an observation, and no record was written",
+       "clears": "not applicable by design for this work item",
+-      "severity": "INFO",
+-      "status": "CLOSED",
+-      "closedOn": "2026-12-07",
+-      "closedBy": "W11-DJ-OBSERVATION-01 — observation record IHCL-FY2026-OBSERVATION-01 sealed, validated and audited",
+-      "disposition": "The record is admissible as a PARTIAL observation. It is not certified, not admitted to any engine, and its verdict is qualified by construction."
++      "severity": "INFO"
+     }
+   ],
+   "determination": {
+     "identityVerifiedInternal": true,
+-    "identityVerifiedExternal": true,
++    "identityVerifiedExternal": false,
+     "issuerAcceptedByIntake": true,
+-    "observationQualified": true,
++    "observationQualified": false,
+     "certified": false,
+-    "admissibleObservationsAdded": 1,
+-    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Seven of nine engine inputs are now representable: feeMix was captured from the standalone summary table on p.62, where the fee numerator and its revenue denominator are two lines of the same table, so the ratio mixes no perimeters. Two required inputs remain genuinely absent (gopMargin, demandQualityMix), so the qualified verdict is PARTIAL and no band name is carried: the composite 77.8 and its raw band Buy are retained separately for transparency. The observation is admissible as partial and is NOT certified, not admitted to any engine.",
+-    "observation": {
+-      "recordId": "IHCL-FY2026-OBSERVATION-01",
+-      "artifact": "docs/integration/artifacts/w11-dj-observation-01-2026-12-07/observation.json",
+-      "admissible": true,
+-      "partial": true,
+-      "coverage": "7/9",
+-      "composite": 77.8,
+-      "verdict": "Buy",
+-      "qualifiedVerdict": "PARTIAL",
+-      "auditAgreementPercent": 100,
+-      "rawBandedVerdict": "Buy",
+-      "capturedOnReview": {
+-        "field": "feeMix",
+-        "value": 11.9752,
+-        "method": "DERIVED (feeBasedRevenue ÷ totalRevenue)",
+-        "numerator": "Management & Reimbursable Fees ₹644.21 crore",
+-        "denominator": "Revenue from Operations ₹5,379.55 crore",
+-        "basis": "both lines from the same standalone summary table, p.62",
+-        "score": 40
+-      }
+-    }
++    "admissibleObservationsAdded": 0,
++    "headline": "identity is established from the issuer's own filing and the LEI is well-formed, but the LEI is not externally corroborated; the issuer is accepted by the intake and is not observation-qualified or certified"
+   },
+-  "digest": "b6743aee695b701b8dd886d09fe025ab84c410fb2e56993d65f56bf7e16fd7cd"
++  "digest": "527b5c1df6a0f161a3acceb9631371ba97292db26b2300f6370f8838fe9d0228"
+ }
+diff --git a/evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json b/evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json
+index 97e499c6..0f0321b3 100644
+--- a/evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json
++++ b/evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json
+@@ -12,7 +12,7 @@
+     "lei": "33580076CH5SBY5HWA22",
+     "leiSourceUrl": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
+     "leiVerifiedAt": "2026-12-04",
+-    "leiVerifiedBy": "W11-DJ-IDENTITY-02 \u2014 operator-supplied identifier, source NOT independently retrieved",
++    "leiVerifiedBy": "W11-DJ-IDENTITY-02 — operator-supplied identifier, source NOT independently retrieved",
+     "cin": "L74999MH1902PLC000183",
+     "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
+     "identitySourceIntakeId": "IHCL-IAR-FY2026"
+diff --git a/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-LEASED-CAPITAL-NA-FY2025.json b/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-LEASED-CAPITAL-NA-FY2025.json
+index 669361ba..e1c401b3 100644
+--- a/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-LEASED-CAPITAL-NA-FY2025.json
++++ b/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-LEASED-CAPITAL-NA-FY2025.json
+@@ -226,6 +226,26 @@
+     "notApplicable": [
+       "capital-risk"
+     ],
++    "verdict": "Strong Buy",
++    "qualifiedVerdict": "PARTIAL",
++    "coverage": {
++      "present": 7,
++      "required": 9,
++      "ratio": 0.7777777777777778,
++      "missingFields": [
++        "debtEbitda",
++        "roic"
++      ]
++    },
++    "absences": [
++      {
++        "pillar": "capital-risk",
++        "missingInput": "debtEbitda",
++        "basisUsed": [],
++        "expectedWeight": 0.7,
++        "reason": "NOT_REPORTED"
++      }
++    ],
+     "inputDigest": "f7cdd60fe1807ca76ed298c7fc20d91c8a733111fafdd00b6248f73339327991"
+   },
+   "audit": {
+@@ -236,5 +256,5 @@
+     "agreementPercent": null,
+     "findings": []
+   },
+-  "digest": "de11072dddd6d4a62179104a47b3be62185c83558843f0d6c7083dad09236994"
++  "digest": "3fd3e26adc9793e0cf6677e3ae06d9167c3b616f63c16c9b93d8daae010b301a"
+ }
+diff --git a/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-MANAGED-RENORMALISED-FY2026.json b/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-MANAGED-RENORMALISED-FY2026.json
+index 0692b66c..5bae0866 100644
+--- a/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-MANAGED-RENORMALISED-FY2026.json
++++ b/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-MANAGED-RENORMALISED-FY2026.json
+@@ -219,6 +219,27 @@
+     },
+     "composite": 45.3,
+     "notApplicable": [],
++    "verdict": "Watch",
++    "qualifiedVerdict": "PARTIAL",
++    "coverage": {
++      "present": 8,
++      "required": 9,
++      "ratio": 0.8888888888888888,
++      "missingFields": [
++        "demandQualityMix"
++      ]
++    },
++    "absences": [
++      {
++        "pillar": "demand-revpar",
++        "missingInput": "demandQualityMix",
++        "basisUsed": [
++          "revpar"
++        ],
++        "expectedWeight": 0.3,
++        "reason": "NOT_REPORTED"
++      }
++    ],
+     "inputDigest": "72307c1eff736040d5b7b5c756df6bd62e3c1f97740db037eaa8d0bec9fc31d6"
+   },
+   "audit": {
+@@ -229,5 +250,5 @@
+     "agreementPercent": null,
+     "findings": []
+   },
+-  "digest": "750705ceb8360c52e1c93a06d290a96fd92072d91b4503f292af99e84510e4ad"
++  "digest": "490824215207cc6520aa130896e2c256d704ffd92074914eea232992e70e4517"
+ }
+diff --git a/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-OWNED-FULL-FY2026.json b/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-OWNED-FULL-FY2026.json
+index a78b338f..c7d6f09a 100644
+--- a/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-OWNED-FULL-FY2026.json
++++ b/iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-OWNED-FULL-FY2026.json
+@@ -213,6 +213,15 @@
+     },
+     "composite": 75,
+     "notApplicable": [],
++    "verdict": "Buy",
++    "qualifiedVerdict": "Buy",
++    "coverage": {
++      "present": 9,
++      "required": 9,
++      "ratio": 1,
++      "missingFields": []
++    },
++    "absences": [],
+     "inputDigest": "fa2763cb5f1a6d18bd48e229f8fb23cd1512c2400f2ac6581d4afead9b377fd7"
+   },
+   "audit": {
+@@ -223,5 +232,5 @@
+     "agreementPercent": null,
+     "findings": []
+   },
+-  "digest": "d7b7246cde78a316e5da23c9723cf5af44adbb9b767c67ed809f1d8d5a57af6f"
++  "digest": "a8214bccbfcde89cc2a6f4aaf0c13d4c5cee5510fa76c0989923d20f46821369"
+ }

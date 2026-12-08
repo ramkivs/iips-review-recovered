@@ -1,0 +1,298 @@
+{
+  "workItem": "W11-DG",
+  "probe": "source-reachability",
+  "measuredAt": "2026-12-08T12:55:17.337Z",
+  "timeoutMs": 8000,
+  "method": "HTTP GET with redirect:manual, 8 s abort; a status of 000 means no connection (DNS blocked, refused or filtered)",
+  "results": [
+    {
+      "id": "CTRL-NPM",
+      "sourceClass": "CONTROL",
+      "organisation": "npm registry",
+      "url": "https://registry.npmjs.org/-/ping",
+      "wouldProvide": "control: the environment permits this host",
+      "reachable": true,
+      "httpStatus": 200,
+      "transportError": null,
+      "elapsedMs": 130,
+      "checkedAt": "2026-12-08T12:55:14.760Z"
+    },
+    {
+      "id": "CTRL-PYPI",
+      "sourceClass": "CONTROL",
+      "organisation": "PyPI",
+      "url": "https://pypi.org/simple/",
+      "wouldProvide": "control: the environment permits this host",
+      "reachable": true,
+      "httpStatus": 200,
+      "transportError": null,
+      "elapsedMs": 74,
+      "checkedAt": "2026-12-08T12:55:14.890Z"
+    },
+    {
+      "id": "CTRL-GITHUB",
+      "sourceClass": "CONTROL",
+      "organisation": "GitHub",
+      "url": "https://api.github.com/rate_limit",
+      "wouldProvide": "control: the environment permits this host",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+      "elapsedMs": 17,
+      "checkedAt": "2026-12-08T12:55:14.964Z"
+    },
+    {
+      "id": "ID-GLEIF-WEB",
+      "sourceClass": "IDENTITY",
+      "organisation": "GLEIF",
+      "url": "https://www.gleif.org/en/lei/search",
+      "wouldProvide": "authoritative LEI lookup for issuer identity verification",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ECONNRESET",
+      "elapsedMs": 152,
+      "checkedAt": "2026-12-08T12:55:14.981Z"
+    },
+    {
+      "id": "ID-GLEIF-API",
+      "sourceClass": "IDENTITY",
+      "organisation": "GLEIF",
+      "url": "https://api.gleif.org/api/v1/lei-records?page[size]=1",
+      "wouldProvide": "machine-readable LEI record: legal name, registered address, status, jurisdiction",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ECONNRESET",
+      "elapsedMs": 5,
+      "checkedAt": "2026-12-08T12:55:15.133Z"
+    },
+    {
+      "id": "ID-MCA-CIN",
+      "sourceClass": "IDENTITY",
+      "organisation": "Ministry of Corporate Affairs (MCA)",
+      "url": "https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html",
+      "wouldProvide": "CIN master data: incorporation, registered office, status",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ECONNRESET",
+      "elapsedMs": 240,
+      "checkedAt": "2026-12-08T12:55:15.138Z"
+    },
+    {
+      "id": "DOC-NSE",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "organisation": "National Stock Exchange of India",
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-annual-reports",
+      "wouldProvide": "listed-company annual reports and results releases (primary regulator-adjacent archive)",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ECONNRESET",
+      "elapsedMs": 14,
+      "checkedAt": "2026-12-08T12:55:15.378Z"
+    },
+    {
+      "id": "DOC-BSE",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "organisation": "BSE India",
+      "url": "https://www.bseindia.com/corporates/ann.html",
+      "wouldProvide": "corporate announcements, annual reports, results releases",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ECONNRESET",
+      "elapsedMs": 12,
+      "checkedAt": "2026-12-08T12:55:15.392Z"
+    },
+    {
+      "id": "DOC-SEC-EDGAR",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "organisation": "US SEC EDGAR",
+      "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany",
+      "wouldProvide": "primary filings for issuers with US listings (20-F/6-K)",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ECONNRESET",
+      "elapsedMs": 13,
+      "checkedAt": "2026-12-08T12:55:15.404Z"
+    },
+    {
+      "id": "DOC-IHCL-IR",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "organisation": "Indian Hotels Company — investor relations",
+      "url": "https://www.indianhotels.com/investors/",
+      "wouldProvide": "issuer-primary annual reports, results releases, investor presentations",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ENOTFOUND",
+      "elapsedMs": 75,
+      "checkedAt": "2026-12-08T12:55:15.417Z"
+    },
+    {
+      "id": "DOC-EIH-IR",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "organisation": "EIH Limited — investor relations",
+      "url": "https://www.eihltd.com/investors",
+      "wouldProvide": "issuer-primary annual reports and results releases",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ECONNRESET",
+      "elapsedMs": 81,
+      "checkedAt": "2026-12-08T12:55:15.492Z"
+    },
+    {
+      "id": "DOC-LEMONTREE-IR",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "organisation": "Lemon Tree Hotels — investor relations",
+      "url": "https://www.lemon-tree-hotels.com/investors/",
+      "wouldProvide": "issuer-primary annual reports and results releases",
+      "reachable": false,
+      "httpStatus": null,
+      "transportError": "ENOTFOUND",
+      "elapsedMs": 51,
+      "checkedAt": "2026-12-08T12:55:15.573Z"
+    }
+  ],
+  "summary": {
+    "targets": 12,
+    "controls": 3,
+    "controlsReachable": 2,
+    "identitySources": 3,
+    "identitySourcesReachable": 0,
+    "documentSources": 6,
+    "documentSourcesReachable": 0,
+    "environmentHasNetwork": true
+  },
+  "toolchain": [
+    {
+      "tool": "curl",
+      "target": "https://github.com",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "tool": "curl",
+      "target": "https://api.github.com/rate_limit",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "tool": "curl",
+      "target": "https://raw.githubusercontent.com",
+      "ok": false,
+      "detail": "Command failed: curl -s -o /dev/null -w %{http_code} --max-time 10 https://raw.githubusercontent.com"
+    },
+    {
+      "tool": "git",
+      "target": "origin",
+      "ok": true,
+      "detail": "ls-remote succeeded"
+    }
+  ],
+  "mirrorSearch": {
+    "query": "annual report indian hotels",
+    "totalCount": 0,
+    "note": "repository search on the only reachable document host returned no candidate mirror; even a mirror would be THIRD_PARTY_MIRROR provenance and inadmissible without a Gate Owner chain-of-custody attestation"
+  },
+  "verdict": "NO ISSUER OR IDENTITY SOURCE REACHABLE — controls answer, every issuer-document and identity source refuses the connection",
+  "prerequisites": [
+    {
+      "sourceId": "ID-GLEIF-WEB",
+      "organisation": "GLEIF",
+      "sourceClass": "IDENTITY",
+      "endpoint": "https://www.gleif.org/en/lei/search",
+      "observedTransportError": "ECONNRESET",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "authoritative LEI lookup for issuer identity verification",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "ID-GLEIF-API",
+      "organisation": "GLEIF",
+      "sourceClass": "IDENTITY",
+      "endpoint": "https://api.gleif.org/api/v1/lei-records?page[size]=1",
+      "observedTransportError": "ECONNRESET",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "machine-readable LEI record: legal name, registered address, status, jurisdiction",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "ID-MCA-CIN",
+      "organisation": "Ministry of Corporate Affairs (MCA)",
+      "sourceClass": "IDENTITY",
+      "endpoint": "https://www.mca.gov.in/content/mca/global/en/mca/master-data/MDS.html",
+      "observedTransportError": "ECONNRESET",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "CIN master data: incorporation, registered office, status",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "DOC-NSE",
+      "organisation": "National Stock Exchange of India",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "endpoint": "https://www.nseindia.com/companies-listing/corporate-filings-annual-reports",
+      "observedTransportError": "ECONNRESET",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "listed-company annual reports and results releases (primary regulator-adjacent archive)",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "DOC-BSE",
+      "organisation": "BSE India",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "endpoint": "https://www.bseindia.com/corporates/ann.html",
+      "observedTransportError": "ECONNRESET",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "corporate announcements, annual reports, results releases",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "DOC-SEC-EDGAR",
+      "organisation": "US SEC EDGAR",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "endpoint": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany",
+      "observedTransportError": "ECONNRESET",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "primary filings for issuers with US listings (20-F/6-K)",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "DOC-IHCL-IR",
+      "organisation": "Indian Hotels Company — investor relations",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "endpoint": "https://www.indianhotels.com/investors/",
+      "observedTransportError": "ENOTFOUND",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "issuer-primary annual reports, results releases, investor presentations",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "DOC-EIH-IR",
+      "organisation": "EIH Limited — investor relations",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "endpoint": "https://www.eihltd.com/investors",
+      "observedTransportError": "ECONNRESET",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "issuer-primary annual reports and results releases",
+      "verificationStandardMet": false
+    },
+    {
+      "sourceId": "DOC-LEMONTREE-IR",
+      "organisation": "Lemon Tree Hotels — investor relations",
+      "sourceClass": "ISSUER_DOCUMENT",
+      "endpoint": "https://www.lemon-tree-hotels.com/investors/",
+      "observedTransportError": "ENOTFOUND",
+      "requiredGrant": "egress allowlist entry for the host (HTTPS, port 443), read-only",
+      "grantedBy": "operator / environment owner",
+      "unblocks": "issuer-primary annual reports and results releases",
+      "verificationStandardMet": false
+    }
+  ],
+  "conclusion": "Source access is an environment grant, not a data problem. Until at least one identity source and one issuer-document source answer, identity cannot be verified and no observation can be assembled; the pilot remains NOT STARTED and PA-W11-VER-01 E-06 remains unsatisfied.",
+  "digest": "64965ae5024e78f179c0ffbce4732f1e86ebdcaf28eaa8005b694e4ca1a05b2f"
+}
