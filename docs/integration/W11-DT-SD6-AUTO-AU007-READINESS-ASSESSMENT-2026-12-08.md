@@ -10,6 +10,13 @@
 | **Verdict** | **`SD-6` is a genuine outstanding authority dependency, and it is *not* the only one.** Recording a `G-3.Auto` grant now would not make `AU-007` implementable, because Auto carries a second blocked row that no grant covers. |
 | **GRA / G-3** | unchanged — **61 / 37 / 18** · **3 of 12** |
 
+> **CORRECTION — `W11-DU` (2026-12-08).** Two statements in §7.2 item 7 of this document are wrong and have been
+> superseded. (a) It reads *"five unnamed weights … sum to 1.00"*; there are **six** pillars, the six sum to 1.00,
+> and the five unnamed ones sum to 0.80. (b) It claims the weights are *"already uniform across `oem` and
+> `supplier`"*; they are **not** — `segments.supplier.weights` moves 0.03 from `growth` to `quality`. Both are
+> corrected, with verified source references, in **`W11-DU-SD6-AUTO-PILLAR-WEIGHT-VERIFICATION-2026-12-08.md`**.
+> The conclusions of this document are unaffected; the two figures are not. **Read `W11-DU` for the numbers.**
+
 ---
 
 ## 1. What `SD-6` formally means
@@ -192,7 +199,8 @@ Recorded as a **proposal**. It is **not** approved, and this document does not i
 
 ### 7.2 Evidence
 
-1. **[OBSERVED]** The six v2 pillar weights sum to exactly `1.00` (`automobile-calibration-2.0.0.json` `weights`).
+1. **[OBSERVED]** The **six** v2 pillar weights sum to exactly `1.00` (`automobile-calibration-2.0.0.json`
+   `weights`). `PA-PH-A-18` names one of the six (`profitability`); the other **five** sum to `0.80`.
 2. **[OBSERVED]** `AU-007` is a member of the **profitability pillar only**; it appears in one expression
    (`sAu004 * 0.6 + sAu007 * 0.4`) and nowhere else.
 3. **[OBSERVED]** `AU-007` is absent from the top-level `weights` map entirely.
@@ -202,8 +210,11 @@ Recorded as a **proposal**. It is **not** approved, and this document does not i
    relative proportions". Applied to profitability, `0.6/0.4 → 1.0/0.0` **is** that rule, and it is what
    `PA-PH-A-18` independently specifies. The principle and the policy act agree.
 6. **[AUTHORITY]** `SD-6` requires the remaining weights be *stated, not inferred*.
-7. **[OBSERVED]** The `v2.0.0` weights are already uniform across `oem` and `supplier` (engine comment: *"Preserved
-   uniform top-level weights across oem and supplier (Part C §B.4.3)"*), so no segment split needs deciding.
+7. **[OBSERVED — CORRECTED BY `W11-DU`]** The weights are **not** uniform across `oem` and `supplier`:
+   `segments.supplier.weights` moves `0.03` from `growth` to `quality` (`0.25`/`0.15` vs the top-level
+   `0.22`/`0.18`). The engine comment asserting uniformity is inaccurate as a description of the calibration file.
+   The per-segment maps are nevertheless **unread** by `v2.0.0`, so the divergence is inert — but it is a live
+   `v3.0.0` question and is recorded as the one unresolved ambiguity in `W11-DU` §5.4.
 
 ### 7.3 Alternatives
 

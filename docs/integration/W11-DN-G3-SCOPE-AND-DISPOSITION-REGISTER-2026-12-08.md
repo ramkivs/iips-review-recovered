@@ -6,6 +6,12 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DU` (2026-12-08).** The `SD-6` Auto row was verified in detail and `W11-DT` was **corrected** on two
+> points: Auto has **six** pillars (not five), and the `oem`/`supplier` weight maps are **not** uniform
+> (`supplier` moves 0.03 from `growth` to `quality`, though the engine never reads them). Verified weights:
+> `0.22 / 0.18 / 0.20 / 0.20 / 0.10 / 0.10 = 1.00`. **Option A is proposed, not approved; no implementation
+> authority created.** See `W11-DU-SD6-AUTO-PILLAR-WEIGHT-VERIFICATION-2026-12-08.md`.
+>
 > **Update — `W11-DT` (2026-12-08).** `G-3.Auto` / `SD-6` / `AU-007` was investigated. **`sector.auto` is **not**
 > one of the twelve below** — it carries no `HOLD` row. `AU-007` is a Batch 6 **rejection** (`REJECT CURRENT
 > METRIC`) and `AU-002` a Batch 4 **approval** (`APPROVE CORRECTION IN A VERSIONED RELEASE`); both are `RED` but
