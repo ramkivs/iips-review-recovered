@@ -1,0 +1,430 @@
+{
+  "profile": "materials-metals-calibration-3.0.0",
+  "standard": "IES-020",
+  "version": "3.0.0",
+  "program": "v3.0.0 Track (W11-DO, G-3.Materials)",
+  "contractVersion": "IES-020 v3.0.0 (W11-DO / PHASEA-IMPL-G3-MATERIALS-V3)",
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "authority": "G-3.Materials / PHASEA-IMPL-G3-MATERIALS-V3 (2026-12-08) implementing PA-PH-A-06 section 12.1 for inputs 060 (MM-004) and 062 (MM-008) only",
+    "supersedes": "nothing: v1.0.0 and v2.0.0 remain frozen and unmodified; this generation is additive",
+    "deviations": [
+      "MM-004 recalibrated from the v1.0.0/v2.0.0 cyclical <25/25-35/35-45/>=45 ladder to the approved <8/8-14/14-20/>=20 ladder scored 40/60/75/90 (PA-PH-A-06 section 12.1(2))",
+      "MM-008 replaced the undeclared single 10/25/30 multiple with subsegment EV/EBITDA ladders (PA-PH-A-06 section 12.1(1))",
+      "MM-004 is bound to ROCE_CLOSING_PCT and honours its CLOSING_BALANCE_DENOMINATOR policy gate unchanged; the allowClosingBalanceRatioDerivations default remains false",
+      "MM-003 ebitdaMargin keeps its v2.0.0 growth table unchanged: it is not part of this grant"
+    ]
+  },
+  "bandScores": {
+    "MM-001": [
+      [
+        "lt",
+        40,
+        40
+      ],
+      [
+        "range",
+        40,
+        60,
+        60
+      ],
+      [
+        "range",
+        60,
+        75,
+        74.9
+      ],
+      [
+        "gte",
+        75,
+        90
+      ]
+    ],
+    "MM-003": [
+      [
+        "lt",
+        8,
+        40
+      ],
+      [
+        "range",
+        8,
+        11,
+        60
+      ],
+      [
+        "range",
+        11,
+        15,
+        74.9
+      ],
+      [
+        "gte",
+        15,
+        90
+      ]
+    ],
+    "MM-004": [
+      [
+        "lt",
+        8,
+        40
+      ],
+      [
+        "range",
+        8,
+        14,
+        60
+      ],
+      [
+        "range",
+        14,
+        20,
+        75
+      ],
+      [
+        "gte",
+        20,
+        90
+      ]
+    ],
+    "MM-005": [
+      [
+        "lt",
+        3,
+        90
+      ],
+      [
+        "range",
+        3,
+        5,
+        74.9
+      ],
+      [
+        "range",
+        5,
+        9,
+        60
+      ],
+      [
+        "gte",
+        9,
+        40
+      ]
+    ],
+    "MM-006": [
+      [
+        "lt",
+        10,
+        40
+      ],
+      [
+        "range",
+        10,
+        15,
+        60
+      ],
+      [
+        "range",
+        15,
+        25,
+        74.9
+      ],
+      [
+        "gte",
+        25,
+        90
+      ]
+    ],
+    "MM-007": [
+      [
+        "lt",
+        3,
+        40
+      ],
+      [
+        "range",
+        3,
+        5,
+        60
+      ],
+      [
+        "range",
+        5,
+        8,
+        74.9
+      ],
+      [
+        "gte",
+        8,
+        90
+      ]
+    ]
+  },
+  "bandScoresBySubsegment": {
+    "MM-002": {
+      "steel": [
+        [
+          "lt",
+          2000,
+          40
+        ],
+        [
+          "range",
+          2000,
+          5000,
+          60
+        ],
+        [
+          "range",
+          5000,
+          12000,
+          75
+        ],
+        [
+          "gte",
+          12000,
+          90
+        ]
+      ],
+      "cement": [
+        [
+          "lt",
+          5000,
+          40
+        ],
+        [
+          "range",
+          5000,
+          15000,
+          60
+        ],
+        [
+          "range",
+          15000,
+          35000,
+          75
+        ],
+        [
+          "gte",
+          35000,
+          90
+        ]
+      ],
+      "aluminium": [
+        [
+          "lt",
+          400,
+          40
+        ],
+        [
+          "range",
+          400,
+          1000,
+          60
+        ],
+        [
+          "range",
+          1000,
+          1800,
+          75
+        ],
+        [
+          "gte",
+          1800,
+          90
+        ]
+      ]
+    },
+    "MM-008": {
+      "steel": [
+        [
+          "lt",
+          5,
+          90
+        ],
+        [
+          "range",
+          5,
+          7.5,
+          75
+        ],
+        [
+          "range",
+          7.5,
+          10,
+          55
+        ],
+        [
+          "gte",
+          10,
+          35
+        ]
+      ],
+      "aluminium": [
+        [
+          "lt",
+          5,
+          90
+        ],
+        [
+          "range",
+          5,
+          7.5,
+          75
+        ],
+        [
+          "range",
+          7.5,
+          10,
+          55
+        ],
+        [
+          "gte",
+          10,
+          35
+        ]
+      ],
+      "cement": [
+        [
+          "lt",
+          8,
+          90
+        ],
+        [
+          "range",
+          8,
+          12,
+          75
+        ],
+        [
+          "range",
+          12,
+          16,
+          55
+        ],
+        [
+          "gte",
+          16,
+          35
+        ]
+      ],
+      "diversified": [
+        [
+          "lt",
+          5,
+          90
+        ],
+        [
+          "range",
+          5,
+          8,
+          75
+        ],
+        [
+          "range",
+          8,
+          11,
+          55
+        ],
+        [
+          "gte",
+          11,
+          35
+        ]
+      ]
+    }
+  },
+  "plausibilityThresholds": {
+    "MM-002": {
+      "maxPlausibleKt": 500000
+    }
+  },
+  "segments": {
+    "steel": {
+      "weights": {
+        "quality": 0.2,
+        "growth": 0.15,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.15,
+        "valuation": 0.1
+      },
+      "leverageAlert": 9
+    },
+    "cement": {
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.1,
+        "risk": 0.2,
+        "profitability": 0.25,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.1
+      },
+      "leverageAlert": 9
+    },
+    "aluminium": {
+      "weights": {
+        "quality": 0.2,
+        "growth": 0.15,
+        "risk": 0.25,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.1
+      },
+      "leverageAlert": 9
+    },
+    "diversified": {
+      "weights": {
+        "quality": 0.22,
+        "growth": 0.15,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.13,
+        "valuation": 0.1
+      },
+      "leverageAlert": 9
+    }
+  },
+  "archetypeRisk": {
+    "integrated": 1,
+    "producer": 1.1,
+    "processor": 1,
+    "hybrid": 1
+  },
+  "verdictMapping": [
+    {
+      "min": 80,
+      "max": 100,
+      "verdict": "Strong Buy"
+    },
+    {
+      "min": 70,
+      "max": 80,
+      "verdict": "Buy"
+    },
+    {
+      "min": 60,
+      "max": 70,
+      "verdict": "Accumulate"
+    },
+    {
+      "min": 50,
+      "max": 60,
+      "verdict": "Hold"
+    },
+    {
+      "min": 40,
+      "max": 50,
+      "verdict": "Watch"
+    },
+    {
+      "min": 0,
+      "max": 40,
+      "verdict": "Avoid"
+    }
+  ],
+  "ontologyDimensions": 8
+}

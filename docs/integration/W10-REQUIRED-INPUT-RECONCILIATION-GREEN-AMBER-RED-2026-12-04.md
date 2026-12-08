@@ -8,6 +8,14 @@ Re-baselined at branch `arena/04f25b84-iips-review-recovered` after the `W11-DB`
 
 **`W11-DC` (tracker §16.444) added acceptance evidence for the three `v3.0.0` engines and moved no row.** The eight AMBER rows stay AMBER: evidence that an engine scores correctly is not a certificate, and `CR-7` still separates implementation from qualification. See `W11-DC-ENGINE-CERTIFICATION-READINESS-2026-12-04.md` for what each engine still needs.
 
+**`W11-DO` (tracker §16.469, 2026-12-08) moved `MM-004` and `MM-008` from RED to GREEN.** The `G-3.Materials`
+grant authorised exactly those two rows; they are now `DERIVED` against the `v3.0.0` materials engine and carry
+32 targeted tests. **Live GRA: `60 / 37 / 19`.** The `58 / 37 / 21` figures recorded in this document's own
+history (the `W11-DB` re-baseline, the progression table and §3.x) are the state at those dates and are preserved
+as written — they are not restated here, because a reconciliation that silently rewrote its own history would be
+worth less than one that shows how it moved. The per-input table below and the summary table carry the live
+colours; `w10-reconciliation-check` validates them against the registry.
+
 Reconciled at branch `arena/04f25b84-iips-review-recovered`, head **`2b94fcbe`** (the EV-1 collection package). The head the request names, `b4031d72`, is that commit's parent; nothing in this reconciliation depends on the difference between them. PR **#699** is **OPEN** and **unmerged**.
 
 ---
@@ -37,12 +45,12 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **58** | 50% |
+| 🟢 GREEN | **60** | 52% |
 | 🟡 AMBER | **37** | 32% |
-| 🔴 RED | **21** | 18% |
+| 🔴 RED | **19** | 16% |
 | **Total** | **116** | 100% |
 
-**Blocked inputs:** 21 — matching the registry (`9 UNMAPPED + 12 CONFLICT`) and the regenerated W10 matrix ("95 have an authorized source and 21 do not"). The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
+**Blocked inputs:** 19 — matching the registry (`7 UNMAPPED + 12 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 
@@ -109,7 +117,7 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 0 | 6 | 4 | 4 |
-| **Total** | | **116** | **58** | **37** | **21** | **21** |
+| **Total** | | **116** | **60** | **37** | **19** | **19** |
 
 Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
 
@@ -334,11 +342,11 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 107 | `MM-001` | Commodity price trend | UNMAPPED → MAPPED | PA 058 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:2250` · `operatingMetrics.ts:MM_COMMODITY_PRICE_INDEX` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
 | 108 | `MM-002` | Production volume | UNMAPPED → CONFLICT | PA 059 `APPROVE WITH RESTRICTIONS`; Batch 3 | `mapping.ts:2268` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 059 APPROVE WITH RESTRICTIONS; `PA-B4-CAL-059` / `PA-B4-NA-10` approved; blocked pending Materials v2.0.0 acceptance and the diversified `NOT_APPLICABLE` path. |
 | 109 | `MM-003` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2286` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
-| 110 | `MM-004` | ROCE | UNMAPPED → UNMAPPED | PA 060 `HOLD`; Batch 5 (HOLD) | `mapping.ts:2301` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 060 HOLD. ROCE contract/bands for materials unimplemented; Batch 5 ruling required. |
+| 110 | `MM-004` | ROCE | UNMAPPED → DERIVED | `G-3.Materials` / `PHASEA-IMPL-G3-MATERIALS-V3` (2026-12-08) implementing `PA-PH-A-06 §12.1(2)` | `mapping.ts` `MM-004` → `DERIVED ROCE_CLOSING_PCT`; `MaterialsScoreEngineV3.ts` band `MM-004` | g3-materials-mm004-mm008 (32 tests, pinned) | implemented · v3.0.0 calibration · PENDING_VERIFICATION | 🟢 G | Approved cyclical ladder `<8:40 / 8–14:60 / 14–20:75 / ≥20:90` bound to `ROCE_CLOSING_PCT` under the granted tranche. | None at the contract layer. Engine not routable; refuses until `allowClosingBalanceRatioDerivations=true`. |
 | 111 | `MM-005` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2317` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 | 112 | `MM-006` | Reserve life | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2334` · `operatingMetrics.ts:MM_RESERVE_LIFE` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 | 113 | `MM-007` | Cost position | CONFLICT → CONFLICT | PA 061 `REJECT CURRENT METRIC`; Batch 6 (REJECT) | `mapping.ts:2349` · `operatingMetrics.ts:MM_COST_POSITION` · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 061 REJECT CURRENT METRIC; `PA-PH-A-19` Option B clean removal approved (policy); removal unimplemented. |
-| 114 | `MM-008` | Valuation | UNMAPPED → UNMAPPED | PA 062 `HOLD`; Batch 5 (HOLD) | `mapping.ts:2365` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 062 HOLD. Valuation binding is v2.0.0-only and not accepted; Batch 5 ruling required. |
+| 114 | `MM-008` | Valuation | UNMAPPED → DERIVED | `G-3.Materials` / `PHASEA-IMPL-G3-MATERIALS-V3` (2026-12-08) implementing `PA-PH-A-06 §12.1(1)` | `mapping.ts` `MM-008` → `DERIVED EV_TO_TRAILING_EBITDA_X`; `MaterialsScoreEngineV3.ts` subsegment bands | g3-materials-mm004-mm008 (32 tests, pinned) | implemented · v3.0.0 calibration · PENDING_VERIFICATION | 🟢 G | Undeclared single multiple replaced by subsegment EV/EBITDA ladders (steel/aluminium, cement, diversified). | None at the contract layer. Engine not routable; `MM-008` refuses without a declared subsegment. |
 | 115 | `subsegment` | Materials subsegment | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2381` · `fundamentals/types.ts` (subsector) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 | 116 | `archetype` | Materials archetype | CONDITIONAL/UNMAPPED → MAPPED | `PA-PH-A-20(a)` (marks the row REQUIRED) + `G-2c` execution grant | `mapping.ts:2400` · `fundamentals/types.ts` (archetype) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) · phase-a-materials-archetype | grant-scoped · implemented · tested | 🟡 A | Authorised by `PA-PH-A-20(a)` and executed under `G-2c`; the resolver is tested, but its consumer (the v2.0.0 Materials engine) is `PENDING_VERIFICATION` and the engine still carries MM-002/004/007/008. | Fold into the v2.0.0/v3.0.0 acceptance step; no separate resolver work remains. |
 

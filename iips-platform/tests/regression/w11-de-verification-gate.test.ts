@@ -15,7 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPinManifestRev3 } from '../../scripts/lib/w11dcEvidence';
+import { buildPinManifestCurrent } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -89,7 +89,7 @@ test('W11-DE — the gate consumes all 33 acceptance criteria', () => {
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  const manifest = buildPinManifestRev3();  // W11-DL: the gate's live basis is Revision 3
+  const manifest = buildPinManifestCurrent();  // W11-DL: the gate's live basis is Revision 3
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
   assert.equal(gate.basis.acceptance.criteria, 33);

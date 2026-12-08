@@ -169,12 +169,15 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
     assert.equal(DERIVATIONS.ROIC_PCT.policyGate, 'CLOSING_BALANCE_DENOMINATOR');
   });
 
-  test('the blocked-required count falls from 29 to 21 (9 UNMAPPED + 12 CONFLICT)', () => {
+  // W11-DB left 21 blocked (9 UNMAPPED + 12 CONFLICT). W11-DO (G-3.Materials, 2026-12-08) then resolved MM-004
+  // and MM-008, so the same register now stands at 19 (7 UNMAPPED + 12 CONFLICT). The W11-DB dispositions this
+  // suite guards are unchanged; only the downstream total moved.
+  test('the blocked-required count is 19 (7 UNMAPPED + 12 CONFLICT) after W11-DO', () => {
     const required = rows.filter((r) => r.requirement === 'REQUIRED');
     const blocked = required.filter((r) => r.status === 'UNMAPPED' || r.status === 'CONFLICT');
     assert.equal(required.length, 116);
-    assert.equal(blocked.length, 21);
-    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 9);
+    assert.equal(blocked.length, 19);
+    assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 7);
     assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 12);
   });
 });

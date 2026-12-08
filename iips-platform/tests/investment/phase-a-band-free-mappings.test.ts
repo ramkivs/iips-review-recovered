@@ -165,7 +165,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     }
   });
 
-  test('no scoring band text moved, and the only v3.0.0 calibrations are the W11-DB/W11-DD ones', () => {
+  test('no scoring band text moved, and the only v3.0.0 calibrations are the authorised ones', () => {
     // The frozen band families are still exactly the ones the engines score with.
     assert.match(row('sector.industrials', 'fcfYield').units.scale, /<3 \/ 3–6 \/ 6–10 \/ ≥10/);
     assert.match(row('sector.technology', 'fcfYield').units.scale, /<2 \/ 2–4 \/ 4–7 \/ ≥7/);
@@ -179,9 +179,10 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     const calibrationFiles = walk(sectorEngines).filter((path) => /calibration-\d+\.\d+\.\d+\.json$/.test(path));
     assert.ok(calibrationFiles.length > 0, 'calibration files must exist for this test to mean anything');
     // W11-DB (owner grant, 2026-12-04) authorised two v3.0.0 calibrations for the Batch 5 corrections; W11-DD
-    // (HC-R3) declared the third, so healthcare's bands stop being inlined constants. All three are additive,
-    // PENDING_VERIFICATION and uncertified — ratification is not certification — and no G-3 (Telecom/Energy)
-    // calibration may exist: G-3 remains ungranted.
+    // (HC-R3) declared the third, so healthcare's bands stop being inlined constants. W11-DO (G-3.Materials,
+    // 2026-12-08) added the fourth for the MM-004/MM-008 grant. All four are additive, PENDING_VERIFICATION and
+    // uncertified — ratification is not certification. No G-3 (Telecom/Energy) calibration may exist: that
+    // tranche remains ungranted.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
@@ -189,18 +190,31 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         'consumer/consumer-calibration-3.0.0.json',
         'healthcare/healthcare-calibration-3.0.0.json',
         'hospitality/hospitality-calibration-3.0.0.json',
+        'materials/materials-metals-calibration-3.0.0.json',
       ],
-      'only the three W11-DB/W11-DD v3.0.0 calibrations may exist',
+      'only the four authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
-      assert.equal(/telecom|energy|utilities|materials/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
+      assert.equal(/telecom|energy|utilities/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
       const json = JSON.parse(readFileSync(path, 'utf8')) as { governance?: { status?: string; liveQualificationAllowed?: boolean; certified?: boolean } };
       assert.equal(json.governance?.status, 'PENDING_VERIFICATION', `${path} must ship PENDING_VERIFICATION`);
       assert.equal(json.governance?.liveQualificationAllowed, false, `${path} may not authorise live qualification`);
       assert.equal(json.governance?.certified, false, `${path} may not claim certification`);
+      // PA-W11-SCORE-01 ratified the three W11-DD ladders only, so only those may cite it. The materials
+      // generation is authorised separately by G-3.Materials / PA-PH-A-06 §12.1; it must carry that authority in
+      // governance.authority and must NOT claim the W11-DD instrument, which did not cover it.
       const ratification = (json as { ratification?: { instrument?: string; ratifiedScores?: number[] } }).ratification;
-      assert.equal(ratification?.instrument, 'PA-W11-SCORE-01', `${path} must cite the ratified instrument`);
-      assert.ok((ratification?.ratifiedScores ?? []).length >= 3, `${path} must record the ratified ladder`);
+      if (relative(sectorEngines, path).startsWith('materials/')) {
+        assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
+        assert.match(
+          (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '',
+          /G-3\.Materials.*PA-PH-A-06/,
+          `${path} must cite its own grant authority`,
+        );
+      } else {
+        assert.equal(ratification?.instrument, 'PA-W11-SCORE-01', `${path} must cite the ratified instrument`);
+        assert.ok((ratification?.ratifiedScores ?? []).length >= 3, `${path} must record the ratified ladder`);
+      }
     }
     assert.equal(existsSync(join(sectorEngines, 'materials', 'scoring', 'MaterialsScoreEngineV2.ts')), true);
   });

@@ -199,8 +199,9 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // W11-DB (Batch 5 methodology, owner-approved 2026-12-04) wires the last eight no-method rows
     // (HC-007, HC-012, hospitality ebitdaMargin/roic, consumer priceContribution/marginResilience/roic,
     // technology evRevenue): 87 -> 95, 29 -> 21 (9 UNMAPPED + 12 CONFLICT).
-    assert.equal(totals.requiredMappedOrDerived, 95);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 21);
+    // W11-DO (G-3.Materials, 2026-12-08) resolved MM-004 and MM-008: 95 -> 97, 21 -> 19 (7 UNMAPPED + 12 CONFLICT).
+    assert.equal(totals.requiredMappedOrDerived, 97);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 19);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3.
     assert.equal(totals.enginesWithNoStructuralBlocker, 3, 'Banking (closing-balance ratio gate), Healthcare (after HC-007/HC-012), Industrials');

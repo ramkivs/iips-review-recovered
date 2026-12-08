@@ -53,9 +53,11 @@ const clean = [...bySector.entries()].filter(([, v]) => v.blocked === 0).map(([k
 
 // ---- registry expectations -------------------------------------------------
 if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inputs, reconciliation says 116`);
-if (blocked.length !== 21) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 21`);
-if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 9) fail('registry UNMAPPED count is not 9');
+/* W11-DO / G-3.Materials moved MM-004 and MM-008 to DERIVED, so the blocked set is 19, not 21. */
+if (blocked.length !== 19) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 19`);
+if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 7) fail('registry UNMAPPED count is not 7');
 if (blocked.filter((m) => m.status === 'CONFLICT').length !== 12) fail('registry CONFLICT count is not 12');
+/* Materials still carries MM-002 (Batch 3) and MM-007 (Batch 6), both out of this grant's scope. */
 if (clean.join(',') !== 'sector.banking,sector.healthcare,sector.industrials') {
   fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + healthcare + industrials`);
 }

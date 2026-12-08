@@ -1260,7 +1260,7 @@ const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS))
  * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
 const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
-const A13_W11_A13_V3_MANIFEST_REVISION = 3;
+const A13_W11_A13_V3_MANIFEST_REVISION = 4;  // W11-DO: Revision 4 admits G-3.Materials
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
@@ -1271,6 +1271,14 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '2d731367f9153094b9294b871cdb587dd3d524f5',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': 'd9111614a0b9c393af53c115b72e67a82fc1c833',
+  // W11-DO / G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08): Revision 4 admits the
+  // Materials v3.0.0 generation. Three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
+    'bd4e1a7885069b9b9d25728bcb833953f98b60e4',
+  'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
+    'd6be625d9325d37aef5185dfcb78eb5dcfac64b9',
+  'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
+    'b5d0b77912cf2d450b9e60a0516ff333e703997b',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1312,8 +1320,8 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
-  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 3, 'Revision 3 is the ratified manifest (PA-W11-DK-01 D-2); a new revision is a governance event');
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 9, 'PA-W11-A13-V3-MANIFEST Revision 3 pins exactly 9 A-only v3.0.0 files (the registry is an M-only file, not an addition)');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 4, 'Revision 4 admits the G-3.Materials generation (W11-DO); a new revision is a governance event');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 12, 'PA-W11-A13-V3-MANIFEST Revision 4 pins exactly 12 A-only v3.0.0 files: Revision 3\'s 9 plus the 3 Materials v3.0.0 files (W11-DO)');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

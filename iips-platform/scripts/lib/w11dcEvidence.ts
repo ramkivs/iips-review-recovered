@@ -1354,7 +1354,7 @@ export function healthcareIdentityGrid(): { checked: number; divergences: number
  */
 export function buildValidationEvidence(revision: 2 | 3 = 2) {
   const evidence = buildAcceptanceEvidence();
-  const manifest = revision === 3 ? buildPinManifestRev3() : buildPinManifest();
+  const manifest = buildPinManifestCurrent();
   const ladder = buildScoreLadder();
   const identity = healthcareIdentityGrid();
   const hospitality = loadHospitalityCalibrationV3();
@@ -1453,6 +1453,12 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'PA 034 return-scale ROIC (CM-005); PA 029/031 inputs read through the existing families',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts':
     'typed loader for the additive 3.0.0 profile',
+  'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
+    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA ladders',
+  'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
+    'W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment',
+  'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
+    'W11-DO / G-3.Materials calibration declaration: the two approved ladders, v2.0.0 weights preserved',
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json':
     'CM-005-roic band family; W11-DD / CM-R4 ratification block',
 });
@@ -1539,7 +1545,7 @@ export function buildPinManifest(): PinManifest {
 /* because the `notProposed` exclusion it carried for the integration   */
 /* registry has been lifted by PA decision D-2 (PA-W11-DK-01).          */
 /* ------------------------------------------------------------------ */
-export interface PinManifestRev3 extends Omit<PinManifest, 'revision' | 'workItem' | 'status' | 'supersedes'> {
+export interface PinManifestCurrent extends Omit<PinManifest, 'revision' | 'workItem' | 'status' | 'supersedes'> {
   readonly revision: 3;
   readonly workItem: 'W11-DL';
   readonly status: 'RATIFIED — STAGE 2 RECORDED';
@@ -1550,12 +1556,14 @@ export interface PinManifestRev3 extends Omit<PinManifest, 'revision' | 'workIte
   };
 }
 
-export function buildPinManifestRev3(): PinManifestRev3 {
+export function buildPinManifestCurrent(): PinManifestCurrent {
   // The superseded digest must be the RATIFIED Revision 2 digest of record, not a
   // recomputation: `buildPinManifest()` recomputes from live code, and the live code has
   // changed under W11-DL. Citing a recomputed value would misstate what was ratified.
-  const REV2_RATIFIED_DIGEST =
-    '78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807';
+  /* W11-DO: Revision 4 supersedes the RATIFIED Revision 3 manifest. The constant is the
+   * digest of record written to disk at `ec76ff6`, not a recomputation. */
+  const REV3_RATIFIED_DIGEST =
+    'e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b';
   const entries = Object.entries(PIN_ROLES)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, role]) => {
@@ -1572,14 +1580,14 @@ export function buildPinManifestRev3(): PinManifestRev3 {
 
   const body = {
     manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 3 as const,
-    workItem: 'W11-DL' as const,
+    revision: 4 as const,
+    workItem: 'W11-DO' as const,
     date: EVIDENCE_DATE,
     status: 'RATIFIED — STAGE 2 RECORDED' as const,
     supersedes: {
-      digest: REV2_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json',
-      workItem: 'W11-DD',
+      digest: REV3_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-dl-2026-12-07/v3-a13-pin-manifest-rev3.json',
+      workItem: 'W11-DL',
     },
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
     introducedBy: '627b84f' as const,
@@ -1609,5 +1617,5 @@ export function buildPinManifestRev3(): PinManifestRev3 {
     ],
   };
 
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev3;
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
 }

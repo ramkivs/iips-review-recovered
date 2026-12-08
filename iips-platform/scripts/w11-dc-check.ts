@@ -67,7 +67,8 @@ const a13Match = a13Source.match(/A13_W11_(?:DB_V3_ADDITIONS|A13_V3_MANIFEST)_PI
 check('A13 guard still exposes the manifest pins', a13Match !== null);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-check('the guard now pins nine files (Revision 2)', Object.keys(a13Pins).length === 9, String(Object.keys(a13Pins).length));
+/* W11-DO: the manifest is Revision 4 and pins 12 files (9 v3.0.0 + 3 Materials additions). */
+check('the guard now pins twelve files (Revision 4)', Object.keys(a13Pins).length === 12, String(Object.keys(a13Pins).length));
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),
@@ -111,9 +112,17 @@ for (const entry of pins.entries) {
 
 /* 4. Governance record did not move ---------------------------------------- */
 const recon = read(RECON);
-check('reconciliation still publishes 116 required', /\| \*\*116\*\* \| \*\*58\*\* \| \*\*37\*\* \| \*\*21\*\* \|/.test(recon));
-check('reconciliation still publishes 95 authorised', /\| \*\*116\*\* \| \*\*95\*\* \| \*\*21\*\* \|/.test(recon));
-check('reconciliation carries the W11-DC row', /`W11-DC`\*\* acceptance evidence \(0 rows move\) \| tracker §16\.444 \| \*\*116\*\* \| \*\*95\*\* \| \*\*21\*\*/.test(recon));
+/* W11-DO (G-3.Materials) moved MM-004/MM-008 to GREEN, so the live summary is 60/37/19. The W11-DC-era
+   figures survive in the dated progression table, which is the record this check guards. */
+check(
+  'reconciliation preserves the W11-DC progression row at 116 / 95 / 21',
+  /`W11-DC`\*\* acceptance evidence \(0 rows move\) \| tracker §16\.444 \| \*\*116\*\* \| \*\*95\*\* \| \*\*21\*\*/.test(recon),
+);
+check('reconciliation still publishes 116 required', /\*\*Total\*\* \| \| \*\*116\*\*/.test(recon));
+check(
+  'reconciliation publishes the post-W11-DO totals 60 / 37 / 19',
+  /\| \*\*116\*\* \| \*\*60\*\* \| \*\*37\*\* \| \*\*19\*\* \|/.test(recon),
+);
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
 check('reconciliation heading drift is gone', !/🟡 0 · 🔴 6|🟡 1 · 🔴 2|🟡 1 · 🔴 3|🟡 3 · 🔴 2/.test(recon));

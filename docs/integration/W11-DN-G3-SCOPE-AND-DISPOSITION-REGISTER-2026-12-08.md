@@ -6,6 +6,11 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-DO` (2026-12-08).** The `G-3.Materials` tranche has since been granted and implemented:
+> `MM-004` and `MM-008` (items 11 and 12 below) are **complete**. `G-3` status is **2 of 12**. The grant and its
+> evidence are recorded in `W11-DO-G3-MATERIALS-GRANT-2026-12-08.md`; §2.1 carries a per-item status column and
+> §2.3 records the completion. The analysis below is preserved unchanged as the state at `a74e7ad`.
+
 ---
 
 ## 1. Result
@@ -17,12 +22,15 @@ register**, for the reason recorded in §5.
 | 3 | Can any of the 12 be implemented today? | **No** — every one requires an ungranted `G-3.<sector>` authority |
 | 4 | Is the Telecom assessment the same scope? | **No** — separate, and itself ungranted; see §6 |
 | 5 | Is the earlier `G3` (Gate 3, IPD) the same scope? | **No** — different repository, different gate, different subsystem; see §6 |
-| 6 | Were any items completed? | **0 of 12** — see §5 for why that is the correct outcome |
+| 6 | Were any items completed? | At `a74e7ad`: **0 of 12** — see §5. After `W11-DO` (2026-12-08): **2 of 12** (`MM-004`, `MM-008`) |
 | 7 | What did this pass produce? | An authoritative register, one documentation defect corrected, one blocker-precision fix |
 
-**0 of 12 implemented. The binding constraint is missing authority, not missing work.** §5 sets out why
-implementing any of them from this position would have fabricated the very evidence the record exists to
-protect.
+**At `a74e7ad`, 0 of 12 implemented; the binding constraint was missing authority, not missing work.** §5 sets
+out why implementing any of them from that position would have fabricated the very evidence the record exists
+to protect. **The constraint has since been relieved for one sector:** the `G-3.Materials` grant (`W11-DO`,
+2026-12-08) authorised exactly `MM-004` and `MM-008`, and both are now implemented and evidenced — **2 of 12**.
+The remaining 10 are unchanged and still blocked on their own ungranted authority, including the two other
+Materials `HOLD` rows (`MM-002`, `MM-007`), which the grant deliberately excluded.
 
 ---
 
@@ -32,12 +40,12 @@ Source of truth: `docs/integration/artifacts/w10-reconciliation-2026-12-04/field
 (the registry `scripts/w10-reconciliation-check.ts` validates against the published document).
 Filter: the 21 `colour = R` rows, partitioned by the `PA nnn` status in the `authority` column.
 
-| PA status | count | disposition bucket |
-| :--- | ---: | :--- |
-| `HOLD` | **12** | **`G-3` implementation queue** |
-| `APPROVE CORRECTION IN A VERSIONED RELEASE` / `APPROVE WITH RESTRICTIONS` | 3 | Batch 4 / Batch 3 approved-not-implemented |
-| `REJECT CURRENT METRIC` / `REJECT AS UNIVERSAL REQUIREMENT` | 6 | Batch 6 rejections pending enactment |
-| **total** | **21** | matches the published `58 / 37 / 21` |
+| PA status | count | disposition bucket | complete |
+| :--- | ---: | :--- | ---: |
+| `HOLD` | **12** | **`G-3` implementation queue** | **2** |
+| `APPROVE CORRECTION IN A VERSIONED RELEASE` / `APPROVE WITH RESTRICTIONS` | 3 | Batch 4 / Batch 3 approved-not-implemented | 0 |
+| `REJECT CURRENT METRIC` / `REJECT AS UNIVERSAL REQUIREMENT` | 6 | Batch 6 rejections pending enactment | 0 |
+| **total** | **21** | published baseline `58 / 37 / 21`; live `60 / 37 / 19` after `W11-DO` | **2** |
 
 This matches `W11-DB` §7 verbatim: *"The remaining 21 split as **12** approved-but-unimplemented (`G-3`
 territory), **3** Batch 4 approved-not-implemented, **6** Batch 6 rejections pending enactment."*
@@ -48,20 +56,37 @@ territory), **3** Batch 4 approved-not-implemented, **6** Batch 6 rejections pen
 Every row is `HOLD` on the input; the method is approved where noted. That combination is exactly what
 "approved but unimplemented" means here.
 
-| # | engine | input | status | approved method (`policy`) | what implementation needs |
-| --: | :--- | :--- | :--- | :--- | :--- |
-| 1 | `sector.insurance` | `IM-007` Expense ratio | UNMAPPED | `PA-PH-A-07` → `IM_EXPENSE_RATIO_PCT` | v3 insurance engine + v3 bands (frozen transform is an unauthorised `100 − 2x`) |
-| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount |
-| 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands |
-| 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented |
-| 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands |
-| 6 | `sector.utilities` | `peRatio` | CONFLICT | `PA-PH-A-05` → `PE_RATIO_X` | v3 engine; utilities bands unimplemented |
-| 7 | `sector.consumer` | `fcfYield` | CONFLICT | `PA-PH-A-03` | **v3 calibration**: frozen bands are `CM-002-revenue-growth` |
-| 8 | `sector.consumer` | `peRatio` | CONFLICT | `PA-PH-A-05` | **v3 calibration**: frozen bands are `CM-003-leverage` |
-| 9 | `sector.telecom` | `TL-002` Subscribers | CONFLICT | `PA-PH-A-12` | v3 engine + **`EV-1` nine observations (0 of 9 assembled)** |
-| 10 | `sector.telecom` | `TL-006` FCF yield | UNMAPPED | `PA-PH-A-04` → `TELECOM_FCF_YIELD_MCAP_PCT` | v3 engine + telecom v3 bands |
-| 11 | `sector.materials` | `MM-004` ROCE | UNMAPPED | `PA-PH-A-06 §12.1(4)` → `ROCE_CLOSING_PCT` | v3 engine + `MM-004` bands `<8 / 8–14 / 14–20 / ≥20 %` |
-| 12 | `sector.materials` | `MM-008` Valuation | UNMAPPED | `PA-PH-A-06 §12.1(4)` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + subsegment bands (`steel`/`aluminium` vs `cement` vs `diversified`) |
+| # | engine | input | status | approved method (`policy`) | what implementation needs | `W11-DO` |
+| --: | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `sector.insurance` | `IM-007` Expense ratio | UNMAPPED | `PA-PH-A-07` → `IM_EXPENSE_RATIO_PCT` | v3 insurance engine + v3 bands (frozen transform is an unauthorised `100 − 2x`) | | — |
+| 2 | `sector.capital-markets` | `CM-001` AUM | CONFLICT | `PA-PH-A-08` → `CM_AUM` | v3 engine; frozen path applies percentage bands to a crore amount | | — |
+| 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands | | — |
+| 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented | | — |
+| 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands | | — |
+| 6 | `sector.utilities` | `peRatio` | CONFLICT | `PA-PH-A-05` → `PE_RATIO_X` | v3 engine; utilities bands unimplemented | | — |
+| 7 | `sector.consumer` | `fcfYield` | CONFLICT | `PA-PH-A-03` | **v3 calibration**: frozen bands are `CM-002-revenue-growth` | | — |
+| 8 | `sector.consumer` | `peRatio` | CONFLICT | `PA-PH-A-05` | **v3 calibration**: frozen bands are `CM-003-leverage` | | — |
+| 9 | `sector.telecom` | `TL-002` Subscribers | CONFLICT | `PA-PH-A-12` | v3 engine + **`EV-1` nine observations (0 of 9 assembled)** | | — |
+| 10 | `sector.telecom` | `TL-006` FCF yield | UNMAPPED | `PA-PH-A-04` → `TELECOM_FCF_YIELD_MCAP_PCT` | v3 engine + telecom v3 bands | | — |
+| 11 | `sector.materials` | `MM-004` ROCE | **DERIVED** (was UNMAPPED) | `PA-PH-A-06 §12.1(4)` → `ROCE_CLOSING_PCT` | **done** — v3.0.0 engine + `MM-004` bands `<8 / 8–14 / 14–20 / ≥20 %` | **✅ complete** |
+| 12 | `sector.materials` | `MM-008` Valuation | **DERIVED** (was UNMAPPED) | `PA-PH-A-06 §12.1(4)` → `EV_TO_TRAILING_EBITDA_X` | **done** — v3.0.0 engine + subsegment bands (`steel`/`aluminium` vs `cement` vs `diversified`) | **✅ complete** |
+
+### 2.3 `W11-DO` completion record — `G-3.Materials`, 2 of 12
+
+Grant: `W11-DO-G3-MATERIALS-GRANT-2026-12-08.md`, authority `PA-PH-A-06 §12.1`, scope **exactly**
+`MM-004` + `MM-008`. Tracker §16.469.
+
+| item | implementation | evidence |
+| :--- | :--- | :--- |
+| `MM-004` | `MaterialsScoreEngineV3` + `materials-metals-calibration-3.0.0.json`; ladder `<8:40 / 8–14:60 / 14–20:75 / ≥20:90` bound to `ROCE_CLOSING_PCT` under the closing-balance gate | 32 targeted tests · A13 pin `bd4e1a78…` (engine), `b5d0b779…` (calibration) · Rev 4 manifest `d55d7faf…` |
+| `MM-008` | subsegment ladders: steel & aluminium `<5:90 / 5–7.5:75 / 7.5–10:55 / ≥10:35`; cement `<8:90 / 8–12:75 / 12–16:55 / ≥16:35`; diversified `<5:90 / 5–8:75 / 8–11:55 / ≥11:35` | same suite · `MM-008` refuses without a declared subsegment |
+
+**Not granted, not touched:** the other 10 items, and specifically the two remaining Materials `HOLD` rows —
+`MM-002` (Batch 3) stays `CONFLICT` and `MM-007` (Batch 6, rejected inverted-quartile) stays `CONFLICT`. The
+seven sector engines not named in the grant were not modified. No calibration or band for telecom, energy or
+utilities was created. Certification is **not** claimed: both rows are implemented and evidenced, the engine is
+`PENDING_VERIFICATION`, `routingEligible:false`, and the verification gate remains `NOT PASSED — GATE NOT
+ENTERED` with `E-06` blocking.
 
 ### 2.2 Dependency order
 

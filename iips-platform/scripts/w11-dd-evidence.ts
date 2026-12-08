@@ -25,7 +25,7 @@ import {
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
-  buildPinManifestRev3,
+  buildPinManifestCurrent,
 } from './lib/w11dcEvidence';
 
 const REPO = resolve(__dirname, '../..');
@@ -41,18 +41,21 @@ const REPO = resolve(__dirname, '../..');
  * (D-2 registry event, D-3 fcfYield removal, D-4 valuation family). It supersedes the
  * Revision 2 generation and states the supersession explicitly, as W11-DD did for W11-C.
  */
-const OUT_REV3 = resolve(REPO, 'docs/integration/artifacts/w11-dl-2026-12-07');
+/* The Revision 3 generation (`w11-dl-2026-12-07/`) is FROZEN and is never written again.
+ * `W11-DO` / `G-3.Materials` produces the Revision 4 generation in its own directory, so a
+ * supersession is a new artifact rather than an overwrite — the rule `W11-DD` set for `W11-C`. */
+const OUT_REV4 = resolve(REPO, 'docs/integration/artifacts/w11-do-2026-12-08');
 
 const evidence = buildAcceptanceEvidence();
-const manifest = buildPinManifestRev3();
+const manifest = buildPinManifestCurrent();
 const ladder = buildScoreLadder();
 const validation = buildValidationEvidence(3);
 
-mkdirSync(OUT_REV3, { recursive: true });
-writeFileSync(resolve(OUT_REV3, 'v3-acceptance-evidence-rev3.json'), `${stableStringify(evidence)}\n`, 'utf8');
-writeFileSync(resolve(OUT_REV3, 'v3-a13-pin-manifest-rev3.json'), `${stableStringify(manifest)}\n`, 'utf8');
-writeFileSync(resolve(OUT_REV3, 'ratified-score-ladder-rev3.json'), `${stableStringify(ladder)}\n`, 'utf8');
-writeFileSync(resolve(OUT_REV3, 'validation-evidence-rev3.json'), `${stableStringify(validation)}\n`, 'utf8');
+mkdirSync(OUT_REV4, { recursive: true });
+writeFileSync(resolve(OUT_REV4, 'v3-acceptance-evidence-rev4.json'), `${stableStringify(evidence)}\n`, 'utf8');
+writeFileSync(resolve(OUT_REV4, 'v3-a13-pin-manifest-rev4.json'), `${stableStringify(manifest)}\n`, 'utf8');
+writeFileSync(resolve(OUT_REV4, 'ratified-score-ladder-rev4.json'), `${stableStringify(ladder)}\n`, 'utf8');
+writeFileSync(resolve(OUT_REV4, 'validation-evidence-rev4.json'), `${stableStringify(validation)}\n`, 'utf8');
 
 const failing = evidence.engines.flatMap((engine) =>
   engine.criteria.filter((criterion) => criterion.status === 'FAIL').map((criterion) => `${engine.engineId} ${criterion.id}`),

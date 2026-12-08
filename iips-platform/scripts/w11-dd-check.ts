@@ -25,7 +25,7 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
-  buildPinManifestRev3,
+  buildPinManifestCurrent,
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
@@ -40,12 +40,20 @@ const EVIDENCE = `${ARTIFACTS}/v3-acceptance-evidence.json`;
 const MANIFEST = `${ARTIFACTS}/v3-a13-pin-manifest-rev2.json`;
 const LADDER = `${ARTIFACTS}/ratified-score-ladder.json`;
 const VALIDATION = `${ARTIFACTS}/validation-evidence.json`;
-/* Revision 3 generation (PA-W11-DK-01 / W11-DL). The Revision 2 generation above is FROZEN. */
+/* Revision 3 generation (PA-W11-DK-01 / W11-DL) is now FROZEN: W11-DO superseded it and it is
+ * asserted by digest, never rebuilt. The live generation is Revision 4. */
 const ARTIFACTS_V3 = 'docs/integration/artifacts/w11-dl-2026-12-07';
 const EVIDENCE_V3 = `${ARTIFACTS_V3}/v3-acceptance-evidence-rev3.json`;
 const MANIFEST_V3 = `${ARTIFACTS_V3}/v3-a13-pin-manifest-rev3.json`;
 const LADDER_V3 = `${ARTIFACTS_V3}/ratified-score-ladder-rev3.json`;
 const VALIDATION_V3 = `${ARTIFACTS_V3}/validation-evidence-rev3.json`;
+/* Revision 4 generation (W11-DO / G-3.Materials) — the live basis. */
+const ARTIFACTS_V4 = 'docs/integration/artifacts/w11-do-2026-12-08';
+const EVIDENCE_V4 = `${ARTIFACTS_V4}/v3-acceptance-evidence-rev4.json`;
+const MANIFEST_V4 = `${ARTIFACTS_V4}/v3-a13-pin-manifest-rev4.json`;
+const LADDER_V4 = `${ARTIFACTS_V4}/ratified-score-ladder-rev4.json`;
+const VALIDATION_V4 = `${ARTIFACTS_V4}/validation-evidence-rev4.json`;
+const REV3_MANIFEST_DIGEST = 'e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b';
 const DECISION = 'docs/integration/W11-DD-CONSOLIDATED-GOVERNANCE-RATIFICATION-2026-12-04.md';
 const TRACKER = 'IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md';
 const A13_TEST = 'iips-platform/tests/regression/np12-n4-screen-producer.test.ts';
@@ -86,25 +94,28 @@ check('Revision 2 pin manifest is frozen at its ratified digest', frozenManifest
 check('Revision 2 score ladder is frozen at its ratified digest', JSON.parse(read(LADDER)).digest === REV2_LADDER_DIGEST);
 check('Revision 2 validation evidence is frozen at its ratified digest', JSON.parse(read(VALIDATION)).digest === REV2_VALIDATION_DIGEST);
 
-/* Revision 3 — the live generation. */
-const evidence = JSON.parse(read(EVIDENCE_V3));
-const manifest = JSON.parse(read(MANIFEST_V3));
-const ladder = JSON.parse(read(LADDER_V3));
-const validation = JSON.parse(read(VALIDATION_V3));
+/* Revision 3 is now ALSO frozen: W11-DO superseded it. Assert the digest of record, never rebuild. */
+check('Revision 3 pin manifest is frozen at its ratified digest', JSON.parse(read(MANIFEST_V3)).digest === REV3_MANIFEST_DIGEST);
+
+/* Revision 4 — the live generation (W11-DO / G-3.Materials). */
+const evidence = JSON.parse(read(EVIDENCE_V4));
+const manifest = JSON.parse(read(MANIFEST_V4));
+const ladder = JSON.parse(read(LADDER_V4));
+const validation = JSON.parse(read(VALIDATION_V4));
 
 const freshEvidence = buildAcceptanceEvidence();
-const freshManifest = buildPinManifestRev3();
+const freshManifest = buildPinManifestCurrent();
 const freshLadder = buildScoreLadder();
 const freshValidation = buildValidationEvidence(3);
 
-check('Revision 3 acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
-check('Revision 3 acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
-check('Revision 3 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
-check('Revision 3 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
-check('Revision 3 score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
-check('Revision 3 validation evidence reproduces its digest', validation.digest === freshValidation.digest, validation.digest);
-check('Revision 3 validation evidence reproduces byte for byte', stableStringify(validation) === stableStringify(freshValidation));
-check('Revision 3 manifest supersedes the RATIFIED Revision 2 digest', manifest.supersedes?.digest === REV2_MANIFEST_DIGEST, manifest.supersedes?.digest);
+check('Revision 4 acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
+check('Revision 4 acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
+check('Revision 4 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
+check('Revision 4 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
+check('Revision 4 score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
+check('Revision 4 validation evidence reproduces its digest', validation.digest === freshValidation.digest, validation.digest);
+check('Revision 4 validation evidence reproduces byte for byte', stableStringify(validation) === stableStringify(freshValidation));
+check('Revision 4 manifest supersedes the RATIFIED Revision 3 digest', manifest.supersedes?.digest === REV3_MANIFEST_DIGEST, manifest.supersedes?.digest);
 
 /* 2. Acceptance evidence ------------------------------------------------------ */
 check('three engines evidenced', evidence.engines.length === 3, String(evidence.engines.length));
@@ -142,10 +153,10 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 }
 
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
-check('manifest is Revision 3', manifest.revision === 3, String(manifest.revision));
+check('manifest is Revision 4', manifest.revision === 4, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
 check('manifest status is ratified', manifest.status === 'RATIFIED — STAGE 2 RECORDED', manifest.status);
-check('manifest carries nine entries', manifest.entries.length === 9, String(manifest.entries.length));
+check('manifest carries twelve entries', manifest.entries.length === 12, String(manifest.entries.length));
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
 
@@ -159,7 +170,7 @@ const a13Source = read(A13_TEST);
 const a13Match = a13Source.match(/A13_W11_A13_V3_MANIFEST_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-check('A13 guard pins the Revision 2 manifest', Object.keys(a13Pins).length === 9, String(Object.keys(a13Pins).length));
+check('A13 guard pins the Revision 4 manifest', Object.keys(a13Pins).length === 12, String(Object.keys(a13Pins).length));
 
 for (const entry of manifest.entries) {
   check(`${entry.path}: content hash matches the working tree`, sha256(entry.path) === entry.sha256);
@@ -236,9 +247,17 @@ check('the tracker §16.445 entry cites the Revision 2 manifest digest', entry44
 check('the tracker next free line advanced past §16.445', /Next free line: §16\.(44[6-9]|4[5-9]\d|[5-9]\d\d)\./.test(tracker));
 check('the tracker §16.444 is preserved', /^## 16\.444 /m.test(tracker));
 
-/* 9. The v3 calibration allowlist is exactly three ---------------------------- */
+/* 9. The v3 calibration allowlist is exactly four (W11-DO added materials) ----- */
 const phaseA = read(PHASE_A);
-check('the band-free mapping test allows three v3.0.0 calibrations', (phaseA.match(/-calibration-3\.0\.0\.json'/g) ?? []).length === 3);
+check(
+  'the band-free mapping test allows four v3.0.0 calibrations',
+  (phaseA.match(/-calibration-3\.0\.0\.json'/g) ?? []).length === 4,
+);
+check(
+  'the materials calibration is allowlisted and still barred from telecom/energy/utilities',
+  phaseA.includes('materials/materials-metals-calibration-3.0.0.json') &&
+    /telecom\|energy\|utilities(?!\|materials)/.test(phaseA),
+);
 
 /* ---------------------------------------------------------------------------- */
 const total = passes.length + failures.length;

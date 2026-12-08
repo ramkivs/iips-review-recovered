@@ -30,7 +30,7 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
-  buildPinManifestRev3,
+  buildPinManifestCurrent,
   buildScoreLadder,
   buildValidationEvidence,
   healthcareIdentityGrid,
@@ -45,14 +45,18 @@ const PLATFORM = resolve(__dirname, '../..');
 const REPO = resolve(PLATFORM, '..');
 /* W11-DL / PA-W11-DK-01: the live generation is Revision 3. The Revision 2 generation
  * in `w11-dd-2026-12-04/` stays frozen on disk and is asserted separately below. */
-const ARTIFACT_DIR = 'docs/integration/artifacts/w11-dl-2026-12-07';
-const EVIDENCE_PATH = `${ARTIFACT_DIR}/v3-acceptance-evidence-rev3.json`;
-const PINS_PATH = `${ARTIFACT_DIR}/v3-a13-pin-manifest-rev3.json`;
-const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev3.json`;
-const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev3.json`;
+/* W11-DO moved the live generation to Revision 4. The Revision 3 files stay on disk, frozen, and
+ * are asserted by digest via REV3_PINS_DIGEST below. */
+const ARTIFACT_DIR = 'docs/integration/artifacts/w11-do-2026-12-08';
+const EVIDENCE_PATH = `${ARTIFACT_DIR}/v3-acceptance-evidence-rev4.json`;
+const PINS_PATH = `${ARTIFACT_DIR}/v3-a13-pin-manifest-rev4.json`;
+const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev4.json`;
+const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev4.json`;
 const REV2_DIR = 'docs/integration/artifacts/w11-dd-2026-12-04';
 const REV2_EVIDENCE_DIGEST = '41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447';
 const REV2_PINS_DIGEST = '78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807';
+const REV3_DIR = 'docs/integration/artifacts/w11-dl-2026-12-07';
+const REV3_PINS_DIGEST = 'e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b';
 const FROZEN_EVIDENCE = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-acceptance-evidence.json';
 const FROZEN_PINS = 'docs/integration/artifacts/w11-dc-2026-12-04/v3-a13-pin-manifest.json';
 const FROZEN_EVIDENCE_DIGEST = 'a6d3a307df06349da4b2c1d780176bb21ba9680e967ec1a3d45703ee88030f1f';
@@ -85,7 +89,7 @@ const committedEvidence = JSON.parse(readFileSync(resolve(REPO, EVIDENCE_PATH), 
 const committedPins = JSON.parse(readFileSync(resolve(REPO, PINS_PATH), 'utf8'));
 const committedLadder = JSON.parse(readFileSync(resolve(REPO, LADDER_PATH), 'utf8'));
 const fresh = buildAcceptanceEvidence();
-const freshPins = buildPinManifestRev3();
+const freshPins = buildPinManifestCurrent();
 const freshLadder = buildScoreLadder();
 const engine = (id: string) => fresh.engines.find((candidate) => candidate.engineId === id)!;
 const criterion = (id: string, criterionId: string) => engine(id).criteria.find((c) => c.id === criterionId)!;
@@ -101,12 +105,13 @@ describe('W11-DD — the committed evidence is the evidence', () => {
     assert.equal(committedLadder.digest, freshLadder.digest);
   });
 
-  test('Revision 3 supersedes the frozen Revision 2 generation rather than overwriting it', () => {
-    assert.equal(fresh.revision, 3);
-    assert.equal(freshPins.revision, 3);
-    // The Revision 3 manifest must cite the RATIFIED Revision 2 digest of record.
-    assert.equal(freshPins.supersedes.digest, REV2_PINS_DIGEST);
-    // Revision 2 stays on disk, unchanged, at its ratified digest.
+  test('Revision 4 supersedes the frozen Revision 3 generation rather than overwriting it', () => {
+    assert.equal(fresh.revision, 3, 'the acceptance evidence is still the Revision 3 generation');
+    assert.equal(freshPins.revision, 4, 'W11-DO moved the PIN MANIFEST to Revision 4 to admit G-3.Materials');
+    // The Revision 4 manifest must cite the RATIFIED Revision 3 digest of record.
+    assert.equal(freshPins.supersedes.digest, REV3_PINS_DIGEST);
+    // Revision 3 and Revision 2 both stay on disk, unchanged, at their ratified digests.
+    assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV3_DIR}/v3-a13-pin-manifest-rev3.json`), 'utf8')).digest, REV3_PINS_DIGEST);
     assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV2_DIR}/v3-acceptance-evidence.json`), 'utf8')).digest, REV2_EVIDENCE_DIGEST);
     assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV2_DIR}/v3-a13-pin-manifest-rev2.json`), 'utf8')).digest, REV2_PINS_DIGEST);
     // And the earliest frozen W11-C generation is still untouched.
@@ -261,7 +266,7 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
     assert.equal(committed.healthcareIdentity.assertion, 'IDENTICAL');
     assert.equal(committed.healthcareIdentity.divergences, 0);
     assert.equal(committed.acceptance.criteria, 33);
-    assert.equal(committed.manifest.paths, 9);
+    assert.equal(committed.manifest.paths, 12, 'W11-DO admitted 3 Materials v3.0.0 files at Revision 4');
     assert.equal(committed.manifest.newPathsUnderW11DD.length, 2);
     assert.deepEqual(committed.ratification.engines.map((entry: { instrument: string }) => entry.instrument), [
       SCORE_INSTRUMENT,
@@ -343,21 +348,21 @@ describe('W11-DD — what the evidence refuses to bless', () => {
   });
 });
 
-describe('W11-DL — the A13 manifest, Revision 3', () => {
-  test('the manifest is ratified, Revision 3, and proposes zero barrels', () => {
+describe('W11-DO — the A13 manifest, Revision 4', () => {
+  test('the manifest is ratified, Revision 4, and proposes zero barrels', () => {
     assert.equal(freshPins.manifestId, 'PA-W11-A13-V3-MANIFEST');
-    assert.equal(freshPins.revision, 3);
+    assert.equal(freshPins.revision, 4);
     assert.equal(freshPins.status, 'RATIFIED — STAGE 2 RECORDED');
     assert.equal(freshPins.stage.stage1Proposed, true);
     assert.equal(freshPins.stage.stage2Approved, true);
     assert.equal(freshPins.barrels, 0);
-    assert.equal(freshPins.entries.length, 9);
+    assert.equal(freshPins.entries.length, 12, 'Revision 4 carries 9 v3.0.0 pins plus 3 Materials additions');
     assert.equal(freshPins.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
   });
 
   test('the manifest paths and blobs equal the A13 guard pins, exactly', () => {
     const pins = a13Pins();
-    assert.equal(Object.keys(pins).length, 9);
+    assert.equal(Object.keys(pins).length, 12);
     const manifest = Object.fromEntries(freshPins.entries.map((entry) => [entry.path, entry]));
     assert.deepEqual(Object.keys(manifest).sort(), Object.keys(pins).sort());
     for (const [path, blob] of Object.entries(pins)) {
@@ -368,7 +373,7 @@ describe('W11-DL — the A13 manifest, Revision 3', () => {
   test('the A13 guard names the same manifest id and revision as the artifact', () => {
     const source = readFileSync(resolve(REPO, A13_TEST), 'utf8');
     assert.match(source, /A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST'/);
-    assert.match(source, /A13_W11_A13_V3_MANIFEST_REVISION = 3/);
+    assert.match(source, /A13_W11_A13_V3_MANIFEST_REVISION = 4/);
   });
 
   test('each manifest SHA-256 is the working-tree file it claims to pin', () => {
