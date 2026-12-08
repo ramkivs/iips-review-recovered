@@ -4,7 +4,10 @@
 concession, value-versus-count weighting threshold — remain UNDECIDED. Nothing in this document is an approved policy;
 final selection requires actual W05/W06 evidence (B02) and an authorised decision, per the roadmap acceptance clause
 ("final choices reflect actual data") and GD-4 ("exact thresholds/rounding are technical design choices under the grant,
-not preselected facts").** *Amended 2026-11-24: §10 reconciles this design with the authoritative roadmap's Section K
+not preselected facts").** *Amended 2026-12-08: §13 records the owner's three stated policies of 2026-12-06 as the formal
+W12 decision record (D1/D2 decided at policy level; D3 policy: side-by-side publication, no switch; §3.4/§3.5 rule set;
+every numeric parameter remains UNSET/OPEN; W20 remains BLOCKED). §13 changes no code, sets no numeric value, and claims
+no acceptance.* *Amended 2026-11-24: §10 reconciles this design with the authoritative roadmap's Section K
 monetary-coverage requirements (signed value vs gross exposure, unrounded gate arithmetic, `C`/`t`/alignment); §11
 completes the evidence-independent methodology work (D1–D3 examined alongside Section K; new test specs V19–V24).
 The amendments select no decision and change no code; D1–D3 remain UNDECIDED. §12 defines the W12–W20 valuation
@@ -470,3 +473,41 @@ V19–V24 and boundary cases — record: `docs/integration/W20-MONETARY-COVERAGE
 The implementation reads only existing W13 report fields — **no W13 change was needed**, confirming §12.7. The
 implementation is synthetic-verified only; it is not W20 acceptance, sets no θM, and decides nothing. D1–D3, θM,
 max-age, `t` choice and multipliers remain open exactly as recorded in §11/§12. Tracker: §16.345.
+
+---
+
+## 13. Amendment 2026-12-08 — owner decision record entered (policy level); append-only; no code change
+
+**Status of this section: GOVERNANCE RECORD REFERENCE ONLY.** The owner's three policies of 2026-12-06 (as stated in
+`W12-ACTUAL-DATA-COVERAGE-ASSESSMENT-2026-12-06.md` header) are entered as the formal W12 decision record in
+`docs/integration/W12-METHODOLOGY-OWNER-DECISION-RECORD-2026-12-08.md` (this amendment changes nothing above it;
+additive only).
+
+What §3 of that record decides, at **policy level**:
+
+- **D1 (denominator):** coverage denominator = the full eligible portfolio population (the accepted 65-holding population
+  for the captured revision); missing or stale valuation data is **not** excluded; missing values stay unavailable (never
+  zero); stale values are never current valuations. The Section K gate denominator rule (unrounded Σ \|quantity\|×ltp over
+  population `E`; exact only when every active position is valued and no multiplier gap exists; otherwise indeterminate,
+  `BLOCKED`, never a fabricated percentage) is unchanged — it was fixed by Section K, not chosen here.
+- **D2 (stale concession):** none granted. STALE is never a current valuation; no haircut/discount; STALE stays in `E`
+  with exposure `null`; IPD's `staleConcessionActive` is echoed, never acted on (unchanged behaviour).
+- **D3 (value-vs-count):** count-based and monetary weighting are always distinguished and published side-by-side
+  (GD-4); **no switch threshold is set** and none can be from current evidence (n = 1 qualified position, n = 0 financial,
+  n = 0 analytical); a switch requires actual-data evidence plus an explicit owner decision. The switch symbol remains
+  **UNSET**.
+- **Threshold-setting rule (θI/θF/θA/θM):** actual-data evidence, presented to the owner, approved before adoption;
+  synthetic vectors are mechanics verification only; **no threshold is proposed**; W20 remains `BLOCKED/THETA_M_UNESTABLISHED`.
+- **Section K:** `C` rule as designed (singular only when all VALUED positions share one `quoteCurrency`, else per-currency,
+  no FX conversion until qualified); `t` documented default `t = report.evaluatedAt`, **final choice OPEN**; **maximum
+  observation age UNSET**; **instrument unit multiplier source OPEN** (specification stands: no multiplier applied;
+  unit ≠ 1 ⇒ exposure `null`, stays in `E`, exact `D` blocked).
+
+What this amendment does **not** do: change any code or test; set any number; admit any holding; alter the population
+(65), universe (2,390), overlay (`3621fead…`), roster seals, reconciliation arithmetic (matched 64 / export-only 4 /
+population-only 1; net 3 / gross 5), B-06 (OPEN), eligibility (`NOT_ASSERTED`), contract D7 (OPEN), or the OD-1/OD-2/OD-3
+closures; or claim any acceptance. W12 acceptance is **not claimed**; the three numeric blockers (θM, maximum observation
+age, final `t`, multiplier source) and the acceptance clause ("final choices reflect actual data") all remain, exactly as
+recorded in §11/§12 and in the 2026-12-06 assessment §5/§8. W05/W06 (and their strands) remain the workstreams that would
+produce the qualifying evidence; they are evidence sources for the numeric parameters, not prerequisites for the policy
+decisions entered here. Tracker: §16.415.
