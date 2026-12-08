@@ -145,7 +145,7 @@ declaration is supplied, the report carries `null` counts — never re-derived o
 | Full IID suite | `npm run test:iid` | **1,944 tests · 1,943 pass · 0 fail · 1 skipped** |
 | Platform suite | `npm test` | **678 / 678 pass** |
 | Roster lint | `npm run lint:rosters` | **19 rosters checked, 0 failed** |
-| Frontend typecheck / tests / build | — | **NOT RUN** — `npm ci` fails in this sandbox (TLS verification error on the `codeload.github.com` tarballs). The frontend diff is two files and was reviewed by inspection; the project CI (`ci.yml`, frontend paths) runs typecheck + vitest + build on the PR. |
+| Frontend typecheck / tests / build | project CI `Typecheck · Test · Build` on PR #714 (run 48018667548) | **PASS (2026-12-08T08:21Z)** — Node 22, `npm ci` with the read-only IPD token, client typecheck, full Vitest suite, production build, both strict server typechecks; Windows runner SQLite/IPC/restart proof also PASS (run 48018667023). The local sandbox cannot install frontend dependencies (TLS verification error on the private `codeload.github.com` tarballs), so the gates were exercised by CI, not locally. |
 
 **End-to-end admission, exercised in tests:** the governed 65-holding REL-1 profile (6 `Auto` 1 +
 `Consumer` 4 + `Technology` 1 / 4 `UNCLASSIFIED` / 55 `null`) ingests to a dataset carrying all 65
@@ -195,5 +195,5 @@ its pins pass). No governance decision was required and none was invented.
 1. **Option A (assign sectors to the unmeasurable population)** — unapproved; `Services` remains outside the vocabulary.
 2. **The IPD record (`W12-DEP9-…-2026-12-08.md`) §6/§8.2** still says the IRR-side change is not made; it is made here. Updating the IPD record is an IPD-side edit, not performed by this change.
 3. **`W12-D3` Governed NSE Evidence Custody** — unchanged, still blocked on the new-session handoff path; this work is unrelated and does not unblock it.
-4. **Frontend gates** — to be verified by the project CI on the PR (§5).
+4. **Frontend gates** — PASSED on project CI on the PR (§5), including the production build.
 5. The malformed-then-merged local draft of the master tracker present in the working tree before this branch merged `main` (`§16.402–404` renumber draft) was **superseded** by `main`'s tracker (PR #713/#716 lineage) and preserved at `/tmp/pre-merge-backup/TRACKER-local.md` (and the pre-merge `W12-ORDER8-MAPPING2-IDENTITY-HANDOFF-STATUS-2026-12-07.md` draft at `/tmp/pre-merge-backup/docs/integration/`). `/tmp` is not durable; if those drafts are wanted, they must be recovered before the sandbox expires. No information was lost: every event in the drafts is recorded on `main`.
