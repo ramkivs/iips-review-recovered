@@ -58,7 +58,16 @@ export const DOCUMENT_INTAKE_SCHEMA = 'HOSP-DOC-INTAKE-V1' as const;
  */
 export const MIN_PRIMARY_BYTES = 2048;
 
-/** Where an archived copy may live. Anything outside this root is not governed evidence. */
+/**
+ * Where a **repository-relative** archived copy may live. Anything else in the tree is not governed evidence.
+ *
+ * This root governs paths that are *in the repository*, and it is not git-ignored, so a filing placed here is
+ * committed. `W11-EA` §A7 found that this collides with the standing rule that no source document may ever
+ * enter the repository, and `W11-EE` resolved it **outside** this module: bytes that must not be committed are
+ * addressed through `externalArchive.ts`, which requires a root outside the tree and records digest-only
+ * metadata. Neither rule is relaxed — this root keeps refusing in-tree paths, and the external contract refuses
+ * `external:` references that resolve back inside. See `docs/integration/W11-EF-EXTERNAL-EVIDENCE-ARCHIVE-2026-12-08.md`.
+ */
 export const EVIDENCE_ROOT = 'evidence/real-issuer/' as const;
 
 export const DOCUMENT_KINDS: readonly DocumentKind[] = Object.freeze([
