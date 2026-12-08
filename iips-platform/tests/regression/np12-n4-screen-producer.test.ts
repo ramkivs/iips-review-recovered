@@ -1260,7 +1260,7 @@ const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS))
  * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
 const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
-const A13_W11_A13_V3_MANIFEST_REVISION = 5;  // W11-DS: Revision 5 admits G-3.Capital-Markets
+const A13_W11_A13_V3_MANIFEST_REVISION = 6;  // W11-ED: Revision 6 admits G-3.Utilities peRatio
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
@@ -1287,6 +1287,14 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '63ab7109b63c4bdf82790fb9bee5d57b0d405834',
   'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json':
     '2bf93de9bccd6794dba4ed785f1a672a8bac9fd2',
+  // W11-ED / G-3.Utilities (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3, 2026-12-08): Revision 6 admits the
+  // Utilities v3.0.0 generation for `peRatio` only. Three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts':
+    '47240e310e0cb99bfa9d68123e96dc234c28fbf6',
+  'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts':
+    'fec7bd03a65ffbe9ad15840b504768ceca99c9ad',
+  'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':
+    '3d5c46237bbf849ef6e8bf6349beeacefc3a3cdf',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1328,8 +1336,8 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
-  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 5, 'Revision 5 admits the G-3.Capital-Markets generation (W11-DS); a new revision is a governance event');
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 15, 'PA-W11-A13-V3-MANIFEST Revision 5 pins exactly 15 A-only v3.0.0 files: Revision 4\'s 12 plus the 3 Capital Markets v3.0.0 files (W11-DS)');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 6, 'Revision 6 admits the G-3.Utilities peRatio generation (W11-ED); a new revision is a governance event');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 18, 'PA-W11-A13-V3-MANIFEST Revision 6 pins exactly 18 A-only v3.0.0 files: Revision 5\'s 15 plus the 3 Utilities v3.0.0 files (W11-ED)');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

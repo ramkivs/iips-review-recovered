@@ -317,7 +317,9 @@ describe('G-3.Materials — scope containment', () => {
       ['sector.capital-markets', 'CM-001', 'MAPPED'],
       ['sector.energy', 'roce', 'CONFLICT'], // PA-PH-A-06 approved the binding; no G-3.Energy grant
       ['sector.energy', 'evEbitda', 'CONFLICT'],
-      ['sector.utilities', 'peRatio', 'CONFLICT'],
+      // W11-ED (G-3.Utilities, 2026-12-08) moved utilities peRatio to DERIVED under its own grant; it is
+      // kept here as an explicit assertion that the row did not silently return to CONFLICT.
+      ['sector.utilities', 'peRatio', 'DERIVED'],
       ['sector.consumer', 'fcfYield', 'CONFLICT'],
       ['sector.consumer', 'peRatio', 'CONFLICT'],
       ['sector.telecom', 'TL-002', 'CONFLICT'],

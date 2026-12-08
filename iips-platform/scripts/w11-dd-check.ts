@@ -26,6 +26,7 @@ import {
   buildAcceptanceEvidence,
   buildPinManifest,
   buildPinManifestCurrent,
+  buildPinManifestCurrentV6,
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
@@ -55,7 +56,8 @@ const REV4_MANIFEST_DIGEST = 'd55d7faf47be28cab2a7a81a24004beae30c91a9000054c115
 /* Revision 5 generation (W11-DS / G-3.Capital-Markets) — the live basis. */
 const ARTIFACTS_V5 = 'docs/integration/artifacts/w11-ds-2026-12-08';
 const EVIDENCE_V5 = `${ARTIFACTS_V5}/v3-acceptance-evidence-rev5.json`;
-const MANIFEST_V5 = `${ARTIFACTS_V5}/v3-a13-pin-manifest-rev5.json`;
+const MANIFEST_V5_FROZEN = `${ARTIFACTS_V5}/v3-a13-pin-manifest-rev5.json`;
+const MANIFEST_V6 = 'docs/integration/artifacts/w11-ed-2026-12-08/v3-a13-pin-manifest-rev6.json';
 const LADDER_V5 = `${ARTIFACTS_V5}/ratified-score-ladder-rev5.json`;
 const VALIDATION_V5 = `${ARTIFACTS_V5}/validation-evidence-rev5.json`;
 const DECISION = 'docs/integration/W11-DD-CONSOLIDATED-GOVERNANCE-RATIFICATION-2026-12-04.md';
@@ -106,23 +108,33 @@ check('Revision 4 pin manifest is frozen at its recorded digest', JSON.parse(rea
 
 /* Revision 5 — the live generation (W11-DS / G-3.Capital-Markets). */
 const evidence = JSON.parse(read(EVIDENCE_V5));
-const manifest = JSON.parse(read(MANIFEST_V5));
+/* The live generation is Revision 6 (W11-ED). Revision 5 stays frozen and is read separately wherever a
+ * check is about what W11-DS recorded, not about what is live now. */
+const manifest = JSON.parse(read(MANIFEST_V6));
+const manifestV5Frozen = JSON.parse(read(MANIFEST_V5_FROZEN));
 const ladder = JSON.parse(read(LADDER_V5));
 const validation = JSON.parse(read(VALIDATION_V5));
 
 const freshEvidence = buildAcceptanceEvidence();
-const freshManifest = buildPinManifestCurrent();
+const freshManifest = buildPinManifestCurrentV6();
 const freshLadder = buildScoreLadder();
-const freshValidation = buildValidationEvidence(3);
+/* `buildValidationEvidence` is W11-DD's instrument and names the Revision 5 manifest. W11-ED changes no
+ * validation measurement, so the frozen artifact is asserted as recorded and is NOT rebuilt against the
+ * live Revision 6 manifest — rebuilding would silently re-attribute W11-DD's measurements to W11-ED. */
+const frozenValidation = JSON.parse(read(VALIDATION_V5));
 
 check('Revision 5 acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
 check('Revision 5 acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
-check('Revision 5 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
-check('Revision 5 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
+check('Revision 6 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
+check('Revision 6 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
 check('Revision 5 score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
-check('Revision 5 validation evidence reproduces its digest', validation.digest === freshValidation.digest, validation.digest);
-check('Revision 5 validation evidence reproduces byte for byte', stableStringify(validation) === stableStringify(freshValidation));
-check('Revision 5 manifest supersedes the Revision 4 digest of record', manifest.supersedes?.digest === REV4_MANIFEST_DIGEST, manifest.supersedes?.digest);
+check('Revision 5 validation evidence retains its recorded digest', validation.digest === frozenValidation.digest, validation.digest);
+check('Revision 5 validation evidence is unchanged from the frozen artifact', stableStringify(validation) === stableStringify(frozenValidation));
+/* Revision 6 supersedes Revision 5; the Revision 5 artifact is frozen and must still name Revision 4. */
+check('Revision 6 manifest supersedes the Revision 5 digest of record',
+  manifest.supersedes?.digest === manifestV5Frozen.digest, manifest.supersedes?.digest);
+check('the frozen Revision 5 artifact still supersedes the Revision 4 digest of record',
+  manifestV5Frozen.supersedes?.digest === REV4_MANIFEST_DIGEST, manifestV5Frozen.supersedes?.digest);
 
 /* 2. Acceptance evidence ------------------------------------------------------ */
 check('three engines evidenced', evidence.engines.length === 3, String(evidence.engines.length));
@@ -160,10 +172,10 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 }
 
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
-check('manifest is Revision 5', manifest.revision === 5, String(manifest.revision));
+check('manifest is Revision 6', manifest.revision === 6, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
 check('manifest status is ratified', manifest.status === 'RATIFIED — STAGE 2 RECORDED', manifest.status);
-check('manifest carries fifteen entries', manifest.entries.length === 15, String(manifest.entries.length));
+check('manifest carries eighteen entries', manifest.entries.length === 18, String(manifest.entries.length));
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
 
@@ -177,7 +189,7 @@ const a13Source = read(A13_TEST);
 const a13Match = a13Source.match(/A13_W11_A13_V3_MANIFEST_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-check('A13 guard pins the Revision 5 manifest', Object.keys(a13Pins).length === 15, String(Object.keys(a13Pins).length));
+check('A13 guard pins the Revision 6 manifest (Revision 5 + the 3 W11-ED utilities files)', Object.keys(a13Pins).length === 18, String(Object.keys(a13Pins).length));
 
 for (const entry of manifest.entries) {
   check(`${entry.path}: content hash matches the working tree`, sha256(entry.path) === entry.sha256);
@@ -195,7 +207,8 @@ check('the two healthcare files entered at Revision 2', manifest.entries
 check('healthcare identity grid ran', validation.healthcareIdentity.checked >= 24192, String(validation.healthcareIdentity.checked));
 check('healthcare identity has zero divergences', validation.healthcareIdentity.divergences === 0);
 check('healthcare identity asserts IDENTICAL', validation.healthcareIdentity.assertion === 'IDENTICAL');
-check('validation evidence names the manifest it belongs to', validation.manifest.digest === manifest.digest);
+check('the frozen validation evidence still names the Revision 5 manifest it was recorded against',
+  validation.manifest.digest === manifestV5Frozen.digest);
 
 /* 6. Posture did not move ------------------------------------------------------ */
 for (const path of CALIBRATIONS) {
@@ -257,14 +270,19 @@ check('the tracker §16.444 is preserved', /^## 16\.444 /m.test(tracker));
 /* 9. The v3 calibration allowlist is exactly four (W11-DO added materials) ----- */
 const phaseA = read(PHASE_A);
 check(
-  'the band-free mapping test allows five v3.0.0 calibrations',
-  (phaseA.match(/-calibration-3\.0\.0\.json'/g) ?? []).length === 5,
+  'the band-free mapping test allows six v3.0.0 calibrations',
+  // The utilities path is asserted twice (allowlist entry + the "granted row only" assertion); count the
+  // six distinct sector calibration basenames instead of raw occurrences.
+  ['capital-markets', 'consumer', 'healthcare', 'hospitality', 'materials', 'utilities'].every((sector) =>
+    new RegExp(`${sector}/(?:${sector}-|materials-metals-)?[a-z-]*calibration-3\\.0\\.0\\.json'`).test(phaseA),
+  ) && !/telecom|energy/.test((phaseA.match(/^\s+'(?:[a-z-]+)\/(?:[a-z-]+-)calibration-3\.0\.0\.json',$/gm) ?? []).join()),
 );
 check(
-  'the materials and capital-markets calibrations are allowlisted, and telecom/energy/utilities stay barred',
+  'the materials, capital-markets and utilities calibrations are allowlisted, and telecom/energy stay barred',
   phaseA.includes('materials/materials-metals-calibration-3.0.0.json') &&
     phaseA.includes('capital-markets/capital-markets-calibration-3.0.0.json') &&
-    /telecom\|energy\|utilities(?!\|materials)/.test(phaseA),
+    phaseA.includes('utilities/utilities-calibration-3.0.0.json') &&
+    /telecom\|energy/.test(phaseA),
 );
 
 /* ---------------------------------------------------------------------------- */

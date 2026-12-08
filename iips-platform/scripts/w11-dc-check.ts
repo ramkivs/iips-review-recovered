@@ -67,8 +67,8 @@ const a13Match = a13Source.match(/A13_W11_(?:DB_V3_ADDITIONS|A13_V3_MANIFEST)_PI
 check('A13 guard still exposes the manifest pins', a13Match !== null);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-/* W11-DS: the manifest is Revision 5 and pins 15 files (12 + 3 Capital Markets additions). */
-check('the guard now pins fifteen files (Revision 5)', Object.keys(a13Pins).length === 15, String(Object.keys(a13Pins).length));
+/* W11-ED: the manifest is Revision 6 and pins 18 files (15 + the 3 Utilities peRatio additions). */
+check('the guard now pins eighteen files (Revision 6)', Object.keys(a13Pins).length === 18, String(Object.keys(a13Pins).length));
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),

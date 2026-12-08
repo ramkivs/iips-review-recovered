@@ -54,14 +54,16 @@ const clean = [...bySector.entries()].filter(([, v]) => v.blocked === 0).map(([k
 // ---- registry expectations -------------------------------------------------
 if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inputs, reconciliation says 116`);
 /* W11-DO (Materials) and W11-DS (Capital Markets) moved MM-004/MM-008 and CM-001 to DERIVED, so the
-   blocked set is 18, not the 21 of the W11-DB baseline. */
-if (blocked.length !== 18) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 18`);
+   blocked set fell from the 21 of the W11-DB baseline to 18. W11-ED (G-3.Utilities) moved utilities
+   peRatio to DERIVED, so it is 17: 7 UNMAPPED + 10 CONFLICT (peRatio was the 11th CONFLICT). */
+if (blocked.length !== 17) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 17`);
 if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 7) fail('registry UNMAPPED count is not 7');
-if (blocked.filter((m) => m.status === 'CONFLICT').length !== 11) fail('registry CONFLICT count is not 11');
-/* Capital Markets is now structurally clean (CM-001 was its only blocked REQUIRED row). Materials still
-   carries MM-002 (Batch 3) and MM-007 (Batch 6), both outside the Materials grant. */
-if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.healthcare,sector.industrials') {
-  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + capital markets + healthcare + industrials`);
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 10) fail('registry CONFLICT count is not 10');
+/* Capital Markets is structurally clean (CM-001 was its only blocked REQUIRED row) and Utilities joined it
+   in W11-ED (peRatio was its only blocked REQUIRED row). Materials still carries MM-002 (Batch 3) and
+   MM-007 (Batch 6), both outside the Materials grant. */
+if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.healthcare,sector.industrials,sector.utilities') {
+  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + capital markets + healthcare + industrials + utilities`);
 }
 
 // ---- CSV ------------------------------------------------------------------

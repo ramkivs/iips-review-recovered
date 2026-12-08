@@ -12,8 +12,12 @@
  *   sector.utilities::omEfficiency    -> MAPPED  UM_OM_EFFICIENCY_PCT (PA-PH-A-10, OPERATOR_ENTERED)
  *
  * Deliberately NOT wired (frozen band family belongs to another metric; only a `v3.0.0` calibration
- * can fix that, and `G-3` is ungranted): sector.energy::fcfYield and sector.consumer::fcfYield stay
- * `CONFLICT`; sector.utilities::peRatio and sector.consumer::peRatio stay `CONFLICT`.
+ * can fix that, and `G-3` is ungranted): sector.energy::fcfYield, sector.consumer::fcfYield and
+ * sector.consumer::peRatio stay `CONFLICT`.
+ *
+ * UPDATE (W11-ED, 2026-12-08): sector.utilities::peRatio is no longer in that list. `G-3.Utilities`
+ * (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3) authorises its `v3.0.0` calibration, so it moved to `DERIVED`
+ * on `PE_RATIO_X`. Its assertion lives in `g3-utilities-peratio.test.ts`.
  */
 import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -155,10 +159,10 @@ describe('G-2a — the three band-free rows now consume their approved source', 
   });
 
   test('the rows that would need a v3.0.0 band change stay CONFLICT and are untouched', () => {
+    // sector.utilities::peRatio left this list in W11-ED (G-3.Utilities grant): it is now DERIVED.
     for (const [engineId, field] of [
       ['sector.energy', 'fcfYield'],
       ['sector.consumer', 'fcfYield'],
-      ['sector.utilities', 'peRatio'],
       ['sector.consumer', 'peRatio'],
     ] as const) {
       assert.equal(row(engineId, field).status, 'CONFLICT', `${engineId}::${field} must stay CONFLICT`);
@@ -181,9 +185,9 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // W11-DB (owner grant, 2026-12-04) authorised two v3.0.0 calibrations for the Batch 5 corrections; W11-DD
     // (HC-R3) declared the third, so healthcare's bands stop being inlined constants. W11-DO (G-3.Materials,
     // 2026-12-08) added the fourth for the MM-004/MM-008 grant; W11-DS (G-3.Capital-Markets, 2026-12-08) added
-    // the fifth for CM-001. All five are additive, PENDING_VERIFICATION and uncertified — a calibration decision
-    // is not a certification. No G-3 (Telecom/Energy/Utilities) calibration may exist: those tranches remain
-    // ungranted.
+    // the fifth for CM-001; W11-ED (G-3.Utilities, 2026-12-08) added the sixth for `peRatio` under
+    // PHASEA-IMPL-G3-UTILITIES-PERATIO-V3. All six are additive, PENDING_VERIFICATION and uncertified — a
+    // calibration decision is not a certification. Telecom and Energy remain ungranted and may not appear.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
@@ -193,11 +197,16 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         'healthcare/healthcare-calibration-3.0.0.json',
         'hospitality/hospitality-calibration-3.0.0.json',
         'materials/materials-metals-calibration-3.0.0.json',
+        'utilities/utilities-calibration-3.0.0.json',
       ],
-      'only the five authorised v3.0.0 calibrations may exist',
+      'only the six authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
-      assert.equal(/telecom|energy|utilities/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
+      assert.equal(/telecom|energy/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
+      // Utilities is granted for `peRatio` ONLY: the one utilities calibration is the authorised generation.
+      if (/utilities/.test(relative(sectorEngines, path))) {
+        assert.equal(relative(sectorEngines, path).split('\\').join('/'), 'utilities/utilities-calibration-3.0.0.json');
+      }
       const json = JSON.parse(readFileSync(path, 'utf8')) as { governance?: { status?: string; liveQualificationAllowed?: boolean; certified?: boolean } };
       assert.equal(json.governance?.status, 'PENDING_VERIFICATION', `${path} must ship PENDING_VERIFICATION`);
       assert.equal(json.governance?.liveQualificationAllowed, false, `${path} may not authorise live qualification`);
@@ -207,13 +216,22 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       // governance.authority and must NOT claim the W11-DD instrument, which did not cover it.
       const ratification = (json as { ratification?: { instrument?: string; ratifiedScores?: number[] } }).ratification;
       if (relative(sectorEngines, path).startsWith('materials/') ||
-          relative(sectorEngines, path).startsWith('capital-markets/')) {
+          relative(sectorEngines, path).startsWith('capital-markets/') ||
+          relative(sectorEngines, path).startsWith('utilities/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
-        assert.match(
-          (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '',
-          /G-3\.Materials.*PA-PH-A-06|PA-W11-SCORE-02/,
-          `${path} must cite its own grant authority`,
-        );
+        const authority = (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '';
+        if (relative(sectorEngines, path).startsWith('utilities/')) {
+          // G-3.Utilities is narrower still: one row. The authority must name the grant, and the scores must
+          // be attributed to the separate score decision — never to PA-PH-A-05, which withheld them.
+          assert.match(authority, /PHASEA-IMPL-G3-UTILITIES-PERATIO-V3/, `${path} must cite its own grant authority`);
+          assert.match(authority, /PA-W11-SCORE-04/, `${path} must cite the separate score decision`);
+        } else {
+          assert.match(
+            authority,
+            /G-3\.Materials.*PA-PH-A-06|PA-W11-SCORE-02/,
+            `${path} must cite its own grant authority`,
+          );
+        }
       } else {
         assert.equal(ratification?.instrument, 'PA-W11-SCORE-01', `${path} must cite the ratified instrument`);
         assert.ok((ratification?.ratifiedScores ?? []).length >= 3, `${path} must record the ratified ladder`);

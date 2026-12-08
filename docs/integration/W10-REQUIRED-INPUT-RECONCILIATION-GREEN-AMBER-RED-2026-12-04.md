@@ -50,9 +50,9 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **61** | 53% |
+| 🟢 GREEN | **62** | 53% |
 | 🟡 AMBER | **37** | 32% |
-| 🔴 RED | **18** | 16% |
+| 🔴 RED | **17** | 16% |
 | **Total** | **116** | 100% |
 
 **Blocked inputs:** 18 — matching the registry (`7 UNMAPPED + 11 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
@@ -115,7 +115,7 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.healthcare` | `IES-009` | 5 | 2 | 3 | 0 | 0 |
 | `sector.hospitality` | `IES-010` | 10 | 6 | 3 | 1 | 1 |
 | `sector.energy` | `IES-011` | 10 | 5 | 2 | 3 | 3 |
-| `sector.utilities` | `IES-012` | 8 | 6 | 1 | 1 | 1 |
+| `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 1 |
 | `sector.consumer` | `IES-013` | 10 | 4 | 3 | 3 | 3 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
 | `sector.technology` | `IES-015` | 14 | 9 | 4 | 1 | 1 |
@@ -248,7 +248,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 43 | `fcfYield` | Free-cash-flow yield | CONFLICT → CONFLICT | PA 022 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1359` (no source) | w10map · w10qual · w11exec · energy-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 022 HOLD; `PA-PH-A-03` derivation approved; `EM-FCF-YIELD` v3.0.0 bands unimplemented. |
 | 44 | `evEbitda` | EV / EBITDA | CONFLICT → CONFLICT | PA 023 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1375` (no source) | w10map · w10qual · w11exec · energy-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 023 HOLD; `PA-PH-A-06` approved the EV/EBITDA binding; implementation pending. |
 
-### 4.7 `sector.utilities` — Utilities (`IES-012`): 8 required · 🟢 6 · 🟡 1 · 🔴 1
+### 4.7 `sector.utilities` — Utilities (`IES-012`): 8 required · 🟢 7 · 🟡 1 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -259,7 +259,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 49 | `saidi` | SAIDI | UNMAPPED → MAPPED | PA 027 `APPROVE WITH RESTRICTIONS`; Batch 3 | `mapping.ts:3012` · `operatingMetrics.ts:UM_SAIDI` · `resolve.ts` | w10map · w10qual · w11exec · utilities-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE WITH RESTRICTIONS — implementation complete, approval not final (or restriction unproven). | Restriction is encoded (unit/NA/provenance); it must be proved on a real issuer before acceptance. |
 | 50 | `ebitdaMargin` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:3064` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · utilities-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 51 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:3093` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · utilities-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 52 | `peRatio` | Price / earnings | CONFLICT → CONFLICT | PA 028 `HOLD`; Batch 5 (HOLD) | `mapping.ts:3110` (no source) | w10map · w10qual · w11exec · utilities-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 028 HOLD; `PA-PH-A-05` approved `PE_RATIO_X`; utilities bands unimplemented. |
+| 52 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Utilities `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-SCORE-04` | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `UtilitiesScoreEngineV3` · `utilities-calibration-3.0.0.json` | w10map · w10qual · w11exec · utilities-acceptance · g3-utilities-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified, and awaits an admitted issuer dataset. |
 
 ### 4.8 `sector.consumer` — Consumer (`IES-013`): 10 required · 🟢 4 · 🟡 3 · 🔴 3
 

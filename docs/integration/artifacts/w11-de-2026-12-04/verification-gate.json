@@ -14,10 +14,10 @@
       "pass": 33
     },
     "manifest": {
-      "digest": "48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c",
+      "digest": "3aaf2ab3340b4805fb9aed8eb3704f7762daae64d869afbfe2e181387c9d319d",
       "id": "PA-W11-A13-V3-MANIFEST",
-      "paths": 15,
-      "revision": 5
+      "paths": 18,
+      "revision": 6
     },
     "ratification": {
       "instrument": "PA-W11-SCORE-01",
@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "dc12ba7e9f12866c4ee786796589e22f5101adb2e5d81ab6b9f51c649a2f5a95",
+  "digest": "26cd6e498d802bfc3b2f21779722a990b33df4d4dbf0c3822619ddafcf6e26ed",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -408,7 +408,7 @@
     },
     {
       "id": "E-02",
-      "reason": "digest 48e70f91 reproduces; 15 entries, 0 barrels, every content hash matches",
+      "reason": "digest 3aaf2ab3 reproduces; 18 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },

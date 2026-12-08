@@ -33,6 +33,7 @@ import {
   buildAcceptanceEvidence,
   buildPinManifest,
   buildPinManifestCurrent,
+  buildPinManifestCurrentV6,
   buildScoreLadder,
   SCORE_INSTRUMENT,
   EVIDENCE_DATE,
@@ -559,8 +560,9 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DO}/v3-a13-pin-manifest-rev5.json`));
-    const fresh = buildPinManifestCurrent();
+    /* W11-ED: the live generation is Revision 6. Revision 5 stays frozen in its own directory. */
+    const committed = JSON.parse(read('docs/integration/artifacts/w11-ed-2026-12-08/v3-a13-pin-manifest-rev6.json'));
+    const fresh = buildPinManifestCurrentV6();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -861,7 +863,9 @@ export function digestOf(body: unknown): string {
 
 export function buildVerificationGate() {
   const acceptance = buildAcceptanceEvidence();
-  const manifest = buildPinManifestCurrent();
+  /* W11-ED: the gate binds to the live pin-manifest generation, now Revision 6 (18 paths). The manifest's
+   * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it. */
+  const manifest = buildPinManifestCurrentV6();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 

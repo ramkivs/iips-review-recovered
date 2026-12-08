@@ -1467,6 +1467,14 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'W11-DS / G-3.Capital-Markets calibration declaration: the approved CM-001 level bands',
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json':
     'CM-005-roic band family; W11-DD / CM-R4 ratification block',
+  // W11-ED / G-3.Utilities (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3, 2026-12-08): Revision 6 admits the
+  // Utilities v3.0.0 generation for `peRatio` only. Boundaries PA-PH-A-05 §11.1(5); scores PA-W11-SCORE-04.
+  'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts':
+    'W11-ED / G-3.Utilities: peRatio banded on UM-PE-RATIO; debtEbitda keeps UM-003-leverage; multi-utility saidi fail-closed',
+  'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts':
+    'W11-ED / G-3.Utilities loader: fails if UM-PE-RATIO or UM-003-leverage is absent, or if the two collapse into one ladder',
+  'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':
+    'W11-ED / G-3.Utilities calibration declaration: the approved descending UM-PE-RATIO ladder, every v2.0.0 family preserved',
 });
 
 export interface PinManifest {
@@ -1625,5 +1633,76 @@ export function buildPinManifestCurrent(): PinManifestCurrent {
     ],
   };
 
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+}
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 6** — `W11-ED` / `G-3.Utilities` (`peRatio`), 2026-12-08.
+ *
+ * Revision 5 pinned 15 A-only v3.0.0 files. Revision 6 adds the three Utilities v3.0.0 files admitted by
+ * `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`: 15 -> 18. No existing pin is re-pinned — this is a membership
+ * addition — and the Revision 5 artifact stays frozen in its own directory as the supersession record.
+ *
+ * Scope honesty: only `peRatio` is covered. Nothing here certifies anything. The generation stays
+ * `PENDING_VERIFICATION`, uncertified and not routable, and the other Utilities G-3 rows are untouched.
+ */
+export function buildPinManifestCurrentV6(): PinManifestCurrent {
+  /* The superseded digest is the Revision 5 digest **written to disk** by `W11-DS`, never a recomputation:
+   * `buildPinManifestCurrent()` recomputes from live code, and that code has changed under W11-ED. Citing a
+   * recomputed value would misstate what Revision 5 actually recorded. */
+  const REV5_RATIFIED_DIGEST =
+    '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 6 as const,
+    workItem: 'W11-ED' as const,
+    date: EVIDENCE_DATE,
+    status: 'RATIFIED — STAGE 2 RECORDED' as const,
+    supersedes: {
+      digest: REV5_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json',
+      workItem: 'W11-DS',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    ratification: {
+      instrument: SCORE_INSTRUMENT,
+      ratifier: 'Principal / Program Authority (Ramki)',
+      ratifiedAt: EVIDENCE_DATE,
+      authority:
+        'PHASEA-IMPL-G3-UTILITIES-PERATIO-V3 (implementation grant, 2026-12-08) admits one row only. The UM-PE-RATIO band boundaries are PA-PH-A-05 §11.1(5); the four band SCORES are the separate decision PA-W11-SCORE-04, expressly withheld by PA-PH-A-05. The repository holds the instruction, not a signature image.',
+    },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-5 and Batch 4 Choice 2a)',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no second Utilities G-3 row: ffoDebt, omEfficiency, rateBaseGrowth, saidi, allowedRoe, demandGrowth, transitionCapexIntensity, ebitdaMargin, revenueGrowth, debtEbitda and roe are unchanged',
+      'no Q-GAP-3 Utilities segment-selector resolution: the closed 5-segment taxonomy and the multi-utility fail-closed SAIDI behaviour are preserved',
+      'no telecom or energy v3.0.0 work (those G-3 tranches remain ungranted)',
+      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
+    ],
+    appliedChanges: [
+      'Revision 6 admits the three Utilities v3.0.0 files and nothing else: 15 pinned A-only files become 18',
+      'no Revision 5 pin is re-pinned; the Revision 5 artifact remains frozen at docs/integration/artifacts/w11-ds-2026-12-08/',
+      'sector.utilities::peRatio moves CONFLICT -> DERIVED on PE_RATIO_X; the derivation itself is unchanged',
+      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
+    ],
+  };
   return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
 }

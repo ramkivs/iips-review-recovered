@@ -201,15 +201,21 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // technology evRevenue): 87 -> 95, 29 -> 21 (9 UNMAPPED + 12 CONFLICT).
     // W11-DO (G-3.Materials, 2026-12-08) resolved MM-004 and MM-008: 95 -> 97, 21 -> 19. W11-DS
     // (G-3.Capital-Markets, 2026-12-08) resolved CM-001: 97 -> 98, 19 -> 18 (7 UNMAPPED + 11 CONFLICT).
-    assert.equal(totals.requiredMappedOrDerived, 98);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 18);
+    // W11-ED (G-3.Utilities, 2026-12-08) resolves utilities peRatio to DERIVED: 98 -> 99, 18 -> 17.
+    assert.equal(totals.requiredMappedOrDerived, 99);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 17);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
-    // row, so capital markets joins them: 3 -> 4.
+    // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
+    // so utilities joins too: 4 -> 5.
+    //
+    // "Structurally unblocked" is a mapping statement, NOT a qualification claim: every REQUIRED Utilities
+    // row now names a governed source, but the engine is still uncertified, `PENDING_VERIFICATION`, and the
+    // six other Utilities G-3 items and the Q-GAP-3 selectors remain unresolved.
     assert.equal(
       totals.enginesWithNoStructuralBlocker,
-      4,
-      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Healthcare (after HC-007/HC-012), Industrials',
+      5,
+      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Healthcare (after HC-007/HC-012), Industrials, Utilities (after peRatio)',
     );
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');

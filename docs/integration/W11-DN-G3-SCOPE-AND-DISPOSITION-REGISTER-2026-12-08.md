@@ -6,6 +6,14 @@
 12-item count, classify every item, and record the disposition. **No `G-3` content is implemented by this
 register**, for the reason recorded in §5.
 
+> **Update — `W11-ED` (2026-12-08).** **Row #6 is complete.** `G-3.Utilities::peRatio` moved
+> **`CONFLICT → DERIVED`** on `PE_RATIO_X`: the descending ladder `<12→90 / 12–18→75 / 18–25→55 / >25→30`
+> is implemented in `UtilitiesScoreEngineV3` + `utilities-calibration-3.0.0.json`, pinned as A13 **Revision 6**.
+> Boundaries are `PA-PH-A-05 §11.1(5)`; the four **scores** are the separate decision **`PA-W11-SCORE-04`**
+> — `PA-PH-A-05` withheld them and did not approve them. `DERIVED` rather than `MAPPED` because a
+> derivation-sourced row cannot lawfully be `MAPPED` (asserted in `w10IssuerEngineMapping`). **`G-3` is now
+> 4 of 12.** Engine remains `PENDING_VERIFICATION`; nothing is certified or routable. See `W11-ED`.
+>
 > **Update — `W11-EB` (2026-12-08).** `G-3.Utilities` was **granted** for row #6 only
 > (`PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`), but implementation **stopped before any scoring artefact**:
 > the grant's band scores **ascend** (`>25× → 90`) while this register's item and every v3 valuation
@@ -148,7 +156,7 @@ Every row is `HOLD` on the input; the method is approved where noted. That combi
 | 3 | `sector.energy` | `roce` | CONFLICT | `PA-PH-A-06` → `ROCE_CLOSING_PCT` | v3 energy engine + `EM-ROCE` bands | | — |
 | 4 | `sector.energy` | `fcfYield` | CONFLICT | `PA-PH-A-03` → `FCF_YIELD_MCAP_PCT` | v3 engine; `EM-FCF-YIELD` bands unimplemented | | — |
 | 5 | `sector.energy` | `evEbitda` | CONFLICT | `PA-PH-A-06` → `EV_TO_TRAILING_EBITDA_X` | v3 engine + energy bands | | — |
-| 6 | `sector.utilities` | `peRatio` | CONFLICT | `PA-PH-A-05` → `PE_RATIO_X` | **GRANTED** `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3` (`W11-EB`) — **blocked on band-score direction**: grant scores ascend (`<12→40 … >25→90`) while the item register and every v3 valuation family descend; no scoring artefact written | | — |
+| 6 | `sector.utilities` | `peRatio` | **DERIVED** | `PA-PH-A-05` (boundaries) + `PA-W11-SCORE-04` (scores) → `PE_RATIO_X` | **COMPLETE** `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3` (`W11-ED`): `UM-PE-RATIO` `<12→90 / 12–18→75 / 18–25→55 / >25→30`, `UtilitiesScoreEngineV3`, A13 Rev 6 | `g3-utilities-peratio` 53/53 | ✅ |
 | 7 | `sector.consumer` | `fcfYield` | CONFLICT | `PA-PH-A-03` | **v3 calibration**: frozen bands are `CM-002-revenue-growth` | | — |
 | 8 | `sector.consumer` | `peRatio` | CONFLICT | `PA-PH-A-05` | **v3 calibration**: frozen bands are `CM-003-leverage` | | — |
 | 9 | `sector.telecom` | `TL-002` Subscribers | CONFLICT | `PA-PH-A-12` | v3 engine + **`EV-1` nine observations (0 of 9 assembled)** | | — |

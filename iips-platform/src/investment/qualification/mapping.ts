@@ -3167,15 +3167,21 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Price-to-earnings multiple.',
     engineUnit: 'TIMES',
     currency: 'INR',
-    scale: '1 = one turn; the frozen path applies UM-003 leverage bands (3 / 4.5 / 6, descending)',
-    sourceUnit: null,
+    scale:
+      '1 = one turn; v3.0.0 `UM-PE-RATIO` bands <12 / 12–18 / 18–25 / >25, descending score 90 / 75 / 55 / 30 (cheaper scores higher)',
+    sourceUnit: 'INR market capitalisation over INR net profit attributable to owners, converted to a multiple',
     calibration:
-      'The valuation pillar bands `peRatio` with the leverage band family, so a 25× P/E scores 30 — the same score as 6× leverage. No market multiple derivation is authorized for this input.',
-    source: none('no canonical P/E metric; frozen consumption applies leverage bands'),
+      'The whole valuation pillar (weight 0.05 on regulated-electric; segment weights unchanged). G-3.Utilities (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3, 2026-12-08) replaces the `UM-003-leverage` cross-wiring, which scored a P/E of 25 the same 30 as 6× leverage and therefore scored every normal utility at the floor. The four boundaries are PA-PH-A-05 §11.1(5); the four scores are the SEPARATE decision PA-W11-SCORE-04 and were expressly withheld by PA-PH-A-05. Earnings ≤ 0 are refused upstream by PE_RATIO_X (FIELD_ZERO_DENOMINATOR / FIELD_NEGATIVE_BASE), never inverted into a cheap multiple; closing SHARES_OUTSTANDING only, never DILUTED_SHARES.',
+    source: derived('PE_RATIO_X'),
+    period: 'Latest annual period (periodType=ANNUAL) at the pinned period end; net profit attributable to owners of the same period, and closing SHARES_OUTSTANDING with an admissible R-6 price at that period end',
+    freshness:
+      'freshness-policy/1.0.0: P&L value no older than 200 days after period end, closing SHARES_OUTSTANDING within 250 days (BALANCE_SHEET), and R-6 market price within 7 days of asOf',
+    dataQuality:
+      'CONSOLIDATED annual period: NET_PROFIT_ATTRIBUTABLE_TO_OWNERS > 0 as-filed or restated, closing SHARES_OUTSTANDING > 0 (COUNT, never DILUTED_SHARES), one ASSESSABLE EQUITY security with a fresh adjusted R-6 price, and no unadjusted corporate action between the share count and the price',
   },
   unused({
     field: 'roe',
