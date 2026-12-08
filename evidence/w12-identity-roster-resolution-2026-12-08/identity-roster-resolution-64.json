@@ -1,0 +1,3790 @@
+{
+  "schemaVersion": "IIPS_W12_IDENTITY_ROSTER_RESOLUTION_V1",
+  "recordId": "W12-IDENTITY-ROSTER-RESOLUTION-64-2026-12-08",
+  "date": "2026-12-08",
+  "repository": "ramkivs/iips-review-recovered (IRR)",
+  "scope": "owner-commissioned identity-roster resolution for the 64 unmatched rows of STL-08-W13-20261201T164928Z (recommended step (b) of W12-ACTUAL-DATA-COVERAGE-ASSESSMENT-2026-12-06.md)",
+  "authority": "Owner commission; IRR records the admissibility trace; renders no new decision; installs nothing; no runtime re-run is executed or claimed.",
+  "sources": [
+    {
+      "role": "STL-08 valuation report of record",
+      "repo": "ramkivs/iips-review-recovered @ evidence/stl-w02-w12-publication cb3ea28576afbd0fe9e95d26fdeda0cadce80bcf",
+      "path": "docs/evidence/snapshot-to-live/W13/STL-08-W13-20261201T164928Z/output/w13-valuation-report.json",
+      "sha256": "a849c2b7ed29783f5f8f041ff758f7c6ce3cd1ac3bc4074cf3440d0b331d2744"
+    },
+    {
+      "role": "STL-08 capture-bound W06 coverage report",
+      "repo": "ramkivs/iips-review-recovered @ evidence/stl-w02-w12-publication cb3ea28576afbd0fe9e95d26fdeda0cadce80bcf",
+      "path": "docs/evidence/snapshot-to-live/W13/STL-08-W13-20261201T164928Z/output/w06-coverage-report.json",
+      "sha256": "e4d94a7a6c9487ae6c3fad29fdb59c5456d0ad8fa006b6adf3972a6a2cdba55a"
+    },
+    {
+      "role": "STL-04 W06 identities route response of record",
+      "repo": "ramkivs/iips-review-recovered @ evidence/stl-w02-w12-publication cb3ea28576afbd0fe9e95d26fdeda0cadce80bcf",
+      "path": "docs/evidence/snapshot-to-live/W06/STL-04-W06-20261201T095308Z/output/identities-route-response.json",
+      "sha256": "5549ef572d93b92b46a5e0c75824fce2dcab780470c92acf242988a212f0ed34"
+    },
+    {
+      "role": "authenticated universe deposit (2,390 records)",
+      "repo": "ramkivs/iips-production-market-data (IPD)",
+      "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.json",
+      "sha256": "b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4"
+    },
+    {
+      "role": "governed 65-holding overlay (verified CINs; D05 synthetic superseded)",
+      "repo": "ramkivs/iips-production-market-data (IPD)",
+      "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json",
+      "sha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346"
+    },
+    {
+      "role": "accepted eligible roster (Order 12, 2026-12-07)",
+      "repo": "ramkivs/iips-production-market-data (IPD) @ d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/identity/eligible-roster.json",
+      "sha256": "2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b"
+    },
+    {
+      "role": "accepted NSE EQ listing map (Order 12; seriesVariants [\"B\"] on ASKAUTOLTD)",
+      "repo": "ramkivs/iips-production-market-data (IPD) @ d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/identity/listing-map.json",
+      "sha256": "5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2"
+    },
+    {
+      "role": "accepted corporate-action table (explicitly empty)",
+      "repo": "ramkivs/iips-production-market-data (IPD) @ d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/identity/corporate-actions.json",
+      "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd"
+    },
+    {
+      "role": "accepted handoff manifest",
+      "repo": "ramkivs/iips-production-market-data (IPD) @ d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/manifest.json",
+      "sha256": "e5c81b47079c203cbbd31c91d3f9479e4708c82980cb894dc500660d7d317c12"
+    },
+    {
+      "role": "scope-65 ISIN list",
+      "repo": "ramkivs/iips-production-market-data (IPD) @ d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+      "path": "evidence/integration/w12-order8-identity-handoff-2026-12-06/scope-65-isins.txt",
+      "sha256": "0f9dd16cb545eba862b10dd7c9e28008b0d5e049664af7e7649f0e99411b80c1"
+    },
+    {
+      "role": "frozen ODR Group 1 (governed treatments incl. D5/D6a-D6c)",
+      "repo": "ramkivs/iips-production-market-data (IPD)",
+      "path": "docs/integration/W12-ODR-GROUP1-2026-12-06.md",
+      "sha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f"
+    },
+    {
+      "role": "ASKAUTOLTD BSE listing evidence acceptance v1.1",
+      "repo": "ramkivs/iips-production-market-data (IPD)",
+      "path": "docs/integration/W12-ASKAUTOLTD-BSE-LISTING-DATE-ACCEPTANCE-2026-12-07.md",
+      "sha256": "dc0969455c9745d0f08a12e1623344d5af5a280de865700a33d0c325e9a30fa2"
+    },
+    {
+      "role": "DEP-5 ASKAUTOLTD AMBIGUOUS_LISTING closure",
+      "repo": "ramkivs/iips-production-market-data (IPD)",
+      "path": "docs/integration/W12-DEP5-ASKAUTOLTD-LISTING-AMBIGUITY-CLOSURE-2026-12-08.md",
+      "sha256": "aa4837a354509f5f5693c2a88c96d3d13c7a8f753d555078268a7d9fd8f87ac3"
+    },
+    {
+      "role": "Order 12 owner acceptance record (this repo)",
+      "repo": "ramkivs/iips-review-recovered (IRR)",
+      "path": "docs/integration/W12-ORDER12-GOVERNED-ROSTER-ACCEPTANCE-2026-12-07.md",
+      "sha256": "85733b06b1de29985d5f660ed82a835223ca7b930207dca10a92123e838e997c"
+    },
+    {
+      "role": "D6 runtime installation evidence (operator-supplied host act)",
+      "repo": "ramkivs/iips-review-recovered (IRR)",
+      "path": "evidence/w12-d6-2026-12-07/03-d6-completion.json",
+      "sha256": "7090c2207c70a8383e6e9b35887a6de23f27e5702b1ef0d82527ec1b398f1bed"
+    }
+  ],
+  "preconditionsVerified": [
+    "All 65 portfolio ISINs occur exactly once in the authenticated 2,390-record deposit (one-to-one).",
+    "The overlay verified CINs equal the accepted roster issuer CINs for all 64 CIN-keyed issuers (BANKBARODA is EQUITY_ISIN-keyed by statutory exemption).",
+    "Every broker symbol equals the deposit nseSymbol and the accepted listing-map symbol for all 65 rows (GMRP&UI included — the punctuation-carrying symbol is consistent across all three).",
+    "Every stored D114 series is EQ except ASKAUTOLTD (B; broker lineage preserved by ODR D5).",
+    "Order 12 acceptance is recorded (2026-12-07); D6 installation is EXECUTED_AND_VERIFIED (operator-supplied): 65 issuers / 65 securities / 66 listings, semantic 17/17.",
+    "The W06 run of 2026-12-01 (STL-04-W06-20261201T095308Z) evaluated against a runtime identity source holding only 3 issuers (REL-1 Infosys, WI7 Marico, WI8 KEC; 3 securities; 5 listings) — every portfolio ISIN outside that set failed with ISIN_NOT_IN_ROSTER; this is the proximate cause of the 64 IDENTITY_UNRESOLVED rows, reconstructed from the published route response, not inferred."
+  ],
+  "outOfScopeNotes": [
+    "The 66th observed identity in the STL-04 route response, holding:PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2:0001 (state UNMATCHED, reason NO_IDENTIFIER_PROVIDED), is not a portfolio holding and not one of the 64; it is recorded here explicitly and is not silently discarded. No identifier is manufactured for it.",
+    "INFY (row 30) was VALUED by STL-08 and is outside the 64; included in the inventory for completeness.",
+    "The deposit D05 CIN values are synthetic and were rejected by the overlay (d05CinConflictsDetected=65); this record never uses them as identity evidence.",
+    "Repository copies of historical STL-04/STL-08 evidence are preserved byte-for-byte; this record does not edit, republish or re-run them."
+  ],
+  "dispositions": {
+    "RESOLVABLE_ADMISSIBLE_EVIDENCE": 63,
+    "RESOLVABLE_VIA_ACCEPTED_SERIES_VARIANT_TREATMENT": 1,
+    "NOT_APPLICABLE_ALREADY_VALUED_STL08": 1
+  },
+  "aggregate": {
+    "rowsTotal": 65,
+    "rowsUnresolvedAtStl08": 64,
+    "resolvableAdmissibleEvidence": 63,
+    "resolvableViaAcceptedSeriesVariantTreatment": 1,
+    "notApplicableAlreadyValued": 1,
+    "ambiguous": 0,
+    "conflicting": 0,
+    "unresolvable": 0
+  },
+  "claims": {
+    "thisRecordClaims": [
+      "a per-row admissibility trace of the 64 STL-08-unresolved identities against accepted, hash-pinned sources"
+    ],
+    "thisRecordDoesNotClaim": [
+      "any re-run, republish or refresh of W06/W13; the historical STL-08 result (1 VALUED / 64 IDENTITY_UNRESOLVED) stands unchanged",
+      "any new actual-coverage measurement; observedCoverageOfStored remains 2.47 (reference only)",
+      "any qualified observation for the 64 rows (none was requested, received or valued)",
+      "W12, W13 or W20 acceptance of any kind; θM remains UNSET/UNESTABLISHED; W20 remains BLOCKED",
+      "sector acceptance for any row; W15 sector-dependent use remains gated by sector governance",
+      "host filesystem state of C:\\iips-data\\investment\\identity (operator-attested via D6 evidence, not re-observed)"
+    ]
+  },
+  "rows": [
+    {
+      "rowId": "0:AGI",
+      "index": 0,
+      "observationId": "holding:DHAN_PORTFOLIO:0001",
+      "companyId": "EQ_AGI_IN",
+      "brokerSymbol": "AGI",
+      "isin": "INE415A01038",
+      "storedSecurityId": "ISIN:INE415A01038:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 2,
+      "storedCurrentPrice": 667.4,
+      "storedMarketValue": 1334.8,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_AGI_IN",
+        "nseSymbol": "AGI",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L85548MH1981PLC810536",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L51433WB1960PLC024539",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L85548MH1981PLC810536",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-08-31"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L51433WB1960PLC024539",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE415A01038",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:AGI:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2000-05-31",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:AGI:EQ:EQUITY (series EQ, effective 2000-05-31) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "1:AJAXENGG",
+      "index": 1,
+      "observationId": "holding:DHAN_PORTFOLIO:0002",
+      "companyId": "EQ_AJAXENGG_IN",
+      "brokerSymbol": "AJAXENGG",
+      "isin": "INE274Y01021",
+      "storedSecurityId": "ISIN:INE274Y01021:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 561.95,
+      "storedMarketValue": 5619.5,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_AJAXENGG_IN",
+        "nseSymbol": "AJAXENGG",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L98623MH1997PLC639090",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L28245KA1992PLC013306",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L98623MH1997PLC639090",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Corporate Filing",
+        "primaryFilingDate": "2026-05-27"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L28245KA1992PLC013306",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE274Y01021",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:AJAXENGG:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2025-02-17",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:AJAXENGG:EQ:EQUITY (series EQ, effective 2025-02-17) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "2:ARIHANTCAP",
+      "index": 2,
+      "observationId": "holding:DHAN_PORTFOLIO:0003",
+      "companyId": "EQ_ARIHANTCAP_IN",
+      "brokerSymbol": "ARIHANTCAP",
+      "isin": "INE420B01036",
+      "storedSecurityId": "ISIN:INE420B01036:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 50,
+      "storedCurrentPrice": 94.92,
+      "storedMarketValue": 4746,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_ARIHANTCAP_IN",
+        "nseSymbol": "ARIHANTCAP",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L97525MH1980PLC136821",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L66120MP1992PLC007182",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L97525MH1980PLC136821",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 33 Results / Limited Review Filing",
+        "primaryFilingDate": "2026-10-24"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L66120MP1992PLC007182",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE420B01036",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:ARIHANTCAP:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2021-06-15",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:ARIHANTCAP:EQ:EQUITY (series EQ, effective 2021-06-15) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "3:ARROWGREEN",
+      "index": 3,
+      "observationId": "holding:DHAN_PORTFOLIO:0004",
+      "companyId": "EQ_ARROWGREEN_IN",
+      "brokerSymbol": "ARROWGREEN",
+      "isin": "INE570D01018",
+      "storedSecurityId": "ISIN:INE570D01018:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 12,
+      "storedCurrentPrice": 743.5,
+      "storedMarketValue": 8922,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_ARROWGREEN_IN",
+        "nseSymbol": "ARROWGREEN",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L72699MH1980PLC443530",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L21010MH1992PLC069281",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L72699MH1980PLC443530",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 47 Corporate Filing",
+        "primaryFilingDate": "2026-11-06"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L21010MH1992PLC069281",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE570D01018",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:ARROWGREEN:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2015-05-21",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:ARROWGREEN:EQ:EQUITY (series EQ, effective 2015-05-21) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "4:ASHOKA",
+      "index": 4,
+      "observationId": "holding:DHAN_PORTFOLIO:0005",
+      "companyId": "EQ_ASHOKA_IN",
+      "brokerSymbol": "ASHOKA",
+      "isin": "INE442H01029",
+      "storedSecurityId": "ISIN:INE442H01029:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 100,
+      "storedCurrentPrice": 103.2,
+      "storedMarketValue": 10320,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_ASHOKA_IN",
+        "nseSymbol": "ASHOKA",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L78548MH2007PLC199531",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L45200MH1993PLC071970",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L78548MH2007PLC199531",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Annual Report / Corporate Filing",
+        "primaryFilingDate": "2026-09-02"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L45200MH1993PLC071970",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE442H01029",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:ASHOKA:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2010-10-14",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:ASHOKA:EQ:EQUITY (series EQ, effective 2010-10-14) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "5:ASKAUTOLTD",
+      "index": 5,
+      "observationId": "holding:DHAN_PORTFOLIO:0006",
+      "companyId": "EQ_ASKAUTOLTD_IN",
+      "brokerSymbol": "ASKAUTOLTD",
+      "isin": "INE491J01022",
+      "storedSecurityId": "ISIN:INE491J01022:B",
+      "storedSeries": "B",
+      "storedQuantity": 7,
+      "storedCurrentPrice": 621.9,
+      "storedMarketValue": 4353.3,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_ASKAUTOLTD_IN",
+        "nseSymbol": "ASKAUTOLTD",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L96396MH1989PLC942269",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L34300DL1988PLC030342",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L96396MH1989PLC942269",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Earnings / Corporate Filing",
+        "primaryFilingDate": "2026-11-09"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L34300DL1988PLC030342",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE491J01022",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:ASKAUTOLTD:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2023-11-15",
+        "seriesVariants": [
+          "B"
+        ],
+        "bindingNote": "Broker D114 carries series B (BSE group B, scrip 544022). Governed security IN:ISIN:INE491J01022; NSE EQ listing IN:NSE:ASKAUTOLTD:EQ:EQUITY (effective 2023-11-15) carries declared seriesVariants [\"B\"] (ODR D5; DEP-5 CLOSED 2026-12-08); BSE B listing IN:BSE:544022:B:EQUITY (effective 2023-11-15) is present in the D6-composed installed set (66 listings), not in the Order-12 handoff bytes of record; admissible binding is the accepted D5 / BSE-listing treatment — strict series equality against the accepted Order-12 handoff bytes alone does NOT bind series B."
+      },
+      "disposition": "RESOLVABLE_VIA_ACCEPTED_SERIES_VARIANT_TREATMENT",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "6:BANKBARODA",
+      "index": 6,
+      "observationId": "holding:DHAN_PORTFOLIO:0007",
+      "companyId": "EQ_BANKBARODA_IN",
+      "brokerSymbol": "BANKBARODA",
+      "isin": "INE028A01039",
+      "storedSecurityId": "ISIN:INE028A01039:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 100,
+      "storedCurrentPrice": 248.9,
+      "storedMarketValue": 24890,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_BANKBARODA_IN",
+        "nseSymbol": "BANKBARODA",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L98097MH2016PLC861113",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": null,
+        "status": "EXEMPT_STATUTORY_BODY_NO_MCA_CIN",
+        "priorD05Cin": "L98097MH2016PLC861113",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_BOND_PPM",
+        "primaryFilingType": "BSE Bond Placement Memorandum (Statutory Body)",
+        "primaryFilingDate": "2022-08-17"
+      },
+      "roster": {
+        "issuerId": "IN:EQISIN:INE028A01039",
+        "issuerKeyBasis": "EQUITY_ISIN",
+        "securityId": "IN:ISIN:INE028A01039",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:BANKBARODA:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "1997-02-19",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:BANKBARODA:EQ:EQUITY (series EQ, effective 1997-02-19) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "Statutory body exempt from MCA CIN; issuer keyed on equity ISIN (issuerKeyBasis EQUITY_ISIN); primary evidence route = BSE Bond Placement Memorandum 2022-08-17; prior synthetic D05 CIN rejected by the overlay.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "7:BHARATCOAL",
+      "index": 7,
+      "observationId": "holding:DHAN_PORTFOLIO:0008",
+      "companyId": "EQ_BHARATCOAL_IN",
+      "brokerSymbol": "BHARATCOAL",
+      "isin": "INE05XR01022",
+      "storedSecurityId": "ISIN:INE05XR01022:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 300,
+      "storedCurrentPrice": 31.9,
+      "storedMarketValue": 9570,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_BHARATCOAL_IN",
+        "nseSymbol": "BHARATCOAL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L82073MH1985PLC488573",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L10101JH1972GOI000918",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L82073MH1985PLC488573",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 Intimation of CIN Update (U to L)",
+        "primaryFilingDate": "2026-03-20"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L10101JH1972GOI000918",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE05XR01022",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:BHARATCOAL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2026-01-19",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:BHARATCOAL:EQ:EQUITY (series EQ, effective 2026-01-19) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "8:BLUEJET",
+      "index": 8,
+      "observationId": "holding:DHAN_PORTFOLIO:0009",
+      "companyId": "EQ_BLUEJET_IN",
+      "brokerSymbol": "BLUEJET",
+      "isin": "INE0KBH01020",
+      "storedSecurityId": "ISIN:INE0KBH01020:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 15,
+      "storedCurrentPrice": 569.95,
+      "storedMarketValue": 8549.25,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_BLUEJET_IN",
+        "nseSymbol": "BLUEJET",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L91168MH1999PLC996166",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L99999MH1968PLC014154",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L91168MH1999PLC996166",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-08-18"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L99999MH1968PLC014154",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0KBH01020",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:BLUEJET:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2023-11-01",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:BLUEJET:EQ:EQUITY (series EQ, effective 2023-11-01) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "9:CRAMC",
+      "index": 9,
+      "observationId": "holding:DHAN_PORTFOLIO:0010",
+      "companyId": "EQ_CRAMC_IN",
+      "brokerSymbol": "CRAMC",
+      "isin": "INE218I01013",
+      "storedSecurityId": "ISIN:INE218I01013:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 55,
+      "storedCurrentPrice": 229.03,
+      "storedMarketValue": 12596.65,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_CRAMC_IN",
+        "nseSymbol": "CRAMC",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L95094MH2012PLC700196",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L65990MH1993PLC071003",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L95094MH2012PLC700196",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Q2 Investor Presentation / Filing",
+        "primaryFilingDate": "2026-10-10"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L65990MH1993PLC071003",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE218I01013",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:CRAMC:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2025-10-16",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:CRAMC:EQ:EQUITY (series EQ, effective 2025-10-16) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "10:DAMCAPITAL",
+      "index": 10,
+      "observationId": "holding:DHAN_PORTFOLIO:0011",
+      "companyId": "EQ_DAMCAPITAL_IN",
+      "brokerSymbol": "DAMCAPITAL",
+      "isin": "INE284H01025",
+      "storedSecurityId": "ISIN:INE284H01025:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 150,
+      "storedCurrentPrice": 140.44,
+      "storedMarketValue": 21066,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_DAMCAPITAL_IN",
+        "nseSymbol": "DAMCAPITAL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L71154MH2003PLC376852",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L99999MH1993PLC071865",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L71154MH2003PLC376852",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Corporate Filing",
+        "primaryFilingDate": "2026-09-25"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L99999MH1993PLC071865",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE284H01025",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:DAMCAPITAL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2024-12-27",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:DAMCAPITAL:EQ:EQUITY (series EQ, effective 2024-12-27) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "11:ECOSMOBLTY",
+      "index": 11,
+      "observationId": "holding:DHAN_PORTFOLIO:0012",
+      "companyId": "EQ_ECOSMOBLTY_IN",
+      "brokerSymbol": "ECOSMOBLTY",
+      "isin": "INE06HJ01020",
+      "storedSecurityId": "ISIN:INE06HJ01020:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 100,
+      "storedCurrentPrice": 116.43,
+      "storedMarketValue": 11643,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_ECOSMOBLTY_IN",
+        "nseSymbol": "ECOSMOBLTY",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L97424MH1990PLC519030",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L74999DL1996PLC076375",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L97424MH1990PLC519030",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE FY26 Financial Results Press Release",
+        "primaryFilingDate": "2026-05-29"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L74999DL1996PLC076375",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE06HJ01020",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:ECOSMOBLTY:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2024-09-04",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:ECOSMOBLTY:EQ:EQUITY (series EQ, effective 2024-09-04) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "12:ELECON",
+      "index": 12,
+      "observationId": "holding:DHAN_PORTFOLIO:0013",
+      "companyId": "EQ_ELECON_IN",
+      "brokerSymbol": "ELECON",
+      "isin": "INE205B01031",
+      "storedSecurityId": "ISIN:INE205B01031:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 22,
+      "storedCurrentPrice": 431.65,
+      "storedMarketValue": 9496.3,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_ELECON_IN",
+        "nseSymbol": "ELECON",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L89608MH2018PLC871770",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L29100GJ1960PLC001082",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L89608MH2018PLC871770",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Dividend TDS Communication",
+        "primaryFilingDate": "2026-05-20"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L29100GJ1960PLC001082",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE205B01031",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:ELECON:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2006-09-29",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:ELECON:EQ:EQUITY (series EQ, effective 2006-09-29) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "13:EMAMILTD",
+      "index": 13,
+      "observationId": "holding:DHAN_PORTFOLIO:0014",
+      "companyId": "EQ_EMAMILTD_IN",
+      "brokerSymbol": "EMAMILTD",
+      "isin": "INE548C01032",
+      "storedSecurityId": "ISIN:INE548C01032:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 25,
+      "storedCurrentPrice": 391.3,
+      "storedMarketValue": 9782.5,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_EMAMILTD_IN",
+        "nseSymbol": "EMAMILTD",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L73544MH1982PLC334221",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L63993WB1983PLC036030",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L73544MH1982PLC334221",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-07-30"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L63993WB1983PLC036030",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE548C01032",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:EMAMILTD:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2006-08-03",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:EMAMILTD:EQ:EQUITY (series EQ, effective 2006-08-03) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "14:EMSLIMITED",
+      "index": 14,
+      "observationId": "holding:DHAN_PORTFOLIO:0015",
+      "companyId": "EQ_EMSLIMITED_IN",
+      "brokerSymbol": "EMSLIMITED",
+      "isin": "INE0OV601013",
+      "storedSecurityId": "ISIN:INE0OV601013:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 15,
+      "storedCurrentPrice": 309.8,
+      "storedMarketValue": 4647,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_EMSLIMITED_IN",
+        "nseSymbol": "EMSLIMITED",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L84643MH2005PLC183768",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L45205DL2010PLC211609",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L84643MH2005PLC183768",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE 16th AGM Notice & Integrated AR FY2025-26",
+        "primaryFilingDate": "2026-09-01"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L45205DL2010PLC211609",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0OV601013",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:EMSLIMITED:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2023-09-21",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:EMSLIMITED:EQ:EQUITY (series EQ, effective 2023-09-21) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "15:ENGINERSIN",
+      "index": 15,
+      "observationId": "holding:DHAN_PORTFOLIO:0016",
+      "companyId": "EQ_ENGINERSIN_IN",
+      "brokerSymbol": "ENGINERSIN",
+      "isin": "INE510A01028",
+      "storedSecurityId": "ISIN:INE510A01028:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 294.7,
+      "storedMarketValue": 2947,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_ENGINERSIN_IN",
+        "nseSymbol": "ENGINERSIN",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L74526MH2014PLC400570",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L74899DL1965GOI004352",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L74526MH2014PLC400570",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-08-26"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L74899DL1965GOI004352",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE510A01028",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:ENGINERSIN:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "1997-08-20",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:ENGINERSIN:EQ:EQUITY (series EQ, effective 1997-08-20) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "16:EPACKPEB",
+      "index": 16,
+      "observationId": "holding:DHAN_PORTFOLIO:0017",
+      "companyId": "EQ_EPACKPEB_IN",
+      "brokerSymbol": "EPACKPEB",
+      "isin": "INE0MLS01022",
+      "storedSecurityId": "ISIN:INE0MLS01022:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 196.3,
+      "storedMarketValue": 1963,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_EPACKPEB_IN",
+        "nseSymbol": "EPACKPEB",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L87045MH2016PLC388811",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L74999UP1999PLC116066",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L87045MH2016PLC388811",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 Corporate Filing",
+        "primaryFilingDate": "2026-11-09"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L74999UP1999PLC116066",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0MLS01022",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:EPACKPEB:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2025-10-01",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:EPACKPEB:EQ:EQUITY (series EQ, effective 2025-10-01) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "17:FCL",
+      "index": 17,
+      "observationId": "holding:DHAN_PORTFOLIO:0018",
+      "companyId": "EQ_FCL_IN",
+      "brokerSymbol": "FCL",
+      "isin": "INE045J01034",
+      "storedSecurityId": "ISIN:INE045J01034:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 100,
+      "storedCurrentPrice": 52.51,
+      "storedMarketValue": 5251,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_FCL_IN",
+        "nseSymbol": "FCL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L96503MH1982PLC582618",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L24100MH2004PLC144295",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L96503MH1982PLC582618",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE BRSR FY2023-24",
+        "primaryFilingDate": "2024-08-18"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L24100MH2004PLC144295",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE045J01034",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:FCL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2015-01-15",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:FCL:EQ:EQUITY (series EQ, effective 2015-01-15) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "18:GATEWAY",
+      "index": 18,
+      "observationId": "holding:DHAN_PORTFOLIO:0019",
+      "companyId": "EQ_GATEWAY_IN",
+      "brokerSymbol": "GATEWAY",
+      "isin": "INE079J01017",
+      "storedSecurityId": "ISIN:INE079J01017:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 90,
+      "storedCurrentPrice": 48.24,
+      "storedMarketValue": 4341.6,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_GATEWAY_IN",
+        "nseSymbol": "GATEWAY",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L97750MH1991PLC910279",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L60231MH2005PLC344764",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L97750MH1991PLC910279",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE 21st AGM Notice / Reg 30",
+        "primaryFilingDate": "2026-09-03"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L60231MH2005PLC344764",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE079J01017",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:GATEWAY:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2022-03-22",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:GATEWAY:EQ:EQUITY (series EQ, effective 2022-03-22) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "19:GEEKAYWIRE",
+      "index": 19,
+      "observationId": "holding:DHAN_PORTFOLIO:0020",
+      "companyId": "EQ_GEEKAYWIRE_IN",
+      "brokerSymbol": "GEEKAYWIRE",
+      "isin": "INE669X01032",
+      "storedSecurityId": "ISIN:INE669X01032:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 160,
+      "storedCurrentPrice": 27.33,
+      "storedMarketValue": 4372.799999999999,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_GEEKAYWIRE_IN",
+        "nseSymbol": "GEEKAYWIRE",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L98056MH2000PLC871235",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L63000TG1989PLC010271",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L98056MH2000PLC871235",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": "D6a",
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Reg 30 Disclosure (digital text)",
+        "primaryFilingDate": "2025-09-15"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L63000TG1989PLC010271",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE669X01032",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:GEEKAYWIRE:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2020-03-06",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:GEEKAYWIRE:EQ:EQUITY (series EQ, effective 2020-03-06) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here.",
+        "overlay ownerDecisionRef=D6a"
+      ]
+    },
+    {
+      "rowId": "20:GENUSPOWER",
+      "index": 20,
+      "observationId": "holding:DHAN_PORTFOLIO:0021",
+      "companyId": "EQ_GENUSPOWER_IN",
+      "brokerSymbol": "GENUSPOWER",
+      "isin": "INE955D01029",
+      "storedSecurityId": "ISIN:INE955D01029:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 283.3,
+      "storedMarketValue": 2833,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_GENUSPOWER_IN",
+        "nseSymbol": "GENUSPOWER",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L77604MH2001PLC640929",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L51909UP1992PLC051997",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L77604MH2001PLC640929",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Signed Press Release",
+        "primaryFilingDate": "2026-11-16"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L51909UP1992PLC051997",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE955D01029",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:GENUSPOWER:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2005-07-08",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:GENUSPOWER:EQ:EQUITY (series EQ, effective 2005-07-08) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "21:GHCL",
+      "index": 21,
+      "observationId": "holding:DHAN_PORTFOLIO:0022",
+      "companyId": "EQ_GHCL_IN",
+      "brokerSymbol": "GHCL",
+      "isin": "INE539A01019",
+      "storedSecurityId": "ISIN:INE539A01019:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 27,
+      "storedCurrentPrice": 426.25,
+      "storedMarketValue": 11508.75,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_GHCL_IN",
+        "nseSymbol": "GHCL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L78264MH1989PLC367327",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L24100GJ1983PLC006513",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L78264MH1989PLC367327",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-06-01"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L24100GJ1983PLC006513",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE539A01019",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:GHCL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2003-07-31",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:GHCL:EQ:EQUITY (series EQ, effective 2003-07-31) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "22:GMRP&UI",
+      "index": 22,
+      "observationId": "holding:DHAN_PORTFOLIO:0023",
+      "companyId": "EQ_GMRPUI_IN",
+      "brokerSymbol": "GMRP&UI",
+      "isin": "INE0CU601026",
+      "storedSecurityId": "ISIN:INE0CU601026:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 110,
+      "storedCurrentPrice": 92.07,
+      "storedMarketValue": 10127.699999999999,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_GMRPUI_IN",
+        "nseSymbol": "GMRP&UI",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L88150MH2005PLC442450",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L45400HR2019PLC125712",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L88150MH2005PLC442450",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Reg 30 Subsidiary Incorporation Filing",
+        "primaryFilingDate": "2026-03-01"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L45400HR2019PLC125712",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0CU601026",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:GMRP&UI:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2022-03-23",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:GMRP&UI:EQ:EQUITY (series EQ, effective 2022-03-23) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "23:GPPL",
+      "index": 23,
+      "observationId": "holding:DHAN_PORTFOLIO:0024",
+      "companyId": "EQ_GPPL_IN",
+      "brokerSymbol": "GPPL",
+      "isin": "INE517F01014",
+      "storedSecurityId": "ISIN:INE517F01014:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 160,
+      "storedCurrentPrice": 167.71,
+      "storedMarketValue": 26833.600000000002,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_GPPL_IN",
+        "nseSymbol": "GPPL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L75891MH2015PLC372163",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L63010GJ1992PLC018106",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L75891MH2015PLC372163",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Q2 Financial Results",
+        "primaryFilingDate": "2026-11-04"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L63010GJ1992PLC018106",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE517F01014",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:GPPL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2010-09-09",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:GPPL:EQ:EQUITY (series EQ, effective 2010-09-09) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "24:GRAUWEIL",
+      "index": 24,
+      "observationId": "holding:DHAN_PORTFOLIO:0025",
+      "companyId": "EQ_GRAUWEIL_IN",
+      "brokerSymbol": "GRAUWEIL",
+      "isin": "INE266D01021",
+      "storedSecurityId": "ISIN:INE266D01021:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 50,
+      "storedCurrentPrice": 76.54,
+      "storedMarketValue": 3827.0000000000005,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_GRAUWEIL_IN",
+        "nseSymbol": "GRAUWEIL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "EXEMPT-STRUCT-GRAUWEIL",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L74999MH1957PLC010975",
+        "status": "VERIFIED_OWNER_SUPPLIED_AND_PRIMARY_FILING",
+        "priorD05Cin": "EXEMPT-STRUCT-GRAUWEIL",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": "D6b",
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE FY2025-26 Audited Financial Results",
+        "primaryFilingDate": "2026-05-26"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L74999MH1957PLC010975",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE266D01021",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:GRAUWEIL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2026-04-20",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:GRAUWEIL:EQ:EQUITY (series EQ, effective 2026-04-20) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN owner-supplied (ODR D6b); prior D05 marker EXEMPT-STRUCT-GRAUWEIL superseded; BSE FY2025-26 audited results (2026-05-26).",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here.",
+        "overlay ownerDecisionRef=D6b"
+      ]
+    },
+    {
+      "rowId": "25:HSCL",
+      "index": 25,
+      "observationId": "holding:DHAN_PORTFOLIO:0026",
+      "companyId": "EQ_HSCL_IN",
+      "brokerSymbol": "HSCL",
+      "isin": "INE019C01026",
+      "storedSecurityId": "ISIN:INE019C01026:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 15,
+      "storedCurrentPrice": 576.45,
+      "storedMarketValue": 8646.75,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_HSCL_IN",
+        "nseSymbol": "HSCL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L90490MH1986PLC796526",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L27106WB1987PLC042756",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L90490MH1986PLC796526",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Annual Report FY2024-25 & 37th AGM Notice",
+        "primaryFilingDate": "2025-05-20"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L27106WB1987PLC042756",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE019C01026",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:HSCL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2007-03-02",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:HSCL:EQ:EQUITY (series EQ, effective 2007-03-02) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "26:IDFCFIRSTB",
+      "index": 26,
+      "observationId": "holding:DHAN_PORTFOLIO:0027",
+      "companyId": "EQ_IDFCFIRSTB_IN",
+      "brokerSymbol": "IDFCFIRSTB",
+      "isin": "INE092T01019",
+      "storedSecurityId": "ISIN:INE092T01019:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 50,
+      "storedCurrentPrice": 77.1,
+      "storedMarketValue": 3854.9999999999995,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_IDFCFIRSTB_IN",
+        "nseSymbol": "IDFCFIRSTB",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L98022MH2004PLC603752",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L65110TN2014PLC097792",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L98022MH2004PLC603752",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Q2 FY27 Investor Presentation",
+        "primaryFilingDate": "2026-10-24"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L65110TN2014PLC097792",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE092T01019",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:IDFCFIRSTB:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2015-11-06",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:IDFCFIRSTB:EQ:EQUITY (series EQ, effective 2015-11-06) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "27:IGIL",
+      "index": 27,
+      "observationId": "holding:DHAN_PORTFOLIO:0028",
+      "companyId": "EQ_IGIL_IN",
+      "brokerSymbol": "IGIL",
+      "isin": "INE0Q9301021",
+      "storedSecurityId": "ISIN:INE0Q9301021:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 15,
+      "storedCurrentPrice": 429.25,
+      "storedMarketValue": 6438.75,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_IGIL_IN",
+        "nseSymbol": "IGIL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L90652MH2017PLC411627",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L46591MH1999PLC118476",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L90652MH2017PLC411627",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Q3 CY25 Board Outcome / Results",
+        "primaryFilingDate": "2025-11-05"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L46591MH1999PLC118476",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0Q9301021",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:IGIL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2024-12-20",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:IGIL:EQ:EQUITY (series EQ, effective 2024-12-20) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "28:IIFLCAPS",
+      "index": 28,
+      "observationId": "holding:DHAN_PORTFOLIO:0029",
+      "companyId": "EQ_IIFLCAPS_IN",
+      "brokerSymbol": "IIFLCAPS",
+      "isin": "INE489L01022",
+      "storedSecurityId": "ISIN:INE489L01022:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 15,
+      "storedCurrentPrice": 350.55,
+      "storedMarketValue": 5258.25,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_IIFLCAPS_IN",
+        "nseSymbol": "IIFLCAPS",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L86137MH2005PLC291839",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L99999MH1996PLC132983",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L86137MH2005PLC291839",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-08-17"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L99999MH1996PLC132983",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE489L01022",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:IIFLCAPS:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2019-09-20",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:IIFLCAPS:EQ:EQUITY (series EQ, effective 2019-09-20) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "29:INDRAMEDCO",
+      "index": 29,
+      "observationId": "holding:DHAN_PORTFOLIO:0030",
+      "companyId": "EQ_INDRAMEDCO_IN",
+      "brokerSymbol": "INDRAMEDCO",
+      "isin": "INE681B01017",
+      "storedSecurityId": "ISIN:INE681B01017:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 40,
+      "storedCurrentPrice": 337.25,
+      "storedMarketValue": 13490,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_INDRAMEDCO_IN",
+        "nseSymbol": "INDRAMEDCO",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L98854MH1997PLC881957",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L24232DL1988PLC030958",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L98854MH1997PLC881957",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Annual Report FY2025-26",
+        "primaryFilingDate": "2026-09-01"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L24232DL1988PLC030958",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE681B01017",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:INDRAMEDCO:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "1997-04-17",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:INDRAMEDCO:EQ:EQUITY (series EQ, effective 1997-04-17) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "30:INFY",
+      "index": 30,
+      "observationId": "holding:DHAN_PORTFOLIO:0031",
+      "companyId": "EQ_INFY_IN",
+      "brokerSymbol": "INFY",
+      "isin": "INE009A01021",
+      "storedSecurityId": "ISIN:INE009A01021:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 1096.4,
+      "storedMarketValue": 10964,
+      "unresolvedAtStl08": false,
+      "stl08Status": "VALUED",
+      "w06": {
+        "identityState": "RESOLVED",
+        "failureReason": null
+      },
+      "deposit": {
+        "companyId": "EQ_INFY_IN",
+        "nseSymbol": "INFY",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L86033MH2008PLC368891",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L85110KA1981PLC013115",
+        "status": "VERIFIED_REL1_ACCEPTED_AND_PRIMARY_FILING",
+        "priorD05Cin": "L86033MH2008PLC368891",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": "REL-1 / D1",
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE 45th AGM Notice (corroborating immutable REL-1)",
+        "primaryFilingDate": "2026-05-28"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L85110KA1981PLC013115",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE009A01021",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:INFY:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "1995-02-08",
+        "seriesVariants": null,
+        "bindingNote": "Already VALUED by STL-08 (BSE_EQ binding, INFY); included for completeness only."
+      },
+      "disposition": "NOT_APPLICABLE_ALREADY_VALUED_STL08",
+      "notes": [
+        "REL-1 accepted (2026-11-06); CIN corroborated by primary BSE filing and preserved immutable digests.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here.",
+        "overlay ownerDecisionRef=REL-1 / D1"
+      ]
+    },
+    {
+      "rowId": "31:INTLCONV",
+      "index": 31,
+      "observationId": "holding:DHAN_PORTFOLIO:0032",
+      "companyId": "EQ_INTLCONV_IN",
+      "brokerSymbol": "INTLCONV",
+      "isin": "INE575C01027",
+      "storedSecurityId": "ISIN:INE575C01027:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 100,
+      "storedCurrentPrice": 78.59,
+      "storedMarketValue": 7859,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_INTLCONV_IN",
+        "nseSymbol": "INTLCONV",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L82485MH1990PLC281978",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L21300WB1973PLC028854",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L82485MH1990PLC281978",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE 53rd AGM Notice",
+        "primaryFilingDate": "2026-08-14"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L21300WB1973PLC028854",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE575C01027",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:INTLCONV:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2021-09-16",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:INTLCONV:EQ:EQUITY (series EQ, effective 2021-09-16) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "32:JAIBALAJI",
+      "index": 32,
+      "observationId": "holding:DHAN_PORTFOLIO:0033",
+      "companyId": "EQ_JAIBALAJI_IN",
+      "brokerSymbol": "JAIBALAJI",
+      "isin": "INE091G01026",
+      "storedSecurityId": "ISIN:INE091G01026:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 33,
+      "storedCurrentPrice": 136.74,
+      "storedMarketValue": 4512.42,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_JAIBALAJI_IN",
+        "nseSymbol": "JAIBALAJI",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L90045MH2007PLC320024",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L27102WB1999PLC089755",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L90045MH2007PLC320024",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Corporate Filing",
+        "primaryFilingDate": "2026-11-17"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L27102WB1999PLC089755",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE091G01026",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:JAIBALAJI:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2003-12-09",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:JAIBALAJI:EQ:EQUITY (series EQ, effective 2003-12-09) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "33:JAMNAAUTO",
+      "index": 33,
+      "observationId": "holding:DHAN_PORTFOLIO:0034",
+      "companyId": "EQ_JAMNAAUTO_IN",
+      "brokerSymbol": "JAMNAAUTO",
+      "isin": "INE039C01032",
+      "storedSecurityId": "ISIN:INE039C01032:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 12,
+      "storedCurrentPrice": 1421.7,
+      "storedMarketValue": 17060.4,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_JAMNAAUTO_IN",
+        "nseSymbol": "JAMNAAUTO",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L72977MH1980PLC889961",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L35911HR1965PLC004485",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L72977MH1980PLC889961",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Reg 30 Disclosure",
+        "primaryFilingDate": "2026-11-14"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L35911HR1965PLC004485",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE039C01032",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:JAMNAAUTO:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2010-12-10",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:JAMNAAUTO:EQ:EQUITY (series EQ, effective 2010-12-10) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "34:JKIL",
+      "index": 34,
+      "observationId": "holding:DHAN_PORTFOLIO:0035",
+      "companyId": "EQ_JKIL_IN",
+      "brokerSymbol": "JKIL",
+      "isin": "INE576I01022",
+      "storedSecurityId": "ISIN:INE576I01022:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 20,
+      "storedCurrentPrice": 418.7,
+      "storedMarketValue": 8374,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_JKIL_IN",
+        "nseSymbol": "JKIL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L94788MH2012PLC990938",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L74210MH1999PLC122886",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L94788MH2012PLC990938",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-08-27"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L74210MH1999PLC122886",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE576I01022",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:JKIL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2008-02-12",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:JKIL:EQ:EQUITY (series EQ, effective 2008-02-12) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "35:JPL",
+      "index": 35,
+      "observationId": "holding:DHAN_PORTFOLIO:0036",
+      "companyId": "EQ_JPL_IN",
+      "brokerSymbol": "JPL",
+      "isin": "INE0BJO01010",
+      "storedSecurityId": "ISIN:INE0BJO01010:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 110,
+      "storedCurrentPrice": 67.85,
+      "storedMarketValue": 7463.499999999999,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_JPL_IN",
+        "nseSymbol": "JPL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L94113MH2015PLC700192",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "U72900GJ2019PLC110816",
+        "status": "VERIFIED_PRIMARY_FILING_PRE_LISTING_U_PREFIX",
+        "priorD05Cin": "L94113MH2015PLC700192",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Q2 FY27 Financial Results (post-IPO)",
+        "primaryFilingDate": "2026-10-30"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:U72900GJ2019PLC110816",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0BJO01010",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:JPL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2026-10-28",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:JPL:EQ:EQUITY (series EQ, effective 2026-10-28) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "Pre-listing U-prefix CIN verified via primary filing; MCA master not yet updated for the L-prefix transition — recorded, not a conflict.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "36:KMSUGAR",
+      "index": 36,
+      "observationId": "holding:DHAN_PORTFOLIO:0037",
+      "companyId": "EQ_KMSUGAR_IN",
+      "brokerSymbol": "KMSUGAR",
+      "isin": "INE157H01023",
+      "storedSecurityId": "ISIN:INE157H01023:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 142,
+      "storedCurrentPrice": 32.45,
+      "storedMarketValue": 4607.900000000001,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_KMSUGAR_IN",
+        "nseSymbol": "KMSUGAR",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L92740MH2008PLC586969",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L15421UP1971PLC003492",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L92740MH2008PLC586969",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 Filing",
+        "primaryFilingDate": "2026-11-05"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L15421UP1971PLC003492",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE157H01023",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:KMSUGAR:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2007-05-31",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:KMSUGAR:EQ:EQUITY (series EQ, effective 2007-05-31) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "37:KPEL",
+      "index": 37,
+      "observationId": "holding:DHAN_PORTFOLIO:0038",
+      "companyId": "EQ_KPEL_IN",
+      "brokerSymbol": "KPEL",
+      "isin": "INE127T01021",
+      "storedSecurityId": "ISIN:INE127T01021:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 40,
+      "storedCurrentPrice": 170.75,
+      "storedMarketValue": 6830,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_KPEL_IN",
+        "nseSymbol": "KPEL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L96561MH1985PLC675235",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L40100GJ2010PLC059169",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L96561MH1985PLC675235",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-09-05"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L40100GJ2010PLC059169",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE127T01021",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:KPEL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2024-11-14",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:KPEL:EQ:EQUITY (series EQ, effective 2024-11-14) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "38:KROSS",
+      "index": 38,
+      "observationId": "holding:DHAN_PORTFOLIO:0039",
+      "companyId": "EQ_KROSS_IN",
+      "brokerSymbol": "KROSS",
+      "isin": "INE0O6601022",
+      "storedSecurityId": "ISIN:INE0O6601022:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 5,
+      "storedCurrentPrice": 297.45,
+      "storedMarketValue": 1487.25,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_KROSS_IN",
+        "nseSymbol": "KROSS",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L95403MH2007PLC513391",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L29100JH1991PLC004465",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L95403MH2007PLC513391",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Postal Ballot Notice",
+        "primaryFilingDate": "2026-08-31"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L29100JH1991PLC004465",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0O6601022",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:KROSS:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2024-09-16",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:KROSS:EQ:EQUITY (series EQ, effective 2024-09-16) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "39:LANDMARK",
+      "index": 39,
+      "observationId": "holding:DHAN_PORTFOLIO:0040",
+      "companyId": "EQ_LANDMARK_IN",
+      "brokerSymbol": "LANDMARK",
+      "isin": "INE559R01029",
+      "storedSecurityId": "ISIN:INE559R01029:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 20,
+      "storedCurrentPrice": 478.4,
+      "storedMarketValue": 9568,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_LANDMARK_IN",
+        "nseSymbol": "LANDMARK",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L97054MH1986PLC822903",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L50100GJ2006PLC058553",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L97054MH1986PLC822903",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-09-02"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L50100GJ2006PLC058553",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE559R01029",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:LANDMARK:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2022-12-23",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:LANDMARK:EQ:EQUITY (series EQ, effective 2022-12-23) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "40:MATRIMONY",
+      "index": 40,
+      "observationId": "holding:DHAN_PORTFOLIO:0041",
+      "companyId": "EQ_MATRIMONY_IN",
+      "brokerSymbol": "MATRIMONY",
+      "isin": "INE866R01028",
+      "storedSecurityId": "ISIN:INE866R01028:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 20,
+      "storedCurrentPrice": 579.05,
+      "storedMarketValue": 11581,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_MATRIMONY_IN",
+        "nseSymbol": "MATRIMONY",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L80831MH1980PLC449239",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L63090TN2001PLC047432",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L80831MH1980PLC449239",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Large Corporate Non-Applicability Filing",
+        "primaryFilingDate": "2026-04-28"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L63090TN2001PLC047432",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE866R01028",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:MATRIMONY:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2017-09-21",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:MATRIMONY:EQ:EQUITY (series EQ, effective 2017-09-21) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "41:MONARCH",
+      "index": 41,
+      "observationId": "holding:DHAN_PORTFOLIO:0042",
+      "companyId": "EQ_MONARCH_IN",
+      "brokerSymbol": "MONARCH",
+      "isin": "INE903D01011",
+      "storedSecurityId": "ISIN:INE903D01011:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 347.6,
+      "storedMarketValue": 3476,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_MONARCH_IN",
+        "nseSymbol": "MONARCH",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L85336MH1999PLC230179",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L64990GJ1993PLC120014",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L85336MH1999PLC230179",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Secretarial Compliance Filing",
+        "primaryFilingDate": "2026-05-27"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L64990GJ1993PLC120014",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE903D01011",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:MONARCH:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2022-01-06",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:MONARCH:EQ:EQUITY (series EQ, effective 2022-01-06) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "42:MUFTI",
+      "index": 42,
+      "observationId": "holding:DHAN_PORTFOLIO:0043",
+      "companyId": "EQ_MUFTI_IN",
+      "brokerSymbol": "MUFTI",
+      "isin": "INE220Q01020",
+      "storedSecurityId": "ISIN:INE220Q01020:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 30,
+      "storedCurrentPrice": 78.43,
+      "storedMarketValue": 2352.9,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_MUFTI_IN",
+        "nseSymbol": "MUFTI",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L71858MH1986PLC642564",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L18101MH1999PLC119669",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L71858MH1986PLC642564",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Q2 FY26 Financial Results Press Release",
+        "primaryFilingDate": "2025-11-07"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L18101MH1999PLC119669",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE220Q01020",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:MUFTI:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2023-12-27",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:MUFTI:EQ:EQUITY (series EQ, effective 2023-12-27) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "43:OSWALPUMPS",
+      "index": 43,
+      "observationId": "holding:DHAN_PORTFOLIO:0044",
+      "companyId": "EQ_OSWALPUMPS_IN",
+      "brokerSymbol": "OSWALPUMPS",
+      "isin": "INE0BYP01024",
+      "storedSecurityId": "ISIN:INE0BYP01024:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 35,
+      "storedCurrentPrice": 236.19,
+      "storedMarketValue": 8266.65,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_OSWALPUMPS_IN",
+        "nseSymbol": "OSWALPUMPS",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L99136MH1994PLC943727",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L74999HR2003PLC124254",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L99136MH1994PLC943727",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Shareholder Notice",
+        "primaryFilingDate": "2026-10-12"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L74999HR2003PLC124254",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0BYP01024",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:OSWALPUMPS:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2025-06-20",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:OSWALPUMPS:EQ:EQUITY (series EQ, effective 2025-06-20) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "44:PANAMAPET",
+      "index": 44,
+      "observationId": "holding:DHAN_PORTFOLIO:0045",
+      "companyId": "EQ_PANAMAPET_IN",
+      "brokerSymbol": "PANAMAPET",
+      "isin": "INE305C01029",
+      "storedSecurityId": "ISIN:INE305C01029:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 443.9,
+      "storedMarketValue": 4439,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_PANAMAPET_IN",
+        "nseSymbol": "PANAMAPET",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L91854MH2016PLC778741",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L23209GJ1982PLC005062",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L91854MH2016PLC778741",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE 44th AGM Notice (digital text)",
+        "primaryFilingDate": "2026-07-28"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L23209GJ1982PLC005062",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE305C01029",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:PANAMAPET:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2011-09-30",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:PANAMAPET:EQ:EQUITY (series EQ, effective 2011-09-30) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "45:PARADEEP",
+      "index": 45,
+      "observationId": "holding:DHAN_PORTFOLIO:0046",
+      "companyId": "EQ_PARADEEP_IN",
+      "brokerSymbol": "PARADEEP",
+      "isin": "INE088F01024",
+      "storedSecurityId": "ISIN:INE088F01024:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 20,
+      "storedCurrentPrice": 142.95,
+      "storedMarketValue": 2859,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_PARADEEP_IN",
+        "nseSymbol": "PARADEEP",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L97889MH1998PLC945175",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L20122OR1981PLC001020",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L97889MH1998PLC945175",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Reg 30 Intimation of Change of CIN",
+        "primaryFilingDate": "2026-03-26"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L20122OR1981PLC001020",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE088F01024",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:PARADEEP:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2022-05-27",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:PARADEEP:EQ:EQUITY (series EQ, effective 2022-05-27) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "46:PDMJEPAPER",
+      "index": 46,
+      "observationId": "holding:DHAN_PORTFOLIO:0047",
+      "companyId": "EQ_PDMJEPAPER_IN",
+      "brokerSymbol": "PDMJEPAPER",
+      "isin": "INE865T01018",
+      "storedSecurityId": "ISIN:INE865T01018:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 50,
+      "storedCurrentPrice": 90.44,
+      "storedMarketValue": 4522,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_PDMJEPAPER_IN",
+        "nseSymbol": "PDMJEPAPER",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L95044MH2019PLC950264",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L21098PN2015PLC153717",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L95044MH2019PLC950264",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Reg 30 Credit Rating Disclosure",
+        "primaryFilingDate": "2026-06-05"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L21098PN2015PLC153717",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE865T01018",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:PDMJEPAPER:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2016-03-30",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:PDMJEPAPER:EQ:EQUITY (series EQ, effective 2016-03-30) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "47:PRECWIRE",
+      "index": 47,
+      "observationId": "holding:DHAN_PORTFOLIO:0048",
+      "companyId": "EQ_PRECWIRE_IN",
+      "brokerSymbol": "PRECWIRE",
+      "isin": "INE372C01037",
+      "storedSecurityId": "ISIN:INE372C01037:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 5,
+      "storedCurrentPrice": 407.9,
+      "storedMarketValue": 2039.5,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_PRECWIRE_IN",
+        "nseSymbol": "PRECWIRE",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L90425MH2007PLC447087",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L27320MH1989PLC054356",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L90425MH2007PLC447087",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Q2 FY27 Board Outcome",
+        "primaryFilingDate": "2026-11-06"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L27320MH1989PLC054356",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE372C01037",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:PRECWIRE:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "1995-09-06",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:PRECWIRE:EQ:EQUITY (series EQ, effective 1995-09-06) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "48:PREMIERPOL",
+      "index": 48,
+      "observationId": "holding:DHAN_PORTFOLIO:0049",
+      "companyId": "EQ_PREMIERPOL_IN",
+      "brokerSymbol": "PREMIERPOL",
+      "isin": "INE309M01020",
+      "storedSecurityId": "ISIN:INE309M01020:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 91.42,
+      "storedMarketValue": 914.2,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_PREMIERPOL_IN",
+        "nseSymbol": "PREMIERPOL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L96035MH1991PLC767361",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L52109DL1992PLC049590",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L96035MH1991PLC767361",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Corporate Filing",
+        "primaryFilingDate": "2026-10-28"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L52109DL1992PLC049590",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE309M01020",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:PREMIERPOL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "1995-12-13",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:PREMIERPOL:EQ:EQUITY (series EQ, effective 1995-12-13) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "49:RAJOOENG",
+      "index": 49,
+      "observationId": "holding:DHAN_PORTFOLIO:0050",
+      "companyId": "EQ_RAJOOENG_IN",
+      "brokerSymbol": "RAJOOENG",
+      "isin": "INE535F01024",
+      "storedSecurityId": "ISIN:INE535F01024:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 200,
+      "storedCurrentPrice": 56.86,
+      "storedMarketValue": 11372,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_RAJOOENG_IN",
+        "nseSymbol": "RAJOOENG",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L97151MH2005PLC669963",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L27100GJ1986PLC009212",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L97151MH2005PLC669963",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE 39th AGM Notice / Corporate Filing",
+        "primaryFilingDate": "2026-09-02"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L27100GJ1986PLC009212",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE535F01024",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:RAJOOENG:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2025-05-29",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:RAJOOENG:EQ:EQUITY (series EQ, effective 2025-05-29) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "50:RATEGAIN",
+      "index": 50,
+      "observationId": "holding:DHAN_PORTFOLIO:0051",
+      "companyId": "EQ_RATEGAIN_IN",
+      "brokerSymbol": "RATEGAIN",
+      "isin": "INE0CLI01024",
+      "storedSecurityId": "ISIN:INE0CLI01024:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 738.3,
+      "storedMarketValue": 7383,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_RATEGAIN_IN",
+        "nseSymbol": "RATEGAIN",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": null,
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L72900DL2012PLC244966",
+        "status": "VERIFIED_OWNER_CONFIRMED_AND_PRIMARY_FILING",
+        "priorD05Cin": null,
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": "D6c",
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-08-24"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L72900DL2012PLC244966",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0CLI01024",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:RATEGAIN:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2021-12-17",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:RATEGAIN:EQ:EQUITY (series EQ, effective 2021-12-17) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN owner-confirmed (ODR D6c) and corroborated by NSE BRSR FY2025-26 (2026-08-24); the deposit carries no CIN for this ISIN (priorD05Cin null).",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here.",
+        "overlay ownerDecisionRef=D6c"
+      ]
+    },
+    {
+      "rowId": "51:SALASAR",
+      "index": 51,
+      "observationId": "holding:DHAN_PORTFOLIO:0052",
+      "companyId": "EQ_SALASAR_IN",
+      "brokerSymbol": "SALASAR",
+      "isin": "INE170V01027",
+      "storedSecurityId": "ISIN:INE170V01027:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 336,
+      "storedCurrentPrice": 4.23,
+      "storedMarketValue": 1421.2800000000002,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_SALASAR_IN",
+        "nseSymbol": "SALASAR",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L74072MH2009PLC488664",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L23201UP2001PLC209751",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L74072MH2009PLC488664",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 NCLT Amalgamation Order",
+        "primaryFilingDate": "2026-05-23"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L23201UP2001PLC209751",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE170V01027",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:SALASAR:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2017-07-25",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:SALASAR:EQ:EQUITY (series EQ, effective 2017-07-25) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "52:SHAKTIPUMP",
+      "index": 52,
+      "observationId": "holding:DHAN_PORTFOLIO:0053",
+      "companyId": "EQ_SHAKTIPUMP_IN",
+      "brokerSymbol": "SHAKTIPUMP",
+      "isin": "INE908D01010",
+      "storedSecurityId": "ISIN:INE908D01010:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 7,
+      "storedCurrentPrice": 359.65,
+      "storedMarketValue": 2517.5499999999997,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_SHAKTIPUMP_IN",
+        "nseSymbol": "SHAKTIPUMP",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L81749MH2016PLC602089",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L29120MP1995PLC009327",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L81749MH2016PLC602089",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 Empanelment Press Release",
+        "primaryFilingDate": "2025-09-13"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L29120MP1995PLC009327",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE908D01010",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:SHAKTIPUMP:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2015-01-29",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:SHAKTIPUMP:EQ:EQUITY (series EQ, effective 2015-01-29) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "53:SHARDAMOTR",
+      "index": 53,
+      "observationId": "holding:DHAN_PORTFOLIO:0054",
+      "companyId": "EQ_SHARDAMOTR_IN",
+      "brokerSymbol": "SHARDAMOTR",
+      "isin": "INE597I01028",
+      "storedSecurityId": "ISIN:INE597I01028:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 881.6,
+      "storedMarketValue": 8816,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_SHARDAMOTR_IN",
+        "nseSymbol": "SHARDAMOTR",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L73268MH1990PLC888179",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L74899DL1986PLC023202",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L73268MH1990PLC888179",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-09-01"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L74899DL1986PLC023202",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE597I01028",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:SHARDAMOTR:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2015-09-03",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:SHARDAMOTR:EQ:EQUITY (series EQ, effective 2015-09-03) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "54:SIGMA",
+      "index": 54,
+      "observationId": "holding:DHAN_PORTFOLIO:0055",
+      "companyId": "EQ_SIGMA_IN",
+      "brokerSymbol": "SIGMA",
+      "isin": "INE0A0S01028",
+      "storedSecurityId": "ISIN:INE0A0S01028:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 70,
+      "storedCurrentPrice": 44.97,
+      "storedMarketValue": 3147.9,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_SIGMA_IN",
+        "nseSymbol": "SIGMA",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L96271MH1992PLC788028",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L72200GJ2010PLC060478",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L96271MH1992PLC788028",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 42 Dividend Record Date Filing",
+        "primaryFilingDate": "2026-08-31"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L72200GJ2010PLC060478",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE0A0S01028",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:SIGMA:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2023-06-09",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:SIGMA:EQ:EQUITY (series EQ, effective 2023-06-09) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "55:SIYSIL",
+      "index": 55,
+      "observationId": "holding:DHAN_PORTFOLIO:0056",
+      "companyId": "EQ_SIYSIL_IN",
+      "brokerSymbol": "SIYSIL",
+      "isin": "INE076B01028",
+      "storedSecurityId": "ISIN:INE076B01028:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 511.25,
+      "storedMarketValue": 5112.5,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_SIYSIL_IN",
+        "nseSymbol": "SIYSIL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L92718MH1989PLC398605",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L17116MH1978PLC020451",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L92718MH1989PLC398605",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 Earnings Call Filing",
+        "primaryFilingDate": "2026-10-28"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L17116MH1978PLC020451",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE076B01028",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:SIYSIL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2007-01-29",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:SIYSIL:EQ:EQUITY (series EQ, effective 2007-01-29) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "56:STEELCAS",
+      "index": 56,
+      "observationId": "holding:DHAN_PORTFOLIO:0057",
+      "companyId": "EQ_STEELCAS_IN",
+      "brokerSymbol": "STEELCAS",
+      "isin": "INE124E01038",
+      "storedSecurityId": "ISIN:INE124E01038:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 10,
+      "storedCurrentPrice": 367.65,
+      "storedMarketValue": 3676.5,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_STEELCAS_IN",
+        "nseSymbol": "STEELCAS",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L93400MH2000PLC322000",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L27310GJ1972PLC002033",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L93400MH2000PLC322000",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-07-06"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L27310GJ1972PLC002033",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE124E01038",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:STEELCAS:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2021-11-23",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:STEELCAS:EQ:EQUITY (series EQ, effective 2021-11-23) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "57:SUZLON",
+      "index": 57,
+      "observationId": "holding:DHAN_PORTFOLIO:0058",
+      "companyId": "EQ_SUZLON_IN",
+      "brokerSymbol": "SUZLON",
+      "isin": "INE040H01021",
+      "storedSecurityId": "ISIN:INE040H01021:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 70,
+      "storedCurrentPrice": 39,
+      "storedMarketValue": 2730,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_SUZLON_IN",
+        "nseSymbol": "SUZLON",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L81574MH1996PLC745480",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L40100GJ1995PLC025447",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L81574MH1996PLC745480",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Annual Report FY2025-26",
+        "primaryFilingDate": "2026-08-20"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L40100GJ1995PLC025447",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE040H01021",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:SUZLON:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2005-10-19",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:SUZLON:EQ:EQUITY (series EQ, effective 2005-10-19) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "58:THYROCARE",
+      "index": 58,
+      "observationId": "holding:DHAN_PORTFOLIO:0059",
+      "companyId": "EQ_THYROCARE_IN",
+      "brokerSymbol": "THYROCARE",
+      "isin": "INE594H01019",
+      "storedSecurityId": "ISIN:INE594H01019:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 13,
+      "storedCurrentPrice": 498.95,
+      "storedMarketValue": 6486.349999999999,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_THYROCARE_IN",
+        "nseSymbol": "THYROCARE",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L84677MH1998PLC778334",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L86905MH2000PLC123882",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L84677MH1998PLC778334",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 Filing",
+        "primaryFilingDate": "2026-11-06"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L86905MH2000PLC123882",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE594H01019",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:THYROCARE:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2016-05-09",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:THYROCARE:EQ:EQUITY (series EQ, effective 2016-05-09) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "59:TITAGARH",
+      "index": 59,
+      "observationId": "holding:DHAN_PORTFOLIO:0060",
+      "companyId": "EQ_TITAGARH_IN",
+      "brokerSymbol": "TITAGARH",
+      "isin": "INE615H01020",
+      "storedSecurityId": "ISIN:INE615H01020:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 4,
+      "storedCurrentPrice": 699.45,
+      "storedMarketValue": 2797.8,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_TITAGARH_IN",
+        "nseSymbol": "TITAGARH",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L73172MH2019PLC435046",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L27320WB1997PLC084819",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L73172MH2019PLC435046",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 Order Disclosure",
+        "primaryFilingDate": "2026-10-28"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L27320WB1997PLC084819",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE615H01020",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:TITAGARH:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2008-04-21",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:TITAGARH:EQ:EQUITY (series EQ, effective 2008-04-21) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "60:VISHNU",
+      "index": 60,
+      "observationId": "holding:DHAN_PORTFOLIO:0061",
+      "companyId": "EQ_VISHNU_IN",
+      "brokerSymbol": "VISHNU",
+      "isin": "INE270I01022",
+      "storedSecurityId": "ISIN:INE270I01022:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 15,
+      "storedCurrentPrice": 566.75,
+      "storedMarketValue": 8501.25,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_VISHNU_IN",
+        "nseSymbol": "VISHNU",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L74035MH1989PLC497226",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L85200TG1993PLC046359",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L74035MH1989PLC497226",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "NSE_CORPORATE_FILING",
+        "primaryFilingType": "NSE Board Outcome / Audited FY26 Results",
+        "primaryFilingDate": "2026-05-30"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L85200TG1993PLC046359",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE270I01022",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:VISHNU:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2015-03-05",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:VISHNU:EQ:EQUITY (series EQ, effective 2015-03-05) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "61:VMM",
+      "index": 61,
+      "observationId": "holding:DHAN_PORTFOLIO:0062",
+      "companyId": "EQ_VMM_IN",
+      "brokerSymbol": "VMM",
+      "isin": "INE01EA01019",
+      "storedSecurityId": "ISIN:INE01EA01019:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 100,
+      "storedCurrentPrice": 94,
+      "storedMarketValue": 9400,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_VMM_IN",
+        "nseSymbol": "VMM",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L73577MH1987PLC821684",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L51909HR2018PLC073282",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L73577MH1987PLC821684",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Reg 30 RTA Address Filing",
+        "primaryFilingDate": "2026-12-01"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L51909HR2018PLC073282",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE01EA01019",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:VMM:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2024-12-18",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:VMM:EQ:EQUITY (series EQ, effective 2024-12-18) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "62:VSSL",
+      "index": 62,
+      "observationId": "holding:DHAN_PORTFOLIO:0063",
+      "companyId": "EQ_VSSL_IN",
+      "brokerSymbol": "VSSL",
+      "isin": "INE050M01012",
+      "storedSecurityId": "ISIN:INE050M01012:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 15,
+      "storedCurrentPrice": 362.65,
+      "storedMarketValue": 5439.75,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_VSSL_IN",
+        "nseSymbol": "VSSL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L92452MH2013PLC209234",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L27100PB2010PLC033930",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L92452MH2013PLC209234",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Earnings Call Filing",
+        "primaryFilingDate": "2026-10-28"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L27100PB2010PLC033930",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE050M01012",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:VSSL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2012-05-17",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:VSSL:EQ:EQUITY (series EQ, effective 2012-05-17) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "63:WAAREERTL",
+      "index": 63,
+      "observationId": "holding:DHAN_PORTFOLIO:0064",
+      "companyId": "EQ_WAAREERTL_IN",
+      "brokerSymbol": "WAAREERTL",
+      "isin": "INE299N01021",
+      "storedSecurityId": "ISIN:INE299N01021:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 20,
+      "storedCurrentPrice": 748.8,
+      "storedMarketValue": 14976,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_WAAREERTL_IN",
+        "nseSymbol": "WAAREERTL",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L95969MH2018PLC524804",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L93000MH1999PLC120470",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L95969MH2018PLC524804",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE Q2 FY27 Press Release",
+        "primaryFilingDate": "2026-10-19"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L93000MH1999PLC120470",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE299N01021",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:WAAREERTL:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2025-04-09",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:WAAREERTL:EQ:EQUITY (series EQ, effective 2025-04-09) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    },
+    {
+      "rowId": "64:WEBELSOLAR",
+      "index": 64,
+      "observationId": "holding:DHAN_PORTFOLIO:0065",
+      "companyId": "EQ_WEBELSOLAR_IN",
+      "brokerSymbol": "WEBELSOLAR",
+      "isin": "INE855C01023",
+      "storedSecurityId": "ISIN:INE855C01023:EQ",
+      "storedSeries": "EQ",
+      "storedQuantity": 100,
+      "storedCurrentPrice": 72.53,
+      "storedMarketValue": 7253,
+      "unresolvedAtStl08": true,
+      "stl08Status": "IDENTITY_UNRESOLVED",
+      "w06": {
+        "identityState": "UNMATCHED",
+        "failureReason": "ISIN_NOT_IN_ROSTER"
+      },
+      "deposit": {
+        "companyId": "EQ_WEBELSOLAR_IN",
+        "nseSymbol": "WEBELSOLAR",
+        "listingStatus": "ACTIVE",
+        "cinSuperseded": "L74481MH2001PLC934111",
+        "cinSupersededBy": "w12_governed_overlay_65.json verified CinGovernance (D05 synthetic CIN conflict superseded; absent for RATEGAIN)"
+      },
+      "overlay": {
+        "verifiedCin": "L29307WB1990PLC048350",
+        "status": "VERIFIED_PRIMARY_FILING_AWAITING_LOCAL_CUSTODY",
+        "priorD05Cin": "L74481MH2001PLC934111",
+        "d05ConflictDetected": true,
+        "ownerDecisionRef": null,
+        "primaryFilingSource": "BSE_CORPORATE_FILING",
+        "primaryFilingType": "BSE BRSR FY2025-26",
+        "primaryFilingDate": "2026-08-29"
+      },
+      "roster": {
+        "issuerId": "IN:CIN:L29307WB1990PLC048350",
+        "issuerKeyBasis": "CIN",
+        "securityId": "IN:ISIN:INE855C01023",
+        "issuerStatus": "ELIGIBLE",
+        "securityStatus": "ASSESSABLE"
+      },
+      "listingBinding": {
+        "acceptedOrder12ListingId": "IN:NSE:WEBELSOLAR:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2007-05-15",
+        "seriesVariants": null,
+        "bindingNote": "NSE EQ listing IN:NSE:WEBELSOLAR:EQ:EQUITY (series EQ, effective 2007-05-15) in the accepted Order-12 listing-map bytes of record (5bf86195…); series match with the stored D114 EQ series."
+      },
+      "disposition": "RESOLVABLE_ADMISSIBLE_EVIDENCE",
+      "notes": [
+        "CIN verified against a primary BSE/NSE statutory filing; the filing PDF itself is not locally custodied (DEP-4 PARTIAL, 0/65) — identity admissibility for roster purposes does not depend on local custody.",
+        "sector mapping status is recorded for completeness only; sector classification is NOT accepted (5 owner-approved mappings, 1 REL-1, 4 explicit UNCLASSIFIED, 55 null) and carries no admissibility weight here."
+      ]
+    }
+  ]
+}
