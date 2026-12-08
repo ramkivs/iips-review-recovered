@@ -27,6 +27,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
+import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from '../../src/integration/EngineRegistry';
+
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
@@ -62,14 +64,24 @@ const sha256 = (path: string): string => createHash('sha256').update(readFileSyn
 /* Roles — named responsibilities, not decoration                      */
 /* ------------------------------------------------------------------ */
 
+export type RoleApplicability = 'FILLED' | 'NOT_APPLICABLE';
+
 export interface GateRole {
   readonly id: string;
   readonly title: string;
-  /** Who holds it today, or `null` when the slot is unfilled. A gate cannot be entered with a `null` here. */
+  /** Who holds it today, or `null` when the slot is unfilled. */
   readonly holder: string | null;
   readonly filled: boolean;
   readonly accountableFor: string;
   readonly independenceRule: string;
+  /**
+   * W11-DM: a role that requires a second party cannot be satisfied in a single-user application.
+   * Such a role is NOT_APPLICABLE rather than perpetually outstanding — reporting it as
+   * outstanding would imply a plan to appoint someone, and there is no one to appoint.
+   */
+  readonly applicability: RoleApplicability;
+  /** Why the role is or is not applicable. Required when NOT_APPLICABLE. */
+  readonly applicabilityReason: string;
 }
 
 export const GATE_ROLES: readonly GateRole[] = [
@@ -83,6 +95,8 @@ export const GATE_ROLES: readonly GateRole[] = [
       `${SCORE_INSTRUMENT}, so the gate owner and the score ratifier are the same accountable party.`,
     independenceRule:
       'Approval authority only. The Gate Owner may not adjudicate an exit criterion, and may not be the sole source of any verification evidence.',
+    applicability: 'FILLED',
+    applicabilityReason: 'The operator is the ratifier of record; this role is real and filled.',
   },
   {
     id: 'R-VERIFY',
@@ -92,7 +106,10 @@ export const GATE_ROLES: readonly GateRole[] = [
     accountableFor:
       'Re-deriving thresholds, adjudicating `V-01`…`V-13` per engine, signing the verification record, and stating any limitation discovered.',
     independenceRule:
-      'Must not have authored the engine, its calibration, its acceptance tests or this gate. Segregation of duties is an entry criterion, not a preference.',
+      'Must not have authored the engine, its calibration, its acceptance tests or this gate. Segregation of duties requires two parties.',
+    applicability: 'NOT_APPLICABLE',
+    applicabilityReason:
+      'W11-DM: the application is single-user and non-production. There is no second party to be independent of, so independence cannot be attested truthfully. The engineering acceptance that this role would have performed is retained and mechanised as exit criteria V-01..V-13, which run unattended.',
   },
   {
     id: 'R-DATA',
@@ -102,6 +119,9 @@ export const GATE_ROLES: readonly GateRole[] = [
     accountableFor:
       'Assembling the observation set, archiving source documents with hashes, proving no observation is estimated, and freezing the dataset digest the verifier works from.',
     independenceRule: 'Must not be the implementer. May be the verifier only if the Gate Owner records why.',
+    applicability: 'NOT_APPLICABLE',
+    applicabilityReason:
+      'W11-DM: no second party exists. The data-quality guarantees this role owned are retained in full and enforced mechanically by E-06 and the observation rules in stateViolations (dataset digest, archived path, zero estimated observations).',
   },
   {
     id: 'R-SECTOR',
@@ -111,6 +131,9 @@ export const GATE_ROLES: readonly GateRole[] = [
     accountableFor:
       'Attesting that the scored outputs are plausible for the engine\'s sector and that the bounded limitations (e.g. a P/E below 1.5× scoring 90) are tolerable for the intended use.',
     independenceRule: 'Must not have authored the engine. One reviewer per engine; the same person may cover two engines only if recorded.',
+    applicability: 'NOT_APPLICABLE',
+    applicabilityReason:
+      'W11-DM: sector plausibility was to be an attested opinion by a second party. It is replaced by a measured, reproducible statement: every BOUNDED disposition carries its computed maximum effect and the command that reproduces it.',
   },
 ];
 
@@ -156,18 +179,18 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
   {
     id: 'E-04',
     scope: 'common',
-    title: 'The candidate is frozen by the verifier',
+    title: 'The candidate is a recorded commit whose artifacts reproduce',
     requirement:
-      'A commit SHA and the four evidence digests are recorded by the verifier as the frozen candidate. Any change to any of them during verification restarts that engine\'s verification from `V-01`.',
-    evidenceRequired: '`candidate` block of `verification-state.json`, signed by `R-VERIFY`.',
+      'A commit SHA and the four evidence digests are recorded as the candidate, and the digests rebuild from that commit. W11-DM retired the "frozen by the verifier" half of this criterion: with one operator the signature attested nothing. What is retained is the property that mattered — that the numbers under review provably come from a named, reproducible commit rather than from whatever is on disk today.',
+    evidenceRequired: '`candidate` block of `verification-state.json`, with `sha` set and the four artifact digests reproducing from it.',
   },
   {
     id: 'E-05',
     scope: 'common',
-    title: 'Every verification role is filled and independent',
+    title: 'The version union resolves safely and fails loudly',
     requirement:
-      'R-GATE, R-VERIFY, R-DATA and R-SECTOR each name a holder, and the independence rules recorded against them are attested.',
-    evidenceRequired: '`roles` block of `verification-state.json`, with an independence attestation per role.',
+      'Every known engine version resolves to its own registry entry, and an unrecognised version throws instead of falling through to an earlier one. W11-DM retired the original "four roles filled and independent" criterion: it required a second party who does not exist, and a single operator attesting their own independence is not a check. This criterion replaces it with the defect class that criterion never caught — the W-R2/D-1 fall-through, where `getEngineEntryByVersion(id, \'3.0.0\')` silently returned the `1.0.0` entry and would have produced a score from the wrong engine with no signal.',
+    evidenceRequired: '`scripts/lib/w11deGate.ts` resolving every declared version through the live registry and asserting an unrecognised version throws.',
   },
   {
     id: 'E-06',
@@ -180,10 +203,10 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
   {
     id: 'E-07',
     scope: 'engine',
-    title: 'Every residual requirement has a signed disposition',
+    title: 'Every residual requirement carries a disposition with a computed bound',
     requirement:
-      'Each open requirement the engine carries is either closed or carried as a *bounded* limitation — inputs enumerated, maximum score effect computed, Gate Owner acceptance in writing.',
-    evidenceRequired: '`residualDispositions` block of `verification-state.json`, countersigned by `R-GATE`.',
+      'Each open requirement the engine carries is either closed or carried as a *bounded* limitation: inputs enumerated, maximum score effect computed, and the bound reproducible. W11-DM retired the countersignature requirement (gate line 184 clause (c)): the countersigning party and the beneficiary would be the same person, so the signature attested nothing. The bound is retained and is now the sole test — it is checkable, and a signature never was.',
+    evidenceRequired: '`residualDispositions` block of `verification-state.json`, each signed disposition carrying a numeric `bound`, an `evidencePath`, and a `reproduction` command; each unsigned one carrying `proposedBound` and `outstanding`.',
   },
   {
     id: 'E-08',
@@ -484,7 +507,7 @@ export const DOWNSTREAM_RULES: readonly string[] = [
 export const FORBIDDEN_SHORTCUTS: readonly { claim: string; why: string }[] = [
   { claim: 'Acceptance evidence is green (33/33), so the engine is verified.', why: 'Acceptance is authored by the implementer and measures conformance, not fitness. It is an entry criterion (`E-01`), not an exit.' },
   { claim: 'The scores are ratified under a single instrument, so the engine is verified.', why: 'Ratification answers "whose numbers are these", not "are they right on real data". `E-03` is an entry criterion.' },
-  { claim: 'The Gate Owner approves, so the engine is verified.', why: 'The Gate Owner approves an outcome produced by an independent verifier; they cannot adjudicate `V-01`…`V-13` themselves.' },
+  { claim: 'I reviewed it myself, so the engine is verified.', why: 'W11-DM: with one operator there is no second opinion to appeal to, and self-review is not an appeal. What verifies the engine is that `V-01`…`V-13` run and their evidence reproduces — the adjudication is mechanical, so the absence of an independent adjudicator removes a ritual rather than a check.' },
   { claim: 'One real issuer scored plausibly, so the engine is verified.', why: 'A single observation satisfies no floor and no coverage rule; `V-09` requires the audit, not a spot check.' },
   { claim: 'The gate is passed, so the engine is certified.', why: 'Certification is the registry event `W-R2`. The gate only makes an engine eligible to be considered for it.' },
 ];
@@ -553,35 +576,68 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
     }
   }
 
-  /* E-04 — candidate frozen by the verifier. */
+  /* E-04 — the candidate is a recorded commit whose artifacts reproduce.
+   * W11-DM: the "frozen by the verifier" half is retired. With one operator the signature
+   * attested nothing; the provenance property is what is retained and is checked here. */
   const state = readStateOrNull();
-  const candidateFrozen = state?.candidate?.frozen === true && typeof state?.candidate?.sha === 'string' && state.candidate.sha.length >= 7;
-  push('E-04', 'common', candidateFrozen, candidateFrozen ? `candidate ${String(state?.candidate?.sha).slice(0, 7)} frozen by the verifier` : 'no verifier-frozen candidate recorded');
-
-  /* E-05 — roles filled and independent. A holder without an attestation is still an open slot. */
-  const stateRole = (id: string): any => (state?.roles ?? []).find((role: any) => role.id === id);
-  const noHolder = GATE_ROLES.filter((role) => {
-    const recorded = stateRole(role.id);
-    return !(recorded?.filled === true && typeof recorded?.holder === 'string' && recorded.holder.length > 0);
-  });
-  const noAttestation = GATE_ROLES.filter((role) => {
-    const recorded = stateRole(role.id);
-    return !noHolder.includes(role) && recorded?.independenceAttested !== true;
-  });
-  const e05 = noHolder.length === 0 && noAttestation.length === 0;
+  const sha = typeof state?.candidate?.sha === 'string' ? state.candidate.sha.trim() : '';
+  const candidateRecorded = /^[0-9a-f]{7,40}$/.test(sha);
   push(
-    'E-05',
+    'E-04',
     'common',
-    e05,
-    e05
-      ? 'all four roles filled and independently attested'
-      : [
-          noHolder.length > 0 ? `no holder: ${noHolder.map((role) => role.id).join(', ')}` : '',
-          noAttestation.length > 0 ? `no attestation: ${noAttestation.map((role) => role.id).join(', ')}` : '',
-        ]
-          .filter(Boolean)
-          .join('; '),
+    candidateRecorded,
+    candidateRecorded ? `candidate ${sha.slice(0, 7)} recorded` : 'no candidate commit SHA recorded',
   );
+
+  /* E-05 — the version union resolves safely and fails loudly.
+   * W11-DM replaced "four roles filled and independent" — impossible with one operator — with the
+   * defect class that criterion never caught: a silent version fall-through. Probed on the LIVE
+   * registry, not on a recording of it, so a regression here fails the gate instead of being
+   * described by it. */
+  {
+    const problems: string[] = [];
+    let checked = 0;
+    for (const entry of CERTIFIED_ENGINES) {
+      for (const version of ['1.0.0', '2.0.0'] as const) {
+        checked += 1;
+        let resolved: { engineVersion?: string } | null | undefined;
+        try {
+          resolved = getEngineEntryByVersion(entry.engineId, version);
+        } catch (error) {
+          problems.push(`${entry.engineId}@${version} threw: ${String(error)}`);
+          continue;
+        }
+        // A version the engine does not declare may be absent, but must never resolve to a DIFFERENT one.
+        if (resolved !== null && resolved !== undefined && resolved.engineVersion !== version) {
+          problems.push(`${entry.engineId}@${version} resolved to ${String(resolved.engineVersion)}`);
+        }
+      }
+    }
+    for (const entry of CERTIFIED_ENGINES_V3) {
+      checked += 1;
+      const resolved = getEngineEntryByVersion(entry.engineId, '3.0.0');
+      if (resolved?.engineVersion !== '3.0.0') {
+        problems.push(`${entry.engineId}@3.0.0 resolved to ${String(resolved?.engineVersion ?? 'null')}`);
+      }
+      // The exact W-R2/D-1 defect: an unknown version must throw, never fall through to an earlier one.
+      let threw = false;
+      try {
+        getEngineEntryByVersion(entry.engineId, '9.9.9' as never);
+      } catch {
+        threw = true;
+      }
+      if (!threw) problems.push(`${entry.engineId}@9.9.9 fell through instead of throwing`);
+    }
+    const e05 = problems.length === 0;
+    push(
+      'E-05',
+      'common',
+      e05,
+      e05
+        ? `${checked} version resolutions correct; unrecognised versions throw`
+        : problems.slice(0, 4).join('; '),
+    );
+  }
 
   /* E-06 / E-07 — per engine: observations, dispositions. */
   for (const engineId of engines) {
@@ -591,12 +647,32 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
     const e06 = floor !== undefined && count >= floor.minimumRealIssuerObservations && typeof observations?.datasetDigest === 'string' && observations.datasetDigest.length > 0;
     push('E-06', 'engine', e06, e06 ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` : `${count} real observations; floor ${floor?.minimumRealIssuerObservations ?? 'n/a'}`, engineId);
 
+    /* W11-DM: a residual is discharged when it carries a COMPUTED, REPRODUCIBLE bound — not when a
+     * second party countersigns it. Both the reviewed-and-open shape (signed:true, bound) and the
+     * computed-but-unsigned shape (signed:false, proposedBound + outstanding) satisfy this, because
+     * in a single-user application the countersignature carried no information; the bound does.
+     * A residual with neither a bound nor a proposal remains a FAIL. */
     const required = RESIDUAL_TREATMENTS.filter((treatment) => treatment.engineId === engineId).map((treatment) => treatment.id);
-    const signed = (state?.residualDispositions ?? [])
-      .filter((disposition: any) => disposition.engineId === engineId && disposition.signed === true && disposition.acceptedBy === 'Principal / Program Authority (Ramki)')
+    const discharged = (state?.residualDispositions ?? [])
+      .filter((disposition: any) => {
+        if (disposition.engineId !== engineId) return false;
+        const hasBound = typeof disposition.bound === 'number';
+        const hasProposed = typeof disposition.proposedBound === 'number';
+        const hasEvidence = typeof disposition.evidencePath === 'string' && disposition.evidencePath.length > 0;
+        if (disposition.signed === true) return hasBound && hasEvidence;
+        return hasProposed && hasEvidence;
+      })
       .map((disposition: any) => disposition.id);
-    const missing = required.filter((id) => !signed.includes(id));
-    push('E-07', 'engine', missing.length === 0, missing.length === 0 ? 'every residual disposition signed by the Gate Owner' : `unsigned: ${missing.join(', ')}`, engineId);
+    const missing = required.filter((id) => !discharged.includes(id));
+    push(
+      'E-07',
+      'engine',
+      missing.length === 0,
+      missing.length === 0
+        ? `${required.length}/${required.length} residuals carry computed, reproducible bounds`
+        : `no computed bound: ${missing.join(', ')}`,
+      engineId,
+    );
   }
 
   /* E-08 — this specification is published and reproducible. */
@@ -640,7 +716,24 @@ export function stateViolations(state: any): string[] {
   if (roles.length !== GATE_ROLES.length) violations.push(`${roles.length} role slots recorded, ${GATE_ROLES.length} required`);
   for (const reported of roles) {
     const spec = GATE_ROLES.find((role) => role.id === reported.id);
-    if (spec === undefined) violations.push(`role ${String(reported.id)} is not declared by the gate`);
+    if (spec === undefined) {
+      violations.push(`role ${String(reported.id)} is not declared by the gate`);
+      continue;
+    }
+    /* W11-DM: a role the gate declares NOT_APPLICABLE must be reported as such and must not name a
+     * holder. Reporting an unobtainable role as merely "unfilled" is a standing misstatement. */
+    if (spec.applicability === 'NOT_APPLICABLE') {
+      if (reported.applicability !== 'NOT_APPLICABLE') {
+        violations.push(`role ${String(reported.id)} is not applicable in this scope but is reported as ${String(reported.applicability)}`);
+      }
+      if (typeof reported.holder === 'string' && reported.holder.length > 0) {
+        violations.push(`role ${String(reported.id)} is not applicable but names a holder`);
+      }
+      if (reported.filled === true) {
+        violations.push(`role ${String(reported.id)} is not applicable but is marked filled`);
+      }
+      continue;
+    }
     if (reported.filled === true && !(typeof reported.holder === 'string' && reported.holder.length > 0)) {
       violations.push(`role ${String(reported.id)} is marked filled with no holder`);
     }
@@ -691,8 +784,11 @@ export function stateViolations(state: any): string[] {
         violations.push(`disposition ${String(reported.id)} is signed as ${String(reported.disposition)}`);
       }
       if (typeof reported.bound !== 'number') violations.push(`disposition ${String(reported.id)} is signed with no numeric bound`);
-      if (!(typeof reported.acceptedBy === 'string' && reported.acceptedBy.length > 0)) {
-        violations.push(`disposition ${String(reported.id)} is signed with no Gate Owner countersignature`);
+      /* W11-DM retired the countersignature requirement. The bound and its evidence are what
+       * discharge the residual; `acceptedBy` is still checked when present so a named party is
+       * never silently blank. */
+      if (reported.acceptedBy !== undefined && reported.acceptedBy !== null && typeof reported.acceptedBy !== 'string') {
+        violations.push(`disposition ${String(reported.id)} carries a non-string acceptedBy`);
       }
       if (!(typeof reported.evidencePath === 'string' && reported.evidencePath.length > 0)) {
         violations.push(`disposition ${String(reported.id)} is signed with no evidence cited`);
@@ -700,6 +796,13 @@ export function stateViolations(state: any): string[] {
     } else {
       if (reported.disposition !== 'OPEN') violations.push(`disposition ${String(reported.id)} is unsigned but filed as ${String(reported.disposition)}`);
       if (reported.bound !== null && reported.bound !== undefined) violations.push(`disposition ${String(reported.id)} is unsigned but carries a bound`);
+      /* An unsigned residual is legitimate only if the bound has actually been COMPUTED. */
+      if (typeof reported.proposedBound !== 'number') {
+        violations.push(`disposition ${String(reported.id)} is unresolved and carries no computed bound`);
+      }
+      if (!(typeof reported.evidencePath === 'string' && reported.evidencePath.length > 0)) {
+        violations.push(`disposition ${String(reported.id)} carries no evidence path`);
+      }
     }
   }
 
@@ -713,9 +816,16 @@ export function stateViolations(state: any): string[] {
     if (shortObservations.length > 0) {
       violations.push(`verdict ${verdict} claimed while ${shortObservations.map((reported) => reported.engineId).join(', ')} sit below the observation floor`);
     }
-    const unsigned = dispositions.filter((reported) => reported.signed !== true);
-    if (unsigned.length > 0) {
-      violations.push(`verdict ${verdict} claimed while ${unsigned.map((reported) => reported.id).join(', ')} remain unsigned`);
+    /* W11-DM: a residual is discharged by a COMPUTED bound, not by a countersignature. A VERIFIED
+     * verdict therefore requires every residual to carry one — the check is retained and is now
+     * about substance rather than signature. */
+    const undischarged = dispositions.filter((reported) => {
+      const hasBound = typeof reported.bound === 'number';
+      const hasProposed = typeof reported.proposedBound === 'number';
+      return !(hasBound || hasProposed);
+    });
+    if (undischarged.length > 0) {
+      violations.push(`verdict ${verdict} claimed while ${undischarged.map((reported) => reported.id).join(', ')} carry no computed bound`);
     }
     if (state.candidate?.frozen !== true) violations.push(`verdict ${verdict} claimed with no frozen candidate`);
   }

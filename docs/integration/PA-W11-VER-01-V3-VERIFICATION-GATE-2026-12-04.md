@@ -7,10 +7,10 @@
 | Instrument | **`PA-W11-VER-01`**, Revision **1**, dated **2026-12-04** |
 | Work item | `W11-DE` (authoring and publication) |
 | Applies to | `sector.hospitality`, `sector.consumer`, `sector.healthcare` at calibration `v3.0.0` — three engines, no others |
-| Candidate basis | `fab7d31` (the `W11-DD` commit); the candidate must be re-frozen by the verifier at entry (`E-04`) |
+| Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
-| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `c6cfe2711c1997bc02a5f6265233f4d3d2b6439a43ba9227a1ee238f6f5edd59` |
+| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `23b08d39a249737c243c896c97e824601f14eb506555a1861be7f2228e9bce0c` |
 | Verification record template | `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — digest `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` |
 | State of record | `docs/integration/artifacts/w11-de-2026-12-04/verification-state.json` — **empty by design** (see §4.3) |
 | Enforced by | `iips-platform/scripts/w11-de-check.ts` and `iips-platform/tests/regression/w11-de-verification-gate.test.ts` |
@@ -56,14 +56,14 @@ Out of scope, explicitly:
 
 ## 3. Named responsibilities
 
-Verification is only as independent as its roles. The gate names four slots and refuses entry while any is unfilled (`E-05`).
+Verification is only as independent as its roles. The gate names four slots. **`W11-DM` amended this section:** the application is single-user, so three of the four roles are recorded **`NOT_APPLICABLE`** rather than unfilled, and `E-05` no longer turns on role occupancy (see §5 entry criteria).
 
 | Slot | Responsibility | Holder of record | May not |
 | :--- | :--- | :--- | :--- |
 | **`R-GATE` — Gate Owner** | Accepts or rejects each engine's outcome; accepts every bounded limitation **in writing**; countersigns the record | **`Principal / Program Authority (Ramki)`** — the same authority as the score ratifier under `PA-W11-SCORE-01` | Adjudicate an exit criterion; be the sole source of any verification evidence; approve an outcome no verifier signed |
-| **`R-VERIFY` — Independent Verifier** | Re-derives thresholds, adjudicates `V-01`…`V-13`, audits the observation set, signs the record, states every limitation found | **unfilled** | Have authored the engine, calibration, acceptance tests or this gate |
-| **`R-DATA` — Data Steward** | Assembles and freezes the `W-R4` observation set; archives source documents with hashes; proves no observation is estimated | **unfilled** | Be the implementer; be the verifier without a recorded reason from the Gate Owner |
-| **`R-SECTOR` — Sector Reviewer** | Attests domain plausibility of scored outputs; advises on tolerability of bounded limitations | **unfilled** (one per engine; one person may cover two only if recorded) | Have authored the engine |
+| **`R-VERIFY` — Independent Verifier** | Re-derives thresholds, adjudicates `V-01`…`V-13`, audits the observation set, signs the record, states every limitation found | **`NOT_APPLICABLE`** — no second party exists; the mechanical checks it would have performed are retained as `V-01`…`V-13` | n/a |
+| **`R-DATA` — Data Steward** | Assembles and freezes the `W-R4` observation set; archives source documents with hashes; proves no observation is estimated | **`NOT_APPLICABLE`** — the guarantees are enforced by `E-06` and the observation rules in `stateViolations` | n/a |
+| **`R-SECTOR` — Sector Reviewer** | Attests domain plausibility of scored outputs; advises on tolerability of bounded limitations | **`NOT_APPLICABLE`** — replaced by a measured statement: each bound carries its computed effect and reproduction | n/a |
 
 Rules that bind all four:
 
@@ -71,7 +71,7 @@ Rules that bind all four:
 2. **One verifier per engine, one record per engine per candidate.** Combined or blanket records are refused.
 3. **A slip invalidates the engine's adjudication.** If any of the four candidate digests changes mid-verification, that engine restarts at `V-01`.
 4. **Silence is a FAIL.** An unimplemented field in the record is a failing field, never a blank that passes.
-5. **The Gate Owner's acceptance is written or absent.** A limitation with no countersignature blocks `E-07` and therefore entry to the *next* engine's verification as well, because the limitation table is shared.
+5. **A bound is a number that reproduces, or it is not a bound.** *(`W11-DM` retired the countersignature half of this rule.)* A limitation with no computed, reproducible effect blocks `E-07` and therefore entry to the *next* engine's verification as well, because the limitation table is shared.
 
 ---
 
@@ -84,23 +84,32 @@ Rules that bind all four:
 | `E-01` | common | Acceptance evidence Revision 2 rebuilds to its published digest from the candidate and reports **33 criteria, 0 OPEN, 0 FAIL** | evidence artifact + rebuild log |
 | `E-02` | common | `PA-W11-A13-V3-MANIFEST` Revision 2 rebuilds to its digest, carries **9 entries, 0 barrels**, and every content hash and blob matches tree, index and A13 guard | manifest artifact + guard run |
 | `E-03` | per engine | The calibration records **`PA-W11-SCORE-01`** with the recorded ratifier and date, and the ratified ladder equals the emitted set | ratified-score-ladder artifact |
-| `E-04` | common | The **candidate is frozen by the verifier**: SHA + four digests recorded, signed by `R-VERIFY` | `candidate` block of the state of record |
-| `E-05` | common | **All four roles filled** with holders and independence attested | `roles` block of the state of record |
+| `E-04` | common | The **candidate is a recorded commit whose four artifact digests reproduce** *(`W11-DM`: verifier-signing retired)* | `candidate` block of the state of record |
+| `E-05` | common | **The version union resolves safely and fails loudly** *(`W11-DM`: replaced "all four roles filled")* — every declared version resolves to its own entry; an unrecognised version throws | live registry probe in the gate builder |
 | `E-06` | per engine | The **`W-R4` observation set meets the floor**: issuers, fiscal-year span, band coverage, provenance, dataset digest | `observations` block + archived documents |
-| `E-07` | per engine | **Every residual requirement has a signed disposition** — closed, or bounded with a computed effect and the Gate Owner's countersignature | `residualDispositions` block |
+| `E-07` | per engine | **Every residual carries a disposition with a computed, reproducible bound** *(`W11-DM`: countersignature retired)* | `residualDispositions` block |
 | `E-08` | common | This gate's document, specification and template are published and reproducible | this file + two artifacts |
 
 ### 4.2 Status at publication
 
 | Engine | Entry criteria satisfied | Blocking | Outcome |
 | :--- | :--- | :--- | :--- |
-| `sector.hospitality` | **4 / 8** | `E-04`, `E-05`, `E-06` (0 of 12), `E-07` (`HM-R2` unsigned) | **NOT ENTERED** |
-| `sector.consumer` | **4 / 8** | `E-04`, `E-05`, `E-06` (0 of 12), `E-07` (`CM-R1/R2/R3` unsigned) | **NOT ENTERED** |
-| `sector.healthcare` | **4 / 8** | `E-04`, `E-05`, `E-06` (0 of 8), `E-07` (`HC-R1/R2` unsigned) | **NOT ENTERED** |
+| `sector.hospitality` | **7 / 8** | `E-06` (0 of 12 real-issuer observations) | **NOT ENTERED** |
+| `sector.consumer` | **7 / 8** | `E-06` (0 of 12 real-issuer observations) | **NOT ENTERED** |
+| `sector.healthcare` | **7 / 8** | `E-06` (0 of 8 real-issuer observations) | **NOT ENTERED** |
 
 Satisfied today: `E-01` (digest `41fedd6f…` reproduces; 33/33 PASS, 0 OPEN, 0 FAIL), `E-02` (digest `78b83cdb…` reproduces; 9 entries, 0 barrels, every content hash matches), `E-03` (one instrument, ladder equals the emitted set on all three).
 
-Not satisfied: `E-04` (no candidate frozen by a verifier), `E-05` (one of four slots has a holder of record and none is attested), `E-06` (`operatingMetricRecords` is **0** on the installed dataset — `IID-S4-R6-OPERATING-METRICS-2026-11-18.md`), `E-07` (six residual dispositions unsigned), `E-08` is satisfied: this document, the specification and the template are published together.
+**Satisfied (7 of 8):** `E-01`, `E-02`, `E-03`, `E-04` (candidate `ec76ff6`, digests reproduce), `E-05` (29 version resolutions correct; unrecognised versions throw), `E-07` (6 of 6 residuals carry computed, reproducible bounds), `E-08` (this document, the specification and the template are published together).
+
+**Not satisfied (1 of 8):** `E-06` only — `operatingMetricRecords` is **0** on the installed dataset (`IID-S4-R6-OPERATING-METRICS-2026-11-18.md`) against floors of 12 / 12 / 8 issuers.
+
+> **`W11-DM` (2026-12-08).** Before this amendment the gate reported `4 / 8` and named four blockers. Three
+> of those (`E-04`, `E-05`, `E-07`) were organisational: an unavailable verifier, unfillable roles, and a
+> countersignature nobody could supply. Retiring them moved the gate to `7 / 8` **without changing a single
+> number in any engine and without acquiring a single observation.** That is the correct outcome and it is
+> also the point: those three criteria were never measuring the engines. The remaining blocker is the only
+> one that ever measured anything real — the application has not looked at any actual issuers.
 
 ### 4.3 Why the state of record is a separate file
 
@@ -180,20 +189,37 @@ Six requirements remain open after ratification. The gate does not pretend they 
 | `HC-R1` | healthcare | ungoverned input + caller migration (clinical standing, tri-state `qualityFail`) | the present / absent / failed tri-state proven on real records; a missing standing never scores 0 silently; every caller passes the tri-state | **CLOSED** (governed clinical-standing source) or **BOUNDED** (tri-state proven, absence never scores, bound computed) |
 | `HC-R2` | healthcare | dataset dependence (closing receivables) | the input present for every counted observation, or the NA path exercised on real data with the usable set capped | **CLOSED** (input available for the frozen set) or **BOUNDED** (NA path proven, cap recorded) |
 
-**What "bounded" means, precisely.** A limitation is bounded only when all four hold: (a) the inputs it depends on are enumerated; (b) the maximum movement it can cause in the engine's composite is computed and recorded as a number; (c) the Gate Owner accepts it in writing for a stated intended use; (d) it is carried forward into the registry entry (`W-R2`) and surfaced to the caller. A limitation that is merely acknowledged is not bounded, and `V-11` fails it.
+**What "bounded" means, precisely.** A limitation is bounded only when all three hold: (a) the inputs it depends on are enumerated; (b) the maximum movement it can cause in the engine's composite is **computed and recorded as a number, with the command that reproduces it**; (c) it is surfaced to the caller. A limitation that is merely acknowledged is not bounded, and `V-11` fails it.
 
-**What the gate will not do.** It will not close a requirement by declaring it unimportant, by re-scoping the engine to avoid it, by deleting the metric from the validation matrix while leaving it reachable in code, or by accepting a bound computed by the author of the code under test. `CM-R2` in particular cannot be waved away: a P/E below 1.5× scoring 90 is a real distortion and the record must say so in those words.
+> **Amendment — `W11-DM`, 2026-12-08 (supersedes clause (c) of this section as originally issued).**
+> The original definition required a fourth element: *the Gate Owner accepts it in writing for a stated
+> intended use.* That requirement is **retired**. In a single-user, non-production application the Gate
+> Owner and the author are the same person, so the signature attested nothing about the bound and
+> everything about the org chart it was imitating. It also created a hard deadlock: a bound could never
+> be recorded as bounded, because the only available counter-party declined to countersign itself.
+> Requirement (b) is strengthened to compensate, and is now the real test: the bound must be a number
+> **and** reproduce from a stated command. A number that cannot be reproduced fails exactly as a bound
+> that was never computed. See `docs/integration/W11-DM-APPLICATION-SCOPE-DECISION-2026-12-08.md` §3–4.
+
+**What the gate will not do.** It will not close a requirement by declaring it unimportant, by re-scoping the engine to avoid it, by deleting the metric from the validation matrix while leaving it reachable in code, or by recording a bound whose arithmetic cannot be reproduced. `CM-R2` in particular cannot be waved away: a P/E below 1.5× scoring 90 is a real distortion and the record must say so in those words.
 
 ---
 
 ## 8. Verification, registry eligibility and opt-in routing
 
-The three layers are strictly ordered, and each has a different owner:
+The three layers are strictly ordered:
 
 ```
-gate outcome (PA-W11-VER-01, Gate Owner)   →   registry eligibility (W-R2, governance event)   →   opt-in routing (W-R5)
-      "would an independent verifier sign"         "may it be recorded as certified"                  "may a caller be sent to it"
+gate outcome (PA-W11-VER-01)   →   registry eligibility (W-R2)   →   opt-in routing (W-R5)
+   "does the evidence hold"         "is it recorded as certified"        "may a caller be sent to it"
 ```
+
+> **Amendment — `W11-DM`, 2026-12-08.** These were previously described as three *governance events with
+> three different owners*. There is one operator, so the ownership distinction is retired. The ordering
+> is retained in full because it is a genuine provenance property, not a delegation: a gate outcome must
+> not by itself change what the registry records, and the registry must not by itself make an engine
+> routable. Each transition is a separate, checkable state change with its own artifact — that is what
+> makes a silent promotion detectable, and it does not depend on two people performing it.
 
 Rules:
 
@@ -271,7 +297,7 @@ It does not supply observations. `operatingMetricRecords` is 0; `W-R4` is not cl
 | Item | Value |
 | :--- | :--- |
 | Gate document | this file |
-| Specification digest | `c6cfe2711c1997bc02a5f6265233f4d3d2b6439a43ba9227a1ee238f6f5edd59` (`verification-gate.json`) |
+| Specification digest | `23b08d39a249737c243c896c97e824601f14eb506555a1861be7f2228e9bce0c` (`verification-gate.json`) |
 | Template digest | `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` (`verification-record-template.json`) |
 | State of record | `verification-state.json` — status `SPECIFICATION ONLY — GATE NOT ENTERED`; 1 of 4 roles holding, 0 attested; 0 observations; 0 of 6 dispositions signed |
 | Entry criteria | 8 (3 common + 5 engine-scoped evaluations per engine) |

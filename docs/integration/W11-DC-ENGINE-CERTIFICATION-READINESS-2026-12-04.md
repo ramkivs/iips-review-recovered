@@ -207,6 +207,21 @@ Re-derived this revision by `scripts/w11-de-gate.ts`; enforced by `scripts/w11-d
 
 Outcome: **`NOT PASSED — GATE NOT ENTERED`**; engines entered **0 of 3**; verified **0**; registry-eligible **0**; routable **0**.
 
+> **Amendment — `W11-DM`, 2026-12-08 (supersedes the `E-04`/`E-05`/`E-07` rows above).**
+> This table records the posture as it stood at `W11-DC` and is preserved unedited as history. Three of the
+> four "NOT SATISFIED" rows were organisational and have since been retired by the application-scope
+> ruling (`docs/integration/W11-DM-APPLICATION-SCOPE-DECISION-2026-12-08.md`):
+>
+> | Criterion | Now | Why |
+> | :--- | :--- | :--- |
+> | `E-04` candidate frozen by the verifier | **SATISFIED** (redefined) | The candidate is `ec76ff6` and its four artifact digests reproduce. The verifier's signature is retired: in a single-user application it attested nothing. |
+> | `E-05` all four roles filled and independent | **SATISFIED** (replaced) | Replaced by *the version union resolves safely and fails loudly*, which probes the live registry (29 resolutions, unknown versions throw). The role-occupancy test was unsatisfiable and never caught a defect. |
+> | `E-07` every residual has a signed disposition | **SATISFIED** (redefined) | Six of six residuals carry computed, reproducible bounds. The countersignature is retired; the bound is retained and strengthened. |
+>
+>  Current posture: **7 of 8** entry criteria per engine. **`E-06` remains NOT SATISFIED and is unchanged
+>  by the ruling** — 0 of 12 / 12 / 8 real-issuer observations. The gate is still `NOT PASSED` and
+>  still `NOT ENTERED`, now for a purely evidentiary reason.
+
 ### 8.5 Seven-step path, current position
 
 | Step | Requirement | Status |

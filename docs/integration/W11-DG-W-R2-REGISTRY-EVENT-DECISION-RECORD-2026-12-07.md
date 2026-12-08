@@ -1,6 +1,17 @@
 # W11-DG — `W-R2` Registry Event: Governance Decision Record
 
-**Status: DECISION RECORD PREPARED — DECISION PENDING. No registry change is authorised, proposed for signature, or implemented. Nothing is certified, registered, routed, qualified or released.**
+**Status: DECISION RECORD PREPARED — DECISION PENDING.** *(Historical status as issued 2026-12-07.)*
+
+> **RESOLVED — 2026-12-08 (`W11-DL` `D-2`, `W11-DM` scope ruling).** The decision this record prepared has
+> been taken and implemented. `EngineRegistryEntryV3` and `CERTIFIED_ENGINES_V3` now exist with three
+> entries, all `PENDING_VERIFICATION`; `getEngineEntryByVersion` accepts `'3.0.0'` and **throws** on an
+> unrecognised version (the `W-R5` fall-through described in §2 is fixed — `D-1`). The new blob is pinned
+> in the Revision 3 manifest. The "governance event" framing in §1 — that a new `approvedBlob` requires a
+> formal ratification ceremony — was retired by the `W11-DM` scope ruling: the pin is retained because it
+> is a real integrity check, the ceremony around it is not. **Nothing was certified, registered, routed,
+> qualified or released by the resolution**; the three v3 entries remain non-routable and
+> non-live-qualifiable, and `W-R2`'s eligibility leg still turns on `E-06`. See tracker §16.467 and
+> `docs/integration/W11-DM-APPLICATION-SCOPE-DECISION-2026-12-08.md`.
 
 This document answers one question: *what exactly must the Program Authority decide for a `v3.0.0` registry entry to become possible, and what does saying yes cost?* It records the defect, the required change, every assertion that change collides with, and the certification boundaries it may not cross. It does **not** make the decision.
 

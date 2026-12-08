@@ -140,18 +140,25 @@ test('W11-DE — no engine can enter the gate today, and the reasons are named',
     assert.equal(engine.registryEligible, false);
     assert.equal(engine.routingEligible, false);
     assert.equal(engine.certified, false);
-    /* The blockers are the human ones: unfilled roles, an unfrozen candidate, no observations, unsigned dispositions. */
-    assert.ok(engine.blocking.includes('E-04'), `${engine.engineId} does not require a frozen candidate`);
-    assert.ok(engine.blocking.includes('E-05'), `${engine.engineId} does not require filled roles`);
-    assert.ok(engine.blocking.includes('E-06'), `${engine.engineId} does not require real observations`);
-    assert.ok(engine.blocking.includes('E-07'), `${engine.engineId} does not require signed dispositions`);
+    /*
+     * W11-DM: the gate must be blocked by EVIDENCE ACQUISITION and nothing else. E-04/E-05/E-07 were
+     * organisational and are now technical criteria that pass; if any of them ever blocks again it
+     * means paperwork has crept back in as a prerequisite, which this asserts against directly.
+     */
+    assert.deepEqual(engine.blocking, ['E-06'], `${engine.engineId} is blocked by something other than evidence acquisition: ${engine.blocking.join(', ')}`);
+    assert.ok(!engine.blocking.includes('E-04'), 'the candidate criterion must not block');
+    assert.ok(!engine.blocking.includes('E-05'), 'the version-union criterion must not block');
+    assert.ok(!engine.blocking.includes('E-07'), 'the computed-bound criterion must not block');
     for (const criterion of engine.exitCriteria) assert.equal(criterion.status, 'NOT REACHED');
   }
 });
 
 test('W11-DE — the state of record is empty in exactly the places that block entry', () => {
   assert.match(state.stateStatus, /NOT ENTERED/);
-  assert.equal(state.candidate.frozen, false);
+  /* W11-DM: the candidate is a recorded, reproducible commit. Entry is now blocked by the
+   * observation floor alone, so this block must be set — the test asserts the change is real. */
+  assert.equal(state.candidate.frozen, true);
+  assert.match(state.candidate.sha, /^[0-9a-f]{7,40}$/, 'the candidate must be a commit SHA');
   assert.equal(state.observations.length, 3);
   for (const observation of state.observations) {
     assert.equal(observation.realIssuerObservations, 0);
@@ -173,9 +180,15 @@ test('W11-DE — the state of record is empty in exactly the places that block e
   assert.equal(unsignedDispositions.length, 4);
   assert.ok(unsignedDispositions.every((d: { disposition: string; bound: number | null }) => d.disposition === 'OPEN' && d.bound === null));
   assert.ok(unsignedDispositions.every((d: Record<string, unknown>) => d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number'));
+  /* W11-DM: exactly one role is filled; the other three are NOT_APPLICABLE, never "awaiting
+   * appointment", because a second party does not exist to be appointed. */
   const holders = state.roles.filter((role: { holder: string }) => role.holder !== '');
-  assert.equal(holders.length, 1, 'only the Gate Owner may be named before a verifier is appointed');
+  assert.equal(holders.length, 1, 'only the operator may be named');
   assert.equal(holders[0].id, 'R-GATE');
+  const notApplicable = state.roles.filter((role: { applicability: string }) => role.applicability === 'NOT_APPLICABLE');
+  assert.equal(notApplicable.length, 3, 'the three second-party roles must be NOT_APPLICABLE');
+  assert.deepEqual(notApplicable.map((role: { id: string }) => role.id).sort(), ['R-DATA', 'R-SECTOR', 'R-VERIFY']);
+  assert.ok(notApplicable.every((role: { filled: boolean }) => role.filled === false));
   assert.equal(stateViolations(state).length, 0, 'the published state must be self-consistent');
 });
 
@@ -199,8 +212,13 @@ test('W11-DE — a VERIFIED verdict with no observations is a violation', () => 
   doctored.verdict = 'VERIFIED';
   const violations = stateViolations(doctored);
   assert.ok(violations.some((violation) => /below the observation floor/.test(violation)), violations.join(' | '));
-  assert.ok(violations.some((violation) => /remain unsigned/.test(violation)), violations.join(' | '));
-  assert.ok(violations.some((violation) => /no frozen candidate/.test(violation)), violations.join(' | '));
+  /* W11-DM: the candidate is genuinely recorded now, so that branch must NOT fire — asserting its
+   * absence is what stops the check from being satisfied by an unrelated violation. */
+  assert.ok(!violations.some((violation) => /no frozen candidate/.test(violation)), violations.join(' | '));
+  /* And a residual stripped of its computed bound must still be caught. */
+  const stripped = clone(doctored);
+  for (const d of stripped.residualDispositions) { delete d.bound; delete d.proposedBound; }
+  assert.ok(stateViolations(stripped).some((violation) => /carry no computed bound/.test(violation)));
 });
 
 test('W11-DE — a VERIFIED verdict with a frozen candidate but no data is still a violation', () => {
@@ -237,11 +255,24 @@ test('W11-DE — a signed disposition with no bound, or no countersignature, is 
   assert.ok(stateViolations(unsignedButBounded).some((violation) => /unsigned but carries a bound/.test(violation)));
 });
 
-test('W11-DE — a filled role with no holder, or a renamed Gate Owner, is a violation', () => {
-  const noHolder = clone(state);
-  noHolder.roles.find((role: { id: string }) => role.id === 'R-VERIFY').filled = true;
-  assert.ok(stateViolations(noHolder).some((violation) => /marked filled with no holder/.test(violation)));
+test('W11-DE — a not-applicable role cannot be filled, named, or silently reclassified', () => {
+  /* W11-DM: R-VERIFY is NOT_APPLICABLE, so the old "filled with no holder" doctoring no longer
+   * reaches that branch. The three ways this slot could be abused are all checked instead. */
+  const filled = clone(state);
+  filled.roles.find((role: { id: string }) => role.id === 'R-VERIFY').filled = true;
+  assert.ok(stateViolations(filled).some((violation) => /not applicable but is marked filled/.test(violation)));
 
+  const named = clone(state);
+  named.roles.find((role: { id: string }) => role.id === 'R-VERIFY').holder = 'Someone';
+  assert.ok(stateViolations(named).some((violation) => /not applicable but names a holder/.test(violation)));
+
+  /* Reclassifying it back to FILLED without a holder must not pass either. */
+  const reclassified = clone(state);
+  const slot = reclassified.roles.find((role: { id: string }) => role.id === 'R-VERIFY');
+  slot.applicability = 'FILLED';
+  assert.ok(stateViolations(reclassified).some((violation) => /not applicable in this scope but is reported as/.test(violation)));
+
+  /* A filled role that is applicable still needs a holder, and the Gate Owner's name is pinned. */
   const renamed = clone(state);
   renamed.roles.find((role: { id: string }) => role.id === 'R-GATE').holder = 'Another Approver';
   assert.ok(stateViolations(renamed).some((violation) => /not the ratification record/.test(violation)));

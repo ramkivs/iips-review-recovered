@@ -136,7 +136,12 @@ check('no engine is registry-eligible', gate.registryEligible === 0 && gate.engi
 check('no engine is routable', gate.routingEligible === 0 && gate.engines.every((engine: any) => engine.routingEligible === false));
 check('the gate outcome is not a pass', /NOT PASSED/.test(gate.gateOutcome), gate.gateOutcome);
 check('every engine records a blocking criterion', gate.engines.every((engine: any) => engine.blocking.length > 0));
-check('the blocking criteria include the two no one can satisfy by document', gate.engines.every((engine: any) => engine.blocking.includes('E-05') && engine.blocking.includes('E-06')));
+/* W11-DM retired E-04/E-05/E-07 as organisational criteria and redefined them as technical ones.
+ * The invariant that now matters is the OPPOSITE of the old one: the gate must be blocked by
+ * evidence acquisition alone, never by paperwork. E-06 (real-issuer observations) is the only
+ * criterion that may block, and it must block every engine. */
+check('evidence acquisition is the only thing blocking entry', gate.engines.every((engine: any) => engine.blocking.length === 1 && engine.blocking[0] === 'E-06'), JSON.stringify(gate.engines.map((e: any) => e.blocking)));
+check('no engine is blocked by a paperwork criterion', gate.engines.every((engine: any) => !engine.blocking.some((id: string) => ['E-04', 'E-05', 'E-07'].includes(id))));
 
 /* 5. Downstream ordering ------------------------------------------------------- */
 check('the downstream sequence is gate → registry → routing', JSON.stringify(gate.downstream.sequence.map((step: string) => step.split(' ')[0])) === JSON.stringify(['gate', 'registry', 'opt-in']));

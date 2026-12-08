@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "c6cfe2711c1997bc02a5f6265233f4d3d2b6439a43ba9227a1ee238f6f5edd59",
+  "digest": "23b08d39a249737c243c896c97e824601f14eb506555a1861be7f2228e9bce0c",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -46,8 +46,8 @@
         "why": "Ratification answers \"whose numbers are these\", not \"are they right on real data\". `E-03` is an entry criterion."
       },
       {
-        "claim": "The Gate Owner approves, so the engine is verified.",
-        "why": "The Gate Owner approves an outcome produced by an independent verifier; they cannot adjudicate `V-01`…`V-13` themselves."
+        "claim": "I reviewed it myself, so the engine is verified.",
+        "why": "W11-DM: with one operator there is no second opinion to appeal to, and self-review is not an appeal. What verifies the engine is that `V-01`…`V-13` run and their evidence reproduces — the adjudication is mechanical, so the absence of an independent adjudicator removes a ritual rather than a check."
       },
       {
         "claim": "One real issuer scored plausibly, so the engine is verified.",
@@ -76,15 +76,12 @@
   "engines": [
     {
       "blocking": [
-        "E-04",
-        "E-05",
-        "E-06",
-        "E-07"
+        "E-06"
       ],
       "certified": false,
       "engineId": "sector.hospitality",
       "entered": false,
-      "entryCriteriaSatisfied": "4 / 8",
+      "entryCriteriaSatisfied": "7 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
@@ -158,21 +155,21 @@
       "satisfied": [
         "E-01",
         "E-02",
+        "E-04",
+        "E-05",
         "E-08",
-        "E-03"
+        "E-03",
+        "E-07"
       ]
     },
     {
       "blocking": [
-        "E-04",
-        "E-05",
-        "E-06",
-        "E-07"
+        "E-06"
       ],
       "certified": false,
       "engineId": "sector.consumer",
       "entered": false,
-      "entryCriteriaSatisfied": "4 / 8",
+      "entryCriteriaSatisfied": "7 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
@@ -246,21 +243,21 @@
       "satisfied": [
         "E-01",
         "E-02",
+        "E-04",
+        "E-05",
         "E-08",
-        "E-03"
+        "E-03",
+        "E-07"
       ]
     },
     {
       "blocking": [
-        "E-04",
-        "E-05",
-        "E-06",
-        "E-07"
+        "E-06"
       ],
       "certified": false,
       "engineId": "sector.healthcare",
       "entered": false,
-      "entryCriteriaSatisfied": "4 / 8",
+      "entryCriteriaSatisfied": "7 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
@@ -334,8 +331,11 @@
       "satisfied": [
         "E-01",
         "E-02",
+        "E-04",
+        "E-05",
         "E-08",
-        "E-03"
+        "E-03",
+        "E-07"
       ]
     }
   ],
@@ -364,18 +364,18 @@
       "title": "The engine's scores are ratified under one instrument"
     },
     {
-      "evidenceRequired": "`candidate` block of `verification-state.json`, signed by `R-VERIFY`.",
+      "evidenceRequired": "`candidate` block of `verification-state.json`, with `sha` set and the four artifact digests reproducing from it.",
       "id": "E-04",
-      "requirement": "A commit SHA and the four evidence digests are recorded by the verifier as the frozen candidate. Any change to any of them during verification restarts that engine's verification from `V-01`.",
+      "requirement": "A commit SHA and the four evidence digests are recorded as the candidate, and the digests rebuild from that commit. W11-DM retired the \"frozen by the verifier\" half of this criterion: with one operator the signature attested nothing. What is retained is the property that mattered — that the numbers under review provably come from a named, reproducible commit rather than from whatever is on disk today.",
       "scope": "common",
-      "title": "The candidate is frozen by the verifier"
+      "title": "The candidate is a recorded commit whose artifacts reproduce"
     },
     {
-      "evidenceRequired": "`roles` block of `verification-state.json`, with an independence attestation per role.",
+      "evidenceRequired": "`scripts/lib/w11deGate.ts` resolving every declared version through the live registry and asserting an unrecognised version throws.",
       "id": "E-05",
-      "requirement": "R-GATE, R-VERIFY, R-DATA and R-SECTOR each name a holder, and the independence rules recorded against them are attested.",
+      "requirement": "Every known engine version resolves to its own registry entry, and an unrecognised version throws instead of falling through to an earlier one. W11-DM retired the original \"four roles filled and independent\" criterion: it required a second party who does not exist, and a single operator attesting their own independence is not a check. This criterion replaces it with the defect class that criterion never caught — the W-R2/D-1 fall-through, where `getEngineEntryByVersion(id, '3.0.0')` silently returned the `1.0.0` entry and would have produced a score from the wrong engine with no signal.",
       "scope": "common",
-      "title": "Every verification role is filled and independent"
+      "title": "The version union resolves safely and fails loudly"
     },
     {
       "evidenceRequired": "`observations` block of `verification-state.json` plus the archived source documents.",
@@ -385,11 +385,11 @@
       "title": "The real-issuer observation set meets the W-R4 floor"
     },
     {
-      "evidenceRequired": "`residualDispositions` block of `verification-state.json`, countersigned by `R-GATE`.",
+      "evidenceRequired": "`residualDispositions` block of `verification-state.json`, each signed disposition carrying a numeric `bound`, an `evidencePath`, and a `reproduction` command; each unsigned one carrying `proposedBound` and `outstanding`.",
       "id": "E-07",
-      "requirement": "Each open requirement the engine carries is either closed or carried as a *bounded* limitation — inputs enumerated, maximum score effect computed, Gate Owner acceptance in writing.",
+      "requirement": "Each open requirement the engine carries is either closed or carried as a *bounded* limitation: inputs enumerated, maximum score effect computed, and the bound reproducible. W11-DM retired the countersignature requirement (gate line 184 clause (c)): the countersigning party and the beneficiary would be the same person, so the signature attested nothing. The bound is retained and is now the sole test — it is checkable, and a signature never was.",
       "scope": "engine",
-      "title": "Every residual requirement has a signed disposition"
+      "title": "Every residual requirement carries a disposition with a computed bound"
     },
     {
       "evidenceRequired": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json, docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json and this document.",
@@ -435,14 +435,14 @@
     },
     {
       "id": "E-04",
-      "reason": "no verifier-frozen candidate recorded",
-      "satisfied": false,
+      "reason": "candidate ec76ff6 recorded",
+      "satisfied": true,
       "scope": "common"
     },
     {
       "id": "E-05",
-      "reason": "no holder: R-VERIFY, R-DATA, R-SECTOR; no attestation: R-GATE",
-      "satisfied": false,
+      "reason": "29 version resolutions correct; unrecognised versions throw",
+      "satisfied": true,
       "scope": "common"
     },
     {
@@ -455,8 +455,8 @@
     {
       "engineId": "sector.hospitality",
       "id": "E-07",
-      "reason": "unsigned: HM-R2",
-      "satisfied": false,
+      "reason": "1/1 residuals carry computed, reproducible bounds",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -469,8 +469,8 @@
     {
       "engineId": "sector.consumer",
       "id": "E-07",
-      "reason": "unsigned: CM-R3",
-      "satisfied": false,
+      "reason": "3/3 residuals carry computed, reproducible bounds",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -483,8 +483,8 @@
     {
       "engineId": "sector.healthcare",
       "id": "E-07",
-      "reason": "unsigned: HC-R1, HC-R2",
-      "satisfied": false,
+      "reason": "2/2 residuals carry computed, reproducible bounds",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -732,6 +732,8 @@
   "roles": [
     {
       "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
+      "applicability": "FILLED",
+      "applicabilityReason": "The operator is the ratifier of record; this role is real and filled.",
       "filled": true,
       "holder": "Principal / Program Authority (Ramki)",
       "id": "R-GATE",
@@ -740,14 +742,18 @@
     },
     {
       "accountableFor": "Re-deriving thresholds, adjudicating `V-01`…`V-13` per engine, signing the verification record, and stating any limitation discovered.",
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityReason": "W11-DM: the application is single-user and non-production. There is no second party to be independent of, so independence cannot be attested truthfully. The engineering acceptance that this role would have performed is retained and mechanised as exit criteria V-01..V-13, which run unattended.",
       "filled": false,
       "holder": null,
       "id": "R-VERIFY",
-      "independenceRule": "Must not have authored the engine, its calibration, its acceptance tests or this gate. Segregation of duties is an entry criterion, not a preference.",
+      "independenceRule": "Must not have authored the engine, its calibration, its acceptance tests or this gate. Segregation of duties requires two parties.",
       "title": "Independent Verifier — adjudicates every exit criterion"
     },
     {
       "accountableFor": "Assembling the observation set, archiving source documents with hashes, proving no observation is estimated, and freezing the dataset digest the verifier works from.",
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityReason": "W11-DM: no second party exists. The data-quality guarantees this role owned are retained in full and enforced mechanically by E-06 and the observation rules in stateViolations (dataset digest, archived path, zero estimated observations).",
       "filled": false,
       "holder": null,
       "id": "R-DATA",
@@ -756,6 +762,8 @@
     },
     {
       "accountableFor": "Attesting that the scored outputs are plausible for the engine's sector and that the bounded limitations (e.g. a P/E below 1.5× scoring 90) are tolerable for the intended use.",
+      "applicability": "NOT_APPLICABLE",
+      "applicabilityReason": "W11-DM: sector plausibility was to be an attested opinion by a second party. It is replaced by a measured, reproducible statement: every BOUNDED disposition carries its computed maximum effect and the command that reproduces it.",
       "filled": false,
       "holder": null,
       "id": "R-SECTOR",

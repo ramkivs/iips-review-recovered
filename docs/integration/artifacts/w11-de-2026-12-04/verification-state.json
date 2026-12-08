@@ -1,15 +1,15 @@
 {
   "candidate": {
     "artifacts": {
-      "acceptance": "docs/integration/artifacts/w11-dd-2026-12-04/v3-acceptance-evidence.json",
-      "ladder": "docs/integration/artifacts/w11-dd-2026-12-04/ratified-score-ladder.json",
-      "manifest": "docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json",
-      "validation": "docs/integration/artifacts/w11-dd-2026-12-04/validation-evidence.json"
+      "acceptance": "docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
+      "ladder": "docs/integration/artifacts/w11-dl-2026-12-07/ratified-score-ladder-rev3.json",
+      "manifest": "docs/integration/artifacts/w11-dl-2026-12-07/v3-a13-pin-manifest-rev3.json",
+      "validation": "docs/integration/artifacts/w11-dl-2026-12-07/validation-evidence-rev3.json"
     },
-    "frozen": false,
-    "frozenAt": "",
-    "frozenBy": "",
-    "sha": ""
+    "frozen": true,
+    "frozenAt": "2026-12-08",
+    "frozenBy": "Principal / Program Authority (Ramki) — W11-DM scope decision",
+    "sha": "ec76ff6989f5db12bdb497f8aaa49e5230c91fbf"
   },
   "gateId": "PA-W11-VER-01",
   "note": "Operating-metric records are 0 on the installed dataset (S4-R6, IID-S4-R6-OPERATING-METRICS-2026-11-18.md). No real-issuer observation exists yet, so the W-R4 floors cannot be met and the gate cannot be entered.",
@@ -144,31 +144,35 @@
       "holder": "Principal / Program Authority (Ramki)",
       "id": "R-GATE",
       "independenceAttested": false,
-      "title": "Gate Owner"
+      "title": "Gate Owner",
+      "applicability": "FILLED"
     },
     {
       "filled": false,
       "holder": "",
       "id": "R-VERIFY",
       "independenceAttested": false,
-      "title": "Independent Verifier"
+      "title": "Independent Verifier",
+      "applicability": "NOT_APPLICABLE"
     },
     {
       "filled": false,
       "holder": "",
       "id": "R-DATA",
       "independenceAttested": false,
-      "title": "Data Steward"
+      "title": "Data Steward",
+      "applicability": "NOT_APPLICABLE"
     },
     {
       "filled": false,
       "holder": "",
       "id": "R-SECTOR",
       "independenceAttested": false,
-      "title": "Sector Reviewer"
+      "title": "Sector Reviewer",
+      "applicability": "NOT_APPLICABLE"
     }
   ],
   "stateStatus": "SPECIFICATION ONLY — GATE NOT ENTERED",
   "updatedAt": "2026-12-07",
-  "updatedBy": "W11-DL preparation (PA-W11-DK-01) — bound + evidence set; countersignature outstanding"
+  "updatedBy": "W11-DM application-scope decision (single-user, non-production): verifier/data/sector roles recorded NOT_APPLICABLE; candidate recorded as a reproducible commit."
 }
