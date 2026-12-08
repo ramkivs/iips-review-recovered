@@ -113,3 +113,16 @@ Run the platform suite as well; the receipt does not touch runtime code.
 4. Only then may exactly-once claims against broker bytes be considered; population remains exactly 65 until answered.
 
 This document adds no decision. It closes the "IRR receipt pending" gap in the tracker.
+
+---
+
+## Addendum — 2026-12-08 (after IPD PR #283; append-only): `DEP7-OD-1` consumed — RATIFIED (retain the existing authorized universe)
+
+Dated statements in this receipt (§1–§7, status **IMPLEMENTED AND VERIFIED** for the 2026-12-08 pass) were accurate **when written** and are preserved verbatim. This addendum, append-only, supersedes only `DEP7-OD-1`'s status:
+
+- **Owner decision rendered 2026-12-08** and merged IPD-side as IPD **PR #283** (merge `fcf425aa540d4a2c53ace04b65e3a3b346f8e28a`, 2026-12-08T16:41:36Z; base `feb2ae2a…`, head `3e4259eaa…`; checks `typecheck · build · test` and `executed test count` SUCCESS): *"Ratify the prior PA disposition of 2026-11-08 under §9-C. Retain the existing authorized universe and explicitly exclude all three securities: `INE721I01024` — National Stock Exchange of India; `INE583V01021` — Radhika Jeweltech; `INE562X01013` — Univastu. This is a ratification of the existing refusal of universe expansion, not a new universe authorization."*
+- Recorded IPD-side in `docs/integration/W12-DEP7-OD1-OWNER-DISPOSITION-2026-12-08.md` (sha256 `5fd6f36b…`, 11,468 B); IPD Strand A tracker `DEP7-OD-1` → **CLOSED 2026-12-08 — RATIFIED (retain)** (with dated addendum §7); universe-scope execution record carries the append-only addendum; IPD focused validation `tests/w12_dep7_od1_owner_disposition.test.ts` (DEP7-OD1-01…11) green.
+- **IRR consumes; IRR decides nothing.** `evidence/w12-dep7-od1-consumption-addendum-2026-12-08/` (this pass) pins the IPD disposition record, the addendum, the IPD tracker and the IPD test, plus the at-consumption-time unchanged artifacts (deposit `b555fd28…`, manifest `7c5b6022…`, overlay `3621fead…`, reconciliation `4207578f…`, B-06 records `e249cd82…`/`9370900e…`, §9-A outcomes `e99989b9…`, ODR Group 1 `aced990c…`). Zero IPD writes; the 2026-12-08 receipt files (`00-receipt.json` `4ba1492f…`, `README.md` `bdd0dc77…`) are preserved byte-identical.
+- Universe stays **2,390**; population stays **65**; arithmetic unchanged (net 3 / gross 5); the three exclusions keep failing closed `UNMAPPED_IDENTIFIER`; B-06 remains **OPEN**; eligibility remains **`NOT_ASSERTED`**; exactly-once broker-byte claims (contract `D7`) for the three excluded rows remain impossible under the retained act — the ratified state, not a defect.
+- **Universe expansion remains possible** only via a separate new PA authorization act plus the complete validation and acceptance process; this ratification grants none.
+- **`DEP7-OD-2`** and **`DEP7-OD-3`** remain `DECISION_REQUIRED_NOT_RENDERED` and are untouched by this addendum. No other element of this receipt is amended — remaining work (§7 in the base document) is now: owner renders `DEP7-OD-2`, `DEP7-OD-3`; only then may exactly-once claims against broker bytes be considered.

@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "IRR_W12_DEP7_OD1_CONSUMPTION_ADDENDUM_V1",
+  "date": "2026-12-08",
+  "recordedAtUtc": "2026-12-08T16:50:00Z",
+  "subject": "W12 DEP7-OD-1 — IRR consumption of the merged IPD owner disposition: universe scope RATIFIED — existing authorized universe retained; three securities explicitly excluded",
+  "supersedes": "Only the OD-1 status statements in evidence/w12-dep7-export-reconciliation-receipt-2026-12-08/00-receipt.json and README.md (\"DEP7-OD-1 ... DECISION_REQUIRED_NOT_RENDERED\"; \"the universe scope is unchanged and they continue to fail closed\" — accurate at its 2026-12-08 ~15:56Z writing time). The 2026-12-08 receipt files themselves are preserved byte-identical and otherwise control; this addendum is append-only.",
+  "sourceRepository": "ramkivs/iips-production-market-data",
+  "sourceRef": "main",
+  "sourceCommit": "fcf425aa540d4a2c53ace04b65e3a3b346f8e28a",
+  "sourcePullRequest": {
+    "number": 283,
+    "title": "docs(w12 dep-7): DEP7-OD-1 owner disposition — universe scope RATIFIED (retain)",
+    "state": "MERGED",
+    "mergedAtUtc": "2026-12-08T16:41:36Z",
+    "mergeCommit": "fcf425aa540d4a2c53ace04b65e3a3b346f8e28a",
+    "headCommit": "3e4259eaa14ba6da76783bb6259db6d7db7584d5",
+    "baseCommit": "feb2ae2a735ed1c78b3ab87417a80128b3381296",
+    "filesChanged": 4,
+    "additions": 298,
+    "deletions": 2,
+    "checks": [
+      { "name": "typecheck · build · test", "conclusion": "SUCCESS" },
+      { "name": "executed test count", "conclusion": "SUCCESS" }
+    ],
+    "mergedBy": "ramkivs"
+  },
+  "ownerDecisionConsumed": {
+    "decisionId": "DEP7-OD-1",
+    "renderedAtUtc": "2026-12-08",
+    "verbatim": "Ratify the prior PA disposition of 2026-11-08 under §9-C. Retain the existing authorized universe and explicitly exclude all three securities: INE721I01024 — National Stock Exchange of India; INE583V01021 — Radhika Jeweltech; INE562X01013 — Univastu. This is a ratification of the existing refusal of universe expansion, not a new universe authorization.",
+    "recordedIn": {
+      "path": "docs/integration/W12-DEP7-OD1-OWNER-DISPOSITION-2026-12-08.md",
+      "sha256": "5fd6f36bd0c7bcf3412ff1ca88e9a26e440616b9f3c1b9f2deda0af08ce756a8",
+      "byteLength": 11468,
+      "gitBlobSha": "7882c07b6e7fb4c8a4c10590b9cca79f34d21883"
+    },
+    "status": "RENDERED_RATIFIED_RETAIN_2026_12_08",
+    "exclusions": [
+      { "isin": "INE721I01024", "name": "National Stock Exchange of India", "basis": "No NSE listing (absent from NSE CM EQ); BSE ACTIVE group A scrip 544937; BSE-exclusive" },
+      { "isin": "INE583V01021", "name": "Radhika Jeweltech", "basis": "NSE symbol RADHIKAJWE series BE (not EQ); BSE ACTIVE group T scrip 540125; BE series excluded by NSE CM EQ act" },
+      { "isin": "INE562X01013", "name": "Univastu", "basis": "NSE symbol UNIVASTU series BE (not EQ); absent from BSE active-equity master" }
+    ]
+  },
+  "ipdRecordsConsumed": [
+    { "path": "docs/integration/W12-DEP7-OD1-OWNER-DISPOSITION-2026-12-08.md", "role": "the owner disposition of record (IPD)", "sha256": "5fd6f36bd0c7bcf3412ff1ca88e9a26e440616b9f3c1b9f2deda0af08ce756a8" },
+    { "path": "evidence/cross-repository/IIPS_V3_D05_AUTHENTICATED_UNIVERSE_REPLACEMENT_EXECUTION_2026-11-08.md", "role": "universe-scope contract record, append-only addendum DEP7-OD-1 (2026-12-08)", "sha256": "7177f9b0e397afe72940c2de916a9e6bf14dd438978a74e6380a9f7ec0d42cb5" },
+    { "path": "docs/integration/W12-COMPLETION-TRACKER-2026-12-08.md", "role": "IPD Strand A tracker: DEP7-OD-1 -> CLOSED 2026-12-08; dated section 7 addendum", "sha256": "dc438331a35f47e1347dd9f22af4c713ffca353f6e546b96bf24552bd673305a" },
+    { "path": "tests/w12_dep7_od1_owner_disposition.test.ts", "role": "IPD pinning test (DEP7-OD1-01 … 11)", "sha256": "9d120f80a33e1af88aefc7e0701a977d6ac4e5b22b229225527f16f36af40789" }
+  ],
+  "artifactsUnchangedAtConsumedMain": {
+    "authenticatedUniverse": { "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.json", "sha256": "b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4", "records": 2390 },
+    "universeManifest": { "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.manifest.json", "sha256": "7c5b60221102ff4b0646d89e39c9156eca9bcc4db6d7ed5c3b2d341f5e9b0012" },
+    "overlay65": { "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json", "sha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346" },
+    "reconciliationJson": { "path": "evidence/integration/w12-dep7-export-68-reconciliation-2026-12-08/export-68-to-population-65-reconciliation.json", "sha256": "4207578f5188a9e7a8c394d99e6526da89a9495a41b5610e57ac831223588fb8" },
+    "b06ReassessmentGovernance": { "path": "evidence/cross-repository/IIPS_V3_D05_B06_68ROW_REASSESSMENT_2026-11-08.md", "sha256": "e249cd82a9d353c4d2334db9a1d5f2396bbd8aca8db07e0d02bd4bd990c3090a" },
+    "b06RootCause": { "path": "evidence/cross-repository/IIPS_V3_D05_B06_ROOT_CAUSE_INVESTIGATION_2026-11-08.md", "sha256": "9370900e55c950ab739db8e50ce15b6cc87ef224a214e07cf6da24c8ae3dc11d" },
+    "od1ReassessmentOutcomes": { "path": "evidence/integration/ws-a-dhan-68-row/identity-outcomes-reassessment-2026-11-08.json", "sha256": "e99989b9962a686d33df42b43746f9127929ebced9c0a99690a64e6270ae5c2e" },
+    "odrGroup1": { "path": "docs/integration/W12-ODR-GROUP1-2026-12-06.md", "sha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f" }
+  },
+  "whatIrrConsumes": [
+    "That DEP7-OD-1 is CLOSED by an explicit owner act rendered 2026-12-08 and recorded IPD-side (PR #283, merge fcf425aa…): the 2026-11-08 §9-C PA disposition is ratified in the W12 context; universe scope is RETAINED.",
+    "That the 2,390-security authorized NSE CM EQ universe is preserved byte-identically (deposit b555fd28…, manifest 7c5b6022…) and that the three securities remain explicit exclusions of it, fail-closed UNMAPPED_IDENTIFIER.",
+    "That no holding moves: the accepted 65-holding population is unchanged (overlay 3621fead…); the 68-row reconciliation arithmetic is unchanged (net 3 / gross 5; not a three-row drop).",
+    "That B-06 remains OPEN and eligibility NOT_ASSERTED; that future universe expansion is possible only through a separate new PA authorization act plus the complete validation and acceptance process.",
+    "The pinned digests above as pointers for any future re-verification (re-fetch at ref fcf425aa or later; re-hash; compare)."
+  ],
+  "whatIrrDoesNotConsume": [
+    "No owner decision rendered by IRR: this addendum renders nothing; it records consumption of the owner's act only.",
+    "DEP7-OD-2 (ARKADE) and DEP7-OD-3 (INFY) remain DECISION_REQUIRED_NOT_RENDERED and are not touched by this addendum.",
+    "No change to any IPD artifact; zero IPD writes were performed; the 2026-12-08 IRR receipt files are preserved byte-identical (pinned: 00-receipt.json 4ba1492f…, README.md bdd0dc77…).",
+    "No runtime, preflight, installation, probe, activation or runtime acceptance is implied; the W15/identity path and W20 status are unchanged.",
+    "Exactly-once claims against broker bytes (contract D7) remain open pending OD-2/OD-3; for the three excluded rows they remain impossible under the retained act — which is the ratified state, not a defect.",
+    "No change to DEP-1..9 other than DEP7-OD-1's status; no motion of D1–D3, θM, the 55 UNDECIDED_NULL rows, Option A, REL-1, or the four D3-rated UNCLASSIFIED holdings."
+  ],
+  "receiptMeaning": {
+    "populationAltered": false,
+    "universeScopeChanged": false,
+    "ownerDecisionRenderedByIrr": false,
+    "rosterMembershipChanged": false,
+    "ownerDecisionsConsumed": ["DEP7-OD-1"],
+    "ownerDecisionsOpen": ["DEP7-OD-2", "DEP7-OD-3"],
+    "preflightExecuted": false,
+    "installationPerformed": false,
+    "activationPerformed": false,
+    "runtimeAcceptance": "NOT_RENDERED"
+  },
+  "nonClaims": [
+    "No claim that OD-2 or OD-3 was decided, assumed or implied.",
+    "No claim of exactly-once broker-byte claims for any row; the D7 line of the integration contract remains open (OD-2/OD-3 outstanding; three rows excluded under the retained act).",
+    "No claim that any gate, admission, qualification or eligibility is closed or asserted; eligibility remains NOT_ASSERTED; B-06 remains OPEN.",
+    "No claim that anything was installed, activated, probed or runtime-accepted; no IPD artifact was written or altered; the 2026-12-08 receipt is preserved unchanged.",
+    "No claim about production systems or live data."
+  ]
+}
