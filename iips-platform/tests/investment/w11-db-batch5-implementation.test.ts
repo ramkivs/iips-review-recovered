@@ -173,14 +173,15 @@ describe('W11-DB — registry dispositions for the eight approved inputs', () =>
   // and W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001, so the register now stands at 18
   // (7 UNMAPPED + 11 CONFLICT). The W11-DB dispositions this suite guards are unchanged; only the
   // downstream total moved.
-  test('the blocked-required count is 15 (7 UNMAPPED + 8 CONFLICT) after W11-EL', () => {
+  test('the blocked-required count is 14 (7 UNMAPPED + 7 CONFLICT) after W11-EN', () => {
     const required = rows.filter((r) => r.requirement === 'REQUIRED');
     const blocked = required.filter((r) => r.status === 'UNMAPPED' || r.status === 'CONFLICT');
     assert.equal(required.length, 116);
-    // W11-DO/DS/ED moved 21 -> 18. W11-EL (G-3.Energy) moved energy roce and evEbitda to DERIVED: 18 -> 15.
-    assert.equal(blocked.length, 15);
+    // W11-DO/DS/ED moved 21 -> 18. W11-EL moved energy roce and evEbitda to DERIVED: 18 -> 15.
+    // W11-EN moved energy fcfYield (the last Energy row): 15 -> 14.
+    assert.equal(blocked.length, 14);
     assert.equal(blocked.filter((r) => r.status === 'UNMAPPED').length, 7);
-    assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 8);
+    assert.equal(blocked.filter((r) => r.status === 'CONFLICT').length, 7);
   });
 });
 

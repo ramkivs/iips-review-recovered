@@ -1478,11 +1478,11 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
   // W11-EL / G-3.Energy (PHASEA-IMPL-G3-ENERGY-V3, 2026-12-08): Revision 7 admits the Energy v3.0.0
   // generation for `roce` and `evEbitda` only. Bindings PA-PH-A-06 §12.1(1)-(2); scores PA-W11-SCORE-05.
   'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts':
-    'W11-EL / G-3.Energy: roce banded on EM-ROCE, evEbitda on EM-EV-EBITDA; production-growth and leverage families keep their own rows',
+    'W11-EL / G-3.Energy: roce banded on EM-ROCE, evEbitda on EM-EV-EBITDA; W11-EN bands fcfYield on EM-FCF-YIELD; production-growth and leverage families keep their own rows',
   'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts':
-    'W11-EL / G-3.Energy loader: fails if EM-ROCE or EM-EV-EBITDA is absent, or if either collapses onto the family it was split from',
+    'W11-EL / W11-EN / G-3.Energy loader: fails if EM-ROCE, EM-EV-EBITDA or EM-FCF-YIELD is absent, or if any collapses onto the family it was split from',
   'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json':
-    'W11-EL / G-3.Energy calibration declaration: the two approved ladders, all six v2.0.0 families byte-identical',
+    'W11-EL / W11-EN / G-3.Energy calibration declaration: EM-ROCE and EM-EV-EBITDA (PA-W11-SCORE-05) plus EM-FCF-YIELD (PA-PH-A-03 9.1(7)), all six v2.0.0 families byte-identical',
 });
 
 export interface PinManifest {
@@ -1781,6 +1781,83 @@ export function buildPinManifestCurrentV7(): PinManifestCurrent {
       'Revision 7 admits the three Energy v3.0.0 files and nothing else: 18 pinned A-only files become 21',
       'no Revision 6 pin is re-pinned; the Revision 6 artifact remains frozen at docs/integration/artifacts/w11-ed-2026-12-08/',
       'sector.energy::roce moves CONFLICT -> DERIVED on ROCE_CLOSING_PCT and ::evEbitda CONFLICT -> DERIVED on EV_TO_TRAILING_EBITDA_X; both derivations already existed and are unchanged',
+      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+}
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 8** — `W11-EN` / `G-3.Energy` (`fcfYield`), 2026-12-08.
+ *
+ * Revision 7 pinned 21 A-only v3.0.0 files. Revision 8 admits **no new path** — the three Energy v3.0.0 files
+ * were already pinned by Revision 7. What changes is their **content**: `EM-FCF-YIELD` is added to the
+ * calibration and `fcfYield` is re-pointed in the engine, so every affected `bytes`/`sha256` moves and the
+ * manifest digest with it. The `role` strings are updated to describe three rows rather than two.
+ *
+ * A content-only revision is still a governance event: the gate binds the manifest digest, so Revision 8
+ * necessarily reissues `PA-W11-VER-01`. Revision 7 stays frozen in its own directory as the supersession record.
+ *
+ * Scope honesty: only `fcfYield` is covered. `sector.energy` now has **no** blocked REQUIRED row, but that is a
+ * mapping statement — nothing here certifies anything, and the generation stays `PENDING_VERIFICATION`,
+ * uncertified and not routable.
+ */
+export function buildPinManifestCurrentV8(): PinManifestCurrent {
+  /* The superseded digest is the Revision 7 digest **written to disk** by `W11-EL`, never a recomputation:
+   * `buildPinManifestCurrentV7()` recomputes from live code, and that code has changed under W11-EN. Citing a
+   * recomputed value would misstate what Revision 7 actually recorded. */
+  const REV7_RATIFIED_DIGEST =
+    'a1f15aa160947c1163591043198cf03ef8a3f081b8817d2c617274e454a5177a';
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 8 as const,
+    workItem: 'W11-EN' as const,
+    date: EVIDENCE_DATE,
+    status: 'RATIFIED — STAGE 2 RECORDED' as const,
+    supersedes: {
+      digest: REV7_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-em-2026-12-08/v3-a13-pin-manifest-rev7.json',
+      workItem: 'W11-EL',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    ratification: {
+      instrument: SCORE_INSTRUMENT,
+      ratifier: 'Principal / Program Authority (Ramki)',
+      ratifiedAt: EVIDENCE_DATE,
+      authority:
+        'PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 (implementation grant, 2026-12-08) admits one row only. The derivation formula and the FOUR band scores are both enumerated by PA-PH-A-03 9.1(1)-(7) itself — unlike its sibling PA-PH-A-04 (telecom 10.1(6)), which fixes boundaries but expressly withholds the numbers. PA-PH-A-03 9.2 withholds implementation authority; this grant supplies only that. The repository holds the instruction, not a signature image.',
+    },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-7 and Batch 4 Choice 2a)',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no second Energy G-3 row: roce and evEbitda are complete under W11-EL, and transitionMix, liftingCost, debtEbitda, reserveReplacement, ebitdaMargin, productionGrowth and segment are unchanged',
+      'no change to the allowClosingBalanceRatioDerivations default: FCF_YIELD_MCAP_PCT carries policyGate NONE, so this row never touches that gate',
+      'no materials, utilities, capital-markets, telecom, consumer, insurance, healthcare, hospitality or auto v3.0.0 work — in particular sector.consumer::fcfYield is governed by the same PA-PH-A-03 ruling but stays CONFLICT, outside this grant',
+      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
+    ],
+    appliedChanges: [
+      'Revision 8 admits no new path: 21 pinned A-only files remain 21. The three Energy v3.0.0 files change content',
+      'no Revision 7 pin is re-pinned by adding a path; the Revision 7 artifact remains frozen at docs/integration/artifacts/w11-em-2026-12-08/',
+      'sector.energy::fcfYield moves CONFLICT -> DERIVED on FCF_YIELD_MCAP_PCT; the derivation already existed and is unchanged',
+      'sector.energy now has zero blocked REQUIRED inputs, joining the structurally clean set: a mapping statement, not a qualification claim',
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };

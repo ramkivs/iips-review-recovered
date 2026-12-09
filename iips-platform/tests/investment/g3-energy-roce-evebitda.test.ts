@@ -398,12 +398,15 @@ describe('G-3.Energy §5.7 — the two mapping rows', () => {
     assert.match(String(roce.calibrationImplication), /PA 037/);
   });
 
-  test('EM-FCF-YIELD was not introduced: fcfYield stays CONFLICT and unenumerated', () => {
+  test('EM-FCF-YIELD was NOT part of this grant — a later tranche added it, and this row moved with it', () => {
+    // W11-EL scoped this family out, and that scoping decision stands as a statement about W11-EL. W11-EN
+    // (2026-12-08) subsequently authorised it under PA-PH-A-03 §9.1(7). The assertion is therefore inverted
+    // deliberately: this suite proves the row ended up DERIVED on the dedicated family, so a silent reversion
+    // to CONFLICT, to EM-006, or to a missing family fails here.
     const fcf = row('sector.energy', 'fcfYield');
-    assert.equal(fcf.status, 'CONFLICT');
-    assert.equal(fcf.source.kind, 'NONE');
-    // The family must not exist in the calibration either.
-    assert.equal(calibration.bandScores['EM-FCF-YIELD'], undefined);
+    assert.equal(fcf.status, 'DERIVED');
+    assert.deepEqual(fcf.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
+    assert.notEqual(calibration.bandScores['EM-FCF-YIELD'], undefined);
   });
 });
 
@@ -458,8 +461,8 @@ describe('G-3.Energy §5.9 — the tranche did not leak', () => {
     for (const family of carried) {
       assert.deepEqual(v3.bandScores[family], v2.bandScores[family], `${family} must be unchanged from v2.0.0`);
     }
-    // v3 adds exactly two families and removes none.
-    assert.equal(Object.keys(v3.bandScores).length, Object.keys(v2.bandScores).length + 2);
+    // W11-EL added two families; W11-EN added a third. None removed.
+    assert.equal(Object.keys(v3.bandScores).length, Object.keys(v2.bandScores).length + 3);
   });
 
   test('segments, commodity exposures and verdict mapping are carried forward unchanged', () => {
@@ -500,8 +503,8 @@ describe('G-3.Energy §5.9 — the tranche did not leak', () => {
   });
 
   test('no other sector row moved, and the two excluded Energy rows are untouched', () => {
-    // Energy: only roce and evEbitda changed. fcfYield stays CONFLICT; the rest were already resolved.
-    assert.equal(row('sector.energy', 'fcfYield').status, 'CONFLICT');
+    // Energy: W11-EL changed roce and evEbitda; W11-EN later changed fcfYield. The rest were already resolved.
+    assert.equal(row('sector.energy', 'fcfYield').status, 'DERIVED');
     assert.equal(row('sector.energy', 'transitionMix').status, 'MAPPED');
     assert.equal(row('sector.energy', 'productionGrowth').status, 'MAPPED');
     assert.equal(row('sector.energy', 'liftingCost').status, 'MAPPED');

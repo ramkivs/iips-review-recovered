@@ -50,9 +50,9 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **64** | 55% |
+| 🟢 GREEN | **65** | 56% |
 | 🟡 AMBER | **37** | 32% |
-| 🔴 RED | **15** | 13% |
+| 🔴 RED | **14** | 12% |
 | **Total** | **116** | 100% |
 
 **Blocked inputs:** 18 — matching the registry (`7 UNMAPPED + 11 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
@@ -64,7 +64,6 @@ The programme distinguishes four different things, and the colours below keep th
 | Insurance (`IES-007`) | `IM-007` |
 | Capital Markets (`IES-008`) | `CM-001` |
 | Hospitality (`IES-010`) | `demandQualityMix` |
-| Energy (`IES-011`) | `roce`, `fcfYield`, `evEbitda` |
 | Utilities (`IES-012`) | `peRatio` |
 | Consumer (`IES-013`) | `brandLoyalty`, `fcfYield`, `peRatio` |
 | Technology (`IES-015`) | `usageGrowth` |
@@ -97,7 +96,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Capital Markets (`IES-008`) | `CM-002`, `CM-004`, `CM-006` |
 | Healthcare (`IES-009`) | `HC-001`, `HC-004` |
 | Hospitality (`IES-010`) | `occupancy`, `revpar`, `revparGrowth`, `gopMargin`, `feeMix`, `debtEbitda` |
-| Energy (`IES-011`) | `segment`, `liftingCost`, `reserveReplacement`, `ebitdaMargin`, `debtEbitda` |
+| Energy (`IES-011`) | `segment`, `liftingCost`, `reserveReplacement`, `ebitdaMargin`, `debtEbitda`, `roce`, `evEbitda`, `fcfYield` |
 | Utilities (`IES-012`) | `segment`, `rateBaseGrowth`, `ffoDebt`, `omEfficiency`, `ebitdaMargin`, `debtEbitda` |
 | Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda` |
 | Industrials (`IES-014`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `backlog`, `bookToBill`, `fcfYield`, `orderGrowth`, `operatingMargin`, `projectRiskExposure` |
@@ -114,7 +113,7 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.capital-markets` | `IES-008` | 5 | 3 | 1 | 1 | 1 |
 | `sector.healthcare` | `IES-009` | 5 | 2 | 3 | 0 | 0 |
 | `sector.hospitality` | `IES-010` | 10 | 6 | 3 | 1 | 1 |
-| `sector.energy` | `IES-011` | 10 | 5 | 2 | 3 | 3 |
+| `sector.energy` | `IES-011` | 10 | 8 | 2 | 0 | 0 |
 | `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 1 |
 | `sector.consumer` | `IES-013` | 10 | 4 | 3 | 3 | 3 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
@@ -122,7 +121,7 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 0 | 6 | 4 | 4 |
-| **Total** | | **116** | **64** | **37** | **15** | **15** |
+| **Total** | | **116** | **65** | **37** | **14** | **14** |
 
 Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
 
@@ -233,7 +232,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 33 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1758` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · hospitality-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 34 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 017; owner approval 2026-12-04) | `mapping.ts:1815` · `DERIVATIONS:ROIC_PCT` (L298) · `resolve.ts` · `HospitalityScoreEngineV3.ts` (`HM-012`) | w10map · w11db · hospitality-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Shared `ROIC_PCT` implemented; the corrected band family lives in the uncertified v3.0.0 engine. | Certify `v3.0.0`; confirm `Q2`/`Q3` (tax convention, `CURRENT_INVESTMENTS`). |
 
-### 4.6 `sector.energy` — Energy (`IES-011`): 10 required · 🟢 5 · 🟡 2 · 🔴 3
+### 4.6 `sector.energy` — Energy (`IES-011`): 10 required · 🟢 8 · 🟡 2 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -245,7 +244,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 40 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1309` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · energy-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 41 | `roce` | Return on capital employed | CONFLICT → DERIVED | G-3.Energy `PHASEA-IMPL-G3-ENERGY-V3`; bindings `PA-PH-A-06` §12.1(1), scores `PA-W11-SCORE-05` | `mapping.ts` `DERIVATIONS:ROCE_CLOSING_PCT` · `EnergyScoreEngineV3` · `energy-calibration-3.0.0.json` | w10map · w10qual · w11exec · energy-acceptance · g3-energy-roce-evebitda | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified. `allowClosingBalanceRatioDerivations` stays false, so this row refuses until that policy is enabled. |
 | 42 | `transitionMix` | Energy-transition mix | UNMAPPED → MAPPED | PA 021 `APPROVE IN PRINCIPLE`; Batch 3 | `mapping.ts:1341` · `operatingMetrics.ts:EM_TRANSITION_MIX_PCT` · `resolve.ts` | w10map · w10qual · w11exec · energy-acceptance | conditional approval · implemented · tested | 🟡 A | APPROVE IN PRINCIPLE — implementation complete, approval not final (or restriction unproven). | Conditions discharged in the batch implementation; final approval not restated — no code change required. |
-| 43 | `fcfYield` | Free-cash-flow yield | CONFLICT → CONFLICT | PA 022 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1359` (no source) | w10map · w10qual · w11exec · energy-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 022 HOLD; `PA-PH-A-03` derivation approved; `EM-FCF-YIELD` v3.0.0 bands unimplemented. |
+| 43 | `fcfYield` | Free-cash-flow yield | CONFLICT → DERIVED | G-3.Energy `PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3`; derivation + band values `PA-PH-A-03` §9.1(1)–(7) | `mapping.ts` `DERIVATIONS:FCF_YIELD_MCAP_PCT` · `EnergyScoreEngineV3` · `energy-calibration-3.0.0.json` | w10map · w10qual · w11exec · energy-acceptance · g3-energy-fcfyield | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified. `FCF_YIELD_MCAP_PCT` carries policyGate NONE, so the closing-balance gate is not involved. |
 | 44 | `evEbitda` | EV / EBITDA | CONFLICT → DERIVED | G-3.Energy `PHASEA-IMPL-G3-ENERGY-V3`; bindings `PA-PH-A-06` §12.1(2), scores `PA-W11-SCORE-05` | `mapping.ts` `DERIVATIONS:EV_TO_TRAILING_EBITDA_X` · `EnergyScoreEngineV3` · `energy-calibration-3.0.0.json` | w10map · w10qual · w11exec · energy-acceptance · g3-energy-roce-evebitda | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified and awaits an admitted issuer dataset. |
 
 ### 4.7 `sector.utilities` — Utilities (`IES-012`): 8 required · 🟢 7 · 🟡 1 · 🔴 0

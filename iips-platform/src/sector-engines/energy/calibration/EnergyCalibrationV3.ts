@@ -59,7 +59,9 @@ export interface EnergyCalibrationProfileV3 extends EnergyCalibrationProfile {
   readonly roceFamily: string;
   /** The family `evEbitda` must be banded on. */
   readonly evEbitdaFamily: string;
-  /** The family that keeps serving `productionGrowth` and `fcfYield`; asserted so it is not repointed. */
+  /** The family `fcfYield` must be banded on (W11-EM tranche). */
+  readonly fcfYieldFamily: string;
+  /** The family that keeps serving `productionGrowth`; asserted so it is not repointed. */
   readonly productionGrowthFamily: string;
   /** The family that keeps serving `debtEbitda`; asserted so it is not repointed. */
   readonly leverageFamily: string;
@@ -69,7 +71,9 @@ export interface EnergyCalibrationProfileV3 extends EnergyCalibrationProfile {
 const ROCE_FAMILY = 'EM-ROCE';
 /** The family `evEbitda` must be banded on. */
 const EV_EBITDA_FAMILY = 'EM-EV-EBITDA';
-/** The family that continues to serve `productionGrowth` and `fcfYield`. */
+/** The family `fcfYield` must be banded on. */
+const FCF_YIELD_FAMILY = 'EM-FCF-YIELD';
+/** The family that continues to serve `productionGrowth`. */
 const PRODUCTION_GROWTH_FAMILY = 'EM-006-production-growth';
 /** The family that continues to serve `debtEbitda`. */
 const LEVERAGE_FAMILY = 'EM-003-leverage';
@@ -88,7 +92,7 @@ export function loadEnergyCalibrationV3(): EnergyCalibrationProfileV3 {
   /* Fail at load time, not at scoring time. A generation whose whole purpose is to separate two pairs of band
    * families must not ship if any is missing — otherwise `roce` silently falls back to the production-growth
    * family and the defect this tranche removes is reintroduced without a single failing test. */
-  for (const family of [ROCE_FAMILY, EV_EBITDA_FAMILY, PRODUCTION_GROWTH_FAMILY, LEVERAGE_FAMILY]) {
+  for (const family of [ROCE_FAMILY, EV_EBITDA_FAMILY, FCF_YIELD_FAMILY, PRODUCTION_GROWTH_FAMILY, LEVERAGE_FAMILY]) {
     const bands = p.bandScores[family];
     if (!Array.isArray(bands) || bands.length === 0) {
       throw new Error(`calibration ${p.version} is missing the ${family} band family`);
@@ -101,6 +105,7 @@ export function loadEnergyCalibrationV3(): EnergyCalibrationProfileV3 {
   const aliases: readonly (readonly [string, string])[] = [
     [ROCE_FAMILY, PRODUCTION_GROWTH_FAMILY],
     [EV_EBITDA_FAMILY, LEVERAGE_FAMILY],
+    [FCF_YIELD_FAMILY, PRODUCTION_GROWTH_FAMILY],
   ];
   for (const [repointed, incumbent] of aliases) {
     if (JSON.stringify(p.bandScores[repointed]) === JSON.stringify(p.bandScores[incumbent])) {
@@ -136,6 +141,7 @@ export function loadEnergyCalibrationV3(): EnergyCalibrationProfileV3 {
     governance: p.governance,
     roceFamily: ROCE_FAMILY,
     evEbitdaFamily: EV_EBITDA_FAMILY,
+    fcfYieldFamily: FCF_YIELD_FAMILY,
     productionGrowthFamily: PRODUCTION_GROWTH_FAMILY,
     leverageFamily: LEVERAGE_FAMILY,
   });

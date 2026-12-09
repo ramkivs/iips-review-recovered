@@ -1260,7 +1260,7 @@ const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS))
  * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
 const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
-const A13_W11_A13_V3_MANIFEST_REVISION = 7;  // W11-EL: Revision 7 admits G-3.Energy roce + evEbitda
+const A13_W11_A13_V3_MANIFEST_REVISION = 8;  // W11-EN: Revision 8 re-pins the Energy v3 files for fcfYield
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
@@ -1296,9 +1296,9 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':
     '3d5c46237bbf849ef6e8bf6349beeacefc3a3cdf',
   // W11-EL / G-3.Energy (PHASEA-IMPL-G3-ENERGY-V3): Revision 7 admits the Energy v3.0.0 generation.
-  'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts': '8215c3f9ec53ef044b807cfc4b8e35f4f4217c89',
-  'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts': '2a4fe862123e1e001e9b7496f0282f1a2b436634',
-  'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json': '4f8c81ee5b72304f02d107c34866dc4715654993',
+  'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts': 'bc76ee26cc6f317b2cb67deaadc96ab2ce363b17',
+  'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts': '7d2069806e38ff6c483f598f9a043c4d3cbff0d4',
+  'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json': 'f717759a9be24af7233533fea2def4a17967c7ae',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1340,8 +1340,8 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
-  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 7, 'Revision 7 admits the G-3.Energy roce/evEbitda generation (W11-EL); a new revision is a governance event');
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 21, 'PA-W11-A13-V3-MANIFEST Revision 7 pins exactly 21 A-only v3.0.0 files: Revision 6\'s 18 plus the 3 Energy v3.0.0 files (W11-EL)');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 8, 'Revision 8 re-pins the G-3.Energy v3.0.0 files for fcfYield (W11-EN); a new revision is a governance event');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 21, 'PA-W11-A13-V3-MANIFEST Revision 8 pins exactly 21 A-only v3.0.0 files — Revision 7\'s 21, unchanged in membership; W11-EN is a content-only revision');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

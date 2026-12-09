@@ -25,7 +25,12 @@
  *  - `reserveReplacement` remains ALWAYS required (no bypass of ALWAYS requirements);
  *  - every other family, segment weight, `commodityExposureRisk` entry and verdict band is unchanged.
  *
- * `EM-FCF-YIELD` is **not** introduced: `fcfYield` is outside this grant and stays on the v2 wiring.
+ * W11-EM (`PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3`) adds a third re-pointing:
+ *  - `fcfYield` (input `022`) is banded on the dedicated `EM-FCF-YIELD` family. Every prior generation read
+ *    it through `EM-006-production-growth`, substituting a growth ladder for a yield measure.
+ *  The four band values are enumerated by `PA-PH-A-03 §9.1(7)` itself; `§9.2` withholds only implementation
+ *  authority, which the W11-EM grant supplies. `EM-006` remains in force for `productionGrowth`.
+ *
  * `v1.0.0` and `v2.0.0` are untouched.
  */
 import type { EnergyInput } from '../metrics/EnergyMetrics';
@@ -136,7 +141,9 @@ export class EnergyScoreEngineV3 {
     /* PA-W11-SCORE-05: dedicated EM-ROCE. Was EM-006-production-growth, which scored a capital return
        as a production growth rate. */
     const sRoce = this.band(this.calibration.roceFamily, nums.roce);
-    const sFcf = this.band('EM-006-production-growth', nums.fcfYield);
+    /* PA-PH-A-03 §9.1(7): dedicated EM-FCF-YIELD. Was EM-006-production-growth, which scored a yield
+       measure on a production-growth ladder. */
+    const sFcf = this.band(this.calibration.fcfYieldFamily, nums.fcfYield);
     /* PA-W11-SCORE-05: dedicated EM-EV-EBITDA. Was EM-003-leverage, which scored a valuation multiple
        on leverage thresholds. */
     const sVal = this.band(this.calibration.evEbitdaFamily, nums.evEbitda);

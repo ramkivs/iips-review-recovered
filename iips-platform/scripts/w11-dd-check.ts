@@ -28,6 +28,7 @@ import {
   buildPinManifestCurrent,
   buildPinManifestCurrentV6,
   buildPinManifestCurrentV7,
+  buildPinManifestCurrentV8,
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
@@ -60,6 +61,7 @@ const EVIDENCE_V5 = `${ARTIFACTS_V5}/v3-acceptance-evidence-rev5.json`;
 const MANIFEST_V5_FROZEN = `${ARTIFACTS_V5}/v3-a13-pin-manifest-rev5.json`;
 const MANIFEST_V6 = 'docs/integration/artifacts/w11-ed-2026-12-08/v3-a13-pin-manifest-rev6.json';
 const MANIFEST_V7 = 'docs/integration/artifacts/w11-em-2026-12-08/v3-a13-pin-manifest-rev7.json';
+const MANIFEST_V8 = 'docs/integration/artifacts/w11-en-2026-12-08/v3-a13-pin-manifest-rev8.json';
 const LADDER_V5 = `${ARTIFACTS_V5}/ratified-score-ladder-rev5.json`;
 const VALIDATION_V5 = `${ARTIFACTS_V5}/validation-evidence-rev5.json`;
 const DECISION = 'docs/integration/W11-DD-CONSOLIDATED-GOVERNANCE-RATIFICATION-2026-12-04.md';
@@ -112,15 +114,16 @@ check('Revision 4 pin manifest is frozen at its recorded digest', JSON.parse(rea
 const evidence = JSON.parse(read(EVIDENCE_V5));
 /* The live generation is Revision 6 (W11-ED). Revision 5 stays frozen and is read separately wherever a
  * check is about what W11-DS recorded, not about what is live now. */
-const manifest = JSON.parse(read(MANIFEST_V7));
+const manifest = JSON.parse(read(MANIFEST_V8));
 const manifestV5Frozen = JSON.parse(read(MANIFEST_V5_FROZEN));
-/* W11-EL: the Revision 6 artifact is now the frozen supersession record. */
+/* W11-EN: the Revision 6 artifact is a supersession record; Revision 7 is now the frozen one. */
 const manifestV6Frozen = JSON.parse(read(MANIFEST_V6));
+const manifestV7Frozen = JSON.parse(read(MANIFEST_V7));
 const ladder = JSON.parse(read(LADDER_V5));
 const validation = JSON.parse(read(VALIDATION_V5));
 
 const freshEvidence = buildAcceptanceEvidence();
-const freshManifest = buildPinManifestCurrentV7();
+const freshManifest = buildPinManifestCurrentV8();
 const freshLadder = buildScoreLadder();
 /* `buildValidationEvidence` is W11-DD's instrument and names the Revision 5 manifest. W11-ED changes no
  * validation measurement, so the frozen artifact is asserted as recorded and is NOT rebuilt against the
@@ -129,14 +132,16 @@ const frozenValidation = JSON.parse(read(VALIDATION_V5));
 
 check('Revision 5 acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
 check('Revision 5 acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
-check('Revision 7 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
-check('Revision 7 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
+check('Revision 8 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
+check('Revision 8 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
 check('Revision 5 score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
 check('Revision 5 validation evidence retains its recorded digest', validation.digest === frozenValidation.digest, validation.digest);
 check('Revision 5 validation evidence is unchanged from the frozen artifact', stableStringify(validation) === stableStringify(frozenValidation));
-/* Revision 7 supersedes Revision 6; the Revision 6 artifact is frozen and must still name Revision 5. */
-check('Revision 7 manifest supersedes the Revision 6 digest of record',
-  manifest.supersedes?.digest === manifestV6Frozen.digest, manifest.supersedes?.digest);
+/* Revision 8 supersedes Revision 7; the Revision 7 artifact is frozen and must still name Revision 6. */
+check('Revision 8 manifest supersedes the Revision 7 digest of record',
+  manifest.supersedes?.digest === manifestV7Frozen.digest, manifest.supersedes?.digest);
+check('the frozen Revision 7 artifact still supersedes the Revision 6 digest of record',
+  manifestV7Frozen.supersedes?.digest === manifestV6Frozen.digest, manifestV7Frozen.supersedes?.digest);
 check('the frozen Revision 6 artifact still supersedes the Revision 5 digest of record',
   manifestV6Frozen.supersedes?.digest === manifestV5Frozen.digest, manifestV6Frozen.supersedes?.digest);
 check('the frozen Revision 5 artifact still supersedes the Revision 4 digest of record',
@@ -178,10 +183,10 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 }
 
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
-check('manifest is Revision 7', manifest.revision === 7, String(manifest.revision));
+check('manifest is Revision 8', manifest.revision === 8, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
 check('manifest status is ratified', manifest.status === 'RATIFIED — STAGE 2 RECORDED', manifest.status);
-check('manifest carries twenty-one entries', manifest.entries.length === 21, String(manifest.entries.length));
+check('manifest carries twenty-one entries', manifest.entries.length === 21, String(manifest.entries.length));  // W11-EN: content-only revision, membership unchanged
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
 

@@ -160,8 +160,10 @@ describe('G-2a — the three band-free rows now consume their approved source', 
 
   test('the rows that would need a v3.0.0 band change stay CONFLICT and are untouched', () => {
     // sector.utilities::peRatio left this list in W11-ED (G-3.Utilities grant): it is now DERIVED.
+    // sector.energy::fcfYield left it in W11-EN (G-3.Energy fcfYield grant): it is now DERIVED on EM-FCF-YIELD.
+    // The two consumer rows are governed by the same PA-PH-A-03 / PA-PH-A-05 families but are NOT in any grant,
+    // so they must stay CONFLICT — the sharpest available check that a one-row grant stayed one row.
     for (const [engineId, field] of [
-      ['sector.energy', 'fcfYield'],
       ['sector.consumer', 'fcfYield'],
       ['sector.consumer', 'peRatio'],
     ] as const) {
@@ -187,10 +189,10 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // 2026-12-08) added the fourth for the MM-004/MM-008 grant; W11-DS (G-3.Capital-Markets, 2026-12-08) added
     // the fifth for CM-001; W11-ED (G-3.Utilities, 2026-12-08) added the sixth for `peRatio` under
     // PHASEA-IMPL-G3-UTILITIES-PERATIO-V3; W11-EL (G-3.Energy, 2026-12-08) added the seventh for `roce` and
-    // `evEbitda` under PHASEA-IMPL-G3-ENERGY-V3. All seven are additive, PENDING_VERIFICATION and
-    // uncertified — a calibration decision is not a certification. Telecom remains ungranted and may not
-    // appear, and Energy appears only because `fcfYield` stays on the v2 wiring: `EM-FCF-YIELD` is NOT one
-    // of the two families this grant authorises.
+    // `evEbitda` under PHASEA-IMPL-G3-ENERGY-V3. W11-EN then added `EM-FCF-YIELD` to that SAME file — no
+    // eighth calibration — for `fcfYield` under PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3. All seven are additive,
+    // PENDING_VERIFICATION and uncertified: a calibration decision is not a certification. Telecom remains
+    // ungranted and may not appear.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
@@ -240,6 +242,11 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           assert.match(authority, /PHASEA-IMPL-G3-ENERGY-V3/, `${path} must cite its own grant authority`);
           assert.match(authority, /PA-W11-SCORE-05/, `${path} must cite the separate score decision`);
           assert.match(authority, /PA-PH-A-06/, `${path} must cite the binding authority`);
+          // W11-EN added a third row under a different instrument: PA-PH-A-03 enumerates its own four scores,
+          // so the file must name that grant and ruling too — and must not mis-attribute those scores to a
+          // PA-W11-SCORE decision, which does not exist for this family.
+          assert.match(authority, /PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3/, `${path} must cite the fcfYield grant`);
+          assert.match(authority, /PA-PH-A-03/, `${path} must cite the fcfYield ruling`);
         } else if (relative(sectorEngines, path).startsWith('utilities/')) {
           // G-3.Utilities is narrower still: one row. The authority must name the grant, and the scores must
           // be attributed to the separate score decision — never to PA-PH-A-05, which withheld them.

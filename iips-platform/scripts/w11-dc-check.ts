@@ -120,8 +120,8 @@ check(
 );
 check('reconciliation still publishes 116 required', /\*\*Total\*\* \| \| \*\*116\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-W11-EL totals 64 / 37 / 15',
-  /\| \*\*116\*\* \| \*\*64\*\* \| \*\*37\*\* \| \*\*15\*\* \|/.test(recon),
+  'reconciliation publishes the post-W11-EN totals 65 / 37 / 14',
+  /\| \*\*116\*\* \| \*\*65\*\* \| \*\*37\*\* \| \*\*14\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));

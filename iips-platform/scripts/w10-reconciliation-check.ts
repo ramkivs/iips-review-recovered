@@ -56,15 +56,16 @@ if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inpu
 /* W11-DO (Materials) and W11-DS (Capital Markets) moved MM-004/MM-008 and CM-001 to DERIVED, so the
    blocked set fell from the 21 of the W11-DB baseline to 18. W11-ED (G-3.Utilities) moved utilities
    peRatio to DERIVED, so it was 17: 7 UNMAPPED + 10 CONFLICT. W11-EL (G-3.Energy) moved energy roce and
-   evEbitda to DERIVED, so it is 15: 7 UNMAPPED + 8 CONFLICT. Energy's fcfYield is deliberately still
-   blocked — the grant excludes EM-FCF-YIELD — so energy does not join the structurally clean set. */
-if (blocked.length !== 15) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 15`);
+   evEbitda to DERIVED: 15: 7 UNMAPPED + 8 CONFLICT. W11-EN moved energy fcfYield to DERIVED, so it is 14:
+   7 UNMAPPED + 7 CONFLICT. Energy's fcfYield was its last blocked REQUIRED row, so sector.energy now joins
+   the structurally clean set (6 engines). */
+if (blocked.length !== 14) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 14`);
 if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 7) fail('registry UNMAPPED count is not 7');
-if (blocked.filter((m) => m.status === 'CONFLICT').length !== 8) fail('registry CONFLICT count is not 8');
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 7) fail('registry CONFLICT count is not 7');
 /* Capital Markets is structurally clean (CM-001 was its only blocked REQUIRED row) and Utilities joined it
    in W11-ED (peRatio was its only blocked REQUIRED row). Materials still carries MM-002 (Batch 3) and
    MM-007 (Batch 6), both outside the Materials grant. */
-if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.healthcare,sector.industrials,sector.utilities') {
+if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.energy,sector.healthcare,sector.industrials,sector.utilities') {
   fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + capital markets + healthcare + industrials + utilities`);
 }
 

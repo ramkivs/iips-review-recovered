@@ -203,9 +203,10 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // (G-3.Capital-Markets, 2026-12-08) resolved CM-001: 97 -> 98, 19 -> 18 (7 UNMAPPED + 11 CONFLICT).
     // W11-ED (G-3.Utilities, 2026-12-08) resolves utilities peRatio to DERIVED: 98 -> 99, 18 -> 17.
     // W11-EL (G-3.Energy, 2026-12-08) resolves energy roce (ROCE_CLOSING_PCT) and evEbitda
-    // (EV_TO_TRAILING_EBITDA_X) to DERIVED: 99 -> 101, 17 -> 15.
-    assert.equal(totals.requiredMappedOrDerived, 101);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 15);
+    // (EV_TO_TRAILING_EBITDA_X) to DERIVED: 99 -> 101, 17 -> 15. W11-EN resolves energy fcfYield
+    // (FCF_YIELD_MCAP_PCT): 101 -> 102, 15 -> 14.
+    assert.equal(totals.requiredMappedOrDerived, 102);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 14);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
     // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
@@ -214,15 +215,15 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // "Structurally unblocked" is a mapping statement, NOT a qualification claim: every REQUIRED Utilities
     // row now names a governed source, but the engine is still uncertified, `PENDING_VERIFICATION`, and the
     // six other Utilities G-3 items and the Q-GAP-3 selectors remain unresolved.
-    // W11-EL resolves energy roce and evEbitda but energy does NOT join this set, and stays at 5. `fcfYield`
-    // (`022`, EM-FCF-YIELD) remains CONFLICT because the grant excludes it in terms (§2: "still unenumerated
-    // and not approved"), so energy still has one structurally blocked REQUIRED row. W11-EL §8 projected
-    // "sector.energy joins the structurally-unblocked set"; that projection is not achievable within the
-    // grant's own scope and is recorded as a corrected projection rather than forced here.
+    // W11-EL resolved energy roce and evEbitda but left `fcfYield` CONFLICT, so energy stayed out of this set
+    // and the count stayed 5 — W11-EL §8's projection was unachievable within that grant's own scope and was
+    // recorded as a corrected projection. W11-EN resolves `fcfYield`, energy's last blocked REQUIRED row, so
+    // energy now joins: 5 -> 6. A mapping statement only — the v3 generation ships PENDING_VERIFICATION with
+    // liveQualificationAllowed false, so `sector.energy` is no closer to certification or routing.
     assert.equal(
       totals.enginesWithNoStructuralBlocker,
-      5,
-      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Healthcare (after HC-007/HC-012), Industrials, Utilities (after peRatio)',
+      6,
+      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Industrials, Utilities (after peRatio)',
     );
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
@@ -246,9 +247,14 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     assert.notEqual(energyEvEbitda?.status, 'MAPPED');
     assert.deepEqual(energyEvEbitda?.source, { kind: 'DERIVATION', derivationId: 'EV_TO_TRAILING_EBITDA_X' });
 
-    // The excluded Energy row must not have moved: EM-FCF-YIELD was never authorised.
+    // W11-EN resolves the last Energy row, fcfYield, on FCF_YIELD_MCAP_PCT. The OTHER sector's fcfYield rows
+    // were already resolved and are untouched; `sector.consumer::fcfYield` is governed by the same PA-PH-A-03
+    // ruling but is outside this grant and must still be held.
     const energyFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'fcfYield');
-    assert.equal(energyFcf?.status, 'CONFLICT');
+    assert.equal(energyFcf?.status, 'DERIVED');
+    assert.deepEqual(energyFcf?.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
+    const consumerFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.consumer' && candidate.field === 'fcfYield');
+    assert.equal(consumerFcf?.status, 'CONFLICT');
 
     const rdTech = MAPPINGS.find((candidate) => candidate.engineId === 'sector.technology' && candidate.field === 'rdIntensity');
     assert.equal(rdTech?.status, 'DERIVED');

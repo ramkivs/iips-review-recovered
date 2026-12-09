@@ -192,6 +192,28 @@
         5,
         90
       ]
+    ],
+    "EM-FCF-YIELD": [
+      [
+        "gt",
+        6,
+        90
+      ],
+      [
+        "gte",
+        3,
+        75
+      ],
+      [
+        "gte",
+        0,
+        60
+      ],
+      [
+        "lt",
+        0,
+        40
+      ]
     ]
   },
   "segments": {
@@ -305,11 +327,14 @@
     "status": "PENDING_VERIFICATION",
     "liveQualificationAllowed": false,
     "certified": false,
-    "authority": "G-3.Energy / PHASEA-IMPL-G3-ENERGY-V3 (roce + evEbitda only); bindings PA-PH-A-06 §12.1(1)-(2), which enumerates no Energy band value; scores PA-W11-SCORE-05 (IRR-W11-G3-ENERGY-SCORES-2026-12-08)",
-    "supersedes": "energy-calibration-2.0.0",
+    "authority": "G-3.Energy / PHASEA-IMPL-G3-ENERGY-V3 (roce + evEbitda) and PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 (fcfYield); bindings PA-PH-A-06 §12.1(1)-(2) for roce/evEbitda with scores PA-W11-SCORE-05, and PA-PH-A-03 §9.1(1)-(7) for fcfYield, which enumerates its own four scores",
+    "supersedes": "energy-calibration-3.0.0 (EM-FCF-YIELD added; no other family recalibrated)",
     "deviations": [
       "roce is banded on EM-ROCE rather than EM-006-production-growth",
-      "evEbitda is banded on EM-EV-EBITDA rather than EM-003-leverage"
+      "evEbitda is banded on EM-EV-EBITDA rather than EM-003-leverage",
+      "EM-FCF-YIELD band scores are enumerated by PA-PH-A-03 §9.1(7) itself, not by a separate score decision; §9.2 withholds implementation authority, which the grant PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 supplies.",
+      "fcfYield is banded on EM-FCF-YIELD; v1.0.0/v2.0.0 and the earlier v3.0.0 read it through EM-006-production-growth, which remains in force for productionGrowth only.",
+      "W10-PHASEA-IMPL-AUTHORITY-DECISION-PACKET §6.2 records EM-FCF-YIELD as 'NOT APPROVED'. That packet is PROPOSED-no-authority and predates PA-PH-A-03 §9; it is superseded prospectively, never rewritten. See tracker §16.490."
     ]
   }
 }

@@ -346,12 +346,11 @@ describe('G-3.Utilities — mapping row and scope', () => {
     const stillHeld: readonly (readonly [string, string, string])[] = [
       ['sector.insurance', 'IM-007', 'UNMAPPED'],
       ['sector.capital-markets', 'CM-001', 'MAPPED'],
-      // W11-EL (G-3.Energy, 2026-12-08) moved energy roce and evEbitda to DERIVED under its own grant,
-      // `PHASEA-IMPL-G3-ENERGY-V3`. They stay here as explicit assertions that neither row silently
-      // returned to CONFLICT; `fcfYield` was excluded from that grant and must still be held.
+      // W11-EL moved energy roce and evEbitda to DERIVED; W11-EN then moved fcfYield. All three stay here as
+      // explicit assertions that none silently returned to CONFLICT. G-3.Energy is now complete.
       ['sector.energy', 'roce', 'DERIVED'],
       ['sector.energy', 'evEbitda', 'DERIVED'],
-      ['sector.energy', 'fcfYield', 'CONFLICT'],
+      ['sector.energy', 'fcfYield', 'DERIVED'],
       ['sector.consumer', 'fcfYield', 'CONFLICT'],
       ['sector.consumer', 'peRatio', 'CONFLICT'],
       ['sector.telecom', 'TL-002', 'CONFLICT'],

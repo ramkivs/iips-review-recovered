@@ -1399,15 +1399,21 @@ const ENERGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
-    meaning: 'Free cash flow relative to value.',
+    status: 'DERIVED',
+    meaning: 'Free cash flow over market capitalisation: (OPERATING_CASH_FLOW - CAPITAL_EXPENDITURE) divided by R-6 price times closing SHARES_OUTSTANDING.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point',
-    sourceUnit: null,
+    scale: '1 = one percentage point; Energy v3 bands <0 / 0–3 / 3–6 / >6 (ascending score)',
+    sourceUnit:
+      'PERCENT; derived 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING) — signed negative free cash flow preserved (V6)',
     calibration:
-      'The frozen scoring bands `fcfYield` with `EM-006-production-growth` (0/5/10), substituting a growth band family for a yield measure. No derivation is authorized.',
-    source: none('no canonical FCF-yield metric; frozen consumption applies production-growth bands'),
+      'Energy v3.0.0 bands `fcfYield` on the dedicated `EM-FCF-YIELD` family (<0 → 40, 0–3 → 60, 3–6 → 75, >6 → 90), so a yield measure is scored on a yield ladder rather than on `EM-006-production-growth` (0/5/10), which substituted a growth ladder for a yield measure and remains in force for `productionGrowth` only. The four band values are enumerated by `PA-PH-A-03 §9.1(7)` itself — not by a separate score decision; `§9.2` withholds implementation authority, which the grant `PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3` supplies. The derivation is `PA-PH-A-03 §9.1(1)`: closing SHARES_OUTSTANDING only (DILUTED_SHARES is never substituted), non-negative CAPITAL_EXPENDITURE subtracted, and signed negative free cash flow carried into the lowest band rather than floored at zero.',
+    source: derived('FCF_YIELD_MCAP_PCT'),
+    period:
+      'CONSOLIDATED annual period: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE duration, closing SHARES_OUTSTANDING instant and an admissible R-6 price, all at the pinned period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V5 or later, CONSOLIDATED: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE PRESENT as finite numbers, SHARES_OUTSTANDING PRESENT at the pinned period end > 0, and one ASSESSABLE EQUITY security with an admissible INR R-6 price on or before asOf. A missing input blocks; absence is never read as zero; a negative numerator is preserved and never floored.',
   },
   {
     field: 'evEbitda',
