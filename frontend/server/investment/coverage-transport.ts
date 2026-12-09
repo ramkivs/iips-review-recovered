@@ -48,8 +48,13 @@ import type { SourceLoadResult } from '../../../iips-platform/src/investment/ide
 import type { IdentityObservation } from '../../../iips-platform/src/investment/identity/types';
 
 export interface CoverageTransportProviders {
-  /** Read-only G3 holdings through the existing IPD IPC path. */
-  readonly holdings: (asOf: string) => Promise<readonly IdentityObservation[]>;
+  /**
+   * Read-only G3 holdings through the existing IPD IPC path.
+   *
+   * `portfolioId` is the requested scope or `null` for every portfolio. The provider applies it at
+   * enumeration so a scoped request never loads rows it must discard.
+   */
+  readonly holdings: (asOf: string, portfolioId?: string | null) => Promise<readonly IdentityObservation[]>;
   /** Existing watchlist entries. */
   readonly watchlist: (asOf: string) => Promise<readonly IdentityObservation[]>;
   /** Versioned identity files; defaults to `<IIPS_DATA_DIR>/investment/identity`. */
@@ -80,7 +85,7 @@ export function defaultToday(): string {
 export function coverageDependencies(providers: CoverageTransportProviders): CoverageDependencies {
   return {
     loadSources: providers.loadSources ?? (() => loadRuntimeIdentitySources(providers.dataRoot)),
-    observations: async (asOf: string) => {
+    observations: async (asOf: string, portfolioId: string | null = null) => {
       const collected: IdentityObservation[] = [];
       const failures: string[] = [];
       for (const [surface, read] of [
@@ -88,7 +93,9 @@ export function coverageDependencies(providers: CoverageTransportProviders): Cov
         ['watchlist', providers.watchlist],
       ] as const) {
         try {
-          collected.push(...(await read(asOf)));
+          // The scope applies to holdings only: a watchlist entry belongs to no portfolio, and it is
+          // never counted into a portfolio's population because the endpoint treats it as its own source.
+          collected.push(...(await (surface === 'holdings' ? read(asOf, portfolioId) : read(asOf))));
         } catch (error) {
           failures.push(`${surface}: ${error instanceof Error ? error.message : String(error)}`);
         }

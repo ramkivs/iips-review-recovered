@@ -262,9 +262,14 @@ try {
     if ($result -ne 'BLOCKED') {
       $base = $ApiBaseUrl.TrimEnd('/')
       # 1. served identities route
-      $cov = Get-StlHttp -Uri ($base + '/api/investment/coverage?asOf=' + $AsOf) -TimeoutSeconds $TimeoutSeconds
+      # The route is requested SCOPED to the portfolio under measurement. Unscoped, it reports every
+      # portfolio the owner's surfaces enumerate, so the served counts describe a population that is not
+      # the one this capture measured: the 2026-12-09 run reported observed=66 for this 65-holding capture
+      # because an unrelated inactive manual P0 holding was included in the served totals.
+      $covUri = $base + '/api/investment/coverage?asOf=' + $AsOf + '&portfolioId=' + [uri]::EscapeDataString($PortfolioId)
+      $cov = Get-StlHttp -Uri $covUri -TimeoutSeconds $TimeoutSeconds
       Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\identities-route-response.json') -Text $cov.Body
-      Add-StlCheck -Id 'identities-route-200' -Ok ($cov.Status -eq 200) -Detail ('GET /api/investment/coverage?asOf=' + $AsOf + ' -> ' + $cov.Status) -Checks $checks
+      Add-StlCheck -Id 'identities-route-200' -Ok ($cov.Status -eq 200) -Detail ('GET /api/investment/coverage?asOf=' + $AsOf + '&portfolioId=' + $PortfolioId + ' -> ' + $cov.Status) -Checks $checks
 
       if ($cov.Status -eq 200) {
         $resp = Read-StlJson -Path (Join-Path $ctx.packageDir 'output\identities-route-response.json')
@@ -379,8 +384,12 @@ try {
           portfolioId = $PortfolioId
           rows = $rows
           routeResolvedIdentities = @($rows | Where-Object { $_.identityResolved -eq $true }).Count
+          identityCoverageApplicable = $coverageApplicable
+          inScopeRows = $inScopeRows
+          identityResolvedInScope = $resolvedInScope
           excludedOutOfScope = $excludedCount
           totalDataCalls = $callsMade
+          servedIdentityDataset = $servedIdentityDataset
           boundary = 'one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh'
           capture = [pscustomobject]@{
             selection = $captureSelection
@@ -431,10 +440,89 @@ try {
           -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved)') -Checks $checks
         Add-StlCheck -Id 'rows-recorded' -Ok ($rows.Count -gt 0) -Detail ('rows measured=' + $rows.Count) -Checks $checks
 
+        # ---------------------------------------------------------------------------------------------
+        # COVERAGE APPLICABILITY - execution success is NOT identity coverage.
+        #
+        # Every check above is an execution check: the route answered 200, the migration and call
+        # boundary held, the rows were written. None of them can distinguish 1/65 from 65/65, because
+        # 'rows-recorded' is rows > 0 and 'boundary-respected' is calls == 2 x resolved (0 = 0 and
+        # 2 = 2 both hold). The 2026-12-09 run therefore reported PASS while resolving 1 of 65
+        # in-scope holdings.
+        #
+        # This check is the missing sufficiency statement. It compares the number of in-scope rows
+        # that resolved against the number this run is supposed to cover, and reports the SERVED
+        # identity dataset version and record counts, so the cause of any shortfall is in the package
+        # rather than something to be inferred later.
+        #
+        # It is deliberately about APPLICABILITY, not adequacy policy: it does not assert that 65
+        # identities must resolve for a PASS (that would encode a coverage policy no owner record
+        # fixes here). It asserts that W06 must never silently present a run whose identity coverage
+        # is materially short of its own in-scope population as an unqualified PASS. When coverage
+        # is short the result becomes BLOCKED with the exact remediation, which is the same honesty
+        # contract W20 already follows.
+        # ---------------------------------------------------------------------------------------------
+        $servedRosterVersion = ''
+        $servedIssuerCount = -1
+        $servedSecurityCount = -1
+        $servedListingCount = -1
+        $servedRosterLabel = ''
+        $servedDataClass = ''
+        $servedCounts = $null
+        $respObj = $resp
+        $isProp = $respObj.PSObject.Properties['identitySources']
+        if ($null -ne $isProp -and $null -ne $isProp.Value) {
+          $identitySources = $isProp.Value
+          $p1 = $identitySources.PSObject.Properties['rosterVersion']; if ($null -ne $p1 -and $null -ne $p1.Value) { $servedRosterVersion = '' + $p1.Value }
+          $p2 = $identitySources.PSObject.Properties['issuerCount']; if ($null -ne $p2 -and $null -ne $p2.Value) { $servedIssuerCount = [int]$p2.Value }
+          $p3 = $identitySources.PSObject.Properties['securityCount']; if ($null -ne $p3 -and $null -ne $p3.Value) { $servedSecurityCount = [int]$p3.Value }
+          $p4 = $identitySources.PSObject.Properties['listingCount']; if ($null -ne $p4 -and $null -ne $p4.Value) { $servedListingCount = [int]$p4.Value }
+          $p5 = $identitySources.PSObject.Properties['rosterLabel']; if ($null -ne $p5 -and $null -ne $p5.Value) { $servedRosterLabel = '' + $p5.Value }
+          $p6 = $identitySources.PSObject.Properties['rosterDataClass']; if ($null -ne $p6 -and $null -ne $p6.Value) { $servedDataClass = '' + $p6.Value }
+        }
+        $cp = $resp.PSObject.Properties['counts']
+        if ($null -ne $cp -and $null -ne $cp.Value) { $servedCounts = $cp.Value }
+
+        $inScopeRows = $rows.Count
+        $resolvedInScope = $resolvedRows.Count
+        $coverageApplicable = ($inScopeRows -gt 0) -and ($resolvedInScope -eq $inScopeRows)
+        $coverageDetail = 'in-scope rows=' + $inScopeRows + '; identity-resolved=' + $resolvedInScope +
+          '; served rosterVersion=' + $(if ($servedRosterVersion -ne '') { $servedRosterVersion } else { '(absent)' }) +
+          '; issuers=' + $servedIssuerCount + ' securities=' + $servedSecurityCount + ' listings=' + $servedListingCount +
+          '; rosterLabel=' + $(if ($servedRosterLabel -ne '') { $servedRosterLabel } else { '(absent)' })
+        if (-not $coverageApplicable) {
+          $coverageDetail = $coverageDetail + '. IDENTITY COVERAGE IS SHORT: ' + ($inScopeRows - $resolvedInScope) +
+            ' in-scope row(s) did not resolve, so this run does NOT cover the captured portfolio. Remediation: install the' +
+            ' governed W12 D6 roster (65 issuers / 65 securities / 66 listings) with' +
+            ' tools\windows\w12-d6-install-accepted-roster.ps1, then re-run W06 on the same capture.' +
+            ' The served rosterVersion above identifies which set was actually installed.'
+        }
+        Add-StlCheck -Id 'identity-coverage-applicable' -Ok $coverageApplicable -Detail $coverageDetail -Checks $checks
+        $servedIdentityDataset = [pscustomobject]@{
+          rosterVersion = $servedRosterVersion
+          rosterLabel = $servedRosterLabel
+          rosterDataClass = $servedDataClass
+          issuerCount = $servedIssuerCount
+          securityCount = $servedSecurityCount
+          listingCount = $servedListingCount
+          servedCounts = $servedCounts
+          requestedScope = $PortfolioId
+        }
+
         $allOk = $true
         foreach ($c in $checks) { if (-not $c.Ok) { $allOk = $false } }
         if ($allOk) { $result = 'PASS' }
         if ($result -ne 'PASS' -and $result -ne 'BLOCKED') { $result = 'FAIL' }
+        # Identity coverage short of the in-scope population is BLOCKED, not FAIL: the run itself was
+        # sound, and what is missing is an operator act (installing the governed roster). Reporting it as
+        # FAIL would blame the measurement; reporting it as PASS is what went wrong on 2026-12-09.
+        if (-not $coverageApplicable -and $result -eq 'PASS') {
+          $result = 'BLOCKED'
+          $diagnostics.Add('identity-coverage-applicable: only ' + $resolvedInScope + ' of ' + $inScopeRows +
+            ' in-scope holdings resolved; the served identity set (rosterVersion=' +
+            $(if ($servedRosterVersion -ne '') { $servedRosterVersion } else { 'absent' }) + ', issuers=' +
+            $servedIssuerCount + ' securities=' + $servedSecurityCount + ' listings=' + $servedListingCount +
+            ') does not cover the captured portfolio. Install the governed W12 D6 roster and re-run W06 on the same capture.')
+        }
       }
       if ($cov.Status -ne 200) { $result = 'BLOCKED'; $diagnostics.Add('identities route -> ' + $cov.Status + ' (portfolio IPC config or API state); resume after preflight PASS.') }
     }

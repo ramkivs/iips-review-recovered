@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Ten static W06 contract tests, all derived from the actual W06 script source. This file is
+  Twelve static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (10 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (12 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -264,5 +264,47 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (10 static tests
     $seriesGate = $text.IndexOf('acceptedVariant')
     ($stateGate -ge 0 -and $seriesGate -ge 0 -and $stateGate -lt $seriesGate) | Should -BeTrue -Because 'resolution state is checked before any series-variant acceptance'
     $text | Should -Match 'coverage item state is ' -Because 'a non-RESOLVED item produces an explicit unresolved reason'
+  }
+
+  <#
+    W06-15 - the route request is SCOPED to the portfolio under measurement.
+
+    Unscoped, /api/investment/coverage reports every portfolio the owner's surfaces enumerate. The
+    2026-12-09 run therefore served observed=66 (65 DHAN holdings + an unrelated inactive manual P0
+    holding) for a 65-holding capture, and folded that holding's NO_IDENTIFIER_PROVIDED status into a
+    population that was supposed to be DHAN's 65.
+  #>
+  It 'W06-15: W06 requests the coverage route scoped to -PortfolioId and never requests every portfolio' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    $text | Should -Match 'portfolioId=' -Because 'the requested scope is part of the coverage URI'
+    $text | Should -Match '\$covUri' -Because 'the scoped URI is built once and used for the request'
+    $text | Should -Not -Match "coverage\?asOf=' \+ \$AsOf -TimeoutSeconds" -Because 'the unscoped URI form is gone'
+    $text | Should -Match 'requestedScope' -Because 'the scope that was requested is recorded in the summary'
+  }
+
+  <#
+    W06-16 - execution success must not be reported as identity coverage.
+
+    Every pre-existing W06 check is an execution check: 'rows-recorded' is rows > 0 and
+    'boundary-respected' is calls == 2 x resolved, so 1/65 and 65/65 both pass. The 2026-12-09 run
+    reported PASS with 1 of 65 in-scope holdings resolved. This test pins the sufficiency check, the
+    metadata it records, and the BLOCKED-not-FAIL classification.
+  #>
+  It 'W06-16: a run whose identity coverage is short of its in-scope population is BLOCKED, never PASS, and names the served dataset' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    $text | Should -Match 'identity-coverage-applicable' -Because 'the sufficiency check is explicit and named'
+    $text | Should -Match 'identityCoverageApplicable' -Because 'the verdict is recorded in the summary document'
+    $text | Should -Match 'servedIdentityDataset' -Because 'the served identity set is recorded, not inferred'
+    $text | Should -Match 'rosterVersion' -Because 'the installed set is identified by its digest'
+    $text | Should -Match 'issuerCount' -Because 'the served record counts are recorded alongside the digest'
+    $text | Should -Match 'IDENTITY COVERAGE IS SHORT' -Because 'the shortfall is stated, not left to be discovered'
+    # BLOCKED, not FAIL, and not PASS: the run was sound, the operator act is what is missing
+    $text | Should -Match '\$result = ''BLOCKED''' -Because 'a coverage shortfall is a blocked state'
+    $text | Should -Match '-not \$coverageApplicable -and \$result -eq ''PASS''' -Because 'PASS is downgraded to BLOCKED when coverage is short'
+    $text | Should -Match '12-d6-install-accepted-roster' -Because 'the diagnostic names the exact remediation'
   }
 }

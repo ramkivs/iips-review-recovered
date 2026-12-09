@@ -68,7 +68,18 @@ export interface CoverageHttpResponse {
 /** Everything the handler needs, injected. No file, network or clock access happens inside. */
 export interface CoverageDependencies {
   readonly loadSources: () => Promise<SourceLoadResult> | SourceLoadResult;
-  readonly observations: (asOf: string) => Promise<readonly IdentityObservation[]> | readonly IdentityObservation[];
+  /**
+   * `portfolioId` is the REQUESTED scope, or `null` for "every portfolio the caller may see".
+   *
+   * It is passed through rather than applied here: this endpoint does not know how a surface
+   * enumerates portfolios, and filtering a partially-loaded surface would report a total that looks
+   * complete and is not. The source adapter applies the scope at the point it enumerates, so a scoped
+   * request never loads rows it must then discard.
+   */
+  readonly observations: (
+    asOf: string,
+    portfolioId: string | null,
+  ) => Promise<readonly IdentityObservation[]> | readonly IdentityObservation[];
   readonly financialCoverage:
     | (() => Promise<FinancialCoverageDisclosure> | FinancialCoverageDisclosure)
     | undefined;
@@ -143,6 +154,29 @@ export async function handleCoverageRequest(
     });
   }
 
+  /*
+   * OPTIONAL PORTFOLIO SCOPE.
+   *
+   * Without a scope the route reports every portfolio the caller's surfaces enumerate, which is what the
+   * HTML view wants. A caller measuring ONE portfolio (STL-04 W06, reporting on DHAN_PORTFOLIO) must be
+   * able to say so, otherwise `counts` and `bySource` describe a population that is not the one the
+   * caller is measuring: the 2026-12-09 host run reported `observed: 66` for a 65-holding capture because
+   * an unrelated inactive manual P0 holding was included in the served totals.
+   *
+   * The scope is validated here (non-blank, no surrounding whitespace ambiguity) and applied by the
+   * source adapter. An absent parameter means "all portfolios"; a present-but-blank parameter is a
+   * malformed request, not an implicit "all", because a caller that tried to scope and got everything
+   * back has been silently given the wrong population.
+   */
+  const rawPortfolioId = params.get('portfolioId');
+  const portfolioId = rawPortfolioId === null ? null : rawPortfolioId.trim();
+  if (rawPortfolioId !== null && portfolioId === '') {
+    return json(400, {
+      error: 'invalid-portfolioId',
+      detail: 'portfolioId was supplied but is empty; omit it to report every portfolio.',
+    });
+  }
+
   const loaded = await dependencies.loadSources();
   if (!loaded.available) {
     const payload = {
@@ -157,7 +191,7 @@ export async function handleCoverageRequest(
 
   let observations: readonly IdentityObservation[];
   try {
-    observations = await dependencies.observations(asOf);
+    observations = await dependencies.observations(asOf, portfolioId);
   } catch (error) {
     const issues: SourceIssue[] = [
       {

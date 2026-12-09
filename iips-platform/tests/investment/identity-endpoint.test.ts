@@ -329,3 +329,120 @@ describe('broker-import preview evaluation', () => {
     );
   });
 });
+
+/*
+ * PORTFOLIO SCOPE — host run RUN-20261209-205348-07fa666b (2026-12-09).
+ *
+ * W06 measured a 65-holding DHAN_PORTFOLIO capture but requested the coverage route with no scope,
+ * so the served report described 66 observations: the 65 DHAN holdings plus one unrelated inactive
+ * manual holding from PERSONAL-fa8ad7bc-…, whose NO_IDENTIFIER_PROVIDED unresolved status was
+ * carried into a total that was supposed to be DHAN's. `observed: 66` for a 65-holding capture.
+ *
+ * A caller measuring one portfolio must be able to say so, and the scope must change the population
+ * the counts describe — not merely filter rows after the totals were computed.
+ */
+describe('portfolio scope', () => {
+  test('an absent portfolioId reports every portfolio (unchanged default)', async () => {
+    let seen: string | null | undefined;
+    const response = await handleCoverageRequest(
+      { method: 'GET', url: COVERAGE_ROUTES.json },
+      deps({
+        observations: (_asOf, portfolioId) => {
+          seen = portfolioId;
+          return fixtureObservations();
+        },
+      }),
+    );
+    assert.equal(response?.status, 200);
+    assert.equal(seen, null);
+  });
+
+  test('a supplied portfolioId reaches the source adapter so the scope is applied at enumeration', async () => {
+    let seen: string | null | undefined;
+    await handleCoverageRequest(
+      { method: 'GET', url: `${COVERAGE_ROUTES.json}?portfolioId=portfolio-primary` },
+      deps({
+        observations: (_asOf, portfolioId) => {
+          seen = portfolioId;
+          return fixtureObservations();
+        },
+      }),
+    );
+    assert.equal(seen, 'portfolio-primary');
+  });
+
+  test('the scope changes the served counts, not just the rows — a scoped report totals only that portfolio', async () => {
+    const dhan = fixtureObservations();
+    const personal: IdentityObservation = {
+      ...dhan[0]!,
+      observationId: 'holding:PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2:0001',
+      portfolioId: 'PERSONAL-fa8ad7bc-efec-5562-cfbd-de362b782fa2',
+      raw: { ...dhan[0]!.raw, symbol: 'AIIL', companyId: 'MANUAL:AIIL', active: false },
+    };
+    const all = [...dhan, personal];
+
+    // baseline: unscoped, everything the owner holds
+    const unscoped = await handleCoverageRequest(
+      { method: 'GET', url: COVERAGE_ROUTES.json },
+      deps({ observations: (_asOf, portfolioId) => (portfolioId === null ? all : []) }),
+    );
+    const unscopedCounts = (JSON.parse(String(unscoped?.body)) as { counts: { observed: number } }).counts;
+
+    const scoped = await handleCoverageRequest(
+      { method: 'GET', url: `${COVERAGE_ROUTES.json}?portfolioId=portfolio-primary` },
+      deps({
+        // The scope applies to HOLDINGS (portfolio-owned). A watchlist entry belongs to no portfolio and
+        // is its own source, so it is not dropped by a portfolio scope - the endpoint keeps it out of the
+        // portfolio population through `bySource`, not by discarding the row.
+        observations: (_asOf, portfolioId) =>
+          portfolioId === null
+            ? all
+            : all.filter((o) => o.portfolioId === portfolioId || o.portfolioId === null),
+      }),
+    );
+    assert.equal(scoped?.status, 200);
+    const report = JSON.parse(String(scoped?.body)) as {
+      counts: { observed: number };
+      bySource: { HOLDING: { observed: number } };
+      items: { portfolioId: string | null }[];
+    };
+    // holdings are scoped; portfolio-less watchlist rows are not, and remain their own source
+    const dhanHoldingCount = dhan.filter(
+      (o) => o.source === 'HOLDING' && o.portfolioId === 'portfolio-primary',
+    ).length;
+    assert.ok(dhanHoldingCount > 0, 'the fixture provides scoped holdings to assert against');
+    assert.equal(report.bySource.HOLDING.observed, dhanHoldingCount);
+    // the scope removes exactly the one foreign holding from the population the totals describe
+    assert.equal(report.counts.observed, unscopedCounts.observed - 1);
+    assert.ok(
+      report.bySource.HOLDING.observed < all.length,
+      'the other portfolio\'s holding is excluded from the HOLDING population',
+    );
+    assert.ok(
+      report.items.every((item) => item.portfolioId === 'portfolio-primary' || item.portfolioId === null),
+      'every served item either belongs to the requested portfolio or is a portfolio-less watchlist entry',
+    );
+  });
+
+  test('a present-but-blank portfolioId is a malformed request, never an implicit "all"', async () => {
+    const response = await handleCoverageRequest(
+      { method: 'GET', url: `${COVERAGE_ROUTES.json}?portfolioId=` },
+      deps(),
+    );
+    assert.equal(response?.status, 400);
+    assert.match(String(response?.body), /invalid-portfolioId/);
+  });
+
+  test('an unknown portfolio fails closed as a bounded 503 rather than reporting a confident empty total', async () => {
+    const response = await handleCoverageRequest(
+      { method: 'GET', url: `${COVERAGE_ROUTES.json}?portfolioId=NOT_HELD` },
+      deps({
+        observations: () => {
+          throw new Error("requested portfolio NOT_HELD is not held by the owner's active binding");
+        },
+      }),
+    );
+    assert.equal(response?.status, 503);
+    assert.match(String(response?.body), /not held by the owner/);
+  });
+});
