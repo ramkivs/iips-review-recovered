@@ -25,13 +25,11 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
-  buildPinManifestCurrent,
   buildPinManifestCurrentV6,
   buildPinManifestCurrentV7,
   buildPinManifestCurrentV8,
   buildPinManifestCurrentV10,
   buildScoreLadder,
-  buildValidationEvidence,
   stableStringify,
   SCORE_INSTRUMENT,
   SUPERSEDED_EVIDENCE,
@@ -114,7 +112,7 @@ check('Revision 4 pin manifest is frozen at its recorded digest', JSON.parse(rea
 
 /* Revision 5 — the live generation (W11-DS / G-3.Capital-Markets). */
 const evidence = JSON.parse(read(EVIDENCE_V5));
-/* The live generation is Revision 6 (W11-ED). Revision 5 stays frozen and is read separately wherever a
+/* The live generation is Revision 10 (PR #699). Revision 5 stays frozen and is read separately wherever a
  * check is about what W11-DS recorded, not about what is live now. */
 const manifest = JSON.parse(read(MANIFEST_V10));
 const manifestV5Frozen = JSON.parse(read(MANIFEST_V5_FROZEN));

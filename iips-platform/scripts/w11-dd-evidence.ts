@@ -22,10 +22,10 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
+  buildPinManifestRev5,
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
-  buildPinManifestCurrent,
 } from './lib/w11dcEvidence';
 
 const REPO = resolve(__dirname, '../..');
@@ -48,8 +48,11 @@ const REPO = resolve(__dirname, '../..');
 const OUT_REV4 = resolve(REPO, 'docs/integration/artifacts/w11-ds-2026-12-08');
 
 const evidence = buildAcceptanceEvidence();
-const manifest = buildPinManifestCurrent();
+const manifest = buildPinManifestRev5();
 const ladder = buildScoreLadder();
+/* `buildValidationEvidence(3)` now reads the Revision 5 manifest from its frozen artifact, so this writer
+ * reproduces the ratified `790bbeb8…` instead of drifting with the live generation. Writing the Revision 5
+ * generation is therefore safe again: it can only restate what was ratified, or fail. */
 const validation = buildValidationEvidence(3);
 
 mkdirSync(OUT_REV4, { recursive: true });

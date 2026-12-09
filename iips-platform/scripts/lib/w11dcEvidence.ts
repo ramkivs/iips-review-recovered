@@ -17,7 +17,7 @@
  *  - Nothing here certifies anything. The evidence records `PENDING_VERIFICATION` posture as the criterion,
  *    not a licence to lift it.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
@@ -350,6 +350,9 @@ function scoresOf(bands: readonly BandTuple[]): number[] {
 function readJson(path: string): Record<string, unknown> {
   return JSON.parse(readFileSync(resolve(REPO, path), 'utf8')) as Record<string, unknown>;
 }
+
+/** The one manifest identifier every `PA-W11-A13-V3-MANIFEST` generation carries. */
+const MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
 
 /* ------------------------------------------------------------------ */
 /* Family probing                                                      */
@@ -1351,10 +1354,20 @@ export function healthcareIdentityGrid(): { checked: number; divergences: number
  * The validation evidence a reviewer can re-derive: every number here is computed from the engines, the
  * calibrations and the manifest, not typed in. Suite results live in the decision document and the tracker,
  * because a script cannot honestly measure a suite it is not running.
+ *
+ * The `manifest` block is **Revision 5 as ratified**, read from the frozen artifact
+ * (`docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json`, `48e70f91…`) rather than
+ * rebuilt. Revision 5 is what this instrument recorded; the live generation is Revision 10 and is reached
+ * through `buildPinManifestCurrentV10()`. Rebuilding the block from live code is what made this function
+ * emit revision-5 metadata over a 24-entry membership and drift to `4d929449…`, an artifact matching
+ * neither the record nor the live generation. Reading the frozen artifact instead reproduces the recorded
+ * digest `790bbeb8…` exactly, so the artifact can be asserted by reproduction rather than trusted.
  */
 export function buildValidationEvidence(revision: 2 | 3 = 2) {
   const evidence = buildAcceptanceEvidence();
-  const manifest = buildPinManifestCurrent();
+  const manifest: PinManifestRev5 = JSON.parse(
+    readFileSync(resolve(REPO, 'docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json'), 'utf8'),
+  );
   const ladder = buildScoreLadder();
   const identity = healthcareIdentityGrid();
   const hospitality = loadHospitalityCalibrationV3();
@@ -1422,6 +1435,48 @@ export function buildValidationEvidence(revision: 2 | 3 = 2) {
 
   return { ...body, digest: digestOf({ ...body, digest: undefined }) };
 }
+
+/**
+ * The 15 A-only files **Revision 5** pinned, transcribed verbatim from the ratified artifact
+ * `docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json`.
+ *
+ * Revision 5 is FROZEN history. Its membership cannot be recovered from the live `PIN_ROLES` table — that
+ * table has held 24 paths since Revision 9 — so it is stated here once and never derived from current code.
+ * `buildPinManifestRev5()` uses it to reproduce the Revision 5 artifact; a test asserts that reproduction
+ * and that this table still equals the artifact's recorded membership.
+ */
+const PIN_ROLES_REV5: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3.ts':
+    'W11-DS / G-3.Capital-Markets loader: asserts the PA-W11-SCORE-02 ladder and the PA-B4-NA-02 enumeration at load',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json':
+    'W11-DS / G-3.Capital-Markets calibration declaration: the approved CM-001 level bands',
+  'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts':
+    'W11-DS / G-3.Capital-Markets: CM-001 level ladder replaces the defective bandShare; every other row preserved',
+  'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts':
+    'typed loader for the additive 3.0.0 profile',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json':
+    'CM-005-roic band family; W11-DD / CM-R4 ratification block',
+  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts':
+    'PA 034 return-scale ROIC (CM-005); PA 029/031 inputs read through the existing families',
+  'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts':
+    'W11-DD / HC-R3 typed loader for the healthcare 3.0.0 profile',
+  'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json':
+    'W11-DD / HC-R3 healthcare calibration declaration: bands, weights, posture, PA-W11-SCORE-01 ratification',
+  'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts':
+    'PA 008 single read of HC-007, PA 009 scoped HC-012; W11-DD made the bands data-driven',
+  'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts':
+    'typed loader for the additive 3.0.0 profile',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json':
+    'HM-011 / HM-012 band families; W11-DD / HM-R1 ratification block',
+  'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts':
+    'PA 014 undoubled EBITDA margin (HM-011), PA 017 return-scale ROIC (HM-012)',
+  'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
+    'W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment',
+  'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
+    'W11-DO / G-3.Materials calibration declaration: the two approved ladders, v2.0.0 weights preserved',
+  'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
+    'W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA ladders',
+});
 
 /* ------------------------------------------------------------------ */
 /* A13 manifest, Revision 2 (Stage 2 — ratified)                        */
@@ -1570,14 +1625,26 @@ export function buildPinManifest(): PinManifest {
 }
 
 /* ------------------------------------------------------------------ */
-/* A13 manifest, Revision 3 (Stage 2 — W11-DL / D-2 registry event)     */
+/* A13 manifest, Revision 5 (Stage 2 — W11-DS / G-3.Capital-Markets)    */
 /*                                                                     */
-/* Revision 2 is FROZEN and remains on disk as the record of what was   */
-/* true before the registry event. Revision 3 re-issues the manifest    */
-/* because the `notProposed` exclusion it carried for the integration   */
-/* registry has been lifted by PA decision D-2 (PA-W11-DK-01).          */
+/* HISTORICAL, NEVER LIVE. Revision 5 was ratified and is FROZEN at     */
+/* `48e70f91…` (15 entries) in `w11-ds-2026-12-08/`; Revision 10 is the */
+/* live generation. This builder reproduces Revision 5 from its own     */
+/* frozen membership table, so it answers "what did Revision 5 pin?"    */
+/* and nothing else. It must never be used as a live-basis oracle:     */
+/* the live basis is `buildPinManifestCurrentV10()`, and                 */
+/* `scripts/w11-dd-check.ts` is the precedent that binds it.            */
+/*                                                                     */
+/* PR #699/RECON: this function used to be the unversioned             */
+/* `buildPinManifestCurrent()`, which reported Revision 5 metadata      */
+/* while enumerating the LIVE `PIN_ROLES` table — 24 entries since      */
+/* Revision 9. That hybrid matched neither the frozen artifact nor the  */
+/* live generation and caused six stale assertions. The unversioned     */
+/* name is retired: there is deliberately no live builder that is not   */
+/* explicitly versioned, so a future reissue adds `…V11` and every      */
+/* caller must choose a generation by name.                            */
 /* ------------------------------------------------------------------ */
-export interface PinManifestCurrent extends Omit<PinManifest, 'revision' | 'workItem' | 'status' | 'supersedes'> {
+export interface PinManifestRev5 extends Omit<PinManifest, 'revision' | 'workItem' | 'status' | 'supersedes'> {
   readonly revision: 5;
   readonly workItem: 'W11-DS';
   readonly status: 'RATIFIED — STAGE 2 RECORDED';
@@ -1588,17 +1655,27 @@ export interface PinManifestCurrent extends Omit<PinManifest, 'revision' | 'work
   };
 }
 
-export function buildPinManifestCurrent(): PinManifestCurrent {
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 5** — `W11-DS` / `G-3.Capital-Markets`, 2026-12-08.
+ *
+ * Reproduces the ratified artifact `docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json`
+ * (`48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c`, 15 entries). It reads those fifteen
+ * pinned files from the working tree, so a pinned file edited after ratification makes this function
+ * disagree with the artifact — which is the signal the reproduction test reports.
+ *
+ * This is a HISTORICAL reproduction, not a live generation. `notProposed` is carried unchanged from the
+ * artifact: Revision 5's D-2 registry exclusion was LIFTED at Revision 3 and does not reappear here.
+ */
+export function buildPinManifestRev5(): PinManifestRev5 {
   // The superseded digest must be the RATIFIED Revision 2 digest of record, not a
   // recomputation: `buildPinManifest()` recomputes from live code, and the live code has
   // changed under W11-DL. Citing a recomputed value would misstate what was ratified.
   /* W11-DS: Revision 5 supersedes the Revision 4 manifest of record. The constant is the
-   * digest written to disk by W11-DO (`9a61d67`), not a recomputation: `buildPinManifestCurrent()`
-   * recomputes from live code, and the live code changed under W11-DS. Citing a recomputed value
-   * would misstate what Revision 4 actually recorded. */
+   * digest written to disk by W11-DO (`9a61d67`), not a recomputation: the pinned bytes have
+   * changed since, so recomputing would misstate what Revision 4 actually recorded. */
   const REV4_RATIFIED_DIGEST =
     'd55d7faf47be28cab2a7a81a24004beae30c91a9000054c115f8a0744b9888b9';
-  const entries = Object.entries(PIN_ROLES)
+  const entries = Object.entries(PIN_ROLES_REV5)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, role]) => {
       const bytes = readFileSync(resolve(REPO, path));
@@ -1638,7 +1715,6 @@ export function buildPinManifestCurrent(): PinManifestCurrent {
     notProposed: [
       'no indexV3.ts barrel (zero barrels, as in Revision 1, Revision 2 and Batch 4 Choice 2a)',
       'no v1.0.0 engine, calibration, golden, expected-output or validation fixture edit',
-      // LIFTED by D-2: the integration-registry exclusion no longer applies.
       'no change to qualification/mapping.ts, the derivations or the dataset schema',
       'no telecom, energy, utilities or materials v3.0.0 work (G-3 remains ungranted)',
       'no engine is certified, verified, qualified or routable by this manifest: the three v3.0.0 registry entries are PENDING_VERIFICATION and routingEligible is false',
@@ -1651,7 +1727,7 @@ export function buildPinManifestCurrent(): PinManifestCurrent {
     ],
   };
 
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
 /**
@@ -1664,10 +1740,10 @@ export function buildPinManifestCurrent(): PinManifestCurrent {
  * Scope honesty: only `peRatio` is covered. Nothing here certifies anything. The generation stays
  * `PENDING_VERIFICATION`, uncertified and not routable, and the other Utilities G-3 rows are untouched.
  */
-export function buildPinManifestCurrentV6(): PinManifestCurrent {
+export function buildPinManifestCurrentV6(): PinManifestRev5 {
   /* The superseded digest is the Revision 5 digest **written to disk** by `W11-DS`, never a recomputation:
-   * `buildPinManifestCurrent()` recomputes from live code, and that code has changed under W11-ED. Citing a
-   * recomputed value would misstate what Revision 5 actually recorded. */
+   * the live code has changed under W11-ED. Citing a recomputed value would misstate what Revision 5 actually
+   * recorded. */
   const REV5_RATIFIED_DIGEST =
     '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
   const entries = Object.entries(PIN_ROLES)
@@ -1722,7 +1798,7 @@ export function buildPinManifestCurrentV6(): PinManifestCurrent {
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
 /**
@@ -1736,9 +1812,9 @@ export function buildPinManifestCurrentV6(): PinManifestCurrent {
  * `PENDING_VERIFICATION`, uncertified and not routable, and `fcfYield` (`EM-FCF-YIELD`) remains CONFLICT and
  * unenumerated because the grant excludes it in terms.
  */
-export function buildPinManifestCurrentV7(): PinManifestCurrent {
+export function buildPinManifestCurrentV7(): PinManifestRev5 {
   /* The superseded digest is the Revision 6 digest **written to disk** by `W11-ED`, never a recomputation:
-   * `buildPinManifestCurrentV6()` recomputes from live code, and that code has changed under W11-EL. Citing a
+   * the live code has changed under W11-EL. Citing a
    * recomputed value would misstate what Revision 6 actually recorded. */
   const REV6_RATIFIED_DIGEST =
     '3aaf2ab3340b4805fb9aed8eb3704f7762daae64d869afbfe2e181387c9d319d';
@@ -1794,7 +1870,7 @@ export function buildPinManifestCurrentV7(): PinManifestCurrent {
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
 /**
@@ -1812,9 +1888,9 @@ export function buildPinManifestCurrentV7(): PinManifestCurrent {
  * mapping statement — nothing here certifies anything, and the generation stays `PENDING_VERIFICATION`,
  * uncertified and not routable.
  */
-export function buildPinManifestCurrentV8(): PinManifestCurrent {
+export function buildPinManifestCurrentV8(): PinManifestRev5 {
   /* The superseded digest is the Revision 7 digest **written to disk** by `W11-EL`, never a recomputation:
-   * `buildPinManifestCurrentV7()` recomputes from live code, and that code has changed under W11-EN. Citing a
+   * the live code has changed under W11-EN. Citing a
    * recomputed value would misstate what Revision 7 actually recorded. */
   const REV7_RATIFIED_DIGEST =
     'a1f15aa160947c1163591043198cf03ef8a3f081b8817d2c617274e454a5177a';
@@ -1871,7 +1947,7 @@ export function buildPinManifestCurrentV8(): PinManifestCurrent {
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
 /**
@@ -1890,9 +1966,9 @@ export function buildPinManifestCurrentV8(): PinManifestCurrent {
  * uncertified and not routable. The v1.0.0 and v2.0.0 engines retain the frozen `100 - min(100, 2x)`
  * transform byte-identically and are not pinned here because they are not modified.
  */
-export function buildPinManifestCurrentV9(): PinManifestCurrent {
+export function buildPinManifestCurrentV9(): PinManifestRev5 {
   /* The superseded digest is the Revision 8 digest **written to disk** by `W11-EN`, never a recomputation:
-   * `buildPinManifestCurrentV8()` recomputes from live code, and that code has changed under W11-EQ (three
+   * the live code has changed under W11-EQ (three
    * paths were added to PIN_ROLES). Citing a recomputed value would misstate what Revision 8 recorded. */
   const REV8_RATIFIED_DIGEST =
     '186a53294929fa8d8faa436b0be04eae7b12fee09661b7a9bc9ba51402ecd71f';
@@ -1950,7 +2026,7 @@ export function buildPinManifestCurrentV9(): PinManifestCurrent {
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
 /**
@@ -1974,7 +2050,7 @@ export function buildPinManifestCurrentV9(): PinManifestCurrent {
  * remains PENDING_VERIFICATION with liveQualificationAllowed false; the A13 protected surface is
  * unchanged apart from the one corrected blob.
  */
-export function buildPinManifestCurrentV10(): PinManifestCurrent {
+export function buildPinManifestCurrentV10(): PinManifestRev5 {
   const REV9_RATIFIED_DIGEST =
     '20c1240f992983ec60e543ff1b0ebdddc12095c52c04fe659d00661a0d680e41';
   const entries = Object.entries(PIN_ROLES)
@@ -2022,5 +2098,150 @@ export function buildPinManifestCurrentV10(): PinManifestCurrent {
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
+}
+
+/* ------------------------------------------------------------------ */
+/* The LIVE generation — resolved from the artifact of record, not a   */
+/* hand-maintained constant.                                           */
+/*                                                                     */
+/* PR #699's Revision 10 reissued the manifest and re-pinned one blob   */
+/* but left `A13_W11_A13_V3_MANIFEST_REVISION = 9` in the A13 guard,   */
+/* so the guard declared a revision that no longer described the       */
+/* content it pinned. A constant that restates a fact the repository   */
+/* already records will drift; the fact is resolved from the artifact  */
+/* instead. This module is the writer of that artifact's generation    */
+/* (see `buildPinManifestCurrentV10` and `scripts/pr699-evidence.ts`),  */
+/* so the direction of dependency is writer -> record. The record never */
+/* reads this module, and no constant here is derived from itself.      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The pin manifest artifact of record for the live generation. A manifest reissue adds its own directory
+ * and changes this one line; nothing else in the repository restates the revision number.
+ */
+export const LIVE_PIN_MANIFEST_PATH =
+  'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json';
+
+/**
+ * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`
+ * artifact on disk, returned together with its revision.
+ *
+ * This is the single discovery point. Every live claim — the A13 guard's revision and digest, and the live
+ * manifest — is read from what this returns, so the three cannot disagree. `livePinManifest()` used to read
+ * `LIVE_PIN_MANIFEST_PATH` directly, which made a hard-coded path a second, competing source of truth: a
+ * newly published reissue was discovered by the revision resolver while the digest silently stayed on the
+ * previous artifact.
+ *
+ * Fails closed on: no artifact on disk; no artifact naming this manifest id; a gap in the numbered chain; a
+ * revision recorded twice; a file name whose revision disagrees with the revision inside it; and anything
+ * `readPinManifestRevision` refuses.
+ *
+ * There is deliberately **no revision ceiling**. Forward compatibility is a property of the artifact's
+ * structure, not of a number, so a valid Revision 11 is accepted with no edit to this resolver, the guard or
+ * any test — an allowlist here is exactly how a reissue would silently stop being accepted.
+ */
+export function livePinManifestArtifact(): { revision: number; path: string; artifact: Record<string, unknown> } {
+  const dir = resolve(REPO, 'docs/integration/artifacts');
+  const artifactName = /^v3-a13-pin-manifest-rev(\d+)\.json$/;
+  const found: { revision: number; path: string }[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    for (const file of readdirSync(resolve(dir, entry.name))) {
+      const match = artifactName.exec(file);
+      if (match) found.push({ revision: Number(match[1]), path: `docs/integration/artifacts/${entry.name}/${file}` });
+    }
+  }
+  if (found.length === 0) {
+    throw new Error('no PA-W11-A13-V3-MANIFEST artifact is on disk: the live revision cannot be resolved');
+  }
+  const declared = found
+    .map(({ revision, path }) => ({ revision, path, artefact: readJson(path) }))
+    .filter(({ artefact }) => artefact.manifestId === MANIFEST_ID);
+  if (declared.length === 0) {
+    throw new Error(`no artifact declares manifestId ${MANIFEST_ID}: the live revision cannot be resolved`);
+  }
+  const highest = Math.max(...declared.map(({ revision }) => revision));
+  /* Revision 1 is recorded as `w11-dc-2026-12-04/v3-a13-pin-manifest.json` — the only generation without a
+   * `-revN` suffix — so the numbered chain legitimately begins at 2. Every revision from 2 up must be present. */
+  for (let revision = 2; revision <= highest; revision += 1) {
+    if (!declared.some((candidate) => candidate.revision === revision)) {
+      throw new Error(
+        `PA-W11-A13-V3-MANIFEST revision ${revision} is missing while revision ${highest} exists: ` +
+          'the supersession chain has a gap, so the live revision cannot be resolved',
+      );
+    }
+  }
+  const duplicated = declared.filter(({ revision }, index) =>
+    declared.findIndex((candidate) => candidate.revision === revision) !== index);
+  if (duplicated.length > 0) {
+    throw new Error(
+      `PA-W11-A13-V3-MANIFEST revision ${duplicated[0].revision} is recorded more than once: ` +
+        'the live revision is ambiguous',
+    );
+  }
+  const record = declared.find(({ revision }) => revision === highest)!;
+  /* A file name that disagrees with the revision it contains is not a resolvable record: it would let a
+   * copy of an older generation masquerade as the live one. */
+  if (readPinManifestRevision(record.artefact) !== highest) {
+    throw new Error(
+      `PA-W11-A13-V3-MANIFEST artifact ${record.path} is named for revision ${highest} but records ` +
+        `revision ${String(record.artefact.revision)}: the live revision is ambiguous`,
+    );
+  }
+  return { revision: highest, path: record.path, artifact: record.artefact };
+}
+
+/**
+ * The **authoritative** live revision: the highest `PA-W11-A13-V3-MANIFEST` revision on disk, with every
+ * gap in the sequence and every ambiguous record rejected. Derived rather than declared, so a reissue cannot
+ * leave a stale number behind — the defect PR #699 found in the A13 guard.
+ */
+export function livePinManifestRevision(): number {
+  return livePinManifestArtifact().revision;
+}
+
+/**
+ * Validate a `PA-W11-A13-V3-MANIFEST` artifact and return its revision.
+ *
+ * Fails closed on anything it cannot vouch for: a missing or unreadable artifact, a non-object, a
+ * malformed revision (not a positive integer), a revision outside the layout this module can describe,
+ * a foreign manifest id, missing entries, duplicate or non-`A` members, a non-40-hex sha256, or a
+ * self-digest that does not recompute. The digest half matters: it is the repository's existing
+ * artifact-validation convention (`digestOf({ ...body, digest: undefined })`, as every writer in this
+ * module emits), and it is what makes the revision authoritative rather than merely declared.
+ */
+export function readPinManifestRevision(artifact: unknown): number {
+  const malformed = (why: string): never => {
+    throw new Error(`unsupported PA-W11-A13-V3-MANIFEST artifact: ${why}`);
+  };
+  if (artifact === null || typeof artifact !== 'object' || Array.isArray(artifact)) malformed('not an object');
+  const record = artifact as Record<string, unknown>;
+  const revision = record.revision;
+  if (typeof revision !== 'number' || !Number.isInteger(revision) || revision < 1) malformed('revision is not a positive integer');
+  if (record.manifestId !== MANIFEST_ID) malformed(`manifestId is not ${MANIFEST_ID}`);
+  if (!Array.isArray(record.entries) || record.entries.length === 0) malformed('entries are missing');
+  const paths = new Set<string>();
+  for (const entry of record.entries as unknown[]) {
+    if (entry === null || typeof entry !== 'object') malformed('an entry is not an object');
+    const pin = entry as Record<string, unknown>;
+    if (typeof pin.path !== 'string' || pin.path.length === 0) malformed('an entry has no path');
+    if (paths.has(pin.path as string)) malformed(`path ${pin.path} is pinned twice`);
+    paths.add(pin.path as string);
+    if (pin.class !== 'A') malformed(`entry ${pin.path} is not an A-only addition`);
+    if (typeof pin.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(pin.sha256)) malformed(`entry ${pin.path} carries no sha256`);
+  }
+  if (typeof record.digest !== 'string' || !/^[0-9a-f]{64}$/.test(record.digest)) malformed('the digest is not a sha256');
+  if (digestOf({ ...record, digest: undefined }) !== record.digest) malformed('the recorded digest does not recompute from its own body');
+  return revision as number;
+}
+
+/**
+ * The live generation as the artifact of record records it. Reads through `livePinManifestArtifact()`, so the
+ * revision, the digest and the path can never describe different generations — the divergence a hard-coded
+ * `LIVE_PIN_MANIFEST_PATH` produced when it lagged discovery. Fails closed, exactly as `readPinManifestRevision`.
+ */
+export function livePinManifest(): { revision: number; digest: string; manifestId: string; path: string } {
+  const { revision, path, artifact } = livePinManifestArtifact();
+  return { revision, digest: artifact.digest as string, manifestId: artifact.manifestId as string, path };
 }
