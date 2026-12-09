@@ -186,14 +186,18 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // (HC-R3) declared the third, so healthcare's bands stop being inlined constants. W11-DO (G-3.Materials,
     // 2026-12-08) added the fourth for the MM-004/MM-008 grant; W11-DS (G-3.Capital-Markets, 2026-12-08) added
     // the fifth for CM-001; W11-ED (G-3.Utilities, 2026-12-08) added the sixth for `peRatio` under
-    // PHASEA-IMPL-G3-UTILITIES-PERATIO-V3. All six are additive, PENDING_VERIFICATION and uncertified — a
-    // calibration decision is not a certification. Telecom and Energy remain ungranted and may not appear.
+    // PHASEA-IMPL-G3-UTILITIES-PERATIO-V3; W11-EL (G-3.Energy, 2026-12-08) added the seventh for `roce` and
+    // `evEbitda` under PHASEA-IMPL-G3-ENERGY-V3. All seven are additive, PENDING_VERIFICATION and
+    // uncertified — a calibration decision is not a certification. Telecom remains ungranted and may not
+    // appear, and Energy appears only because `fcfYield` stays on the v2 wiring: `EM-FCF-YIELD` is NOT one
+    // of the two families this grant authorises.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
       [
         'capital-markets/capital-markets-calibration-3.0.0.json',
         'consumer/consumer-calibration-3.0.0.json',
+        'energy/energy-calibration-3.0.0.json',
         'healthcare/healthcare-calibration-3.0.0.json',
         'hospitality/hospitality-calibration-3.0.0.json',
         'materials/materials-metals-calibration-3.0.0.json',
@@ -202,10 +206,18 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       'only the six authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
-      assert.equal(/telecom|energy/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
+      // Telecom remains G-3 territory and is ungranted. Energy was ungranted until W11-EL; it is now granted
+      // for `roce` and `evEbitda` ONLY, so it is carved out below on the same footing as Utilities.
+      assert.equal(/telecom/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
       // Utilities is granted for `peRatio` ONLY: the one utilities calibration is the authorised generation.
       if (/utilities/.test(relative(sectorEngines, path))) {
         assert.equal(relative(sectorEngines, path).split('\\').join('/'), 'utilities/utilities-calibration-3.0.0.json');
+      }
+      // Energy is granted for `roce` and `evEbitda` ONLY (PHASEA-IMPL-G3-ENERGY-V3), so exactly one energy v3
+      // calibration may exist, and it must be the authorised generation. `EM-FCF-YIELD` was excluded from the
+      // grant and must not appear in it — asserted in `g3-energy-roce-evebitda.test.ts`.
+      if (/energy/.test(relative(sectorEngines, path))) {
+        assert.equal(relative(sectorEngines, path).split('\\').join('/'), 'energy/energy-calibration-3.0.0.json');
       }
       const json = JSON.parse(readFileSync(path, 'utf8')) as { governance?: { status?: string; liveQualificationAllowed?: boolean; certified?: boolean } };
       assert.equal(json.governance?.status, 'PENDING_VERIFICATION', `${path} must ship PENDING_VERIFICATION`);
@@ -217,10 +229,18 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       const ratification = (json as { ratification?: { instrument?: string; ratifiedScores?: number[] } }).ratification;
       if (relative(sectorEngines, path).startsWith('materials/') ||
           relative(sectorEngines, path).startsWith('capital-markets/') ||
+          relative(sectorEngines, path).startsWith('energy/') ||
           relative(sectorEngines, path).startsWith('utilities/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
         const authority = (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '';
-        if (relative(sectorEngines, path).startsWith('utilities/')) {
+        if (relative(sectorEngines, path).startsWith('energy/')) {
+          // G-3.Energy is two rows. The bindings are PA-PH-A-06 §12.1(1)-(2), which enumerates no Energy band
+          // value; the eight scores are the separate decision PA-W11-SCORE-05. Neither may be credited with
+          // the other's contribution, and the grant names itself.
+          assert.match(authority, /PHASEA-IMPL-G3-ENERGY-V3/, `${path} must cite its own grant authority`);
+          assert.match(authority, /PA-W11-SCORE-05/, `${path} must cite the separate score decision`);
+          assert.match(authority, /PA-PH-A-06/, `${path} must cite the binding authority`);
+        } else if (relative(sectorEngines, path).startsWith('utilities/')) {
           // G-3.Utilities is narrower still: one row. The authority must name the grant, and the scores must
           // be attributed to the separate score decision — never to PA-PH-A-05, which withheld them.
           assert.match(authority, /PHASEA-IMPL-G3-UTILITIES-PERATIO-V3/, `${path} must cite its own grant authority`);

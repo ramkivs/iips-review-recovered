@@ -202,8 +202,10 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // W11-DO (G-3.Materials, 2026-12-08) resolved MM-004 and MM-008: 95 -> 97, 21 -> 19. W11-DS
     // (G-3.Capital-Markets, 2026-12-08) resolved CM-001: 97 -> 98, 19 -> 18 (7 UNMAPPED + 11 CONFLICT).
     // W11-ED (G-3.Utilities, 2026-12-08) resolves utilities peRatio to DERIVED: 98 -> 99, 18 -> 17.
-    assert.equal(totals.requiredMappedOrDerived, 99);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 17);
+    // W11-EL (G-3.Energy, 2026-12-08) resolves energy roce (ROCE_CLOSING_PCT) and evEbitda
+    // (EV_TO_TRAILING_EBITDA_X) to DERIVED: 99 -> 101, 17 -> 15.
+    assert.equal(totals.requiredMappedOrDerived, 101);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 15);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
     // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
@@ -212,6 +214,11 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // "Structurally unblocked" is a mapping statement, NOT a qualification claim: every REQUIRED Utilities
     // row now names a governed source, but the engine is still uncertified, `PENDING_VERIFICATION`, and the
     // six other Utilities G-3 items and the Q-GAP-3 selectors remain unresolved.
+    // W11-EL resolves energy roce and evEbitda but energy does NOT join this set, and stays at 5. `fcfYield`
+    // (`022`, EM-FCF-YIELD) remains CONFLICT because the grant excludes it in terms (§2: "still unenumerated
+    // and not approved"), so energy still has one structurally blocked REQUIRED row. W11-EL §8 projected
+    // "sector.energy joins the structurally-unblocked set"; that projection is not achievable within the
+    // grant's own scope and is recorded as a corrected projection rather than forced here.
     assert.equal(
       totals.enginesWithNoStructuralBlocker,
       5,
@@ -225,6 +232,23 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     const evEbitda = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'evEbitda');
     assert.equal(evEbitda?.status, 'DERIVED');
     assert.deepEqual(evEbitda?.source, { kind: 'DERIVATION', derivationId: 'EV_TO_TRAILING_EBITDA_X' });
+
+    // W11-EL: the two Energy rows resolve CONFLICT -> DERIVED. They are DERIVED and not MAPPED: both are
+    // derivation-sourced (ROCE needs closing capital employed, EV/EBITDA needs a governed price and net debt),
+    // so neither has a canonical metric to pass through unchanged.
+    const energyRoce = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'roce');
+    assert.equal(energyRoce?.status, 'DERIVED');
+    assert.notEqual(energyRoce?.status, 'MAPPED');
+    assert.deepEqual(energyRoce?.source, { kind: 'DERIVATION', derivationId: 'ROCE_CLOSING_PCT' });
+
+    const energyEvEbitda = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'evEbitda');
+    assert.equal(energyEvEbitda?.status, 'DERIVED');
+    assert.notEqual(energyEvEbitda?.status, 'MAPPED');
+    assert.deepEqual(energyEvEbitda?.source, { kind: 'DERIVATION', derivationId: 'EV_TO_TRAILING_EBITDA_X' });
+
+    // The excluded Energy row must not have moved: EM-FCF-YIELD was never authorised.
+    const energyFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'fcfYield');
+    assert.equal(energyFcf?.status, 'CONFLICT');
 
     const rdTech = MAPPINGS.find((candidate) => candidate.engineId === 'sector.technology' && candidate.field === 'rdIntensity');
     assert.equal(rdTech?.status, 'DERIVED');

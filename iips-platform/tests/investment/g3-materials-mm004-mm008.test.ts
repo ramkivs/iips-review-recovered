@@ -315,8 +315,12 @@ describe('G-3.Materials — scope containment', () => {
       // W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001 to MAPPED; it is no longer held.
       // It stays in this list as an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.capital-markets', 'CM-001', 'MAPPED'],
-      ['sector.energy', 'roce', 'CONFLICT'], // PA-PH-A-06 approved the binding; no G-3.Energy grant
-      ['sector.energy', 'evEbitda', 'CONFLICT'],
+      // W11-EL (G-3.Energy, 2026-12-08) moved energy roce and evEbitda to DERIVED under its own grant,
+      // `PHASEA-IMPL-G3-ENERGY-V3`. They stay here as explicit assertions that neither row silently
+      // returned to CONFLICT; `fcfYield` was excluded from that grant and must still be held.
+      ['sector.energy', 'roce', 'DERIVED'],
+      ['sector.energy', 'evEbitda', 'DERIVED'],
+      ['sector.energy', 'fcfYield', 'CONFLICT'],
       // W11-ED (G-3.Utilities, 2026-12-08) moved utilities peRatio to DERIVED under its own grant; it is
       // kept here as an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.utilities', 'peRatio', 'DERIVED'],

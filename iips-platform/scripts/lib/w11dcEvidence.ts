@@ -1475,6 +1475,14 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'W11-ED / G-3.Utilities loader: fails if UM-PE-RATIO or UM-003-leverage is absent, or if the two collapse into one ladder',
   'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':
     'W11-ED / G-3.Utilities calibration declaration: the approved descending UM-PE-RATIO ladder, every v2.0.0 family preserved',
+  // W11-EL / G-3.Energy (PHASEA-IMPL-G3-ENERGY-V3, 2026-12-08): Revision 7 admits the Energy v3.0.0
+  // generation for `roce` and `evEbitda` only. Bindings PA-PH-A-06 §12.1(1)-(2); scores PA-W11-SCORE-05.
+  'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts':
+    'W11-EL / G-3.Energy: roce banded on EM-ROCE, evEbitda on EM-EV-EBITDA; production-growth and leverage families keep their own rows',
+  'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts':
+    'W11-EL / G-3.Energy loader: fails if EM-ROCE or EM-EV-EBITDA is absent, or if either collapses onto the family it was split from',
+  'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json':
+    'W11-EL / G-3.Energy calibration declaration: the two approved ladders, all six v2.0.0 families byte-identical',
 });
 
 export interface PinManifest {
@@ -1701,6 +1709,78 @@ export function buildPinManifestCurrentV6(): PinManifestCurrent {
       'Revision 6 admits the three Utilities v3.0.0 files and nothing else: 15 pinned A-only files become 18',
       'no Revision 5 pin is re-pinned; the Revision 5 artifact remains frozen at docs/integration/artifacts/w11-ds-2026-12-08/',
       'sector.utilities::peRatio moves CONFLICT -> DERIVED on PE_RATIO_X; the derivation itself is unchanged',
+      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+}
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 7** — `W11-EL` / `G-3.Energy` (`roce`, `evEbitda`), 2026-12-08.
+ *
+ * Revision 6 pinned 18 A-only v3.0.0 files. Revision 7 adds the three Energy v3.0.0 files admitted by
+ * `PHASEA-IMPL-G3-ENERGY-V3`: 18 -> 21. No existing pin is re-pinned — this is a membership addition — and the
+ * Revision 6 artifact stays frozen in its own directory as the supersession record.
+ *
+ * Scope honesty: only `roce` and `evEbitda` are covered. Nothing here certifies anything. The generation stays
+ * `PENDING_VERIFICATION`, uncertified and not routable, and `fcfYield` (`EM-FCF-YIELD`) remains CONFLICT and
+ * unenumerated because the grant excludes it in terms.
+ */
+export function buildPinManifestCurrentV7(): PinManifestCurrent {
+  /* The superseded digest is the Revision 6 digest **written to disk** by `W11-ED`, never a recomputation:
+   * `buildPinManifestCurrentV6()` recomputes from live code, and that code has changed under W11-EL. Citing a
+   * recomputed value would misstate what Revision 6 actually recorded. */
+  const REV6_RATIFIED_DIGEST =
+    '3aaf2ab3340b4805fb9aed8eb3704f7762daae64d869afbfe2e181387c9d319d';
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 7 as const,
+    workItem: 'W11-EL' as const,
+    date: EVIDENCE_DATE,
+    status: 'RATIFIED — STAGE 2 RECORDED' as const,
+    supersedes: {
+      digest: REV6_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-ed-2026-12-08/v3-a13-pin-manifest-rev6.json',
+      workItem: 'W11-ED',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    ratification: {
+      instrument: SCORE_INSTRUMENT,
+      ratifier: 'Principal / Program Authority (Ramki)',
+      ratifiedAt: EVIDENCE_DATE,
+      authority:
+        'PHASEA-IMPL-G3-ENERGY-V3 (implementation grant, 2026-12-08) admits two rows only. The metric bindings (roce -> ROCE_CLOSING_PCT, evEbitda -> EV_TO_TRAILING_EBITDA_X) are PA-PH-A-06 §12.1(1)-(2), which enumerates no Energy band value and forbids inferring one; the eight band SCORES are the separate decision PA-W11-SCORE-05. The repository holds the instruction, not a signature image.',
+    },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-6 and Batch 4 Choice 2a)',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
+      'no second Energy G-3 row: fcfYield (EM-FCF-YIELD) stays CONFLICT and unenumerated, and transitionMix, liftingCost, debtEbitda, reserveReplacement, ebitdaMargin, productionGrowth and segment are unchanged',
+      'no allowClosingBalanceRatioDerivations flip: the default stays false and the CLOSING_BALANCE_DENOMINATOR gate refuses until policy enables it',
+      'no materials, utilities, capital-markets, telecom, consumer, healthcare, hospitality or auto v3.0.0 work',
+      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
+    ],
+    appliedChanges: [
+      'Revision 7 admits the three Energy v3.0.0 files and nothing else: 18 pinned A-only files become 21',
+      'no Revision 6 pin is re-pinned; the Revision 6 artifact remains frozen at docs/integration/artifacts/w11-ed-2026-12-08/',
+      'sector.energy::roce moves CONFLICT -> DERIVED on ROCE_CLOSING_PCT and ::evEbitda CONFLICT -> DERIVED on EV_TO_TRAILING_EBITDA_X; both derivations already existed and are unchanged',
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };
