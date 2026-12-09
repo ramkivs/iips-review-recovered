@@ -109,6 +109,9 @@ npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 --capture-e
   locations, inputs, prerequisites, runtime requirements, startup, basic checks, execution,
   scripts, expected output, evidence capture, validation, result classification, downstream
   impact, unsuccessful-evidence consequences).
+- `16-RUNNER-PROVENANCE-W06-PARAMETER-2026-12-09.md` — why the host run's W06 rejected
+  `-CaptureDirectory` (it executed the ORIGINAL checkout, because the runner defaulted `-RepoRoot`
+  to a hard-coded path), the provenance/stage-preflight correction, and the exact next host step.
 - `15-CAPTURE-BINDING-TEST-CORRECTION-2026-12-09.md` — why 12 host Pester failures in
   `STL-CAPTURE-BINDING.Tests.ps1` had a single test-suite cause (a two-hop runner path plus a
   silent `-ErrorAction SilentlyContinue` read, and double-quoted needles that interpolated away
