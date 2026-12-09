@@ -1260,7 +1260,8 @@ const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS))
  * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
 const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
-const A13_W11_A13_V3_MANIFEST_REVISION = 9;  // W11-EQ: Revision 9 ADDS the three Insurance v3 files (21 -> 24)
+const A13_W11_A13_V3_MANIFEST_REVISION = 10; // PR #699: Revision 10 re-pins ONE blob (Utilities v3 engine, 47240e31 -> 88289904)
+                                          // after the Revision 6 admission was found not to compile. Same 24 paths, same roles.
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
@@ -1356,8 +1357,8 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
-  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 9, 'Revision 9 admits the G-3.Insurance v3.0.0 files for IM-007 (W11-EQ); a new revision is a governance event');
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 24, 'PA-W11-A13-V3-MANIFEST Revision 9 pins exactly 24 A-only v3.0.0 files — Revision 8\'s 21 plus the three Insurance files; the first membership change since Revision 6');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 10, 'Revision 10 re-pins one blob of the Revision 9 membership; a revision number that disagrees with the pinned content is the defect this asserts against');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 24, 'PA-W11-A13-V3-MANIFEST Revision 10 keeps exactly 24 A-only v3.0.0 files — Revision 9\'s membership is unchanged');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 
