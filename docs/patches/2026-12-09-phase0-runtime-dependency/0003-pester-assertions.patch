@@ -1,0 +1,39 @@
+diff --git a/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1 b/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1
+index d9db0804..9c8d6ac8 100644
+--- a/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1
++++ b/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1
+@@ -428,8 +428,20 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
+     $script:RunnerText | Should -Match 'Find-RepoRootAbove -StartDir \$script:runnerDir'
+     $script:RunnerText | Should -Match '\$script:repoMarkerRel = ''tools\\windows\\snapshot-to-live\\STL-HELPERS\.psm1'''
+     $script:RunnerText | Should -Not -Match 'Split-Path -Parent \$script:runnerDir\)\s*$'
+-    # ... and the root is proven to be this project, not just any directory above the runner
++    # ... and the root is proven to be this project, not just any directory above the runner.
++    # The contract names the REAL structure: this repository has NO root package.json (the IRR
++    # application manifest is frontend/package.json), so requiring one failed every run.
+     $script:RunnerText | Should -Match 'irr-project:'
++    $script:RunnerText | Should -Match '''frontend\\package\.json'''
++    $script:RunnerText | Should -Match '''frontend\\package-lock\.json'''
++    $script:RunnerText | Should -Not -Match "Rel = 'package\.json'"
++    # every project-structure check is FATAL, so a FAIL can actually stop the run
++    $script:RunnerText | Should -Match 'Check \(''irr-project:'' \+ \$pc\.Name\) \$pcOk [^\n]*\$true'
++    # and the aggregate gate sets the abort flag
++    $script:RunnerText | Should -Match 'if \(\$preFails\.Count -gt 0\) \{\s*\r?\n\s*\$script:abort = \$true'
++    # a refused run exits non-zero instead of looking successful
++    $script:RunnerText | Should -Match 'exit \$script:exitCode'
++    $script:RunnerText | Should -Match 'RESULT: NOT SUCCESSFUL'
+     # mismatch is a FAIL that aborts, not a warning
+     $script:RunnerText | Should -Match 'repo-root-worktree-mismatch'
+     $script:RunnerText | Should -Match '\$script:abort = \$true'
+@@ -492,6 +504,12 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
+     $script:RunnerText | Should -Match 'w13-declares:'
+     # and it prints the identity of every file it will execute
+     $script:RunnerText | Should -Match 'sha256 '
++    # the W13 runtime dependency preflight runs in Phase 0 and is fatal: an un-provisioned checkout
++    # (the 2026-12-09 "Cannot find module 'iips-production-market-data/dhan-server'") stops the run
++    # before W09 instead of half way through W13.
++    $script:RunnerText | Should -Match 'stl-runtime-dependency-check\.mjs'
++    $script:RunnerText | Should -Match 'Check ''dependency-preflight'' \$script:dependencyOk [^\n]*\$true'
++    ($script:RunnerText.IndexOf('dependency-preflight') -lt $script:RunnerText.IndexOf('& $scriptW09')) | Should -BeTrue -Because 'the dependency preflight must precede the W09 stage'
+     $script:RunnerText | Should -Match 'checkout HEAD       : '
+   }
+ 

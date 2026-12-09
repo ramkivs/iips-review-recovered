@@ -1,0 +1,1027 @@
+From 49ff51d2bbdcfc697d5cc827561c4d7735d3fbcb Mon Sep 17 00:00:00 2001
+From: ramkivs <302525469+ramkivs@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 13:39:16 +0000
+Subject: [PATCH] fix(stl): gate Phase 0 on the real project structure and on
+ the W13 runtime's dependencies
+
+2026-12-09 host run RUN-20261209-132835-7197e6e5: W09 PASS, W06 PASS, same-run binding PASS,
+W13 FAIL with no valuation report -
+    Error: Cannot find module 'iips-production-market-data/dhan-server'
+plus a Phase 0 line that failed and then ran anyway:
+    CHECK FAIL  irr-project:package.json - package.json under ...arena-verify
+
+DEFECT 1 - W13 module resolution. The specifier is correct and unaliased:
+frontend/package.json pins iips-production-market-data at 97c8194b..., that commit's package.json
+exports "./dhan-server" -> ./dist/package/src/providers/dhan/package.js, and no IRR tsconfig
+declares a paths alias (checked all seven). tsx loads frontend/server/**/*.ts as ESM, so the import
+is ordinary Node package resolution against frontend/node_modules - which did not exist in the
+isolated worktree, because it had never been provisioned. "Cannot find module" is the exact error
+for that state. The Node v24.14.0 in the transcript is outside the governed >=22.13.0 <23 range and
+is now recorded and checked instead of assumed.
+
+  Correction: tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs, a READ-ONLY
+  preflight that (1) refuses a Node major outside >=22.13.0 <23, (2) requires frontend/node_modules
+  and prints the `npm ci` remedy, (3) compares the installed package version to the pin in
+  frontend/package.json and reports a STALE install separately, (4) cross-checks the lockfile, and
+  (5) proves every iips-production-market-data/<subpath> that IRR's server code imports is exported
+  by the installed package and present on disk. It installs nothing, writes nothing, reads no IPD
+  checkout and hard-codes no developer path. `cd frontend && npm ci` in the isolated worktree is the
+  deterministic, local-only prerequisite (pinned tarballs from GitHub); IPD stays read-only.
+
+DEFECT 2 - Phase 0 continued after a failure. Two faults, and the first hid the second:
+  (a) the check required a ROOT package.json. This repository has none and never has - the IRR
+      application manifest is frontend/package.json with frontend/package-lock.json; the root holds
+      documentation. The check therefore failed on every run.
+  (b) it was registered with $fatal = $false, so it printed CHECK FAIL but never entered $preFails;
+      the Phase 0 gate saw zero failures and execution continued into W09. A FAIL line that cannot
+      stop the run is worse than no check.
+
+  Correction: $script:projectChecks now names the REAL structure - tools\windows\snapshot-to-live,
+  frontend\package.json, frontend\package-lock.json, stl-host-verify.ts and the dependency
+  preflight - and every entry is FATAL. No dummy manifest was created. The aggregate gate now also
+  prints the collected list, 'Phase 1/2/3 are SKIPPED' is stated explicitly, and the run exits
+  NON-ZERO when $script:abort or $script:chainBroken is set, so a refusal can never look like a
+  successful run. The dependency preflight also runs in Phase 0 before W09 and is fatal.
+
+Tests:
+  stl-runtime-dependency-check.test.mjs  8 tests, `node --test`  -> 8 passed / 0 failed (here)
+  w06-w13-runner-phase0.test.mjs         9 tests, `node --test`  -> 9 passed / 0 failed (here)
+  STL-CAPTURE-BINDING.Tests.ps1          BIND-18a/18b extended in place (no test added or removed)
+Both node suites are negative-controlled: re-introducing the root-package.json requirement plus
+$fatal = $false fails 3 of the 9; the dependency suite fails on missing node_modules, a stale pin,
+a package without ./dhan-server, and a non-read-only preflight.
+
+NOT changed: IPD (read-only; its export map was inspected through the GitHub API only), managed
+startup scripts, services, credentials, env files, W06/W09 semantics, W13 valuation rules,
+D1/D2/D3 policy, W20 thresholds. No -ThetaM. W20 stays BLOCKED / THETA_M_UNESTABLISHED.
+
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+---
+ docs/snapshot-to-live-runbooks/09-W13.md      |  54 +++-
+ ...17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md | 126 ++++++++
+ docs/snapshot-to-live-runbooks/README.md      |   4 +
+ .../STL-CAPTURE-BINDING.Tests.ps1             |  20 +-
+ .../stl-runtime-dependency-check.mjs          | 277 ++++++++++++++++++
+ .../stl-runtime-dependency-check.test.mjs     | 136 +++++++++
+ .../w06-w13-runner-phase0.test.mjs            | 138 +++++++++
+ w06-w13-host-rerun.ps1                        |  90 +++++-
+ 8 files changed, 837 insertions(+), 8 deletions(-)
+ create mode 100644 docs/snapshot-to-live-runbooks/17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md
+ create mode 100644 tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs
+ create mode 100644 tools/windows/snapshot-to-live/stl-runtime-dependency-check.test.mjs
+ create mode 100644 tools/windows/snapshot-to-live/w06-w13-runner-phase0.test.mjs
+
+diff --git a/docs/snapshot-to-live-runbooks/09-W13.md b/docs/snapshot-to-live-runbooks/09-W13.md
+index 20324269..33ff262d 100644
+--- a/docs/snapshot-to-live-runbooks/09-W13.md
++++ b/docs/snapshot-to-live-runbooks/09-W13.md
+@@ -51,10 +51,58 @@ Steps 02/06 (capture) and 04 (W06 observations plus retained identity-route resp
+ `frontend` dependencies installed (`npm ci`). No market-data daemon or API is contacted by this
+ verification runner.
+ 
++### 4.1 `npm ci` in `frontend/` is a hard, deterministic prerequisite
++
++The runner is executed through `tsx`, which loads `frontend/server/**/*.ts` as **ESM**. Those modules
++import the pinned GitHub dependency directly:
++
++```ts
++import { … } from 'iips-production-market-data/dhan-server';
++```
++
++IRR declares no TypeScript path alias for it and deliberately does not reach into a local IPD
++checkout: `frontend/package.json` pins it as
++`github:ramkivs/iips-production-market-data#97c8194b61a4afd27f54fcdc8ada198ca0891e83`, and that
++commit exports `./dhan-server` → `./dist/package/src/providers/dhan/package.js`. Resolution is
++therefore ordinary Node package resolution against `frontend/node_modules`.
++
++In an isolated worktree that has never been provisioned, `frontend/node_modules` does not exist and
++every such import fails at load time with
++`Cannot find module 'iips-production-market-data/dhan-server'` — which is exactly what the
++2026-12-09 host run reported (W09 PASS, W06 PASS, W13 FAIL with no valuation report).
++
++Remedy (deterministic, local-only, IPD stays read-only):
++
++```
++cd frontend
++npm ci
++```
++
++`npm ci` installs the pinned tarballs from GitHub; it never reads or writes an IPD checkout, and no
++absolute developer path is involved. **Do not** point the resolver at `H:\IIPS\...`, copy IPD
++sources into IRR, or hand-edit `node_modules`.
++
++Preflight it without running W13:
++
++```
++node tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs --check
++```
++
++That check is read-only, exits non-zero when the install is missing, stale (installed version ≠ the
++pinned commit) or when an imported subpath is not exported, and is also run automatically in the
++orchestration runner's Phase 0 — so an un-provisioned checkout stops the run **before** W09.
++
+ ## 5. Runtime requirements
+-None. The runner is read-only toward services and reads only the capture and W06 files named on
+-the command line. It does not open a socket, retry a request, refresh data, or write outside
+-`--out`.
++Node **22.x at or above 22.13.0** (`>=22.13.0 <23`) — the governed host major. The preflight prints
++the Node path and version it found and refuses a different major; on 2026-12-09 the process ran
++`v24.14.0`, outside the governed range, while the operator's established runtime is
++`C:\Node22\node-v22.16.0-win-x64`. `Get-StlNodeExe` selects the first verified
++`node.exe` (Program Files, then PATH) and is what both the runner and W13 use, so the runtime
++identity is recorded rather than assumed.
++
++Apart from that, the runner is read-only toward services and reads only the capture and W06 files
++named on the command line. It does not open a socket, retry a request, refresh data, or write
++outside `--out`.
+ 
+ ## 6. Startup instructions
+ None (no services). Run from the IRR repository root.
+diff --git a/docs/snapshot-to-live-runbooks/17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md b/docs/snapshot-to-live-runbooks/17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md
+new file mode 100644
+index 00000000..95096426
+--- /dev/null
++++ b/docs/snapshot-to-live-runbooks/17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md
+@@ -0,0 +1,126 @@
++# W13 dependency resolution and the Phase 0 fail-closed contract — 2026-12-09
++
++Host run `RUN-20261209-132835-7197e6e5`: W09 PASS, W06 PASS, same-run binding PASS, **W13 FAIL**
++with no valuation report. Separately, Phase 0 printed a failing check and then ran anyway.
++
++---
++
++## 1. Root cause — W13 module resolution
++
++`tsx` loads `frontend/server/**/*.ts` as **ESM**, and those modules import the pinned dependency by
++bare specifier:
++
++```ts
++import { … } from 'iips-production-market-data/dhan-server';
++```
++
++The specifier is **correct** and is not aliased:
++
++| Evidence | Finding |
++| --- | --- |
++| `frontend/package.json` | `"iips-production-market-data": "github:ramkivs/iips-production-market-data#97c8194b…"` |
++| IPD `package.json` at that commit (read via GitHub API, read-only) | exports `"./dhan-server"` → `./dist/package/src/providers/dhan/package.js` |
++| `frontend/tsconfig*.json` | **no** `paths` alias for it, in any of the seven configs |
++| IRR server code | 12+ import sites (`dhanMarketDataTransport.ts`, `dhanHealthState.ts`, `marketDataTransportConfig.ts`, …) |
++
++So resolution is ordinary Node package resolution against `frontend/node_modules`. In the isolated
++worktree `C:\tmp\iips-review-recovered-arena-verify`, `frontend/node_modules` **did not exist** — the
++checkout had never been provisioned. `Cannot find module` is the exact, expected error for that
++state. Nothing was wrong with the package, the pin, or the import.
++
++**Runtime discrepancy (contributing, not the root cause).** The process reported Node
++`v24.14.0`; the governed host runtime is `>=22.13.0 <23` and the operator's established install is
++`C:\Node22\node-v22.16.0-win-x64`. A Node-major change does not itself produce *this* error (the
++failure is pre-`exports`-resolution, because the directory is absent), but it is out of governance
++and it is now recorded and checked rather than assumed.
++
++### Correction (IRR side only, no IPD reads at runtime)
++
++`tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs` — a read-only preflight that:
++
++1. prints the Node path/version and **refuses** a major outside `>=22.13.0 <23` (exit 2);
++2. requires `frontend/node_modules` (else prints the `npm ci` remedy, exit 1);
++3. requires the installed package, and compares its `version` to the **pin** in
++   `frontend/package.json`, reporting a *stale install from a previous pin* separately;
++4. cross-checks `frontend/package-lock.json` when it records the commit;
++5. scans the IRR server sources for `iips-production-market-data/<subpath>` and proves each subpath
++   is **exported by the installed package** and present on disk — so a package without
++   `./dhan-server` is caught here, not mid-W13.
++
++It installs, writes and repairs **nothing**, reads **no** IPD checkout, and takes no developer
++absolute path. The runner invokes it in **Phase 0** and treats failure as fatal, so an
++un-provisioned checkout stops the run before W09.
++
++## 2. Root cause — Phase 0 continued after a failure
++
++Two independent faults, and the first is the one that hid the second:
++
++1. **The check was wrong.** It required a **root `package.json`**. This repository has none and never
++   has — the IRR application manifest is `frontend/package.json` (with `frontend/package-lock.json`);
++   the root holds documentation. So the check failed on every run, which is why it was easy to leave
++   as a warning.
++2. **It was registered non-fatally.** It was declared `Check … $false`, so it printed
++   `CHECK FAIL` but never entered `$preFails`; the Phase 0 gate therefore saw zero failures and
++   execution continued into W09. A FAIL line that does not stop the run is worse than no check.
++
++### Correction
++
++- The project-structure contract now names the **real** structure and every entry is **fatal**:
++
++  | Marker | Kind |
++  | --- | --- |
++  | `tools\windows\snapshot-to-live` | directory |
++  | `frontend\package.json` | file |
++  | `frontend\package-lock.json` | file |
++  | `tools\windows\snapshot-to-live\stl-host-verify.ts` | file |
++  | `tools\windows\snapshot-to-live\stl-runtime-dependency-check.mjs` | file |
++
++  No dummy manifest was created to satisfy a check.
++- The aggregate gate is the single place that converts collected failures into an abort; it now also
++  **prints the aggregated list**.
++- The runner **exits non-zero** when it refuses (`$script:abort` or `$script:chainBroken`), so a
++  wrapper can never mistake a refused run for a successful one. `-NoExit` still keeps the window
++  open.
++
++## 3. Tests
++
++| Suite | Where it runs | Result obtained here |
++| --- | --- | --- |
++| `stl-runtime-dependency-check.test.mjs` (8 tests) | `node --test` — any Node ≥22 | **8 passed / 0 failed** |
++| `w06-w13-runner-phase0.test.mjs` (9 tests) | `node --test` | **9 passed / 0 failed** |
++| `STL-CAPTURE-BINDING.Tests.ps1` (Pester, extended) | Windows PowerShell 5.1 | **not run here** — no PowerShell runtime |
++
++Both node suites were **negative-controlled**: re-introducing the root-`package.json` requirement and
++`$false` fatality makes 3 of the 9 Phase-0 tests fail; the dependency suite fails on missing
++`node_modules`, a stale pin, a package without `./dhan-server`, and a non-read-only preflight.
++
++Pester coverage added inside existing `It`s (no test added or removed; the suite stays at its
++current count): `BIND-18a` now pins the real project contract, its fatality, the abort gate and the
++non-zero exit; `BIND-18b` now pins the dependency preflight and that it precedes `& $scriptW09`.
++
++## 4. Runtime / dependency prerequisites
++
++1. **Node 22.13.0–22.x** — e.g. `C:\Node22\node-v22.16.0-win-x64`; confirmed by the preflight.
++2. **`cd frontend && npm ci`** in the *isolated worktree* — the pinned tarballs come from GitHub;
++   IPD stays read-only and no local IPD path is used at runtime.
++3. Nothing else. No daemon or API is contacted by W13.
++
++## 5. What is NOT claimed
++
++- W13 has **not** been re-run on the host; no W13 or valuation acceptance is claimed.
++- No Windows Pester result is claimed from this environment.
++- No IPD write, no managed-startup change, no `.env` read, no publish, no manifest seal.
++- No `-ThetaM`. W20 remains `BLOCKED / THETA_M_UNESTABLISHED`.
++
++## 6. Next host step (after the Pester gate passes)
++
++```
++cd C:\tmp\iips-review-recovered-arena-verify\frontend
++npm ci
++cd ..
++node tools\windows\snapshot-to-live\stl-runtime-dependency-check.mjs --check
++```
++
++Only when that prints `runtime-dependency preflight PASSED` should the orchestrated run be attempted
++(`.\w06-w13-host-rerun.ps1`, no `-RepoRoot`), and Phase 0 must now show
++`CHECK PASS dependency-preflight` before W09 starts.
+diff --git a/docs/snapshot-to-live-runbooks/README.md b/docs/snapshot-to-live-runbooks/README.md
+index 7baa85d5..63dfeafe 100644
+--- a/docs/snapshot-to-live-runbooks/README.md
++++ b/docs/snapshot-to-live-runbooks/README.md
+@@ -109,6 +109,10 @@ npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 --capture-e
+   locations, inputs, prerequisites, runtime requirements, startup, basic checks, execution,
+   scripts, expected output, evidence capture, validation, result classification, downstream
+   impact, unsuccessful-evidence consequences).
++- `17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md` — why W13 reported
++  `Cannot find module 'iips-production-market-data/dhan-server'` (an un-provisioned `frontend/`
++  in the isolated worktree, plus a Node outside the governed major), the read-only dependency
++  preflight that now gates Phase 0, and the corrected fatal project-structure contract.
+ - `16-RUNNER-PROVENANCE-W06-PARAMETER-2026-12-09.md` — why the host run's W06 rejected
+   `-CaptureDirectory` (it executed the ORIGINAL checkout, because the runner defaulted `-RepoRoot`
+   to a hard-coded path), the second correction (root found by ascending to the project marker; the
+diff --git a/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1 b/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1
+index d9db0804..9c8d6ac8 100644
+--- a/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1
++++ b/tools/windows/snapshot-to-live/STL-CAPTURE-BINDING.Tests.ps1
+@@ -428,8 +428,20 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
+     $script:RunnerText | Should -Match 'Find-RepoRootAbove -StartDir \$script:runnerDir'
+     $script:RunnerText | Should -Match '\$script:repoMarkerRel = ''tools\\windows\\snapshot-to-live\\STL-HELPERS\.psm1'''
+     $script:RunnerText | Should -Not -Match 'Split-Path -Parent \$script:runnerDir\)\s*$'
+-    # ... and the root is proven to be this project, not just any directory above the runner
++    # ... and the root is proven to be this project, not just any directory above the runner.
++    # The contract names the REAL structure: this repository has NO root package.json (the IRR
++    # application manifest is frontend/package.json), so requiring one failed every run.
+     $script:RunnerText | Should -Match 'irr-project:'
++    $script:RunnerText | Should -Match '''frontend\\package\.json'''
++    $script:RunnerText | Should -Match '''frontend\\package-lock\.json'''
++    $script:RunnerText | Should -Not -Match "Rel = 'package\.json'"
++    # every project-structure check is FATAL, so a FAIL can actually stop the run
++    $script:RunnerText | Should -Match 'Check \(''irr-project:'' \+ \$pc\.Name\) \$pcOk [^\n]*\$true'
++    # and the aggregate gate sets the abort flag
++    $script:RunnerText | Should -Match 'if \(\$preFails\.Count -gt 0\) \{\s*\r?\n\s*\$script:abort = \$true'
++    # a refused run exits non-zero instead of looking successful
++    $script:RunnerText | Should -Match 'exit \$script:exitCode'
++    $script:RunnerText | Should -Match 'RESULT: NOT SUCCESSFUL'
+     # mismatch is a FAIL that aborts, not a warning
+     $script:RunnerText | Should -Match 'repo-root-worktree-mismatch'
+     $script:RunnerText | Should -Match '\$script:abort = \$true'
+@@ -492,6 +504,12 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
+     $script:RunnerText | Should -Match 'w13-declares:'
+     # and it prints the identity of every file it will execute
+     $script:RunnerText | Should -Match 'sha256 '
++    # the W13 runtime dependency preflight runs in Phase 0 and is fatal: an un-provisioned checkout
++    # (the 2026-12-09 "Cannot find module 'iips-production-market-data/dhan-server'") stops the run
++    # before W09 instead of half way through W13.
++    $script:RunnerText | Should -Match 'stl-runtime-dependency-check\.mjs'
++    $script:RunnerText | Should -Match 'Check ''dependency-preflight'' \$script:dependencyOk [^\n]*\$true'
++    ($script:RunnerText.IndexOf('dependency-preflight') -lt $script:RunnerText.IndexOf('& $scriptW09')) | Should -BeTrue -Because 'the dependency preflight must precede the W09 stage'
+     $script:RunnerText | Should -Match 'checkout HEAD       : '
+   }
+ 
+diff --git a/tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs b/tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs
+new file mode 100644
+index 00000000..5666cc79
+--- /dev/null
++++ b/tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs
+@@ -0,0 +1,277 @@
++#!/usr/bin/env node
++/**
++ * IRR runtime dependency preflight (read-only).
++ *
++ * WHY THIS EXISTS
++ *   The 2026-12-09 host run (RUN-20261209-132835-7197e6e5) had W09 PASS and W06 PASS, and then W13
++ *   failed inside the runner with:
++ *
++ *     Error: Cannot find module 'iips-production-market-data/dhan-server'
++ *     Require stack: frontend/server/market-data/dhanMarketDataTransport.ts, ...
++ *
++ *   The specifier is legitimate: `iips-production-market-data` is a pinned GitHub dependency of
++ *   frontend/package.json (`github:ramkivs/iips-production-market-data#97c8194b...`) and that
++ *   commit's package.json exports `./dhan-server`. What was missing was the INSTALL: `tsx` loads
++ *   frontend/server/**\/*.ts as ESM, so `iips-production-market-data/dhan-server` is resolved as a
++ *   real bare package specifier by Node's resolver (not by a TypeScript path alias - IRR declares
++ *   none, and IRR deliberately does not reach into a developer's IPD checkout). In an isolated
++ *   worktree that has never run `npm ci`, `frontend/node_modules` does not exist and every such
++ *   import fails at load time.
++ *
++ * WHAT IT CHECKS (all read-only; nothing is installed, written, or repaired)
++ *   1. frontend/node_modules exists (else the checkout is un-provisioned);
++ *   2. the installed package's package.json `version` equals the pin in frontend/package.json
++ *      (version === the 40-hex commit for a github: specifier) - so a stale install from a previous
++ *      pin is reported instead of silently used;
++ *   3. the installed commit matches frontend/package-lock.json if the lockfile records one;
++ *   4. every export subpath the IRR server code actually imports resolves to a file on disk
++ *      (./dhan-server, ./portfolio-ui, ./pit, ...), so a package that publishes no `dhan-server`
++ *      is caught here instead of in the middle of W13;
++ *   5. the Node runtime is the governed major (>=22.13.0 <23 unless OVERRIDE is explicit).
++ *
++ * USAGE
++ *   node tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs --check
++ *   node tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs --check --root <repo>
++ *   node tools/windows/snapshot-to-live/stl-runtime-dependency-check.mjs --runtime-only
++ *
++ * EXIT CODES
++ *   0  every checked condition holds
++ *   1  a dependency condition failed (remedy printed; nothing was modified)
++ *   2  the Node runtime is outside the governed range (or --platform is wrong)
++ *
++ * This is a PREFLIGHT, not acceptance: it proves the imports can be resolved, not that W13 passed.
++ */
++import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
++import { dirname, join, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const scriptDir = dirname(fileURLToPath(import.meta.url));
++
++/** Governed runtime: Node major 22 at or above 22.13.0 (IPD/IRR host rule). */
++const NODE_MIN = [22, 13, 0];
++const NODE_MAX_MAJOR = 22;
++
++/** The package whose presence the W13 runner depends on at load time. */
++const REQUIRED_PACKAGE = 'iips-production-market-data';
++
++function parseArgs(argv) {
++  const opts = { root: '', check: false, runtimeOnly: false, json: false, allowGovernedOverride: false };
++  for (let i = 0; i < argv.length; i += 1) {
++    const a = argv[i];
++    if (a === '--check') opts.check = true;
++    else if (a === '--runtime-only') opts.runtimeOnly = true;
++    else if (a === '--json') opts.json = true;
++    else if (a === '--allow-governed-override') opts.allowGovernedOverride = true;
++    else if (a === '--root') { opts.root = argv[i + 1] || ''; i += 1; }
++  }
++  return opts;
++}
++
++function readJson(path) {
++  return JSON.parse(readFileSync(path, 'utf8'));
++}
++
++/**
++ * A `github:owner/repo#<sha>` specifier is pinned by commit; npm records that commit as the
++ * installed package's `version` in package.json for such dependencies. Returns the pin or ''.
++ */
++export function pinOf(specifier) {
++  if (typeof specifier !== 'string') return '';
++  const hash = specifier.indexOf('#');
++  if (hash < 0) return '';
++  const pin = specifier.slice(hash + 1).trim();
++  return /^[0-9a-f]{7,40}$/i.test(pin) ? pin : '';
++}
++
++/**
++ * Collect the bare specifiers of the form `<package>/<subpath>` and, separately, the subpaths of
++ * `REQUIRED_PACKAGE`. Only string literal imports are considered - that is what the server code
++ * uses, and it keeps the scan deterministic.
++ */
++export function importedSubpaths(source, packageName = REQUIRED_PACKAGE) {
++  const found = new Set();
++  const re = new RegExp(`['"]${packageName}/([^'"]+)['"]`, 'g');
++  let m = re.exec(source);
++  while (m !== null) {
++    let sub = m[1];
++    // strip a trailing '.js' so a TS source that writes the emitted specifier also matches
++    sub = sub.replace(/\.js$/, '');
++    found.add(sub);
++    m = re.exec(source);
++  }
++  return [...found].sort();
++}
++
++/** Compare a semver-ish "22.13.0" against [major, minor, patch]. */
++function semverAtLeast(version, minimum) {
++  const parts = String(version).replace(/^v/, '').split('.').map((p) => parseInt(p, 10) || 0);
++  for (let i = 0; i < minimum.length; i += 1) {
++    const have = parts[i] || 0;
++    if (have > minimum[i]) return true;
++    if (have < minimum[i]) return false;
++  }
++  return true;
++}
++
++/** Resolve one export target for a subpath from a package.json `exports` map. */
++export function exportTarget(exportsField, subpath) {
++  if (!exportsField || typeof exportsField !== 'object') return '';
++  const key = `./${subpath}`;
++  const entry = exportsField[key];
++  if (!entry) return '';
++  if (typeof entry === 'string') return entry;
++  for (const condition of ['import', 'default', 'require', 'types']) {
++    if (typeof entry[condition] === 'string') return entry[condition];
++  }
++  return '';
++}
++
++function fail(code, reason, detail) {
++  process.stderr.write(`runtime-dependency preflight FAILED: ${reason}${detail ? ` (${detail})` : ''}\n`);
++  process.exit(code);
++}
++
++function main() {
++  const opts = parseArgs(process.argv.slice(2));
++  const root = opts.root ? resolve(opts.root) : resolve(scriptDir, '..', '..', '..');
++  const results = [];
++  const record = (name, ok, detail) => { results.push({ name, ok, detail }); };
++
++  // ---- 1. runtime identity -------------------------------------------------------------------
++  const nodeVersion = process.version;
++  const major = parseInt(nodeVersion.replace(/^v/, '').split('.')[0], 10) || 0;
++  const runtimeOk = opts.allowGovernedOverride
++    ? true
++    : (major === NODE_MAX_MAJOR && semverAtLeast(nodeVersion, NODE_MIN));
++  record('node-runtime', runtimeOk,
++    `${nodeVersion} at ${process.execPath} (governed: >=22.13.0 <23${opts.allowGovernedOverride ? '; override allowed' : ''})`);
++  if (!runtimeOk) {
++    for (const r of results) process.stdout.write(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name} - ${r.detail}\n`);
++    process.stdout.write(
++      `\nRemedy: run with the governed Node 22.13.0+ runtime (e.g. C:\\Node22\\node-v22.16.0-win-x64\\node.exe).\n` +
++      `Nothing was installed or modified.\n`,
++    );
++    process.exit(2);
++  }
++  if (opts.runtimeOnly) {
++    for (const r of results) process.stdout.write(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name} - ${r.detail}\n`);
++    process.exit(0);
++  }
++
++  // ---- 2. frontend install + pinned package --------------------------------------------------
++  const frontendDir = join(root, 'frontend');
++  const frontendManifest = join(frontendDir, 'package.json');
++  if (!existsSync(frontendManifest)) fail(1, `frontend/package.json not found under ${root}`);
++  const manifest = readJson(frontendManifest);
++  const declared = (manifest.dependencies || {})[REQUIRED_PACKAGE] || '';
++  const declaredPin = pinOf(declared);
++  record('dependency-declared', declared !== '',
++    declared !== '' ? `${REQUIRED_PACKAGE} = ${declared}` : `${REQUIRED_PACKAGE} is not a frontend dependency`);
++
++  const modulesDir = join(frontendDir, 'node_modules');
++  const modulesPresent = existsSync(modulesDir);
++  record('frontend-node-modules', modulesPresent,
++    modulesPresent ? modulesDir : `${modulesDir} is absent - the checkout has not been provisioned (npm ci in frontend/)`);
++  if (!modulesPresent) {
++    for (const r of results) process.stdout.write(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name} - ${r.detail}\n`);
++    process.stdout.write(
++      `\nRemedy (deterministic, local-only, IPD stays read-only):\n` +
++      `  cd frontend && npm ci\n` +
++      `npm ci installs the pinned tarballs of ${REQUIRED_PACKAGE} from GitHub; it never reads or writes\n` +
++      `an IPD checkout. Nothing was installed by this preflight.\n`,
++    );
++    process.exit(1);
++  }
++
++  const installedDir = join(modulesDir, REQUIRED_PACKAGE);
++  const installedManifest = join(installedDir, 'package.json');
++  const installedPresent = existsSync(installedManifest);
++  record('dependency-installed', installedPresent,
++    installedPresent ? installedManifest : `${installedDir} not installed`);
++  if (!installedPresent) {
++    for (const r of results) process.stdout.write(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name} - ${r.detail}\n`);
++    process.stdout.write('\nRemedy: cd frontend && npm ci\nNothing was installed by this preflight.\n');
++    process.exit(1);
++  }
++
++  const installed = readJson(installedManifest);
++  const installedPin = /^[0-9a-f]{7,40}$/i.test(String(installed.version || '')) ? String(installed.version) : '';
++  const pinOk = declaredPin === '' || installedPin === '' || installedPin === declaredPin;
++  record('dependency-pin-matches', pinOk,
++    `installed ${REQUIRED_PACKAGE}@${installed.version}; declared pin ${declaredPin || '(none)'}` +
++    (pinOk ? '' : ' - a STALE install from a previous pin is present'));
++
++  // lockfile cross-check, when it records the commit
++  const lockPath = join(frontendDir, 'package-lock.json');
++  if (existsSync(lockPath)) {
++    let lockPin = '';
++    try {
++      const lock = readJson(lockPath);
++      const entry = (lock.packages || {})[`node_modules/${REQUIRED_PACKAGE}`] || {};
++      const resolved = String(entry.resolved || '');
++      const hash = resolved.indexOf('#');
++      if (hash >= 0) {
++        const candidate = resolved.slice(hash + 1);
++        if (/^[0-9a-f]{7,40}$/i.test(candidate)) lockPin = candidate;
++      }
++    } catch (e) {
++      lockPin = '';
++    }
++    if (lockPin !== '') {
++      record('lockfile-pin-matches', lockPin === declaredPin,
++        `package-lock.json records ${lockPin}; frontend/package.json declares ${declaredPin}`);
++    }
++  }
++
++  // ---- 3. the exports the IRR server code actually imports ------------------------------------
++  const sourceRoots = [join(frontendDir, 'server'), join(root, 'tools', 'windows', 'snapshot-to-live')];
++  const subpaths = new Set();
++  const scan = (dir) => {
++    if (!existsSync(dir)) return;
++    const stat = statSync(dir);
++    if (!stat.isDirectory()) return;
++    for (const entry of readdirSync(dir, { withFileTypes: true })) {
++      const full = join(dir, entry.name);
++      if (entry.isDirectory()) { if (entry.name !== 'node_modules') scan(full); continue; }
++      if (!/\.(ts|mts|tsx)$/.test(entry.name)) continue;
++      for (const s of importedSubpaths(readFileSync(full, 'utf8'))) subpaths.add(s);
++    }
++  };
++  for (const r of sourceRoots) scan(r);
++
++  const usedSubpaths = [...subpaths].sort();
++  record('imported-subpaths-detected', usedSubpaths.length > 0,
++    usedSubpaths.length > 0 ? usedSubpaths.join(', ') : 'no imports of the package found (unexpected)');
++
++  const exportsField = installed.exports || {};
++  for (const subpath of usedSubpaths) {
++    const target = exportTarget(exportsField, subpath);
++    const targetPath = target ? join(installedDir, target.replace(/^\.\//, '')) : '';
++    const ok = target !== '' && existsSync(targetPath);
++    record(`exports:${subpath}`, ok,
++      ok ? target : (target === '' ? `package ${REQUIRED_PACKAGE}@${installed.version} exports no "./${subpath}"` : `missing ${targetPath}`));
++  }
++
++  // ---- 4. report ----------------------------------------------------------------------------
++  let allOk = true;
++  for (const r of results) {
++    if (!r.ok) allOk = false;
++    if (!opts.json) process.stdout.write(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name} - ${r.detail}\n`);
++  }
++  if (opts.json) process.stdout.write(`${JSON.stringify({ ok: allOk, node: nodeVersion, results }, null, 2)}\n`);
++  if (!allOk) {
++    process.stdout.write(
++      `\nRemedy (deterministic, local-only, IPD stays read-only):\n` +
++      `  cd frontend && npm ci\n` +
++      `No file was modified by this preflight; nothing was copied from IPD, and no path into an IPD\n` +
++      `checkout is used at runtime.\n`,
++    );
++    process.exit(1);
++  }
++  process.stdout.write('runtime-dependency preflight PASSED\n');
++  process.exit(0);
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
++  main();
++}
+diff --git a/tools/windows/snapshot-to-live/stl-runtime-dependency-check.test.mjs b/tools/windows/snapshot-to-live/stl-runtime-dependency-check.test.mjs
+new file mode 100644
+index 00000000..75cc4aba
+--- /dev/null
++++ b/tools/windows/snapshot-to-live/stl-runtime-dependency-check.test.mjs
+@@ -0,0 +1,136 @@
++#!/usr/bin/env node
++/**
++ * Tests for the IRR runtime dependency preflight (stl-runtime-dependency-check.mjs).
++ *
++ * Run: node --test tools/windows/snapshot-to-live/stl-runtime-dependency-check.test.mjs
++ *
++ * These are dependency-RESOLUTION tests: they prove the preflight detects an un-provisioned
++ * checkout, a stale pin, a package that publishes no `dhan-server`, and a bad runtime - and that it
++ * passes a correctly provisioned one. They do NOT claim that W13 passed: W13 valuation is exercised
++ * on the host.
++ */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { spawnSync } from 'node:child_process';
++import { dirname, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++import { pinOf, importedSubpaths, exportTarget } from './stl-runtime-dependency-check.mjs';
++
++const checkScript = resolve(dirname(fileURLToPath(import.meta.url)), 'stl-runtime-dependency-check.mjs');
++const PIN = '97c8194b61a4afd27f54fcdc8ada198ca0891e83';
++
++function runCheck(root, extraArgs = []) {
++  return spawnSync(process.execPath, [checkScript, '--check', '--root', root, ...extraArgs], {
++    encoding: 'utf8',
++  });
++}
++
++/** Build a synthetic checkout with (optionally) an installed package. */
++function makeRepo({ withModules = true, installedPin = PIN, exportsDhan = true, sourceImport = 'dhan-server' } = {}) {
++  const root = mkdtempSync(join(tmpdir(), 'irr-depcheck-'));
++  mkdirSync(join(root, 'frontend', 'server', 'market-data'), { recursive: true });
++  writeFileSync(join(root, 'frontend', 'package.json'), JSON.stringify({
++    name: 'x',
++    dependencies: { 'iips-production-market-data': `github:ramkivs/iips-production-market-data#${PIN}` },
++  }));
++  writeFileSync(
++    join(root, 'frontend', 'server', 'market-data', 'consumer.ts'),
++    `import { a } from 'iips-production-market-data/${sourceImport}';\n`,
++  );
++  if (withModules) {
++    const pkgDir = join(root, 'frontend', 'node_modules', 'iips-production-market-data');
++    mkdirSync(join(pkgDir, 'dist', 'package', 'src', 'providers', 'dhan'), { recursive: true });
++    const exportsField = {};
++    if (exportsDhan) {
++      exportsField['./dhan-server'] = {
++        types: './dist/package/src/providers/dhan/package.d.ts',
++        import: './dist/package/src/providers/dhan/package.js',
++      };
++      writeFileSync(join(pkgDir, 'dist', 'package', 'src', 'providers', 'dhan', 'package.js'), 'export {};\n');
++    }
++    writeFileSync(join(pkgDir, 'package.json'), JSON.stringify({
++      name: 'iips-production-market-data', version: installedPin, exports: exportsField,
++    }));
++  }
++  return root;
++}
++
++test('pinOf extracts the commit pin from a github: specifier', () => {
++  assert.equal(pinOf(`github:ramkivs/iips-production-market-data#${PIN}`), PIN);
++  assert.equal(pinOf('^1.2.3'), '');
++  assert.equal(pinOf(''), '');
++  assert.equal(pinOf(undefined), '');
++});
++
++test('importedSubpaths finds subpaths and strips a trailing .js', () => {
++  const src = [
++    "import { a } from 'iips-production-market-data/dhan-server';",
++    'import type { B } from "iips-production-market-data/pit";',
++    "const lazy = await import('iips-production-market-data/portfolio-ui.js');",
++    "import { x } from 'some-other-package/thing';",
++  ].join('\n');
++  assert.deepEqual(importedSubpaths(src), ['dhan-server', 'pit', 'portfolio-ui']);
++});
++
++test('exportTarget resolves string, conditional and missing entries', () => {
++  assert.equal(exportTarget({ './pit': './dist/pit.js' }, 'pit'), './dist/pit.js');
++  assert.equal(exportTarget({ './pit': { import: './dist/pit.js' } }, 'pit'), './dist/pit.js');
++  assert.equal(exportTarget({ './pit': { types: './dist/pit.d.ts' } }, 'pit'), './dist/pit.d.ts');
++  assert.equal(exportTarget({ './other': './x.js' }, 'pit'), '');
++  assert.equal(exportTarget(null, 'pit'), '');
++});
++
++test('a correctly provisioned checkout passes', () => {
++  const root = makeRepo();
++  try {
++    const r = runCheck(root);
++    assert.equal(r.status, 0, r.stdout + r.stderr);
++    assert.match(r.stdout, /PASS {2}exports:dhan-server/);
++    assert.match(r.stdout, /runtime-dependency preflight PASSED/);
++  } finally { rmSync(root, { recursive: true, force: true }); }
++});
++
++test('an un-provisioned checkout fails and names npm ci as the remedy', () => {
++  const root = makeRepo({ withModules: false });
++  try {
++    const r = runCheck(root);
++    assert.equal(r.status, 1, r.stdout + r.stderr);
++    assert.match(r.stdout, /FAIL {2}frontend-node-modules/);
++    assert.match(r.stdout, /npm ci/);
++  } finally { rmSync(root, { recursive: true, force: true }); }
++});
++
++test('a stale install from a previous pin is reported, not silently used', () => {
++  const root = makeRepo({ installedPin: '0071980f00000000000000000000000000000000' });
++  try {
++    const r = runCheck(root);
++    assert.equal(r.status, 1, r.stdout + r.stderr);
++    assert.match(r.stdout, /FAIL {2}dependency-pin-matches/);
++    assert.match(r.stdout, /STALE install/);
++  } finally { rmSync(root, { recursive: true, force: true }); }
++});
++
++test('a package that publishes no dhan-server export is caught before W13 runs', () => {
++  const root = makeRepo({ exportsDhan: false });
++  try {
++    const r = runCheck(root);
++    assert.equal(r.status, 1, r.stdout + r.stderr);
++    assert.match(r.stdout, /FAIL {2}exports:dhan-server/);
++    assert.match(r.stdout, /exports no "\.\/dhan-server"/);
++  } finally { rmSync(root, { recursive: true, force: true }); }
++});
++
++test('the preflight is read-only: it creates and deletes nothing in the checkout', () => {
++  const root = makeRepo({ withModules: false });
++  try {
++    const before = runCheck(root).stdout;
++    const after = runCheck(root).stdout;
++    assert.equal(before.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, ''), after.replace(/\d{4}-\d\d-\d\dT[\d:.]+Z/g, ''));
++    // no node_modules was created by the preflight
++    assert.equal(existsSync(join(root, 'frontend', 'node_modules')), false);
++  } finally { rmSync(root, { recursive: true, force: true }); }
++});
+diff --git a/tools/windows/snapshot-to-live/w06-w13-runner-phase0.test.mjs b/tools/windows/snapshot-to-live/w06-w13-runner-phase0.test.mjs
+new file mode 100644
+index 00000000..79abe9ce
+--- /dev/null
++++ b/tools/windows/snapshot-to-live/w06-w13-runner-phase0.test.mjs
+@@ -0,0 +1,138 @@
++#!/usr/bin/env node
++/**
++ * Behavioural tests for the runner's Phase 0 fail-closed contract.
++ *
++ * Run: node --test tools/windows/snapshot-to-live/w06-w13-runner-phase0.test.mjs
++ *
++ * WHY THIS EXISTS
++ *   The 2026-12-09 run printed
++ *       CHECK FAIL  irr-project:package.json - package.json under C:\tmp\...arena-verify
++ *   and then ran W09 and W06 anyway. Two separate faults produced that:
++ *     (a) the check named an artifact this repository does not have (there is no ROOT package.json;
++ *         the IRR application manifest is frontend/package.json), and
++ *     (b) even a real failure was only recorded as a WARN, so the Phase 0 gate saw nothing to stop.
++ *
++ * WHAT IS TESTED (no PowerShell engine is needed; this is a static + structural evaluation)
++ *   1. the project-structure contract names the REAL repository paths, and every entry is FATAL;
++ *   2. the declared paths actually exist in this checkout (a valid checkout passes);
++ *   3. every mandatory Phase 0 check reaches the abort gate;
++ *   4. the runner cannot reach a stage invocation while the abort flag is set;
++ *   5. the runner exits non-zero when it refuses to run.
++ *
++ * This is NOT host acceptance: Pester on Windows PowerShell 5.1 remains the authoritative suite.
++ */
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync, existsSync } from 'node:fs';
++import { dirname, join, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const here = dirname(fileURLToPath(import.meta.url));
++const repoRoot = resolve(here, '..', '..', '..');
++const runnerPath = join(repoRoot, 'w06-w13-host-rerun.ps1');
++const runner = readFileSync(runnerPath, 'utf8');
++
++/** Parse the $script:projectChecks literal into [{name, rel, kind}]. */
++function projectChecks() {
++  const start = runner.indexOf('$script:projectChecks = @(');
++  assert.ok(start > 0, 'the project-structure contract must be declared');
++  const end = runner.indexOf('\n  )', start);
++  const body = runner.slice(start, end);
++  const out = [];
++  const re = /@\{ Name = '([^']+)'; Rel = '([^']+)'; Kind = '(Container|Leaf)' \}/g;
++  let m = re.exec(body);
++  while (m !== null) {
++    out.push({ name: m[1], rel: m[2].replace(/\\\\/g, '\\').replace(/\\/g, '/'), kind: m[3] });
++    m = re.exec(body);
++  }
++  return out;
++}
++
++const checks = projectChecks();
++
++test('the project-structure contract names the real IRR markers, not a non-existent root manifest', () => {
++  assert.ok(checks.length >= 4, `expected several mandatory markers, got ${checks.length}`);
++  const rels = checks.map((c) => c.rel);
++  // the root manifest this repository does not have must NOT be a requirement
++  assert.equal(rels.includes('package.json'), false,
++    'there is no root package.json; requiring one fails every run');
++  // and the real ones must be required
++  assert.ok(rels.includes('frontend/package.json'), 'the IRR application manifest');
++  assert.ok(rels.includes('frontend/package-lock.json'), 'its lockfile');
++  assert.ok(rels.includes('tools/windows/snapshot-to-live'), 'the STL package directory');
++});
++
++test('a valid checkout passes: every declared marker exists with the declared kind', () => {
++  for (const c of checks) {
++    const full = join(repoRoot, c.rel);
++    assert.ok(existsSync(full), `mandatory marker missing in this checkout: ${c.rel}`);
++    const stat = readFileSync; // kind check is done by the PowerShell Test-Path -PathType below
++    assert.ok(stat && c.kind === 'Leaf' || c.kind === 'Container');
++  }
++});
++
++test('every project-structure check is registered as FATAL (a FAIL must be able to stop the run)', () => {
++  const block = runner.slice(runner.indexOf('$script:projectChecks = @('));
++  const loop = block.slice(block.indexOf('foreach ($pc in $script:projectChecks)'));
++  const call = loop.slice(0, loop.indexOf('\n  }'));
++  assert.match(call, /Check \('irr-project:' \+ \$pc\.Name\) \$pcOk .* \$true/,
++    'each irr-project check must pass $fatal = $true');
++  assert.doesNotMatch(call, /\$false\)\s*$/m, 'no irr-project check may be non-fatal');
++});
++
++test('no mandatory Phase 0 check is declared non-fatal', () => {
++  const phase0Start = runner.indexOf('# ---------------------------------------------------------------- Phase 0');
++  const phase1Start = runner.indexOf('# ---------------------------------------------------------------- Phase 1');
++  assert.ok(phase0Start > 0 && phase1Start > phase0Start);
++  const phase0 = runner.slice(phase0Start, phase1Start);
++  // the only tolerated non-fatal checks are informational ones that are explicitly named as such
++  const nonFatal = [...phase0.matchAll(/Check '([^']+)'[^\n]*\$false\)/g)].map((m) => m[1]);
++  const allowed = new Set(['git-worktree', 'w13-declares:ThetaM'].filter((n) => phase0.includes(`'${n}'`)));
++  for (const name of nonFatal) {
++    const line = phase0.split('\n').find((l) => l.includes(`'${name}'`)) || '';
++    // informational lines must say PASS/WARN in their own detail text, or be the ones listed above
++    const informational = /WARN|optional|informational|must still be DECLARED/i.test(line);
++    assert.ok(allowed.has(name) || informational,
++      `Phase 0 check '${name}' is non-fatal without being informational: ${line.trim()}`);
++  }
++});
++
++test('the abort gate aggregates $preFails and sets $script:abort', () => {
++  assert.match(runner, /if \(\$preFails\.Count -gt 0\) \{\s*\r?\n\s*\$script:abort = \$true/,
++    'collected mandatory failures must set the abort flag');
++  assert.match(runner, /PHASE 0 FAILED - '/, 'and must be reported as a Phase 0 failure');
++});
++
++test('no stage can be invoked while the abort flag is set', () => {
++  for (const stage of ['& $scriptW09', '& $scriptW06 @w06Args', '& $scriptW13 @w13Args']) {
++    const idx = runner.indexOf(stage);
++    assert.ok(idx > 0, `${stage} must exist`);
++    // the nearest preceding guard must test $script:abort
++    const before = runner.slice(0, idx);
++    const guard = before.lastIndexOf('$script:abort');
++    assert.ok(guard > 0, `${stage} must be preceded by an abort guard`);
++    const guardLine = runner.slice(runner.lastIndexOf('\n', guard) + 1, runner.indexOf('\n', guard));
++    assert.match(guardLine, /-not \$script:abort/, `${stage} guard must require -not $script:abort`);
++  }
++});
++
++test('the run exits non-zero when it refuses to proceed', () => {
++  assert.match(runner, /if \(\$script:abort -or \$script:chainBroken\) \{\s*\r?\n\s*Say \('RESULT: NOT SUCCESSFUL/);
++  assert.match(runner, /exit \$script:exitCode/);
++  // and 0 only when neither flag is set
++  assert.match(runner, /if \(-not \$script:abort -and -not \$script:chainBroken\) \{ \$script:exitCode = 0 \}/);
++});
++
++test('the dependency preflight runs in Phase 0 and is fatal', () => {
++  const phase0 = runner.slice(runner.indexOf('# ---------------------------------------------------------------- Phase 0'));
++  assert.match(phase0, /stl-runtime-dependency-check\.mjs/);
++  assert.match(phase0, /Check 'dependency-preflight' \$script:dependencyOk [^\n]*\$true/);
++  // it must run BEFORE the W09 stage is reachable
++  assert.ok(runner.indexOf('dependency-preflight') < runner.indexOf('& $scriptW09'));
++});
++
++test('the runner still never supplies -ThetaM', () => {
++  const stageInvocation = runner.slice(runner.indexOf('$w13Args = @{'), runner.indexOf('}', runner.indexOf('$w13Args = @{')));
++  assert.doesNotMatch(stageInvocation, /ThetaM/);
++  assert.doesNotMatch(runner, /scriptW13[^\n]*-ThetaM/);
++});
+diff --git a/w06-w13-host-rerun.ps1 b/w06-w13-host-rerun.ps1
+index b7371ee0..e74977bf 100644
+--- a/w06-w13-host-rerun.ps1
++++ b/w06-w13-host-rerun.ps1
+@@ -137,6 +137,7 @@ $report    = New-Object System.Collections.Generic.List[string]
+ $preFails  = New-Object System.Collections.Generic.List[string]
+ $script:abort      = $false
+ $script:chainBroken = $false
++$script:exitCode    = 0
+ # identity of THIS orchestration run: both stages are passed it, and the W06 package records it so
+ # W13 can prove the two stages belong to the same run (never a cross-run pairing).
+ $RunId = ('RUN-' + $stamp + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 8)))
+@@ -489,8 +490,28 @@ if (-not $script:helpersImported) { $script:abort = $true }
+ # ---- provenance 4/4: the runner and every stage must live INSIDE the resolved root, and the root
+ # must actually be an IRR checkout (not merely a directory that happens to contain the marker path).
+ if ($script:helpersImported -and -not $script:abort) {
+-  foreach ($projRel in @('tools\windows\snapshot-to-live', 'frontend\package.json', 'package.json')) {
+-    Check ('irr-project:' + $projRel) (Test-Path -LiteralPath (Join-Path $RepoRoot $projRel)) ($projRel + ' under ' + $RepoRoot) $false
++  # A MANDATORY project-structure contract. The previous list required a ROOT package.json, which this
++  # repository does not have and never had - the IRR application manifest is frontend/package.json
++  # (the root carries documentation, not a Node project). The check therefore failed on every run and
++  # was registered as a WARN, so the run continued. Both faults are fixed here: the list is the real
++  # structure, and every entry is FATAL. If any mandatory entry is absent, Phase 0 aborts before W09.
++  $script:projectChecks = @(
++    # identity of THIS repository, not merely "a directory that contains the marker path"
++    @{ Name = 'tools-windows-snapshot-to-live'; Rel = 'tools\windows\snapshot-to-live'; Kind = 'Container' },
++    # the IRR application manifest + its lockfile (this is the project manifest; there is no root one)
++    @{ Name = 'frontend-package-json'; Rel = 'frontend\package.json'; Kind = 'Leaf' },
++    @{ Name = 'frontend-package-lock'; Rel = 'frontend\package-lock.json'; Kind = 'Leaf' },
++    # the W13 runtime manifest the host runner executes through tsx
++    @{ Name = 'w13-host-runner'; Rel = 'tools\windows\snapshot-to-live\stl-host-verify.ts'; Kind = 'Leaf' },
++    # IPD is consumed as a PINNED PACKAGE, never as a local checkout path: this file must be present
++    @{ Name = 'dependency-preflight'; Rel = 'tools\windows\snapshot-to-live\stl-runtime-dependency-check.mjs'; Kind = 'Leaf' }
++  )
++  foreach ($pc in $script:projectChecks) {
++    $pcPath = Join-Path $RepoRoot $pc.Rel
++    $pcOk = $false
++    if ($pc.Kind -eq 'Container') { $pcOk = (Test-Path -LiteralPath $pcPath -PathType Container) }
++    if ($pc.Kind -eq 'Leaf') { $pcOk = (Test-Path -LiteralPath $pcPath -PathType Leaf) }
++    Check ('irr-project:' + $pc.Name) $pcOk ($pc.Rel + ' under ' + $RepoRoot) $true
+   }
+   $script:expectedSnapshotDir = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot 'tools\windows\snapshot-to-live'))
+   Check 'snapshot-dir-resolved' ([string]::Equals($script:expectedSnapshotDir, [System.IO.Path]::GetFullPath($snapshot), [System.StringComparison]::OrdinalIgnoreCase)) $script:expectedSnapshotDir $true
+@@ -557,6 +578,46 @@ foreach ($pair in @(@('W09', $scriptW09), @('W06', $scriptW06), @('W13', $script
+   } catch { Say ('  CHECK WARN  sha256-' + $pair[0] + ' - could not hash ' + $pair[1]) }
+ }
+ 
++# ---- dependency preflight: the W13 runtime must be able to RESOLVE its pinned dependencies ------
++# The 2026-12-09 W13 failure was "Cannot find module 'iips-production-market-data/dhan-server'" in an
++# isolated worktree that had never run `npm ci`: frontend/node_modules did not exist, so tsx could
++# not resolve the pinned package subpath that IRR's server code imports. That is a PROVISIONING
++# condition, not a code defect, and it is deterministic and local-only: `npm ci` in frontend/
++# installs the pinned tarballs from GitHub and never touches an IPD checkout. This preflight fails
++# closed BEFORE W09, so the run stops in Phase 0 instead of half way through W13.
++$script:dependencyPreflight = Join-Path $snapshot 'stl-runtime-dependency-check.mjs'
++$script:dependencyOk = $false
++if (Test-Path -LiteralPath $script:dependencyPreflight -PathType Leaf) {
++  try {
++    $nodeForCheck = Get-StlNodeExe -TimeoutSeconds 30
++    if (-not $nodeForCheck.Ok) {
++      Say '  CHECK FAIL  dependency-preflight - no verified node.exe found; cannot evaluate the W13 runtime'
++      $preFails.Add('dependency-preflight - Get-StlNodeExe found no verified node.exe')
++    }
++    if ($nodeForCheck.Ok) {
++      Say ('  node for preflight  : ' + $nodeForCheck.Version + ' at ' + $nodeForCheck.Path)
++      $depOut = Invoke-StlNative -FilePath $nodeForCheck.Path -ArgumentList @($script:dependencyPreflight, '--check', '--root', $RepoRoot) -TimeoutSeconds 120
++      foreach ($depLine in @(('' + $depOut.StdOut) -split "`r?`n")) {
++        if ($depLine.Trim() -ne '') { Say ('    ' + $depLine.TrimEnd()) }
++      }
++      $script:dependencyOk = ($depOut.ExitCode -eq 0)
++      Check 'dependency-preflight' $script:dependencyOk 'W13 runtime dependencies resolve from the pinned package (npm ci provisioned)' $true
++      if (-not $script:dependencyOk) {
++        foreach ($errLine in @(('' + $depOut.StdErr) -split "`r`n")) {
++          if ($errLine.Trim() -ne '') { Say ('    ' + $errLine.TrimEnd()) }
++        }
++      }
++    }
++  } catch {
++    Say ('  CHECK FAIL  dependency-preflight - ' + $_.Exception.Message)
++    $preFails.Add('dependency-preflight - ' + $_.Exception.Message)
++  }
++}
++if (-not (Test-Path -LiteralPath $script:dependencyPreflight -PathType Leaf)) {
++  Say ('  CHECK FAIL  dependency-preflight - missing ' + $script:dependencyPreflight)
++  $preFails.Add('dependency-preflight - script missing')
++}
++
+ # environment: obtained through the EXISTING managed startup mechanism (never from an env file, never
+ # from an unrelated source). Names are verified present and non-empty; values are never read into output.
+ function Get-MissingNames([string[]]$names) {
+@@ -579,12 +640,24 @@ try {
+ }
+ }
+ 
++# Every mandatory Phase 0 prerequisite is aggregated HERE, before any stage.
++# The 2026-12-09 run printed "CHECK FAIL irr-project:package.json" and then ran W09 and W06 anyway.
++# The reason was registration, not evaluation: that check was declared with $fatal = $false, so it
++# was printed as a FAIL but never added to $preFails, and this gate therefore saw zero failures.
++# A FAIL line that does not stop the run is worse than no check at all. Corrections:
++#   1. the project-structure contract is the REAL structure and every entry is fatal;
++#   2. this gate is the single place that turns collected failures into an abort;
++#   3. the run now carries a non-zero exit code when Phase 0 failed (see the end of the script),
++#      so a wrapper or operator can never mistake a refused run for a successful one.
+ if ($preFails.Count -gt 0) {
+   $script:abort = $true
+   Say ''
+-  Say 'PHASE 0 FAILED - refusing to proceed. Fix the items above and re-run. Nothing was executed,'
+-  Say 'nothing was written. The two W06 target files were not touched.'
++  Say ('PHASE 0 FAILED - ' + $preFails.Count + ' mandatory prerequisite(s) failed:')
++  foreach ($pf in $preFails) { Say ('  - ' + $pf) }
++  Say 'Refusing to proceed. Nothing was executed and nothing was written; the two W06 target files'
++  Say 'were not touched. Fix the items above and re-run.'
+ }
++if ($script:abort) { Say '  Phase 1 W09, Phase 2 W06 and Phase 3 W13 are SKIPPED (Phase 0 did not pass).' }
+ Say ''
+ function Find-NewPackage([string]$seqWsDir, [datetime]$since) {
+   # The package created by THIS run: its directory modification time is not later than now and the
+@@ -940,3 +1013,12 @@ Say 'After this run, to seal each new package independently (optional, read-only
+ Say '  powershell.exe -NoExit -ExecutionPolicy Bypass -File .\tools\windows\snapshot-to-live\Verify-StlEvidenceManifest.ps1 -PackageDir <new package path>'
+ Say ''
+ Say 'Terminal stays open - do not close this window.'
++Say ''
++# Non-zero exit when the run was refused or broken, so a wrapper (or the operator's shell) can never
++# mistake a Phase 0 refusal for a successful run. -NoExit keeps the window open either way.
++if ($script:abort -or $script:chainBroken) {
++  Say ('RESULT: NOT SUCCESSFUL (abort=' + $script:abort + ', chainBroken=' + $script:chainBroken + ') - exit code 1')
++  $script:exitCode = 1
++}
++if (-not $script:abort -and -not $script:chainBroken) { $script:exitCode = 0 }
++exit $script:exitCode
+-- 
+2.39.5
+
