@@ -180,7 +180,12 @@ const summaryR = doc.match(/\| 🔴 RED \| \*\*(\d+)\*\*/);
 if (!summaryR || Number(summaryR[1]) !== csvCounts.R) fail('document summary RED count does not match the tables');
 
 console.log('W10 required-input reconciliation check');
-console.log(`  registry: 116 REQUIRED · ${required.length - blocked.length} authorised · ${blocked.length} blocked (9 UNMAPPED + 12 CONFLICT)`);
+// The per-status breakdown is derived, not literal: the previous hard-coded "(9 UNMAPPED + 12 CONFLICT)" was a
+// pre-W11-DB snapshot that had survived several tranches and no longer summed to the blocked total, so the line
+// read "14 blocked (9 UNMAPPED + 12 CONFLICT)". A count that disagrees with itself is a reporting defect.
+const blockedUnmapped = blocked.filter((r) => r.status === 'UNMAPPED').length;
+const blockedConflict = blocked.filter((r) => r.status === 'CONFLICT').length;
+console.log(`  registry: 116 REQUIRED · ${required.length - blocked.length} authorised · ${blocked.length} blocked (${blockedUnmapped} UNMAPPED + ${blockedConflict} CONFLICT)`);
 console.log(`  clean engines: ${clean.join(', ')}`);
 console.log(`  csv:      ${csvRows.length} rows · G ${csvCounts.G} / A ${csvCounts.A} / R ${csvCounts.R}`);
 console.log(`  document: ${tableRows.length} table rows · G ${docGreen} / A ${docAmber} / R ${docRed}`);
