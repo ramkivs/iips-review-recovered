@@ -61,13 +61,21 @@ function makeResolvedHoldingItem(params: {
   readonly series?: string;
   readonly active?: boolean;
   readonly portfolioRevision?: number;
+  /**
+   * The listing's governed series, when the stored D114 series is an owner-accepted variant of it.
+   * ASKAUTOLTD stores `ISIN:INE491J01022:B` while the governed listing is the NSE `EQ` listing
+   * `IN:NSE:ASKAUTOLTD:EQ:EQUITY`; the resolver then reports `seriesVariantUsed: "B"`.
+   */
+  readonly listingSeries?: string;
+  readonly seriesVariantUsed?: string;
 }): Record<string, unknown> {
   const portfolioId = params.portfolioId ?? TARGET_PORTFOLIO_ID;
   const exchange = params.exchange ?? 'NSE';
   const series = params.series ?? 'EQ';
   const issuerId = `IN:EQISIN:${params.isin}`;
   const canonicalSecurityId = `IN:ISIN:${params.isin}`;
-  const listingId = `IN:${exchange}:${params.symbol}:${series}:EQUITY`;
+  const listingSeries = params.listingSeries ?? series;
+  const listingId = `IN:${exchange}:${params.symbol}:${listingSeries}:EQUITY`;
   const d114SecurityId = `ISIN:${params.isin}:${series}`;
 
   return {
@@ -99,6 +107,9 @@ function makeResolvedHoldingItem(params: {
       issuerId,
       securityId: canonicalSecurityId,
       listingId,
+      ...(params.seriesVariantUsed === undefined
+        ? {}
+        : { seriesVariantUsed: params.seriesVariantUsed }),
       candidates: [
         {
           issuerId,
@@ -1069,6 +1080,161 @@ describe('W-06 Coverage-to-W-06 identity handoff and observation runner', () => 
     expect(outcome.summary.freshnessCalls).toBe(1);
     expect(outcome.summary.rows).toHaveLength(65);
     expect(outcome.summary.rows.filter((r) => r.category === 'IDENTITY_UNRESOLVED')).toHaveLength(64);
+
     expect(outcome.summary.rows.find((r) => r.rowId === 'holding:DHAN_PORTFOLIO:0001')?.identityReason).toBe('ISIN_NOT_IN_ROSTER');
+  });
+
+  /*
+   * REGRESSION (2026-12-09 observation run: 64/65 resolved, ASKAUTOLTD IDENTITY_UNRESOLVED).
+   *
+   * ASKAUTOLTD's broker capture stores the BSE group-B series, `ISIN:INE491J01022:B`, while the
+   * governed listing the resolver binds is the NSE `EQ` listing `IN:NSE:ASKAUTOLTD:EQ:EQUITY`, reached
+   * through the owner-accepted D5 treatment that declares `seriesVariants: ["B"]` on that listing.
+   * The resolver reports the accepted match as `binding.seriesVariantUsed`.
+   *
+   * The adapter used to compare the stored series to `listing.series` alone and then pass
+   * `listing.series` into the canonical D01 coherence check against the stored `securityId` — so a
+   * row the governed identity model had explicitly RESOLVED collapsed to `identityResolved: false`.
+   * That is the whole of the 64/65 signature; the resolver, the route and W-06's own gate were sound.
+   */
+  describe('accepted series variants (ASKAUTOLTD D5 treatment)', () => {
+    function makeAskItem(overrides: { listingSeries?: string; seriesVariantUsed?: string } = {}) {
+      return makeResolvedHoldingItem({
+        observationId: 'holding:DHAN_PORTFOLIO:0006',
+        companyId: 'EQ_ASKAUTOLTD_IN',
+        symbol: 'ASKAUTOLTD',
+        isin: 'INE491J01022',
+        exchange: 'NSE',
+        series: 'B',
+        listingSeries: overrides.listingSeries ?? 'EQ',
+        seriesVariantUsed: overrides.seriesVariantUsed ?? 'B',
+      });
+    }
+
+    it('resolves ASKAUTOLTD when the stored :B series is the listing\'s accepted variant', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAskItem()] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+
+      expect(projected.rows).toHaveLength(1);
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(true);
+      // governed listing drives the venue; the stored D114 identity is never rewritten
+      expect(row.exchangeSegment).toBe('NSE_EQ');
+      expect(row.securityId).toBe('ISIN:INE491J01022:B');
+      expect(row.diagnostics?.identityState).toBe('RESOLVED');
+      expect(row.diagnostics?.identityDetail).toBeNull();
+      expect(row.diagnostics?.listingId).toBe('IN:NSE:ASKAUTOLTD:EQ:EQUITY');
+    });
+
+    it('keeps the plain EQ path resolving unchanged (no variant reported)', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAgiCoverageItem()] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      expect(projected.rows[0]?.identityResolved).toBe(true);
+      expect(projected.rows[0]?.securityId).toBe('ISIN:INE415A01038:EQ');
+      expect(projected.rows[0]?.exchangeSegment).toBe('NSE_EQ');
+    });
+
+    // --- fail-closed: a variant is only honoured when the resolver reports it AND it matches storage ---
+
+    it('does NOT resolve a stored variant series when the resolver reported no accepted variant', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAskItem({ seriesVariantUsed: '' })] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+      expect(row.exchangeSegment).toBeNull();
+      expect(row.diagnostics?.identityDetail).toContain(
+        'contradicts resolved binding.listingId series',
+      );
+    });
+
+    it('does NOT resolve when the accepted variant disagrees with the stored series', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAskItem({ seriesVariantUsed: 'X' })] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.diagnostics?.identityDetail).toContain(
+        'is neither the resolved listing series (EQ) nor the accepted series variant (X)',
+      );
+    });
+
+    it('does NOT resolve an arbitrary unaccepted series (no wildcard variant admission)', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>)['securityIdentity.series'] = 'ZZ';
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.diagnostics?.identityDetail).toContain(
+        'is neither the resolved listing series (EQ) nor the accepted series variant (B)',
+      );
+    });
+
+    it('still fails the canonical D01 coherence check when the stored ISIN contradicts the binding', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>)['securityIdentity.isin'] = 'INE999999A10';
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.diagnostics?.identityDetail).toContain(
+        'contradicts resolved binding.securityId',
+      );
+    });
+
+    it('still fails when the stored securityId series is malformed (variant path is not a bypass)', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>)['securityIdentity.securityId'] = 'ISIN:INE491J01022';
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+    });
+
+    it('still blocks an explicitly inactive variant row from any quote/freshness call', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>).active = false;
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      expect(projected.rows).toHaveLength(1);
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+      expect(row.exchangeSegment).toBeNull();
+      expect(row.diagnostics?.identityDetail).toContain('inactive');
+    });
   });
 });

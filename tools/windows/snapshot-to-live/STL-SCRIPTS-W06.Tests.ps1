@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Seven static W06 contract tests, all derived from the actual W06 script source. This file is
+  Eight static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (7 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (8 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -180,5 +180,44 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (7 static tests)
     $text | Should -Match 'Properties\[''data''\]' -Because 'the current route wraps the body in data'
     $text | Should -Match 'data\.verdict|verdict.*resolved|fverdictSrc' -Because 'the verdict is resolved from the unwrapped envelope'
     $text | Should -Not -Match 'if \(\$null -ne \$fj\.verdict\)' -Because 'top-level verdict never exists on the current envelope'
+  }
+
+  <#
+    W06-12 - accepted series variants (ASKAUTOLTD D5 treatment), the 2026-12-09 regression.
+
+    ASKAUTOLTD's broker capture stores the BSE group-B series, ISIN:INE491J01022:B, while the
+    governed listing the resolver binds is the NSE EQ listing IN:NSE:ASKAUTOLTD:EQ:EQUITY, reached
+    through the owner-accepted D5 treatment that declares seriesVariants: ["B"] on that listing.
+    The resolver reports the accepted match in binding.seriesVariantUsed.
+
+    This is a STATIC source contract over the IRR-side handoff adapter
+    (frontend/server/market-data/w06CoverageHandoff.ts), not over the .ps1: W06 itself was sound.
+    The adapter is what collapsed the row to identityResolved:false, by comparing the stored series
+    to the listing series alone and by feeding listing.series into the canonical D01 coherence
+    check against the stored securityId. The admission stays exactly the resolver's own: the stored
+    series is accepted only when it equals the listing series or equals the reported accepted
+    variant; nothing is inferred and no series is rewritten.
+  #>
+  It 'W06-12: a stored series is admitted only as the resolved listing series or the resolver-reported accepted variant (ASKAUTOLTD D5)' {
+    $adapter = Join-Path (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))) 'frontend/server/market-data/w06CoverageHandoff.ts'
+    Test-Path -LiteralPath $adapter | Should -BeTrue -Because 'the W06 handoff adapter is the site of the series admission rule'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $adapter | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+
+    $text | Should -Match 'acceptedVariant' -Because 'the resolver-reported accepted variant is read explicitly'
+    $text | Should -Match 'seriesVariantUsed' -Because 'the accepted variant comes from the resolver resolution record'
+    $text | Should -Match 'acceptedVariant !== storedSeries' -Because 'the variant is honoured only when it EQUALS the stored series (no wildcard admission)'
+    $text | Should -Not -Match 'listing\.seriesVariants' -Because 'the adapter never re-derives the listing map seriesVariants; the resolver already adjudicated'
+    # The admission must stay generic: the exception is never identified by symbol or ISIN.
+    $text | Should -Not -Match 'symbol === ''ASKAUTOLTD''' -Because 'the exception is not identified by symbol'
+    $text | Should -Not -Match 'isin === ''INE491J01022''' -Because 'the exception is not identified by ISIN'
+    $text | Should -Not -Match 'rowId === ''holding:DHAN_PORTFOLIO:0006''' -Because 'the exception is not identified by row position'
+
+    # the canonical D01 coherence check must key on the STORED series, not the listing series
+    $text | Should -Match 'storedSeriesForD01' -Because 'the D01 coherence check compares against the series inside storedSecurityId'
+    $text | Should -Not -Match 'series: listing\.series,' -Because 'passing listing.series made an accepted :B variant fail the 3-tuple check'
+
+    # fail-closed behaviour is preserved: an unexplainable series still yields an explicit reason
+    $text | Should -Match 'contradicts resolved binding\.listingId series' -Because 'the rejection keeps an explicit unresolved reason'
   }
 }
