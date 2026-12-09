@@ -151,3 +151,36 @@ evidence checks should track, not a mechanical repair. That belongs to a follow-
 to a merge-readiness change made under this authorisation.
 
 Nothing in this record was achieved by editing a test to pass, and no frozen artifact was touched.
+
+---
+
+## 6. Final PR review record — 2026-12-10
+
+Reviewed head: `c1f0c01c`, against base `main` (`7a445763`).
+
+| # | Check | Result |
+|---|---|---|
+| 1 | Commit history preserved, no rewrite | PASS — 8 commits reachable (`315e25e8`, `fd843ac1`, `7a445763`, `6beca04c`, four repairs); no force-push |
+| 2 | Main's content preserved | PASS — all **314** main sections present, **0 lost**, by whitespace-insensitive body probe |
+| 3 | Duplicate tracker section ids | PASS — 412 sections, **0 duplicates**, max `§16.526` |
+| 4 | Unresolved references / conflict markers | PASS — marker count **0** in tracker, `inputs.ts`, `types.ts` |
+| 5 | Migration preserved | PASS — `§16.498–§16.526` present, 24/24; live next-free `§16.527` |
+| 6 | Revision 9 unchanged | PASS — 0-byte diff vs `6beca04c`; digest `20c1240f…` |
+| 7 | Revision 10 correct | PASS — reproduces from live code (`c98868bf…`), 24 entries, **0** hash disagreements |
+| 8 | Supersession chain | PASS — rev8→rev7, rev9→rev8, rev10→rev9 all cite the predecessor digest exactly |
+| 9 | Protected evidence untouched | PASS — `evidence/` diff vs `6beca04c` = **0 files**; vs base, 94 files, **all `A` additions, 0 modifications, 0 deletions** |
+| 10 | Fabricated / stale digests | PASS — of 118 new-vs-main tracker digests, **118 corroborated by a committed artifact**, 0 tracker-only |
+| 11 | TypeScript | PASS — `tsc --noEmit` exit 0 |
+| 12 | Whitespace check | PASS — `git diff --check 7a445763...HEAD` exit 0 |
+| 13 | S4-R3 | PASS — 10/10, and 10/10 from a different checkout path |
+| 14 | A13 | PASS — `np12-n4` 51/51 |
+| 15 | W11 gates | PASS — dc 95 / dd 174 / de 104 |
+| 16 | Roster lint | PASS |
+| 17 | Investment suite | 2450 tests / 2449 pass / 0 fail / 1 skipped |
+| 18 | Regression suite | 855 / 849 pass / **6 fail** — all six pre-existing, bisected to `45c032a4` (§4.1) |
+| 19 | Scope of repair commits | PASS — 1, 2, 1, 10 and 1 files respectively; no unrelated change |
+| 20 | PR #727 isolation | PASS — untouched at `9a5a9afb`; its `.ci/check-iips-*.mjs` absent here |
+
+**Review verdict: no material defect found.** The only outstanding failures are the six pre-existing
+guard-suite assertions of §5, which are recorded, explained and deferred — not waived, and not
+described as harmless.
