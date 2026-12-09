@@ -109,6 +109,10 @@ npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 --capture-e
   locations, inputs, prerequisites, runtime requirements, startup, basic checks, execution,
   scripts, expected output, evidence capture, validation, result classification, downstream
   impact, unsuccessful-evidence consequences).
+- `17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md` — why W13 reported
+  `Cannot find module 'iips-production-market-data/dhan-server'` (an un-provisioned `frontend/`
+  in the isolated worktree, plus a Node outside the governed major), the read-only dependency
+  preflight that now gates Phase 0, and the corrected fatal project-structure contract.
 - `16-RUNNER-PROVENANCE-W06-PARAMETER-2026-12-09.md` — why the host run's W06 rejected
   `-CaptureDirectory` (it executed the ORIGINAL checkout, because the runner defaulted `-RepoRoot`
   to a hard-coded path), the second correction (root found by ascending to the project marker; the
