@@ -102,6 +102,44 @@ bound to *which* capture the identities came from, but it does not read that cap
 owner-bound rows. `exactCaptureContentsRead = $false` is recorded in
 `output\w06-capture-binding.json` and the local-only file is never opened, printed or copied.
 
+## 4a. Second host attempt: fixed-depth root and a missing helper import
+
+That correction still had two defects, both visible in the next host transcript:
+
+```
+runner directory : C:\tmp\iips-review-recovered-arena-verify
+repository root  : C:\tmp   (resolved from: runner-location)
+checkout HEAD    : UNKNOWN
+...
+The term 'Test-StlPathUnder' is not recognized as the name of a cmdlet, function, script file...
+```
+
+**Fixed depth.** The runner lives *directly* in the repository root, so its own directory **is** the
+root. The code still did `Split-Path -Parent $script:runnerDir` — a fixed one-level ascent — giving
+`C:\tmp`. Resolution now **ascends until it finds the project marker**
+`tools\windows\snapshot-to-live\STL-HELPERS.psm1`: no fixed depth, no literal checkout path, and a
+runner copied under `tools\` or `scripts\host\` still resolves. No marker → empty root →
+`repo-root-not-found` → abort.
+
+**Missing import.** The runner contained **no `Import-Module` at all**. It called
+`Test-StlPathUnder` in Phase 0 and the capture helpers in Phases 1–2, relying on whatever
+`STL-HELPERS` was ambient in the session — here the *original* checkout's module, which predates
+`Test-StlPathUnder`. That is also the same mechanism that let a pre-correction W06 run. The module
+is now imported from the **resolved** root, after resolution and before the first helper call,
+after removing any ambient `STL-HELPERS`, and then verified: `helpers-source` must equal the
+resolved file and `Get-Command` must resolve all four helpers (`helper-available:<name>`).
+Module missing, import failing, or a helper absent → abort before any stage.
+
+**Silent `UNKNOWN`.** HEAD was read inside a try/catch that set `'UNKNOWN'` plus a WARN and carried
+on. Now `git -C <resolved root> rev-parse HEAD` / `--abbrev-ref HEAD` / `--is-inside-work-tree` are
+run against the resolved root, a **full 40-character SHA-1** and a real worktree are required as
+fatal checks, the branch is printed, and failure aborts with *"A run whose provenance cannot be
+stated is not allowed to start."*
+
+Phase 0 order is now enforced: root resolution (no helpers used) → git identity + IRR project
+structure → helper import and availability → runner and stage containment (`inside-root:*`) →
+stage parameter preflight → per-stage SHA-256.
+
 ## 5. Verification performed here
 
 | Check | Result |
@@ -113,8 +151,8 @@ owner-bound rows. `exactCaptureContentsRead = $false` is recorded in
 | `git diff --check` | clean |
 | Pester on Windows | **not run here — no PowerShell runtime in the authoring environment** |
 
-Test count: `STL-CAPTURE-BINDING.Tests.ps1` goes from 38 to 43 `It`s (43 named checks, all
-contiguous), i.e. **103 → 108** for the four-file suite. New coverage:
+Test count: `STL-CAPTURE-BINDING.Tests.ps1` goes from 38 to **45** `It`s, i.e. **103 → 110** for the
+four-file suite. New coverage:
 
 - `BIND-18a` runner root provenance + mismatch abort + stage containment
 - `BIND-18b` stage parameter preflight
@@ -122,6 +160,9 @@ contiguous), i.e. **103 → 108** for the four-file suite. New coverage:
 - `BIND-33a` W13 refuses a different run id, a missing run id, or independent discovery
 - `BIND-1a` regression for the real nested layout `w11-dep1-capture-20261209T130302Z-8cd9b797`
 - `BIND-23`/`BIND-24` extended to the run-id and W09-package re-verification
+- `BIND-18c` helper import ordering and availability (checked from the import offset, mechanically)
+- `BIND-18d` real git worktree + full 40-char HEAD required; no `UNKNOWN` fallback; branch printed
+- `BIND-18a` rewritten from the old fixed-depth assertions to the marker-ascending contract
 
 ## 6. What this page does NOT claim
 
@@ -147,8 +188,36 @@ Then, with the managed-startup window open (IPD daemon on 127.0.0.1:8791, IRR AP
 powershell.exe -NoExit -ExecutionPolicy Bypass -File .\w06-w13-host-rerun.ps1
 ```
 
-Do **not** pass `-RepoRoot` unless you intend to run a different checkout's runner — it is now
+Run Windows Pester first (§8), and only then the rerun. Do **not** pass `-RepoRoot` unless you
+intend to run a different checkout's runner — it is now
 refused when it disagrees with the runner's own location. The first lines printed must show
 `runner path` / `RepoRoot (resolved from: runner-location)` / `checkout HEAD` matching this
 worktree, plus `w06-declares:CaptureDirectory  CHECK PASS`. If `repo-root-worktree-mismatch` or any
 `w06-declares:` FAIL appears, stop: nothing was executed.
+
+## 8. Windows validation before the next rerun
+
+From `C:\tmp\iips-review-recovered-arena-verify\tools\windows\snapshot-to-live`:
+
+```
+powershell.exe -NoExit -ExecutionPolicy Bypass -Command "Invoke-Pester -Path .\STL-CAPTURE-BINDING.Tests.ps1,.\STL-SCRIPTS.Tests.ps1,.\STL-SCRIPTS-W06.Tests.ps1,.\STL-MANAGED-ENV.Tests.ps1 -Output Detailed"
+```
+
+Required: **110 total, 110 passed, 0 failed, 0 skipped**, no `BeforeAll/AfterAll` failure. Only after
+that, and from the worktree root, run `.\w06-w13-host-rerun.ps1` with no `-RepoRoot`.
+
+Expected first lines of the rerun (all before W09):
+
+```
+runner path         : C:\tmp\iips-review-recovered-arena-verify\w06-w13-host-rerun.ps1
+runner directory    : C:\tmp\iips-review-recovered-arena-verify
+repository root     : C:\tmp\iips-review-recovered-arena-verify   (resolved from: runner-location)
+checkout branch     : <branch>
+checkout HEAD       : <40 hex characters>
+  CHECK PASS  helpers-import - STL-HELPERS imported from ...\tools\windows\snapshot-to-live\STL-HELPERS.psm1
+  CHECK PASS  helper-available:Test-StlPathUnder - exported by ...
+```
+
+If `repository root` is anything but the worktree, or `checkout HEAD` is not 40 hex characters, or
+any `helper-available:` line is missing/FAIL, the run aborts before W09 — stop and report the
+transcript; do not retry with `-RepoRoot`.
