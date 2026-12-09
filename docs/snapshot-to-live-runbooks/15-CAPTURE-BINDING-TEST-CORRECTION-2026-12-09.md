@@ -108,6 +108,44 @@ $w13Args = @{ EvidenceRoot; IrrRoot; IpdRoot; CaptureDirectory; CaptureExactPath
 So the test was right and the evaluator was wrong: it attributed BIND-27's loop to the current
 assertion's target file. Fixed in the evaluator (target-file mapping), not in the test.
 
+## 3a. Second host run: 89/14 — the fixture factory was created in the wrong phase
+
+The corrected file was run on the host and returned `103 total, 89 passed, 14 failed` with a
+`BeforeAll/AfterAll` failure in `Same-run binding record`. Ten of the failures were one error:
+
+```
+RuntimeException: The expression after '&' in a pipeline element produced an object that was not
+valid. It must result in a command name, a script block, or a CommandInfo object.
+   BIND-1 (120), BIND-3 (145), BIND-4 (155), BIND-7 (181), BIND-8a (193), BIND-8 (208),
+   BIND-9 (229), BIND-10 (240), BIND-11 (249), Same-run setup (274)
+```
+
+Cause: the fixture factory had been moved to **file scope** (`$script:NewCaptureFixture = { … }`).
+A file-scope assignment is evaluated during Pester's **Discovery** phase. The `$script:` scope an
+`It` block sees is the **Run**-phase script scope, which never received that variable, so
+`& $script:NewCaptureFixture` got `$null`.
+
+The same run explains the other half of the picture: the static-contract tests that had been failing
+before started passing, because the top-level `BeforeAll` (Run phase) *does* publish `$script:`
+state to `It` blocks. One phase mistake, both symptoms.
+
+`STL-SCRIPTS-W16.Tests.ps1` works because it builds `$script:NewReport` **inside** `BeforeAll`.
+That is the form now used here.
+
+### Also fixed, all test-harness only
+
+| Item | Change |
+| --- | --- |
+| Factory creation | moved into the top-level `BeforeAll`, guarded by an `-isnot [scriptblock]` throw and a create-and-remove probe fixture, so a future move back to file scope fails **once**, loudly |
+| Module provenance | imported by absolute path with `-Force -DisableNameChecking`; `BIND-1` asserts `StlModule.Path` equals `$script:HelpersPath`, so a stale `STL-HELPERS` on `PSModulePath` cannot be tested silently |
+| `$PSScriptRoot` in `It` | not relied on — the path is captured in `BeforeAll` |
+| Cleanup | per-`Describe` and guarded by `Test-Path`; `W09` no longer depends on a process-wide env var; no file-scope `AfterAll` runs after a thrown `BeforeAll` |
+| Fixture JSON | the local-only fixture was written as `'{"note":"…"}'`; PowerShell has **no backslash escapes**, so the file held literal `\"` and was invalid JSON while BIND-13 computed a real SHA-256 over it. Now built with `ConvertTo-Json` |
+
+No test was added, removed, skipped or converted to static-only: still 38 `It`s (103 across the four
+files), all `BIND-1 … BIND-35`, `BIND-31a` and `BIND-32` intact, and the exact-capture marker
+confidentiality checks unchanged.
+
 ## 4. Verification actually performed here
 
 | Check | Result |
