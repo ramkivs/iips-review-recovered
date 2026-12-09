@@ -163,3 +163,26 @@ export {
   type LeakFinding,
   type ParsedExternalReference,
 } from './externalArchive';
+
+/* W11-EG — the sector-neutral evidence envelope (see `evidenceEnvelope.ts`). */
+export {
+  EVIDENCE_ENVELOPE_SCHEMA,
+  ENVELOPE_STATES,
+  SECTOR_ACCEPTANCE,
+  SECTOR_ADAPTERS,
+  adapterFor,
+  describeSectorReadiness,
+  validateEvidenceEnvelope,
+  type EnvelopeCode,
+  type EnvelopeEvaluation,
+  type EnvelopeFinding,
+  type EnvelopeObservation,
+  type EnvelopePeriod,
+  type EnvelopeSeverity,
+  type EnvelopeSource,
+  type EnvelopeState,
+  type EvidenceEnvelope,
+  type SectorAcceptance,
+  type SectorEvidenceAdapter,
+  type SectorReadiness,
+} from './evidenceEnvelope';
