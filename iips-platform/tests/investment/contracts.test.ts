@@ -259,3 +259,68 @@ describe('operating metrics', () => {
     assert.equal(OPERATING_METRICS.HM_REVPAR.sector, 'Hospitality');
   });
 });
+
+/**
+ * W11-ET — `IM-007` metric-contract documentation (D-1).
+ *
+ * Authority: `PHASEA-IMPL-G3-INSURANCE-IM007-CONTRACT-DOC`, action
+ * `IRR-W11-G3-INSURANCE-IM007-CONTRACT-2026-12-08`, implementing `W11-ES` §10.3 decision D-1.
+ *
+ * These assertions pin a LIMITATION, not a control and not a business rule.
+ *
+ * `IM_EXPENSE_RATIO_PCT` is `(Operating expenses + commission) ÷ gross written premium × 100`. A zero
+ * gross written premium leaves the ratio UNDEFINED — not zero. But the record carries the quotient, not
+ * its terms: gross written premium is evaluated by the operator before entry and is not a field on
+ * `OperatingMetricRecord`. The platform therefore cannot observe the denominator and cannot refuse it.
+ *
+ * The only honest remedies available at this layer are (a) state the limitation in the publishing
+ * contract and (b) pin its current shape so it cannot drift silently. Both are done below.
+ *
+ * Assertions 6 and 7 assert that the record layer ACCEPTS 0 and -5. That is a statement of the CURRENT
+ * TECHNICAL LIMITATION. It is NOT an approval of 0 as a valid business input: a zero-GWP ratio is
+ * undefined, and the correct submission is no record at all, which surfaces as MISSING and blocks.
+ */
+describe('W11-ET — IM_EXPENSE_RATIO_PCT denominator-limitation documentation', () => {
+  const meta = OPERATING_METRICS.IM_EXPENSE_RATIO_PCT;
+
+  test('W11-ET-1 the definition states the undefined zero-GWP case', () => {
+    assert.match(meta.definition, /zero gross written premium leaves the ratio undefined/i);
+  });
+
+  test('W11-ET-2 the definition states the required MISSING submission and forbids substituting 0', () => {
+    assert.match(meta.definition, /must be entered as MISSING, never as 0/i);
+  });
+
+  test('W11-ET-3 the definition states the platform cannot observe the denominator', () => {
+    assert.match(meta.definition, /cannot observe it and cannot refuse it/i);
+  });
+
+  test('W11-ET-4 the definition carries an explicit non-enforcement disclaimer', () => {
+    // This assertion exists so the disclaimer cannot be quietly deleted and the clause misread as a control.
+    assert.match(meta.definition, /documents a limitation; it is not an enforced control/i);
+  });
+
+  test('W11-ET-5 the range remains (null, null) — D-9 policy is not drifted by documentation', () => {
+    assert.deepEqual(meta.range, { min: null, max: null });
+    // The other declared fields are untouched by this instrument.
+    assert.equal(meta.unit, 'PERCENT');
+    assert.equal(meta.sector, 'Insurance');
+    assert.equal(meta.minimumSourceClass, 'OPERATOR_ENTERED');
+  });
+
+  test('W11-ET-6 LIMITATION REGRESSION: the record layer still accepts 0 — this does NOT approve 0', () => {
+    // A zero here is a limitation of the record contract, not a valid expense ratio. If a future change
+    // adds a lower bound that rejects 0, this test fails and forces that change to be reviewed as a
+    // contract change rather than slipped in silently. See the block comment above.
+    assert.deepEqual(validateMetricValue('IM_EXPENSE_RATIO_PCT', 0, 'PERCENT'), []);
+  });
+
+  test('W11-ET-7 LIMITATION REGRESSION: the record layer has no lower bound for negatives', () => {
+    // The v3 engine refuses negative IM-007 separately (invalid-negative IM-007). The record layer does
+    // not, because no range is claimed. Asserted so the split is documented rather than assumed.
+    assert.deepEqual(validateMetricValue('IM_EXPENSE_RATIO_PCT', -5, 'PERCENT'), []);
+    // Non-finite values ARE refused at the record layer — the one numeric guard that does hold.
+    assert.equal(validateMetricValue('IM_EXPENSE_RATIO_PCT', Number.NaN, 'PERCENT')[0]?.code, 'MISSING_VALUE');
+    assert.equal(validateMetricValue('IM_EXPENSE_RATIO_PCT', Number.POSITIVE_INFINITY, 'PERCENT')[0]?.code, 'MISSING_VALUE');
+  });
+});
