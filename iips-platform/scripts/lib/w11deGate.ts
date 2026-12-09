@@ -36,6 +36,7 @@ import {
   buildPinManifestCurrentV6,
   buildPinManifestCurrentV7,
   buildPinManifestCurrentV8,
+  buildPinManifestCurrentV9,
   buildScoreLadder,
   SCORE_INSTRUMENT,
   EVIDENCE_DATE,
@@ -562,9 +563,9 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    /* W11-EN: the live generation is Revision 8. Revision 7 stays frozen in its own directory. */
-    const committed = JSON.parse(read('docs/integration/artifacts/w11-en-2026-12-08/v3-a13-pin-manifest-rev8.json'));
-    const fresh = buildPinManifestCurrentV8();
+    /* W11-EQ: the live generation is Revision 9. Revision 8 stays frozen in its own directory. */
+    const committed = JSON.parse(read('docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json'));
+    const fresh = buildPinManifestCurrentV9();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -865,10 +866,10 @@ export function digestOf(body: unknown): string {
 
 export function buildVerificationGate() {
   const acceptance = buildAcceptanceEvidence();
-  /* W11-EN: the gate binds to the live pin-manifest generation, now Revision 8 (21 paths). The manifest's
-   * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — even
-   * when, as here, no path is added and only content moves. */
-  const manifest = buildPinManifestCurrentV8();
+  /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
+   * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
+   * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
+  const manifest = buildPinManifestCurrentV9();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 

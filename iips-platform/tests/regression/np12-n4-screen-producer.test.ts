@@ -1260,7 +1260,7 @@ const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS))
  * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
 const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
-const A13_W11_A13_V3_MANIFEST_REVISION = 8;  // W11-EN: Revision 8 re-pins the Energy v3 files for fcfYield
+const A13_W11_A13_V3_MANIFEST_REVISION = 9;  // W11-EQ: Revision 9 ADDS the three Insurance v3 files (21 -> 24)
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
@@ -1299,6 +1299,15 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts': 'bc76ee26cc6f317b2cb67deaadc96ab2ce363b17',
   'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts': '7d2069806e38ff6c483f598f9a043c4d3cbff0d4',
   'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json': 'f717759a9be24af7233533fea2def4a17967c7ae',
+  // W11-EQ / G-3.Insurance (PHASEA-IMPL-G3-INSURANCE-IM007-V3, 2026-12-08): Revision 9 ADDS the Insurance
+  // v3.0.0 generation for `IM-007` only. Three additive files; no existing pin moved. This is the first
+  // membership change since Revision 6 — Revision 7 and Revision 8 were content-only.
+  'iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV3.ts':
+    '41795a6976848a7ab23b986669dc00bd3267f3c4',
+  'iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts':
+    '67e0a5278e387092a3442a61fd98c10481be80d1',
+  'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json':
+    'e6caf8c02997cfabdfa2c28ec510754bb85deead',
 });
 const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
@@ -1340,8 +1349,8 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
-  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 8, 'Revision 8 re-pins the G-3.Energy v3.0.0 files for fcfYield (W11-EN); a new revision is a governance event');
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 21, 'PA-W11-A13-V3-MANIFEST Revision 8 pins exactly 21 A-only v3.0.0 files — Revision 7\'s 21, unchanged in membership; W11-EN is a content-only revision');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 9, 'Revision 9 admits the G-3.Insurance v3.0.0 files for IM-007 (W11-EQ); a new revision is a governance event');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 24, 'PA-W11-A13-V3-MANIFEST Revision 9 pins exactly 24 A-only v3.0.0 files — Revision 8\'s 21 plus the three Insurance files; the first membership change since Revision 6');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

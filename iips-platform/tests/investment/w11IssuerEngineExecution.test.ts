@@ -559,8 +559,9 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     // Batch 5 rows: 21 (9 UNMAPPED + 12 CONFLICT). W11-DO (G-3.Materials) resolved MM-004 and MM-008 -> 19,
     // and W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001: 19 -> 18. W11-ED resolved utilities peRatio
     // (17), W11-EL resolved energy roce + evEbitda, and W11-EN resolved energy fcfYield (2026-12-08), so the
-    // published limitation is now 14 (7 UNMAPPED + 7 CONFLICT).
-    assert.ok(report.limitations.some((line) => /14 required inputs lack authorised sources/.test(line)));
+    // published limitation is now 14 (7 UNMAPPED + 7 CONFLICT). W11-EQ resolved insurance IM-007, so it is
+    // 13 (6 UNMAPPED + 7 CONFLICT).
+    assert.ok(report.limitations.some((line) => /13 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {

@@ -311,7 +311,10 @@ describe('G-3.Materials — scope containment', () => {
 
   test('every other sector HOLD row is still where W11-DN left it', () => {
     const stillHeld: readonly (readonly [string, string, string])[] = [
-      ['sector.insurance', 'IM-007', 'UNMAPPED'],
+      // W11-EQ (G-3.Insurance, 2026-12-08) moved insurance IM-007 to MAPPED under `PHASEA-IMPL-G3-
+      // INSURANCE-IM007-V3`; it stays here as an explicit assertion that the row did not silently return
+      // to UNMAPPED. G-3.Insurance is now complete.
+      ['sector.insurance', 'IM-007', 'MAPPED'],
       // W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001 to MAPPED; it is no longer held.
       // It stays in this list as an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.capital-markets', 'CM-001', 'MAPPED'],

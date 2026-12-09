@@ -50,18 +50,17 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **65** | 56% |
+| 🟢 GREEN | **66** | 57% |
 | 🟡 AMBER | **37** | 32% |
-| 🔴 RED | **14** | 12% |
+| 🔴 RED | **13** | 11% |
 | **Total** | **116** | 100% |
 
-**Blocked inputs:** 14 — matching the registry (`7 UNMAPPED + 7 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
+**Blocked inputs:** 13 — matching the registry (`6 UNMAPPED + 7 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 
 | Engine | RED input IDs |
 | :--- | :--- |
-| Insurance (`IES-007`) | `IM-007` |
 | Capital Markets (`IES-008`) | `CM-001` |
 | Hospitality (`IES-010`) | `demandQualityMix` |
 | Utilities (`IES-012`) | `peRatio` |
@@ -109,7 +108,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Engine | IES | Required | 🟢 | 🟡 | 🔴 | Structural blockers |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | `sector.banking` | `IES-006` | 8 | 8 | 0 | 0 | 0 |
-| `sector.insurance` | `IES-007` | 6 | 5 | 0 | 1 | 1 |
+| `sector.insurance` | `IES-007` | 6 | 6 | 0 | 0 | 0 |
 | `sector.capital-markets` | `IES-008` | 5 | 3 | 1 | 1 | 1 |
 | `sector.healthcare` | `IES-009` | 5 | 2 | 3 | 0 | 0 |
 | `sector.hospitality` | `IES-010` | 10 | 6 | 3 | 1 | 1 |
@@ -121,7 +120,7 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 0 | 6 | 4 | 4 |
-| **Total** | | **116** | **65** | **37** | **14** | **14** |
+| **Total** | | **116** | **66** | **37** | **13** | **13** |
 
 Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
 
@@ -186,7 +185,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 7 | `BM-014` | CET-1 ratio | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:769` · `operatingMetrics.ts:BM_CET1` · `resolve.ts` | w10map · w10qual · w11exec · banking-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 8 | `BM-015` | Capital adequacy ratio | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:784` · `operatingMetrics.ts:BM_CAR` · `resolve.ts` | w10map · w10qual · w11exec · banking-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 
-### 4.2 `sector.insurance` — Insurance (`IES-007`): 6 required · 🟢 5 · 🟡 0 · 🔴 1
+### 4.2 `sector.insurance` — Insurance (`IES-007`): 6 required · 🟢 6 · 🟡 0 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -195,7 +194,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 11 | `IM-003` | Annualised premium equivalent | UNMAPPED → MAPPED | PA 001 `APPROVE`; Batch 2 | `mapping.ts:2128` · `operatingMetrics.ts:IM_APE` · `resolve.ts` | w10map · w10qual · w11exec · insurance-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 12 | `IM-004` | Value of new business | CONFLICT → MAPPED | PA 002 `APPROVE`; Batch 2 | `mapping.ts:2156` · `operatingMetrics.ts:IM_VNB` · `resolve.ts` | w10map · w10qual · w11exec · insurance-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 13 | `IM-005` | Persistency | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2184` · `operatingMetrics.ts:IM_PERSISTENCY` · `resolve.ts` | w10map · w10qual · w11exec · insurance-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 14 | `IM-007` | Expense ratio | UNMAPPED → UNMAPPED | PA 003 `HOLD`; Batch 5 (HOLD) | `mapping.ts:2213` (no source) | w10map · w10qual · w11exec · insurance-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 003 HOLD; `PA-PH-A-07` approved `IM_EXPENSE_RATIO_PCT` (policy only). Implement the contract + mapping under a v3 grant. |
+| 14 | `IM-007` | Expense ratio | UNMAPPED → MAPPED | G-3.Insurance `PHASEA-IMPL-G3-INSURANCE-IM007-V3` (bands enumerated by `PA-W11-SCORE-07`) | `mapping.ts:2260` · `operatingMetrics.ts:IM_EXPENSE_RATIO_PCT` · `InsuranceScoreEngineV3` + `insurance-calibration-3.0.0.json` | w10map · w10qual · w11exec · insurance-acceptance · g3-insurance-im007 | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing targeted suite; the row itself has no open blocker. | None at the contract layer. Engine is `PENDING_VERIFICATION` and uncertified; awaits an admitted issuer dataset. |
 
 ### 4.3 `sector.capital-markets` — Capital Markets (`IES-008`): 5 required · 🟢 3 · 🟡 1 · 🔴 1
 

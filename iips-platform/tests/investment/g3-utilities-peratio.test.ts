@@ -344,7 +344,9 @@ describe('G-3.Utilities — mapping row and scope', () => {
 
   test('every other sector HOLD row is still where W11-EB left it', () => {
     const stillHeld: readonly (readonly [string, string, string])[] = [
-      ['sector.insurance', 'IM-007', 'UNMAPPED'],
+      // W11-EQ (G-3.Insurance, 2026-12-08) moved insurance IM-007 to MAPPED; it stays here as an explicit
+      // assertion that the row did not silently return to UNMAPPED. G-3.Insurance is now complete.
+      ['sector.insurance', 'IM-007', 'MAPPED'],
       ['sector.capital-markets', 'CM-001', 'MAPPED'],
       // W11-EL moved energy roce and evEbitda to DERIVED; W11-EN then moved fcfYield. All three stay here as
       // explicit assertions that none silently returned to CONFLICT. G-3.Energy is now complete.

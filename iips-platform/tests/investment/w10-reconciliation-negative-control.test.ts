@@ -27,7 +27,7 @@ const REPO = resolve(__dirname, '../../..');
 const SCRIPT = resolve(REPO, 'iips-platform/scripts/w10-reconciliation-check.ts');
 const DOC = resolve(REPO, 'docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md');
 
-const ORIGINAL_SENTENCE = '**Blocked inputs:** 14 — matching the registry (`7 UNMAPPED + 7 CONFLICT`) and the regenerated W10 matrix.';
+const ORIGINAL_SENTENCE = '**Blocked inputs:** 13 — matching the registry (`6 UNMAPPED + 7 CONFLICT`) and the regenerated W10 matrix.';
 
 /** Run the checker with an arbitrary `--doc` (and optionally `--csv`) path. */
 function run(docPath?: string, csvPath?: string): { status: number | null; stdout: string; stderr: string } {
@@ -57,11 +57,11 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
   test('a wrong blocked total is rejected', () => {
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-total-'));
     try {
-      // 15 is wrong even though the breakdown still sums to itself.
-      const path = docWithSentence('**Blocked inputs:** 15 — matching the registry (`7 UNMAPPED + 8 CONFLICT`) and the regenerated W10 matrix.', dir);
+      // 14 is wrong even though the breakdown still sums to itself (6 + 8 = 14).
+      const path = docWithSentence('**Blocked inputs:** 14 — matching the registry (`6 UNMAPPED + 8 CONFLICT`) and the regenerated W10 matrix.', dir);
       const result = run(path);
       assert.equal(result.status, 1, 'an incorrect total must be rejected');
-      assert.ok(result.stderr.includes('document blocked-input sentence says 15'), result.stderr);
+      assert.ok(result.stderr.includes('document blocked-input sentence says 14'), result.stderr);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -70,10 +70,10 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
   test('a wrong UNMAPPED count is rejected', () => {
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-unmapped-'));
     try {
-      const path = docWithSentence('**Blocked inputs:** 14 — matching the registry (`6 UNMAPPED + 8 CONFLICT`) and the regenerated W10 matrix.', dir);
+      const path = docWithSentence('**Blocked inputs:** 13 — matching the registry (`5 UNMAPPED + 8 CONFLICT`) and the regenerated W10 matrix.', dir);
       const result = run(path);
       assert.equal(result.status, 1, 'an incorrect UNMAPPED count must be rejected');
-      assert.ok(result.stderr.includes('sentence says 6 UNMAPPED'), result.stderr);
+      assert.ok(result.stderr.includes('sentence says 5 UNMAPPED'), result.stderr);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
@@ -82,18 +82,24 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
   test('a wrong CONFLICT count is rejected', () => {
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-conflict-'));
     try {
-      const path = docWithSentence('**Blocked inputs:** 14 — matching the registry (`8 UNMAPPED + 6 CONFLICT`) and the regenerated W10 matrix.', dir);
+      // 8 + 5 = 13, so the total and the internal arithmetic are both self-consistent and only the
+      // two category counts are wrong. The CONFLICT half is named; the UNMAPPED half is wrong too
+      // here (8 vs 6) so it is also named — the disjoint case is pinned in the next test.
+      const path = docWithSentence('**Blocked inputs:** 13 — matching the registry (`8 UNMAPPED + 5 CONFLICT`) and the regenerated W10 matrix.', dir);
       const result = run(path);
       assert.equal(result.status, 1, 'an incorrect CONFLICT count must be rejected');
-      assert.ok(result.stderr.includes('sentence says 6 CONFLICT'), result.stderr);
+      assert.ok(result.stderr.includes('sentence says 5 CONFLICT'), result.stderr);
+      assert.ok(result.stderr.includes('sentence says 8 UNMAPPED'), result.stderr);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   });
 
-  test('the historical drift — 18 as "7 UNMAPPED + 11 CONFLICT" — is rejected on both components', () => {
+  test('the historical drift — 18 as "7 UNMAPPED + 11 CONFLICT" — is rejected on every component', () => {
     // This is the exact sentence that was committed for two tranches. It is the regression this
-    // whole check exists to prevent, so it is pinned verbatim rather than approximated.
+    // whole check exists to prevent, so it is pinned verbatim rather than approximated. It drifted
+    // from a registry of 14 (7 + 7); the registry is now 13 (6 + 7) after W11-EQ, so all three of
+    // this sentence's figures are stale and all three must be named.
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-historic-'));
     try {
       const path = docWithSentence('**Blocked inputs:** 18 — matching the registry (`7 UNMAPPED + 11 CONFLICT`) and the regenerated W10 matrix.', dir);
@@ -101,21 +107,39 @@ describe('W10 reconciliation — the blocked-input sentence is validated', () =>
       assert.equal(result.status, 1, 'the historical stale sentence must be rejected');
       assert.ok(result.stderr.includes('sentence says 18'), result.stderr);
       assert.ok(result.stderr.includes('sentence says 11 CONFLICT'), result.stderr);
-      // The UNMAPPED half was correct at 7, so it must NOT be reported as wrong — a checker that
-      // flags everything on a partial drift is no more useful than one that flags nothing.
-      assert.equal(result.stderr.includes('sentence says 7 UNMAPPED'), false, 'only the drifted components should be named');
+      assert.ok(result.stderr.includes('sentence says 7 UNMAPPED'), result.stderr);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test('only the drifted category is named when the other category is correct', () => {
+    // 6 + 8 = 14, so this is internally consistent; the total is then rejected on its own. What this
+    // pins is that a correct UNMAPPED half is NOT reported: a checker that flags every component on
+    // any drift is no more useful than one that flags nothing.
+    const dir = mkdtempSync(join(tmpdir(), 'w10-recon-disjoint-'));
+    try {
+      const path = docWithSentence('**Blocked inputs:** 14 — matching the registry (`6 UNMAPPED + 8 CONFLICT`) and the regenerated W10 matrix.', dir);
+      const result = run(path);
+      assert.equal(result.status, 1, 'the wrong total must be rejected');
+      assert.ok(result.stderr.includes('sentence says 8 CONFLICT'), result.stderr);
+      assert.equal(
+        result.stderr.includes('sentence says 6 UNMAPPED'),
+        false,
+        'the UNMAPPED half is correct at 6 and must not be named',
+      );
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   });
 
   test('a self-inconsistent breakdown is rejected even when the total is right', () => {
-    // 7 + 6 = 13 != 14. The total matches what the registry says, so this can only be caught by the
+    // 6 + 6 = 12 != 13. The total matches what the registry says, so this can only be caught by the
     // internal-arithmetic rule; it proves the two rules are independent rather than one shadowing
     // the other.
     const dir = mkdtempSync(join(tmpdir(), 'w10-recon-arithmetic-'));
     try {
-      const path = docWithSentence('**Blocked inputs:** 14 — matching the registry (`7 UNMAPPED + 6 CONFLICT`) and the regenerated W10 matrix.', dir);
+      const path = docWithSentence('**Blocked inputs:** 13 — matching the registry (`6 UNMAPPED + 6 CONFLICT`) and the regenerated W10 matrix.', dir);
       const result = run(path);
       assert.equal(result.status, 1, 'a breakdown that does not sum to its total must be rejected');
       assert.ok(result.stderr.includes('internally inconsistent'), result.stderr);

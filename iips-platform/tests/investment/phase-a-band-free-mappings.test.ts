@@ -190,9 +190,10 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // the fifth for CM-001; W11-ED (G-3.Utilities, 2026-12-08) added the sixth for `peRatio` under
     // PHASEA-IMPL-G3-UTILITIES-PERATIO-V3; W11-EL (G-3.Energy, 2026-12-08) added the seventh for `roce` and
     // `evEbitda` under PHASEA-IMPL-G3-ENERGY-V3. W11-EN then added `EM-FCF-YIELD` to that SAME file — no
-    // eighth calibration — for `fcfYield` under PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3. All seven are additive,
-    // PENDING_VERIFICATION and uncertified: a calibration decision is not a certification. Telecom remains
-    // ungranted and may not appear.
+    // eighth calibration — for `fcfYield` under PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3. W11-EQ (G-3.Insurance,
+    // 2026-12-08) added the eighth, for `IM-007` under PHASEA-IMPL-G3-INSURANCE-IM007-V3. All eight are
+    // additive, PENDING_VERIFICATION and uncertified: a calibration decision is not a certification. Telecom
+    // remains ungranted and may not appear.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
       v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
@@ -202,10 +203,11 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         'energy/energy-calibration-3.0.0.json',
         'healthcare/healthcare-calibration-3.0.0.json',
         'hospitality/hospitality-calibration-3.0.0.json',
+        'insurance/insurance-calibration-3.0.0.json',
         'materials/materials-metals-calibration-3.0.0.json',
         'utilities/utilities-calibration-3.0.0.json',
       ],
-      'only the six authorised v3.0.0 calibrations may exist',
+      'only the eight authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
       // Telecom remains G-3 territory and is ungranted. Energy was ungranted until W11-EL; it is now granted
@@ -232,7 +234,8 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       if (relative(sectorEngines, path).startsWith('materials/') ||
           relative(sectorEngines, path).startsWith('capital-markets/') ||
           relative(sectorEngines, path).startsWith('energy/') ||
-          relative(sectorEngines, path).startsWith('utilities/')) {
+          relative(sectorEngines, path).startsWith('utilities/') ||
+          relative(sectorEngines, path).startsWith('insurance/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
         const authority = (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '';
         if (relative(sectorEngines, path).startsWith('energy/')) {
@@ -252,6 +255,15 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           // be attributed to the separate score decision — never to PA-PH-A-05, which withheld them.
           assert.match(authority, /PHASEA-IMPL-G3-UTILITIES-PERATIO-V3/, `${path} must cite its own grant authority`);
           assert.match(authority, /PA-W11-SCORE-04/, `${path} must cite the separate score decision`);
+        } else if (relative(sectorEngines, path).startsWith('insurance/')) {
+          // G-3.Insurance is the fourth instrument shape, and the only one where the binding authority
+          // enumerated NEITHER boundaries NOR scores: PA-PH-A-07 §13.1(3) approves the formula and the IRDAI
+          // Total EoM basis, and its Numeric Scope Limit forbids inferring the numbers. All seven integers come
+          // from the separate decision PA-W11-SCORE-07. Both must be cited, and neither may be credited with the
+          // other's contribution.
+          assert.match(authority, /PHASEA-IMPL-G3-INSURANCE-IM007-V3/, `${path} must cite its own grant authority`);
+          assert.match(authority, /PA-W11-SCORE-07/, `${path} must cite the separate score decision`);
+          assert.match(authority, /PA-PH-A-07/, `${path} must cite the binding authority`);
         } else {
           assert.match(
             authority,

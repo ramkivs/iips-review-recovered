@@ -2260,17 +2260,23 @@ const INSURANCE_FIELDS: readonly FieldDeclaration[] = [
     field: 'IM-007',
     label: 'Expense ratio',
     type: 'number',
-    optional: true,
+    optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Operating expense ratio.',
-    engineUnit: 'PERCENT, transformed as `100 − min(100, 2 × value)`',
+    status: 'MAPPED',
+    meaning:
+      'Operating expense ratio on the IRDAI Total EoM basis: (Operating Expenses + Commission) ÷ Gross Written Premium × 100, per `PA-PH-A-07 §13.1(3)` (L-22 life / NL-30 non-life).',
+    engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; the frozen path doubles the input before inverting it',
-    sourceUnit: null,
+    scale: '1 = one percentage point; Insurance v3 bands <15 / 15–<20 / 20–<30 / ≥30 (descending score)',
+    sourceUnit: 'PERCENT; canonical IM_EXPENSE_RATIO_PCT record (OPERATOR_ENTERED)',
     calibration:
-      'Weight 0.4 of underwriting. The frozen path computes `100 − min(100, value × 2)`, an undeclared doubling and inversion; no canonical expense-ratio metric exists for Insurance and no derivation reproduces that transform. It is not authorized.',
-    source: none('no canonical Insurance expense-ratio metric; frozen transform is undeclared'),
+      'Weight 0.4 of underwriting and 0.12 of the composite. Insurance v3.0.0 bands this input on the dedicated `IM-007` family (<15 → 90, 15–<20 → 75, 20–<30 → 60, ≥30 → 40), so an expense ratio is scored on an expense ladder rather than on the undeclared doubling and inversion `100 − min(100, value × 2)`. That transform saturates at 50 %, scoring every ratio at or above 50 % as 0, and it remains in force for the frozen v1.0.0 and v2.0.0 engines only. The four band values are enumerated by `PA-W11-SCORE-07` (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08); `PA-PH-A-07 §13.1` approved the formula and the L-22/NL-30 basis but expressly withheld boundaries and scores, and §13.2 fixes implementation authority at zero, which the grant `PHASEA-IMPL-G3-INSURANCE-IM007-V3` supplies.',
+    source: metric('IM_EXPENSE_RATIO_PCT'),
+    period:
+      'CONSOLIDATED annual period at the pinned period end; operating expenses, commission and gross written premium all on the same IRDAI L-22 / NL-30 Total EoM basis',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Canonical IM_EXPENSE_RATIO_PCT record: validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf, measured on the approved IRDAI Total EoM basis. An absent record is MISSING and never zero; a missing expense ratio blocks rather than scoring a neutral 50.',
   },
   unused({
     field: 'IM-008',

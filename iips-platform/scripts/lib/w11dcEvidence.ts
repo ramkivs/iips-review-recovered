@@ -1483,6 +1483,16 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'W11-EL / W11-EN / G-3.Energy loader: fails if EM-ROCE, EM-EV-EBITDA or EM-FCF-YIELD is absent, or if any collapses onto the family it was split from',
   'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json':
     'W11-EL / W11-EN / G-3.Energy calibration declaration: EM-ROCE and EM-EV-EBITDA (PA-W11-SCORE-05) plus EM-FCF-YIELD (PA-PH-A-03 9.1(7)), all six v2.0.0 families byte-identical',
+  // W11-EQ / G-3.Insurance (PHASEA-IMPL-G3-INSURANCE-IM007-V3, 2026-12-08): Revision 9 admits the Insurance
+  // v3.0.0 generation for `IM-007` only — the first revision since Rev 6 that ADDS paths rather than
+  // re-describing them. Formula and IRDAI L-22/NL-30 basis PA-PH-A-07 §13.1(3); boundaries and scores
+  // PA-W11-SCORE-07. v1.0.0/v2.0.0 remain byte-identical and keep the frozen `100 - min(100, 2x)`.
+  'iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV3.ts':
+    'W11-EQ / G-3.Insurance: IM-007 banded on the dedicated IM-007 family (PA-W11-SCORE-07); the other four pillars and every frozen ladder reproduced from v2.0.0, the paired non-life NA guard unchanged',
+  'iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts':
+    'W11-EQ / G-3.Insurance loader: fails if the IM-007 family is absent, not four bands, or not four distinct scores; refuses a live-qualifiable or certified governance block',
+  'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json':
+    'W11-EQ / G-3.Insurance calibration declaration: the IM-007 descending family (<15:90, 15-<20:75, 20-<30:60, >=30:40) and PA-W11-SCORE-07 in governance.authority',
 });
 
 export interface PinManifest {
@@ -1858,6 +1868,85 @@ export function buildPinManifestCurrentV8(): PinManifestCurrent {
       'no Revision 7 pin is re-pinned by adding a path; the Revision 7 artifact remains frozen at docs/integration/artifacts/w11-em-2026-12-08/',
       'sector.energy::fcfYield moves CONFLICT -> DERIVED on FCF_YIELD_MCAP_PCT; the derivation already existed and is unchanged',
       'sector.energy now has zero blocked REQUIRED inputs, joining the structurally clean set: a mapping statement, not a qualification claim',
+      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+}
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 9** — `W11-EQ` / `G-3.Insurance` (`IM-007`), 2026-12-08.
+ *
+ * This is a **membership** revision, unlike Revision 7 and Revision 8. Revisions 7 and 8 re-described paths
+ * that were already pinned; Revision 9 **adds three** — `insurance-calibration-3.0.0.json`,
+ * `InsuranceCalibrationV3.ts` and `InsuranceScoreEngineV3.ts` — so the manifest grows **21 → 24 entries**.
+ * It is the first membership change since Revision 6 (Utilities).
+ *
+ * Because the digest moves, `PA-W11-VER-01` is reissued again. Revision 8 stays frozen in
+ * `docs/integration/artifacts/w11-en-2026-12-08/` as the supersession record; it is never rewritten.
+ *
+ * Scope honesty: only `IM-007` is covered. `sector.insurance` now has **no** blocked REQUIRED row, but that is
+ * a mapping statement — nothing here certifies anything, and the generation stays `PENDING_VERIFICATION`,
+ * uncertified and not routable. The v1.0.0 and v2.0.0 engines retain the frozen `100 - min(100, 2x)`
+ * transform byte-identically and are not pinned here because they are not modified.
+ */
+export function buildPinManifestCurrentV9(): PinManifestCurrent {
+  /* The superseded digest is the Revision 8 digest **written to disk** by `W11-EN`, never a recomputation:
+   * `buildPinManifestCurrentV8()` recomputes from live code, and that code has changed under W11-EQ (three
+   * paths were added to PIN_ROLES). Citing a recomputed value would misstate what Revision 8 recorded. */
+  const REV8_RATIFIED_DIGEST =
+    '186a53294929fa8d8faa436b0be04eae7b12fee09661b7a9bc9ba51402ecd71f';
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 9 as const,
+    workItem: 'W11-EQ' as const,
+    date: EVIDENCE_DATE,
+    status: 'RATIFIED — STAGE 2 RECORDED' as const,
+    supersedes: {
+      digest: REV8_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-en-2026-12-08/v3-a13-pin-manifest-rev8.json',
+      workItem: 'W11-EN',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    ratification: {
+      instrument: SCORE_INSTRUMENT,
+      ratifier: 'Principal / Program Authority (Ramki)',
+      ratifiedAt: EVIDENCE_DATE,
+      authority:
+        'PHASEA-IMPL-G3-INSURANCE-IM007-V3 (implementation grant, 2026-12-08) admits one row only. Unlike its G-3 siblings, the numbers here come from a SEPARATE decision: PA-PH-A-07 13.1(3) approves the formula and the IRDAI Total EoM basis but enumerates no boundary and no score, and its Numeric Scope Limit forbids inferring either. The four boundaries and four scores are enumerated by PA-W11-SCORE-07 (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08). PA-PH-A-07 13.2 withholds implementation authority; this grant supplies only that. The repository holds the instruction, not a signature image.',
+    },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-8 and Batch 4 Choice 2a)',
+      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit: both generations keep `100 - min(100, 2x)` for IM-007 byte-identically',
+      'no second Insurance G-3 row: IM-001, IM-002, IM-003/IM-004, IM-005, IM-006 and IM-008 are unchanged, and the paired non-life NOT_APPLICABLE guard is untouched',
+      'no edit to IM_EXPENSE_RATIO_PCT and no change to its (null, null) range: D-9 policy keeps an unapproved band set null, and the metric declaration is not rewritten to record this generation',
+      'no allowClosingBalanceRatioDerivations flip: the default stays false and the CLOSING_BALANCE_DENOMINATOR gate refuses until policy enables it',
+      'no energy, materials, utilities, capital-markets, telecom, consumer, healthcare, hospitality or auto v3.0.0 work',
+      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
+    ],
+    appliedChanges: [
+      'Revision 9 ADDS the three Insurance v3.0.0 files and nothing else: 21 pinned A-only files become 24 — the first membership change since Revision 6',
+      'no Revision 8 pin is re-pinned; the Revision 8 artifact remains frozen at docs/integration/artifacts/w11-en-2026-12-08/',
+      'sector.insurance::IM-007 moves UNMAPPED -> MAPPED on IM_EXPENSE_RATIO_PCT; the metric already existed and its declaration is unchanged',
+      'sector.insurance now has zero blocked REQUIRED inputs, joining the structurally clean set: a mapping statement, not a qualification claim',
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };

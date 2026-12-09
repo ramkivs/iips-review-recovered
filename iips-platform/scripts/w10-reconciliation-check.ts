@@ -12,8 +12,9 @@
  *
  * WHAT IT ALSO PINS, because these are the numbers a reviewer would check first:
  *   - 116 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row);
- *   - 21 blocked (9 UNMAPPED + 12 CONFLICT) — the reds, after W11-DB implemented the eight Batch 5 rows;
- *   - 3 engines with no structural blocker (sector.banking, sector.healthcare, sector.industrials).
+ *   - 13 blocked (6 UNMAPPED + 7 CONFLICT) — the reds, after W11-EQ mapped insurance IM-007;
+ *   - 7 engines with no structural blocker (banking, capital-markets, energy, healthcare, industrials,
+ *     insurance, utilities).
  *
  * USAGE. `npx tsx scripts/w10-reconciliation-check.ts [--csv=<path>] [--doc=<path>]` — both arguments
  * exist so a negative control can run against a mutated copy without touching the committed one. The
@@ -60,17 +61,18 @@ if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inpu
 /* W11-DO (Materials) and W11-DS (Capital Markets) moved MM-004/MM-008 and CM-001 to DERIVED, so the
    blocked set fell from the 21 of the W11-DB baseline to 18. W11-ED (G-3.Utilities) moved utilities
    peRatio to DERIVED, so it was 17: 7 UNMAPPED + 10 CONFLICT. W11-EL (G-3.Energy) moved energy roce and
-   evEbitda to DERIVED: 15: 7 UNMAPPED + 8 CONFLICT. W11-EN moved energy fcfYield to DERIVED, so it is 14:
-   7 UNMAPPED + 7 CONFLICT. Energy's fcfYield was its last blocked REQUIRED row, so sector.energy now joins
-   the structurally clean set (6 engines). */
-if (blocked.length !== 14) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 14`);
-if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 7) fail('registry UNMAPPED count is not 7');
+   evEbitda to DERIVED: 15: 7 UNMAPPED + 8 CONFLICT. W11-EN moved energy fcfYield to DERIVED, so it was 14:
+   7 UNMAPPED + 7 CONFLICT. W11-EQ moved insurance IM-007 to MAPPED on IM_EXPENSE_RATIO_PCT, so it is 13:
+   6 UNMAPPED + 7 CONFLICT. That was insurance's only blocked REQUIRED row (its IM-003/IM-004 pair was already
+   MAPPED), so sector.insurance joins the structurally clean set — 7 engines. */
+if (blocked.length !== 13) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 13`);
+if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 6) fail('registry UNMAPPED count is not 6');
 if (blocked.filter((m) => m.status === 'CONFLICT').length !== 7) fail('registry CONFLICT count is not 7');
 /* Capital Markets is structurally clean (CM-001 was its only blocked REQUIRED row) and Utilities joined it
-   in W11-ED (peRatio was its only blocked REQUIRED row). Materials still carries MM-002 (Batch 3) and
-   MM-007 (Batch 6), both outside the Materials grant. */
-if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.energy,sector.healthcare,sector.industrials,sector.utilities') {
-  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + capital markets + healthcare + industrials + utilities`);
+   in W11-ED (peRatio was its only blocked REQUIRED row). W11-EQ did the same for Insurance (IM-007).
+   Materials still carries MM-002 (Batch 3) and MM-007 (Batch 6), both outside the Materials grant. */
+if (clean.join(',') !== 'sector.banking,sector.capital-markets,sector.energy,sector.healthcare,sector.industrials,sector.insurance,sector.utilities') {
+  fail(`engines with no structural blocker are [${clean.join(', ')}], reconciliation says banking + capital markets + energy + healthcare + industrials + insurance + utilities`);
 }
 
 // ---- CSV ------------------------------------------------------------------

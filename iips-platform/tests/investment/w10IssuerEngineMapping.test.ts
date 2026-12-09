@@ -204,9 +204,10 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // W11-ED (G-3.Utilities, 2026-12-08) resolves utilities peRatio to DERIVED: 98 -> 99, 18 -> 17.
     // W11-EL (G-3.Energy, 2026-12-08) resolves energy roce (ROCE_CLOSING_PCT) and evEbitda
     // (EV_TO_TRAILING_EBITDA_X) to DERIVED: 99 -> 101, 17 -> 15. W11-EN resolves energy fcfYield
-    // (FCF_YIELD_MCAP_PCT): 101 -> 102, 15 -> 14.
-    assert.equal(totals.requiredMappedOrDerived, 102);
-    assert.equal(totals.required - totals.requiredMappedOrDerived, 14);
+    // (FCF_YIELD_MCAP_PCT): 101 -> 102, 15 -> 14. W11-EQ resolves insurance IM-007 (IM_EXPENSE_RATIO_PCT):
+    // 102 -> 103, 14 -> 13 (6 UNMAPPED + 7 CONFLICT).
+    assert.equal(totals.requiredMappedOrDerived, 103);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 13);
     // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
     // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
     // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
@@ -220,10 +221,13 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     // recorded as a corrected projection. W11-EN resolves `fcfYield`, energy's last blocked REQUIRED row, so
     // energy now joins: 5 -> 6. A mapping statement only — the v3 generation ships PENDING_VERIFICATION with
     // liveQualificationAllowed false, so `sector.energy` is no closer to certification or routing.
+    // W11-EQ resolves insurance IM-007, the only blocked Insurance REQUIRED row, so insurance joins: 6 -> 7.
+    // A mapping statement only: `insurance-calibration-3.0.0.json` ships PENDING_VERIFICATION with
+    // liveQualificationAllowed false, so `sector.insurance` is no closer to certification or routing.
     assert.equal(
       totals.enginesWithNoStructuralBlocker,
-      6,
-      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Industrials, Utilities (after peRatio)',
+      7,
+      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Industrials, Insurance (after IM-007), Utilities (after peRatio)',
     );
 
     const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
