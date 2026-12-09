@@ -33,6 +33,7 @@
  *
  * `v1.0.0` and `v2.0.0` are untouched.
  */
+import type { UtilitiesInput } from '../metrics/UtilitiesMetrics';
 import type { UtilitiesCalibrationProfileV3 } from '../calibration/UtilitiesCalibrationV3';
 
 function r1h2e(x: number): number {
