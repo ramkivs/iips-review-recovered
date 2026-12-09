@@ -56,6 +56,17 @@
   Without an explicit capture the standalone run discovers the newest 06-W09 / 02-W03 / 01-W02
   package's capture (backward compatible) and still fails closed when none is valid.
 
+  ORCHESTRATED (same-run) CONTRACT - what the W09->W06->W13 runner supplies, and what is required:
+    -CapturePackageDir <W09 pkg>   the capture is resolved ONLY under <pkg>\output\capture, and it
+                                   must additionally lie INSIDE this package (capture-under-w09-package)
+    -CaptureDirectory              the resolved w11-dep1-capture-* directory (must agree with the above)
+    -CaptureSummaryPath            SANITIZED-SUMMARY\w11-dep1-capture-summary.json of THAT directory
+    -CaptureExactPath              LOCAL-ONLY-...\exact-owner-bound-portfolio-capture.json of THAT directory
+    -W09PackageDir <W09 pkg>       provenance recorded in the binding record
+    -OrchestrationRunId            REQUIRED whenever -W09PackageDir is supplied; recorded in
+                                   output\w06-capture-binding.json so W13 can match THIS run.
+  Supplying a package without a run id is BLOCKED (an unidentifiable binding record is not evidence).
+
   NOTE: a PASS here is actual measurement evidence for W06 decision B re-assessment; it does NOT by
   itself change W06 acceptance (owner decision pending) and it feeds W12 evaluation and W13.
 
@@ -156,14 +167,21 @@ try {
       $captureSelection = 'EXPLICIT_CAPTURE_PACKAGE'
       $captureRoot = Join-Path $CapturePackageDir 'output\capture'
     }
+    # -CapturePackageDir is the W09 PACKAGE, so the capture is looked for under THAT package only
+    # (<pkg>\output\capture) - never by scanning the evidence root. A second, differently-resolved
+    # candidate is a refusal, not a tie-break.
+    $fromParent = $null
+    if (-not [string]::IsNullOrWhiteSpace($CapturePackageDir)) {
+      $fromParent = Find-StlW09CaptureDirectory -CaptureRoot (Join-Path $CapturePackageDir 'output\capture')
+      if (-not $fromParent.Found) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('the supplied -CapturePackageDir carries no usable capture under output\capture: ' + $fromParent.Code + ' - ' + $fromParent.Reason)
+      }
+    }
     if ($captureSelection -ne 'NONE') {
       # -CaptureDirectory may name the capture directory itself OR its package's output\capture
       # parent; both readings must agree on exactly ONE capture, otherwise the measurement stops.
       $fromSupplied = Find-StlW09CaptureDirectory -CaptureRoot $captureRoot -IncludeRoot $true
-      $fromParent = $null
-      if ([string]::IsNullOrWhiteSpace($CapturePackageDir) -eq $false -and $captureSelection -eq 'EXPLICIT_CAPTURE_DIRECTORY') {
-        $fromParent = Find-StlW09CaptureDirectory -CaptureRoot (Join-Path $CapturePackageDir 'output\capture')
-      }
       if ($fromSupplied.Found) { $captureResolved = $fromSupplied }
       if (-not $fromSupplied.Found) {
         $result = 'BLOCKED'
@@ -201,6 +219,19 @@ try {
       }
     }
     if ($null -ne $captureResolved) {
+      # the resolved capture must belong to the SUPPLIED W09 package, so a capture from another
+      # package (the old "newest capture anywhere" freedom) can never be measured under this run
+      if (-not [string]::IsNullOrWhiteSpace($W09PackageDir)) {
+        $capUnderW09 = Test-StlPathUnder -Path $captureResolved.CaptureDir -Parent $W09PackageDir
+        Add-StlCheck -Id 'capture-under-w09-package' -Ok $capUnderW09 -Detail ('resolved capture must live inside the supplied -W09PackageDir (' + $W09PackageDir + '); resolved: ' + $captureResolved.CaptureDir) -Checks $checks
+        if (-not $capUnderW09) {
+          $result = 'BLOCKED'
+          $captureResolved = $null
+          $diagnostics.Add('the resolved capture is not inside the supplied -W09PackageDir; refusing to bind a capture from another package to this run')
+        }
+      }
+    }
+    if ($null -ne $captureResolved) {
       Add-StlCheck -Id 'capture-binding-resolved' -Ok $true -Detail ('capture selection=' + $captureSelection + '; capture directory=' + $captureResolved.CaptureDirName + ' (both artifacts present; exact capture contents never read)') -Checks $checks
       # a supplied summary/exact path must belong to the resolved directory, otherwise the run would
       # measure one capture while describing another
@@ -212,6 +243,12 @@ try {
         $result = 'BLOCKED'
         $diagnostics.Add('the supplied -CaptureExactPath does not belong to the resolved capture directory; refusing to measure one capture while describing another')
       }
+    }
+    # An orchestrated invocation (a W09 package was supplied) MUST also supply the run id: without
+    # it the package cannot prove which run it belongs to, and W13 would refuse it anyway.
+    if (-not [string]::IsNullOrWhiteSpace($W09PackageDir) -and [string]::IsNullOrWhiteSpace($OrchestrationRunId)) {
+      $result = 'BLOCKED'
+      $diagnostics.Add('an orchestrated W06 measurement requires -OrchestrationRunId together with -W09PackageDir; refusing to write an unidentifiable binding record')
     }
     if ($null -ne $captureResolved) {
       $captureRev = Test-StlCaptureSummaryRevision -SummaryPath $captureResolved.SummaryPath -MinRevision 5

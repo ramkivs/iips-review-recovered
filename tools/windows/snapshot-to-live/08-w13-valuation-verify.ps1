@@ -155,6 +155,11 @@ try {
       if ([string]::IsNullOrWhiteSpace($CaptureExactPath)) { $missingInputs.Add('-CaptureExactPath') }
       if ([string]::IsNullOrWhiteSpace($CaptureDirectory)) { $missingInputs.Add('-CaptureDirectory') }
       if ([string]::IsNullOrWhiteSpace($ObservationsDir)) { $missingInputs.Add('-ObservationsDir') }
+      # The orchestrated run must also supply the run id and the W06 binding record: without them the
+      # same-run check degrades to capture identity alone, and a W06 package from a different run
+      # could be paired with this capture. Explicit binding therefore REQUIRES both.
+      if ([string]::IsNullOrWhiteSpace($OrchestrationRunId)) { $missingInputs.Add('-OrchestrationRunId') }
+      if ([string]::IsNullOrWhiteSpace($W06BindingPath)) { $missingInputs.Add('-W06BindingPath') }
       foreach ($pair in @(
         @('CaptureExactPath', $CaptureExactPath),
         @('CaptureDirectory', $CaptureDirectory),
@@ -214,8 +219,10 @@ try {
         if ($bindingOk) { $obs = $obsFull }
       }
       # 4. the W06 binding record must name EXACTLY this capture (directory + exact file + summary)
-      #    and, when supplied, the SAME orchestration run id. This is what makes a successful exit
-      #    insufficient: a W06 package from another run cannot be paired with this capture.
+      #    AND the SAME orchestration run id. This is what makes a successful exit insufficient: a
+      #    W06 package from another run cannot be paired with this capture. Both -W06BindingPath and
+      #    -OrchestrationRunId are required in explicit mode (see step 1), so the run-id comparison
+      #    below always executes - an empty bound run id is a refusal, never a pass.
       if ($bindingOk -and -not [string]::IsNullOrWhiteSpace($W06BindingPath)) {
         $bindSummary = '' + (Find-StlW09CaptureDirectory -CaptureRoot $CaptureDirectory -IncludeRoot $true).SummaryPath
         $bind = Test-StlSameRunCaptureBinding -BindingPath $W06BindingPath -CaptureDir $CaptureDirectory -ExactCapturePath $CaptureExactPath -SummaryPath $bindSummary
@@ -228,13 +235,13 @@ try {
           try { $bindingDoc = Read-StlJson -Path $W06BindingPath } catch { $bindingDoc = $null }
           $boundRun = ''
           if ($null -ne $bindingDoc) { $boundRun = '' + (Get-StlProp -Object $bindingDoc -Name 'orchestrationRunId') }
-          if ($boundRun -ne '' -and $boundRun -ne $OrchestrationRunId) {
+          if ($boundRun -ne $OrchestrationRunId) {
             $bindingOk = $false
-            $bindingDetail = 'the W06 package belongs to orchestration run "' + $boundRun + '", not to this run "' + $OrchestrationRunId + '"'
+            if ($boundRun -eq '') { $bindingDetail = 'the W06 binding record carries no orchestration run id; refusing the same-run claim for run "' + $OrchestrationRunId + '"' }
+            if ($boundRun -ne '') { $bindingDetail = 'the W06 package belongs to orchestration run "' + $boundRun + '", not to this run "' + $OrchestrationRunId + '"' }
           }
-          if ($boundRun -ne '' -and $boundRun -eq $OrchestrationRunId) { $bindingDetail = 'same-run binding verified (run ' + $OrchestrationRunId + ')' }
+          if ($boundRun -eq $OrchestrationRunId) { $bindingDetail = 'same-run binding verified (run ' + $OrchestrationRunId + ')' }
         }
-        if ($bind.Ok -and $OrchestrationRunId -eq '' -and $bindingOk) { $bindingDetail = 'same-run binding verified by capture identity (no run id supplied)' }
       }
       Add-StlCheck -Id 'evidence-binding-explicit' -Ok $bindingOk -Detail ('orchestrated inputs: capture dir + exact capture + observations + W06 route response + W06 binding, all from THIS run; ' + $bindingDetail) -Checks $checks
       if (-not $bindingOk) {

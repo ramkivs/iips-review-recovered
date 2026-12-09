@@ -1294,6 +1294,22 @@ function Test-StlSameRunCaptureBinding {
 # Resolve the single capture directory of a package output tree:
 # <package>\output\capture\<capture dir> - used to validate a capture supplied explicitly and to
 # fail closed when a standalone package tree does not carry exactly one.
+# True when Path is the same directory as Parent or lies beneath it (case-insensitive, normalised).
+# Used by the orchestration runner to prove every script path it invokes belongs to the repository
+# root it resolved, and by the staged scripts to prove a supplied package path belongs to the run.
+function Test-StlPathUnder {
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory = $true)][string]$Path,
+    [Parameter(Mandatory = $true)][string]$Parent
+  )
+  $p = [System.IO.Path]::GetFullPath($Path).TrimEnd('\')
+  $q = [System.IO.Path]::GetFullPath($Parent).TrimEnd('\')
+  if ([string]::Equals($p, $q, [System.StringComparison]::OrdinalIgnoreCase)) { Write-Output $true; return }
+  $prefix = $q + '\'
+  Write-Output ([bool]$p.StartsWith($prefix, [System.StringComparison]::OrdinalIgnoreCase))
+}
+
 function Find-StlBoundCaptureUnderPackage {
   [CmdletBinding()]
   param([Parameter(Mandatory = $true)][string]$PackageOutputRoot)

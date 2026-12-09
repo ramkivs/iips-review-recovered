@@ -53,6 +53,24 @@
   IF A PRECONDITION IS ABSENT, THE AFFECTED LEG AND EVERYTHING AFTER IT IS SKIPPED AND THE
   EXACT RESUME STEPS ARE PRINTED. Nothing is retried, repaired or re-labelled.
 
+  EXECUTION PROVENANCE (2026-12-09 correction):
+    The runner used to default -RepoRoot to a hard-coded 'C:\tmp\iips-review-recovered'. A window
+    opened in the isolated verification worktree therefore EXECUTED THE ORIGINAL CHECKOUT, and W06
+    failed with "A parameter cannot be found that matches parameter name 'CaptureDirectory'" because
+    an OLDER 04-w06 (without the same-run binding parameters) was the file that actually ran.
+    Now:
+      - -RepoRoot is EMPTY by default; the runner uses ITS OWN directory ($PSCommandPath), so it
+        always executes the checkout it lives in;
+      - an explicit -RepoRoot that differs from the runner's own checkout is refused outright
+        (repo-root-worktree-mismatch) - it never silently executes another tree;
+      - the runner prints its own path, the resolved repository root, the checkout HEAD, the
+        SHA-256 of each stage script, and each stage's path BEFORE any stage runs;
+      - every stage script must resolve INSIDE the resolved root (stage-contained:<file>), and each
+        stage's DECLARED parameters are read from its own param block
+        (w06-declares:<param> / w13-declares:<param>) before it is invoked. The
+        'CaptureDirectory' failure mode - invoking an older stage - is therefore a Phase 0 FAIL,
+        not a W06 runtime error halfway through the run.
+
   INTERVENING OPERATOR STEPS (do these before running, in each service's own window):
     1) IPD G3 IPC provider (H:\IIPS\iips-production-market-data, Node >= 22.13), per the IPD
        operator instructions, with the process env names IIPS_G3_DATABASE_PATH and
@@ -81,7 +99,12 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$RepoRoot    = 'C:\tmp\iips-review-recovered',
+  # OPTIONAL in the parameter sense only: when omitted the runner uses ITS OWN directory
+  # ($PSScriptRoot), i.e. the checkout it actually lives in. The previous hard-coded default
+  # ('C:\tmp\iips-review-recovered') is what made a run inside the isolated verification worktree
+  # silently execute the ORIGINAL checkout's scripts. Supply it explicitly when you launch the
+  # runner from elsewhere; it is then validated against the runner's own location (Phase 0).
+  [string]$RepoRoot    = '',
   [string]$EvidenceRoot = 'G:\IIPS-Evidence',
   [string]$IpdRoot     = 'H:\IIPS\iips-production-market-data',
   [string]$PortfolioId = 'DHAN_PORTFOLIO',
@@ -100,6 +123,24 @@ $script:chainBroken = $false
 # identity of THIS orchestration run: both stages are passed it, and the W06 package records it so
 # W13 can prove the two stages belong to the same run (never a cross-run pairing).
 $RunId = ('RUN-' + $stamp + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 8)))
+# ---- execution provenance (resolved BEFORE anything runs; fail closed when inconsistent) -------
+# The runner must execute the checkout it lives in unless the operator requested another one, and
+# must never fall back to a hard-coded path. Both values are printed below as PASS/FAIL lines so a
+# transcript can never be ambiguous about WHICH tree produced a package.
+$script:runnerPath = [System.IO.Path]::GetFullPath($PSCommandPath)
+$script:runnerDir  = [System.IO.Path]::GetFullPath((Split-Path -Parent $script:runnerPath))
+# <repo>\w06-w13-host-rerun.ps1 -> <repo>
+$script:repoFromRunner = [System.IO.Path]::GetFullPath((Split-Path -Parent $script:runnerDir))
+$script:repoRootRequested = ''
+$script:repoRootResolution = ''
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
+  $RepoRoot = $script:repoFromRunner
+  $script:repoRootResolution = 'runner-location'
+}
+if (-not [string]::IsNullOrWhiteSpace($RepoRoot)) { $script:repoRootRequested = [System.IO.Path]::GetFullPath($RepoRoot) }
+$RepoRoot = $script:repoRootRequested
+if ($script:repoRootResolution -eq '') { $script:repoRootResolution = 'explicit-argument' }
+$script:repoHead = 'UNKNOWN'
 $script:captureDir     = ''
 $script:captureSummary = ''
 $script:captureExact   = ''
@@ -287,7 +328,9 @@ if ($BridgeSelfTest) {
 Say '=== W09 (Sequence 6) -> W06 (Sequence 4) -> W13 (Sequence 8): same qualifying capture, one run ==='
 Say ('UTC start           : ' + $started.ToString('yyyy-MM-ddTHH:mm:ssZ'))
 Say ('PowerShell          : ' + $PSVersionTable.PSVersion.ToString() + ' (Windows PowerShell 5.1 required)')
-Say ('RepoRoot            : ' + $RepoRoot)
+Say ('runner path         : ' + $script:runnerPath)
+Say ('RepoRoot            : ' + $RepoRoot + '   (resolved from: ' + $script:repoRootResolution + ')')
+Say ('checkout HEAD       : ' + $script:repoHead)
 Say ('EvidenceRoot        : ' + $EvidenceRoot)
 Say ('AsOf                : ' + $AsOf + '   PortfolioId: ' + $PortfolioId + '   MinRevision: ' + $MinRevision)
 Say 'This procedure: no git write; no service start/stop; no IPD modification; NO env file read or loaded;'
@@ -319,6 +362,38 @@ $runner    = Join-Path $snapshot 'stl-host-verify.ts'
 $testsW06  = Join-Path $snapshot 'STL-SCRIPTS-W06.Tests.ps1'
 Check 'powershell-5.1'    ($PSVersionTable.PSVersion.Major -eq 5) 'Windows PowerShell 5.1 host' $true
 Check 'repo-root'         (Test-Path -LiteralPath $RepoRoot -PathType Container) $RepoRoot $true
+
+# ---- provenance: the tree that is about to run must be the tree the runner lives in -------------
+Say ('  runner path         : ' + $script:runnerPath)
+Say ('  runner directory    : ' + $script:runnerDir)
+Say ('  repository root     : ' + $RepoRoot + '   (resolved from: ' + $script:repoRootResolution + ')')
+$script:expectedSnapshotDir = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot 'tools\windows\snapshot-to-live'))
+Check 'repo-root-location' (Test-StlPathUnder -Path $script:runnerPath -Parent $RepoRoot) ('the runner must live under the repository root it will execute (' + $RepoRoot + '); runner is ' + $script:runnerPath) $true
+# FAIL CLOSED on a worktree/checkout mismatch. If -RepoRoot was supplied and it is not the checkout
+# this runner file lives in, the run would execute one tree's scripts while the operator was told
+# about another (exactly the 2026-12-09 failure: the isolated worktree's window ran the ORIGINAL
+# checkout's W06). Refuse, and name both paths so the operator can correct the invocation.
+if (-not [string]::Equals(($script:repoRootRequested.TrimEnd('\')), $script:repoFromRunner, [System.StringComparison]::OrdinalIgnoreCase)) {
+  $preFails.Add('repo-root-worktree-mismatch - requested ' + $script:repoRootRequested + ' but this runner lives in ' + $script:repoFromRunner)
+  Say ('  CHECK FAIL  repo-root-worktree-mismatch - -RepoRoot is ' + $script:repoRootRequested)
+  Say ('              but this runner file lives in ' + $script:repoFromRunner)
+  Say '  Refusing to run: that would execute one checkout''s scripts from another checkout''s window.'
+  Say '  Fix: either omit -RepoRoot (the runner then uses its own directory), or launch the runner'
+  Say '  that lives in the tree you mean to validate.'
+  $script:abort = $true
+}
+foreach ($stagePath in @($scriptW09, $scriptW06, $scriptW13, $helpers)) {
+  Check ('stage-contained:' + (Split-Path -Leaf $stagePath)) (Test-StlPathUnder -Path $stagePath -Parent $RepoRoot) ('stage script must resolve INSIDE the repository root: ' + $stagePath) $true
+}
+try {
+  $script:repoHead = ('' + (& git -C $RepoRoot rev-parse HEAD 2>&1)).Trim()
+  if ($script:repoHead -notmatch '^[0-9a-f]{7,40}$') { $script:repoHead = 'UNKNOWN' }
+} catch { $script:repoHead = 'UNKNOWN'; Say ('  CHECK WARN  repo-head - could not read HEAD (' + $_.Exception.Message + ')') }
+Check 'repo-head'         ($script:repoHead -ne 'UNKNOWN') ('HEAD of the executed checkout: ' + $script:repoHead) $false
+Say ('  stage script W09    : ' + $scriptW09)
+Say ('  stage script W06    : ' + $scriptW06)
+Say ('  stage script W13    : ' + $scriptW13)
+Say ('  helpers module      : ' + $helpers)
 Check 'snapshot-dir'      (Test-Path -LiteralPath $snapshot -PathType Container) $snapshot $true
 Check 'w09-script'        (Test-Path -LiteralPath $scriptW09 -PathType Leaf) $scriptW09 $true
 Check 'w06-script'        (Test-Path -LiteralPath $scriptW06 -PathType Leaf) $scriptW06 $true
@@ -340,6 +415,39 @@ try {
 } catch { Say ('  CHECK WARN  git-status - could not run (' + $_.Exception.Message + '); two-file preservation check skipped; no other leg depends on it') }
 if ($twoDirty.Count -gt 0) { $preFails.Add('w06-target-files-dirty - ' + ($twoDirty -join ' | ') + ' - refusing to run against a modified W06 correction; restore the committed versions first'); Say '  CHECK FAIL  w06-target-files-dirty - see above; NOT modified by this procedure' }
 if ($twoDirty.Count -eq 0) { Say '  CHECK PASS  w06-target-files-clean - the two W06 target files match HEAD (read-only check)' }
+
+# ---- stage parameter preflight -----------------------------------------------------------------
+# The 2026-12-09 failure was "A parameter cannot be found that matches parameter name
+# 'CaptureDirectory'" from W06 - i.e. an OLDER 04-w06 script was executed while the runner believed
+# it was the bound one. Provenance is now printed, and this preflight verifies the DECLARED
+# parameters of each stage script by reading that file's own param block, so an out-of-date or
+# foreign stage is caught before any stage runs.
+function Get-DeclaredParameterNames([string]$path) {
+  $names = New-Object System.Collections.Generic.List[string]
+  $tokens = $null
+  $errors = $null
+  $ast = [System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors)
+  foreach ($p in @($ast.ParamBlock.Parameters)) { $names.Add('' + $p.Name.VariablePath.UserPath) }
+  Write-Output $names
+}
+$w06Required = @('EvidenceRoot', 'IrrRoot', 'IpdRoot', 'AsOf', 'PortfolioId', 'CaptureDirectory', 'CaptureSummaryPath', 'CaptureExactPath', 'OrchestrationRunId', 'W09PackageDir')
+$w13Required = @('EvidenceRoot', 'IrrRoot', 'IpdRoot', 'CaptureDirectory', 'CaptureExactPath', 'ObservationsDir', 'W06CoverageReportPath', 'W06BindingPath', 'OrchestrationRunId')
+$w06Declared = @(Get-DeclaredParameterNames $scriptW06)
+$w13Declared = @(Get-DeclaredParameterNames $scriptW13)
+foreach ($p in $w06Required) {
+  Check ('w06-declares:' + $p) ($w06Declared -contains $p) ('04-w06 must declare -' + $p + ' (the same-run binding contract)') $true
+}
+foreach ($p in $w13Required) {
+  Check ('w13-declares:' + $p) ($w13Declared -contains $p) ('08-w13 must declare -' + $p + ' (the same-run binding contract)') $true
+}
+# -ThetaM must never be supplied; it must still be DECLARED (it is an injected test parameter only)
+Check 'w13-declares:ThetaM' ($w13Declared -contains 'ThetaM') '08-w13 keeps -ThetaM as a declared (never supplied) test parameter' $false
+foreach ($pair in @(@('W09', $scriptW09), @('W06', $scriptW06), @('W13', $scriptW13), @('HELPERS', $helpers))) {
+  try {
+    $sha = (Get-FileHash -LiteralPath $pair[1] -Algorithm SHA256).Hash.ToLowerInvariant()
+    Say ('  sha256 ' + $pair[0] + '             : ' + $sha)
+  } catch { Say ('  CHECK WARN  sha256-' + $pair[0] + ' - could not hash ' + $pair[1]) }
+}
 
 # environment: obtained through the EXISTING managed startup mechanism (never from an env file, never
 # from an unrelated source). Names are verified present and non-empty; values are never read into output.
@@ -550,6 +658,26 @@ if (-not $script:abort -and -not $script:chainBroken) {
         Say '  W13 will NOT run: a W06 measurement of a different capture is not same-run evidence.'
       }
       if ($bindCheck.Ok) { Say '  PASS - same-run binding verified: this W06 package names the Phase-1 capture directory, exact capture and sanitized summary (digest re-checked)' }
+      if ($bindCheck.Ok) {
+        # the binding must also carry THIS run's id and the Phase-1 W09 package; a W06 package that
+        # measured the right capture under another run id is not same-run evidence either
+        $boundRun = ''
+        $boundW09 = ''
+        try {
+          $bindDoc = Get-Content -LiteralPath $bindPath -Raw | ConvertFrom-Json
+          $boundRun = '' + $bindDoc.orchestrationRunId
+          $boundW09 = '' + $bindDoc.w09PackageDir
+        } catch { $boundRun = ''; $boundW09 = '' }
+        if ($boundRun -ne $RunId) {
+          $script:chainBroken = $true
+          Say ('  FAIL - the W06 binding records run id "' + $boundRun + '", not this run "' + $RunId + '". W13 will NOT run.')
+        }
+        if ($boundRun -eq $RunId) { Say ('  PASS - the W06 binding records THIS run id (' + $RunId + ')') }
+        if ($boundW09 -ne '' -and -not [string]::Equals(($boundW09.TrimEnd('\')), ('' + $script:w09Package).TrimEnd('\'), [System.StringComparison]::OrdinalIgnoreCase)) {
+          $script:chainBroken = $true
+          Say ('  FAIL - the W06 binding names W09 package "' + $boundW09 + '", not the Phase-1 package "' + $script:w09Package + '". W13 will NOT run.')
+        }
+      }
       if (-not (Test-Path -LiteralPath $covPath)) { $script:chainBroken = $true; Say ('  FAIL - the W06 identity-route response is missing: ' + $covPath) }
       if (Test-Path -LiteralPath $covPath) { $script:covPath = $covPath }
     }

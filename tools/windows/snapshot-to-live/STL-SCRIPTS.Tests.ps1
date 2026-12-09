@@ -105,7 +105,9 @@ BeforeAll {
     'Compare-StlW04EvidenceBases', 'Test-StlW16LineageReport',
     # same-run evidence binding (W09 capture discovery -> W06 -> W13)
     'Find-StlW09CaptureDirectory', 'Test-StlCaptureSummaryRevision',
-    'Test-StlSameRunCaptureBinding', 'Find-StlBoundCaptureUnderPackage'
+    'Test-StlSameRunCaptureBinding', 'Find-StlBoundCaptureUnderPackage',
+    # path containment: runner provenance (every invoked script must live under the resolved root)
+    'Test-StlPathUnder'
   )
   $script:ExportedFunctions = @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ })
 }
@@ -141,7 +143,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $failures.Count | Should -Be 0 -Because ('parser errors: ' + ($failures -join ' | '))
   }
 
-  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 36 shared helpers from THIS package dir (no stale same-named module shadow)' {
+  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 37 shared helpers from THIS package dir (no stale same-named module shadow)' {
     # regression assertion: the loaded module must be the sibling file of this test file's
     # directory - if an old module from another extraction path is loaded, exports are stale
     # and every helper-calling It fails with CommandNotFoundException
@@ -149,8 +151,8 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     foreach ($h in @($script:ExpectedHelpers | Where-Object { $null -ne $_ })) {
       $script:ExportedFunctions | Should -Contain $h
     }
-    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 36
-    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 36
+    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 37
+    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 37
   }
 
   It 'R1-R4: no else/elseif/finally/switch/exit at line starts, no Invoke-Expression, no Write-Host (all 17 files, violations aggregated)' {

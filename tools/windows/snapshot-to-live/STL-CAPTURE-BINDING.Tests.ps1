@@ -166,6 +166,24 @@ Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
     $r.ExactCapturePath | Should -Be (Join-Path $dir 'LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json')
   }
 
+  It 'BIND-1a: the 2026-12-09 host layout is discovered by capture id and the run id round-trips' {
+    # regression for the real nested structure: <W09 pkg>\output\capture\w11-dep1-capture-<stamp>-<id>
+    # with SANITIZED-SUMMARY and LOCAL-ONLY-DO-NOT-PUBLISH as its children.
+    $root = Join-Path $script:Work 'b1a\output\capture'
+    [void](New-Item -ItemType Directory -Path $root -Force)
+    $name = 'w11-dep1-capture-20261209T130302Z-8cd9b797'
+    $dir = & $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName $name
+    $r = Find-StlW09CaptureDirectory -CaptureRoot $root
+    $r.Found | Should -BeTrue
+    $r.CaptureDirName | Should -Be $name
+    $r.CaptureDir | Should -Be $dir
+    # the identity the runner binds W06/W13 to is exactly this directory name
+    $r.CaptureDirName | Should -Match '^w11-dep1-capture-\d{8}T\d{6}Z-[0-9a-f]{8}$'
+    # and the binding helper agrees when the search root is the PACKAGE output, not the capture itself
+    $pkgOut = Join-Path $script:Work 'b1a\output'
+    (Find-StlBoundCaptureUnderPackage -PackageOutputRoot $pkgOut).CaptureDir | Should -Be $dir
+  }
+
   It 'BIND-2: the OLD flat layout (summary directly under output\capture) is NOT accepted' {
     $root = Join-Path $script:Work 'b2\output\capture'
     [void](New-Item -ItemType Directory -Path (Join-Path $root 'SANITIZED-SUMMARY') -Force)
@@ -397,6 +415,36 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
     $script:RunnerErrors.Count | Should -Be 0 -Because (($script:RunnerErrors | ForEach-Object { 'line ' + $_.Extent.StartLineNumber + ': ' + $_.Message }) -join ' | ')
   }
 
+  It 'BIND-18a: the runner resolves its repository root from its OWN location and fails closed on a worktree mismatch' {
+    # the 2026-12-09 failure: a window in the isolated worktree silently executed the ORIGINAL
+    # checkout because -RepoRoot defaulted to a hard-coded path.
+    $script:RunnerText | Should -Not -Match '\[string\]\$RepoRoot\s+= ''C:'
+    $script:RunnerText | Should -Match '\[string\]\$RepoRoot\s+= '''''
+    $script:RunnerText | Should -Match '\$PSCommandPath'
+    $script:RunnerText | Should -Match '\$script:repoFromRunner'
+    $script:RunnerText | Should -Match 'Test-StlPathUnder -Path \$script:runnerPath -Parent \$RepoRoot'
+    # mismatch is a FAIL that aborts, not a warning
+    $script:RunnerText | Should -Match 'repo-root-worktree-mismatch'
+    $script:RunnerText | Should -Match '\$script:abort = \$true'
+    # every invoked stage must be proven to live inside the resolved root
+    $script:RunnerText | Should -Match 'foreach \(\$stagePath in @\(\$scriptW09, \$scriptW06, \$scriptW13, \$helpers\)\)'
+    $script:RunnerText | Should -Match 'stage-contained:'
+  }
+
+  It 'BIND-18b: the runner preflights each stage''s DECLARED parameters (an older stage cannot be invoked)' {
+    # "A parameter cannot be found that matches parameter name 'CaptureDirectory'" is a wrong-file
+    # symptom; the runner now reads each stage''s own param block before invoking it.
+    $script:RunnerText | Should -Match 'function Get-DeclaredParameterNames'
+    $script:RunnerText | Should -Match 'ParamBlock\.Parameters'
+    $script:RunnerText | Should -Match '\$w06Required = @\(''EvidenceRoot'', ''IrrRoot'''
+    $script:RunnerText | Should -Match '''CaptureDirectory'', ''CaptureSummaryPath'', ''CaptureExactPath'', ''OrchestrationRunId'', ''W09PackageDir'''
+    $script:RunnerText | Should -Match 'w06-declares:'
+    $script:RunnerText | Should -Match 'w13-declares:'
+    # and it prints the identity of every file it will execute
+    $script:RunnerText | Should -Match 'sha256 '
+    $script:RunnerText | Should -Match 'checkout HEAD       : '
+  }
+
   It 'BIND-19: capture discovery is delegated to the deterministic helper, scoped to THIS package output\capture' {
     $script:RunnerText | Should -Match 'Find-StlW09CaptureDirectory -CaptureRoot \$captureRoot'
     $script:RunnerText | Should -Match '\$captureRoot = Join-Path \$pkgW09 ''output\\capture'''
@@ -425,10 +473,14 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
     $script:RunnerText | Should -Match '& \$scriptW06 @w06Args'
   }
 
-  It 'BIND-23: the runner re-verifies the W06 same-run binding before W13 may run' {
+  It 'BIND-23: the runner re-verifies the W06 same-run binding (capture, digest, run id, W09 package) before W13 may run' {
     $script:RunnerText | Should -Match 'Test-StlSameRunCaptureBinding -BindingPath \$bindPath'
     $script:RunnerText | Should -Match 'w06-capture-binding\.json'
     $script:RunnerText | Should -Match 'a W06 measurement of a different capture is not same-run evidence'
+    # the recorded run id must be THIS run's id, and the recorded W09 package must be THIS run's package
+    $script:RunnerText | Should -Match 'if \(\$boundRun -ne \$RunId\)'
+    $script:RunnerText | Should -Match 'records run id'
+    $script:RunnerText | Should -Match 'if \(\$boundW09 -ne '''' -and -not \[string\]::Equals'
   }
 
   It 'BIND-24: W13 is invoked with the same capture AND the W06 observations, identity route and binding (explicit)' {
@@ -438,6 +490,9 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
     $script:RunnerText | Should -Match 'W06BindingPath = \(Join-Path \$script:w06Package'
     $script:RunnerText | Should -Match '& \$scriptW13 @w13Args'
     $script:RunnerText | Should -Match 'binding passed to W13 : capture directory, exact capture, observations, W06 identity route, W06 binding \(same run; no discovery\)'
+    # the SAME run id is handed to W13, never a second identity chosen by the runner
+    $script:RunnerText | Should -Match 'OrchestrationRunId = \$RunId'
+    $script:RunnerText | Should -Not -Match 'OrchestrationRunId = ''RUN-'
   }
 
   It 'BIND-24a: the run report and the console output never carry a capture content or a token value' {
@@ -492,6 +547,19 @@ Describe 'W06 / W13 static contract (explicit inputs, discovery only as standalo
     $script:W06Text | Should -Match 'Find-StlW09CaptureDirectory -CaptureRoot \$captureRoot'
     $script:W06Text | Should -Match 'capture-binding-resolved'
     $script:W06Text | Should -Match 'capture-summary-revision'
+  }
+
+  It 'BIND-27a: W06 resolves the capture ONLY under the supplied W09 package and requires the run id' {
+    # -CapturePackageDir is a W09 PACKAGE: resolution is scoped to <pkg>\output\capture
+    $script:W06Text | Should -Match 'Find-StlW09CaptureDirectory -CaptureRoot \(Join-Path \$CapturePackageDir ''output\\capture''\)'
+    $script:W06Text | Should -Match 'the supplied -CapturePackageDir carries no usable capture under output\\capture'
+    # the resolved capture must live inside that package (a capture from another package is refused)
+    $script:W06Text | Should -Match 'capture-under-w09-package'
+    $script:W06Text | Should -Match 'Test-StlPathUnder -Path \$captureResolved\.CaptureDir -Parent \$W09PackageDir'
+    $script:W06Text | Should -Match 'not inside the supplied -W09PackageDir'
+    # an orchestrated measurement without a run id would write an unidentifiable binding: refuse
+    $script:W06Text | Should -Match 'requires -OrchestrationRunId together with -W09PackageDir'
+    $script:W06Text | Should -Match 'unidentifiable binding record'
   }
 
   It 'BIND-28: W06 fails closed when the supplied capture is invalid, ambiguous or unbound' {
@@ -565,6 +633,23 @@ Describe 'W06 / W13 static contract (explicit inputs, discovery only as standalo
     $script:W13Text | Should -Match 'observations-bound-to-capture'
     $script:W13Text | Should -Match 'CAPTURED_IDENTITY_MISMATCH'
     $script:W13Text | Should -Match 'A successful npx exit is never treated as binding' -Because 'the binding must never be inferred from a process exit code'
+  }
+
+  It 'BIND-33a: W13 refuses a different run id, a missing run id, and a separately discovered capture' {
+    # -OrchestrationRunId and -W06BindingPath are REQUIRED in explicit mode (they can no longer be
+    # omitted, which used to degrade the same-run claim to capture identity alone)
+    $script:W13Text | Should -Match '''-OrchestrationRunId'''
+    $script:W13Text | Should -Match '''-W06BindingPath'''
+    $script:W13Text | Should -Match 'if \(\[string\]::IsNullOrWhiteSpace\(\$OrchestrationRunId\)\) \{ \$missingInputs\.Add'
+    # a different run id is a refusal ...
+    $script:W13Text | Should -Match 'not to this run'
+    # ... and so is an EMPTY one (it used to pass the binding check by capture identity alone)
+    $script:W13Text | Should -Match 'carries no orchestration run id'
+    $script:W13Text | Should -Match 'if \(\$boundRun -ne \$OrchestrationRunId\)'
+    # the discovery branch stays unreachable while explicit binding is active
+    $iExplicit = $script:W13Text.IndexOf('if ($bindingMode -eq ''EXPLICIT_SAME_RUN_BINDING'') {')
+    $iStandalone = $script:W13Text.IndexOf('if ($bindingMode -eq ''STANDALONE_DISCOVERY'') {')
+    ($iExplicit -ge 0 -and $iStandalone -gt $iExplicit) | Should -BeTrue
   }
 
   It 'BIND-34: W13 records its evidence mode and never passes -ThetaM from the orchestrated path' {
