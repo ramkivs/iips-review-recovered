@@ -21,7 +21,6 @@ import { test } from 'node:test';
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifest,
   buildScoreLadder,
   SCORE_INSTRUMENT,
   stableStringify,

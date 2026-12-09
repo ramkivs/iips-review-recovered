@@ -30,7 +30,6 @@ import { resolve } from 'node:path';
 import { digestOf, livePinManifest, livePinManifestArtifact, livePinManifestRevision, readPinManifestRevision } from '../../scripts/lib/w11dcEvidence';
 import {
   buildAcceptanceEvidence,
-  buildPinManifest,
   buildPinManifestCurrentV10,
   buildPinManifestRev5,
   buildScoreLadder,
@@ -704,6 +703,57 @@ describe('W11 — reissue guard: live bindings track the live revision', () => {
     /* Acceptance is not laxity: the same constructed artifact fails if its seal is wrong. */
     assert.throws(() => readPinManifestRevision({ ...body, revision: 11, digest: '0'.repeat(64) }), /does not recompute/);
     assert.throws(() => readPinManifestRevision({ ...body, revision: 11.5, digest: digestOf({ ...body, revision: 11.5 }) }), /not a positive integer/);
+  });
+
+  test('no hybrid manifest builder can be reintroduced unnoticed', () => {
+    /* PR #729 retired the unversioned `buildPinManifestCurrent()`; this change retires the remaining five —
+     * `buildPinManifest()`, `…V6()`, `…V7()`, `…V8()` and `…V9()`. Each declared its own historical revision
+     * while enumerating the LIVE `PIN_ROLES` table, so none reproduced the artifact it named. They are
+     * deleted, not aliased, and this test is what keeps the deletion real.
+     *
+     * The rule is structural, not a list of names: a manifest builder is either an explicit HISTORICAL
+     * reproduction (a frozen membership table) or the CURRENT live generation. `buildPinManifestCurrent*()`
+     * with a revision below the live one is neither. */
+    const library = readFileSync(resolve(PLATFORM, 'scripts/lib/w11dcEvidence.ts'), 'utf8')
+      .replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const retired of ['buildPinManifest', 'buildPinManifestCurrentV6', 'buildPinManifestCurrentV7', 'buildPinManifestCurrentV8', 'buildPinManifestCurrentV9']) {
+      assert.equal(new RegExp(`\\b${retired}\\b\\s*[(<]`).test(library), false, `${retired} must stay retired`);
+    }
+    /* The live builder is the highest current generation, and the historical one is explicitly named. */
+    assert.match(library, /export function buildPinManifestCurrentV10\(\)/);
+    assert.match(library, /export function buildPinManifestRev5\(\)/);
+    /* No consumer may name a retired builder either — an import is how a deletion silently stops being one. */
+    const consumers = ['scripts/w11-dd-check.ts', 'scripts/w11-dd-evidence.ts', 'scripts/lib/w11deGate.ts', 'scripts/w11-de-check.ts'];
+    for (const consumer of consumers) {
+      const source = readFileSync(resolve(PLATFORM, consumer), 'utf8');
+      for (const retired of ['buildPinManifest', 'buildPinManifestCurrentV6', 'buildPinManifestCurrentV7', 'buildPinManifestCurrentV8', 'buildPinManifestCurrentV9']) {
+        assert.equal(new RegExp(`\\b${retired}\\b`).test(source), false, `${consumer} still names the retired ${retired}`);
+      }
+    }
+  });
+
+  test('every frozen manifest artifact is the record of its revision; no builder is needed to hold it', () => {
+    /* Revisions 6-9 lost their builders in this change. That is only safe because the ARTIFACTS are the
+     * record: each was written exactly once, is never rewritten, and asserts its own revision and digest.
+     * This test states that contract directly, so retiring a builder can never be mistaken for retiring the
+     * history it described. */
+    const numbered = manifestArtifactsOnDisk().filter((artifact) => artifact.revision >= 2);
+    const revisions = numbered.map((artifact) => artifact.revision).sort((a, b) => a - b);
+    assert.deepEqual(revisions, Array.from({ length: 9 }, (_, index) => index + 2),
+      'every generation from Revision 2 to the live one must be on disk');
+    for (const { revision, path, digest } of numbered) {
+      assert.match(digest, /^[0-9a-f]{64}$/, `revision ${revision} must carry a sha256 digest of record`);
+      const body = JSON.parse(readFileSync(resolve(REPO, path), 'utf8'));
+      assert.equal(body.revision, revision, `${path} must record its own revision`);
+      assert.equal(digestOf({ ...body, digest: undefined }), digest, `${path} must reproduce its digest of record from its own body`);
+    }
+    /* The supersession chain is unbroken from Revision 5, and cites the digest of the generation before it. */
+    const byRevision = new Map(numbered.map((artifact) => [artifact.revision, artifact]));
+    for (let revision = 6; revision <= Math.max(...revisions); revision += 1) {
+      const current = JSON.parse(readFileSync(resolve(REPO, byRevision.get(revision)!.path), 'utf8'));
+      assert.equal(current.supersedes.digest, byRevision.get(revision - 1)!.digest,
+        `Revision ${revision} must supersede the Revision ${revision - 1} digest of record`);
+    }
   });
 
   test('the resolver carries no revision ceiling or allowlist to reintroduce', () => {

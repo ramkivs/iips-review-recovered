@@ -1550,79 +1550,27 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
     'W11-EQ / G-3.Insurance calibration declaration: the IM-007 descending family (<15:90, 15-<20:75, 20-<30:60, >=30:40) and PA-W11-SCORE-07 in governance.authority',
 });
 
-export interface PinManifest {
-  readonly manifestId: 'PA-W11-A13-V3-MANIFEST';
-  readonly revision: 2;
-  readonly workItem: 'W11-DD';
-  readonly date: string;
-  readonly status: 'RATIFIED — STAGE 2 RECORDED';
-  readonly supersedes: typeof SUPERSEDED_PIN_MANIFEST;
-  readonly baseline: '5ca181c7564a063a01265efdfdc5996563888d49';
-  readonly introducedBy: '627b84f';
-  readonly stage: { readonly stage1Proposed: true; readonly stage2Approved: true };
-  readonly ratification: {
-    readonly instrument: string;
-    readonly ratifier: string;
-    readonly ratifiedAt: string;
-    readonly authority: string;
-  };
-  readonly barrels: 0;
-  readonly entries: readonly PinEntry[];
-  readonly notProposed: readonly string[];
-  readonly appliedChanges: readonly string[];
-  readonly digest: string;
-}
-
-export function buildPinManifest(): PinManifest {
-  const entries = Object.entries(PIN_ROLES)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([path, role]) => {
-      const bytes = readFileSync(resolve(REPO, path));
-      return {
-        path,
-        class: 'A' as const,
-        statusSinceBaseline: 'A' as const,
-        bytes: bytes.length,
-        sha256: createHash('sha256').update(bytes).digest('hex'),
-        role,
-      };
-    });
-
-  const body = {
-    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 2 as const,
-    workItem: 'W11-DD' as const,
-    date: EVIDENCE_DATE,
-    status: 'RATIFIED — STAGE 2 RECORDED' as const,
-    supersedes: SUPERSEDED_PIN_MANIFEST,
-    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
-    introducedBy: '627b84f' as const,
-    stage: { stage1Proposed: true as const, stage2Approved: true as const },
-    ratification: {
-      instrument: SCORE_INSTRUMENT,
-      ratifier: 'Principal / Program Authority (Ramki)',
-      ratifiedAt: EVIDENCE_DATE,
-      authority:
-        'W11-DD consolidated ratification work order (2026-12-04). The repository holds the instruction, not a signature image; the decision docket records the authority trail.',
-    },
-    barrels: 0 as const,
-    entries,
-    notProposed: [
-      'no indexV3.ts barrel (zero barrels, as in Revision 1 and Batch 4 Choice 2a)',
-      'no v1.0.0 engine, calibration, golden, expected-output or validation fixture edit',
-      'no integration-registry edit: no EngineRegistryEntryV3 and no CERTIFIED_ENGINES_V3 until certification (W-R2)',
-      'no change to qualification/mapping.ts, the derivations or the dataset schema',
-      'no telecom, energy, utilities or materials v3.0.0 work beyond the W11-DO Materials generation (G-3 remains granted only for Materials and, from W11-DS, Capital Markets)',
-    ],
-    appliedChanges: [
-      'the A13 guard constant is renamed A13_W11_A13_V3_MANIFEST_PINS and now carries nine paths and the manifest id in its policy assertion',
-      'Revision 2 records the nine working blobs, two of which are new (the healthcare calibration and its loader) and three of which are byte-changed by the ratification blocks and the data-driven healthcare engine',
-      'Stage 2 is recorded here; certification remains a separate, ungranted event (W-R1/W-R2/W-R4)',
-    ],
-  };
-
-  return { ...body, digest: digestOf(body) } as PinManifest;
-}
+/* ------------------------------------------------------------------ */
+/* A13 manifest, Revision 2 — TOMBSTONE                                 */
+/*                                                                     */
+/* `buildPinManifest()` (and its return type `PinManifest`) is RETIRED. */
+/* It declared Revision 2 metadata — nine entries, Stage 2,           */
+/* `supersedes` the W11-C snapshot — while enumerating the live        */
+/* `PIN_ROLES` table, which has held 24 paths since Revision 9. It     */
+/* reproduced neither Revision 2 (`78b83cdb…`, 9 entries) nor the      */
+/* live generation, and nothing called it: every importer was dead.    */
+/*                                                                     */
+/* Revision 2 is FROZEN at                                         */
+/* `docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json` */
+/* (`78b83cdb…`). It is asserted by that digest of record in          */
+/* `tests/regression/w11-dc-v3-engine-acceptance.test.ts` (REV2_PINS_DIGEST) */
+/* and by `scripts/w11-dd-check.ts`. The artifact, not a builder, is   */
+/* the record of Revision 2.                                           */
+/*                                                                     */
+/* Do not reintroduce an unversioned `buildPinManifest()`: an          */
+/* unversioned manifest builder cannot be read as history or as live    */
+/* state from the call site, which is the defect PR #729 removed.      */
+/* ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ */
 /* A13 manifest, Revision 5 (Stage 2 — W11-DS / G-3.Capital-Markets)    */
@@ -1667,9 +1615,6 @@ export interface PinManifestRev5 extends Omit<PinManifest, 'revision' | 'workIte
  * artifact: Revision 5's D-2 registry exclusion was LIFTED at Revision 3 and does not reappear here.
  */
 export function buildPinManifestRev5(): PinManifestRev5 {
-  // The superseded digest must be the RATIFIED Revision 2 digest of record, not a
-  // recomputation: `buildPinManifest()` recomputes from live code, and the live code has
-  // changed under W11-DL. Citing a recomputed value would misstate what was ratified.
   /* W11-DS: Revision 5 supersedes the Revision 4 manifest of record. The constant is the
    * digest written to disk by W11-DO (`9a61d67`), not a recomputation: the pinned bytes have
    * changed since, so recomputing would misstate what Revision 4 actually recorded. */
@@ -1730,304 +1675,45 @@ export function buildPinManifestRev5(): PinManifestRev5 {
   return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
 }
 
-/**
- * `PA-W11-A13-V3-MANIFEST` **Revision 6** — `W11-ED` / `G-3.Utilities` (`peRatio`), 2026-12-08.
- *
- * Revision 5 pinned 15 A-only v3.0.0 files. Revision 6 adds the three Utilities v3.0.0 files admitted by
- * `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`: 15 -> 18. No existing pin is re-pinned — this is a membership
- * addition — and the Revision 5 artifact stays frozen in its own directory as the supersession record.
- *
- * Scope honesty: only `peRatio` is covered. Nothing here certifies anything. The generation stays
- * `PENDING_VERIFICATION`, uncertified and not routable, and the other Utilities G-3 rows are untouched.
- */
-export function buildPinManifestCurrentV6(): PinManifestRev5 {
-  /* The superseded digest is the Revision 5 digest **written to disk** by `W11-DS`, never a recomputation:
-   * the live code has changed under W11-ED. Citing a recomputed value would misstate what Revision 5 actually
-   * recorded. */
-  const REV5_RATIFIED_DIGEST =
-    '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
-  const entries = Object.entries(PIN_ROLES)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([path, role]) => {
-      const bytes = readFileSync(resolve(REPO, path));
-      return {
-        path,
-        class: 'A' as const,
-        statusSinceBaseline: 'A' as const,
-        bytes: bytes.length,
-        sha256: createHash('sha256').update(bytes).digest('hex'),
-        role,
-      };
-    });
-
-  const body = {
-    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 6 as const,
-    workItem: 'W11-ED' as const,
-    date: EVIDENCE_DATE,
-    status: 'RATIFIED — STAGE 2 RECORDED' as const,
-    supersedes: {
-      digest: REV5_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json',
-      workItem: 'W11-DS',
-    },
-    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
-    introducedBy: '627b84f' as const,
-    stage: { stage1Proposed: true as const, stage2Approved: true as const },
-    ratification: {
-      instrument: SCORE_INSTRUMENT,
-      ratifier: 'Principal / Program Authority (Ramki)',
-      ratifiedAt: EVIDENCE_DATE,
-      authority:
-        'PHASEA-IMPL-G3-UTILITIES-PERATIO-V3 (implementation grant, 2026-12-08) admits one row only. The UM-PE-RATIO band boundaries are PA-PH-A-05 §11.1(5); the four band SCORES are the separate decision PA-W11-SCORE-04, expressly withheld by PA-PH-A-05. The repository holds the instruction, not a signature image.',
-    },
-    barrels: 0 as const,
-    entries,
-    notProposed: [
-      'no indexV3.ts barrel (zero barrels, as in Revisions 1-5 and Batch 4 Choice 2a)',
-      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
-      'no second Utilities G-3 row: ffoDebt, omEfficiency, rateBaseGrowth, saidi, allowedRoe, demandGrowth, transitionCapexIntensity, ebitdaMargin, revenueGrowth, debtEbitda and roe are unchanged',
-      'no Q-GAP-3 Utilities segment-selector resolution: the closed 5-segment taxonomy and the multi-utility fail-closed SAIDI behaviour are preserved',
-      'no telecom or energy v3.0.0 work (those G-3 tranches remain ungranted)',
-      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
-    ],
-    appliedChanges: [
-      'Revision 6 admits the three Utilities v3.0.0 files and nothing else: 15 pinned A-only files become 18',
-      'no Revision 5 pin is re-pinned; the Revision 5 artifact remains frozen at docs/integration/artifacts/w11-ds-2026-12-08/',
-      'sector.utilities::peRatio moves CONFLICT -> DERIVED on PE_RATIO_X; the derivation itself is unchanged',
-      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
-    ],
-  };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
-}
-
-/**
- * `PA-W11-A13-V3-MANIFEST` **Revision 7** — `W11-EL` / `G-3.Energy` (`roce`, `evEbitda`), 2026-12-08.
- *
- * Revision 6 pinned 18 A-only v3.0.0 files. Revision 7 adds the three Energy v3.0.0 files admitted by
- * `PHASEA-IMPL-G3-ENERGY-V3`: 18 -> 21. No existing pin is re-pinned — this is a membership addition — and the
- * Revision 6 artifact stays frozen in its own directory as the supersession record.
- *
- * Scope honesty: only `roce` and `evEbitda` are covered. Nothing here certifies anything. The generation stays
- * `PENDING_VERIFICATION`, uncertified and not routable, and `fcfYield` (`EM-FCF-YIELD`) remains CONFLICT and
- * unenumerated because the grant excludes it in terms.
- */
-export function buildPinManifestCurrentV7(): PinManifestRev5 {
-  /* The superseded digest is the Revision 6 digest **written to disk** by `W11-ED`, never a recomputation:
-   * the live code has changed under W11-EL. Citing a
-   * recomputed value would misstate what Revision 6 actually recorded. */
-  const REV6_RATIFIED_DIGEST =
-    '3aaf2ab3340b4805fb9aed8eb3704f7762daae64d869afbfe2e181387c9d319d';
-  const entries = Object.entries(PIN_ROLES)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([path, role]) => {
-      const bytes = readFileSync(resolve(REPO, path));
-      return {
-        path,
-        class: 'A' as const,
-        statusSinceBaseline: 'A' as const,
-        bytes: bytes.length,
-        sha256: createHash('sha256').update(bytes).digest('hex'),
-        role,
-      };
-    });
-
-  const body = {
-    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 7 as const,
-    workItem: 'W11-EL' as const,
-    date: EVIDENCE_DATE,
-    status: 'RATIFIED — STAGE 2 RECORDED' as const,
-    supersedes: {
-      digest: REV6_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-ed-2026-12-08/v3-a13-pin-manifest-rev6.json',
-      workItem: 'W11-ED',
-    },
-    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
-    introducedBy: '627b84f' as const,
-    stage: { stage1Proposed: true as const, stage2Approved: true as const },
-    ratification: {
-      instrument: SCORE_INSTRUMENT,
-      ratifier: 'Principal / Program Authority (Ramki)',
-      ratifiedAt: EVIDENCE_DATE,
-      authority:
-        'PHASEA-IMPL-G3-ENERGY-V3 (implementation grant, 2026-12-08) admits two rows only. The metric bindings (roce -> ROCE_CLOSING_PCT, evEbitda -> EV_TO_TRAILING_EBITDA_X) are PA-PH-A-06 §12.1(1)-(2), which enumerates no Energy band value and forbids inferring one; the eight band SCORES are the separate decision PA-W11-SCORE-05. The repository holds the instruction, not a signature image.',
-    },
-    barrels: 0 as const,
-    entries,
-    notProposed: [
-      'no indexV3.ts barrel (zero barrels, as in Revisions 1-6 and Batch 4 Choice 2a)',
-      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
-      'no second Energy G-3 row: fcfYield (EM-FCF-YIELD) stays CONFLICT and unenumerated, and transitionMix, liftingCost, debtEbitda, reserveReplacement, ebitdaMargin, productionGrowth and segment are unchanged',
-      'no allowClosingBalanceRatioDerivations flip: the default stays false and the CLOSING_BALANCE_DENOMINATOR gate refuses until policy enables it',
-      'no materials, utilities, capital-markets, telecom, consumer, healthcare, hospitality or auto v3.0.0 work',
-      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
-    ],
-    appliedChanges: [
-      'Revision 7 admits the three Energy v3.0.0 files and nothing else: 18 pinned A-only files become 21',
-      'no Revision 6 pin is re-pinned; the Revision 6 artifact remains frozen at docs/integration/artifacts/w11-ed-2026-12-08/',
-      'sector.energy::roce moves CONFLICT -> DERIVED on ROCE_CLOSING_PCT and ::evEbitda CONFLICT -> DERIVED on EV_TO_TRAILING_EBITDA_X; both derivations already existed and are unchanged',
-      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
-    ],
-  };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
-}
-
-/**
- * `PA-W11-A13-V3-MANIFEST` **Revision 8** — `W11-EN` / `G-3.Energy` (`fcfYield`), 2026-12-08.
- *
- * Revision 7 pinned 21 A-only v3.0.0 files. Revision 8 admits **no new path** — the three Energy v3.0.0 files
- * were already pinned by Revision 7. What changes is their **content**: `EM-FCF-YIELD` is added to the
- * calibration and `fcfYield` is re-pointed in the engine, so every affected `bytes`/`sha256` moves and the
- * manifest digest with it. The `role` strings are updated to describe three rows rather than two.
- *
- * A content-only revision is still a governance event: the gate binds the manifest digest, so Revision 8
- * necessarily reissues `PA-W11-VER-01`. Revision 7 stays frozen in its own directory as the supersession record.
- *
- * Scope honesty: only `fcfYield` is covered. `sector.energy` now has **no** blocked REQUIRED row, but that is a
- * mapping statement — nothing here certifies anything, and the generation stays `PENDING_VERIFICATION`,
- * uncertified and not routable.
- */
-export function buildPinManifestCurrentV8(): PinManifestRev5 {
-  /* The superseded digest is the Revision 7 digest **written to disk** by `W11-EL`, never a recomputation:
-   * the live code has changed under W11-EN. Citing a
-   * recomputed value would misstate what Revision 7 actually recorded. */
-  const REV7_RATIFIED_DIGEST =
-    'a1f15aa160947c1163591043198cf03ef8a3f081b8817d2c617274e454a5177a';
-  const entries = Object.entries(PIN_ROLES)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([path, role]) => {
-      const bytes = readFileSync(resolve(REPO, path));
-      return {
-        path,
-        class: 'A' as const,
-        statusSinceBaseline: 'A' as const,
-        bytes: bytes.length,
-        sha256: createHash('sha256').update(bytes).digest('hex'),
-        role,
-      };
-    });
-
-  const body = {
-    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 8 as const,
-    workItem: 'W11-EN' as const,
-    date: EVIDENCE_DATE,
-    status: 'RATIFIED — STAGE 2 RECORDED' as const,
-    supersedes: {
-      digest: REV7_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-em-2026-12-08/v3-a13-pin-manifest-rev7.json',
-      workItem: 'W11-EL',
-    },
-    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
-    introducedBy: '627b84f' as const,
-    stage: { stage1Proposed: true as const, stage2Approved: true as const },
-    ratification: {
-      instrument: SCORE_INSTRUMENT,
-      ratifier: 'Principal / Program Authority (Ramki)',
-      ratifiedAt: EVIDENCE_DATE,
-      authority:
-        'PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3 (implementation grant, 2026-12-08) admits one row only. The derivation formula and the FOUR band scores are both enumerated by PA-PH-A-03 9.1(1)-(7) itself — unlike its sibling PA-PH-A-04 (telecom 10.1(6)), which fixes boundaries but expressly withholds the numbers. PA-PH-A-03 9.2 withholds implementation authority; this grant supplies only that. The repository holds the instruction, not a signature image.',
-    },
-    barrels: 0 as const,
-    entries,
-    notProposed: [
-      'no indexV3.ts barrel (zero barrels, as in Revisions 1-7 and Batch 4 Choice 2a)',
-      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit',
-      'no second Energy G-3 row: roce and evEbitda are complete under W11-EL, and transitionMix, liftingCost, debtEbitda, reserveReplacement, ebitdaMargin, productionGrowth and segment are unchanged',
-      'no change to the allowClosingBalanceRatioDerivations default: FCF_YIELD_MCAP_PCT carries policyGate NONE, so this row never touches that gate',
-      'no materials, utilities, capital-markets, telecom, consumer, insurance, healthcare, hospitality or auto v3.0.0 work — in particular sector.consumer::fcfYield is governed by the same PA-PH-A-03 ruling but stays CONFLICT, outside this grant',
-      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
-    ],
-    appliedChanges: [
-      'Revision 8 admits no new path: 21 pinned A-only files remain 21. The three Energy v3.0.0 files change content',
-      'no Revision 7 pin is re-pinned by adding a path; the Revision 7 artifact remains frozen at docs/integration/artifacts/w11-em-2026-12-08/',
-      'sector.energy::fcfYield moves CONFLICT -> DERIVED on FCF_YIELD_MCAP_PCT; the derivation already existed and is unchanged',
-      'sector.energy now has zero blocked REQUIRED inputs, joining the structurally clean set: a mapping statement, not a qualification claim',
-      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
-    ],
-  };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
-}
-
-/**
- * `PA-W11-A13-V3-MANIFEST` **Revision 9** — `W11-EQ` / `G-3.Insurance` (`IM-007`), 2026-12-08.
- *
- * This is a **membership** revision, unlike Revision 7 and Revision 8. Revisions 7 and 8 re-described paths
- * that were already pinned; Revision 9 **adds three** — `insurance-calibration-3.0.0.json`,
- * `InsuranceCalibrationV3.ts` and `InsuranceScoreEngineV3.ts` — so the manifest grows **21 → 24 entries**.
- * It is the first membership change since Revision 6 (Utilities).
- *
- * Because the digest moves, `PA-W11-VER-01` is reissued again. Revision 8 stays frozen in
- * `docs/integration/artifacts/w11-en-2026-12-08/` as the supersession record; it is never rewritten.
- *
- * Scope honesty: only `IM-007` is covered. `sector.insurance` now has **no** blocked REQUIRED row, but that is
- * a mapping statement — nothing here certifies anything, and the generation stays `PENDING_VERIFICATION`,
- * uncertified and not routable. The v1.0.0 and v2.0.0 engines retain the frozen `100 - min(100, 2x)`
- * transform byte-identically and are not pinned here because they are not modified.
- */
-export function buildPinManifestCurrentV9(): PinManifestRev5 {
-  /* The superseded digest is the Revision 8 digest **written to disk** by `W11-EN`, never a recomputation:
-   * the live code has changed under W11-EQ (three
-   * paths were added to PIN_ROLES). Citing a recomputed value would misstate what Revision 8 recorded. */
-  const REV8_RATIFIED_DIGEST =
-    '186a53294929fa8d8faa436b0be04eae7b12fee09661b7a9bc9ba51402ecd71f';
-  const entries = Object.entries(PIN_ROLES)
-    .sort(([a], [b]) => a.localeCompare(b))
-    .map(([path, role]) => {
-      const bytes = readFileSync(resolve(REPO, path));
-      return {
-        path,
-        class: 'A' as const,
-        statusSinceBaseline: 'A' as const,
-        bytes: bytes.length,
-        sha256: createHash('sha256').update(bytes).digest('hex'),
-        role,
-      };
-    });
-
-  const body = {
-    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 9 as const,
-    workItem: 'W11-EQ' as const,
-    date: EVIDENCE_DATE,
-    status: 'RATIFIED — STAGE 2 RECORDED' as const,
-    supersedes: {
-      digest: REV8_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-en-2026-12-08/v3-a13-pin-manifest-rev8.json',
-      workItem: 'W11-EN',
-    },
-    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
-    introducedBy: '627b84f' as const,
-    stage: { stage1Proposed: true as const, stage2Approved: true as const },
-    ratification: {
-      instrument: SCORE_INSTRUMENT,
-      ratifier: 'Principal / Program Authority (Ramki)',
-      ratifiedAt: EVIDENCE_DATE,
-      authority:
-        'PHASEA-IMPL-G3-INSURANCE-IM007-V3 (implementation grant, 2026-12-08) admits one row only. Unlike its G-3 siblings, the numbers here come from a SEPARATE decision: PA-PH-A-07 13.1(3) approves the formula and the IRDAI Total EoM basis but enumerates no boundary and no score, and its Numeric Scope Limit forbids inferring either. The four boundaries and four scores are enumerated by PA-W11-SCORE-07 (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08). PA-PH-A-07 13.2 withholds implementation authority; this grant supplies only that. The repository holds the instruction, not a signature image.',
-    },
-    barrels: 0 as const,
-    entries,
-    notProposed: [
-      'no indexV3.ts barrel (zero barrels, as in Revisions 1-8 and Batch 4 Choice 2a)',
-      'no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit: both generations keep `100 - min(100, 2x)` for IM-007 byte-identically',
-      'no second Insurance G-3 row: IM-001, IM-002, IM-003/IM-004, IM-005, IM-006 and IM-008 are unchanged, and the paired non-life NOT_APPLICABLE guard is untouched',
-      'no edit to IM_EXPENSE_RATIO_PCT and no change to its (null, null) range: D-9 policy keeps an unapproved band set null, and the metric declaration is not rewritten to record this generation',
-      'no allowClosingBalanceRatioDerivations flip: the default stays false and the CLOSING_BALANCE_DENOMINATOR gate refuses until policy enables it',
-      'no energy, materials, utilities, capital-markets, telecom, consumer, healthcare, hospitality or auto v3.0.0 work',
-      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
-    ],
-    appliedChanges: [
-      'Revision 9 ADDS the three Insurance v3.0.0 files and nothing else: 21 pinned A-only files become 24 — the first membership change since Revision 6',
-      'no Revision 8 pin is re-pinned; the Revision 8 artifact remains frozen at docs/integration/artifacts/w11-en-2026-12-08/',
-      'sector.insurance::IM-007 moves UNMAPPED -> MAPPED on IM_EXPENSE_RATIO_PCT; the metric already existed and its declaration is unchanged',
-      'sector.insurance now has zero blocked REQUIRED inputs, joining the structurally clean set: a mapping statement, not a qualification claim',
-      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
-    ],
-  };
-  return { ...body, digest: digestOf(body) } as unknown as PinManifestRev5;
-}
+/* ------------------------------------------------------------------ */
+/* A13 manifests, Revisions 6-9 — TOMBSTONE                            */
+/*                                                                     */
+/* `buildPinManifestCurrentV6()`, `…V7()`, `…V8()` and `…V9()` are     */
+/* RETIRED. Each declared its own historical revision while            */
+/* enumerating the live `PIN_ROLES` table, so each reproduced its own  */
+/* artifact NOT AT ALL. Measured before deletion:                       */
+/*                                                                     */
+/*   builder  claims  emits  digest emitted vs digest of record        */
+/*   V6        6      24     d93ab30a…  vs  3aaf2ab3…  (18 entries)    */
+/*   V7        7      24     e0c94e67…  vs  a1f15aa1…  (21 entries)    */
+/*   V8        8      24     a5c1ea81…  vs  186a5329…  (21 entries)    */
+/*   V9        9      24     62c92cc8…  vs  20c1240f…  (24 entries,    */
+/*                                        but a different membership)   */
+/*                                                                     */
+/* Revision 9 is the clearest case: its artifact pins 24 paths and the  */
+/* builder also emits 24, yet the memberships differ, so even the count */
+/* could not detect the drift. Only the digest could — and it did not   */
+/* reproduce. Revision 10 is the only live builder that reproduces its  */
+/* artifact, because it is the only one whose content is current.       */
+/*                                                                     */
+/* THE ARTIFACTS ARE THE RECORD. Each was written exactly once and is   */
+/* never rewritten:                                                    */
+/*   rev6  docs/integration/artifacts/w11-ed-2026-12-08/  3aaf2ab3…    */
+/*   rev7  docs/integration/artifacts/w11-em-2026-12-08/  a1f15aa1…    */
+/*   rev8  docs/integration/artifacts/w11-en-2026-12-08/  186a5329…    */
+/*   rev9  docs/integration/artifacts/w11-eq-2026-12-08/  20c1240f…    */
+/* `scripts/w11-dd-check.ts` asserts the frozen supersession chain      */
+/* 5 → 6 → 7 → 8 → 9 → 10 from these artifacts by digest, and          */
+/* `tests/regression/w11-dc-v3-engine-acceptance.test.ts` asserts every */
+/* numbered generation on disk validates to its own revision. Neither  */
+/* ever used these builders.                                           */
+/*                                                                     */
+/* A historical generation that must be REPRODUCED — rather than merely */
+/* asserted — needs a frozen membership table, exactly as Revision 5    */
+/* does (`PIN_ROLES_REV5` / `buildPinManifestRev5()`). Building one     */
+/* from the live table is what these four did wrong; do not restore the  */
+/* pattern to recover it.                                              */
+/* ------------------------------------------------------------------ */
 
 /**
  * `PA-W11-A13-V3-MANIFEST` **Revision 10** — PR #699 defect repair, 2026-12-10.

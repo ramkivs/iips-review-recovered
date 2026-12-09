@@ -31,10 +31,6 @@ import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifest,
-  buildPinManifestCurrentV6,
-  buildPinManifestCurrentV7,
-  buildPinManifestCurrentV8,
   buildPinManifestCurrentV10,
   buildScoreLadder,
   SCORE_INSTRUMENT,

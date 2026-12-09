@@ -24,10 +24,6 @@ import { resolve } from 'node:path';
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifest,
-  buildPinManifestCurrentV6,
-  buildPinManifestCurrentV7,
-  buildPinManifestCurrentV8,
   buildPinManifestCurrentV10,
   buildScoreLadder,
   stableStringify,
