@@ -2124,22 +2124,31 @@ export const LIVE_PIN_MANIFEST_PATH =
   'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json';
 
 /**
- * The **authoritative** live revision: the highest `PA-W11-A13-V3-MANIFEST` revision on disk, with every
- * gap in the sequence rejected. Derived rather than declared, so a reissue cannot leave a stale number
- * behind — the defect PR #699 found in the A13 guard.
+ * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`
+ * artifact on disk, returned together with its revision.
  *
- * The uniqueness half of the contract (that no lower revision is also declared live) needs the readers,
- * so it lives in the guard agreement: the A13 guard, the gate manifest and this value must all name the
- * same revision and digest.
+ * This is the single discovery point. Every live claim — the A13 guard's revision and digest, and the live
+ * manifest — is read from what this returns, so the three cannot disagree. `livePinManifest()` used to read
+ * `LIVE_PIN_MANIFEST_PATH` directly, which made a hard-coded path a second, competing source of truth: a
+ * newly published reissue was discovered by the revision resolver while the digest silently stayed on the
+ * previous artifact.
+ *
+ * Fails closed on: no artifact on disk; no artifact naming this manifest id; a gap in the numbered chain; a
+ * revision recorded twice; a file name whose revision disagrees with the revision inside it; and anything
+ * `readPinManifestRevision` refuses.
+ *
+ * There is deliberately **no revision ceiling**. Forward compatibility is a property of the artifact's
+ * structure, not of a number, so a valid Revision 11 is accepted with no edit to this resolver, the guard or
+ * any test — an allowlist here is exactly how a reissue would silently stop being accepted.
  */
-export function livePinManifestRevision(): number {
+export function livePinManifestArtifact(): { revision: number; path: string; artifact: Record<string, unknown> } {
   const dir = resolve(REPO, 'docs/integration/artifacts');
-  const artifact = /^v3-a13-pin-manifest-rev(\d+)\.json$/;
+  const artifactName = /^v3-a13-pin-manifest-rev(\d+)\.json$/;
   const found: { revision: number; path: string }[] = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     for (const file of readdirSync(resolve(dir, entry.name))) {
-      const match = artifact.exec(file);
+      const match = artifactName.exec(file);
       if (match) found.push({ revision: Number(match[1]), path: `docs/integration/artifacts/${entry.name}/${file}` });
     }
   }
@@ -2147,8 +2156,8 @@ export function livePinManifestRevision(): number {
     throw new Error('no PA-W11-A13-V3-MANIFEST artifact is on disk: the live revision cannot be resolved');
   }
   const declared = found
-    .map(({ revision, path }) => ({ revision, path, manifestId: readJson(path).manifestId }))
-    .filter(({ manifestId }) => manifestId === MANIFEST_ID);
+    .map(({ revision, path }) => ({ revision, path, artefact: readJson(path) }))
+    .filter(({ artefact }) => artefact.manifestId === MANIFEST_ID);
   if (declared.length === 0) {
     throw new Error(`no artifact declares manifestId ${MANIFEST_ID}: the live revision cannot be resolved`);
   }
@@ -2171,11 +2180,26 @@ export function livePinManifestRevision(): number {
         'the live revision is ambiguous',
     );
   }
-  return highest;
+  const record = declared.find(({ revision }) => revision === highest)!;
+  /* A file name that disagrees with the revision it contains is not a resolvable record: it would let a
+   * copy of an older generation masquerade as the live one. */
+  if (readPinManifestRevision(record.artefact) !== highest) {
+    throw new Error(
+      `PA-W11-A13-V3-MANIFEST artifact ${record.path} is named for revision ${highest} but records ` +
+        `revision ${String(record.artefact.revision)}: the live revision is ambiguous`,
+    );
+  }
+  return { revision: highest, path: record.path, artifact: record.artefact };
 }
 
-/** The smallest generation the pin roles of a supported manifest layout can describe. */
-const SUPPORTED_MANIFEST_REVISIONS = { min: 2, max: 10 } as const;
+/**
+ * The **authoritative** live revision: the highest `PA-W11-A13-V3-MANIFEST` revision on disk, with every
+ * gap in the sequence and every ambiguous record rejected. Derived rather than declared, so a reissue cannot
+ * leave a stale number behind — the defect PR #699 found in the A13 guard.
+ */
+export function livePinManifestRevision(): number {
+  return livePinManifestArtifact().revision;
+}
 
 /**
  * Validate a `PA-W11-A13-V3-MANIFEST` artifact and return its revision.
@@ -2195,9 +2219,6 @@ export function readPinManifestRevision(artifact: unknown): number {
   const record = artifact as Record<string, unknown>;
   const revision = record.revision;
   if (typeof revision !== 'number' || !Number.isInteger(revision) || revision < 1) malformed('revision is not a positive integer');
-  if ((revision as number) < SUPPORTED_MANIFEST_REVISIONS.min || (revision as number) > SUPPORTED_MANIFEST_REVISIONS.max) {
-    malformed(`revision ${revision} is outside the supported generations ${SUPPORTED_MANIFEST_REVISIONS.min}..${SUPPORTED_MANIFEST_REVISIONS.max}`);
-  }
   if (record.manifestId !== MANIFEST_ID) malformed(`manifestId is not ${MANIFEST_ID}`);
   if (!Array.isArray(record.entries) || record.entries.length === 0) malformed('entries are missing');
   const paths = new Set<string>();
@@ -2215,9 +2236,12 @@ export function readPinManifestRevision(artifact: unknown): number {
   return revision as number;
 }
 
-/** The live generation as the write-time artifact records it. Fails closed, exactly as `readPinManifestRevision` does. */
-export function livePinManifest(): { revision: number; digest: string; manifestId: string } {
-  const artifact = JSON.parse(readFileSync(resolve(REPO, LIVE_PIN_MANIFEST_PATH), 'utf8')) as Record<string, unknown>;
-  const revision = readPinManifestRevision(artifact);
-  return { revision, digest: artifact.digest as string, manifestId: artifact.manifestId as string };
+/**
+ * The live generation as the artifact of record records it. Reads through `livePinManifestArtifact()`, so the
+ * revision, the digest and the path can never describe different generations — the divergence a hard-coded
+ * `LIVE_PIN_MANIFEST_PATH` produced when it lagged discovery. Fails closed, exactly as `readPinManifestRevision`.
+ */
+export function livePinManifest(): { revision: number; digest: string; manifestId: string; path: string } {
+  const { revision, path, artifact } = livePinManifestArtifact();
+  return { revision, digest: artifact.digest as string, manifestId: artifact.manifestId as string, path };
 }

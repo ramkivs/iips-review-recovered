@@ -105,9 +105,13 @@ The `manifest` block is read from the frozen Revision 5 artifact. The instrument
 
 Revision 1 is legitimately outside the numbered sequence: it is recorded as `w11-dc-2026-12-04/v3-a13-pin-manifest.json`, the only generation without a `-revN` suffix, so the chain begins at 2.
 
+Discovery is a single function, `livePinManifestArtifact()`, and it returns the **artifact** as well as its revision and path. Every live claim reads through it, so the revision, the digest and the path cannot describe different generations. It also refuses a file whose name disagrees with the revision inside it, which would otherwise let a copy of an older generation masquerade as the live one.
+
 ### 4.3 Validation — fail closed
 
-`readPinManifestRevision(artifact)` returns a revision only for an artifact it can vouch for. It throws on: a non-object; a revision that is not a positive integer; a revision outside the supported generations `2..10`; a foreign `manifestId`; missing entries; a duplicate path; an entry that is not an `A`-only addition; a malformed `sha256`; and **a recorded digest that does not recompute from its own body.**
+`readPinManifestRevision(artifact)` returns a revision only for an artifact it can vouch for. It throws on: a non-object; a revision that is not a positive integer; a foreign `manifestId`; missing entries; a duplicate path; an entry that is not an `A`-only addition; a malformed `sha256`; and **a recorded digest that does not recompute from its own body.**
+
+There is deliberately **no revision ceiling** — see §7, which records the forward-compatibility defect an allowlist caused and its repair.
 
 The last check is the repository's existing artifact-validation convention, not a new one: every writer in `w11dcEvidence.ts` emits `digestOf({ ...body, digest: undefined })`, and all nine artifacts on disk (revisions 2–10) satisfy both that identity and `stableStringify(artifact) + "\n"` equals their own bytes. The digest check is what makes the revision *authoritative* rather than merely declared — a tampered revision that does not re-seal its digest is refused.
 
@@ -184,3 +188,68 @@ No engine is certified, verified, qualified or routable. The gate still reports 
 `buildPinManifest()` remains defective (§3.4) and is disclosed rather than repaired. The V6–V9 builders still report their own revision over the live membership; they are not live oracles and no live assertion uses them, but they are the same shape of hybrid and a future reissue should consider retiring them on the same pattern — a follow-on candidate, not done here.
 
 **Next free tracker line: §16.529.**
+
+---
+
+## 7. Forward compatibility: the Revision 11 check, and the defect it found
+
+PR #729 was required to show that a **valid future Revision 11** is accepted with no edit to the resolver, the guard or any test. It was not. Two defects were exposed, both repaired on the same branch.
+
+### 7.1 What was found
+
+A structurally valid Revision 11 artifact was constructed from the current schema, sealed with the repository's own `digestOf`, and published under `docs/integration/artifacts/fwd-2026-12-11/v3-a13-pin-manifest-rev11.json` (`54c5b8ec0c61b2031f4605b6bd9f3c20e71d2397229e6258a86b498014de6c81`, superseding `c98868bf…`). Against the unmodified code:
+
+| Probe | Result |
+|---|---|
+| `readPinManifestRevision(rev11)` | **rejected** — "revision 11 is outside the supported generations 2..10" |
+| `livePinManifestRevision()` | returned **11** — discovery was already correct |
+| `livePinManifest()` | returned revision **10**, digest `c98868bf…` — it read the hard-coded `LIVE_PIN_MANIFEST_PATH` |
+| A13 guard suite (`np12-n4`, 51 tests) | **failed to load** — the guard derives its revision at module load, so the rejection was a module-level throw |
+
+So the defect was two-fold:
+
+1. **A revision allowlist** — `SUPPORTED_MANIFEST_REVISIONS = { min: 2, max: 10 }` — made forward compatibility a hand-maintained fact. Widening it to `2..11` would have moved the same defect one revision out.
+2. **A second, competing source of truth.** `livePinManifest()` read a literal path while the revision resolver scanned the tree. Discovery said revision 11; the digest said revision 10. Those two values are the guard's *and* the gate's agreement basis, so a reissue would have produced a guard that named revision 11 and a digest from revision 10 — the PR #699 failure mode, re-created in a new place.
+
+### 7.2 The repair
+
+- **The allowlist is deleted, not widened.** A generation is validated by its *structure*, which is stable across reissues. Revision-specific history is still enforced, but where it belongs: by the digest-of-record constants and the supersession chain, never by a ceiling. The lower-bound positivity check (`revision < 1`) remains.
+- **Discovery is the single source of truth.** `livePinManifestArtifact()` returns the discovered artifact with its revision and path; `livePinManifestRevision()` and `livePinManifest()` both derive from it, so the three cannot disagree. It additionally rejects a file whose name disagrees with the revision it contains.
+- **`LIVE_PIN_MANIFEST_PATH` is retained but demoted** to "the pointer to the Revision 10 generation PR #699 produced", documented as *not* the live-discovery source.
+
+### 7.3 Result after the repair
+
+With the Revision 11 artifact present and **no edit to the guard or to any test source**:
+
+- `readPinManifestRevision(rev11)` → **11**
+- `livePinManifestRevision()` → **11**
+- `livePinManifest()` → revision **11**, digest `54c5b8ec…`, path `fwd-2026-12-11/…`
+- **A13 guard suite: 51 / 51 pass, source unmodified.**
+
+### 7.4 Rejection is not weakened
+
+Fifteen fail-closed controls were re-run against the repaired resolver, all still refusing: missing and empty entries, bad `sha256`, non-`A` class, duplicate path, digest that does not recompute, non-sha256 digest, tampered body with a stale digest, non-integer and zero revisions, foreign `manifestId`, **duplicate revision 11**, **file name disagreeing with its recorded revision**, **gap at revision 11 behind a published 12**, and a tree with no manifest.
+
+### 7.5 One deliberate, documented failure
+
+With a published Revision 11 present, the W11-DC suite reports **exactly one** failure, and it is the correct signal:
+
+```
+the derived revision must equal the revision the live builder emits
+11 !== 10
+```
+
+The resolver is forward-compatible; the **live builder** is not — `buildPinManifestCurrentV10()` still emits Revision 10. A manifest generation is not legitimately live until its builder emits it, so this assertion is the reissue end-stop that must fail. It names the builder, not the resolver, the guard or any test. Confirmed against the full suite: **1 failure of 891**, that test, for that reason. After removing the probe artifact, **891 / 891 / 0**.
+
+Two further tests were also corrected, and neither weakened a claim:
+
+- A negative control in the fail-closed test asserted that `revision: 11` is *refused* — it had encoded the ceiling itself. It is now a positive assertion that a validly sealed Revision 11 is **accepted**, plus that Revision 1 validates (the chain starting at 2 is a naming convention, not a validator rule).
+- The gate-basis test compared a **frozen** gate record against whatever was live. A reissue would have made an unmodified historical record look defective. It now checks the basis against the generation it names, by revision, digest, id and path count, which is the coherent claim.
+
+### 7.6 Coverage added
+
+`a validly sealed future revision is accepted: forward compatibility is structural, not numeric` — constructs and accepts revisions 11, 12 and 40 from the current schema, and confirms a wrong seal is still refused. `the resolver carries no revision ceiling or allowlist to reintroduce` — asserts no allowlist constant, no numeric upper bound and no allowlist message can return. Both were negative-controlled: reintroducing a `REVISION_CEILING = 10` fails both.
+
+### 7.7 After the probe
+
+The Revision 11 artifact was a temporary probe and has been **removed**. Nothing it touched remains: `docs/integration/artifacts` and `evidence/` are byte-identical to `main`, and the full suite is green. Frozen Revisions 5, 9 and 10 are unchanged.
