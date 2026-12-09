@@ -22,6 +22,26 @@
     3. STL-08 W13  - actual valuation over the SAME capture (must PASS; -ThetaM is NEVER passed)
     4. W20/thetaM  - report only: what evidence is required to unblock W20 and establish thetaM
 
+  EVIDENCE BINDING (all three stages, ONE capture, ONE run):
+    - W09 writes its capture ONE level deeper than the package layout suggests: the capture CLI
+      creates the dynamically named child directory
+        <W09 pkg>\output\capture\w11-dep1-capture-<UTC stamp>-<id>\
+      and puts SANITIZED-SUMMARY\w11-dep1-capture-summary.json and
+      LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json INSIDE it.
+    - After W09, this script searches ONLY that package's output\capture for the ONE directory
+      carrying BOTH artifacts (Find-StlW09CaptureDirectory). Zero candidates, an incomplete
+      candidate, or several candidates STOP the run with a specific diagnostic - no guessing, no
+      whole-evidence-root search, no "newest" tie-break.
+    - The sanitized summary must say CONSISTENT_CAPTURE and revision >= MinRevision (5). The
+      LOCAL-ONLY exact capture is never opened: only its path, byte length and SHA-256 are used.
+    - W06 is invoked with -CaptureDirectory/-CaptureSummaryPath/-CaptureExactPath (the resolved
+      capture), -OrchestrationRunId and -W09PackageDir, and writes output\w06-capture-binding.json.
+      This script then re-verifies that binding (directory + exact capture + summary + digest) and
+      stops if the W06 package measured anything else.
+    - W13 is invoked with -CaptureDirectory, -CaptureExactPath, -ObservationsDir,
+      -W06CoverageReportPath, -W06BindingPath and -OrchestrationRunId, so it performs NO
+      newest-capture / newest-observations discovery and cannot pair evidence from two runs.
+
   WHAT THIS PROCEDURE NEVER DOES: no git write of any kind; no service start/stop; no IPD
   modification (IPD is inspected as a path only); no env file (.env.local or any other) is read
   or loaded; the process environment is BRIDGED to the managed-startup values and restored to
@@ -77,6 +97,16 @@ $report    = New-Object System.Collections.Generic.List[string]
 $preFails  = New-Object System.Collections.Generic.List[string]
 $script:abort      = $false
 $script:chainBroken = $false
+# identity of THIS orchestration run: both stages are passed it, and the W06 package records it so
+# W13 can prove the two stages belong to the same run (never a cross-run pairing).
+$RunId = ('RUN-' + $stamp + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 8)))
+$script:captureDir     = ''
+$script:captureSummary = ''
+$script:captureExact   = ''
+$script:w09Package     = ''
+$script:obsDir         = ''
+$script:covPath        = ''
+$script:w06Package     = ''
 
 function Say([string]$t) { Write-Output $t; $report.Add($t) }
 function Check([string]$name, [bool]$ok, [string]$detail, [bool]$fatal) {
@@ -304,7 +334,8 @@ if (-not (Test-Path -LiteralPath $IpdRoot -PathType Container)) { Say '  CHECK W
 # read-only dirtiness check of the two W06 target files (git writes: none)
 $twoDirty = @()
 try {
-  $porcelain = & git -C $RepoRoot status --porcelain -- tools/windows/snapshot-to-live/04-w06-quote-freshness-measure.ps1 tools/windows/snapshot-to-live/STL-SCRIPTS-W06.Tests.ps1 2>&1 | Out-String
+  $twoRel = @('tools/windows/snapshot-to-live/04-w06-quote-freshness-measure.ps1', 'tools/windows/snapshot-to-live/STL-SCRIPTS-W06.Tests.ps1')
+  $porcelain = & git -C $RepoRoot status --porcelain @twoRel 2>&1 | Out-String
   foreach ($line in ($porcelain -split "`n")) { if ($line.Trim() -ne '') { $twoDirty += $line.Trim() } }
 } catch { Say ('  CHECK WARN  git-status - could not run (' + $_.Exception.Message + '); two-file preservation check skipped; no other leg depends on it') }
 if ($twoDirty.Count -gt 0) { $preFails.Add('w06-target-files-dirty - ' + ($twoDirty -join ' | ') + ' - refusing to run against a modified W06 correction; restore the committed versions first'); Say '  CHECK FAIL  w06-target-files-dirty - see above; NOT modified by this procedure' }
@@ -340,10 +371,13 @@ if ($preFails.Count -gt 0) {
 }
 Say ''
 function Find-NewPackage([string]$seqWsDir, [datetime]$since) {
+  # The package created by THIS run: its directory modification time is not later than now and the
+  # directory name carries the UTC execution stamp. Newest-first, and only packages created at or
+  # after $since are eligible, so a previous run's package can never be picked up.
   $root = Join-Path (Join-Path $EvidenceRoot 'snapshot-to-live') $seqWsDir
   $cands = @()
   if (Test-Path -LiteralPath $root) {
-    $cands = @(Get-ChildItem -LiteralPath $root -Directory | Where-Object { $_.CreationTimeUtc -ge $since } | Sort-Object -Property CreationTimeUtc -Descending)
+    $cands = @(Get-ChildItem -LiteralPath $root -Directory | Where-Object { $null -ne $_ -and $_.CreationTimeUtc -ge $since } | Sort-Object -Property CreationTimeUtc -Descending)
   }
   if ($cands.Count -gt 0) { Write-Output $cands[0].FullName }
   if ($cands.Count -eq 0) { Write-Output '' }
@@ -351,6 +385,7 @@ function Find-NewPackage([string]$seqWsDir, [datetime]$since) {
 
 # ---------------------------------------------------------------- Phase 1: W09 (fresh capture)
 Say '--- Phase 1: STL-06 W09 - fresh read-only capture + two read cycles (must PASS; revision >= 5) ---'
+Say ('  orchestration run id : ' + $RunId + '  (W06 records it; W13 must see the same id)')
 if ($script:abort -or $script:chainBroken) { Say '  SKIPPED - blocked upstream (see Phase 0)' }
 if (-not $script:abort -and -not $script:chainBroken) {
   if ($missingCaptureMd.Count -gt 0) {
@@ -362,6 +397,8 @@ if (-not $script:abort -and -not $script:chainBroken) {
 if (-not $script:abort -and -not $script:chainBroken) {
   $pkgW09 = ''
   try { & $scriptW09 -EvidenceRoot $EvidenceRoot -IrrRoot $RepoRoot -IpdRoot $IpdRoot -PortfolioId $PortfolioId 2>&1 | Out-Host } catch { Say ('  W09 script ended with an error: ' + $_.Exception.Message) }
+  # the package directory, not the package's own creation stamp: the capture pass of the same
+  # orchestration run must be observable as the NEWEST 06-W09 package (read-only sort, no writes).
   $pkgW09 = Find-NewPackage '06-W09' $started
   if ($pkgW09 -eq '') { $script:chainBroken = $true; Say '  W09 package not found after the run - W06/W13 will NOT run.' }
   if ($pkgW09 -ne '') {
@@ -376,21 +413,50 @@ if (-not $script:abort -and -not $script:chainBroken) {
     }
     if (-not (Test-Path -LiteralPath $rjPath)) { $script:chainBroken = $true; Say ('  result.json missing in ' + $pkgW09) }
     if ($rjResult -eq 'PASS') {
-      $sumPath = Join-Path $pkgW09 'output\capture\SANITIZED-SUMMARY\w11-dep1-capture-summary.json'
-      if (Test-Path -LiteralPath $sumPath) {
-        try {
-          $s = Get-Content -LiteralPath $sumPath -Raw | ConvertFrom-Json
-          $rev = '' + $s.portfolio.revision
-          $revNum = [int]$rev
-          Say ('  capture revision     : ' + $rev + '   holdingsCount: ' + $s.portfolio.holdingsCount)
-          if ($revNum -lt $MinRevision) { $script:chainBroken = $true; Say ('  FAIL - capture revision ' + $rev + ' is below the required ' + $MinRevision + '. STOP - do not run W06/W13 on it.') }
-          if ($revNum -ge $MinRevision) { Say ('  PASS - qualifying capture (revision >= ' + $MinRevision + '); THIS EXACT capture feeds W06 and W13') }
-        } catch { $script:chainBroken = $true; Say ('  could not parse the SANITIZED capture summary: ' + $_.Exception.Message) }
+      # ---- deterministic capture discovery (THIS package only; never the whole evidence root)
+      # The capture CLI writes ONE dynamically named child directory under output\capture:
+      #   output\capture\w11-dep1-capture-<stamp>-<id>\SANITIZED-SUMMARY\... + LOCAL-ONLY-...\
+      # so a fixed path under output\capture finds nothing. Exactly one such directory must
+      # carry BOTH artifacts; zero or several is a fail-closed stop.
+      $captureRoot = Join-Path $pkgW09 'output\capture'
+      $cap = Find-StlW09CaptureDirectory -CaptureRoot $captureRoot
+      if (-not $cap.Found) {
+        $script:chainBroken = $true
+        Say ('  CAPTURE DISCOVERY FAILED - ' + $cap.Code)
+        Say ('  ' + $cap.Reason)
+        if ($cap.Code -eq 'NO_CAPTURE_CANDIDATE') {
+          Say '  Expected exactly one directory under ' + $captureRoot + ' containing BOTH'
+          Say '    SANITIZED-SUMMARY\w11-dep1-capture-summary.json'
+          Say '    LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json'
+          Say '  W06 and W13 will NOT run. Inspect the W09 package capture-run.log; do not manufacture a capture.'
+        }
+        if ($cap.Code -eq 'AMBIGUOUS_CAPTURE') {
+          Say '  Several capture directories carry both artifacts; refusing to guess which one this run produced.'
+          Say '  W06 and W13 will NOT run. Keep exactly one capture per W09 package (re-run W09 into a fresh package).'
+        }
+        if ($cap.Code -eq 'CAPTURE_ROOT_MISSING') { Say '  The W09 package carries no output\capture directory at all; W06/W13 will NOT run.' }
       }
-      if (-not (Test-Path -LiteralPath $sumPath)) { $script:chainBroken = $true; Say ('  SANITIZED capture summary missing: ' + $sumPath) }
-      $exactPath = Join-Path $pkgW09 'output\capture\LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json'
-      if (Test-Path -LiteralPath $exactPath) { Say ('  exact capture (LOCAL-ONLY, never leaves this host): ' + $exactPath + ' (' + (Get-Item -LiteralPath $exactPath).Length + ' bytes; contents NOT read by this script)') }
-      if (-not (Test-Path -LiteralPath $exactPath)) { $script:chainBroken = $true; Say ('  exact capture missing: ' + $exactPath) }
+      if ($cap.Found) {
+        $script:captureDir = $cap.CaptureDir
+        $script:captureSummary = $cap.SummaryPath
+        $script:captureExact = $cap.ExactCapturePath
+        $script:w09Package = $pkgW09
+        Say ('  capture directory    : ' + $cap.CaptureDirName + '  (only candidate under output\capture)')
+        $revCheck = Test-StlCaptureSummaryRevision -SummaryPath $cap.SummaryPath -MinRevision $MinRevision
+        Say ('  capture revision     : ' + $revCheck.Revision + '   (minimum ' + $MinRevision + ')   holdingsCountReported: ' + $revCheck.HoldingsCountReported + '   holdingsArrayLength: ' + $revCheck.HoldingsArrayLength)
+        if (-not $revCheck.Ok) {
+          $script:chainBroken = $true
+          Say ('  FAIL - ' + $revCheck.Code + ': ' + $revCheck.Reason)
+          Say '  STOP - W06/W13 will not run on a capture that fails the sanitized-summary gate.'
+        }
+        if ($revCheck.Ok) {
+          Say ('  PASS - qualifying capture (CONSISTENT_CAPTURE, revision >= ' + $MinRevision + '); THIS EXACT capture feeds W06 and W13')
+        }
+        # LOCAL-ONLY: existence, size and digest only. The contents are never read, parsed,
+        # printed, copied or published by this procedure.
+        $exactBytes = (Get-Item -LiteralPath $cap.ExactCapturePath).Length
+        Say ('  exact capture (LOCAL-ONLY, never leaves this host): ' + $cap.CaptureDirName + '\LOCAL-ONLY-DO-NOT-PUBLISH\' + (Split-Path -Leaf $cap.ExactCapturePath) + '  (' + $exactBytes + ' bytes; contents NOT read by this script)')
+      }
     }
     if ($rjResult -ne 'PASS') { $script:chainBroken = $true; Say '  W09 did not PASS - W06/W13 will NOT run. Resume per the diagnostics printed above (G3 provider running + bound; API healthy on 127.0.0.1:8787; G: writable).' }
   }
@@ -412,7 +478,23 @@ if (-not $script:abort -and -not $script:chainBroken) {
 }
 if (-not $script:abort -and -not $script:chainBroken) {
   $pkgW06 = ''
-  try { & $scriptW06 -EvidenceRoot $EvidenceRoot -IrrRoot $RepoRoot -IpdRoot $IpdRoot -AsOf $AsOf -PortfolioId $PortfolioId 2>&1 | Out-Host } catch { Say ('  W06 script ended with an error: ' + $_.Exception.Message) }
+  # the capture resolved in Phase 1 is passed EXPLICITLY: W06 is never allowed to pick another one
+  $w06Args = @{
+    EvidenceRoot = $EvidenceRoot
+    IrrRoot = $RepoRoot
+    IpdRoot = $IpdRoot
+    AsOf = $AsOf
+    PortfolioId = $PortfolioId
+    CaptureDirectory = $script:captureDir
+    CaptureSummaryPath = $script:captureSummary
+    CaptureExactPath = $script:captureExact
+    OrchestrationRunId = $RunId
+    W09PackageDir = $script:w09Package
+  }
+  if ($script:captureDir -eq '') { $script:chainBroken = $true; Say '  FAIL - no capture was resolved in Phase 1; W06 refuses to discover one on its own. STOP.' }
+  if ($script:captureDir -ne '') {
+    try { & $scriptW06 @w06Args 2>&1 | Out-Host } catch { Say ('  W06 script ended with an error: ' + $_.Exception.Message) }
+  }
   $pkgW06 = Find-NewPackage '04-W06' $started
   if ($pkgW06 -eq '') { $script:chainBroken = $true; Say '  W06 package not found after the run - W13 will NOT run.' }
   if ($pkgW06 -ne '') {
@@ -456,8 +538,20 @@ if (-not $script:abort -and -not $script:chainBroken) {
       }
       Say ('  fresh paired observations (quote+freshness): ' + $pairCount)
       if ($pairCount -lt 1) { $script:chainBroken = $true; Say '  FAIL - no quote/freshness pair in the fresh package; W13 will NOT run.' }
+      $script:obsDir = $obsDir
+      $script:w06Package = $pkgW06
+      $covPath = Join-Path $pkgW06 'output\identities-route-response.json'
+      $bindPath = Join-Path $pkgW06 'output\w06-capture-binding.json'
       Say ('  observations dir     : ' + $obsDir)
-      Say '  W13 (Phase 3) will locate THIS newest observations directory automatically - do not rename or move it.'
+      $bindCheck = Test-StlSameRunCaptureBinding -BindingPath $bindPath -CaptureDir $script:captureDir -ExactCapturePath $script:captureExact -SummaryPath $script:captureSummary
+      if (-not $bindCheck.Ok) {
+        $script:chainBroken = $true
+        Say ('  FAIL - this W06 package is not bound to the Phase-1 capture: ' + $bindCheck.Code + ' - ' + $bindCheck.Reason)
+        Say '  W13 will NOT run: a W06 measurement of a different capture is not same-run evidence.'
+      }
+      if ($bindCheck.Ok) { Say '  PASS - same-run binding verified: this W06 package names the Phase-1 capture directory, exact capture and sanitized summary (digest re-checked)' }
+      if (-not (Test-Path -LiteralPath $covPath)) { $script:chainBroken = $true; Say ('  FAIL - the W06 identity-route response is missing: ' + $covPath) }
+      if (Test-Path -LiteralPath $covPath) { $script:covPath = $covPath }
     }
     if ($rjResult -ne 'PASS') { $script:chainBroken = $true; Say '  W06 did not PASS - W13 will NOT run. Resume per the diagnostics above (04-w06 contract; daemon 8791; managed startup env; identities route 200; committed W06 files clean).' }
   }
@@ -468,7 +562,20 @@ Say '--- Phase 3: STL-08 W13 - actual valuation over the SAME capture (NO -Theta
 if ($script:abort -or $script:chainBroken) { Say '  SKIPPED - blocked upstream (W09 and W06 must PASS first)' }
 if (-not $script:abort -and -not $script:chainBroken) {
   $pkgW13 = ''
-  try { & $scriptW13 -EvidenceRoot $EvidenceRoot -IrrRoot $RepoRoot -IpdRoot $IpdRoot 2>&1 | Out-Host } catch { Say ('  W13 script ended with an error: ' + $_.Exception.Message) }
+  # every W13 input is the EXPLICIT same-run path: no newest-capture / newest-observations discovery
+  $w13Args = @{
+    EvidenceRoot = $EvidenceRoot
+    IrrRoot = $RepoRoot
+    IpdRoot = $IpdRoot
+    CaptureDirectory = $script:captureDir
+    CaptureExactPath = $script:captureExact
+    ObservationsDir = $script:obsDir
+    W06CoverageReportPath = $script:covPath
+    W06BindingPath = (Join-Path $script:w06Package 'output\w06-capture-binding.json')
+    OrchestrationRunId = $RunId
+  }
+  Say '  binding passed to W13 : capture directory, exact capture, observations, W06 identity route, W06 binding (same run; no discovery)'
+  try { & $scriptW13 @w13Args 2>&1 | Out-Host } catch { Say ('  W13 script ended with an error: ' + $_.Exception.Message) }
   $pkgW13 = Find-NewPackage '08-W13' $started
   if ($pkgW13 -eq '') { Say '  W13 package not found after the run - inspect G:\IIPS-Evidence\snapshot-to-live\08-W13 manually.' }
   if ($pkgW13 -ne '') {
@@ -511,6 +618,17 @@ if (-not $script:abort -and -not $script:chainBroken) {
     if (-not (Test-Path -LiteralPath $w13Path)) { Say '  WARN - w13-valuation-report.json not found; the run produced no validated report' }
   }
 }
+Say ''
+
+# ---------------------------------------------------------------- same-run evidence summary
+Say '--- evidence binding summary (same run) ---'
+Say ('  orchestration run id : ' + $RunId)
+Say ('  W09 package          : ' + $(if ($script:w09Package -ne '') { $script:w09Package } else { '(none)' }))
+Say ('  capture directory    : ' + $(if ($script:captureDir -ne '') { $script:captureDir } else { '(none resolved)' }))
+Say ('  exact capture        : ' + $(if ($script:captureExact -ne '') { 'LOCAL-ONLY, present on this host (contents never read by this script)' } else { '(none)' }))
+Say ('  W06 package          : ' + $(if ($script:w06Package -ne '') { $script:w06Package } else { '(none)' }))
+Say ('  W13 inputs           : ' + $(if ($script:obsDir -ne '') { 'observations + identity route + binding of the W06 package above (explicit; no discovery)' } else { '(not reached)' }))
+Say '  The three stages above share ONE capture; no stage selected its own newest evidence.'
 Say ''
 
 # ---------------------------------------------------------------- Phase 4: W20 / thetaM (report only)

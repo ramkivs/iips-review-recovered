@@ -33,7 +33,7 @@
     P0  every .ps1/.psm1 parses with ZERO errors via [System.Management.Automation.Language.Parser]
         (the real PowerShell parser - structural scans are not a substitute); failures are
         aggregated with file name and line number
-    P0b STL-HELPERS.psm1 imports and exports all 32 shared helper functions
+    P0b STL-HELPERS.psm1 imports and exports all 36 shared helper functions
     R1  no line may START with else / elseif / finally (all package files)
     R2  no 'exit' statement at line start (all package files)
     R3  no 'switch' statement at line start (all package files)
@@ -102,7 +102,10 @@ BeforeAll {
     'Test-StlNamedPipePresent', 'Get-StlProcessCountByCommandLine', 'Get-StlEnvNamesFromEnvFile',
     'New-StlExecution', 'New-StlManifestForDir', 'Test-StlManifestFile', 'Complete-StlExecution',
     'Compare-StlW03Inventory', 'Find-StlAcceptedCaptureOfRecord', 'Get-StlW03ExecutionEvidence',
-    'Compare-StlW04EvidenceBases', 'Test-StlW16LineageReport'
+    'Compare-StlW04EvidenceBases', 'Test-StlW16LineageReport',
+    # same-run evidence binding (W09 capture discovery -> W06 -> W13)
+    'Find-StlW09CaptureDirectory', 'Test-StlCaptureSummaryRevision',
+    'Test-StlSameRunCaptureBinding', 'Find-StlBoundCaptureUnderPackage'
   )
   $script:ExportedFunctions = @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ })
 }
@@ -138,7 +141,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $failures.Count | Should -Be 0 -Because ('parser errors: ' + ($failures -join ' | '))
   }
 
-  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 32 shared helpers from THIS package dir (no stale same-named module shadow)' {
+  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 36 shared helpers from THIS package dir (no stale same-named module shadow)' {
     # regression assertion: the loaded module must be the sibling file of this test file's
     # directory - if an old module from another extraction path is loaded, exports are stale
     # and every helper-calling It fails with CommandNotFoundException
@@ -146,8 +149,8 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     foreach ($h in @($script:ExpectedHelpers | Where-Object { $null -ne $_ })) {
       $script:ExportedFunctions | Should -Contain $h
     }
-    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 32
-    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 32
+    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 36
+    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 36
   }
 
   It 'R1-R4: no else/elseif/finally/switch/exit at line starts, no Invoke-Expression, no Write-Host (all 17 files, violations aggregated)' {

@@ -110,6 +110,13 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (7 static tests)
     foreach ($p in @('EvidenceRoot', 'IrrRoot', 'IpdRoot', 'ApiBaseUrl', 'PortfolioId', 'AsOf', 'TimeoutSeconds')) {
       $text | Should -Match ('\$' + $p + '\b') -Because ('W06 parameter -' + $p + ' must exist')
     }
+    # same-run binding parameters are OPTIONAL: every one must default to the empty string so the
+    # historical standalone invocation keeps working unchanged.
+    foreach ($p in @('CapturePackageDir', 'CaptureDirectory', 'CaptureSummaryPath', 'CaptureExactPath', 'OrchestrationRunId', 'W09PackageDir')) {
+      # literal (regex-escaped) parameter declaration - no regex metacharacter interpretation
+      $declaration = [regex]::Escape('[AllowEmptyString()][string]$' + $p + ' = ')
+      $text | Should -Match $declaration -Because ('optional W06 binding parameter -' + $p + ' must exist with an empty default')
+    }
     $text | Should -Match 'Import-Module \(Join-Path \$PSScriptRoot ''STL-HELPERS\.psm1''\)'
     foreach ($id in @('irr-api-health', 'daemon-port-8791', 'market-data-config-names', 'identities-route-200', 'boundary-respected', 'rows-recorded')) {
       $text | Should -Match ('Add-StlCheck -Id ''' + $id + '''') -Because ('check id ' + $id + ' must remain')

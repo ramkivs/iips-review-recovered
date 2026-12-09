@@ -1043,6 +1043,264 @@ function Find-StlAcceptedCaptureOfRecord {
   })
 }
 
+# --- W09 capture discovery + same-run evidence binding (pure, Pester-testable, PS 5.1) ------
+#
+# A W09 package writes its capture ONE level deeper than a naive reading of the package layout
+# suggests: the capture CLI creates a per-run directory named w11-dep1-capture-<UTC stamp>-<id>
+# and writes the two artifacts INSIDE it:
+#
+#   <W09 package>\output\capture\w11-dep1-capture-20261209T111212Z-0956c6b6\
+#       SANITIZED-SUMMARY\w11-dep1-capture-summary.json                       (publishable)
+#       LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json    (host-only)
+#
+# So a search for <package>\output\capture\SANITIZED-SUMMARY\... finds NOTHING. This helper is
+# the deterministic resolver: it searches ONLY the given capture root (the current package's
+# output\capture), requires EXACTLY ONE capture directory that carries both artifacts, and
+# fails closed with a specific diagnostic on zero or on several. It never reads the contents of
+# the LOCAL-ONLY exact capture - existence and path only.
+function Find-StlW09CaptureDirectory {
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory = $true)][string]$CaptureRoot,
+    [AllowEmptyString()][string]$SummaryFileName = 'w11-dep1-capture-summary.json',
+    [AllowEmptyString()][string]$ExactFileName = 'exact-owner-bound-portfolio-capture.json',
+    # DEFAULT FALSE: only the freshly created w11-dep1-capture-* CHILD directories count, so a
+    # package whose artifacts sit directly under output\capture (the layout the runner used to
+    # ASSUME) is NOT accepted as a capture and the discovery stays deterministic.
+    # TRUE is for callers that validate a directory they were given (W06 -CaptureDirectory,
+    # W13 -CaptureDirectory): the root itself may then be the capture directory, and if it is,
+    # its children are not searched - so "root + one child both valid" can never pick one.
+    [bool]$IncludeRoot = $false
+  )
+  $sep = [System.IO.Path]::DirectorySeparatorChar
+  $summaryRel = 'SANITIZED-SUMMARY' + $sep + $SummaryFileName
+  $exactRel = 'LOCAL-ONLY-DO-NOT-PUBLISH' + $sep + $ExactFileName
+  $rootSeen = $false
+  $candidates = [System.Collections.Generic.List[object]]@()
+  $rejected = [System.Collections.Generic.List[string]]@()
+  if (-not [string]::IsNullOrWhiteSpace($CaptureRoot) -and (Test-Path -LiteralPath $CaptureRoot -PathType Container)) {
+    $rootSeen = $true
+    $rootSelf = $null
+    if ($IncludeRoot) {
+      $rootSummary = Join-Path $CaptureRoot $summaryRel
+      $rootExact = Join-Path $CaptureRoot $exactRel
+      if ((Test-Path -LiteralPath $rootSummary -PathType Leaf) -and (Test-Path -LiteralPath $rootExact -PathType Leaf)) {
+        $rootSelf = [pscustomobject]@{
+          DirectoryPath    = $CaptureRoot
+          DirectoryName    = (Split-Path -Leaf ($CaptureRoot.TrimEnd('\', '/')))
+          SummaryPath      = $rootSummary
+          ExactCapturePath = $rootExact
+        }
+      }
+    }
+    if ($null -ne $rootSelf) {
+      $candidates.Add($rootSelf)
+      $rootSeen = $true
+    }
+    # DIRECT children only (when the root itself is not a capture): the capture directory is
+    # created by the capture CLI directly under output\capture. Nothing else is consulted.
+    foreach ($d in $(if ($null -ne $rootSelf) { @() } else { @(Get-ChildItem -LiteralPath $CaptureRoot -Directory -ErrorAction SilentlyContinue) })) {
+      if ($null -eq $d) { continue }
+      $summaryPath = Join-Path $d.FullName $summaryRel
+      $exactPath = Join-Path $d.FullName $exactRel
+      $hasSummary = Test-Path -LiteralPath $summaryPath -PathType Leaf
+      $hasExact = Test-Path -LiteralPath $exactPath -PathType Leaf
+      if ($hasSummary -and $hasExact) {
+        $candidates.Add([pscustomobject]@{
+          DirectoryPath    = $d.FullName
+          DirectoryName    = $d.Name
+          SummaryPath      = $summaryPath
+          ExactCapturePath = $exactPath
+        })
+        continue
+      }
+      if ($hasSummary -or $hasExact) {
+        $why = 'summary and exact capture are not both present inside ' + $d.Name
+        if ($hasSummary -and -not $hasExact) { $why = 'SANITIZED-SUMMARY summary present but LOCAL-ONLY exact capture missing inside ' + $d.Name }
+        if ($hasExact -and -not $hasSummary) { $why = 'LOCAL-ONLY exact capture present but SANITIZED-SUMMARY summary missing inside ' + $d.Name }
+        $rejected.Add($why)
+      }
+    }
+  }
+  $code = 'OK'
+  $reason = ''
+  $selected = $null
+  if (-not $rootSeen) {
+    $code = 'CAPTURE_ROOT_MISSING'
+    $reason = 'the W09 capture root does not exist or is not a directory: ' + $CaptureRoot
+  }
+  if ($rootSeen -and $candidates.Count -eq 0) {
+    $code = 'NO_CAPTURE_CANDIDATE'
+    $reason = 'no capture directory under ' + $CaptureRoot + ' contains BOTH SANITIZED-SUMMARY\' + $SummaryFileName + ' and LOCAL-ONLY-DO-NOT-PUBLISH\' + $ExactFileName
+    if ($rejected.Count -gt 0) { $reason = $reason + ' (incomplete candidates: ' + ($rejected -join '; ') + ')' }
+  }
+  if ($rootSeen -and $candidates.Count -gt 1) {
+    $code = 'AMBIGUOUS_CAPTURE'
+    $reason = 'ambiguous evidence: ' + $candidates.Count + ' capture directories under ' + $CaptureRoot + ' each contain both artifacts (' + (($candidates | ForEach-Object { $_.DirectoryName }) -join ', ') + ') - exactly one is required'
+  }
+  if ($candidates.Count -eq 1) { $selected = $candidates[0] }
+  Write-Output ([pscustomobject]@{
+    Found            = ($null -ne $selected)
+    Code             = $code
+    Reason           = $reason
+    CaptureRoot      = $CaptureRoot
+    CaptureDir       = $(if ($null -ne $selected) { $selected.DirectoryPath } else { '' })
+    CaptureDirName   = $(if ($null -ne $selected) { $selected.DirectoryName } else { '' })
+    SummaryPath      = $(if ($null -ne $selected) { $selected.SummaryPath } else { '' })
+    ExactCapturePath = $(if ($null -ne $selected) { $selected.ExactCapturePath } else { '' })
+    CandidateCount   = $candidates.Count
+    CandidateNames   = @($candidates | ForEach-Object { $_.DirectoryName })
+    Rejected         = @($rejected)
+  })
+}
+
+# Read ONLY the sanitized W09 capture summary and enforce the minimum revision. The LOCAL-ONLY
+# exact capture is never opened. Nothing is echoed except values the summary already declares
+# publishable: the capture id, the outcome, the revision and the holdings counts.
+function Test-StlCaptureSummaryRevision {
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory = $true)][string]$SummaryPath,
+    [Parameter(Mandatory = $true)][int]$MinRevision
+  )
+  $ok = $false
+  $code = 'OK'
+  $reason = ''
+  $revision = $null
+  $holdingsCountReported = $null
+  $holdingsArrayLength = $null
+  $captureId = ''
+  $outcome = ''
+  $summary = $null
+  if (-not (Test-Path -LiteralPath $SummaryPath -PathType Leaf)) {
+    $code = 'SUMMARY_MISSING'
+    $reason = 'sanitized capture summary not found: ' + $SummaryPath
+  }
+  if ($code -eq 'OK') {
+    try { $summary = Read-StlJson -Path $SummaryPath } catch { $summary = $null; $code = 'SUMMARY_UNREADABLE'; $reason = 'sanitized capture summary is not readable JSON: ' + $_.Exception.Message }
+  }
+  if ($code -eq 'OK' -and $null -eq $summary) {
+    $code = 'SUMMARY_UNREADABLE'
+    $reason = 'sanitized capture summary parsed to nothing: ' + $SummaryPath
+  }
+  if ($code -eq 'OK') {
+    $captureId = '' + (Get-StlProp -Object $summary -Name 'captureId')
+    $outcome = '' + (Get-StlProp -Object $summary -Name 'outcome')
+    $portfolio = Get-StlProp -Object $summary -Name 'portfolio'
+    $revision = Get-StlProp -Object $portfolio -Name 'revision'
+    $holdingsCountReported = Get-StlProp -Object $portfolio -Name 'holdingsCountReported'
+    $holdingsArrayLength = Get-StlProp -Object $portfolio -Name 'holdingsArrayLength'
+    if ($outcome -ne 'CONSISTENT_CAPTURE') {
+      $code = 'SUMMARY_NOT_CONSISTENT'
+      $reason = 'sanitized capture summary outcome is not CONSISTENT_CAPTURE (read: ' + $outcome + ')'
+    }
+    if ($outcome -eq 'CONSISTENT_CAPTURE' -and $null -eq $revision) {
+      $code = 'SUMMARY_REVISION_MISSING'
+      $reason = 'sanitized capture summary carries no portfolio.revision; the revision cannot be verified'
+    }
+  }
+  if ($code -eq 'OK') {
+    $revisionNumber = $null
+    try { $revisionNumber = [int]$revision } catch { $revisionNumber = $null }
+    if ($null -eq $revisionNumber) {
+      $code = 'SUMMARY_REVISION_UNREADABLE'
+      $reason = 'sanitized capture summary revision is not an integer'
+    }
+    if ($null -ne $revisionNumber -and $revisionNumber -lt $MinRevision) {
+      $code = 'REVISION_BELOW_MINIMUM'
+      $reason = 'capture revision ' + $revisionNumber + ' is below the required minimum ' + $MinRevision
+    }
+    if ($null -ne $revisionNumber -and $revisionNumber -ge $MinRevision) { $ok = $true; $revision = $revisionNumber }
+  }
+  Write-Output ([pscustomobject]@{
+    Ok                    = $ok
+    Code                  = $code
+    Reason                = $reason
+    SummaryPath           = $SummaryPath
+    MinRevision           = $MinRevision
+    Revision              = $revision
+    CaptureId             = $captureId
+    HoldingsCountReported = $holdingsCountReported
+    HoldingsArrayLength   = $holdingsArrayLength
+    Summary               = $(if ($ok) { $summary } else { $null })
+  })
+}
+
+# A W06 package is bound to a capture only when it carries a same-run binding file naming the
+# EXACT capture directory, the exact summary and the exact LOCAL-ONLY capture of THIS run. The
+# comparison is ordinal-ignore-case (Windows paths), never a "newest package" heuristic.
+function Test-StlSameRunCaptureBinding {
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory = $true)][string]$BindingPath,
+    [Parameter(Mandatory = $true)][AllowEmptyString()][string]$CaptureDir,
+    [Parameter(Mandatory = $true)][AllowEmptyString()][string]$ExactCapturePath,
+    [Parameter(Mandatory = $true)][AllowEmptyString()][string]$SummaryPath
+  )
+  $ok = $false
+  $code = 'OK'
+  $reason = ''
+  $binding = $null
+  $boundCaptureDir = ''
+  $boundExact = ''
+  $boundSummary = ''
+  if (-not (Test-Path -LiteralPath $BindingPath -PathType Leaf)) {
+    $code = 'BINDING_MISSING'
+    $reason = 'same-run binding file not found: ' + $BindingPath
+  }
+  if ($code -eq 'OK') {
+    try { $binding = Read-StlJson -Path $BindingPath } catch { $binding = $null; $code = 'BINDING_UNREADABLE'; $reason = 'same-run binding file is not readable JSON: ' + $_.Exception.Message }
+  }
+  if ($code -eq 'OK' -and $null -eq $binding) {
+    $code = 'BINDING_UNREADABLE'
+    $reason = 'same-run binding file parsed to nothing: ' + $BindingPath
+  }
+  if ($code -eq 'OK') {
+    $boundCaptureDir = '' + (Get-StlProp -Object $binding -Name 'captureDirectory')
+    $boundExact = '' + (Get-StlProp -Object $binding -Name 'exactCapturePath')
+    $boundSummary = '' + (Get-StlProp -Object $binding -Name 'sanitizedSummaryPath')
+    $boundHash = '' + (Get-StlProp -Object $binding -Name 'exactCaptureSha256')
+    $dirMatch = [string]::Equals($boundCaptureDir.TrimEnd('\'), $CaptureDir.TrimEnd('\'), [System.StringComparison]::OrdinalIgnoreCase)
+    $exactMatch = [string]::Equals($boundExact.TrimEnd('\'), $ExactCapturePath.TrimEnd('\'), [System.StringComparison]::OrdinalIgnoreCase)
+    $summaryMatch = [string]::Equals($boundSummary.TrimEnd('\'), $SummaryPath.TrimEnd('\'), [System.StringComparison]::OrdinalIgnoreCase)
+    if (-not $dirMatch) { $code = 'BINDING_CAPTURE_DIR_MISMATCH'; $reason = 'the W06 binding names a different capture directory than the one this run resolved' }
+    if ($dirMatch -and -not $exactMatch) { $code = 'BINDING_EXACT_MISMATCH'; $reason = 'the W06 binding names a different LOCAL-ONLY exact capture than the one this run resolved' }
+    if ($dirMatch -and $exactMatch -and -not $summaryMatch) { $code = 'BINDING_SUMMARY_MISMATCH'; $reason = 'the W06 binding names a different sanitized summary than the one this run resolved' }
+    if ($dirMatch -and $exactMatch -and $summaryMatch) {
+      $ok = $true
+      # the recorded digest is compared with the file on disk WITHOUT reading its contents into
+      # output: only the equality of two hashes is reported.
+      if ($boundHash -ne '' -and (Test-Path -LiteralPath $ExactCapturePath -PathType Leaf)) {
+        $actualHash = Get-StlSha256 -Path $ExactCapturePath
+        if (-not [string]::Equals($boundHash, $actualHash, [System.StringComparison]::OrdinalIgnoreCase)) {
+          $ok = $false
+          $code = 'BINDING_EXACT_HASH_MISMATCH'
+          $reason = 'the LOCAL-ONLY exact capture digest no longer matches the digest recorded by the W06 measurement (the file changed since then)'
+        }
+      }
+    }
+  }
+  Write-Output ([pscustomobject]@{
+    Ok                   = $ok
+    Code                 = $code
+    Reason               = $reason
+    BindingPath          = $BindingPath
+    CaptureDirectory     = $boundCaptureDir
+    ExactCapturePath     = $boundExact
+    SanitizedSummaryPath = $boundSummary
+  })
+}
+
+# Resolve the single capture directory of a package output tree:
+# <package>\output\capture\<capture dir> - used to validate a capture supplied explicitly and to
+# fail closed when a standalone package tree does not carry exactly one.
+function Find-StlBoundCaptureUnderPackage {
+  [CmdletBinding()]
+  param([Parameter(Mandatory = $true)][string]$PackageOutputRoot)
+  $captureRoot = Join-Path $PackageOutputRoot 'capture'
+  Write-Output (Find-StlW09CaptureDirectory -CaptureRoot $captureRoot)
+}
+
 # Read the W03 latest-live evidence deterministically by execution id:
 #   <EvidenceRoot>\snapshot-to-live\02-W03\<executionId>\result.json (+ output\capture-summary.json)
 function Get-StlW03ExecutionEvidence {

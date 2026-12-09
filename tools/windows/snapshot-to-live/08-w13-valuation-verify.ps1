@@ -29,8 +29,37 @@
   BLOCKED when capture/response pairs are missing or saved observations cannot be bound to a
   resolved identity in the exact captured portfolio (run 02/06/04 first). FAIL otherwise.
 
+.EVIDENCE-BINDING (same run)
+  The two discovery helpers below (Find-NewestDir / Find-NewestFile) search recursively under
+  <EvidenceRoot>\snapshot-to-live and are INDEPENDENT of each other: run alone, this script could
+  pair the newest exact capture with the newest observations directory from a DIFFERENT run. That
+  is only acceptable for a manual standalone re-verification, so the orchestrated sequence never
+  relies on it. When ANY explicit path is supplied the discovery is not used at all:
+
+    -CaptureExactPath      the LOCAL-ONLY exact capture of THIS run's W09 stage
+    -CaptureDirectory      the w11-dep1-capture-* directory that holds it
+    -ObservationsDir       <W06 package>\output\observations of THIS run
+    -W06CoverageReportPath <W06 package>\output\identities-route-response.json of THIS run
+    -W06BindingPath        <W06 package>\output\w06-capture-binding.json of THIS run
+    -OrchestrationRunId    the run id used for both stages
+
+  All supplied paths must exist; the exact capture must be the one INSIDE the supplied capture
+  directory; the observations directory and the W06 identity-route response must sit in the same
+  W06 package output as the binding record; and the binding record must name EXACTLY that capture
+  directory, exact capture and sanitized summary (with the recorded SHA-256 still matching the
+  file on disk). Any mismatch = BLOCKED. A successful npx exit is never treated as binding
+  evidence - the captured-identity association checks still run.
+
 .EXAMPLE
   powershell.exe -NoExit -ExecutionPolicy Bypass -File .\08-w13-valuation-verify.ps1
+
+.EXAMPLE
+  powershell.exe -NoExit -ExecutionPolicy Bypass -File .\08-w13-valuation-verify.ps1 `
+    -CaptureDirectory '<W09 pkg>\output\capture\w11-dep1-capture-20261209T111212Z-0956c6b6' `
+    -CaptureExactPath '<W09 pkg>\output\capture\w11-dep1-capture-...\LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json' `
+    -ObservationsDir '<W06 pkg>\output\observations' `
+    -W06CoverageReportPath '<W06 pkg>\output\identities-route-response.json' `
+    -W06BindingPath '<W06 pkg>\output\w06-capture-binding.json'
 #>
 [CmdletBinding()]
 param(
@@ -38,6 +67,22 @@ param(
   [ValidateNotNullOrEmpty()][string]$IrrRoot = 'C:\tmp\iips-review-recovered',
   [ValidateNotNullOrEmpty()][string]$IpdRoot = 'H:\IIPS\iips-production-market-data',
   [AllowEmptyString()][string]$ThetaM = '',
+  # --- SAME-RUN EVIDENCE BINDING (optional; the orchestrated run always supplies it) ---
+  # Explicit inputs. When supplied they REPLACE the "newest capture / newest observations"
+  # discovery entirely, so the orchestrated W13 can never consume a capture and an observations
+  # directory from different runs. Leaving them empty keeps the standalone behaviour.
+  #   -CaptureExactPath   the LOCAL-ONLY exact capture chosen by THIS run's W09 stage
+  #   -CaptureDirectory   the w11-dep1-capture-* directory it sits in
+  #   -ObservationsDir    <W06 package>\output\observations produced by THIS run's W06
+  #   -W06CoverageReportPath  <W06 package>\output\identities-route-response.json of THIS run
+  #   -W06BindingPath     <W06 package>\output\w06-capture-binding.json of THIS run (proof)
+  #   -OrchestrationRunId the run id both stages were started with
+  [AllowEmptyString()][string]$CaptureExactPath = '',
+  [AllowEmptyString()][string]$CaptureDirectory = '',
+  [AllowEmptyString()][string]$ObservationsDir = '',
+  [AllowEmptyString()][string]$W06CoverageReportPath = '',
+  [AllowEmptyString()][string]$W06BindingPath = '',
+  [AllowEmptyString()][string]$OrchestrationRunId = '',
   [ValidateRange(60, 1200)][int]$TimeoutSeconds = 600
 )
 
@@ -63,6 +108,9 @@ $checks = New-Object System.Collections.ArrayList
 $diagnostics = New-Object System.Collections.Generic.List[string]
 $result = 'INCONCLUSIVE'
 $ctx = $null
+# evidence-binding state (populated inside the try block)
+$bindingMode = 'STANDALONE_DISCOVERY'
+$explicitSupplied = $false
 
 function Find-NewestFile {
   param([string]$Root, [string]$Filter)
@@ -85,9 +133,121 @@ try {
       -EvidenceRoot $EvidenceRoot -IrrRoot $IrrRoot -IpdRoot $IpdRoot -ApiBaseUrl 'http://127.0.0.1:8787'
 
     $stlRoot = Join-Path $EvidenceRoot 'snapshot-to-live'
-    $exact = Find-NewestFile -Root $stlRoot -Filter 'exact-owner-bound-portfolio-capture.json'
-    Add-StlCheck -Id 'exact-capture-present' -Ok ($null -ne $exact) -Detail (IIf-StlStr ($null -ne $exact) ('LOCAL-ONLY exact capture: ' + $exact) 'no exact capture under evidence root - run 02/06 first') -Checks $checks
-    $obs = Find-NewestDir -Root $stlRoot -LeafName 'observations'
+    # ---------------------------------------------------------- evidence resolution (fail closed)
+    # ORCHESTRATED (any explicit path supplied): NOTHING is discovered. Every input is the exact
+    # path this run's W09/W06 stages produced, and the W06 package must carry a same-run binding
+    # record that names THIS capture directory, THIS exact capture and THIS sanitized summary.
+    # STANDALONE (no explicit path): the historical newest-capture / newest-observations discovery
+    # is kept for backward compatibility, and is reported as such in the package.
+    $bindingMode = 'STANDALONE_DISCOVERY'
+    $explicitSupplied = $false
+    foreach ($supplied in @($CaptureExactPath, $CaptureDirectory, $ObservationsDir, $W06CoverageReportPath, $W06BindingPath)) {
+      if (-not [string]::IsNullOrWhiteSpace($supplied)) { $explicitSupplied = $true }
+    }
+    if ($explicitSupplied) { $bindingMode = 'EXPLICIT_SAME_RUN_BINDING' }
+    $exact = ''
+    $obs = ''
+    $bindingOk = $true
+    $bindingDetail = ''
+    if ($bindingMode -eq 'EXPLICIT_SAME_RUN_BINDING') {
+      # 1. every explicitly supplied path must exist
+      $missingInputs = [System.Collections.Generic.List[string]]@()
+      if ([string]::IsNullOrWhiteSpace($CaptureExactPath)) { $missingInputs.Add('-CaptureExactPath') }
+      if ([string]::IsNullOrWhiteSpace($CaptureDirectory)) { $missingInputs.Add('-CaptureDirectory') }
+      if ([string]::IsNullOrWhiteSpace($ObservationsDir)) { $missingInputs.Add('-ObservationsDir') }
+      foreach ($pair in @(
+        @('CaptureExactPath', $CaptureExactPath),
+        @('CaptureDirectory', $CaptureDirectory),
+        @('ObservationsDir', $ObservationsDir),
+        @('W06CoverageReportPath', $W06CoverageReportPath),
+        @('W06BindingPath', $W06BindingPath)
+      )) {
+        $value = '' + $pair[1]
+        if ($value -ne '' -and -not (Test-Path -LiteralPath $value)) { $missingInputs.Add('-' + $pair[0] + ' (not found: ' + $value + ')') }
+      }
+      if ($missingInputs.Count -gt 0) {
+        $bindingOk = $false
+        $bindingDetail = 'explicit same-run inputs missing: ' + ($missingInputs -join '; ')
+      }
+      # 2. the exact capture must be the one INSIDE the supplied capture directory, and that
+      #    directory must still carry both artifacts (one capture, one run).
+      if ($bindingOk) {
+        $dirFound = Find-StlW09CaptureDirectory -CaptureRoot $CaptureDirectory -IncludeRoot $true
+        if (-not $dirFound.Found) {
+          $bindingOk = $false
+          $bindingDetail = 'the supplied -CaptureDirectory is not a valid capture directory: ' + $dirFound.Code + ' - ' + $dirFound.Reason
+        }
+        if ($dirFound.Found) {
+          $exactNorm = $CaptureExactPath.TrimEnd('\')
+          $expectedNorm = ('' + $dirFound.ExactCapturePath).TrimEnd('\')
+          if (-not [string]::Equals($exactNorm, $expectedNorm, [System.StringComparison]::OrdinalIgnoreCase)) {
+            $bindingOk = $false
+            $bindingDetail = 'the supplied -CaptureExactPath is not the LOCAL-ONLY exact capture of the supplied -CaptureDirectory'
+          }
+          if ([string]::Equals($exactNorm, $expectedNorm, [System.StringComparison]::OrdinalIgnoreCase)) { $exact = $dirFound.ExactCapturePath }
+        }
+      }
+      # 3. the observations directory must live under the W06 package that carries the binding
+      #    record (same invocation), and the identity route response must too.
+      if ($bindingOk) {
+        $obsFull = (Resolve-Path -LiteralPath $ObservationsDir).ProviderPath
+        if ('' + (Split-Path -Leaf $obsFull) -ne 'observations') {
+          $bindingOk = $false
+          $bindingDetail = 'the supplied -ObservationsDir is not an observations directory (leaf name must be observations)'
+        }
+        if ($bindingOk -and -not [string]::IsNullOrWhiteSpace($W06BindingPath)) {
+          $w06Out = Split-Path -Parent (Resolve-Path -LiteralPath $W06BindingPath).ProviderPath
+          $obsParent = Split-Path -Parent $obsFull
+          if (-not [string]::Equals(($w06Out.TrimEnd('\')), ($obsParent.TrimEnd('\')), [System.StringComparison]::OrdinalIgnoreCase)) {
+            $bindingOk = $false
+            $bindingDetail = 'the observations directory and the W06 binding record do not belong to the same W06 package output'
+          }
+        }
+        if ($bindingOk -and -not [string]::IsNullOrWhiteSpace($W06CoverageReportPath)) {
+          $covParent = Split-Path -Parent (Resolve-Path -LiteralPath $W06CoverageReportPath).ProviderPath
+          $obsParent = Split-Path -Parent $obsFull
+          if (-not [string]::Equals(($covParent.TrimEnd('\')), ($obsParent.TrimEnd('\')), [System.StringComparison]::OrdinalIgnoreCase)) {
+            $bindingOk = $false
+            $bindingDetail = 'the W06 identity-route response and the observations directory do not belong to the same W06 package output'
+          }
+        }
+        if ($bindingOk) { $obs = $obsFull }
+      }
+      # 4. the W06 binding record must name EXACTLY this capture (directory + exact file + summary)
+      #    and, when supplied, the SAME orchestration run id. This is what makes a successful exit
+      #    insufficient: a W06 package from another run cannot be paired with this capture.
+      if ($bindingOk -and -not [string]::IsNullOrWhiteSpace($W06BindingPath)) {
+        $bindSummary = '' + (Find-StlW09CaptureDirectory -CaptureRoot $CaptureDirectory -IncludeRoot $true).SummaryPath
+        $bind = Test-StlSameRunCaptureBinding -BindingPath $W06BindingPath -CaptureDir $CaptureDirectory -ExactCapturePath $CaptureExactPath -SummaryPath $bindSummary
+        if (-not $bind.Ok) {
+          $bindingOk = $false
+          $bindingDetail = 'the W06 package is not bound to this capture: ' + $bind.Code + ' - ' + $bind.Reason
+        }
+        if ($bind.Ok -and $OrchestrationRunId -ne '') {
+          $bindingDoc = $null
+          try { $bindingDoc = Read-StlJson -Path $W06BindingPath } catch { $bindingDoc = $null }
+          $boundRun = ''
+          if ($null -ne $bindingDoc) { $boundRun = '' + (Get-StlProp -Object $bindingDoc -Name 'orchestrationRunId') }
+          if ($boundRun -ne '' -and $boundRun -ne $OrchestrationRunId) {
+            $bindingOk = $false
+            $bindingDetail = 'the W06 package belongs to orchestration run "' + $boundRun + '", not to this run "' + $OrchestrationRunId + '"'
+          }
+          if ($boundRun -ne '' -and $boundRun -eq $OrchestrationRunId) { $bindingDetail = 'same-run binding verified (run ' + $OrchestrationRunId + ')' }
+        }
+        if ($bind.Ok -and $OrchestrationRunId -eq '' -and $bindingOk) { $bindingDetail = 'same-run binding verified by capture identity (no run id supplied)' }
+      }
+      Add-StlCheck -Id 'evidence-binding-explicit' -Ok $bindingOk -Detail ('orchestrated inputs: capture dir + exact capture + observations + W06 route response + W06 binding, all from THIS run; ' + $bindingDetail) -Checks $checks
+      if (-not $bindingOk) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('orchestrated evidence binding refused: ' + $bindingDetail + '. No capture or observations directory was substituted from another run; re-run the orchestrated W09->W06->W13 sequence.')
+      }
+    }
+    if ($bindingMode -eq 'STANDALONE_DISCOVERY') {
+      $exact = Find-NewestFile -Root $stlRoot -Filter 'exact-owner-bound-portfolio-capture.json'
+      $obs = Find-NewestDir -Root $stlRoot -LeafName 'observations'
+    }
+    Add-StlCheck -Id 'evidence-binding-mode' -Ok ($bindingMode -eq 'EXPLICIT_SAME_RUN_BINDING' -or $bindingMode -eq 'STANDALONE_DISCOVERY') -Detail ($bindingMode + ' (explicit paths supplied: ' + $explicitSupplied + ')') -Checks $checks
+    Add-StlCheck -Id 'exact-capture-present' -Ok (-not [string]::IsNullOrWhiteSpace($exact)) -Detail (IIf-StlStr (-not [string]::IsNullOrWhiteSpace($exact)) ('LOCAL-ONLY exact capture: ' + $exact) 'no exact capture - run 06-w09/04-w06 first, or supply -CaptureExactPath/-CaptureDirectory') -Checks $checks
     $obsQuoteFiles = @()
     $obsFreshnessFiles = @()
     if ($null -ne $obs) {
@@ -113,14 +273,37 @@ try {
       $outDir = Join-Path $ctx.packageDir 'output'
       $runnerArgs = @('tsx', 'tools/windows/snapshot-to-live/stl-host-verify.ts', '--mode', 'w13', '--capture-exact', $exact, '--observations-dir', $obs, '--out', $outDir)
       $w06OutputDir = Split-Path -Parent $obs
-      $w06RevisionReport = Join-Path $w06OutputDir 'w06-revision-coverage-report.json'
-      $w06CoverageReport = Join-Path $w06OutputDir 'identities-route-response.json'
-      if (Test-Path -LiteralPath $w06RevisionReport -PathType Leaf) {
-        $runnerArgs += @('--w06-revision-report', $w06RevisionReport)
-      } elseif (Test-Path -LiteralPath $w06CoverageReport -PathType Leaf) {
-        $runnerArgs += @('--w06-coverage-report', $w06CoverageReport)
+      if ($bindingMode -eq 'EXPLICIT_SAME_RUN_BINDING') {
+        # deterministically the identity-route response of THIS W06 invocation; never a report
+        # discovered in some other package.
+        if (-not [string]::IsNullOrWhiteSpace($W06CoverageReportPath)) { $runnerArgs += @('--w06-coverage-report', $W06CoverageReportPath) }
+        if ([string]::IsNullOrWhiteSpace($W06CoverageReportPath)) {
+          $w06CoverageReport = Join-Path $w06OutputDir 'identities-route-response.json'
+          if (Test-Path -LiteralPath $w06CoverageReport -PathType Leaf) { $runnerArgs += @('--w06-coverage-report', $w06CoverageReport) }
+        }
+      }
+      if ($bindingMode -eq 'STANDALONE_DISCOVERY') {
+        $w06RevisionReport = Join-Path $w06OutputDir 'w06-revision-coverage-report.json'
+        $w06CoverageReport = Join-Path $w06OutputDir 'identities-route-response.json'
+        if (Test-Path -LiteralPath $w06RevisionReport -PathType Leaf) {
+          $runnerArgs += @('--w06-revision-report', $w06RevisionReport)
+        } elseif (Test-Path -LiteralPath $w06CoverageReport -PathType Leaf) {
+          $runnerArgs += @('--w06-coverage-report', $w06CoverageReport)
+        }
       }
       if ($ThetaM -ne '') { $runnerArgs += @('--thetaM', $ThetaM) }
+      Write-StlUtf8NoBom -Path (Join-Path $outDir 'w13-evidence-binding.json') -Text ([pscustomobject]@{
+        schema = 'iips.stl.w13-evidence-binding/v1'
+        mode = $bindingMode
+        orchestrationRunId = $OrchestrationRunId
+        captureDirectory = $(IIf-StlStr (-not [string]::IsNullOrWhiteSpace($CaptureDirectory)) $CaptureDirectory (Split-Path -Parent (Split-Path -Parent $exact)))
+        exactCapturePath = $exact
+        observationsDir = $obs
+        w06CoverageReportPath = $W06CoverageReportPath
+        w06BindingPath = $W06BindingPath
+        selectedNewestByDiscovery = ($bindingMode -eq 'STANDALONE_DISCOVERY')
+        localOnlyNotice = 'The LOCAL-ONLY exact capture stays on this host; this record names paths only and never any capture content.'
+      } | ConvertTo-Json -Depth 6)
       $run = Invoke-StlNpx -NpxArgs $runnerArgs -WorkingDirectory $IrrRoot -TimeoutSeconds $TimeoutSeconds
       Write-StlUtf8NoBom -Path (Join-Path $outDir 'runner.log') -Text ('exit=' + $run.ExitCode + ' timedOut=' + $run.TimedOut + [Environment]::NewLine + $run.StdOut + $run.StdErr)
       Add-StlCheck -Id 'runner-exit-0' -Ok ($run.ExitCode -eq 0 -and -not $run.TimedOut) -Detail ('stl-host-verify --mode w13 exit=' + $run.ExitCode) -Checks $checks
@@ -193,7 +376,7 @@ catch {
 if ($null -ne $ctx) {
   $out = Complete-StlExecution -Context $ctx -Result $result -Checks $checks -Diagnostics $diagnostics `
     -DownstreamNote 'PASS unblocks W14 aggregation inputs (step 09 W11 + this W13 report), W16 lineage/readback (step 11) and W17 ACTUAL-mode verification (step 12). The W20 gate output remains synthetic-parameter BLOCKED until thetaM is established from W05/W06 actual evidence.' `
-    -ResumeRequirement 'Run 02/06 (capture), 04 (W06 observations) first; frontend deps installed (npm ci). The LOCAL-ONLY exact capture never leaves this host.'
+    -ResumeRequirement ('Evidence binding mode: ' + $bindingMode + '. Standalone runs need the 06-W09/02-W03 capture + 04-W06 observations; orchestrated runs must receive the explicit same-run paths. Frontend deps installed (npm ci). The LOCAL-ONLY exact capture never leaves this host.')
   Write-Output $out
 }
 if ($null -eq $ctx) {

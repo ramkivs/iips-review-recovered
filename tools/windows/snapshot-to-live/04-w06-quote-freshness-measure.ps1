@@ -36,11 +36,35 @@
   PASS of measurement, not of freshness). BLOCKED when the daemon/transport is unreachable or no
   capture exists. FAIL on boundary violation or missing evidence.
 
+  CAPTURE BINDING (same-run evidence): the capture this measurement is bound to is RESOLVED, never
+  assumed. The orchestrated W09->W06->W13 run supplies it explicitly:
+
+    -CapturePackageDir <W09 package>      -> <package>\output\capture\<capture dir>
+    -CaptureDirectory <capture dir>       -> the w11-dep1-capture-* directory itself
+    -CaptureSummaryPath / -CaptureExactPath (optional, must belong to the resolved directory)
+    -OrchestrationRunId / -W09PackageDir  (recorded, not used to select anything)
+
+  A capture directory is valid only when it contains BOTH
+    SANITIZED-SUMMARY\w11-dep1-capture-summary.json
+    LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json
+  and it is found directly under output\capture (the capture CLI creates the dynamically named
+  w11-dep1-capture-<stamp>-<id> child; the summary is NOT at output\capture\SANITIZED-SUMMARY).
+  ZERO or SEVERAL valid directories under the supplied root = BLOCKED (ambiguous evidence is not
+  measurement). The SANITIZED summary must be CONSISTENT_CAPTURE with revision >= 5.
+  The LOCAL-ONLY exact capture is NEVER opened: only its path, byte length and SHA-256 are recorded
+  in output\w06-capture-binding.json, which W13 re-verifies before it trusts this package.
+  Without an explicit capture the standalone run discovers the newest 06-W09 / 02-W03 / 01-W02
+  package's capture (backward compatible) and still fails closed when none is valid.
+
   NOTE: a PASS here is actual measurement evidence for W06 decision B re-assessment; it does NOT by
   itself change W06 acceptance (owner decision pending) and it feeds W12 evaluation and W13.
 
 .EXAMPLE
   powershell.exe -NoExit -ExecutionPolicy Bypass -File .\04-w06-quote-freshness-measure.ps1 -AsOf 2026-11-24
+
+.EXAMPLE
+  powershell.exe -NoExit -ExecutionPolicy Bypass -File .\04-w06-quote-freshness-measure.ps1 `
+    -CapturePackageDir 'G:\IIPS-Evidence\snapshot-to-live\06-W09\STL-06-W09-20261209T111208Z'
 #>
 [CmdletBinding()]
 param(
@@ -50,6 +74,23 @@ param(
   [ValidateNotNullOrEmpty()][string]$ApiBaseUrl = 'http://127.0.0.1:8787',
   [ValidateNotNullOrEmpty()][string]$PortfolioId = 'DHAN_PORTFOLIO',
   [ValidatePattern('^\d{4}-\d{2}-\d{2}$')][string]$AsOf = ((Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')),
+  # --- SAME-RUN EVIDENCE BINDING (optional; the orchestrated W09->W06->W13 run always supplies it) ---
+  # The capture this measurement must be bound to. Supplying it is BACKWARD COMPATIBLE (the
+  # standalone invocation without it keeps working) but it REMOVES the "newest capture" freedom:
+  # a supplied capture package is validated (exactly one capture directory carrying both
+  # SANITIZED-SUMMARY\w11-dep1-capture-summary.json and
+  # LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json) and the measurement is
+  # REFUSED (BLOCKED) when it is invalid. The LOCAL-ONLY exact capture is never read, copied or
+  # printed - only its existence, size and SHA-256 are recorded in a binding file.
+  [AllowEmptyString()][string]$CapturePackageDir = '',
+  [AllowEmptyString()][string]$CaptureDirectory = '',
+  [AllowEmptyString()][string]$CaptureSummaryPath = '',
+  [AllowEmptyString()][string]$CaptureExactPath = '',
+  # Identity of the orchestration run that resolved the capture above. Recorded so W13 can prove
+  # this W06 package belongs to THAT run rather than to any other W06 package on the evidence root.
+  [AllowEmptyString()][string]$OrchestrationRunId = '',
+  # The W09 package of the same orchestration run (binding provenance; never modified).
+  [AllowEmptyString()][string]$W09PackageDir = '',
   [ValidateRange(30, 900)][int]$TimeoutSeconds = 300
 )
 
@@ -60,6 +101,10 @@ $checks = New-Object System.Collections.ArrayList
 $diagnostics = New-Object System.Collections.Generic.List[string]
 $result = 'INCONCLUSIVE'
 $ctx = $null
+# same-run capture binding state (populated inside the try block; never a silent default)
+$captureResolved = $null
+$captureSelection = 'NONE'
+$captureRev = $null
 
 try {
   $root = Test-StlPathWritable -Path $EvidenceRoot
@@ -88,6 +133,92 @@ try {
       if (-not $daemon.Ok -or $mdMissing.Count -gt 0) {
         $result = 'BLOCKED'
         $diagnostics.Add('resume requires: IPD market-data daemon listening on 127.0.0.1:8791 (npm run start:market-data-daemon in the IPD checkout) and the three IIPS_MARKET_DATA_* settings present-and-nonempty in the MANAGED STARTUP environment (run in the startup-loaded operator window; no .env.local entries are required or read) with the API restarted.')
+      }
+    }
+
+    # ---------------------------------------------------------------- capture binding (same run)
+    # W06 measures the capture of THIS run, never "the newest capture on the evidence root".
+    # Resolution order (deterministic, fail-closed):
+    #   a) explicit CaptureDirectory (or CapturePackageDir -> <pkg>\output\capture): exactly one
+    #      capture directory carrying BOTH artifacts, else BLOCKED;
+    #   b) no explicit path: a read-only discovery under <EvidenceRoot>\snapshot-to-live\06-W09 |
+    #      02-W03 | 01-W02 (newest package first). This is the standalone convenience path; the
+    #      orchestrated run always supplies the capture explicitly.
+    # The LOCAL-ONLY exact capture is NEVER opened: only existence, size and SHA-256 are recorded.
+    $captureResolved = $null
+    $captureSelection = 'NONE'
+    $captureRoot = ''
+    if (-not [string]::IsNullOrWhiteSpace($CaptureDirectory)) {
+      $captureSelection = 'EXPLICIT_CAPTURE_DIRECTORY'
+      $captureRoot = $CaptureDirectory
+    }
+    if ($captureSelection -eq 'NONE' -and -not [string]::IsNullOrWhiteSpace($CapturePackageDir)) {
+      $captureSelection = 'EXPLICIT_CAPTURE_PACKAGE'
+      $captureRoot = Join-Path $CapturePackageDir 'output\capture'
+    }
+    if ($captureSelection -ne 'NONE') {
+      # -CaptureDirectory may name the capture directory itself OR its package's output\capture
+      # parent; both readings must agree on exactly ONE capture, otherwise the measurement stops.
+      $fromSupplied = Find-StlW09CaptureDirectory -CaptureRoot $captureRoot -IncludeRoot $true
+      $fromParent = $null
+      if ([string]::IsNullOrWhiteSpace($CapturePackageDir) -eq $false -and $captureSelection -eq 'EXPLICIT_CAPTURE_DIRECTORY') {
+        $fromParent = Find-StlW09CaptureDirectory -CaptureRoot (Join-Path $CapturePackageDir 'output\capture')
+      }
+      if ($fromSupplied.Found) { $captureResolved = $fromSupplied }
+      if (-not $fromSupplied.Found) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('the supplied capture (' + $captureSelection + ') is not usable: ' + $fromSupplied.Code + ' - ' + $fromSupplied.Reason)
+      }
+      if ($fromSupplied.Found -and $null -ne $fromParent) {
+        if (-not $fromParent.Found -or -not [string]::Equals(('' + $fromSupplied.CaptureDir).TrimEnd('\'), ('' + $fromParent.CaptureDir).TrimEnd('\'), [System.StringComparison]::OrdinalIgnoreCase)) {
+          $result = 'BLOCKED'
+          $captureResolved = $null
+          $diagnostics.Add('the supplied -CaptureDirectory and -CapturePackageDir do not resolve to the same capture directory; refusing to measure while two captures are in play')
+        }
+      }
+      if ($fromSupplied.Found -and $null -ne $fromParent -and $null -ne $captureResolved) {
+        Add-StlCheck -Id 'capture-inputs-agree' -Ok $true -Detail 'the supplied capture directory and capture package resolve to the same capture' -Checks $checks
+      }
+    }
+    if ($captureSelection -eq 'NONE') {
+      $captureSelection = 'DISCOVERED'
+      $stlRoot = Join-Path $EvidenceRoot 'snapshot-to-live'
+      $seqNames = @('06-W09', '02-W03', '01-W02')
+      foreach ($seqName in $seqNames) {
+        if ($null -ne $captureResolved) { continue }
+        $seqRoot = Join-Path $stlRoot $seqName
+        if (-not (Test-Path -LiteralPath $seqRoot -PathType Container)) { continue }
+        foreach ($pkg in @(Get-ChildItem -LiteralPath $seqRoot -Directory -ErrorAction SilentlyContinue | Sort-Object -Property LastWriteTimeUtc -Descending)) {
+          if ($null -ne $captureResolved) { continue }
+          if ($null -eq $pkg) { continue }
+          $candidate = Find-StlW09CaptureDirectory -CaptureRoot (Join-Path $pkg.FullName 'output\capture')
+          if ($candidate.Found) { $captureResolved = $candidate }
+        }
+      }
+      if ($null -eq $captureResolved) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('no capture with both SANITIZED-SUMMARY\w11-dep1-capture-summary.json and LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json was found under ' + $stlRoot + ' (06-W09, 02-W03, 01-W02); run 06-w09-readpath-verify.ps1 first, or supply -CapturePackageDir / -CaptureDirectory.')
+      }
+    }
+    if ($null -ne $captureResolved) {
+      Add-StlCheck -Id 'capture-binding-resolved' -Ok $true -Detail ('capture selection=' + $captureSelection + '; capture directory=' + $captureResolved.CaptureDirName + ' (both artifacts present; exact capture contents never read)') -Checks $checks
+      # a supplied summary/exact path must belong to the resolved directory, otherwise the run would
+      # measure one capture while describing another
+      if (-not [string]::IsNullOrWhiteSpace($CaptureSummaryPath) -and -not [string]::Equals($CaptureSummaryPath.TrimEnd('\'), ('' + $captureResolved.SummaryPath).TrimEnd('\'), [System.StringComparison]::OrdinalIgnoreCase)) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('the supplied -CaptureSummaryPath does not belong to the resolved capture directory; refusing to measure one capture while describing another')
+      }
+      if (-not [string]::IsNullOrWhiteSpace($CaptureExactPath) -and -not [string]::Equals($CaptureExactPath.TrimEnd('\'), ('' + $captureResolved.ExactCapturePath).TrimEnd('\'), [System.StringComparison]::OrdinalIgnoreCase)) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('the supplied -CaptureExactPath does not belong to the resolved capture directory; refusing to measure one capture while describing another')
+      }
+    }
+    if ($null -ne $captureResolved) {
+      $captureRev = Test-StlCaptureSummaryRevision -SummaryPath $captureResolved.SummaryPath -MinRevision 5
+      Add-StlCheck -Id 'capture-summary-revision' -Ok $captureRev.Ok -Detail ('SANITIZED summary: ' + $captureRev.Code + '; revision=' + $captureRev.Revision + ' (minimum 5); holdingsCountReported=' + $captureRev.HoldingsCountReported + '; holdingsArrayLength=' + $captureRev.HoldingsArrayLength) -Checks $checks
+      if (-not $captureRev.Ok) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('sanitized capture summary rejected: ' + $captureRev.Code + ' - ' + $captureRev.Reason)
       }
     }
 
@@ -214,8 +345,50 @@ try {
           excludedOutOfScope = $excludedCount
           totalDataCalls = $callsMade
           boundary = 'one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh'
+          capture = [pscustomobject]@{
+            selection = $captureSelection
+            captureDirectory = $(if ($null -ne $captureResolved) { $captureResolved.CaptureDir } else { '' })
+            captureDirectoryName = $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '' })
+            sanitizedSummaryPath = $(if ($null -ne $captureResolved) { $captureResolved.SummaryPath } else { '' })
+            exactCapturePath = $(if ($null -ne $captureResolved) { $captureResolved.ExactCapturePath } else { '' })
+            captureId = $(if ($null -ne $captureRev) { '' + $captureRev.CaptureId } else { '' })
+            revision = $(if ($null -ne $captureRev) { $captureRev.Revision } else { $null })
+            minRevision = 5
+            exactCaptureContentsRead = $false
+          }
         }
         Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\w06-observation-summary.json') -Text ($summaryDoc | ConvertTo-Json -Depth 8)
+        # same-run binding record: W13 proves THIS W06 package belongs to THIS orchestration run and
+        # measured THIS capture. The exact capture's contents are never copied here - only its path,
+        # byte length and SHA-256 (a digest of a file that never leaves the host).
+        $exactBytes = $null
+        $exactSha = ''
+        if ($null -ne $captureResolved -and (Test-Path -LiteralPath $captureResolved.ExactCapturePath -PathType Leaf)) {
+          $exactBytes = (Get-Item -LiteralPath $captureResolved.ExactCapturePath).Length
+          $exactSha = Get-StlSha256 -Path $captureResolved.ExactCapturePath
+        }
+        $bindingDoc = [pscustomobject]@{
+          schema = 'iips.stl.capture-binding/v1'
+          orchestrationRunId = $OrchestrationRunId
+          w09PackageDir = $W09PackageDir
+          w06PackageDir = $ctx.packageDir
+          selection = $captureSelection
+          captureDirectory = $(if ($null -ne $captureResolved) { $captureResolved.CaptureDir } else { '' })
+          captureDirectoryName = $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '' })
+          sanitizedSummaryPath = $(if ($null -ne $captureResolved) { $captureResolved.SummaryPath } else { '' })
+          exactCapturePath = $(if ($null -ne $captureResolved) { $captureResolved.ExactCapturePath } else { '' })
+          exactCaptureBytes = $exactBytes
+          exactCaptureSha256 = $exactSha
+          exactCaptureContentsRead = $false
+          captureId = $(if ($null -ne $captureRev) { '' + $captureRev.CaptureId } else { '' })
+          revision = $(if ($null -ne $captureRev) { $captureRev.Revision } else { $null })
+          minRevision = 5
+          portfolioId = $PortfolioId
+          asOf = $AsOf
+          localOnlyNotice = 'The exact owner-bound capture stays on this host. This file records its path and digest only - never its contents.'
+        }
+        Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\w06-capture-binding.json') -Text ($bindingDoc | ConvertTo-Json -Depth 6)
+        Add-StlCheck -Id 'capture-binding-recorded' -Ok ($null -ne $captureResolved) -Detail ('output\w06-capture-binding.json records capture ' + $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '(none)' }) + '; exact capture contents never read (path + digest only)') -Checks $checks
         $resolvedRows = @($rows | Where-Object { $_.identityResolved -eq $true })
         Add-StlCheck -Id 'boundary-respected' -Ok ($callsMade -eq ($resolvedRows.Count * 2)) `
           -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved)') -Checks $checks
@@ -237,7 +410,7 @@ catch {
 
 if ($null -ne $ctx) {
   $out = Complete-StlExecution -Context $ctx -Result $result -Checks $checks -Diagnostics $diagnostics `
-    -DownstreamNote 'PASS supplies the actual observations that step 08 (W13) consumes via stl-host-verify.ts (readers injected from output/observations - no live calls there), feeds W12 methodology evaluation (step 05 dependency), and re-assesses W06 decision B. Verdicts may honestly be STALE/UNAVAILABLE/UNKNOWN.' `
+    -DownstreamNote ('PASS supplies the actual observations that step 08 (W13) consumes via stl-host-verify.ts (readers injected from output/observations - no live calls there), feeds W12 methodology evaluation (step 05 dependency), and re-assesses W06 decision B. Verdicts may honestly be STALE/UNAVAILABLE/UNKNOWN. Capture bound: ' + $captureSelection + ' / ' + $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '(unresolved)' }) + ' (revision ' + $(if ($null -ne $captureRev) { $captureRev.Revision } else { '?' }) + '); the same-run binding record is output/w06-capture-binding.json.') `
     -ResumeRequirement 'IPD market-data daemon on 127.0.0.1:8791 + the three IIPS_MARKET_DATA_* settings present-and-nonempty in the managed startup environment (startup-loaded operator window; no env-file inspection) + healthy IRR API + identities route 200. Without the daemon this step stays BLOCKED and W13 actual valuation stays blocked (synthetic-only).'
   Write-Output $out
 }
