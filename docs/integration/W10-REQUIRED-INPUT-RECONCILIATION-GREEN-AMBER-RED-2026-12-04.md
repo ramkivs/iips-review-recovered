@@ -55,7 +55,7 @@ The programme distinguishes four different things, and the colours below keep th
 | 🔴 RED | **14** | 12% |
 | **Total** | **116** | 100% |
 
-**Blocked inputs:** 18 — matching the registry (`7 UNMAPPED + 11 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
+**Blocked inputs:** 14 — matching the registry (`7 UNMAPPED + 7 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 

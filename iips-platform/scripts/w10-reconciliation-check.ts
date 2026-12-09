@@ -15,8 +15,10 @@
  *   - 21 blocked (9 UNMAPPED + 12 CONFLICT) — the reds, after W11-DB implemented the eight Batch 5 rows;
  *   - 3 engines with no structural blocker (sector.banking, sector.healthcare, sector.industrials).
  *
- * USAGE. `npx tsx scripts/w10-reconciliation-check.ts [--csv=<path>]` — the argument exists so the
- * negative control in the document can run against a mutated copy without touching the committed one.
+ * USAGE. `npx tsx scripts/w10-reconciliation-check.ts [--csv=<path>] [--doc=<path>]` — both arguments
+ * exist so a negative control can run against a mutated copy without touching the committed one. The
+ * `--doc` flag is what makes the summary sentence below testable: before it existed, the prose was the
+ * one published figure the checker could not verify, and it drifted for two tranches unseen.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -30,7 +32,9 @@ const args = new Map(
     return [k, v ?? 'true'] as [string, string];
   }),
 );
-const DOC = resolve(REPO, 'docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md');
+const DOC = args.get('doc')
+  ? resolve(args.get('doc') as string)
+  : resolve(REPO, 'docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md');
 const CSV = args.get('csv')
   ? resolve(args.get('csv') as string)
   : resolve(REPO, 'docs/integration/artifacts/w10-reconciliation-2026-12-04/field-reconciliation.csv');
@@ -178,6 +182,41 @@ const summaryA = doc.match(/\| 🟡 AMBER \| \*\*(\d+)\*\*/);
 if (!summaryA || Number(summaryA[1]) !== csvCounts.A) fail('document summary AMBER count does not match the tables');
 const summaryR = doc.match(/\| 🔴 RED \| \*\*(\d+)\*\*/);
 if (!summaryR || Number(summaryR[1]) !== csvCounts.R) fail('document summary RED count does not match the tables');
+
+/* ---- the blocked-input prose sentence -------------------------------------
+ * The document publishes the blocked total TWICE: once as the 🔴 RED summary row above (which is
+ * checked) and once as prose: "**Blocked inputs:** N — matching the registry (`U UNMAPPED + C
+ * CONFLICT`)". That prose was never validated, and it silently read "18 ... (7 UNMAPPED + 11
+ * CONFLICT)" for two tranches after the registry had fallen to 14 (7 + 7) — the sentence no longer
+ * summed to its own total (7 + 11 = 18 vs the 14 the rest of the document reported).
+ *
+ * The check below is deliberately three-way: the total, the UNMAPPED count and the CONFLICT count are
+ * each compared to the registry, so neither a wrong total nor a wrong breakdown can pass, and a total
+ * that happens to equal U + C cannot mask an incorrect split. Each component is parsed separately so a
+ * failure names which one drifted.
+ */
+const blockedSummary = doc.match(/\*\*Blocked inputs:\*\*\s*(\d+)[^\n]*?\(`(\d+) UNMAPPED \+ (\d+) CONFLICT`\)/);
+if (blockedSummary === null) {
+  fail('document does not publish a parseable "**Blocked inputs:** N ... (`U UNMAPPED + C CONFLICT`)" sentence');
+} else {
+  const [, docBlockedTotal, docBlockedUnmapped, docBlockedConflict] = blockedSummary.map(Number) as [number, number, number, number];
+  const registryBlockedUnmapped = blocked.filter((m) => m.status === 'UNMAPPED').length;
+  const registryBlockedConflict = blocked.filter((m) => m.status === 'CONFLICT').length;
+  if (docBlockedTotal !== blocked.length) {
+    fail(`document blocked-input sentence says ${docBlockedTotal}, registry has ${blocked.length} blocked REQUIRED inputs`);
+  }
+  if (docBlockedUnmapped !== registryBlockedUnmapped) {
+    fail(`document blocked-input sentence says ${docBlockedUnmapped} UNMAPPED, registry has ${registryBlockedUnmapped}`);
+  }
+  if (docBlockedConflict !== registryBlockedConflict) {
+    fail(`document blocked-input sentence says ${docBlockedConflict} CONFLICT, registry has ${registryBlockedConflict}`);
+  }
+  // The sentence's own arithmetic must close, independently of the registry: a breakdown that does not
+  // sum to its stated total is self-contradictory even if both halves were separately plausible.
+  if (docBlockedUnmapped + docBlockedConflict !== docBlockedTotal) {
+    fail(`document blocked-input sentence is internally inconsistent: ${docBlockedUnmapped} + ${docBlockedConflict} != ${docBlockedTotal}`);
+  }
+}
 
 console.log('W10 required-input reconciliation check');
 // The per-status breakdown is derived, not literal: the previous hard-coded "(9 UNMAPPED + 12 CONFLICT)" was a
