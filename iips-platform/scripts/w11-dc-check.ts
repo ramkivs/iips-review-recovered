@@ -120,12 +120,34 @@ check(
 );
 check('reconciliation still publishes 116 required', /\*\*Total\*\* \| \| \*\*116\*\*/.test(recon));
 check(
-  'reconciliation publishes the post-W11-EQ totals 66 / 37 / 13',
-  /\| \*\*116\*\* \| \*\*66\*\* \| \*\*37\*\* \| \*\*13\*\* \|/.test(recon),
+  'reconciliation publishes the post-W11-EU totals 67 / 37 / 12',
+  /\| \*\*116\*\* \| \*\*67\*\* \| \*\*37\*\* \| \*\*12\*\* \|/.test(recon),
 );
 check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
 check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
-check('reconciliation heading drift is gone', !/🟡 0 · 🔴 6|🟡 1 · 🔴 2|🟡 1 · 🔴 3|🟡 3 · 🔴 2/.test(recon));
+/* Each known stale heading, scoped to the engine it actually described. The former bare pair-match was
+   ambiguous: `🟡 3 · 🔴 2` described Technology before W11-DO, but it is ALSO the correct current value for
+   Consumer after W11-EU, so an unscoped pattern reports a false positive on accurate content. Scoping keeps
+   every known stale value rejected without that collision. Consumer's pre-W11-DB `🟡 0 · 🔴 6` and its
+   pre-W11-EU `🟢 4 · 🟡 3 · 🔴 3` are both pinned as stale. */
+const headingOf = (engine: string): string | null => {
+  const line = recon.split('\n').find((l) => l.startsWith('### 4.') && l.includes(`\`${engine}\``));
+  return line ?? null;
+};
+const staleHeadings: ReadonlyArray<readonly [string, string]> = [
+  ['sector.consumer', '🟡 0 · 🔴 6'],
+  ['sector.consumer', '🟢 4 · 🟡 3 · 🔴 3'],
+  ['sector.technology', '🟢 9 · 🟡 3 · 🔴 2'],
+  ['sector.healthcare', '🟢 2 · 🟡 1 · 🔴 2'],
+  ['sector.hospitality', '🟢 6 · 🟡 1 · 🔴 3'],
+];
+for (const [engine, stale] of staleHeadings) {
+  const heading = headingOf(engine);
+  check(
+    `reconciliation heading for ${engine} exists and no longer reads ${stale}`,
+    heading !== null && !heading.includes(stale),
+  );
+}
 
 const tracker = read(TRACKER);
 check('tracker carries §16.444', /^## 16\.444 /m.test(tracker));

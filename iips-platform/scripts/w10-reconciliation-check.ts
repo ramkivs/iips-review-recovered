@@ -12,7 +12,7 @@
  *
  * WHAT IT ALSO PINS, because these are the numbers a reviewer would check first:
  *   - 116 REQUIRED inputs (115 at the 2026-12-05 decision baseline + the materials archetype row);
- *   - 13 blocked (6 UNMAPPED + 7 CONFLICT) — the reds, after W11-EQ mapped insurance IM-007;
+ *   - 12 blocked (6 UNMAPPED + 6 CONFLICT) — the reds, after W11-EU mapped consumer peRatio;
  *   - 7 engines with no structural blocker (banking, capital-markets, energy, healthcare, industrials,
  *     insurance, utilities).
  *
@@ -62,12 +62,14 @@ if (required.length !== 116) fail(`registry has ${required.length} REQUIRED inpu
    blocked set fell from the 21 of the W11-DB baseline to 18. W11-ED (G-3.Utilities) moved utilities
    peRatio to DERIVED, so it was 17: 7 UNMAPPED + 10 CONFLICT. W11-EL (G-3.Energy) moved energy roce and
    evEbitda to DERIVED: 15: 7 UNMAPPED + 8 CONFLICT. W11-EN moved energy fcfYield to DERIVED, so it was 14:
-   7 UNMAPPED + 7 CONFLICT. W11-EQ moved insurance IM-007 to MAPPED on IM_EXPENSE_RATIO_PCT, so it is 13:
+   7 UNMAPPED + 7 CONFLICT. W11-EQ moved insurance IM-007 to MAPPED on IM_EXPENSE_RATIO_PCT, so it was 13:
    6 UNMAPPED + 7 CONFLICT. That was insurance's only blocked REQUIRED row (its IM-003/IM-004 pair was already
-   MAPPED), so sector.insurance joins the structurally clean set — 7 engines. */
-if (blocked.length !== 13) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 13`);
+   MAPPED), so sector.insurance joins the structurally clean set — 7 engines. W11-EU moved consumer peRatio
+   to DERIVED on PE_RATIO_X, so it is 12: 6 UNMAPPED + 6 CONFLICT. Consumer does NOT join the clean set:
+   `brandLoyalty` stays UNMAPPED and `fcfYield` stays CONFLICT, so the clean count stays at 7. */
+if (blocked.length !== 12) fail(`registry has ${blocked.length} blocked REQUIRED inputs, reconciliation says 12`);
 if (blocked.filter((m) => m.status === 'UNMAPPED').length !== 6) fail('registry UNMAPPED count is not 6');
-if (blocked.filter((m) => m.status === 'CONFLICT').length !== 7) fail('registry CONFLICT count is not 7');
+if (blocked.filter((m) => m.status === 'CONFLICT').length !== 6) fail('registry CONFLICT count is not 6');
 /* Capital Markets is structurally clean (CM-001 was its only blocked REQUIRED row) and Utilities joined it
    in W11-ED (peRatio was its only blocked REQUIRED row). W11-EQ did the same for Insurance (IM-007).
    Materials still carries MM-002 (Batch 3) and MM-007 (Batch 6), both outside the Materials grant. */

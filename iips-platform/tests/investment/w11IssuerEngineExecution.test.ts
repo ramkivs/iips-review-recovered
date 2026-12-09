@@ -561,7 +561,8 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     // (17), W11-EL resolved energy roce + evEbitda, and W11-EN resolved energy fcfYield (2026-12-08), so the
     // published limitation is now 14 (7 UNMAPPED + 7 CONFLICT). W11-EQ resolved insurance IM-007, so it is
     // 13 (6 UNMAPPED + 7 CONFLICT).
-    assert.ok(report.limitations.some((line) => /13 required inputs lack authorised sources/.test(line)));
+    // W11-EU moved consumer peRatio to DERIVED, so the published limitation is now 12, not 13.
+    assert.ok(report.limitations.some((line) => /12 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {

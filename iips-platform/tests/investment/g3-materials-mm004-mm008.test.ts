@@ -328,7 +328,9 @@ describe('G-3.Materials — scope containment', () => {
       // kept here as an explicit assertion that the row did not silently return to CONFLICT.
       ['sector.utilities', 'peRatio', 'DERIVED'],
       ['sector.consumer', 'fcfYield', 'CONFLICT'],
-      ['sector.consumer', 'peRatio', 'CONFLICT'],
+      // W11-EU (G-3.Consumer, 2026-12-08) moved consumer peRatio to DERIVED on PE_RATIO_X. It stays here as
+      // an explicit assertion that the row did not silently return to CONFLICT.
+      ['sector.consumer', 'peRatio', 'DERIVED'],
       ['sector.telecom', 'TL-002', 'CONFLICT'],
       ['sector.telecom', 'TL-006', 'UNMAPPED'],
     ];

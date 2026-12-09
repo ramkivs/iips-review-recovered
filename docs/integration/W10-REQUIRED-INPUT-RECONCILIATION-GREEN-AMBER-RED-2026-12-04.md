@@ -50,12 +50,12 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Colour | Count | Share |
 | :--- | ---: | ---: |
-| 🟢 GREEN | **66** | 57% |
+| 🟢 GREEN | **67** | 58% |
 | 🟡 AMBER | **37** | 32% |
-| 🔴 RED | **13** | 11% |
+| 🔴 RED | **12** | 10% |
 | **Total** | **116** | 100% |
 
-**Blocked inputs:** 13 — matching the registry (`6 UNMAPPED + 7 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
+**Blocked inputs:** 12 — matching the registry (`6 UNMAPPED + 6 CONFLICT`) and the regenerated W10 matrix. *(`W11-DO` / `G-3.Materials` moved `MM-004` and `MM-008` from RED to GREEN on 2026-12-08; the `58 / 37 / 21` figures below are the `W11-DB` state of record and are preserved as history — see §3.4.)* The eight rows `W11-DB` closed are listed in §1.2 and §3.2; the arithmetic of the move is `58 + 37 + 21 = 116`.
 
 ### 1.1 RED inputs (blocked — cannot resolve)
 
@@ -64,7 +64,7 @@ The programme distinguishes four different things, and the colours below keep th
 | Capital Markets (`IES-008`) | `CM-001` |
 | Hospitality (`IES-010`) | `demandQualityMix` |
 | Utilities (`IES-012`) | `peRatio` |
-| Consumer (`IES-013`) | `brandLoyalty`, `fcfYield`, `peRatio` |
+| Consumer (`IES-013`) | `brandLoyalty`, `fcfYield` |
 | Technology (`IES-015`) | `usageGrowth` |
 | Telecom (`IES-016`) | `TL-002`, `TL-005`, `TL-006`, `TL-007` |
 | Auto (`IES-017`) | `AU-002`, `AU-007` |
@@ -114,13 +114,13 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.hospitality` | `IES-010` | 10 | 6 | 3 | 1 | 1 |
 | `sector.energy` | `IES-011` | 10 | 8 | 2 | 0 | 0 |
 | `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 1 |
-| `sector.consumer` | `IES-013` | 10 | 4 | 3 | 3 | 3 |
+| `sector.consumer` | `IES-013` | 10 | 5 | 3 | 2 | 2 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
 | `sector.technology` | `IES-015` | 14 | 9 | 4 | 1 | 1 |
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
 | `sector.materials` | `IES-020` | 10 | 0 | 6 | 4 | 4 |
-| **Total** | | **116** | **66** | **37** | **13** | **13** |
+| **Total** | | **116** | **67** | **37** | **12** | **12** |
 
 Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
 
@@ -259,7 +259,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 51 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:3093` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · utilities-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 52 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Utilities `PHASEA-IMPL-G3-UTILITIES-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-SCORE-04` | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `UtilitiesScoreEngineV3` · `utilities-calibration-3.0.0.json` | w10map · w10qual · w11exec · utilities-acceptance · g3-utilities-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified, and awaits an admitted issuer dataset. |
 
-### 4.8 `sector.consumer` — Consumer (`IES-013`): 10 required · 🟢 4 · 🟡 3 · 🔴 3
+### 4.8 `sector.consumer` — Consumer (`IES-013`): 10 required · 🟢 5 · 🟡 3 · 🔴 2
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -271,7 +271,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 58 | `fcfYield` | Free-cash-flow yield | CONFLICT → CONFLICT | PA 032 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1069` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 032 HOLD; `PA-PH-A-03` derivation approved, consumer contract/bands unimplemented. |
 | 59 | `ebitdaMargin` | EBITDA margin | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1113` · `DERIVATIONS:EBITDA_MARGIN_PCT` (L52) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 60 | `debtEbitda` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:1128` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · consumer-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
-| 61 | `peRatio` | Price / earnings | CONFLICT → CONFLICT | PA 033 `HOLD`; Batch 5 (HOLD) | `mapping.ts:1145` (no source) | w10map · w10qual · w11exec · consumer-acceptance | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 033 HOLD; `PA-PH-A-05` approved `PE_RATIO_X`; contract + bands unimplemented. |
+| 61 | `peRatio` | Price / earnings | CONFLICT → DERIVED | G-3.Consumer `PHASEA-IMPL-G3-CONSUMER-PERATIO-V3`; boundaries `PA-PH-A-05` §11.1(5), scores `PA-W11-DK-01` D-4 | `mapping.ts` `DERIVATIONS:PE_RATIO_X` · `ConsumerScoreEngineV3` · `consumer-calibration-3.0.0.json` | w10map · w10qual · w11exec · consumer-acceptance · g3-consumer-peratio | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; the v3 engine is `PENDING_VERIFICATION` and uncertified, and awaits an admitted issuer dataset. |
 | 62 | `roic` | Return on invested capital | CONFLICT → DERIVED | `W11-DB` (PA 034; owner approval 2026-12-04) | `mapping.ts:1199` · `DERIVATIONS:ROIC_PCT` (L298) · `ConsumerScoreEngineV3.ts` (`CM-005-roic`) | w10map · w11db · consumer-acceptance | decided · implemented · tested (v3.0.0) | 🟡 A | Shares one `ROIC_PCT` definition with hospitality; the band family is v3.0.0 and uncertified. | Certify `v3.0.0`; no admitted issuer dataset yet. |
 
 ### 4.9 `sector.industrials` — Industrials (`IES-014`): 14 required · 🟢 10 · 🟡 4 · 🔴 0

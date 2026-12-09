@@ -323,8 +323,13 @@ describe('G-3.Utilities — mapping row and scope', () => {
     assert.match(scale, /descending/, 'scale must state the direction');
   });
 
-  test('consumer peRatio is untouched — no G-3.Consumer tranche is authorised', () => {
-    assert.equal(row('sector.consumer', 'peRatio').status, 'CONFLICT');
+  test('consumer peRatio was untouched by W11-ED, and is now DERIVED only under its own later grant', () => {
+    // W11-ED closed the Utilities row and nothing else. At the time this suite was written, no G-3.Consumer
+    // tranche existed, so the strongest available containment assertion was that consumer peRatio still read
+    // CONFLICT. W11-EU (`PHASEA-IMPL-G3-CONSUMER-PERATIO-V3`, 2026-12-08) has since authorised exactly that
+    // row, so the assertion is restated against the new truth. What W11-ED must never be credited with is the
+    // move itself — hence the provenance comment, not a silent flip.
+    assert.equal(row('sector.consumer', 'peRatio').status, 'DERIVED');
   });
 
   test('no other Utilities row changed status', () => {
@@ -354,7 +359,10 @@ describe('G-3.Utilities — mapping row and scope', () => {
       ['sector.energy', 'evEbitda', 'DERIVED'],
       ['sector.energy', 'fcfYield', 'DERIVED'],
       ['sector.consumer', 'fcfYield', 'CONFLICT'],
-      ['sector.consumer', 'peRatio', 'CONFLICT'],
+      // W11-EU (G-3.Consumer, 2026-12-08) moved consumer peRatio to DERIVED on PE_RATIO_X. It stays here as an
+      // explicit assertion that the row did not silently return to CONFLICT. Consumer is NOT complete:
+      // `brandLoyalty` is still UNMAPPED and `fcfYield` is still CONFLICT, so the engine is not clean.
+      ['sector.consumer', 'peRatio', 'DERIVED'],
       ['sector.telecom', 'TL-002', 'CONFLICT'],
       ['sector.telecom', 'TL-006', 'UNMAPPED'],
     ];

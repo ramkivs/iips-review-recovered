@@ -1186,15 +1186,15 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Price-to-earnings multiple.',
     engineUnit: 'TIMES',
     currency: 'INR',
     scale: '1 = one turn',
     sourceUnit: null,
     calibration:
-      'The frozen scoring reads `peRatio` through the `CM-003-leverage` band family (thresholds 1.5 / 2.5 / 3.5, descending), so a P/E of 25 scores 30 — the leverage bands are being applied to a valuation multiple. No market-multiple derivation is authorized for this input.',
-    source: none('no canonical P/E metric; frozen consumption applies leverage bands'),
+      'The v3 scoring reads `peRatio` through the `CM-009-valuation` family (<12 → 90, 12–20 → 75, 20–32 → 60, >32 → 40, descending) — a valuation ladder, not the withdrawn `CM-003-leverage` cross-wiring that scored a P/E of 25 as 30 by treating a price multiple as a debt multiple. Provenance is the `PE_RATIO_X` derivation, (R-6 price × closing SHARES_OUTSTANDING) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS, which refuses non-positive earnings outright (`FIELD_ZERO_DENOMINATOR` / `FIELD_NEGATIVE_BASE`) rather than inverting a loss into a cheap multiple. Boundaries are `PA-PH-A-05 §11.1(5)` for the common derivation; the `CM-009-valuation` family and its four scores are `PA-W11-DK-01` D-4, ratified in Revision 3 and `CLOSED`.',
+    source: derived('PE_RATIO_X'),
   },
   {
     field: 'roic',

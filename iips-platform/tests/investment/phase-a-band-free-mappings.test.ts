@@ -161,14 +161,17 @@ describe('G-2a — the three band-free rows now consume their approved source', 
   test('the rows that would need a v3.0.0 band change stay CONFLICT and are untouched', () => {
     // sector.utilities::peRatio left this list in W11-ED (G-3.Utilities grant): it is now DERIVED.
     // sector.energy::fcfYield left it in W11-EN (G-3.Energy fcfYield grant): it is now DERIVED on EM-FCF-YIELD.
-    // The two consumer rows are governed by the same PA-PH-A-03 / PA-PH-A-05 families but are NOT in any grant,
-    // so they must stay CONFLICT — the sharpest available check that a one-row grant stayed one row.
-    for (const [engineId, field] of [
-      ['sector.consumer', 'fcfYield'],
-      ['sector.consumer', 'peRatio'],
-    ] as const) {
+    // sector.consumer::peRatio left it in W11-EU (G-3.Consumer grant): it is now DERIVED on PE_RATIO_X. The
+    // CM-009-valuation family it scores through was already approved and live (PA-W11-DK-01 D-4); the grant
+    // supplied only the registry admission, and changed no band.
+    // sector.consumer::fcfYield REMAINS CONFLICT — W11-EU was a one-row grant and this is the sharpest
+    // available check that it stayed one row. Row #7 is separately dispositioned (W11-DL / Option A).
+    for (const [engineId, field] of [['sector.consumer', 'fcfYield']] as const) {
       assert.equal(row(engineId, field).status, 'CONFLICT', `${engineId}::${field} must stay CONFLICT`);
     }
+    // The authorised transition, pinned so it cannot revert silently.
+    const pe = row('sector.consumer', 'peRatio');
+    assert.equal(pe.status, 'DERIVED', 'W11-EU admitted sector.consumer::peRatio as DERIVED');
   });
 
   test('no scoring band text moved, and the only v3.0.0 calibrations are the authorised ones', () => {
