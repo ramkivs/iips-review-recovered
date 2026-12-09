@@ -408,6 +408,19 @@ describe('W10 mapping — status semantics are enforced by the resolver, not jus
   });
 });
 
+describe('W11-ES — the IM-007 registry row publishes the interface truth', () => {
+  test('the insurance IM-007 row agrees with InsuranceInput on optionality', () => {
+    // `W11-EQ` published `optional: false` for a field `InsuranceInput` declares as `'IM-007'?: number`.
+    // A false statement about the codebase cannot be ratified; `W11-ES` corrects it. This assertion pins
+    // the registry surface so the error cannot silently return.
+    const row = MAPPINGS.find((m) => m.engineId === 'sector.insurance' && m.field === 'IM-007');
+    assert.ok(row, 'IM-007 is present in the tracked registry');
+    assert.equal(row.optionalInInterface, true, 'InsuranceInput declares `\'IM-007\'?: number`');
+    // The nine ratified dispositions are untouched: the row still states the refusing ANNUAL period.
+    assert.match(row.period, /no quarter, TTM or mixed-period figure is substituted/);
+  });
+});
+
 describe('W10 mapping — declared consumptions stay tied to the frozen calibration', () => {
   test('the pinned period is the latest annual consolidated period, not a substituted one', () => {
     const report = qualifyIssuerToEngines({ content: bankDataset(), issuerId: BANK, asOf: AS_OF, engineIds: ['sector.banking'] });

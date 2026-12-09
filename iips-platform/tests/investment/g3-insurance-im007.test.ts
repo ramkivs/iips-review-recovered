@@ -333,3 +333,49 @@ test('the golden-insurer dispersion is the disclosed one (44-50 spread, ordering
     assert.ok(next[i] <= next[i - 1], `v3 monotone at index ${i}`);
   }
 });
+
+/* ---- W11-ES: the two mapping-metadata corrections (`PHASEA-IMPL-G3-INSURANCE-IM007-V3-SUPP`) ----
+ *
+ * `W11-EQ` set `optional: false` and added a `period` override on the IM-007 row. Neither was authorised
+ * (grant §3 row 4 authorises `status`/`source`; §3.1 authorises `calibration`/`engineUnit`) and both were
+ * wrong: `InsuranceInput` declares `'IM-007'?: number`, so the row published a false interface fact, and the
+ * override replaced the refusing `ANNUAL` default with a non-refusing string. `W11-ES` corrects both and
+ * holds the remaining nine field dispositions unchanged.
+ */
+
+const im007Row = () => {
+  const rows = allFieldMappings() as unknown as Array<{
+    engineId: string;
+    field: string;
+    optionalInInterface: boolean;
+    period: string;
+    freshness: string;
+    dataQuality: string;
+  }>;
+  const row = rows.find((r) => r.engineId === 'sector.insurance' && r.field === 'IM-007');
+  assert.ok(row, 'IM-007 row exists');
+  return row;
+};
+
+test('W11-ES-1 IM-007 publishes optionalInInterface === true, matching the InsuranceInput declaration', () => {
+  // `InsuranceMetrics.InsuranceInput` declares `'IM-007'?: number` — the input is genuinely optional.
+  // `optional: false` was a factual error about the codebase and is corrected here.
+  assert.equal(im007Row().optionalInInterface, true);
+});
+
+test('W11-ES-2 IM-007 inherits the refusing ANNUAL period and carries no non-refusing override', () => {
+  const { period } = im007Row();
+  // The `ANNUAL` default (mapping.ts ANNUAL) carries the refusal the override had dropped.
+  assert.match(period, /no quarter, TTM or mixed-period figure is substituted/);
+  // The override text must be gone: it relocated a *scope* statement into `period`.
+  assert.doesNotMatch(period, /CONSOLIDATED annual period at the pinned period end/);
+});
+
+test('W11-ES-3 the nine ratified dispositions survive: freshness and dataQuality are untouched', () => {
+  const row = im007Row();
+  // `freshness` remains FRESH_PNL — byte-identical to the default, retained as inert.
+  assert.match(row.freshness, /200/);
+  // `dataQuality` keeps the absent-record-never-zero rule.
+  assert.match(row.dataQuality, /never zero/);
+  assert.match(row.dataQuality, /blocks rather than scoring a neutral 50/);
+});
