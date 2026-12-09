@@ -1237,4 +1237,158 @@ describe('W-06 Coverage-to-W-06 identity handoff and observation runner', () => 
       expect(row.diagnostics?.identityDetail).toContain('inactive');
     });
   });
+
+  /*
+   * REGRESSION (host run RUN-20261209-205348-07fa666b, 2026-12-09T20:53:48Z).
+   *
+   * The Windows host W06 resolved 1 of 65 identities and made exactly 2 data calls, then reported PASS because
+   * its checks are execution-status only (`rows-recorded` is `rows > 0`; `boundary-respected` is `calls == 2 x
+   * resolved`, which `0 == 0` and `2 == 2` both satisfy). The route response it served and W13 consumed therefore
+   * carried 64 items in a non-RESOLVED state - and the corrected series-variant adapter, executing on that same
+   * input, legitimately produced 64 unresolved rows because it was never handed anything to resolve.
+   *
+   * The cause was a served identity dataset that covered one issuer. These tests pin that shape so that a thin
+   * dataset can never be mistaken for a coverage result, and so that the variant path can never manufacture a
+   * resolution the coverage layer refused.
+   */
+  describe('served dataset coverage (host 1/65 reproduction)', () => {
+    it('projects a 1-resolved / 64-ISIN_NOT_IN_ROSTER route response to exactly one resolved row', () => {
+      const items: Record<string, unknown>[] = [];
+      // row 1 is genuinely provided by the served roster; the other 64 are not in it
+      items.push(makeAgiCoverageItem());
+      for (let i = 2; i <= 65; i += 1) {
+        const observationId = `holding:DHAN_PORTFOLIO:${String(i).padStart(4, '0')}`;
+        items.push({
+          observationId,
+          source: 'HOLDING',
+          portfolioId: TARGET_PORTFOLIO_ID,
+          state: 'UNMATCHED',
+          reason: 'ISIN_NOT_IN_ROSTER',
+          reasonText: 'Observed ISIN is not present in the eligible roster.',
+          detail: 'no issuer matched the observed ISIN in the loaded roster',
+          outcomeClass: 'UNRESOLVED',
+          binding: {
+            observationId,
+            source: 'HOLDING',
+            portfolioId: TARGET_PORTFOLIO_ID,
+            status: 'UNMATCHED',
+            reason: 'ISIN_NOT_IN_ROSTER',
+            issuerId: null,
+            securityId: null,
+            listingId: null,
+            assessable: false,
+          },
+          resolution: {
+            observationId,
+            source: 'HOLDING',
+            state: 'UNMATCHED',
+            reason: 'ISIN_NOT_IN_ROSTER',
+            issuerId: null,
+            securityId: null,
+            listingId: null,
+            candidates: [],
+            detail: 'no issuer matched the observed ISIN in the loaded roster',
+          },
+          raw: {
+            companyId: `EQ_SYM${String(i).padStart(3, '0')}_IN`,
+            symbol: `SYM${String(i).padStart(3, '0')}`,
+            exchange: 'NSE',
+            isin: syntheticIsinForIndex(i),
+            portfolioRevision: CAPTURE_REF.revision,
+            active: true,
+            'securityIdentity.securityId': `ISIN:${syntheticIsinForIndex(i)}:EQ`,
+            'securityIdentity.isin': syntheticIsinForIndex(i),
+            'securityIdentity.series': 'EQ',
+            'securityIdentity.isinAuthority': 'NON_AUTHORITATIVE',
+          },
+        });
+      }
+
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+
+      // EXACTLY the host signature: 1 resolved, 64 unresolved, 2 data calls
+      expect(projected.rows).toHaveLength(65);
+      expect(projected.rows.filter((r) => r.identityResolved)).toHaveLength(1);
+      expect(projected.rows.filter((r) => !r.identityResolved)).toHaveLength(64);
+      expect(projected.observedItems).toBe(65);
+
+      // every unresolved row carries the single, uniform failure class - a thin dataset, not a defective one
+      const unresolved = projected.rows.filter((r) => !r.identityResolved);
+      expect(unresolved.every((r) => r.diagnostics?.identityReason === 'ISIN_NOT_IN_ROSTER')).toBe(true);
+      expect(unresolved.every((r) => r.securityId === null && r.exchangeSegment === null)).toBe(true);
+      // stored identity is preserved as a diagnostic only - never promoted to eligibility
+      expect(unresolved.every((r) => typeof r.diagnostics?.storedSecurityId === 'string')).toBe(true);
+    });
+
+    it('cannot manufacture a resolution from an accepted series variant when the coverage layer did not resolve', () => {
+      // ASKAUTOLTD-shaped row: the resolver WOULD report seriesVariantUsed "B" - but here the dataset lacks the
+      // issuer, so the item state is UNMATCHED. The variant path is downstream of resolution and must stay inert.
+      const observationId = 'holding:DHAN_PORTFOLIO:0006';
+      const item = {
+        observationId,
+        source: 'HOLDING',
+        portfolioId: TARGET_PORTFOLIO_ID,
+        state: 'UNMATCHED',
+        reason: 'ISIN_NOT_IN_ROSTER',
+        reasonText: 'Observed ISIN is not present in the eligible roster.',
+        detail: 'no issuer matched the observed ISIN in the loaded roster',
+        outcomeClass: 'UNRESOLVED',
+        binding: {
+          observationId,
+          source: 'HOLDING',
+          portfolioId: TARGET_PORTFOLIO_ID,
+          status: 'UNMATCHED',
+          reason: 'ISIN_NOT_IN_ROSTER',
+          issuerId: null,
+          securityId: null,
+          listingId: null,
+          assessable: false,
+          seriesVariantUsed: 'B',
+        },
+        resolution: {
+          observationId,
+          source: 'HOLDING',
+          state: 'UNMATCHED',
+          reason: 'ISIN_NOT_IN_ROSTER',
+          issuerId: null,
+          securityId: null,
+          listingId: null,
+          seriesVariantUsed: 'B',
+          candidates: [],
+          detail: 'no issuer matched the observed ISIN in the loaded roster',
+        },
+        raw: {
+          companyId: 'EQ_ASKAUTOLTD_IN',
+          symbol: 'ASKAUTOLTD',
+          exchange: 'NSE',
+          isin: 'INE491J01022',
+          portfolioRevision: CAPTURE_REF.revision,
+          active: true,
+          'securityIdentity.securityId': 'ISIN:INE491J01022:B',
+          'securityIdentity.isin': 'INE491J01022',
+          'securityIdentity.series': 'B',
+          'securityIdentity.isinAuthority': 'NON_AUTHORITATIVE',
+        },
+      };
+
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+      expect(row.exchangeSegment).toBeNull();
+      expect(row.diagnostics?.identityState).toBe('UNMATCHED');
+      expect(projected.rows.filter((r) => r.identityResolved)).toHaveLength(0);
+    });
+  });
 });

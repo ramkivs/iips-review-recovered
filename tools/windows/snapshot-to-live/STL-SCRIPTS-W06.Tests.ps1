@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Eight static W06 contract tests, all derived from the actual W06 script source. This file is
+  Ten static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (8 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (10 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -219,5 +219,50 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (8 static tests)
 
     # fail-closed behaviour is preserved: an unexplainable series still yields an explicit reason
     $text | Should -Match 'contradicts resolved binding\.listingId series' -Because 'the rejection keeps an explicit unresolved reason'
+  }
+
+  <#
+    W06-13 - identity-dataset applicability (host run RUN-20261209-205348-07fa666b).
+
+    The 2026-12-09 host run resolved 1 of 65 identities and still reported PASS, because every W06
+    check is execution-status: 'rows-recorded' is rows > 0 and 'boundary-respected' is
+    calls == 2 x resolved, which 0 = 0 and 2 = 2 both satisfy. The cause was a served identity
+    dataset covering one issuer, so 64 holdings fell to ISIN_NOT_IN_ROSTER before the W06 gate or
+    the W13 handoff could see them.
+
+    These static assertions pin the two facts that make that possible, so the gap cannot silently
+    reopen. They are assertions about the EXISTING scripts, not a change to them.
+  #>
+  It 'W06-13: W06 records the served identity dataset version/counts and never treats a thin dataset as coverage' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    # the served identity-route response is retained verbatim, so its identitySources block is available for audit
+    $text | Should -Match 'identities-route-response\.json' -Because 'the served route response is retained in the package'
+    # the resolved count is recorded, and the call boundary is the ONLY quantity tied to it
+    $text | Should -Match 'routeResolvedIdentities' -Because 'the resolved count is an explicit recorded quantity'
+    $text | Should -Match 'boundary-respected' -Because 'the call boundary is checked against the resolved count'
+    # document the accepted gap: existence checks alone cannot distinguish 1/65 from 65/65
+    $text | Should -Match '\$rows\.Count -gt 0' -Because 'rows-recorded is an existence check, not a coverage check (the known gap)'
+    $text | Should -Not -Match 'holdingsCountReported.*-eq.*\$rows\.Count' -Because 'no coverage-applicability guard is asserted into the frozen script here'
+  }
+
+  <#
+    W06-14 - the corrected handoff adapter must stay downstream of resolution.
+
+    The ASKAUTOLTD D5 series-variant correction (a8268c6c) accepts a stored series only when the
+    resolver reports it as an accepted variant. It must never be able to turn a non-RESOLVED item
+    into a resolved row: under a thin dataset ASKAUTOLTD is UNMATCHED/ISIN_NOT_IN_ROSTER like the
+    other 63 rows, and the variant path must stay inert.
+  #>
+  It 'W06-14: the series-variant acceptance is gated behind resolution and cannot manufacture a resolution' {
+    $adapter = Join-Path (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))) 'frontend/server/market-data/w06CoverageHandoff.ts'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $adapter | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    # the state gate is evaluated BEFORE the series comparison
+    $stateGate = $text.IndexOf('resolution.state !== ' + [char]39 + 'RESOLVED' + [char]39)
+    $seriesGate = $text.IndexOf('acceptedVariant')
+    ($stateGate -ge 0 -and $seriesGate -ge 0 -and $stateGate -lt $seriesGate) | Should -BeTrue -Because 'resolution state is checked before any series-variant acceptance'
+    $text | Should -Match 'coverage item state is ' -Because 'a non-RESOLVED item produces an explicit unresolved reason'
   }
 }
