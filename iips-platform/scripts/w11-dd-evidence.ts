@@ -21,7 +21,6 @@ import { resolve } from 'node:path';
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifest,
   buildPinManifestRev5,
   buildScoreLadder,
   buildValidationEvidence,

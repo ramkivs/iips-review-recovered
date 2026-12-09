@@ -45,8 +45,8 @@ The revision is already recorded, authoritatively, in the artifacts on disk. A c
 |---|---|---|
 | `buildPinManifestCurrent()` | Unversioned; Revision 5 metadata over live 24 entries | **Deleted, not aliased** |
 | `buildPinManifestRev5()` | — | **New.** Historical reproduction from a frozen 15-path table |
-| `buildPinManifest()` | Revision 2 over live `PIN_ROLES` (its own known defect, disclosed below) | Unchanged |
-| `buildPinManifestCurrentV6` … `V9` | Report revision N over live 24 entries | Unchanged behaviour; annotations corrected |
+| `buildPinManifest()` | Revision 2 over live `PIN_ROLES` (its own known defect, disclosed below) | **Deleted in the follow-on change (§8)** — dead everywhere, reproduced nothing |
+| `buildPinManifestCurrentV6` … `V9` | Report revision N over live 24 entries | **Deleted in the follow-on change (§8)** — dead, and inconsistent with their own artifacts |
 | `buildPinManifestCurrentV10()` | Live generation, `c98868bf…`, 24 entries | Unchanged — **the only live-basis oracle** |
 | `buildValidationEvidence(revision)` | Embedded the hybrid builder | Reads the frozen Revision 5 artifact |
 | `livePinManifestRevision()`, `livePinManifest()`, `readPinManifestRevision()`, `LIVE_PIN_MANIFEST_PATH` | — | **New.** Authoritative live revision, resolved and validated |
@@ -82,9 +82,11 @@ Unchanged. It remains the only live-basis oracle, and the gate binds it at `w11d
 
 The `manifest` block is read from the frozen Revision 5 artifact. The instrument's contract is now stated in its doc comment: it records **W11-DD's Revision 3 measurements under the Revision 5 manifest**, and it is not a live generator. Rebinding it made its owner (`w11-dd-evidence.ts`) safe to run again: writing the Revision 5 generation can only restate what was ratified, or fail. Before the change, the same script would have overwritten the ratified `790bbeb8…` with `4d929449…` on its next run — a latent hazard that is now closed.
 
-### 3.4 Disclosed, not repaired: `buildPinManifest()`
+### 3.4 `buildPinManifest()` — disclosed in PR #729, retired in §8
 
-`buildPinManifest()` (revision 2) enumerates the live 24-entry `PIN_ROLES` while declaring Revision 2's nine entries. It is defective in exactly the way `buildPinManifestCurrent()` was. It is **not repaired here**: it was outside the scope of the two approved changes, `scripts/w11-dd-check.ts` still imports it, and repairing it was not authorised. It is now the only remaining builder of this shape, and the retirement test is written so it cannot be used as cover for a new hybrid. Recorded as a follow-on candidate, not fixed.
+`buildPinManifest()` (revision 2) enumerated the live 24-entry `PIN_ROLES` while declaring Revision 2's nine entries — defective in exactly the way `buildPinManifestCurrent()` was. PR #729 disclosed it rather than repairing it: it was outside that change's authorised scope and `scripts/w11-dd-check.ts` still imported it.
+
+The import turned out to be **dead** — `w11-dd-check.ts` imported the name and never called it, as did four other files. The follow-on change deletes the builder and the import with it (§8). This correction is recorded here because PR #729's own text asserted the import was live; it was not, and the earlier statement is superseded, not silently rewritten.
 
 ---
 
@@ -185,7 +187,7 @@ Historical builder semantics (reproduction, 15 entries, revision 5, Revision 4 s
 
 No engine is certified, verified, qualified or routable. The gate still reports **NOT ENTERED**, 0 of 3 engines, each 7/8, blocking criterion `E-06`. Nothing here moves the posture: these are builder-contract and guard-hygiene changes.
 
-`buildPinManifest()` remains defective (§3.4) and is disclosed rather than repaired. The V6–V9 builders still report their own revision over the live membership; they are not live oracles and no live assertion uses them, but they are the same shape of hybrid and a future reissue should consider retiring them on the same pattern — a follow-on candidate, not done here.
+`buildPinManifest()` and the V6–V9 builders were the follow-on candidates named here; they are **retired** in §8. What remains true: none of this certifies anything, and Revision 10 is still the live generation — Revision 11 has not been issued, and this change does not advance it.
 
 **Next free tracker line: §16.529.**
 
@@ -253,3 +255,89 @@ Two further tests were also corrected, and neither weakened a claim:
 ### 7.7 After the probe
 
 The Revision 11 artifact was a temporary probe and has been **removed**. Nothing it touched remains: `docs/integration/artifacts` and `evidence/` are byte-identical to `main`, and the full suite is green. Frozen Revisions 5, 9 and 10 are unchanged.
+
+---
+
+## 8. Retiring the remaining hybrid builders
+
+PR #729 left five builders of the hybrid shape. This change deletes all five. Each was **verified independently** — they do not share a requirement, and two of them do not even share a return type.
+
+### 8.1 What each builder actually emitted
+
+The test is not "does it look historical", but "does it reproduce the artifact it names". Each was run and diffed against its own frozen artifact:
+
+| Builder | Declared revision | Entries it emitted | Entries in its artifact | Digest emitted | Digest of record | Reproduces? |
+|---|---|---|---|---|---|---|
+| `buildPinManifest()` | 2 | 24 | **9** | `cd865347…` | `78b83cdb…` | **No** |
+| `buildPinManifestCurrentV6()` | 6 | 24 | **18** | `d93ab30a…` | `3aaf2ab3…` | **No** |
+| `buildPinManifestCurrentV7()` | 7 | 24 | **21** | `e0c94e67…` | `a1f15aa1…` | **No** |
+| `buildPinManifestCurrentV8()` | 8 | 24 | **21** | `a5c1ea81…` | `186a5329…` | **No** |
+| `buildPinManifestCurrentV9()` | 9 | 24 | 24 | `62c92cc8…` | `20c1240f…` | **No** |
+| `buildPinManifestRev5()` | 5 | 15 | 15 | `48e70f91…` | `48e70f91…` | **Yes** — kept |
+| `buildPinManifestCurrentV10()` | 10 | 24 | 24 | `c98868bf…` | `c98868bf…` | **Yes** — kept |
+
+Every target enumerates the live 24-entry `PIN_ROLES` table while declaring an earlier revision. Revision 9 is the instructive row: it emits the *right count* and the *wrong membership*, so no count-based check could have detected it. Only the digest could, and it did.
+
+### 8.2 Consumer inventory, classified
+
+Each reference was traced to a call site, not merely to an import.
+
+| Consumer | Imported | Called | Classification | Action |
+|---|---|---|---|---|
+| `scripts/w11-dd-check.ts` | `buildPinManifest`, V6, V7, V8 | **never** | dead import | imports removed |
+| `scripts/w11-dd-evidence.ts` | `buildPinManifest` | never | dead import | import removed |
+| `scripts/lib/w11deGate.ts` | `buildPinManifest`, V6, V7, V8 | never | dead import | imports removed |
+| `tests/regression/w11-dc-v3-engine-acceptance.test.ts` | `buildPinManifest` | never | dead import | import removed |
+| `tests/regression/w11-de-verification-gate.test.ts` | `buildPinManifest` | never | dead import | import removed |
+| `scripts/w11-ed-evidence.ts` | V6 | **yes** | dead script — verifies a frozen artifact that is already asserted | **deleted** |
+| `scripts/w11-em-evidence.ts` | V7 | **yes** | dead script | **deleted** |
+| `scripts/w11-en-evidence.ts` | V8 | **yes** | dead script | **deleted** |
+| `scripts/w11-er-evidence.ts` | V9 | **yes** | dead script | **deleted** |
+| `docs/integration/W11-ES-…-2026-12-08.md` | — | — | historical tranche record (W11-EQ) | left as history |
+| `docs/integration/W11-DD-CONSOLIDATED-…-2026-12-04.md` | — | — | historical tranche record (W11-DD) | left as history |
+
+No consumer was classified "historical reproduction required": not one ever loaded its builder's digest. The four writer scripts are one-shot generators for artifacts that were written once in December 2026 and are frozen; re-running them today would emit the live membership under a historical revision number, which is the defect itself. Deleting them removes a foot-gun that could rewrite protected history if run.
+
+### 8.3 What replaced them
+
+Nothing, by design. A retired builder that is replaced by a thin wrapper has not been retired. Two tombstones in `scripts/lib/w11dcEvidence.ts` record what was deleted, the digests that were measured, and the artifact path that holds the real record. The live generation is discovered by `livePinManifestArtifact()` (PR #729) and built by `buildPinManifestCurrentV10()`; the historical generation that must be *reproduced* is `buildPinManifestRev5()`.
+
+**Revision 10 remains the live generation.** This change does not advance it, and the builder's end-stop still fails if a Revision 11 artifact appears without a matching builder — correct reissue detection, not a ceiling.
+
+### 8.4 The artifacts are the record now
+
+Deleting four builders is only safe because the artifacts assert their own history. `scripts/w11-dd-check.ts` verifies the supersession chain 5 → 6 → 7 → 8 → 9 → 10 by reading the frozen files and comparing digests of record. It has never used these builders, so its 174 checks are unchanged.
+
+A new test asserts that contract explicitly: every generation from Revision 2 to the live one is on disk, records its own revision, reproduces its own digest from its own body, and supersedes the digest of the generation before it. If an artifact were ever edited, that test fails — the builder's absence is not the guarantee; the artifact is.
+
+### 8.5 Negative controls
+
+| Control | Injected | Outcome |
+|---|---|---|
+| NC1 | `buildPinManifestCurrentV9()` re-added to the library | **fails** — "buildPinManifestCurrentV9 must stay retired" |
+| NC2 | `buildPinManifest()` re-added | **fails** — "buildPinManifest must stay retired" |
+| NC3 | Revision 9 artifact body edited (`barrels` 0 → 1) | **fails** — "must reproduce its digest of record from its own body" |
+
+All three restored; `tsc` clean and the suite green afterwards.
+
+### 8.6 What was measured
+
+| Check | Before | After |
+|---|---|---|
+| `tsc --noEmit` | 0 errors | **0 errors** |
+| Full regression | 893 / 893 / 0 | **895 / 895 / 0** (+2 tests) |
+| `w11-dc-check` | 95 | **95** PASS |
+| `w11-dd-check` | 174 | **174** PASS |
+| `w11-de-check` | 104 | **104** PASS |
+| `w10-reconciliation-check` | PASS | **PASS** |
+| `lint:rosters` | PASS | **PASS** |
+| `test:iid` | 2449 / 0 | **2449 / 0** |
+| Frozen artifacts under `docs/` | — | **0 files changed** |
+
+Revision 5 (`9290d96b…`), Revision 9 (`24e76153…`) and Revision 10 (`40cdbf4c…`) are byte-identical to merged main.
+
+### 8.7 What this does not claim
+
+No engine is certified, verified, qualified or routable. The gate still reports **NOT ENTERED**, 0 of 3 engines, each 7/8, blocking criterion `E-06`. Deleting a defective builder does not repair the history it mis-stated; the artifacts were always correct, and they remain the record. Revision 11 has not been issued.
+
+**Next free tracker line: §16.530.**
