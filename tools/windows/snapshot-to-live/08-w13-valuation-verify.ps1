@@ -250,7 +250,15 @@ try {
     Add-StlCheck -Id 'exact-capture-present' -Ok (-not [string]::IsNullOrWhiteSpace($exact)) -Detail (IIf-StlStr (-not [string]::IsNullOrWhiteSpace($exact)) ('LOCAL-ONLY exact capture: ' + $exact) 'no exact capture - run 06-w09/04-w06 first, or supply -CaptureExactPath/-CaptureDirectory') -Checks $checks
     $obsQuoteFiles = @()
     $obsFreshnessFiles = @()
-    if ($null -ne $obs) {
+    $obs = '' + $obs
+    if ([string]::IsNullOrWhiteSpace($obs)) { $obs = '' }
+    if ($obs -ne '' -and -not (Test-Path -LiteralPath $obs -PathType Container)) {
+      Add-StlCheck -Id 'observations-dir-exists' -Ok $false -Detail ('the supplied observations directory is not a directory: ' + $obs) -Checks $checks
+      $result = 'BLOCKED'
+      $diagnostics.Add('the supplied -ObservationsDir is not an existing directory; nothing is substituted for it')
+      $obs = ''
+    }
+    if ($obs -ne '') {
       $obsQuoteFiles = @(Get-ChildItem -LiteralPath $obs -Recurse -File -Filter 'quote-response.json' -ErrorAction SilentlyContinue)
       $obsFreshnessFiles = @(Get-ChildItem -LiteralPath $obs -Recurse -File -Filter 'freshness-response.json' -ErrorAction SilentlyContinue)
     }
@@ -261,11 +269,11 @@ try {
     }
     $obsHasResponses = ($obsPairCount -gt 0)
     $obsDetail = 'W06 paired response directories=' + $obsPairCount + ' (quote files=' + $obsQuoteFiles.Count + ', freshness files=' + $obsFreshnessFiles.Count + ')'
-    if ($null -eq $obs) { $obsDetail = 'no observations dir - run 04-w06 first' }
-    if ($null -ne $obs -and -not $obsHasResponses) { $obsDetail = 'observations dir exists but contains no directory with both captured responses; rerun 04-w06' }
+    if ($obs -eq '') { $obsDetail = 'no observations dir - run 04-w06 first' }
+    if ($obs -ne '' -and -not $obsHasResponses) { $obsDetail = 'observations dir exists but contains no directory with both captured responses; rerun 04-w06' }
     Add-StlCheck -Id 'observations-present' -Ok $obsHasResponses -Detail $obsDetail -Checks $checks
 
-    if ($null -eq $exact -or -not $obsHasResponses) {
+    if ([string]::IsNullOrWhiteSpace($exact) -or -not $obsHasResponses) {
       $result = 'BLOCKED'
       $diagnostics.Add('resume requires: a CONSISTENT capture package (02/06) with the LOCAL-ONLY exact capture, and a 04-W06 package containing quote-response.json and freshness-response.json files under output\observations. An observations directory alone is not evidence. Both stay on this host; only derived reports go to G:.')
     }

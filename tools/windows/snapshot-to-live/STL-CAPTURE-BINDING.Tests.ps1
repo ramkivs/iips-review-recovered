@@ -449,6 +449,15 @@ Describe 'W06 / W13 static contract (explicit inputs, discovery only as standalo
     $script:W13Text | Should -Match 'orchestrated evidence binding refused'
   }
 
+  It 'BIND-31a: an explicit observations path that is not a directory is BLOCKED, never replaced by discovery' {
+    $script:W13Text | Should -Match "observations-dir-exists"
+    $script:W13Text | Should -Match 'nothing is substituted for it'
+    # the emptiness guard must exist before any Get-ChildItem on the observations path
+    $iGuard = $script:W13Text.IndexOf("if ([string]::IsNullOrWhiteSpace($obs)) { $obs = '' }")
+    $iScan = $script:W13Text.IndexOf("Get-ChildItem -LiteralPath $obs -Recurse -File -Filter 'quote-response.json'")
+    ($iGuard -ge 0 -and $iScan -gt $iGuard) | Should -BeTrue -Because 'an empty observations path must never reach Get-ChildItem'
+  }
+
   It 'BIND-32: W13 keeps the newest-capture / newest-observations discovery ONLY for standalone runs' {
     $script:W13Text | Should -Match 'STANDALONE_DISCOVERY'
     $script:W13Text | Should -Match "if \(\$bindingMode -eq 'STANDALONE_DISCOVERY'\) \{\s*\r?\n\s*\$exact = Find-NewestFile"
