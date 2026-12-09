@@ -36,7 +36,7 @@ import {
   buildPinManifestCurrentV6,
   buildPinManifestCurrentV7,
   buildPinManifestCurrentV8,
-  buildPinManifestCurrentV9,
+  buildPinManifestCurrentV10,
   buildScoreLadder,
   SCORE_INSTRUMENT,
   EVIDENCE_DATE,
@@ -563,9 +563,9 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    /* W11-EQ: the live generation is Revision 9. Revision 8 stays frozen in its own directory. */
-    const committed = JSON.parse(read('docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json'));
-    const fresh = buildPinManifestCurrentV9();
+    /* PR #699: the live generation is Revision 10. Revision 9 stays frozen in its own directory. */
+    const committed = JSON.parse(read('docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json'));
+    const fresh = buildPinManifestCurrentV10();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -869,7 +869,7 @@ export function buildVerificationGate() {
   /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
    * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
    * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
-  const manifest = buildPinManifestCurrentV9();
+  const manifest = buildPinManifestCurrentV10();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 

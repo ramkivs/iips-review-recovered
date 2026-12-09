@@ -10,7 +10,7 @@
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
-| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `5c5822e9feda11ba6db2896501a30e2074aca9073dd2727fa1bb1cd3381e3d59` (reissued on the Revision 8 basis by `W11-EN`, 2026-12-08; superseded `56b58304…`, `26cd6e49…`, and `dc12ba7e…`) |
+| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `259b6cb0229fbcceacfd4971368e04276a6a46196da7a6f077233f4c1027debf` (reissued on the Revision 10 basis by PR #699, 2026-12-10; superseded `5c5822e9…`, `56b58304…`, `26cd6e49…`, and `dc12ba7e…`). Revision 10 moves exactly one pinned blob — `UtilitiesScoreEngineV3.ts` `47240e31` → `88289904` — because the Revision 6 admission did not compile (TS2552: `UtilitiesInput` was never imported). The restored line is a type-only import, so emitted JavaScript and scoring behaviour are unchanged. No criterion, role, residual treatment or posture moved: the gate still reports NOT ENTERED, 0 of 3 engines, nothing certified. |
 | Verification record template | `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — digest `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` |
 | State of record | `docs/integration/artifacts/w11-de-2026-12-04/verification-state.json` — **empty by design** (see §4.3) |
 | Enforced by | `iips-platform/scripts/w11-de-check.ts` and `iips-platform/tests/regression/w11-de-verification-gate.test.ts` |
@@ -297,7 +297,7 @@ It does not supply observations. `operatingMetricRecords` is 0; `W-R4` is not cl
 | Item | Value |
 | :--- | :--- |
 | Gate document | this file |
-| Specification digest | `5c5822e9feda11ba6db2896501a30e2074aca9073dd2727fa1bb1cd3381e3d59` (`verification-gate.json`) |
+| Specification digest | `259b6cb0229fbcceacfd4971368e04276a6a46196da7a6f077233f4c1027debf` (`verification-gate.json`) |
 | Template digest | `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` (`verification-record-template.json`) |
 | State of record | `verification-state.json` — status `SPECIFICATION ONLY — GATE NOT ENTERED`; 1 of 4 roles holding, 0 attested; 0 observations; 0 of 6 dispositions signed |
 | Entry criteria | 8 (3 common + 5 engine-scoped evaluations per engine) |

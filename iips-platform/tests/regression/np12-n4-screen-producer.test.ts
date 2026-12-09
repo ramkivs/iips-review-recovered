@@ -1289,8 +1289,15 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
     '2bf93de9bccd6794dba4ed785f1a672a8bac9fd2',
   // W11-ED / G-3.Utilities (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3, 2026-12-08): Revision 6 admits the
   // Utilities v3.0.0 generation for `peRatio` only. Three additive files; no existing pin moved.
+  //
+  // Re-pinned for PR #699 (Revision 10). The originally admitted blob `47240e31` was not compile-clean:
+  // `UtilitiesInputV3` extends `Omit<UtilitiesInput, ...>` while the module never imported
+  // `UtilitiesInput`, so `tsc` failed TS2552 and the whole platform typecheck was red. `47240e31` was
+  // therefore never a valid approval target. `88289904` is that same admitted content plus the single
+  // restored `import type` line; it is a type-only import, so emitted JavaScript is unchanged and so is
+  // scoring behaviour (`g3-utilities-peratio` 53/53).
   'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts':
-    '47240e310e0cb99bfa9d68123e96dc234c28fbf6',
+    '88289904569fc160dd81e31ef99047d1a4b7ff0b',
   'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts':
     'fec7bd03a65ffbe9ad15840b504768ceca99c9ad',
   'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':

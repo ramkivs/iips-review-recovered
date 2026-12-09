@@ -1952,3 +1952,75 @@ export function buildPinManifestCurrentV9(): PinManifestCurrent {
   };
   return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
 }
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` **Revision 10** — PR #699 defect repair, 2026-12-10.
+ *
+ * Revision 10 is a **content** revision, not a membership revision: the 24 pinned paths and their roles
+ * are unchanged from Revision 9. Exactly one pinned blob moves.
+ *
+ * Why. Revision 6 admitted `UtilitiesScoreEngineV3.ts` as `47240e31`. That blob did not compile:
+ * `UtilitiesInputV3` extends `Omit<UtilitiesInput, ...>` but the module never imported the type, so
+ * `tsc` failed with TS2552 and the entire `iips-platform` typecheck was red. A pin whose content cannot
+ * compile is not a valid approval target, so the admitted generation is corrected by restoring the one
+ * missing `import type` line — nothing else in the file changes, and it is a type-only import, so the
+ * emitted JavaScript and the scoring behaviour are identical (`g3-utilities-peratio` 53/53).
+ *
+ * Revision 9 stays frozen in `docs/integration/artifacts/w11-eq-2026-12-08/` as the supersession record;
+ * it is never rewritten. This mirrors Revision 8, which likewise re-described Energy content without
+ * editing Revision 7's artifact.
+ *
+ * Scope honesty: nothing here certifies, verifies, qualifies or routes anything. The admitted engine
+ * remains PENDING_VERIFICATION with liveQualificationAllowed false; the A13 protected surface is
+ * unchanged apart from the one corrected blob.
+ */
+export function buildPinManifestCurrentV10(): PinManifestCurrent {
+  const REV9_RATIFIED_DIGEST =
+    '20c1240f992983ec60e543ff1b0ebdddc12095c52c04fe659d00661a0d680e41';
+  const entries = Object.entries(PIN_ROLES)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([path, role]) => {
+      const bytes = readFileSync(resolve(REPO, path));
+      return {
+        path,
+        class: 'A' as const,
+        statusSinceBaseline: 'A' as const,
+        bytes: bytes.length,
+        sha256: createHash('sha256').update(bytes).digest('hex'),
+        role,
+      };
+    });
+
+  const body = {
+    manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
+    revision: 10 as const,
+    workItem: 'PR-699-DEFECT-REPAIR' as const,
+    date: EVIDENCE_DATE,
+    status: 'CORRECTED — STAGE 2 CONTENT REPAIR' as const,
+    supersedes: {
+      digest: REV9_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json',
+      workItem: 'W11-EQ',
+    },
+    baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
+    introducedBy: '627b84f' as const,
+    stage: { stage1Proposed: true as const, stage2Approved: true as const },
+    barrels: 0 as const,
+    entries,
+    notProposed: [
+      'no membership change: the same 24 paths remain pinned, with the same roles, as Revision 9',
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-9 and Batch 4 Choice 2a)',
+      'no change to the admitted Utilities scoring logic, boundaries, scores or calibration',
+      'no energy, materials, capital-markets, telecom, consumer, insurance, healthcare, hospitality or auto v3.0.0 content change',
+      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
+    ],
+    appliedChanges: [
+      'Revision 10 moves exactly one pinned blob: UtilitiesScoreEngineV3.ts 47240e31 -> 88289904',
+      'the corrected blob is the admitted content plus the single restored `import type { UtilitiesInput }` line',
+      'the change is type-only: emitted JavaScript is unchanged, so scoring behaviour is unchanged',
+      'Revision 9 remains frozen at docs/integration/artifacts/w11-eq-2026-12-08/ and is never rewritten',
+      'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
+    ],
+  };
+  return { ...body, digest: digestOf(body) } as unknown as PinManifestCurrent;
+}
