@@ -32,51 +32,78 @@
 BeforeAll {
   $script:StlModule = Import-Module (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force -PassThru
   $script:Root = $PSScriptRoot
-  $script:Runner = Join-Path (Join-Path (Join-Path $PSScriptRoot '..') '..') 'w06-w13-host-rerun.ps1'
-  $script:Runner = [System.IO.Path]::GetFullPath($script:Runner)
+  # Path resolution - the FIRST thing that runs, and independent of every fixture below.
+  # <repo>\tools\windows\snapshot-to-live\<this file>  ->  <repo>\w06-w13-host-rerun.ps1
+  # requires THREE '..' hops (snapshot-to-live -> windows -> tools -> <repo>). An earlier revision
+  # used two hops and resolved to <repo>\tools\w06-w13-host-rerun.ps1, which does not exist; the
+  # -ErrorAction SilentlyContinue read then produced an empty $script:RunnerText and every static
+  # assertion below failed for that one reason (it was NOT a Pester scoping problem: $script: holds
+  # at Describe level and inside It). The resolved path is now validated loudly (throw) and the text
+  # is read inline, so an empty read can never masquerade as a passing contract.
+  if ([string]::IsNullOrWhiteSpace($script:Root)) { throw 'PSScriptRoot is empty: this suite must be run from a file (Invoke-Pester .\STL-CAPTURE-BINDING.Tests.ps1), not pasted into a session.' }
+  $script:Runner = [System.IO.Path]::GetFullPath((Join-Path (Join-Path (Join-Path (Join-Path $script:Root '..') '..') '..') 'w06-w13-host-rerun.ps1'))
+  if (-not (Test-Path -LiteralPath $script:Runner -PathType Leaf)) { throw ('the orchestration runner is not at the resolved path: ' + $script:Runner + ' (expected <repo>\w06-w13-host-rerun.ps1; PSScriptRoot=' + $script:Root + ')') }
+  # Read inlined (no helper function): Pester 5 executes BeforeAll in a child scope, so a function
+  # defined there is not reliably callable from an It block. The read THROWS instead of returning ''
+  # so an empty contract text can never silently satisfy a -Not -Match assertion or vacuously fail
+  # a -Match one (which is exactly how the two-hop path defect below went unnoticed on the first try).
+  $script:RunnerText = ''
+  foreach ($runnerLine in @(Get-Content -LiteralPath $script:Runner | Where-Object { $null -ne $_ })) { $script:RunnerText = $script:RunnerText + $runnerLine + [Environment]::NewLine }
+  if ($script:RunnerText.Trim().Length -eq 0) { throw ('the orchestration runner read back empty: ' + $script:Runner) }
   $script:Marker = 'EXACT-CAPTURE-CONTENT-MARKER-DO-NOT-LEAK'
-
-  function New-CaptureFixture {
-    param(
-      [Parameter(Mandatory = $true)][string]$CaptureRoot,
-      [Parameter(Mandatory = $true)][string]$CaptureDirName,
-      [string]$FileName = 'w11-dep1-capture-summary.json',
-      [int]$Revision = 5,
-      [string]$Outcome = 'CONSISTENT_CAPTURE',
-      [bool]$WriteSummary = $true,
-      [bool]$WriteExact = $true,
-      [string]$ExactFileName = 'exact-owner-bound-portfolio-capture.json'
-    )
-    $dir = Join-Path $CaptureRoot $CaptureDirName
-    $summaryDir = Join-Path $dir 'SANITIZED-SUMMARY'
-    $exactDir = Join-Path $dir 'LOCAL-ONLY-DO-NOT-PUBLISH'
-    [void](New-Item -ItemType Directory -Path $summaryDir -Force)
-    [void](New-Item -ItemType Directory -Path $exactDir -Force)
-    if ($WriteSummary) {
-      $summary = [pscustomobject]@{
-        schema = 'iips.w11-dep1.owner-bound-portfolio-capture.summary/v1'
-        captureId = 'c0ffee00-1111-2222-3333-444455556666'
-        outcome = $Outcome
-        portfolio = [pscustomobject]@{
-          revision = $Revision
-          holdingsCountReported = 65
-          holdingsArrayLength = 65
-          provenanceDigestPresent = $true
-        }
-      }
-      [System.IO.File]::WriteAllText((Join-Path $summaryDir $FileName), ($summary | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
-    }
-    if ($WriteExact) {
-      [System.IO.File]::WriteAllText((Join-Path $exactDir $ExactFileName), ('{"note":"' + $script:Marker + '"}'), (New-Object System.Text.UTF8Encoding($false)))
-    }
-    Write-Output $dir
-  }
 }
 
+# Cleanup is per-Describe (each fixture root is removed in that Describe's own AfterAll). This file
+# scope AfterAll is a safety net only and never touches anything outside the synthetic roots.
 AfterAll {
   if (-not [string]::IsNullOrWhiteSpace($env:STL_BINDING_TEST_ROOT) -and (Test-Path -LiteralPath $env:STL_BINDING_TEST_ROOT)) {
     Remove-Item -LiteralPath $env:STL_BINDING_TEST_ROOT -Recurse -Force -ErrorAction SilentlyContinue
   }
+}
+
+# Fixture factory - a $script: scriptblock invoked as  & $script:NewCaptureFixture -CaptureRoot ...
+# This is the pattern the host-proven STL-SCRIPTS-W16.Tests.ps1 uses (`& $script:NewReport ...`):
+# Pester 5 runs BeforeAll in a child scope, so a FUNCTION declared there is not reliably visible from
+# an It block, while a scriptblock stored in $script: is. It is assigned at file scope so it exists
+# before any Describe runs.
+$script:NewCaptureFixture = {
+  param(
+    [Parameter(Mandatory = $true)][string]$CaptureRoot,
+    [Parameter(Mandatory = $true)][string]$CaptureDirName,
+    [string]$FileName = 'w11-dep1-capture-summary.json',
+    [int]$Revision = 5,
+    [string]$Outcome = 'CONSISTENT_CAPTURE',
+    [bool]$WriteSummary = $true,
+    [bool]$WriteExact = $true,
+    [string]$ExactFileName = 'exact-owner-bound-portfolio-capture.json'
+  )
+  $dir = Join-Path $CaptureRoot $CaptureDirName
+  $summaryDir = Join-Path $dir 'SANITIZED-SUMMARY'
+  $exactDir = Join-Path $dir 'LOCAL-ONLY-DO-NOT-PUBLISH'
+  [void](New-Item -ItemType Directory -Path $summaryDir -Force)
+  [void](New-Item -ItemType Directory -Path $exactDir -Force)
+  if ($WriteSummary) {
+    $summary = [pscustomobject]@{
+      schema = 'iips.w11-dep1.owner-bound-portfolio-capture.summary/v1'
+      captureId = 'c0ffee00-1111-2222-3333-444455556666'
+      outcome = $Outcome
+      portfolio = [pscustomobject]@{
+        revision = $Revision
+        holdingsCountReported = 65
+        holdingsArrayLength = 65
+        provenanceDigestPresent = $true
+      }
+    }
+    $summaryName = $FileName
+    if ([string]::IsNullOrWhiteSpace($summaryName)) { $summaryName = 'w11-dep1-capture-summary.json' }
+    [System.IO.File]::WriteAllText((Join-Path $summaryDir $summaryName), ($summary | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
+  }
+  if ($WriteExact) {
+    $exactName = $ExactFileName
+    if ([string]::IsNullOrWhiteSpace($exactName)) { $exactName = 'exact-owner-bound-portfolio-capture.json' }
+    [System.IO.File]::WriteAllText((Join-Path $exactDir $exactName), ('{"note":"' + $script:Marker + '"}'), (New-Object System.Text.UTF8Encoding($false)))
+  }
+  Write-Output $dir
 }
 
 Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
@@ -90,7 +117,7 @@ Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
   It 'BIND-1: a capture nested under the dynamically named w11-dep1-capture-* directory is discovered' {
     $root = Join-Path $script:Work 'b1\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    $dir = New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-20261209T111212Z-0956c6b6'
+    $dir = & $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-20261209T111212Z-0956c6b6'
     $r = Find-StlW09CaptureDirectory -CaptureRoot $root
     $r.Found | Should -BeTrue -Because 'both artifacts are present under the dynamic directory'
     $r.Code | Should -Be 'OK'
@@ -115,7 +142,7 @@ Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
   It 'BIND-3: a capture directory WITHOUT the sanitized summary is rejected' {
     $root = Join-Path $script:Work 'b3\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    [void](New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-a' -WriteSummary $false)
+    [void](& $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-a' -WriteSummary $false)
     $r = Find-StlW09CaptureDirectory -CaptureRoot $root
     $r.Found | Should -BeFalse
     $r.Code | Should -Be 'NO_CAPTURE_CANDIDATE'
@@ -125,7 +152,7 @@ Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
   It 'BIND-4: a capture directory WITHOUT the LOCAL-ONLY exact capture is rejected' {
     $root = Join-Path $script:Work 'b4\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    [void](New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-b' -WriteExact $false)
+    [void](& $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-b' -WriteExact $false)
     $r = Find-StlW09CaptureDirectory -CaptureRoot $root
     $r.Found | Should -BeFalse
     $r.Code | Should -Be 'NO_CAPTURE_CANDIDATE'
@@ -151,8 +178,8 @@ Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
   It 'BIND-7: several complete candidates are rejected as ambiguous (no newest-wins guessing)' {
     $root = Join-Path $script:Work 'b7\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    [void](New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-20261209T111212Z-aaaa1111')
-    [void](New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-20261209T113000Z-bbbb2222')
+    [void](& $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-20261209T111212Z-aaaa1111')
+    [void](& $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-20261209T113000Z-bbbb2222')
     $r = Find-StlW09CaptureDirectory -CaptureRoot $root
     $r.Found | Should -BeFalse
     $r.Code | Should -Be 'AMBIGUOUS_CAPTURE'
@@ -163,7 +190,7 @@ Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
   It 'BIND-8a: a directory that IS the capture is only accepted when IncludeRoot is requested (discovery stays children-only)' {
     $root = Join-Path $script:Work 'b8a\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    $dir = New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-rootcase'
+    $dir = & $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-rootcase'
     # default: children of $dir are inspected, not $dir itself -> no candidate
     $default = Find-StlW09CaptureDirectory -CaptureRoot $dir
     $default.Found | Should -BeFalse -Because 'the default must only accept the dynamically named CHILD directory, never the given root'
@@ -178,7 +205,7 @@ Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
   It 'BIND-8: the exact capture CONTENTS never appear in the discovery diagnostic' {
     $root = Join-Path $script:Work 'b8\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    [void](New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-c')
+    [void](& $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-c')
     $r = Find-StlW09CaptureDirectory -CaptureRoot $root
     ($r | ConvertTo-Json -Depth 6) | Should -Not -Match $script:Marker
     ($r.Reason + ' ' + (@($r.Rejected) -join ' ')) | Should -Not -Match $script:Marker
@@ -199,7 +226,7 @@ Describe 'Sanitized summary revision gate (Test-StlCaptureSummaryRevision)' {
   It 'BIND-9: revision 5 with CONSISTENT_CAPTURE at MinRevision 5 passes and reports the counts' {
     $root = Join-Path $script:Work2 'r1\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    $dir = New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-r1' -Revision 5
+    $dir = & $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-r1' -Revision 5
     $r = Test-StlCaptureSummaryRevision -SummaryPath (Join-Path $dir 'SANITIZED-SUMMARY\w11-dep1-capture-summary.json') -MinRevision 5
     $r.Ok | Should -BeTrue
     $r.Revision | Should -Be 5
@@ -210,7 +237,7 @@ Describe 'Sanitized summary revision gate (Test-StlCaptureSummaryRevision)' {
   It 'BIND-10: revision 4 at MinRevision 5 is REVISION_BELOW_MINIMUM' {
     $root = Join-Path $script:Work2 'r2\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    $dir = New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-r2' -Revision 4
+    $dir = & $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-r2' -Revision 4
     $r = Test-StlCaptureSummaryRevision -SummaryPath (Join-Path $dir 'SANITIZED-SUMMARY\w11-dep1-capture-summary.json') -MinRevision 5
     $r.Ok | Should -BeFalse
     $r.Code | Should -Be 'REVISION_BELOW_MINIMUM'
@@ -219,7 +246,7 @@ Describe 'Sanitized summary revision gate (Test-StlCaptureSummaryRevision)' {
   It 'BIND-11: a non-CONSISTENT_CAPTURE summary is rejected even at a high revision' {
     $root = Join-Path $script:Work2 'r3\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
-    $dir = New-CaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-r3' -Revision 9 -Outcome 'INCONSISTENT_READ'
+    $dir = & $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-r3' -Revision 9 -Outcome 'INCONSISTENT_READ'
     $r = Test-StlCaptureSummaryRevision -SummaryPath (Join-Path $dir 'SANITIZED-SUMMARY\w11-dep1-capture-summary.json') -MinRevision 5
     $r.Ok | Should -BeFalse
     $r.Code | Should -Be 'SUMMARY_NOT_CONSISTENT'
@@ -244,7 +271,7 @@ Describe 'Same-run binding record (Test-StlSameRunCaptureBinding)' {
     $script:Work3 = Join-Path $env:TEMP ('stl-binding-rec-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     $script:CapRoot3 = Join-Path $script:Work3 'output\capture'
     [void](New-Item -ItemType Directory -Path $script:CapRoot3 -Force)
-    $script:Cap3 = New-CaptureFixture -CaptureRoot $script:CapRoot3 -CaptureDirName 'w11-dep1-capture-run1'
+    $script:Cap3 = & $script:NewCaptureFixture -CaptureRoot $script:CapRoot3 -CaptureDirName 'w11-dep1-capture-run1'
     $script:Sum3 = Join-Path $script:Cap3 'SANITIZED-SUMMARY\w11-dep1-capture-summary.json'
     $script:Exe3 = Join-Path $script:Cap3 'LOCAL-ONLY-DO-NOT-PUBLISH\exact-owner-bound-portfolio-capture.json'
     $script:W06Out3 = Join-Path $script:Work3 'w06\output'
@@ -313,12 +340,15 @@ Describe 'Same-run binding record (Test-StlSameRunCaptureBinding)' {
 Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
 
   BeforeAll {
+    # re-read here as well (inlined, no cross-scope helper): the top-level BeforeAll already
+    # validated the path, and this keeps the Describe self-sufficient and loud if the file vanishes.
     $script:RunnerText = ''
-    $lines = @(Get-Content -LiteralPath $script:Runner -ErrorAction SilentlyContinue | Where-Object { $null -ne $_ })
-    foreach ($l in $lines) { $script:RunnerText = $script:RunnerText + $l + [Environment]::NewLine }
+    foreach ($runnerLine in @(Get-Content -LiteralPath $script:Runner | Where-Object { $null -ne $_ })) { $script:RunnerText = $script:RunnerText + $runnerLine + [Environment]::NewLine }
+    $script:RunnerText | Should -Not -BeNullOrEmpty -Because ('the runner text must be read from ' + $script:Runner)
     $tokens = $null
     $errors = $null
-    if (Test-Path -LiteralPath $script:Runner) { [void][System.Management.Automation.Language.Parser]::ParseFile($script:Runner, [ref]$tokens, [ref]$errors) }
+    Test-Path -LiteralPath $script:Runner -PathType Leaf | Should -BeTrue
+    [void][System.Management.Automation.Language.Parser]::ParseFile($script:Runner, [ref]$tokens, [ref]$errors)
     $script:RunnerErrors = @($errors | Where-Object { $null -ne $_ })
   }
 
@@ -335,9 +365,9 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
 
   It 'BIND-20: zero / ambiguous candidates stop the run with distinct diagnostics and no fallback' {
     $script:RunnerText | Should -Match 'CAPTURE DISCOVERY FAILED'
-    $script:RunnerText | Should -Match "CAPTURE_ROOT_MISSING"
-    $script:RunnerText | Should -Match "'NO_CAPTURE_CANDIDATE'"
-    $script:RunnerText | Should -Match "'AMBIGUOUS_CAPTURE'"
+    $script:RunnerText | Should -Match 'CAPTURE_ROOT_MISSING'
+    $script:RunnerText | Should -Match '''NO_CAPTURE_CANDIDATE'''
+    $script:RunnerText | Should -Match '''AMBIGUOUS_CAPTURE'''
     $script:RunnerText | Should -Match 'refusing to guess which one this run produced'
   }
 
@@ -372,7 +402,7 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
 
   It 'BIND-24a: the run report and the console output never carry a capture content or a token value' {
     # the exact capture is only ever stat-ed / hashed / named
-    $script:RunnerText | Should -Match ([regex]::Escape("LOCAL-ONLY, present on this host (contents never read by this script)"))
+    $script:RunnerText | Should -Match ([regex]::Escape('LOCAL-ONLY, present on this host (contents never read by this script)'))
     $script:RunnerText | Should -Not -Match 'Get-Item[^\n]*exact-owner-bound[^\n]*\.Length[^\n]*ConvertFrom-Json'
     $script:RunnerText | Should -Not -Match 'OUTPUT-TOKEN'
     $script:RunnerText | Should -Not -Match 'Say[^\n]*\$plainToken'
@@ -399,14 +429,20 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
 Describe 'W06 / W13 static contract (explicit inputs, discovery only as standalone fallback)' {
 
   BeforeAll {
-    function Get-Text([string]$relative) {
-      $p = Join-Path $script:Root $relative
-      $text = ''
-      foreach ($l in @(Get-Content -LiteralPath $p | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
-      Write-Output $text
+    # read + validate, inlined for each file (no cross-block helper). Both reads THROW on a missing
+    # or empty file: a silently empty contract text is what made the earlier two-hop path defect
+    # look like 11 unrelated assertion failures instead of one broken path.
+    $script:W06 = Join-Path $script:Root '04-w06-quote-freshness-measure.ps1'
+    $script:W13 = Join-Path $script:Root '08-w13-valuation-verify.ps1'
+    foreach ($contract in @($script:W06, $script:W13)) {
+      if (-not (Test-Path -LiteralPath $contract -PathType Leaf)) { throw ('contract script not found: ' + $contract) }
     }
-    $script:W06Text = Get-Text '04-w06-quote-freshness-measure.ps1'
-    $script:W13Text = Get-Text '08-w13-valuation-verify.ps1'
+    $script:W06Text = ''
+    foreach ($l in @(Get-Content -LiteralPath $script:W06 | Where-Object { $null -ne $_ })) { $script:W06Text = $script:W06Text + $l + [Environment]::NewLine }
+    $script:W13Text = ''
+    foreach ($l in @(Get-Content -LiteralPath $script:W13 | Where-Object { $null -ne $_ })) { $script:W13Text = $script:W13Text + $l + [Environment]::NewLine }
+    if ($script:W06Text.Trim().Length -eq 0) { throw ('W06 contract script read back empty: ' + $script:W06) }
+    if ($script:W13Text.Trim().Length -eq 0) { throw ('W13 contract script read back empty: ' + $script:W13) }
   }
 
   It 'BIND-27: W06 exposes the optional binding parameters and resolves the capture deterministically' {
@@ -434,7 +470,7 @@ Describe 'W06 / W13 static contract (explicit inputs, discovery only as standalo
 
   It 'BIND-30: the W06 quote-consumption boundary and measurement semantics are untouched' {
     $script:W06Text | Should -Match '\$callsMade -eq \(\$resolvedRows\.Count \* 2\)'
-    $script:W06Text | Should -Match "boundary-respected"
+    $script:W06Text | Should -Match 'boundary-respected'
     $script:W06Text | Should -Match 'IDENTITY_UNRESOLVED'
     $script:W06Text | Should -Match 'no retry/refresh'
     $script:W06Text | Should -Match '/api/dhan/freshness\?domain=D01_QUOTES'
@@ -450,21 +486,36 @@ Describe 'W06 / W13 static contract (explicit inputs, discovery only as standalo
   }
 
   It 'BIND-31a: an explicit observations path that is not a directory is BLOCKED, never replaced by discovery' {
-    $script:W13Text | Should -Match "observations-dir-exists"
+    $script:W13Text | Should -Match 'observations-dir-exists'
     $script:W13Text | Should -Match 'nothing is substituted for it'
+    # the guard must record FAIL *and* set the script result to BLOCKED (a FAIL-with-continue would
+    # let W13 run against a path that does not exist)
+    $script:W13Text | Should -Match ([regex]::Escape('Add-StlCheck -Id ''observations-dir-exists'' -Ok $false'))
+    $iGuardFail = $script:W13Text.IndexOf('observations-dir-exists')
+    $iGuardBlocked = $script:W13Text.IndexOf('nothing is substituted for it')
+    $iGuardReset = $script:W13Text.IndexOf('$obs = ' + [char]39 + [char]39)
+    ($iGuardFail -ge 0 -and $iGuardBlocked -gt $iGuardFail) | Should -BeTrue -Because 'the guard must set BLOCKED immediately after recording the failed check'
+    ($iGuardReset -ge 0) | Should -BeTrue -Because 'the rejected path must be cleared so no later read can use it'
     # the emptiness guard must exist before any Get-ChildItem on the observations path
-    $iGuard = $script:W13Text.IndexOf("if ([string]::IsNullOrWhiteSpace($obs)) { $obs = '' }")
-    $iScan = $script:W13Text.IndexOf("Get-ChildItem -LiteralPath $obs -Recurse -File -Filter 'quote-response.json'")
+    # literal needles: single quotes, so $obs / $path are NOT interpolated away by PowerShell
+    $iGuard = $script:W13Text.IndexOf('if ([string]::IsNullOrWhiteSpace($obs)) { $obs = '''' }')
+    $iScan = $script:W13Text.IndexOf('Get-ChildItem -LiteralPath $obs -Recurse -File -Filter ''quote-response.json''')
     ($iGuard -ge 0 -and $iScan -gt $iGuard) | Should -BeTrue -Because 'an empty observations path must never reach Get-ChildItem'
+    # and the scan itself must be inside an emptiness guard, not merely later in the file
+    $script:W13Text | Should -Match ([regex]::Escape('if ($obs -ne ' + [char]39 + [char]39 + ') {')) -Because 'the observations scan must be skipped entirely for an empty/absent path'
   }
 
   It 'BIND-32: W13 keeps the newest-capture / newest-observations discovery ONLY for standalone runs' {
     $script:W13Text | Should -Match 'STANDALONE_DISCOVERY'
-    $script:W13Text | Should -Match "if \(\$bindingMode -eq 'STANDALONE_DISCOVERY'\) \{\s*\r?\n\s*\$exact = Find-NewestFile"
+    # LITERAL regex: single quotes keep $bindingMode / $exact as regex-escaped dollars. Inside double
+    # quotes PowerShell expanded both to '' and the pattern became "if ( -eq 'STANDALONE_DISCOVERY')..."
+    $script:W13Text | Should -Match 'if \(\$bindingMode -eq ''STANDALONE_DISCOVERY''\) \{\s*\r?\n\s*\$exact = Find-NewestFile'
     $script:W13Text | Should -Match '\$obs = Find-NewestDir -Root \$stlRoot -LeafName ''observations'''
     # the discovery calls must sit INSIDE the standalone branch, never in the explicit branch
-    $explicitIndex = $script:W13Text.IndexOf("if ($bindingMode -eq 'EXPLICIT_SAME_RUN_BINDING') {")
-    $standaloneIndex = $script:W13Text.IndexOf("if ($bindingMode -eq 'STANDALONE_DISCOVERY') {")
+    # single-quoted needles again: a double-quoted needle would expand $bindingMode to '' and search
+    # for "if ( -eq 'EXPLICIT_SAME_RUN_BINDING') {", which never matches.
+    $explicitIndex = $script:W13Text.IndexOf('if ($bindingMode -eq ''EXPLICIT_SAME_RUN_BINDING'') {')
+    $standaloneIndex = $script:W13Text.IndexOf('if ($bindingMode -eq ''STANDALONE_DISCOVERY'') {')
     $discoveryIndex = $script:W13Text.IndexOf('$exact = Find-NewestFile')
     ($explicitIndex -ge 0 -and $standaloneIndex -gt $explicitIndex -and $discoveryIndex -gt $standaloneIndex) | Should -BeTrue -Because 'discovery must only run in the standalone branch'
   }
