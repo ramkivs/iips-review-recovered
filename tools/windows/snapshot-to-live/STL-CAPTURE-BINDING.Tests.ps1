@@ -24,14 +24,22 @@
       paths are supplied (static contract), while the standalone default is preserved;
     - no diagnostic exposes the contents of the LOCAL-ONLY exact capture or any credential.
 
-  FIXTURES: written under the test-drive or under $env:TEMP and removed in AfterAll. The synthetic
+  HARNESS: every fixture root is created under $env:TEMP by the Describe that uses it and removed by
+  that same Describe's AfterAll (guarded by Test-Path). Nothing outside a synthetic
+  stl-binding-* directory is ever removed.
+
+  FIXTURES: written under $env:TEMP and removed in the owning AfterAll. The synthetic
   "exact capture" contains a marker string; several tests assert that the marker never appears in
   any helper diagnostic, which is the machine-checkable form of "contents are never exposed".
 #>
 
 BeforeAll {
-  $script:StlModule = Import-Module (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force -PassThru
+  # -Force reimports from THIS file's directory, and DisableNameChecking keeps a stale copy from
+  # PSModulePath out of the way. $script:HelpersPath is captured here because $PSScriptRoot is not
+  # reliably populated inside an It block under Pester 5.
   $script:Root = $PSScriptRoot
+  $script:HelpersPath = [System.IO.Path]::GetFullPath((Join-Path $script:Root 'STL-HELPERS.psm1'))
+  $script:StlModule = Import-Module -Name $script:HelpersPath -Force -PassThru -DisableNameChecking
   # Path resolution - the FIRST thing that runs, and independent of every fixture below.
   # <repo>\tools\windows\snapshot-to-live\<this file>  ->  <repo>\w06-w13-host-rerun.ps1
   # requires THREE '..' hops (snapshot-to-live -> windows -> tools -> <repo>). An earlier revision
@@ -51,70 +59,100 @@ BeforeAll {
   foreach ($runnerLine in @(Get-Content -LiteralPath $script:Runner | Where-Object { $null -ne $_ })) { $script:RunnerText = $script:RunnerText + $runnerLine + [Environment]::NewLine }
   if ($script:RunnerText.Trim().Length -eq 0) { throw ('the orchestration runner read back empty: ' + $script:Runner) }
   $script:Marker = 'EXACT-CAPTURE-CONTENT-MARKER-DO-NOT-LEAK'
-}
 
-# Cleanup is per-Describe (each fixture root is removed in that Describe's own AfterAll). This file
-# scope AfterAll is a safety net only and never touches anything outside the synthetic roots.
-AfterAll {
-  if (-not [string]::IsNullOrWhiteSpace($env:STL_BINDING_TEST_ROOT) -and (Test-Path -LiteralPath $env:STL_BINDING_TEST_ROOT)) {
-    Remove-Item -LiteralPath $env:STL_BINDING_TEST_ROOT -Recurse -Force -ErrorAction SilentlyContinue
-  }
-}
-
-# Fixture factory - a $script: scriptblock invoked as  & $script:NewCaptureFixture -CaptureRoot ...
-# This is the pattern the host-proven STL-SCRIPTS-W16.Tests.ps1 uses (`& $script:NewReport ...`):
-# Pester 5 runs BeforeAll in a child scope, so a FUNCTION declared there is not reliably visible from
-# an It block, while a scriptblock stored in $script: is. It is assigned at file scope so it exists
-# before any Describe runs.
-$script:NewCaptureFixture = {
-  param(
-    [Parameter(Mandatory = $true)][string]$CaptureRoot,
-    [Parameter(Mandatory = $true)][string]$CaptureDirName,
-    [string]$FileName = 'w11-dep1-capture-summary.json',
-    [int]$Revision = 5,
-    [string]$Outcome = 'CONSISTENT_CAPTURE',
-    [bool]$WriteSummary = $true,
-    [bool]$WriteExact = $true,
-    [string]$ExactFileName = 'exact-owner-bound-portfolio-capture.json'
-  )
-  $dir = Join-Path $CaptureRoot $CaptureDirName
-  $summaryDir = Join-Path $dir 'SANITIZED-SUMMARY'
-  $exactDir = Join-Path $dir 'LOCAL-ONLY-DO-NOT-PUBLISH'
-  [void](New-Item -ItemType Directory -Path $summaryDir -Force)
-  [void](New-Item -ItemType Directory -Path $exactDir -Force)
-  if ($WriteSummary) {
-    $summary = [pscustomobject]@{
-      schema = 'iips.w11-dep1.owner-bound-portfolio-capture.summary/v1'
-      captureId = 'c0ffee00-1111-2222-3333-444455556666'
-      outcome = $Outcome
-      portfolio = [pscustomobject]@{
-        revision = $Revision
-        holdingsCountReported = 65
-        holdingsArrayLength = 65
-        provenanceDigestPresent = $true
+  # Fixture factory. Assigned HERE, inside BeforeAll (Run phase) - NOT at file scope. A file-scope
+  # assignment is evaluated during Discovery, and $script: state from Discovery is not the Run-phase
+  # script scope that It blocks see, so '& $script:NewCaptureFixture' received $null and every
+  # fixture-using It died with "The expression after '&' ... was not valid". This mirrors the
+  # host-proven STL-SCRIPTS-W16.Tests.ps1, which also builds $script:NewReport inside BeforeAll.
+  # Invoked as:  & $script:NewCaptureFixture -CaptureRoot <dir> -CaptureDirName <name> [...]
+  $script:NewCaptureFixture = {
+    param(
+      [Parameter(Mandatory = $true)][string]$CaptureRoot,
+      [Parameter(Mandatory = $true)][string]$CaptureDirName,
+      [string]$FileName = 'w11-dep1-capture-summary.json',
+      [int]$Revision = 5,
+      [string]$Outcome = 'CONSISTENT_CAPTURE',
+      [bool]$WriteSummary = $true,
+      [bool]$WriteExact = $true,
+      [string]$ExactFileName = 'exact-owner-bound-portfolio-capture.json'
+    )
+    $dir = Join-Path $CaptureRoot $CaptureDirName
+    $summaryDir = Join-Path $dir 'SANITIZED-SUMMARY'
+    $exactDir = Join-Path $dir 'LOCAL-ONLY-DO-NOT-PUBLISH'
+    [void](New-Item -ItemType Directory -Path $summaryDir -Force)
+    [void](New-Item -ItemType Directory -Path $exactDir -Force)
+    if ($WriteSummary) {
+      $summary = [pscustomobject]@{
+        schema = 'iips.w11-dep1.owner-bound-portfolio-capture.summary/v1'
+        captureId = 'c0ffee00-1111-2222-3333-444455556666'
+        outcome = $Outcome
+        portfolio = [pscustomobject]@{
+          revision = $Revision
+          holdingsCountReported = 65
+          holdingsArrayLength = 65
+          provenanceDigestPresent = $true
+        }
       }
+      $summaryName = $FileName
+      if ([string]::IsNullOrWhiteSpace($summaryName)) { $summaryName = 'w11-dep1-capture-summary.json' }
+      [System.IO.File]::WriteAllText((Join-Path $summaryDir $summaryName), ($summary | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
     }
-    $summaryName = $FileName
-    if ([string]::IsNullOrWhiteSpace($summaryName)) { $summaryName = 'w11-dep1-capture-summary.json' }
-    [System.IO.File]::WriteAllText((Join-Path $summaryDir $summaryName), ($summary | ConvertTo-Json -Depth 8), (New-Object System.Text.UTF8Encoding($false)))
+    if ($WriteExact) {
+      $exactName = $ExactFileName
+      if ([string]::IsNullOrWhiteSpace($exactName)) { $exactName = 'exact-owner-bound-portfolio-capture.json' }
+      # Real JSON, built with ConvertTo-Json: PowerShell has no backslash escapes, so a hard-coded
+      # '{backslash-quote note...}' string would write literal backslashes and produce an invalid document.
+      $exactDoc = [pscustomobject]@{ note = $script:Marker }
+      [System.IO.File]::WriteAllText((Join-Path $exactDir $exactName), ($exactDoc | ConvertTo-Json -Compress -Depth 4), (New-Object System.Text.UTF8Encoding($false)))
+    }
+    Write-Output $dir
   }
-  if ($WriteExact) {
-    $exactName = $ExactFileName
-    if ([string]::IsNullOrWhiteSpace($exactName)) { $exactName = 'exact-owner-bound-portfolio-capture.json' }
-    [System.IO.File]::WriteAllText((Join-Path $exactDir $exactName), ('{"note":"' + $script:Marker + '"}'), (New-Object System.Text.UTF8Encoding($false)))
+  if ($script:NewCaptureFixture -isnot [scriptblock]) {
+    throw ('the capture fixture factory was not created in the Run phase (got: ' + ($script:NewCaptureFixture -as [string]) + ')')
   }
-  Write-Output $dir
+  # PROBE, not an assertion: prove the factory is callable from the Run phase and leave a value that
+  # later Describes can check. Each Describe owns its own temp root, so this root is created and
+  # removed here. If a future edit moves the factory back to Discovery this probe fails first and
+  # says so, instead of 10 tests dying on a null '&' operand.
+  $script:FixturesUsable = $false
+  $probeRoot = Join-Path $env:TEMP ('stl-binding-probe-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+  try {
+    [void](New-Item -ItemType Directory -Path $probeRoot -Force)
+    $probeDir = & $script:NewCaptureFixture -CaptureRoot $probeRoot -CaptureDirName 'w11-dep1-capture-probe'
+    $script:FixturesUsable = ((-not [string]::IsNullOrWhiteSpace($probeDir)) -and (Test-Path -LiteralPath (Join-Path $probeDir 'SANITIZED-SUMMARY\w11-dep1-capture-summary.json') -PathType Leaf))
+  } finally {
+    if (Test-Path -LiteralPath $probeRoot) { Remove-Item -LiteralPath $probeRoot -Recurse -Force -ErrorAction SilentlyContinue }
+  }
+  if (-not $script:FixturesUsable) { throw 'the capture fixture factory did not create a valid fixture from the Run phase' }
 }
+
+# Cleanup is per-Describe: every Describe that creates a temp root removes exactly that root in its
+# own AfterAll, guarded by Test-Path and by a check that the path is a synthetic stl-binding-* root
+# under $env:TEMP. Pester 5 still runs AfterAll when BeforeAll threw, so the guard matters.
 
 Describe 'W09 capture discovery (Find-StlW09CaptureDirectory)' {
 
   BeforeAll {
     $script:Work = Join-Path $env:TEMP ('stl-binding-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
-    $env:STL_BINDING_TEST_ROOT = $script:Work
     [void](New-Item -ItemType Directory -Path $script:Work -Force)
   }
 
+  AfterAll {
+    if (-not [string]::IsNullOrWhiteSpace($script:Work) -and (Test-Path -LiteralPath $script:Work)) {
+      Remove-Item -LiteralPath $script:Work -Recurse -Force -ErrorAction SilentlyContinue
+    }
+  }
+
   It 'BIND-1: a capture nested under the dynamically named w11-dep1-capture-* directory is discovered' {
+    # Harness preconditions, asserted here (not in a separate It) so the suite total stays 103: a
+    # null factory is what produced "The expression after '&' ... was not valid", and a stale
+    # STL-HELPERS module elsewhere on the machine would silently test the wrong code.
+    $script:NewCaptureFixture | Should -Not -BeNullOrEmpty -Because 'a null factory makes every & call fail with a RuntimeException'
+    ($script:NewCaptureFixture -is [scriptblock]) | Should -BeTrue -Because 'it must be a scriptblock for & to invoke it'
+    $script:FixturesUsable | Should -BeTrue -Because 'the top-level BeforeAll must have proven the factory creates a valid fixture'
+    $script:StlModule | Should -Not -BeNullOrEmpty
+    ([System.IO.Path]::GetFullPath($script:StlModule.Path)) | Should -Be $script:HelpersPath -Because 'the module under test must be this repository copy, not a stale one from PSModulePath'
     $root = Join-Path $script:Work 'b1\output\capture'
     [void](New-Item -ItemType Directory -Path $root -Force)
     $dir = & $script:NewCaptureFixture -CaptureRoot $root -CaptureDirName 'w11-dep1-capture-20261209T111212Z-0956c6b6'
@@ -279,7 +317,9 @@ Describe 'Same-run binding record (Test-StlSameRunCaptureBinding)' {
   }
 
   AfterAll {
-    Remove-Item -LiteralPath $script:Work3 -Recurse -Force -ErrorAction SilentlyContinue
+    if (-not [string]::IsNullOrWhiteSpace($script:Work3) -and (Test-Path -LiteralPath $script:Work3)) {
+      Remove-Item -LiteralPath $script:Work3 -Recurse -Force -ErrorAction SilentlyContinue
+    }
   }
 
   It 'BIND-13: a binding record naming THIS capture directory, exact capture and summary is accepted (digest re-checked)' {
