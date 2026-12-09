@@ -102,6 +102,14 @@ owns, so they are unaffected.
 
 ## 5. Producing the commit on the target (first parent = `c7f813c5`)
 
+> **Preferred: use the integration tool.**
+> `tools/windows/snapshot-to-live/stl-integrate-host-verify.mjs` does all of §5 and §6 below in one
+> verified step — it classifies each file with `git apply` (apply / already-present / 3-way merge /
+> conflict), writes only these eight paths, proves the result by blob id, preserves local
+> modifications and untracked files, runs both regression suites, and commits. See
+> `docs/snapshot-to-live-runbooks/18-PHASE0-CORRECTION-INTEGRATION-2026-12-09.md`.
+> Use the commands below if you prefer to drive it by hand.
+
 The commit must be made **in the worktree whose HEAD is `c7f813c5`**, which guarantees the required
 parent. Nothing here rewrites, rebases or force-pushes the target branch.
 

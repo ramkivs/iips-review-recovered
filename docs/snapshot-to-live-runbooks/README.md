@@ -159,6 +159,16 @@ npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 --capture-e
   `POST /api/dhan/quotes` + one `GET /api/dhan/freshness` per resolved identity, no retry.
 - Enforced on the host by `STL-SCRIPTS.Tests.ps1` (`Invoke-Pester .\STL-SCRIPTS.Tests.ps1`).
 
+## Integrating the Phase 0 / runtime-dependency correction
+
+`18-PHASE0-CORRECTION-INTEGRATION-2026-12-09.md` — why the correction could not be committed from
+the Arena workspace (the target commit `c7f813c5` is not on GitHub at all: branch lookup 404,
+commit lookup 422), and the tool that performs the integration on the host:
+`tools/windows/snapshot-to-live/stl-integrate-host-verify.mjs`. It classifies each file with
+`git apply` (apply / already-present / 3-way MERGE / conflict), writes only the eight patch paths,
+proves the content by blob id, preserves local modifications and untracked files, runs both
+regression suites, and commits with `c7f813c5` as the first parent by construction.
+
 
 ## Package dependency note (W04)
 
