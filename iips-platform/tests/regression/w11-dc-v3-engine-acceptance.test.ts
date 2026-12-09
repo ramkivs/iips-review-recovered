@@ -30,7 +30,7 @@ import { resolve } from 'node:path';
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
-  buildPinManifestCurrent,
+  buildPinManifestCurrentV10,
   buildScoreLadder,
   buildValidationEvidence,
   healthcareIdentityGrid,
@@ -52,6 +52,13 @@ const EVIDENCE_PATH = `${ARTIFACT_DIR}/v3-acceptance-evidence-rev5.json`;
 const PINS_PATH = `${ARTIFACT_DIR}/v3-a13-pin-manifest-rev5.json`;
 const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev5.json`;
 const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev5.json`;
+/* The LIVE generation the gate binds to. Kept beside the Revision 5 paths above so the migration from
+ * "Revision 5 is live" to "Revision 5 is frozen, Revision 10 is live" is visible in one place. */
+const LIVE_PINS_PATH = 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json';
+/** Digest of record for the frozen Revision 5 pin manifest (written by W11-DS, superseded by W11-ED). */
+const REV5_PINS_DIGEST = '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
+/** Digest of record for the frozen Revision 5 validation evidence (written by W11-DD). */
+const REV5_VALIDATION_DIGEST = '790bbeb8402abb6f47867edd383a1d296b08d3e7f45a968959b2fce12c7ae9d8';
 const REV2_DIR = 'docs/integration/artifacts/w11-dd-2026-12-04';
 const REV2_EVIDENCE_DIGEST = '41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447';
 const REV2_PINS_DIGEST = '78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807';
@@ -91,8 +98,29 @@ const committedEvidence = JSON.parse(readFileSync(resolve(REPO, EVIDENCE_PATH), 
 const committedPins = JSON.parse(readFileSync(resolve(REPO, PINS_PATH), 'utf8'));
 const committedLadder = JSON.parse(readFileSync(resolve(REPO, LADDER_PATH), 'utf8'));
 const fresh = buildAcceptanceEvidence();
-const freshPins = buildPinManifestCurrent();
+/* `buildPinManifestCurrent()` is the Revision 5 **builder**: it still emits Revision 5 metadata
+ * (revision 5, supersedes Revision 4), but it enumerates entries from the live `PIN_ROLES` table, which
+ * has grown to 24. It is therefore neither a faithful Revision 5 reproduction nor the live manifest, and
+ * comparing it to either is what produced the six stale assertions this file previously carried.
+ *
+ * The contract this suite now follows, and which `scripts/w11-dd-check.ts` already follows:
+ *   - a FROZEN ratified artifact is asserted by its digest of record and is never rebuilt from live code;
+ *   - the LIVE generation is bound through the current builder, `buildPinManifestCurrentV10()`.
+ * The two are kept in separate variables so a future manifest reissue can only break the live half,
+ * which is what the reissue guard at the bottom of this file exists to catch. */
+const freshPinsLive = buildPinManifestCurrentV10();     // the live generation the gate binds to
 const freshLadder = buildScoreLadder();
+/** The frozen Revision 5 pin manifest, as ratified and written to disk by W11-DS. */
+const frozenPinsV5: {
+  readonly revision: number; readonly status: string;
+  readonly stage: { readonly stage1Proposed: boolean; readonly stage2Approved: boolean };
+  readonly barrels: number; readonly digest: string;
+  readonly supersedes: { readonly digest: string };
+  readonly entries: readonly { readonly path: string; readonly sha256: string }[];
+} = committedPins;
+/** The frozen Revision 5 validation evidence, as ratified and written to disk by W11-DD. */
+const frozenValidationV5: { readonly digest: string; readonly healthcareIdentity: { readonly assertion: string; readonly divergences: number }; readonly acceptance: { readonly criteria: number }; readonly manifest: { readonly paths: number; readonly newPathsUnderW11DD: readonly string[] }; readonly ratification: { readonly engines: readonly { readonly instrument: string }[] } } =
+  JSON.parse(readFileSync(resolve(REPO, VALIDATION_PATH), 'utf8'));
 const engine = (id: string) => fresh.engines.find((candidate) => candidate.engineId === id)!;
 const criterion = (id: string, criterionId: string) => engine(id).criteria.find((c) => c.id === criterionId)!;
 
@@ -102,16 +130,30 @@ describe('W11-DD — the committed evidence is the evidence', () => {
     assert.equal(stableStringify(committedEvidence), stableStringify(fresh));
   });
 
-  test('the pin manifest and the ratified ladder are not stale either', () => {
-    assert.equal(committedPins.digest, freshPins.digest);
+  test('the live pin manifest and the ratified ladder are not stale', () => {
+    /* Both halves are LIVE claims: the artifact the gate actually binds to, against a fresh build of
+     * the live generation, and the ladder against its ratifying builder. The Revision 5 pin manifest is
+     * frozen history and is asserted separately, by digest of record, in the W11-DS block. */
+    const liveManifest = JSON.parse(readFileSync(resolve(REPO, LIVE_PINS_PATH), 'utf8'));
+    assert.equal(liveManifest.digest, freshPinsLive.digest, 're-run `npx tsx scripts/pr699-evidence.ts`');
     assert.equal(committedLadder.digest, freshLadder.digest);
+  });
+
+  test('the Revision 5 pin manifest is frozen at its digest of record', () => {
+    /* Historical claim: Revision 5 was ratified and superseded. It is asserted, never rebuilt —
+     * see `scripts/w11-dd-check.ts`, which treats the same artifact as frozen. */
+    assert.equal(frozenPinsV5.digest, REV5_PINS_DIGEST);
+    assert.equal(frozenPinsV5.revision, 5);
+    assert.equal(frozenPinsV5.entries.length, 15);
   });
 
   test('Revision 5 supersedes the frozen Revision 4 generation rather than overwriting it', () => {
     assert.equal(fresh.revision, 3, 'the acceptance evidence is still the Revision 3 generation');
-    assert.equal(freshPins.revision, 5, 'W11-DS moved the PIN MANIFEST to Revision 5 to admit G-3.Capital-Markets');
+    /* Historical claim: read the frozen Revision 5 artifact. The builder still reports revision 5 but
+     * enumerates the live pin table, so it cannot speak for what Revision 5 recorded. */
+    assert.equal(frozenPinsV5.revision, 5, 'W11-DS moved the PIN MANIFEST to Revision 5 to admit G-3.Capital-Markets');
     // The Revision 5 manifest must cite the Revision 4 digest of record.
-    assert.equal(freshPins.supersedes.digest, REV4_PINS_DIGEST);
+    assert.equal(frozenPinsV5.supersedes.digest, REV4_PINS_DIGEST);
     // Revision 4 stays on disk, unchanged, at its recorded digest.
     assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV4_DIR}/v3-a13-pin-manifest-rev4.json`), 'utf8')).digest, REV4_PINS_DIGEST);
     // Revision 3 and Revision 2 both stay on disk, unchanged, at their ratified digests.
@@ -246,7 +288,7 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
     assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
     assert.equal(calibration.governance.certified, false);
     assert.equal(Object.isFrozen(calibration), true);
-    assert.ok(freshPins.entries.some((entry) => entry.path.endsWith('healthcare-calibration-3.0.0.json')));
+    assert.ok(freshPinsLive.entries.some((entry) => entry.path.endsWith('healthcare-calibration-3.0.0.json')));
   });
 
   test('behaviour is identical to the pre-W11-DD inlined implementation across the boundary grid', () => {
@@ -263,10 +305,15 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
     );
   });
 
-  test('the validation evidence is committed and current', () => {
-    const committed = JSON.parse(readFileSync(resolve(REPO, VALIDATION_PATH), 'utf8'));
-    const fresh2 = buildValidationEvidence(3);
-    assert.equal(committed.digest, fresh2.digest, 're-run `npx tsx scripts/w11-dd-evidence.ts`');
+  test('the validation evidence is committed and frozen at its digest of record', () => {
+    /* This artifact is FROZEN, not live. `scripts/w11-dd-check.ts` names the same file
+     * `frozenValidation` and asserts it is "unchanged from the frozen artifact", explicitly declining to
+     * rebuild it: rebuilding would silently re-attribute W11-DD's measurements to whatever later work
+     * changed the manifest. `buildValidationEvidence()` embeds the live manifest, so it has drifted from
+     * this artifact by construction. Asserting the digest of record is therefore the correct contract,
+     * and rebuilding here was the defect. */
+    const committed = frozenValidationV5;
+    assert.equal(committed.digest, REV5_VALIDATION_DIGEST, 'the Revision 5 validation evidence must not be rewritten');
     assert.equal(committed.healthcareIdentity.assertion, 'IDENTICAL');
     assert.equal(committed.healthcareIdentity.divergences, 0);
     assert.equal(committed.acceptance.criteria, 33);
@@ -353,35 +400,49 @@ describe('W11-DD — what the evidence refuses to bless', () => {
 });
 
 describe('W11-DS — the A13 manifest, Revision 5', () => {
-  test('the manifest is ratified, Revision 5, and proposes zero barrels', () => {
-    assert.equal(freshPins.manifestId, 'PA-W11-A13-V3-MANIFEST');
-    assert.equal(freshPins.revision, 5);
-    assert.equal(freshPins.status, 'RATIFIED — STAGE 2 RECORDED');
-    assert.equal(freshPins.stage.stage1Proposed, true);
-    assert.equal(freshPins.stage.stage2Approved, true);
-    assert.equal(freshPins.barrels, 0);
-    assert.equal(freshPins.entries.length, 15, 'Revision 5 carries 12 pins plus 3 Capital Markets additions');
-    assert.equal(freshPins.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
+  test('the Revision 5 manifest was ratified, proposes zero barrels, and carries 15 pins', () => {
+    /* A HISTORICAL claim about Revision 5. It must be read from the frozen artifact, not from a builder:
+     * `buildPinManifestCurrent()` reports revision 5 but enumerates the live 24-entry pin table, so it
+     * cannot answer "what did Revision 5 contain". The artifact can. */
+    assert.equal(committedPins.manifestId, 'PA-W11-A13-V3-MANIFEST');
+    assert.equal(frozenPinsV5.revision, 5);
+    assert.equal(frozenPinsV5.status, 'RATIFIED — STAGE 2 RECORDED');
+    assert.equal(frozenPinsV5.stage.stage1Proposed, true);
+    assert.equal(frozenPinsV5.stage.stage2Approved, true);
+    assert.equal(frozenPinsV5.barrels, 0);
+    assert.equal(frozenPinsV5.entries.length, 15, 'Revision 5 carries 12 pins plus 3 Capital Markets additions');
+    assert.equal(frozenPinsV5.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
+    /* The frozen artifact must still be reproducible from the live files it pins: those 15 files have
+     * not changed, so a mismatch would mean a pinned file was edited after ratification. */
+    for (const entry of frozenPinsV5.entries) assert.equal(entry.sha256, sha256(entry.path), `${entry.path} changed after Revision 5 was ratified`);
   });
 
-  test('the manifest paths and blobs equal the A13 guard pins, exactly', () => {
+  test('the live manifest paths and blobs equal the A13 guard pins, exactly', () => {
+    /* LIVE basis: the A13 guard and the live manifest must agree, and both carry the current membership
+     * (24 since Revision 9). This was asserted as 15 because the guard and the manifest were still the
+     * Revision 5 generation; Revision 9's membership change and Revision 10's re-pin both postdate it. */
     const pins = a13Pins();
-    assert.equal(Object.keys(pins).length, 15);
-    const manifest = Object.fromEntries(freshPins.entries.map((entry) => [entry.path, entry]));
+    assert.equal(Object.keys(pins).length, 24, 'the A13 guard pins the Revision 9 membership of 24 A-only v3.0.0 files');
+    const manifest = Object.fromEntries(freshPinsLive.entries.map((entry) => [entry.path, entry]));
     assert.deepEqual(Object.keys(manifest).sort(), Object.keys(pins).sort());
     for (const [path, blob] of Object.entries(pins)) {
       assert.equal(git(['hash-object', '--', path]).trim(), blob, `${path} no longer matches its A13 pin`);
     }
   });
 
-  test('the A13 guard names the same manifest id and revision as the artifact', () => {
+  test('the A13 guard names the same manifest id and revision as the live artifact', () => {
+    /* LIVE basis, and this assertion is what makes a reissue safe: the guard's declared revision must
+     * equal the revision of the artifact it actually pins. It previously hardcoded 5, so the guard went
+     * on claiming Revision 5 through six later reissues — including one that changed a pinned blob. */
     const source = readFileSync(resolve(REPO, A13_TEST), 'utf8');
     assert.match(source, /A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST'/);
-    assert.match(source, /A13_W11_A13_V3_MANIFEST_REVISION = 5/);
+    const declared = Number(/A13_W11_A13_V3_MANIFEST_REVISION = (\d+)/.exec(source)?.[1]);
+    const live = JSON.parse(readFileSync(resolve(REPO, LIVE_PINS_PATH), 'utf8'));
+    assert.equal(declared, live.revision, 'the A13 guard revision must equal the live manifest revision it pins');
   });
 
-  test('each manifest SHA-256 is the working-tree file it claims to pin', () => {
-    for (const entry of freshPins.entries) {
+  test('each live manifest SHA-256 is the working-tree file it claims to pin', () => {
+    for (const entry of freshPinsLive.entries) {
       assert.equal(entry.sha256, sha256(entry.path));
       assert.ok(entry.bytes > 0);
       assert.equal(entry.class, 'A');
@@ -389,9 +450,9 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
     }
   });
 
-  test('all nine files remain additions relative to the A13 baseline', () => {
+  test('every pinned v3.0.0 file remains an addition relative to the A13 baseline', () => {
     assert.equal(git(['rev-parse', `${A13_BASELINE}^{tree}`]).trim(), 'd428cdd6afa7f91ccf8f8301a312b35540ec2ca3');
-    for (const entry of freshPins.entries) {
+    for (const entry of freshPinsLive.entries) {
       assert.equal(git(['ls-tree', A13_BASELINE, '--', entry.path]).trim(), '', `${entry.path} already exists at the baseline`);
     }
   });
@@ -407,7 +468,7 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
 
 describe('W11-DD — layering and non-invasiveness', () => {
   test('no v3.0.0 file imports from the investment layer', () => {
-    for (const entry of freshPins.entries.filter((candidate) => candidate.path.endsWith('.ts'))) {
+    for (const entry of freshPinsLive.entries.filter((candidate) => candidate.path.endsWith('.ts'))) {
       const source = readFileSync(resolve(REPO, entry.path), 'utf8');
       assert.equal(/from '[^']*investment/.test(source), false, `${entry.path} imports the investment layer`);
     }
@@ -433,5 +494,39 @@ describe('W11-DD — layering and non-invasiveness', () => {
     ]) {
       assert.equal(git(['diff', '--stat', A13_BASELINE, '--', path]).trim(), '', `${path} changed since the A13 baseline`);
     }
+  });
+});
+
+describe('W11 — reissue guard: live bindings track the live revision', () => {
+  /* The six stale assertions repaired under PR #699 all shared one cause: a test kept asserting a
+   * revision number while the generation moved on underneath it. Nothing failed when the manifest was
+   * reissued, so the drift was invisible until the assertions were finally read. These three tests make
+   * a reissue that forgets its consumers fail immediately, at the reissue, rather than six revisions
+   * later. They assert the *relationship* between the live artifact, the gate and the A13 guard — not a
+   * revision number — so they keep working across every future reissue without editing. */
+
+  test('the live pin manifest artifact is the one the live builder produces', () => {
+    const live = JSON.parse(readFileSync(resolve(REPO, LIVE_PINS_PATH), 'utf8'));
+    assert.equal(live.revision, freshPinsLive.revision, 'the live artifact and the live builder disagree on revision');
+    assert.equal(live.digest, freshPinsLive.digest, 'the live artifact and the live builder disagree on digest');
+    assert.equal(live.entries.length, freshPinsLive.entries.length, 'the live artifact and the live builder disagree on membership');
+  });
+
+  test('the gate basis and the A13 guard both name the live revision', () => {
+    const live = JSON.parse(readFileSync(resolve(REPO, LIVE_PINS_PATH), 'utf8'));
+    const gate = JSON.parse(readFileSync(resolve(REPO, 'docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json'), 'utf8'));
+    assert.equal(gate.basis.manifest.revision, live.revision, 'the gate binds a revision the live artifact does not carry');
+    assert.equal(gate.basis.manifest.digest, live.digest, 'the gate binds a digest the live artifact does not carry');
+    const source = readFileSync(resolve(REPO, A13_TEST), 'utf8');
+    const declared = Number(/A13_W11_A13_V3_MANIFEST_REVISION = (\d+)/.exec(source)?.[1]);
+    assert.equal(declared, live.revision, 'the A13 guard declares a revision the live artifact does not carry');
+  });
+
+  test('the live builder reports the revision its own supersession chain implies', () => {
+    /* Revision N must supersede the digest of record of Revision N-1. A builder that reports revision 5
+     * while superseding Revision 4, but enumerates the Revision 10 membership, fails here. */
+    assert.equal(freshPinsLive.supersedes.workItem, 'W11-EQ', 'the live generation supersedes Revision 9 (W11-EQ)');
+    const previous = JSON.parse(readFileSync(resolve(REPO, 'docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json'), 'utf8'));
+    assert.equal(freshPinsLive.supersedes.digest, previous.digest, 'the live generation must cite the Revision 9 digest of record');
   });
 });

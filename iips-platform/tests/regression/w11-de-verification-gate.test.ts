@@ -15,7 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPinManifestCurrent } from '../../scripts/lib/w11dcEvidence';
+import { buildPinManifestCurrentV10 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -89,7 +89,11 @@ test('W11-DE — the gate consumes all 33 acceptance criteria', () => {
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  const manifest = buildPinManifestCurrent();  // W11-DL: the gate's live basis is Revision 3
+  /* LIVE basis. `buildPinManifestCurrent()` is the Revision 5 builder: it reports Revision 5 metadata
+   * while enumerating the live pin table, so it matches neither the frozen Revision 5 artifact nor the
+   * generation the gate actually binds to. The gate binds `buildPinManifestCurrentV10()`, so the test
+   * must ask the same question the gate does. */
+  const manifest = buildPinManifestCurrentV10();
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
   assert.equal(gate.basis.acceptance.criteria, 33);
