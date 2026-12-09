@@ -13,7 +13,9 @@
   settings supplied by the EXISTING MANAGED STARTUP ENVIRONMENT (process environment of the
   startup-loaded operator window - this script reads the process environment and NEVER inspects
   .env.local or any env file); step 02/03 capture + identities available. W04 bounds the
-  numerator: at most the resolved identities (currently 1 of 64) get any data call.
+  numerator: at most the resolved identities get any data call (calls only for rows the served
+  identities route reports as RESOLVED with a stored D114 securityId and a listingId-derived venue;
+  rows reported unresolved, malformed or out of scope never receive a call).
 
   QUOTE-CONSUMPTION BOUNDARY (W-29): exactly ONE POST /api/dhan/quotes and ONE GET
   /api/dhan/freshness per resolved identity, through the IRR API (the single server-side consumer,
@@ -103,26 +105,72 @@ try {
         [void](New-Item -ItemType Directory -Path $obsDir -Force)
         $rows = New-Object System.Collections.Generic.List[object]
         $callsMade = 0
+        $excludedCount = 0
         foreach ($item in $items) {
-          if ($null -ne $item.portfolioId -and ('' + $item.portfolioId) -ne $PortfolioId) { continue }
-          $rowId = ''
-          if ($null -ne $item.rowId) { $rowId = '' + $item.rowId }
-          if ($null -eq $item.holdingId) { $rowId = 'row-' + $rows.Count.ToString() }
-          if ($null -ne $item.holdingId) { $rowId = '' + $item.holdingId }
+          if ($null -eq $item) { continue }
+          $itemSource = '' + $item.source
+          $itemPort = '' + $item.portfolioId
+          if (('' + $item.source) -ne 'HOLDING') { $excludedCount++; continue }
+          if ($null -ne $item.portfolioId -and $itemPort -ne $PortfolioId) { $excludedCount++; continue }
+          # Canonical row id: the coverage observationId ('holding:<portfolio>:<NNNN>'). The identifier
+          # itself is never rewritten; only the on-disk directory name is sanitized below.
+          $rowId = '' + $item.observationId
+          if ($rowId -eq '') { $rowId = 'row-' + $rows.Count.ToString() }
+          $obsDirName = ($rowId -replace '[^A-Za-z0-9_.-]', '_')
+          # The flat D114 dotted keys live under item.raw (never on the item root); the stored securityId
+          # is read strictly from there. Resolution state and the binding gate any data call.
+          $raw = $null
+          $rawProp = $item.PSObject.Properties['raw']
+          if ($null -ne $rawProp -and $null -ne $rawProp.Value) { $raw = $rawProp.Value }
           $sid = $null
-          if ($null -ne $item.PSObject.Properties['securityIdentity.securityId']) { $sid = $item.'securityIdentity.securityId' }
+          $companyId = ''
+          if ($null -ne $raw) {
+            $sidProp = $raw.PSObject.Properties['securityIdentity.securityId']
+            if ($null -ne $sidProp -and $null -ne $sidProp.Value) { $sid = '' + $sidProp.Value }
+            $cpProp = $raw.PSObject.Properties['companyId']
+            if ($null -ne $cpProp -and $null -ne $cpProp.Value) { $companyId = '' + $cpProp.Value }
+          }
+          if ($companyId -eq '') { $companyId = '' + $item.companyId }
+          # exchangeSegment is derived ONLY from a valid resolved equity listingId on the binding
+          # (IN:<NSE|BSE>:<SCRIP|SYMBOL>:...:EQUITY); it is never defaulted to NSE_EQ.
+          $binding = $null
+          $bindingProp = $item.PSObject.Properties['binding']
+          if ($null -ne $bindingProp -and $null -ne $bindingProp.Value) { $binding = $bindingProp.Value }
+          $listingId = $null
+          if ($null -ne $binding) {
+            $listingProp = $binding.PSObject.Properties['listingId']
+            if ($null -ne $listingProp -and $null -ne $listingProp.Value) { $listingId = '' + $listingProp.Value }
+          }
+          $exchangeSegment = $null
+          if ($null -ne $listingId -and $listingId -ne '') {
+            $lpParts = $listingId.Split(':')
+            if ($lpParts.Length -eq 5 -and $lpParts[4] -eq 'EQUITY') {
+              if ($lpParts[1] -eq 'NSE') { $exchangeSegment = 'NSE_EQ' }
+              if ($lpParts[1] -eq 'BSE') { $exchangeSegment = 'BSE_EQ' }
+            }
+          }
+          $itemState = '' + $item.state
+          $identityReason = $null
+          $reasonProp = $item.PSObject.Properties['reason']
+          if ($null -ne $reasonProp -and $null -ne $reasonProp.Value) { $identityReason = '' + $reasonProp.Value }
+          $sidValid = $false
+          if ($null -ne $sid -and $sid -ne '' -and ($sid -match '^ISIN:[A-Za-z0-9]{12}:[^:]+$')) { $sidValid = $true }
+          $identityResolved = ($itemState -eq 'RESOLVED') -and $sidValid -and ($null -ne $exchangeSegment) -and ($companyId -ne '')
           $entry = [pscustomobject]@{
             rowId = $rowId
-            companyId = '' + $item.companyId
-            exchangeSegment = 'NSE_EQ'
+            companyId = $companyId
+            exchangeSegment = $exchangeSegment
             storedSecurityId = $sid
             calls = @()
             category = 'IDENTITY_UNRESOLVED'
+            identityResolved = $identityResolved
+            identityState = $itemState
+            identityReason = $identityReason
+            listingId = $listingId
           }
-          if ($null -ne $item.exchangeSegment) { $entry.exchangeSegment = '' + $item.exchangeSegment }
-          if ($null -ne $sid -and ('' + $sid) -ne '' -and ('' + $sid) -match '^ISIN:[A-Za-z0-9]{12}:[^:]+$') {
+          if ($identityResolved) {
             # exactly ONE quote + ONE freshness through the boundary
-            $rowObsDir = Join-Path $obsDir $rowId
+            $rowObsDir = Join-Path $obsDir $obsDirName
             [void](New-Item -ItemType Directory -Path $rowObsDir -Force)
             $qBody = '{"companyId":"' + $entry.companyId + '","securityId":"' + $sid + '","exchangeSegment":"' + $entry.exchangeSegment + '"}'
             $q = Get-StlHttp -Uri ($base + '/api/dhan/quotes') -Method POST -Body $qBody -TimeoutSeconds $TimeoutSeconds
@@ -135,7 +183,17 @@ try {
             $verdict = 'UNKNOWN'
             if ($f.Status -eq 200) {
               $fj = Read-StlJson -Path (Join-Path $rowObsDir 'freshness-response.json')
-              if ($null -ne $fj.verdict) { $verdict = '' + $fj.verdict }
+              if ($null -ne $fj) {
+                $fverdictSrc = $fj
+                $dataProp = $fj.PSObject.Properties['data']
+                if ($null -ne $dataProp -and $null -ne $dataProp.Value) { $fverdictSrc = $dataProp.Value }
+                $vp = $fverdictSrc.PSObject.Properties['verdict']
+                if ($null -eq $vp) {
+                  $qp = $fverdictSrc.PSObject.Properties['query']
+                  if ($null -ne $qp -and $null -ne $qp.Value) { $vp = $qp.Value.PSObject.Properties['verdict'] }
+                }
+                if ($null -ne $vp -and $null -ne $vp.Value) { $verdict = '' + $vp.Value }
+              }
             }
             $map = @{ GOOD = 'COVERAGE_GOOD'; STALE = 'COVERAGE_STALE'; UNAVAILABLE = 'COVERAGE_UNAVAILABLE'; UNKNOWN = 'COVERAGE_UNKNOWN' }
             if ($map.ContainsKey($verdict)) { $entry.category = $map[$verdict] }
@@ -143,8 +201,8 @@ try {
             Add-StlCheck -Id ('obs-' + $rowId) -Ok ($q.Status -ge 200 -and $q.Status -lt 600 -and $f.Status -ge 200) `
               -Detail ('row ' + $rowId + ' securityId present: quote -> ' + $q.Status + ', freshness -> ' + $f.Status + ' verdict=' + $verdict + ' (one call each, no retry)') -Checks $checks
           }
-          if ($null -eq $sid -or ('' + $sid) -eq '') {
-            Add-StlCheck -Id ('no-call-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': no stored securityIdentity -> IDENTITY_UNRESOLVED, zero data calls') -Checks $checks
+          if (-not $identityResolved) {
+            Add-StlCheck -Id ('no-call-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': unresolved (state=' + $itemState + ') -> zero data calls') -Checks $checks
           }
           $rows.Add($entry)
         }
@@ -152,13 +210,15 @@ try {
           asOf = $AsOf
           portfolioId = $PortfolioId
           rows = $rows
+          routeResolvedIdentities = @($rows | Where-Object { $_.identityResolved -eq $true }).Count
+          excludedOutOfScope = $excludedCount
           totalDataCalls = $callsMade
           boundary = 'one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh'
         }
         Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\w06-observation-summary.json') -Text ($summaryDoc | ConvertTo-Json -Depth 8)
-        $resolvedRows = @($rows | Where-Object { $_.storedSecurityId -ne $null -and ('' + $_.storedSecurityId) -ne '' })
+        $resolvedRows = @($rows | Where-Object { $_.identityResolved -eq $true })
         Add-StlCheck -Id 'boundary-respected' -Ok ($callsMade -eq ($resolvedRows.Count * 2)) `
-          -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved; W04 bounds resolved <= 1 today)') -Checks $checks
+          -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved)') -Checks $checks
         Add-StlCheck -Id 'rows-recorded' -Ok ($rows.Count -gt 0) -Detail ('rows measured=' + $rows.Count) -Checks $checks
 
         $allOk = $true

@@ -132,4 +132,46 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (7 static tests)
     $executables = @(Get-ChildItem -LiteralPath $PSScriptRoot | Where-Object { $null -ne $_ -and $_.Extension -in @('.ps1', '.psm1') -and $_.Name -notlike '*.Tests.ps1' })
     $executables.Count | Should -Be 17 -Because 'adding this test file must not change the executable count'
   }
+
+  It 'W06-8: the stored securityId is read strictly from item.raw flat dotted D114 keys - never from the item root or nested objects' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    $text | Should -Match 'PSObject\.Properties\[''securityIdentity\.securityId''\]' -Because 'the flat dotted key is read via direct property lookup'
+    $text | Should -Not -Match '\$item\.PSObject\.Properties\[''securityIdentity\.securityId''\]' -Because 'the item root carries no such key (it lives under raw); this lookup produced storedSecurityId = $null for every row'
+    $text | Should -Not -Match '\$item\.PSObject\.Properties\[''companyId''\]' -Because 'companyId is read from raw first (item root has none)'
+    $text | Should -Match '\$rawProp = \$item\.PSObject\.Properties\[''raw''\]' -Because 'raw is obtained defensively via property lookup'
+  }
+
+  It 'W06-9: calls are made only for served-RESOLVED rows with a stored ISIN and a listingId-derived venue; exchangeSegment is never defaulted to NSE_EQ' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    $text | Should -Match '\$identityResolved = ' -Because 'the gate is explicit and named'
+    $text | Should -Match '\$itemState -eq ''RESOLVED''' -Because 'served resolution state is the gate, not merely the presence of an ISIN'
+    $text | Should -Match 'binding.*listingId' -Because 'the venue comes from the binding listing id'
+    $text | Should -Not -Match '(?m)^\s+exchangeSegment = ''NSE_EQ'',?$' -Because 'NSE_EQ must never be a standalone default assignment (venue is derived from the listingId or stays null)'
+    $text | Should -Not -Match 'if \(\$null -ne \$item.exchangeSegment\)' -Because 'exchangeSegment is never accepted from the item'
+    $text | Should -Match 'lpParts\[4\] -eq ''EQUITY''' -Because 'the venue is accepted only for EQUITY listings'
+    $text | Should -Match 'lpParts\[1\] -eq ''BSE''' -Because 'BSE venue is recognized'
+  }
+
+  It 'W06-10: per-row observation directories use the sanitized observation id (colons stripped) while the row id keeps the canonical form' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    $text | Should -Match '\$obsDirName = \(\$rowId -replace' -Because 'the directory name is sanitized'
+    $text | Should -Match 'Join-Path \$obsDir \$obsDirName' -Because 'the observation directory uses the sanitized name'
+    $text | Should -Not -Match 'Join-Path \$obsDir \$rowId' -Because 'colons in observation ids cannot be used as Windows directory names'
+    $text | Should -Match 'holding:' -Because 'canonical observation ids (holding:<portfolio>:<NNNN>) flow into rowId unchanged'
+  }
+
+  It 'W06-11: the freshness verdict is read from the wrapped { data: ... } envelope (data.verdict) with defensive fallbacks; GOOD is never invented' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = ''
+    foreach ($l in @(Get-Content -LiteralPath $w06 | Where-Object { $null -ne $_ })) { $text = $text + $l + [Environment]::NewLine }
+    $text | Should -Match 'Properties\[''data''\]' -Because 'the current route wraps the body in data'
+    $text | Should -Match 'data\.verdict|verdict.*resolved|fverdictSrc' -Because 'the verdict is resolved from the unwrapped envelope'
+    $text | Should -Not -Match 'if \(\$null -ne \$fj\.verdict\)' -Because 'top-level verdict never exists on the current envelope'
+  }
 }
