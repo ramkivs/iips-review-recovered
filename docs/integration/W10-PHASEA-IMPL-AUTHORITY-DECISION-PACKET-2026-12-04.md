@@ -6,7 +6,7 @@
 - **Prepared:** `2026-12-04` (UTC) · **Prepared on:** branch `arena/04f25b84-iips-review-recovered`, base commit `4bc99741bfa9eee37fc830f27e85a2e1c8bdc72c` of `main`
 - **Prepared at repository state:** `0a943b96` — Phase A register **complete** (`19` approved / `0` pending / `3` reserved)
 - **Deciding Authority:** **Ramki** — sole owner, sole user, Principal / Program Authority (`PA`)
-- **Upstream governance:** [`W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md`](W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md) `§§0–24` (`PA-PH-A-00` … `PA-PH-A-21`) and [`IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md`](../../IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md) `§§16.414–16.435`
+- **Upstream governance:** [`W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md`](W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md) `§§0–24` (`PA-PH-A-00` … `PA-PH-A-21`) and [`IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md`](../../IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md) `§§16.522–16.435`
 - **Additive only:** this packet **changes no approved decision**, **reinterprets no policy**, and **modifies no sealed governance file**. It is the explicitly authorized additive proposal record; the PA register identifier for it (`PA-PH-A-22`) is **requested, not assigned** — `PA-PH-A-13..15` remain the only reserved rows.
 
 ---

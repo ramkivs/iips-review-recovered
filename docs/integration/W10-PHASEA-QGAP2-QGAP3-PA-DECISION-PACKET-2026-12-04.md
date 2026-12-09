@@ -5,8 +5,8 @@
 - **Status:** **`DECISION PREPARATION ONLY — AWAITING PA RULINGS`** *(0 changes to `src/**`, `tests/**`, schemas, calibrations, `EngineRegistry.ts`, Stage-2 SHA-1 pins, or Option Q-1 governance records)*
 - **Deciding Authority:** **Ramki** — sole owner, sole user, and Principal / Program Authority (`PA`)
 - **Prerequisite Recorded Anchors:**
-  - `PA-B4-VER-01`: **`PASS`** (`2026-12-04` UTC — Part C `§J`, Parent Docket `§10`, Master Tracker `§16.412`)
-  - `PA-B4-QUAL-01`: **`Option Q-1 — NOT PASSED (QUALIFICATION LOCK RETAINED / BOUNDARY CRITERIA ENFORCED)`** (`2026-12-04` UTC — Decision Packet `§6`, Part C `§K`, Parent Docket `§11`, Master Tracker `§16.413`)
+  - `PA-B4-VER-01`: **`PASS`** (`2026-12-04` UTC — Part C `§J`, Parent Docket `§10`, Master Tracker `§16.520`)
+  - `PA-B4-QUAL-01`: **`Option Q-1 — NOT PASSED (QUALIFICATION LOCK RETAINED / BOUNDARY CRITERIA ENFORCED)`** (`2026-12-04` UTC — Decision Packet `§6`, Part C `§K`, Parent Docket `§11`, Master Tracker `§16.521`)
   - `W10 62-Input PA Decision Record`: `docs/integration/W10-62-INPUT-PA-DECISION-RECORD-2026-12-05.md` (`CR-1`–`CR-7`)
   - `Part B Ratified Brief`: `docs/integration/W10-BATCH4-PARTB-NOT-APPLICABLE-DECISION-BRIEF-2026-12-04.md` (`§5`, incl. binding `§5.2` constraints)
 
@@ -409,7 +409,7 @@ Before any contract change (`operatingMetrics.ts`, `lineItems.ts`, `fundamentals
 
 - **First Pending PA Decision in Register Order (`§6.1`):** **`PA-PH-A-01` — Utilities Selectors (`Q-GAP-3` / `Part B §5.2(2)`)** (`Option U-A` 7-segment `v3.0.0` taxonomy + `V6` `hasElectricDistribution` on `multi-utility` vs `Option U-B` 5-key calibration + `utilityGridRole`), which resolves the live `regulated-electric` / `saidi` / `rateBaseGrowth` `FIELD_SELECTOR_UNRESOLVED` contradiction before `PA-PH-A-02` (Industrials selectors) and `PA-PH-A-03..21`.
 - *(Execution-order companion note per `§6.2`: **`PA-PH-A-18`** [`057` `sector.auto::AU-007` removal] remains the zero-schema-addition quick win that can accompany `PA-PH-A-01`/`PA-PH-A-02` to immediately clear `sector.auto` to `0` blockers under `v3.0.0`.)*
-- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.414`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.522`).
 
 ---
 
@@ -466,7 +466,7 @@ Before any contract change (`operatingMetrics.ts`, `lineItems.ts`, `fundamentals
 - **Updated Phase A Matrix Posture (`22` Identifiers):** **`3` Approved** (`PA-PH-A-00: Option A1`, `PA-PH-A-01: Option U-A`, `PA-PH-A-02: Option I-A`), **`16` Active Rows Pending PA Ruling** (`PA-PH-A-03..12`, `PA-PH-A-16..21`), **`3` Reserved** (`PA-PH-A-13..15`).
 - **Preserved Baselines (`100%` Unmodified):** `v1.0.0` / `A13`, **`70 / 70` Stage-2 SHA-1 pins**, all `8 / 8` `CERTIFIED_ENGINES_V2` entries (`PENDING_VERIFICATION` / `liveQualificationAllowed: false`), `PA-B4-QUAL-01: NOT PASSED (Option Q-1)`, `CR-1`–`CR-7`, and `Part B §5.2` remain strictly intact.
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-03` — Common `FCF_YIELD_MCAP_PCT` (`022 energy::fcfYield`, `040 industrials::fcfYield`, plus shared non-B4 `032 consumer::fcfYield` & `045 technology::fcfYield`)** — **Recommended Ruling: `APPROVE`** (`100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R6_Price × SHARES_OUTSTANDING)`, closing `SHARES_OUTSTANDING` only [no `DILUTED_SHARES` proxy], `CAPITAL_EXPENDITURE >= 0` subtracted, signed negative FCF preserved into lowest `<0` band, R-6 `'INR'` & corporate-action guards, plus dedicated `EM-FCF-YIELD` bands `[<0:40, 0-3:60, 3-6:75, >6:90]` in `energy-calibration-3.0.0.json`; note `PA-PH-A-18` [`057` `AU-007` removal] remains available in parallel per `§6.2`).
-- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.415`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.523`).
 
 ---
 
@@ -503,7 +503,7 @@ Applies across `022` `sector.energy::fcfYield`, `040` `sector.industrials::fcfYi
   - **`15` Active Rows Pending PA Ruling:** `PA-PH-A-04..12`, `PA-PH-A-16..21`
   - **`3` Reserved / Unassigned:** `PA-PH-A-13..15`
 - **Next Pending PA Decision (`§6.1` Register Order):** **`PA-PH-A-04` — Telecom `TELECOM_FCF_YIELD_MCAP_PCT` (`052` `sector.telecom::TL-006`)** — **Recommended Ruling: `APPROVE`** (extend the common FCF formula by subtracting `V6` `LEASE_PRINCIPAL_PAID` [`100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE − LEASE_PRINCIPAL_PAID) ÷ (R6_Price × SHARES_OUTSTANDING)` with spectrum/license capex in `CAPITAL_EXPENDITURE`, `SHARES_OUTSTANDING` only, `bound NIL_BY_DISCLOSURE` `CF/CASH_FLOW` support] and recalibrate `TL-006` bands to `<0: 40, 0-3: 60, 3-6: 75, >=6: 90` in `telecommunications-calibration-3.0.0.json`; `PA-PH-A-18` [`057` `sector.auto::AU-007` removal] remains available in parallel per `§6.2`).
-- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.416`).
+- **Synchronized Cross-Reference:** Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.524`).
 
 ---
 

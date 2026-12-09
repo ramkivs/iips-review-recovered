@@ -40,7 +40,7 @@ register**, for the reason recorded in §5.
 >
 > **Update — `W11-DY` (2026-12-08).** The `AU-002` qualification prerequisites were investigated. **Both gates are
 > already closed:** `PA-B4-VER-01` is **`PASS`** (2026-12-04) and `PA-B4-QUAL-01` was **decided Option Q-1
-> `NOT PASSED`** (`§16.413`) — so Instrument B is blocked by a **decided refusal**, not a pending queue. All `8`
+> `NOT PASSED`** (`§16.521`) — so Instrument B is blocked by a **decided refusal**, not a pending queue. All `8`
 > `CERTIFIED_ENGINES_V2` entries remain `PENDING_VERIFICATION` with `liveQualificationAllowed: false`.
 > **Next executable step is evidence work:** one filing-backed `AU_CAPACITY_UTILISATION` dataset (Phase C,
 > Auto-scoped). **`AU-002` still `CONFLICT`; no `G-3` or GRA movement.** See

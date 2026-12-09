@@ -107,7 +107,7 @@ gap is closed is inaccurate and is corrected by this instrument.
 - **No implementation authority.** This is a methodology confirmation, not a build authorisation.
 - **`PA-B4-QUAL-01` and `PA-B4-VER-01` are NOT waived or bypassed — and neither is "pending".** **Correction
   (`W11-DY`, 2026-12-08):** `PA-B4-VER-01` is **`PASS`** (PA signed off 2026-12-04) and `PA-B4-QUAL-01` was
-  **decided** as **Option Q-1 `NOT PASSED`** on 2026-12-04 (`§16.413`). Both are **closed**. Instrument B is blocked
+  **decided** as **Option Q-1 `NOT PASSED`** on 2026-12-04 (`§16.521`). Both are **closed**. Instrument B is blocked
   by `PA-B4-QUAL-01`'s **decided refusal** (`Q-GAP-1`…`Q-GAP-6`), not by an awaiting queue. See `W11-DY` §1.
 - **No segment-map treatment change.** `segments.oem` / `segments.supplier` remain undecided and reserved
   (`PA-W11-SCORE-03` §3); the ladder is shared across both, per `PA-B4-CAL-055 Option 5-A`.

@@ -12,11 +12,11 @@
   - [`docs/integration/W10-PA055-AUTO-AU002-DECISION-BRIEF-2026-12-04.md`](W10-PA055-AUTO-AU002-DECISION-BRIEF-2026-12-04.md) (`IRR-W10-PA055-DECISION-BRIEF-2026-12-04`, `PA-B4-CAL-055` ratified brief)
   - [`docs/integration/W10-PA059-MATERIALS-MM002-DECISION-BRIEF-2026-12-04.md`](W10-PA059-MATERIALS-MM002-DECISION-BRIEF-2026-12-04.md) (`IRR-W10-PA059-DECISION-BRIEF-2026-12-04`, `PA-B4-CAL-059` ratified brief)
   - [`docs/integration/W10-BATCH4-PARTB-NOT-APPLICABLE-DECISION-BRIEF-2026-12-04.md`](W10-BATCH4-PARTB-NOT-APPLICABLE-DECISION-BRIEF-2026-12-04.md) (`IRR-W10-BATCH4-PARTB-DECISION-BRIEF-2026-12-04`, Part B 9-rule `NOT_APPLICABLE` & `PA-B4-NA-GUARD` brief — original `§§1–4` proposal preserved verbatim @ `e4db5c93...`; formal PA ratification recorded as subsequent authority event in `§5`)
-  - [`docs/integration/W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`IRR-W10-BATCH4-PARTC-A13-MANIFEST-BRIEF-2026-12-04` **Revision 3 — Ratified `2026-12-04` UTC**, SHA-256 `e5fac689e13bb237a53930f330e320885a17e08a0c756dc98e90ff58e0f212eb` [`537` L, `92,266` B]; pre-ratification Rev 3 baseline `501b2849...` @ `§16.407` preserved; supersedes unratified Rev 2 `4b21dd4a...` @ `§16.406` & unratified Rev 1 `cb353311...` @ `§16.405`; **`PART C [PA-B4-A13-ADDENDUM-MANIFEST]: APPROVED` (`1a`, `2a` zero barrels, `3a`, `4a`, `amended 5a`) · `PART D [PA-B4-VER-01, PA-B4-QUAL-01]: CRITERIA APPROVED ONLY` · `PA-B4-IMPL-AUTH: UNAUTHORIZED`** — exact `65`-file zero-barrel `PA-B4-A13-ADDENDUM-MANIFEST` + `2` `M`-only protected integration files + `1` separately authorized `M`-only governance-test update outside `A13_PROTECTED_PATHSPECS` [`np12-n4-screen-producer.test.ts` @ `100644 6296aa6a...`, Class 3B, Section 9 `A13_POLICY` only] + `164` zero-delta protected files untouched, `CERTIFIED_ENGINES_V2` `PENDING_VERIFICATION -> VERIFIED -> CERTIFIED` lifecycle, amended `5a` verification/test-harness-only mixed-version dispatch, zero `v2->v1` fallback, `sector.industrials` whitelist `['backlog']` only [`aftermarketShare` excluded], rule-specific selector matrix [`Auto` supplier top-level weights unchanged; `Industrials`/`Materials` `archetype` isolated from `subsegment`], zero cross-layer imports, `__naGuard` delivery over unmodified `PluginContract.ts`/`RuntimeCoordinator.ts`, `Part D` criteria where criteria approval ≠ gate PASS [`NP-12 N4` `15/45` pending full-history `45/45`], `CR-7`/W05 strict, and distinct Batch 6 dispositions [`5` `REJECT CURRENT METRIC` vs `PA049`/`PA053` `REJECT AS UNIVERSAL REQUIREMENT`]; **0** code/test/A13 edits made)
+  - [`docs/integration/W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`IRR-W10-BATCH4-PARTC-A13-MANIFEST-BRIEF-2026-12-04` **Revision 3 — Ratified `2026-12-04` UTC**, SHA-256 `e5fac689e13bb237a53930f330e320885a17e08a0c756dc98e90ff58e0f212eb` [`537` L, `92,266` B]; pre-ratification Rev 3 baseline `501b2849...` @ `§16.515` preserved; supersedes unratified Rev 2 `4b21dd4a...` @ `§16.514` & unratified Rev 1 `cb353311...` @ `§16.513`; **`PART C [PA-B4-A13-ADDENDUM-MANIFEST]: APPROVED` (`1a`, `2a` zero barrels, `3a`, `4a`, `amended 5a`) · `PART D [PA-B4-VER-01, PA-B4-QUAL-01]: CRITERIA APPROVED ONLY` · `PA-B4-IMPL-AUTH: UNAUTHORIZED`** — exact `65`-file zero-barrel `PA-B4-A13-ADDENDUM-MANIFEST` + `2` `M`-only protected integration files + `1` separately authorized `M`-only governance-test update outside `A13_PROTECTED_PATHSPECS` [`np12-n4-screen-producer.test.ts` @ `100644 6296aa6a...`, Class 3B, Section 9 `A13_POLICY` only] + `164` zero-delta protected files untouched, `CERTIFIED_ENGINES_V2` `PENDING_VERIFICATION -> VERIFIED -> CERTIFIED` lifecycle, amended `5a` verification/test-harness-only mixed-version dispatch, zero `v2->v1` fallback, `sector.industrials` whitelist `['backlog']` only [`aftermarketShare` excluded], rule-specific selector matrix [`Auto` supplier top-level weights unchanged; `Industrials`/`Materials` `archetype` isolated from `subsegment`], zero cross-layer imports, `__naGuard` delivery over unmodified `PluginContract.ts`/`RuntimeCoordinator.ts`, `Part D` criteria where criteria approval ≠ gate PASS [`NP-12 N4` `15/45` pending full-history `45/45`], `CR-7`/W05 strict, and distinct Batch 6 dispositions [`5` `REJECT CURRENT METRIC` vs `PA049`/`PA053` `REJECT AS UNIVERSAL REQUIREMENT`]; **0** code/test/A13 edits made)
   - [`ies-012-utilities/FROZEN_CALIBRATION_CHANGE_POLICY.md`](../../ies-012-utilities/FROZEN_CALIBRATION_CHANGE_POLICY.md)
   - [`program-v1.1-certification/PROGRAM_v1.1_REPLAY_BASELINE.json`](../../program-v1.1-certification/PROGRAM_v1.1_REPLAY_BASELINE.json) (`83faf4f4...`, SHA-256 `07bc0bce...915f1`)
   - [`iips-platform/tests/regression/np12-n4-screen-producer.test.ts`](../../iips-platform/tests/regression/np12-n4-screen-producer.test.ts) (`100644 6296aa6a2b2037fce7d9f34786b789f0d7c3a0b1`, `L1145–1268`, `A13_POLICY`)
-  - Master Tracker `§16.390`–`§16.408` (`IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md`; pre-ratification Docket Rev 3 baseline `2f66954b...` recorded at `§16.407`, ratified sync recorded at `§16.408`)
+  - Master Tracker `§16.498`–`§16.516` (`IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md`; pre-ratification Docket Rev 3 baseline `2f66954b...` recorded at `§16.515`, ratified sync recorded at `§16.516`)
 
 > **Recorded PA Decisions (`2026-12-04` UTC) — Partial Authorization Only:**
 >
@@ -70,7 +70,7 @@
 
 ## 1. Purpose, Baseline State & Why Pre-Implementation PA Authorization Is Required
 
-Following completion of Batches 1A, 1B, 2, and 3 (`§16.391`–`§16.394`), the W10 registry stands at **`80/115` `REQUIRED` inputs authorized** (`+` `CONDITIONAL` `hybridDominant`), **`35` `REQUIRED` inputs blocked** (`19 UNMAPPED + 16 CONFLICT`), `1` engine without structural blocker (`sector.banking`), and `mappingDigest = f4cc31fc0d1e313f1196fd2df55a6b630e14ffe80a8e11dc00a7edbe7a8be318` (with `0` bytes diff on all A13 protected paths).
+Following completion of Batches 1A, 1B, 2, and 3 (`§16.499`–`§16.502`), the W10 registry stands at **`80/115` `REQUIRED` inputs authorized** (`+` `CONDITIONAL` `hybridDominant`), **`35` `REQUIRED` inputs blocked** (`19 UNMAPPED + 16 CONFLICT`), `1` engine without structural blocker (`sector.banking`), and `mappingDigest = f4cc31fc0d1e313f1196fd2df55a6b630e14ffe80a8e11dc00a7edbe7a8be318` (with `0` bytes diff on all A13 protected paths).
 
 Read-only governance inspection confirmed that **Batch 4 (`v2.0.0` engines & calibrations) cannot proceed to implementation without prior PA ratification** because of three blocking gaps:
 
@@ -290,7 +290,7 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
 # W10 Batch 4 (v2.0.0) Formal PA Engineering Authorization & A13 Exception Record
 
 - Decision Record ID: IRR-W10-BATCH4-V2-AUTHORIZATION-2026-12-04
-- Docket Reference: docs/integration/W10-BATCH4-V2-PA-ENGINEERING-AUTHORIZATION-AND-A13-DOCKET-2026-12-04.md (pre-ratification Rev 3 baseline 2f66954b92dd32f423cc5afb3c454350aef309af34d0743322acb4e608f395fc @ §16.407 preserved)
+- Docket Reference: docs/integration/W10-BATCH4-V2-PA-ENGINEERING-AUTHORIZATION-AND-A13-DOCKET-2026-12-04.md (pre-ratification Rev 3 baseline 2f66954b92dd32f423cc5afb3c454350aef309af34d0743322acb4e608f395fc @ §16.515 preserved)
 - Deciding Authority: Ramki (Principal / Program Authority)
 - Recorded PA Decisions (UTC): 2026-12-04 (PA-B4-A13-01: APPROVED — OPTION A ONLY; PA-B4-CAL-051: APPROVED — CANDIDATE 51-A PACKAGE; PA-B4-CAL-055: APPROVED — CANDIDATE 55-A PACKAGE; PA-B4-CAL-059: APPROVED — CANDIDATE 59-SCALE-A + OPTION 59-DIV-1 + OPTION 59-PILLAR-1 PACKAGE; PART B: APPROVED — PA-B4-NA-GUARD, PA-B4-NA-01 [CANDIDATE AU-A], PA-B4-NA-02, PA-B4-NA-03, PA-B4-NA-04, PA-B4-NA-05/06, PA-B4-NA-07 [CANDIDATE 24-B], PA-B4-NA-08, PA-B4-NA-09 [INTENTIONALLY UNUSED PER PA055 OPTION 5-A], PA-B4-NA-10 [PA059 OPTIONS 59-DIV-1 & 59-PILLAR-1] + TAXONOMY/CR-7 CONSTRAINTS — OPT-IN v2.0.0 ONLY; PART C [PA-B4-A13-ADDENDUM-MANIFEST REV 3]: APPROVED — CHOICES 1a, 2a [ZERO BARRELS], 3a, 4a, AMENDED 5a; PART D [PA-B4-VER-01, PA-B4-QUAL-01]: CRITERIA APPROVED ONLY — NEITHER GATE IS PASS; PA-B4-IMPL-AUTH: UNAUTHORIZED)
 - Implementation Authorization Date (UTC): <PENDING — PA-B4-IMPL-AUTH: UNAUTHORIZED>
@@ -366,7 +366,7 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
   - Selected Architecture: Option A  |  Disposition: APPROVED — OPTION A (2026-12-04; Architecture Choice Only — Implementation Remains Unauthorized)
 
 - [PA-B4-A13-ADDENDUM-MANIFEST] Formal Narrowly Scoped A13 Addendum & Governance-Test Manifest (Exact Permitted Files & Changes):
-  - Reference Brief: docs/integration/W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md (IRR-W10-BATCH4-PARTC-A13-MANIFEST-BRIEF-2026-12-04 Revision 3 — RATIFIED 2026-12-04 UTC; SHA-256 e5fac689e13bb237a53930f330e320885a17e08a0c756dc98e90ff58e0f212eb [537 L, 92,266 B]; pre-ratification Rev 3 baseline 501b2849... @ §16.407 preserved; supersedes unratified Rev 2 4b21dd4a... @ §16.406 and Rev 1 cb353311... @ §16.405)
+  - Reference Brief: docs/integration/W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md (IRR-W10-BATCH4-PARTC-A13-MANIFEST-BRIEF-2026-12-04 Revision 3 — RATIFIED 2026-12-04 UTC; SHA-256 e5fac689e13bb237a53930f330e320885a17e08a0c756dc98e90ff58e0f212eb [537 L, 92,266 B]; pre-ratification Rev 3 baseline 501b2849... @ §16.515 preserved; supersedes unratified Rev 2 4b21dd4a... @ §16.514 and Rev 1 cb353311... @ §16.513)
   - Scope Summary: Exact 65 new engine files (32 JSON + 33 TS, A-only; zero indexV2.ts barrels under approved Choice 2a; 0 edits to all 164 existing protected files [87 Batch 4 v1.0.0, 54 non-Batch-4, 22 cross-sector/**, integration/index.ts] + ies-*/iips-cross-sector/program-v1.1-certification); M-only EngineRegistry.ts (d3202055..., CERTIFIED_ENGINES_V2 lifecycle: PENDING_VERIFICATION -> VERIFIED -> CERTIFIED) + EngineApiAdapter.ts (99ccf7f2..., apiVersion: '2.0' + PA-B4-NA-GUARD [sector.industrials strictly ['backlog'], aftermarketShare excluded] + rule-specific selector matrix [Auto supplier top-level weights unchanged; Industrials/Materials archetype isolated from subsegment] + zero cross-layer imports + __naGuard delivery over unmodified PluginContract.ts/RuntimeCoordinator.ts); separately authorized M-only Class 3B governance-test update to iips-platform/tests/regression/np12-n4-screen-producer.test.ts (outside A13_PROTECTED_PATHSPECS; mode 100644; baseline 6296aa6a2b2037fce7d9f34786b789f0d7c3a0b1; Section 9 A13_POLICY only, 0 edits to L1–1135 functional N4 tests); approved Choices 1a, 2a (zero barrels), 3a (two-stage A13 pinning), 4a, and amended 5a (declared mixed-version verification/test-harness-only routing — no live W11/ordinary issuer execution while VER-01/QUAL-01/CR-7/W05 remain outstanding — + zero v2->v1 fallback/retry); v1.0.0 invariants and lifecycle controls strictly preserved.
   - Disposition: APPROVED (2026-12-04 UTC — Batch 4 Implementation Remains UNAUTHORIZED under PA-B4-IMPL-AUTH)
 
@@ -388,12 +388,12 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
 
 ---
 
-## 7. Pre-Implementation Full-History Baseline Evidence Note (`PA-B4-VER-01` Prerequisite, `2026-12-04` UTC, `§16.409`)
+## 7. Pre-Implementation Full-History Baseline Evidence Note (`PA-B4-VER-01` Prerequisite, `2026-12-04` UTC, `§16.517`)
 
 - **Evidence Classification:** **PRE-IMPLEMENTATION BASELINE EVIDENCE ONLY** — documents the pre-implementation full-history verification of the untouched repository baseline. This note records **no** post-implementation `v2.0.0` verification (`PA-B4-VER-01`) and **no** live engine/issuer qualification (`PA-B4-QUAL-01` / `CR-7` / `W05`).
 - **Preserved Prior Docket & Decisions (`§§1–6` Unmodified):**
-  - Pre-ratification Docket Rev 3 baseline (`§16.407`): `2f66954b92dd32f423cc5afb3c454350aef309af34d0743322acb4e608f395fc` (`382` lines, `75,857` bytes)
-  - Ratified Docket baseline (`§16.408`): `0ed51d7948a1d32249f16bc17df0e7ef4ef37b1837df8da8d43fcf93d139765d` (`387` lines, `79,387` bytes) — **100% preserved verbatim above this section** (`Recorded PA Decisions #1–#8` and `§6` untouched).
+  - Pre-ratification Docket Rev 3 baseline (`§16.515`): `2f66954b92dd32f423cc5afb3c454350aef309af34d0743322acb4e608f395fc` (`382` lines, `75,857` bytes)
+  - Ratified Docket baseline (`§16.516`): `0ed51d7948a1d32249f16bc17df0e7ef4ef37b1837df8da8d43fcf93d139765d` (`387` lines, `79,387` bytes) — **100% preserved verbatim above this section** (`Recorded PA Decisions #1–#8` and `§6` untouched).
 - **Full-History Restoration & Exact `NP-12 N4` Verification Evidence:**
   - Restored complete Git object history via `git fetch --unshallow --no-tags origin` (`git rev-parse --is-shallow-repository` = **`false`**; zero working-tree, index, branch, or protected-path changes).
   - Exact baseline commit verified: **`5ca181c7564a063a01265efdfdc5996563888d49`** (`Merge pull request #27 from ramkivs/arena/n4-a12-authority-publication`, tree **`d428cdd6afa7f91ccf8f8301a312b35540ec2ca3`**, direct ancestor of `4bc99741bfa9eee37fc830f27e85a2e1c8bdc72c`), with `RELEASE_NOTES_PROGRAM_v1.2.0.md` transitioning `5446ff70... → 23594e05...`, `ScreenProducerAdapter.ts` added at `2bb7864f...`, and `np12-n4-screen-producer.test.ts` unmodified at `100644 6296aa6a...`.
@@ -403,17 +403,17 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
   - **`PA-B4-QUAL-01`:** **`CRITERIA APPROVED ONLY`** (**NOT `PASS`**; `CR-7` and `W05` restrictions remain strict with **0** live `W11` qualifications or ordinary issuer executions; Batch 5 `25 HOLD` and Batch 6 `7` excluded [`5 REJECT CURRENT METRIC` + `2 REJECT AS UNIVERSAL REQUIREMENT` `PA049`/`PA053`] remain excluded).
   - **`PA-B4-IMPL-AUTH`:** **`UNAUTHORIZED`** — Batch 4 `v2.0.0` implementation remains **paused** (`0` source, test, schema, calibration, fixture, API, or `A13` changes).
 - **Synchronized Cross-References:**
-  - Part C Revision 3 Brief [`W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`§G`, `558` lines, `95,902` bytes, SHA-256 **`b2524860b0da399605e11efadba0b986f34258134f890fc47ebe150756cd7151`**; prior ratified `§16.408` hash `e5fac689...` & pre-ratification `§16.407` hash `501b2849...` preserved).
-  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.409`, preserving `§16.391`–`§16.408` verbatim).
+  - Part C Revision 3 Brief [`W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`§G`, `558` lines, `95,902` bytes, SHA-256 **`b2524860b0da399605e11efadba0b986f34258134f890fc47ebe150756cd7151`**; prior ratified `§16.516` hash `e5fac689...` & pre-ratification `§16.515` hash `501b2849...` preserved).
+  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.517`, preserving `§16.499`–`§16.516` verbatim).
 
 ---
 
-## 8. Formal Implementation Authorization Record (`PA-B4-IMPL-AUTH: APPROVED`, `2026-12-04` UTC, `§16.410`)
+## 8. Formal Implementation Authorization Record (`PA-B4-IMPL-AUTH: APPROVED`, `2026-12-04` UTC, `§16.518`)
 
 - **Authorization Decision:** **`PA-B4-IMPL-AUTH: APPROVED`** — issued explicitly by **Ramki** (`Principal / Program Authority`, `2026-12-04` UTC) under the formally approved Part C Revision 3 manifest.
 - **Preserved Prior Docket, Decisions & Evidence (`§§1–7` Unmodified):**
-  - Pre-auth Parent Docket (`§7` baseline): `cba8b6801de0ced6df9b99fcf349d6f12644fa9661a7c75625f7a89a8234eb5a` (`407` lines, `82,725` bytes; ratified `§16.408` `0ed51d79...` and pre-ratification `2f66954b...` preserved **100% verbatim** above).
-  - Pre-auth Part C Brief (`§G` baseline): `b2524860b0da399605e11efadba0b986f34258134f890fc47ebe150756cd7151` (`558` lines, `95,902` bytes; ratified `§16.408` `e5fac689...` preserved **100% verbatim**).
+  - Pre-auth Parent Docket (`§7` baseline): `cba8b6801de0ced6df9b99fcf349d6f12644fa9661a7c75625f7a89a8234eb5a` (`407` lines, `82,725` bytes; ratified `§16.516` `0ed51d79...` and pre-ratification `2f66954b...` preserved **100% verbatim** above).
+  - Pre-auth Part C Brief (`§G` baseline): `b2524860b0da399605e11efadba0b986f34258134f890fc47ebe150756cd7151` (`558` lines, `95,902` bytes; ratified `§16.516` `e5fac689...` preserved **100% verbatim**).
 - **Strict Scope Limitation (Implementation Authority Only):**
   - Grants **implementation authority ONLY** for the exact Part C Revision 3 manifest (`65` `A`-only `v2.0.0` engine files [`32` JSON + `33` TS] across the `8` approved Batch 4 sectors, `M`-only `EngineRegistry.ts` and `EngineApiAdapter.ts`, `M`-only Section 9 `A13_POLICY` update in `np12-n4-screen-producer.test.ts` [`Class 3B`], `0` `indexV2.ts` barrels, all `164` protected existing files untouched, plus additive `v2.0.0` verification suites/fixtures outside `A13`).
   - Does **NOT** grant certification or live-execution authority: **`PA-B4-VER-01`** and **`PA-B4-QUAL-01`** remain **`CRITERIA APPROVED ONLY`** (**NOT `PASS`**) until complete post-implementation acceptance evidence, Stage-2 `approvedBlob` SHA-1 pins across all `68` paths, and subsequent explicit PA sign-off.
@@ -422,13 +422,13 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
   - **Stop Condition:** Stop immediately if implementation requires changing any file outside the approved manifest or violates any protected invariant.
 - **Synchronized Cross-References:**
   - Part C Revision 3 Brief [`W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`§H`, `571` lines, `98,911` bytes, SHA-256 **`a6932198868eb6d6e8c3b3362838dbe00cea1c3e4ee962f2b6bb68b75caf48d7`**).
-  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.410`, preserving `§16.391`–`§16.409` verbatim).
+  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.518`, preserving `§16.499`–`§16.517` verbatim).
 
 ---
 
-## 9. Post-Implementation Stage-2 Pinning & Verification Docket (`PA-B4-VER-01` Evidence Submission, `2026-12-04` UTC, `§16.411`)
+## 9. Post-Implementation Stage-2 Pinning & Verification Docket (`PA-B4-VER-01` Evidence Submission, `2026-12-04` UTC, `§16.519`)
 
-- **Docket Classification:** **POST-IMPLEMENTATION STAGE-2 VERIFICATION EVIDENCE SUBMISSION** executed under granted `PA-B4-IMPL-AUTH: APPROVED` (`§8` / `§16.410`). **Gate Status Boundary:** **`PA-B4-VER-01`** and **`PA-B4-QUAL-01`** remain **`CRITERIA APPROVED ONLY`** (**NOT `PASS`**) awaiting explicit Principal / Program Authority (`PA`) sign-off; all `8` `CERTIFIED_ENGINES_V2` entries initialize at **`PENDING_VERIFICATION`** (`liveQualificationAllowed: false`).
+- **Docket Classification:** **POST-IMPLEMENTATION STAGE-2 VERIFICATION EVIDENCE SUBMISSION** executed under granted `PA-B4-IMPL-AUTH: APPROVED` (`§8` / `§16.518`). **Gate Status Boundary:** **`PA-B4-VER-01`** and **`PA-B4-QUAL-01`** remain **`CRITERIA APPROVED ONLY`** (**NOT `PASS`**) awaiting explicit Principal / Program Authority (`PA`) sign-off; all `8` `CERTIFIED_ENGINES_V2` entries initialize at **`PENDING_VERIFICATION`** (`liveQualificationAllowed: false`).
 - **Preserved Prior Docket, Decisions & Records (`§§1–8` Unmodified):** Pre-execution Parent Docket (`§8`) SHA-256 **`e8b9dce3931319b3d9ef1f43215a81a522a21e31da8d95e2b4c7054faaca4fef`** (`425` lines, `85,752` bytes) preserved **100% verbatim** above this section.
 - **Delivered Scope Summary & Exact Stage-2 Blob Pins (`68 / 68` Authorized Manifest Paths + `2` Additive Integration Artifacts):**
   - **Telecom `v2.0.0` (`PA-B4-CAL-051`):** `9` `A`-only files (`telecommunications-*-2.0.0.json`, `TelecomCalibrationV2.ts`, `TelecomScoreEngineV2.ts`, `TelecomDecisionV2.ts`, `TelecomEvidenceV2.ts`, `TelecomEngineV2.ts`); `TL-005` `leverageAlert: 5.5` (`>=`); `NA` whitelist `[]`.
@@ -452,7 +452,7 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
   - **Core `tests/investment/*.test.ts` (`8` Core Suites):** **`177 / 177 PASS`** across `38` suites (`0` edits to `src/investment/**` or `tests/investment/**`; pre-existing base failure at `w05Step1Capture.test.ts:217` on untouched `tools/windows/w05` vs `4bc99741` preserved unchanged).
 - **Synchronized Cross-References:**
   - Part C Revision 3 Brief [`W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`§I`, `685` lines, `112,507` bytes, SHA-256 **`3c5e273d8c56a13734eee0ae0e69a3208243ca1ff784e06670c212a9d6d2e733`**).
-  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.411`).
+  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.519`).
 
 ---
 
@@ -466,7 +466,7 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
 - **Synchronized Cross-References:**
   - Part C Revision 3 Brief (With Additive `§J`): [`W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`696` lines, `114,257` bytes, SHA-256 **`9933acab97259691895a8cabd7c6b74af64e0b4c2ff7ed50cecb4ea1fe4eecc2`**).
   - Final `PA-B4-QUAL-01` Decision Packet: [`W10-BATCH4-PA-QUAL-01-DECISION-PACKET-2026-12-04.md`](W10-BATCH4-PA-QUAL-01-DECISION-PACKET-2026-12-04.md) (`121` lines, `27,705` bytes, SHA-256 **`f09fe195b95002664534556d72af2af4c96cef20c03051e5f501f2d0f6a7bb2e`**).
-  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.412`).
+  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.520`).
 
 ---
 
@@ -482,7 +482,7 @@ Regardless of Option A vs Option B, **zero edits, zero deletions, and zero re-ba
 - **Synchronized Cross-References:**
   - Qualification Decision Packet (`§6` Option Q-1 Recorded): [`W10-BATCH4-PA-QUAL-01-DECISION-PACKET-2026-12-04.md`](W10-BATCH4-PA-QUAL-01-DECISION-PACKET-2026-12-04.md) (`147` lines, `32,502` bytes, SHA-256 **`9c3b229187341a6675c7aeb6cf8a57c384d3de130dda064ced4e91e7ab1ef2a0`**).
   - Part C Revision 3 Brief (With Additive `§K`): [`W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md`](W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md) (`710` lines, `116,135` bytes, SHA-256 **`9fdb329561823825d0e8f82c9b1eb1b8459fe3c5378b406c578008a958f13abd`**).
-  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.413`).
+  - Master Tracker `IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md` (`§16.521`).
 
 
 

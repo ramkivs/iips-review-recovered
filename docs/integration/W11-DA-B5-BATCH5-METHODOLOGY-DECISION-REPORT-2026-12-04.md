@@ -237,7 +237,7 @@ with `g_rev` and `g_vol` taken from the **same** consolidated period and **same*
 | Recommendation element | Existing precedent it reuses |
 | :--- | :--- |
 | Exact formula + refusal behaviour + "no inferred scores" | `PA-PH-A-05` (PE ratio), `PA-PH-A-06` (EV/EBITDA, ROCE) |
-| Closing-balance denominators with a policy gate | `ROCE_CLOSING_PCT` (`mapping.ts:148`), Batch 1B (`§16.392`) |
+| Closing-balance denominators with a policy gate | `ROCE_CLOSING_PCT` (`mapping.ts:148`), Batch 1B (`§16.500`) |
 | Signed negative values preserved, never floored | `PA-PH-A-03` (negative FCF) |
 | Share count only, no diluted fallback | `PA-PH-A-05 §11.1(3)` |
 | Closed-rule `NOT_APPLICABLE` for subsectors | Block 1A `SubsectorApplicabilityRule`; Batch 4 Part B |

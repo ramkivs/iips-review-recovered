@@ -143,10 +143,10 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 | Stage | Commit / record | Required | Authorised | Blocked |
 | :--- | :--- | ---: | ---: | ---: |
 | PA decision record, 2026-12-05 | `W10-62-INPUT-PA-DECISION-RECORD-2026-12-05.md` | 115 | 53 | 62 |
-| + **Batch 1A** (PA 005, 038) | tracker §16.391 | 115 | 55 | 60 |
-| + **Batch 1B** (PA 037, `ROCE_CLOSING_PCT`) | tracker §16.392 | 115 | 56 | 59 |
-| + **Batch 2** (9 `APPROVE`: 001, 002, 007, 012, 013, 015, 019, 024, 048) | tracker §16.393 | 115 | 65 | 50 |
-| + **Batch 3** (16 items; 059 held at `CONFLICT`) | tracker §16.394 | 115 | 80 | 35 |
+| + **Batch 1A** (PA 005, 038) | tracker §16.499 | 115 | 55 | 60 |
+| + **Batch 1B** (PA 037, `ROCE_CLOSING_PCT`) | tracker §16.500 | 115 | 56 | 59 |
+| + **Batch 2** (9 `APPROVE`: 001, 002, 007, 012, 013, 015, 019, 024, 048) | tracker §16.501 | 115 | 65 | 50 |
+| + **Batch 3** (16 items; 059 held at `CONFLICT`) | tracker §16.502 | 115 | 80 | 35 |
 | + **Phase A `G-1`/`G-2b`** (ffoDebt, orderGrowth, projectRiskExposure) | `24b41547` | 115 | 83 | 32 |
 | + **`G-2a`** band-free trio (fcfYield ×2, omEfficiency) | `3d0131e2` | 115 | 86 | 29 |
 | + **`G-2c`** materials archetype (new REQUIRED row) | `b4031d72` | **116** | **87** | **29** |
@@ -359,14 +359,14 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 
 | Block / Batch | Scope | PA items | Status | Record |
 | :--- | :--- | :--- | :--- | :--- |
-| **1A** | Field-level `NOT_APPLICABLE` machinery (`FieldOutcome`, `FIELD_SUBSECTOR_NOT_APPLICABLE`), W11 `v1.0.0` omission safety, `CM-002` derivation, `backlog` derivation | 005, 038 | **COMPLETE** — 55/115 authorised | tracker §16.391 |
-| **1B** | `ROCE_CLOSING_PCT` closed derivation with closing-balance policy gate | 037 | **COMPLETE** — 56/115 | tracker §16.392 |
-| **2** | Additive `IIPS_INVESTMENT_FUNDAMENTALS_V4` schema + nine `APPROVE` inputs | 001, 002, 007, 012, 013, 015, 019, 024, 048 | **COMPLETE** — 65/115 | tracker §16.393 |
-| **3** | Additive `V5` schema + sixteen `IN PRINCIPLE` / `WITH RESTRICTIONS` inputs (`MINUTES` unit, optional classification attributes) | 006, 010, 011, 018, 021, 027, 035, 036, 039, 043, 046, 047, 054, 056, 058, 059 | **COMPLETE** — 80/115 (`059` held at `CONFLICT`) | tracker §16.394 |
-| **4 Part A** | `v2.0.0` calibration corrections: `PA-B4-CAL-051`, `PA-B4-CAL-055` (Option 5-A), `PA-B4-CAL-059` | 051, 055, 059 | **APPROVED — implementation unauthorised** | §16.398–§16.402 |
-| **4 Part B** | `NOT_APPLICABLE` architecture: `PA-B4-NA-GUARD`, `PA-B4-NA-01..08`, `PA-B4-NA-10` (`NA-09` intentionally unused) | non-PA rows (NA rules) | **APPROVED — implementation unauthorised** | §16.404 |
-| **4 Part C** | `PA-B4-A13-ADDENDUM-MANIFEST` Revision 3 (zero barrels `1a`/`2a`, `3a`, `4a`, amended `5a`) | A13 surface | **APPROVED** | §16.407 |
-| **4 Part D** | `PA-B4-VER-01`, `PA-B4-QUAL-01` | verification gates | **criteria approved only**; `VER-01` PASS recorded, **`PA-B4-QUAL-01: NOT PASSED (Option Q-1)`** | §16.409 |
+| **1A** | Field-level `NOT_APPLICABLE` machinery (`FieldOutcome`, `FIELD_SUBSECTOR_NOT_APPLICABLE`), W11 `v1.0.0` omission safety, `CM-002` derivation, `backlog` derivation | 005, 038 | **COMPLETE** — 55/115 authorised | tracker §16.499 |
+| **1B** | `ROCE_CLOSING_PCT` closed derivation with closing-balance policy gate | 037 | **COMPLETE** — 56/115 | tracker §16.500 |
+| **2** | Additive `IIPS_INVESTMENT_FUNDAMENTALS_V4` schema + nine `APPROVE` inputs | 001, 002, 007, 012, 013, 015, 019, 024, 048 | **COMPLETE** — 65/115 | tracker §16.501 |
+| **3** | Additive `V5` schema + sixteen `IN PRINCIPLE` / `WITH RESTRICTIONS` inputs (`MINUTES` unit, optional classification attributes) | 006, 010, 011, 018, 021, 027, 035, 036, 039, 043, 046, 047, 054, 056, 058, 059 | **COMPLETE** — 80/115 (`059` held at `CONFLICT`) | tracker §16.502 |
+| **4 Part A** | `v2.0.0` calibration corrections: `PA-B4-CAL-051`, `PA-B4-CAL-055` (Option 5-A), `PA-B4-CAL-059` | 051, 055, 059 | **APPROVED — implementation unauthorised** | §16.506–§16.510 |
+| **4 Part B** | `NOT_APPLICABLE` architecture: `PA-B4-NA-GUARD`, `PA-B4-NA-01..08`, `PA-B4-NA-10` (`NA-09` intentionally unused) | non-PA rows (NA rules) | **APPROVED — implementation unauthorised** | §16.512 |
+| **4 Part C** | `PA-B4-A13-ADDENDUM-MANIFEST` Revision 3 (zero barrels `1a`/`2a`, `3a`, `4a`, amended `5a`) | A13 surface | **APPROVED** | §16.515 |
+| **4 Part D** | `PA-B4-VER-01`, `PA-B4-QUAL-01` | verification gates | **criteria approved only**; `VER-01` PASS recorded, **`PA-B4-QUAL-01: NOT PASSED (Option Q-1)`** | §16.517 |
 | **5** | 25 `HOLD` items | — | **PENDING / EXCLUDED** (policy partly given by `PA-PH-A-06..12`) | register |
 | **6** | 7 excluded items | 016, 030, 042, 049, 053, 057, 061 | **4 policy-approved** (`A-16`..`A-19`), **3 pending** (016, 030, 049) | register |
 
@@ -405,7 +405,7 @@ So the architecture is **approved and physically realised, and deliberately unre
 
 | Layer | Count | Evidence |
 | :--- | :--- | :--- |
-| **Approved** | 62 PA items (`001`–`062`) + 19 Phase A rulings (`PA-PH-A-00..12`, `16..21`; `13..15` reserved) + Batch 4 Parts A/B/C | decision record 2026-12-05; Phase A packet §§7–24; tracker §16.395–§16.411 |
+| **Approved** | 62 PA items (`001`–`062`) + 19 Phase A rulings (`PA-PH-A-00..12`, `16..21`; `13..15` reserved) + Batch 4 Parts A/B/C | decision record 2026-12-05; Phase A packet §§7–24; tracker §16.503–§16.519 |
 | **Implemented** | **95 of 116** inputs have a reproducible source; 65 additive `v2.0.0` paths and 7 additive `v3.0.0` paths exist | `mapping.ts`, `resolve.ts`, `operatingMetrics.ts`, `fundamentals/types.ts`; `src/sector-engines/**/*V2.ts` |
 | **Tested** | `684` tests pass, including W10 mapping/qualification, W11 execution, 10 sector acceptance suites, the pinned Batch 4 `v2` suite and the Phase A suites | `npm test` `718/718`, `test:iid` `1850/1850`, `np12-n4` `51/51`, W11-DC acceptance `34/34`, `tests/validation` `34/34` |
 | **Accepted** | **0 inputs** with an accepted real-issuer result. `1` engine (`sector.banking`) is qualified on **synthetic certified fixtures**; `0` real issuers qualify; `operatingMetricRecords: 0` | W11 execution record; S4-R6 census; Stage-4 readiness 3/13 sectors |

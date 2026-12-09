@@ -285,7 +285,7 @@ What stands in the way is the **mapping/version transition**, and `PA 055` recor
    profile (`mapping.ts` currently resolves `sector.auto` against a single profile with `calibrationVersion` from
    `calibrationProfile`, not a version selector);
 2. the **`PA-B4-QUAL-01` / `PA-B4-VER-01`** qualification-wiring and verification gates still recorded as pending in
-   `§16.400`;
+   `§16.508`;
 3. **then** the registry moves `CONFLICT → MAPPED` (`AU_CAPACITY_UTILISATION`, `OPERATOR_ENTERED`, direct read).
 
 **None of this is authorised by this document, and none of it is a band decision.**

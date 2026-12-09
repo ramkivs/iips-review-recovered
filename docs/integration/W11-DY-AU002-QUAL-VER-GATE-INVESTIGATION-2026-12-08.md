@@ -4,7 +4,7 @@
 
 > **The finding, stated first, and it corrects the record.** **Both queues are already closed.** `PA-B4-VER-01` is
 > **`PASS`** (PA signed off 2026-12-04) and `PA-B4-QUAL-01` was **decided** as **Option Q-1** on 2026-12-04
-> (`§16.413`). **Neither gate is "pending".** But **Option Q-1 was a decision to _retain the lock_, not to pass** —
+> (`§16.521`). **Neither gate is "pending".** But **Option Q-1 was a decision to _retain the lock_, not to pass** —
 > so `PA-B4-QUAL-01` being *decided* and *not passed* are simultaneously true, and neither is a prerequisite that
 > `AU-002` can satisfy.
 >
@@ -30,7 +30,7 @@
 | **Status** | **`PASS` — PA SIGNED OFF 2026-12-04 UTC** |
 | **Scope** | Verification & `v1.0.0` preservation |
 | **Evidence** | `70 / 70` SHA-1 parity (`68` Stage-2 pins + `2` integration artifacts); `684/684` `npm test`, `51/51` `np12-n4`, `37/37` integration, `11/11` Track 3, `177/177` core `tests/investment/`, `0` `tsc`, `19/19` `lint:rosters` |
-| **Recorded** | Part C `§I–§J`, Parent Docket `§9–§10`, Master Tracker `§16.411–§16.412` |
+| **Recorded** | Part C `§I–§J`, Parent Docket `§9–§10`, Master Tracker `§16.519–§16.520` |
 | **Open work** | **NONE.** |
 
 **`PA-B4-VER-01` is not a blocker for anything in this task.** Any statement that it remains pending is wrong.
@@ -40,7 +40,7 @@
 | | |
 | :--- | :--- |
 | **Status** | **`NOT PASSED (QUALIFICATION LOCK RETAINED / BOUNDARY CRITERIA ENFORCED)`** — Option Q-1, **explicitly approved by Ramki, 2026-12-04 UTC** |
-| **Recorded** | Master Tracker **`§16.413`**; `W10-BATCH4-PA-QUAL-01-DECISION-PACKET-2026-12-04.md` |
+| **Recorded** | Master Tracker **`§16.521`**; `W10-BATCH4-PA-QUAL-01-DECISION-PACKET-2026-12-04.md` |
 | **Effect on registry** | All `8` `CERTIFIED_ENGINES_V2` entries held at `verificationStatus: 'PENDING_VERIFICATION'`, `liveQualificationAllowed: false`; **zero** Stage-3 transitions |
 | **Acceptance criteria** | Six criteria, `Q-SAT-1`…`Q-SAT-6` — **all six SATISFIED** |
 | **Blocking gaps** | Six gaps, `Q-GAP-1`…`Q-GAP-6` — **all six OPEN** |
@@ -110,7 +110,7 @@ depends on both.
 ## 4. The smallest valid next execution step
 
 **Nothing in this investigation unblocks Instrument B, and no step exists that would.** The roadmap's own Phase A–D
-(`§16.413`) is the only valid path, and its **smallest executable unit** is:
+(`§16.521`) is the only valid path, and its **smallest executable unit** is:
 
 > **Phase C, scoped to Auto: assemble one `W05` `DatasetRightsRecord`-compliant, filing-backed Auto issuer dataset
 > carrying `AU_CAPACITY_UTILISATION` (`PERCENT`, `[0,100]`, `OPERATOR_ENTERED`, `EXCHANGE_FILING`,
