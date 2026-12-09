@@ -19,10 +19,22 @@
 | `060` | `sector.materials` | `MM-004` (ROCE) | `ROCE_CLOSING_PCT` | `<8 → 40` · `8–14 → 60` · `14–20 → 75` · `≥20 → 90` |
 | `062` | `sector.materials` | `MM-008` (Valuation) | `EV_TO_TRAILING_EBITDA_X` | per subsegment — see §3 |
 
-Both ladders are transcribed verbatim from `PA-PH-A-06 §12.1` as recorded in the approved policy table
-`W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md` lines 107 and 109. **No numeric value in this
-grant was inferred, interpolated, defaulted or back-filled** — `PA-PH-A-06 §12.1(5)` forbids it, and every
-number below appears in the approved text.
+Both ladders are transcribed verbatim from `W10-PHASEA-QGAP2-QGAP3-PA-DECISION-PACKET-2026-12-04.md`
+lines 107 and 109. **No numeric value in this grant was inferred, interpolated, defaulted or back-filled.**
+
+> **Governance attribution corrected 2026-12-08 (`PA-W11-SCORE-06`, `W11-EK`).** As first written this
+> paragraph described lines 107–109 as "the approved policy table" and attributed the numbers to
+> `PA-PH-A-06 §12.1`. Both were wrong: those lines sit in **§2, the *"Recommended Per-Input Treatment"*
+> table**, and `PA-PH-A-06 §12.1` approves the **metric bindings**, not the band values — `§12.1(5)`
+> expressly forbids inferring them. The correct position is:
+>
+> - **`MM-004` boundaries** (`<8 / 8–14 / 14–20 / ≥20 %`) are **approved** in the operative ruling
+>   `PA-PH-A-06 §12.1(2)`; its **scores** are ratified by `PA-W11-SCORE-01`. That attribution was always sound.
+> - **`MM-008` subsegment ladders** were **recommended** at §2 lines 107–109 and were **approved by the PA's
+>   explicit instruction of 2026-12-08** to implement `G-3.Materials` covering `MM-004` and `MM-008`. They are
+>   ratified by **`PA-W11-SCORE-06`**. They were **not** approved by `PA-PH-A-06`, and no record may say so.
+>
+> **No calibration value, score, engine behaviour or test changed.** The tranche is not reopened.
 
 ## 2. What is explicitly NOT granted
 
