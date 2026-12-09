@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifestCurrent, buildPinManifestCurrentV10, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestCurrentV10, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,

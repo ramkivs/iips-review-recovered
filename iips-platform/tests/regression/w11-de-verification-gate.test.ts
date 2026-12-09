@@ -89,10 +89,9 @@ test('W11-DE — the gate consumes all 33 acceptance criteria', () => {
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  /* LIVE basis. `buildPinManifestCurrent()` is the Revision 5 builder: it reports Revision 5 metadata
-   * while enumerating the live pin table, so it matches neither the frozen Revision 5 artifact nor the
-   * generation the gate actually binds to. The gate binds `buildPinManifestCurrentV10()`, so the test
-   * must ask the same question the gate does. */
+  /* LIVE basis: the gate binds `buildPinManifestCurrentV10()`, so the test asks the same question the gate
+   * does. The unversioned `buildPinManifestCurrent()` this comment used to describe is retired — it reported
+   * Revision 5 metadata over the live 24-entry pin table and matched neither basis. */
   const manifest = buildPinManifestCurrentV10();
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);

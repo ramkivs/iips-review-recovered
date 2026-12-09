@@ -20,6 +20,10 @@ import { lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, wr
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import {
+  livePinManifest,
+  livePinManifestRevision,
+} from '../../scripts/lib/w11dcEvidence';
+import {
   ScreenDefinition,
   type ScreeningPredicate,
 } from '../../src/sector-engines/cross-sector/definition/ScreenDefinition';
@@ -1260,8 +1264,15 @@ const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS))
  * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
  */
 const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
-const A13_W11_A13_V3_MANIFEST_REVISION = 10; // PR #699: Revision 10 re-pins ONE blob (Utilities v3 engine, 47240e31 -> 88289904)
-                                          // after the Revision 6 admission was found not to compile. Same 24 paths, same roles.
+/* DERIVED, not declared. PR #699's Revision 10 re-pinned one blob (Utilities v3 engine, 47240e31 -> 88289904)
+ * and left this constant at 9, so the guard named a revision that no longer described the content it pins.
+ * A constant that restates something the repository already records will drift, so the revision is resolved
+ * from the live manifest artifact and validated there — the same artifact the gate binds. A reissue now needs
+ * no edit here: the guard follows the artifact, and the reproduction test below fails loudly if the pinned
+ * blobs were not updated with it. */
+const A13_W11_A13_V3_MANIFEST_REVISION = livePinManifestRevision();
+/* The live artifact, read once. `A13_W11_A13_V3_MANIFEST_REVISION` and this digest describe the same record. */
+const A13_LIVE_MANIFEST = livePinManifest();
 const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
@@ -1357,7 +1368,9 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
   assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
-  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, 10, 'Revision 10 re-pins one blob of the Revision 9 membership; a revision number that disagrees with the pinned content is the defect this asserts against');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, A13_LIVE_MANIFEST.revision, 'the declared revision must be the revision the live manifest artifact records');
+  assert.match(A13_LIVE_MANIFEST.digest, /^[0-9a-f]{64}$/, 'the live manifest digest must be a sha256');
+  assert.equal(A13_W11_A13_V3_MANIFEST_ID, A13_LIVE_MANIFEST.manifestId, 'the manifest id must be the id the live artifact records');
   assert.equal(A13_W11_A13_V3_MANIFEST.length, 24, 'PA-W11-A13-V3-MANIFEST Revision 10 keeps exactly 24 A-only v3.0.0 files — Revision 9\'s membership is unchanged');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }

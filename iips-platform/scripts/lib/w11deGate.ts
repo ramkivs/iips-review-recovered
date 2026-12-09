@@ -32,7 +32,6 @@ import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from
 import {
   buildAcceptanceEvidence,
   buildPinManifest,
-  buildPinManifestCurrent,
   buildPinManifestCurrentV6,
   buildPinManifestCurrentV7,
   buildPinManifestCurrentV8,
