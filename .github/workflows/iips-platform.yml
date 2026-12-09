@@ -1,0 +1,141 @@
+name: iips-platform
+
+# CI for `iips-platform/**`. No other workflow in this repository covers that tree:
+# `ci.yml` is the frontend (IPD pin + frontend tests) and the remaining four are
+# per-programme evidence/windows jobs. This workflow is deliberately scoped to what
+# exists on `main` today and runs nothing it cannot execute.
+#
+# WHAT IS ASSERTED, AND WHAT IS MERELY REPORTED — this matters:
+#   * TypeScript: fails on diagnostics that are NOT in `.ci/check-iips-tsc-baseline.mjs`.
+#     A baseline diagnostic being fixed later does NOT fail the run.
+#   * Investment suite: fails only on failures not listed in
+#     `.ci/check-iips-test-summary.mjs`. The one pre-existing failure (`s4R3CandidateBuild`,
+#     which compares a fixture against an absolute path and therefore can never pass on a
+#     runner) is printed as `KNOWN FAILURE` and counted separately — never as a pass.
+#   * Rosters: `lint:rosters` must pass.
+#   * A13: the pin is verified by the **existing authoritative mechanism** — the
+#     self-pinning assertions inside `np12-n4-screen-producer.test.ts`. This workflow adds
+#     no digest of its own and replaces none.
+#   * W11 programme gates (`w10-reconciliation-check.ts`, `w11-dc/dd/de-*`) are NOT run:
+#     they do not exist on `main`. They are added by the branch that introduces them.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'iips-platform/**'
+      - '.github/workflows/iips-platform.yml'
+      - '.ci/check-iips-tsc-baseline.mjs'
+      - '.ci/check-iips-test-summary.mjs'
+  pull_request:
+    paths:
+      - 'iips-platform/**'
+      - '.github/workflows/iips-platform.yml'
+      - '.ci/check-iips-tsc-baseline.mjs'
+      - '.ci/check-iips-test-summary.mjs'
+  workflow_dispatch:
+
+# Deny by default; the only permission any step needs is to read the repository. A13's
+# checks shell out to `git diff`/`git hash-object`, which requires no write scope.
+permissions:
+  contents: read
+
+# One run per ref: a superseded push must not race a newer one on the same branch.
+concurrency:
+  group: iips-platform-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '22'
+  # Baseline measured on main @ 7a445763ecfb2fbbab54adfea16079198dd19aee, not assumed.
+  # Raised only when tests are *added*; a count that drops is caught by the summary check.
+  BASELINE_TESTS: '2005'
+  BASELINE_PASS: '2003'
+
+jobs:
+  platform:
+    name: platform (node ${{ github.workflow }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: iips-platform
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # A13 verifies protected surfaces with `git diff <baseline>` and `git hash-object`
+          # against commit 5ca181c. A shallow clone cannot resolve that baseline, so the
+          # control tests would fail for the wrong reason.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: iips-platform/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: TypeScript — new diagnostics fail, fixed baseline does not
+        # `working-directory: .` would resolve to `iips-platform/`, not the repo root.
+        # GitHub resolves a relative working-directory against the workspace, so the
+        # repo root must be named explicitly.
+        working-directory: ${{ github.workspace }}
+        run: node .ci/check-iips-tsc-baseline.mjs --print
+
+      - name: Investment suite — known failures reported separately
+        run: |
+          set +e
+          npm run test:iid > "$RUNNER_TEMP/investment.tap" 2>&1
+          status=$?
+          set -e
+          tail -n 40 "$RUNNER_TEMP/investment.tap"
+          # The TAP file is the authority on pass/fail, not the process status: a known
+          # failure makes `npm` exit non-zero, and that must not be mistaken for success.
+          node ../.ci/check-iips-test-summary.mjs "$RUNNER_TEMP/investment.tap" \
+            --suite investment \
+            --floor-tests "$BASELINE_TESTS" --floor-pass "$BASELINE_PASS"
+          echo "runner exit status: $status (expected non-zero while a known failure exists)"
+
+      - name: Regression suite
+        run: |
+          set +e
+          npm run test:regression > "$RUNNER_TEMP/regression.tap" 2>&1
+          status=$?
+          set -e
+          tail -n 40 "$RUNNER_TEMP/regression.tap"
+          node ../.ci/check-iips-test-summary.mjs "$RUNNER_TEMP/regression.tap" \
+            --suite regression \
+            --floor-tests 651 --floor-pass 651
+          echo "runner exit status: $status"
+
+      - name: Roster lint
+        run: npm run lint:rosters
+
+      - name: A13 pin — existing authoritative verification
+        # The adapter/release-note blob pins and the baseline assertion live inside this
+        # suite (`A13_ADAPTER_APPROVED_BLOB`, `A13_POLICY`). Running it verifies the pin.
+        # No digest is introduced here.
+        run: npx tsx --test tests/regression/np12-n4-screen-producer.test.ts
+
+      - name: Evidence manifest
+        if: always()
+        run: |
+          {
+            echo "### iips-platform CI"
+            echo ""
+            echo "| item | value |"
+            echo "| :-- | :-- |"
+            echo "| commit | \`$GITHUB_SHA\` |"
+            echo "| node | \`$(node --version)\` |"
+            echo "| tsc diagnostics | see *TypeScript* step |"
+            echo "| known failure | \`s4R3CandidateBuild\` (absolute-path fixture; cannot pass on a runner) |"
+            echo "| A13 pin | adapter blob \`2bb7864f\` + release-note blob \`23594e05\`, asserted in-suite |"
+            echo "| W11 gates | not run — absent on this branch |"
+          } >> "$GITHUB_STEP_SUMMARY"
