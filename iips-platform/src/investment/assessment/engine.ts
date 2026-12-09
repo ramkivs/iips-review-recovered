@@ -10,9 +10,16 @@
  * over a canonical form of the inputs actually consumed, so two runs on the same inputs are byte-identical
  * regardless of dataset ordering or process restarts.
  */
-import { ITEMS_INTRODUCED_BY_V2, LEGACY_DATASET_SCHEMA, assertSupportedDatasetSchema } from '../contracts/lineItems';
+import {
+  ITEMS_INTRODUCED_BY_V4,
+  ITEMS_INTRODUCED_BY_V5,
+  assertSupportedDatasetSchema,
+  itemsPermittedBy,
+  type LineItemId,
+} from '../contracts/lineItems';
+import { METRICS_INTRODUCED_BY_V5, metricsPermittedBy } from '../contracts/operatingMetrics';
 import { digestOf } from '../fundamentals/canonical';
-import type { DatasetContent } from '../fundamentals/types';
+import { v5IssuerAttributeNames, type DatasetContent } from '../fundamentals/types';
 import type { Adequacy, Violation } from '../contracts/invariants';
 import { checkObservation } from '../contracts/invariants';
 import type { NumericObservation, Observation } from '../contracts/observation';
@@ -171,15 +178,43 @@ function policyDefaultTriggersOf(
  * carrying value must never be silently dropped and replaced by a policy zero, so it is refused by name instead.
  */
 export function assertDatasetItemsSupported(dataset: DatasetContent): void {
-  const schema = dataset.datasetSchema ?? LEGACY_DATASET_SCHEMA;
-  if (schema === 'IIPS_INVESTMENT_FUNDAMENTALS_V2') return;
+  const schema = assertSupportedDatasetSchema(dataset.datasetSchema);
+  const permittedItems = new Set(itemsPermittedBy(schema));
+  const permittedMetrics = new Set(metricsPermittedBy(schema));
+  if (schema !== 'IIPS_INVESTMENT_FUNDAMENTALS_V5') {
+    for (const issuer of dataset.issuers) {
+      const v5Attrs = v5IssuerAttributeNames(issuer);
+      if (v5Attrs.length > 0) {
+        throw new Error(
+          `dataset declares ${schema} but issuer ${issuer.issuerId} carries attribute(s) ${v5Attrs.join(', ')} (introduced by dataset schema V5); refusing the dataset rather than dropping governance fields`,
+        );
+      }
+    }
+  }
   for (const period of dataset.periods) {
-    const carried = ITEMS_INTRODUCED_BY_V2.filter((item) => period.values[item] !== undefined);
+    const carried = (Object.keys(period.values) as LineItemId[]).filter(
+      (item) => period.values[item] !== undefined && !permittedItems.has(item),
+    );
     if (carried.length > 0) {
+      const minSchema = carried.some((item) => ITEMS_INTRODUCED_BY_V5.includes(item))
+        ? 'V5'
+        : carried.some((item) => ITEMS_INTRODUCED_BY_V4.includes(item))
+          ? 'V4'
+          : 'V2';
       throw new Error(
-        `dataset declares ${schema} but carries ${carried.join(', ')} (introduced by dataset schema V2) in ${period.issuerId}/${period.period.periodEnd}; refusing the dataset rather than dropping the figure`,
+        `dataset declares ${schema} but carries ${carried.join(', ')} (introduced by dataset schema ${minSchema}) in ${period.issuerId}/${period.period.periodEnd}; refusing the dataset rather than dropping the figure`,
       );
     }
+  }
+  const unsupportedMetrics = dataset.operatingMetrics
+    .filter((record) => !permittedMetrics.has(record.metricId))
+    .map((record) => record.metricId);
+  if (unsupportedMetrics.length > 0) {
+    const unique = [...new Set(unsupportedMetrics)].sort();
+    const minSchema = unique.some((metricId) => METRICS_INTRODUCED_BY_V5.includes(metricId)) ? 'V5' : 'V4';
+    throw new Error(
+      `dataset declares ${schema} but carries operating metric(s) ${unique.join(', ')} (introduced by dataset schema ${minSchema}); refusing the dataset rather than misinterpreting ${minSchema} metrics under ${schema}`,
+    );
   }
 }
 

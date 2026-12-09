@@ -22,6 +22,8 @@ import { DATASET_FILE_NAMES } from '../../src/investment/ingestion/writer';
 
 const ROOT = join(__dirname, '..', '..', '..');
 const BUNDLE = join(ROOT, 'evidence/real-issuer/S4-R3-FILING-REFRESH-2026-11-14');
+// The checkout the committed candidate-manifest.json was built from; it records this path verbatim.
+const RECORDED_BUILD_ROOT = '/home/user/iips-review-recovered';
 const INPUT_DIRS = [
   'evidence/real-issuer/REL-1-INFOSYS-2026-11-06/ingest-input',
   'evidence/real-issuer/S4-R3-FILING-REFRESH-2026-11-14/ingest-input/marico',
@@ -29,6 +31,37 @@ const INPUT_DIRS = [
 ];
 let temp = '';
 let good = '';
+/**
+ * The committed `runs/candidate-manifest.json` records the absolute `inputDir` of whichever checkout
+ * produced it (`/home/user/iips-review-recovered`), because the build records the paths it actually read
+ * from. That makes the committed bytes specific to one directory: built anywhere else, the manifest
+ * differs only in those recorded prefixes, and the test failed for reasons that have nothing to do with
+ * candidate identity.
+ *
+ * The manifest cannot be regenerated to fix this. It is covered by the bundle's own `digests.json`, and
+ * that ledger's SHA-256 is pinned in `build-s4-r3-candidate.ts` as `EVIDENCE_LEDGER_SHA256`. Rewriting
+ * the manifest would break the provenance it is supposed to demonstrate.
+ *
+ * So the comparison is relocated instead of the evidence. Each side contributes the checkout root it was
+ * actually built from, and only that root's absolute prefix is replaced by a fixed token. Every other
+ * byte — `contentDigest`, per-file digests, recorded line and byte counts, issuer order — is still
+ * compared exactly, so a manifest differing anywhere else still fails. The assertions make this
+ * fail-closed: a manifest that records no checkout prefix, or records one we cannot map, is not silently
+ * accepted.
+ */
+const normaliseRecordedPaths = (raw: string, ...roots: readonly string[]): string => {
+  const distinct = [...new Set(roots)].sort((a, b) => b.length - a.length);
+  let seen = 0;
+  let out = raw;
+  for (const root of distinct) {
+    if (root === '' || root === '/') continue;
+    const prefix = `${root}/`;
+    if (out.includes(prefix)) { out = out.split(prefix).join('<repo>/'); seen += 1; }
+  }
+  assert.ok(seen > 0, 'candidate manifest records no checkout-root prefix to normalise');
+  assert.ok(out.includes('<repo>/'), 'candidate manifest normalisation produced no recorded path');
+  return out;
+};
 const sha256 = (raw: Buffer | string): string => createHash('sha256').update(raw).digest('hex');
 function snapshot(root: string): Record<string, string> {
   const out: Record<string, string> = {};
@@ -63,7 +96,10 @@ describe('S4-R3 candidate build — exact identity and package metadata', () => 
     const manifest = JSON.parse(readFileSync(join(dataset, 'manifest.json'), 'utf8')) as { contentDigest: string; files: Record<string, string> };
     assert.equal(manifest.contentDigest, S4_R3_CANDIDATE_DIGEST);
     assert.deepEqual(Object.keys(manifest.files).sort(), [...DATASET_FILE_NAMES].sort());
-    assert.equal(readFileSync(join(dataset, 'manifest.json'), 'utf8'), readFileSync(join(BUNDLE, 'runs/candidate-manifest.json'), 'utf8'));
+    assert.equal(
+      normaliseRecordedPaths(readFileSync(join(dataset, 'manifest.json'), 'utf8'), ROOT),
+      normaliseRecordedPaths(readFileSync(join(BUNDLE, 'runs/candidate-manifest.json'), 'utf8'), ROOT, RECORDED_BUILD_ROOT),
+    );
     for (const name of DATASET_FILE_NAMES) assert.equal(sha256(readFileSync(join(dataset, name))), manifest.files[name]);
     const ledger = JSON.parse(readFileSync(join(good, 'verification/file-digests.json'), 'utf8')) as CandidateLedger;
     assert.equal(ledger.entries.length, 10);

@@ -83,10 +83,25 @@ function drawLimitations(profiles: readonly EngineQualificationProfile[], policy
   return limitations;
 }
 
-function stateOf(requiredUnresolved: number, engineCodes: readonly QualificationCode[]): EngineQualificationState {
+function stateOf(blockingFieldsCount: number, engineCodes: readonly QualificationCode[]): EngineQualificationState {
   const blocking = engineCodes.some((code) => QUALIFICATION_CODE_SEVERITY[code] === 'BLOCKING');
-  if (requiredUnresolved > 0 || blocking) return 'NOT_QUALIFIED';
+  if (blockingFieldsCount > 0 || blocking) return 'NOT_QUALIFIED';
   return 'QUALIFIED';
+}
+
+function isBlockingField(field: FieldQualification): boolean {
+  if (field.requirement === 'REQUIRED') {
+    return field.outcome !== 'RESOLVED' && field.outcome !== 'NOT_APPLICABLE';
+  }
+  if (field.requirement === 'CONDITIONAL') {
+    return (
+      field.outcome !== 'RESOLVED' &&
+      field.outcome !== 'OPTIONAL_ABSENT' &&
+      field.outcome !== 'NOT_APPLICABLE' &&
+      field.outcome !== 'NOT_EVALUATED'
+    );
+  }
+  return false;
 }
 
 /**
@@ -216,9 +231,10 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     if (chosen === null) engineCodes.push('ENGINE_NO_CONSOLIDATED_PERIOD');
     if (crossField.length > 0) engineCodes.push('ENGINE_CROSS_FIELD_VIOLATION');
     const requiredFields = profile.fields.filter((field) => field.requirement === 'REQUIRED');
-    const requiredUnresolved = marked.filter((field) => field.requirement === 'REQUIRED' && field.outcome !== 'RESOLVED').length;
-    if (requiredUnresolved > 0) engineCodes.push('ENGINE_REQUIRED_INPUT_UNRESOLVED');
-    const state = stateOf(requiredUnresolved, engineCodes);
+    const blockingFieldsCount = marked.filter(isBlockingField).length;
+    const requiredResolved = marked.filter((field) => field.requirement === 'REQUIRED' && field.outcome === 'RESOLVED').length;
+    if (blockingFieldsCount > 0) engineCodes.push('ENGINE_REQUIRED_INPUT_UNRESOLVED');
+    const state = stateOf(blockingFieldsCount, engineCodes);
 
     engines.push(
       Object.freeze({
@@ -231,13 +247,14 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
         state,
         codes: Object.freeze([...new Set(engineCodes)]),
         requiredInputs: requiredFields.length,
-        requiredResolved: requiredFields.length - requiredUnresolved,
+        requiredResolved,
         fields: Object.freeze(marked),
       }),
     );
   }
 
   const allFields = engines.flatMap((engine) => engine.fields);
+  const fieldsNotApplicable = allFields.filter((field) => field.outcome === 'NOT_APPLICABLE').length;
   const summary: QualificationSummary = Object.freeze({
     enginesEvaluated: engines.length,
     enginesApplicable: engines.filter((engine) => engine.sectorApplicable).length,
@@ -251,9 +268,17 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     fieldsMissing: allFields.filter((field) => field.outcome === 'MISSING' || field.outcome === 'PERIOD_MISMATCH' || field.outcome === 'SCOPE_MISMATCH' || field.outcome === 'NIL_NOT_ZERO' || field.outcome === 'SELECTOR_UNRESOLVED').length,
     fieldsStale: allFields.filter((field) => field.outcome === 'STALE').length,
     fieldsInvalid: allFields.filter((field) => field.outcome === 'INVALID' || field.outcome === 'DERIVATION_BLOCKED' || field.outcome === 'DERIVATION_NOT_PERMITTED').length,
+    fieldsNotApplicable,
     fieldsNotEvaluated: allFields.filter((field) => field.outcome === 'NOT_EVALUATED').length,
     fieldsOptionalAbsent: allFields.filter((field) => field.outcome === 'OPTIONAL_ABSENT').length,
   });
+
+  const limitations = drawLimitations(profiles, policy);
+  if (fieldsNotApplicable > 0) {
+    limitations.push(
+      'One or more required inputs resolved to NOT_APPLICABLE from closed issuer subSegment rules: no value or zero was fabricated, and W11 refuses v1.0.0 execution wherever omitting an inapplicable field would trigger a v1.0.0 neutral default or runtime error.',
+    );
+  }
 
   return Object.freeze({
     schemaVersion: ISSUER_QUALIFICATION_SCHEMA_VERSION,
@@ -269,7 +294,7 @@ export function qualifyIssuerToEngines(request: QualificationRequest): IssuerEng
     statementScope: chosen?.statementScope ?? null,
     engines: Object.freeze(engines),
     summary,
-    limitations: Object.freeze(drawLimitations(profiles, policy)),
+    limitations: Object.freeze(limitations),
     note:
       'Readiness only: this report states whether each certified engine’s declared inputs are resolvable from governed IID evidence at the evaluated period. It publishes no score, verdict or recommendation, and it does not execute any engine.',
   });

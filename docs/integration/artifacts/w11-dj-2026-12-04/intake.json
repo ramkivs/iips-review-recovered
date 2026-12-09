@@ -1,0 +1,200 @@
+{
+  "workItem": "W11-DJ",
+  "date": "2026-12-04",
+  "protocol": "unmodified W11-DH (HOSP-DOC-INTAKE-V1)",
+  "manifest": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json",
+  "outcome": {
+    "status": "ACCEPTED",
+    "counts": {
+      "received": 1,
+      "accepted": 1,
+      "rejected": 0
+    },
+    "readyForObservation": false,
+    "missingFiscalYears": [
+      "FY2025"
+    ]
+  },
+  "decisions": [
+    {
+      "intakeId": "IHCL-IAR-FY2026",
+      "accepted": true,
+      "observedSha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "observedBytes": 29439451,
+      "findings": [
+        {
+          "code": "DECLARATION_NOT_ATTRIBUTED",
+          "path": "documents.IHCL-IAR-FY2026.declaration.witness",
+          "detail": "no second party witnessed the retrieval; recorded, not required",
+          "severity": "WARN"
+        }
+      ]
+    }
+  ],
+  "issuerFindings": [],
+  "acceptedDocuments": [
+    {
+      "docId": "IHCL-IAR-FY2026",
+      "kind": "ANNUAL_REPORT",
+      "title": "The Indian Hotels Company Limited Integrated Annual Report 2025-26",
+      "publisher": "The Indian Hotels Company Limited",
+      "publishedAt": "2026-05-11",
+      "retrievedAt": "2026-12-04",
+      "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+      "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "bytes": 29439451,
+      "locator": "348 pages; financial statements pp. 217-348"
+    }
+  ],
+  "extractionRequirements": [
+    {
+      "field": "occupancy",
+      "metricId": "HM-005-occupancy",
+      "sourceKinds": [
+        "RESULTS_RELEASE",
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION"
+      ],
+      "extractionPossible": true
+    },
+    {
+      "field": "revpar",
+      "metricId": "HM-007-revpar",
+      "sourceKinds": [
+        "RESULTS_RELEASE",
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION"
+      ],
+      "extractionPossible": true
+    },
+    {
+      "field": "revparGrowth",
+      "metricId": "HM-009-revpar-growth",
+      "sourceKinds": [
+        "RESULTS_RELEASE",
+        "INVESTOR_PRESENTATION"
+      ],
+      "extractionPossible": false
+    },
+    {
+      "field": "gopMargin",
+      "metricId": "HM-008-gop",
+      "sourceKinds": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION"
+      ],
+      "extractionPossible": true
+    },
+    {
+      "field": "ebitdaMargin",
+      "metricId": "HM-011-ebitda-margin",
+      "sourceKinds": [
+        "ANNUAL_REPORT",
+        "REGULATORY_FILING"
+      ],
+      "extractionPossible": true
+    },
+    {
+      "field": "feeMix",
+      "metricId": "HM-010-fee-mix",
+      "sourceKinds": [
+        "SEGMENT_NOTE",
+        "ANNUAL_REPORT"
+      ],
+      "extractionPossible": true
+    },
+    {
+      "field": "demandQualityMix",
+      "metricId": "demand-quality-bands",
+      "sourceKinds": [
+        "SEGMENT_NOTE",
+        "ANNUAL_REPORT"
+      ],
+      "extractionPossible": true
+    },
+    {
+      "field": "debtEbitda",
+      "metricId": "HM-003-leverage",
+      "sourceKinds": [
+        "ANNUAL_REPORT",
+        "REGULATORY_FILING"
+      ],
+      "extractionPossible": true
+    },
+    {
+      "field": "roic",
+      "metricId": "HM-012-roic",
+      "sourceKinds": [
+        "ANNUAL_REPORT",
+        "REGULATORY_FILING"
+      ],
+      "extractionPossible": true
+    }
+  ],
+  "extractionPredictionVersusMeasurement": {
+    "claimedExtractable": 8,
+    "measuredSupplied": 3,
+    "perField": [
+      {
+        "field": "occupancy",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "SUPPLIED"
+      },
+      {
+        "field": "revpar",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "SUPPLIED"
+      },
+      {
+        "field": "revparGrowth",
+        "intakePredictsExtractable": false,
+        "documentActuallySupports": "SUPPLIED"
+      },
+      {
+        "field": "gopMargin",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "NOT_SUPPORTED"
+      },
+      {
+        "field": "ebitdaMargin",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "AMBIGUOUS"
+      },
+      {
+        "field": "feeMix",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "PASSES_BUT_NOT_SUPPLIED"
+      },
+      {
+        "field": "demandQualityMix",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "NOT_SUPPORTED"
+      },
+      {
+        "field": "debtEbitda",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "INCOMPUTABLE"
+      },
+      {
+        "field": "roic",
+        "intakePredictsExtractable": true,
+        "documentActuallySupports": "NOT_SUPPORTED"
+      }
+    ],
+    "conclusion": "document-kind presence is a necessary condition, not a sufficient one. Holding an ANNUAL_REPORT makes gopMargin structurally extractable; it does not make a gross operating profit appear in a filing that never reports one."
+  },
+  "blocker": {
+    "documentAdmitted": true,
+    "issuerAdmitted": true,
+    "blockingCodes": [],
+    "wasRefusedBeforeIdentity": true,
+    "refusedBeforeIdentity": [
+      "LEI_NOT_RECORDED",
+      "IDENTITY_UNVERIFIED"
+    ],
+    "supersededBy": "W11-DJ-IDENTITY-02 — issuer block completed; see docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json",
+    "exactBlocker": "the intake accepts the document; it refuses the issuer because no LEI is recorded and therefore no dated, named identifier verification exists. W11-DH is explicit that \"a name and a ticker are not an identifier\". The filing states a CIN (L74999MH1902PLC000183) and an ISIN (INE053A01029) but no LEI, and the LEI sources are unreachable (W11-DG: 0/3). Supplying an LEI is not possible without inventing one, and inventing one is prohibited.",
+    "secondBlocker": "one fiscal year is present (FY2026); FY2025 is absent, so readyForObservation is false by design",
+    "notDone": "no LEI was fabricated, no identifier verification was back-filled, no validation rule was relaxed"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "fixtures": "capital-markets-validation-fixtures-2.0.0",
+  "version": "2.0.0",
+  "source": "IES-008 v2.0 + PA-B4-NA-02",
+  "note": "Covers PA-B4-NA-02 CM-002 NA renormalization (no neutral 60 fallback), required CM-001, and AMC NA refusal.",
+  "scenarios": [
+    { "id": "FIX-CM2-01", "name": "Healthy Asset Manager", "type": "normal", "expectedVerdict": "Strong Buy", "composite": 84.6 },
+    { "id": "FIX-CM2-02", "name": "Brokerage CM-002 NA -> growth = bandShare(CM-006)", "type": "na", "expectedVerdict": "Accumulate", "composite": 69.5 },
+    { "id": "FIX-CM2-03", "name": "Investment Bank CM-002 NA -> growth = 90", "type": "na", "expectedVerdict": "Buy", "composite": 71 },
+    { "id": "FIX-CM2-04", "name": "AMC CM-002 NA attempt rejected", "type": "guard", "expectedOutcome": "FAILED / 422 na-field-not-permitted-for-subsector" },
+    { "id": "FIX-CM2-05", "name": "Missing CM-001 fails closed (Batch 5 HOLD preserved)", "type": "guard", "expectedOutcome": "FAILED missing-or-invalid required field CM-001" }
+  ]
+}

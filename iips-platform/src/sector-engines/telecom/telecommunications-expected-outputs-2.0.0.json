@@ -1,0 +1,94 @@
+{
+  "basis": "Authoritative telecommunications v2.0.0 expected outputs (IES-016 v2.0 + PA-B4-CAL-051).",
+  "standard": "IES-016",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "contractVersion": "IES-016 v2.0",
+  "expected": [
+    {
+      "providerId": "TL-001",
+      "composite": 63.8,
+      "verdict": "Watch",
+      "pillars": {
+        "quality": 68.4,
+        "growth": 68.4,
+        "risk": 45.36,
+        "profitability": 68.4,
+        "capitalEfficiency": 68.4,
+        "valuation": 68.4
+      },
+      "overrides": ["leverage-alert"],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "TL-002",
+      "composite": 81.7,
+      "verdict": "Strong Buy",
+      "pillars": {
+        "quality": 90,
+        "growth": 90,
+        "risk": 81,
+        "profitability": 68.4,
+        "capitalEfficiency": 68.4,
+        "valuation": 90
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "TL-003",
+      "composite": 76,
+      "verdict": "Buy",
+      "pillars": {
+        "quality": 68.4,
+        "growth": 68.4,
+        "risk": 90,
+        "profitability": 79.2,
+        "capitalEfficiency": 68.4,
+        "valuation": 79.2
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "TL-004",
+      "composite": 63.8,
+      "verdict": "Watch",
+      "pillars": {
+        "quality": 68.4,
+        "growth": 68.4,
+        "risk": 45.36,
+        "profitability": 68.4,
+        "capitalEfficiency": 68.4,
+        "valuation": 68.4
+      },
+      "overrides": ["leverage-alert"],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "TL-005",
+      "composite": 71,
+      "verdict": "Avoid",
+      "pillars": {
+        "quality": 68.4,
+        "growth": 68.4,
+        "risk": 81.36,
+        "profitability": 68.4,
+        "capitalEfficiency": 68.4,
+        "valuation": 68.4
+      },
+      "overrides": ["governance-failure"],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    }
+  ]
+}

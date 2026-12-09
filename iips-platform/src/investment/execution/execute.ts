@@ -15,7 +15,7 @@
  */
 import { EngineApiAdapter } from '../../integration/EngineApiAdapter';
 import type { DatasetContent } from '../fundamentals/types';
-import { TRACKED_ENGINE_PROFILES, canonicalJson } from '../qualification';
+import { TRACKED_ENGINE_PROFILES, canonicalJson, mappingTotals } from '../qualification';
 import { datasetContentDigest, isValidIsoDate, prepareEngineExecution, sha256 } from './inputs';
 import type {
   EngineExecutionOutcome,
@@ -268,10 +268,11 @@ export function executeIssuerEngine(request: {
   return { record, refusal: null };
 }
 
+const MAPPING_TOTALS = mappingTotals();
 const LIMITATIONS: readonly string[] = Object.freeze([
   'An executed engine produces the frozen engine’s own verdict and composite. IRR adds no score, rank, recommendation or issuer approval, and a refusal never carries one.',
   'Only fields whose W10 qualification outcome is RESOLVED reach an engine. Unmapped, conflicting, missing, stale, invalid and unauthorised inputs are omitted and reported, never substituted.',
-  'The W10 finding that 62 required inputs lack authorised sources is preserved: twelve of the thirteen engines cannot be qualified today, so they cannot execute.',
+  `The W10 finding that ${MAPPING_TOTALS.required - MAPPING_TOTALS.requiredMappedOrDerived} required inputs lack authorised sources is preserved: ${MAPPING_TOTALS.engines - MAPPING_TOTALS.enginesWithNoStructuralBlocker} of the ${MAPPING_TOTALS.engines} engines cannot be qualified today, so they cannot execute.`,
   'The portfolio revision, read source and observation time are the caller’s governed read. This module does not re-read, re-stamp or repair them.',
   'The content digest is computed over the dataset actually read; the governed manifest digest is recorded separately and is not recomputed here.',
   'No engine is executed for an issuer whose identity was not resolved from governed evidence. A symbol, a company name or an IPD company reference is never an identity.',

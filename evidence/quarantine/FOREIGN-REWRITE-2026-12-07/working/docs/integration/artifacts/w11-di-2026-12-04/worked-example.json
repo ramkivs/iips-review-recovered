@@ -1,0 +1,874 @@
+{
+  "workItem": "W11-DI",
+  "date": "2026-12-04",
+  "purpose": "executable proof that the extraction protocol and the sealing procedure run end to end, on a document that can never count as evidence",
+  "document": {
+    "docId": "ST-PAGINATED-AR-FY2026",
+    "archivePath": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/archive/synthetic-paginated-annual-report.txt",
+    "sha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+    "bytes": 1216,
+    "pages": 3,
+    "synthetic": true
+  },
+  "extractions": [
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-01-OCCUPANCY",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "occupancy",
+      "method": "DERIVED",
+      "page": 12,
+      "locator": "computed from page 12 room statistics",
+      "quote": "Segment performance — owned and managed hotels (synthetic)",
+      "printedValue": "74.0",
+      "unit": "PERCENT",
+      "value": 74,
+      "derivation": {
+        "formula": "occupancy = roomNightsSold ÷ roomNightsAvailable × 100",
+        "terms": [
+          {
+            "term": "roomNightsSold",
+            "printedValue": "270,100",
+            "unit": "COUNT",
+            "page": 12,
+            "locator": "page 12, room statistics",
+            "quote": "Room-nights sold ............................ 270,100"
+          },
+          {
+            "term": "roomNightsAvailable",
+            "printedValue": "365,000",
+            "unit": "COUNT",
+            "page": 12,
+            "locator": "page 12, room statistics",
+            "quote": "Room-nights available ....................... 365,000"
+          }
+        ]
+      },
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-02-REVPAR",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "revpar",
+      "method": "DERIVED",
+      "page": 12,
+      "locator": "computed from page 12 rooms revenue and room-nights",
+      "quote": "Segment performance — owned and managed hotels (synthetic)",
+      "printedValue": "5400",
+      "unit": "INR",
+      "value": 5400,
+      "derivation": {
+        "formula": "revpar = roomRevenue ÷ roomNightsAvailable",
+        "terms": [
+          {
+            "term": "roomRevenue",
+            "printedValue": "1,971,000,000",
+            "unit": "INR",
+            "page": 12,
+            "locator": "page 12, rooms revenue",
+            "quote": "Rooms revenue (INR) ......................... 1,971,000,000"
+          },
+          {
+            "term": "roomNightsAvailable",
+            "printedValue": "365,000",
+            "unit": "COUNT",
+            "page": 12,
+            "locator": "page 12, room statistics",
+            "quote": "Room-nights available ....................... 365,000"
+          }
+        ]
+      },
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-03-REVPAR-GROWTH",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "revparGrowth",
+      "method": "DIRECT",
+      "page": 14,
+      "locator": "page 14, key performance indicators",
+      "quote": "RevPAR growth year on year .................. 9.5%",
+      "printedValue": "9.5",
+      "unit": "PERCENT",
+      "value": 9.5,
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-04-GOP-MARGIN",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "gopMargin",
+      "method": "DERIVED",
+      "page": 13,
+      "locator": "computed from page 13 GOP and total revenue",
+      "quote": "Consolidated statement of profit and loss (synthetic), year ended 31 March 2026",
+      "printedValue": "28",
+      "unit": "PERCENT",
+      "value": 28,
+      "derivation": {
+        "formula": "gopMargin = grossOperatingProfit ÷ totalRevenue × 100",
+        "terms": [
+          {
+            "term": "grossOperatingProfit",
+            "printedValue": "2,800,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, GOP line",
+            "quote": "Gross operating profit (INR) ................ 2,800,000,000"
+          },
+          {
+            "term": "totalRevenue",
+            "printedValue": "10,000,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, statement of profit and loss",
+            "quote": "Total revenue (INR) ......................... 10,000,000,000"
+          }
+        ]
+      },
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-05-EBITDA-MARGIN",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "page": 13,
+      "locator": "computed from page 13 EBITDA and total revenue",
+      "quote": "Consolidated statement of profit and loss (synthetic), year ended 31 March 2026",
+      "printedValue": "26",
+      "unit": "PERCENT",
+      "value": 26,
+      "derivation": {
+        "formula": "ebitdaMargin = ebitda ÷ totalRevenue × 100",
+        "terms": [
+          {
+            "term": "ebitda",
+            "printedValue": "2,600,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, EBITDA line",
+            "quote": "Hotel EBITDA (INR) .......................... 2,600,000,000"
+          },
+          {
+            "term": "totalRevenue",
+            "printedValue": "10,000,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, statement of profit and loss",
+            "quote": "Total revenue (INR) ......................... 10,000,000,000"
+          }
+        ]
+      },
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-06-FEE-MIX",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "page": 13,
+      "locator": "computed from page 13 fee-based revenue and total revenue",
+      "quote": "Consolidated statement of profit and loss (synthetic), year ended 31 March 2026",
+      "printedValue": "32",
+      "unit": "PERCENT",
+      "value": 32,
+      "derivation": {
+        "formula": "feeMix = feeBasedRevenue ÷ totalRevenue × 100",
+        "terms": [
+          {
+            "term": "feeBasedRevenue",
+            "printedValue": "3,200,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, fee-based revenue line",
+            "quote": "Fee-based revenue (INR) ..................... 3,200,000,000"
+          },
+          {
+            "term": "totalRevenue",
+            "printedValue": "10,000,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, statement of profit and loss",
+            "quote": "Total revenue (INR) ......................... 10,000,000,000"
+          }
+        ]
+      },
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-07-DEMAND-QUALITY",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "demandQualityMix",
+      "method": "DIRECT",
+      "page": 14,
+      "locator": "page 14, key performance indicators",
+      "quote": "Demand quality mix (contracted share) ....... 66%",
+      "printedValue": "66",
+      "unit": "PERCENT",
+      "value": 66,
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-08-DEBT-EBITDA",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "page": 13,
+      "locator": "computed from page 13 net debt and EBITDA",
+      "quote": "Consolidated statement of profit and loss (synthetic), year ended 31 March 2026",
+      "printedValue": "2.8",
+      "unit": "TIMES",
+      "value": 2.8,
+      "derivation": {
+        "formula": "debtEbitda = netDebt ÷ ebitda",
+        "terms": [
+          {
+            "term": "netDebt",
+            "printedValue": "7,280,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, net debt line",
+            "quote": "Net debt (INR) .............................. 7,280,000,000"
+          },
+          {
+            "term": "ebitda",
+            "printedValue": "2,600,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, EBITDA line",
+            "quote": "Hotel EBITDA (INR) .......................... 2,600,000,000"
+          }
+        ]
+      },
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    },
+    {
+      "schema": "HOSP-EXT-V1",
+      "extractionId": "EX-09-ROIC",
+      "docId": "ST-PAGINATED-AR-FY2026",
+      "documentSha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+      "field": "roic",
+      "method": "DERIVED",
+      "page": 13,
+      "locator": "computed from page 13 NOPAT and invested capital",
+      "quote": "Consolidated statement of profit and loss (synthetic), year ended 31 March 2026",
+      "printedValue": "11.4",
+      "unit": "PERCENT",
+      "value": 11.4,
+      "derivation": {
+        "formula": "roic = nopat ÷ investedCapital × 100",
+        "terms": [
+          {
+            "term": "nopat",
+            "printedValue": "1,140,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, NOPAT line",
+            "quote": "NOPAT (INR) ................................. 1,140,000,000"
+          },
+          {
+            "term": "investedCapital",
+            "printedValue": "10,000,000,000",
+            "unit": "INR",
+            "page": 13,
+            "locator": "page 13, invested capital line",
+            "quote": "Invested capital (INR) ...................... 10,000,000,000"
+          }
+        ]
+      },
+      "extractedBy": "W11-DI worked example (synthetic)",
+      "extractedAt": "2026-12-04",
+      "synthetic": true
+    }
+  ],
+  "extractionFindings": [
+    {
+      "extractionId": "EX-01-OCCUPANCY",
+      "field": "occupancy",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-01-OCCUPANCY",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-02-REVPAR",
+      "field": "revpar",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-02-REVPAR",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-03-REVPAR-GROWTH",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-04-GOP-MARGIN",
+      "field": "gopMargin",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-04-GOP-MARGIN",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-05-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-05-EBITDA-MARGIN",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-06-FEE-MIX",
+      "field": "feeMix",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-06-FEE-MIX",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-07-DEMAND-QUALITY",
+      "field": "demandQualityMix",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-07-DEMAND-QUALITY",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-08-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-08-DEBT-EBITDA",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    },
+    {
+      "extractionId": "EX-09-ROIC",
+      "field": "roic",
+      "findings": [
+        {
+          "code": "SYNTHETIC_SOURCE",
+          "extractionId": "EX-09-ROIC",
+          "detail": "an extraction from the self-test corpus can prove the protocol but may never enter the evidence",
+          "severity": "REJECT"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total": 9,
+    "direct": 2,
+    "derived": 7,
+    "fields": [
+      "debtEbitda",
+      "demandQualityMix",
+      "ebitdaMargin",
+      "feeMix",
+      "gopMargin",
+      "occupancy",
+      "revpar",
+      "revparGrowth",
+      "roic"
+    ],
+    "pages": [
+      12,
+      13,
+      14
+    ],
+    "documents": [
+      "ST-PAGINATED-AR-FY2026"
+    ]
+  },
+  "seal": {
+    "schema": "HOSP-OBS-SEAL-V1",
+    "recordId": "ST-SEALED-OWNED-FY2026",
+    "sealedAt": "2026-12-04",
+    "sealedBy": "W11-DI worked example (synthetic)",
+    "documentSetDigest": "3b405b57b06ce4491b44f846801561b12b48a0cfa0e46c431fe0179c3b2799db",
+    "extractionSetDigest": "908cd7834b965c33e762d9909b8de4f5b725cd890cdcd5684c6ec31c4bcee46f",
+    "recordDigest": "13638a5d2aa3b5dd302f2cb7f2ee497913f32174d1f784470037b47c721cec38",
+    "provenanceDigest": "53fbd1cb85603dcdc2a81d707ab49cefc92a54aabc182096e3801a75a825160b",
+    "extractions": 9,
+    "derived": 7,
+    "direct": 2,
+    "quotesVerified": 9,
+    "quotesUnverified": 0,
+    "synthetic": true
+  },
+  "record": {
+    "schema": "HOSP-OBS-V1",
+    "recordId": "ST-SEALED-OWNED-FY2026",
+    "engineId": "sector.hospitality",
+    "engineVersion": "3.0.0",
+    "calibrationDigest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4",
+    "issuer": {
+      "lei": "SYNTHETICFIXTURE0001",
+      "issuerId": "FIXTURE-W11-DI",
+      "legalName": "Synthetic Fixture Issuer (not a real company)",
+      "sector": "Hospitality",
+      "subSegment": "fixture",
+      "businessModel": "owned",
+      "reportingCurrency": "INR",
+      "identitySourceRef": {
+        "kind": "FILING",
+        "ref": "ST-PAGINATED-AR-FY2026"
+      },
+      "identityVerifiedAt": "2026-12-04",
+      "identityVerifiedBy": "W11-DI worked example (synthetic)"
+    },
+    "period": {
+      "fiscalYear": "FY2026",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "periodEndKind": "MONTH_END",
+      "months": 12,
+      "basis": "AS_FILED",
+      "filingRef": "ST-PAGINATED-AR-FY2026"
+    },
+    "documents": [
+      {
+        "docId": "ST-PAGINATED-AR-FY2026",
+        "kind": "ANNUAL_REPORT",
+        "title": "Synthetic paginated annual report (self-test)",
+        "publisher": "IIPS self-test corpus",
+        "publishedAt": "2026-06-30",
+        "retrievedAt": "2026-12-04",
+        "archivePath": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/archive/synthetic-paginated-annual-report.txt",
+        "sha256": "63db262e50f97afc5b196588fbed749be4a49fd78238e617632844088ff14fe1",
+        "bytes": 1216,
+        "locator": "synthetic pages 12–14"
+      }
+    ],
+    "inputs": [
+      {
+        "field": "occupancy",
+        "metricId": "HM-005-occupancy",
+        "unit": "%",
+        "observation": {
+          "value": 74,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 12 · computed from page 12 room statistics"
+        },
+        "derivation": {
+          "formula": "occupancy = roomNightsSold ÷ roomNightsAvailable × 100",
+          "terms": [
+            {
+              "field": "roomNightsSold",
+              "value": 270100,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            },
+            {
+              "field": "roomNightsAvailable",
+              "value": 365000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            }
+          ]
+        }
+      },
+      {
+        "field": "revpar",
+        "metricId": "HM-007-revpar",
+        "unit": "INR/room",
+        "observation": {
+          "value": 5400,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 12 · computed from page 12 rooms revenue and room-nights"
+        },
+        "derivation": {
+          "formula": "revpar = roomRevenue ÷ roomNightsAvailable",
+          "terms": [
+            {
+              "field": "roomRevenue",
+              "value": 1971000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            },
+            {
+              "field": "roomNightsAvailable",
+              "value": 365000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            }
+          ]
+        }
+      },
+      {
+        "field": "revparGrowth",
+        "metricId": "HM-009-revpar-growth",
+        "unit": "%",
+        "observation": {
+          "value": 9.5,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 14 · page 14, key performance indicators"
+        }
+      },
+      {
+        "field": "gopMargin",
+        "metricId": "HM-008-gop",
+        "unit": "%",
+        "observation": {
+          "value": 28,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 13 · computed from page 13 GOP and total revenue"
+        },
+        "derivation": {
+          "formula": "gopMargin = grossOperatingProfit ÷ totalRevenue × 100",
+          "terms": [
+            {
+              "field": "grossOperatingProfit",
+              "value": 2800000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            },
+            {
+              "field": "totalRevenue",
+              "value": 10000000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            }
+          ]
+        }
+      },
+      {
+        "field": "ebitdaMargin",
+        "metricId": "HM-011-ebitda-margin",
+        "unit": "%",
+        "observation": {
+          "value": 26,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 13 · computed from page 13 EBITDA and total revenue"
+        },
+        "derivation": {
+          "formula": "ebitdaMargin = ebitda ÷ totalRevenue × 100",
+          "terms": [
+            {
+              "field": "ebitda",
+              "value": 2600000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            },
+            {
+              "field": "totalRevenue",
+              "value": 10000000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            }
+          ]
+        }
+      },
+      {
+        "field": "feeMix",
+        "metricId": "HM-010-fee-mix",
+        "unit": "%",
+        "observation": {
+          "value": 32,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 13 · computed from page 13 fee-based revenue and total revenue"
+        },
+        "derivation": {
+          "formula": "feeMix = feeBasedRevenue ÷ totalRevenue × 100",
+          "terms": [
+            {
+              "field": "feeBasedRevenue",
+              "value": 3200000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            },
+            {
+              "field": "totalRevenue",
+              "value": 10000000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            }
+          ]
+        }
+      },
+      {
+        "field": "demandQualityMix",
+        "metricId": "demand-quality-bands",
+        "unit": "%",
+        "observation": {
+          "value": 66,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 14 · page 14, key performance indicators"
+        }
+      },
+      {
+        "field": "debtEbitda",
+        "metricId": "HM-003-leverage",
+        "unit": "x",
+        "observation": {
+          "value": 2.8,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 13 · computed from page 13 net debt and EBITDA"
+        },
+        "derivation": {
+          "formula": "debtEbitda = netDebt ÷ ebitda",
+          "terms": [
+            {
+              "field": "netDebt",
+              "value": 7280000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            },
+            {
+              "field": "ebitda",
+              "value": 2600000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            }
+          ]
+        }
+      },
+      {
+        "field": "roic",
+        "metricId": "HM-012-roic",
+        "unit": "%",
+        "observation": {
+          "value": 11.4,
+          "presence": "PRESENT",
+          "source": {
+            "kind": "FILING",
+            "ref": "ST-PAGINATED-AR-FY2026"
+          },
+          "periodEnd": "2026-03-31",
+          "filingRef": "ST-PAGINATED-AR-FY2026",
+          "note": "page 13 · computed from page 13 NOPAT and invested capital"
+        },
+        "derivation": {
+          "formula": "roic = nopat ÷ investedCapital × 100",
+          "terms": [
+            {
+              "field": "nopat",
+              "value": 1140000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            },
+            {
+              "field": "investedCapital",
+              "value": 10000000000,
+              "docRef": "ST-PAGINATED-AR-FY2026"
+            }
+          ]
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "field": "occupancy",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "derived extraction EX-01-OCCUPANCY"
+      },
+      {
+        "field": "revpar",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "derived extraction EX-02-REVPAR"
+      },
+      {
+        "field": "revparGrowth",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "direct extraction EX-03-REVPAR-GROWTH"
+      },
+      {
+        "field": "gopMargin",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "derived extraction EX-04-GOP-MARGIN"
+      },
+      {
+        "field": "ebitdaMargin",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "derived extraction EX-05-EBITDA-MARGIN"
+      },
+      {
+        "field": "feeMix",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "derived extraction EX-06-FEE-MIX"
+      },
+      {
+        "field": "demandQualityMix",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "direct extraction EX-07-DEMAND-QUALITY"
+      },
+      {
+        "field": "debtEbitda",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "derived extraction EX-08-DEBT-EBITDA"
+      },
+      {
+        "field": "roic",
+        "presence": "PRESENT",
+        "reason": null,
+        "note": "derived extraction EX-09-ROIC"
+      }
+    ],
+    "synthetic": true,
+    "outputs": {
+      "pillars": {
+        "occupancy": 75,
+        "demandRevpar": 75,
+        "growth": 75,
+        "profitability": 75,
+        "earningsQuality": 75,
+        "capitalRisk": 75
+      },
+      "composite": 75,
+      "notApplicable": [],
+      "verdict": "Buy",
+      "qualifiedVerdict": "Buy",
+      "coverage": {
+        "present": 9,
+        "required": 9,
+        "ratio": 1,
+        "missingFields": []
+      },
+      "absences": [],
+      "inputDigest": "1a891bf620e3c329be59fcfa12cfa8b1939e4a8338ac4a541519eacc833f54e9"
+    },
+    "audit": {
+      "sampled": false,
+      "status": "NOT_SAMPLED",
+      "auditedAt": null,
+      "auditedBy": null,
+      "agreementPercent": null,
+      "findings": []
+    },
+    "digest": "13638a5d2aa3b5dd302f2cb7f2ee497913f32174d1f784470037b47c721cec38"
+  },
+  "validation": {
+    "admissible": false,
+    "issues": [
+      {
+        "code": "SYNTHETIC_RECORD",
+        "path": "synthetic",
+        "detail": "a self-test fixture may prove the mechanism but may never enter the evidence"
+      }
+    ],
+    "synthetic": true
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "findings": []
+  },
+  "determination": {
+    "mechanismWorks": true,
+    "countsAsEvidence": false,
+    "reason": "the source document is a synthetic self-test fixture; validateObservation rejects the record with SYNTHETIC_RECORD and nothing else, which is exactly the intended result",
+    "admissibleObservationsAdded": 0
+  },
+  "digest": "0c8cc0f4707e082c905b0c9395a991de8c3b50411625a0fd6cbd68fb223f6669"
+}

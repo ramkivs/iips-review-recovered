@@ -3,7 +3,7 @@
  * IID-0 — fundamentals ingestion CLI (file in, files out).
  *
  *   tsx src/investment/cli/ingest.ts --input <dir> --dataset-dir <dir> [--now <iso>] [--allow-errors] \
- *     [--dataset-schema <IIPS_INVESTMENT_FUNDAMENTALS_V1|IIPS_INVESTMENT_FUNDAMENTALS_V2>] \
+ *     [--dataset-schema <IIPS_INVESTMENT_FUNDAMENTALS_V1|...|IIPS_INVESTMENT_FUNDAMENTALS_V5>] \
  *     [--authorization-record <file>]...
  *
  * `--input` may be REPEATED, once per bundle, to assemble several bundles into one dataset in a single run

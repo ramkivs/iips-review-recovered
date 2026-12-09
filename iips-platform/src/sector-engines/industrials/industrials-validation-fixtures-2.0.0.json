@@ -1,0 +1,12 @@
+{
+  "fixtures": "industrials-validation-fixtures-2.0.0",
+  "standard": "IES-014",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "note": "Validates PA-B4-NA-04 backlog NA on transportation without NaN poisoning, aftermarketShare exclusion, closed 6-segment enum, and archetype isolation.",
+  "scenarios": [
+    { "id": "IND2-01", "provider": "IN-003", "scenario": "Transportation backlog NOT_APPLICABLE renormalizes growth IM-010+IM-002 ÷ 0.60 = 75 (no NaN)", "expectedVerdict": "Buy", "composite": 70 },
+    { "id": "IND2-02", "provider": "IN-005", "scenario": "Electrical-equipment + distributor archetype keeps backlog mandatory and isolated from subsegment", "expectedVerdict": "Buy", "composite": 75.3 },
+    { "id": "IND2-03", "provider": null, "scenario": "Reject aftermarketShare NA in v2.0.0; reject distributor/logistics subsegment; reject backlog NA on IN-005", "expectedOutcome": "FAILED / 422" }
+  ]
+}

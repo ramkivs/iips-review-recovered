@@ -1,0 +1,236 @@
+{
+  "appliedChanges": [
+    "Revision 9 ADDS the three Insurance v3.0.0 files and nothing else: 21 pinned A-only files become 24 — the first membership change since Revision 6",
+    "no Revision 8 pin is re-pinned; the Revision 8 artifact remains frozen at docs/integration/artifacts/w11-en-2026-12-08/",
+    "sector.insurance::IM-007 moves UNMAPPED -> MAPPED on IM_EXPENSE_RATIO_PCT; the metric already existed and its declaration is unchanged",
+    "sector.insurance now has zero blocked REQUIRED inputs, joining the structurally clean set: a mapping statement, not a qualification claim",
+    "certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION"
+  ],
+  "barrels": 0,
+  "baseline": "5ca181c7564a063a01265efdfdc5996563888d49",
+  "date": "2026-12-04",
+  "digest": "20c1240f992983ec60e543ff1b0ebdddc12095c52c04fe659d00661a0d680e41",
+  "entries": [
+    {
+      "bytes": 5148,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3.ts",
+      "role": "W11-DS / G-3.Capital-Markets loader: asserts the PA-W11-SCORE-02 ladder and the PA-B4-NA-02 enumeration at load",
+      "sha256": "399e4739cdc8d5bccf2b24f62f570255ffddde0610f0148ccf3813464805e920",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6964,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json",
+      "role": "W11-DS / G-3.Capital-Markets calibration declaration: the approved CM-001 level bands",
+      "sha256": "2dede8c6f22cf2a23bfd4967e6e7deee32ecec955fbff6f034136aae7765a0bb",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 12641,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts",
+      "role": "W11-DS / G-3.Capital-Markets: CM-001 level ladder replaces the defective bandShare; every other row preserved",
+      "sha256": "0638684dd88bd25f80e36498d8be50907568633165a1f2a480eb3e44f73c4bb5",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 2104,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts",
+      "role": "typed loader for the additive 3.0.0 profile",
+      "sha256": "b5d5cb170ee9101e97015df668006f0074bc57ec10b3d604c9c01960cf3b6b07",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6102,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json",
+      "role": "CM-005-roic band family; W11-DD / CM-R4 ratification block",
+      "sha256": "f232d9d05c93d33127fc1ad69df66e742c459fb1de5cb85a5a0706fe5f2411f9",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6639,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts",
+      "role": "PA 034 return-scale ROIC (CM-005); PA 029/031 inputs read through the existing families",
+      "sha256": "6fed9ab7493f052589fdd32097524da2d618c8faeff995641469efd6d5f8e8ea",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 7078,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts",
+      "role": "W11-EL / W11-EN / G-3.Energy loader: fails if EM-ROCE, EM-EV-EBITDA or EM-FCF-YIELD is absent, or if any collapses onto the family it was split from",
+      "sha256": "d5fa4b239594012b01be0fe8515980800299e6edccc4fa0f0feb06a237479711",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6135,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json",
+      "role": "W11-EL / W11-EN / G-3.Energy calibration declaration: EM-ROCE and EM-EV-EBITDA (PA-W11-SCORE-05) plus EM-FCF-YIELD (PA-PH-A-03 9.1(7)), all six v2.0.0 families byte-identical",
+      "sha256": "82a099325b313582c9b6a84b0f39a7b95550071b6e6ba59543dbcfb048ca685a",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 13562,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts",
+      "role": "W11-EL / G-3.Energy: roce banded on EM-ROCE, evEbitda on EM-EV-EBITDA; W11-EN bands fcfYield on EM-FCF-YIELD; production-growth and leverage families keep their own rows",
+      "sha256": "93edb21f9f4022ce33b74cd423caa3e1d5138b2bb6c048fbf794f0770b030dd2",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 3056,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts",
+      "role": "W11-DD / HC-R3 typed loader for the healthcare 3.0.0 profile",
+      "sha256": "5093ee09b5adc8acf9cdd358e90dfa0c53baa430b1211d47f5b63928d435ad65",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 3327,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json",
+      "role": "W11-DD / HC-R3 healthcare calibration declaration: bands, weights, posture, PA-W11-SCORE-01 ratification",
+      "sha256": "ec229f36d9e7dbed4f9cf8b96a501ff3ade9f3971ecac6c02591bdec2abff53c",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6374,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts",
+      "role": "PA 008 single read of HC-007, PA 009 scoped HC-012; W11-DD made the bands data-driven",
+      "sha256": "16411cba58808630496d3d6d5622d953e82429492fa0309457f76829df280ec0",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 2201,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts",
+      "role": "typed loader for the additive 3.0.0 profile",
+      "sha256": "9fac357bc49600a4e1b245cb7453a1fa128d69221cf45d1df36673cbaa65ec87",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 5928,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json",
+      "role": "HM-011 / HM-012 band families; W11-DD / HM-R1 ratification block",
+      "sha256": "7b8b8ad5d34b836e0fafee39c7d12dc64406b357f3b8916db0d7d4dd9b8849c8",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6803,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts",
+      "role": "PA 014 undoubled EBITDA margin (HM-011), PA 017 return-scale ROIC (HM-012)",
+      "sha256": "985d5cc6a80a41960a2ccdfaa91032babe1bbd12a6ec26d29450282a0320c9b9",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 5745,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts",
+      "role": "W11-EQ / G-3.Insurance loader: fails if the IM-007 family is absent, not four bands, or not four distinct scores; refuses a live-qualifiable or certified governance block",
+      "sha256": "217b05ef8f64f8be1374165370c7a5697da270fe6050ee9de94a50143c25e9c6",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 2443,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json",
+      "role": "W11-EQ / G-3.Insurance calibration declaration: the IM-007 descending family (<15:90, 15-<20:75, 20-<30:60, >=30:40) and PA-W11-SCORE-07 in governance.authority",
+      "sha256": "8534f8229c6c3fe56e28311c59ab306032e728a8defed64da031d1679808aa71",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 13487,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV3.ts",
+      "role": "W11-EQ / G-3.Insurance: IM-007 banded on the dedicated IM-007 family (PA-W11-SCORE-07); the other four pillars and every frozen ladder reproduced from v2.0.0, the paired non-life NA guard unchanged",
+      "sha256": "7bdd795b20241d1d4fc148dc50553d89ea1da5ddcd1f55e2cbdbe3a93a44c99b",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 3747,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts",
+      "role": "W11-DO / G-3.Materials typed loader; refuses a metric declared both flat and per-subsegment",
+      "sha256": "94c662af426396d2699e55ac503516c67b6b4db3849648df371207fb9560e0af",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6849,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json",
+      "role": "W11-DO / G-3.Materials calibration declaration: the two approved ladders, v2.0.0 weights preserved",
+      "sha256": "0a88389387e19c86377d7f7acc89fa6708eec722400155b1a43a09406917aa14",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 14987,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts",
+      "role": "W11-DO / G-3.Materials: PA-PH-A-06 §12.1 MM-004 cyclical ROCE ladder and MM-008 subsegment EV/EBITDA ladders",
+      "sha256": "fcd99033fe7f5fa04816bf0333960dcd34f28890a36c56af6181e1c883359f7d",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 4880,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts",
+      "role": "W11-ED / G-3.Utilities loader: fails if UM-PE-RATIO or UM-003-leverage is absent, or if the two collapse into one ladder",
+      "sha256": "a1ffba7c60cb952b91906bdf2fd99a0bb1c73c3499d10ca59630109b9da8d29d",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 16006,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts",
+      "role": "W11-ED / G-3.Utilities: peRatio banded on UM-PE-RATIO; debtEbitda keeps UM-003-leverage; multi-utility saidi fail-closed",
+      "sha256": "dc81e4a8c3229fe4e07fea9386835bd6f714d18251f2a5dc963dd886681d08fb",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 4905,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json",
+      "role": "W11-ED / G-3.Utilities calibration declaration: the approved descending UM-PE-RATIO ladder, every v2.0.0 family preserved",
+      "sha256": "9879692065536026e1d8aadd86e4d2a49c7af05c45a3f7d81fc65319ba2421db",
+      "statusSinceBaseline": "A"
+    }
+  ],
+  "introducedBy": "627b84f",
+  "manifestId": "PA-W11-A13-V3-MANIFEST",
+  "notProposed": [
+    "no indexV3.ts barrel (zero barrels, as in Revisions 1-8 and Batch 4 Choice 2a)",
+    "no v1.0.0 or v2.0.0 engine, calibration, golden, expected-output or validation fixture edit: both generations keep `100 - min(100, 2x)` for IM-007 byte-identically",
+    "no second Insurance G-3 row: IM-001, IM-002, IM-003/IM-004, IM-005, IM-006 and IM-008 are unchanged, and the paired non-life NOT_APPLICABLE guard is untouched",
+    "no edit to IM_EXPENSE_RATIO_PCT and no change to its (null, null) range: D-9 policy keeps an unapproved band set null, and the metric declaration is not rewritten to record this generation",
+    "no allowClosingBalanceRatioDerivations flip: the default stays false and the CLOSING_BALANCE_DENOMINATOR gate refuses until policy enables it",
+    "no energy, materials, utilities, capital-markets, telecom, consumer, healthcare, hospitality or auto v3.0.0 work",
+    "no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false"
+  ],
+  "ratification": {
+    "authority": "PHASEA-IMPL-G3-INSURANCE-IM007-V3 (implementation grant, 2026-12-08) admits one row only. Unlike its G-3 siblings, the numbers here come from a SEPARATE decision: PA-PH-A-07 13.1(3) approves the formula and the IRDAI Total EoM basis but enumerates no boundary and no score, and its Numeric Scope Limit forbids inferring either. The four boundaries and four scores are enumerated by PA-W11-SCORE-07 (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08). PA-PH-A-07 13.2 withholds implementation authority; this grant supplies only that. The repository holds the instruction, not a signature image.",
+    "instrument": "PA-W11-SCORE-01",
+    "ratifiedAt": "2026-12-04",
+    "ratifier": "Principal / Program Authority (Ramki)"
+  },
+  "revision": 9,
+  "stage": {
+    "stage1Proposed": true,
+    "stage2Approved": true
+  },
+  "status": "RATIFIED — STAGE 2 RECORDED",
+  "supersedes": {
+    "digest": "186a53294929fa8d8faa436b0be04eae7b12fee09661b7a9bc9ba51402ecd71f",
+    "path": "docs/integration/artifacts/w11-en-2026-12-08/v3-a13-pin-manifest-rev8.json",
+    "workItem": "W11-EN"
+  },
+  "workItem": "W11-EQ"
+}

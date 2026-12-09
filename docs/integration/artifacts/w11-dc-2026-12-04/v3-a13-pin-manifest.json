@@ -1,0 +1,78 @@
+{
+  "barrels": 0,
+  "baseline": "5ca181c7564a063a01265efdfdc5996563888d49",
+  "date": "2026-12-04",
+  "digest": "efac5e8389e33b5f1677b04ab7aaed0d85043efd88c492525278d7a658d8ac40",
+  "entries": [
+    {
+      "bytes": 1621,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts",
+      "role": "typed loader for the additive 3.0.0 profile",
+      "sha256": "ce36a47c6c78c9d2b6316fc83ce961f52abcda15f95dc4c40deaffd7aeaffa1b"
+    },
+    {
+      "bytes": 5081,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json",
+      "role": "CM-005-roic band family; PENDING_VERIFICATION, liveQualificationAllowed false",
+      "sha256": "8ef5005dcd85f0aed1ef49b4cd8c978f82868d3d1787ead4bef4cdf0c92b895a"
+    },
+    {
+      "bytes": 5511,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts",
+      "role": "PA 034 return-scale ROIC (CM-005); PA 029/031 inputs read through the existing families",
+      "sha256": "6ab81d060437e3cc9f4527a7a46e447453e32ae09f819c25fd03d3d1fd741c9b"
+    },
+    {
+      "bytes": 5243,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts",
+      "role": "PA 008 single read of HC-007, PA 009 scoped HC-012, NOT_APPLICABLE renormalisation",
+      "sha256": "20640470d1c270db5b6dabfb254f6b5971637e72964ae999dee59f3702653872"
+    },
+    {
+      "bytes": 1718,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts",
+      "role": "typed loader for the additive 3.0.0 profile",
+      "sha256": "0b423ef2c300ec6b66c4b63a1d492399548fc1f41dd57249cc26d32e50973b3f"
+    },
+    {
+      "bytes": 5242,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json",
+      "role": "HM-011 / HM-012 band families; PENDING_VERIFICATION, liveQualificationAllowed false",
+      "sha256": "9371f374384ddd01405b33afc7b2d49ef11583f1ff06dd9bcb2d83150de99c9b"
+    },
+    {
+      "bytes": 6803,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts",
+      "role": "PA 014 undoubled EBITDA margin (HM-011), PA 017 return-scale ROIC (HM-012)",
+      "sha256": "985d5cc6a80a41960a2ccdfaa91032babe1bbd12a6ec26d29450282a0320c9b9"
+    }
+  ],
+  "introducedBy": "627b84f",
+  "manifestId": "PA-W11-A13-V3-MANIFEST",
+  "notProposed": [
+    "no indexV3.ts barrel (Choice matching Batch 4 Option 2a: zero barrels)",
+    "no v1.0.0 engine, calibration, golden, expected-output or validation fixture edit",
+    "no integration-registry edit: no EngineRegistryEntryV3 and no CERTIFIED_ENGINES_V3 until certification",
+    "no healthcare calibration JSON: the engine inlines the frozen v1.0.0 constants (requirement HC-R3)",
+    "no telecom, energy, utilities (non-Batch-4) or materials v3.0.0 work"
+  ],
+  "ratificationChanges": [
+    "rename the test-local allowance A13_W11_DB_V3_ADDITIONS_PINS to the ratified manifest PA-W11-A13-V3-MANIFEST (blob-for-blob identical)",
+    "record the Stage-2 approvedBlob for each of the seven paths once the owner signs, in the same two-stage pattern as Batch 4 Choice 3a",
+    "add the gate identifier to the A13 policy assertion so a later edit to the v3.0.0 surface fails CI rather than passing silently"
+  ],
+  "revision": 1,
+  "stage": {
+    "stage1Proposed": true,
+    "stage2Approved": false
+  },
+  "status": "PROPOSED / AWAITING OWNER RATIFICATION",
+  "workItem": "W11-DC"
+}

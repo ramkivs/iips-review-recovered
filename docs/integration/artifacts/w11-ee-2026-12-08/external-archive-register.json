@@ -1,0 +1,15 @@
+{
+  "schema": "W11-EE-EXTERNAL-ARCHIVE-V1",
+  "generatedFor": "W11-EE external evidence archive contract",
+  "rootConfigured": false,
+  "rootSource": null,
+  "documentsOutsideRepository": true,
+  "rightsPolicy": {
+    "operatorAssertionIs": "accountability, not authentication",
+    "independentSourceRightsVerification": "NOT_CLAIMED",
+    "redistribution": "NOT_AUTHORISED",
+    "unknownRightsFailClosed": true,
+    "automatedRetrievalSupported": false
+  },
+  "documents": []
+}

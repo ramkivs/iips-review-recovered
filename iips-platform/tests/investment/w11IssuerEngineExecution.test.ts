@@ -19,9 +19,10 @@ import { EngineApiAdapter } from '../../src/integration/EngineApiAdapter';
 import { loadIdentitySourcesFromDir } from '../../src/investment/identity/sources';
 import { resolveIdentity } from '../../src/investment/identity/resolver';
 import type { IdentitySources } from '../../src/investment/identity/types';
+import { present } from '../../src/investment/contracts/observation';
 import { openLocalSnapshot } from '../../src/investment/port/localSnapshotStore';
 import type { DatasetContent } from '../../src/investment/fundamentals/types';
-import { canonicalJson } from '../../src/investment/qualification';
+import { TRACKED_ENGINE_PROFILES, canonicalJson, qualifyIssuerToEngines, type EngineQualificationProfile } from '../../src/investment/qualification';
 import {
   certifiedEngineExecutor,
   executeIssuerEngine,
@@ -146,11 +147,26 @@ describe('W11 — actual issuer evidence (Infosys dataset and identity files)', 
     assert.equal(refusal.engineId, 'sector.technology');
     assert.equal(refusal.qualificationState, 'NOT_QUALIFIED');
 
-    // The exact structural blockers W10 published, on actual data.
+    // The exact structural blockers and unresolved inputs W10 published, on actual data.
     const blockers = new Map(refusal.fieldRefusals.map((field) => [field.field, field]));
-    for (const field of ['archetype', 'evRevenue', 'fcfYield', 'grossMargin', 'rdIntensity', 'customerConcentration', 'usageGrowth']) {
-      assert.equal(blockers.get(field)?.outcome, 'UNSUPPORTED', `${field} must remain unsupported`);
-    }
+    assert.equal(blockers.get('usageGrowth')?.outcome, 'UNSUPPORTED', 'usageGrowth remains unsupported');
+    // W11-DB (PA 044) wires evRevenue to EV_TO_TRAILING_EBITDA_X, gated by a closed subsegment selector so
+    // that only it-services is scored on an EBITDA multiple. This V1 Infosys dataset declares no governed
+    // subsegment (`subsegment` is SELECTOR_UNRESOLVED below), so the row refuses at the selector instead of
+    // at the source. The refusal is unchanged in kind: nothing is populated, scored or defaulted.
+    assert.equal(blockers.get('evRevenue')?.outcome, 'SELECTOR_UNRESOLVED', 'evRevenue needs the governed subsegment before its multiple can be chosen');
+    assert.ok((blockers.get('evRevenue')?.codes ?? []).includes('FIELD_SELECTOR_UNRESOLVED'));
+    // PA-PH-A-03 (G-2a) wires technology fcfYield to the closed FCF_YIELD_MCAP_PCT derivation, so the field is
+    // no longer UNMAPPED: on this real V1 dataset the derivation runs and blocks because the V5 closing
+    // SHARES_OUTSTANDING / price inputs it requires are absent. It still contributes nothing to a score and is
+    // never defaulted; the outcome that changed is the mechanism of the refusal, not the refusal.
+    assert.equal(blockers.get('fcfYield')?.outcome, 'DERIVATION_BLOCKED', 'fcfYield is a closed derivation whose inputs are absent from the V1 dataset');
+    assert.ok((blockers.get('fcfYield')?.codes ?? []).includes('FIELD_DERIVATION_INPUT_MISSING'));
+    assert.equal(blockers.get('archetype')?.outcome, 'SELECTOR_UNRESOLVED', 'V1 Infosys dataset lacks V5 archetype governance attribute');
+    assert.equal(blockers.get('grossMargin')?.outcome, 'MISSING', 'PA 046 maps grossMargin to V5 TM_GROSS_MARGIN_PCT; absent in real Infosys V1 dataset');
+    assert.equal(blockers.get('rdIntensity')?.outcome, 'DERIVATION_BLOCKED', 'PA 047 derives rdIntensity from V5 R&D line items; absent in real Infosys V1 dataset');
+    assert.equal(blockers.get('customerConcentration')?.outcome, 'MISSING', 'PA 048 maps customerConcentration to TM_TOP10_CUSTOMER_PCT; real Infosys dataset lacks top-10 disclosure');
+    assert.deepEqual(blockers.get('customerConcentration')?.codes, ['FIELD_METRIC_ABSENT']);
     assert.equal(blockers.get('subsegment')?.outcome, 'SELECTOR_UNRESOLVED');
     assert.equal(blockers.get('recurringRevenuePct')?.outcome, 'MISSING');
     assert.equal(refusal.fieldRefusals.length, 11);
@@ -538,7 +554,15 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     assert.equal(record.output.provenance?.calibrationProfile, 'banking-calibration-1.0.0');
     assert.equal(report.note.includes('Compatible execution only'), true);
     assert.ok(report.limitations.some((line) => /adds no score, rank, recommendation or issuer approval/.test(line)));
-    assert.ok(report.limitations.some((line) => /62 required inputs lack authorised sources/.test(line)));
+    // G-2a/G-2b resolved three REQUIRED rows to closed derivations, mapped materials archetype, and then wired
+    // two band-free fcfYield rows plus utilities omEfficiency: 35 -> 29. W11-DB implements the eight approved
+    // Batch 5 rows: 21 (9 UNMAPPED + 12 CONFLICT). W11-DO (G-3.Materials) resolved MM-004 and MM-008 -> 19,
+    // and W11-DS (G-3.Capital-Markets, 2026-12-08) resolved CM-001: 19 -> 18. W11-ED resolved utilities peRatio
+    // (17), W11-EL resolved energy roce + evEbitda, and W11-EN resolved energy fcfYield (2026-12-08), so the
+    // published limitation is now 14 (7 UNMAPPED + 7 CONFLICT). W11-EQ resolved insurance IM-007, so it is
+    // 13 (6 UNMAPPED + 7 CONFLICT).
+    // W11-EU moved consumer peRatio to DERIVED, so the published limitation is now 12, not 13.
+    assert.ok(report.limitations.some((line) => /12 required inputs lack authorised sources/.test(line)));
   });
 
   test('the shipped executor is the certified dispatch adapter, not a W11 reimplementation', () => {
@@ -550,5 +574,210 @@ describe('W11 — no fabricated score, verdict or approval', () => {
     });
     assert.equal(out.state, 'COMPLETED');
     assert.equal(out.provenance?.deterministic, true);
+  });
+});
+
+describe('W11 — Batch 1A fail-closed execution & NOT_APPLICABLE v1.0.0 safety', () => {
+  const CM_ISSUER = 'IN:EQISIN:IN0000000108';
+  const IND_ISSUER = 'IN:EQISIN:IN0000000140';
+
+  test('Capital Markets and Industrials remain refused at W11 even after CM-002 and backlog resolve or turn NOT_APPLICABLE', () => {
+    const cmContent = dataset({
+      issuers: [issuer({ issuerId: CM_ISSUER, legalName: 'Broking Corp (synthetic)', sector: 'Capital Markets', subSegment: 'Brokerage' })],
+      periods: [period({ issuerId: CM_ISSUER, fiscal: FY26, values: { REVENUE_FROM_OPERATIONS: filed(500, FY26.periodEnd) } })],
+      operatingMetrics: [
+        metricRecord({ issuerId: CM_ISSUER, metricId: 'CM_COST_TO_INCOME', value: 45, unit: 'PERCENT', periodEnd: FY26.periodEnd }),
+      ],
+    });
+    const cmPlan = prepareEngineExecution({ content: cmContent, issuerId: CM_ISSUER, asOf: AS_OF });
+    assert.equal(cmPlan.kind, 'REFUSED');
+    if (cmPlan.kind === 'REFUSED') {
+      assert.equal(cmPlan.refusal.code, 'QUALIFICATION_NOT_QUALIFIED');
+      assert.equal(cmPlan.refusal.fieldRefusals.some((f) => f.field === 'CM-002'), false, 'NOT_APPLICABLE CM-002 is not a field refusal');
+    }
+
+    const indContent = dataset({
+      issuers: [issuer({ issuerId: IND_ISSUER, legalName: 'Transit Corp (synthetic)', sector: 'Industrials', subSegment: 'transportation' })],
+      periods: [period({ issuerId: IND_ISSUER, fiscal: FY26, values: { REVENUE_FROM_OPERATIONS: filed(10_000_000_000, FY26.periodEnd) } })],
+      operatingMetrics: [],
+    });
+    const indPlan = prepareEngineExecution({ content: indContent, issuerId: IND_ISSUER, asOf: AS_OF });
+    assert.equal(indPlan.kind, 'REFUSED');
+    if (indPlan.kind === 'REFUSED') {
+      assert.equal(indPlan.refusal.code, 'QUALIFICATION_NOT_QUALIFIED');
+      assert.equal(indPlan.refusal.fieldRefusals.some((f) => f.field === 'backlog'), false, 'NOT_APPLICABLE backlog is not a field refusal');
+    }
+  });
+
+  test('prepareEngineExecution refuses v1.0.0 execution when a NOT_APPLICABLE required field is unsafe to omit (neutral default or NaN)', () => {
+    const cmProfile = TRACKED_ENGINE_PROFILES.find((candidate) => candidate.engineId === 'sector.capital-markets')!;
+    const minimalCm: EngineQualificationProfile = {
+      ...cmProfile,
+      fields: cmProfile.fields.filter((candidate) => candidate.field === 'CM-002'),
+    };
+    const brokerageContent = dataset({
+      issuers: [issuer({ issuerId: CM_ISSUER, legalName: 'Broking Corp (synthetic)', sector: 'Capital Markets', subSegment: 'Brokerage' })],
+      periods: [period({ issuerId: CM_ISSUER, fiscal: FY26, values: { REVENUE_FROM_OPERATIONS: filed(500, FY26.periodEnd) } })],
+      operatingMetrics: [],
+    });
+    const unsafePlan = prepareEngineExecution({
+      content: brokerageContent,
+      issuerId: CM_ISSUER,
+      asOf: AS_OF,
+      profiles: [minimalCm],
+    });
+    assert.equal(unsafePlan.kind, 'REFUSED');
+    if (unsafePlan.kind === 'REFUSED') {
+      assert.equal(unsafePlan.refusal.code, 'ENGINE_INPUT_UNAUTHORIZED');
+      assert.match(unsafePlan.refusal.detail, /NOT_APPLICABLE/);
+    }
+
+    const indProfile = TRACKED_ENGINE_PROFILES.find((candidate) => candidate.engineId === 'sector.industrials')!;
+    const minimalInd: EngineQualificationProfile = {
+      ...indProfile,
+      fields: indProfile.fields.filter((candidate) => candidate.field === 'backlog'),
+    };
+    const transportContent = dataset({
+      issuers: [issuer({ issuerId: IND_ISSUER, legalName: 'Transit Corp (synthetic)', sector: 'Industrials', subSegment: 'transportation' })],
+      periods: [period({ issuerId: IND_ISSUER, fiscal: FY26, values: { REVENUE_FROM_OPERATIONS: filed(10_000_000_000, FY26.periodEnd) } })],
+      operatingMetrics: [],
+    });
+    const unsafeIndPlan = prepareEngineExecution({
+      content: transportContent,
+      issuerId: IND_ISSUER,
+      asOf: AS_OF,
+      profiles: [minimalInd],
+    });
+    assert.equal(unsafeIndPlan.kind, 'REFUSED');
+    if (unsafeIndPlan.kind === 'REFUSED') {
+      assert.equal(unsafeIndPlan.refusal.code, 'ENGINE_INPUT_UNAUTHORIZED');
+      assert.match(unsafeIndPlan.refusal.detail, /NOT_APPLICABLE/);
+    }
+  });
+
+  test('prepareEngineExecution omits SAFE_RENORM_OR_IGNORED NOT_APPLICABLE fields cleanly from inputs and records them in omittedInputs', () => {
+    const cmProfile = TRACKED_ENGINE_PROFILES.find((candidate) => candidate.engineId === 'sector.capital-markets')!;
+    const safeMinimalCm: EngineQualificationProfile = {
+      ...cmProfile,
+      fields: cmProfile.fields
+        .filter((candidate) => candidate.field === 'CM-002' || candidate.field === 'CM-004')
+        .map((candidate) =>
+          candidate.field === 'CM-002' && candidate.applicability.kind === 'SUBSECTOR'
+            ? { ...candidate, applicability: { ...candidate.applicability, engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED' as const } }
+            : candidate,
+        ),
+    };
+    const brokerageContent = dataset({
+      issuers: [issuer({ issuerId: CM_ISSUER, legalName: 'Broking Corp (synthetic)', sector: 'Capital Markets', subSegment: 'Brokerage' })],
+      periods: [period({ issuerId: CM_ISSUER, fiscal: FY26, values: { REVENUE_FROM_OPERATIONS: filed(500, FY26.periodEnd) } })],
+      operatingMetrics: [
+        metricRecord({ issuerId: CM_ISSUER, metricId: 'CM_COST_TO_INCOME', value: 45, unit: 'PERCENT', periodEnd: FY26.periodEnd }),
+      ],
+    });
+    const safePlan = prepareEngineExecution({
+      content: brokerageContent,
+      issuerId: CM_ISSUER,
+      asOf: AS_OF,
+      profiles: [safeMinimalCm],
+    });
+    assert.equal(safePlan.kind, 'PREPARED');
+    if (safePlan.kind === 'PREPARED') {
+      assert.equal('CM-002' in safePlan.inputs, false);
+      assert.equal(safePlan.inputs['CM-004'], 45);
+      assert.equal(safePlan.omittedInputs.length, 1);
+      assert.equal(safePlan.omittedInputs[0]!.field, 'CM-002');
+      assert.equal(safePlan.omittedInputs[0]!.outcome, 'NOT_APPLICABLE');
+      assert.deepEqual(safePlan.omittedInputs[0]!.codes, ['FIELD_SUBSECTOR_NOT_APPLICABLE']);
+    }
+  });
+
+  test('Batch 1B: Industrials remains refused at W11 under both default and CLOSING policies while roce transitions cleanly', () => {
+    const indContent = dataset({
+      issuers: [issuer({ issuerId: IND_ISSUER, legalName: 'KEC Synthetic Works', sector: 'Industrials', subSegment: 'eandc' })],
+      periods: [period({
+        issuerId: IND_ISSUER,
+        fiscal: FY26,
+        values: {
+          REVENUE_FROM_OPERATIONS: filed(10_000_000_000, FY26.periodEnd),
+          PROFIT_BEFORE_TAX: filed(120, FY26.periodEnd),
+          FINANCE_COSTS: filed(20, FY26.periodEnd),
+          DEPRECIATION_AND_AMORTISATION: filed(30, FY26.periodEnd),
+          TOTAL_EQUITY: filed(2_000, FY26.periodEnd),
+          SHORT_TERM_BORROWINGS: filed(100, FY26.periodEnd),
+          CURRENT_MATURITIES_OF_LONG_TERM_DEBT: filed(20, FY26.periodEnd),
+          LONG_TERM_BORROWINGS: filed(300, FY26.periodEnd),
+          LEASE_LIABILITIES: filed(30, FY26.periodEnd),
+        },
+        derived: {
+          EBIT: present(140, { kind: 'DERIVED', ref: 'derive/EBIT' }, { periodEnd: FY26.periodEnd, basis: 'DERIVED' }),
+          EBITDA: present(170, { kind: 'DERIVED', ref: 'derive/EBITDA' }, { periodEnd: FY26.periodEnd, basis: 'DERIVED' }),
+        },
+      })],
+      operatingMetrics: [],
+    });
+
+    const defaultPlan = prepareEngineExecution({ content: indContent, issuerId: IND_ISSUER, asOf: AS_OF });
+    assert.equal(defaultPlan.kind, 'REFUSED');
+    if (defaultPlan.kind === 'REFUSED') {
+      assert.equal(defaultPlan.refusal.code, 'QUALIFICATION_NOT_QUALIFIED');
+      const roceRefusal = defaultPlan.refusal.fieldRefusals.find((f) => f.field === 'roce');
+      assert.ok(roceRefusal !== undefined);
+      assert.deepEqual(roceRefusal.codes, ['FIELD_DERIVATION_NOT_PERMITTED']);
+    }
+
+    const closingPlan = prepareEngineExecution({ content: indContent, issuerId: IND_ISSUER, asOf: AS_OF, policy: CLOSING });
+    assert.equal(closingPlan.kind, 'REFUSED');
+    if (closingPlan.kind === 'REFUSED') {
+      assert.equal(closingPlan.refusal.code, 'QUALIFICATION_NOT_QUALIFIED');
+      assert.equal(closingPlan.refusal.fieldRefusals.some((f) => f.field === 'roce'), false, 'roce resolves under CLOSING policy');
+    }
+  });
+
+  test('Batch 2: UNSAFE_THROWS_OR_NEUTRAL_DEFAULT NOT_APPLICABLE fields refuse v1.0.0 execution (001/002, 019, 024)', () => {
+    const V4 = 'IIPS_INVESTMENT_FUNDAMENTALS_V4' as const;
+    const generalIns = dataset({
+      datasetSchema: V4,
+      issuers: [issuer({ issuerId: 'IN:EQISIN:IN0000000301', legalName: 'General Ins Co', sector: 'Insurance', subSegment: 'general-insurance' })],
+      periods: [period({ issuerId: 'IN:EQISIN:IN0000000301', fiscal: FY26 })],
+    });
+    const qualIns = qualifyIssuerToEngines({ content: generalIns, issuerId: 'IN:EQISIN:IN0000000301', asOf: AS_OF, engineIds: ['sector.insurance'] });
+    const qualFieldsIns = qualIns.engines[0]!.fields;
+    // Simulate a profile whose only blockers are cleared except NOT_APPLICABLE IM-003/IM-004 -> UNSAFE_THROWS_OR_NEUTRAL_DEFAULT must block v1.0.0 execution.
+    const insProfile = TRACKED_ENGINE_PROFILES.find((candidate) => candidate.engineId === 'sector.insurance')!;
+    const minimalIns: EngineQualificationProfile = {
+      ...insProfile,
+      fields: insProfile.fields.filter((f) => f.field === 'IM-003' || f.field === 'IM-004'),
+    };
+    const insPlan = prepareEngineExecution({ content: generalIns, issuerId: 'IN:EQISIN:IN0000000301', asOf: AS_OF, profiles: [minimalIns] });
+    assert.equal(insPlan.kind, 'REFUSED');
+    assert.ok(qualFieldsIns.some((f) => f.field === 'IM-003' && f.outcome === 'NOT_APPLICABLE'));
+
+    // Upstream Energy -> NOT_APPLICABLE is not triggered; Downstream Energy -> NOT_APPLICABLE triggers UNSAFE_THROWS_OR_NEUTRAL_DEFAULT refusal.
+    const downstream = dataset({
+      datasetSchema: V4,
+      issuers: [issuer({ issuerId: 'IN:EQISIN:IN0000000319', legalName: 'Downstream Co', sector: 'Energy', subSegment: 'downstream' })],
+      periods: [period({ issuerId: 'IN:EQISIN:IN0000000319', fiscal: FY26 })],
+    });
+    const enProfile = TRACKED_ENGINE_PROFILES.find((candidate) => candidate.engineId === 'sector.energy')!;
+    const minimalEn: EngineQualificationProfile = {
+      ...enProfile,
+      fields: enProfile.fields.filter((f) => f.field === 'liftingCost'),
+    };
+    const enPlan = prepareEngineExecution({ content: downstream, issuerId: 'IN:EQISIN:IN0000000319', asOf: AS_OF, profiles: [minimalEn] });
+    assert.equal(enPlan.kind, 'REFUSED');
+
+    // Merchant Utilities -> NOT_APPLICABLE rateBaseGrowth triggers UNSAFE_THROWS_OR_NEUTRAL_DEFAULT refusal.
+    const merchant = dataset({
+      datasetSchema: V4,
+      issuers: [issuer({ issuerId: 'IN:EQISIN:IN0000000324', legalName: 'Merchant Gen', sector: 'Utilities', subSegment: 'ipp-merchant' })],
+      periods: [period({ issuerId: 'IN:EQISIN:IN0000000324', fiscal: FY26 })],
+    });
+    const utProfile = TRACKED_ENGINE_PROFILES.find((candidate) => candidate.engineId === 'sector.utilities')!;
+    const minimalUt: EngineQualificationProfile = {
+      ...utProfile,
+      fields: utProfile.fields.filter((f) => f.field === 'rateBaseGrowth'),
+    };
+    const utPlan = prepareEngineExecution({ content: merchant, issuerId: 'IN:EQISIN:IN0000000324', asOf: AS_OF, profiles: [minimalUt] });
+    assert.equal(utPlan.kind, 'REFUSED');
   });
 });

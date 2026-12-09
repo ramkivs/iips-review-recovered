@@ -1,0 +1,160 @@
+{
+  "schema": "W11-EG-SECTOR-NEUTRAL-ENVELOPE-V1",
+  "generatedFor": "W11-EG sector-neutral evidence envelope",
+  "envelopeSchema": "IIPS-EVIDENCE-ENVELOPE-V1",
+  "adaptersRegistered": 0,
+  "anySectorUsable": false,
+  "sectors": [
+    {
+      "sector": "Banking",
+      "canonicalMetrics": 6,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Insurance",
+      "canonicalMetrics": 8,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Capital Markets",
+      "canonicalMetrics": 5,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Healthcare",
+      "canonicalMetrics": 3,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Hospitality",
+      "canonicalMetrics": 5,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Energy",
+      "canonicalMetrics": 5,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Utilities",
+      "canonicalMetrics": 6,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Consumer",
+      "canonicalMetrics": 1,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Industrials",
+      "canonicalMetrics": 6,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Technology",
+      "canonicalMetrics": 4,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Telecom",
+      "canonicalMetrics": 3,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Auto",
+      "canonicalMetrics": 3,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    },
+    {
+      "sector": "Materials",
+      "canonicalMetrics": 6,
+      "state": "ADMISSIBLE",
+      "sectorAcceptance": "NOT_EVALUATED",
+      "usable": false,
+      "judgedBy": null
+    }
+  ],
+  "crossSectorRefusal": {
+    "probes": "Hospitality envelope citing AU_CAPACITY_UTILISATION",
+    "state": "REFUSED",
+    "codes": [
+      "METRIC_NOT_OF_SECTOR",
+      "SECTOR_ADAPTER_MISSING"
+    ]
+  },
+  "auto": {
+    "sector": "Auto",
+    "adapterRegistered": false,
+    "observationSchemaId": null,
+    "canonicalMetricIds": [
+      "AU_PRODUCTION_VOLUME",
+      "AU_CAPACITY_UTILISATION",
+      "AU_MARKET_SHARE"
+    ],
+    "blockedMetricIds": [
+      "AU-002",
+      "AU-007"
+    ],
+    "blockingCodes": [
+      "CONFLICT",
+      "UNMAPPED"
+    ],
+    "missingArtefacts": [
+      "sector observation adapter (SectorEvidenceAdapter registration)"
+    ],
+    "blockedRequiredInputs": [
+      {
+        "metricId": "AU-002",
+        "status": "CONFLICT"
+      },
+      {
+        "metricId": "AU-007",
+        "status": "UNMAPPED"
+      }
+    ],
+    "note": "Auto has no observation schema and no registered adapter. The envelope can describe an Auto claim once one is supplied, but nothing may consume it. AU-002 (CONFLICT) and AU-007 (UNMAPPED) remain blocked on their own authority decisions, which this tranche does not touch."
+  },
+  "rightsPolicy": {
+    "operatorAssertionIs": "accountability, not authentication",
+    "independentSourceRightsVerification": "NOT_CLAIMED",
+    "redistribution": "NOT_AUTHORISED",
+    "unknownRightsFailClosed": true,
+    "automatedRetrievalSupported": false
+  }
+}

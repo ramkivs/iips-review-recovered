@@ -1,0 +1,76 @@
+{
+  "dataset": "telecommunications-golden-reference-2.0.0",
+  "standard": "IES-016",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "contractVersion": "IES-016 v2.0 (PA-B4-CAL-051: TL-005 descending + uniform leverageAlert 5.5x)",
+  "purpose": "Authoritative v2.0.0 golden reference inputs for Telecommunications Sector Engine.",
+  "providers": [
+    {
+      "id": "TL-001",
+      "name": "Telecom Integrated Leader (v2 High Leverage)",
+      "segment": "integrated",
+      "TL-001": 72,
+      "TL-002": 4500,
+      "TL-003": 15.2,
+      "TL-004": 38,
+      "TL-005": 8.5,
+      "TL-006": 12,
+      "TL-007": 28,
+      "TL-008": 4.2
+    },
+    {
+      "id": "TL-002",
+      "name": "Wireless Growth (v2 TL-005=2.0)",
+      "segment": "wireless",
+      "TL-001": 85,
+      "TL-002": 6000,
+      "TL-003": 22,
+      "TL-004": 25,
+      "TL-005": 2.0,
+      "TL-006": 6,
+      "TL-007": 35,
+      "TL-008": 12
+    },
+    {
+      "id": "TL-003",
+      "name": "Low Leverage Wireline",
+      "segment": "wireline",
+      "TL-001": 70,
+      "TL-002": 3000,
+      "TL-003": 10,
+      "TL-004": 40,
+      "TL-005": 1.5,
+      "TL-006": 10,
+      "TL-007": 30,
+      "TL-008": 15
+    },
+    {
+      "id": "TL-004",
+      "name": "Uniform Leverage Boundary 5.5x",
+      "segment": "wireless",
+      "TL-001": 72,
+      "TL-002": 4500,
+      "TL-003": 15.2,
+      "TL-004": 38,
+      "TL-005": 5.5,
+      "TL-006": 12,
+      "TL-007": 28,
+      "TL-008": 4.2
+    },
+    {
+      "id": "TL-005",
+      "name": "Governance Failure",
+      "segment": "integrated",
+      "TL-001": 72,
+      "TL-002": 4500,
+      "TL-003": 15.2,
+      "TL-004": 38,
+      "TL-005": 1.8,
+      "TL-006": 12,
+      "TL-007": 28,
+      "TL-008": 4.2,
+      "governance": true
+    }
+  ]
+}

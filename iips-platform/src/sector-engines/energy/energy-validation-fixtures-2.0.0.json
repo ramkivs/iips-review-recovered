@@ -1,0 +1,13 @@
+{
+  "fixtures": "energy-validation-fixtures-2.0.0",
+  "standard": "IES-011",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "note": "Validates PA-B4-NA-03 non-upstream liftingCost NOT_APPLICABLE (quality = r1h2e(sRr)), upstream refusal, and always-required reserveReplacement.",
+  "scenarios": [
+    { "id": "ENER2-01", "provider": "EN-001", "scenario": "Integrated Major with liftingCost NA -> quality=75", "segment": "integrated", "expectedVerdict": "Accumulate", "composite": 66.9 },
+    { "id": "ENER2-02", "provider": "EN-002", "scenario": "Upstream E&P with liftingCost=18 -> Buy", "segment": "upstream", "expectedVerdict": "Buy", "composite": 76.4 },
+    { "id": "ENER2-03", "provider": "EN-005", "scenario": "Renewables liftingCost NA -> Buy", "segment": "renewables", "expectedVerdict": "Buy", "composite": 73.4 },
+    { "id": "ENER2-04", "provider": null, "scenario": "Upstream liftingCost NA rejected; reserveReplacement NA rejected", "expectedOutcome": "FAILED / 422" }
+  ]
+}

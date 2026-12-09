@@ -18,3 +18,29 @@ evidence/integration/cap03-pf11-root-safe-correction-2026-10-27/02-p1c-p1d-reado
 # `-text` (not `text eol=lf`) is required here because the canonical bytes ARE CRLF; an eol=lf
 # rule would itself destroy the evidence. Prevents core.autocrlf re-normalisation on any checkout.
 evidence/integration/cap03-p1c-p1d-evidence-reconciliation-2026-10-27/captured_root_safe_instrument.ps1 -text
+
+# `git diff --check` exemptions for byte-pinned records and captured evidence.
+#
+# The CAP-03 "Check changed-file whitespace" step runs `git diff --check`, which reports
+# a line ending in CR as "trailing whitespace". For source that is right. For the two
+# captured IHCL extracts below it is wrong: their canonical bytes ARE CRLF, every one of
+# their 43,389 lines ends in CR, and normalising them would destroy the evidence.
+#
+# The six records below are similarly byte-pinned. The tracker states each one's exact
+# line count and byte count, and for W10-PA051 its SHA-256, under
+# "Preserved Prior Ratified Briefs (0 Bytes Modified)". Each carries an accidental extra
+# blank line at EOF, so `blank-at-eof` fires on them. Deleting that line would falsify
+# the recorded line/byte/SHA-256 provenance — a worse defect than the whitespace itself.
+# Their bytes are therefore preserved and the class is exempted instead.
+#
+# Exact paths only, matching the convention stated at the top of this file: no globs.
+# Only the named classes are suppressed, and only these paths. Trailing space,
+# space-before-tab and CR-at-EOL remain enforced on every other path in the repository,
+# and `blank-at-eof` remains enforced on every other document.
+evidence/real-issuer/IHCL-FY2025/IHCL_FY2025_extracted.txt whitespace=-trailing-space,-space-before-tab
+evidence/real-issuer/W11-DJ-IDENTITY-02/sources/ihcl-fy2025/IHCL_FY2025_extracted.txt whitespace=-trailing-space,-space-before-tab
+docs/integration/W10-BATCH4-PA-QUAL-01-DECISION-PACKET-2026-12-04.md whitespace=-blank-at-eof
+docs/integration/W10-BATCH4-PARTB-NOT-APPLICABLE-DECISION-BRIEF-2026-12-04.md whitespace=-blank-at-eof
+docs/integration/W10-BATCH4-PARTC-A13-ADDENDUM-MANIFEST-BRIEF-2026-12-04.md whitespace=-blank-at-eof
+docs/integration/W10-BATCH4-V2-PA-ENGINEERING-AUTHORIZATION-AND-A13-DOCKET-2026-12-04.md whitespace=-blank-at-eof
+docs/integration/W10-PA051-TELECOM-TL005-DECISION-BRIEF-2026-12-04.md whitespace=-blank-at-eof

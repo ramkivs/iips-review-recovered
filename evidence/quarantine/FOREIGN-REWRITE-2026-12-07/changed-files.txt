@@ -1,0 +1,10 @@
+docs/integration/artifacts/w11-dg-2026-12-04/pilot-result.json
+docs/integration/artifacts/w11-dg-2026-12-04/source-reachability.json
+docs/integration/artifacts/w11-di-2026-12-04/evidence-status.json
+docs/integration/artifacts/w11-di-2026-12-04/worked-example.json
+docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json
+evidence/real-issuer/W11-DJ-IDENTITY-02/identity-verification.json
+evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/intake-manifest.json
+iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-LEASED-CAPITAL-NA-FY2025.json
+iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-MANAGED-RENORMALISED-FY2026.json
+iips-platform/qualification/hospitality-batch-1/self-test-corpus/ST-OWNED-FULL-FY2026.json

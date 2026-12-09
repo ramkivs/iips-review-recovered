@@ -1,0 +1,10 @@
+observation_id,issuer_name,listing_entity,issuer_identifier_cin,financial_year,period_end,reporting_date,measure,vlr_count,reported_unit,conversion_applied,figure_status,correction_statement,filing_title,filing_date,filing_reference,source_locator,page_table_reference,document_sha256,page_text_sha256,document_bytes,capture_date,captured_by,check_india_scope,check_vlr_basis,check_jio_attribution,verification_status,conflict_group,notes
+EV1-TL002-AIRTEL-FY202324,Bharti Airtel Ltd,Bharti Airtel Ltd,,FY2023-24,2024-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-AIRTEL-FY202425,Bharti Airtel Ltd,Bharti Airtel Ltd,,FY2024-25,2025-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-AIRTEL-FY202526,Bharti Airtel Ltd,Bharti Airtel Ltd,,FY2025-26,2026-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-JIO-FY202324,Reliance Jio (Jio Platforms Ltd),Reliance Industries Ltd,,FY2023-24,2024-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-JIO-FY202425,Reliance Jio (Jio Platforms Ltd),Reliance Industries Ltd,,FY2024-25,2025-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-JIO-FY202526,Reliance Jio (Jio Platforms Ltd),Reliance Industries Ltd,,FY2025-26,2026-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-VI-FY202324,Vodafone Idea Ltd,Vodafone Idea Ltd,,FY2023-24,2024-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-VI-FY202425,Vodafone Idea Ltd,Vodafone Idea Ltd,,FY2024-25,2025-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,
+EV1-TL002-VI-FY202526,Vodafone Idea Ltd,Vodafone Idea Ltd,,FY2025-26,2026-03-31,,"India-only active subscribers (VLR), whole count",,,,,,,,,,,,,,,,,,,MISSING EVIDENCE,,

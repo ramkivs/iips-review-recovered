@@ -40,11 +40,14 @@ const periodCsv = (columns: readonly string[], values: readonly string[]) =>
   `${values.map((value) => `,${value}`).join('')}\n`;
 
 describe('V2 — the schema is additive and V1 is untouched', () => {
-  test('V2 adds exactly one item, and V1 does not permit it', () => {
+  test('V2 adds exactly one item over V1 while remaining additive beneath V3/V4/V5', () => {
     assert.deepEqual(ITEMS_INTRODUCED_BY_V2, [ITEM]);
-    assert.equal(LINE_ITEM_IDS.length, 53);
+    // The canonical registry now has 61 closed items: G-1 added four V6-gated items (PA-PH-A-21).
+    assert.equal(LINE_ITEM_IDS.length, 61);
     assert.equal(itemsPermittedBy(V1).length, 52);
     assert.equal(itemsPermittedBy(V2).length, 53);
+    assert.equal(itemsPermittedBy('IIPS_INVESTMENT_FUNDAMENTALS_V4').length, 54);
+    assert.equal(itemsPermittedBy('IIPS_INVESTMENT_FUNDAMENTALS_V5').length, 57);
     assert.equal(itemsPermittedBy(V1).includes(ITEM), false);
     assert.equal(itemsPermittedBy(V2).includes(ITEM), true);
   });

@@ -1,0 +1,240 @@
+{
+  "schema": "HOSP-OBS-V1",
+  "recordId": "ST-LEASED-CAPITAL-NA-FY2025",
+  "engineId": "sector.hospitality",
+  "engineVersion": "3.0.0",
+  "calibrationDigest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4",
+  "issuer": {
+    "lei": "SYNTHETICFIXTURE0001",
+    "issuerId": "FIXTURE-ONLY",
+    "legalName": "Synthetic Fixture Issuer (not a real company)",
+    "sector": "Hospitality",
+    "subSegment": "fixture",
+    "businessModel": "leased",
+    "reportingCurrency": "INR",
+    "identitySourceRef": {
+      "kind": "FILING",
+      "ref": "ST-ANNUAL-2024"
+    },
+    "identityVerifiedAt": "2026-12-04",
+    "identityVerifiedBy": "W11-DF self-test"
+  },
+  "period": {
+    "fiscalYear": "FY2025",
+    "periodStart": "2024-04-01",
+    "periodEnd": "2025-03-31",
+    "periodEndKind": "MONTH_END",
+    "months": 12,
+    "basis": "AS_FILED",
+    "filingRef": "ST-ANNUAL-2024"
+  },
+  "documents": [
+    {
+      "docId": "ST-ANNUAL-2024",
+      "kind": "ANNUAL_REPORT",
+      "title": "Synthetic annual report (self-test)",
+      "publisher": "IIPS self-test corpus",
+      "publishedAt": "2024-06-30",
+      "retrievedAt": "2026-12-04",
+      "archivePath": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/archive/synthetic-annual-report.txt",
+      "sha256": "65049b4e7bb1ccebe05953f5df4facb3b7b8b989a945f41872fde5217a862690",
+      "bytes": 162,
+      "locator": "synthetic note 1"
+    },
+    {
+      "docId": "ST-DECK-2024",
+      "kind": "INVESTOR_PRESENTATION",
+      "title": "Synthetic investor deck (self-test)",
+      "publisher": "IIPS self-test corpus",
+      "publishedAt": "2024-07-15",
+      "retrievedAt": "2026-12-04",
+      "archivePath": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/archive/synthetic-investor-deck.txt",
+      "sha256": "538e4f73618ddf875721011722ea60f5946b5efbeced3068136af5b8f51eee3a",
+      "bytes": 137,
+      "locator": "synthetic slide 4"
+    }
+  ],
+  "inputs": [
+    {
+      "field": "occupancy",
+      "metricId": "HM-005-occupancy",
+      "unit": "%",
+      "observation": {
+        "value": 81,
+        "presence": "PRESENT",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31",
+        "filingRef": "ST-ANNUAL-2024",
+        "note": "fixture value"
+      }
+    },
+    {
+      "field": "revpar",
+      "metricId": "HM-007-revpar",
+      "unit": "INR/room",
+      "observation": {
+        "value": 8300,
+        "presence": "PRESENT",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31",
+        "filingRef": "ST-ANNUAL-2024",
+        "note": "fixture value"
+      }
+    },
+    {
+      "field": "revparGrowth",
+      "metricId": "HM-009-revpar-growth",
+      "unit": "%",
+      "observation": {
+        "value": 16.2,
+        "presence": "PRESENT",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31",
+        "filingRef": "ST-ANNUAL-2024",
+        "note": "fixture value"
+      }
+    },
+    {
+      "field": "gopMargin",
+      "metricId": "HM-008-gop",
+      "unit": "%",
+      "observation": {
+        "value": 36,
+        "presence": "PRESENT",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31",
+        "filingRef": "ST-ANNUAL-2024",
+        "note": "fixture value"
+      }
+    },
+    {
+      "field": "ebitdaMargin",
+      "metricId": "HM-011-ebitda-margin",
+      "unit": "%",
+      "observation": {
+        "value": 34,
+        "presence": "PRESENT",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31",
+        "filingRef": "ST-ANNUAL-2024",
+        "note": "fixture value"
+      }
+    },
+    {
+      "field": "feeMix",
+      "metricId": "HM-010-fee-mix",
+      "unit": "%",
+      "observation": {
+        "value": 52,
+        "presence": "PRESENT",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31",
+        "filingRef": "ST-ANNUAL-2024",
+        "note": "fixture value"
+      }
+    },
+    {
+      "field": "demandQualityMix",
+      "metricId": "demand-quality-bands",
+      "unit": "%",
+      "observation": {
+        "value": 84,
+        "presence": "PRESENT",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31",
+        "filingRef": "ST-ANNUAL-2024",
+        "note": "fixture value"
+      }
+    },
+    {
+      "field": "debtEbitda",
+      "metricId": "HM-003-leverage",
+      "unit": "x",
+      "observation": {
+        "value": null,
+        "presence": "NOT_APPLICABLE",
+        "reason": "NOT_REPORTED",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31"
+      }
+    },
+    {
+      "field": "roic",
+      "metricId": "HM-012-roic",
+      "unit": "%",
+      "observation": {
+        "value": null,
+        "presence": "NOT_APPLICABLE",
+        "reason": "NOT_REPORTED",
+        "source": {
+          "kind": "FILING",
+          "ref": "ST-ANNUAL-2024"
+        },
+        "periodEnd": "2025-03-31"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "field": "debtEbitda",
+      "presence": "NOT_APPLICABLE",
+      "reason": "NOT_REPORTED",
+      "note": "fixture: input deliberately absent to exercise the NA path"
+    },
+    {
+      "field": "roic",
+      "presence": "NOT_APPLICABLE",
+      "reason": "NOT_REPORTED",
+      "note": "fixture: input deliberately absent to exercise the NA path"
+    }
+  ],
+  "synthetic": true,
+  "outputs": {
+    "pillars": {
+      "occupancy": 90,
+      "demandRevpar": 90,
+      "growth": 90,
+      "profitability": 84,
+      "earningsQuality": 90,
+      "capitalRisk": 0
+    },
+    "composite": 88.6,
+    "notApplicable": [
+      "capital-risk"
+    ],
+    "inputDigest": "f7cdd60fe1807ca76ed298c7fc20d91c8a733111fafdd00b6248f73339327991"
+  },
+  "audit": {
+    "sampled": false,
+    "status": "NOT_SAMPLED",
+    "auditedAt": null,
+    "auditedBy": null,
+    "agreementPercent": null,
+    "findings": []
+  },
+  "digest": "de11072dddd6d4a62179104a47b3be62185c83558843f0d6c7083dad09236994"
+}

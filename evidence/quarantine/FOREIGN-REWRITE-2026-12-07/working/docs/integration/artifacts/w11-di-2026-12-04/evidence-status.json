@@ -1,0 +1,59 @@
+{
+  "workItem": "W11-DI",
+  "asOf": "2026-12-04",
+  "requirement": "one genuine hospitality issuer annual report or filing, archived with its bytes and its digest, covering a full fiscal year, stating at least: revenue, EBITDA, net debt, room-nights available and sold, and rooms revenue",
+  "evidenceRoot": "evidence/real-issuer/",
+  "scan": {
+    "filesUnderRoot": 741,
+    "bookkeepingFiles": 77,
+    "primaryFilings": 4,
+    "textExtractions": 52,
+    "other": 608,
+    "hospitalityMarkedFiles": 6,
+    "hospitalityMarkedNonFiling": 6,
+    "hospitalityFilingFiles": 0,
+    "manifests": 1,
+    "manifestPath": "evidence/real-issuer/W11-DH-HOSPITALITY-INTAKE-2026-12-04/intake-manifest.json",
+    "declaredDocuments": 0,
+    "note": "the 52 text extractions are derivatives W11-DH refuses as filings; the 599 others are JSON artifacts, CSVs and archives from earlier work items, none of them a filing"
+  },
+  "candidates": [],
+  "decisions": [],
+  "register": {
+    "status": "EMPTY",
+    "received": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "missingFiscalYears": [
+      "FY2025",
+      "FY2026"
+    ]
+  },
+  "extractionReady": false,
+  "genuineDocumentAvailable": false,
+  "standingMeasurement": {
+    "source": "W11-DG",
+    "measuredOn": "2026-12-04",
+    "commit": "45e42ac",
+    "identitySourcesAttempted": 3,
+    "documentSourcesAttempted": 6,
+    "reachable": 0,
+    "failureModes": [
+      "ECONNRESET",
+      "ENOTFOUND"
+    ],
+    "note": "not re-probed in W11-DI: the refusal was measured on the same day the archive was last scanned, and re-running a known refusal produces a log entry, not evidence"
+  },
+  "workedExample": {
+    "document": "iips-platform/qualification/hospitality-batch-1/self-test-corpus/archive/synthetic-paginated-annual-report.txt",
+    "synthetic": true,
+    "countsAsEvidence": false
+  },
+  "determination": {
+    "status": "NO_GENUINE_DOCUMENT",
+    "blocker": "no hospitality issuer document exists anywhere in this repository; W11-DG measured every candidate source refusing the connection and W11-DH reports zero documents supplied",
+    "unblockedBy": "a human downloading one annual report into evidence/real-issuer/documents/ and recording its SHA-256, per W11-DH",
+    "admissibleObservationsAdded": 0
+  },
+  "digest": "a3523cf32f8d18946733365e034c43490193db9897d95f840ed7cd1ae6edd081"
+}

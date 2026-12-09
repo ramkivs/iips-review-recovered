@@ -1,0 +1,412 @@
+{
+  "workItem": "W11-DJ",
+  "date": "2026-12-04",
+  "document": {
+    "docId": "IHCL-IAR-FY2026",
+    "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+    "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+    "bytes": 29439451,
+    "pages": 348
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1); no code in extraction.ts was changed",
+  "extractions": [
+    {
+      "extractionId": "IHCL-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "page": 62,
+      "locator": "p.62 MD&A — Statistical Information (standalone, like-for-like)",
+      "quote": "Occupancy (%) 78 77 1% point",
+      "printedValue": "78",
+      "unit": "PERCENT",
+      "value": 78,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "page": 62,
+      "locator": "p.62 MD&A — narrative (i)",
+      "quote": "Revenue per Available Room (RevPAR) of ₹14,390 (PY: ₹13,368)",
+      "printedValue": "14,390",
+      "unit": "INR",
+      "value": 14390,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DIRECT",
+      "page": 62,
+      "locator": "p.62 MD&A — narrative (i)",
+      "quote": "Revenue per Available Room (RevPAR) of ₹14,390 (PY: ₹13,368) increased",
+      "printedValue": "8",
+      "unit": "PERCENT",
+      "value": 8,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "support": [
+    {
+      "field": "occupancy",
+      "verdict": "SUPPLIED",
+      "basis": "p.62 prints \"Occupancy (%) 78\" for the standalone company on a like-for-like basis",
+      "caveat": "standalone, not consolidated; consolidated occupancy is not disclosed anywhere in the 348 pages"
+    },
+    {
+      "field": "revpar",
+      "verdict": "SUPPLIED",
+      "basis": "p.62 prints \"Revenue per Available Room (RevPAR) of ₹14,390 (PY: ₹13,368)\"",
+      "caveat": "standalone, not consolidated; the derivation revpar = roomRevenue ÷ roomNightsAvailable is BLOCKED because no room-nights figure is printed anywhere"
+    },
+    {
+      "field": "revparGrowth",
+      "verdict": "SUPPLIED",
+      "basis": "p.62 prints that RevPAR \"increased by 8 % from the previous year\", with both years' RevPAR on the same line",
+      "caveat": "the growth is printed; the two RevPAR values alone also give 7.64 %, so the issuer rounds — recorded as printed, not recomputed"
+    },
+    {
+      "field": "gopMargin",
+      "verdict": "NOT_SUPPORTED",
+      "basis": "no gross operating profit is reported for the company; \"gross operating profits\" appears only in lease-contingency wording (pp.209, 295)",
+      "caveat": "GOP is a hotel-property metric; IHCL does not report it at company level"
+    },
+    {
+      "field": "ebitdaMargin",
+      "verdict": "AMBIGUOUS",
+      "basis": "IHCL reports EBITDA at consolidated level as ₹3,477 crores (pp.5, 12, 322) and segment PBDIT ₹3,181.83 crores (p.322)",
+      "caveat": "no line item is labelled EBITDA in the financial statements; 3477 / 9971.43 = 34.87 % reconciles to the printed 34.9 % but the denominator is total income, not revenue. Percentages printed on a total-income basis sit outside the protocol's \"EBITDA ÷ total revenue\" formula"
+    },
+    {
+      "field": "feeMix",
+      "verdict": "PASSES_BUT_NOT_SUPPLIED",
+      "basis": "p.291 prints \"Management & Operating fees 685.27\"; 685.27 / 9,689.22 = 7.07 %",
+      "caveat": "management and operating fees are not the same as a fee-based-revenue mix; treating them as one would be the analyst's definition, not the issuer's"
+    },
+    {
+      "field": "demandQualityMix",
+      "verdict": "NOT_SUPPORTED",
+      "basis": "no demand-quality mix is disclosed anywhere in the document",
+      "caveat": "this field has no registered derivation by design (W11-DI), so it cannot be computed either"
+    },
+    {
+      "field": "debtEbitda",
+      "verdict": "INCOMPUTABLE",
+      "basis": "p.155 prints \"Net Debt / (Net Cash) (4,293.81)\" — IHCL holds net cash",
+      "caveat": "a negative numerator is \"incomputable\" in the engine's sense, not \"very good\": the ratio's sign meaning is undefined, and the protocol has no vocabulary for net-cash leverage"
+    },
+    {
+      "field": "roic",
+      "verdict": "NOT_SUPPORTED",
+      "basis": "neither NOPAT nor invested capital is disclosed; IHCL reports RoCE 17.4 % (p.12)",
+      "caveat": "RoCE is a pre-tax, different-capital-base measure; substituting it for ROIC would be a metric substitution, not a derivation"
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "IHCL-FY2026-PROBE",
+      "sealedAt": "2026-12-04",
+      "sealedBy": "W11-DJ extraction probe",
+      "documentSetDigest": "155757271d62c82d718622289aa4d70f83e6f89e0aec5dfed17b0e96c2ee0e1f",
+      "extractionSetDigest": "f267bb4f41f2f20b54f5bc14fb8e7507efae1b3e9b2a866b8c5c1276455410cc",
+      "recordDigest": "afaeb6f4aed51139334bc517152bd87ea032fd99c4767c23edac7f6e7b9ecebb",
+      "provenanceDigest": "09eea334f46f7c664b4b5624a6b082d5bc3244a76bdad5713c1ad097d045a00e",
+      "extractions": 3,
+      "derived": 0,
+      "direct": 3,
+      "quotesVerified": 3,
+      "quotesUnverified": 0
+    },
+    "record": {
+      "schema": "HOSP-OBS-V1",
+      "recordId": "IHCL-FY2026-PROBE",
+      "engineId": "sector.hospitality",
+      "engineVersion": "3.0.0",
+      "calibrationDigest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4",
+      "issuer": {
+        "lei": "NOLEICAPTURED0000000",
+        "issuerId": "IHCL",
+        "legalName": "The Indian Hotels Company Limited",
+        "sector": "Hospitality",
+        "subSegment": "owned-leased-managed",
+        "businessModel": "owned",
+        "reportingCurrency": "INR",
+        "identitySourceRef": {
+          "kind": "FILING",
+          "ref": "IHCL-IAR-FY2026"
+        },
+        "identityVerifiedAt": "2026-12-04",
+        "identityVerifiedBy": "W11-DJ extraction probe (document-internal evidence only; no LEI captured)"
+      },
+      "period": {
+        "fiscalYear": "FY2026",
+        "periodStart": "2025-04-01",
+        "periodEnd": "2026-03-31",
+        "periodEndKind": "MONTH_END",
+        "months": 12,
+        "basis": "AS_FILED",
+        "filingRef": "IHCL-IAR-FY2026"
+      },
+      "documents": [
+        {
+          "docId": "IHCL-IAR-FY2026",
+          "kind": "ANNUAL_REPORT",
+          "title": "The Indian Hotels Company Limited Integrated Annual Report 2025-26",
+          "publisher": "The Indian Hotels Company Limited",
+          "publishedAt": "2026-05-11",
+          "retrievedAt": "2026-12-04",
+          "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+          "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+          "bytes": 29439451,
+          "locator": "348 pages"
+        }
+      ],
+      "inputs": [
+        {
+          "field": "occupancy",
+          "metricId": "HM-005-occupancy",
+          "unit": "%",
+          "observation": {
+            "value": 78,
+            "presence": "PRESENT",
+            "source": {
+              "kind": "FILING",
+              "ref": "IHCL-IAR-FY2026"
+            },
+            "periodEnd": "2026-03-31",
+            "filingRef": "IHCL-IAR-FY2026",
+            "note": "page 62 · p.62 MD&A — Statistical Information (standalone, like-for-like)"
+          }
+        },
+        {
+          "field": "revpar",
+          "metricId": "HM-007-revpar",
+          "unit": "INR/room",
+          "observation": {
+            "value": 14390,
+            "presence": "PRESENT",
+            "source": {
+              "kind": "FILING",
+              "ref": "IHCL-IAR-FY2026"
+            },
+            "periodEnd": "2026-03-31",
+            "filingRef": "IHCL-IAR-FY2026",
+            "note": "page 62 · p.62 MD&A — narrative (i)"
+          }
+        },
+        {
+          "field": "revparGrowth",
+          "metricId": "HM-009-revpar-growth",
+          "unit": "%",
+          "observation": {
+            "value": 8,
+            "presence": "PRESENT",
+            "source": {
+              "kind": "FILING",
+              "ref": "IHCL-IAR-FY2026"
+            },
+            "periodEnd": "2026-03-31",
+            "filingRef": "IHCL-IAR-FY2026",
+            "note": "page 62 · p.62 MD&A — narrative (i)"
+          }
+        },
+        {
+          "field": "gopMargin",
+          "metricId": "HM-008-gop",
+          "unit": "%",
+          "observation": {
+            "value": null,
+            "presence": "MISSING",
+            "reason": "NOT_DISCLOSED",
+            "periodEnd": "2026-03-31",
+            "note": "not disclosed on a basis the protocol accepts — see gaps"
+          }
+        },
+        {
+          "field": "ebitdaMargin",
+          "metricId": "HM-011-ebitda-margin",
+          "unit": "%",
+          "observation": {
+            "value": null,
+            "presence": "MISSING",
+            "reason": "NOT_DISCLOSED",
+            "periodEnd": "2026-03-31",
+            "note": "not disclosed on a basis the protocol accepts — see gaps"
+          }
+        },
+        {
+          "field": "feeMix",
+          "metricId": "HM-010-fee-mix",
+          "unit": "%",
+          "observation": {
+            "value": null,
+            "presence": "MISSING",
+            "reason": "NOT_DISCLOSED",
+            "periodEnd": "2026-03-31",
+            "note": "not disclosed on a basis the protocol accepts — see gaps"
+          }
+        },
+        {
+          "field": "demandQualityMix",
+          "metricId": "demand-quality-bands",
+          "unit": "%",
+          "observation": {
+            "value": null,
+            "presence": "MISSING",
+            "reason": "NOT_DISCLOSED",
+            "periodEnd": "2026-03-31",
+            "note": "not disclosed on a basis the protocol accepts — see gaps"
+          }
+        },
+        {
+          "field": "debtEbitda",
+          "metricId": "HM-003-leverage",
+          "unit": "x",
+          "observation": {
+            "value": null,
+            "presence": "MISSING",
+            "reason": "NOT_DISCLOSED",
+            "periodEnd": "2026-03-31",
+            "note": "not disclosed on a basis the protocol accepts — see gaps"
+          }
+        },
+        {
+          "field": "roic",
+          "metricId": "HM-012-roic",
+          "unit": "%",
+          "observation": {
+            "value": null,
+            "presence": "MISSING",
+            "reason": "NOT_DISCLOSED",
+            "periodEnd": "2026-03-31",
+            "note": "not disclosed on a basis the protocol accepts — see gaps"
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "field": "occupancy",
+          "presence": "PRESENT",
+          "reason": null,
+          "note": "direct extraction IHCL-01-OCCUPANCY"
+        },
+        {
+          "field": "revpar",
+          "presence": "PRESENT",
+          "reason": null,
+          "note": "direct extraction IHCL-02-REVPAR"
+        },
+        {
+          "field": "revparGrowth",
+          "presence": "PRESENT",
+          "reason": null,
+          "note": "direct extraction IHCL-03-REVPAR-GROWTH"
+        },
+        {
+          "field": "gopMargin",
+          "presence": "MISSING",
+          "reason": "NOT_DISCLOSED",
+          "note": "not disclosed on a basis the protocol accepts — see gaps"
+        },
+        {
+          "field": "ebitdaMargin",
+          "presence": "MISSING",
+          "reason": "NOT_DISCLOSED",
+          "note": "not disclosed on a basis the protocol accepts — see gaps"
+        },
+        {
+          "field": "feeMix",
+          "presence": "MISSING",
+          "reason": "NOT_DISCLOSED",
+          "note": "not disclosed on a basis the protocol accepts — see gaps"
+        },
+        {
+          "field": "demandQualityMix",
+          "presence": "MISSING",
+          "reason": "NOT_DISCLOSED",
+          "note": "not disclosed on a basis the protocol accepts — see gaps"
+        },
+        {
+          "field": "debtEbitda",
+          "presence": "MISSING",
+          "reason": "NOT_DISCLOSED",
+          "note": "not disclosed on a basis the protocol accepts — see gaps"
+        },
+        {
+          "field": "roic",
+          "presence": "MISSING",
+          "reason": "NOT_DISCLOSED",
+          "note": "not disclosed on a basis the protocol accepts — see gaps"
+        }
+      ],
+      "outputs": {
+        "pillars": {
+          "occupancy": 75,
+          "demandRevpar": 90,
+          "growth": 75,
+          "profitability": 0,
+          "earningsQuality": 0,
+          "capitalRisk": 0
+        },
+        "composite": 80,
+        "notApplicable": [
+          "profitability",
+          "earnings-quality",
+          "capital-risk"
+        ],
+        "inputDigest": "4104c3e69f4a25fddc327fd1acad2c06f085f18492902f917e4e19131cc4902f"
+      },
+      "audit": {
+        "sampled": false,
+        "status": "NOT_SAMPLED",
+        "auditedAt": null,
+        "auditedBy": null,
+        "agreementPercent": null,
+        "findings": []
+      },
+      "digest": "afaeb6f4aed51139334bc517152bd87ea032fd99c4767c23edac7f6e7b9ecebb"
+    }
+  },
+  "validation": {
+    "admissible": true,
+    "issues": []
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": []
+  },
+  "coverageNote": {
+    "presentInputs": 3,
+    "ofNine": 9,
+    "compositeFromThree": 80,
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 90,
+      "growth": 75,
+      "profitability": 0,
+      "earningsQuality": 0,
+      "capitalRisk": 0
+    },
+    "notApplicable": [
+      "profitability",
+      "earnings-quality",
+      "capital-risk"
+    ],
+    "observation": "the composite renormalises over the pillars whose inputs are present, so a three-input record is scored on three pillars rather than penalised for the six it lacks"
+  },
+  "determination": {
+    "documentConsumedByProtocol": true,
+    "inputsSupplied": 3,
+    "inputsNotSupported": 6,
+    "observationCreated": false,
+    "whyNoObservation": "the sealed probe record exists only to test the protocol against real text. Its issuer block carries no verified LEI, its three inputs are standalone-basis while the engine is calibrated for company-level observation, and it covers 3 of 9 inputs. It is a feasibility measurement, not an observation, and nothing in it is admitted."
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "workItem": "W11-DJ-IDENTITY-02",
+  "date": "2026-12-04",
+  "supersedes": "the issuer block refusal recorded in W11-DJ (§16.451)",
+  "schema": "HOSP-DOC-INTAKE-V1 (unchanged)",
+  "documentUnderTest": {
+    "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+    "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+    "bytes": 29439451,
+    "pages": 348
+  },
+  "claimedIdentity": {
+    "legalName": "The Indian Hotels Company Limited",
+    "cin": "L74999MH1902PLC000183",
+    "isin": "INE053A01029",
+    "lei": "33580076CH5SBY5HWA22"
+  },
+  "internalVerification": {
+    "note": "every claim below is checked against the filing already archived in this repository, not against the unreachable sources",
+    "legalName": {
+      "status": "VERIFIED",
+      "pages": 223,
+      "firstPages": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "cin": {
+      "status": "VERIFIED",
+      "value": "L74999MH1902PLC000183",
+      "pages": [
+        94,
+        101,
+        106,
+        247,
+        341,
+        343
+      ],
+      "structure": {
+        "listingFlag": "L",
+        "industryCode": "74999",
+        "stateCode": "MH",
+        "incorporationYear": "1902",
+        "ownershipClass": "PLC",
+        "registrationNumber": "000183",
+        "decodesTo": "a listed (L) company registered in Maharashtra (MH) in 1902 as a public limited company (PLC)"
+      }
+    },
+    "isin": {
+      "status": "VERIFIED",
+      "value": "INE053A01029",
+      "pages": [
+        94
+      ]
+    },
+    "leiShape": {
+      "status": "VERIFIED_STRUCTURALLY",
+      "value": "33580076CH5SBY5HWA22",
+      "length": 20,
+      "reservedDigits": "00",
+      "entityIdentifier": "76CH5SBY5HWA",
+      "checkDigits": {
+        "stated": "22",
+        "computed": "22",
+        "match": true
+      },
+      "algorithm": "ISO 17442 / ISO 7064 MOD 97-10",
+      "note": "a valid checksum proves the string is a well-formed LEI. It proves nothing about whose LEI it is."
+    },
+    "leiInFiling": {
+      "status": "ABSENT",
+      "pages": [],
+      "note": "the LEI appears nowhere in the 348-page annual report, so the filing corroborates the CIN and ISIN but not the LEI"
+    }
+  },
+  "externalVerification": {
+    "status": "PERFORMED_VIA_GLEIF",
+    "reason": "The four originally supplied sources remain unreachable. External corroboration was instead obtained from the GLEIF Golden Copy LEI record, archived with its SHA-256 under sources/gleif/.",
+    "sources": [
+      {
+        "id": "SRC-1",
+        "name": "Bloomberg LEI Registry",
+        "url": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
+        "wouldEstablish": "LEI ↔ legal name",
+        "attemptedOn": "2026-12-04",
+        "result": "ECONNRESET at TLS connect",
+        "bytesObtained": 0,
+        "archived": false,
+        "status": "SOURCE_UNREACHABLE",
+        "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+      },
+      {
+        "id": "SRC-2",
+        "name": "IHCL published application form",
+        "url": "https://investor.ihcltata.com/files/Application_Form.pdf",
+        "wouldEstablish": "CIN ↔ LEI co-printed",
+        "attemptedOn": "2026-12-04",
+        "result": "ECONNRESET at TLS connect",
+        "bytesObtained": 0,
+        "archived": false,
+        "status": "SOURCE_UNREACHABLE",
+        "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+      },
+      {
+        "id": "SRC-3",
+        "name": "IHCL FY2025-26 BRSR",
+        "url": "https://ir.ihcltata.com/ihcl-brsr-fy-2025-26.pdf",
+        "wouldEstablish": "CIN ↔ LEI co-printed",
+        "attemptedOn": "2026-12-04",
+        "result": "ECONNRESET at TLS connect",
+        "bytesObtained": 0,
+        "archived": false,
+        "status": "SOURCE_UNREACHABLE",
+        "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+      },
+      {
+        "id": "SRC-4",
+        "name": "SEC EDGAR cross-reference",
+        "url": "https://www.sec.gov/Archives/edgar/data/1100663/000100472626010064/primary_doc.xml",
+        "wouldEstablish": "independent registry corroboration",
+        "attemptedOn": "2026-12-04",
+        "result": "ECONNRESET at TLS connect",
+        "bytesObtained": 0,
+        "archived": false,
+        "status": "SOURCE_UNREACHABLE",
+        "treatedAs": "not evidence — an attempt to obtain evidence is not evidence"
+      }
+    ],
+    "consequence": "LEI <-> legal name and LEI <-> CIN are now corroborated by a published, dated, hashed registry record. LEI <-> ISIN remains unverified. The corroboration is the managing LOU's assertion, published by GLEIF, that it validated the LEI against the MCA using CIN L74999MH1902PLC000183. It is NOT independent MCA verification and NOT independent corroboration of Bloomberg.",
+    "gleifRecord": {
+      "sourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+      "archivePath": "evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif/33580076CH5SBY5HWA22.gleif-lei-record.2026-12-07.json",
+      "sha256": "a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914",
+      "bytes": 3094,
+      "retrievedAt": "2026-12-07",
+      "goldenCopyPublishDate": "2026-12-07",
+      "custody": "CUSTODY_VERIFIED"
+    }
+  },
+  "crossReference": {
+    "cinMatchesFiling": true,
+    "isinMatchesFiling": true,
+    "nameMatchesFiling": true,
+    "leiMatchesFiling": false,
+    "leiBindsToCin": true,
+    "leiBindsToIsin": false,
+    "summary": "CIN and ISIN are corroborated by the issuer's own audited filing. The LEI is not printed anywhere in that filing. The LEI is now bound to the CIN by an external registry record (GLEIF Golden Copy 2026-12-07, LOU 335800FVH4MOKZS9VH40), whose validation authority is the MCA (RA000394). That binding rests on the LOU's assertion, not on a second validation of the LOU by GLEIF and not on a direct read of the MCA register."
+  },
+  "governedIdentity": {
+    "issuer": {
+      "legalName": "The Indian Hotels Company Limited",
+      "sector": "Hospitality",
+      "subSegment": "owned-leased-managed",
+      "businessModel": "owned",
+      "reportingCurrency": "INR",
+      "lei": "33580076CH5SBY5HWA22",
+      "leiSourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+      "leiVerifiedAt": "2026-12-07",
+      "leiVerifiedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy record, LOU 335800FVH4MOKZS9VH40, archived with SHA-256",
+      "cin": "L74999MH1902PLC000183",
+      "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
+      "identitySourceIntakeId": "IHCL-IAR-FY2026"
+    },
+    "schemaFieldsUsed": [
+      "legalName",
+      "sector",
+      "subSegment",
+      "businessModel",
+      "reportingCurrency",
+      "lei",
+      "leiSourceUrl",
+      "leiVerifiedAt",
+      "leiVerifiedBy",
+      "cin",
+      "registeredOffice",
+      "identitySourceIntakeId"
+    ],
+    "newSchemaFields": [],
+    "note": "no field, code or rule was added to W11-DH; the lei triple W11-DH already defines was filled in"
+  },
+  "intakeRerun": {
+    "protocol": "unmodified W11-DH validateIntake + validateIntakeIssuer",
+    "status": "ACCEPTED",
+    "counts": {
+      "received": 1,
+      "accepted": 1,
+      "rejected": 0
+    },
+    "readyForObservation": false,
+    "missingFiscalYears": [
+      "FY2025"
+    ],
+    "documentDecisions": [
+      {
+        "intakeId": "IHCL-IAR-FY2026",
+        "accepted": true,
+        "codes": [
+          "DECLARATION_NOT_ATTRIBUTED"
+        ],
+        "severities": [
+          "WARN"
+        ]
+      }
+    ],
+    "issuerFindings": [],
+    "issuerAccepted": true,
+    "deltaFromW11DJ": {
+      "before": [
+        "LEI_NOT_RECORDED",
+        "IDENTITY_UNVERIFIED"
+      ],
+      "after": [],
+      "resolved": true
+    },
+    "current": {
+      "date": "2026-12-07",
+      "workItem": "W11-DJ-IDENTITY-05",
+      "status": "ACCEPTED",
+      "counts": {
+        "received": 2,
+        "accepted": 2,
+        "rejected": 0
+      },
+      "readyForObservation": true,
+      "missingFiscalYears": [],
+      "issuerFindings": [],
+      "note": "The intakeRerun block above is the IDENTITY-02 snapshot and is preserved unedited. This block records the state after the FY2025 annual report was added."
+    }
+  },
+  "statusByQuestion": [
+    {
+      "question": "Is the entity the documents say it is?",
+      "answer": "ESTABLISHED",
+      "basis": "legal name, CIN and ISIN all verified against the archived filing; LEI is well-formed",
+      "doesNotMean": "that the LEI belongs to this entity on the authority of the MCA directly. The LEI-to-CIN binding is now externally corroborated by a registry record, but that record carries the LOU's assertion, not an MCA attestation."
+    },
+    {
+      "question": "Is the LEI verified against a registrar?",
+      "answer": "NOT VERIFIED",
+      "basis": "all four supplied sources unreachable; zero bytes obtained",
+      "doesNotMean": "that the LEI is wrong — it means nobody looked"
+    },
+    {
+      "question": "Is the issuer observation-qualified?",
+      "answer": "NO",
+      "basis": "one fiscal year, three of nine inputs, no observation record",
+      "doesNotMean": "nothing; it means the observation pipeline has not run on this issuer"
+    },
+    {
+      "question": "Is the issuer certified or registered?",
+      "answer": "NO",
+      "basis": "no EngineRegistryEntryV3, no CERTIFIED_ENGINES_V3, gate NOT ENTERED, W-R4 open",
+      "doesNotMean": "nothing; certification is a separate gate that has not been approached"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLOCKER-IDENTITY-01",
+      "what": "the LEI is not externally corroborated",
+      "detail": "A registrar record was retrieved: the GLEIF Golden Copy LEI record for 33580076CH5SBY5HWA22, 3094 bytes, SHA-256 a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914, archived under sources/gleif/. It binds the LEI to CIN L74999MH1902PLC000183 with corroborationLevel FULLY_CORROBORATED. The connection no longer rests on the operator.",
+      "clears": "one download from lei.bloomberg.com or api.gleif.org, archived under sources/ with its SHA-256",
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-IDENTITY-04 — GLEIF Golden Copy LEI record archived byte-for-byte with verified custody",
+      "residualLimitation": "FULLY_CORROBORATED is the managing LOU's assertion about its own validation against the MCA. GLEIF publishes it and does not re-perform it. No MCA record was retrieved directly, so \"the MCA confirmed this\" is not established — only \"the LOU asserts it validated against the MCA\"."
+    },
+    {
+      "id": "BLOCKER-EVIDENCE-01",
+      "what": "the second fiscal year is absent",
+      "detail": "The second fiscal year is present. IHCL-IAR-FY2025 (43,663,104 bytes, SHA-256 478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d) covers 2024-04-01 to 2025-03-31 and is accepted alongside IHCL-IAR-FY2026. The intake now reports ACCEPTED 2/2/0 with readyForObservation true and no missing fiscal year.",
+      "clears": "the FY2025 integrated annual report, same route as FY2026",
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-IDENTITY-05 — the IHCL Integrated Annual Report FY2024-25 PDF archived as ISSUER_PRIMARY / PRIMARY_BYTES and admitted by the unmodified intake",
+      "residualLimitation": "readyForObservation true means the intake is satisfied, not that the engine can produce a full nine-input assessment. BLOCKER-OBSERVATION-01 remains open: IHCL discloses occupancy, RevPAR and RevPAR growth but not gopMargin, ROIC or demandQualityMix, and debtEbitda is INCOMPUTABLE on a net-cash balance sheet."
+    },
+    {
+      "id": "BLOCKER-OBSERVATION-01",
+      "what": "three of nine engine inputs are supplied",
+      "detail": "Three methodology changes were approved and implemented: an absence register naming the pillar, the missing input, the basis actually used and the weight that was renormalised away; an explicit input-coverage block; and a qualified verdict that cannot be read as full coverage. A net-cash balance sheet is now a valid observation (NET_CASH_POSITION) instead of an out-of-range error. No scoring weight or calibration band was changed.",
+      "clears": "a governance decision on proxies, or acceptance that some issuers yield fewer than nine inputs",
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-OBSERVATION-01 — the absence register, input coverage and the qualified verdict make a six-of-nine observation legible without pretending it is a nine-of-nine one",
+      "disposition": "Six of nine inputs are now representable from the filing: occupancy 78%, RevPAR ₹14,390, RevPAR growth 8%, EBITDA margin 34.87% and ROIC 12.64% derived, and net debt/EBITDA −0.512x as net cash. GOP margin, fee mix and demand quality mix remain genuinely unavailable and are declared, not approximated."
+    },
+    {
+      "id": "BLOCKER-OBSERVATION-02",
+      "what": "no observation record exists",
+      "detail": "The record IHCL-FY2026-OBSERVATION-01 sealed with 0 findings, 6 extractions (3 direct, 3 derived), validateObservation admissible:true with 0 issues, dataQualityIssues 0, and auditSeal passed at 100% agreement with digests reproducing. Composite 79.8, verdict Buy, qualified \"Buy (PARTIAL: 6/9 inputs)\".",
+      "clears": "not applicable by design for this work item",
+      "severity": "INFO",
+      "status": "CLOSED",
+      "closedOn": "2026-12-07",
+      "closedBy": "W11-DJ-OBSERVATION-01 — observation record IHCL-FY2026-OBSERVATION-01 sealed, validated and audited",
+      "disposition": "The record is admissible as a PARTIAL observation. It is not certified, not admitted to any engine, and its verdict is qualified by construction."
+    }
+  ],
+  "determination": {
+    "identityVerifiedInternal": true,
+    "identityVerifiedExternal": true,
+    "issuerAcceptedByIntake": true,
+    "observationQualified": true,
+    "certified": false,
+    "admissibleObservationsAdded": 1,
+    "headline": "Identity is established from the issuer's own filing and externally corroborated by a GLEIF registry record; both annual reports are admitted; and one PARTIAL hospitality observation now exists — sealed, validated and audited at 100%. Seven of nine engine inputs are now representable: feeMix was captured from the standalone summary table on p.62, where the fee numerator and its revenue denominator are two lines of the same table, so the ratio mixes no perimeters. Two required inputs remain genuinely absent (gopMargin, demandQualityMix), so the qualified verdict is PARTIAL and no band name is carried: the composite 77.8 and its raw band Buy are retained separately for transparency. The observation is admissible as partial and is NOT certified, not admitted to any engine.",
+    "observation": {
+      "recordId": "IHCL-FY2026-OBSERVATION-01",
+      "artifact": "docs/integration/artifacts/w11-dj-observation-01-2026-12-07/observation.json",
+      "admissible": true,
+      "partial": true,
+      "coverage": "7/9",
+      "composite": 77.8,
+      "verdict": "Buy",
+      "qualifiedVerdict": "PARTIAL",
+      "auditAgreementPercent": 100,
+      "rawBandedVerdict": "Buy",
+      "capturedOnReview": {
+        "field": "feeMix",
+        "value": 11.9752,
+        "method": "DERIVED (feeBasedRevenue ÷ totalRevenue)",
+        "numerator": "Management & Reimbursable Fees ₹644.21 crore",
+        "denominator": "Revenue from Operations ₹5,379.55 crore",
+        "basis": "both lines from the same standalone summary table, p.62",
+        "score": 40
+      }
+    }
+  },
+  "digest": "b6743aee695b701b8dd886d09fe025ab84c410fb2e56993d65f56bf7e16fd7cd"
+}

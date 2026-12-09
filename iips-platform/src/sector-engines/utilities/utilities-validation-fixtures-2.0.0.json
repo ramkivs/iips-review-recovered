@@ -1,0 +1,13 @@
+{
+  "fixtures": "utilities-validation-fixtures-2.0.0",
+  "standard": "IES-012",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "note": "Validates PA-B4-NA-07 (ipp-merchant rateBaseGrowth NA -> omit growth ÷ 0.75), PA-B4-NA-08 (non-electric saidi NA -> quality=(0.4*sOm+0.3*sFfo)/0.7), and Part B §5.2 closed 5-segment enum.",
+  "scenarios": [
+    { "id": "UTIL2-01", "provider": "UT-001", "scenario": "Regulated electric requires both rateBaseGrowth and saidi -> Buy", "segment": "regulated-electric", "expectedVerdict": "Buy", "composite": 75.9 },
+    { "id": "UTIL2-02", "provider": "UT-002", "scenario": "Gas distribution with saidi NA -> quality=75, Buy", "segment": "gas-distribution", "expectedVerdict": "Buy", "composite": 70.5 },
+    { "id": "UTIL2-03", "provider": "UT-005", "scenario": "Merchant IPP with rateBaseGrowth & saidi NA -> quality=68.6, growth=null, composite=67.1", "segment": "ipp-merchant", "expectedVerdict": "Accumulate", "composite": 67.1 },
+    { "id": "UTIL2-04", "provider": null, "scenario": "Regulated-electric saidi NA fails closed; unapproved discom/generation segments fail closed", "expectedOutcome": "FAILED / 422" }
+  ]
+}

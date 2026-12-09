@@ -1,0 +1,137 @@
+{
+  "workItem": "W11-DH",
+  "schema": "HOSP-DOC-INTAKE-V1",
+  "date": "2026-12-04",
+  "manifestPath": "evidence/real-issuer/W11-DH-HOSPITALITY-INTAKE-2026-12-04/intake-manifest.json",
+  "manifestPresent": true,
+  "issuer": null,
+  "summary": {
+    "status": "EMPTY",
+    "received": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "readyForObservation": false,
+    "missingFiscalYears": [
+      "FY2025",
+      "FY2026"
+    ],
+    "issuerRejections": [
+      "ISSUER_UNDECLARED at issuer"
+    ],
+    "documentRejections": []
+  },
+  "decisions": [],
+  "accepted": [],
+  "reverification": {
+    "ok": true,
+    "findings": []
+  },
+  "extraction": {
+    "fields": 9,
+    "possible": 0,
+    "byField": [
+      {
+        "field": "occupancy",
+        "metricId": "HM-005-occupancy",
+        "sourceKinds": [
+          "RESULTS_RELEASE",
+          "ANNUAL_REPORT",
+          "INVESTOR_PRESENTATION"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "revpar",
+        "metricId": "HM-007-revpar",
+        "sourceKinds": [
+          "RESULTS_RELEASE",
+          "ANNUAL_REPORT",
+          "INVESTOR_PRESENTATION"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "revparGrowth",
+        "metricId": "HM-009-revpar-growth",
+        "sourceKinds": [
+          "RESULTS_RELEASE",
+          "INVESTOR_PRESENTATION"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "gopMargin",
+        "metricId": "HM-008-gop",
+        "sourceKinds": [
+          "ANNUAL_REPORT",
+          "INVESTOR_PRESENTATION"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "ebitdaMargin",
+        "metricId": "HM-011-ebitda-margin",
+        "sourceKinds": [
+          "ANNUAL_REPORT",
+          "REGULATORY_FILING"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "feeMix",
+        "metricId": "HM-010-fee-mix",
+        "sourceKinds": [
+          "SEGMENT_NOTE",
+          "ANNUAL_REPORT"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "demandQualityMix",
+        "metricId": "demand-quality-bands",
+        "sourceKinds": [
+          "SEGMENT_NOTE",
+          "ANNUAL_REPORT"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "debtEbitda",
+        "metricId": "HM-003-leverage",
+        "sourceKinds": [
+          "ANNUAL_REPORT",
+          "REGULATORY_FILING"
+        ],
+        "extractionPossible": false
+      },
+      {
+        "field": "roic",
+        "metricId": "HM-012-roic",
+        "sourceKinds": [
+          "ANNUAL_REPORT",
+          "REGULATORY_FILING"
+        ],
+        "extractionPossible": false
+      }
+    ],
+    "note": "extractionPossible means a document of a suitable kind is held; it does not mean any value was read, and no value exists until a page and a locator are cited."
+  },
+  "window": {
+    "asOf": "2026-12-04",
+    "windowStart": "2022-04-01",
+    "maxStalenessMonths": 30
+  },
+  "requiredFiscalYears": [
+    "FY2025",
+    "FY2026"
+  ],
+  "attestationPolicy": {
+    "declarationIs": "accountability, not authentication",
+    "rehashedEveryRun": true,
+    "derivativeBytesRefused": true,
+    "mirrorRequires": "Gate Owner chain-of-custody attestation",
+    "canValidateCreateDocuments": false
+  },
+  "gateOwner": "Principal / Program Authority (Ramki)",
+  "digest": "f77f7153c3fead285561cfe71653a774e4a5c02f10f8440e9ba7244bb36b581c"
+}
