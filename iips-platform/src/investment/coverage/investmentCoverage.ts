@@ -48,6 +48,7 @@ import {
 import type {
   IngestionIssue,
   IssuerRecord,
+  IssuerSector,
   NormalizedPeriod,
   PriceRecord,
   SecurityRecord,
@@ -69,7 +70,8 @@ export type InvestmentCoverageState =
 export interface InvestmentCoverageIssuerRow {
   readonly issuerId: string;
   readonly legalName: string;
-  readonly sector: string;
+  /** W12 DEP-9 — a canonical sector, or a governed absence state (`'UNCLASSIFIED'` / `null`). Never coerced. */
+  readonly sector: IssuerSector;
   readonly subSegment: string | null;
   readonly reportingCurrency: string;
   readonly fiscalYearEnd: string;
@@ -229,6 +231,13 @@ export interface InvestmentCoverageReport {
    * claims to describe.
    */
   readonly offVocabularyIssuers: readonly OffVocabularySectorIssuer[];
+  /**
+   * W12 DEP-9 (Option B) — the named unmeasurable population admitted into this dataset, reported
+   * beside the measurable coverage. Counts are the IPD-exported partition when a declaration was
+   * consumed; at this read they may be `null` (not declared), while the issuer list is always the
+   * dataset's own fact. `null` when the dataset carries no absence state and none was declared.
+   */
+  readonly unmeasurablePopulation: import('./measure').UnmeasurablePopulationReport | null;
   /** Per-issuer rows, sorted by issuer id. */
   readonly issuers: readonly InvestmentCoverageIssuerRow[];
   readonly counts: Readonly<Record<InvestmentCoverageState | 'observed', number>>;
@@ -308,7 +317,7 @@ function periodTypeOf(period: NormalizedPeriod): 'ANNUAL' | 'QUARTER' | 'QUARTER
 
 function sectorMeasurementFor(
   measurements: readonly SectorMeasurement[],
-  sector: string,
+  sector: IssuerSector,
 ): SectorMeasurement | undefined {
   return measurements.find((measurement) => measurement.sector === sector);
 }
@@ -360,12 +369,19 @@ function freshnessFor(
  */
 function methodAvailabilityFor(
   issuerId: string,
-  sector: string,
+  sector: IssuerSector,
   annualPeriods: readonly NormalizedPeriod[],
   content: DatasetContent,
 ): InvestmentCoverageIssuerRow['methodAvailability'] {
+  /*
+   * `W12 DEP-9` — an issuer with a governed absence state has no sector and therefore no sector
+   * methods; it is never looked up in the method matrix. Distinct from an off-vocabulary sector
+   * string, which reaches the same withheld outcome but is a defect, disclosed separately.
+   */
   const requirements: readonly MethodRequirement[] =
-    (SECTOR_METHODS as Readonly<Record<string, readonly MethodRequirement[]>>)[sector] ?? [];
+    sector === null || sector === 'UNCLASSIFIED'
+      ? []
+      : (SECTOR_METHODS as Readonly<Record<string, readonly MethodRequirement[]>>)[sector] ?? [];
   if (requirements.length === 0) {
     return {
       basis: 'NO_SECTOR_METHODS',
@@ -636,6 +652,17 @@ export function buildInvestmentCoverageReport(input: InvestmentCoverageInput): I
   if (sourceRights?.authorizationReferences !== undefined) {
     notes.push(authorizationReferenceStatement(sourceRights.authorizationReferences));
   }
+  if (sectorReport.unmeasurablePopulation !== null && sectorReport.unmeasurablePopulation.issuers.length > 0) {
+    const admitted = sectorReport.unmeasurablePopulation;
+    notes.push(
+      `${admitted.issuers.length} issuer(s) carry a governed absence state and are admitted as the unmeasurable population (W12 DEP-9): ` +
+        `${admitted.issuers.map((entry) => `${entry.legalName} (${entry.state === 'NULL' ? 'null' : 'UNCLASSIFIED'})`).join(', ')}. ` +
+        `They are excluded from every sector measurement and are not zero-coverage holdings; UNCLASSIFIED (an owner decision) and ` +
+        `null (no decision) are distinct states. The denominator and counts above are the IPD-exported partition when a declaration ` +
+        `was supplied; at this read they are: totalIssuers ${admitted.totalIssuers ?? 'not declared'}, measurable ${admitted.measurableIssuerCount ?? 'not declared'}, ` +
+        `unmeasurable ${admitted.unmeasurableIssuerCount ?? 'not declared'}.`,
+    );
+  }
   if (offVocabularyIssuers.length > 0) {
     notes.push(
       `${offVocabularyIssuers.length} issuer(s) carry a sector that is not one of the ${sectorReport.sectors.length} canonical sector ` +
@@ -694,6 +721,7 @@ export function buildInvestmentCoverageReport(input: InvestmentCoverageInput): I
     totalSectors: sectorReport.sectors.length,
     outstandingSectors: [...sectorReport.outstandingSectors],
     offVocabularyIssuers,
+    unmeasurablePopulation: sectorReport.unmeasurablePopulation,
     issuers: rows,
     counts,
     issues: issues.map((issue) => ({

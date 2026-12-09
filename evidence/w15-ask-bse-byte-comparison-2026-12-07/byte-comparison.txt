@@ -1,0 +1,46 @@
+# ASK BSE correction — byte-level comparison, reproduced in Arena on 2026-12-07
+
+prepared by:  iips-platform/scripts/prepare-ask-bse-correction.ts
+published by: iips-platform/src/investment/cli/provision-identity.ts --execute
+input:        a 65-holding governed set built from
+              evidence/w15-candidate-o1-roster-impact-2026-12-07/identity-sources/ (pre-correction: BSE entry removed)
+              with the composed roster label of the W12 order-8 handoff
+
+## 1. Bytes and digests — candidate file -> merged published file
+eligible-roster.json     candidate  32608 B  80a45d2ad082b6e2c78c78038268839110ddc5afc64afd67357ce6c62835e90c
+                         published  32579 B  ffa18e4f1eca8e2a2aa751cf1ee066095b5ae8b9fe78a1fdcccf658835aadf40
+listing-map.json         candidate  35718 B  29ce77dbb65f58540dc05e642243bb0cc8dc0c1ca9e1d171047b18e5f923e5a9
+                         published  35718 B  0bfa3989530a1d341c2740b2ce5f39e6a5ce585826a3dca3e9ae7ff8cdd07203
+corporate-actions.json   candidate     70 B  1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a
+                         published     70 B  1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a
+
+## 2. Roster — the whole of what differs
+rosterLabel before : Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06
+rosterLabel after  : Merged from 1 operator-supplied identity source set(s): candidate
+label lengths      : 94 -> 65 delta 29
+everything except the label identical: True
+issuers 65 -> 65 securities 65 -> 65
+
+file size delta    : -29 bytes
+=> the file delta equals the label delta exactly: a record-level change would not
+
+## 3. Listing map — the whole of what differs
+entries                : 66 -> 66
+deep-equal, same order : True
+listing ids identical  : True
+text lines             : 797 -> 797
+changed lines          : 14 all inside the one appended entry
+
+appended entry key order, as prepared : ['listingId', 'securityId', 'issuerId', 'exchange', 'symbol', 'series', 'instrumentType', 'effectiveFrom', 'effectiveTo', 'sourceRef']
+appended entry key order, as published: ['effectiveFrom', 'effectiveTo', 'exchange', 'instrumentType', 'issuerId', 'listingId', 'securityId', 'series', 'sourceRef', 'symbol']
+same keys, same values, different order: True
+=> equal byte length, different digest: the canonicaliser sorts each object's keys (length is order-independent)
+
+## 4. What this means for the host run of 2026-12-07
+host roster : 37863 B -> 37842 B = -21 B
+host labels : 'Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06' (94 chars)
+              'Merged from 1 operator-supplied identity source set(s): ask-bse-candidate' (73 chars)
+              94 - 73 = 21  => the roster delta IS the composed label, exactly, and nothing else
+host listing map: 36567 B -> 36567 B, digests b51aa73c... -> 7d2eb732...  => key canonicalisation of the appended entry
+
+READ-ONLY FINDING: no identity record was added, removed, renamed or re-keyed by the publication.

@@ -98,10 +98,22 @@ function Get-StlW10ExchangeFromListingId {
   # Mirrors parseListingId in iips-platform/src/investment/contracts/ids.ts (the authoritative
   # canonical listing-ID contract): IN:<EXCHANGE>:<SYMBOL>:<SERIES>:<INSTRUMENT> - exactly five
   # colon-separated parts, prefix IN, exchange from the closed EXCHANGES vocabulary (NSE/BSE),
-  # symbol matching ^[A-Z0-9&-]{1,32}$, series from the closed LISTING_SERIES, instrument from
+  # symbol matching ^[A-Z0-9&-]{1,32}$, the series valid FOR THAT EXCHANGE (closed per-exchange
+  # vocabulary - NSE never admits A/B, BSE never admits BE/BZ/N1/W1/SM/IT/MT), instrument from
   # the closed INSTRUMENT_TYPES. Anything else is rejected and '' is returned (INCOMPLETE /
   # INVALID semantics) - the exchange is never guessed and never blindly split out of the id.
   param([AllowEmptyString()][string]$ListingId)
+  # Closed, PER-EXCHANGE listing-series vocabularies (W04 D4-c). They mirror NSE_LISTING_SERIES and
+  # BSE_LISTING_SERIES in iips-platform/src/investment/contracts/ids.ts and must stay identical to them:
+  # the script's answer may never differ from the platform contract's answer for the same listing id.
+  #   NSE: EQ, BE, BZ, N1, W1, SM, IT, MT   (unchanged by W04 D4-c)
+  #   BSE: A, B, EQ                         (A/B primary groups; EQ grandfathered for sealed packs)
+  # Declared INSIDE the function on purpose: the W10 Pester suite extracts this function from the AST
+  # and invokes it in a fresh scope, so the vocabulary must travel with it.
+  $seriesByExchange = @{
+    'NSE' = @('EQ', 'BE', 'BZ', 'N1', 'W1', 'SM', 'IT', 'MT')
+    'BSE' = @('A', 'B', 'EQ')
+  }
   $raw = $ListingId.Trim().ToUpper()
   $parts = @($raw -split ':')
   if ($parts.Count -ne 5) { return '' }
@@ -109,7 +121,10 @@ function Get-StlW10ExchangeFromListingId {
   $exchange = $parts[1]
   if ($exchange -ne 'NSE' -and $exchange -ne 'BSE') { return '' }
   if ($parts[2] -notmatch '^[A-Z0-9&\-]{1,32}$') { return '' }
-  if (@('EQ', 'BE', 'BZ', 'N1', 'W1', 'SM', 'IT', 'MT') -notcontains $parts[3]) { return '' }
+  # Membership is exact and exchange-qualified: no trimming of the series token and no cross-exchange
+  # fallback, so an untrimmed 'B ' is never accepted as canonical 'B'.
+  if (-not $seriesByExchange.ContainsKey($exchange)) { return '' }
+  if ($seriesByExchange[$exchange] -notcontains $parts[3]) { return '' }
   if (@('EQUITY', 'PREFERENCE', 'DEBENTURE', 'ETF', 'MF_UNIT', 'REIT_INVIT', 'WARRANT', 'RIGHTS_ENTITLEMENT', 'OTHER') -notcontains $parts[4]) { return '' }
   return $exchange
 }

@@ -12,7 +12,8 @@
 import { LINE_ITEMS, type LineItemId } from '../contracts/lineItems';
 import { OPERATING_METRICS, SECTOR_NAMES, type MetricId, type SectorName } from '../contracts/operatingMetrics';
 import type { DatasetContent, NormalizedPeriod } from '../fundamentals/types';
-import { findInvalidIssuerSectors, type InvalidIssuerSector } from '../ingestion/sectorValidation';
+import { findInvalidIssuerSectors, governedAbsenceState, type InvalidIssuerSector } from '../ingestion/sectorValidation';
+import type { SectorPopulation } from '../ingestion/sectorPopulation';
 import { SECTOR_METHODS, type MethodId, type MethodRequirement, type MethodRole } from './methodMatrix';
 
 export type MethodState = 'AVAILABLE' | 'WITHHELD';
@@ -48,6 +49,36 @@ export interface SectorMeasurement {
   readonly methods: readonly MethodMeasurement[];
 }
 
+/** One holding the sector engines cannot measure, admitted as the named unmeasurable population. */
+export interface UnmeasurableIssuerEntry {
+  readonly issuerId: string;
+  readonly legalName: string;
+  /** The distinct absence state: an owner decision (`UNCLASSIFIED`) or the absence of one (`NULL`). */
+  readonly state: 'UNCLASSIFIED' | 'NULL';
+}
+
+/**
+ * W12 DEP-9 (Option B) — the unmeasurable sector population, reported BESIDE the measurable coverage.
+ *
+ * The denominator (`totalIssuers`) and the counts come from the IPD Mapping-2 export via
+ * `sector-population.json`, which the ingestion run consumed and cross-checked against this dataset's
+ * roster; they are never re-derived here. `null` numbers mean no declaration was supplied — the run
+ * was then only admitted because it carried no absence states, or the caller measured a dataset read
+ * without one. The `issuers` list is a fact of this dataset and is always complete.
+ *
+ * An unmeasurable holding is NOT a zero-coverage holding and is never included in a sector-specific
+ * calculation; `issuersConsidered` of every sector is, as before, string equality on a canonical name.
+ */
+export interface UnmeasurablePopulationReport {
+  readonly totalIssuers: number | null;
+  readonly measurableIssuerCount: number | null;
+  readonly unmeasurableIssuerCount: number | null;
+  readonly explicitlyUnclassified: number | null;
+  readonly undecidedNull: number | null;
+  readonly issuers: readonly UnmeasurableIssuerEntry[];
+  readonly note: string;
+}
+
 export interface CoverageReport {
   readonly reportVersion: 1;
   readonly datasetVersion: string;
@@ -67,8 +98,8 @@ export interface CoverageReport {
    * typed `SectorName` only by a compile-time cast that is erased at runtime. An issuer whose sector is
    * off-vocabulary therefore matches **no** sector: it is absent from every `issuersConsidered`, its
    * sector reports `UNMEASURED`, and before this field existed nothing anywhere said that an issuer had
-   * been dropped. `S3-D1` closed the ingestion CLI, but `assertValidIssuerSectors` has exactly one call
-   * site, so a dataset written by any other path — or by a build predating `S3-D1`, or hand-authored
+   * been dropped. `S3-D1` closed the ingestion CLI, but the write-side gate has exactly one call
+   * site (`admitGovernedRoster`, `W12 DEP-9`), so a dataset written by any other path — or by a build predating `S3-D1`, or hand-authored
    * per `G-14` — arrives here intact and digest-consistent and still measures zero. This is the read
    * side of the same defect, and it is where every consumer actually passes through.
    *
@@ -82,6 +113,11 @@ export interface CoverageReport {
    * must not be read as a coverage position until the sector is corrected at source.
    */
   readonly offVocabularyIssuers: readonly InvalidIssuerSector[];
+  /**
+   * `W12 DEP-9` — the named unmeasurable population admitted into this dataset, or `null` when the
+   * dataset carries no absence-state issuer and no population declaration was supplied.
+   */
+  readonly unmeasurablePopulation: UnmeasurablePopulationReport | null;
 }
 
 const REASON_ORDER: readonly WithheldReason[] = [
@@ -205,7 +241,12 @@ export function sectorRequirements(sector: SectorName): { lineItems: readonly Li
 
 export function measureCoverage(
   content: DatasetContent,
-  options: { readonly datasetVersion: string; readonly generatedAt: string },
+  options: {
+    readonly datasetVersion: string;
+    readonly generatedAt: string;
+    /** W12 DEP-9 — the IPD-exported measurability partition consumed by the ingestion run, if any. */
+    readonly population?: SectorPopulation | null;
+  },
 ): CoverageReport {
   const sectors = (Object.keys(SECTOR_METHODS) as SectorName[]).sort();
   const measurements: SectorMeasurement[] = [];
@@ -216,7 +257,52 @@ export function measureCoverage(
    * `content.issuers` is passed as-is — `UnvalidatedIssuer` is `unknown`-typed on purpose, so a record
    * that is *typed* `SectorName` is still examined as the untrusted value it actually is at runtime.
    */
-  const offVocabularyIssuers = findInvalidIssuerSectors(content.issuers);
+  /*
+   * `W12 DEP-9` — split the not-a-canonical-sector issuers into the two governed absence states
+   * (admitted, reported as the named unmeasurable population) and everything else (a defect, kept in
+   * `offVocabularyIssuers` exactly as before). Neither absence state is a sector, and neither is a
+   * defect: they are distinct states and are reported distinctly.
+   */
+  const rawOffVocabulary = findInvalidIssuerSectors(content.issuers);
+  const unmeasurableIssuers: UnmeasurableIssuerEntry[] = [];
+  content.issuers.forEach((issuer, index) => {
+    if (issuer === null || typeof issuer !== 'object') return;
+    const value = (issuer as { sector?: unknown }).sector;
+    const state = governedAbsenceState(value);
+    if (state === null) return;
+    const issuerId = typeof (issuer as { issuerId?: unknown }).issuerId === 'string' && (issuer as { issuerId: string }).issuerId.length > 0
+      ? (issuer as { issuerId: string }).issuerId
+      : `<no usable issuerId at roster index ${index}>`;
+    const legalName = typeof (issuer as { legalName?: unknown }).legalName === 'string' && (issuer as { legalName: string }).legalName.length > 0
+      ? (issuer as { legalName: string }).legalName
+      : '<no legalName>';
+    unmeasurableIssuers.push(Object.freeze({ issuerId, legalName, state: state === 'NULL' ? 'NULL' : 'UNCLASSIFIED' }));
+  });
+  const offVocabularyIssuers = rawOffVocabulary.filter((entry) => {
+    const raw = content.issuers[entry.index];
+    const value = raw === null || typeof raw !== 'object' ? undefined : (raw as { sector?: unknown }).sector;
+    return governedAbsenceState(value) === null;
+  });
+
+  const population = options.population ?? null;
+  const declaredCounts = population !== null;
+  const unmeasurablePopulation: UnmeasurablePopulationReport | null =
+    unmeasurableIssuers.length === 0 && !declaredCounts
+      ? null
+      : Object.freeze({
+          totalIssuers: population?.totalIssuers ?? null,
+          measurableIssuerCount: population?.measurableIssuerCount ?? null,
+          unmeasurableIssuerCount: population?.unmeasurableIssuerCount ?? null,
+          explicitlyUnclassified: population?.explicitlyUnclassified ?? null,
+          undecidedNull: population?.undecidedNull ?? null,
+          issuers: Object.freeze(unmeasurableIssuers),
+          note:
+            'Unmeasurable holdings are admitted as an explicitly reported population (W12 DEP-9, Option B). ' +
+            'The denominator and counts are the IPD-exported measurability partition when a declaration was consumed; ' +
+            'they are never re-derived from this dataset. Unmeasurable holdings are excluded from every sector-specific ' +
+            'measurement and are NOT zero-coverage holdings. UNCLASSIFIED (an owner decision) and null (no decision) ' +
+            'are distinct states and are counted separately.',
+        });
 
   for (const sector of sectors) {
     const issuerIds = content.issuers
@@ -291,6 +377,7 @@ export function measureCoverage(
     completedMeasurements: completed,
     outstandingSectors: outstanding,
     offVocabularyIssuers,
+    unmeasurablePopulation,
     methodLevelNote:
       'Availability is per method. A sector stage of G1/G2 describes how far the sector has been enabled for measurement; it does not mean every method in the sector is usable.',
   };
@@ -306,11 +393,50 @@ export function renderCoverageSummary(report: CoverageReport): string {
       const withheld = sector.withheldMethods.length;
       return `  ${sector.sector.padEnd(16)} ${sector.stage.padEnd(12)} usable ${usable}  withheld ${withheld}  stmt ${sector.statementCoveragePct}%  metric ${sector.operatingMetricCoveragePct}%`;
     }),
+    ...populationLines(report),
     `outstanding      ${report.outstandingSectors.length === 0 ? 'none' : report.outstandingSectors.join(', ')}`,
     `methods declared ${Object.values(SECTOR_METHODS).flat().length} across ${report.sectors.length} sectors; metric ids in vocabulary ${Object.keys(OPERATING_METRICS).length}; line items ${Object.keys(LINE_ITEMS).length}`,
     ...sectorVocabularyLines(report),
   ];
   return lines.join('\n');
+}
+
+/**
+ * `W12 DEP-9` — the population block, printed unconditionally like the vocabulary block: a reader of
+ * the ingest output must see the measurable/unmeasurable split and its denominator (or its declared
+ * absence), never infer it. Measurable coverage and the unmeasurable population are reported
+ * separately, and an unmeasurable holding is never rendered as zero coverage.
+ */
+export function populationLines(report: CoverageReport): readonly string[] {
+  const population = report.unmeasurablePopulation;
+  if (population === null) {
+    return [
+      'population       not declared (no sector-population.json consumed); no absence-state holding in this dataset',
+    ];
+  }
+  const lines: string[] = [];
+  if (population.totalIssuers !== null) {
+    lines.push(
+      `population       ${population.totalIssuers} totalIssuers (IPD-exported denominator): ` +
+        `${population.measurableIssuerCount} measurable / ${population.unmeasurableIssuerCount} unmeasurable ` +
+        `(${population.explicitlyUnclassified} UNCLASSIFIED, ${population.undecidedNull} null)`,
+    );
+  } else {
+    lines.push(
+      `population       denominator NOT declared (no sector-population.json consumed); ` +
+        `${population.issuers.length} absence-state holding(s) in this dataset`,
+    );
+  }
+  const unclassified = population.issuers.filter((entry) => entry.state === 'UNCLASSIFIED').length;
+  const undecided = population.issuers.filter((entry) => entry.state === 'NULL').length;
+  lines.push(
+    `unmeasurable     ${population.issuers.length} holding(s) excluded from every sector measurement; not zero coverage ` +
+      `(UNCLASSIFIED ${unclassified}, null ${undecided})`,
+  );
+  for (const entry of population.issuers) {
+    lines.push(`  ${entry.issuerId} (${entry.legalName}): ${entry.state === 'NULL' ? 'null' : 'UNCLASSIFIED'}`);
+  }
+  return lines;
 }
 
 /**
@@ -329,8 +455,14 @@ export function renderCoverageSummary(report: CoverageReport): string {
 export function sectorVocabularyLines(report: CoverageReport): readonly string[] {
   const total = report.sectors.length;
   const offending = report.offVocabularyIssuers;
+  const admitted = report.unmeasurablePopulation?.issuers.length ?? 0;
   if (offending.length === 0) {
-    return [`sector vocabulary  every issuer carries one of the ${total} canonical sectors; none was dropped`];
+    return admitted === 0
+      ? [`sector vocabulary  every issuer carries one of the ${total} canonical sectors; none was dropped`]
+      : [
+          `sector vocabulary  no issuer carries an off-vocabulary sector; ` +
+            `${admitted} governed absence holding(s) are admitted as the unmeasurable population (reported above), none was dropped`,
+        ];
   }
   // `issuersConsidered` is the list of issuer ids per sector, and an issuer matches at most one sector,
   // so summing the lengths counts every issuer that WAS placed; the offenders are the ones that were not.
@@ -347,6 +479,9 @@ export function sectorVocabularyLines(report: CoverageReport): readonly string[]
       return `  ${entry.issuerId} (${entry.legalName}): sector is ${entry.received} — ${entry.reason}; ${hint}`;
     }),
     `  correct the sector at source and re-ingest; this measurement never rewrites a sector`,
+    ...(admitted === 0
+      ? []
+      : [`  ${admitted} governed absence holding(s) are admitted as the unmeasurable population (reported above) and are NOT counted above`]),
   ];
 }
 

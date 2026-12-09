@@ -130,7 +130,7 @@ function executionRecord(
     readonly content: DatasetContent;
     readonly issuerId: string;
     readonly legalName: string;
-    readonly sector: string;
+    readonly sector: string | 'UNCLASSIFIED' | null;
     readonly portfolio: PortfolioRevisionEvidence;
     readonly holding: PortfolioHoldingEvidence;
     readonly listingId: string | null;

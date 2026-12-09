@@ -211,3 +211,23 @@ export function assertValidIssuerSectors(issuers: unknown, source: string): void
     `silently report that sector as unmeasured rather than fail. No dataset was written.`,
   );
 }
+
+/**
+ * W12 DEP-9 (Option B) — the governed *absence* state of a sector value, and only that.
+ *
+ * `'UNCLASSIFIED'` is the owner-ratified explicit absence (`OWNER_APPROVED_UNCLASSIFIED`); `null`
+ * is the absence of a decision (`UNDECIDED_NULL`). They are distinct states and are never collapsed
+ * into each other or into any sector. Anything else — a canonical sector, a typo, a padded or
+ * mis-cased name, any other string, or a non-string — is NOT a governed absence: it is either
+ * measurable (`isSectorName`) or not ingestible at all.
+ *
+ * This classifier exists so callers can treat governed absence as a named, admitted population
+ * without widening `findInvalidIssuerSectors`, whose result remains the authority on *defective*
+ * values (it still reports both absence states as invalid, which remains true — absence is not a
+ * sector).
+ */
+export function governedAbsenceState(value: unknown): 'UNCLASSIFIED' | 'NULL' | null {
+  if (value === null) return 'NULL';
+  if (value === 'UNCLASSIFIED') return 'UNCLASSIFIED';
+  return null;
+}

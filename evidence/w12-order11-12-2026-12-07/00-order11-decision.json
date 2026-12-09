@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "IRR_W12_ORDER11_DECISION_V1",
+  "documentId": "W12-ORDER11-DELIVERY-SCOPE-AND-INSTALL-STRATEGY-DECISION-2026-12-07",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T18:24:37Z",
+  "order": 11,
+  "subject": "W12 delivery scope and installation strategy selection",
+  "decisionAuthority": "Owner / Sole Principal (single-user personal IIPS), direct session instruction",
+  "decision": {
+    "decisionId": "PATH_A",
+    "deliveryScope": "PORTFOLIO_SUBSET",
+    "holdingCount": 65,
+    "installStrategy": "REPLACE_ALL",
+    "runtimeGovernedIdentityRoot": "C:\\\\iips-data\\\\investment\\\\identity",
+    "runtimeSetOfRecord": "GOVERNED_C_65",
+    "largerRuntimeRosterAdopted": false,
+    "rejectedAlternative": {
+      "deliveryScope": "FULL_UNIVERSE",
+      "issuerCount": 2388,
+      "reason": "Not adopted by the owner; defined in Mapping-2 but never materialised as an export."
+    }
+  },
+  "basis": [
+    "IPD W12-W04-MAPPING-2-AND-DELIVERY-SCOPE-CONTRACT-2026-12-06.md \u00a74: \"Exact merge vs replace-all selection remains in Order 11 after Order 9 comparison and Order 10 IRR preflight.\"",
+    "IRR mergeIdentitySourceSets refuses even identical duplicate records across multiple --source directories (DUPLICATE_ISSUER_RECORD / DUPLICATE_SECURITY_RECORD / DUPLICATE_LISTING_RECORD), so a merge of the 65-set alongside the REL-1 INFY real-issuer bundle is a refusal by construction.",
+    "Mapping-2 contract \u00a74 recommends PORTFOLIO_SUBSET as the primary W12 handoff and records that it reproduces REL-1 INFY field-for-field."
+  ],
+  "notAuthorisedByThisRecord": [
+    "installation (provision-identity --execute)",
+    "publication or republish of any roster/label/evidence",
+    "any write to C: or H:",
+    "the O4 rosterLabel provenance restoration",
+    "any status flip of the roster (a separate act)"
+  ],
+  "executionPerformed": {
+    "installation": false,
+    "publication": false,
+    "hostWrites": 0,
+    "rosterRegeneration": false
+  },
+  "governanceDocPath": "docs/integration/W12-ORDER11-DELIVERY-SCOPE-AND-INSTALL-STRATEGY-DECISION-2026-12-07.md"
+}

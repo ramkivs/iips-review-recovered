@@ -19,13 +19,16 @@ import {
   IdError,
   EXCHANGES,
   INSTRUMENT_TYPES,
-  LISTING_SERIES,
+  isKnownListingSeries,
+  isListingSeriesForExchange,
   isValidCin,
   isValidIsin,
   listingId as composeListingId,
+  listingSeriesForExchange,
   parseIssuerId,
   parseListingId,
   parseSecurityId,
+  type ListingSeries,
 } from '../contracts/ids';
 import type { CorporateActionRecord } from '../fundamentals/types';
 import {
@@ -460,6 +463,38 @@ export function validateRoster(text: string): { roster: EligibleRoster | null; i
   };
 }
 
+/**
+ * The SOURCE-MAPPING BOUNDARY for raw listing series tokens (W04 D4-c).
+ *
+ * Exchanges publish their series/group as a padded and sometimes lower-cased field — BSE emits group
+ * `'B '`, and a host export can emit `'b'`. This function is the ONLY place such a raw token is turned
+ * into a canonical series, and all it does is `trim` + upper-case: it never widens the vocabulary, never
+ * maps one series onto another and never rescues an unknown token. A raw value that does not canonicalise
+ * to a series valid FOR that exchange returns `null`, which the caller reports and refuses.
+ *
+ * The returned object keeps `rawSeries` VERBATIM, so the listing that is admitted for `'B '` records
+ * `rawSeries: 'B '` as provenance: the canonical `ListingId` says `B`, and the evidence still shows
+ * exactly what the source said.
+ *
+ * This deliberately does NOT relax the contract parser. `parseListingId`/`listingId` in
+ * `contracts/ids.ts` stay byte-exact, so `IN:BSE:500209:B :EQUITY` is never a valid canonical listing —
+ * only a value normalized here and then composed through `listingId()` can become one.
+ */
+export function normalizeSourceListingSeries(
+  exchange: string,
+  rawSeries: string,
+): { readonly series: ListingSeries; readonly rawSeries: string } | null {
+  if (typeof rawSeries !== 'string') return null;
+  const canonical = rawSeries.trim().toUpperCase();
+  if (canonical === '') return null;
+  if (!isKnownListingSeries(canonical)) return null;
+  if (!isListingSeriesForExchange(exchange, canonical)) return null;
+  return { series: canonical, rawSeries };
+}
+
+/** Raw series/group fields a source export may carry on a listing entry, in precedence order. */
+const RAW_SERIES_FIELDS = ['series', 'group'] as const;
+
 export function validateListingMap(
   text: string,
   roster: EligibleRoster,
@@ -529,8 +564,22 @@ export function validateListingMap(
       issues.push(issue(file, 'EXCHANGE_NOT_SUPPORTED', subject, exchange));
       continue;
     }
-    if (!(LISTING_SERIES as readonly string[]).includes(series)) {
+    // Exchange and series are validated together (W04 D4-c): `A`/`B` are BSE series, never NSE; `BE`/`BZ`/
+    // `N1`/`W1`/`SM`/`IT`/`MT` are NSE series, never BSE; `EQ` is accepted on BSE only as grandfathered
+    // historical compatibility.
+    if (!isKnownListingSeries(series)) {
       issues.push(issue(file, 'INVALID_SERIES', subject, series));
+      continue;
+    }
+    if (!isListingSeriesForExchange(exchange, series)) {
+      issues.push(
+        issue(
+          file,
+          'INVALID_SERIES_FOR_EXCHANGE',
+          subject,
+          `series ${series} is not a ${exchange} listing series (allowed: ${(listingSeriesForExchange(exchange) ?? []).join(', ')})`,
+        ),
+      );
       continue;
     }
     if (listingId !== composeListingId({ exchange: exchange as never, symbol, series: series as never, instrumentType: instrumentType as never })) {
@@ -574,6 +623,85 @@ export function validateListingMap(
       continue;
     }
 
+    // Raw source series/group token (`'B '` from BSE). Normalized at THIS boundary only; the canonical
+    // listing id above is never rewritten, and a raw value that does not agree with the id fails closed.
+    const rawSeriesField = RAW_SERIES_FIELDS.map((field) => record[field]).find(
+      (value): value is string => typeof value === 'string' && value !== '',
+    );
+    let rawSeries: string | undefined;
+    if (rawSeriesField !== undefined) {
+      const normalized = normalizeSourceListingSeries(exchange, rawSeriesField);
+      if (normalized === null) {
+        issues.push(
+          issue(
+            file,
+            'SERIES_NOT_VALID_FOR_EXCHANGE',
+            subject,
+            `raw source series "${rawSeriesField}" does not normalize to a ${exchange} listing series`,
+          ),
+        );
+        continue;
+      }
+      if (normalized.series !== series) {
+        issues.push(
+          issue(
+            file,
+            'SERIES_CONFLICT',
+            subject,
+            `raw source series "${rawSeriesField}" normalizes to ${normalized.series} but the listing id declares ${series}`,
+          ),
+        );
+        continue;
+      }
+      if (normalized.rawSeries !== series) rawSeries = normalized.rawSeries;
+    }
+
+    const variantsRaw = record.seriesVariants;
+    let seriesVariants: string[] | undefined;
+    if (variantsRaw !== undefined) {
+      if (!Array.isArray(variantsRaw)) {
+        issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, 'seriesVariants must be an array of broker-observation series strings'));
+        continue;
+      }
+      const cleaned: string[] = [];
+      const seen = new Set<string>();
+      let ok = true;
+      for (const member of variantsRaw) {
+        if (typeof member !== 'string') {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, 'each seriesVariants member must be a string'));
+          ok = false;
+          break;
+        }
+        const variant = member.trim().toUpperCase();
+        if (!/^[A-Z0-9]{1,4}$/.test(variant)) {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, `broker series variant "${member}" is not a 1-4 character alphanumeric code`));
+          ok = false;
+          break;
+        }
+        if (variant === series) {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, 'a seriesVariants member equals the listing own series; declared variants must differ from it'));
+          ok = false;
+          break;
+        }
+        if (seen.has(variant)) {
+          issues.push(issue(file, 'INVALID_SERIES_VARIANTS', subject, `duplicate seriesVariants member "${variant}"`));
+          ok = false;
+          break;
+        }
+        seen.add(variant);
+        cleaned.push(variant);
+      }
+      if (!ok) continue;
+      // Intentionally NOT restricted to LISTING_SERIES — the union of the governed PER-EXCHANGE sets
+      // (W04 D4-c). A variant exists precisely because a broker may emit a series code that is not this
+      // listing's governed series: ASK Automotive's governed NSE `EQ` listing admits an observed `B`.
+      // Since W04 D4-c `B` IS a governed BSE series and therefore lies INSIDE the union, so membership
+      // of the union is not — and must not become — the admission rule. The rule stays per-listing and
+      // owner-declared (1-4 alphanumerics, never the listing's own series, no duplicates) and is never
+      // inferred; an NSE listing still cannot BECOME a `B` listing on the strength of a declaration.
+      seriesVariants = cleaned;
+    }
+
     const entry: ListingMapEntry = {
       listingId,
       securityId: security.securityId,
@@ -585,6 +713,8 @@ export function validateListingMap(
       effectiveFrom,
       effectiveTo,
       sourceRef: readString(record, 'sourceRef') ?? 'listing-map',
+      ...(rawSeries === undefined ? {} : { rawSeries }),
+      ...(seriesVariants === undefined ? {} : { seriesVariants }),
     };
     entries.push(entry);
     const bucket = byKey.get(listingId) ?? [];

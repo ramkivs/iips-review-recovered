@@ -903,6 +903,206 @@ re-baselining as qualification authority. **Execution leg completed on the host 
 re-run (43 Its) is still outstanding and is not claimed; the sandbox has no PowerShell runtime — host
 is authoritative.**
 
+## 6z. W10 Pester setup — suite now imports STL-HELPERS (host Pester run on `c415871f`: W10 suite **14 passed / 0 failed / 0 skipped**)
+
+- **Host evidence (operator-reported; verification date 2026-12-07):**
+  `Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS-W10.Tests.ps1 -Output Detailed`
+  on commit `c415871f` => **14 passed, 0 failed, 0 skipped** (14 discovered — all fourteen `It`
+  blocks, W10-10 included). Host build numbers (Windows PowerShell / Pester) were not supplied with
+  the report; Arena has **no** PowerShell runtime and did **not** execute the suite.
+- **Failure corrected:** W10-10 threw `The term 'Read-StlJson' is not recognized ...` at
+  `STL-SCRIPTS-W10.Tests.ps1:247` (`$item = Read-StlJson -Path $fx`). `Read-StlJson` is defined
+  only in `STL-HELPERS.psm1:105`. The W10 suite reads the script under test as TEXT and via the
+  AST, so the script's own run-time import (`07-w10-mapping-qualify.ps1:95`,
+  `Import-Module (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force`) never executes in the
+  Pester session; the test file had no `Import-Module` and no `BeforeAll`, so the command could not
+  bind. Latent since `178cf61b`, which introduced that call — unrelated to the W04 D4-c
+  exchange-contract change (PR #707) and to PR #708.
+- **Correction (test setup only — 10 added lines, 0 deletions, one file):** a `BeforeAll` at the top
+  of the `Describe`, mirroring `STL-SCRIPTS-W03.Tests.ps1:37-39`:
+  `Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ } | Remove-Module -Force -ErrorAction SilentlyContinue`,
+  then `$script:StlModule = Import-Module -Name (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force -PassThru -DisableNameChecking`.
+  The `Remove-Module` keeps the session deterministic when several STL suites run in one
+  `Invoke-Pester`. `Read-StlJson` remains the reader, so W10-10 still parses the captured fixture
+  with the same helper the script under test uses.
+- **Preserved unchanged:** `07-w10-mapping-qualify.ps1`, `STL-HELPERS.psm1`, the fixture
+  `tests/fixtures/w10/identities-route-item-infy.json`, and all fourteen `It` blocks / every
+  assertion — including the W04 D4-c per-exchange listing-ID cases inside W10-10. `STL-HELPERS.psm1`
+  carries no top-level executable code (32 functions), so the import is side-effect free for the
+  twelve static tests.
+- **Repository-side validation (Arena, commit `c415871f`):** `npm run test:iid` **1811 tests /
+  1810 passed / 0 failed / 1 skipped**, identical before and after the edit (the single skip is the
+  `pwsh`-dependent JS parity case at `listingSeriesExchangeContract.test.ts`, unrelated);
+  `npx tsc --noEmit` clean at the merged-`main` baseline `a144e32e`. Diff `a144e32e..c415871f` =
+  **1 file, +10 lines**.
+- **Not claimed:** this record does not claim any W10 *execution* result, qualification outcome, or
+  evidence-package verification. It records a test-setup correction and its host Pester result.
+
+## 6aa. W04 D4-c contract suite and the full STL Pester suite on the Windows host (2026-12-07)
+
+Two host runs were supplied this round, followed by a captured environment. Everything in this section is
+**operator-reported**: Arena did not execute these Windows tests and did not re-read the host. The supplied
+43-It paste answers §6y's request for a corrected-build re-run **as an operator-reported result**; the
+**version-attributed re-run** below puts both suites on a Windows PowerShell 5.1 host under Pester 5.7.1,
+while the *original* pastes carry no execution-time version and no exact commit (below). The PowerShell-parity skip
+that §6z recorded as Arena-unverifiable is closed, because that block spawns `powershell.exe` and so
+compares against the 5.1 engine whatever the runner. §6z's own open item — which Pester version executed
+the W10 14/14 run — remains unestablished rather than inferred.
+
+- **W04 D4-c listing-series contract (TypeScript, host) — 65 tests / 65 passed / 0 failed / 0 skipped /
+  0 todo** (seven suites, 2.34 s): closed per-exchange sets (NSE `EQ, BE, BZ, N1, W1, SM, IT, MT`; BSE
+  `A`, `B`, and grandfathered `EQ`), exchange+series validated together, raw-series normalization at the
+  source-mapping boundary, listing-map validation, sealed-pack historical compatibility, the sealed
+  65-holding observation set, and **Windows PowerShell validator parity**. In Arena the same file runs 65
+  tests with **1 skip** — `Windows PowerShell validator parity`,
+  `listingSeriesExchangeContract.test.ts:570`, `skip: 'no PowerShell host …'`. On the host that block **ran
+  and passed** (`the script function and the contract agree on every exchange/series combination`,
+  660 ms), and it spawns `powershell.exe` (`C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe`)
+  explicitly, so the comparison was made against the **Windows PowerShell 5.1 engine**; the Arena skip is
+  no longer the last word on it. The 65-holding row check also re-confirms that ASKAUTOLTD's broker `B` is
+  **not** an NSE series and that the per-exchange sets must not admit it. Admission through the W12
+  Order 7 listing declaration is a **separate** guarantee, verified by `listingSeriesVariant.test.ts` in
+  Arena — this host run covers only the refusal, not the declaration path.
+- **Full STL Pester suite (host) — 43 discovered / 43 passed / 0 failed / 0 skipped** (run from
+  `C:\tmp\iips-review-recovered`, reporting **Pester v5.7.1**, 8.17 s). The pasted output does not include
+  the command line; the documented form per §7 is
+  `Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed`, and the
+  exact invocation is to be confirmed. This is the "separate paste of the corrected-build host Pester
+  re-run (43 Its)" left outstanding in §6y, and it includes
+  `P0b: STL-HELPERS.psm1 imports and exports every one of the 32 shared helpers` — the same module-import
+  path §6z relies on. The 43-test package suite is a **different file** from the 14-test W10 contract
+  suite: it does not re-run W10-10.
+
+**Host environment (operator-reported, captured during this evidence follow-up):**
+
+| Item | Value |
+|---|---|
+| Git HEAD captured on host | `c415871fcc1309c11e778936a353ace5bf3613c6` |
+| Host branch | `arena/13e35632-iips-review-recovered` |
+| PowerShell version | **5.1.26100.9818** |
+| PowerShell edition | **Desktop** |
+| Pester available | **5.7.1**, **3.4.0** |
+| Pester loaded when queried | **3.4.0** (interactive shell; the `powershell.exe` child resolved **5.7.1**) |
+| Node (captured at follow-up) | v24.14.0 |
+
+- **Commit attribution — bounded by what was captured.** The HEAD above is the checkout HEAD captured
+  **during this follow-up**; it is not a timestamped record of the tree as it stood when either run
+  executed, and **no claim is made that it identifies the commit used for the D4-c 65/65 or the 43/43
+  run**. For the **W10 14/14** the operator reported the result against `c415871f` when supplying it
+  (§6z), so that binding rests on that report alone. What is independently established is compatibility,
+  not identity: `c415871f` is an ancestor of `main@1aa833b2`, and every file these runs exercise is
+  byte-identical between the two — `STL-SCRIPTS-W10.Tests.ps1` `abc0e395`, `STL-SCRIPTS.Tests.ps1`
+  `044dfa03`, `STL-HELPERS.psm1` `c55c760c`, `listingSeriesExchangeContract.test.ts` `ace9d24a`,
+  `contracts/ids.ts` `d290bf97` (`git diff c415871f main` is this runbook only). The results are
+  consistent with either checkout; they are not pinned to one.
+- **Version-attributed re-run — 2026-12-07, 12:37:06Z to 12:39:50Z.** Issued from a **PowerShell 7.7.0 /
+  `PSEdition` Core** interactive shell as
+  `powershell.exe -NoProfile -Command "cd C:\tmp\iips-review-recovered; (Get-Module Pester -ListAvailable | Select-Object -First 1).Version; Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1 -Output Detailed; Invoke-Pester -Path .\tools\windows\snapshot-to-live\STL-SCRIPTS-W10.Tests.ps1 -Output Detailed; Get-Date -Format o"`,
+  so **both suites executed inside the Windows PowerShell 5.1 host** (`powershell.exe` from
+  `%SystemRoot%\System32\WindowsPowerShell\v1.0\`, captured earlier via `(Get-Command powershell).Source`),
+  with **Pester 5.7.1** resolved *inside that child* (its first output line is the 5.7.1 version table).
+  Results: `STL-SCRIPTS.Tests.ps1` **43 discovered / 43 passed / 0 failed / 0 skipped** in 5.99 s;
+  `STL-SCRIPTS-W10.Tests.ps1` **14 discovered / 14 passed / 0 failed / 0 skipped** in 1.47 s. HEAD
+  `c415871f` and `git status --porcelain` were captured at 12:37:06Z, immediately before the run, and the
+  tree state was unchanged at finish (the same two untracked paths). Still **operator-reported**.
+  This is the run that puts a **5.1-specific 43-It re-run** and a **version-attributed W10 14/14** on
+  record; the original pastes in the two bullets above were not captured that way.
+- **D4-c re-run, bound — 2026-12-07, from 12:44:02Z.** Executed from the repository root as
+  `npx tsx --test iips-platform/tests/investment/listingSeriesExchangeContract.test.ts` under
+  **Node v24.14.0**, with HEAD `c415871f` and `git status --porcelain` captured at 12:44:02Z
+  immediately before (same two untracked paths — the tree was still not pristine). Result:
+  **65 tests / 7 suites / 65 passed / 0 failed / 0 skipped / 0 todo**, 1.90 s by the harness. The
+  `Windows PowerShell validator parity` block **ran and passed in this bound run** (835.56 ms, all
+  exchange/series combinations), so the parity result no longer rests on construction alone — it was
+  observed, with the probe spawning `powershell.exe` as the test source requires. No finish timestamp
+  was printed; the harness duration is the only end marker. Still **operator-reported**.
+- **Bounded readings that this does not retroactively fix.** The `5.1.26100.9818 / Desktop` values in the
+  table and the **7.7.0 / Core** reading from the earlier paste are both *shell* readings: 7.7.0 was the
+  interactive shell, 5.1 the child the suites ran in. Neither tells us the version that executed the
+  **D4-c 65/65** or the **original 43/43** paste, and neither identifies their commit — those remain
+  **evidence-unconfirmed**, though the D4-c re-run bullet above supersedes the original packet for
+  evidential purposes without retro-attributing it. The **W10 14/14 reported in §6z** is in the same
+  position: it is now
+  *corroborated* by the version-attributed 14/14 above, but its own execution-time Pester and PowerShell
+  versions are still not retro-attributed. The D4-c parity block is independently 5.1 by construction,
+  because its own source spawns `powershell.exe` on win32.
+- **One formality open on the re-run.** `$PSVersionTable` was not printed *inside* the `powershell.exe`
+  child; PS 5.1 there is established by the **binary** (`powershell.exe`, which is the 5.1 host) and by
+  the Pester 5.7.1 module it resolved, not by a version string emitted in that child. Printing
+  `$PSVersionTable.PSVersion` from inside the same child would close it.
+- **The checkout was not pristine.** `git status --porcelain` reported
+  `?? evidence/real-issuer/W11-DJ-IDENTITY-03/` and `?? host-verification-20261207-165308.txt`. Untracked
+  paths cannot alter tracked code, so the code under test is unchanged by them — but the tree was not
+  clean. Both paths need identification: `host-verification-20261207-165308.txt` (name suggests local
+  16:53:08) is presumably the capture of these runs and is **unpublished**;
+  `evidence/real-issuer/W11-DJ-IDENTITY-03/` has **no repository record** — the string `DJ-IDENTITY`
+  appears nowhere in this repository, and `evidence/` is otherwise a tracked tree.
+- **Still not supplied:** the exact command line and timestamps of the **original** D4-c and 43/43 pastes
+  (the re-runs above supply their own); `$PSVersionTable` from inside the `powershell.exe` child; a finish
+  timestamp for the D4-c re-run; the identity and disposition of the two untracked paths.
+
+- **Not claimed:** no W10 execution, qualification outcome, evidence-package, manifest or hash
+  verification. W10 qualification remains `NOT SUFFICIENT` (53/115 authorized) and W11 actual execution
+  remains prohibited. Nothing here authorizes the deferred decisions — BSE row emission (D5-A), ASK venue
+  selection, the BSE symbol convention, or MAPPING-3.
+
+## 6ab. ASK Automotive venue selection — the deferred decisions in 6aa are now decided (2026-12-07)
+
+§6aa closed with: *"Nothing here authorizes the deferred decisions — BSE row emission (D5-A), ASK venue
+selection, the BSE symbol convention, or MAPPING-3."* All four are now settled, by one owner decision and
+one resolver rule:
+
+- **ASK venue selection:** ASK Automotive is a **BSE** holding — ISIN `INE491J01022`, scrip `544022`,
+  group `B`. The NSE listing `IN:NSE:ASKAUTOLTD:EQ:EQUITY` is retained independently.
+- **D5-A (BSE row emission):** authorized by that confirmation and emitted as
+  `IN:BSE:544022:B:EQUITY`. The name `D5-A` has no other repository definition and is not given a new
+  framework; the record is `docs/integration/W04-D5A-ASK-BSE-VENUE-SELECTION-AND-W15-SUCCESSOR-2026-12-07.md`.
+- **BSE symbol convention:** unchanged and already authoritative — the listing `symbol` slot carries the
+  **numeric BSE scrip code** (`IN:BSE:500209:EQ:EQUITY` in the sealed packs), never a BOLT ticker. No
+  field exists for a BOLT identifier and none was added.
+- **MAPPING-3:** no such artifact exists in the repository; the actual change is the resolver's
+  venue-selection rule (`resolver.ts`, ISIN path): exchange narrows before series, a series present on
+  several venues is disambiguated by the venue symbol or refused.
+
+**Evidence, corrected on review.** The only ASK *source* record in the repository is the broker export
+`evidence/broker-import/operator-supplied/dhan-holdings-withisin.csv`, which says `Exchange = NSE` for
+`ASKAUTOLTD` (that column is the broker's own holding venue and the file has no BSE field, so it neither
+witnesses nor denies a BSE listing). **There is no Dhan P7 capture in this repository.** The
+`IN:BSE:544022:EQ:EQUITY` value lives only in `w06CoverageHandoff.test.ts:145`, a synthetic offline
+fixture — it is not evidence and is no longer cited as such. The BSE row rests on the owner's
+confirmation: scrip `544022`, group `B`, effective **`2023-11-15`**, against the existing **CIN-keyed**
+issuer `IN:CIN:L34300DL1988PLC030342` and security `IN:ISIN:INE491J01022`. The synthetic `EQ` form is
+recorded, not emitted; the `B`/`EQ` conflict is unresolved in the repository.
+
+**Results (Arena, `main@9fbfcb6` + this change):** new suites `listingVenueSelection.test.ts` 13/13 and
+`w15SuccessorPackage.test.ts` 3/3; `npm run test:iid` **1810 passed / 0 failed / 1 skipped**; `tsc`
+clean. Successor package `evidence/w15-candidate-o1-roster-impact-2026-12-07/`: **65 rows, 65 resolved,
+0 unresolved**, ASK → `IN:BSE:544022:B:EQUITY`, identity drift on the 64 previously-resolved rows **0**.
+The frozen 2026-11-27 package is untouched and its `SHA256SUMS.txt` re-verifies.
+
+**Limit of that result:** the runtime roster is host-only, so the successor's source set is
+reconstructed from the frozen outcome record. It proves the resolver behaviour and the single-row
+correction; it is **not** a roster-sourced re-proof of coverage, and no host run was performed.
+
+**Published (operator-reported, 2026-12-07).** The owner ran the correction against
+`C:\iips-data\investment\identity`: `RESULT PASS`, 65 issuers / 65 securities / **65 → 66 listings**,
+corporate actions unchanged. Two facts from that run belong here rather than in the record:
+`publishIdentitySources` **deletes** the moved-aside previous set on success, so take a copy before any
+further `--execute`; and the composed `rosterLabel` names the *source directory*, so publishing from a
+scratch path replaces the handoff provenance with that path — name the source directory for the lineage if
+the label matters. The governed set at that path holds **65 issuers**, not the 2,388 of the runtime roster
+under `H:\IIPS\runtime\…`, which this run did not touch. Verified afterwards by a read-only `--verify-only --probe`
+(**131/131 resolved, 0 conflicts**; `IN:BSE:544022:B:EQUITY` and `IN:NSE:ASKAUTOLTD:EQ:EQUITY` both resolve to
+`IN:CIN:L34300DL1988PLC030342`), which also showed that 64 of the 65 governed issuers are CIN-keyed while both W15
+packages key 64 rows `IN:EQISIN:` — see the record §4c before treating a package `issuerId` as a governed one.
+Details: record §4c, tracker §16.397–§16.399.
+
+**Operative set, and the dependency that remains.** The governed set at
+`C:\iips-data\investment\identity` (65 issuers / 65 securities / 66 listings) is operative **for this correction
+only**. The 2,388-issuer runtime roster under `H:\IIPS\runtime\…` was not read, probed or modified. If IRR's runtime
+reads that roster instead, ASK's BSE listing is not in the runtime identity set and the same correction would have to
+be applied there as a separate provisioning act — not authorised by this work. Record §7.
+
 ## 7. Host-side script validation
 
 `STL-SCRIPTS.Tests.ps1` (Pester) enforces the script rules on the laptop:

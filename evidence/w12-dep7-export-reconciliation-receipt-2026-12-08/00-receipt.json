@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "IRR_W12_DEP7_EXPORT_RECONCILIATION_RECEIPT_V1",
+  "date": "2026-12-08",
+  "recordedAtUtc": "2026-12-08T15:56:00Z",
+  "subject": "W12 DEP-7 — the 68-row Dhan broker export vs the accepted 65-holding W12 population: IRR-side receipt of the IPD reconciliation (2026-12-08)",
+  "sourceRepository": "ramkivs/iips-production-market-data",
+  "sourceRef": "main",
+  "sourceCommit": "97c8194b61a4afd27f54fcdc8ada198ca0891e83",
+  "sourceCommitDateUtc": "2026-12-08T12:45:45Z",
+  "sourceCommitSubject": "Merge pull request #280 from ramkivs/arena/b450c6bc-iips-production-market-data",
+  "sourcePullRequest": {
+    "number": 280,
+    "title": "docs(dep-7): reconcile the 68-row broker export against the 65-holding population",
+    "state": "MERGED",
+    "mergedAtUtc": "2026-12-08T12:45:46Z",
+    "mergeCommit": "97c8194b61a4afd27f54fcdc8ada198ca0891e83",
+    "baseCommit": "d436edcd3c2986ea63e88f3c897a4719fd856b20",
+    "headCommit": "9aae1be7750b34937e9db10acf6609478217dc85",
+    "filesChanged": 5,
+    "additiveOnly": true,
+    "note": "The five files the merge added are the reconciliation document, its evidence directory (README, row-level JSON, offline verifier) and the pinning test. No existing file was modified by the merge."
+  },
+  "repositoryBoundary": "The reconciliation evidence lives in IPD only. IRR records RECEIPT of it here; IRR does not copy, vendor, regenerate or recreate any IPD evidence file, and no IPD evidence file is committed to this repository. All digests below were recomputed from bytes fetched read-only from IPD `main` at ref 97c8194b61a4afd27f54fcdc8ada198ca0891e83.",
+  "sourceDocuments": [
+    { "path": "docs/integration/W12-DEP7-68ROW-EXPORT-RECONCILIATION-2026-12-08.md", "role": "IPD reconciliation record (controlling IPD-side document)", "sha256": "e47e9b69e29e77ef826ab0087c72fff0da47ce422a753160308e2fb3810cf46a", "byteLength": 16204, "gitBlobSha": "4d70c8bb03fb663efb52433150261583de6aa06a" },
+    { "path": "evidence/integration/w12-dep7-export-68-reconciliation-2026-12-08/README.md", "role": "Reconciliation evidence README (answer line, hashes)", "sha256": "3ad6b195ae9f7b24b525b44d9dbc54b3f6777061f2622f641b46b56e8a8499f2", "byteLength": 3694, "gitBlobSha": "6f3e084ec16d388ee213ff3b7f0268690c55e2ab", "publishedSha256Matches": true },
+    { "path": "evidence/integration/w12-dep7-export-68-reconciliation-2026-12-08/export-68-to-population-65-reconciliation.json", "role": "Row-level reconciliation (68 rows classified; schema IPD_W12_DEP7_EXPORT_RECONCILIATION_V1)", "sha256": "4207578f5188a9e7a8c394d99e6526da89a9495a41b5610e57ac831223588fb8", "byteLength": 56778, "gitBlobSha": "348c8f0ad711c59ebf04e14b3e0b90a377bad187", "publishedSha256Matches": true },
+    { "path": "evidence/integration/w12-dep7-export-68-reconciliation-2026-12-08/verify-w12-dep7-export-reconciliation.mjs", "role": "IPD offline verifier (31 checks)", "sha256": "37af0938a2ab2f83f36f4086894751cc846f2976aa3cbf365856c2219517e89e", "byteLength": 8665, "gitBlobSha": "a97e61a13a7d12431e871ec1b401e8ecb9e69d66", "publishedSha256Matches": true },
+    { "path": "tests/w12_dep7_export_reconciliation.test.ts", "role": "IPD pinning test (DEP7-01 … DEP7-12)", "sha256": "b4253a3e3a925be8b88621b82fb55e96c1c7d7135170b05386b5fceb00b5304c", "byteLength": 9594, "gitBlobSha": "50b94a0fde9331d8f64f3e5cb1ae3ea002245ed3", "publishedSha256Matches": "not published by IPD; recorded here from the same fetch" },
+    { "path": "evidence/operator_drop/wave2-2026-11-06/source.csv", "role": "Broker export — 68 rows, ISIN-bearing (Dhan demat statement as of 2026-11-06)", "sha256": "2dc1d1fba6e183cfa657652d0dab98daac570df6e3ef3adbbc8f2a397fcabd0d", "byteLength": 5463, "gitBlobSha": "57378fe563a64db0b38edcdb223fed31f749ea60", "publishedSha256Matches": true },
+    { "path": "evidence/integration/ws-a-dhan-68-row/dhan-web-ui-summary-68-reconstructed.csv", "role": "Observed Dhan UI surface — 68 rows, no ISIN/exchange", "sha256": "c44e3cdb06e2d49f88c46d61867444f8a301cdf71a068b0e3aa1d748e6d52f31", "byteLength": 4573, "gitBlobSha": "8ceb36cc4ed7cb11a5ee82e9af50965d178474e1", "publishedSha256Matches": true },
+    { "path": "evidence/integration/ws-a-dhan-68-row/rows.json", "role": "Observed-row evidence (digit-string decompositions)", "sha256": "bfd0496e080fdd2c01f1033cf9adf2e33a218c589b9154bb5ae9ff5532a8c4d0", "byteLength": 60952, "gitBlobSha": "ac08b303cc70b5be51776f376f4607e5957d6a01", "publishedSha256Matches": true },
+    { "path": "evidence/integration/ws-a-dhan-68-row/identity-outcomes-authenticated-2026-11-08.json", "role": "Authenticated identity outcomes (3 RESOLVED / 65 UNRESOLVED)", "sha256": "4712ebb2ef217c9ad80afd7f529648a1fb3eb386720677d71f6fca4fbb52fe13", "byteLength": 201506, "gitBlobSha": "f6a0095cdf4958250c4c2c668a29937b749fb804", "publishedSha256Matches": true },
+    { "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json", "role": "Accepted 65-holding governed overlay (the population being diffed against)", "sha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346", "byteLength": 251448, "gitBlobSha": "70548722c37549febd5ad1b50127b44c6a628da1", "publishedSha256Matches": true },
+    { "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.json", "role": "Authenticated D05 universe — 2,390 records, immutable deposition", "sha256": "b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4", "byteLength": 1964407, "gitBlobSha": "5e2af31a82989c4c502f8ddf670e0816d0741de6", "publishedSha256Matches": true }
+  ],
+  "registeredNotReVerified": [
+    { "path": "evidence/D05-Wave3/D05_Wave3_EQ_Source_and_Evidence_Bundle_2026-11-07.zip", "sha256": "6332b050132a160e89e5906d131e12535ac1105d4b781330fa63f0e0af1d41f4", "note": "DEP-4 listing container, registered hash only; not re-downloaded here (multi-hundred-MB class artifact). Referenced for completeness of provenance; unchanged by this receipt." }
+  ],
+  "reconciliation": {
+    "exportRows": 68,
+    "matchedToAccepted": 64,
+    "outsideAcceptedPopulation": 4,
+    "outsideAuthorizedUniverseScope": 3,
+    "inScopeNotInIrrW15Roster": 1,
+    "duplicates": 0,
+    "unresolvedIdentity": 0,
+    "acceptedPopulation": 65,
+    "populationOnlyRows": 1,
+    "arithmetic": {
+      "grossDifference": 5,
+      "netDifference": 3,
+      "identity": "68 export rows = 64 matched + 3 outside authorized universe scope + 1 in scope but not on the roster; 65 accepted holdings = 64 matched + 1 without an export row (INFY); net 3 = (4 export-only) − (1 population-only)"
+    },
+    "notAThreeRowDrop": "There is no evidence that three rows were dropped from the 68 to produce the 65. The export is a Dhan demat statement (2026-11-06); the 65 is IRR's W15 active-holding roster joined by exact ISIN to the D05 master. Their symmetric difference is five rows; the net count difference is three.",
+    "independentCrossCheck": "65 of the 68 export ISINs are present in the authenticated D05 universe; exactly three are not — INE562X01013 (Univastu), INE583V01021 (Radhika Jeweltech), INE721I01024 (National Stock Exchange of India) — the same three-failure set the B-06 root-cause record names (rows 44, 51, 63).",
+    "fourOutsideThePopulation": [
+      { "brokerRowName": "Arkade Developers", "isin": "INE0QRL01017", "nseSeries": "EQ", "nseSymbol": "ARKADE", "inD05Master": true, "companyId": "EQ_ARKADE_IN", "disposition": "In scope and fully identified, but absent from IRR's W15 65-holding roster; no repository artifact explains the exclusion; owner decision DEP7-OD-2 required" },
+      { "brokerRowName": "National Stock Exchange of India", "isin": "INE721I01024", "nseSeries": null, "nseSymbol": null, "inD05Master": false, "disposition": "No NSE listing; authorized universe is NSE CM EQ; fails closed UNMAPPED_IDENTIFIER under AD-W1-AUTH-2026-01; owner decision DEP7-OD-1 required" },
+      { "brokerRowName": "Radhika Jeweltech", "isin": "INE583V01021", "nseSeries": "BE", "nseSymbol": null, "inD05Master": false, "disposition": "NSE series BE, not EQ; BSE group T (SME/T2T), 540125; outside the authorized universe; owner decision DEP7-OD-1 required" },
+      { "brokerRowName": "Univastu", "isin": "INE562X01013", "nseSeries": "BE", "nseSymbol": null, "inD05Master": false, "disposition": "NSE series BE, not EQ, and no BSE active-equity presence; outside the authorized universe; owner decision DEP7-OD-1 required" }
+    ],
+    "populationOnlyHolding": { "nseSymbol": "INFY", "isin": "INE009A01021", "companyName": "Infosys Limited", "classification": "ACCEPTED_HOLDING_WITHOUT_EXPORT_ROW", "basis": "No row in the 68-row export carries INE009A01021 or the name Infosys; the accepted identity is the preserved REL-1 record (CIN L85110KA1981PLC013115), not a position in this Dhan demat export", "ownerDecisionRequired": "DEP7-OD-3 (account representation)" },
+    "matchedBelow": "64/64 matched rows bind on exact ISIN; zero ambiguous or conflicting identities; zero ISIN corrections indicated; no symbol conflicts."
+  },
+  "ownerDecisions": [
+    {
+      "id": "DEP7-OD-1",
+      "topic": "universe scope",
+      "question": "Should the authorized universe scope be expanded to admit RADHIKA JEWELTECH (INE583V01021, NSE BE), UNIVASTU (INE562X01013, NSE BE) and NATIONAL STOCK EXCHANGE OF INDIA (INE721I01024, BSE-only, no NSE listing)?",
+      "recordedDisposition": "All three fail closed UNMAPPED_IDENTIFIER under AD-W1-AUTH-2026-01; the B-06 root-cause record states that bringing them in requires a new governance decision on universe scope, not a technical fix.",
+      "notAssumed": "No universe widening is performed or implied; nothing in this receipt widens the universe.",
+      "status": "DECISION_REQUIRED_NOT_RENDERED"
+    },
+    {
+      "id": "DEP7-OD-2",
+      "topic": "ARKADE roster composition",
+      "question": "Is ARKADE DEVELOPERS (INE0QRL01017) correctly absent from the IRR W15 65-holding roster, or is it an omission? It is NSE EQ, present in the authenticated D05 master (EQ_ARKADE_IN), and held in the 2026-11-06 export.",
+      "recordedDisposition": "No repository artifact records why the roster excludes it; IPD holds no roster-derivation record beyond the IRR hash reference.",
+      "notAssumed": "The population is not altered; ARKADE is not added to the 65 and no holding is removed.",
+      "status": "DECISION_REQUIRED_NOT_RENDERED"
+    },
+    {
+      "id": "DEP7-OD-3",
+      "topic": "INFY account representation",
+      "question": "Confirm the account representation of INFY: it is one of the 65 and carries the preserved REL-1 identity, yet it has no position in this Dhan demat export. Is it held in another account, or outside the exported demat?",
+      "recordedDisposition": "The export is documented as reconciled by the owner against the Dhan Demat statement as of 2026-11-06; no INFY row exists in it by ISIN or by name.",
+      "notAssumed": "No INFY position, quantity or account is inferred.",
+      "status": "DECISION_REQUIRED_NOT_RENDERED"
+    }
+  ],
+  "irrVerification": {
+    "method": "Each IPD artifact was fetched read-only at ref main via the GitHub contents API (raw Accept header); SHA-256 and byte length were recomputed locally and compared against (a) the digests published in the record, its evidence README and the IPD PR #280 body, (b) git blob SHAs from the same API responses. The reconciliation was then re-derived independently in this repository's workspace: source.csv yields exactly the 68 reconciliation ISINs (set equality); the 64 matched ISINs are a subset of the 65 overlay records; overlay minus matched is exactly {INE009A01021} (INFY); the four outside-population ISINs are absent from the overlay; summary counts and arithmetic (64/4/65, gross 5, net 3) equal the reconciliation JSON's summary block; ownerDecisionsRequired is exactly [DEP7-OD-1, DEP7-OD-2, DEP7-OD-3].",
+    "verifiedAtUtc": "2026-12-08T15:40:00Z–2026-12-08T15:56:00Z",
+    "observedBy": "Arena (read-only; zero IPD writes; zero host writes; zero network calls to any non-GitHub host; no IPD file recreated into this repository)",
+    "ipdWriteOperations": 0,
+    "ipdRepositoryModified": false,
+    "independentChecks": [
+      { "check": "sha256 of all eleven fetched artifacts equals the published digest", "result": "PASS (11/11)" },
+      { "check": "source.csv ISIN set equals the 68 reconciliation ISINs", "result": "PASS (68/68, set equality)" },
+      { "check": "matched 64 ISINs are a subset of the 65 overlay records", "result": "PASS" },
+      { "check": "overlay minus matched is exactly {INE009A01021} (INFY)", "result": "PASS" },
+      { "check": "the four outside-population ISINs are absent from the overlay", "result": "PASS" },
+      { "check": "summary counts and arithmetic (64/4/65; gross 5; net 3) match the reconciliation JSON", "result": "PASS" },
+      { "check": "ownerDecisionsRequired is exactly [DEP7-OD-1, DEP7-OD-2, DEP7-OD-3]", "result": "PASS" }
+    ]
+  },
+  "whatIrrAccepts": [
+    "That the 68-row Dhan demat export of 2026-11-06 and the 65-holding accepted population are different populations with 64 shared ISINs, four export-only rows and one population-only holding (INFY); net count difference three, gross difference five; there was no three-row drop.",
+    "That the reconciliation is recorded in IPD with row-level evidence, an offline verifier and a pinning test, and is additive-only on IPD main (PR #280).",
+    "That the four surplus rows are scope/roster facts, not identity failures: three fail closed under the authorized-universe scope (`AD-W1-AUTH-2026-01`), one (ARKADE) is in scope but absent from the IRR roster with no recorded artifact explaining the exclusion.",
+    "That INFY (INE009A01021) is one of the 65 under its preserved REL-1 identity and has no position in the exported demat; no account, position or quantity is inferred.",
+    "That all 64 matches bind on exact ISIN with zero ambiguity, zero duplicates and zero mapping discrepancies."
+  ],
+  "whatIrrConsumes": [
+    "The reconciliation as documentary evidence for the `D7` line of the integration contract §5 (68-row broker export vs the 65-holding delta) and the W12 dependency register.",
+    "The three owner decisions as the standing open items for W12: DEP7-OD-1 (universe scope), DEP7-OD-2 (ARKADE roster composition), DEP7-OD-3 (INFY account representation). They are inputs to the owner, not decisions this repository renders.",
+    "The pinned digests above as the source-of-record pointers for any future re-verification (re-fetch IPD at a recorded ref; re-hash; compare)."
+  ],
+  "limitations": [
+    "No owner decision is rendered by this receipt. DEP7-OD-1, DEP7-OD-2 and DEP7-OD-3 remain DECISION_REQUIRED_NOT_RENDERED; the accepted population remains exactly 65; no holding is added, removed or reclassified.",
+    "The export is not independently broker-authenticated and carries no exchange-side evidence (recorded by IPD); this receipt does not upgrade that provenance.",
+    "The four surplus rows and the INFY absence are unaffected by anything this repository can do unilaterally: OD-1 is a universe-scope governance act, OD-2 is a roster-composition decision, OD-3 is an account-representation confirmation by the owner.",
+    "The DEP-4 listing container (`6332b050…`) was not re-downloaded; its registered custody is unchanged.",
+    "No runtime, provisioning, preflight, installation or activation is implied; the W15/identity path is untouched.",
+    "Exactly-once claims against broker bytes (the contract's D7 blocking line) remain blocked until the three owner decisions are rendered."
+  ],
+  "receiptMeaning": {
+    "populationAltered": false,
+    "rosterMembershipChanged": false,
+    "ownerDecisionsRendered": false,
+    "universeScopeChanged": false,
+    "identityChanged": false,
+    "preflightExecuted": false,
+    "installationPerformed": false,
+    "activationPerformed": false,
+    "runtimeAcceptance": "NOT_RENDERED",
+    "distinction": "Receipt means this repository can now name the exact IPD bytes and the exact open decisions behind the 68-vs-65 delta. It is not an owner decision, not a population change, not a preflight, not an installation and not an acceptance. Each of those is a separate, authorised act that has not happened."
+  },
+  "nonClaims": [
+    "No claim that the accepted population is complete relative to the owner's actual holdings — that is exactly what DEP7-OD-2 and DEP7-OD-3 gate.",
+    "No claim that any owner decision was rendered, assumed or implied; the three recorded decisions remain DECISION_REQUIRED_NOT_RENDERED.",
+    "No claim that the three BE/no-NSE securities may be admitted; the universe scope is unchanged and they continue to fail closed UNMAPPED_IDENTIFIER under AD-W1-AUTH-2026-01.",
+    "No claim that INFY is or is not held in another account; nothing is inferred.",
+    "No claim that W12 D1–D3, θM, DEP-3, DEP-4, DEP-9, DEP-6, DEP-8 or DEP-2 moved; they did not.",
+    "No claim that anything was installed, published to a credentialed surface, activated or runtime-accepted; no IPD file was written; the export is not vendored here.",
+    "No claim about production data or any live system."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "reportVersion": 1,
+  "mode": "PREFLIGHT",
+  "asOf": "2026-12-07",
+  "targetDir": "C:\\iips-data\\investment\\identity",
+  "governed": true,
+  "sources": [
+    {
+      "dir": "C:\\iips-data\\d6-work\\w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing",
+      "label": "w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing",
+      "rosterLabel": "IPD P04 security master export, NSE CM series EQ; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; master sha256 b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4; mapping IPD-IRR-IDENTITY-EXPORT-MAPPING-2; scope PORTFOLIO_SUBSET(65, list sha256 0f9dd16cb545eba862b10dd7c9e28008b0d5e049664af7e7649f0e99411b80c1); issuer-key supplement sha256 8546bd8fd8cd4b916b38eaae4893315cb630b74a683d901bc8bf39af429b70bb; sector-mapping supplement sha256 e01f297433c7c740251a8a20bad0dc14ceeb0e366a8a330fb5cc8c155e714f76; listing-variant supplement sha256 2845f552dce8e3289fada463434cf73dc3f681038896e599b874f7da91c2d6a3",
+      "dataClass": "OPERATOR_SUPPLIED",
+      "files": [
+        {
+          "fileName": "eligible-roster.json",
+          "path": "C:\\iips-data\\d6-work\\w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing\\eligible-roster.json",
+          "bytes": 38407,
+          "sha256": "2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b"
+        },
+        {
+          "fileName": "listing-map.json",
+          "path": "C:\\iips-data\\d6-work\\w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing\\listing-map.json",
+          "bytes": 36567,
+          "sha256": "67b9c1d43133e579d183266b73696667c5b79ca42a6f99212b4eb8f5b678541f"
+        },
+        {
+          "fileName": "corporate-actions.json",
+          "path": "C:\\iips-data\\d6-work\\w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing\\corporate-actions.json",
+          "bytes": 70,
+          "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd"
+        }
+      ]
+    }
+  ],
+  "merge": {
+    "attempted": true,
+    "ok": true,
+    "counts": {
+      "sources": 1,
+      "issuers": 65,
+      "securities": 65,
+      "listings": 66,
+      "actions": 0
+    },
+    "rosterLabel": "Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing",
+    "candidateSha256": {
+      "roster": "e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310",
+      "listingMap": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+      "corporateActions": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a"
+    },
+    "candidateBytes": {
+      "roster": 37884,
+      "listingMap": 36567,
+      "corporateActions": 70
+    },
+    "sourceRosterLabels": [
+      "IPD P04 security master export, NSE CM series EQ; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; master sha256 b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4; mapping IPD-IRR-IDENTITY-EXPORT-MAPPING-2; scope PORTFOLIO_SUBSET(65, list sha256 0f9dd16cb545eba862b10dd7c9e28008b0d5e049664af7e7649f0e99411b80c1); issuer-key supplement sha256 8546bd8fd8cd4b916b38eaae4893315cb630b74a683d901bc8bf39af429b70bb; sector-mapping supplement sha256 e01f297433c7c740251a8a20bad0dc14ceeb0e366a8a330fb5cc8c155e714f76; listing-variant supplement sha256 2845f552dce8e3289fada463434cf73dc3f681038896e599b874f7da91c2d6a3"
+    ],
+    "disclosures": [
+      "w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing: rosterLabel as supplied = \"IPD P04 security master export, NSE CM series EQ; batch BATCH-D05-REPLACEMENT-AUTHENTICATED-UNIVERSE-2026-11-08-001; master sha256 b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4; mapping IPD-IRR-IDENTITY-EXPORT-MAPPING-2; scope PORTFOLIO_SUBSET(65, list sha256 0f9dd16cb545eba862b10dd7c9e28008b0d5e049664af7e7649f0e99411b80c1); issuer-key supplement sha256 8546bd8fd8cd4b916b38eaae4893315cb630b74a683d901bc8bf39af429b70bb; sector-mapping supplement sha256 e01f297433c7c740251a8a20bad0dc14ceeb0e366a8a330fb5cc8c155e714f76; listing-variant supplement sha256 2845f552dce8e3289fada463434cf73dc3f681038896e599b874f7da91c2d6a3\"",
+      "the merged corporate-action table is EMPTY: no source set declared a corporate action. An empty table is valid and means \"no action is claimed\", not \"no action was checked\"."
+    ]
+  },
+  "plan": {
+    "wouldChange": true,
+    "files": [
+      {
+        "fileName": "eligible-roster.json",
+        "path": "C:\\iips-data\\investment\\identity\\eligible-roster.json",
+        "action": "REPLACED",
+        "candidateSha256": "e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310",
+        "candidateBytes": 37884,
+        "existingSha256": "d25d25cc4d7b0e106abcdf8d52b5825e9b22f1d22bc35b9cd9e550cb1d450357",
+        "existingBytes": 37842
+      },
+      {
+        "fileName": "listing-map.json",
+        "path": "C:\\iips-data\\investment\\identity\\listing-map.json",
+        "action": "UNCHANGED",
+        "candidateSha256": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+        "candidateBytes": 36567,
+        "existingSha256": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+        "existingBytes": 36567
+      },
+      {
+        "fileName": "corporate-actions.json",
+        "path": "C:\\iips-data\\investment\\identity\\corporate-actions.json",
+        "action": "UNCHANGED",
+        "candidateSha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+        "candidateBytes": 70,
+        "existingSha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+        "existingBytes": 70
+      }
+    ]
+  },
+  "publication": null,
+  "verification": null,
+  "probe": null,
+  "refusals": [],
+  "readOnlyAttestation": "READ-ONLY RUN toward the identity target: nothing under it was created, modified, moved or deleted. The one write performed was the report file C:\\iips-data\\d6-work\\d6-20261208-003623\\03-preflight.json.",
+  "attestationClass": "READ_ONLY",
+  "ok": true
+}

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "IRR_W12_D6_COMPLETION_V1",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T19:15:00Z",
+  "order": "D6",
+  "status": "EXECUTED_AND_VERIFIED",
+  "executedBy": "OWNER / Sole Principal on the Windows host",
+  "hostEvidenceDirectory": "C:\\\\iips-data\\\\d6-work\\\\d6-20261208-003623",
+  "hostLocalClock": "2026-12-08T00:36 (UTC+05:30 host local); CLI asOf 2026-12-07 (UTC date)",
+  "repositoryEvidence": "evidence/w12-d6-2026-12-07/host-execution-d6-20261208-003623",
+  "authorizationRecord": "evidence/w12-d6-2026-12-07/01-d6-authorization.json",
+  "reconciliationRecord": "evidence/w12-d6-2026-12-07/00-reconciliation.json",
+  "target": "C:\\\\iips-data\\\\investment\\\\identity",
+  "source": {
+    "composedFrom": "IPD d3ed592e4fc74a15e77275f5a1703bc90b754aee (accepted Order-12 roster) + accepted ASK Automotive BSE listing IN:BSE:544022:B:EQUITY",
+    "composedDirLabel": "w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing"
+  },
+  "before": {
+    "rosterSha256": "d25d25cc4d7b0e106abcdf8d52b5825e9b22f1d22bc35b9cd9e550cb1d450357",
+    "rosterBytes": 37842,
+    "listingMapSha256": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+    "listingMapBytes": 36567,
+    "corporateActionsSha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+    "corporateActionsBytes": 70,
+    "rosterLabel": "Merged from 1 operator-supplied identity source set(s): ask-bse-candidate",
+    "counts": {
+      "issuers": 65,
+      "securities": 65,
+      "listings": 66,
+      "corporateActions": 0
+    },
+    "askListings": [
+      {
+        "listingId": "IN:NSE:ASKAUTOLTD:EQ:EQUITY",
+        "exchange": "NSE",
+        "series": "EQ",
+        "effectiveFrom": "2023-11-15"
+      },
+      {
+        "listingId": "IN:BSE:544022:B:EQUITY",
+        "exchange": "BSE",
+        "series": "B",
+        "effectiveFrom": "2023-11-15"
+      }
+    ]
+  },
+  "after": {
+    "rosterSha256": "e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310",
+    "rosterBytes": 37884,
+    "listingMapSha256": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+    "listingMapBytes": 36567,
+    "corporateActionsSha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+    "corporateActionsBytes": 70,
+    "rosterLabel": "Merged from 1 operator-supplied identity source set(s): w12-order8-identity-handoff-2026-12-06-plus-ask-bse-listing",
+    "counts": {
+      "issuers": 65,
+      "securities": 65,
+      "listings": 66,
+      "corporateActions": 0
+    },
+    "issuerStatus": "ELIGIBLE",
+    "issuerKeyBasis": {
+      "CIN": 64,
+      "EQUITY_ISIN": 1
+    },
+    "askListings": [
+      "IN:NSE:ASKAUTOLTD:EQ:EQUITY (seriesVariants [\"B\"])",
+      "IN:BSE:544022:B:EQUITY (series B, effective 2023-11-15)"
+    ]
+  },
+  "planActions": {
+    "eligible-roster.json": {
+      "action": "REPLACED",
+      "existingSha256": "d25d25cc4d7b0e106abcdf8d52b5825e9b22f1d22bc35b9cd9e550cb1d450357"
+    },
+    "listing-map.json": {
+      "action": "UNCHANGED",
+      "existingSha256": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0"
+    },
+    "corporate-actions.json": {
+      "action": "UNCHANGED",
+      "existingSha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a"
+    }
+  },
+  "publication": {
+    "eligible-roster.json": {
+      "action": "REPLACED",
+      "sha256": "e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310",
+      "bytes": 37884
+    },
+    "listing-map.json": {
+      "action": "UNCHANGED",
+      "sha256": "7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0",
+      "bytes": 36567
+    },
+    "corporate-actions.json": {
+      "action": "UNCHANGED",
+      "sha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a",
+      "bytes": 70
+    }
+  },
+  "byteLevelOutcome": {
+    "summary": "Exactly one file changed: the roster. Its listing map and corporate-action table were already byte-identical to the accepted composition, so the installation verified them UNCHANGED and rewrote only eligible-roster.json.",
+    "changedFile": "eligible-roster.json",
+    "changedBecause": "the order-12 source label was replaced by the provisioner-composed label naming the accepted lineage; the label grew 73 -> 115 characters (+42 bytes, 37,842 -> 37,884)",
+    "unchangedFiles": [
+      "listing-map.json (7d2eb732..., 36,567 B)",
+      "corporate-actions.json (1d5ef030..., 70 B)"
+    ],
+    "interpretation": "Consistent with the reconciliation: the pre-D6 target already carried the accepted 65-holding composition plus the ASK BSE listing, and differed only in provenance wording. The install therefore restored the provenance (O4) without altering any issuer, security, listing or corporate action."
+  },
+  "verification": {
+    "preflight": {
+      "result": "PASS",
+      "refusals": 0,
+      "wouldChange": true
+    },
+    "execute": {
+      "published": true,
+      "replacedExisting": true,
+      "rolledBack": false,
+      "reportExit": 0
+    },
+    "loaderProbe": {
+      "observed": 131,
+      "resolved": 131,
+      "unresolved": 0,
+      "note": "the CLI probe resolves every declared identifier in the published set; it is a self-consistency probe, not a live-market resolution"
+    },
+    "verifyOnly": {
+      "available": true,
+      "issues": [],
+      "counts": [
+        65,
+        65,
+        66,
+        0
+      ]
+    },
+    "semanticVerification": {
+      "result": "PASS",
+      "checks": 17,
+      "allPassed": true
+    },
+    "loaderContentDigests": {
+      "roster": "sha256:86b717c0a6f412b7c35aa523db2b0b19be19bed278d5baea1e31bd41a51585b5",
+      "listingMap": "sha256:d67757c98c5d3fbf0839c58de28abac9cdc1f71341e07be4b23cb5a521a051ad",
+      "corporateActions": "sha256:0b1d3cbfe52c62afbfabffe2a8ed66dd4a0812ca712f05e1ed9a58caa4b75819"
+    },
+    "loaderContentDigestNote": "rosterVersion/listingMapVersion/corporateActionTableVersion are the loader content digests of the parsed documents, not file digests; the file digests are the shas above.",
+    "checksPerformedAgainstThePins": {
+      "preflightOk": true,
+      "preflightRefusalsZero": true,
+      "mergeCounts": true,
+      "candidateDigestsMatchPins": true,
+      "executePublished": true,
+      "executeReplacedExisting": true,
+      "executeNotRolledBack": true,
+      "publishedDigestsMatchPins": true,
+      "publishedBytesMatch": true,
+      "verifyOnlyAvailable": true,
+      "verifyOnlyNoIssues": true,
+      "verifyOnlyCounts": true,
+      "verifyOnlyLabel": true,
+      "probeAllResolved": true,
+      "semanticVerified": true,
+      "semanticCounts": true
+    }
+  },
+  "rollback": {
+    "needed": false,
+    "reason": "the publication reported published true with rolledBack false and every post-install assertion passed",
+    "backupDirectory": "C:\\\\iips-data\\\\d6-work\\\\backup-20261208-003623",
+    "backupDirectoryProvenance": "derived from the runbook: the evidence and backup directories share one timestamp (d6-<stamp> / backup-<stamp>). The backup was not itself supplied as evidence."
+  },
+  "closedByThisExecution": [
+    "D6 (runtime installation)",
+    "O4 (published-set rosterLabel provenance)"
+  ],
+  "stillOpen": [
+    "sector governance for the 55 undecided rows (identity acceptance is not sector acceptance)",
+    "any W15 successor re-measurement against the now-installed set (not requested)",
+    "W12 valuation (D1-D3) remains UNDECIDED"
+  ],
+  "claims": {
+    "executedOnHostBy": "OWNER",
+    "arenaAccessedHostFilesystem": false,
+    "arenaVerified": "the supplied evidence files, their digests, and their internal consistency with the pinned expectations",
+    "arenaDidNotVerify": "the host directory itself; the evidence is operator-supplied and is recorded as such"
+  }
+}

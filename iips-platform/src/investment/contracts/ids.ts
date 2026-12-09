@@ -30,6 +30,7 @@ export type IdErrorCode =
   | 'INVALID_LISTING_EXCHANGE'
   | 'INVALID_LISTING_SYMBOL'
   | 'INVALID_LISTING_SERIES'
+  | 'INVALID_LISTING_SERIES_FOR_EXCHANGE'
   | 'INVALID_INSTRUMENT_TYPE'
   | 'INVALID_POSITION_KEY';
 
@@ -201,9 +202,74 @@ export function securityIsin(securityId: SecurityId): string {
 export const EXCHANGES = ['NSE', 'BSE'] as const;
 export type Exchange = (typeof EXCHANGES)[number];
 
-/** Series observed on the Indian exchanges. Closed: an unknown series is rejected, not guessed. */
-export const LISTING_SERIES = ['EQ', 'BE', 'BZ', 'N1', 'W1', 'SM', 'IT', 'MT'] as const;
-export type ListingSeries = (typeof LISTING_SERIES)[number];
+/**
+ * Listing series are CARRIED BY AN EXCHANGE, not free-floating: the two exchanges publish different
+ * closed series vocabularies, and a series that is valid on one exchange is not thereby valid on the
+ * other (W04 D4-c, Principal-approved 2026-12-07).
+ *
+ * Each set below is closed. A token outside its exchange's set is rejected, never normalized,
+ * never guessed and never mapped onto a "near" series — broadening either set is a contract change,
+ * not a data-cleaning decision.
+ */
+
+/**
+ * NSE series. Unchanged by W04 D4-c: `EQ`, `BE`, `BZ`, `N1`, `W1`, `SM`, `IT`, `MT`.
+ *
+ * NSE publishes no `A`/`B` group series, so an `A` or `B` NSE listing is refused even though the same
+ * token is valid on BSE. A broker observation that says `:B` is NOT thereby an NSE series: it may only
+ * be admitted through an explicitly declared listing-level variant treatment, never by this vocabulary.
+ */
+export const NSE_LISTING_SERIES = ['EQ', 'BE', 'BZ', 'N1', 'W1', 'SM', 'IT', 'MT'] as const;
+export type NseListingSeries = (typeof NSE_LISTING_SERIES)[number];
+
+/**
+ * BSE series. W04 D4-c: the primary BSE groups `A` and `B`, plus `EQ` GRANDFATHERED for compatibility
+ * with already-sealed historical packs (those packs record BSE `EQ` listings such as
+ * `IN:BSE:500209:EQ:EQUITY`, and a sealed pack is evidence that cannot be rewritten to a new
+ * vocabulary). `EQ` on BSE is accepted for that reason only; it does not make `EQ` a BSE series of
+ * record for new mappings, and it does not admit NSE's `BE`/`BZ`/`N1`/`W1`/`SM`/`IT`/`MT` on BSE.
+ */
+export const BSE_LISTING_SERIES = ['A', 'B', 'EQ'] as const;
+export type BseListingSeries = (typeof BSE_LISTING_SERIES)[number];
+
+/** The closed series set per exchange. Read-only; the only source of truth for a valid pairing. */
+export const LISTING_SERIES_BY_EXCHANGE = Object.freeze({
+  NSE: Object.freeze(NSE_LISTING_SERIES),
+  BSE: Object.freeze(BSE_LISTING_SERIES),
+}) as Readonly<Record<Exchange, readonly ListingSeries[]>>;
+
+/**
+ * Every series valid on at least one exchange — the union, kept exported so existing callers that
+ * only need "is this token a real series anywhere" keep working. It is deliberately NOT the listing
+ * validity rule: a listing is valid only when exchange and series match
+ * (`isListingSeriesForExchange`). An `A`/`B` token belongs to this union because BSE publishes it,
+ * and `EQ` belongs to it because both exchanges accept it (BSE as grandfathered).
+ */
+export const LISTING_SERIES = ['EQ', 'BE', 'BZ', 'N1', 'W1', 'SM', 'IT', 'MT', 'A', 'B'] as const;
+export type ListingSeries = NseListingSeries | BseListingSeries;
+
+/** Closed series set for an exchange, or `null` when the exchange itself is not a known exchange. */
+export function listingSeriesForExchange(exchange: string): readonly ListingSeries[] | null {
+  return (EXCHANGES as readonly string[]).includes(exchange)
+    ? LISTING_SERIES_BY_EXCHANGE[exchange as Exchange]
+    : null;
+}
+
+/** True when `series` is a real listing series on some exchange (union membership only). */
+export function isKnownListingSeries(value: unknown): value is ListingSeries {
+  return typeof value === 'string' && (LISTING_SERIES as readonly string[]).includes(value);
+}
+
+/**
+ * True only when `series` is valid FOR `exchange`. Membership is exact: no trimming, no case folding,
+ * no alias resolution. `'B '` is not a series on either exchange, and `'B'` is a BSE series but never
+ * an NSE one.
+ */
+export function isListingSeriesForExchange(exchange: string, series: unknown): series is ListingSeries {
+  if (typeof series !== 'string') return false;
+  const allowed = listingSeriesForExchange(exchange);
+  return allowed !== null && (allowed as readonly string[]).includes(series);
+}
 
 /**
  * Instrument classification. Distinct instruments must never share a listing, which is why the
@@ -238,8 +304,18 @@ function assertListingParts(parts: ListingParts, raw: string): ListingParts {
   if (!SYMBOL_PATTERN.test(parts.symbol)) {
     fail('INVALID_LISTING_SYMBOL', raw, `invalid listing symbol "${parts.symbol}"`);
   }
-  if (!LISTING_SERIES.includes(parts.series)) {
+  // Exchange and series are validated TOGETHER: a token that is a real series on the other exchange is
+  // still refused here, with its own code so the refusal says which rule failed.
+  if (!isKnownListingSeries(parts.series)) {
     fail('INVALID_LISTING_SERIES', raw, `unknown series "${String(parts.series)}"`);
+  }
+  if (!isListingSeriesForExchange(parts.exchange, parts.series)) {
+    const allowed = listingSeriesForExchange(parts.exchange) ?? [];
+    fail(
+      'INVALID_LISTING_SERIES_FOR_EXCHANGE',
+      raw,
+      `series "${String(parts.series)}" is not a ${String(parts.exchange)} listing series (allowed: ${allowed.join(', ')})`,
+    );
   }
   if (!INSTRUMENT_TYPES.includes(parts.instrumentType)) {
     fail('INVALID_INSTRUMENT_TYPE', raw, `unknown instrument type "${String(parts.instrumentType)}"`);

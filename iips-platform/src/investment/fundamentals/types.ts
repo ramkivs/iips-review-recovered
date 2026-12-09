@@ -51,11 +51,36 @@ export type TechnologyAtomicArchetype =
 
 export type TechnologyArchetype = TechnologyAtomicArchetype | 'hybrid';
 
+/*
+ * Conflict resolution at the PR #699 merge. Both sides are additive and both are kept:
+ * this branch contributes the Dataset-V5 sector archetypes (Healthcare/Hospitality/
+ * Industrials/Technology, PA 010/011/035/043), and `main` contributes `IssuerSector`
+ * (W12 DEP-9 Option B). They declare different names and do not overlap. `IssuerSector`
+ * is placed after the archetypes so the sector-state contract reads immediately above the
+ * `IssuerRecord.sector` field it types.
+ */
+
+/**
+ * W12 DEP-9 (Option B) — the sector state an issuer carries in a dataset.
+ *
+ * Three states, all explicit:
+ *
+ * - a canonical `SectorName` — measurable by the sector operating-metric engines;
+ * - `'UNCLASSIFIED'` — the owner-ratified explicit absence (`OWNER_APPROVED_UNCLASSIFIED`);
+ * - `null` — the absence of a decision (`UNDECIDED_NULL`).
+ *
+ * The two absence states are governed data, not invalid data and not defects: they are carried,
+ * keyed, listed and reported, and they are never coerced into a canonical sector, into each
+ * other, or into a zero. Neither absence state is a member of the frozen thirteen-sector
+ * vocabulary, and admitting them here widens the *issuer record*, never the vocabulary.
+ */
+export type IssuerSector = SectorName | 'UNCLASSIFIED' | null;
+
 export interface IssuerRecord {
   readonly issuerId: string;
   readonly legalName: string;
   readonly issuerKeyBasis: IssuerKeyBasis;
-  readonly sector: SectorName;
+  readonly sector: IssuerSector;
   readonly subSegment: string | null;
   readonly reportingCurrency: ReportingCurrency;
   readonly fiscalYearEnd: string;

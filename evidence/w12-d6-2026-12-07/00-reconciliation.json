@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "IRR_W12_D6_RECONCILIATION_V1",
+  "date": "2026-12-07",
+  "recordedAtUtc": "2026-12-07T18:45:00Z",
+  "question": "The accepted Order-12 source carries 65 NSE listings; the published target is reported to carry 66 (the extra one being ASK Automotive BSE IN:BSE:544022:B:EQUITY). Must that listing be preserved, separately retained, or explicitly excluded?",
+  "acceptedSource": {
+    "repository": "ramkivs/iips-production-market-data",
+    "ref": "d3ed592e4fc74a15e77275f5a1703bc90b754aee",
+    "bundlePath": "evidence/integration/w12-order8-identity-handoff-2026-12-06/identity",
+    "pins": {
+      "eligible-roster.json": {
+        "sha256": "2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b",
+        "byteLength": 38407
+      },
+      "listing-map.json": {
+        "sha256": "5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2",
+        "byteLength": 35896
+      },
+      "corporate-actions.json": {
+        "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
+        "byteLength": 70
+      }
+    },
+    "counts": {
+      "issuers": 65,
+      "securities": 65,
+      "listings": 65,
+      "corporateActions": 0
+    },
+    "note": "NSE-only by export contract; the single NSE listing for ASKAUTOLTD declares seriesVariants [\"B\"] (broker ISIN:INE491J01022:B)."
+  },
+  "publishedTargetAsReported": {
+    "path": "C:\\iips-data\\investment\\identity",
+    "observedByArena": false,
+    "reportedCounts": {
+      "issuers": 65,
+      "securities": 65,
+      "listings": 66,
+      "corporateActions": 0
+    },
+    "extraListing": {
+      "listingId": "IN:BSE:544022:B:EQUITY",
+      "exchange": "BSE",
+      "series": "B",
+      "symbol": "544022",
+      "effectiveFrom": "2023-11-15",
+      "securityId": "IN:ISIN:INE491J01022"
+    },
+    "provenanceOfClaim": "Operator-reported in the W04-D5A / W15 successor evidence of 2026-12-07 and in the W12 Order-8 status record; the host directory itself has not been read from Arena."
+  },
+  "governingEvidence": [
+    {
+      "source": "IPD docs/integration/W12-W04-MAPPING-2-AND-DELIVERY-SCOPE-CONTRACT-2026-12-06.md \u00a75",
+      "finding": "BSE listings are intentionally NOT exported by Mapping-2: BSE_LISTINGS_NOT_EXPORTED retained verbatim, bse.exported = 0, for two structural blockers (no BSE listing date in the D05 2026-11-08 deposit; IRR closed listing-series grammar). This is an EXPORT-side boundary, not a judgement that a BSE listing is invalid at runtime."
+    },
+    {
+      "source": "IPD src/identity/irr_identity_source_export.ts at refs/heads/arena/27be6d6d-iips-production-market-data (ab0cf2a)",
+      "finding": "Still states \"Does NOT emit BSE listings (bse.exported remains 0)\"; BSE_LISTINGS_NOT_EXPORTED is an explicit limitation code. No Mapping-2 or later export carries the BSE listing."
+    },
+    {
+      "source": "IPD docs/integration/W12-ASKAUTOLTD-BSE-LISTING-DATE-ACCEPTANCE-2026-12-07.md + evidence/integration/w12-askautoltd-bse-listing-date-2026-12-07/acceptance-record.json (v1.1)",
+      "finding": "Owner ACCEPTED BSE Notice 20231113-37 as primary exchange-issued evidence: BSE scrip 544022, admission-day group B, listing date 2023-11-15. The listing therefore exists as an accepted fact with a governed source, independent of the export contract."
+    },
+    {
+      "source": "IPD src/identity/d05_w12_listing_date_corrections.ts (ab0cf2a)",
+      "finding": "IPD carries the BSE listing as an ADDITIVE, NON-MUTATING runtime correction pinned to the acceptance record; the D05 deposit and the frozen overlay are untouched."
+    },
+    {
+      "source": "IRR iips-platform/src/investment/contracts/ids.ts (W04 D4-c, commit 6de03247)",
+      "finding": "BSE_LISTING_SERIES = [A, B, EQ]: BSE group B is a valid IRR series for BSE listings, and IN:BSE:544022:B:EQUITY passes isListingSeriesForExchange. The listing is therefore loadable and resolvable in IRR."
+    },
+    {
+      "source": "IRR iips-platform/scripts/prepare-ask-bse-correction.ts + evidence of 2026-12-07",
+      "finding": "IRR accepts exactly one appended listing entry (IN:BSE:544022:B:EQUITY, effective 2023-11-15, CIN-keyed issuer) produced by a script that refuses anything except a canonical published set that already carries ASK's issuer and security, and refuses a second run."
+    }
+  ],
+  "decision": {
+    "outcome": "PRESERVE_VIA_GOVERNED_COMPOSITION",
+    "statement": "The BSE listing MUST be preserved. It is not discarded by replace-all: the install source is the ACCEPTED 65-holding bytes composed, before publication, with the separately accepted ASK BSE listing by the repository's own correction script. The accepted source is not modified; the composition is deterministic and hash-pinned.",
+    "whyNotExcluded": "Excluding it would revoke an accepted, evidence-backed listing (IPD acceptance v1.1) and break the published runtime set the W15 successor lineage was measured against. The Order-12 acceptance covered identity membership (65 issuers / 65 securities); it did not withdraw the ASK BSE listing acceptance, and nothing in the records authorises dropping a listing.",
+    "whyNotInstalledBare": "A bare replace-all of the handoff would silently delete IN:BSE:544022:B:EQUITY \u2014 an unrecorded loss of accepted state.",
+    "whyNotCurrentTargetUsedAsSource": "The current target is not authority. Its bytes are an unreconciled composition (its rosterLabel names an internal candidate, not the accepted lineage), and using it as the install source would make the installation a copy of unknown provenance rather than the accepted set.",
+    "whyNotManualEdit": "Editing published bytes by hand would be an ungoverned write; provision-identity is the only writer that validates and can roll back.",
+    "whyNotIpdReExport": "Out of scope for D6 and not available: the IPD export still emits zero BSE listings (BSE_LISTINGS_NOT_EXPORTED)."
+  },
+  "composition": {
+    "tool": "iips-platform/scripts/prepare-ask-bse-correction.ts --published <accepted copy> --out <composed>",
+    "properties": [
+      "appends exactly one listing entry and nothing else",
+      "copies roster and corporate-actions byte-for-byte",
+      "refuses a non-canonical published set",
+      "refuses a published set that does not already carry ASK issuer/security",
+      "refuses a second run (idempotent guard)"
+    ],
+    "composedPins": {
+      "eligible-roster.json": {
+        "sha256": "2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b",
+        "byteLength": 38407
+      },
+      "listing-map.json": {
+        "sha256": "67b9c1d43133e579d183266b73696667c5b79ca42a6f99212b4eb8f5b678541f",
+        "byteLength": 36567
+      },
+      "corporate-actions.json": {
+        "sha256": "d6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd",
+        "byteLength": 70
+      }
+    },
+    "composedCounts": {
+      "issuers": 65,
+      "securities": 65,
+      "listings": 66,
+      "corporateActions": 0
+    },
+    "appendedEntry": {
+      "listingId": "IN:BSE:544022:B:EQUITY",
+      "securityId": "IN:ISIN:INE491J01022",
+      "issuerId": "IN:CIN:L34300DL1988PLC030342",
+      "exchange": "BSE",
+      "symbol": "544022",
+      "series": "B",
+      "instrumentType": "EQUITY",
+      "effectiveFrom": "2023-11-15",
+      "effectiveTo": null
+    }
+  },
+  "stopConditions": [
+    "the IPD bundle files do not match the accepted digests",
+    "the composed set is not exactly 65 issuers / 65 securities / 66 listings with exactly one IN:BSE:544022:B:EQUITY entry",
+    "the preflight reports any refusal, or candidate digests differ from the published pins",
+    "the published bytes after execute differ from the pinned candidate digests",
+    "the semantic verification reports FAIL (counts, statuses, key basis, ASK listings, per-exchange series validity, three ASK resolutions)"
+  ]
+}

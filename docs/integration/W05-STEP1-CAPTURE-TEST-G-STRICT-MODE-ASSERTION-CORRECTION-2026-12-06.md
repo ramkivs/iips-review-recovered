@@ -102,3 +102,5 @@ the evidence bundle and tracker §16.393 follow in the next commit on the same b
 tracker §16.392 outstanding item (5) — "W05 test-G correction + `test:iid` re-run" — is
 discharged by this entry; W19's IPD-owned items and its **OPEN / NOT ACCEPTED** status are
 unchanged.
+
+**Publication note (added 2026-12-06).** PR #705 **MERGED** into `main` at `2026-12-06T06:45:44Z`, merge commit `8024b0d324e0` (commits `bd46f7f6`, `d8a22c12`). W05 was subsequently recorded as **ACCEPTED / COMPLETE** by explicit owner direction on the published verification — see tracker §16.394 and the "Status update — 2026-12-06" section of `docs/integration/W05-PRINCIPAL-ACCEPTANCE-RECORD-2026-11-23.md`. The scope statement in §1 of this record ("no W05 completion or acceptance claim") describes this record's own scope at publication and is unchanged.

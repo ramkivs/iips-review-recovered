@@ -61,6 +61,16 @@
 
 Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (14 tests: 12 static + 2 behavioral)' {
 
+  # W10-10 parses the captured fixture with Read-StlJson - the SAME helper the script under test loads
+  # at run time via `Import-Module (Join-Path $PSScriptRoot 'STL-HELPERS.psm1')`. This suite only reads
+  # the script's TEXT and AST, so that import never executes in the Pester session: without this the
+  # test scope has no Read-StlJson (host failure in W10-10: "the term 'Read-StlJson' is not recognized").
+  # Same setup as STL-SCRIPTS-W03.Tests.ps1, which also asserts against Read-StlJson.
+  BeforeAll {
+    Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ } | Remove-Module -Force -ErrorAction SilentlyContinue
+    $script:StlModule = Import-Module -Name (Join-Path $PSScriptRoot 'STL-HELPERS.psm1') -Force -PassThru -DisableNameChecking
+  }
+
   It 'W10-1: the W10 script parses with ZERO errors via the real PowerShell parser' {
     $w10 = Join-Path $PSScriptRoot '07-w10-mapping-qualify.ps1'
     Test-Path -LiteralPath $w10 | Should -Be $true
@@ -280,6 +290,15 @@ Describe 'STL W10 contract - 07-w10-mapping-qualify.ps1 (14 tests: 12 static + 2
     (& $invokeListing $fnText 'IN:MCX:INFY:EQ:EQUITY') | Should -Be '' -Because 'an exchange outside the closed NSE/BSE vocabulary is rejected'
     (& $invokeListing $fnText 'IN:NSE:INFY:XX:EQUITY') | Should -Be '' -Because 'an unknown series is rejected'
     (& $invokeListing $fnText 'IN:NSE:INFY:EQ:WRONG') | Should -Be '' -Because 'an unknown instrument type is rejected'
+    # W04 D4-c: the series vocabulary is PER EXCHANGE, and both exchanges stay closed.
+    (& $invokeListing $fnText 'IN:BSE:500209:A:EQUITY') | Should -Be 'BSE' -Because 'BSE group A is a governed BSE series'
+    (& $invokeListing $fnText 'IN:BSE:500209:B:EQUITY') | Should -Be 'BSE' -Because 'BSE group B is a governed BSE series'
+    (& $invokeListing $fnText 'IN:BSE:500209:EQ:EQUITY') | Should -Be 'BSE' -Because 'BSE EQ is grandfathered for sealed historical packs'
+    (& $invokeListing $fnText 'IN:NSE:INFY:A:EQUITY') | Should -Be '' -Because 'A is a BSE series - NSE never admits it'
+    (& $invokeListing $fnText 'IN:NSE:INFY:B:EQUITY') | Should -Be '' -Because 'B is a BSE series - NSE never admits it'
+    (& $invokeListing $fnText 'IN:BSE:500209:BE:EQUITY') | Should -Be '' -Because 'BE is an NSE series - BSE never admits it'
+    (& $invokeListing $fnText 'IN:BSE:500209:SM:EQUITY') | Should -Be '' -Because 'SM is an NSE series - BSE never admits it'
+    (& $invokeListing $fnText 'IN:BSE:500209:B :EQUITY') | Should -Be '' -Because 'an untrimmed series token is never a canonical series (normalization happens at the source boundary, not in the parser)'
     # validation expressions present in the script (gate leg d validates all three values)
     $text | Should -Match '\$qIsin -match ' -Because 'ISIN grammar is validated'
     $text | Should -Match '\$qIsin -eq \$sidIsin' -Because 'ISIN is cross-checked against the securityId ISIN segment'

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "IRR_W12_DEP7_OD2_CONSUMPTION_ADDENDUM_V1",
+  "date": "2026-12-08",
+  "recordedAtUtc": "2026-12-08T17:50:00Z",
+  "subject": "W12 DEP7-OD-2 — IRR consumption of the merged IPD owner disposition: TREATMENT A — retain the existing 65-holding population; ARKADE is not added as the 66th holding",
+  "supersedes": "Only the DEP7-OD-2 status statements in evidence/w12-dep7-export-reconciliation-receipt-2026-12-08/00-receipt.json and README.md (\"DEP7-OD-2 ... DECISION_REQUIRED_NOT_RENDERED\") and the matching references in the receipt document, the 2026-12-08 contract addenda and tracker sections 16.410–16.412. The 2026-12-08 receipt files themselves are preserved byte-identical and otherwise control; this addendum is append-only.",
+  "sourceRepository": "ramkivs/iips-production-market-data",
+  "sourceRef": "main",
+  "sourceCommit": "f4aec76b94f16f068e0a28450b7c1a7541a25b6f",
+  "sourcePullRequest": {
+    "number": 285,
+    "title": "W12 DEP7-OD-2: Treatment A — retain the 65-holding population, ARKADE not admitted as the 66th",
+    "state": "MERGED",
+    "mergedAtUtc": "2026-12-08T17:33:05Z",
+    "mergeCommit": "f4aec76b94f16f068e0a28450b7c1a7541a25b6f",
+    "headCommit": "c480f2ef8b3c96cecd0d7212c284a29196780924",
+    "headBranch": "arena/b450c6bc-iips-production-market-data",
+    "baseCommit": "a2443288a2b087d8649fced5159bb6411169e55a",
+    "baseNote": "IPD main @ a2443288 (includes PR #281-#283); PR base branch main",
+    "filesChanged": 4,
+    "additions": 372,
+    "deletions": 5,
+    "checks": [
+      { "name": "typecheck · build · test", "conclusion": "SUCCESS" },
+      { "name": "executed test count", "conclusion": "SUCCESS" }
+    ],
+    "mergedBy": "ramkivs"
+  },
+  "ownerDecisionConsumed": {
+    "decisionId": "DEP7-OD-2",
+    "renderedAtUtc": "2026-12-08",
+    "verbatim": "Treatment A — Retain the existing 65-holding population. ARKADE is not to be added as the 66th holding.",
+    "recordedIn": {
+      "path": "docs/integration/W12-DEP7-OD2-OWNER-DISPOSITION-2026-12-08.md",
+      "sha256": "090562e7f9a4e8cb78091e1943a45c9c8595ff3e40d4f0637aeab7228e805a7f",
+      "byteLength": 13517,
+      "gitBlobSha": "9a1f64740c2dcfd5b3d3094ac353b8e015099423"
+    },
+    "status": "RENDERED_TREATMENT_A_RETAIN_2026_12_08",
+    "decisionScope": "Roster composition only — membership, not classification. ARKADE remains in the authorized universe as EQ_ARKADE_IN; it is not admitted to the governed 65-holding population; no 66th holding is created; no roster revision is built.",
+    "historicalReasonStated": "UNPROVEN and recorded as unproven: the 2026-11-06 export (30 shares, avg 115.71, line 26 / exportRowIndex 25) and the 2026-11-26 revision-4 capture (ARKADE absent; 65 holdings) are both preserved as evidence of their own dates; the precise reason for the difference (e.g., sale vs capture omission) is NOT asserted by the record or by IRR. The disposition accepts the absence for roster purposes only.",
+    "rowFacts": {
+      "brokerSymbol": "ARKADE",
+      "name": "Arkade Developers Limited",
+      "isin": "INE0QRL01017",
+      "companyId": "EQ_ARKADE_IN",
+      "cin": "L84073MH1994PLC633213",
+      "nseListing": "EQ ARKADE ACTIVE (BSE group B, scrip 544261, Active)",
+      "exportQuantity": "30 (avg buy 115.71; buy value 3,471.30; LTP 111.24)",
+      "observedWebUiDate": "2026-11-05T07:50:49.090Z (rowIndex 5)",
+      "b04CompanionExportDate": "2026-11-06 (source.csv, physical line 26)",
+      "captureBasisCapturedAt": "2026-11-26T04:43:41.135Z, revision 4, provenanceDigest 5c53e6ba…3e5b",
+      "reconciliationClassification": "OUTSIDE_ACCEPTED_POPULATION__IN_SCOPE_NOT_IN_IRR_W15_ROSTER",
+      "reconciliationDecisionRequired": "ROSTER_COMPOSITION_CONFIRMATION"
+    }
+  },
+  "ipdRecordsConsumed": [
+    { "path": "docs/integration/W12-DEP7-OD2-OWNER-DISPOSITION-2026-12-08.md", "role": "the owner disposition of record (IPD)", "sha256": "090562e7f9a4e8cb78091e1943a45c9c8595ff3e40d4f0637aeab7228e805a7f" },
+    { "path": "docs/integration/W12-COMPLETION-TRACKER-2026-12-08.md", "role": "IPD Strand A Strand/tracker: DEP7-OD-2 -> CLOSED 2026-12-08 — TREATMENT A (retain 65); dated §8 addendum", "sha256": "8b44e82990c3ccdd2b2663793f9f64d87192c9ad5c811a88882143dc70e845c2" },
+    { "path": "tests/w12_dep7_od2_owner_disposition.test.ts", "role": "IPD pinning test (DEP7-OD2-xx)", "sha256": "cefa866470b5be4a90dd95ba0c0ebc2fd5184972a01e33cb78520a7a592da975" },
+    { "path": "docs/integration/W12-DEP7-68ROW-EXPORT-RECONCILIATION-2026-12-08.md", "role": "the reconciliation record preserved verbatim (§8 posed OD-2; preserved)", "sha256": "e47e9b69e29e77ef826ab0087c72fff0da47ce422a753160308e2fb3810cf46a" }
+  ],
+  "contextPinsNotEdited": {
+    "od1DispositionRecord": { "path": "docs/integration/W12-DEP7-OD1-OWNER-DISPOSITION-2026-12-08.md", "sha256": "5fd6f36bd0c7bcf3412ff1ca88e9a26e440616b9f3c1b9f2deda0af08ce756a8", "note": "OD-1 record unedited at f4aec76b" },
+    "od1PinningTest": { "path": "tests/w12_dep7_od1_owner_disposition.test.ts", "sha256": "e8b8cdaef4c49d014ce7589ea0dc33aeb8bf768c52659101e5ecd5919ba13942", "note": "one incidental assertion (DEP7-OD1-09) widened by IPD PR #285 to accept either the awaiting state or the dated disposition; every OD-1 assertion unchanged; not an IRR artifact" }
+  },
+  "artifactsUnchangedAtConsumedMain": {
+    "authenticatedUniverse": { "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.json", "sha256": "b555fd28589a03ea5cbb11c92f880468bcc4b63f449b853a18542aca5817d4c4", "records": 2390 },
+    "universeManifest": { "path": "evidence/operator_drop/d05_security_master_authenticated_universe_2026-11-08.manifest.json", "sha256": "7c5b60221102ff4b0646d89e39c9156eca9bcc4db6d7ed5c3b2d341f5e9b0012" },
+    "overlay65": { "path": "evidence/integration/w12-governed-overlay-2026-12-06/w12_governed_overlay_65.json", "sha256": "3621fead221e395899efd3dbe6c61caad4a3354441f77883ec1f80d660685346", "records": 65 },
+    "reconciliationJson": { "path": "evidence/integration/w12-dep7-export-68-reconciliation-2026-12-08/export-68-to-population-65-reconciliation.json", "sha256": "4207578f5188a9e7a8c394d99e6526da89a9495a41b5610e57ac831223588fb8" },
+    "b06ReassessmentGovernance": { "path": "evidence/cross-repository/IIPS_V3_D05_B06_68ROW_REASSESSMENT_2026-11-08.md", "sha256": "e249cd82a9d353c4d2334db9a1d5f2396bbd8aca8db07e0d02bd4bd990c3090a" },
+    "b06RootCause": { "path": "evidence/cross-repository/IIPS_V3_D05_B06_ROOT_CAUSE_INVESTIGATION_2026-11-08.md", "sha256": "9370900e55c950ab739db8e50ce15b6cc87ef224a214e07cf6da24c8ae3dc11d" },
+    "od1ReassessmentOutcomes": { "path": "evidence/integration/ws-a-dhan-68-row/identity-outcomes-reassessment-2026-11-08.json", "sha256": "e99989b9962a686d33df42b43746f9127929ebced9c0a99690a64e6270ae5c2e" },
+    "odrGroup1": { "path": "docs/integration/W12-ODR-GROUP1-2026-12-06.md", "sha256": "aced990cbbd0526c006a7eccaf7be5843e6e66c48a1c42fca3a1363391fab11f" }
+  },
+  "whatIrrConsumes": [
+    "That DEP7-OD-2 is CLOSED by an explicit owner act rendered 2026-12-08 and recorded IPD-side (PR #285, merge f4aec76b…): Treatment A — the existing 65-holding population is retained and ARKADE is not admitted as the 66th holding.",
+    "That the retention is accepted for roster purposes only; the precise historical reason for the 2026-11-06 → 2026-11-26 difference (e.g., a sale versus a capture omission) remains UNPROVEN and is not asserted by any artifact.",
+    "That ARKADE's universe identity is unchanged — EQ_ARKADE_IN in the retained 2,390-security authorized universe — and its export row keeps its reconciliation classification OUTSIDE_ACCEPTED_POPULATION__IN_SCOPE_NOT_IN_IRR_W15_ROSTER.",
+    "That the overlay-65 is unchanged byte-identically (3621fead…); the 68-row reconciliation arithmetic is unchanged (matched 64 / export-only 4 / population-only 1; net 3 / gross 5; no three-row drop); B-06 remains OPEN; eligibility NOT_ASSERTED.",
+    "That any future admission of ARKADE would require a separate, dated owner roster-revision decision plus a rebuilt overlay/population with its own acceptance act and downstream re-pinning; this ratification-style retention carries none of that.",
+    "The pinned digests above as pointers for any future re-verification (re-fetch at ref f4aec76b or later; re-hash; compare)."
+  ],
+  "whatIrrDoesNotConsume": [
+    "No owner decision rendered by IRR: this addendum renders nothing; it records consumption of the owner's act only.",
+    "No claim that the 30-share position was sold, transferred, gifted, pledged, closed or corporate-actioned; the reason stays unproven.",
+    "No claim that the November export was erroneous or that the 2026-11-26 capture was incomplete; both are preserved as dated evidence.",
+    "DEP7-OD-3 (INFY account representation) remains DECISION_REQUIRED_NOT_RENDERED and is not touched by this addendum.",
+    "No change to any IPD artifact; zero IPD writes were performed; the 2026-12-08 IRR receipt files are preserved byte-identical (00-receipt.json 4ba1492f…, README.md bdd0dc77…).",
+    "No roster revision, overlay rebuild, deposition, install, probe, activation or runtime acceptance is implied; D7 remains open; qualification/admission unchanged; B-06 remains OPEN; eligibility NOT_ASSERTED.",
+    "No change to DEP-1..9 other than DEP7-OD-2's status; no motion of D1–D3, the 55 UNDECIDED_NULL rows, Option A, REL-1, the four D3-rated UNCLASSIFIED holdings, DEP7-OD-1, the two-observation record."
+  ],
+  "receiptMeaning": {
+    "populationAltered": false,
+    "universeScopeChanged": false,
+    "ownerDecisionRenderedByIrr": false,
+    "rosterMembershipChanged": false,
+    "ownerDecisionsConsumed": ["DEP7-OD-2"],
+    "ownerDecisionsOpen": ["DEP7-OD-3"],
+    "preflightExecuted": false,
+    "installationPerformed": false,
+    "activationPerformed": false,
+    "runtimeAcceptance": "NOT_RENDERED"
+  },
+  "nonClaims": [
+    "No claim that OD-3 was decided, assumed or implied.",
+    "No claim exactly-once broker-byte semantics for ARKADE's export row; the D7 line of the integration contract remains open pending OD-3.",
+    "No claim of sale or disposal of the 30 shares; the historical reason is unproven.",
+    "No claim that any gate, admission, qualification or eligibility is closed or asserted; eligibility remains NOT_ASSERTED; B-06 remains OPEN.",
+    "No claim that anything was installed, activated, probed or runtime-accepted; no IPD artifact was written; the 2026-12-08 receipt is preserved unchanged.",
+    "No claim about production systems or live data."
+  ]
+}
