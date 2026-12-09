@@ -11,14 +11,16 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { pinOf, importedSubpaths, exportTarget } from './stl-runtime-dependency-check.mjs';
+import {
+  pinOf, importedSubpaths, exportTarget, stripComments, isNonProductionSource, productionSources,
+} from './stl-runtime-dependency-check.mjs';
 
 const checkScript = resolve(dirname(fileURLToPath(import.meta.url)), 'stl-runtime-dependency-check.mjs');
 const PIN = '97c8194b61a4afd27f54fcdc8ada198ca0891e83';
@@ -30,7 +32,7 @@ function runCheck(root, extraArgs = []) {
 }
 
 /** Build a synthetic checkout with (optionally) an installed package. */
-function makeRepo({ withModules = true, installedPin = PIN, exportsDhan = true, sourceImport = 'dhan-server' } = {}) {
+function makeRepo({ withModules = true, installedPin = PIN, exportsDhan = true, sourceImport = 'dhan-server', extraSources = {} } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'irr-depcheck-'));
   mkdirSync(join(root, 'frontend', 'server', 'market-data'), { recursive: true });
   writeFileSync(join(root, 'frontend', 'package.json'), JSON.stringify({
@@ -41,6 +43,11 @@ function makeRepo({ withModules = true, installedPin = PIN, exportsDhan = true, 
     join(root, 'frontend', 'server', 'market-data', 'consumer.ts'),
     `import { a } from 'iips-production-market-data/${sourceImport}';\n`,
   );
+  for (const [rel, text] of Object.entries(extraSources)) {
+    const full = join(root, rel);
+    mkdirSync(dirname(full), { recursive: true });
+    writeFileSync(full, text);
+  }
   if (withModules) {
     const pkgDir = join(root, 'frontend', 'node_modules', 'iips-production-market-data');
     mkdirSync(join(pkgDir, 'dist', 'package', 'src', 'providers', 'dhan'), { recursive: true });
@@ -133,4 +140,131 @@ test('the preflight is read-only: it creates and deletes nothing in the checkout
     // no node_modules was created by the preflight
     assert.equal(existsSync(join(root, 'frontend', 'node_modules')), false);
   } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+// ---------------------------------------------------------------------------------------------
+// False positives. The first version of the scanner matched ANY string literal that looked like
+// `iips-production-market-data/<something>`, anywhere in any .ts/.tsx file. On the real repository
+// that reported `dist/package/src/ui/portfolio_ui_package.d.ts@1.0.0` as a required export - taken
+// from a tsc transcript inside a block comment - and failed a correctly provisioned checkout.
+// A check that fails for the wrong reason is worse than no check: it gets ignored.
+// ---------------------------------------------------------------------------------------------
+
+test('stripComments removes block and line comments but keeps code and strings', () => {
+  const src = [
+    'const a = 1; // trailing comment',
+    '/* block',
+    "   'iips-production-market-data/dist/package/src/ui/x.d.ts@1.0.0'",
+    '*/',
+    "const url = 'http://example.com/a'; // slashes inside a string are not a comment",
+    "import { q } from 'iips-production-market-data/pit';",
+  ].join('\n');
+  const out = stripComments(src);
+  assert.doesNotMatch(out, /dist\/package/);
+  assert.doesNotMatch(out, /trailing comment/);
+  assert.match(out, /http:\/\/example\.com\/a/, 'a // inside a string literal must survive');
+  assert.match(out, /import \{ q \} from 'iips-production-market-data\/pit'/);
+  assert.equal(out.split('\n').length, src.split('\n').length, 'line numbering is preserved');
+});
+
+test('a specifier inside a comment is NOT an import (the real regression)', () => {
+  // verbatim shape of brokerPartialAcceptanceContract.ts, which broke the earlier scanner
+  const src = [
+    '/**',
+    ' * `tsc --traceResolution` reports:',
+    ' *   with Package ID \'iips-production-market-data/dist/package/src/ui/portfolio_ui_package.d.ts@1.0.0\'',
+    ' * and a program that also imports `iips-production-market-data/portfolio-ui` ...',
+    ' */',
+    'export const nothing = 1;',
+  ].join('\n');
+  assert.deepEqual(importedSubpaths(src), []);
+});
+
+test('a bare string literal is NOT an import', () => {
+  const src = [
+    "const label = 'iips-production-market-data/dhan-server';",
+    'const tpl = `iips-production-market-data/pit`;',
+    "const inArray = ['iips-production-market-data/portfolio-ui'];",
+    'const fromArg = pick("iips-production-market-data/d114-non-production");',
+  ].join('\n');
+  assert.deepEqual(importedSubpaths(src), []);
+});
+
+test('real import forms ARE detected: static, type-only, re-export, side-effect, dynamic', () => {
+  const src = [
+    "import { a } from 'iips-production-market-data/dhan-server';",
+    "import type { B } from 'iips-production-market-data/pit';",
+    "export { c } from 'iips-production-market-data/portfolio-ui';",
+    "import 'iips-production-market-data/d114-non-production';",
+    "const lazy = await import('iips-production-market-data/pit');",
+  ].join('\n');
+  assert.deepEqual(importedSubpaths(src), ['d114-non-production', 'dhan-server', 'pit', 'portfolio-ui']);
+});
+
+test('a multi-line import keeps working (the majority of real call sites)', () => {
+  const src = [
+    'import {',
+    '  one,',
+    '  two,',
+    "} from 'iips-production-market-data/dhan-server';",
+  ].join('\n');
+  assert.deepEqual(importedSubpaths(src), ['dhan-server']);
+});
+
+test('test and fixture files are excluded, production files are not', () => {
+  for (const p of [
+    'frontend/server/pit/x.test.ts',
+    'frontend/server/pit/x.test.tsx',
+    'frontend/server/pit/x.spec.ts',
+    'frontend/server/__tests__/x.ts',
+    'frontend/server/__fixtures__/x.ts',
+    'frontend/server/testing/x.ts',
+    'frontend/server/fixtures/x.ts',
+    'frontend/server/market-data/dhanSyntheticFixtures.ts',
+  ]) assert.equal(isNonProductionSource(p), true, p);
+
+  for (const p of [
+    'frontend/server/pit/ipdPitReadAdapter.ts',
+    'frontend/server/market-data/dhanHealthState.ts',
+    'frontend/server/broker-import/brokerImportStage4.ts',
+    'tools/windows/snapshot-to-live/stl-host-verify.ts',
+  ]) assert.equal(isNonProductionSource(p), false, p);
+});
+
+test('a test file importing the package does not make its subpath required', () => {
+  const root = makeRepo({
+    extraSources: {
+      // a test file that imports a subpath the package does not export
+      'frontend/server/market-data/thing.test.ts':
+        "import { z } from 'iips-production-market-data/not-a-real-export';\n",
+      // a comment claiming an absurd subpath
+      'frontend/server/market-data/documented.ts':
+        "/** see 'iips-production-market-data/dist/package/src/ui/x.d.ts@1.0.0' */\nexport const a = 1;\n",
+    },
+  });
+  try {
+    const r = runCheck(root);
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+    assert.doesNotMatch(r.stdout, /exports:not-a-real-export/, 'a test-file import is not a requirement');
+    assert.doesNotMatch(r.stdout, /exports:dist\//, 'a comment is not a requirement');
+    assert.match(r.stdout, /PASS {2}exports:dhan-server/);
+    assert.match(r.stdout, /test\/fixture file\(s\) excluded/);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test('the real repository resolves to exactly the four genuine subpaths', () => {
+  // Guards the actual checkout, not a synthetic one: if the scanner regresses, this fails here
+  // rather than on the host in the middle of a stage.
+  const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+  const serverDir = join(repoRoot, 'frontend', 'server');
+  if (!existsSync(serverDir)) return; // not an IRR checkout; nothing to assert
+  const found = new Set();
+  for (const dir of [serverDir, join(repoRoot, 'tools', 'windows', 'snapshot-to-live')]) {
+    for (const file of productionSources(dir)) {
+      for (const sub of importedSubpaths(readFileSync(file, 'utf8'))) found.add(sub);
+    }
+  }
+  assert.deepEqual([...found].sort(), ['d114-non-production', 'dhan-server', 'pit', 'portfolio-ui']);
+  assert.equal(found.has('dist/package/src/ui/portfolio_ui_package.d.ts@1.0.0'), false,
+    'the tsc transcript inside a block comment must never be read as an import');
 });

@@ -47,6 +47,24 @@ and it is now recorded and checked rather than assumed.
    is **exported by the installed package** and present on disk — so a package without
    `./dhan-server` is caught here, not mid-W13.
 
+   **Only genuine production imports count.** The first version matched any string literal that
+   looked like the package specifier, in every `.ts`/`.tsx` file. On the real repository that meant:
+
+   | Source of the false match | Reported as | Truth |
+   | --- | --- | --- |
+   | a `tsc --traceResolution` transcript in a **block comment** (`brokerPartialAcceptanceContract.ts`) | `dist/package/src/ui/portfolio_ui_package.d.ts@1.0.0` | prose, not an import |
+   | **test files** (`*.test.ts`, `*.test.tsx` — 164 of them under `frontend/server`) | `pit`, `portfolio-ui`, `d114-non-production` | never loaded by a stage |
+   | `dhanSyntheticFixtures.ts`, whose own header says "a TEST FIXTURE … used only by the server-side tests" | `dhan-server` | test-only |
+
+   A provisioned checkout was therefore failed for a subpath no package can export. The scan is now
+   restricted to production source: comments are stripped (`stripComments`), test/fixture/mock
+   paths are excluded (`isNonProductionSource`), and only real import syntax is read —
+   `import … from`, `import type … from`, `export … from`, a side-effect `import '…'`, and
+   `import('…')`. A bare string literal, a template literal or an array entry is not an import and
+   is no longer treated as one. The four genuine subpaths — **`dhan-server`, `portfolio-ui`,
+   `pit`, `d114-non-production`** — are still detected, and a test asserts exactly that against the
+   real checkout.
+
 It installs, writes and repairs **nothing**, reads **no** IPD checkout, and takes no developer
 absolute path. The runner invokes it in **Phase 0** and treats failure as fatal, so an
 un-provisioned checkout stops the run before W09.
@@ -86,7 +104,7 @@ Two independent faults, and the first is the one that hid the second:
 
 | Suite | Where it runs | Result obtained here |
 | --- | --- | --- |
-| `stl-runtime-dependency-check.test.mjs` (8 tests) | `node --test` — any Node ≥22 | **8 passed / 0 failed** |
+| `stl-runtime-dependency-check.test.mjs` (16 tests) | `node --test` — any Node ≥22 | **16 passed / 0 failed** |
 | `w06-w13-runner-phase0.test.mjs` (9 tests) | `node --test` | **9 passed / 0 failed** |
 | `STL-CAPTURE-BINDING.Tests.ps1` (Pester, extended) | Windows PowerShell 5.1 | **not run here** — no PowerShell runtime |
 

@@ -25,8 +25,11 @@
  *      pin is reported instead of silently used;
  *   3. the installed commit matches frontend/package-lock.json if the lockfile records one;
  *   4. every export subpath the IRR server code actually imports resolves to a file on disk
- *      (./dhan-server, ./portfolio-ui, ./pit, ...), so a package that publishes no `dhan-server`
- *      is caught here instead of in the middle of W13;
+ *      (./dhan-server, ./portfolio-ui, ./pit, ./d114-non-production), so a package that publishes
+ *      no `dhan-server` is caught here instead of in the middle of W13;
+ *      ONLY genuine production imports count: comments are stripped, and test files, fixtures and
+ *      mock directories are excluded, because a string literal or a test assertion is not a load
+ *      that production code performs (see stripComments / isNonProductionSource for why);
  *   5. the Node runtime is the governed major (>=22.13.0 <23 unless OVERRIDE is explicit).
  *
  * USAGE
@@ -84,22 +87,130 @@ export function pinOf(specifier) {
 }
 
 /**
- * Collect the bare specifiers of the form `<package>/<subpath>` and, separately, the subpaths of
- * `REQUIRED_PACKAGE`. Only string literal imports are considered - that is what the server code
- * uses, and it keeps the scan deterministic.
+ * Strip comments from a TS/JS source so that prose can never be mistaken for an import.
+ *
+ * A comment body is not code. `brokerPartialAcceptanceContract.ts` documents a `tsc
+ * --traceResolution` transcript inside a block comment, and that transcript contains
+ *
+ *     'iips-production-market-data/dist/package/src/ui/portfolio_ui_package.d.ts@1.0.0'
+ *
+ * Matching string literals anywhere in the file - as the previous version did - reported
+ * `dist/package/src/ui/portfolio_ui_package.d.ts@1.0.0` as a required export subpath, which no
+ * package can satisfy. That is a FALSE FAILURE: the preflight failed a perfectly provisioned
+ * checkout, and a check that fails for the wrong reason gets ignored, which is worse than none.
+ *
+ * String-aware (so a `//` inside a string is not treated as a comment), and it preserves newlines
+ * so line numbers in any later diagnostic stay meaningful.
+ */
+export function stripComments(source) {
+  let out = '';
+  let i = 0;
+  let quote = null;
+  while (i < source.length) {
+    const c = source[i];
+    const next = source[i + 1];
+    if (quote !== null) {
+      out += c;
+      if (c === '\\') { out += next === undefined ? '' : next; i += 2; continue; }
+      if (c === quote) quote = null;
+      i += 1;
+      continue;
+    }
+    if (c === '"' || c === "'" || c === '`') { quote = c; out += c; i += 1; continue; }
+    if (c === '/' && next === '/') { while (i < source.length && source[i] !== '\n') { out += ' '; i += 1; } continue; }
+    if (c === '/' && next === '*') {
+      i += 2;
+      while (i < source.length && !(source[i] === '*' && source[i + 1] === '/')) {
+        out += source[i] === '\n' ? '\n' : ' ';
+        i += 1;
+      }
+      i += 2;
+      continue;
+    }
+    out += c;
+    i += 1;
+  }
+  return out;
+}
+
+/**
+ * Is this a TEST or FIXTURE file, i.e. not production runtime source?
+ *
+ * The W13 failure is about modules that production code loads at run time. Test files import the
+ * same subpaths for their own reasons and are never loaded by the stage, so counting them makes
+ * the preflight report failures that cannot occur during a run. `dhanSyntheticFixtures.ts` is
+ * explicitly documented as "a TEST FIXTURE ... used only by the server-side tests" and is imported
+ * only from `*.test.ts` files, so it is excluded on that declared basis - not silently dropped.
+ */
+export function isNonProductionSource(filePath) {
+  const p = String(filePath).replace(/\\/g, '/');
+  if (/(^|\/)(__tests__|__mocks__|__fixtures__|test|tests|testing|fixtures)\/[^/]*$/.test(p)) return true;
+  if (/\.(test|spec)\.[cm]?[jt]sx?$/.test(p)) return true;
+  if (/(^|\/)[^/]*\.(test|spec)\.[cm]?[jt]sx?$/.test(p)) return true;
+  if (/\.(fixture|fixtures)\.[cm]?[jt]sx?$/.test(p)) return true;
+  // declared purpose: synthetic test fixtures (see the file's own header comment)
+  if (/(^|\/)[^/]*[Ff]ixtures?\.[cm]?[jt]sx?$/.test(p)) return true;
+  return false;
+}
+
+/**
+ * Collect the subpaths of the pinned package that PRODUCTION source genuinely imports.
+ *
+ * Only these forms count, and only the specifier position is read:
+ *   import  ... from 'pkg/sub'
+ *   import type ... from 'pkg/sub'
+ *   export  ... from 'pkg/sub'
+ *   import('pkg/sub')                     (a real dynamic load)
+ * Deliberately NOT counted: a bare string literal, a JSDoc/comment mention, a `require` of an
+ * arbitrary path, or any template expression. A string is not an import, and treating it as one is
+ * what produced the false failures.
  */
 export function importedSubpaths(source, packageName = REQUIRED_PACKAGE) {
+  const code = stripComments(String(source));
   const found = new Set();
-  const re = new RegExp(`['"]${packageName}/([^'"]+)['"]`, 'g');
-  let m = re.exec(source);
-  while (m !== null) {
-    let sub = m[1];
-    // strip a trailing '.js' so a TS source that writes the emitted specifier also matches
-    sub = sub.replace(/\.js$/, '');
-    found.add(sub);
-    m = re.exec(source);
+  const pkg = packageName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const spec = `(['"])${pkg}/([^'"\n]+?)\\1`;
+  const patterns = [
+    // import ... from 'pkg/sub'   |   import type ... from 'pkg/sub'   |   export ... from 'pkg/sub'
+    new RegExp(`(?:^|[\\s;}])(?:import|export)\\s+(?:type\\s+)?[^;'"]*?\\bfrom\\s*${spec}`, 'gm'),
+    // import 'pkg/sub'
+    new RegExp(`(?:^|[\\s;}])(?:import|export)\\s*${spec}`, 'gm'),
+    // await import('pkg/sub')
+    new RegExp(`\\bimport\\s*\\(\\s*${spec}\\s*\\)`, 'g'),
+  ];
+  for (const re of patterns) {
+    let m = re.exec(code);
+    while (m !== null) {
+      let sub = m[2];
+      // strip a trailing '.js' so a TS source that writes the emitted specifier also matches
+      sub = sub.replace(/\.js$/, '');
+      if (sub !== '') found.add(sub);
+      m = re.exec(code);
+    }
   }
   return [...found].sort();
+}
+
+/** Files under `dir` that are production source, honouring the exclusions above. */
+export function productionSources(dir, readdir = readdirSync, stat = statSync, exists = existsSync) {
+  const out = [];
+  const walk = (d) => {
+    if (!exists(d)) return;
+    if (!stat(d).isDirectory()) return;
+    for (const entry of readdir(d, { withFileTypes: true })) {
+      const full = join(d, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+        walk(full);
+        continue;
+      }
+      if (!/\.(ts|mts|tsx)$/.test(entry.name)) continue;
+      if (isNonProductionSource(full)) continue;
+      out.push(full);
+    }
+  };
+  walk(dir);
+  return out;
 }
 
 /** Compare a semver-ish "22.13.0" against [major, minor, patch]. */
@@ -226,22 +337,34 @@ function main() {
   // ---- 3. the exports the IRR server code actually imports ------------------------------------
   const sourceRoots = [join(frontendDir, 'server'), join(root, 'tools', 'windows', 'snapshot-to-live')];
   const subpaths = new Set();
-  const scan = (dir) => {
-    if (!existsSync(dir)) return;
-    const stat = statSync(dir);
-    if (!stat.isDirectory()) return;
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const full = join(dir, entry.name);
-      if (entry.isDirectory()) { if (entry.name !== 'node_modules') scan(full); continue; }
-      if (!/\.(ts|mts|tsx)$/.test(entry.name)) continue;
+  let scannedFiles = 0;
+  let skippedFiles = 0;
+  for (const r of sourceRoots) {
+    for (const full of productionSources(r)) {
+      scannedFiles += 1;
       for (const s of importedSubpaths(readFileSync(full, 'utf8'))) subpaths.add(s);
     }
+  }
+  // count what was excluded, so a reader can see the scan was narrowed deliberately
+  const countNonProduction = (dir) => {
+    let n = 0;
+    const walk = (d) => {
+      if (!existsSync(d) || !statSync(d).isDirectory()) return;
+      for (const entry of readdirSync(d, { withFileTypes: true })) {
+        const full = join(d, entry.name);
+        if (entry.isDirectory()) { if (entry.name !== 'node_modules' && !entry.name.startsWith('.')) walk(full); continue; }
+        if (/\.(ts|mts|tsx)$/.test(entry.name) && isNonProductionSource(full)) n += 1;
+      }
+    };
+    walk(dir);
+    return n;
   };
-  for (const r of sourceRoots) scan(r);
+  for (const r of sourceRoots) skippedFiles += countNonProduction(r);
 
   const usedSubpaths = [...subpaths].sort();
   record('imported-subpaths-detected', usedSubpaths.length > 0,
-    usedSubpaths.length > 0 ? usedSubpaths.join(', ') : 'no imports of the package found (unexpected)');
+    (usedSubpaths.length > 0 ? usedSubpaths.join(', ') : 'no imports of the package found (unexpected)') +
+    ` [from ${scannedFiles} production source file(s); ${skippedFiles} test/fixture file(s) excluded]`);
 
   const exportsField = installed.exports || {};
   for (const subpath of usedSubpaths) {
