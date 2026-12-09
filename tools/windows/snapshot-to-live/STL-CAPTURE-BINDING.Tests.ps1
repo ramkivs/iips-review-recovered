@@ -422,13 +422,63 @@ Describe 'Orchestration runner static contract (w06-w13-host-rerun.ps1)' {
     $script:RunnerText | Should -Match '\[string\]\$RepoRoot\s+= '''''
     $script:RunnerText | Should -Match '\$PSCommandPath'
     $script:RunnerText | Should -Match '\$script:repoFromRunner'
-    $script:RunnerText | Should -Match 'Test-StlPathUnder -Path \$script:runnerPath -Parent \$RepoRoot'
+    # resolution ASCENDS to the project marker instead of assuming a fixed depth: this runner lives
+    # directly in the repository root, and an earlier version ascended one level too far (C:\tmp).
+    $script:RunnerText | Should -Match 'function Find-RepoRootAbove'
+    $script:RunnerText | Should -Match 'Find-RepoRootAbove -StartDir \$script:runnerDir'
+    $script:RunnerText | Should -Match '\$script:repoMarkerRel = ''tools\\windows\\snapshot-to-live\\STL-HELPERS\.psm1'''
+    $script:RunnerText | Should -Not -Match 'Split-Path -Parent \$script:runnerDir\)\s*$'
+    # ... and the root is proven to be this project, not just any directory above the runner
+    $script:RunnerText | Should -Match 'irr-project:'
     # mismatch is a FAIL that aborts, not a warning
     $script:RunnerText | Should -Match 'repo-root-worktree-mismatch'
     $script:RunnerText | Should -Match '\$script:abort = \$true'
     # every invoked stage must be proven to live inside the resolved root
-    $script:RunnerText | Should -Match 'foreach \(\$stagePath in @\(\$scriptW09, \$scriptW06, \$scriptW13, \$helpers\)\)'
-    $script:RunnerText | Should -Match 'stage-contained:'
+    $script:RunnerText | Should -Match 'inside-root:'
+    $script:RunnerText | Should -Match 'Test-StlPathUnder -Path \$p\[1\] -Parent \$RepoRoot'
+  }
+
+  It 'BIND-18c: the runner imports STL-HELPERS before its FIRST helper call, from the resolved root' {
+    # The 2026-12-09 run died on "The term 'Test-StlPathUnder' is not recognized": the runner had no
+    # import at all and relied on an ambient module from an OLDER checkout. Ordering is the contract.
+    $script:RunnerText | Should -Match 'Import-Module -Name \$helpers -Force -PassThru'
+    $script:RunnerText | Should -Match 'Remove-Module'
+    # the imported module must be THIS checkout's file ...
+    $script:RunnerText | Should -Match 'helpers-source'
+    $script:RunnerText | Should -Match 'the imported module is THIS checkout'
+    # ... and every helper the runner calls must be proven available AFTER the import
+    $script:RunnerText | Should -Match 'helper-available:'
+    $script:RunnerText | Should -Match 'a required helper is missing from the imported module; nothing will run'
+
+    # ORDERING, checked mechanically: the import position must precede the first call of each helper
+    $iImport = $script:RunnerText.IndexOf('Import-Module -Name $helpers -Force -PassThru')
+    ($iImport -gt 0) | Should -BeTrue -Because 'the import must exist'
+    $helperNames = @('Test-StlPathUnder', 'Find-StlW09CaptureDirectory', 'Test-StlCaptureSummaryRevision', 'Test-StlSameRunCaptureBinding')
+    foreach ($hn in $helperNames) {
+      # a call is the name followed by a space and a dash (its first parameter); the doc comment
+      # mentions the names without that shape, and is above the import anyway
+      $iUse = $script:RunnerText.IndexOf($hn + ' -', $iImport)
+      ($iUse -gt $iImport) | Should -BeTrue -Because ($hn + ' must only be called after the module is imported')
+      # and there must be NO call shape at all before the import
+      $iEarly = $script:RunnerText.IndexOf($hn + ' -')
+      ($iEarly -ge $iImport) | Should -BeTrue -Because ($hn + ' must not be invoked before the import')
+    }
+  }
+
+  It 'BIND-18d: provenance requires a real git worktree and a full HEAD, and never reports UNKNOWN' {
+    $script:RunnerText | Should -Match 'git -C \$RepoRoot rev-parse HEAD'
+    $script:RunnerText | Should -Match 'git -C \$RepoRoot rev-parse --abbrev-ref HEAD'
+    $script:RunnerText | Should -Match 'git -C \$RepoRoot rev-parse --is-inside-work-tree'
+    $script:RunnerText | Should -Match 'checkout-head'
+    $script:RunnerText | Should -Match 'git-worktree'
+    $script:RunnerText | Should -Match 'checkout branch'
+    $script:RunnerText | Should -Match 'A run whose provenance cannot be stated is not allowed to start'
+    # UNKNOWN is gone as a silent fallback; absence of a HEAD is a hard abort, not a WARN
+    $script:RunnerText | Should -Not -Match 'script:repoHead = .UNKNOWN.'
+    $script:RunnerText | Should -Not -Match 'CHECK WARN  repo-head'
+    # a 40-character SHA-1 is required, not a short prefix
+    $script:RunnerText | Should -Match '0-9a-f'
+    $script:RunnerText | Should -Match '40'
   }
 
   It 'BIND-18b: the runner preflights each stage''s DECLARED parameters (an older stage cannot be invoked)' {

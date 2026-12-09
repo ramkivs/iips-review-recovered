@@ -228,6 +228,11 @@ def main():
     for m in idx_re.finditer(test_src):
         target = m.group(2)
         pos = m.end()
+        # Only LITERAL needles are contract checks. An expression such as ($hn + ' -') is position
+        # arithmetic used to compare offsets inside the test itself, not a claim about a contract
+        # file, so it is skipped rather than reported.
+        if test_src[pos] not in "'\"":
+            continue
         literal, _ = find_ps_string(test_src, pos)
         needle = ps_single_quoted(literal) if literal[0] == "'" else literal[1:-1]
         checked += 1

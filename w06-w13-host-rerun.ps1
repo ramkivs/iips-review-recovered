@@ -53,7 +53,24 @@
   IF A PRECONDITION IS ABSENT, THE AFFECTED LEG AND EVERYTHING AFTER IT IS SKIPPED AND THE
   EXACT RESUME STEPS ARE PRINTED. Nothing is retried, repaired or re-labelled.
 
-  EXECUTION PROVENANCE (2026-12-09 correction):
+  EXECUTION PROVENANCE (2026-12-09, second correction):
+    The first provenance attempt still ascended a FIXED number of levels, so a runner sitting
+    directly in the repository root resolved its root to C:\tmp - one level too far - and it called
+    Test-StlPathUnder without importing STL-HELPERS.psm1 at all (that run only 'worked' in earlier
+    sessions because an ambient module from an older checkout happened to be loaded, which is also
+    how a pre-correction W06 was executed). Now:
+      - the root is found by ASCENDING from the runner's own directory to the first directory that
+        contains tools\windows\snapshot-to-live\STL-HELPERS.psm1 - no fixed depth, no literal path;
+      - the resolved root must be a git worktree with a full 40-char HEAD, and must carry the IRR
+        project structure (tools\windows\snapshot-to-live, package.json, frontend\package.json);
+      - STL-HELPERS.psm1 is imported from the RESOLVED root after the root is known and before the
+        first helper call, after removing any ambient STL-HELPERS module, and the import is verified
+        by path and by Get-Command for every helper the runner uses;
+      - the runner prints runner path, runner directory, resolved root + source, branch, full HEAD,
+        and the SHA-256 of every stage script;
+      - ANY provenance failure sets $script:abort and Phase 0 refuses to proceed to W09.
+
+  EXECUTION PROVENANCE (2026-12-09, first correction):
     The runner used to default -RepoRoot to a hard-coded 'C:\tmp\iips-review-recovered'. A window
     opened in the isolated verification worktree therefore EXECUTED THE ORIGINAL CHECKOUT, and W06
     failed with "A parameter cannot be found that matches parameter name 'CaptureDirectory'" because
@@ -125,12 +142,28 @@ $script:chainBroken = $false
 $RunId = ('RUN-' + $stamp + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 8)))
 # ---- execution provenance (resolved BEFORE anything runs; fail closed when inconsistent) -------
 # The runner must execute the checkout it lives in unless the operator requested another one, and
-# must never fall back to a hard-coded path. Both values are printed below as PASS/FAIL lines so a
-# transcript can never be ambiguous about WHICH tree produced a package.
+# must never fall back to a hard-coded path.
+#
+# ROOT RESOLUTION walks UP from the runner's own directory and stops at the first directory that
+# looks like this project (tools\windows\snapshot-to-live\STL-HELPERS.psm1 present). It does not
+# assume a fixed depth: this runner lives directly in the repository root today, and a future copy
+# under tools\ or scripts\ still resolves correctly. Ascending a fixed number of levels is what
+# produced 'repository root: C:\tmp' (one level too far) on the 2026-12-09 run.
 $script:runnerPath = [System.IO.Path]::GetFullPath($PSCommandPath)
 $script:runnerDir  = [System.IO.Path]::GetFullPath((Split-Path -Parent $script:runnerPath))
-# <repo>\w06-w13-host-rerun.ps1 -> <repo>
-$script:repoFromRunner = [System.IO.Path]::GetFullPath((Split-Path -Parent $script:runnerDir))
+$script:repoMarkerRel = 'tools\windows\snapshot-to-live\STL-HELPERS.psm1'
+function Find-RepoRootAbove {
+  param([Parameter(Mandatory = $true)][string]$StartDir)
+  $d = [System.IO.Path]::GetFullPath($StartDir)
+  while (-not [string]::IsNullOrWhiteSpace($d)) {
+    if (Test-Path -LiteralPath (Join-Path $d $script:repoMarkerRel) -PathType Leaf) { Write-Output $d; return }
+    $parent = Split-Path -Parent $d
+    if ([string]::IsNullOrWhiteSpace($parent) -or [string]::Equals($parent, $d, [System.StringComparison]::OrdinalIgnoreCase)) { break }
+    $d = $parent
+  }
+  Write-Output ''
+}
+$script:repoFromRunner = Find-RepoRootAbove -StartDir $script:runnerDir
 $script:repoRootRequested = ''
 $script:repoRootResolution = ''
 if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
@@ -140,7 +173,8 @@ if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
 if (-not [string]::IsNullOrWhiteSpace($RepoRoot)) { $script:repoRootRequested = [System.IO.Path]::GetFullPath($RepoRoot) }
 $RepoRoot = $script:repoRootRequested
 if ($script:repoRootResolution -eq '') { $script:repoRootResolution = 'explicit-argument' }
-$script:repoHead = 'UNKNOWN'
+$script:repoHead = ''
+$script:repoBranch = ''
 $script:captureDir     = ''
 $script:captureSummary = ''
 $script:captureExact   = ''
@@ -364,32 +398,106 @@ Check 'powershell-5.1'    ($PSVersionTable.PSVersion.Major -eq 5) 'Windows Power
 Check 'repo-root'         (Test-Path -LiteralPath $RepoRoot -PathType Container) $RepoRoot $true
 
 # ---- provenance: the tree that is about to run must be the tree the runner lives in -------------
+# ---- provenance 1/3: ROOT RESOLUTION (no helper is used here - the module is not imported yet) ---
 Say ('  runner path         : ' + $script:runnerPath)
 Say ('  runner directory    : ' + $script:runnerDir)
+if ($script:repoFromRunner -eq '') {
+  $preFails.Add('repo-root-not-found - no ' + $script:repoMarkerRel + ' in ' + $script:runnerDir + ' or any parent')
+  Say ('  CHECK FAIL  repo-root-not-found - this runner cannot locate the project it belongs to')
+  Say ('              looked for ' + $script:repoMarkerRel + ' upwards from ' + $script:runnerDir)
+  $script:abort = $true
+}
 Say ('  repository root     : ' + $RepoRoot + '   (resolved from: ' + $script:repoRootResolution + ')')
-$script:expectedSnapshotDir = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot 'tools\windows\snapshot-to-live'))
-Check 'repo-root-location' (Test-StlPathUnder -Path $script:runnerPath -Parent $RepoRoot) ('the runner must live under the repository root it will execute (' + $RepoRoot + '); runner is ' + $script:runnerPath) $true
+Say ('  root marker found   : ' + (Join-Path $RepoRoot $script:repoMarkerRel))
 # FAIL CLOSED on a worktree/checkout mismatch. If -RepoRoot was supplied and it is not the checkout
 # this runner file lives in, the run would execute one tree's scripts while the operator was told
-# about another (exactly the 2026-12-09 failure: the isolated worktree's window ran the ORIGINAL
-# checkout's W06). Refuse, and name both paths so the operator can correct the invocation.
-if (-not [string]::Equals(($script:repoRootRequested.TrimEnd('\')), $script:repoFromRunner, [System.StringComparison]::OrdinalIgnoreCase)) {
+# about another (the 2026-12-09 failure: the isolated worktree's window ran the ORIGINAL checkout's
+# W06). Refuse, and name both paths so the operator can correct the invocation.
+if (-not [string]::IsNullOrWhiteSpace($script:repoRootRequested) -and -not [string]::Equals(($script:repoRootRequested.TrimEnd('\')), $script:repoFromRunner, [System.StringComparison]::OrdinalIgnoreCase)) {
   $preFails.Add('repo-root-worktree-mismatch - requested ' + $script:repoRootRequested + ' but this runner lives in ' + $script:repoFromRunner)
   Say ('  CHECK FAIL  repo-root-worktree-mismatch - -RepoRoot is ' + $script:repoRootRequested)
   Say ('              but this runner file lives in ' + $script:repoFromRunner)
   Say '  Refusing to run: that would execute one checkout''s scripts from another checkout''s window.'
-  Say '  Fix: either omit -RepoRoot (the runner then uses its own directory), or launch the runner'
+  Say '  Fix: either omit -RepoRoot (the runner then uses the repository it lives in), or launch the runner'
   Say '  that lives in the tree you mean to validate.'
   $script:abort = $true
 }
-foreach ($stagePath in @($scriptW09, $scriptW06, $scriptW13, $helpers)) {
-  Check ('stage-contained:' + (Split-Path -Leaf $stagePath)) (Test-StlPathUnder -Path $stagePath -Parent $RepoRoot) ('stage script must resolve INSIDE the repository root: ' + $stagePath) $true
-}
+
+# ---- provenance 2/3: GIT IDENTITY of the resolved root (branch + full HEAD; never UNKNOWN) ------
+# Run against the RESOLVED root, not the caller's working directory.
+$gitHeadOk = $false
 try {
-  $script:repoHead = ('' + (& git -C $RepoRoot rev-parse HEAD 2>&1)).Trim()
-  if ($script:repoHead -notmatch '^[0-9a-f]{7,40}$') { $script:repoHead = 'UNKNOWN' }
-} catch { $script:repoHead = 'UNKNOWN'; Say ('  CHECK WARN  repo-head - could not read HEAD (' + $_.Exception.Message + ')') }
-Check 'repo-head'         ($script:repoHead -ne 'UNKNOWN') ('HEAD of the executed checkout: ' + $script:repoHead) $false
+  $headOut = @(& git -C $RepoRoot rev-parse HEAD 2>&1)
+  $script:repoHead = ('' + ($headOut -join ' ')).Trim()
+  $branchOut = @(& git -C $RepoRoot rev-parse --abbrev-ref HEAD 2>&1)
+  $script:repoBranch = ('' + ($branchOut -join ' ')).Trim()
+  $insideOut = @(& git -C $RepoRoot rev-parse --is-inside-work-tree 2>&1)
+  $insideWorkTree = ('' + ($insideOut -join ' ')).Trim()
+} catch {
+  $script:repoHead = ''; $script:repoBranch = ''; $insideWorkTree = ''
+  Say ('  CHECK FAIL  git-identity - git could not be run against ' + $RepoRoot + ': ' + $_.Exception.Message)
+}
+$gitHeadOk = ($script:repoHead -match '^[0-9a-f]{40}$')
+Check 'git-worktree'   ($insideWorkTree -eq 'true') ('the resolved root is a git worktree (' + $RepoRoot + ')') $false
+$headShown = $script:repoHead
+if ($headShown -eq '') { $headShown = '(empty - git produced no output)' }
+Check 'checkout-head'  $gitHeadOk ('full HEAD of the executed checkout: ' + $headShown) $true
+if (-not $gitHeadOk) {
+  Say '  CHECK FAIL  checkout-head - the resolved root did not yield a full 40-character HEAD.'
+  Say '              A run whose provenance cannot be stated is not allowed to start.'
+  $script:abort = $true
+}
+Say ('  checkout branch     : ' + $script:repoBranch)
+Say ('  checkout HEAD       : ' + $script:repoHead)
+
+# ---- provenance 3/3: IMPORT THE HELPERS, THEN PROVE THE HELPER IS AVAILABLE ---------------------
+# The runner calls Test-StlPathUnder below and Find-StlW09CaptureDirectory / Test-StlCaptureSummaryRevision
+# / Test-StlSameRunCaptureBinding later. STL-HELPERS.psm1 must therefore be imported BEFORE the first
+# helper call. It previously relied on whatever module happened to be ambient in the operator's
+# session, so a session holding an older checkout's module made Test-StlPathUnder unresolvable.
+# Deliberately NOT a CmdletBinding RequiredModules attribute: that would abort before this
+# provenance report could name the real cause. The import above is the single, explicit, checked one.
+$script:helpersImported = $false
+$script:helpersSource = ''
+if ((Test-Path -LiteralPath $helpers -PathType Leaf) -and -not $script:abort) {
+  try {
+    Get-Module -Name 'STL-HELPERS' | Where-Object { $null -ne $_ } | Remove-Module -Force -ErrorAction SilentlyContinue
+    $loaded = Import-Module -Name $helpers -Force -PassThru -DisableNameChecking -ErrorAction Stop
+    $script:helpersSource = '' + $loaded.Path
+    $script:helpersImported = $true
+  } catch {
+    Say ('  CHECK FAIL  helpers-import - Import-Module failed: ' + $_.Exception.Message)
+    $preFails.Add('helpers-import - ' + $_.Exception.Message)
+  }
+}
+Check 'helpers-import' $script:helpersImported ('STL-HELPERS imported from ' + $helpers) $true
+if ($script:helpersImported) {
+  $moduleOk = [string]::Equals([System.IO.Path]::GetFullPath($script:helpersSource), [System.IO.Path]::GetFullPath($helpers), [System.StringComparison]::OrdinalIgnoreCase)
+  Check 'helpers-source' $moduleOk ('the imported module is THIS checkout''s file: ' + $script:helpersSource) $true
+  $helperNames = @('Test-StlPathUnder', 'Find-StlW09CaptureDirectory', 'Test-StlCaptureSummaryRevision', 'Test-StlSameRunCaptureBinding')
+  foreach ($hn in $helperNames) {
+    $cmd = Get-Command -Name $hn -ErrorAction SilentlyContinue
+    Check ('helper-available:' + $hn) ($null -ne $cmd) ('exported by ' + $script:helpersSource) $true
+  }
+  if (@($helperNames | Where-Object { $null -eq (Get-Command -Name $_ -ErrorAction SilentlyContinue) }).Count -gt 0) {
+    Say '  CHECK FAIL  helper-available - a required helper is missing from the imported module; nothing will run.'
+    $script:abort = $true
+  }
+}
+if (-not $script:helpersImported) { $script:abort = $true }
+
+# ---- provenance 4/4: the runner and every stage must live INSIDE the resolved root, and the root
+# must actually be an IRR checkout (not merely a directory that happens to contain the marker path).
+if ($script:helpersImported -and -not $script:abort) {
+  foreach ($projRel in @('tools\windows\snapshot-to-live', 'frontend\package.json', 'package.json')) {
+    Check ('irr-project:' + $projRel) (Test-Path -LiteralPath (Join-Path $RepoRoot $projRel)) ($projRel + ' under ' + $RepoRoot) $false
+  }
+  $script:expectedSnapshotDir = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot 'tools\windows\snapshot-to-live'))
+  Check 'snapshot-dir-resolved' ([string]::Equals($script:expectedSnapshotDir, [System.IO.Path]::GetFullPath($snapshot), [System.StringComparison]::OrdinalIgnoreCase)) $script:expectedSnapshotDir $true
+  foreach ($p in @(@('runner', $script:runnerPath), @('stage', $scriptW09), @('stage', $scriptW06), @('stage', $scriptW13), @('helpers', $helpers))) {
+    Check ('inside-root:' + $p[0] + ':' + (Split-Path -Leaf $p[1])) (Test-StlPathUnder -Path $p[1] -Parent $RepoRoot) ($p[1] + ' must resolve inside ' + $RepoRoot) $true
+  }
+}
 Say ('  stage script W09    : ' + $scriptW09)
 Say ('  stage script W06    : ' + $scriptW06)
 Say ('  stage script W13    : ' + $scriptW13)
