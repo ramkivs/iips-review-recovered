@@ -151,11 +151,14 @@ synthetic marker content never appears in any diagnostic.
 Automated (Pester 5, Windows host):
 
 ```
-Invoke-Pester .\tools\windows\snapshot-to-live\STL-CAPTURE-BINDING.Tests.ps1   # BIND-1..35
+Invoke-Pester .\tools\windows\snapshot-to-live\STL-CAPTURE-BINDING.Tests.ps1   # 42 tests (BIND-1..35, BIND-8a, BIND-24a, BIND-31a)
 Invoke-Pester .\tools\windows\snapshot-to-live\STL-SCRIPTS.Tests.ps1          # package rules, 17 executables, 36 helpers
 Invoke-Pester .\tools\windows\snapshot-to-live\STL-SCRIPTS-W06.Tests.ps1      # W06 contract incl. optional binding params
 Invoke-Pester .\tools\windows\snapshot-to-live\STL-MANAGED-ENV.Tests.ps1      # environment bridge (unchanged)
 ```
+
+A portable port of the four helpers' decision logic (`scripts/stl_w09_capture_binding_sim.py`,
+20/20) checks the same decision table on any machine with Python, without a PowerShell engine.
 
 These prove discovery, rejection, revision gating, binding acceptance/refusal, the runner's explicit
 wiring and the absence of secret/exact-capture leakage in code. **They do not execute W09/W06/W13 and are
