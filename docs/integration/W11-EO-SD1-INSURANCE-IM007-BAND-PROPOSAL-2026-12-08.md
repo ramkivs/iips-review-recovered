@@ -1,7 +1,11 @@
 # W11-EO — `SD-1` Methodology Proposal: Insurance `IM-007` Expense-Ratio Bands
 
-**Status: `PROPOSAL — NOT AUTHORITY`.** This document is an evidence-supported recommendation addressed to
-the Program Authority. It **does not approve, adopt or activate any band value.** No calibration artefact
+**Status: `PROPOSAL — NOT AUTHORITY` — SUPERSEDED BY DECISIONS `PA-W11-SCORE-07` (this document's §4) AND
+`W11-EP` (Q1/Q2 resolutions).** Retained unchanged as the provenance record of what was proposed; it
+authorises nothing. See `W11-EP-INSURANCE-IM007-SCORE-DECISION-2026-12-08.md` for the approved record.
+
+**Status statement as originally published (retained verbatim):** This document is an
+evidence-supported recommendation addressed to the Program Authority. It **does not approve, adopt or activate any band value.** No calibration artefact
 exists, no mapping row has moved, and `IM-007` remains `UNMAPPED`. Only a recorded PA decision can convert
 §4 below into authority.
 
