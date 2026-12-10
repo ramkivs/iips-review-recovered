@@ -43,7 +43,11 @@
 [CmdletBinding()]
 param(
   [string] $IrrRoot  = 'C:\iips-review-recovered',
-  [string] $IpdRoot  = 'C:\iips-production-market-data',
+  # The IPD checkout lives on the H: volume. This default previously read C:\iips-production-market-data,
+  # a path that does not exist on this host; it could only ever STOP at step 0 with "required path missing",
+  # so correcting it changes no successful behaviour. Matches the other host tools
+  # (tools\windows\snapshot-to-live\00-preflight.ps1 and capture-w11-observation.ps1).
+  [string] $IpdRoot  = 'H:\IIPS\iips-production-market-data',
   [string] $DataRoot = 'C:\iips-data',
   [string] $WorkRoot = 'C:\iips-data\d6-work',
   [switch] $Execute,

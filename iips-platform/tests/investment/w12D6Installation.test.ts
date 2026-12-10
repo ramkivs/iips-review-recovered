@@ -217,6 +217,18 @@ describe('W12 D6 — runbook uses only the CLI it documents', () => {
     );
   });
 
+  test('defaults resolve to the real host roots (IPD is on H:, not C:)', () => {
+    // A default that names a non-existent volume can only ever STOP at step 0, so this is a pure
+    // correctness fix with no behavioural risk. It must agree with the other host tools.
+    assert.match(script, /\$IpdRoot\s*=\s*'H:\\IIPS\\iips-production-market-data'/);
+    assert.doesNotMatch(script, /\$IpdRoot\s*=\s*'C:\\iips-production-market-data'/);
+    const preflight = readFileSync(
+      join(REPO_ROOT, 'tools', 'windows', 'snapshot-to-live', '00-preflight.ps1'),
+      'utf8',
+    );
+    assert.match(preflight, /\$IpdRoot\s*=\s*'H:\\IIPS\\iips-production-market-data'/, 'agrees with the preflight tool');
+  });
+
   test('the composed ASK BSE listing is asserted to carry the declared symbol variant', () => {
     assert.match(script, /symbolVariants/);
     assert.ok(script.includes("ne 'ASKAUTOLTD'"), 'the runbook fails a composed set whose alias is not ASKAUTOLTD');
