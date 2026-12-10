@@ -46,9 +46,35 @@ $caps = @(Get-ChildItem -LiteralPath (Join-Path $W09Pkg 'output\capture') -Direc
   })
 if ($caps.Count -ne 1) { throw "expected exactly 1 usable capture, found $($caps.Count)" }
 # P3 — capture revision >= 5 and 65 holdings (sanitized summary only; the exact capture is NOT read)
+#
+# SCHEMA NOTE (corrected): every field lives under `portfolio`, NOT at the summary root.
+#   schema   : iips.w11-dep1.owner-bound-portfolio-capture.summary/v1
+#   root keys: schema, captureId, outcome, capturedAtUtc, note, portfolio
+#   portfolio: revision, holdingsCountReported, holdingsArrayLength,
+#              provenanceDigestPresent, provenanceDigestLength
+# Reading `$sm.revision` at the root returns $null (blank), which made the old check throw
+# unconditionally and fail a perfectly valid revision-5 capture.
+#
+# This block validates through the SAME helper W06 itself calls, so the preflight cannot drift
+# from the measurement it is gating.
+Import-Module (Join-Path $Irr 'tools\windows\snapshot-to-live\STL-HELPERS.psm1') -Force
+
 $sm = Get-Content -LiteralPath $Summary -Raw | ConvertFrom-Json
-$sm.revision; $sm.holdingsCountReported; $sm.holdingsArrayLength
-if ($sm.revision -lt 5) { throw "revision $($sm.revision) < 5" }
+
+# hard schema assertions: a renamed or relocated field must fail here, not silently blank later.
+# Under StrictMode a missing property throws, so the portfolio check must come first.
+if ($null -eq $sm.portfolio)              { throw "summary has no 'portfolio' object - not a w11-dep1 capture summary: $Summary" }
+if ($sm.outcome -ne 'CONSISTENT_CAPTURE') { throw "summary outcome is '$($sm.outcome)', expected CONSISTENT_CAPTURE" }
+if ($null -eq $sm.portfolio.revision)     { throw "summary carries no portfolio.revision; the revision cannot be verified" }
+
+# revision >= 5 and 65 holdings, via the repo's own validator
+$cap = Test-StlCaptureSummaryRevision -SummaryPath $Summary -MinRevision 5
+if (-not $cap.Ok) { throw "capture summary rejected: $($cap.Code) - $($cap.Reason)" }
+if ($cap.HoldingsCountReported -ne 65) { throw "holdingsCountReported is $($cap.HoldingsCountReported), expected 65" }
+if ($cap.HoldingsArrayLength   -ne 65) { throw "holdingsArrayLength is $($cap.HoldingsArrayLength), expected 65" }
+
+Write-Host ("P3 OK - captureId={0} revision={1} holdings={2}/{3} outcome={4}" -f `
+  $cap.CaptureId, $cap.Revision, $cap.HoldingsCountReported, $cap.HoldingsArrayLength, $sm.outcome)
 # P4 — the IRR API is up and the identity route is answering
 (Invoke-WebRequest -Uri 'http://127.0.0.1:8787/api/health' -UseBasicParsing -TimeoutSec 30).StatusCode
 ```
