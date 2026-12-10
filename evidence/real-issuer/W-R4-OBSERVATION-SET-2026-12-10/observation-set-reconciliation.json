@@ -1,0 +1,186 @@
+{
+  "schema": "W-R4-OBSERVATION-SET-RECONCILIATION-V1",
+  "workItem": "W11-DC / W-R4 / E-06",
+  "date": "2026-12-10",
+  "gate": "PA-W11-VER-01",
+  "criterion": "E-06",
+  "candidateBasis": "main@9696d993",
+  "outcome": "E-06 NOT SATISFIED — GATE NOT ENTERED",
+  "observationsAccepted": {
+    "sector.hospitality": 0,
+    "sector.consumer": 0,
+    "sector.healthcare": 0
+  },
+  "observationsRequired": {
+    "sector.hospitality": 12,
+    "sector.consumer": 12,
+    "sector.healthcare": 8
+  },
+  "observationsRequiredTotal": 32,
+  "observationsAcceptedTotal": 0,
+  "sectors": {
+    "sector.hospitality": {
+      "floor": 12,
+      "held": 0,
+      "heldPartial": 1,
+      "missing": 12,
+      "documentsObtained": 0,
+      "documentsRequired": 48,
+      "inputsObtained": 0,
+      "inputsRequired": 108,
+      "identityVerified": 0,
+      "bandFamiliesRequired": "8 of 8",
+      "minFiscalYears": 2,
+      "sectorRequirements": "≥2 business models; ≥1 NA observation",
+      "roster": "iips-platform/qualification/hospitality-batch-1/intake-candidates.json",
+      "rosterStatus": "CANDIDATE INTAKE LIST — NO IDENTITY VERIFIED, NO FINANCIAL DATA OBTAINED",
+      "rosterCandidates": [
+        {
+          "slot": 1,
+          "legalName": "Indian Hotels Company Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 2,
+          "legalName": "EIH Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 3,
+          "legalName": "Lemon Tree Hotels Limited",
+          "businessModel": "managed",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 4,
+          "legalName": "Chalet Hotels Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 5,
+          "legalName": "Royal Orchid Hotels Limited",
+          "businessModel": "managed",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 6,
+          "legalName": "Oriental Hotels Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 7,
+          "legalName": "Taj GVK Hotels & Resorts Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 8,
+          "legalName": "Sinclairs Hotels Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 9,
+          "legalName": "Country Club Hospitality & Holidays Limited",
+          "businessModel": "leased",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 10,
+          "legalName": "Apeejay Surrendra Park Hotels Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 11,
+          "legalName": "Juniper Hotels Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        },
+        {
+          "slot": 12,
+          "legalName": "ITC Hotels Limited",
+          "businessModel": "owned",
+          "status": "NOT OBTAINED"
+        }
+      ]
+    },
+    "sector.consumer": {
+      "floor": 12,
+      "held": 0,
+      "heldPartial": 0,
+      "missing": 12,
+      "documentsObtained": 0,
+      "documentsRequired": 0,
+      "identityVerified": 0,
+      "roster": null,
+      "rosterStatus": "NO CANDIDATE ROSTER EXISTS",
+      "bandFamiliesRequired": "9 of 9",
+      "minFiscalYears": 2,
+      "sectorRequirements": "≥4 of 6 segments; ≥1 MARGIN_RESILIENCE_INDEX end-to-end from archived statements",
+      "note": "No consumer roster, no candidate identities, no documents. The requirement cannot even be scoped to named issuers."
+    },
+    "sector.healthcare": {
+      "floor": 8,
+      "held": 0,
+      "heldPartial": 0,
+      "missing": 8,
+      "documentsObtained": 0,
+      "documentsRequired": 0,
+      "identityVerified": 0,
+      "roster": null,
+      "rosterStatus": "NO CANDIDATE ROSTER EXISTS",
+      "bandFamiliesRequired": "4 of 4",
+      "minFiscalYears": 2,
+      "sectorRequirements": "≥2 clinical standings genuinely observed; ≥1 HC-007 payroll path; ≥1 HC-012 NA path",
+      "note": "No healthcare roster, no candidate identities, no documents."
+    }
+  },
+  "heldObservations": [
+    {
+      "sector": "sector.hospitality",
+      "issuerLegalName": "The Indian Hotels Company Limited",
+      "identifier": {
+        "lei": "33580076CH5SBY5HWA22",
+        "leiStatus": "RECORDED — operator-supplied, source NOT independently retrieved (W11-DJ-IDENTITY-02/03; GLEIF raw bytes custody W11-DJ-IDENTITY-04)",
+        "cin": "L74999MH1902PLC000183"
+      },
+      "fiscalPeriod": "FY2025-26",
+      "observationId": "IHCL-FY2026-OBSERVATION-01",
+      "sealSchema": "HOSP-OBS-SEAL-V1",
+      "sealedAt": "2026-12-07",
+      "sealedBy": "W11-DJ-OBSERVATION-01 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "155757271d62c82d718622289aa4d70f83e6f89e0aec5dfed17b0e96c2ee0e1f",
+      "sourceDocuments": [
+        {
+          "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+          "sha256": "6c6e745bacbde99c8ba221a5336b621c6387f…"
+        },
+        {
+          "path": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+          "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5…"
+        }
+      ],
+      "inputsMapped": 7,
+      "inputsRequired": 9,
+      "verdict": "PARTIAL",
+      "countsTowardFloor": false,
+      "whyNotCounted": "The set is PARTIAL (7 of 9 inputs). E-06 §5.1 requires a governed record carrying inputs as mapped and outputs as scored; a partial extraction cannot exercise 8 of 8 band families on both sides of every threshold. It also cannot satisfy the ≥1 NA-observation and ≥2 business-model clauses alone."
+    }
+  ],
+  "reasonNoObservationsWereAdded": [
+    "No primary issuer document is obtainable in this environment: the repository holds no hospitality, consumer or healthcare issuer financial statements beyond the single IHCL pair, and this environment cannot reach filings, exchange archives or issuer websites (BSE, NSE, issuer IR, SEC all unreachable — HTTP 000).",
+    "E-06 §5.1 voids the whole set for any single instance of estimated, interpolated, extrapolated, filled-forward, synthetic or vendor-derived values. Assembling 32 observations without primary documents would require exactly those values.",
+    "operatingMetricRecords is 0 on the installed dataset, so no governed dataset can supply the inputs either."
+  ],
+  "whatWouldSatisfyE06": [
+    "12 hospitality, 12 consumer and 8 healthcare real-issuer observations, each with issuer identity, fiscal period, archived primary documents with SHA-256, mapper and engine versions, mapped inputs, scored outputs, and every refusal/NA decision.",
+    "A frozen dataset digest over the complete set before adjudication, with an independent verifier re-deriving at least 20% of mapped inputs at 100% agreement (V-09).",
+    "Band coverage: every family exercised on both sides of at least one threshold; ≥2 fiscal years per sector."
+  ],
+  "digest": "0d6b7e7df4c33f031a4d07741dc11ed5adb3bbc39fc9d59141a7aaace0de48b2"
+}
