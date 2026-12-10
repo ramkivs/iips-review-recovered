@@ -263,3 +263,57 @@ describe('fail-closed loading', () => {
     assert.equal(resolveIdentityDir('/tmp/root'), join('/tmp/root', 'investment', 'identity'));
   });
 });
+
+/*
+ * IDENTITY DATA ROOT RESOLUTION — the 2026-12-10 W06 failure (STL-04-W06-20261210T062323Z).
+ *
+ * The verified W12 D6 dataset (65 issuers / 65 securities / 66 listings) was installed to
+ * C:\iips-data\investment\identity, but the managed startup sets
+ * IIPS_DATA_DIR=H:\IIPS\runtime\iips-data. W06 therefore served the previously provisioned
+ * 3-issuer REL-1/WI7/WI8 set and resolved 1 of 65 holdings on two consecutive runs.
+ *
+ * These tests pin the precedence that produced that result, so the behaviour cannot change silently.
+ */
+describe('identity data root resolution', () => {
+  test('an explicit dataRoot wins over IIPS_DATA_DIR', () => {
+    const saved = process.env.IIPS_DATA_DIR;
+    try {
+      process.env.IIPS_DATA_DIR = join(tmpdir(), 'iips-env-root');
+      assert.equal(resolveIdentityDir('/tmp/explicit-root'), '/tmp/explicit-root/investment/identity');
+    } finally {
+      if (saved === undefined) delete process.env.IIPS_DATA_DIR;
+      else process.env.IIPS_DATA_DIR = saved;
+    }
+  });
+
+  test('IIPS_DATA_DIR decides when no dataRoot is supplied — the coverage route passes none', () => {
+    const saved = process.env.IIPS_DATA_DIR;
+    try {
+      process.env.IIPS_DATA_DIR = '/tmp/managed-runtime-root';
+      // createCoverageProviders() is invoked with NO options in executive-transport, so dataRoot is
+      // undefined at the route and the environment variable is the only thing that selects the set.
+      assert.equal(resolveIdentityDir(), '/tmp/managed-runtime-root/investment/identity');
+      // the managed value and the D6 install default are DIFFERENT directories — this is the defect
+      assert.notEqual(
+        resolveIdentityDir(),
+        join('C:\\iips-data', 'investment', 'identity'),
+      );
+    } finally {
+      if (saved === undefined) delete process.env.IIPS_DATA_DIR;
+      else process.env.IIPS_DATA_DIR = saved;
+    }
+  });
+
+  test('an absent IIPS_DATA_DIR falls back to <cwd>/.iips-data, never to the D6 install path', () => {
+    const saved = process.env.IIPS_DATA_DIR;
+    try {
+      delete process.env.IIPS_DATA_DIR;
+      const resolved = resolveIdentityDir();
+      assert.match(resolved, /\.iips-data[\\/]investment[\\/]identity$/);
+      assert.ok(!resolved.startsWith('C:\\iips-data'), 'the D6 install path is never an implicit fallback');
+    } finally {
+      if (saved === undefined) delete process.env.IIPS_DATA_DIR;
+      else process.env.IIPS_DATA_DIR = saved;
+    }
+  });
+});
