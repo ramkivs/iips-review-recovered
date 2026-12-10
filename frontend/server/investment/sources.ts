@@ -162,7 +162,12 @@ export interface CoverageSourceOptions {
 
 /** Read-only G3 holdings via the existing IPC port. */
 export function createHoldingsProvider(options: CoverageSourceOptions = {}) {
-  return async (portfolioId?: string | null): Promise<readonly IdentityObservation[]> => {
+  /*
+   * The provider contract is `(asOf, portfolioId)` — the same shape `CoverageTransportProviders.holdings`
+   * declares and the transport invokes. The scope therefore lives in the SECOND position; reading it from
+   * the first would silently take `asOf` as a portfolio id.
+   */
+  return async (_asOf?: string, portfolioId?: string | null): Promise<readonly IdentityObservation[]> => {
     const env = options.env ?? process.env;
     const precondition = readBindingPrecondition(env);
     if (!isOwnerContextEstablished(ownerContextFromBinding(precondition, env))) {
