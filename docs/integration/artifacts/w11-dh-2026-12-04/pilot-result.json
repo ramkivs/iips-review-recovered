@@ -21,6 +21,6 @@
   ],
   "nextStep": "an operator places the two annual reports and one results release for one hospitality issuer in the bundle and records them in intake-manifest.json; no network access and no code change are required",
   "assurance": "No document was supplied for a hospitality issuer, so no bytes were archived, no identity was verified and no observation exists. Nothing here is a fixture and no figure was invented.",
-  "registerDigest": "f77f7153c3fead285561cfe71653a774e4a5c02f10f8440e9ba7244bb36b581c",
-  "digest": "6c182304a263fce8521bc57ecbbfb14b439e2ee9910b87be536ad2df4bd2d7a2"
+  "registerDigest": "6d7a94a27041398453448280d8c28658be091d158235ccad062e61c9a96d9354",
+  "digest": "05a568e7933d75f17c8623fc893ab16e4ac6c72bef91a1e7be485d8aced47b13"
 }

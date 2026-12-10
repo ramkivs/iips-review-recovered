@@ -13,11 +13,17 @@
   "window": {
     "asOf": "2026-12-04",
     "windowStart": "2022-04-01",
-    "maxStalenessMonths": 30,
-    "admissiblePeriodEnds": ["2025-03-31", "2026-03-31"]
+    "maxStalenessMonths": 48,
+    "admissiblePeriodEnds": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+    ],
+    "authority": "PA-WR4-063 (determined 2026-12-04): a 48-month rolling admissibility window admitting four completed Indian fiscal years, FY2022-23 through FY2025-26. Annual observations only; no quarter, interim, TTM or mixed-period substitution; no COVID exclusion (the rolling boundary already excludes FY2021-22); no minimum distinct-issuer count. Historical admissibility grants no valuation freshness — freshness-policy/1.0.0's 200-day P&L window still governs live valuation."
   },
   "requiredDocuments": [
-    "Annual report for each of the two most recent fiscal years (audited financial statements, segment note)",
+    "Annual report for each fiscal year in the acquisition window for which an observation is claimed (audited financial statements, segment note) — up to four fiscal years, FY2022-23 through FY2025-26 (PA-WR4-063)",
     "Results release or investor presentation disclosing occupancy and RevPAR (the two inputs that are not derivable from the financial statements alone)",
     "Notes carrying the fee-based income split and the demand-quality mix, where the issuer discloses them"
   ],
