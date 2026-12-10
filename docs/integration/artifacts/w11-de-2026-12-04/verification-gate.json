@@ -6,18 +6,18 @@
   },
   "basis": {
     "acceptance": {
-      "artifact": "docs/integration/artifacts/w11-ds-2026-12-08/v3-acceptance-evidence-rev5.json",
+      "artifact": "docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-acceptance-evidence-rev6.json",
       "criteria": 33,
-      "digest": "b8de7010d80e4a4cf5d7cdfd6ac5650188ba004d1dd30305e4e171c64e009427",
+      "digest": "462d6cffaa8bcc1448c3e21f4f708a33f96c055ef0389ac5d2b7ede4b9a15a72",
       "fail": 0,
       "open": 0,
       "pass": 33
     },
     "manifest": {
-      "digest": "c98868bf926197d6298e399ea9ac4aeb5d23f9eba4305fb70e9223fd763a44f8",
+      "digest": "22deef968409e29e58b90e8f778cbc69a0bcdd91e3cf7301ba9dc3666c529c01",
       "id": "PA-W11-A13-V3-MANIFEST",
-      "paths": 24,
-      "revision": 10
+      "paths": 25,
+      "revision": 11
     },
     "ratification": {
       "instrument": "PA-W11-SCORE-01",
@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "259b6cb0229fbcceacfd4971368e04276a6a46196da7a6f077233f4c1027debf",
+  "digest": "1ecdf9834d0c736e8cea43120f020be6cae487b470fb717db85e660f6a638497",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -343,21 +343,21 @@
   "enginesVerified": 0,
   "entryCriteria": [
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-ds-2026-12-08/v3-acceptance-evidence-rev5.json plus a rebuild log.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-acceptance-evidence-rev5.json plus a rebuild log.",
       "id": "E-01",
       "requirement": "The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.",
       "scope": "common",
       "title": "Acceptance evidence reproduces and is clean"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json plus the guard run.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev5.json plus the guard run.",
       "id": "E-02",
       "requirement": "The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).",
       "scope": "common",
       "title": "A13 manifest reproduces and the pins hold"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-ds-2026-12-08/ratified-score-ladder-rev5.json, per-engine section.",
+      "evidenceRequired": "docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/ratified-score-ladder-rev5.json, per-engine section.",
       "id": "E-03",
       "requirement": "The engine's calibration records PA-W11-SCORE-01 with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.",
       "scope": "engine",
@@ -402,13 +402,13 @@
   "entryStatus": [
     {
       "id": "E-01",
-      "reason": "digest b8de7010 reproduces; 33/33 PASS, 0 OPEN, 0 FAIL",
+      "reason": "digest 462d6cff reproduces; 33/33 PASS, 0 OPEN, 0 FAIL",
       "satisfied": true,
       "scope": "common"
     },
     {
       "id": "E-02",
-      "reason": "digest c98868bf reproduces; 24 entries, 0 barrels, every content hash matches",
+      "reason": "digest 22deef96 reproduces; 25 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },
@@ -448,7 +448,7 @@
     {
       "engineId": "sector.hospitality",
       "id": "E-06",
-      "reason": "0 real observations; floor 12",
+      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 8; 0 fiscal years; floor 2; 1 business model represented; floor 2; no observation reports a genuine NOT_APPLICABLE for a legitimately absent input; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
       "satisfied": false,
       "scope": "engine"
     },
@@ -462,7 +462,7 @@
     {
       "engineId": "sector.consumer",
       "id": "E-06",
-      "reason": "0 real observations; floor 12",
+      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 8; 0 fiscal years; floor 2; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
       "satisfied": false,
       "scope": "engine"
     },
@@ -476,7 +476,7 @@
     {
       "engineId": "sector.healthcare",
       "id": "E-06",
-      "reason": "0 real observations; floor 8",
+      "reason": "0 real observations; floor 8; no dataset digest: the set is not frozen; 0 band families exercised; floor 4; 0 fiscal years; floor 2; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
       "satisfied": false,
       "scope": "engine"
     },
@@ -643,7 +643,7 @@
     },
     {
       "engineId": "sector.consumer",
-      "minimumBandFamiliesExercised": 9,
+      "minimumBandFamiliesExercised": 8,
       "minimumFiscalYears": 2,
       "minimumRealIssuerObservations": 12,
       "sectorSpecific": [
@@ -664,12 +664,16 @@
   ],
   "observationRules": [
     "A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.",
+    "A band family is a metric declared in the engine's `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 8, healthcare 4, total 20. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. (PA-W11-VER-02)",
+    "A coverage count is a claim the verifier checks against the calibration; it is not accepted from the record. `bandFamiliesExercised` must be at least the floor and must not exceed the families the engine actually declares.",
+    "A genuine `NOT_APPLICABLE` is a decision that the metric is undefined for that business model, recorded with a reason. Missing evidence is `MISSING` with a reason and never becomes `NOT_APPLICABLE`; a disclosed zero is `NIL_BY_DISCLOSURE` with the issuer wording. Only a genuine `NOT_APPLICABLE` counts toward the sector NA requirement. (PA-W11-VER-02)",
     "Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.",
     "One observation per issuer-period. Duplicate issuer-period pairs are counted once; a restatement supersedes rather than adds.",
-    "Every input must trace to an archived source document; the verifier re-derives at least 20 % independently.",
+    "Every input must trace to an archived source document; the verifier re-derives at least 20 % independently, and agreement below 100 % on the re-derived sample fails the criterion.",
     "The set is frozen under a dataset digest before adjudication. Adding observations after the freeze restarts `V-09` for that engine.",
     "Synthetic scenarios, published worked examples and the programme's own base observations may illustrate behaviour but never count toward a floor.",
-    "The set carries no `G-3` (Telecom/Energy) content and no TRAI/vendor data: `G-3` remains ungranted."
+    "The set carries no `G-3` (Telecom/Energy) content and no TRAI/vendor data: `G-3` remains ungranted.",
+    "The floor is a count of governed observations, not of distinct issuers. No minimum distinct-issuer count is imposed, because none is established by the evidence."
   ],
   "registryEligible": 0,
   "residualTreatments": [

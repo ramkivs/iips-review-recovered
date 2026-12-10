@@ -3,7 +3,7 @@
   "recordId": "ST-MANAGED-RENORMALISED-FY2026",
   "engineId": "sector.hospitality",
   "engineVersion": "3.0.0",
-  "calibrationDigest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4",
+  "calibrationDigest": "aea0e6b42d3e3bc7bd92f5591b8c2645b32a45eeb09009100e353b53e18830b9",
   "issuer": {
     "lei": "SYNTHETICFIXTURE0001",
     "issuerId": "FIXTURE-ONLY",
@@ -219,6 +219,15 @@
     },
     "composite": 45.3,
     "notApplicable": [],
+    "verdict": "Watch",
+    "qualifiedVerdict": "Watch",
+    "coverage": {
+      "present": 8,
+      "required": 8,
+      "ratio": 1,
+      "missingFields": []
+    },
+    "absences": [],
     "inputDigest": "72307c1eff736040d5b7b5c756df6bd62e3c1f97740db037eaa8d0bec9fc31d6"
   },
   "audit": {
@@ -229,5 +238,5 @@
     "agreementPercent": null,
     "findings": []
   },
-  "digest": "750705ceb8360c52e1c93a06d290a96fd92072d91b4503f292af99e84510e4ad"
+  "digest": "be95d9a7b068f39e2a7c632f415b6ed04aef1b34d5cbedd910c8871c83cbd14e"
 }

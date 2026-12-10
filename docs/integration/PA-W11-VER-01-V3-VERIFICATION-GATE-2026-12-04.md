@@ -10,7 +10,7 @@
 | Candidate basis | `ec76ff6` (`W11-DL`); the candidate is recorded as a commit whose four artifact digests reproduce (`E-04`, amended by `W11-DM`) |
 | Source material | `W11-DC` certification-readiness record; `W11-DD` consolidated ratification; `PA-W11-SCORE-01`; `PA-W11-A13-V3-MANIFEST` Revision 2; acceptance evidence Revision 2 |
 | **Revision note (2026-12-07)** | `W11-DL` / `PA-W11-DK-01` D-2 re-issued the acceptance basis at **Revision 3** (`docs/integration/artifacts/w11-dl-2026-12-07/`). `E-01`/`E-02`/`E-03` now measure the Revision 3 generation, because an entry criterion must measure the candidate a verifier will freeze, not a superseded snapshot. The Revision 2 artifacts remain frozen on disk as history. **No criterion, floor, role or disposition rule changed** — only the artifact generation the criteria read, which is why this remains Revision 1 of the gate. |
-| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `259b6cb0229fbcceacfd4971368e04276a6a46196da7a6f077233f4c1027debf` (reissued on the Revision 10 basis by PR #699, 2026-12-10; superseded `5c5822e9…`, `56b58304…`, `26cd6e49…`, and `dc12ba7e…`). Revision 10 moves exactly one pinned blob — `UtilitiesScoreEngineV3.ts` `47240e31` → `88289904` — because the Revision 6 admission did not compile (TS2552: `UtilitiesInput` was never imported). The restored line is a type-only import, so emitted JavaScript and scoring behaviour are unchanged. No criterion, role, residual treatment or posture moved: the gate still reports NOT ENTERED, 0 of 3 engines, nothing certified. |
+| Machine-readable specification | `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — digest `1ecdf9834d0c736e8cea43120f020be6cae487b470fb717db85e660f6a638497` (reissued on the Revision 10 basis by PR #699, 2026-12-10; superseded `5c5822e9…`, `56b58304…`, `26cd6e49…`, and `dc12ba7e…`). Revision 10 moves exactly one pinned blob — `UtilitiesScoreEngineV3.ts` `47240e31` → `88289904` — because the Revision 6 admission did not compile (TS2552: `UtilitiesInput` was never imported). The restored line is a type-only import, so emitted JavaScript and scoring behaviour are unchanged. No criterion, role, residual treatment or posture moved: the gate still reports NOT ENTERED, 0 of 3 engines, nothing certified. **Amended by `PA-W11-VER-02` (2026-12-04): the consumer band-family minimum is corrected `9` → `8` in both this document (§5.2) and the machine-readable specification, and §5.2 gains the band-family definition. No floor, criterion, role or posture changes; the gate still reports NOT ENTERED.** |
 | Verification record template | `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — digest `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` |
 | State of record | `docs/integration/artifacts/w11-de-2026-12-04/verification-state.json` — **empty by design** (see §4.3) |
 | Enforced by | `iips-platform/scripts/w11-de-check.ts` and `iips-platform/tests/regression/w11-de-verification-gate.test.ts` |
@@ -139,10 +139,22 @@ Disqualifying content, any single instance of which voids the whole set until re
 | Engine | Minimum real-issuer observations | Minimum fiscal years | Band families exercised | Sector-specific requirements |
 | :--- | ---: | ---: | ---: | :--- |
 | `sector.hospitality` | **12** | 2 | 8 of 8 | ≥ 2 business models represented; ≥ 1 observation reporting NA for a legitimately absent model input |
-| `sector.consumer` | **12** | 2 | 9 of 9 | ≥ 4 of 6 segments; ≥ 1 observation exercising `MARGIN_RESILIENCE_INDEX` end to end from archived statements |
+| `sector.consumer` | **12** | 2 | 8 of 8 | ≥ 4 of 6 segments; ≥ 1 observation exercising `MARGIN_RESILIENCE_INDEX` end to end from archived statements |
 | `sector.healthcare` | **8** | 2 | 4 of 4 | ≥ 2 clinical standings genuinely observed (not defaulted); ≥ 1 exercising the `HC-007` payroll-to-recurring-revenue path and ≥ 1 the `HC-012` NA path |
 
 Coverage rule for all three: **every band family must be exercised on both sides of at least one threshold.** A family that is only ever seen on one side has not been verified — it has been visited.
+
+**Band family — definition (`PA-W11-VER-02`, 2026-12-04).** A **band family** is *a metric declared in the engine's `bandScores` and scored through `maybeBand`*. The count for an engine is therefore the number of `bandScores` keys that the engine bands, which is machine-checkable from the calibration and the engine source; it is not a prose count.
+
+| Engine | Band families | Metric identifiers |
+| :--- | ---: | :--- |
+| `sector.hospitality` | **8** | `HM-005`, `HM-007`, `HM-008`, `HM-011`, `HM-009`, `HM-012`, `HM-010`, `HM-003` |
+| `sector.consumer` | **8** | `CM-001`, `CM-002`, `CM-003`, `CM-005`, `CM-006`, `CM-007`, `CM-008`, `CM-009` |
+| `sector.healthcare` | **4** | as declared in `healthcare-calibration-3.0.0.json` |
+
+Total **20**, which is the count the digest-pinned acceptance evidence has always recorded.
+
+**Correction, disclosed.** Before `PA-W11-VER-02` this table said consumer `9 of 9` (21 total). That was wrong and could never have been satisfied: consumer declares **8** `bandScores`, and `ConsumerScoreEngineV3` scores exactly those 8. The supposed ninth family, `demandDurabilityRisk`, is a segment→multiplier map (`{staples:0.8, luxury:1.0, discretionary:1.2, retailer:1.0, restaurant:1.0, dtc:1.0}`) with no percentage input, no thresholds and no scores, which **no code path reads**. It was never a band family under any definition. The earlier figure was an arithmetic error in the specification, not a coverage requirement. `CM-010`/`CM-011`/`CM-012` are declared inputs but are **not scored**, so they are not band families either.
 
 Why these numbers: the floors are set by coverage, not by statistical power. Twelve issuers across two fiscal years with every family exercised on both sides is the smallest set in which a threshold that sits in the wrong place is *visible*; fewer observations let a misplaced threshold hide behind a narrow input range. Healthcare's floor is lower because the listed issuer universe that supplies the payroll and occupancy inputs is smaller — and the requirement is stated openly rather than quietly met by padding with estimates.
 
@@ -297,7 +309,7 @@ It does not supply observations. `operatingMetricRecords` is 0; `W-R4` is not cl
 | Item | Value |
 | :--- | :--- |
 | Gate document | this file |
-| Specification digest | `259b6cb0229fbcceacfd4971368e04276a6a46196da7a6f077233f4c1027debf` (`verification-gate.json`) |
+| Specification digest | `1ecdf9834d0c736e8cea43120f020be6cae487b470fb717db85e660f6a638497` (`verification-gate.json`) |
 | Template digest | `501886c70ada752de1903a3698ba53e6746af7c2808f0fc45c98342fafee2dce` (`verification-record-template.json`) |
 | State of record | `verification-state.json` — status `SPECIFICATION ONLY — GATE NOT ENTERED`; 1 of 4 roles holding, 0 attested; 0 observations; 0 of 6 dispositions signed |
 | Entry criteria | 8 (3 common + 5 engine-scoped evaluations per engine) |

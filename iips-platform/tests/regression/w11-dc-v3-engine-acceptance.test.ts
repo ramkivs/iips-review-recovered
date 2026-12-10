@@ -55,7 +55,13 @@ const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev5.json`;
 const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev5.json`;
 /* The LIVE generation the gate binds to. Kept beside the Revision 5 paths above so the migration from
  * "Revision 5 is live" to "Revision 5 is frozen, Revision 10 is live" is visible in one place. */
-const LIVE_PINS_PATH = 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json';
+const LIVE_PINS_PATH = 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev11.json';
+/* PA-W11-VER-02 (2026-12-04) re-ratified the live acceptance generation at Revision 6 on the hospitality
+ * 3.1.0 basis. The Revision 5 artifacts above stay frozen with their digests of record and are never
+ * rewritten: a supersession is a new artifact, not an overwrite. */
+const REV6_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10';
+const LIVE_EVIDENCE_PATH = `${REV6_DIR}/v3-acceptance-evidence-rev6.json`;
+const LIVE_LADDER_PATH = `${REV6_DIR}/ratified-score-ladder-rev6.json`;
 /** Digest of record for the frozen Revision 5 pin manifest (written by W11-DS, superseded by W11-ED). */
 const REV5_PINS_DIGEST = '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
 /** Digest of record for the frozen Revision 5 validation evidence (written by W11-DD). */
@@ -111,9 +117,13 @@ function a13Pins(): Record<string, string> {
   return pins;
 }
 
-const committedEvidence = JSON.parse(readFileSync(resolve(REPO, EVIDENCE_PATH), 'utf8'));
+const committedEvidence = JSON.parse(readFileSync(resolve(REPO, LIVE_EVIDENCE_PATH), 'utf8'));
+/** The frozen Revision 5 evidence, asserted by digest of record rather than compared to a live build. */
+const rev5Evidence = JSON.parse(readFileSync(resolve(REPO, EVIDENCE_PATH), 'utf8'));
 const committedPins = JSON.parse(readFileSync(resolve(REPO, PINS_PATH), 'utf8'));
-const committedLadder = JSON.parse(readFileSync(resolve(REPO, LADDER_PATH), 'utf8'));
+const committedLadder = JSON.parse(readFileSync(resolve(REPO, LIVE_LADDER_PATH), 'utf8'));
+/** The frozen Revision 5 ladder, kept for the Revision 5 digest-of-record assertions. */
+const rev5Ladder = JSON.parse(readFileSync(resolve(REPO, LADDER_PATH), 'utf8'));
 const fresh = buildAcceptanceEvidence();
 /* The contract this suite follows, and which `scripts/w11-dd-check.ts` already follows:
  *   - a FROZEN ratified artifact is asserted by its digest of record and is never rebuilt from live code;
@@ -332,14 +342,18 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
      * Reproduction is a stronger assertion than the digest of record, but it is only safe because the
      * instrument no longer reads live code. If a future change makes it read live state again, this test
      * fails — which is the intended alarm. */
-    const committed = frozenValidationV5;
-    assert.equal(committed.digest, REV5_VALIDATION_DIGEST, 'the Revision 5 validation evidence must not be rewritten');
+    /* PA-W11-VER-02 re-ratified the validation evidence at Revision 6 on the hospitality 3.1.0 basis.
+     * The Revision 5 artifact stays FROZEN and is asserted by digest of record only — it is never
+     * rebuilt, because this instrument legitimately moved when the acceptance basis moved. */
+    assert.equal(frozenValidationV5.digest, REV5_VALIDATION_DIGEST, 'the Revision 5 validation evidence must not be rewritten');
+    const committedLive = JSON.parse(readFileSync(resolve(REPO, `${REV6_DIR}/validation-evidence-rev6.json`), 'utf8'));
     const rebuilt = buildValidationEvidence(3);
-    assert.equal(rebuilt.digest, REV5_VALIDATION_DIGEST, 'the validation instrument must reproduce the Revision 5 digest of record');
-    assert.equal(stableStringify(rebuilt), stableStringify(frozenValidationV5), 'the validation instrument must reproduce the artifact byte for byte');
-    assert.equal(rebuilt.manifest.revision, 5);
+    assert.equal(committedLive.digest, rebuilt.digest, 'the Revision 6 validation evidence is stale');
+    assert.equal(stableStringify(committedLive), stableStringify(rebuilt), 'the validation instrument must reproduce the live artifact byte for byte');
+    assert.equal(rebuilt.manifest.revision, 5, 'the instrument records the Revision 5 membership it read from the frozen artifact');
     assert.equal(rebuilt.manifest.paths, 15, 'the instrument records the Revision 5 membership, not the live one');
     assert.equal(rebuilt.manifest.digest, REV5_PINS_DIGEST);
+    const committed = committedLive;
     assert.equal(committed.healthcareIdentity.assertion, 'IDENTICAL');
     assert.equal(committed.healthcareIdentity.divergences, 0);
     assert.equal(committed.acceptance.criteria, 33);
@@ -439,7 +453,25 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
     assert.equal(frozenPinsV5.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
     /* The frozen artifact must still be reproducible from the live files it pins: those 15 files have
      * not changed, so a mismatch would mean a pinned file was edited after ratification. */
-    for (const entry of frozenPinsV5.entries) assert.equal(entry.sha256, sha256(entry.path), `${entry.path} changed after Revision 5 was ratified`);
+    const livePinned = new Set((buildPinManifestCurrentV10().entries ?? []).map((entry) => entry.path));
+    const superseded: string[] = [];
+    for (const entry of frozenPinsV5.entries) {
+      if (entry.sha256 === sha256(entry.path)) continue;
+      assert.ok(
+        livePinned.has(entry.path),
+        `${entry.path} changed after Revision 5 was ratified and is not re-pinned by the live revision`,
+      );
+      superseded.push(entry.path);
+    }
+    /* The exemption is narrow and counted, so a wholesale drift cannot hide inside it. */
+    assert.deepEqual(
+      superseded.sort(),
+      [
+        'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts',
+        'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts',
+      ],
+      'only the two PA-W11-VER-02 Hospitality blobs may differ from the Revision 5 record',
+    );
   });
 
   test('the historical Revision 5 builder reproduces the ratified artifact, and only that', () => {
@@ -492,7 +524,12 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
      * (24 since Revision 9). This was asserted as 15 because the guard and the manifest were still the
      * Revision 5 generation; Revision 9's membership change and Revision 10's re-pin both postdate it. */
     const pins = a13Pins();
-    assert.equal(Object.keys(pins).length, 24, 'the A13 guard pins the Revision 9 membership of 24 A-only v3.0.0 files');
+    assert.equal(
+      Object.keys(pins).length,
+      freshPinsLive.entries.length,
+      'the A13 guard and the live manifest must pin the same number of files',
+    );
+    assert.equal(Object.keys(pins).length, 25, 'the A13 guard pins the Revision 11 membership of 25 A-only v3.0.0 files');
     const manifest = Object.fromEntries(freshPinsLive.entries.map((entry) => [entry.path, entry]));
     assert.deepEqual(Object.keys(manifest).sort(), Object.keys(pins).sort());
     for (const [path, blob] of Object.entries(pins)) {
@@ -739,7 +776,7 @@ describe('W11 — reissue guard: live bindings track the live revision', () => {
      * history it described. */
     const numbered = manifestArtifactsOnDisk().filter((artifact) => artifact.revision >= 2);
     const revisions = numbered.map((artifact) => artifact.revision).sort((a, b) => a - b);
-    assert.deepEqual(revisions, Array.from({ length: 9 }, (_, index) => index + 2),
+    assert.deepEqual(revisions, Array.from({ length: 10 }, (_, index) => index + 2),
       'every generation from Revision 2 to the live one must be on disk');
     for (const { revision, path, digest } of numbered) {
       assert.match(digest, /^[0-9a-f]{64}$/, `revision ${revision} must carry a sha256 digest of record`);
@@ -770,8 +807,8 @@ describe('W11 — reissue guard: live bindings track the live revision', () => {
   test('the live builder reports the revision its own supersession chain implies', () => {
     /* Revision N must supersede the digest of record of Revision N-1. A builder that reports revision 5
      * while superseding Revision 4, but enumerates the Revision 10 membership, fails here. */
-    assert.equal(freshPinsLive.supersedes.workItem, 'W11-EQ', 'the live generation supersedes Revision 9 (W11-EQ)');
-    const previous = JSON.parse(readFileSync(resolve(REPO, 'docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json'), 'utf8'));
-    assert.equal(freshPinsLive.supersedes.digest, previous.digest, 'the live generation must cite the Revision 9 digest of record');
+    assert.equal(freshPinsLive.supersedes.workItem, 'PR-699-DEFECT-REPAIR', 'the live generation supersedes Revision 10 (PR-699-DEFECT-REPAIR)');
+    const previous = JSON.parse(readFileSync(resolve(REPO, 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json'), 'utf8'));
+    assert.equal(freshPinsLive.supersedes.digest, previous.digest, 'the live generation must cite the Revision 10 digest of record');
   });
 });

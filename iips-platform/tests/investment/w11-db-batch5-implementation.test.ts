@@ -395,12 +395,24 @@ describe('W11-DB — v3.0.0 hospitality engine (PA 014, PA 017)', () => {
     assert.throws(() => v3.score(HOSPITALITY_INPUT), /does not declare the band family HM-011-ebitda-margin/);
   });
 
-  test('the v3.0.0 calibration is published PENDING_VERIFICATION and not certified', () => {
+  test('the live v3 profile is published PENDING_VERIFICATION and not certified', () => {
+    /* PA-W11-VER-02: the live profile is 3.1.0, which retires demandQualityMix. The posture assertions —
+     * the half of this test that actually guards against premature certification — are unchanged. */
     const calibration = loadHospitalityCalibrationV3();
-    assert.equal(calibration.version, '3.0.0');
+    assert.equal(calibration.version, '3.1.0');
     assert.equal(calibration.governance.status, 'PENDING_VERIFICATION');
     assert.equal(calibration.governance.liveQualificationAllowed, false);
     assert.equal(calibration.governance.certified, false);
+  });
+
+  test('3.1.0 retires the demand-quality ladder and does not carry one', () => {
+    const calibration = loadHospitalityCalibrationV3();
+    assert.equal(calibration.demandQualityBands, undefined, 'a 3.1.0 profile must not carry demandQualityBands');
+    assert.equal(calibration.demandRevparBasis?.instrument, 'PA-W11-VER-02');
+    assert.deepEqual(calibration.demandRevparBasis?.members.map((member) => member.metric), ['HM-007-revpar']);
+    assert.equal(calibration.demandRevparBasis?.members[0].weight, 1.0);
+    /* The eight band families are untouched: retiring an input is not a re-scoring. */
+    assert.equal(Object.keys(calibration.bandScores).length, 8);
   });
 });
 

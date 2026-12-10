@@ -72,16 +72,16 @@ export class HospitalityScoreEngineV3 {
     const sLev = this.maybeBand('HM-003-leverage', value('debtEbitda'));
     // W11-DB: undoubled, dedicated ROIC band family.
     const sRoic = this.maybeBand('HM-012-roic', value('roic'));
-    const demandMix = value('demandQualityMix');
-    const sDq = demandMix === null ? null : this.demandQuality(demandMix);
-
     const occupancy = sOcc ?? 0;
     if (sOcc === null) notApplicable.push('occupancy');
 
-    const demandRevparRaw = renorm(
-      sRev === null ? null : [sRev, 0.7],
-      sDq === null ? null : [sDq, 0.3],
-    );
+    /* PA-W11-VER-02 (v3.1.0): demandQualityMix is retired. The demandRevpar pillar is RevPAR at
+     * weight 1.0 for every business model. The retired input carried 0.3 against a metric no issuer
+     * discloses, so `renorm` collapsed to RevPAR 1.0 on every observation ever produced; this line
+     * states that outcome instead of recomputing it from an input that is always absent. Absence of a
+     * demand-quality disclosure is MISSING, never NOT_APPLICABLE — a missing input is not a finding
+     * that the metric does not apply. Only an absent RevPAR makes the pillar inapplicable. */
+    const demandRevparRaw = sRev;
     if (demandRevparRaw === null) notApplicable.push('demand-revpar');
 
     const profitabilityRaw = renorm(
@@ -152,11 +152,4 @@ export class HospitalityScoreEngineV3 {
     throw new Error(`no band for ${metricId} value ${value}`);
   }
 
-  private demandQuality(mix: number): number {
-    const dq = this.calibration.demandQualityBands;
-    for (const key of ['strong', 'good', 'adequate', 'weak'] as const) {
-      if (mix >= dq[key].minPct) return dq[key].score;
-    }
-    return dq.weak.score;
-  }
 }
