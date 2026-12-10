@@ -110,12 +110,29 @@ function describe(candidate: Candidate): Record<string, unknown> {
   const versions = load.sources.versions;
   result.verdict = 'LOADED';
   result.rosterVersion = versions.rosterVersion;
+  /*
+   * listingMapVersion is reported alongside rosterVersion because it is the ONLY version that moves
+   * when a listing-map-only correction is installed (the ASKAUTOLTD symbolVariants declaration is
+   * exactly that: rosterVersion is digestOf(roster) and does not change). Without it two roots can
+   * print identical rosterVersion, identical counts and different listing maps, which is
+   * indistinguishable from the outside - and cost a W06 run to diagnose once already.
+   */
+  result.listingMapVersion = versions.listingMapVersion;
+  result.corporateActionTableVersion = versions.corporateActionTableVersion;
   result.rosterLabel = load.sources.roster.rosterLabel;
   result.rosterDataClass = load.sources.rosterDataClass;
   result.issuerCount = load.sources.roster.issuers.length;
   result.securityCount = load.sources.roster.securities.length;
   result.listingCount = load.sources.listingMap.entries.length;
   result.corporateActionCount = load.sources.corporateActionTable.actions.length;
+  /*
+   * The declared symbol variants, so a diagnosis can answer "does THIS root carry the
+   * ASKAUTOLTD alias?" directly instead of inferring it from a version string. Read-only
+   * projection of the loaded listing map; nothing is re-derived or defaulted.
+   */
+  result.symbolVariants = load.sources.listingMap.entries
+    .filter((entry) => entry.symbolVariants !== undefined)
+    .map((entry) => ({ listingId: entry.listingId, symbol: entry.symbol, series: entry.series, symbolVariants: entry.symbolVariants }));
   return result;
 }
 
