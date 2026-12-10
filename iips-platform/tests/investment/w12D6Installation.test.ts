@@ -195,6 +195,28 @@ describe('W12 D6 — runbook uses only the CLI it documents', () => {
     assert.equal(script.includes(COMPOSED_MAP_SEALED_2026_12_07), false);
   });
 
+  test('fails early when the tree it drives predates the symbol-variant correction', () => {
+    /*
+     * The failure this guards against, reproduced on the host: the installer drives $IrrRoot, so if that
+     * checkout lacks the correction the prepare script it runs emits the OLD composed listing map
+     * (67b9c1d4...) and the run dies later on an opaque composed-pin mismatch — even when the leaf had
+     * just been regenerated correctly by some other tree.
+     */
+    assert.match(script, /prepare-ask-bse-correction\.ts'\s*\n?\s*\$prepareText = Get-Content/);
+    assert.match(script, /\$prepareText -notmatch 'symbolVariants'/);
+    assert.ok(
+      script.indexOf("$prepareText -notmatch 'symbolVariants'") < script.indexOf('prepare-ask-bse-correction.ts --published'),
+      'the correction check precedes the composition',
+    );
+    // A stale composed leaf must be cleared, because the prepare script refuses an already-composed map
+    // rather than updating it — so a reused leaf is either stale or a hard stop, never a silent refresh.
+    assert.match(script, /clearing stale composed file/);
+    assert.ok(
+      script.indexOf('clearing stale composed file') < script.indexOf('prepare-ask-bse-correction.ts --published'),
+      'the stale leaf is cleared before the composition runs',
+    );
+  });
+
   test('the composed ASK BSE listing is asserted to carry the declared symbol variant', () => {
     assert.match(script, /symbolVariants/);
     assert.ok(script.includes("ne 'ASKAUTOLTD'"), 'the runbook fails a composed set whose alias is not ASKAUTOLTD');

@@ -214,6 +214,33 @@ $nodeVersion = (& node --version)
 if ($LASTEXITCODE -ne 0) { Stop-D6 'node is not on PATH' }
 Write-Host ('  OK  node ' + $nodeVersion)
 
+# The symbol-variant correction must be present in the tree this script DRIVES. Every CLI below runs from
+# $Platform, so a $IrrRoot that predates the correction silently composes the OLD listing map
+# (67b9c1d4...) no matter what was regenerated elsewhere. Checked here, before anything is composed, so
+# the failure names the cause instead of surfacing later as an opaque pin mismatch.
+$prepareScript = Join-Path $Platform 'scripts\prepare-ask-bse-correction.ts'
+$prepareText = Get-Content -LiteralPath $prepareScript -Raw
+if ($prepareText -notmatch 'symbolVariants') {
+  Stop-D6 ("the prepare script in $Platform predates the ASKAUTOLTD symbol-variant correction " +
+    '(no `symbolVariants` declaration). That tree composes the old listing map 67b9c1d4..., not ' +
+    '82e15193.... Point -IrrRoot at the corrected checkout (or cherry-pick 5a2b254f3afde3a5f631fa779ee6bb27c75ac8f4 into it).')
+}
+Write-Host '  OK  prepare script carries the ASKAUTOLTD symbol-variant declaration'
+
+# The composition writes into $ComposedDir but only if it is empty: the prepare script refuses when
+# IN:BSE:544022:B:EQUITY is already present, so a stale leaf from an earlier run is never "updated" and is
+# never silently reused. Remove the three files so the run always composes from the accepted bytes.
+if (Test-Path -LiteralPath $ComposedDir) {
+  foreach ($name in $Files) {
+    $stale = Join-Path $ComposedDir $name
+    if (Test-Path -LiteralPath $stale) {
+      Write-Host ('  clearing stale composed file: ' + $stale)
+      Remove-Item -LiteralPath $stale -Force
+    }
+  }
+}
+Write-Host ('  OK  composed source leaf will be built fresh: ' + $ComposedDir)
+
 # ---------------------------------------------------------------- 1. inspect the current target
 Write-Step '1. Inspect the current target (before anything is changed)'
 $before = @{ target = $Target; exists = $false; files = @(); counts = @{}; askListings = @(); sha256 = @{} }
@@ -299,6 +326,7 @@ foreach ($name in $Files) {
 }
 Assert-DirPins $AcceptedDir $AcceptedPins 'copied'
 
+Write-Host ('  composing from the ACCEPTED bytes: ' + $AcceptedDir)
 Write-Host '  running the one-time correction (appends exactly one listing entry)'
 $correctionArgs = 'scripts/prepare-ask-bse-correction.ts --published "' + $AcceptedDir + '" --out "' + $ComposedDir + '"'
 Invoke-Cli $correctionArgs
