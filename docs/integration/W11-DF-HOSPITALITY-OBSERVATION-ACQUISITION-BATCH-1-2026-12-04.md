@@ -151,13 +151,15 @@ On the self-test corpus the audit reports **100 % on all three fixtures** and wi
 
 | Metric | Target | Obtained |
 | :--- | ---: | ---: |
-| Admissible issuers | 12 | **0** |
+| Admissible issuers | 12 *(planning target — not a gate requirement; see note)* | **0** |
 | Admissible observations | 12 (1 each) | **0** |
 | Fiscal years represented | ≥ 2 | **0** |
 | Band families exercised both sides | 8 of 8 | **0 of 8** |
 | Documents archived | 48 (4 per issuer) | **0** |
 | Engine inputs sourced | 216 (9 × 2 periods × 12 issuers) | **0** |
 | Audit | ≥ 20 % sample at 100 % | **not attemptable** |
+
+**Note on the issuer target (added 2026-12-10).** The `12 issuers` figure in this table is a **planning target chosen for this acquisition tranche**, not a gate requirement. The `E-06` floor is **12 governed observations**; no specification, machine-gate field or check imposes a distinct-issuer count, and `OBSERVATION_RULES` states that none is imposed. How many issuers a compliant set needs follows from the admissible period window and the one-observation-per-issuer-period rule.
 
 The ledger names each candidate and what is missing: `missing-observation-ledger.json`, 12 entries, each `SOURCE_DOCUMENTS_UNAVAILABLE`, with the exact document set (two annual reports, a results release or presentation disclosing occupancy and RevPAR, and the notes carrying fee income and demand mix) and the nine inputs per period.
 

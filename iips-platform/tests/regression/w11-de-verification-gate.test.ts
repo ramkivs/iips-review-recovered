@@ -36,6 +36,7 @@ import {
   GATE_REVISION,
   GATE_ROLES,
   OBSERVATION_FLOORS,
+  OBSERVATION_RULES,
   e06Shortfalls,
   type ObservationFloor,
   RESIDUAL_TREATMENTS,
@@ -516,4 +517,59 @@ test('E-06 — the live gate still reports E-06 as the sole blocker on every eng
   for (const engine of gate.engines) {
     assert.deepEqual(engine.blocking, ['E-06'], `${engine.engineId} blocked by ${engine.blocking.join(', ')}`);
   }
+});
+
+/* ------------------------------------------------------------------ */
+/* 10. No distinct-issuer requirement exists (PA-W11-VER-02 review)    */
+/* ------------------------------------------------------------------ */
+
+test('E-06 — no distinct-issuer minimum is imposed by the gate', () => {
+  /* The 12-observation floor is a count of OBSERVATIONS. A recurring misreading — that it means
+   * 12 issuers, or that the window's arithmetic consequence (>= 6 issuers over a two-period window)
+   * is a gate rule — has been corrected in the specification rationale, the instrument and the
+   * tracker. This test pins the property so the misreading cannot return silently: a set built from
+   * a SINGLE issuer, with 12 observations, satisfies every E-06 rule. */
+  const singleIssuer = {
+    ...satisfiedObservations(),
+    realIssuerObservations: 12,
+  };
+  assert.deepEqual(
+    e06Shortfalls('sector.hospitality', hospitalityFloor(), singleIssuer),
+    [],
+    'one issuer with 12 governed observations must satisfy E-06 — no issuer count is imposed',
+  );
+});
+
+test('E-06 — the gate exposes no issuer-count field to enforce even if one were wanted', () => {
+  /* The absence is structural, not an oversight in one function: neither the machine-readable floor
+   * nor the state shape carries a distinct-issuer counter. */
+  for (const floor of OBSERVATION_FLOORS) {
+    const keys = Object.keys(floor);
+    assert.equal(
+      keys.some((key) => /issuer/i.test(key) && !/observations/i.test(key)),
+      false,
+      `${floor.engineId} carries an issuer-count field (${keys.join(', ')})`,
+    );
+  }
+});
+
+test('E-06 — the specification states no issuer count, and says so where it could be misread', () => {
+  /* The §5.2 column header is the authoritative unit. The rationale paragraph used to read
+   * "Twelve issuers", which is where the misreading originated; it must not come back. */
+  const spec = readFileSync(resolve(REPO, 'docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md'), 'utf8');
+  assert.match(spec, /Minimum real-issuer observations/, 'the §5.2 column header must name observations');
+  /* The phrase survives only inside the correction that quotes it. Assert it appears no more often
+   * than in that one quoted mention, so a reinstated *assertion* still fails. */
+  const mentions = spec.match(/Twelve issuers across two fiscal years/g) ?? [];
+  assert.ok(
+    mentions.length <= 1,
+    `the "Twelve issuers" rationale must not be asserted again (found ${mentions.length} mentions)`,
+  );
+  assert.match(spec, /The floor is a count of observations, not of issuers/, 'the correction must remain stated');
+});
+
+test('E-06 — the rules state the absence explicitly, so it is documented and not merely untested', () => {
+  const rule = OBSERVATION_RULES.find((entry) => /distinct issuer/i.test(entry));
+  assert.ok(rule !== undefined, 'OBSERVATION_RULES must state the no-distinct-issuer position');
+  assert.match(rule!, /No minimum distinct-issuer count is imposed/);
 });
