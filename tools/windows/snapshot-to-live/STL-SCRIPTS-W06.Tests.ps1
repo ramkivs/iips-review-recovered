@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Twelve static W06 contract tests, all derived from the actual W06 script source. This file is
+  Seventeen static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (12 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -306,5 +306,48 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (12 static tests
     $text | Should -Match '\$result = ''BLOCKED''' -Because 'a coverage shortfall is a blocked state'
     $text | Should -Match '-not \$coverageApplicable -and \$result -eq ''PASS''' -Because 'PASS is downgraded to BLOCKED when coverage is short'
     $text | Should -Match '12-d6-install-accepted-roster' -Because 'the diagnostic names the exact remediation'
+  }
+
+  It 'W06-17: every value serialised into w06-observation-summary.json is ASSIGNED before the summary is written' {
+    # 2026-12-10: STL-04-W06-20261210T111300Z published inScopeRows, identityResolvedInScope,
+    # identityCoverageApplicable and servedIdentityDataset as null. The checks and the PASS verdict
+    # were correct; the evidence record was not, because the applicability block that assigns those
+    # four values was written AFTER the summary document had already been serialised. The script has
+    # no Set-StrictMode, so reading an undefined variable yields $null instead of throwing.
+    #
+    # This is an ORDERING contract, not a content contract: the summary keys are pinned earlier
+    # (W06-16). Here the source is split at the summary-document construction, and each value it
+    # serialises must have a definition line BEFORE that split.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $lines = @(Get-Content -LiteralPath $w06)
+    $writeIndex = -1
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+      if ($lines[$i] -match 'Write-StlUtf8NoBom.*w06-observation-summary\.json') { $writeIndex = $i; break }
+    }
+    $writeIndex | Should -BeGreaterThan 0 -Because 'the summary is written exactly once, by name'
+    $before = ($lines[0..($writeIndex - 1)]) -join [Environment]::NewLine
+
+    foreach ($assignment in @(
+      '\$inScopeRows = \$rows\.Count',
+      '\$resolvedInScope = \$resolvedRows\.Count',
+      '\$coverageApplicable = ',
+      '\$servedIdentityDataset = \[pscustomobject\]@\{',
+      '\$excludedCount = 0',
+      '\$callsMade = 0'
+    )) {
+      $before | Should -Match $assignment -Because ('the summary serialises this value, so it must be assigned before the write (' + $assignment + ')')
+    }
+
+    # The dependency the moved block introduces must also precede it: $resolvedRows derives from $rows.
+    $resolvedIdx = -1; $rowsIdx = -1
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+      if ($resolvedIdx -lt 0 -and $lines[$i] -match '^\s+\$resolvedRows = @\(\$rows') { $resolvedIdx = $i }
+      if ($rowsIdx -lt 0 -and $lines[$i] -match '^\s+\$rows = New-Object') { $rowsIdx = $i }
+    }
+    $resolvedIdx | Should -BeGreaterThan $rowsIdx -Because '$resolvedRows projects $rows and cannot be defined before it'
+    $resolvedIdx | Should -BeLessThan $writeIndex -Because '$resolvedRows feeds inScopeRows, which is serialised'
+
+    # And the definition must not be duplicated: a second copy after the write would reintroduce drift.
+    ([regex]::Matches($before, '\$resolvedRows = @\(\$rows')).Count | Should -Be 1 -Because '$resolvedRows is defined exactly once, before the write'
   }
 }
