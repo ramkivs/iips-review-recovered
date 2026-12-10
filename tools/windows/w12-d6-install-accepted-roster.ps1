@@ -62,14 +62,21 @@ $AcceptedPins = @{
   'listing-map.json'       = '5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2'
   'corporate-actions.json' = 'd6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd'
 }
+# Re-pinned 2026-12-10 for the ASKAUTOLTD symbol-variant correction: the composed ASK BSE listing now
+# also declares `symbolVariants: ["ASKAUTOLTD"]`, so only the listing-map pin moves. The roster and the
+# corporate-action bytes are unchanged from the previous pin, which is the point — see
+# docs/integration/W06-1-OF-65-SYMBOL-VARIANT-CORRECTION-2026-12-10.md.
 $ComposedPins = @{
   'eligible-roster.json'   = '2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b'
-  'listing-map.json'       = '67b9c1d43133e579d183266b73696667c5b79ca42a6f99212b4eb8f5b678541f'
+  'listing-map.json'       = '82e15193e1a03581d14147629bf23adf77652761e4419e351c83f599a5bd29be'
   'corporate-actions.json' = 'd6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd'
 }
+# The published digests are the provisioner's own output for this source leaf and are what the preflight
+# in step 4 is checked against. Only listing-map.json moves; the roster and corporate-action digests are
+# identical to the pre-correction values.
 $PublishedPins = @{
   'eligible-roster.json'   = 'e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310'
-  'listing-map.json'       = '7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0'
+  'listing-map.json'       = 'd387bc81d354a4200023d33b96dc1f3f27a2b69dbb269b07690356468940546b'
   'corporate-actions.json' = '1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a'
 }
 $Files = @('eligible-roster.json', 'listing-map.json', 'corporate-actions.json')
@@ -301,7 +308,14 @@ $composedMap = Get-Content -LiteralPath (Join-Path $ComposedDir 'listing-map.jso
 if ($composedMap.entries.Count -ne 66) { Stop-D6 ("the composed listing map holds " + $composedMap.entries.Count + ' listings; 66 were expected (65 NSE + ASK BSE)') }
 $bse = @($composedMap.entries | Where-Object { $_.listingId -eq 'IN:BSE:544022:B:EQUITY' })
 if ($bse.Count -ne 1) { Stop-D6 'the composed set does not carry exactly one IN:BSE:544022:B:EQUITY entry' }
-Write-Host '  OK  composed set: 65 issuers / 65 securities / 66 listings, ASK BSE listing present'
+# The W06 1-of-65 correction: the BSE scrip listing must declare the broker's NSE trading symbol as a
+# symbol variant, or an observation carrying exchange BSE + symbol ASKAUTOLTD is refused on spelling.
+if ($bse[0].symbol -ne '544022') { Stop-D6 ('the ASK BSE listing symbol is ' + $bse[0].symbol + '; the governed scrip code 544022 must not be rewritten') }
+$askVariants = @($bse[0].symbolVariants)
+if (($askVariants.Count -ne 1) -or ($askVariants[0] -ne 'ASKAUTOLTD')) {
+  Stop-D6 ('the ASK BSE listing must declare exactly symbolVariants ["ASKAUTOLTD"]; found ' + ($askVariants | ConvertTo-Json -Compress))
+}
+Write-Host '  OK  composed set: 65 issuers / 65 securities / 66 listings, ASK BSE listing present with the ASKAUTOLTD symbol variant'
 
 # ---------------------------------------------------------------- 4. preflight
 Write-Step '4. Preflight (writes nothing to the governed directory)'

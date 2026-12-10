@@ -44,7 +44,18 @@ export const ASK_BSE_ENTRY = {
   sourceRef:
     'ASK Automotive — owner-confirmed BSE listing (scrip 544022, group B), effective 2023-11-15 as supplied by the owner. ' +
     'No repository source record establishes the scrip: the IN:BSE:544022:EQ:EQUITY value in the W06 handoff suite is a synthetic ' +
-    'offline fixture, not a Dhan capture, and the broker export records ASK as NSE only.',
+    'offline fixture, not a Dhan capture, and the broker export records ASK as NSE only. ' +
+    'The `symbolVariants` declaration below is the owner-authorized SYMBOL alias for the same listing: the BSE record ' +
+    'identifies the scrip as 544022, while the broker reports the NSE trading symbol ASKAUTOLTD, so an observation carrying ' +
+    '`exchange: BSE` and `symbol: ASKAUTOLTD` would otherwise be refused on symbol spelling alone.',
+  /*
+   * The broker reports the NSE trading symbol, the BSE listing's governed symbol is the scrip code. This
+   * declaration is the symbol counterpart of the ODR-D5 `seriesVariants: ["B"]` on the NSE EQ listing: it
+   * widens matching for this ONE listing, along a value the owner declares, and the resolver consults it
+   * only when the exact symbol matched nothing and exactly one candidate declares it. The governed symbol
+   * `544022` is never rewritten — it is BSE's own record of the scrip.
+   */
+  symbolVariants: ['ASKAUTOLTD'],
 } as const;
 
 export interface AskBseCorrection {

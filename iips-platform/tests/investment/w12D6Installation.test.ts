@@ -38,7 +38,21 @@ const PUBLISHED = {
   'corporate-actions.json': '1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a',
 } as const;
 
-const COMPOSED_MAP = '67b9c1d43133e579d183266b73696667c5b79ca42a6f99212b4eb8f5b678541f';
+/**
+ * The composed listing-map digest as the 2026-12-07 D6 record sealed it, and as the runbook pins it TODAY.
+ *
+ * They are deliberately different. The 2026-12-10 ASKAUTOLTD symbol-variant correction adds
+ * `"symbolVariants": ["ASKAUTOLTD"]` to the composed ASK BSE listing, which changes the composed
+ * listing-map bytes and nothing else — the accepted input pins and the composed roster /
+ * corporate-action pins are untouched, and so is every historical record below. Never rewrite the
+ * historical constant to match; the two must stay distinguishable, because `00-reconciliation.json`
+ * describes what was sealed on 2026-12-07 and the runbook describes what must be installed now.
+ */
+const COMPOSED_MAP_SEALED_2026_12_07 = '67b9c1d43133e579d183266b73696667c5b79ca42a6f99212b4eb8f5b678541f';
+/** What the runbook pins TODAY: the sealed composition plus the ASKAUTOLTD symbol variant. */
+const COMPOSED_MAP_CURRENT = '82e15193e1a03581d14147629bf23adf77652761e4419e351c83f599a5bd29be';
+/** The provisioner's listing-map output for the current composed leaf (roster/corp-actions unchanged). */
+const PUBLISHED_MAP_CURRENT = 'd387bc81d354a4200023d33b96dc1f3f27a2b69dbb269b07690356468940546b';
 
 function readJson<T>(path: string): T {
   // Operator-supplied PowerShell reports carry a UTF-8 BOM; the bytes are kept verbatim on disk, the BOM is
@@ -86,7 +100,7 @@ describe('W12 D6 — reconciliation ruling', () => {
     assert.equal(recon.composition.appendedEntry.listingId, 'IN:BSE:544022:B:EQUITY');
     assert.equal(recon.composition.composedPins['eligible-roster.json']?.sha256, ACCEPTED['eligible-roster.json']);
     assert.equal(recon.composition.composedPins['corporate-actions.json']?.sha256, ACCEPTED['corporate-actions.json']);
-    assert.equal(recon.composition.composedPins['listing-map.json']?.sha256, COMPOSED_MAP);
+    assert.equal(recon.composition.composedPins['listing-map.json']?.sha256, COMPOSED_MAP_SEALED_2026_12_07);
   });
 
   test('carries fail-closed stop conditions', () => {
@@ -161,9 +175,31 @@ describe('W12 D6 — runbook uses only the CLI it documents', () => {
   });
 
   test('pins every accepted, composed and published digest it asserts', () => {
-    for (const digest of [...Object.values(ACCEPTED), COMPOSED_MAP, ...Object.values(PUBLISHED)]) {
+    const currentPublished = { ...PUBLISHED, 'listing-map.json': PUBLISHED_MAP_CURRENT };
+    for (const digest of [...Object.values(ACCEPTED), COMPOSED_MAP_CURRENT, ...Object.values(currentPublished)]) {
       assert.ok(script.includes(digest), `the runbook pins ${digest}`);
     }
+  });
+
+  test('the symbol-variant correction moved ONLY the listing map — the accepted bytes are still pinned', () => {
+    // The safeguard this correction must not break: the accepted IPD input pins are immutable.
+    for (const digest of Object.values(ACCEPTED)) {
+      assert.ok(script.includes(digest), `the accepted pin ${digest} is still asserted`);
+    }
+    // The composed roster and corporate actions are the accepted bytes, unchanged.
+    assert.ok(script.includes(ACCEPTED['eligible-roster.json']));
+    assert.ok(script.includes(ACCEPTED['corporate-actions.json']));
+    assert.ok(script.includes(PUBLISHED['eligible-roster.json']), 'the published roster digest is untouched');
+    assert.ok(script.includes(PUBLISHED['corporate-actions.json']));
+    // And the superseded composed digest is NOT what the runbook asserts any more.
+    assert.equal(script.includes(COMPOSED_MAP_SEALED_2026_12_07), false);
+  });
+
+  test('the composed ASK BSE listing is asserted to carry the declared symbol variant', () => {
+    assert.match(script, /symbolVariants/);
+    assert.ok(script.includes("ne 'ASKAUTOLTD'"), 'the runbook fails a composed set whose alias is not ASKAUTOLTD');
+    assert.ok(script.includes("ne '544022'"), 'the runbook fails a composed set that rewrote the scrip code');
+    assert.ok(script.includes('must not be rewritten'));
   });
 
   test('backs up before publishing and offers a verified rollback', () => {
@@ -182,6 +218,11 @@ describe('W12 D6 — semantic verifier and evidence bundle', () => {
     assert.match(verifier, /listings: 66/);
     assert.match(verifier, /cinKeyed: 64/);
     assert.match(verifier, /askBseEffectiveFrom: '2023-11-15'/);
+    // The symbol-variant correction must be verified after installation, not merely composed.
+    assert.match(verifier, /ask-bse-symbol-variant-declared/);
+    assert.match(verifier, /symbol-variants-declared-on-one-listing/);
+    // And the exact W06 row shape (broker symbol + observed BSE venue) must resolve in the verifier.
+    assert.match(verifier, /ask-bse-broker-symbol-resolves/);
   });
 
   test('the evidence bundle matches its own SHA256SUMS.txt', () => {

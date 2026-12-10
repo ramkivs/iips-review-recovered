@@ -125,6 +125,23 @@ export function verifyInstalledIdentityDir(identityDir: string): VerificationRes
 
   const bse = askListings.find((entry) => entry.listingId === D6_EXPECTED.askBseListingId);
   push('ask-bse-listing-present', bse !== undefined, `listing ${D6_EXPECTED.askBseListingId} ${bse === undefined ? 'MISSING' : 'present'}`);
+  /*
+   * The W06 1-of-65 correction. The broker reports ASK under the NSE trading symbol while the D114
+   * identity carries BSE, so the BSE listing declares that symbol as an alias. The governed scrip
+   * symbol `544022` is BSE's own record and is asserted UNCHANGED immediately below — the declaration
+   * adds an accepted spelling, it never rewrites the venue's identifier.
+   */
+  push(
+    'ask-bse-symbol-variant-declared',
+    bse !== undefined
+      && Array.isArray(bse.symbolVariants)
+      && bse.symbolVariants.length === 1
+      && bse.symbolVariants[0] === 'ASKAUTOLTD',
+    bse === undefined ? 'not assessable: listing absent' : `symbolVariants ${JSON.stringify(bse.symbolVariants ?? null)}`,
+  );
+  const aliasCount = listings.filter((entry) => entry.symbolVariants !== undefined).length;
+  push('symbol-variants-declared-on-one-listing', aliasCount === 1, aliasCount === 1 ? 'exactly one listing declares a symbol variant' : `${aliasCount} listings declare symbolVariants`);
+
   push(
     'ask-bse-listing-fields',
     bse !== undefined
@@ -151,6 +168,12 @@ export function verifyInstalledIdentityDir(identityDir: string): VerificationRes
       input: { observationId: 'ask-bse', source: 'HOLDING', isin: D6_EXPECTED.askIsin, symbol: '544022', exchange: 'BSE', series: 'B', cin: 'L34300DL1988PLC030342', companyIdHint: null },
     },
     {
+      // The exact W06 failure shape: the broker's symbol, on the BSE venue the D114 identity names.
+      name: 'ask-bse-broker-symbol-resolves',
+      expected: D6_EXPECTED.askBseListingId,
+      input: { observationId: 'ask-bse-broker-symbol', source: 'HOLDING', isin: D6_EXPECTED.askIsin, symbol: 'ASKAUTOLTD', exchange: 'BSE', series: 'B', cin: 'L34300DL1988PLC030342', companyIdHint: null },
+    },
+    {
       name: 'ask-nse-broker-variant-resolves',
       expected: D6_EXPECTED.askNseListingId,
       input: { observationId: 'ask-nse-variant', source: 'HOLDING', isin: D6_EXPECTED.askIsin, symbol: 'ASKAUTOLTD', exchange: 'NSE', series: 'B', cin: 'L34300DL1988PLC030342', companyIdHint: null },
@@ -167,7 +190,7 @@ export function verifyInstalledIdentityDir(identityDir: string): VerificationRes
     push(
       observation.name,
       resolution.state === 'RESOLVED' && resolution.listingId === observation.expected,
-      `state ${resolution.state}, listing ${String(resolution.listingId)}, variant ${String(resolution.seriesVariantUsed ?? '-')}`,
+      `state ${resolution.state}, listing ${String(resolution.listingId)}, seriesVariant ${String(resolution.seriesVariantUsed ?? '-')}, symbolVariant ${String(resolution.symbolVariantUsed ?? '-')}`,
     );
   }
 
