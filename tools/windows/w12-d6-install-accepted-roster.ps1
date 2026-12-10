@@ -355,8 +355,16 @@ $preflightArgs = 'src/investment/cli/provision-identity.ts --preflight --source 
 Invoke-Cli $preflightArgs
 $preflight = Get-Content -LiteralPath (Join-Path $Evidence '03-preflight.json') -Raw | ConvertFrom-Json
 if (@($preflight.refusals).Count -ne 0) { Stop-D6 ('the preflight refused: ' + ($preflight.refusals | ConvertTo-Json -Depth 6)) }
-if ($preflight.merge.issuers -ne 65 -or $preflight.merge.securities -ne 65 -or $preflight.merge.listings -ne 66) {
-  Stop-D6 ('the merged candidate is not 65/65/66: ' + ($preflight.merge | ConvertTo-Json -Depth 6))
+# The counts live under merge.counts (the flat merge.issuers this once read does not exist). Reading a
+# missing property under Set-StrictMode -Version Latest throws a PropertyNotFoundException, which is an
+# uncaught terminating error: the run died HERE, immediately after the preflight printed PASS, with no
+# "STOP:" line and no decision ever made about the candidate. Nothing was published.
+$mergeCounts = $preflight.merge.counts
+if ($null -eq $mergeCounts) {
+  Stop-D6 ('the preflight report carries no merge.counts; cannot check the merged candidate shape: ' + ($preflight.merge | ConvertTo-Json -Depth 6))
+}
+if ($mergeCounts.issuers -ne 65 -or $mergeCounts.securities -ne 65 -or $mergeCounts.listings -ne 66) {
+  Stop-D6 ('the merged candidate is not 65/65/66: ' + ($mergeCounts | ConvertTo-Json -Depth 6))
 }
 foreach ($file in @($preflight.plan.files)) {
   $expected = $PublishedPins[$file.fileName]

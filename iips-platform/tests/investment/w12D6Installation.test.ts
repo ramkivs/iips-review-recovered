@@ -229,6 +229,23 @@ describe('W12 D6 — runbook uses only the CLI it documents', () => {
     assert.match(preflight, /\$IpdRoot\s*=\s*'H:\\IIPS\\iips-production-market-data'/, 'agrees with the preflight tool');
   });
 
+  test('reads only report fields that exist, so StrictMode cannot kill the run', () => {
+    /*
+     * Regression: step 4 read `$preflight.merge.issuers`, but the CLI report nests those counts under
+     * `merge.counts`. Under Set-StrictMode -Version Latest a missing property throws
+     * PropertyNotFoundException — an UNCAUGHT terminating error. On the host the whole run died there,
+     * immediately after the preflight printed PASS, with no "STOP:" line and no step 5, which reads
+     * exactly like a silent refusal. Nothing was published.
+     */
+    assert.doesNotMatch(script, /\$preflight\.merge\.(issuers|securities|listings)\b/);
+    assert.match(script, /\$mergeCounts = \$preflight\.merge\.counts/);
+    assert.match(script, /\$mergeCounts\.issuers -ne 65/);
+    // The strict-mode rule is explicit, so a future edit cannot quietly rely on non-strict behaviour.
+    assert.match(script, /Set-StrictMode -Version Latest/);
+    // And the nested field is guarded before use rather than dereferenced optimistically.
+    assert.match(script, /if \(\$null -eq \$mergeCounts\)/);
+  });
+
   test('the composed ASK BSE listing is asserted to carry the declared symbol variant', () => {
     assert.match(script, /symbolVariants/);
     assert.ok(script.includes("ne 'ASKAUTOLTD'"), 'the runbook fails a composed set whose alias is not ASKAUTOLTD');
