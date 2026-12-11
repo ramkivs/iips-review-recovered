@@ -130,7 +130,26 @@ export type ExternalArchiveCode =
   | 'RIGHTS_ACQUISITION_METHOD_INVALID'
   /* metadata */
   | 'METADATA_INCOMPLETE'
-  | 'LOCATOR_MISSING';
+  | 'LOCATOR_MISSING'
+  /* archive-tree layout, raised by the operator-facing walk in `scripts/w11-ev-register-external.ts`.
+   *
+   * These describe the *folder tree* rather than a reference or its bytes: a slot with no file, a slot with two,
+   * a folder named for a document kind the contract does not govern, a fiscal-year folder that is not a fiscal
+   * year. They were emitted for two revisions while absent from this union, which cost nothing only because no
+   * `tsc` run typechecked `scripts/`; the moment `include` was widened they became a compile error. Listing them
+   * here makes the vocabulary closed in fact as well as in name — a walker cannot invent a code that the rest of
+   * the system has never heard of.
+   *
+   * `UNREGISTERED_DOCUMENT` belongs to the same walk: it is what `--verify` reports for a file on disk that the
+   * recorded footprint does not mention, which is the difference between "the archive grew" and "the archive
+   * still matches what we registered". */
+  | 'DOC_FOLDER_EMPTY'
+  | 'DOC_SLOT_AMBIGUOUS'
+  | 'DOC_TYPE_UNRECOGNISED'
+  | 'FY_FOLDER_EMPTY'
+  | 'FY_FOLDER_UNRECOGNISED'
+  | 'NOT_A_PDF'
+  | 'UNREGISTERED_DOCUMENT';
 
 export type ExternalArchiveSeverity = 'REJECT' | 'WARN';
 

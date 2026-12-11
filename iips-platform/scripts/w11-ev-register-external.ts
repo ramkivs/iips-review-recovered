@@ -52,6 +52,7 @@ import {
   resolveExternalArchiveRoot,
   verifyExternalArchiveDocument,
   type DocumentKind,
+  type ExternalArchiveCode,
   type ExternalArchiveReference,
 } from '../src/qualification/observations';
 import type { SourceRightsDeclaration } from '../src/investment/fundamentals/manifest';
@@ -99,7 +100,7 @@ interface Candidate {
 
 interface Refusal {
   readonly path: string;
-  readonly code: string;
+  readonly code: ExternalArchiveCode;
   readonly detail: string;
 }
 
