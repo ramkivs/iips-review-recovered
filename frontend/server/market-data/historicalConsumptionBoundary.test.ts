@@ -5,12 +5,16 @@
  * @vitest-environment node
  */
 import { describe, expect, it } from 'vitest';
+import http from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { computeEquiCoreResponseDigest, EQUICORE_CONTRACT_VERSION } from './equicoreTransport';
 import {
   buildHistoricalPriceEvidenceFromConsumption,
   consumeHistoricalSeries,
 } from './historicalConsumptionBoundary';
 import { validateHistoricalPriceEvidence } from '../reports/historicalEvidence';
+import { resolveIpdMarketDataTransportConfig } from './dhanMarketDataTransport';
+import { pinnedIpdDailyResult } from './pinnedIpdHistorical.fixture';
 
 const TOKEN = 'synthetic-boundary-token';
 const EQUICORE_URL = 'http://127.0.0.1:8614';
@@ -27,6 +31,110 @@ function signedResponse(payload: Record<string, unknown>, status = 200): Respons
 }
 
 describe('historicalConsumptionBoundary — source selection & D-4.2 non-fallback/non-blending', () => {
+  it.each([true, false, undefined])('fails closed on Dhan v1 report evidence when isAdjusted is %s', (isAdjusted) => {
+    const consumed = {
+      source: 'DHAN_D02_OHLCV', companyId: 'COMP:INFY', securityId: 'ISIN:INE009A01021:EQ',
+      isin: 'INE009A01021', series: 'EQ', exchange: 'NSE', exchangeSegment: 'NSE_EQ', frequency: '1D',
+      requestedFromDate: '2026-11-25', requestedToDate: '2026-11-27', returnedCandleCount: 1,
+      coverageClaim: null, providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
+      adjustmentBasis: 'UNKNOWN_UNVERIFIED', freshness: 'SNAPSHOT', upstreamIdentityEcho: { securityId: 'UNKNOWN', exchangeSegment: 'UNKNOWN' },
+      candles: [{ candleStart: '2026-11-25T00:00:00.000Z', candleEnd: '2026-11-26T00:00:00.000Z', interval: '1d', open: 100, high: 110, low: 90, close: 105, volume: 0, ...(isAdjusted === undefined ? {} : { isAdjusted }) }],
+      dailyFreshness: { state: 'UNKNOWN', value: null }, dailyCompleteness: { state: 'UNKNOWN', value: null }, latestCompletedSession: { state: 'UNKNOWN', value: null }, dailyPublication: { state: 'UNKNOWN', value: null },
+      freshnessStatus: null, freshnessStatusFailure: { code: 'UNAVAILABLE', message: 'synthetic failed lookup' }, blended: false, fallbackAttempted: false,
+    };
+    expect(() => buildHistoricalPriceEvidenceFromConsumption(consumed as never, '2026-12-11T00:00:00.000Z')).toThrow(/unknown\/unverified/);
+  });
+
+  it('consumes a synthetic Dhan daily result without promoting stale/suppressed series or failed domain freshness', async () => {
+    const result = {
+      candles: [
+        { candleStart: '2026-11-25T00:00:00.000Z', candleEnd: '2026-11-26T00:00:00.000Z', interval: '1d', open: 100, high: 110, low: 95, close: 105, volume: 0, isAdjusted: false },
+        { candleStart: '2026-11-27T00:00:00.000Z', candleEnd: '2026-11-28T00:00:00.000Z', interval: '1d', open: 105, high: 112, low: 103, close: 108, volume: 17, isAdjusted: false },
+      ],
+      returnedCandleCount: 2,
+      dailyFreshness: [
+        { quality: 'UNAVAILABLE', ageSeconds: null, nominalThresholdSeconds: 86400, staleConcessionActive: false, suppressExecution: true },
+        { quality: 'STALE', ageSeconds: 90000, nominalThresholdSeconds: 86400, staleConcessionActive: true, suppressExecution: true },
+      ],
+      dailyCompleteness: { requestedFromDate: '2026-11-25', requestedToDate: '2026-11-27', calendarVersion: null, exchange: 'NSE', calendarCoversWindow: true, expectedSessionCount: 3, returnedCandleCount: 2, missingDates: ['2026-11-26'], duplicateDates: [], unexpectedDates: [], unresolvedDates: [], malformedTimestamps: [], complete: false, findings: [{ date: '2026-11-25', presence: 'PRESENT', calendarCovered: true, calendarStatus: 'OPEN' }, { date: '2026-11-26', presence: 'ABSENT', calendarCovered: true, calendarStatus: 'OPEN' }, { date: '2026-11-27', presence: 'PRESENT', calendarCovered: true, calendarStatus: 'OPEN' }], basis: 'INCOMPLETE_MISSING_SESSIONS' },
+      latestCompletedSession: { asOfDate: '2026-11-27', latestCompletedSessionDate: null, barPresent: false, outcome: 'LATEST_SESSION_UNRESOLVED', calendarVersion: null },
+      dailyPublication: [
+        { date: '2026-11-25', state: 'PUBLISHED', secondsSinceSessionClose: 10, publicationToleranceSeconds: 21600, derivation: 'EXCHANGE_SESSION_CLOSE_PLUS_DECLARED_TOLERANCE', vendorPublicationInstantDeclared: false },
+        { date: '2026-11-27', state: 'UNRESOLVED', secondsSinceSessionClose: null, publicationToleranceSeconds: 21600, derivation: 'EXCHANGE_SESSION_CLOSE_PLUS_DECLARED_TOLERANCE', vendorPublicationInstantDeclared: false },
+      ],
+    };
+    const server = http.createServer((req, res) => {
+      if (req.url?.startsWith('/v1/historical')) {
+        const body = JSON.stringify({ ok: true, result });
+        res.writeHead(200, { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) });
+        res.end(body);
+      } else {
+        // Simulate only a failed D02 domain-freshness read; no vendor or external call.
+        req.socket.destroy();
+      }
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = (server.address() as AddressInfo).port;
+      const ipdTransport = resolveIpdMarketDataTransportConfig({
+        IIPS_MARKET_DATA_BASE_URL: `http://127.0.0.1:${port}`,
+        IIPS_MARKET_DATA_TRANSPORT_TOKEN: 'synthetic-boundary-token',
+      });
+      expect(ipdTransport.ok).toBe(true);
+      const outcome = await consumeHistoricalSeries({
+        source: 'DHAN_D02_OHLCV', companyId: 'EQ_INFY_IN', securityId: 'ISIN:INE009A01021:EQ',
+        exchangeSegment: 'NSE_EQ', interval: '1D', fromDate: '2026-11-25', toDate: '2026-11-27',
+      }, { ipdTransport: ipdTransport as never });
+      expect(outcome.ok).toBe(true);
+      if (!outcome.ok || outcome.data.source !== 'DHAN_D02_OHLCV') return;
+      expect(outcome.data).toMatchObject({
+        source: 'DHAN_D02_OHLCV', adjustmentBasis: 'UNKNOWN_UNVERIFIED', freshness: 'SNAPSHOT',
+        requestedFromDate: '2026-11-25', requestedToDate: '2026-11-27', returnedCandleCount: 2,
+        candles: [{ close: 105, volume: 0, isAdjusted: false }, { close: 108, volume: 17 }],
+        dailyFreshness: { state: 'PRESENT', value: result.dailyFreshness },
+        dailyCompleteness: { state: 'PRESENT', value: result.dailyCompleteness },
+        freshnessStatus: null, blended: false, fallbackAttempted: false,
+        upstreamIdentityEcho: { securityId: 'UNKNOWN', exchangeSegment: 'UNKNOWN' },
+      });
+      expect(outcome.data.freshnessStatusFailure).not.toBeNull();
+      expect(outcome.data.dailyFreshness.value).toEqual(result.dailyFreshness);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
+  it('consumes actual pinned-IPD normalizer output through the historical boundary with exchange-bound assessments', async () => {
+    const normalized = pinnedIpdDailyResult(['2025-11-27', '2025-11-28'], true, 'NSE');
+    const server = http.createServer((req, res) => {
+      if (req.url?.startsWith('/v1/historical')) {
+        const body = JSON.stringify({ ok: true, result: normalized });
+        res.writeHead(200, { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) });
+        res.end(body);
+      } else {
+        req.socket.destroy();
+      }
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = (server.address() as AddressInfo).port;
+      const ipdTransport = resolveIpdMarketDataTransportConfig({
+        IIPS_MARKET_DATA_BASE_URL: `http://127.0.0.1:${port}`,
+        IIPS_MARKET_DATA_TRANSPORT_TOKEN: 'synthetic-boundary-token',
+      });
+      const outcome = await consumeHistoricalSeries({
+        source: 'DHAN_D02_OHLCV', companyId: 'SYNTHETIC:COMPANY', securityId: 'ISIN:INE009A01021:EQ',
+        exchangeSegment: 'NSE_EQ', interval: '1D', fromDate: '2025-11-27', toDate: '2025-11-28',
+      }, { ipdTransport: ipdTransport as never });
+      expect(outcome.ok).toBe(true);
+      if (!outcome.ok || outcome.data.source !== 'DHAN_D02_OHLCV') return;
+      expect(outcome.data.candles).toHaveLength(2);
+      expect(outcome.data.dailyCompleteness).toMatchObject({ state: 'PRESENT', value: { exchange: 'NSE', complete: true } });
+      expect(outcome.data.dailyPublication).toMatchObject({ state: 'PRESENT', value: [{ date: '2025-11-27' }, { date: '2025-11-28' }] });
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
   it('requires an explicit source and rejects unknown sources without querying either backend', async () => {
     let called = false;
     const fetchSpy: typeof fetch = () => {
