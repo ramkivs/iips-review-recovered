@@ -178,3 +178,60 @@ Item 1 blocks 2, 3 and 4. Nothing in W12 can be accepted while the measurement i
 | `RATE_LIMITED` / HTTP 429 per-row bodies | per-row `quote-response.json` under the 04-W06 package | ACTUAL |
 | Gate arithmetic; absence of an `N/U` path | `frontend/server/investment/w20MonetaryCoverageGate.ts` @ `ef43f55e` | SOURCE (read this pass) |
 | 18/18 V1–V18; 17/17 V19–V24 | test files | SYNTHETIC — not coverage evidence |
+
+---
+
+## 6. Addendum — `STL-04-W06-20261211T092952Z` (recorded 2026-12-11, after this record's figures)
+
+This record's headline figures (§1.1: 33 valued, ₹226,402.05, 47.22 %, `observedTotalIsPartial: true`)
+come from `STL-08-W13-20261211T051058Z` and are **unchanged and still the last W13 valuation**. A newer
+**W06 measurement** now exists and it changes the picture on identity coverage and moves it *backwards*
+on measurement volume. It is recorded here because leaving it out would be selective.
+
+| | `STL-04-W06-20261211T050537Z` (§1.1 source) | `STL-04-W06-20261211T092952Z` (this run) |
+|---|---|---|
+| Result | PASS | PASS, `FailedChecks {}`, `ManifestVerifyOk true` |
+| In-scope rows | 65 | 65 |
+| Identities resolved | 65 | **65** |
+| Data calls | 130 | **130** (`calls == 2 × attempted`, boundary exact) |
+| Pacing | none (burst) | 20 identities / 60 000 ms, 4 windows, **149 091 ms** waited |
+| `COVERAGE_GOOD` | 33 | **28** |
+| `COVERAGE_UNKNOWN` | 32 | **37** |
+| Rows refused `RATE_LIMITED` | 32 | **35** |
+| Rows `NOT_CONFIGURED` | 0 | **0** |
+| Other quote errors | 0 | **2** |
+| Served roster / listing map | ASK correction **absent** (one row 1-of-65 short) | `86b717c0…` / `14d87cbd…`, 65 issuers / 65 securities / 66 listings — **correction present, 65/65** |
+
+Two facts follow, and they pull in opposite directions:
+
+1. **Identity coverage is now complete.** The ASK/BSE row resolves. The 64/65 → 65/65 blocker is
+   closed, and the cause was a different checkout serving port 8787 (resolver `e98f5c42`, one commit
+   before the fix), not data and not the roster.
+2. **Measurement coverage got worse, not better.** Slowing the request rate did **not** raise the
+   count of answered positions: 28 < 33. The run spent 130 calls and 149 seconds of deliberate waiting
+   to obtain 28 answers. The vendor refused from the 29th contact in that run.
+
+**Therefore the Dec-6-era route "insert a delay between requests" is falsified as a complete fix.**
+Pacing is necessary (it removed the within-second burst) and insufficient (it does not bound a
+per-run contact budget). The observed behaviour is consistent with a budget that refusals also
+consume: refused calls are not free, so issuing 65 calls into a throttled endpoint leaves less for
+the next attempt, not more.
+
+A refusal budget (`-MaxRefusedQuotes`, default 3) is now in step 04 so a refused call is not paid for
+repeatedly — see runbook `05-W06.md` §9. It does **not** close item 1; it prevents item 1 from being
+made worse. What remains true:
+
+- **W12 is still PARTIALLY COMPLETE — NOT ACCEPTED.** A12, A13, A14 outstanding.
+- **W06 is still IN PROGRESS / NOT COMPLETE / NOT ACCEPTED.** Its best measured run is 33/65; the
+  newest is 28/65. Neither is a complete 65-position measurement.
+- **θM remains `UNESTABLISHED`; W20 remains `BLOCKED`.** `unknownInE` is 37 on this run, not 32.
+- **47.22 % remains a labelled partial numerator, not a coverage ratio**, and must not be updated
+  from this run: no W13 valuation has yet consumed these observations.
+
+### 6.1 Provenance
+
+| Figure | Source | Class |
+|---|---|---|
+| 65/65 resolved; 130 calls; 28 `COVERAGE_GOOD` / 37 `COVERAGE_UNKNOWN`; 35 `RATE_LIMITED`, 0 `NOT_CONFIGURED`, 2 other; roster `86b717c0…`, listing map `14d87cbd…`, 65/65/66; pacing 4 windows / 149 091 ms | `STL-04-W06-20261211T092952Z` (`result.json`, `checks.json`, `w06-observation-summary.json`, per-row `quote-response.json`) — operator host | ACTUAL |
+| `irrCommit 75b0d9b9`, `irrDirty true` | same `result.json` | ACTUAL — the measurement ran on a tree that carried the listingMapVersion fix but **not** the `api-serving-tree`, `api-market-data-transport` or refusal-budget changes (`90f592ac`, `48a89f51`, `e95aac37`); those were not exercised by this run |
+| Served-identity digests being *content* digests, not file SHA-256 pins | `w06-identity-root-diagnose.ts` | SOURCE |

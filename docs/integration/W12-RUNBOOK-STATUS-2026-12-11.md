@@ -92,12 +92,36 @@ resolved), the market-data daemon and transport are proven working, and the 33 p
 measured demonstrate the path end to end. This item is the first in the sequence and blocks items 2,
 3 and 4.
 
-**Current status.** **PARTIALLY COMPLETE — 33 of 65 positions valued.** Last run
+**Current status.** **PARTIALLY COMPLETE — 33 of 65 positions valued.** Last valuation
 `STL-08-W13-20261211T051058Z`: 33 valued, 32 unvalued, 0 unresolved identities,
 observed market value ₹226,402.05 against a stored reference total of ₹479,438.10,
 `observedTotalIsPartial` = `true`. The corresponding measurement run
 `STL-04-W06-20261211T050537Z` recorded 33 `COVERAGE_GOOD` and 32 `COVERAGE_UNKNOWN`, where the 32
 `COVERAGE_UNKNOWN` are throttled requests rather than missing data.
+
+**Update, same day — `STL-04-W06-20261211T092952Z`.** A newer *measurement* now exists and it changes
+this item on both axes. It is not yet consumed by a valuation, so the 33 / ₹226,402.05 / 47.22 %
+figures above stand as the last valuation.
+
+- **Identity coverage is now complete: 65 of 65**, with the served roster version and listing-map
+  version both matching the governed set (65 issuers / 65 securities / 66 listings). The one row that
+  failed for two days — ASKAUTOLTD on BSE — resolves. The cause was never the data: a different
+  checkout was serving the API port.
+- **Measurement coverage did not improve. It fell from 33 to 28.** This run *did* pace — 20 identities
+  per 60 000 ms, four windows, 149 091 ms of deliberate waiting — and the vendor still refused 35 of
+  65 rows. It also recorded 0 `NOT_CONFIGURED` rows and 2 other quote errors.
+
+**What this means for the four routes in "Work required" above.** The first route, *slow the request
+rate*, is now measured and **falsified as a complete fix**: pacing changed the shape of the failure
+(slow, deliberate, still refused) without raising the number of answered positions. It is necessary
+and not sufficient. The remaining route that needs no owner decision is *split the measurement across
+several runs*, and it is only viable if the combined set still binds to one captured portfolio
+revision and one evaluation time — otherwise it breaches the time-alignment requirement A5.
+
+A refusal budget is now built into the measurement step (`-MaxRefusedQuotes`, default 3): once the
+vendor refuses repeatedly, the remaining positions are recorded as **not attempted with zero calls**
+instead of being sent to be refused. That does not close this item. It stops the item from being made
+worse, and it stops a partial run from being readable as a complete one.
 
 **Action or decision required from you.** Choose which of the four routes above to take, and
 authorise live vendor calls for the resulting run. If the choice is to amend the consumption boundary
