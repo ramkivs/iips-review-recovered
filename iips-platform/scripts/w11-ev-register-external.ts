@@ -46,10 +46,12 @@ import { basename, join, relative, resolve, resolve as pathResolve, sep } from '
 
 import {
   EXTERNAL_REFERENCE_PREFIX,
+  HOSPITALITY_REQUIRED_INPUT_FIELDS,
   buildExternalArchiveRegister,
   evaluateArchiveRights,
   resolveExternalArchiveRoot,
   verifyExternalArchiveDocument,
+  type DocumentKind,
   type ExternalArchiveReference,
 } from '../src/qualification/observations';
 import type { SourceRightsDeclaration } from '../src/investment/fundamentals/manifest';
@@ -60,6 +62,11 @@ const OUT_ROOT = 'iips-platform/qualification/hospitality-batch-1/external-regis
 /* The document kinds the extraction layer can consume. Anything else in the tree is reported, not silently
  * dropped, because an operator who saved a `SEGMENT_NOTE` into `INVESTOR_PRESENTATION` needs to know. */
 const KNOWN_DOC_TYPES = new Set(['ANNUAL_REPORT', 'RESULTS_RELEASE', 'INVESTOR_PRESENTATION', 'SEGMENT_NOTE', 'REGULATORY_FILING']);
+
+/* The eight inputs a v3.1.0 record must supply — `demandQualityMix` is retired by `PA-W11-VER-02` and is not part
+ * of the coverage question this script answers. Derived from the engine's own list rather than restated, so this
+ * script cannot drift from the sealing path without a type error. */
+type RequiredInputField = (typeof HOSPITALITY_REQUIRED_INPUT_FIELDS)[number];
 
 /** Fiscal-year folder -> period end. Indian issuers close 31 March. A folder that does not match is refused. */
 const FY_PATTERN = /^FY(\d{4})-(\d{2})$/;
@@ -449,10 +456,26 @@ if (bundleArg !== undefined) {
 /* 3. Coverage against FIELD_SOURCES                                  */
 /* ---------------------------------------------------------------- */
 
-/* Mirrors `FIELD_SOURCES` in intake.ts. Duplicated deliberately rather than imported: the coverage question here
- * is "can these kinds support the nine inputs", and a drift between the two should be visible as a diff, not
- * silently inherited. A test pins the two lists together. */
-const INPUT_SOURCES: Readonly<Record<string, readonly string[]>> = Object.freeze({
+/* The accepted source kinds per input, for the eight inputs a v3.1.0 hospitality record must supply.
+ *
+ * Two things this comment previously got wrong, both now fixed:
+ *
+ *  1. It claimed to mirror `FIELD_SOURCES` in `intake.ts`. It does not, and should not. `FIELD_SOURCES` lists all
+ *     nine governed fields, including `demandQualityMix`; that field was retired by `PA-W11-VER-02` and is absent
+ *     from `HOSPITALITY_REQUIRED_INPUT_FIELDS`, which is what the sealing path measures coverage against
+ *     (`engineMapping.ts` computes `present / HOSPITALITY_REQUIRED_INPUT_FIELDS.length` and withholds the band
+ *     name entirely — verdict `PARTIAL` — when any required input is missing). This table therefore tracks the
+ *     REQUIRED set, and the denominators in this report are `/8`.
+ *
+ *  2. It claimed "a test pins the two lists together." No such test existed. It does now:
+ *     `tests/regression/w11-ev-input-sources-contract.test.ts` pins every key and every accepted kind here to
+ *     `FIELD_SOURCES`, and pins the key set to `HOSPITALITY_REQUIRED_INPUT_FIELDS`. A drift in either direction
+ *     fails the build rather than producing a report that quietly disagrees with the engine.
+ *
+ * Typing the map by `HospitalityInputField`-minus-retired is what makes (2) enforceable: a missing key is a
+ * compile error, not a silent `/8` that is really `/7`.
+ */
+const INPUT_SOURCES: Readonly<Record<RequiredInputField, readonly DocumentKind[]>> = Object.freeze({
   occupancy: ['RESULTS_RELEASE', 'ANNUAL_REPORT', 'INVESTOR_PRESENTATION'],
   revpar: ['RESULTS_RELEASE', 'ANNUAL_REPORT', 'INVESTOR_PRESENTATION'],
   revparGrowth: ['RESULTS_RELEASE', 'INVESTOR_PRESENTATION'],
@@ -482,7 +505,7 @@ const coverage = fiscalYears.map((fy) => {
    * screening, that document actually contains the term. Screening absent => kind-level only, which the row
    * records explicitly so a reader can tell "checked" from "assumed". */
   const perField = Object.entries(INPUT_SOURCES).map(([field, kinds]) => {
-    const eligible = candidates.filter((c) => c.fiscalYear === fy && kinds.includes(c.docType));
+    const eligible = candidates.filter((c) => c.fiscalYear === fy && kinds.includes(c.docType as DocumentKind));
     if (eligible.length === 0) {
       return { field, supported: false, basis: 'NO_ACCEPTED_DOCUMENT' as const, documents: [] as string[] };
     }

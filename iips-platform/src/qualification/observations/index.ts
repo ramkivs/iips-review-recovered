@@ -4,6 +4,7 @@ export {
   HOSPITALITY_ENGINE_ID,
   HOSPITALITY_ENGINE_VERSION,
   HOSPITALITY_INPUT_FIELDS,
+  HOSPITALITY_REQUIRED_INPUT_FIELDS,
   FIELD_TO_METRIC,
   canonicalObservationJson,
   digestOfObservationRecord,
@@ -54,6 +55,7 @@ export { calibrationDigest, validateObservation, type ValidationContext, type Va
 export {
   DOCUMENT_INTAKE_SCHEMA,
   DOCUMENT_KINDS,
+  FIELD_SOURCES,
   IDENTITY_KINDS,
   ADMISSIBLE_INTAKE_PROVENANCE,
   EVIDENCE_ROOT,

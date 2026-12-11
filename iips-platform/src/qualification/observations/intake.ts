@@ -716,7 +716,17 @@ export interface ExtractionRequirement {
   readonly extractionPossible: boolean;
 }
 
-const FIELD_SOURCES: Readonly<Record<HospitalityInputField, readonly DocumentKind[]>> = Object.freeze({
+/**
+ * Every governed input field and the document kinds that can carry it. Exported so the external-archive
+ * registration script can be *pinned* to this contract by a test instead of duplicating it on trust — the copy in
+ * `scripts/w11-ev-register-external.ts` had drifted from this table while claiming in a comment that a test held
+ * the two together, and no such test existed.
+ *
+ * Note that this table is broader than what a v3.1.0 record must supply: `demandQualityMix` is still listed, and
+ * is still a field an intake may carry, but `PA-W11-VER-02` retired it from the required set. Coverage is measured
+ * against `HOSPITALITY_REQUIRED_INPUT_FIELDS` (see `hospitalityObservation.ts`), not against this table.
+ */
+export const FIELD_SOURCES: Readonly<Record<HospitalityInputField, readonly DocumentKind[]>> = Object.freeze({
   occupancy: ['RESULTS_RELEASE', 'ANNUAL_REPORT', 'INVESTOR_PRESENTATION'],
   revpar: ['RESULTS_RELEASE', 'ANNUAL_REPORT', 'INVESTOR_PRESENTATION'],
   revparGrowth: ['RESULTS_RELEASE', 'INVESTOR_PRESENTATION'],
