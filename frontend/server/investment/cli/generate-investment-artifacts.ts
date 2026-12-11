@@ -73,7 +73,6 @@ function valuationEvidenceFromContext(
   listing: NonNullable<CompanyPriceContextView['selectedListing']>,
   corporateActionTableVersion: string,
   corporateActionCoverage: IdentitySources['corporateActionTable']['coverage'],
-  requiredCoverageFrom: string,
 ): QuoteValuationEvidence | null {
   const quote = context.quote;
   if (quote === null) return null;
@@ -115,6 +114,8 @@ function valuationEvidenceFromContext(
       calendarAssessment: status.calendarAssessment ?? null,
       sessionState: status.sessionState ?? null,
       calendarVersion: status.calendarVersion ?? null,
+      sessionOpenAt: status.sessionOpenAt ?? null,
+      sessionCloseAt: status.sessionCloseAt ?? null,
     },
     providerQualification: quote.providerQualification,
     corporateActionTableVersion,
@@ -549,10 +550,9 @@ export async function runCli(
       // The assessment clock is captured only after quote and freshness evidence have been received.
       // Explicit historical/test clocks remain authoritative and are rejected if evidence is later.
       if (!args.generatedAtExplicit) generatedAt = now().toISOString();
-      const coverageFrom = (manifest.knownAsOf ?? manifest.dataAsOf ?? generatedAt).slice(0, 10);
       const evidence = valuationEvidenceFromContext(
         context, args.issuer, resolution.securityId!, context.selectedListing,
-        sources.versions.corporateActionTableVersion, sources.corporateActionTable.coverage, coverageFrom,
+        sources.versions.corporateActionTableVersion, sources.corporateActionTable.coverage,
       );
       if (evidence === null) {
         throw new CliFailure('QUOTE_EVIDENCE_UNAVAILABLE', 'W-29 returned no quote evidence; no quote-backed assessment was created');
@@ -585,7 +585,6 @@ export async function runCli(
         marketQuote,
         marketQuoteCorporateActions: sources.corporateActionTable.actions,
         marketQuoteCorporateActionCoverage: marketQuote.corporateActionCoverage,
-        marketQuoteCoverageRequiredFrom: marketQuote.corporateActionCoverage?.requiredFrom ?? (manifest.knownAsOf ?? manifest.dataAsOf ?? generatedAt).slice(0, 10),
       }),
     });
     const payload = engineResult.payload;

@@ -7,6 +7,7 @@ import { ASSESSMENT_REPORT_TYPE } from '../assessmentComposition';
 import { createInvestmentArtifactService } from '../investmentArtifacts';
 import { prepareM1Environment } from '../demo/m1Pipeline';
 import { M1_ISSUER_ID } from '../demo/m1Data';
+import { readDataset } from '../../../../iips-platform/src/investment/ingestion/writer';
 import { parseArgs, runCli } from './generate-investment-artifacts';
 
 const env = prepareM1Environment();
@@ -40,6 +41,7 @@ function priceContext(asOf: string, ltp: number) {
         staleConcessionActive: false, suppressExecution: false,
         calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED',
         sessionState: 'OPEN', calendarVersion: 'synthetic-session-calendar-v1',
+        sessionOpenAt: '2026-11-06T00:00:00.000Z', sessionCloseAt: '2026-11-06T23:59:59.000Z',
       })), { status: 200, headers: { 'content-type': 'application/json' } });
     }
     const request = JSON.parse(String(init?.body ?? '{}')) as { exchangeSegment?: string };
@@ -130,25 +132,31 @@ describe('W-33 quote-backed assessment persistence', () => {
     const firstReportId = first.summary.artifact!.reportId!;
     const firstRead = opened.service.readVersionWithPayload(`co:${M1_ISSUER_ID}`, firstReportId, ASSESSMENT_REPORT_TYPE);
     const firstPayload = JSON.parse(firstRead.payload) as {
-      valuation: { runLabel: string; marginOfSafety: { price: { value: number }; priceBasis: string; quoteEvidence: { asOf: string; value: number; listingId: string; eligibility: { eligible: boolean } } } };
+      valuation: { runLabel: string; marginOfSafety: { price: { value: number }; priceBasis: string; quoteEvidence: { asOf: string; value: number; listingId: string; corporateActionCoverage: { coveredFrom: string; requiredFrom: string }; eligibility: { eligible: boolean } } } };
     };
     expect(firstPayload.valuation.runLabel).toBe('PERSONAL_QUOTE_BACKED_NON_PRODUCTION');
-    // M-1 carries a synthetic prior split without an applicable quote adjustment source; the new run must
-    // persist the quote evidence and its refusal instead of bypassing the corporate-action gate.
+    const financialStart = readDataset(env.datasetV1Dir).content.periods
+      .filter((period) => period.issuerId === M1_ISSUER_ID)
+      .map((period) => period.period.periodEnd)
+      .sort()[0]!;
+    expect(firstPayload.valuation.marginOfSafety.quoteEvidence.corporateActionCoverage.requiredFrom).toBe(financialStart);
+    // The pinned freshness transport does not provide session interval bounds. W-33 therefore
+    // keeps this otherwise-current quote withheld and records the reason with its source evidence.
     expect(firstPayload.valuation.marginOfSafety).toMatchObject({
       price: { value: null }, priceBasis: 'PERSONAL_W29_QUOTE',
-      refusal: 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION',
+      refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED',
       quoteEvidence: {
         asOf: SYNTHETIC_AS_OF, value: 1180.65, listingId: listing.listingId,
         freshnessStatus: {
           calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED',
           sessionState: 'OPEN', calendarVersion: 'synthetic-session-calendar-v1',
+          sessionOpenAt: null, sessionCloseAt: null,
         },
         corporateActionCoverage: {
           issuerId: M1_ISSUER_ID, securityId: loaded.sources.roster.securities.find((security) => security.issuerId === M1_ISSUER_ID)!.securityId,
           status: 'COMPLETE', sourceRef: 'synthetic-m1-corporate-action-coverage',
         },
-        eligibility: { eligible: false, refusal: 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION' },
+        eligibility: { eligible: false, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED' },
       },
     });
 

@@ -817,7 +817,8 @@ export function validateCorporateActionTable(
   // missing or non-array `actions` fails closed.
   const rawActions = readRequiredArray(root, 'actions', file, 'actions', issues);
   if (rawActions === null) return { table: null, issues };
-  const rawCoverage = root.coverage === undefined ? [] : Array.isArray(root.coverage) ? root.coverage : null;
+  const coverageDeclared = Object.prototype.hasOwnProperty.call(root, 'coverage');
+  const rawCoverage = !coverageDeclared ? [] : Array.isArray(root.coverage) ? root.coverage : null;
   if (rawCoverage === null) {
     issues.push(issue(file, 'INVALID_ARRAY_TYPE', 'coverage', 'optional coverage field must be an array when supplied'));
     return { table: null, issues };
@@ -827,7 +828,14 @@ export function validateCorporateActionTable(
   const actionsResult = validateCorporateActionRecords(rawActions, new Set(roster.issuers.map((issuer) => issuer.issuerId)));
   issues.push(...actionsResult.issues);
   if (actionsResult.table === null || issues.length > 0) return { table: null, issues };
-  return { table: { ...actionsResult.table, coverage: coverageResult.coverage }, issues };
+  // Preserve the legacy table shape when the optional coverage member was absent. Adding a defaulted
+  // `coverage: []` here would change the content version and identity binding of untouched source files.
+  return {
+    table: coverageDeclared
+      ? { ...actionsResult.table, coverage: coverageResult.coverage }
+      : actionsResult.table,
+    issues,
+  };
 }
 
 function validateCorporateActionCoverage(

@@ -47,12 +47,14 @@ const quote = (overrides: Partial<QuoteValuationEvidence> = {}): QuoteValuationE
     calendarAssessment: 'COVERED',
     sessionState: 'OPEN',
     calendarVersion: 'synthetic-session-calendar-v1',
+    sessionOpenAt: '2026-07-25T00:00:00.000Z',
+    sessionCloseAt: '2026-07-25T01:00:00.000Z',
   },
   providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
   corporateActionTableVersion: 'sha256:synthetic-actions-v1',
   corporateActionCoverage: {
     requiredFrom: '2026-07-23', issuerId: TECH_ISSUER, securityId: TECH_ISSUER,
-    coveredFrom: '2026-07-23', coveredThrough: '2026-07-25',
+    coveredFrom: '1900-01-01', coveredThrough: '2026-07-25',
     checkedAt: '2026-07-25T00:12:00.000Z', sourceRef: 'synthetic-coverage-attestation', status: 'COMPLETE',
   },
   corporateActions: [],
@@ -129,6 +131,15 @@ describe('W-33 personal quote valuation policy', () => {
     assert.equal(select(q).refusal, 'QUOTE_SESSION_NOT_OPEN_OR_COVERED');
     const missingCalendar = quote({ freshnessStatus: { ...quote().freshnessStatus!, calendarAssessment: 'NOT_CONFIGURED' } });
     assert.equal(select(missingCalendar).refusal, 'QUOTE_SESSION_NOT_OPEN_OR_COVERED');
+    const missingSessionBounds = quote({ freshnessStatus: { ...quote().freshnessStatus!, sessionCloseAt: null } });
+    assert.equal(select(missingSessionBounds).refusal, 'QUOTE_SESSION_NOT_OPEN_OR_COVERED');
+  });
+
+  test('refuses when assessment time crosses the attested session close after freshness was evaluated open', () => {
+    const q = quote({
+      freshnessStatus: { ...quote().freshnessStatus!, sessionCloseAt: '2026-07-25T00:15:00.000Z' },
+    });
+    assert.equal(select(q, { generatedAt: '2026-07-25T00:16:00.000Z' }).refusal, 'QUOTE_SESSION_NOT_OPEN_OR_COVERED');
   });
 
   test('rejects freshness evaluations later than the stated assessment clock', () => {
@@ -189,6 +200,28 @@ describe('W-33 personal quote valuation policy', () => {
     assert.equal(result.payload.valuation.marginOfSafety?.refusal, 'QUOTE_UNAVAILABLE_OR_SUPPRESSED');
     assert.equal(result.payload.valuation.marginOfSafety?.priceBasis, 'PERSONAL_W29_QUOTE');
     assert.equal(result.payload.valuation.runLabel, 'PERSONAL_QUOTE_BACKED_NON_PRODUCTION');
+  });
+
+  test('uses the earliest selected financial period for action coverage and hashes the separate attestation', () => {
+    const base = techAssessmentInput({ generatedAt: GENERATED_AT, knownAsOf: '2026-07-23T17:44:46Z' });
+    const financialStart = base.dataset.periods
+      .filter((period) => period.issuerId === TECH_ISSUER)
+      .map((period) => period.period.periodEnd)
+      .sort()[0]!;
+    const q = quote();
+    const complete = q.corporateActionCoverage!;
+    const noActionsInput = { ...base, dataset: { ...base.dataset, corporateActions: [] } };
+    const accepted = assessCompany({
+      ...noActionsInput, marketQuote: q, marketQuoteCorporateActionCoverage: complete,
+    });
+    const late = assessCompany({
+      ...noActionsInput, marketQuote: q,
+      marketQuoteCorporateActionCoverage: { ...complete, coveredFrom: '2026-07-24' },
+    });
+    assert.equal(accepted.payload.valuation.marginOfSafety?.quoteEvidence?.corporateActionCoverage?.requiredFrom, financialStart);
+    assert.equal(accepted.payload.valuation.marginOfSafety?.refusal, null);
+    assert.equal(late.payload.valuation.marginOfSafety?.refusal, 'CORPORATE_ACTION_COVERAGE_UNESTABLISHED');
+    assert.notEqual(accepted.inputDigest, late.inputDigest);
   });
 
   test('a different selected quote changes the input digest without changing dataset content identity', () => {

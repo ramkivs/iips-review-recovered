@@ -169,7 +169,7 @@ export function selectPersonalQuotePrice(input: {
   readonly securityId: string;
   readonly knownAsOf: string;
   readonly generatedAt: string;
-  readonly coverageRequiredFrom: string;
+  readonly coverageRequiredFrom: string | null;
   readonly corporateActionCoverage: QuoteValuationEvidence['corporateActionCoverage'];
   readonly corporateActions: readonly CorporateActionRecord[];
 }): PriceSelection {
@@ -202,7 +202,14 @@ export function selectPersonalQuotePrice(input: {
     quote.freshnessStatus.staleConcessionActive !== false) refusal = 'QUOTE_NOT_ELIGIBLE';
   else if (quote.freshnessStatus?.calendarMode !== 'SESSION_CALENDAR_CONFIGURED' ||
     quote.freshnessStatus.calendarAssessment !== 'COVERED' || quote.freshnessStatus.sessionState !== 'OPEN' ||
-    typeof quote.freshnessStatus.calendarVersion !== 'string' || quote.freshnessStatus.calendarVersion.trim() === '') refusal = 'QUOTE_SESSION_NOT_OPEN_OR_COVERED';
+    typeof quote.freshnessStatus.calendarVersion !== 'string' || quote.freshnessStatus.calendarVersion.trim() === '' ||
+    !isIsoInstant(quote.freshnessStatus.sessionOpenAt) || !isIsoInstant(quote.freshnessStatus.sessionCloseAt) ||
+    Date.parse(quote.freshnessStatus.sessionOpenAt!) >= Date.parse(quote.freshnessStatus.sessionCloseAt!) ||
+    Date.parse(quote.freshnessStatus.evaluatedAt!) < Date.parse(quote.freshnessStatus.sessionOpenAt!) ||
+    Date.parse(quote.freshnessStatus.evaluatedAt!) >= Date.parse(quote.freshnessStatus.sessionCloseAt!) ||
+    generatedMs < Date.parse(quote.freshnessStatus.sessionOpenAt!) ||
+    generatedMs >= Date.parse(quote.freshnessStatus.sessionCloseAt!) ||
+    quoteMs < Date.parse(quote.freshnessStatus.sessionOpenAt!)) refusal = 'QUOTE_SESSION_NOT_OPEN_OR_COVERED';
   else if (!Number.isFinite(generatedMs) || !Number.isFinite(quoteMs) || ageSeconds === null || ageSeconds < 0) refusal = 'QUOTE_TIMESTAMP_INVALID_OR_FUTURE';
   else if (quote.freshnessStatus?.thresholdSeconds === null || !Number.isFinite(quote.freshnessStatus?.thresholdSeconds) ||
     quote.freshnessStatus.thresholdSeconds <= 0 || quote.freshnessStatus.ageSeconds === null ||
@@ -212,7 +219,7 @@ export function selectPersonalQuotePrice(input: {
   else if (ageSeconds > PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds) refusal = 'QUOTE_OUTSIDE_VALUATION_AGE_LIMIT';
   else if (quote.asOf.slice(0, 10) < input.knownAsOf.slice(0, 10)) refusal = 'PRICE_PREDATES_KNOWLEDGE_CUTOFF';
   else if (!Number.isFinite(quote.value) || quote.value <= 0 || quote.currency !== 'INR') refusal = 'QUOTE_VALUE_INVALID';
-  else if (input.corporateActionCoverage === null || input.corporateActionCoverage.status !== 'COMPLETE' ||
+  else if (input.coverageRequiredFrom === null || input.corporateActionCoverage === null || input.corporateActionCoverage.status !== 'COMPLETE' ||
     input.corporateActionCoverage.issuerId !== input.issuerId || input.corporateActionCoverage.securityId !== input.securityId ||
     input.corporateActionCoverage.coveredFrom > input.coverageRequiredFrom ||
     input.corporateActionCoverage.coveredThrough < input.generatedAt.slice(0, 10) ||
@@ -227,7 +234,7 @@ export function selectPersonalQuotePrice(input: {
     ...quote,
     corporateActionCoverage: input.corporateActionCoverage === null ? null : {
       ...input.corporateActionCoverage,
-      requiredFrom: input.coverageRequiredFrom,
+      ...(input.coverageRequiredFrom === null ? {} : { requiredFrom: input.coverageRequiredFrom }),
     },
     corporateActions: relatedActions.map((action) => ({
       actionId: action.actionId,

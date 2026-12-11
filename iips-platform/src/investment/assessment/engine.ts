@@ -77,7 +77,6 @@ export interface AssessCompanyInput {
   /** Identity-table corporate actions accompany the quote but do not mutate the dataset digest. */
   readonly marketQuoteCorporateActions?: DatasetContent['corporateActions'];
   readonly marketQuoteCorporateActionCoverage?: QuoteValuationEvidence['corporateActionCoverage'];
-  readonly marketQuoteCoverageRequiredFrom?: string;
   readonly dividendDeclarations?: readonly DividendDeclaration[];
   readonly sectorReference?: { readonly sectorRefId: string; readonly engineVerdict: string | null; readonly composite: number | null };
   readonly wacc?: number;
@@ -231,6 +230,16 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
   const datasetSchema = assertSupportedDatasetSchema(input.dataset.datasetSchema);
   assertDatasetItemsSupported(input.dataset);
   const series: SeriesSelection = selectSeries(input.dataset.periods, input.issuerId);
+  // Corporate-action coverage must start at the earliest financial period actually selected for
+  // this assessment, not the dataset's knowledge/import date (which can be much later).
+  const financialPeriodEnds = [...series.annual, ...series.quarterly]
+    .map((period) => period.periodEnd)
+    .filter((periodEnd) => /^\d{4}-\d{2}-\d{2}$/.test(periodEnd))
+    .sort();
+  const marketQuoteCoverageRequiredFrom = financialPeriodEnds[0] ?? null;
+  const marketQuoteCorporateActionCoverage = input.marketQuoteCorporateActionCoverage !== undefined
+    ? input.marketQuoteCorporateActionCoverage
+    : input.marketQuote?.corporateActionCoverage ?? null;
   const structure = buildCapitalStructure(series, { asOf: input.generatedAt, datasetSchema });
   const metrics = input.dataset.operatingMetrics
     .filter((record) => record.issuerId === input.issuerId)
@@ -272,8 +281,8 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
         ],
         knownAsOf: input.knownAsOf,
         generatedAt: input.generatedAt,
-        coverageRequiredFrom: input.marketQuoteCoverageRequiredFrom ?? input.knownAsOf.slice(0, 10),
-        corporateActionCoverage: input.marketQuoteCorporateActionCoverage ?? null,
+        coverageRequiredFrom: marketQuoteCoverageRequiredFrom,
+        corporateActionCoverage: marketQuoteCorporateActionCoverage,
       });
   const marginOfSafety = {
     ...buildMarginOfSafety(price, intrinsicOutcome.intrinsic),
@@ -553,6 +562,8 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
     ...(input.marketQuote === undefined ? {} : {
       marketQuote: input.marketQuote,
       marketQuoteCorporateActions: input.marketQuoteCorporateActions ?? [],
+      marketQuoteCorporateActionCoverage,
+      marketQuoteCoverageRequiredFrom,
     }),
     generatedAt: input.generatedAt,
     knownAsOf: input.knownAsOf,

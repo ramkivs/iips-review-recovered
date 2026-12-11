@@ -386,6 +386,19 @@ describe('DHAN-P5 freshness status projection', () => {
     expect(view.lastRefresh.lastFailure).toEqual({ code: 'REFRESH_FAILED', priorPreserved: false });
   });
 
+  it('preserves explicit open and close instants for generation-time session validation', () => {
+    const view = projectIpdFreshnessStatus(syntheticFreshnessStatus({
+      calendarMode: 'SESSION_CALENDAR_CONFIGURED',
+      calendarAssessment: 'COVERED',
+      sessionState: 'OPEN',
+      calendarVersion: 'synthetic-session-calendar-v1',
+      sessionOpenAt: '2026-11-06T03:45:00.000Z',
+      sessionCloseAt: '2026-11-06T10:00:00.000Z',
+    }) as never);
+    expect(view.sessionOpenAt).toBe('2026-11-06T03:45:00.000Z');
+    expect(view.sessionCloseAt).toBe('2026-11-06T10:00:00.000Z');
+  });
+
   it('preserves W-19 D02 provenance and W-22 calendar fields verbatim', () => {
     const timestamps = {
       marketTimestamp: '2026-11-19T00:00:00.000Z',

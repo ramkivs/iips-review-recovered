@@ -199,7 +199,7 @@ export const M1_CORPORATE_ACTIONS = {
   coverage: [{
     issuerId: M1_ISSUER_ID,
     securityId: M1_SECURITY_ID,
-    coveredFrom: '2026-01-01',
+    coveredFrom: '1900-01-01',
     coveredThrough: '2026-11-06',
     checkedAt: '2026-11-06T10:18:00.000Z',
     sourceRef: 'synthetic-m1-corporate-action-coverage',

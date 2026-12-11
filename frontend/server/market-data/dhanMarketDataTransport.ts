@@ -358,6 +358,9 @@ export interface IpdFreshnessStatus {
   readonly basis?: FreshnessStatus['basis'];
   readonly sessionState?: FreshnessStatus['sessionState'];
   readonly calendarVersion?: FreshnessStatus['calendarVersion'];
+  /** Session bounds, when the provider's calendar projection supplies them. */
+  readonly sessionOpenAt?: string;
+  readonly sessionCloseAt?: string;
   readonly completedTradingDays?: FreshnessStatus['completedTradingDays'];
   readonly calendarIssue?: FreshnessStatus['calendarIssue'];
   /** W-19: D02 four-instant provenance evidence. */
