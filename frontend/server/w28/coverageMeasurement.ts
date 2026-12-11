@@ -7,9 +7,9 @@
  *   The IRR-owned coverage measurement that takes the owner's actual persisted
  *   G-2 holdings (via IpcUserPortfolioPort) and the IPD-immutable Dhan registry
  *   snapshot (qualification-manifest.json) and produces one explicit result per
- *   holding using ONLY persisted exact identity fields (ISIN + exchange identity,
- *   including series). No name/symbol/fuzzy/partial matching. Proposed is never
- *   counted as qualified. Ambiguous stays unresolved.
+ *   holding using the full persisted quote identity (companyId + exchange segment +
+ *   canonical ISIN:series). No name/symbol/fuzzy/partial matching. Proposed is never
+ *   counted as qualified. Company mismatch and duplicate listing suffixes stay unresolved.
  *
  * WHAT THIS MODULE IS NOT
  *   - Not a new identity authority or mapping-expansion exercise (W-27 owns that).
@@ -21,10 +21,11 @@
  * PRIVACY
  *   The detailed per-holding report contains real ISINs and must stay in an
  *   owner-controlled local location (not committed to public repo). Published
- *   evidence uses masked identifiers (e.g. first 4 / last 2 chars) and
- *   privacy-safe holding references (portfolioId + index, not symbol/quantity).
+ *   evidence uses masked identifiers, ordinal-only row references, closed reason
+ *   enums, and generic reason text; owner IDs, raw ISINs, symbols, and digests are omitted.
  */
 
+import { isDeepStrictEqual } from 'node:util';
 import type { G2HoldingView, G2PortfolioView } from '../user-portfolio/userPortfolioContract';
 
 // ── Registry snapshot (immutable, IPD-owned) ────────────────────────────────────
@@ -60,6 +61,8 @@ export interface RegistrySnapshot {
   readonly providerUniverse?: ReadonlySet<string>;
   /** Human-readable version label */
   readonly registryVersion: string;
+  /** Commit timestamp for this immutable manifest, not an observation or runtime timestamp. */
+  readonly manifestCommittedAt?: string | null;
 }
 
 // ── Per-holding result ────────────────────────────────────────────────────────
@@ -74,6 +77,8 @@ export type CoverageReason =
   | 'UNSUPPORTED_EXCHANGE'
   | 'IDENTITY_NOT_RESOLVED'
   | 'AMBIGUOUS_IDENTITY'
+  | 'COMPANY_IDENTITY_MISMATCH'
+  | 'AMBIGUOUS_REGISTRY_LISTING'
   | 'MISSING_P04_CORRESPONDENCE'
   | 'NO_PROVIDER_ROW'
   | 'PROPOSED_MAPPING_NOT_QUALIFIED'
@@ -81,7 +86,9 @@ export type CoverageReason =
   | 'NO_QUALIFIED_MAPPING_EVIDENCE_LIMITED';
 
 export interface HoldingCoverageResult {
-  /** Stable, privacy-safe reference: `holding:<portfolioId>:<index>` (1-based) */
+  /** Row scope. Inactive positions remain distinct and are counted separately. */
+  readonly active: boolean;
+  /** Stable owner-local reference: `holding:<portfolioId>:<index>` (1-based). Never publish verbatim. */
   readonly holdingReference: string;
   /** Portfolio that contributed this holding */
   readonly portfolioId: string;
@@ -115,6 +122,8 @@ export interface HoldingCoverageResult {
 
 export interface CoverageSummary {
   readonly totalHoldings: number;
+  readonly activeHoldings: number;
+  readonly inactiveHoldings: number;
   readonly holdingsWithCompletePersistedIdentity: number;
   readonly holdingsWithExactRegistryMatch: number;
   readonly holdingsWithQualifiedMappings: number;
@@ -179,6 +188,14 @@ function toExchangeSegment(exchange: string | null): string | null {
   return null;
 }
 
+/** Generic fail-closed error; deliberately carries no owner data or identifiers. */
+export class CoverageInputConsistencyError extends Error {
+  constructor() {
+    super('W-28 input rows do not exactly match the supplied portfolio view(s).');
+    this.name = 'CoverageInputConsistencyError';
+  }
+}
+
 /**
  * Measure coverage for a set of holdings against a registry snapshot.
  *
@@ -204,52 +221,32 @@ export function measureCoverage(
     ? portfolioViewsById
     : new Map(Object.entries(portfolioViewsById as Record<string, G2PortfolioView>));
 
-  // Build a lookup from holding instance to its portfolioId and index.
-  // Since holdings are passed flat, we need to recover portfolio grouping.
-  // For synthetic tests we will pass holdings with portfolioId hint via a parallel map.
-  // Instead, we expect holdings to be provided with portfolioId context via the results'
-  // iteration that tracks portfolio boundaries. The simplest strict approach: iterate
-  // portfolios in order and holdings in order, assigning holdingReference accordingly.
-
   const results: HoldingCoverageResult[] = [];
-  let globalIndex = 0;
-
-  // If we have portfolioViews, we can iterate them to preserve portfolio grouping and revision context.
-  // Holdings array is expected to be in portfolio order (listPortfolios order). If not, we fall back to
-  // treating holdings as belonging to an unknown portfolio — but we must still produce one result per holding.
   const portfolios = [...portfolioMap.values()];
   if (portfolios.length > 0) {
-    for (const portfolio of portfolios) {
-      for (let hi = 0; hi < portfolio.holdings.length; hi++) {
-        const holding = portfolio.holdings[hi]!;
-        const r = measureOneHolding(holding, portfolio.portfolioId, hi, registry);
-        results.push(r);
-        globalIndex++;
+    const ids = new Set<string>();
+    for (const [key, portfolio] of portfolioMap.entries()) {
+      if (key !== portfolio.portfolioId || ids.has(portfolio.portfolioId)) {
+        throw new CoverageInputConsistencyError();
       }
+      ids.add(portfolio.portfolioId);
     }
-    // If holdings array length differs from sum(portfolio holdings), handle remainder as unknown portfolio
-    const expectedTotal = portfolios.reduce((s, p) => s + p.holdings.length, 0);
-    if (holdings.length !== expectedTotal) {
-      // Fallback: process the provided flat holdings array directly, to ensure every input appears once.
-      // This also supports synthetic tests that pass flat holdings without portfolio grouping.
-      if (holdings.length > expectedTotal || portfolios.length === 0) {
-        // Re-measure from flat holdings with synthetic portfolio id
-        results.length = 0;
-        for (let i = 0; i < holdings.length; i++) {
-          const holding = holdings[i]!;
-          // Try to infer portfolioId from holding's position in portfolios, else unknown
-          const inferredPortfolioId = inferPortfolioIdForIndex(i, portfolios, holdings.length);
-          const r = measureOneHolding(holding, inferredPortfolioId, i, registry);
-          results.push(r);
-        }
+    const flattened = portfolios.flatMap((portfolio) => portfolio.holdings);
+    if (!isDeepStrictEqual(holdings, flattened)) {
+      throw new CoverageInputConsistencyError();
+    }
+    for (const portfolio of portfolios) {
+      for (let index = 0; index < portfolio.holdings.length; index++) {
+        const holding = portfolio.holdings[index]!;
+        if (typeof holding.active !== 'boolean') throw new CoverageInputConsistencyError();
+        results.push(measureOneHolding(holding, portfolio.portfolioId, index, registry));
       }
     }
   } else {
-    // No portfolio grouping available — treat flat holdings as single portfolio
-    for (let i = 0; i < holdings.length; i++) {
-      const holding = holdings[i]!;
-      const r = measureOneHolding(holding, 'unknown-portfolio', i, registry);
-      results.push(r);
+    for (let index = 0; index < holdings.length; index++) {
+      const holding = holdings[index]!;
+      if (typeof holding.active !== 'boolean') throw new CoverageInputConsistencyError();
+      results.push(measureOneHolding(holding, 'unattributed-portfolio', index, registry));
     }
   }
 
@@ -257,17 +254,6 @@ export function measureCoverage(
   const gaps = buildGapReport(summary);
 
   return { results, summary, gaps };
-}
-
-function inferPortfolioIdForIndex(index: number, portfolios: readonly G2PortfolioView[], totalHoldings: number): string {
-  if (portfolios.length === 0) return 'unknown-portfolio';
-  let offset = 0;
-  for (const p of portfolios) {
-    if (index < offset + p.holdings.length) return p.portfolioId;
-    offset += p.holdings.length;
-  }
-  // Fallback to last portfolio or unknown
-  return portfolios[portfolios.length - 1]!.portfolioId ?? 'unknown-portfolio';
 }
 
 function measureOneHolding(
@@ -281,6 +267,7 @@ function measureOneHolding(
   const holdingRecord = holding as unknown as Record<string, unknown>;
   const identityStatus = holdingRecord.identityStatus as string | undefined ?? null;
   const resolutionDisposition = holdingRecord.resolutionDisposition as string | undefined ?? null;
+  const companyId = typeof holding.companyId === 'string' && holding.companyId.trim() !== '' ? holding.companyId.trim() : null;
 
   const holdingReference = `holding:${portfolioId}:${String(holdingIndex + 1).padStart(4, '0')}`;
   const maskedIsin = maskIsin(isin);
@@ -289,6 +276,7 @@ function measureOneHolding(
   // ── Step 1: persisted identity completeness ────────────────────────────────
   if (availability === 'MISSING_ISIN' || availability === 'MISSING_BOTH') {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -307,6 +295,7 @@ function measureOneHolding(
   }
   if (availability === 'MISSING_EXCHANGE') {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -326,6 +315,7 @@ function measureOneHolding(
   // Both present, check supported exchange
   if (!isSupportedExchange(exchange)) {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -343,6 +333,26 @@ function measureOneHolding(
     };
   }
 
+  if (companyId === null) {
+    return {
+      active: holding.active,
+      holdingReference,
+      portfolioId,
+      holdingIndex,
+      persistedIdentityAvailability: availability,
+      isin,
+      exchange,
+      identityStatus: identityStatus ?? null,
+      resolutionDisposition: resolutionDisposition ?? null,
+      exactRegistryMatch: 'NO',
+      mappingQualification: 'NOT_AVAILABLE',
+      result: 'UNRESOLVED',
+      reason: 'AMBIGUOUS_IDENTITY',
+      reasonDetail: 'Persisted company identity is missing or malformed; full quote identity cannot be checked.',
+      maskedIsin,
+    };
+  }
+
   // ── Step 2: existing G-2 identity resolution status ──────────────────────
   // If IPD's durable store already says UNRESOLVED, or securityIdentity is null,
   // we must not invent a resolution — report IDENTITY_NOT_RESOLVED.
@@ -352,12 +362,33 @@ function measureOneHolding(
   const securityId = hasSecurityIdentity && typeof securityIdentity.securityId === 'string' ? securityIdentity.securityId.trim() : null;
   const series = hasSecurityIdentity && typeof securityIdentity.series === 'string' ? securityIdentity.series.trim() : null;
 
-  // Ambiguous: isin and securityIdentity.isin mismatch, or securityId not matching ISIN:isin:series grammar
+  // Every persisted component must be present, canonical, and mutually coherent.
+  if (!/^[A-Z0-9]{12}$/.test(isin ?? '')) {
+    return {
+      active: holding.active,
+      holdingReference,
+      portfolioId,
+      holdingIndex,
+      persistedIdentityAvailability: availability,
+      isin,
+      exchange,
+      identityStatus: identityStatus ?? null,
+      resolutionDisposition: resolutionDisposition ?? null,
+      exactRegistryMatch: 'NO',
+      mappingQualification: 'NOT_AVAILABLE',
+      result: 'UNRESOLVED',
+      reason: 'AMBIGUOUS_IDENTITY',
+      reasonDetail: 'Persisted ISIN is malformed; no normalization or identity guess was applied.',
+      maskedIsin,
+    };
+  }
+
   if (hasSecurityIdentity && securityId) {
-    // Validate securityId grammar: ISIN:<isin>:<series>
-    const m = /^ISIN:([A-Za-z0-9]{12}):([^:\s]+)$/.exec(securityId);
+    // Validate securityId grammar: ISIN:<uppercase ISIN>:<series>
+    const m = /^ISIN:([A-Z0-9]{12}):([A-Z0-9]+)$/.exec(securityId);
     if (!m) {
       return {
+        active: holding.active,
         holdingReference,
         portfolioId,
         holdingIndex,
@@ -375,8 +406,14 @@ function measureOneHolding(
       };
     }
     const [, secIsin, secSeries] = m;
-    if (secIsin !== isin) {
+    if (
+      secIsin !== isin ||
+      securityIdentity.isin !== isin ||
+      securityIdentity.series !== secSeries ||
+      securityIdentity.isinAuthority !== 'NON_AUTHORITATIVE'
+    ) {
       return {
+        active: holding.active,
         holdingReference,
         portfolioId,
         holdingIndex,
@@ -389,21 +426,13 @@ function measureOneHolding(
         mappingQualification: 'NOT_AVAILABLE',
         result: 'UNRESOLVED',
         reason: 'AMBIGUOUS_IDENTITY',
-        reasonDetail: `Persisted ISIN '${isin}' does not match securityIdentity ISIN '${secIsin}'; treating as ambiguous, not resolving.`,
+        reasonDetail: 'Persisted ISIN, nested ISIN, securityId, and series fields are contradictory or incomplete.',
         maskedIsin,
       };
     }
-    if (secSeries !== series) {
-      // Series mismatch is also ambiguous — same company, different security series must not match.
-      // However if series field itself is inconsistent, we treat as ambiguous.
-      // We will still attempt registry lookup with the securityId as given, but first check for
-      // series mismatch between securityIdentity and expected listing — this is caught by registry miss.
-      // For explicit ambiguous case, we check if securityIdentity isin matches but series is empty/malformed.
-      // Otherwise, fall through to registry check — same ISIN different series should be rejected via NO match.
-    }
   }
 
-  if (identityStatus === 'UNRESOLVED' || !hasSecurityIdentity || !securityId) {
+  if (identityStatus !== 'RESOLVED' || !hasSecurityIdentity || !securityId) {
     // The durable store says unresolved or no security identity — do not invent one.
     // We still check if the persisted ISIN alone would have a registry entry, but we must
     // report that identity itself was not resolved.
@@ -411,6 +440,7 @@ function measureOneHolding(
     // cannot be considered to have an exact registry match, even if a same-ISIN different
     // series exists — because series is part of exact identity.
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -432,14 +462,34 @@ function measureOneHolding(
   // At this point we have a resolved security identity with securityId = ISIN:isin:series
   // and exchange (NSE/BSE) → exchangeSegment (NSE_EQ/BSE_EQ).
   const exchangeSegment = toExchangeSegment(exchange)!;
-  // The registry key format is companyId|exchangeSegment|securityId — but for holdings
-  // we must match on security identity only, not company name. However the registry
-  // stores entries keyed by companyId as well. To avoid company-name matching, we
-  // check if ANY registry entry has the same exchangeSegment + securityId, regardless
-  // of companyId. This is the exact security/listing match, not company-level.
-  const hasExactQualified = hasExactMatchInRegistry(registry.qualifiedRegistry, exchangeSegment, securityId!);
+  // The installed Dhan contract consumes the full companyId + segment + securityId
+  // tuple. The historical manifest is keyed the same way; suffix-only presence is not
+  // proof that the quote identity resolves to the same company. Multiple company IDs
+  // for one listing suffix are ambiguous even if one happens to equal the holding ID.
+  const listingCompanies = registryListingCompanies(registry, exchangeSegment, securityId!);
+  if (listingCompanies.size > 1) {
+    return {
+      active: holding.active,
+      holdingReference,
+      portfolioId,
+      holdingIndex,
+      persistedIdentityAvailability: availability,
+      isin,
+      exchange,
+      identityStatus: identityStatus ?? null,
+      resolutionDisposition: resolutionDisposition ?? null,
+      exactRegistryMatch: 'NO',
+      mappingQualification: 'NOT_AVAILABLE',
+      result: 'UNRESOLVED',
+      reason: 'AMBIGUOUS_REGISTRY_LISTING',
+      reasonDetail: 'Multiple company identities share this listing tuple in the supplied registry snapshot.',
+      maskedIsin,
+    };
+  }
+  const hasExactQualified = hasExactMatchInRegistry(registry.qualifiedRegistry, companyId, exchangeSegment, securityId!);
   if (hasExactQualified) {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -458,8 +508,9 @@ function measureOneHolding(
   }
 
   // Check proposed
-  if (registry.proposedRegistry && hasExactMatchInRegistry(registry.proposedRegistry, exchangeSegment, securityId!)) {
+  if (registry.proposedRegistry && hasExactMatchInRegistry(registry.proposedRegistry, companyId, exchangeSegment, securityId!)) {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -477,10 +528,32 @@ function measureOneHolding(
     };
   }
 
+  const companyMismatch = listingCompanies.size === 1 && !listingCompanies.has(companyId);
+  if (companyMismatch) {
+    return {
+      active: holding.active,
+      holdingReference,
+      portfolioId,
+      holdingIndex,
+      persistedIdentityAvailability: availability,
+      isin,
+      exchange,
+      identityStatus: identityStatus ?? null,
+      resolutionDisposition: resolutionDisposition ?? null,
+      exactRegistryMatch: 'NO',
+      mappingQualification: 'NOT_AVAILABLE',
+      result: 'UNRESOLVED',
+      reason: 'COMPANY_IDENTITY_MISMATCH',
+      reasonDetail: 'A registry listing exists for this security and venue under a different company identity; full identity did not match.',
+      maskedIsin,
+    };
+  }
+
   // No exact match — determine precise reason if we have universe evidence
   // Use optional p04/provider universes for precise attribution, else evidence-limited.
   if (registry.p04Universe && !registry.p04Universe.has(isin!)) {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -499,6 +572,7 @@ function measureOneHolding(
   }
   if (registry.providerUniverse && !registry.providerUniverse.has(isin!)) {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -522,6 +596,7 @@ function measureOneHolding(
   // For now, generic evidence-limited.
   if (!registry.p04Universe && !registry.providerUniverse) {
     return {
+      active: holding.active,
       holdingReference,
       portfolioId,
       holdingIndex,
@@ -543,6 +618,7 @@ function measureOneHolding(
   }
 
   return {
+    active: holding.active,
     holdingReference,
     portfolioId,
     holdingIndex,
@@ -560,20 +636,30 @@ function measureOneHolding(
   };
 }
 
-function hasExactMatchInRegistry(registry: ReadonlySet<string>, exchangeSegment: string, securityId: string): boolean {
-  // Registry keys are `companyId|exchangeSegment|securityId`. For exact security/listing
-  // matching we must NOT match on companyId — we check if any key ends with `|exchangeSegment|securityId`.
-  // This avoids company-name matching and ensures same-company different series is rejected
-  // (different securityId → no suffix match).
+function registryListingCompanies(registry: RegistrySnapshot, exchangeSegment: string, securityId: string): ReadonlySet<string> {
   const suffix = `|${exchangeSegment}|${securityId}`;
-  for (const key of registry) {
-    if (key.endsWith(suffix)) return true;
+  const companies = new Set<string>();
+  for (const entry of [...registry.qualifiedRegistry, ...(registry.proposedRegistry ?? [])]) {
+    if (!entry.endsWith(suffix)) continue;
+    const companyId = entry.slice(0, -suffix.length);
+    if (companyId !== '' && !companyId.includes('|')) companies.add(companyId);
   }
-  return false;
+  return companies;
+}
+
+function hasExactMatchInRegistry(
+  registry: ReadonlySet<string>,
+  companyId: string,
+  exchangeSegment: string,
+  securityId: string,
+): boolean {
+  return registry.has(`${companyId}|${exchangeSegment}|${securityId}`);
 }
 
 function buildSummary(results: readonly HoldingCoverageResult[]): CoverageSummary {
   const totalHoldings = results.length;
+  const activeHoldings = results.filter((r) => r.active).length;
+  const inactiveHoldings = totalHoldings - activeHoldings;
   const holdingsWithCompletePersistedIdentity = results.filter((r) => r.persistedIdentityAvailability === 'COMPLETE').length;
   const holdingsWithExactRegistryMatch = results.filter((r) => r.exactRegistryMatch === 'YES').length;
   const holdingsWithQualifiedMappings = results.filter((r) => r.mappingQualification === 'QUALIFIED').length;
@@ -594,6 +680,8 @@ function buildSummary(results: readonly HoldingCoverageResult[]): CoverageSummar
 
   return {
     totalHoldings,
+    activeHoldings,
+    inactiveHoldings,
     holdingsWithCompletePersistedIdentity,
     holdingsWithExactRegistryMatch,
     holdingsWithQualifiedMappings,
@@ -612,7 +700,9 @@ function buildGapReport(summary: CoverageSummary): PrioritisedGapReport {
     MISSING_PERSISTED_ISIN: 'Persisted ISIN absent — no exact identity can be resolved; requires backfill from broker source.',
     UNSUPPORTED_EXCHANGE: 'Exchange not NSE/BSE — Dhan mapping only for NSE_EQ/BSE_EQ; check persisted exchange.',
     IDENTITY_NOT_RESOLVED: 'G-2 identityStatus UNRESOLVED or no securityIdentity — durable store did not resolve exact security/listing.',
-    AMBIGUOUS_IDENTITY: 'Security identity is inconsistent/ambiguous (ISIN mismatch or malformed securityId) — must remain unresolved.',
+    AMBIGUOUS_IDENTITY: 'Persisted identity fields are missing, malformed, or contradictory — must remain unresolved.',
+    COMPANY_IDENTITY_MISMATCH: 'A security/venue listing exists under a different company identity; the full quote identity does not match.',
+    AMBIGUOUS_REGISTRY_LISTING: 'Multiple company identities share a security and venue in the supplied registry snapshot.',
     MISSING_P04_CORRESPONDENCE: 'No P04 correspondence — ISIN not in governed P04 population; W-27 pipeline cannot construct mapping.',
     NO_PROVIDER_ROW: 'No provider row — P04 exists but Dhan master has no listing for this ISIN/series.',
     PROPOSED_MAPPING_NOT_QUALIFIED: 'Proposed mapping awaiting W-14 live qualification — do not count as qualified.',
@@ -655,10 +745,65 @@ export function buildHoldingsSnapshotRef(
 
 // ── Privacy helpers ─────────────────────────────────────────────────────────
 
-export function sanitizeForPublication(results: readonly HoldingCoverageResult[]): readonly HoldingCoverageResult[] {
-  // For public evidence, ensure raw ISINs are not exposed beyond masked form.
-  // The results already contain both isin (raw) and maskedIsin; public evidence
-  // should publish only maskedIsin + reason counts, not raw isin.
-  // This helper returns a copy with isin nulled for publication (owner-local keeps raw).
-  return results.map((r) => ({ ...r, isin: null }));
+export interface PublishedHoldingCoverageResult {
+  readonly holdingReference: string;
+  readonly active: boolean;
+  readonly persistedIdentityAvailability: PersistedIdentityAvailability;
+  readonly isin: null;
+  readonly maskedIsin: string | null;
+  readonly exchange: 'NSE' | 'BSE' | 'UNSUPPORTED' | 'UNAVAILABLE';
+  readonly identityStatus: 'RESOLVED' | 'UNRESOLVED' | 'UNKNOWN';
+  readonly resolutionDisposition: 'CANONICAL_P04' | 'NON_PRODUCTION_OPERATOR_BYPASS' | 'MANUAL_PERSONAL_ENTRY' | 'UNKNOWN';
+  readonly exactRegistryMatch: ExactRegistryMatch;
+  readonly mappingQualification: MappingQualification;
+  readonly result: CoverageResult;
+  readonly reason: CoverageReason;
+  readonly reasonDetail: string;
+}
+
+const PUBLIC_REASON_TEXT: Readonly<Record<CoverageReason, string>> = {
+  EXACT_QUALIFIED_MATCH: 'Exact qualified identity match.',
+  MISSING_PERSISTED_ISIN: 'Required persisted security identity is unavailable.',
+  UNSUPPORTED_EXCHANGE: 'Persisted exchange is unavailable or unsupported.',
+  IDENTITY_NOT_RESOLVED: 'Persisted identity is not resolved.',
+  AMBIGUOUS_IDENTITY: 'Persisted identity fields are malformed or contradictory.',
+  COMPANY_IDENTITY_MISMATCH: 'Listing identity exists under a different company identity.',
+  AMBIGUOUS_REGISTRY_LISTING: 'Multiple company identities share the same listing identity.',
+  MISSING_P04_CORRESPONDENCE: 'No matching entry in the governed P04 population.',
+  NO_PROVIDER_ROW: 'No matching provider listing row was present in the supplied registry evidence.',
+  PROPOSED_MAPPING_NOT_QUALIFIED: 'A proposed mapping exists but is not qualified.',
+  NO_QUALIFIED_MAPPING: 'No exact qualified mapping was present in the supplied registry evidence.',
+  NO_QUALIFIED_MAPPING_EVIDENCE_LIMITED: 'No exact qualified mapping; available evidence cannot attribute the gap further.',
+};
+
+/** Strict allowlist for public output. Never copy owner references or reasonDetail. */
+export function sanitizeForPublication(results: readonly HoldingCoverageResult[]): readonly PublishedHoldingCoverageResult[] {
+  const availability = new Set<PersistedIdentityAvailability>(['COMPLETE', 'MISSING_ISIN', 'MISSING_EXCHANGE', 'MISSING_BOTH']);
+  const reasons = new Set<CoverageReason>(Object.keys(PUBLIC_REASON_TEXT) as CoverageReason[]);
+  return results.map((row, index) => {
+    const reason = reasons.has(row.reason) ? row.reason : 'AMBIGUOUS_IDENTITY';
+    const maskedIsin = typeof row.maskedIsin === 'string' && /^[A-Z0-9]{2,3}\*{3}[A-Z0-9]{2,3}$/.test(row.maskedIsin)
+      ? row.maskedIsin
+      : null;
+    return {
+      holdingReference: `holding:${String(index + 1).padStart(4, '0')}`,
+      active: row.active === true,
+      persistedIdentityAvailability: availability.has(row.persistedIdentityAvailability) ? row.persistedIdentityAvailability : 'MISSING_BOTH',
+      isin: null,
+      maskedIsin,
+      exchange: row.exchange === 'NSE' || row.exchange === 'BSE' ? row.exchange : row.exchange === null ? 'UNAVAILABLE' : 'UNSUPPORTED',
+      identityStatus: row.identityStatus === 'RESOLVED' || row.identityStatus === 'UNRESOLVED' ? row.identityStatus : 'UNKNOWN',
+      resolutionDisposition:
+        row.resolutionDisposition === 'CANONICAL_P04' ||
+        row.resolutionDisposition === 'NON_PRODUCTION_OPERATOR_BYPASS' ||
+        row.resolutionDisposition === 'MANUAL_PERSONAL_ENTRY'
+          ? row.resolutionDisposition
+          : 'UNKNOWN',
+      exactRegistryMatch: row.exactRegistryMatch === 'YES' ? 'YES' : 'NO',
+      mappingQualification: row.mappingQualification === 'QUALIFIED' || row.mappingQualification === 'PROPOSED' ? row.mappingQualification : 'NOT_AVAILABLE',
+      result: row.result === 'RESOLVED' ? 'RESOLVED' : 'UNRESOLVED',
+      reason,
+      reasonDetail: PUBLIC_REASON_TEXT[reason],
+    };
+  });
 }

@@ -39,11 +39,13 @@ import {
 } from './watchlists-service';
 import {
   consumeQuotes,
+  QUOTE_CONSUMPTION_OUTCOMES,
   DEFAULT_QUOTE_BATCH_CONCURRENCY,
   MAX_QUOTE_BATCH_CONCURRENCY,
   type QuoteConsumptionBatch,
   type QuoteConsumptionDeps,
   type QuoteConsumptionEntry,
+  type QuoteConsumptionOutcome,
 } from '../market-data/quoteConsumptionBoundary';
 import type { Freshness } from '../market-data/dhanFreshnessRoutes';
 
@@ -133,13 +135,14 @@ export interface WatchlistQuotesView {
  *     identity the baseline was captured with), otherwise the stored canonicalSecurityId
  *     itself. W-29 requires a non-empty companyId; falling back to the identifier satisfies
  *     that without inventing a company.
- *   - `exchangeSegment` is taken from `baseline.exchangeSegment` or `baseline.exchange`
- *     when the baseline carries it (e.g. a future ISIN-bearing governed row), otherwise
- *     omitted and W-29 defaults it to NSE_EQ. No exchange is guessed.
+ *     - `exchangeSegment` is taken only from a supported `baseline.exchangeSegment` or
+ *     `baseline.exchange` value. Missing/unsupported venue is never defaulted; a canonical
+ *     D114 row is returned as explicitly unavailable without dispatch.
  *
  * This preserves existing membership behaviour: a watchlist that contains only sector
  * identifiers will have every item resolve to MALFORMED_IDENTITY (truthfully unresolved),
- * and a watchlist that contains D114 identities will have those quoted through W-29.
+ * and a watchlist item with an exact D114 identity and supported venue may be quoted through
+ * W-29. Missing or unsupported venue is an explicit not-attempted unavailable state.
  * Ordering is the caller's responsibility — this function does not reorder.
  */
 export function watchlistItemToQuoteIdentity(item: WatchlistItem): {
@@ -151,15 +154,18 @@ export function watchlistItemToQuoteIdentity(item: WatchlistItem): {
   const rawCompanyId = typeof baseline.companyId === 'string' ? baseline.companyId.trim() : '';
   const companyId = rawCompanyId !== '' ? rawCompanyId : item.canonicalSecurityId;
 
-  let exchangeSegment: string | undefined;
-  if (typeof baseline.exchangeSegment === 'string' && baseline.exchangeSegment.trim() !== '') {
-    exchangeSegment = baseline.exchangeSegment.trim();
-  } else if (typeof baseline.exchange === 'string' && baseline.exchange.trim() !== '') {
-    const ex = baseline.exchange.trim().toUpperCase();
-    if (ex === 'NSE' || ex === 'NSE_EQ') exchangeSegment = 'NSE_EQ';
-    else if (ex === 'BSE' || ex === 'BSE_EQ') exchangeSegment = 'BSE_EQ';
-    // Any other exchange value is ignored — W-29 will validate and it will default.
-  }
+  const segmentField = baseline.exchangeSegment;
+  const exchangeField = typeof baseline.exchange === 'string' ? baseline.exchange.trim().toUpperCase() : '';
+  const fromSegment = segmentField === 'NSE_EQ' || segmentField === 'BSE_EQ' ? segmentField : undefined;
+  const fromExchange = exchangeField === 'NSE' || exchangeField === 'NSE_EQ'
+    ? 'NSE_EQ'
+    : exchangeField === 'BSE' || exchangeField === 'BSE_EQ' ? 'BSE_EQ' : undefined;
+  const segmentFieldMalformed = typeof segmentField === 'string' && segmentField.trim() !== '' && fromSegment === undefined;
+  const exchangeFieldMalformed = exchangeField !== '' && fromExchange === undefined;
+  const venueConflicts = fromSegment !== undefined && fromExchange !== undefined && fromSegment !== fromExchange;
+  const exchangeSegment = segmentFieldMalformed || exchangeFieldMalformed || venueConflicts
+    ? undefined
+    : fromSegment ?? fromExchange;
 
   return {
     companyId,
@@ -192,10 +198,49 @@ export async function enrichWatchlistWithQuotes(
   watchlist: Watchlist,
   deps: WatchlistQuotesDeps = {},
 ): Promise<QuoteConsumptionBatch> {
-  const identities = watchlistItemsToQuoteIdentities(watchlist);
-  // An empty watchlist still yields a batch (W-29: worstFreshness UNAVAILABLE, all counts 0)
-  // so the UI has a stable shape — no special casing, no invented price.
-  return consumeQuotes(identities, deps);
+  const identities = watchlistItemsToQuoteIdentities(watchlist) as readonly { companyId: string; securityId: string; exchangeSegment?: string }[];
+  const missingVenue = identities.map((identity) => identity.exchangeSegment === undefined);
+  const venueMissing = identities.map((identity, index) =>
+    missingVenue[index] && /^ISIN:[A-Za-z0-9]{12}:[^:\s]+$/.test(identity.securityId),
+  );
+  const dispatchIndexes = identities.flatMap((_identity, index) => missingVenue[index] ? [] : [index]);
+  const dispatched = await consumeQuotes(dispatchIndexes.map((index) => identities[index]!), deps);
+  const entries: QuoteConsumptionEntry[] = [];
+  let dispatchPosition = 0;
+  for (let index = 0; index < identities.length; index += 1) {
+    const identity = identities[index]!;
+    if (missingVenue[index]) {
+      entries.push({
+        outcome: venueMissing[index] ? 'UNAVAILABLE' : 'MALFORMED_IDENTITY',
+        request: { companyId: identity.companyId || null, securityId: identity.securityId || null, exchangeSegment: null },
+        securityId: identity.securityId || null,
+        value: null, asOf: null, receivedAt: null, evaluatedAt: null, qualityState: null,
+        freshness: 'UNAVAILABLE', freshnessVerdict: null,
+        providerQualification: dispatched.providerQualification,
+        unmapped: null,
+        unavailable: venueMissing[index] ? { code: 'EXCHANGE_SEGMENT_UNAVAILABLE', message: 'No supported exchange segment is recorded for this holding.', connectionAttempted: false, notAttempted: true } : null,
+        malformedIdentity: venueMissing[index] ? null : { code: 'MALFORMED_REQUEST', reason: 'The security identity is not a canonical D114 identity (expected ISIN:<isin>:<series>).' },
+        provenance: null, freshnessStatus: null,
+        freshnessStatusFailure: null, trace: dispatched.trace,
+      });
+    } else {
+      entries.push(dispatched.entries[dispatchPosition]!);
+      dispatchPosition += 1;
+    }
+  }
+  const counts = Object.fromEntries(QUOTE_CONSUMPTION_OUTCOMES.map((outcome) => [outcome, 0])) as Record<QuoteConsumptionOutcome, number>;
+  for (const entry of entries) counts[entry.outcome] += 1;
+  const worstFreshness = entries.some((entry) => entry.outcome === 'UNAVAILABLE' || entry.outcome === 'UNMAPPED' || entry.outcome === 'MALFORMED_IDENTITY')
+    ? 'UNAVAILABLE'
+    : entries.some((entry) => entry.outcome === 'STALE') ? 'STALE' : entries.length === 0 ? 'UNAVAILABLE' : 'SNAPSHOT';
+  return {
+    ...dispatched,
+    entries,
+    requestedCount: entries.length,
+    pricedCount: counts.CURRENT + counts.STALE,
+    counts,
+    worstFreshness,
+  };
 }
 
 /** Removes W-24 operator evidence before a consumption entry crosses the HTTP boundary. */

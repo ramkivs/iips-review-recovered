@@ -71,7 +71,7 @@ function report(overrides: Record<string, unknown> = {}) {
     liveQualified: false,
     reasons: ["IPD reported provider state 'UNCONFIGURED': nothing is configured for the provider."],
     summary: 'DHAN health: UNAVAILABLE (DHAN_PROVIDER); no provider state claimed',
-    disclosure: 'PRE-ACCESS / SYNTHETIC / OFFLINE: not live-qualified; not production readiness.',
+    disclosure: 'Provider diagnostics snapshot: bounded personal-use observations do not establish broader provider qualification or production readiness.',
     ...overrides,
   };
 }

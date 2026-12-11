@@ -101,11 +101,12 @@ export const IRR_FRESHNESS_VOCABULARY: readonly Freshness[] = BOUNDARY_FRESHNESS
  * The provider qualification IRR publishes alongside a market-data view, re-exported from
  * the shared boundary.
  *
- * This is IPD's OWN qualification vocabulary, and the value is the ONLY one IRR may publish:
- * the provider has NOT been live-qualified. A quote that IPD answered is still a
- * pre-access, synthetic-only observation until P7 qualifies the provider live. Publishing
- * this alongside the data is what stops a consumer from reading a successful quote as
- * evidence of live provider connectivity.
+ * This is IPD's provider-level qualification vocabulary, and its legacy wire value is kept
+ * unchanged for compatibility. It says broader provider qualification has not been established;
+ * it does NOT classify the source of each quote and does not mean every returned observation
+ * is synthetic. Per-observation source classification, timestamps and freshness are carried
+ * separately when IPD supplies them. IRR never promotes provider-wide qualification from a
+ * bounded observation.
  */
 export const IRR_PROVIDER_QUALIFICATION = BOUNDARY_PROVIDER_QUALIFICATION;
 

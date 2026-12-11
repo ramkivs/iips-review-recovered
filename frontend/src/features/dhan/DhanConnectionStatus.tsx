@@ -1,5 +1,5 @@
 /**
- * DHAN-P2 — DHAN CONNECTION STATUS (synthetic / pre-access phase; W-10 boundary).
+ * DHAN-P2 — DHAN CONNECTION STATUS (IPD provider diagnostics; W-10 boundary).
  *
  * Route: the DHAN provider status surface. It renders exactly one of five governed
  * connection states and the evidence behind it, and it never claims a capability the server
@@ -18,12 +18,11 @@
  *                recorded by IPD, never assumed.
  *
  * CONSERVATISM (the surface's core rule)
- *   The component renders the server's state verbatim. It never upgrades a state, never
- *   infers a capability from the absence of a problem, and never presents the provider as
- *   live when IPD's own qualification value says it is not. In this phase the provider's
- *   authoritative qualification is `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED`, so `AUTHENTICATED`
- *   and `OPERATIONAL` will not normally appear — the component still renders them
- *   correctly if IPD's evidence ever supplies them.
+ *   The component renders the server's point-in-time state and provider qualification
+ *   verbatim. It never upgrades either. The qualification is provider-wide evidence, not a
+ *   classification of an individual quote or historical observation; those observations
+ *   expose their own source, timestamps and freshness. Bounded personal-use observations do
+ *   not by themselves establish broader provider qualification.
  *
  * CREDENTIAL SAFETY
  *   The browser receives no bearer token, no client id, no access token and no SecretRef

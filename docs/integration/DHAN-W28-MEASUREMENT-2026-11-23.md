@@ -1,6 +1,8 @@
 # W-28 — Measure Mapping Coverage Against Actual Persisted Holdings — measurement implementation
 
-**Status: MEASUREMENT INFRASTRUCTURE COMPLETE; FINAL COVERAGE NUMBER PENDING WINDOWS CAPTURE.** This record is not a final coverage report and does not substitute synthetic counts for the owner's real holdings. See `DHAN-W28-COVERAGE-BLOCKER-2026-11-15.md` for the underlying holdings-access blocker, which remains applicable in this Linux sandbox.
+**Historical status as recorded 2026-11-23:** measurement infrastructure was implemented; final coverage was pending a Windows capture. This record is not a final coverage report and does not substitute synthetic counts for the owner's real holdings. See `DHAN-W28-COVERAGE-BLOCKER-2026-11-15.md` for the underlying holdings-access blocker.
+
+**2026-12-11 update:** synthetic W-28 privacy, identity and input-consistency hardening plus the corrected CLI policy are recorded in [`DHAN-W28-HARDENING-2026-12-11.md`](./DHAN-W28-HARDENING-2026-12-11.md). This historical document's prior default-path and public-output instructions are superseded; the blocker placeholder remains untouched. No owner-host evidence was read or new measurement run in the hardening review.
 
 ## 1. What was built
 

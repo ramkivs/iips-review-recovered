@@ -100,12 +100,14 @@ export { IRR_FRESHNESS_VOCABULARY };
 export type { Freshness };
 
 /**
- * The provider qualification IRR publishes alongside market data.
+ * The legacy provider-qualification marker IRR publishes alongside market data.
  *
- * This is IPD's OWN qualification vocabulary and the only value IRR may publish: the provider
- * has NOT been live-qualified. A successfully answered quote is therefore still a pre-access,
- * synthetic-only observation, and publishing this alongside it is what stops a consumer from
- * reading a successful quote as evidence of live provider connectivity.
+ * Keep this wire value unchanged for compatibility. It describes the broader provider
+ * qualification state, which bounded observations do not promote; it is NOT a per-observation
+ * source classification and does not mean a successfully returned observation is synthetic.
+ * Each observation's source classification, as-of/receipt/evaluation times, and freshness are
+ * carried separately from IPD's response when available. IRR never upgrades this provider-level
+ * marker based on an individual quote.
  */
 export const IRR_PROVIDER_QUALIFICATION = 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED';
 

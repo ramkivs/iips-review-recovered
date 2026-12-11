@@ -224,6 +224,7 @@ function governRow(canonicalSecurityId: string, companyId: string): Record<strin
     qualityAxis: 0.7,
     valuation: 0.5,
     asOf: '2026-08-09T00:00:00.000Z',
+    exchangeSegment: 'NSE_EQ',
   };
 }
 
@@ -344,6 +345,21 @@ describe('W-31 watchlist item to quote identity mapping', () => {
     } as unknown as import('./watchlists-service').WatchlistItem;
     const id = watchlistItemToQuoteIdentity(item);
     expect(id.companyId).toBe('ISIN:INE002A01018:EQ');
+  });
+
+  it('does not default missing or unsupported venue and makes no provider request', async () => {
+    const item = {
+      canonicalSecurityId: 'ISIN:INE002A01018:EQ',
+      baseline: { companyId: 'SYNTH_NO_VENUE' },
+      baselineAsOf: '2026-08-09T00:00:00.000Z', addedAt: '2026-11-01T00:00:00.000Z', triggers: [],
+    } as unknown as import('./watchlists-service').WatchlistItem;
+    const list = { watchlistId: 'wl-no-venue', name: 'No venue', createdAt: '2026-11-01T00:00:00.000Z', items: [item] } as import('./watchlists-service').Watchlist;
+    ipd.reset();
+    const batch = await enrichWatchlistWithQuotes(list, ipd.deps());
+    expect(batch.entries[0]).toMatchObject({ outcome: 'UNAVAILABLE', request: { exchangeSegment: null }, unavailable: { code: 'EXCHANGE_SEGMENT_UNAVAILABLE', connectionAttempted: false, notAttempted: true } });
+    expect(ipd.quoteRequestCount).toBe(0);
+    expect(watchlistItemToQuoteIdentity({ ...item, baseline: { companyId: 'C', exchangeSegment: 'NASDAQ' } } as unknown as import('./watchlists-service').WatchlistItem).exchangeSegment).toBeUndefined();
+    expect(watchlistItemToQuoteIdentity({ ...item, baseline: { companyId: 'C', exchangeSegment: 'NSE_EQ', exchange: 'BSE' } } as unknown as import('./watchlists-service').WatchlistItem).exchangeSegment).toBeUndefined();
   });
 
   it('extracts exchangeSegment from baseline when present', () => {

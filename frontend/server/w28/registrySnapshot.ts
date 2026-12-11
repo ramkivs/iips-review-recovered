@@ -15,6 +15,8 @@ import type { RegistrySnapshot } from './coverageMeasurement';
 
 export const W28_EXPECTED_MANIFEST_SHA256 = '69a918f78791114e8fb036ddfd2a2005facdddf785a7496bc28f541fd4964769';
 export const W28_EXPECTED_MANIFEST_COMMIT = '371bf3bd4bb3eba49bbf6ae614d3edaaa04793ed';
+/** GitHub committer timestamp for the immutable artifact commit, used only to disclose snapshot age. */
+export const W28_EXPECTED_MANIFEST_COMMITTED_AT = '2026-11-15T15:24:03Z';
 export const W28_EXPECTED_PIPELINE_COMMIT = '325266d684f857a377d55b147e7306e02c7a495a';
 
 // Manifest shape (subset validated)
@@ -102,6 +104,7 @@ export function loadRegistrySnapshotFromBytes(bytes: Buffer | Uint8Array | strin
     p04Universe,
     providerUniverse,
     registryVersion: `${(json.manifestCommit ?? W28_EXPECTED_MANIFEST_COMMIT).slice(0, 7)}@qualified-${qualifiedRegistry.size}`,
+    manifestCommittedAt: W28_EXPECTED_MANIFEST_COMMITTED_AT,
     qualifiedCount: qualifiedRegistry.size,
     counts: counts as Readonly<Record<string, number>>,
     generatedAt: (json as unknown as Record<string, unknown>).generatedAt as string ?? null,
@@ -120,6 +123,7 @@ export function syntheticRegistrySnapshot(overrides: Partial<LoadedRegistrySnaps
     counts: { qualified: qualified.size },
     generatedAt: null,
     registryVersion: 'synthetic@1',
+    manifestCommittedAt: W28_EXPECTED_MANIFEST_COMMITTED_AT,
     ...overrides,
   };
 }

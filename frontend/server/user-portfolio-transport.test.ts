@@ -99,6 +99,18 @@ describe('Direct P1 user-portfolio HTTP composition', () => {
     }
   });
 
+  it('exposes W-30 valuation only through the owner-scoped portfolio path and binds it to the port revision', async () => {
+    const port = recordingPort();
+    const result = await request('/api/user-portfolios/pf-1/valuation', 'GET', { port, env: BOUND });
+    expect(result.status).toBe(422); // empty digest fails W13 capture binding closed
+    expect(result.body).toMatchObject({ error: 'portfolio-valuation-unavailable', code: 'CAPTURE_REF_INCOMPLETE' });
+    expect(port.getPortfolio).toHaveBeenCalledWith({ scope: {}, portfolioId: 'pf-1' });
+    const head = await request('/api/user-portfolios/pf-1/valuation', 'HEAD', { port, env: BOUND });
+    expect(head.status).toBe(405);
+    expect(port.getPortfolio).toHaveBeenCalledTimes(1);
+    expect(isUserPortfolioPath('/api/user-portfolios/pf-1/valuation')).toBe(true);
+  });
+
   it('serves list, detail and revisions through the port with an empty, non-authoritative scope', async () => {
     const port = recordingPort();
     const list = await request('/api/user-portfolios', 'GET', { port, env: BOUND });

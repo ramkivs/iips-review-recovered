@@ -105,7 +105,7 @@ const HEALTH_FIXTURE = {
     quoteCache: { size: 0, capacity: 256, state: 'EMPTY', currentEntries: 0, staleEntries: 0, unavailableEntries: 0 },
     reasons: ["IPD reported provider state 'CONFIGURED': references are valid and have not been read against the vendor."],
     summary: 'DHAN health: PRE_ACCESS (DHAN_PROVIDER); IPD provider state CONFIGURED; no live transport; not live-qualified',
-    disclosure: 'PRE-ACCESS / SYNTHETIC / OFFLINE: not live-qualified.',
+    disclosure: 'Provider diagnostics snapshot: bounded personal-use observations do not establish broader provider qualification.',
   },
   provenance: {
     dataSource: 'ipd:/v1/diagnostics (via iips-production-market-data/dhan-server)',

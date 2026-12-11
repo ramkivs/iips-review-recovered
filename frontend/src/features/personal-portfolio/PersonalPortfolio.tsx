@@ -82,6 +82,7 @@ import {
 } from '../../components/broker/BrokerWorkspace';
 import { formatInr, formatPct, shortDigest } from '../user-portfolios/UserPortfolioStates';
 import { isPersonalPortfolioId, newPersonalPortfolioId } from './personalPortfolioIds';
+import { W30SourcedValuation } from './W30SourcedValuation';
 import './PersonalPortfolio.css';
 
 const PERSONAL_PORTFOLIO_NAME_MAX = 100;
@@ -770,7 +771,7 @@ export function PersonalPortfolio() {
                             <th scope="col">Symbol</th>
                             <th scope="col" className="bw-num">Quantity</th>
                             <th scope="col" className="bw-num">Average buy price</th>
-                            <th scope="col" className="bw-num">Current price</th>
+                            <th scope="col" className="bw-num">Stored/manual current price</th>
                             <th scope="col" className="pp-cell-active">Active</th>
                             <th scope="col">Actions</th>
                           </tr>
@@ -903,13 +904,18 @@ export function PersonalPortfolio() {
                     <BrokerPanel eyebrow="Portfolio" title="Summary" hint="Read back from IPD after the last save." secondary tight>
                       <div data-testid="pp-summary">
                         <BrokerSummary>
-                          <BrokerSummaryItem label="Total value" value={formatInr(view.totalMarketValue)} sub="as computed by IPD" />
+                          <BrokerSummaryItem label="Stored revision total" value={formatInr(view.totalMarketValue)} sub="IPD-computed at commit; not a sourced market valuation" />
                           <BrokerSummaryItem label="Holdings" value={view.totalHoldingsCount} sub="stored rows" />
                           <BrokerSummaryItem label="Weights" value={formatPct(view.weightSumPercentage)} sub="of total value" />
                           <BrokerSummaryItem label="Revision" value={<span data-testid="pp-revision">{view.revision}</span>} sub="optimistic-concurrency guard" />
                           <BrokerSummaryItem label="Provenance" value={shortDigest(view.provenanceDigest)} sub="content digest" />
                         </BrokerSummary>
                       </div>
+                    </BrokerPanel>
+                  ) : null}
+                  {view !== null ? (
+                    <BrokerPanel eyebrow="W-30" title="Sourced valuation" hint="Read-only observations are revision-bound; stored/manual prices remain unchanged." secondary tight>
+                      <W30SourcedValuation portfolioId={view.portfolioId} revision={view.revision} provenanceDigest={view.provenanceDigest} />
                     </BrokerPanel>
                   ) : null}
                 </>

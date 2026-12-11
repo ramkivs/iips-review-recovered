@@ -509,6 +509,59 @@ export interface UserPortfolioRead {
  *
  * The identifier is encoded as a single path segment and never interpreted.
  */
+export interface W30ValuationPosition {
+  readonly rowId: string;
+  readonly securityId: string | null;
+  readonly status: string;
+  readonly quantity: number;
+  readonly observedMarketValue: number | null;
+  readonly currency: string | null;
+  readonly storedCurrentPrice: number;
+  readonly storedMarketValue: number;
+  readonly observation: {
+    readonly ltp: number;
+    readonly quoteCurrency: string;
+    readonly asOf: string | null;
+    readonly receivedAt: string | null;
+    readonly evaluatedAt: string | null;
+    readonly freshnessVerdict: string;
+    readonly sourceClassification: string | null;
+    readonly providerQualification: string | null;
+  } | null;
+}
+
+export interface W30PortfolioValuation {
+  readonly schema: string;
+  readonly capture: { readonly portfolioId: string; readonly revision: number; readonly provenanceDigest: string; readonly capturedAt: string };
+  readonly evaluatedAt: string;
+  readonly positions: readonly W30ValuationPosition[];
+  readonly totals: {
+    readonly positions: number;
+    readonly active: number;
+    readonly inactive: number;
+    readonly valued: number;
+    readonly unvaluedActive: number;
+    readonly identityUnresolved: number;
+    readonly observedMarketValueTotal: number | null;
+    readonly perCurrency: readonly { readonly currency: string; readonly valuedPositions: number; readonly observedMarketValue: number }[];
+    readonly mixedCurrencies: boolean;
+    readonly storedActiveMarketValue: number;
+    readonly observedCoverageOfStored: number | null;
+    readonly observedTotalIsPartial: boolean;
+  };
+}
+
+export async function fetchUserPortfolioValuation(portfolioId: string, baseUrl = ''): Promise<W30PortfolioValuation> {
+  const url = `${baseUrl}/api/user-portfolios/${encodeURIComponent(portfolioId)}/valuation`;
+  const res = await noAuthFetch(url);
+  if (!res.ok) throw new UserPortfolioApiError(res.status, `portfolio valuation request failed: ${res.status}`);
+  const body = await res.json() as { valuation?: W30PortfolioValuation };
+  if (!body || typeof body.valuation !== 'object' || body.valuation === null) {
+    throw new UserPortfolioApiError(502, 'portfolio valuation response was malformed');
+  }
+  return body.valuation;
+}
+
 export async function fetchUserPortfolioRead(portfolioId: string, baseUrl = ''): Promise<UserPortfolioRead> {
   let res: Response;
   try {
