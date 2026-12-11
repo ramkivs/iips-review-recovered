@@ -228,28 +228,45 @@ test('W11-EV — an empty document-kind folder is reported and does not stop the
 
 test('W11-EV — registration never writes a file under the governed evidence root', () => {
   const tree = fourYearTree('NOROOTCO');
-  const before = existsSync(join(REPO, 'evidence/real-issuer'));
-  try {
-    run(tree.root, 'NOROOTCO');
-    // Nothing new may appear under evidence/: the whole contract exists to keep bytes out of the tree.
-    //
-    // `git status` prints nothing AND warns on stderr when the pathspec does not resolve, so a bare empty-string
-    // assertion passes whether or not a document leaked. The pathspec is therefore proven to be real before the
-    // empty-string check is allowed to mean anything.
-    const status = execFileSync('git', ['status', '--porcelain', 'evidence/'], {
+  const beforeDir = existsSync(join(REPO, 'evidence/real-issuer'));
+  const evidenceRoot = join(REPO, 'evidence');
+  const snapshot = (): string =>
+    execFileSync('git', ['status', '--porcelain', '--', 'evidence/'], {
       cwd: REPO,
       encoding: 'utf8',
       stdio: 'pipe',
-    });
+    })
+      .trim()
+      .split('\n')
+      .filter((line) => line !== '')
+      .sort()
+      .join('\n');
+
+  try {
+    // Nothing NEW may appear under evidence/: the whole contract exists to keep document bytes out of the tree.
+    //
+    // The property is the *difference* registration makes, not global cleanliness. The operator's working clone
+    // legitimately carries untracked files under `evidence/` (their own filings and an LEI record), and asserting
+    // an absolutely empty `git status` would fail on a clean checkout of this repo through no fault of the code.
+    // A snapshot taken before and compared after isolates exactly the property under test.
+    //
+    // The pathspec is also proven to resolve before an empty result is allowed to mean anything: `git status`
+    // prints nothing *and* warns on stderr when the directory does not exist, which is how the previous version of
+    // this test passed vacuously (its `cwd` was `iips-platform`, where there is no `evidence/`).
     assert.ok(
-      existsSync(join(REPO, 'evidence')),
-      `the guard must look at a real directory; ${join(REPO, 'evidence')} does not exist, so an empty status would prove nothing`,
+      existsSync(evidenceRoot),
+      `the guard must look at a real directory; ${evidenceRoot} does not exist, so an empty status would prove nothing`,
     );
-    assert.equal(status.trim(), '', `evidence/ must be untouched, saw: ${status}`);
+    // Baseline captured from the operator's own working tree, whatever it already carries.
+    const before = snapshot();
+
+    run(tree.root, 'NOROOTCO');
+    const after = snapshot();
+    assert.equal(after, before, `registration must not change evidence/; it added or removed\n${after}`);
   } finally {
     tree.cleanup();
     rmSync(registerPath('NOROOTCO'), { force: true });
-    assert.equal(existsSync(join(REPO, 'evidence/real-issuer')), before);
+    assert.equal(existsSync(join(REPO, 'evidence/real-issuer')), beforeDir);
   }
 });
 
