@@ -27,6 +27,7 @@ import {
   type QuoteConsumptionDeps,
   type QuoteConsumptionEntry,
 } from '../market-data/quoteConsumptionBoundary';
+import { DHAN_IDENTITY_ROUTES, requestDhanIdentity } from '../market-data/dhanIdentityTransport';
 
 export const COMPANY_PRICE_CONTEXT_PATTERN = /^\/api\/investment\/company\/([^/?#]+)\/price-context$/;
 
@@ -81,7 +82,55 @@ type BrowserQuoteEntry = Omit<QuoteConsumptionEntry, 'trace' | 'provenance'> & {
 export interface CompanyPriceContextDependencies {
   readonly loadSources?: () => ReturnType<typeof loadRuntimeIdentitySources>;
   readonly quoteDeps?: QuoteConsumptionDeps;
+  /** Published IPD search and exact-resolve contracts, injectable only for synthetic verification. */
+  readonly searchIpd?: (query: string) => Promise<{ readonly ok: true; readonly data: unknown } | { readonly ok: false }>;
+  readonly resolveIpdIdentity?: (companyId: string, exchange: 'NSE' | 'BSE', securityId: string) => Promise<{ readonly ok: true; readonly data: unknown } | { readonly ok: false }>;
   readonly today?: () => string;
+}
+
+interface IpdSearchRow {
+  readonly symbol: string;
+  readonly exchange: string;
+  readonly result: {
+    readonly status: string;
+    readonly companyId?: string;
+    readonly exchange?: string;
+    readonly securityIdentity?: { readonly securityId?: string };
+  };
+}
+
+/** Resolve only from one exact QUALIFIED row in IPD's published instrument-search contract. */
+async function resolveIpdCompanyId(
+  listing: CompanyPriceListingChoice,
+  deps: CompanyPriceContextDependencies,
+): Promise<string | null> {
+  const search = deps.searchIpd ?? (async (query: string) => {
+    const result = await requestDhanIdentity(DHAN_IDENTITY_ROUTES.search, { query });
+    return result.ok ? { ok: true as const, data: result.data } : { ok: false as const };
+  });
+  let response: Awaited<ReturnType<typeof search>>;
+  try { response = await search(listing.symbol); }
+  catch { return null; }
+  if (!response.ok || typeof response.data !== 'object' || response.data === null || !('results' in response.data) || !Array.isArray(response.data.results)) return null;
+  const rows = (response.data as { results: unknown[] }).results as IpdSearchRow[];
+  const matches = rows.filter((row) => row !== null && typeof row === 'object' && row.symbol === listing.symbol &&
+    row.exchange === listing.exchange && row.result?.status === 'QUALIFIED' &&
+    row.result.exchange === listing.exchange && row.result.securityIdentity?.securityId === listing.securityId &&
+    typeof row.result.companyId === 'string' && row.result.companyId.trim() !== '');
+  if (matches.length !== 1) return null;
+  const companyId = matches[0]!.result.companyId!.trim();
+  const resolve = deps.resolveIpdIdentity ?? (async (id: string, exchange: 'NSE' | 'BSE', securityId: string) => {
+    const result = await requestDhanIdentity(DHAN_IDENTITY_ROUTES.resolve, { companyId: id, exchange, securityId });
+    return result.ok ? { ok: true as const, data: result.data } : { ok: false as const };
+  });
+  let exact: Awaited<ReturnType<typeof resolve>>;
+  try { exact = await resolve(companyId, listing.exchange, listing.securityId); }
+  catch { return null; }
+  if (!exact.ok || typeof exact.data !== 'object' || exact.data === null) return null;
+  const resolved = exact.data as IpdSearchRow['result'];
+  if (resolved.status !== 'QUALIFIED' || resolved.companyId !== companyId || resolved.exchange !== listing.exchange ||
+      resolved.securityIdentity?.securityId !== listing.securityId) return null;
+  return companyId;
 }
 
 interface ParsedRoute {
@@ -273,9 +322,13 @@ export async function buildCompanyPriceContext(
   if (venueChoices.length > 1) return emptyView(issuerId, sources, 'AMBIGUOUS', rawExchange === null ? 'VENUE_SELECTION_REQUIRED' : 'MULTIPLE_LISTINGS_AT_VENUE', venueChoices, asOf);
 
   const selectedListing = venueChoices[0]!;
+  const ipdCompanyId = await resolveIpdCompanyId(selectedListing, deps);
+  if (ipdCompanyId === null || ipdCompanyId === issuerId) {
+    return emptyView(issuerId, sources, 'UNRESOLVED', 'IPD_COMPANY_ID_UNRESOLVED_OR_AMBIGUOUS', validChoices, asOf);
+  }
   const exchangeSegment = selectedListing.exchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ';
   const batch = await consumeQuotes([{
-    companyId: issuerId,
+    companyId: ipdCompanyId,
     securityId: selectedListing.securityId,
     exchangeSegment,
   }], deps.quoteDeps);
@@ -285,8 +338,8 @@ export async function buildCompanyPriceContext(
   }
   const hasObservation = (consumed.outcome === 'CURRENT' || consumed.outcome === 'STALE') && consumed.value !== null;
   const observationMatchesListing = hasObservation && consumed.securityId === selectedListing.securityId &&
-    consumed.request.companyId === issuerId && consumed.request.securityId === selectedListing.securityId &&
-    consumed.request.exchangeSegment === exchangeSegment && consumed.value?.companyId === issuerId &&
+    consumed.request.companyId === ipdCompanyId && consumed.request.securityId === selectedListing.securityId &&
+    consumed.request.exchangeSegment === exchangeSegment && consumed.value?.companyId === ipdCompanyId &&
     consumed.value.exchange === selectedListing.exchange && consumed.value.symbol === selectedListing.symbol;
   const safeConsumed: QuoteConsumptionEntry = hasObservation && !observationMatchesListing
     ? {

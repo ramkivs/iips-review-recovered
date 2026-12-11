@@ -38,6 +38,14 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
   const price = context.identityState === 'RESOLVED' && quote?.outcome !== 'UNAVAILABLE' && quote?.outcome !== 'UNMAPPED' && quote?.outcome !== 'MALFORMED_IDENTITY'
     ? quote?.value ?? null
     : null;
+  const freshnessStatus = quote?.freshnessStatus ?? null;
+  const statusSupportsCurrentUse = freshnessStatus?.verdict === 'GOOD' && freshnessStatus.evidenceAvailable &&
+    freshnessStatus.cacheState !== 'NOT_AVAILABLE' && freshnessStatus.eligibleForUse && !freshnessStatus.suppressExecution;
+  const observationLabel = quote?.outcome === 'STALE' || quote?.freshness === 'STALE'
+    ? 'Stale observation'
+    : statusSupportsCurrentUse
+      ? 'Observation (freshness status supports eligible use)'
+      : 'Retained observation (freshness status does not establish current use)';
   const stateCopy: Readonly<Record<string, string>> = {
     AMBIGUOUS: 'Issuer identity is ambiguous across the available listings. Select an exact venue; no quote was requested yet.',
     UNRESOLVED: 'Issuer, security, or active listing identity could not be resolved. No quote was requested.',
@@ -80,7 +88,7 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
       ) : price !== null ? (
         <div data-testid="company-price-value">
           <p>
-            {quote.outcome === 'STALE' || quote.freshness === 'STALE' ? 'Stale observation' : 'Observation'}:{' '}
+            {observationLabel}:{' '}
             {price.ltp} {price.currency} · {price.symbol} · {price.exchange}
           </p>
           <dl>
@@ -101,6 +109,26 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
                 : `Price unavailable: ${quote.unavailable?.code ?? 'UNAVAILABLE'}.`}
         </p>
       )}
+
+      {quote !== null ? (
+        <div data-testid="company-price-freshness-status" aria-label="Separate freshness status evidence">
+          <h3>Separate freshness-status evidence</h3>
+          {freshnessStatus ? (
+            <>
+              <p>{freshnessStatus.explanation}</p>
+              <dl>
+                <dt>Status domain / verdict</dt><dd>{freshnessStatus.domain} · {freshnessStatus.verdict} · {freshnessStatus.freshness}</dd>
+                <dt>Status cache</dt><dd>{freshnessStatus.cacheState} · evidence {freshnessStatus.evidenceAvailable ? 'available' : 'not available'}</dd>
+                <dt>Status evaluated</dt><dd>{freshnessStatus.evaluatedAt} · observation as of {freshnessStatus.asOf ?? 'not supplied'} · timestamp evidence {freshnessStatus.timestampEvidence}</dd>
+                <dt>Age / threshold</dt><dd>{freshnessStatus.ageSeconds === null ? 'not available' : `${freshnessStatus.ageSeconds} seconds`} / {freshnessStatus.thresholdSeconds} seconds</dd>
+                <dt>Suppression / eligibility</dt><dd>suppress execution: {String(freshnessStatus.suppressExecution)} · eligible for use: {String(freshnessStatus.eligibleForUse)} · stale concession active: {String(freshnessStatus.staleConcessionActive)}</dd>
+              </dl>
+            </>
+          ) : (
+            <p role="status">Freshness status is {quote.freshnessStatusFailure ? `unreadable or unavailable (${quote.freshnessStatusFailure.code})` : 'not available'}; observation outcome alone does not establish currentness or eligibility.</p>
+          )}
+        </div>
+      ) : null}
 
       <p data-testid="company-price-qualification" className="muted">
         Provider qualification (separate from this observation): {context.providerQualification ?? quote?.providerQualification ?? 'not reported'}.

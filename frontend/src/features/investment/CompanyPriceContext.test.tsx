@@ -23,6 +23,12 @@ function context(overrides: Partial<CompanyPriceContextView> = {}): CompanyPrice
       outcome: 'CURRENT',
       value: { companyId: issuerId, symbol: 'INFY', exchange: 'NSE', currency: 'INR', ltp: 1450.25 },
       asOf: '2026-12-11T10:30:00.000Z', freshness: 'SNAPSHOT', freshnessVerdict: 'GOOD',
+      freshnessStatus: {
+        domain: 'D01_QUOTES', freshness: 'SNAPSHOT', verdict: 'GOOD', cacheState: 'CURRENT',
+        asOf: '2026-12-11T10:30:00.000Z', receivedAt: '2026-12-11T10:30:01.000Z', evaluatedAt: '2026-12-11T10:30:02.000Z',
+        timestampEvidence: 'VALID', thresholdSeconds: 900, ageSeconds: 120, staleConcessionActive: false,
+        suppressExecution: false, eligibleForUse: true, evidenceAvailable: true, explanation: 'Synthetic status supports eligible use.',
+      },
       providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
       provenance: { sourceClassification: 'CANONICAL_MARKET_DATA', dataVersion: 'obs-version', lineageHash: null, vendorTier: 'tier' },
       unavailable: null, unmapped: null, malformedIdentity: null, freshnessStatusFailure: null,
@@ -73,6 +79,35 @@ describe('W-32 Company price context presentation', () => {
     expect(screen.getByText('CANONICAL_MARKET_DATA')).toBeTruthy();
     expect(screen.getByText('2026-12-10T10:00:00.000Z')).toBeTruthy();
     expect(screen.getByTestId('company-price-qualification').textContent).toContain('Provider qualification (separate from this observation)');
+  });
+
+  it('labels a retained CURRENT outcome without implying currentness or eligibility when status is UNKNOWN', async () => {
+    fetchContext.mockResolvedValue(context({
+      quote: {
+        ...context().quote!,
+        freshness: 'UNAVAILABLE', freshnessVerdict: 'UNKNOWN',
+        freshnessStatus: {
+          domain: 'D01_QUOTES', freshness: 'UNAVAILABLE', verdict: 'UNKNOWN', cacheState: 'NOT_AVAILABLE',
+          asOf: null, receivedAt: null, evaluatedAt: '2026-12-11T10:30:02.000Z', timestampEvidence: 'NOT_AVAILABLE',
+          thresholdSeconds: 900, ageSeconds: null, staleConcessionActive: false, suppressExecution: true,
+          eligibleForUse: false, evidenceAvailable: false, explanation: 'Status evidence is unavailable; eligibility is not established.',
+        },
+      },
+    }));
+    render(<CompanyPriceContext issuerId={issuerId} />);
+    expect(await screen.findByText(/retained observation \(freshness status does not establish current use\)/i)).toBeTruthy();
+    expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('UNKNOWN');
+    expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('suppress execution: true');
+    expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('eligible for use: false');
+  });
+
+  it('labels unreadable freshness status without promoting a CURRENT outcome', async () => {
+    fetchContext.mockResolvedValue(context({
+      quote: { ...context().quote!, freshnessStatus: null, freshnessStatusFailure: { code: 'STATUS_UNAVAILABLE', message: 'synthetic read failed' } },
+    }));
+    render(<CompanyPriceContext issuerId={issuerId} />);
+    expect(await screen.findByText(/retained observation \(freshness status does not establish current use\)/i)).toBeTruthy();
+    expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('unreadable or unavailable (STATUS_UNAVAILABLE)');
   });
 
   it('keeps unresolved and wrong-venue states valueless and explicit', async () => {

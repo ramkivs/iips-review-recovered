@@ -72,7 +72,7 @@ function identitySources(entries: readonly ListingMapEntry[] = [NSE_LISTING, BSE
   };
 }
 
-type Scenario = 'CURRENT' | 'STALE' | 'UNAVAILABLE' | 'MALFORMED' | 'SUPPRESSED';
+type Scenario = 'CURRENT' | 'STALE' | 'UNAVAILABLE' | 'MALFORMED' | 'SUPPRESSED' | 'UNKNOWN_STATUS' | 'UNAVAILABLE_STATUS' | 'UNREADABLE_STATUS' | 'WRONG_QUOTE_COMPANY';
 
 function quoteDeps(scenario: Scenario, observations: { readonly path: string; readonly body: unknown }[]): {
   readonly transport: {
@@ -87,10 +87,15 @@ function quoteDeps(scenario: Scenario, observations: { readonly path: string; re
     const body = init?.body === undefined ? null : JSON.parse(String(init.body)) as unknown;
     observations.push({ path: url.pathname, body });
     if (url.pathname.endsWith('/freshness')) {
+      if (scenario === 'UNAVAILABLE_STATUS') return new Response(JSON.stringify({ error: { code: 'STATUS_UNAVAILABLE' } }), { status: 503 });
+      if (scenario === 'UNREADABLE_STATUS') return new Response('{not-json', { status: 200, headers: { 'content-type': 'application/json' } });
+      const unknown = scenario === 'UNKNOWN_STATUS';
       return new Response(JSON.stringify(syntheticFreshnessStatus({
-        cacheState: scenario === 'STALE' ? 'STALE' : 'CURRENT',
-        verdict: scenario === 'STALE' ? 'STALE' : 'GOOD',
+        cacheState: scenario === 'STALE' ? 'STALE' : unknown ? 'NOT_AVAILABLE' : 'CURRENT',
+        verdict: scenario === 'STALE' ? 'STALE' : unknown ? 'UNKNOWN' : 'GOOD',
         staleConcessionActive: scenario === 'STALE',
+        suppressExecution: unknown,
+        eligibleForUse: !unknown,
       })), { status: 200, headers: { 'content-type': 'application/json' } });
     }
     if (scenario === 'UNAVAILABLE') {
@@ -105,7 +110,7 @@ function quoteDeps(scenario: Scenario, observations: { readonly path: string; re
     const rawEnvelope = syntheticQuoteEnvelope({
       qualityState: scenario === 'STALE' ? 'STALE' : 'GOOD',
       asOf: scenario === 'STALE' ? '2026-11-06T06:00:00.000Z' : SYNTHETIC_AS_OF,
-      companyId: ISSUER_ID,
+      companyId: scenario === 'WRONG_QUOTE_COMPANY' ? ISSUER_ID : 'EQ_INFY_IN',
     });
     const envelope = {
       ...rawEnvelope,
@@ -121,6 +126,31 @@ function quoteDeps(scenario: Scenario, observations: { readonly path: string; re
     transport: { ok: true, config: { baseUrl: 'http://127.0.0.1:8791', token, timeoutMs: 1000, configured: true } },
     fetchImpl,
   };
+}
+
+function syntheticIpdResolve(companyId: string, exchange: 'NSE' | 'BSE', securityId: string) {
+  if (companyId !== 'EQ_INFY_IN' || securityId !== 'ISIN:INE009A01021:EQ') {
+    return { ok: true as const, data: { status: 'UNRESOLVED', reason: 'MISSING_P04_CORRESPONDENCE', details: 'No canonical IPD company mapping for this ID.' } };
+  }
+  return { ok: true as const, data: {
+    status: 'QUALIFIED', companyId, exchange,
+    securityIdentity: { securityId, isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' },
+    isinAuthority: 'NON_AUTHORITATIVE',
+  } };
+}
+
+function syntheticIpdSearch(query: string) {
+  // Exact published IPD search response: companyId is EQ_INFY_IN, not the IRR issuer/CIN.
+  const rows = ['NSE', 'BSE'].map((exchange) => ({
+    symbol: exchange === 'NSE' ? 'INFY' : '500209',
+    exchange,
+    result: {
+      status: 'QUALIFIED', companyId: 'EQ_INFY_IN', exchange,
+      securityIdentity: { securityId: 'ISIN:INE009A01021:EQ', isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' },
+      isinAuthority: 'NON_AUTHORITATIVE',
+    },
+  }));
+  return { ok: true as const, data: { results: rows.filter((row) => row.symbol === query) } };
 }
 
 const servers: Array<ReturnType<typeof createServer>> = [];
@@ -145,6 +175,8 @@ describe('W-32 issuer-scoped company price context', () => {
     const call = await serve({
       loadSources: () => ({ available: true, sources: identitySources() }),
       quoteDeps: quoteDeps('CURRENT', observations),
+      searchIpd: async (query) => syntheticIpdSearch(query),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
     const sector = await call('/api/investment/company/Technology-H1/price-context');
@@ -163,6 +195,8 @@ describe('W-32 issuer-scoped company price context', () => {
     const call = await serve({
       loadSources: () => ({ available: true, sources: identitySources() }),
       quoteDeps: quoteDeps('CURRENT', observations),
+      searchIpd: async (query) => syntheticIpdSearch(query),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
     const ambiguous = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context`);
@@ -182,8 +216,77 @@ describe('W-32 issuer-scoped company price context', () => {
     expect(selected.body.quoteCoverage).toMatchObject({ providerPricedCount: 1, displayedPriceCount: 0 });
     expect(observations.filter((entry) => entry.path.endsWith('/quotes'))).toHaveLength(1);
     expect(observations.find((entry) => entry.path.endsWith('/quotes'))?.body).toMatchObject({
-      companyId: ISSUER_ID, securityId: 'ISIN:INE009A01021:EQ', exchangeSegment: 'BSE_EQ',
+      companyId: 'EQ_INFY_IN', securityId: 'ISIN:INE009A01021:EQ', exchangeSegment: 'BSE_EQ',
     });
+  });
+
+  it('bridges IID issuer identity through the published IPD search and exact-resolve contract, failing closed on missing or ambiguous mappings', async () => {
+    const observations: { path: string; body: unknown }[] = [];
+    const resolveCalls: string[] = [];
+    const call = await serve({
+      loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+      quoteDeps: quoteDeps('CURRENT', observations),
+      searchIpd: async (query) => syntheticIpdSearch(query),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => {
+        resolveCalls.push(companyId);
+        return syntheticIpdResolve(companyId, exchange, securityId);
+      },
+      today: () => '2026-12-11',
+    });
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+    expect(result.body.identityState).toBe('RESOLVED');
+    expect(resolveCalls).toEqual(['EQ_INFY_IN']);
+    expect(observations.find((entry) => entry.path.endsWith('/quotes'))?.body).toMatchObject({ companyId: 'EQ_INFY_IN' });
+    expect(JSON.stringify(observations)).not.toContain(ISSUER_ID);
+
+    const issuerIdResolution = syntheticIpdResolve(ISSUER_ID, 'NSE', NSE_LISTING.securityId);
+    expect(issuerIdResolution).toMatchObject({ ok: true, data: { status: 'UNRESOLVED' } });
+
+    for (const searchIpd of [
+      async (query: string) => ({ ok: true as const, data: { results: [] } }),
+      async (query: string) => {
+        const one = syntheticIpdSearch(query).data.results[0]!;
+        return { ok: true as const, data: { results: [one, one] } };
+      },
+      async (query: string) => ({
+        ok: true as const,
+        data: { results: syntheticIpdSearch(query).data.results.map((row) => ({ ...row, result: { ...row.result, companyId: ISSUER_ID } })) },
+      }),
+    ]) {
+      const blockedCalls: { path: string; body: unknown }[] = [];
+      const blocked = await serve({
+        loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+        quoteDeps: quoteDeps('CURRENT', blockedCalls), searchIpd,
+        resolveIpdIdentity: async (companyId, exchange, securityId) => ({ ok: true as const, data: {
+          status: 'QUALIFIED', companyId, exchange,
+          securityIdentity: { securityId, isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' },
+          isinAuthority: 'NON_AUTHORITATIVE',
+        } }),
+        today: () => '2026-12-11',
+      });
+      const unresolved = await blocked(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+      expect(unresolved.body.identityState).toBe('UNRESOLVED');
+      expect(unresolved.body.reason).toBe('IPD_COMPANY_ID_UNRESOLVED_OR_AMBIGUOUS');
+      expect(unresolved.body.identityCoverage.quoteRequested).toBe(false);
+      expect(blockedCalls).toEqual([]);
+    }
+  });
+
+  it('withholds a quote whose returned companyId is the IID issuer ID, not IPD canonical companyId', async () => {
+    const observations: { path: string; body: unknown }[] = [];
+    const call = await serve({
+      loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+      quoteDeps: quoteDeps('WRONG_QUOTE_COMPANY', observations),
+      searchIpd: async (query) => syntheticIpdSearch(query),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
+      today: () => '2026-12-11',
+    });
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+    expect(result.body.observationIdentityMatch).toBe('MISMATCHED');
+    expect(result.body.quote.value).toBeNull();
+    expect(result.body.quote.unavailable.code).toBe('OBSERVATION_IDENTITY_MISMATCH');
+    expect(result.body.quoteCoverage.displayedPriceCount).toBe(0);
+    expect(observations.find((entry) => entry.path.endsWith('/quotes'))?.body).toMatchObject({ companyId: 'EQ_INFY_IN' });
   });
 
   it('refuses wrong-venue and cross-issuer listing selections before W-29', async () => {
@@ -191,6 +294,8 @@ describe('W-32 issuer-scoped company price context', () => {
     const call = await serve({
       loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING, BSE_LISTING, OTHER_ISSUER_LISTING]) }),
       quoteDeps: quoteDeps('CURRENT', observations),
+      searchIpd: async (query) => syntheticIpdSearch(query),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
     const wrongVenue = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=BSE`);
@@ -206,6 +311,8 @@ describe('W-32 issuer-scoped company price context', () => {
     const call = await serve({
       loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
       quoteDeps: quoteDeps('CURRENT', observations),
+      searchIpd: async (query) => syntheticIpdSearch(query),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
     const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context`);
@@ -235,6 +342,8 @@ describe('W-32 issuer-scoped company price context', () => {
     const call = await serve({
       loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
       quoteDeps: quoteDeps(scenario, observations),
+      searchIpd: async (query) => syntheticIpdSearch(query),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
     const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context`);
@@ -252,6 +361,31 @@ describe('W-32 issuer-scoped company price context', () => {
       expect(result.body.quote.unavailable.code).toBe(code);
     }
   });
+
+  it.each(['UNKNOWN_STATUS', 'UNAVAILABLE_STATUS', 'UNREADABLE_STATUS'] as const)(
+    'keeps CURRENT quote outcome separate from %s freshness evidence and preserves its suppression/eligibility or read failure',
+    async (scenario) => {
+      const observations: { path: string; body: unknown }[] = [];
+      const call = await serve({
+        loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+        quoteDeps: quoteDeps(scenario, observations),
+        searchIpd: async (query) => syntheticIpdSearch(query),
+        resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
+        today: () => '2026-12-11',
+      });
+      const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+      expect(result.body.quote.outcome).toBe('CURRENT');
+      expect(result.body.quote.value.ltp).toBe(100.6);
+      if (scenario === 'UNKNOWN_STATUS') {
+        expect(result.body.quote.freshnessStatus).toMatchObject({
+          verdict: 'UNKNOWN', evidenceAvailable: false, suppressExecution: true, eligibleForUse: false,
+        });
+      } else {
+        expect(result.body.quote.freshnessStatus).toBeNull();
+        expect(result.body.quote.freshnessStatusFailure).not.toBeNull();
+      }
+    },
+  );
 
   it('uses no direct IPD route or credential-bearing browser code', () => {
     const api = readFileSync(resolve(process.cwd(), 'src/api/companyPriceContext.ts'), 'utf8');

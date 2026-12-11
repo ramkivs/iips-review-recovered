@@ -9,6 +9,24 @@ export interface CompanyPriceListingChoice {
   readonly sourceRef: string;
 }
 
+export interface CompanyPriceFreshnessStatus {
+  readonly domain: string;
+  readonly freshness: string;
+  readonly verdict: string;
+  readonly cacheState: string;
+  readonly asOf: string | null;
+  readonly receivedAt: string | null;
+  readonly evaluatedAt: string;
+  readonly timestampEvidence: string;
+  readonly thresholdSeconds: number;
+  readonly ageSeconds: number | null;
+  readonly staleConcessionActive: boolean;
+  readonly suppressExecution: boolean;
+  readonly eligibleForUse: boolean;
+  readonly evidenceAvailable: boolean;
+  readonly explanation: string;
+}
+
 export interface CompanyPriceQuote {
   readonly outcome: 'CURRENT' | 'STALE' | 'UNAVAILABLE' | 'UNMAPPED' | 'MALFORMED_IDENTITY';
   readonly value: {
@@ -21,6 +39,7 @@ export interface CompanyPriceQuote {
   readonly asOf: string | null;
   readonly freshness: string;
   readonly freshnessVerdict: string | null;
+  readonly freshnessStatus: CompanyPriceFreshnessStatus | null;
   readonly providerQualification: string;
   readonly provenance: {
     readonly sourceClassification: string | null;
