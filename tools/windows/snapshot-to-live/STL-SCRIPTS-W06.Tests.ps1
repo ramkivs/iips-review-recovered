@@ -437,4 +437,22 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     $install | Should -Match 'symbolVariants'
     $install | Should -Match 'ASKAUTOLTD'
   }
+
+  It 'W06-23: the short-coverage detail names the listing map, not only the roster' {
+    # The ASK BSE correction moves ONLY the listing map (composed 82e15193..., published d387bc81...).
+    # On 2026-12-11 the host preflight reported all three candidate files UNCHANGED and
+    # plan.wouldChange false - the corrected set was ALREADY installed with listing map
+    # d387bc81..., yet W06 still resolved 64 of 65. rosterVersion was unchanged by that correction,
+    # so a coverage detail that printed only rosterVersion sent the operator to re-install a roster
+    # that was already correct. The listing map is the field that distinguishes the two states.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+
+    $text | Should -Match '\$servedListingMapVersion' -Because 'the listing map version must be captured'
+    $text | Should -Match "Properties\['listingMapVersion'\]" -Because 'it is read from the served identity sources'
+    $text | Should -Match 'served listingMapVersion=' -Because 'it must appear in the coverage detail'
+    $text | Should -Match 'listingMapVersion = \$servedListingMapVersion' -Because 'it must be serialised into the summary evidence'
+    # the roster alone must no longer be the only identity fact reported
+    $text | Should -Match 'listingMapVersion='
+  }
 }

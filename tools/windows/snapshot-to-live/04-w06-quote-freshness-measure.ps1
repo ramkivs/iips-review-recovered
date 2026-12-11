@@ -455,6 +455,7 @@ try {
         # contract W20 already follows.
         # ---------------------------------------------------------------------------------------------
         $servedRosterVersion = ''
+        $servedListingMapVersion = ''
         $servedIssuerCount = -1
         $servedSecurityCount = -1
         $servedListingCount = -1
@@ -466,6 +467,10 @@ try {
         if ($null -ne $isProp -and $null -ne $isProp.Value) {
           $identitySources = $isProp.Value
           $p1 = $identitySources.PSObject.Properties['rosterVersion']; if ($null -ne $p1 -and $null -ne $p1.Value) { $servedRosterVersion = '' + $p1.Value }
+          # 2026-12-11: the ASK BSE correction moves ONLY the listing map, so a run can be short while
+          # rosterVersion still matches the expected value. Reporting rosterVersion alone sent the
+          # operator chasing a roster already installed, when the actual cause was a stale listing map.
+          $p1b = $identitySources.PSObject.Properties['listingMapVersion']; if ($null -ne $p1b -and $null -ne $p1b.Value) { $servedListingMapVersion = '' + $p1b.Value }
           $p2 = $identitySources.PSObject.Properties['issuerCount']; if ($null -ne $p2 -and $null -ne $p2.Value) { $servedIssuerCount = [int]$p2.Value }
           $p3 = $identitySources.PSObject.Properties['securityCount']; if ($null -ne $p3 -and $null -ne $p3.Value) { $servedSecurityCount = [int]$p3.Value }
           $p4 = $identitySources.PSObject.Properties['listingCount']; if ($null -ne $p4 -and $null -ne $p4.Value) { $servedListingCount = [int]$p4.Value }
@@ -487,6 +492,7 @@ try {
         $coverageApplicable = ($inScopeRows -gt 0) -and ($resolvedInScope -eq $inScopeRows)
         $coverageDetail = 'in-scope rows=' + $inScopeRows + '; identity-resolved=' + $resolvedInScope +
           '; served rosterVersion=' + $(if ($servedRosterVersion -ne '') { $servedRosterVersion } else { '(absent)' }) +
+          '; served listingMapVersion=' + $(if ($servedListingMapVersion -ne '') { $servedListingMapVersion } else { '(absent)' }) +
           '; issuers=' + $servedIssuerCount + ' securities=' + $servedSecurityCount + ' listings=' + $servedListingCount +
           '; rosterLabel=' + $(if ($servedRosterLabel -ne '') { $servedRosterLabel } else { '(absent)' })
         if (-not $coverageApplicable) {
@@ -499,6 +505,7 @@ try {
         Add-StlCheck -Id 'identity-coverage-applicable' -Ok $coverageApplicable -Detail $coverageDetail -Checks $checks
         $servedIdentityDataset = [pscustomobject]@{
           rosterVersion = $servedRosterVersion
+          listingMapVersion = $servedListingMapVersion
           rosterLabel = $servedRosterLabel
           rosterDataClass = $servedDataClass
           issuerCount = $servedIssuerCount
@@ -592,7 +599,8 @@ try {
           $result = 'BLOCKED'
           $diagnostics.Add('identity-coverage-applicable: only ' + $resolvedInScope + ' of ' + $inScopeRows +
             ' in-scope holdings resolved; the served identity set (rosterVersion=' +
-            $(if ($servedRosterVersion -ne '') { $servedRosterVersion } else { 'absent' }) + ', issuers=' +
+            $(if ($servedRosterVersion -ne '') { $servedRosterVersion } else { 'absent' }) + ', listingMapVersion=' +
+            $(if ($servedListingMapVersion -ne '') { $servedListingMapVersion } else { 'absent' }) + ', issuers=' +
             $servedIssuerCount + ' securities=' + $servedSecurityCount + ' listings=' + $servedListingCount +
             ') does not cover the captured portfolio. Install the governed W12 D6 roster and re-run W06 on the same capture.')
         }
