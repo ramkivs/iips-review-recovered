@@ -927,4 +927,43 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $innerViaGuard = $outerViaGuard.PSObject.Properties['inner'].Value
     (Get-StlProp -Object $innerViaGuard -Name 'value') | Should -Be 'ok'
   }
+
+  It 'Helper: Test-StlPortOpen always names the outcome - a refused connect must not return Detail empty' {
+    # STL-12-W17-20261211T053729Z published ui-port as Ok=False with Detail=''. The port was closed;
+    # Windows refuses such connects immediately, so $waited was true and $tcp.Connected false, and
+    # neither the success nor the timeout branch assigned a detail. A failing check with no stated
+    # reason is unreviewable - the operator has to guess which port and what happened.
+    #
+    # Uses a port that is bound then released so the connect is refused promptly. If the environment
+    # cannot produce a refusal the assertion still holds: Detail must never be empty when Ok is false.
+    $listener = $null
+    $probePort = 0
+    try {
+      $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
+      $listener.Start()
+      $probePort = ([System.Net.IPEndPoint]$listener.LocalEndpoint).Port
+    }
+    catch { $probePort = 0 }
+    if ($null -ne $listener) { $listener.Stop() }
+    $probePort | Should -BeGreaterThan 0 -Because 'a loopback port must be allocatable to test the refusal path'
+
+    $released = Test-StlPortOpen -ComputerName '127.0.0.1' -Port $probePort -TimeoutSeconds 5
+    # the port was just released, so nothing is listening -> Ok should be false, and Detail must say why
+    if (-not [bool]$released.Ok) {
+      ('' + $released.Detail).Trim() | Should -Not -Be '' -Because 'a refused connect must state the port and the refusal'
+      ('' + $released.Detail) | Should -Match ([string]$probePort)
+    }
+    # invariant regardless of the race: Detail is never empty when the check did not pass
+    if (-not [bool]$released.Ok) { ('' + $released.Detail).Length | Should -BeGreaterThan 0 }
+    # and a port that IS listening reports a success detail naming the port
+    $open = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
+    $open.Start()
+    $openPort = ([System.Net.IPEndPoint]$open.LocalEndpoint).Port
+    try {
+      $live = Test-StlPortOpen -ComputerName '127.0.0.1' -Port $openPort -TimeoutSeconds 5
+      $live.Ok | Should -Be $true -Because ('a listening socket must be reachable: ' + $live.Detail)
+      ('' + $live.Detail) | Should -Match 'succeeded'
+    }
+    finally { $open.Stop() }
+  }
 }

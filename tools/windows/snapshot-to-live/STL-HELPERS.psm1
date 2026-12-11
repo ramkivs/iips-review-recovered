@@ -489,6 +489,10 @@ function Test-StlPortOpen {
     $waited = $async.AsyncWaitHandle.WaitOne($TimeoutSeconds * 1000, $false)
     if ($waited -and $tcp.Connected) { $ok = $true; $detail = ('TCP connect to {0}:{1} succeeded' -f $ComputerName, $Port) }
     if (-not $waited) { $detail = ('TCP connect to {0}:{1} timed out' -f $ComputerName, $Port) }
+    # a refused connect completes immediately: $waited is true but Connected is false, and neither
+    # branch above assigned a detail - the check published Ok=False with Detail='' (seen on
+    # STL-12-W17-20261211T053729Z ui-port). Always name the outcome.
+    if ($waited -and -not $tcp.Connected) { $detail = ('TCP connect to {0}:{1} refused (nothing listening)' -f $ComputerName, $Port) }
     $tcp.Close()
   }
   catch {
