@@ -129,7 +129,23 @@ try {
           if ($null -ne $t -and $t.unvaluedActive -eq 0 -and $t.valued -gt 0 -and $t.identityUnresolved -eq 0) { $fullyValued = $true }
         }
       }
-      Add-StlCheck -Id 'w13-actual-coverage-known' -Ok $true -Detail ('newest W13 report fully valued (ACTUAL claimable): ' + $fullyValued + ' (today expected false - W06/B02-blocked, 1/64 identity)') -Checks $checks
+      # This used to be -Ok $true: a check that could never fail, whose detail still claimed
+      # "1/64 identity" when W13 had reached 33/65. The badge verdict depends on $fullyValued, so
+      # it has to be reviewable - a reader must know WHICH report decided it.
+      $w13Facts = 'no w13-valuation-report.json found under ' + $stlRoot
+      $w13Grounded = $false
+      if ($null -ne $w13) {
+        $w13Grounded = $true
+        $w13Facts = 'w13=' + $w13
+        if ($null -ne $w.outcome -and $null -ne $w.outcome.PSObject.Properties['report'] -and $null -ne $w.outcome.report -and $null -ne $w.outcome.report.PSObject.Properties['totals']) {
+          $t = $w.outcome.report.totals
+          $w13Facts = $w13Facts + '; totals valued=' + $t.valued + ' unvaluedActive=' + $t.unvaluedActive + ' identityUnresolved=' + $t.identityUnresolved
+        }
+        else {
+          $w13Facts = $w13Facts + '; report.totals absent (outcome.ok=' + $(if ($null -ne $w.outcome) { '' + $w.outcome.ok } else { 'outcome absent' }) + ')'
+        }
+      }
+      Add-StlCheck -Id 'w13-actual-coverage-known' -Ok $w13Grounded -Detail ('newest W13 report fully valued (ACTUAL claimable)=' + $fullyValued + '; ' + $w13Facts) -Checks $checks
 
       # B. component cluster
       $vt = Invoke-StlNpx -NpxArgs @('vitest', 'run', 'src/features/user-portfolios/portfolioMode.test.ts', 'src/features/user-portfolios/PortfolioModeIndicator.test.tsx', 'src/features/user-portfolios/PortfolioStatusSummary.test.tsx') -WorkingDirectory (Join-Path $IrrRoot 'frontend') -TimeoutSeconds $TimeoutSeconds
@@ -183,7 +199,48 @@ try {
         $badgeOk = ($badge -eq 'REFERENCE' -or $badge -eq 'DEGRADED')
         if ($fullyValued) { $badgeOk = ($badge -eq 'ACTUAL' -or $badge -eq 'REFERENCE' -or $badge -eq 'DEGRADED') }
         Add-StlCheck -Id 'badge-consistent-with-evidence' -Ok $badgeOk `
-          -Detail ('observed badge=' + $badge + '; ACTUAL without full W13 actual coverage would be a defect (investigate, never re-label); consistent=' + $badgeOk) -Checks $checks
+          -Detail ('observed badge=' + $badge + '; ACTUAL without full W13 actual coverage would be a defect (investigate, never re-label); consistent=' + $badgeOk + '; decided by ' + $w13Facts) -Checks $checks
+
+        # The manual leg was previously accepted on the strength of two typed fields alone, with no
+        # artefact and no proof the operator looked at the app the rest of the run measured. Both
+        # screenshots from the prior packages were absent: the checklist said REFERENCE and nothing
+        # could contradict it. These checks make the manual claim cost something to assert.
+        $shotPath = ''
+        if ($null -ne $existing -and $null -ne $existing.PSObject.Properties['screenshotFile']) { $shotPath = ('' + $existing.screenshotFile).Trim() }
+        $shotOk = $false
+        $shotDetail = 'screenshotFile is empty - the browser pass left no artefact'
+        if ($shotPath -ne '') {
+          if (-not [System.IO.Path]::IsPathRooted($shotPath)) { $shotPath = Join-Path $outDir $shotPath }
+          if (Test-Path -LiteralPath $shotPath -PathType Leaf) {
+            $shotItem = Get-Item -LiteralPath $shotPath
+            $shotOk = ($shotItem.Length -gt 0)
+            $shotDetail = 'screenshot ' + $shotItem.FullName + ' (' + $shotItem.Length + ' bytes)'
+            if (-not $shotOk) { $shotDetail = 'screenshot ' + $shotItem.FullName + ' is EMPTY (0 bytes)' }
+          }
+          else {
+            $shotDetail = 'screenshotFile recorded as ' + ('' + $existing.screenshotFile) + ' but no such file exists (searched ' + $shotPath + ')'
+          }
+        }
+        Add-StlCheck -Id 'browser-screenshot-present' -Ok $shotOk -Detail $shotDetail -Checks $checks
+
+        # the badge is bound to the portfolio and revision series the rest of the run measured;
+        # 'the UI showed REFERENCE' is not evidence unless it was THIS portfolio's badge
+        $badgeInApi = $false
+        $badgeApiDetail = 'api-detail.json was not captured - the badge cannot be attributed to a portfolio'
+        $detailPath = Join-Path $outDir 'api-detail.json'
+        if (Test-Path -LiteralPath $detailPath -PathType Leaf) {
+          $detailRaw = ''
+          try { $detailRaw = [System.IO.File]::ReadAllText($detailPath) } catch { $detailRaw = '' }
+          if ($detailRaw.Trim() -ne '') {
+            $badgeInApi = ($detailRaw -match [regex]::Escape($PortfolioId))
+            if ($badgeInApi) { $badgeApiDetail = 'portfolioId ' + $PortfolioId + ' present in captured api-detail.json' }
+            if (-not $badgeInApi) { $badgeApiDetail = 'captured api-detail.json does not mention ' + $PortfolioId + ' - the badge the operator read cannot be attributed to the portfolio this run measured' }
+          }
+          else { $badgeApiDetail = 'api-detail.json is empty - the badge cannot be attributed to a portfolio' }
+        }
+        # strict: a missing capture is a defect, never a pass (unlike the fail-open pattern used for
+        # non-applicable coverage checks, this one is applicable whenever the browser leg ran)
+        Add-StlCheck -Id 'browser-badge-ported' -Ok $badgeInApi -Detail $badgeApiDetail -Checks $checks
       }
 
       $allOk = $true

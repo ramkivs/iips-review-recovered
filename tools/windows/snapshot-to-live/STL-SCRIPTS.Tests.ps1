@@ -1006,4 +1006,26 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $text | Should -Match 'observedBadge = \$\(if \(\$browserDone\)'
     $text | Should -Match 'completedAtUtc = \$\(if \(\$browserDone\)'
   }
+
+  It '12-w17: the manual browser leg must cost something to assert' {
+    # STL-12-W17-20261211T063336Z PASSed on two typed fields. Neither package checked that the
+    # screenshot named in the checklist existed - both screenshots were absent - and nothing bound
+    # the badge the operator read to the portfolio the rest of the run measured.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    $text | Should -Match "Add-StlCheck -Id 'browser-screenshot-present'" -Because 'a screenshot claim must be checked against the filesystem'
+    $text | Should -Match '\$shotOk = \(\$shotItem\.Length -gt 0\)' -Because 'an empty file is not a screenshot'
+    $text | Should -Match "Add-StlCheck -Id 'browser-badge-ported'"  -Because 'the badge must be attributable to the measured portfolio'
+    $text | Should -Match 'api-detail\.json' -Because 'attribution comes from the captured API body, not from the operator note'
+
+    # the badge-ported check must FAIL on a missing capture rather than skip
+    $text | Should -Match "Add-StlCheck -Id 'browser-badge-ported' -Ok \`$badgeInApi" -Because 'a missing capture must not be fail-open'
+
+    # w13-actual-coverage-known must no longer be an unconditional pass
+    $text | Should -Not -Match "w13-actual-coverage-known' -Ok \`$true" -Because 'a check that cannot fail is not evidence'
+    $text | Should -Match "w13-actual-coverage-known' -Ok \`$w13Grounded"
+    # ... and its stale hard-coded claim must be gone
+    $text | Should -Not -Match '1/64 identity' -Because 'W13 is 33/65 now; the detail must report the measured totals'
+    $text | Should -Match 'unvaluedActive=' -Because 'the reader must see the totals that decided fullyValued'
+  }
 }
