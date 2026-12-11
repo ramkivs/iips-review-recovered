@@ -7,7 +7,7 @@
 | **Date** | 2026-12-11 (UTC) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
 | **Branch** | `arena/89059f91-iips-review-recovered`, based on `c57fc3f9` |
-| **Status** | **DESIGN ONLY — FOR OWNER REVIEW. No code changes. No boundary amendments. No W06/W12/W13/W20 acceptance changes.** R2 is **not** implementation approval; it answers the review and adds testable acceptance criteria. |
+| **Status** | **DESIGN ACCEPTED (2026-12-11) — R8, content commit `9614d6a6`.** Design acceptance authorizes progression to the **governed implementation-planning stage** only. It does **not** authorize quote batching, freshness batching, any change to W06/W12/W13/W20 acceptance gates, or any application change. No code was written for this design. See §18. |
 
 ## Revision log
 
@@ -1143,6 +1143,39 @@ The review asked that the design keep three things distinct. They have different
 | **Status in R3** | **Designed, not built.** Nothing here is implemented. | **Not in scope.** The package proves; the screen reports. | **Hypotheses with a stated precondition.** Not approved, not implemented. |
 
 **The load-bearing point:** per-position `GOOD / STALE / UNAVAILABLE / NOT_ATTEMPTED` is *sufficient* for daily use and *insufficient* for acceptance. The screen must never be the thing that closes an acceptance question, and the acceptance exercise must never be the thing that dictates every daily refresh succeed. R2 §1.3 said this in prose; R3 states it as the structural separation above.
+
+---
+
+## 18. Design acceptance record (2026-12-11)
+
+| Field | Value |
+|---|---|
+| **Disposition** | **DESIGN ACCEPTANCE — APPROVED IN PRINCIPLE** |
+| **Accepted content commit** | `9614d6a6` (R8) |
+| **Review cycles closed** | R1 → R8; the design-review cycle is **closed**. No further review iterations on resolved observations. |
+| **Authorizes** | Progression to the **governed implementation-planning stage** |
+| **Does not authorize** | Quote batching · freshness batching · any change to W06/W12/W13/W20 acceptance gates · any application change · any amendment to `consumeQuotes`, the D01 route, or `quoteConsumptionGate` |
+
+**What was accepted, per work item:**
+
+| Area | Decision |
+|---|---|
+| Architecture and design direction | **ACCEPT** |
+| R8 instrumentation correction | **ACCEPT**, on the basis of the source verification recorded in §8.4.5 |
+| Design scope and boundaries | **ACCEPT** |
+| Q1, Q3, Q4, Q7 | **REMAIN OPEN** — carried, not resolved |
+| Implementation planning | **AUTHORIZED** as the next stage |
+| Batching implementation | **NOT AUTHORIZED** |
+| W06/W12/W20 acceptance changes | **NOT AUTHORIZED** |
+
+**What this acceptance does not establish.** Stated so the record cannot be over-read:
+
+1. **No test described here has been run.** §8.4.4's nine cases, §8.4.5's determinism and ring-retention preconditions, and A15–A19 are *specifications*. Acceptance accepts the specification, not evidence of execution.
+2. **§8.6 is a measurement plan.** A16 cannot pass until Phase 4 runs; Q3 stays open until then.
+3. **Q7 stays decisive for scaling.** §17's scaling column remains conditional.
+4. **The screen remains a view, not an acceptance authority** (`DUV-9`, §8.2). Nothing here changes how W06/W12/W13/W20 evidence is produced.
+
+**Commit lineage.** The accepted design content is `9614d6a6`. This §18 records the disposition and changes no design content; it is a metadata commit that follows it. If the two ever diverge, `9614d6a6` is the accepted artifact.
 
 ---
 
