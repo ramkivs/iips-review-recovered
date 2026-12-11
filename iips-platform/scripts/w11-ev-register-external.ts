@@ -1,0 +1,407 @@
+#!/usr/bin/env tsx
+/**
+ * W11-EV — register hospitality E-06 source documents with the external evidence archive.
+ *
+ * ## Why this exists, and why it is not a copy
+ *
+ * The operator holds filings in a folder tree outside the repository
+ * (`G:\W05_Filings\hospitality_e06\docs\<ISSUER>\<FY>\<DOC_TYPE>\…`). The obvious move — copy them under
+ * `evidence/real-issuer/` and commit — is **refused by two standing rules at once**:
+ *
+ *  1. `intake.ts` `EVIDENCE_ROOT` governs repository-relative archived bytes, and `evidence/` is **not**
+ *     git-ignored (`git check-ignore` returns nothing), so anything placed there is committed;
+ *  2. no source document or filing text may ever enter the repository.
+ *
+ * `W11-EE` / `W11-EF` resolved exactly this collision with `externalArchive.ts`: the identity of a document is
+ * its **SHA-256**, not its location, so the bytes stay where the operator saved them and the repository carries a
+ * **digest-only** reference. This script is the operational front door to that contract for the hospitality batch.
+ *
+ * It does not move, copy, download or rewrite a byte of evidence. It:
+ *
+ *  - walks `<root>/<ISSUER>/<FY>/<DOC_TYPE>/` and classifies every file;
+ *  - recomputes each SHA-256 **from the bytes on disk** — never from a manifest, never from the operator's word;
+ *  - validates each document against the `externalArchive` contract (shape, bytes, digest, fidelity, provenance,
+ *    rights) and reports every refusal with its closed-vocabulary code;
+ *  - writes a **committed footprint** that contains only `external:` references, digests and byte counts — no
+ *    absolute path, no root, no document text;
+ *  - reports what is missing per fiscal year against the `FIELD_SOURCES` document-kind coverage the extraction
+ *    layer actually needs.
+ *
+ * ## What it deliberately does not do
+ *
+ * It does not admit an observation, satisfy `E-06`, or claim a document is sufficient evidence. Registration is a
+ * provenance act: it says "these bytes existed, hashed to this, and the operator asserts the right to hold them".
+ * Every gate floor — 12 observations, 2 fiscal years, 8 band families, ≥2 business models — is untouched.
+ *
+ * Usage:
+ *   IIPS_EVIDENCE_ARCHIVE_DIR=/path/to/hospitality_e06/docs \
+ *     tsx scripts/w11-ev-register-external.ts LEMON_TREE
+ *
+ *   # verify an existing register against the bytes on disk, without rewriting:
+ *     tsx scripts/w11-ev-register-external.ts LEMON_TREE --verify
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, join, relative, resolve, resolve as pathResolve, sep } from 'node:path';
+
+import {
+  EXTERNAL_REFERENCE_PREFIX,
+  buildExternalArchiveRegister,
+  evaluateArchiveRights,
+  resolveExternalArchiveRoot,
+  verifyExternalArchiveDocument,
+  type ExternalArchiveReference,
+} from '../src/qualification/observations';
+import type { SourceRightsDeclaration } from '../src/investment/fundamentals/manifest';
+
+const REPO = resolve(__dirname, '../..');
+const OUT_ROOT = 'iips-platform/qualification/hospitality-batch-1/external-registers';
+
+/* The document kinds the extraction layer can consume. Anything else in the tree is reported, not silently
+ * dropped, because an operator who saved a `SEGMENT_NOTE` into `INVESTOR_PRESENTATION` needs to know. */
+const KNOWN_DOC_TYPES = new Set(['ANNUAL_REPORT', 'RESULTS_RELEASE', 'INVESTOR_PRESENTATION', 'SEGMENT_NOTE', 'REGULATORY_FILING']);
+
+/** Fiscal-year folder -> period end. Indian issuers close 31 March. A folder that does not match is refused. */
+const FY_PATTERN = /^FY(\d{4})-(\d{2})$/;
+const periodEndFor = (folder: string): string | null => {
+  const m = FY_PATTERN.exec(folder);
+  if (m === null) return null;
+  const startYear = Number(m[1]);
+  const endSuffix = Number(m[2]);
+  // FY2022-23 -> starts 2022, ends 2023. A mismatch means the folder name is inconsistent with itself.
+  if (endSuffix !== (startYear + 1) % 100) return null;
+  return `${startYear + 1}-03-31`;
+};
+
+const periodStartFor = (periodEnd: string): string => `${Number(periodEnd.slice(0, 4)) - 1}-04-01`;
+
+const sha256 = (bytes: Buffer): string => createHash('sha256').update(bytes).digest('hex');
+
+interface Candidate {
+  readonly fiscalYear: string;
+  readonly periodStart: string;
+  readonly periodEnd: string;
+  readonly docType: string;
+  readonly fileName: string;
+  readonly absolutePath: string;
+  readonly externalRef: string;
+  readonly bytes: number;
+  readonly sha256: string;
+  readonly isPdf: boolean;
+}
+
+interface Refusal {
+  readonly path: string;
+  readonly code: string;
+  readonly detail: string;
+}
+
+const argv = process.argv.slice(2);
+const verifyOnly = argv.includes('--verify');
+const positional = argv.filter((a) => !a.startsWith('--'));
+const issuerArg = positional[0];
+const rightsBasisArg = argv.includes('--rights-basis') ? argv[argv.indexOf('--rights-basis') + 1] : undefined;
+
+if (issuerArg === undefined) {
+  console.error('usage: tsx scripts/w11-ev-register-external.ts <ISSUER_FOLDER> [--verify] [--rights-basis "<basis>"]');
+  console.error('  the archive root comes from IIPS_EVIDENCE_ARCHIVE_DIR (or --root), never from a committed file');
+  process.exit(2);
+}
+
+const resolution = resolveExternalArchiveRoot(REPO, argv.includes('--root') ? argv[argv.indexOf('--root') + 1] : undefined);
+if (resolution.root === null) {
+  console.error('REFUSED — no external archive root.');
+  for (const f of resolution.findings) console.error(`  ${f.code}: ${f.detail}`);
+  console.error('\nSet IIPS_EVIDENCE_ARCHIVE_DIR to the directory holding <ISSUER>/<FY>/<DOC_TYPE>/.');
+  process.exit(2);
+}
+
+const issuerDir = join(resolution.root.absoluteRoot, issuerArg);
+if (!existsSync(issuerDir) || !statSync(issuerDir).isDirectory()) {
+  console.error(`REFUSED — ${issuerArg} is not a directory under the configured archive root.`);
+  process.exit(2);
+}
+
+const gateOwner = 'Principal / Program Authority (Ramki)';
+
+/* ---------------------------------------------------------------- */
+/* 1. Walk the tree                                                  */
+/* ---------------------------------------------------------------- */
+
+const candidates: Candidate[] = [];
+const refusals: Refusal[] = [];
+
+const fiscalYearFolders = readdirSync(issuerDir, { withFileTypes: true })
+  .filter((e) => e.isDirectory())
+  .map((e) => e.name)
+  .sort();
+
+if (fiscalYearFolders.length === 0) {
+  console.error(`REFUSED — ${issuerArg} contains no fiscal-year folders.`);
+  process.exit(2);
+}
+
+for (const fyFolder of fiscalYearFolders) {
+  const periodEnd = periodEndFor(fyFolder);
+  if (periodEnd === null) {
+    refusals.push({ path: `${issuerArg}/${fyFolder}`, code: 'FY_FOLDER_UNRECOGNISED', detail: `"${fyFolder}" is not an Indian fiscal-year folder (expected FYYYYY-YY ending in a consistent year)` });
+    continue;
+  }
+  const fyDir = join(issuerDir, fyFolder);
+  const docTypeFolders = readdirSync(fyDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort();
+
+  if (docTypeFolders.length === 0) {
+    refusals.push({ path: `${issuerArg}/${fyFolder}`, code: 'FY_FOLDER_EMPTY', detail: 'no document-kind folder inside this fiscal year' });
+    continue;
+  }
+
+  for (const docType of docTypeFolders) {
+    if (!KNOWN_DOC_TYPES.has(docType)) {
+      refusals.push({ path: `${issuerArg}/${fyFolder}/${docType}`, code: 'DOC_TYPE_UNRECOGNISED', detail: `"${docType}" is not a governed document kind (${[...KNOWN_DOC_TYPES].join(', ')})` });
+      continue;
+    }
+    const docDir = join(fyDir, docType);
+    const entries = readdirSync(docDir, { withFileTypes: true }).filter((e) => e.isFile()).map((e) => e.name).sort();
+
+    if (entries.length === 0) {
+      refusals.push({ path: `${issuerArg}/${fyFolder}/${docType}`, code: 'DOC_FOLDER_EMPTY', detail: 'the document-kind folder holds no file' });
+      continue;
+    }
+    if (entries.length > 1) {
+      refusals.push({ path: `${issuerArg}/${fyFolder}/${docType}`, code: 'DOC_SLOT_AMBIGUOUS', detail: `${entries.length} files in one slot (${entries.join(', ')}); one document per issuer-period-kind. Split or remove rather than leaving the choice implicit` });
+    }
+
+    for (const fileName of entries) {
+      const absolutePath = join(docDir, fileName);
+      const stat = statSync(absolutePath);
+      const relToRoot = relative(resolution.root.absoluteRoot, absolutePath);
+      // The contract refuses a Windows drive letter, a backslash and traversal; normalise to forward slashes.
+      const normalised = relToRoot.split(sep).join('/');
+      candidates.push({
+        fiscalYear: fyFolder,
+        periodStart: periodStartFor(periodEnd),
+        periodEnd,
+        docType,
+        fileName,
+        absolutePath,
+        externalRef: `${EXTERNAL_REFERENCE_PREFIX}${normalised}`,
+        bytes: stat.size,
+        sha256: sha256(readFileSync(absolutePath)),
+        isPdf: readFileSync(absolutePath).subarray(0, 5).toString('latin1') === '%PDF-',
+      });
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* 2. Verify each document against the external archive contract      */
+/* ---------------------------------------------------------------- */
+
+/**
+ * The operator's rights declaration. `OPERATOR_ASSERTED` is the only state that can pass, and it needs a stated
+ * basis. The default records the honest position for filings an operator saved by hand from an issuer's public
+ * disclosures — it is an assertion of accountability, never a verification, and the contract stamps
+ * `NOT_CLAIMED` / `NOT_AUTHORISED` on every evaluation regardless.
+ */
+const rightsDeclaration: SourceRightsDeclaration = Object.freeze({
+  state: 'OPERATOR_ASSERTED',
+  basis:
+    rightsBasisArg ??
+    'Public disclosure published by the issuer on its own website and saved by the operator for personal local analysis; no redistribution is made or claimed',
+  note: 'Registered under the single-user local personal application determination (PA-DECISION-PERSONAL-USE, 2026-11-08).',
+});
+
+/**
+ * In `--verify` mode the expected digest comes from the **previously recorded** footprint, never from the bytes
+ * currently on disk. This is the difference between verifying a reference and re-hashing a file: if the digest is
+ * recomputed and then compared to itself, every tampered file passes, which is exactly the failure this mode
+ * exists to catch. Registration establishes the reference; verification holds it.
+ */
+const priorByRef = new Map<string, { sha256: string; bytes: number }>();
+if (verifyOnly) {
+  const priorPath = resolve(REPO, OUT_ROOT, `${issuerArg.toLowerCase()}.json`);
+  if (!existsSync(priorPath)) {
+    console.error(`REFUSED — --verify found no prior footprint at ${OUT_ROOT}/${issuerArg.toLowerCase()}.json.`);
+    console.error('  Register first (without --verify) so there is a recorded digest to verify against.');
+    process.exit(2);
+  }
+  const prior = JSON.parse(readFileSync(priorPath, 'utf8')) as {
+    documents?: ReadonlyArray<{ externalRef: string; sha256: string; bytes: number }>;
+  };
+  for (const doc of prior.documents ?? []) priorByRef.set(doc.externalRef, { sha256: doc.sha256, bytes: doc.bytes });
+  if (priorByRef.size === 0) {
+    console.error('REFUSED — the prior footprint records no documents to verify.');
+    process.exit(2);
+  }
+}
+
+const references: ExternalArchiveReference[] = [];
+const findings: Refusal[] = [...refusals];
+
+for (const candidate of candidates) {
+  const prior = priorByRef.get(candidate.externalRef);
+  if (verifyOnly && prior === undefined) {
+    findings.push({
+      path: `${issuerArg}/${candidate.fiscalYear}/${candidate.docType}/${candidate.fileName}`,
+      code: 'UNREGISTERED_DOCUMENT',
+      detail: 'this file is on disk but was not in the recorded footprint; run without --verify to register it',
+    });
+    continue;
+  }
+
+  const evaluation = verifyExternalArchiveDocument(
+    {
+      externalRef: candidate.externalRef,
+      // Verify against the recorded digest; register with the digest measured now.
+      expectedSha256: prior?.sha256 ?? candidate.sha256,
+      expectedBytes: prior?.bytes ?? candidate.bytes,
+      capturedAt: '2026-12-10',
+      fidelity: 'BYTE_IDENTICAL',
+      provenance: 'ISSUER_PRIMARY',
+      acquisitionMethod: 'OPERATOR_SUPPLIED_FILE',
+      locator: `${candidate.docType} for ${candidate.fiscalYear}, saved as ${candidate.fileName}`,
+      rights: rightsDeclaration,
+      notes: candidate.isPdf ? undefined : 'the file does not begin with the %PDF- signature',
+    },
+    { repoRoot: REPO, absoluteRoot: resolution.root.absoluteRoot, gateOwner },
+  );
+
+  for (const f of evaluation.findings) {
+    findings.push({ path: `${issuerArg}/${candidate.fiscalYear}/${candidate.docType}/${candidate.fileName}`, code: f.code, detail: f.detail });
+  }
+  if (evaluation.accepted && evaluation.reference !== null) references.push(evaluation.reference);
+
+  if (evaluation.accepted && !candidate.isPdf) {
+    findings.push({ path: `${issuerArg}/${candidate.fiscalYear}/${candidate.docType}/${candidate.fileName}`, code: 'NOT_A_PDF', detail: 'accepted by the archive contract, but not a PDF — a filing saved as HTML or a proxy page is not primary bytes' });
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* 3. Coverage against FIELD_SOURCES                                  */
+/* ---------------------------------------------------------------- */
+
+/* Mirrors `FIELD_SOURCES` in intake.ts. Duplicated deliberately rather than imported: the coverage question here
+ * is "can these kinds support the nine inputs", and a drift between the two should be visible as a diff, not
+ * silently inherited. A test pins the two lists together. */
+const INPUT_SOURCES: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  occupancy: ['RESULTS_RELEASE', 'ANNUAL_REPORT', 'INVESTOR_PRESENTATION'],
+  revpar: ['RESULTS_RELEASE', 'ANNUAL_REPORT', 'INVESTOR_PRESENTATION'],
+  revparGrowth: ['RESULTS_RELEASE', 'INVESTOR_PRESENTATION'],
+  gopMargin: ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION'],
+  ebitdaMargin: ['ANNUAL_REPORT', 'REGULATORY_FILING'],
+  feeMix: ['SEGMENT_NOTE', 'ANNUAL_REPORT'],
+  debtEbitda: ['ANNUAL_REPORT', 'REGULATORY_FILING'],
+  roic: ['ANNUAL_REPORT', 'REGULATORY_FILING'],
+});
+
+const fiscalYears = [...new Set(candidates.map((c) => c.fiscalYear))].sort();
+const coverage = fiscalYears.map((fy) => {
+  const present = new Set(candidates.filter((c) => c.fiscalYear === fy).map((c) => c.docType));
+  const supported = Object.entries(INPUT_SOURCES)
+    .filter(([, kinds]) => kinds.some((k) => present.has(k)))
+    .map(([field]) => field);
+  const unsupported = Object.keys(INPUT_SOURCES).filter((f) => !supported.includes(f));
+  const largest = candidates.filter((c) => c.fiscalYear === fy).reduce((max, c) => Math.max(max, c.bytes), 0);
+  return { fiscalYear: fy, periodEnd: periodEndFor(fy), docTypesPresent: [...present].sort(), inputsSupported: supported.length, inputsUnsupported: unsupported, largestDocumentBytes: largest };
+});
+
+/* ---------------------------------------------------------------- */
+/* 4. Write the committed footprint (digest-only)                     */
+/* ---------------------------------------------------------------- */
+
+const totalBytes = references.reduce((sum, r) => sum + r.bytes, 0);
+
+const register = buildExternalArchiveRegister(references, {
+  generatedFor: `Hospitality E-06 batch-1 external archive — ${issuerArg}`,
+  root: resolution.root,
+  findings: findings.map((f) => ({ code: f.code, path: f.path, detail: f.detail })),
+});
+
+const footprint = {
+  schema: 'W11-EV-HOSPITALITY-EXTERNAL-FOOTPRINT-V1',
+  workItem: 'W11-EV',
+  issuerFolder: issuerArg,
+  generatedAt: '2026-12-04',
+  authority: 'PA-WR4-063 — 48-month admissibility window (FY2022-23 … FY2025-26). Registration is provenance, not admissibility.',
+  contract: 'W11-EE / W11-EF external archive contract (externalArchive.ts). No bytes, no absolute paths, no root.',
+  rights: {
+    state: rightsDeclaration.state,
+    basis: rightsDeclaration.basis,
+    independentSourceRightsVerification: 'NOT_CLAIMED',
+    redistribution: 'NOT_AUTHORISED',
+  },
+  counts: {
+    documentsRegistered: references.length,
+    documentsRefused: findings.length,
+    fiscalYears: fiscalYears.length,
+    totalBytes,
+    totalMiB: Math.round((totalBytes / (1024 * 1024)) * 100) / 100,
+  },
+  coverage,
+  documents: references.map((r) => {
+    const c = candidates.find((x) => x.externalRef === r.externalRef);
+    if (c === undefined) throw new Error(`reference ${r.externalRef} has no candidate`);
+    return {
+      externalRef: r.externalRef,
+      fiscalYear: c.fiscalYear,
+      periodStart: c.periodStart,
+      periodEnd: c.periodEnd,
+      docType: c.docType,
+      sha256: r.sha256,
+      bytes: r.bytes,
+      fidelity: r.fidelity,
+      provenance: r.provenance,
+      acquisitionMethod: r.acquisitionMethod,
+      locator: r.locator,
+      isPdf: c.isPdf,
+    };
+  }),
+  refusals: findings,
+  registerDigest: '',
+};
+const footprintWithDigest = {
+  ...footprint,
+  registerDigest: sha256(Buffer.from(JSON.stringify({ ...footprint, registerDigest: undefined }), 'utf8')),
+};
+
+/* ---------------------------------------------------------------- */
+/* 5. Report                                                          */
+/* ---------------------------------------------------------------- */
+
+console.log(`\nW11-EV — external archive registration: ${issuerArg}`);
+console.log(`  root configured: yes (source: ${resolution.root.source}) — the root itself is never printed or recorded`);
+console.log(`  fiscal years   : ${fiscalYears.join(', ')}`);
+console.log(`  documents      : ${references.length} registered, ${findings.length} finding(s)`);
+console.log(`  volume         : ${totalBytes.toLocaleString()} bytes (${footprint.counts.totalMiB} MiB) — held OUTSIDE the repository, not committed\n`);
+
+console.log('  FY          kind                    bytes     MiB   pdf  digest');
+for (const d of footprint.documents) {
+  console.log(
+    `  ${d.fiscalYear.padEnd(10)}  ${d.docType.padEnd(22)} ${String(d.bytes).padStart(9)}  ${(d.bytes / 1048576).toFixed(1).padStart(5)}  ${d.isPdf ? 'yes' : 'NO '}  ${d.sha256.slice(0, 16)}…`,
+  );
+}
+
+console.log('\n  Coverage by fiscal year (against FIELD_SOURCES):');
+for (const row of coverage) {
+  console.log(`    ${row.fiscalYear}  ${row.inputsSupported}/8 inputs   present: ${row.docTypesPresent.join(', ')}`);
+  if (row.inputsUnsupported.length > 0) console.log(`                 unsupported: ${row.inputsUnsupported.join(', ')}`);
+}
+
+if (findings.length > 0) {
+  console.log('\n  Findings (a finding is not a failure of the transfer; it is what the contract refused):');
+  for (const f of findings) console.log(`    [${f.code}] ${f.path}\n        ${f.detail}`);
+}
+
+const outDir = join(REPO, OUT_ROOT);
+if (!verifyOnly) {
+  mkdirSync(outDir, { recursive: true });
+  const outPath = join(outDir, `${issuerArg.toLowerCase()}.json`);
+  writeFileSync(outPath, `${JSON.stringify(footprintWithDigest, null, 2)}\n`, 'utf8');
+  console.log(`\n  written: ${OUT_ROOT}/${issuerArg.toLowerCase()}.json`);
+  console.log(`  digest : ${footprintWithDigest.registerDigest}`);
+} else {
+  console.log('\n  --verify: nothing written.');
+}
+
+console.log('\n  Registration is provenance, not admissibility. E-06 remains NOT ENTERED; no observation was created.');
+process.exit(findings.length === 0 ? 0 : 1);

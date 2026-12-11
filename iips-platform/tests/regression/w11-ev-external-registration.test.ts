@@ -1,0 +1,215 @@
+/**
+ * `W11-EV` — the external archive registration front door.
+ *
+ * These tests pin the two properties that make the tool safe to point at a real filing folder:
+ *
+ *  1. **Nothing is committed that could be a document.** The footprint carries `external:` references, digests
+ *     and byte counts only — never an absolute path, never the archive root, never a document byte. The whole
+ *     point of `W11-EF` is that the identity of a document is its SHA-256, and a test that only checked the
+ *     happy path would not notice the day a path slipped into a `notes` field.
+ *  2. **A changed file fails closed.** Registration recomputes the digest from the bytes on disk on every run, so
+ *     a replaced, truncated or moved document is refused with a named code rather than silently re-described.
+ *
+ * The tool is a script, not a library, so the guarantee is asserted at the level that matters: its output
+ * footprint, built from a temporary tree whose bytes this test controls.
+ */
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { test } from 'node:test';
+
+const REPO = resolve(__dirname, '../..');
+
+/** A minimal PDF-shaped payload above the 2048-byte floor, distinct per `tag`. */
+function payload(tag: string, size = 3000): Buffer {
+  const head = Buffer.from(`%PDF-1.7\n% ${tag}\n`, 'latin1');
+  const fill = Buffer.alloc(Math.max(0, size - head.length), tag.charCodeAt(0));
+  return Buffer.concat([head, fill]);
+}
+
+/** Build the operator's folder shape under a temp root: <root>/<ISSUER>/<FY>/<DOC_TYPE>/<file>.pdf */
+function makeTree(files: ReadonlyArray<readonly [string, string, string, string]>): { root: string; cleanup: () => void } {
+  const root = mkdtempSync(join(tmpdir(), 'w11ev-'));
+  for (const [issuer, fy, kind, name] of files) {
+    const dir = join(root, issuer, fy, kind);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, name), payload(`${issuer}${fy}${kind}`));
+  }
+  return { root, cleanup: () => rmSync(root, { recursive: true, force: true }) };
+}
+
+const FOUR_YEARS = ['FY2022-23', 'FY2023-24', 'FY2024-25', 'FY2025-26'] as const;
+
+function fourYearTree(issuer = 'TESTCO'): { root: string; cleanup: () => void } {
+  const files: Array<readonly [string, string, string, string]> = [];
+  for (const fy of FOUR_YEARS) {
+    files.push([issuer, fy, 'ANNUAL_REPORT', `${issuer}_AR_${fy}.pdf`]);
+    files.push([issuer, fy, 'INVESTOR_PRESENTATION', `${issuer}_IP_${fy}.pdf`]);
+  }
+  return makeTree(files);
+}
+
+function run(root: string, issuer: string, args: string[] = []): { stdout: string; code: number } {
+  try {
+    const stdout = execFileSync('npx', ['tsx', 'scripts/w11-ev-register-external.ts', issuer, ...args], {
+      cwd: REPO,
+      env: { ...process.env, IIPS_EVIDENCE_ARCHIVE_DIR: root },
+      encoding: 'utf8',
+      stdio: 'pipe',
+    });
+    return { stdout, code: 0 };
+  } catch (error) {
+    const e = error as { stdout?: string; stderr?: string; status?: number };
+    return { stdout: `${e.stdout ?? ''}${e.stderr ?? ''}`, code: e.status ?? 1 };
+  }
+}
+
+const registerPath = (issuer: string): string =>
+  join(REPO, 'qualification/hospitality-batch-1/external-registers', `${issuer.toLowerCase()}.json`);
+
+test('W11-EV — a four-year tree registers every document and reports no blocking finding', () => {
+  const tree = fourYearTree();
+  try {
+    const { stdout } = run(tree.root, 'TESTCO');
+    assert.match(stdout, /8 registered, 0 finding/);
+    const footprint = JSON.parse(readFileSync(registerPath('TESTCO'), 'utf8'));
+    assert.equal(footprint.counts.documentsRegistered, 8);
+    assert.equal(footprint.counts.fiscalYears, 4);
+    assert.equal(footprint.coverage.length, 4);
+
+    // Every fiscal year in the PA-WR4-063 window must resolve to the right period end.
+    assert.deepEqual(
+      footprint.coverage.map((c: { fiscalYear: string; periodEnd: string }) => [c.fiscalYear, c.periodEnd]),
+      [
+        ['FY2022-23', '2023-03-31'],
+        ['FY2023-24', '2024-03-31'],
+        ['FY2024-25', '2025-03-31'],
+        ['FY2025-26', '2026-03-31'],
+      ],
+    );
+  } finally {
+    tree.cleanup();
+    rmSync(registerPath('TESTCO'), { force: true });
+  }
+});
+
+test('W11-EV — the committed footprint carries no root, no absolute path and no document byte', () => {
+  const tree = fourYearTree('LEAKTEST');
+  try {
+    run(tree.root, 'LEAKTEST');
+    const serialised = readFileSync(registerPath('LEAKTEST'), 'utf8');
+
+    // No root, no parent, no drive letter, no PDF marker, no temp-dir fragment.
+    for (const forbidden of [tree.root, tmpdir(), '%PDF', 'w11ev-', '\\']) {
+      assert.ok(!serialised.includes(forbidden), `footprint must not contain ${JSON.stringify(forbidden)}`);
+    }
+
+    // Every document address must be an `external:` reference, and must not be absolute.
+    const footprint = JSON.parse(serialised);
+    for (const doc of footprint.documents) {
+      assert.ok(doc.externalRef.startsWith('external:'), `${doc.externalRef} must carry the marker prefix`);
+      assert.ok(!doc.externalRef.slice('external:'.length).startsWith('/'), 'an external ref must be relative');
+      assert.match(doc.sha256, /^[0-9a-f]{64}$/);
+    }
+
+    // Rights can never be promoted from the artifact.
+    assert.equal(footprint.rights.state, 'OPERATOR_ASSERTED');
+    assert.equal(footprint.rights.independentSourceRightsVerification, 'NOT_CLAIMED');
+    assert.equal(footprint.rights.redistribution, 'NOT_AUTHORISED');
+  } finally {
+    tree.cleanup();
+    rmSync(registerPath('LEAKTEST'), { force: true });
+  }
+});
+
+test('W11-EV — a changed file is refused, and restoring it recovers', () => {
+  const tree = fourYearTree('TAMPERCO');
+  try {
+    const first = run(tree.root, 'TAMPERCO');
+    assert.match(first.stdout, /8 registered, 0 finding/);
+
+    // Replace one document's bytes with a different, still-PDF payload. Detection is a *verification* act: the
+    // expected digest comes from the recorded footprint, so the tampered file fails rather than being re-hashed
+    // and silently accepted as a new reference.
+    const target = join(tree.root, 'TAMPERCO', 'FY2025-26', 'ANNUAL_REPORT', 'TAMPERCO_AR_FY2025-26.pdf');
+    writeFileSync(target, payload('different-bytes'));
+
+    const second = run(tree.root, 'TAMPERCO', ['--verify']);
+    assert.match(second.stdout, /DIGEST_MISMATCH|SOURCE_FILE_RESIZED/);
+    assert.match(second.stdout, /7 registered/);
+    assert.ok(second.code !== 0, 'a finding must be a non-zero exit so a script cannot ignore it');
+
+    // Restore the original bytes; verification must return to clean.
+    writeFileSync(target, payload('TAMPERCOFY2025-26ANNUAL_REPORT'));
+    const third = run(tree.root, 'TAMPERCO', ['--verify']);
+    assert.match(third.stdout, /8 registered, 0 finding/);
+  } finally {
+    tree.cleanup();
+    rmSync(registerPath('TAMPERCO'), { force: true });
+  }
+});
+
+test('W11-EV — a missing root and a root inside the repository are both refused', () => {
+  const tree = fourYearTree('REFUSECO');
+  try {
+    // Root inside the repository: the W11-EA conflict, refused rather than resolved by accident.
+    const inside = run(join(REPO, 'evidence'), 'REFUSECO');
+    assert.match(inside.stdout, /ARCHIVE_ROOT_INSIDE_REPOSITORY/);
+    assert.ok(inside.code !== 0);
+
+    // Unconfigured root: a missing root is not an empty archive. The script exits non-zero, so the assertion is
+    // made on the combined output the child produced rather than on a return value.
+    let unconfiguredOutput = '';
+    try {
+      execFileSync('env', ['-u', 'IIPS_EVIDENCE_ARCHIVE_DIR', 'npx', 'tsx', 'scripts/w11-ev-register-external.ts', 'REFUSECO'], {
+        cwd: REPO,
+        encoding: 'utf8',
+        stdio: 'pipe',
+      });
+    } catch (error) {
+      const e = error as { stdout?: string; stderr?: string };
+      unconfiguredOutput = `${e.stdout ?? ''}${e.stderr ?? ''}`;
+    }
+    assert.match(unconfiguredOutput, /ARCHIVE_ROOT_NOT_CONFIGURED/);
+  } finally {
+    tree.cleanup();
+    rmSync(registerPath('REFUSECO'), { force: true });
+  }
+});
+
+test('W11-EV — an empty document-kind folder is reported and does not stop the other documents', () => {
+  const tree = fourYearTree('EMPTYCO');
+  try {
+    // Lemon Tree's real FY2023-24 shape: a RESULTS_RELEASE folder is present but holds no file.
+    mkdirSync(join(tree.root, 'EMPTYCO', 'FY2023-24', 'RESULTS_RELEASE'), { recursive: true });
+    const { stdout } = run(tree.root, 'EMPTYCO');
+    assert.match(stdout, /DOC_FOLDER_EMPTY/);
+    assert.match(stdout, /8 registered, 1 finding/);
+
+    // FY2023-24 remains fully coverable from ANNUAL_REPORT + INVESTOR_PRESENTATION, because `revparGrowth`
+    // accepts INVESTOR_PRESENTATION. The empty folder is a finding, not a blocker.
+    const footprint = JSON.parse(readFileSync(registerPath('EMPTYCO'), 'utf8'));
+    const fy2324 = footprint.coverage.find((c: { fiscalYear: string }) => c.fiscalYear === 'FY2023-24');
+    assert.equal(fy2324.inputsSupported, 8, 'all eight inputs remain supported without a results release');
+  } finally {
+    tree.cleanup();
+    rmSync(registerPath('EMPTYCO'), { force: true });
+  }
+});
+
+test('W11-EV — registration never writes a file under the governed evidence root', () => {
+  const tree = fourYearTree('NOROOTCO');
+  const before = existsSync(join(REPO, 'evidence/real-issuer'));
+  try {
+    run(tree.root, 'NOROOTCO');
+    // Nothing new may appear under evidence/: the whole contract exists to keep bytes out of the tree.
+    const status = execFileSync('git', ['status', '--porcelain', 'evidence/'], { cwd: REPO, encoding: 'utf8' });
+    assert.equal(status.trim(), '', `evidence/ must be untouched, saw: ${status}`);
+  } finally {
+    tree.cleanup();
+    rmSync(registerPath('NOROOTCO'), { force: true });
+    assert.equal(existsSync(join(REPO, 'evidence/real-issuer')), before);
+  }
+});
