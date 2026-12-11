@@ -1,0 +1,526 @@
+{
+  "schema": "W11-EV-HOSPITALITY-EXTERNAL-FOOTPRINT-V1",
+  "workItem": "W11-EV",
+  "issuerFolder": "LEMON_TREE",
+  "generatedAt": "2026-12-04",
+  "authority": "PA-WR4-063 — 48-month admissibility window (FY2022-23 … FY2025-26). Registration is provenance, not admissibility.",
+  "contract": "W11-EE / W11-EF external archive contract (externalArchive.ts). No bytes, no absolute paths, no root.",
+  "rights": {
+    "state": "OPERATOR_ASSERTED",
+    "basis": "Public disclosure published by the issuer on its own website and saved by the operator for personal local analysis; no redistribution is made or claimed",
+    "independentSourceRightsVerification": "NOT_CLAIMED",
+    "redistribution": "NOT_AUTHORISED"
+  },
+  "counts": {
+    "documentsRegistered": 11,
+    "documentsRefused": 0,
+    "fiscalYears": 4,
+    "totalBytes": 174827173,
+    "totalMiB": 166.73
+  },
+  "coverage": [
+    {
+      "fiscalYear": "FY2022-23",
+      "periodEnd": "2023-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION",
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION",
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION",
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 25075184
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION"
+      ],
+      "inputsSupported": 7,
+      "inputsUnsupported": [
+        "revparGrowth"
+      ],
+      "contentConfirmed": 2,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 20063440
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 7,
+      "inputsUnsupported": [
+        "revparGrowth"
+      ],
+      "contentConfirmed": 2,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "INVESTOR_PRESENTATION",
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 14010413
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 44084933
+    }
+  ],
+  "coverageBasis": "CONTENT",
+  "bundleCrossCheck": {
+    "digestsMatching": 11,
+    "digestsDiffering": [],
+    "byteCountsDiffering": []
+  },
+  "documents": [
+    {
+      "externalRef": "external:LEMON_TREE/FY2022-23/ANNUAL_REPORT/LTHL_Integrated_Report_2022_23.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "65b9fcd6e9dd0ecf905367d3f5e2c870365e79a6239d08a1cda70ebd1dc2a2dc",
+      "bytes": 25075184,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2022-23, saved as LTHL_Integrated_Report_2022_23.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2022-23/INVESTOR_PRESENTATION/Lemon_Tree_Hotels_Q4_FY_23_Earnings_Presentation_and_LT_2.0.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "96e62f7c8e08c3fa5f3e5d1f65163aeda0d2556a611c773e5cf1614820b348f8",
+      "bytes": 5605664,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2022-23, saved as Lemon_Tree_Hotels_Q4_FY_23_Earnings_Presentation_and_LT_2.0.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2022-23/RESULTS_RELEASE/5472f376-d593-47b1-a205-f463e3113d2d.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "84effd071e26b3f75b44cb37507af2e15990795facdfd54e7d018b36f86181d0",
+      "bytes": 8008047,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2022-23, saved as 5472f376-d593-47b1-a205-f463e3113d2d.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2023-24/ANNUAL_REPORT/LTHL_Integrated_Annual_Report-2023-24.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "377c4a44e45181828e107199f9bbf47682da6edf7f5f4dd1961a1a76ece1f711",
+      "bytes": 20063440,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2023-24, saved as LTHL_Integrated_Annual_Report-2023-24.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2023-24/INVESTOR_PRESENTATION/45a0e15a-ffd1-4f56-93c9-670ee569ecef.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "05e74375b3bd543e795bb0dd62968d657d7a7e9981f4e82311eed83d9d440f20",
+      "bytes": 14865255,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2023-24, saved as 45a0e15a-ffd1-4f56-93c9-670ee569ecef.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2024-25/ANNUAL_REPORT/LEMONTREE_03092025192920_Notice_Annual_Report.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "0e9c3d65d4dcc11fa97e47f4e2d24efd7a8a0ddbe4c8c5a3d18e1aa9a3019a64",
+      "bytes": 14010413,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2024-25, saved as LEMONTREE_03092025192920_Notice_Annual_Report.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2024-25/INVESTOR_PRESENTATION/LEMONTREE_29052025211405_Investor_Presentation.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "4f329c42be56c56cc4dbd6879eb57f562758e83f6479871768d4de4b51bc6f6e",
+      "bytes": 5165883,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2024-25, saved as LEMONTREE_29052025211405_Investor_Presentation.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2024-25/RESULTS_RELEASE/LTHL-Results-Q4-and-FY-2025.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "3975eb810b3a81e4bc8a4d459fdfae4dd2ca6f5f1f42be0e3c9a475ec5baaaee",
+      "bytes": 8300848,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2024-25, saved as LTHL-Results-Q4-and-FY-2025.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2025-26/ANNUAL_REPORT/LTHL-Integrated-Report-2025-26.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "15de1286654755806391bab1b3395f5dbfbd064be0a3e113e1ac8ac95743d78b",
+      "bytes": 44084933,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2025-26, saved as LTHL-Integrated-Report-2025-26.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2025-26/INVESTOR_PRESENTATION/LEMONTREE_28052026223359_Presentation.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "784d1d74870fbe8aa9e257f408c8f45cf5c2a215d2e65d1098ac0a94e7adb353",
+      "bytes": 17824379,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2025-26, saved as LEMONTREE_28052026223359_Presentation.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:LEMON_TREE/FY2025-26/RESULTS_RELEASE/1924d1a3-2a15-4d6e-890d-91d5414b15b3.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "50c78ba6ae05a514c06767c9918ac9eca208c222044ab4210b5ff53a5a59e42f",
+      "bytes": 11823127,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2025-26, saved as 1924d1a3-2a15-4d6e-890d-91d5414b15b3.pdf",
+      "isPdf": true
+    }
+  ],
+  "refusals": [],
+  "registerDigest": "95da27997d372e1efaf3192f032098e8eded58c1d2e6f63b060360799001f702"
+}
