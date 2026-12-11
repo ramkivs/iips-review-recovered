@@ -43,7 +43,11 @@
 [CmdletBinding()]
 param(
   [string] $IrrRoot  = 'C:\iips-review-recovered',
-  [string] $IpdRoot  = 'C:\iips-production-market-data',
+  # The IPD checkout lives on the H: volume. This default previously read C:\iips-production-market-data,
+  # a path that does not exist on this host; it could only ever STOP at step 0 with "required path missing",
+  # so correcting it changes no successful behaviour. Matches the other host tools
+  # (tools\windows\snapshot-to-live\00-preflight.ps1 and capture-w11-observation.ps1).
+  [string] $IpdRoot  = 'H:\IIPS\iips-production-market-data',
   [string] $DataRoot = 'C:\iips-data',
   [string] $WorkRoot = 'C:\iips-data\d6-work',
   [switch] $Execute,
@@ -62,14 +66,21 @@ $AcceptedPins = @{
   'listing-map.json'       = '5bf86195bf3a17c230857e0af7e24a7d9db3078abaf07024bff5e3f53fa65cc2'
   'corporate-actions.json' = 'd6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd'
 }
+# Re-pinned 2026-12-10 for the ASKAUTOLTD symbol-variant correction: the composed ASK BSE listing now
+# also declares `symbolVariants: ["ASKAUTOLTD"]`, so only the listing-map pin moves. The roster and the
+# corporate-action bytes are unchanged from the previous pin, which is the point — see
+# docs/integration/W06-1-OF-65-SYMBOL-VARIANT-CORRECTION-2026-12-10.md.
 $ComposedPins = @{
   'eligible-roster.json'   = '2274784bece6045a9b9ad943f09a616b0782c527dbae25afd578768ff21a136b'
-  'listing-map.json'       = '67b9c1d43133e579d183266b73696667c5b79ca42a6f99212b4eb8f5b678541f'
+  'listing-map.json'       = '82e15193e1a03581d14147629bf23adf77652761e4419e351c83f599a5bd29be'
   'corporate-actions.json' = 'd6bc14d1b676260bb0f1c2280e62956d3f6a7e07b9b9265a73b49f821185ffcd'
 }
+# The published digests are the provisioner's own output for this source leaf and are what the preflight
+# in step 4 is checked against. Only listing-map.json moves; the roster and corporate-action digests are
+# identical to the pre-correction values.
 $PublishedPins = @{
   'eligible-roster.json'   = 'e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310'
-  'listing-map.json'       = '7d2eb7323b3c75e3d3ecc4e70cb66cf8ef086c8f61a1af5b47a04bd6d70e92d0'
+  'listing-map.json'       = 'd387bc81d354a4200023d33b96dc1f3f27a2b69dbb269b07690356468940546b'
   'corporate-actions.json' = '1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a'
 }
 $Files = @('eligible-roster.json', 'listing-map.json', 'corporate-actions.json')
@@ -207,6 +218,33 @@ $nodeVersion = (& node --version)
 if ($LASTEXITCODE -ne 0) { Stop-D6 'node is not on PATH' }
 Write-Host ('  OK  node ' + $nodeVersion)
 
+# The symbol-variant correction must be present in the tree this script DRIVES. Every CLI below runs from
+# $Platform, so a $IrrRoot that predates the correction silently composes the OLD listing map
+# (67b9c1d4...) no matter what was regenerated elsewhere. Checked here, before anything is composed, so
+# the failure names the cause instead of surfacing later as an opaque pin mismatch.
+$prepareScript = Join-Path $Platform 'scripts\prepare-ask-bse-correction.ts'
+$prepareText = Get-Content -LiteralPath $prepareScript -Raw
+if ($prepareText -notmatch 'symbolVariants') {
+  Stop-D6 ("the prepare script in $Platform predates the ASKAUTOLTD symbol-variant correction " +
+    '(no `symbolVariants` declaration). That tree composes the old listing map 67b9c1d4..., not ' +
+    '82e15193.... Point -IrrRoot at the corrected checkout (or cherry-pick 5a2b254f3afde3a5f631fa779ee6bb27c75ac8f4 into it).')
+}
+Write-Host '  OK  prepare script carries the ASKAUTOLTD symbol-variant declaration'
+
+# The composition writes into $ComposedDir but only if it is empty: the prepare script refuses when
+# IN:BSE:544022:B:EQUITY is already present, so a stale leaf from an earlier run is never "updated" and is
+# never silently reused. Remove the three files so the run always composes from the accepted bytes.
+if (Test-Path -LiteralPath $ComposedDir) {
+  foreach ($name in $Files) {
+    $stale = Join-Path $ComposedDir $name
+    if (Test-Path -LiteralPath $stale) {
+      Write-Host ('  clearing stale composed file: ' + $stale)
+      Remove-Item -LiteralPath $stale -Force
+    }
+  }
+}
+Write-Host ('  OK  composed source leaf will be built fresh: ' + $ComposedDir)
+
 # ---------------------------------------------------------------- 1. inspect the current target
 Write-Step '1. Inspect the current target (before anything is changed)'
 $before = @{ target = $Target; exists = $false; files = @(); counts = @{}; askListings = @(); sha256 = @{} }
@@ -292,6 +330,7 @@ foreach ($name in $Files) {
 }
 Assert-DirPins $AcceptedDir $AcceptedPins 'copied'
 
+Write-Host ('  composing from the ACCEPTED bytes: ' + $AcceptedDir)
 Write-Host '  running the one-time correction (appends exactly one listing entry)'
 $correctionArgs = 'scripts/prepare-ask-bse-correction.ts --published "' + $AcceptedDir + '" --out "' + $ComposedDir + '"'
 Invoke-Cli $correctionArgs
@@ -301,7 +340,14 @@ $composedMap = Get-Content -LiteralPath (Join-Path $ComposedDir 'listing-map.jso
 if ($composedMap.entries.Count -ne 66) { Stop-D6 ("the composed listing map holds " + $composedMap.entries.Count + ' listings; 66 were expected (65 NSE + ASK BSE)') }
 $bse = @($composedMap.entries | Where-Object { $_.listingId -eq 'IN:BSE:544022:B:EQUITY' })
 if ($bse.Count -ne 1) { Stop-D6 'the composed set does not carry exactly one IN:BSE:544022:B:EQUITY entry' }
-Write-Host '  OK  composed set: 65 issuers / 65 securities / 66 listings, ASK BSE listing present'
+# The W06 1-of-65 correction: the BSE scrip listing must declare the broker's NSE trading symbol as a
+# symbol variant, or an observation carrying exchange BSE + symbol ASKAUTOLTD is refused on spelling.
+if ($bse[0].symbol -ne '544022') { Stop-D6 ('the ASK BSE listing symbol is ' + $bse[0].symbol + '; the governed scrip code 544022 must not be rewritten') }
+$askVariants = @($bse[0].symbolVariants)
+if (($askVariants.Count -ne 1) -or ($askVariants[0] -ne 'ASKAUTOLTD')) {
+  Stop-D6 ('the ASK BSE listing must declare exactly symbolVariants ["ASKAUTOLTD"]; found ' + ($askVariants | ConvertTo-Json -Compress))
+}
+Write-Host '  OK  composed set: 65 issuers / 65 securities / 66 listings, ASK BSE listing present with the ASKAUTOLTD symbol variant'
 
 # ---------------------------------------------------------------- 4. preflight
 Write-Step '4. Preflight (writes nothing to the governed directory)'
@@ -309,8 +355,16 @@ $preflightArgs = 'src/investment/cli/provision-identity.ts --preflight --source 
 Invoke-Cli $preflightArgs
 $preflight = Get-Content -LiteralPath (Join-Path $Evidence '03-preflight.json') -Raw | ConvertFrom-Json
 if (@($preflight.refusals).Count -ne 0) { Stop-D6 ('the preflight refused: ' + ($preflight.refusals | ConvertTo-Json -Depth 6)) }
-if ($preflight.merge.issuers -ne 65 -or $preflight.merge.securities -ne 65 -or $preflight.merge.listings -ne 66) {
-  Stop-D6 ('the merged candidate is not 65/65/66: ' + ($preflight.merge | ConvertTo-Json -Depth 6))
+# The counts live under merge.counts (the flat merge.issuers this once read does not exist). Reading a
+# missing property under Set-StrictMode -Version Latest throws a PropertyNotFoundException, which is an
+# uncaught terminating error: the run died HERE, immediately after the preflight printed PASS, with no
+# "STOP:" line and no decision ever made about the candidate. Nothing was published.
+$mergeCounts = $preflight.merge.counts
+if ($null -eq $mergeCounts) {
+  Stop-D6 ('the preflight report carries no merge.counts; cannot check the merged candidate shape: ' + ($preflight.merge | ConvertTo-Json -Depth 6))
+}
+if ($mergeCounts.issuers -ne 65 -or $mergeCounts.securities -ne 65 -or $mergeCounts.listings -ne 66) {
+  Stop-D6 ('the merged candidate is not 65/65/66: ' + ($mergeCounts | ConvertTo-Json -Depth 6))
 }
 foreach ($file in @($preflight.plan.files)) {
   $expected = $PublishedPins[$file.fileName]

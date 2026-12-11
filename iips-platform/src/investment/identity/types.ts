@@ -137,6 +137,14 @@ export interface IdentityResolution {
    * listing declared the variant — this is the audit trail, not a tolerance band.
    */
   readonly seriesVariantUsed: string | null;
+  /**
+   * The broker-reported SYMBOL the observation carried when it matched a listing ONLY through a
+   * listing-declared symbol variant (e.g. `ASKAUTOLTD` for the BSE scrip listing `544022`, whose own
+   * governed symbol is the scrip code). `null` when the observation's symbol matched exactly or no
+   * symbol was observed. Like `seriesVariantUsed`, this is set only when a listing declared the
+   * variant, and it exists so an audit can tell an exact symbol match from an aliased one.
+   */
+  readonly symbolVariantUsed: string | null;
   readonly failure: ResolutionFailure | null;
 }
 
@@ -155,6 +163,8 @@ export interface CompanyIdentityBinding {
   readonly resolutionBasis: 'ISIN' | 'EXCHANGE_SYMBOL' | null;
   /** The declared broker variant used to match the listing, or `null` (mirrors `IdentityResolution.seriesVariantUsed`). */
   readonly seriesVariantUsed: string | null;
+  /** The declared symbol variant used to match the listing, or `null` (mirrors `IdentityResolution.symbolVariantUsed`). */
+  readonly symbolVariantUsed: string | null;
   readonly assessable: boolean;
   readonly effectiveFrom: string | null;
   readonly effectiveTo: string | null;
@@ -234,6 +244,22 @@ export interface ListingMapEntry {
    * variants never matches a variant observation.
    */
   readonly seriesVariants?: readonly string[];
+  /**
+   * Broker-observation SYMBOL variants of THIS listing, declared only by an owner-authorized special
+   * treatment — the symbol counterpart of `seriesVariants`.
+   *
+   * ASKAUTOLTD is the case of record. The holding's D114 identity carries series `B` (BSE group B) and
+   * the broker export reports the venue as BSE, but the accepted BSE listing is the scrip listing
+   * `IN:BSE:544022:B:EQUITY`, whose governed symbol is `544022`. The observed symbol `ASKAUTOLTD` is
+   * the NSE trading symbol, so the strict symbol filter rejected a row whose ISIN had already
+   * identified exactly one security with exactly one BSE listing.
+   *
+   * Admission is narrow by construction: the variant is consulted only when no candidate matched the
+   * observed symbol exactly, it must equal the observed symbol, it must be declared by exactly ONE
+   * candidate, and the resolution must still collapse to a single security. A listing's own symbol
+   * always wins; an undeclared symbol still fails closed.
+   */
+  readonly symbolVariants?: readonly string[];
 }
 
 export interface ListingMap {

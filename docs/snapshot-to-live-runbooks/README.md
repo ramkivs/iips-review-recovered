@@ -60,18 +60,21 @@ powershell.exe -NoExit -ExecutionPolicy Bypass -File .\00-preflight.ps1
 
 ## Package inventory (reconciled)
 
-`tools/windows/snapshot-to-live/` = **19 files = 18 PowerShell (.ps1/.psm1) + 1 TypeScript
-runner** (`stl-host-verify.ts`) — an earlier "18 script files" statement counted only the
-PowerShell files while its listing also named the runner. Breakdown: 1 helper module
-(`STL-HELPERS.psm1`), 13 sequence scripts (`00-`…`12-`), 2 manifest utilities
-(`New-`/`Verify-StlEvidenceManifest.ps1`), 1 master driver (`RUN-ALL-STL.ps1`), 1 Pester test
-file (`STL-SCRIPTS.Tests.ps1`), 1 runner (`stl-host-verify.ts`). This directory
-(`docs/snapshot-to-live-runbooks/`) = 15 files (README + master runbook + 13 per-step
-runbooks). Full per-file table with validation results: `00-MASTER-RUNBOOK.md` §5.
+`tools/windows/snapshot-to-live/` = **29 entries** — **17 EXECUTABLE PowerShell files**
+(.ps1/.psm1, the count `STL-SCRIPTS.Tests.ps1` guards) + **10 Pester test files**
+(`*.Tests.ps1`, classified separately and never scanned as executables) + **1 TypeScript runner**
+(`stl-host-verify.ts`) + the `tests/` fixture directory. The 17 executables are: 1 helper module (`STL-HELPERS.psm1`), 13 sequence
+scripts (`00-`…`12-`), 2 manifest utilities (`New-`/`Verify-StlEvidenceManifest.ps1`) and 1 master
+driver (`RUN-ALL-STL.ps1`). The test files are `STL-SCRIPTS.Tests.ps1`,
+`STL-SCRIPTS-W03/W06/W09/W10/W11/W15/W16.Tests.ps1`, `STL-MANAGED-ENV.Tests.ps1` and
+`STL-CAPTURE-BINDING.Tests.ps1`. This directory (`docs/snapshot-to-live-runbooks/`) = 17 files
+(README + master runbook + 13 per-step runbooks + the binding document). Full per-file table with validation results: `00-MASTER-RUNBOOK.md` §5.
 
 ## Host readiness (Arena vs laptop)
 
-- **Executed in Arena:** rule scan over all 18 .ps1/.psm1 (clean); `stl-host-verify.ts` modes
+- **Executed in Arena:** rule scan over all 27 .ps1/.psm1 (17 executables + 10 test files; clean);
+  the same-run binding decision logic via `scripts/stl_w09_capture_binding_sim.py` (20/20, a portable
+  port - NOT PowerShell execution); `stl-host-verify.ts` modes
   w13/w16 on synthetic fixtures and mode w11 on the real persisted Infosys dataset
   (`evidence/real-issuer/REL-1-INFOSYS-2026-11-06`) — resolver RESOLVED, refusal
   `QUALIFICATION_NOT_QUALIFIED` recorded verbatim.
@@ -106,6 +109,25 @@ npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 --capture-e
   locations, inputs, prerequisites, runtime requirements, startup, basic checks, execution,
   scripts, expected output, evidence capture, validation, result classification, downstream
   impact, unsuccessful-evidence consequences).
+- `17-W13-DEPENDENCY-AND-PHASE0-2026-12-09.md` — why W13 reported
+  `Cannot find module 'iips-production-market-data/dhan-server'` (an un-provisioned `frontend/`
+  in the isolated worktree, plus a Node outside the governed major), the read-only dependency
+  preflight that now gates Phase 0, and the corrected fatal project-structure contract.
+- `16-RUNNER-PROVENANCE-W06-PARAMETER-2026-12-09.md` — why the host run's W06 rejected
+  `-CaptureDirectory` (it executed the ORIGINAL checkout, because the runner defaulted `-RepoRoot`
+  to a hard-coded path), the second correction (root found by ascending to the project marker; the
+  helper module imported and verified before first use; full HEAD required), and the exact next
+  host step including the Windows Pester command.
+- `15-CAPTURE-BINDING-TEST-CORRECTION-2026-12-09.md` — why 12 host Pester failures in
+  `STL-CAPTURE-BINDING.Tests.ps1` had a single test-suite cause (a two-hop runner path plus a
+  silent `-ErrorAction SilentlyContinue` read, and double-quoted needles that interpolated away
+  `$obs` / `$bindingMode` / `$exact`), what was changed, and what is still NOT established
+  without a Windows host run.
+- `14-EVIDENCE-BINDING-W09-W06-W13.md` — same-run evidence binding: the nested
+  `w11-dep1-capture-*` W09 capture layout, the deterministic discovery rule, the explicit
+  W09→W06→W13 path binding (and why the old newest-package/newest-observations discovery could
+  pair evidence from two runs), LOCAL-ONLY handling of the exact capture, and the distinction
+  between automated tests and real host acceptance.
 
 ## Standing rules baked into every script
 
@@ -136,6 +158,16 @@ npx tsx tools\windows\snapshot-to-live\stl-host-verify.ts --mode w13 --capture-e
 - Quote consumption respects the single server-side boundary (W-29): one
   `POST /api/dhan/quotes` + one `GET /api/dhan/freshness` per resolved identity, no retry.
 - Enforced on the host by `STL-SCRIPTS.Tests.ps1` (`Invoke-Pester .\STL-SCRIPTS.Tests.ps1`).
+
+## Integrating the Phase 0 / runtime-dependency correction
+
+`18-PHASE0-CORRECTION-INTEGRATION-2026-12-09.md` — why the correction could not be committed from
+the Arena workspace (the target commit `c7f813c5` is not on GitHub at all: branch lookup 404,
+commit lookup 422), and the tool that performs the integration on the host:
+`tools/windows/snapshot-to-live/stl-integrate-host-verify.mjs`. It classifies each file with
+`git apply` (apply / already-present / 3-way MERGE / conflict), writes only the eight patch paths,
+proves the content by blob id, preserves local modifications and untracked files, runs both
+regression suites, and commits with `c7f813c5` as the first parent by construction.
 
 
 ## Package dependency note (W04)

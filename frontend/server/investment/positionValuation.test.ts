@@ -368,6 +368,17 @@ describe('W13 — reproducibility and disclosed open decisions', () => {
     if (!outcome.ok) return;
     expect(outcome.report.openMethodologyDecisions).toEqual(OPEN_W13_METHODOLOGY_DECISIONS);
     expect(outcome.report.openMethodologyDecisions.length).toBeGreaterThanOrEqual(3);
+    // The published text must not assert that D1/D2/D3 are undecided: they were decided at policy
+    // level on 2026-12-08. Checked as a property of the strings rather than by pinning the wording,
+    // so a future edit cannot silently reintroduce the drift.
+    const text = OPEN_W13_METHODOLOGY_DECISIONS.join(' ');
+    expect(text).not.toMatch(/\bUNDECIDED\b/);
+    expect(text).not.toMatch(/is a W12 decision\./);
+    expect(text).toMatch(/D1\)[^.]*DECIDED 2026-12-08/);
+    expect(text).toMatch(/D2\)[^.]*DECIDED 2026-12-08/);
+    expect(text).toMatch(/D3[^.]*DECIDED 2026-12-08/);
+    // what genuinely remains open must still be stated, or the array would be misleading the other way
+    expect(text).toMatch(/remains open|remains UNSET|UNSET/);
   });
 
   it('rejects malformed positions fail-closed', async () => {

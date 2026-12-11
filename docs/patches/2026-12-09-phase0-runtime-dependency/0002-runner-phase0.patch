@@ -1,0 +1,130 @@
+diff --git a/w06-w13-host-rerun.ps1 b/w06-w13-host-rerun.ps1
+index b7371ee0..e74977bf 100644
+--- a/w06-w13-host-rerun.ps1
++++ b/w06-w13-host-rerun.ps1
+@@ -137,6 +137,7 @@ $report    = New-Object System.Collections.Generic.List[string]
+ $preFails  = New-Object System.Collections.Generic.List[string]
+ $script:abort      = $false
+ $script:chainBroken = $false
++$script:exitCode    = 0
+ # identity of THIS orchestration run: both stages are passed it, and the W06 package records it so
+ # W13 can prove the two stages belong to the same run (never a cross-run pairing).
+ $RunId = ('RUN-' + $stamp + '-' + ([guid]::NewGuid().ToString('N').Substring(0, 8)))
+@@ -489,8 +490,28 @@ if (-not $script:helpersImported) { $script:abort = $true }
+ # ---- provenance 4/4: the runner and every stage must live INSIDE the resolved root, and the root
+ # must actually be an IRR checkout (not merely a directory that happens to contain the marker path).
+ if ($script:helpersImported -and -not $script:abort) {
+-  foreach ($projRel in @('tools\windows\snapshot-to-live', 'frontend\package.json', 'package.json')) {
+-    Check ('irr-project:' + $projRel) (Test-Path -LiteralPath (Join-Path $RepoRoot $projRel)) ($projRel + ' under ' + $RepoRoot) $false
++  # A MANDATORY project-structure contract. The previous list required a ROOT package.json, which this
++  # repository does not have and never had - the IRR application manifest is frontend/package.json
++  # (the root carries documentation, not a Node project). The check therefore failed on every run and
++  # was registered as a WARN, so the run continued. Both faults are fixed here: the list is the real
++  # structure, and every entry is FATAL. If any mandatory entry is absent, Phase 0 aborts before W09.
++  $script:projectChecks = @(
++    # identity of THIS repository, not merely "a directory that contains the marker path"
++    @{ Name = 'tools-windows-snapshot-to-live'; Rel = 'tools\windows\snapshot-to-live'; Kind = 'Container' },
++    # the IRR application manifest + its lockfile (this is the project manifest; there is no root one)
++    @{ Name = 'frontend-package-json'; Rel = 'frontend\package.json'; Kind = 'Leaf' },
++    @{ Name = 'frontend-package-lock'; Rel = 'frontend\package-lock.json'; Kind = 'Leaf' },
++    # the W13 runtime manifest the host runner executes through tsx
++    @{ Name = 'w13-host-runner'; Rel = 'tools\windows\snapshot-to-live\stl-host-verify.ts'; Kind = 'Leaf' },
++    # IPD is consumed as a PINNED PACKAGE, never as a local checkout path: this file must be present
++    @{ Name = 'dependency-preflight'; Rel = 'tools\windows\snapshot-to-live\stl-runtime-dependency-check.mjs'; Kind = 'Leaf' }
++  )
++  foreach ($pc in $script:projectChecks) {
++    $pcPath = Join-Path $RepoRoot $pc.Rel
++    $pcOk = $false
++    if ($pc.Kind -eq 'Container') { $pcOk = (Test-Path -LiteralPath $pcPath -PathType Container) }
++    if ($pc.Kind -eq 'Leaf') { $pcOk = (Test-Path -LiteralPath $pcPath -PathType Leaf) }
++    Check ('irr-project:' + $pc.Name) $pcOk ($pc.Rel + ' under ' + $RepoRoot) $true
+   }
+   $script:expectedSnapshotDir = [System.IO.Path]::GetFullPath((Join-Path $RepoRoot 'tools\windows\snapshot-to-live'))
+   Check 'snapshot-dir-resolved' ([string]::Equals($script:expectedSnapshotDir, [System.IO.Path]::GetFullPath($snapshot), [System.StringComparison]::OrdinalIgnoreCase)) $script:expectedSnapshotDir $true
+@@ -557,6 +578,46 @@ foreach ($pair in @(@('W09', $scriptW09), @('W06', $scriptW06), @('W13', $script
+   } catch { Say ('  CHECK WARN  sha256-' + $pair[0] + ' - could not hash ' + $pair[1]) }
+ }
+ 
++# ---- dependency preflight: the W13 runtime must be able to RESOLVE its pinned dependencies ------
++# The 2026-12-09 W13 failure was "Cannot find module 'iips-production-market-data/dhan-server'" in an
++# isolated worktree that had never run `npm ci`: frontend/node_modules did not exist, so tsx could
++# not resolve the pinned package subpath that IRR's server code imports. That is a PROVISIONING
++# condition, not a code defect, and it is deterministic and local-only: `npm ci` in frontend/
++# installs the pinned tarballs from GitHub and never touches an IPD checkout. This preflight fails
++# closed BEFORE W09, so the run stops in Phase 0 instead of half way through W13.
++$script:dependencyPreflight = Join-Path $snapshot 'stl-runtime-dependency-check.mjs'
++$script:dependencyOk = $false
++if (Test-Path -LiteralPath $script:dependencyPreflight -PathType Leaf) {
++  try {
++    $nodeForCheck = Get-StlNodeExe -TimeoutSeconds 30
++    if (-not $nodeForCheck.Ok) {
++      Say '  CHECK FAIL  dependency-preflight - no verified node.exe found; cannot evaluate the W13 runtime'
++      $preFails.Add('dependency-preflight - Get-StlNodeExe found no verified node.exe')
++    }
++    if ($nodeForCheck.Ok) {
++      Say ('  node for preflight  : ' + $nodeForCheck.Version + ' at ' + $nodeForCheck.Path)
++      $depOut = Invoke-StlNative -FilePath $nodeForCheck.Path -ArgumentList @($script:dependencyPreflight, '--check', '--root', $RepoRoot) -TimeoutSeconds 120
++      foreach ($depLine in @(('' + $depOut.StdOut) -split "`r?`n")) {
++        if ($depLine.Trim() -ne '') { Say ('    ' + $depLine.TrimEnd()) }
++      }
++      $script:dependencyOk = ($depOut.ExitCode -eq 0)
++      Check 'dependency-preflight' $script:dependencyOk 'W13 runtime dependencies resolve from the pinned package (npm ci provisioned)' $true
++      if (-not $script:dependencyOk) {
++        foreach ($errLine in @(('' + $depOut.StdErr) -split "`r`n")) {
++          if ($errLine.Trim() -ne '') { Say ('    ' + $errLine.TrimEnd()) }
++        }
++      }
++    }
++  } catch {
++    Say ('  CHECK FAIL  dependency-preflight - ' + $_.Exception.Message)
++    $preFails.Add('dependency-preflight - ' + $_.Exception.Message)
++  }
++}
++if (-not (Test-Path -LiteralPath $script:dependencyPreflight -PathType Leaf)) {
++  Say ('  CHECK FAIL  dependency-preflight - missing ' + $script:dependencyPreflight)
++  $preFails.Add('dependency-preflight - script missing')
++}
++
+ # environment: obtained through the EXISTING managed startup mechanism (never from an env file, never
+ # from an unrelated source). Names are verified present and non-empty; values are never read into output.
+ function Get-MissingNames([string[]]$names) {
+@@ -579,12 +640,24 @@ try {
+ }
+ }
+ 
++# Every mandatory Phase 0 prerequisite is aggregated HERE, before any stage.
++# The 2026-12-09 run printed "CHECK FAIL irr-project:package.json" and then ran W09 and W06 anyway.
++# The reason was registration, not evaluation: that check was declared with $fatal = $false, so it
++# was printed as a FAIL but never added to $preFails, and this gate therefore saw zero failures.
++# A FAIL line that does not stop the run is worse than no check at all. Corrections:
++#   1. the project-structure contract is the REAL structure and every entry is fatal;
++#   2. this gate is the single place that turns collected failures into an abort;
++#   3. the run now carries a non-zero exit code when Phase 0 failed (see the end of the script),
++#      so a wrapper or operator can never mistake a refused run for a successful one.
+ if ($preFails.Count -gt 0) {
+   $script:abort = $true
+   Say ''
+-  Say 'PHASE 0 FAILED - refusing to proceed. Fix the items above and re-run. Nothing was executed,'
+-  Say 'nothing was written. The two W06 target files were not touched.'
++  Say ('PHASE 0 FAILED - ' + $preFails.Count + ' mandatory prerequisite(s) failed:')
++  foreach ($pf in $preFails) { Say ('  - ' + $pf) }
++  Say 'Refusing to proceed. Nothing was executed and nothing was written; the two W06 target files'
++  Say 'were not touched. Fix the items above and re-run.'
+ }
++if ($script:abort) { Say '  Phase 1 W09, Phase 2 W06 and Phase 3 W13 are SKIPPED (Phase 0 did not pass).' }
+ Say ''
+ function Find-NewPackage([string]$seqWsDir, [datetime]$since) {
+   # The package created by THIS run: its directory modification time is not later than now and the
+@@ -940,3 +1013,12 @@ Say 'After this run, to seal each new package independently (optional, read-only
+ Say '  powershell.exe -NoExit -ExecutionPolicy Bypass -File .\tools\windows\snapshot-to-live\Verify-StlEvidenceManifest.ps1 -PackageDir <new package path>'
+ Say ''
+ Say 'Terminal stays open - do not close this window.'
++Say ''
++# Non-zero exit when the run was refused or broken, so a wrapper (or the operator's shell) can never
++# mistake a Phase 0 refusal for a successful run. -NoExit keeps the window open either way.
++if ($script:abort -or $script:chainBroken) {
++  Say ('RESULT: NOT SUCCESSFUL (abort=' + $script:abort + ', chainBroken=' + $script:chainBroken + ') - exit code 1')
++  $script:exitCode = 1
++}
++if (-not $script:abort -and -not $script:chainBroken) { $script:exitCode = 0 }
++exit $script:exitCode

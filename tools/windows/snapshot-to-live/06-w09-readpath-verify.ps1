@@ -77,9 +77,12 @@ function Read-Cycle {
     if ($null -ne $r.revisions) {
       $entries = ConvertTo-StlJsonArray -Value $r.revisions
       $entryCount = $entries.Count
-      $matches = 0
-      foreach ($e in $entries) { if ($null -ne $e.revision -and $null -ne $revision -and ('' + $e.revision) -eq ('' + $revision)) { $matches = $matches + 1 } }
-      $entryAtRevision = ($matches -eq 1)
+      # NOT $matches: '$matches' IS the automatic '$Matches' (case-insensitive). It is assignable, so
+      # this does not throw - which makes it worse: the -match in the loop below silently overwrites
+      # the counter and the revision check drifts. Renamed to a name that cannot collide.
+      $entryMatches = 0
+      foreach ($e in $entries) { if ($null -ne $e.revision -and $null -ne $revision -and ('' + $e.revision) -eq ('' + $revision)) { $entryMatches = $entryMatches + 1 } }
+      $entryAtRevision = ($entryMatches -eq 1)
     }
   }
   Write-Output ([pscustomobject]@{

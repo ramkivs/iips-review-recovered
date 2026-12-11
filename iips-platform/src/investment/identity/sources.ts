@@ -702,6 +702,57 @@ export function validateListingMap(
       seriesVariants = cleaned;
     }
 
+    /*
+     * SYMBOL VARIANTS — the symbol counterpart of `seriesVariants`, validated with the same discipline.
+     *
+     * ASKAUTOLTD: the accepted BSE listing is the scrip listing `IN:BSE:544022:B:EQUITY` (governed
+     * symbol `544022`), while the broker reports the NSE trading symbol `ASKAUTOLTD`. An owner-declared
+     * variant lets an observation whose ISIN already identified exactly one security resolve to that
+     * security's single BSE listing instead of failing on symbol spelling alone.
+     *
+     * Rules mirror `seriesVariants`: an array of non-empty strings, 1-32 characters from the listing
+     * symbol alphabet, never equal to the listing's own symbol, no duplicates. Membership is NOT
+     * inferred from anything and a listing with no declaration never matches a variant observation.
+     */
+    const symbolVariantsRaw = record.symbolVariants;
+    let symbolVariants: string[] | undefined;
+    if (symbolVariantsRaw !== undefined) {
+      if (!Array.isArray(symbolVariantsRaw)) {
+        issues.push(issue(file, 'INVALID_SYMBOL_VARIANTS', subject, 'symbolVariants must be an array of broker-observation symbol strings'));
+        continue;
+      }
+      const cleanedSymbols: string[] = [];
+      const seenSymbols = new Set<string>();
+      let ok = true;
+      for (const member of symbolVariantsRaw) {
+        if (typeof member !== 'string') {
+          issues.push(issue(file, 'INVALID_SYMBOL_VARIANTS', subject, 'each symbolVariants member must be a string'));
+          ok = false;
+          break;
+        }
+        const variant = member.trim().toUpperCase();
+        if (!/^[A-Z0-9&\-]{1,32}$/.test(variant)) {
+          issues.push(issue(file, 'INVALID_SYMBOL_VARIANTS', subject, `broker symbol variant "${member}" is not a 1-32 character listing symbol`));
+          ok = false;
+          break;
+        }
+        if (variant === symbol) {
+          issues.push(issue(file, 'INVALID_SYMBOL_VARIANTS', subject, 'a symbolVariants member equals the listing own symbol; declared variants must differ from it'));
+          ok = false;
+          break;
+        }
+        if (seenSymbols.has(variant)) {
+          issues.push(issue(file, 'INVALID_SYMBOL_VARIANTS', subject, `duplicate symbolVariants member "${variant}"`));
+          ok = false;
+          break;
+        }
+        seenSymbols.add(variant);
+        cleanedSymbols.push(variant);
+      }
+      if (!ok) continue;
+      symbolVariants = cleanedSymbols;
+    }
+
     const entry: ListingMapEntry = {
       listingId,
       securityId: security.securityId,
@@ -715,6 +766,7 @@ export function validateListingMap(
       sourceRef: readString(record, 'sourceRef') ?? 'listing-map',
       ...(rawSeries === undefined ? {} : { rawSeries }),
       ...(seriesVariants === undefined ? {} : { seriesVariants }),
+      ...(symbolVariants === undefined ? {} : { symbolVariants }),
     };
     entries.push(entry);
     const bucket = byKey.get(listingId) ?? [];

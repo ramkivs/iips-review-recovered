@@ -265,12 +265,39 @@ function projectInScopeHoldingItem(
       return unresolvedRow('raw["securityIdentity.isin"] contradicts resolved binding.securityId.');
     }
   }
+  /*
+   * The stored D114 series must agree with the resolved listing - either its own governed series or
+   * a series variant the LISTING declares and the resolver accepted.
+   *
+   * ASKAUTOLTD's broker capture carries `ISIN:INE491J01022:B` (BSE group B) while the governed
+   * listing is the NSE `EQ` listing `IN:NSE:ASKAUTOLTD:EQ:EQUITY`. The owner-accepted D5 treatment
+   * declares `seriesVariants: ["B"]` on that listing, and when the resolver binds through such a
+   * declaration it records the observed series in `IdentityResolution.seriesVariantUsed`.
+   * Comparing the stored series to `listing.series` alone therefore rejected a row the governed
+   * identity model had explicitly resolved, turning an owner-accepted exception into
+   * `IDENTITY_UNRESOLVED`.
+   *
+   * This adapter does NOT re-derive that judgement: `seriesVariantUsed` is the resolver's own output
+   * from the loaded listing map's owner-declared `seriesVariants`, and the value is only honoured
+   * when it EQUALS the stored series. Nothing is inferred from the symbol, the companyId or the row
+   * position. The stored D114 `securityId` is never rewritten - it keeps its own series and is sent
+   * to D01 unchanged, because D01 keys on the stored broker identity.
+   */
   if (hasOwn(raw, 'securityIdentity.series') && raw['securityIdentity.series'] !== null) {
-    if (
-      typeof raw['securityIdentity.series'] !== 'string' ||
-      raw['securityIdentity.series'].trim() !== listing.series
-    ) {
-      return unresolvedRow('raw["securityIdentity.series"] contradicts resolved binding.listingId series.');
+    if (typeof raw['securityIdentity.series'] !== 'string') {
+      return unresolvedRow('raw["securityIdentity.series"] is not a string.');
+    }
+    const storedSeries = raw['securityIdentity.series'].trim();
+    const acceptedVariant =
+      typeof resolution.seriesVariantUsed === 'string' && resolution.seriesVariantUsed.trim() !== ''
+        ? resolution.seriesVariantUsed.trim()
+        : null;
+    if (storedSeries !== listing.series && acceptedVariant !== storedSeries) {
+      return unresolvedRow(
+        acceptedVariant === null
+          ? 'raw["securityIdentity.series"] contradicts resolved binding.listingId series.'
+          : `raw["securityIdentity.series"] (${storedSeries}) is neither the resolved listing series (${listing.series}) nor the accepted series variant (${acceptedVariant}).`,
+      );
     }
   }
   if (hasOwn(raw, 'isin') && raw.isin !== null && raw.isin !== '') {
@@ -290,14 +317,23 @@ function projectInScopeHoldingItem(
   // 3. Derive exchangeSegment ONLY from the validated resolved equity listingId (never defaulted).
   const derivedSegment = exchangeSegmentForExchange(listing.exchange);
 
-  // 4. Validate the complete canonical Dhan D01 3-tuple and cross-check ISIN/series/exchange coherence.
+  /*
+   * 4. Validate the complete canonical Dhan D01 3-tuple and cross-check ISIN/series/exchange coherence.
+   *
+   * The series passed here is the STORED D114 series, not `listing.series`, because the coherence
+   * check compares it against the series inside `storedSecurityId` - the identity D01 is actually
+   * keyed on. Passing the listing's own series made the check compare `EQ` against a stored `:B`
+   * and fail, which is the same defect as above one layer down. The listing series is still what
+   * derives the venue, and the series agreement between the two was already established above.
+   */
+  const storedSeriesForD01 = /^ISIN:[A-Za-z0-9]{12}:([^:]+)$/.exec(storedSecurityId)?.[1] ?? listing.series;
   const dhanIdentity = validateCanonicalDhanIdentity(
     {
       companyId,
       exchangeSegment: derivedSegment,
       securityId: storedSecurityId,
       isin: bindingIsin,
-      series: listing.series,
+      series: storedSeriesForD01,
       exchange: listing.exchange,
     },
     'quote',

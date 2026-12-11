@@ -61,13 +61,21 @@ function makeResolvedHoldingItem(params: {
   readonly series?: string;
   readonly active?: boolean;
   readonly portfolioRevision?: number;
+  /**
+   * The listing's governed series, when the stored D114 series is an owner-accepted variant of it.
+   * ASKAUTOLTD stores `ISIN:INE491J01022:B` while the governed listing is the NSE `EQ` listing
+   * `IN:NSE:ASKAUTOLTD:EQ:EQUITY`; the resolver then reports `seriesVariantUsed: "B"`.
+   */
+  readonly listingSeries?: string;
+  readonly seriesVariantUsed?: string;
 }): Record<string, unknown> {
   const portfolioId = params.portfolioId ?? TARGET_PORTFOLIO_ID;
   const exchange = params.exchange ?? 'NSE';
   const series = params.series ?? 'EQ';
   const issuerId = `IN:EQISIN:${params.isin}`;
   const canonicalSecurityId = `IN:ISIN:${params.isin}`;
-  const listingId = `IN:${exchange}:${params.symbol}:${series}:EQUITY`;
+  const listingSeries = params.listingSeries ?? series;
+  const listingId = `IN:${exchange}:${params.symbol}:${listingSeries}:EQUITY`;
   const d114SecurityId = `ISIN:${params.isin}:${series}`;
 
   return {
@@ -99,6 +107,9 @@ function makeResolvedHoldingItem(params: {
       issuerId,
       securityId: canonicalSecurityId,
       listingId,
+      ...(params.seriesVariantUsed === undefined
+        ? {}
+        : { seriesVariantUsed: params.seriesVariantUsed }),
       candidates: [
         {
           issuerId,
@@ -1069,6 +1080,315 @@ describe('W-06 Coverage-to-W-06 identity handoff and observation runner', () => 
     expect(outcome.summary.freshnessCalls).toBe(1);
     expect(outcome.summary.rows).toHaveLength(65);
     expect(outcome.summary.rows.filter((r) => r.category === 'IDENTITY_UNRESOLVED')).toHaveLength(64);
+
     expect(outcome.summary.rows.find((r) => r.rowId === 'holding:DHAN_PORTFOLIO:0001')?.identityReason).toBe('ISIN_NOT_IN_ROSTER');
+  });
+
+  /*
+   * REGRESSION (2026-12-09 observation run: 64/65 resolved, ASKAUTOLTD IDENTITY_UNRESOLVED).
+   *
+   * ASKAUTOLTD's broker capture stores the BSE group-B series, `ISIN:INE491J01022:B`, while the
+   * governed listing the resolver binds is the NSE `EQ` listing `IN:NSE:ASKAUTOLTD:EQ:EQUITY`, reached
+   * through the owner-accepted D5 treatment that declares `seriesVariants: ["B"]` on that listing.
+   * The resolver reports the accepted match as `binding.seriesVariantUsed`.
+   *
+   * The adapter used to compare the stored series to `listing.series` alone and then pass
+   * `listing.series` into the canonical D01 coherence check against the stored `securityId` — so a
+   * row the governed identity model had explicitly RESOLVED collapsed to `identityResolved: false`.
+   * That is the whole of the 64/65 signature; the resolver, the route and W-06's own gate were sound.
+   */
+  describe('accepted series variants (ASKAUTOLTD D5 treatment)', () => {
+    function makeAskItem(overrides: { listingSeries?: string; seriesVariantUsed?: string } = {}) {
+      return makeResolvedHoldingItem({
+        observationId: 'holding:DHAN_PORTFOLIO:0006',
+        companyId: 'EQ_ASKAUTOLTD_IN',
+        symbol: 'ASKAUTOLTD',
+        isin: 'INE491J01022',
+        exchange: 'NSE',
+        series: 'B',
+        listingSeries: overrides.listingSeries ?? 'EQ',
+        seriesVariantUsed: overrides.seriesVariantUsed ?? 'B',
+      });
+    }
+
+    it('resolves ASKAUTOLTD when the stored :B series is the listing\'s accepted variant', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAskItem()] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+
+      expect(projected.rows).toHaveLength(1);
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(true);
+      // governed listing drives the venue; the stored D114 identity is never rewritten
+      expect(row.exchangeSegment).toBe('NSE_EQ');
+      expect(row.securityId).toBe('ISIN:INE491J01022:B');
+      expect(row.diagnostics?.identityState).toBe('RESOLVED');
+      expect(row.diagnostics?.identityDetail).toBeNull();
+      expect(row.diagnostics?.listingId).toBe('IN:NSE:ASKAUTOLTD:EQ:EQUITY');
+    });
+
+    it('keeps the plain EQ path resolving unchanged (no variant reported)', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAgiCoverageItem()] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      expect(projected.rows[0]?.identityResolved).toBe(true);
+      expect(projected.rows[0]?.securityId).toBe('ISIN:INE415A01038:EQ');
+      expect(projected.rows[0]?.exchangeSegment).toBe('NSE_EQ');
+    });
+
+    // --- fail-closed: a variant is only honoured when the resolver reports it AND it matches storage ---
+
+    it('does NOT resolve a stored variant series when the resolver reported no accepted variant', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAskItem({ seriesVariantUsed: '' })] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+      expect(row.exchangeSegment).toBeNull();
+      expect(row.diagnostics?.identityDetail).toContain(
+        'contradicts resolved binding.listingId series',
+      );
+    });
+
+    it('does NOT resolve when the accepted variant disagrees with the stored series', () => {
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [makeAskItem({ seriesVariantUsed: 'X' })] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.diagnostics?.identityDetail).toContain(
+        'is neither the resolved listing series (EQ) nor the accepted series variant (X)',
+      );
+    });
+
+    it('does NOT resolve an arbitrary unaccepted series (no wildcard variant admission)', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>)['securityIdentity.series'] = 'ZZ';
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.diagnostics?.identityDetail).toContain(
+        'is neither the resolved listing series (EQ) nor the accepted series variant (B)',
+      );
+    });
+
+    it('still fails the canonical D01 coherence check when the stored ISIN contradicts the binding', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>)['securityIdentity.isin'] = 'INE999999A10';
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.diagnostics?.identityDetail).toContain(
+        'contradicts resolved binding.securityId',
+      );
+    });
+
+    it('still fails when the stored securityId series is malformed (variant path is not a bypass)', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>)['securityIdentity.securityId'] = 'ISIN:INE491J01022';
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+    });
+
+    it('still blocks an explicitly inactive variant row from any quote/freshness call', () => {
+      const item = makeAskItem();
+      (item.raw as Record<string, unknown>).active = false;
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+      expect(projected.rows).toHaveLength(1);
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+      expect(row.exchangeSegment).toBeNull();
+      expect(row.diagnostics?.identityDetail).toContain('inactive');
+    });
+  });
+
+  /*
+   * REGRESSION (host run RUN-20261209-205348-07fa666b, 2026-12-09T20:53:48Z).
+   *
+   * The Windows host W06 resolved 1 of 65 identities and made exactly 2 data calls, then reported PASS because
+   * its checks are execution-status only (`rows-recorded` is `rows > 0`; `boundary-respected` is `calls == 2 x
+   * resolved`, which `0 == 0` and `2 == 2` both satisfy). The route response it served and W13 consumed therefore
+   * carried 64 items in a non-RESOLVED state - and the corrected series-variant adapter, executing on that same
+   * input, legitimately produced 64 unresolved rows because it was never handed anything to resolve.
+   *
+   * The cause was a served identity dataset that covered one issuer. These tests pin that shape so that a thin
+   * dataset can never be mistaken for a coverage result, and so that the variant path can never manufacture a
+   * resolution the coverage layer refused.
+   */
+  describe('served dataset coverage (host 1/65 reproduction)', () => {
+    it('projects a 1-resolved / 64-ISIN_NOT_IN_ROSTER route response to exactly one resolved row', () => {
+      const items: Record<string, unknown>[] = [];
+      // row 1 is genuinely provided by the served roster; the other 64 are not in it
+      items.push(makeAgiCoverageItem());
+      for (let i = 2; i <= 65; i += 1) {
+        const observationId = `holding:DHAN_PORTFOLIO:${String(i).padStart(4, '0')}`;
+        items.push({
+          observationId,
+          source: 'HOLDING',
+          portfolioId: TARGET_PORTFOLIO_ID,
+          state: 'UNMATCHED',
+          reason: 'ISIN_NOT_IN_ROSTER',
+          reasonText: 'Observed ISIN is not present in the eligible roster.',
+          detail: 'no issuer matched the observed ISIN in the loaded roster',
+          outcomeClass: 'UNRESOLVED',
+          binding: {
+            observationId,
+            source: 'HOLDING',
+            portfolioId: TARGET_PORTFOLIO_ID,
+            status: 'UNMATCHED',
+            reason: 'ISIN_NOT_IN_ROSTER',
+            issuerId: null,
+            securityId: null,
+            listingId: null,
+            assessable: false,
+          },
+          resolution: {
+            observationId,
+            source: 'HOLDING',
+            state: 'UNMATCHED',
+            reason: 'ISIN_NOT_IN_ROSTER',
+            issuerId: null,
+            securityId: null,
+            listingId: null,
+            candidates: [],
+            detail: 'no issuer matched the observed ISIN in the loaded roster',
+          },
+          raw: {
+            companyId: `EQ_SYM${String(i).padStart(3, '0')}_IN`,
+            symbol: `SYM${String(i).padStart(3, '0')}`,
+            exchange: 'NSE',
+            isin: syntheticIsinForIndex(i),
+            portfolioRevision: CAPTURE_REF.revision,
+            active: true,
+            'securityIdentity.securityId': `ISIN:${syntheticIsinForIndex(i)}:EQ`,
+            'securityIdentity.isin': syntheticIsinForIndex(i),
+            'securityIdentity.series': 'EQ',
+            'securityIdentity.isinAuthority': 'NON_AUTHORITATIVE',
+          },
+        });
+      }
+
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+
+      // EXACTLY the host signature: 1 resolved, 64 unresolved, 2 data calls
+      expect(projected.rows).toHaveLength(65);
+      expect(projected.rows.filter((r) => r.identityResolved)).toHaveLength(1);
+      expect(projected.rows.filter((r) => !r.identityResolved)).toHaveLength(64);
+      expect(projected.observedItems).toBe(65);
+
+      // every unresolved row carries the single, uniform failure class - a thin dataset, not a defective one
+      const unresolved = projected.rows.filter((r) => !r.identityResolved);
+      expect(unresolved.every((r) => r.diagnostics?.identityReason === 'ISIN_NOT_IN_ROSTER')).toBe(true);
+      expect(unresolved.every((r) => r.securityId === null && r.exchangeSegment === null)).toBe(true);
+      // stored identity is preserved as a diagnostic only - never promoted to eligibility
+      expect(unresolved.every((r) => typeof r.diagnostics?.storedSecurityId === 'string')).toBe(true);
+    });
+
+    it('cannot manufacture a resolution from an accepted series variant when the coverage layer did not resolve', () => {
+      // ASKAUTOLTD-shaped row: the resolver WOULD report seriesVariantUsed "B" - but here the dataset lacks the
+      // issuer, so the item state is UNMATCHED. The variant path is downstream of resolution and must stay inert.
+      const observationId = 'holding:DHAN_PORTFOLIO:0006';
+      const item = {
+        observationId,
+        source: 'HOLDING',
+        portfolioId: TARGET_PORTFOLIO_ID,
+        state: 'UNMATCHED',
+        reason: 'ISIN_NOT_IN_ROSTER',
+        reasonText: 'Observed ISIN is not present in the eligible roster.',
+        detail: 'no issuer matched the observed ISIN in the loaded roster',
+        outcomeClass: 'UNRESOLVED',
+        binding: {
+          observationId,
+          source: 'HOLDING',
+          portfolioId: TARGET_PORTFOLIO_ID,
+          status: 'UNMATCHED',
+          reason: 'ISIN_NOT_IN_ROSTER',
+          issuerId: null,
+          securityId: null,
+          listingId: null,
+          assessable: false,
+          seriesVariantUsed: 'B',
+        },
+        resolution: {
+          observationId,
+          source: 'HOLDING',
+          state: 'UNMATCHED',
+          reason: 'ISIN_NOT_IN_ROSTER',
+          issuerId: null,
+          securityId: null,
+          listingId: null,
+          seriesVariantUsed: 'B',
+          candidates: [],
+          detail: 'no issuer matched the observed ISIN in the loaded roster',
+        },
+        raw: {
+          companyId: 'EQ_ASKAUTOLTD_IN',
+          symbol: 'ASKAUTOLTD',
+          exchange: 'NSE',
+          isin: 'INE491J01022',
+          portfolioRevision: CAPTURE_REF.revision,
+          active: true,
+          'securityIdentity.securityId': 'ISIN:INE491J01022:B',
+          'securityIdentity.isin': 'INE491J01022',
+          'securityIdentity.series': 'B',
+          'securityIdentity.isinAuthority': 'NON_AUTHORITATIVE',
+        },
+      };
+
+      const projected = projectCoverageReportToW06Rows(
+        { reportVersion: 1, items: [item] },
+        TARGET_PORTFOLIO_ID,
+      );
+      expect(projected.ok).toBe(true);
+      if (!projected.ok) return;
+
+      const row = projected.rows[0]!;
+      expect(row.identityResolved).toBe(false);
+      expect(row.securityId).toBeNull();
+      expect(row.exchangeSegment).toBeNull();
+      expect(row.diagnostics?.identityState).toBe('UNMATCHED');
+      expect(projected.rows.filter((r) => r.identityResolved)).toHaveLength(0);
+    });
   });
 });
