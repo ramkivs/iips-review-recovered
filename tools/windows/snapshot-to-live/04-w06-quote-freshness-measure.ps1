@@ -569,13 +569,26 @@ try {
         Add-StlCheck -Id 'rows-recorded' -Ok ($rows.Count -gt 0) -Detail ('rows measured=' + $rows.Count) -Checks $checks
 
         $allOk = $true
-        foreach ($c in $checks) { if (-not $c.Ok) { $allOk = $false } }
+        $nonCoverageFailures = New-Object System.Collections.Generic.List[string]
+        foreach ($c in $checks) {
+          if (-not $c.Ok) {
+            $allOk = $false
+            if (('' + $c.Id) -ne 'identity-coverage-applicable') { $nonCoverageFailures.Add('' + $c.Id) }
+          }
+        }
         if ($allOk) { $result = 'PASS' }
         if ($result -ne 'PASS' -and $result -ne 'BLOCKED') { $result = 'FAIL' }
         # Identity coverage short of the in-scope population is BLOCKED, not FAIL: the run itself was
         # sound, and what is missing is an operator act (installing the governed roster). Reporting it as
         # FAIL would blame the measurement; reporting it as PASS is what went wrong on 2026-12-09.
-        if (-not $coverageApplicable -and $result -eq 'PASS') {
+        #
+        # This branch used to read `if (-not $coverageApplicable -and $result -eq 'PASS')`, which could
+        # never fire: identity-coverage-applicable is itself in $checks, so a shortfall always made
+        # $allOk false and $result was already FAIL, never PASS. The downgrade to BLOCKED was dead code,
+        # and STL-04-W06-20261211T080941Z duly reported FAIL for what the comment says is a BLOCKED
+        # condition. Now: if the ONLY failure is the identity shortfall, the verdict is BLOCKED; if any
+        # other check also failed, the verdict stays FAIL because the run itself is then unsound.
+        if (-not $coverageApplicable -and $nonCoverageFailures.Count -eq 0 -and $result -ne 'BLOCKED') {
           $result = 'BLOCKED'
           $diagnostics.Add('identity-coverage-applicable: only ' + $resolvedInScope + ' of ' + $inScopeRows +
             ' in-scope holdings resolved; the served identity set (rosterVersion=' +

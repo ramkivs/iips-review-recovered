@@ -394,4 +394,47 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     $text | Should -Match 'quote refresh failed' -Because 'IPD limiter refusal has its own message, not the vendor one'
     $text | Should -Not -Match 'does not sit on the quote path' -Because 'that claim was wrong and must not return'
   }
+
+  It 'W06-21: a short identity population is BLOCKED, not FAIL - and the branch that says so is reachable' {
+    # STL-04-W06-20261211T080941Z reported FAIL with identity-coverage-applicable the only failing
+    # check, while the code comment twenty lines above it says exactly that this is BLOCKED:
+    #   'Identity coverage short of the in-scope population is BLOCKED, not FAIL ... Reporting it as
+    #    FAIL would blame the measurement.'
+    # The gate read `if (-not $coverageApplicable -and $result -eq 'PASS')`. identity-coverage-
+    # applicable is itself one of the checks, so a shortfall always made $allOk false, $result was
+    # FAIL, and the condition `$result -eq 'PASS'` was never true. The downgrade was dead code.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+
+    # the dead condition must be gone
+    $text | Should -Not -Match "coverageApplicable -and \`$result -eq 'PASS'" -Because 'that form can never fire'
+    # failures must be partitioned so the verdict can distinguish "only identity" from "the run broke"
+    $text | Should -Match '\$nonCoverageFailures'
+    $text | Should -Match "\`$c\.Id\) -ne 'identity-coverage-applicable'"
+    # and the downgrade must require that nothing else failed
+    $text | Should -Match "\`$nonCoverageFailures\.Count -eq 0"
+    $text | Should -Match "\`$result = 'BLOCKED'"
+  }
+
+  It 'W06-22: the 1-of-65 shortfall names the actual holder and the operator step' {
+    # The only unresolved holding is holding:DHAN_PORTFOLIO:0006, ASKAUTOLTD on BSE: the broker
+    # reports it on NSE, BSE lists the scrip as 544022, so the symbol filter finds nothing and the
+    # resolver refuses (AMBIGUOUS_LISTING / MULTIPLE_SECURITIES_SHARE_LISTING). That is a missing
+    # governed declaration, not a resolver defect - recorded in
+    # W06-1-OF-65-SYMBOL-VARIANT-CORRECTION-2026-12-10.md, which supplies the correction but NOT
+    # the installation. The roster on the host is still the pre-correction one.
+    $doc = Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'docs/integration/W06-1-OF-65-SYMBOL-VARIANT-CORRECTION-2026-12-10.md'
+    Test-Path -LiteralPath $doc | Should -Be $true -Because 'the diagnosis source must be in the tree'
+    $text = [System.IO.File]::ReadAllText($doc)
+    $text | Should -Match 'ASKAUTOLTD'
+    $text | Should -Match '544022'
+    $text | Should -Match 'symbolVariants'
+    # the operator step must be present, because the code fix alone does not change the host
+    $text | Should -Match 'w12-d6-install-accepted-roster\.ps1 -Execute'
+    $text | Should -Match 'not yet corrected|not yet 65/65'
+    # and the install script must carry the declaration the correction adds
+    $install = [System.IO.File]::ReadAllText((Join-Path (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent) 'tools/windows/w12-d6-install-accepted-roster.ps1'))
+    $install | Should -Match 'symbolVariants'
+    $install | Should -Match 'ASKAUTOLTD'
+  }
 }
