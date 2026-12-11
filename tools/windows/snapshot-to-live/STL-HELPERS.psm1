@@ -1870,6 +1870,39 @@ function Test-StlW16LineageReport {
   if ($attributionProblems.Count -gt 0) { $attributionDetail = $attributionDetail + '; problems: ' + ($attributionProblems -join ' | ') }
   if ($attributionProblems.Count -eq 0) { $attributionDetail = $attributionDetail + '; selected inputs traceable to originating execution packages' }
 
+  # ---------- input integrity: a selected input that could not be USED must not pass silently
+  # The runner already records this honestly in missingRequired / unreadableInputs, but neither list
+  # was ever inspected by this validator (or by 11-w16), so the two facts never met:
+  #   STL-11-W16-20261211T052729Z reported PASS with unreadableInputs=1 and no W11_EXECUTION
+  #   envelope. 'inputs-present' said w11=True because a file was found; 'envelopes-present' only
+  #   required >=2 envelopes, which W09_CAPTURE + W13_VALUATION already satisfied.
+  # A leg that was never looked for is legitimate and belongs in absentOptionals. A leg that WAS
+  # selected and could not be read is a different thing and must fail: it means the input the step
+  # chose was wrong, not that the producer was absent.
+  $integrityProblems = [System.Collections.Generic.List[string]]@()
+  $missingRequiredList = @()
+  if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['missingRequired']) {
+    $missingRequiredList = ConvertTo-StlJsonArray -Value $Report.missingRequired
+  }
+  foreach ($m in @($missingRequiredList | Where-Object { $null -ne $_ })) {
+    $integrityProblems.Add('required input missing: ' + ('' + $m))
+  }
+  $unreadableList = @()
+  if ($null -ne $Report -and $null -ne $Report.PSObject.Properties['unreadableInputs']) {
+    $unreadableList = ConvertTo-StlJsonArray -Value $Report.unreadableInputs
+  }
+  foreach ($u in @($unreadableList | Where-Object { $null -ne $_ })) {
+    $uRole = '(role missing)'
+    $uReason = '(reason missing)'
+    if ($null -ne $u.PSObject.Properties['role'] -and $null -ne $u.role -and ('' + $u.role).Trim() -ne '') { $uRole = '' + $u.role }
+    if ($null -ne $u.PSObject.Properties['reason'] -and $null -ne $u.reason -and ('' + $u.reason).Trim() -ne '') { $uReason = '' + $u.reason }
+    $integrityProblems.Add('input ' + $uRole + ' was selected but could not be used: ' + $uReason)
+  }
+  $integrityOk = ($integrityProblems.Count -eq 0)
+  $integrityDetail = 'missingRequired=' + $missingRequiredList.Count + ' unreadableInputs=' + $unreadableList.Count
+  if ($integrityOk) { $integrityDetail = $integrityDetail + '; every selected input was read and used' }
+  if (-not $integrityOk) { $integrityDetail = $integrityDetail + '; problems: ' + ($integrityProblems -join ' | ') }
+
   Write-Output ([pscustomobject]@{
     PairOk = $pairOk
     PairDetail = $pairDetail
@@ -1877,6 +1910,9 @@ function Test-StlW16LineageReport {
     StalenessDetail = $stalenessDetail
     AttributionOk = $attributionOk
     AttributionDetail = $attributionDetail
+    InputIntegrityOk = $integrityOk
+    InputIntegrityDetail = $integrityDetail
+    InputIntegrityProblems = $integrityProblems
     PairProblems = $pairProblems
     StalenessProblems = $stalenessProblems
     AttributionProblems = $attributionProblems

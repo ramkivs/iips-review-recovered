@@ -130,14 +130,24 @@ try {
         $rep = Read-StlJson -Path $repPath
         $envKeys = [System.Collections.Generic.List[string]]@()
         if ($null -ne $rep.envelopes) { $envKeys = @($rep.envelopes.PSObject.Properties.Name) }
-        Add-StlCheck -Id 'envelopes-present' -Ok ($envKeys.Count -ge 2) -Detail ('producer envelopes: ' + ($envKeys -join ', ')) -Checks $checks
+        # the envelope for a leg that was SUPPLIED must be present; a supplied leg that yields no
+        # envelope is a defect even when two other envelopes satisfy the count
+        $suppliedLegs = @('W09_CAPTURE', 'W13_VALUATION')
+        if ($null -ne $w11 -and ('' + $w11).Trim() -ne '') { $suppliedLegs += 'W11_EXECUTION' }
+        if ($null -ne $arts -and ('' + $arts).Trim() -ne '') { $suppliedLegs += 'W15_REPORTS' }
+        $missingEnvelopes = @($suppliedLegs | Where-Object { $envKeys -notcontains $_ })
+        Add-StlCheck -Id 'envelopes-present' -Ok ($envKeys.Count -ge 2 -and $missingEnvelopes.Count -eq 0) -Detail ('producer envelopes: ' + ($envKeys -join ', ') + '; required: ' + ($suppliedLegs -join ', ') + $(if ($missingEnvelopes.Count -gt 0) { '; MISSING: ' + ($missingEnvelopes -join ', ') } else { '' })) -Checks $checks
         # meaningful content validation: pairs must reflect the actual comparison result,
         # staleness must preserve the recorded verdict and stay distinct from read-time status,
-        # attribution must make every selected input traceable to its execution package
+        # attribution must make every selected input traceable to its execution package,
+        # and every input the runner SELECTED must actually have been usable
         $w16 = Test-StlW16LineageReport -Report $rep -CyclePairSupplied ($null -ne $cycleA) -PowerShellExpected $true
         Add-StlCheck -Id 'pair-classified' -Ok $w16.PairOk -Detail $w16.PairDetail -Checks $checks
         Add-StlCheck -Id 'staleness-verbatim' -Ok $w16.StalenessOk -Detail $w16.StalenessDetail -Checks $checks
         Add-StlCheck -Id 'inputs-attribution' -Ok $w16.AttributionOk -Detail $w16.AttributionDetail -Checks $checks
+        # STL-11-W16-20261211T052729Z passed with unreadableInputs=1 and no W11_EXECUTION envelope:
+        # a file was found (inputs-present w11=True) but produced no envelope, and nothing failed.
+        Add-StlCheck -Id 'inputs-usable' -Ok $w16.InputIntegrityOk -Detail $w16.InputIntegrityDetail -Checks $checks
       }
 
       $allOk = $true

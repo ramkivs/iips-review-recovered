@@ -47,7 +47,7 @@ Describe 'STL W16 - 11-w16-lineage-readback.ps1 + Test-StlW16LineageReport (stat
     }
 
     $script:NewReport = {
-      param($Pairs, $Staleness, [int]$W06Count = 0, [string]$RunnerSha256 = $script:ShaA, [string]$EvaluationTimeUtc = '2026-12-02T12:00:00.000Z', [bool]$IncludePowerShell = $true, [bool]$IncludeRunner = $true, [object[]]$Inputs = $null)
+      param($Pairs, $Staleness, [int]$W06Count = 0, [string]$RunnerSha256 = $script:ShaA, [string]$EvaluationTimeUtc = '2026-12-02T12:00:00.000Z', [bool]$IncludePowerShell = $true, [bool]$IncludeRunner = $true, [object[]]$Inputs = $null, [object[]]$UnreadableInputs = @(), [object[]]$MissingRequired = @())
       $inputList = $Inputs
       if ($null -eq $inputList) { $inputList = & $script:NewAttributionInputs $W06Count }
       $runner = $null
@@ -60,9 +60,9 @@ Describe 'STL W16 - 11-w16-lineage-readback.ps1 + Test-StlW16LineageReport (stat
         runner = $runner
         powershell = $powershell
         inputs = @($inputList)
-        missingRequired = @()
+        missingRequired = @($MissingRequired)
         absentOptionals = @('w11-report', 'reports-artifacts', 'w09-cycle-pair')
-        unreadableInputs = @()
+        unreadableInputs = @($UnreadableInputs)
         envelopes = [pscustomobject]@{ W09_CAPTURE = [pscustomobject]@{ producer = 'W09_CAPTURE' }; W13_VALUATION = [pscustomobject]@{ producer = 'W13_VALUATION' } }
         pairs = @($Pairs)
         staleness = @($Staleness)
@@ -436,5 +436,45 @@ Describe 'STL W16 - 11-w16-lineage-readback.ps1 + Test-StlW16LineageReport (stat
     }
     $scanned | Should -BeGreaterThan 0 -Because 'the scan must actually read the script set'
     ($offenders -join [Environment]::NewLine) | Should -Be '' -Because 'assigning a read-only automatic variable throws before any check can record it'
+  }
+
+  It 'W16-15: a selected-but-UNUSABLE input fails the report even when every other leg is green' {
+    # STL-11-W16-20261211T052729Z reported PASS with unreadableInputs=1 and envelopes
+    # W09_CAPTURE, W13_VALUATION, W15_REPORTS - no W11_EXECUTION even though 'inputs-present'
+    # recorded w11=True. The runner had honestly written the W11 leg into unreadableInputs as
+    # "no execution report object with a schema"; Test-StlW16LineageReport never read the field,
+    # and 'envelopes-present' only required two envelopes. Nothing connected the two facts.
+    $clean = & $script:NewReport -Pairs @() -Staleness @()
+    $rClean = Test-StlW16LineageReport -Report $clean -CyclePairSupplied $false
+    $rClean.InputIntegrityOk | Should -Be $true -Because ('a report with nothing unreadable must pass: ' + $rClean.InputIntegrityDetail)
+
+    $unreadable = [pscustomobject]@{ role = 'w11-report'; path = 'G:\IIPS-Evidence\snapshot-to-live\09-W11\STL-09-W11-20261211T051500Z\output\w11-execution-report.json'; reason = 'no execution report object with a schema (recorded absent, never fabricated)' }
+    $rBad = Test-StlW16LineageReport -Report (& $script:NewReport -Pairs @() -Staleness @() -UnreadableInputs @($unreadable)) -CyclePairSupplied $false
+    $rBad.InputIntegrityOk | Should -Be $false -Because 'the input the step selected could not be used; the producer being present is not the same as the report being readable'
+    ($rBad.InputIntegrityProblems -join ' ') | Should -Match 'w11-report'
+    ($rBad.InputIntegrityProblems -join ' ') | Should -Match 'could not be used'
+
+    $missing = & $script:NewReport -Pairs @() -Staleness @() -MissingRequired @('w13-report')
+    $rMissing = Test-StlW16LineageReport -Report $missing -CyclePairSupplied $false
+    $rMissing.InputIntegrityOk | Should -Be $false -Because 'a required input the runner could not obtain must fail'
+    ($rMissing.InputIntegrityProblems -join ' ') | Should -Match 'required input missing: w13-report'
+
+    # an entry with no role/reason must still fail, never render as a blank pass
+    $rBlank = Test-StlW16LineageReport -Report (& $script:NewReport -Pairs @() -Staleness @() -UnreadableInputs @([pscustomobject]@{})) -CyclePairSupplied $false
+    $rBlank.InputIntegrityOk | Should -Be $false -Because 'an unattributed unreadable entry is still an unreadable input'
+  }
+
+  It 'W16-16: 11-w16 records inputs-usable and requires the envelope of every SUPPLIED leg' {
+    $text = [System.IO.File]::ReadAllText($script:W16)
+    # the new check must be wired, not merely computed
+    $text | Should -Match "Add-StlCheck -Id 'inputs-usable' -Ok \`$w16\.InputIntegrityOk"
+    $text | Should -Match 'InputIntegrityDetail'
+    # a supplied leg with no envelope must fail even when the count passes
+    $text | Should -Match '\$suppliedLegs'
+    $text | Should -Match "'W11_EXECUTION'"
+    $text | Should -Match "'W15_REPORTS'"
+    $text | Should -Match '\$missingEnvelopes'
+    # ... and it must not have regressed to the count-only form
+    $text | Should -Not -Match "envelopes-present' -Ok \(\`$envKeys\.Count -ge 2\)"
   }
 }
