@@ -115,11 +115,32 @@ try {
       # W13 actual coverage, if step 08 produced it, decides whether ACTUAL is even claimable
       $stlRoot = Join-Path $EvidenceRoot 'snapshot-to-live'
       $w13 = $null
-      $newestTicks = [datetime]::MinValue.Ticks
-      if (Test-Path -LiteralPath $stlRoot) {
-        foreach ($f in (Get-ChildItem -LiteralPath $stlRoot -Recurse -File -Filter 'w13-valuation-report.json' -ErrorAction SilentlyContinue)) {
-          if ($f.LastWriteTimeUtc.Ticks -gt $newestTicks) { $newestTicks = $f.LastWriteTimeUtc.Ticks; $w13 = $f.FullName }
+      $w13Selection = 'newest-by-write-time'
+      # Prefer the report bound to the W06 run that measures the capture this programme is on.
+      # A tree-wide newest-file search has no execution binding: whichever W13 was written last
+      # wins, and it may describe a different portfolio series. On 2026-12-11 the search happened
+      # to land on the right report (33 valued / 32 unvalued / 0 unresolved), but nothing in the
+      # package proved that in advance - the detail printed only $fullyValued.
+      $boundW06Root = Join-Path $stlRoot '04-W06'
+      if (Test-Path -LiteralPath $boundW06Root) {
+        foreach ($w06pkg in @(Get-ChildItem -LiteralPath $boundW06Root -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc -Descending)) {
+          $bindingFile = Join-Path $w06pkg.FullName 'output\w06-capture-binding.json'
+          $w13candidate = Join-Path $w06pkg.FullName 'output\w13-valuation-report.json'
+          if (-not (Test-Path -LiteralPath $bindingFile)) { continue }
+          if (-not (Test-Path -LiteralPath $w13candidate)) { continue }
+          $w13 = $w13candidate
+          $w13Selection = 'bound-to-w06-run:' + $w06pkg.Name
+          break
         }
+      }
+      if ($null -eq $w13) {
+        $newestTicks = [datetime]::MinValue.Ticks
+        if (Test-Path -LiteralPath $stlRoot) {
+          foreach ($f in (Get-ChildItem -LiteralPath $stlRoot -Recurse -File -Filter 'w13-valuation-report.json' -ErrorAction SilentlyContinue)) {
+            if ($f.LastWriteTimeUtc.Ticks -gt $newestTicks) { $newestTicks = $f.LastWriteTimeUtc.Ticks; $w13 = $f.FullName }
+          }
+        }
+        if ($null -ne $w13) { $w13Selection = 'newest-by-write-time (NO same-run binding found - unbound)' }
       }
       $fullyValued = $false
       if ($null -ne $w13) {
@@ -132,11 +153,11 @@ try {
       # This used to be -Ok $true: a check that could never fail, whose detail still claimed
       # "1/64 identity" when W13 had reached 33/65. The badge verdict depends on $fullyValued, so
       # it has to be reviewable - a reader must know WHICH report decided it.
-      $w13Facts = 'no w13-valuation-report.json found under ' + $stlRoot
+      $w13Facts = 'no w13-valuation-report.json found under ' + $stlRoot + ' (selection attempted: ' + $w13Selection + ')'
       $w13Grounded = $false
       if ($null -ne $w13) {
         $w13Grounded = $true
-        $w13Facts = 'w13=' + $w13
+        $w13Facts = 'w13=' + $w13 + ' [selected: ' + $w13Selection + ']'
         if ($null -ne $w.outcome -and $null -ne $w.outcome.PSObject.Properties['report'] -and $null -ne $w.outcome.report -and $null -ne $w.outcome.report.PSObject.Properties['totals']) {
           $t = $w.outcome.report.totals
           $w13Facts = $w13Facts + '; totals valued=' + $t.valued + ' unvaluedActive=' + $t.unvaluedActive + ' identityUnresolved=' + $t.identityUnresolved

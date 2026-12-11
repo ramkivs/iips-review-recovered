@@ -1046,4 +1046,24 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     # a found-in-an-earlier-package screenshot must say so rather than pass silently
     $text | Should -Match 'carried forward with the checklist'
   }
+
+  It '12-w17: the W13 that decides the badge is bound to a W06 run, not to write order' {
+    # The tree-wide newest-file search has no execution binding: whichever W13 was written last
+    # wins, and it may describe a different portfolio series. On 2026-12-11 it landed on the right
+    # report (33 valued / 32 unvalued / 0 unresolved) but the package could not prove that in
+    # advance, and a revision-16 / 19-position report was on the same host.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    $text | Should -Match 'bound-to-w06-run' -Because 'a bound selection must be distinguishable from a search'
+    $text | Should -Match 'w06-capture-binding\.json' -Because 'the W06 binding record is the same-run anchor'
+    $text | Should -Match 'NO same-run binding found - unbound' -Because 'falling back to write order must be labelled, never silent'
+    $text | Should -Match '\[selected: ' -Because 'the chosen report and how it was chosen must appear in the check detail'
+
+    # the bound path must be tried before the fallback search
+    $boundAt = $text.IndexOf('bound-to-w06-run:')
+    $searchAt = $text.IndexOf("Get-ChildItem -LiteralPath `$stlRoot -Recurse -File -Filter 'w13-valuation-report.json'")
+    $boundAt | Should -BeGreaterThan -1
+    $searchAt | Should -BeGreaterThan -1
+    $boundAt | Should -BeLessThan $searchAt -Because 'binding must be preferred over last-write-wins'
+  }
 }
