@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Twenty-four static W06 contract tests, all derived from the actual W06 script source. This file is
+  Twenty-five static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (24 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (25 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -336,7 +336,9 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (24 static tests
       '\$coverageApplicable = ',
       '\$servedIdentityDataset = \[pscustomobject\]@\{',
       '\$excludedCount = 0',
-      '\$callsMade = 0'
+      '\$callsMade = 0',
+      '\$quoteErrorCounts = \[ordered\]@\{',
+      '\$outcomeCounts = \[ordered\]@\{'
     )) {
       $before | Should -Match $assignment -Because ('the summary serialises this value, so it must be assigned before the write (' + $assignment + ')')
     }
@@ -521,5 +523,44 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (24 static tests
 
     # the pre-existing window-level check stays exactly as it was, fail-closed on names
     $text | Should -Match 'Add-StlCheck -Id ''market-data-config-names'' -Ok \(\$mdMissing\.Count -eq 0\)'
+  }
+
+  It 'W06-26: a throttled or unconfigured row records WHY, and the outcome mix is stated rather than implied' {
+    # STL-04-W06-20261211T092952Z: 65/65 identities, 130/130 calls, boundary exact, PASS with
+    # FailedChecks {} - and 37 of 65 rows published COVERAGE_UNKNOWN, 35 of them because the vendor
+    # refused with RATE_LIMITED. Every check was materially true; what the package could not say was
+    # how many positions produced data, because COVERAGE_UNKNOWN meant "throttled", "never cached"
+    # and "transport not configured" at once (docs/integration/W06-RATE-LIMIT-AND-UNKNOWN-CONFLATION-2026-12-11.md).
+    #
+    # These assertions pin the recording fix and - just as importantly - pin that the VERDICT POLICY
+    # did not move: an honest UNKNOWN still does not fail the run, and the call boundary is untouched.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+
+    # per-row: the status and the published error code are recorded
+    $text | Should -Match 'quoteStatus = -1' -Because 'every row initialises the recorded quote status'
+    $text | Should -Match 'quoteErrorCode = ''''' -Because 'every row initialises the recorded error code'
+    $text | Should -Match '\$entry\.quoteStatus = \$q\.Status' -Because 'the status actually returned is recorded on the row'
+    $text | Should -Match "\$codeProp = \$errSrc\.PSObject\.Properties\['code'\]" -Because 'the error code is read from the response, not inferred from the status'
+    $text | Should -Match "\$entry\.quoteErrorCode = \$quoteErrCode"
+    $text | Should -Match ([regex]::Escape("' (' + `$quoteErrCode + ')'")) -Because 'the per-row check detail names the code, so a 429 is visible in checks.json'
+
+    # the mix is stated in the package
+    $text | Should -Match "Add-StlCheck -Id 'quote-outcome-counts'" -Because 'the outcome mix is a stated fact'
+    $text | Should -Match 'coverageOutcomeCounts = \$outcomeCounts' -Because 'it is serialised into the summary'
+    $text | Should -Match 'quoteOutcomeCounts = \$quoteErrorCounts'
+    $text | Should -Match 'NOT a coverage ratio' -Because 'the counts must not be readable as coverage'
+
+    # a transport that answered the pre-flight and then refused calls is a FAILURE, not an absence
+    $text | Should -Match "Add-StlCheck -Id 'no-unconfigured-transport-rows'" -Because 'mid-run loss of transport configuration must fail, not publish as UNKNOWN'
+    $text | Should -Match "\$notConfiguredRows = \[int\]\$quoteErrorCounts\['NOT_CONFIGURED'\]"
+
+    # POLICY UNCHANGED: the quote boundary, the call count and the honest-UNKNOWN stance are untouched
+    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$resolvedRows\.Count \* 2\)'
+    $text | Should -Not -Match '\$retry'
+    $text | Should -Not -Match 'for \(\$attempt'
+    # the per-row check remains a status/answer check, deliberately: changing it to a success check
+    # would convert a vendor throttle into a failed measurement, which the owner's stance forbids.
+    $text | Should -Match '\$q\.Status -ge 200 -and \$q\.Status -lt 600' -Because 'an answered call is still a recorded call, whatever the answer was'
   }
 }

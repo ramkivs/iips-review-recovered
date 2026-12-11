@@ -441,6 +441,13 @@ try {
             storedSecurityId = $sid
             calls = @()
             category = 'IDENTITY_UNRESOLVED'
+            # 2026-12-11: the per-row record must carry what the quote call ACTUALLY returned. Before
+            # this, a row recorded only `category`, so a vendor 429 (throttled), a 503 (transport not
+            # configured) and a genuine 'no observation exists' were indistinguishable in the summary
+            # and only findable by opening each per-row file. See
+            # docs/integration/W06-RATE-LIMIT-AND-UNKNOWN-CONFLATION-2026-12-11.md.
+            quoteStatus = -1
+            quoteErrorCode = ''
             identityResolved = $identityResolved
             identityState = $itemState
             identityReason = $identityReason
@@ -511,11 +518,27 @@ try {
                 if ($null -ne $vp -and $null -ne $vp.Value) { $verdict = '' + $vp.Value }
               }
             }
+            # The quote error code, when the route published one. A 429 (vendor or IPD throttle) and a
+            # 503 (transport not configured) are both "answered", so the HTTP range alone cannot say
+            # whether a row produced data. The code can, and the code is what is recorded here.
+            $entry.quoteStatus = $q.Status
+            $quoteErrCode = ''
+            if ($q.Status -ne 200) {
+              $qj = Read-StlJson -Path (Join-Path $rowObsDir 'quote-response.json')
+              if ($null -ne $qj) {
+                $errProp = $qj.PSObject.Properties['error']
+                $errSrc = $qj
+                if ($null -ne $errProp -and $null -ne $errProp.Value) { $errSrc = $errProp.Value }
+                $codeProp = $errSrc.PSObject.Properties['code']
+                if ($null -ne $codeProp -and $null -ne $codeProp.Value) { $quoteErrCode = '' + $codeProp.Value }
+              }
+            }
+            $entry.quoteErrorCode = $quoteErrCode
             $map = @{ GOOD = 'COVERAGE_GOOD'; STALE = 'COVERAGE_STALE'; UNAVAILABLE = 'COVERAGE_UNAVAILABLE'; UNKNOWN = 'COVERAGE_UNKNOWN' }
             if ($map.ContainsKey($verdict)) { $entry.category = $map[$verdict] }
             if (-not $map.ContainsKey($verdict)) { $entry.category = 'COVERAGE_UNKNOWN' }
             Add-StlCheck -Id ('obs-' + $rowId) -Ok ($q.Status -ge 200 -and $q.Status -lt 600 -and $f.Status -ge 200) `
-              -Detail ('row ' + $rowId + ' securityId present: quote -> ' + $q.Status + ', freshness -> ' + $f.Status + ' verdict=' + $verdict + ' (one call each, no retry)') -Checks $checks
+              -Detail ('row ' + $rowId + ' securityId present: quote -> ' + $q.Status + $(if ($quoteErrCode -ne '') { ' (' + $quoteErrCode + ')' } else { '' }) + ', freshness -> ' + $f.Status + ' verdict=' + $verdict + ' (one call each, no retry)') -Checks $checks
           }
           if (-not $identityResolved) {
             Add-StlCheck -Id ('no-call-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': unresolved (state=' + $itemState + ') -> zero data calls') -Checks $checks
@@ -592,6 +615,42 @@ try {
             ' The served rosterVersion above identifies which set was actually installed.'
         }
         Add-StlCheck -Id 'identity-coverage-applicable' -Ok $coverageApplicable -Detail $coverageDetail -Checks $checks
+
+        # ---------------------------------------------------------------------------------------------
+        # WHAT THE QUOTE CALL ACTUALLY RETURNED (2026-12-11)
+        #
+        # STL-04-W06-20261211T092952Z: 65/65 identities resolved, 130/130 calls, boundary exact - and
+        # 37 of 65 rows published COVERAGE_UNKNOWN, 35 of them because the vendor refused with
+        # RATE_LIMITED. The run reported PASS with FailedChecks {}, and every single check was
+        # materially true: the calls were made, answered and recorded. What PASS could not say was how
+        # MANY positions produced data, because COVERAGE_UNKNOWN meant three different things.
+        #
+        # These two checks do not change the verdict policy - verdicts may honestly be UNKNOWN, and a
+        # throttle is a supply property, not a measurement failure. What they stop is a *silent*
+        # throttle: the outcome mix is now stated in the package, and a transport that became
+        # unconfigured mid-run FAILS rather than being recorded as "no observation".
+        # ---------------------------------------------------------------------------------------------
+        $outcomeCounts = [ordered]@{}
+        foreach ($r in $rows) {
+          $k = '' + $r.category
+          if (-not $outcomeCounts.Contains($k)) { $outcomeCounts[$k] = 0 }
+          $outcomeCounts[$k] = $outcomeCounts[$k] + 1
+        }
+        $quoteErrorCounts = [ordered]@{}
+        foreach ($r in $resolvedRows) {
+          $k = '' + $r.quoteErrorCode
+          # a non-200 with no readable code is its own fact, not a served quote
+          if ($k -eq '') { if ($r.quoteStatus -eq 200) { $k = '(none - quote served)' } else { $k = '(error body carried no code)' } }
+          if (-not $quoteErrorCounts.Contains($k)) { $quoteErrorCounts[$k] = 0 }
+          $quoteErrorCounts[$k] = $quoteErrorCounts[$k] + 1
+        }
+        $outcomeDetail = 'rows=' + $inScopeRows + '; categories: ' + (($outcomeCounts.Keys | ForEach-Object { '' + $_ + '=' + $outcomeCounts[$_] }) -join ', ') +
+          '; quote outcomes: ' + (($quoteErrorCounts.Keys | ForEach-Object { '' + $_ + '=' + $quoteErrorCounts[$_] }) -join ', ')
+        Add-StlCheck -Id 'quote-outcome-counts' -Ok $true -Detail $outcomeDetail -Checks $checks
+        $notConfiguredRows = 0
+        if ($quoteErrorCounts.Contains('NOT_CONFIGURED')) { $notConfiguredRows = [int]$quoteErrorCounts['NOT_CONFIGURED'] }
+        Add-StlCheck -Id 'no-unconfigured-transport-rows' -Ok ($notConfiguredRows -eq 0) `
+          -Detail ('rows whose quote returned NOT_CONFIGURED=' + $notConfiguredRows + ' (a transport that answered the pre-flight and then refused calls means the serving process lost its configuration mid-run; such a row is NOT "no observation")') -Checks $checks
         $servedIdentityDataset = [pscustomobject]@{
           rosterVersion = $servedRosterVersion
           listingMapVersion = $servedListingMapVersion
@@ -616,6 +675,9 @@ try {
           identityResolvedInScope = $resolvedInScope
           excludedOutOfScope = $excludedCount
           totalDataCalls = $callsMade
+          coverageOutcomeCounts = $outcomeCounts
+          quoteOutcomeCounts = $quoteErrorCounts
+          coverageOutcomeNote = 'coverageOutcomeCounts is the measured mix of this run, NOT a coverage ratio: COVERAGE_UNKNOWN means no observation was served and the per-row quoteErrorCode in rows[] says why.'
           servedIdentityDataset = $servedIdentityDataset
           boundary = 'one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh'
           capture = [pscustomobject]@{
