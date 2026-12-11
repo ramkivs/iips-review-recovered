@@ -54,6 +54,18 @@ function check(name: string, ok: boolean, detail = ''): void {
 }
 
 const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8');
+const gateArtifactDirectory = resolve(ROOT, GATE_ARTIFACT, '..');
+
+function evidenceReferenceExists(path: string): boolean {
+  const candidates = [resolve(ROOT, path)];
+  if (path.startsWith('scripts/')) candidates.push(resolve(ROOT, 'iips-platform', path));
+  else if (!path.includes('/')) candidates.push(resolve(gateArtifactDirectory, path));
+  return candidates.some(existsSync);
+}
+
+function extractEvidencePaths(evidenceRequired: string): string[] {
+  return evidenceRequired.match(/(?:[\w.-]+\/)*[\w.-]+\.(?:json|ts|md|txt|csv|log|pdf)\b/g) ?? [];
+}
 
 /* 1. The specification reproduces -------------------------------------------- */
 const gate = JSON.parse(read(GATE_ARTIFACT));
@@ -82,7 +94,16 @@ check('every acceptance criterion is consumed by an exit criterion', uncovered.l
 check('the gate reports complete coverage', gate.acceptanceCoverage.uncovered.length === 0 && gate.acceptanceCoverage.coveredByExitCriteria === 11);
 check('the two criteria acceptance evidence cannot satisfy are present', gate.exitCriteria.some((c: any) => c.id === 'V-09') && gate.exitCriteria.some((c: any) => c.id === 'V-13'));
 check('every exit criterion names its procedure and pass condition', gate.exitCriteria.every((criterion: any) => criterion.procedure.length > 40 && criterion.passCondition.length > 20));
-check('every entry criterion names the evidence it needs', gate.entryCriteria.every((criterion: any) => criterion.evidenceRequired.length > 10));
+const missingEntryEvidence = gate.entryCriteria.flatMap((criterion: any) => {
+  const paths = extractEvidencePaths(criterion.evidenceRequired);
+  if (paths.length === 0) return [`${criterion.id}: no file path found`];
+  return paths.filter((path) => !evidenceReferenceExists(path)).map((path) => `${criterion.id}: missing ${path}`);
+});
+check(
+  'every entry criterion names existing evidence',
+  missingEntryEvidence.length === 0,
+  missingEntryEvidence.join('; '),
+);
 
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);

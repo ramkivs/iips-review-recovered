@@ -50,6 +50,7 @@ const ARTIFACTS_W11DD = 'docs/integration/artifacts/w11-dd-2026-12-04';
 /* PA-W11-VER-02 (2026-12-04) re-ratified the acceptance evidence on the hospitality 3.1.0 basis at
  * Revision 6, in its own directory. Revision 5 (`w11-ds-2026-12-08/`) remains frozen on disk and is
  * never rewritten: a supersession is a new artifact, not an overwrite. */
+const ARTIFACTS_W11DS = 'docs/integration/artifacts/w11-ds-2026-12-08';
 const ARTIFACTS_W11DO = 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
@@ -162,7 +163,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'Acceptance evidence reproduces and is clean',
     requirement:
       'The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.',
-    evidenceRequired: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev5.json plus a rebuild log.`,
+    evidenceRequired: `${ARTIFACTS_W11DS}/v3-acceptance-evidence-rev5.json plus a rebuild log.`,
   },
   {
     id: 'E-02',
@@ -170,7 +171,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
       'The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).',
-    evidenceRequired: `${ARTIFACTS_W11DO}/v3-a13-pin-manifest-rev5.json plus the guard run.`,
+    evidenceRequired: `${ARTIFACTS_W11DS}/v3-a13-pin-manifest-rev5.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -178,7 +179,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'The engine\'s scores are ratified under one instrument',
     requirement:
       `The engine's calibration records ${SCORE_INSTRUMENT} with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.`,
-    evidenceRequired: `${ARTIFACTS_W11DO}/ratified-score-ladder-rev5.json, per-engine section.`,
+    evidenceRequired: `${ARTIFACTS_W11DS}/ratified-score-ladder-rev5.json, per-engine section.`,
   },
   {
     id: 'E-04',
