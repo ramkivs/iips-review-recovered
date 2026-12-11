@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `PORTFOLIO-VALUATION-SCREEN-2026-12-11` |
-| **Revision** | **R4** — 2026-12-11 (UTC). Batch-integrity cases completed after a third review. See the revision log below. |
+| **Revision** | **R5** — 2026-12-11 (UTC). B9 split into fabricated-success, cross-batch and sticky-failure sub-cases after a fourth review. See the revision log below. |
 | **Date** | 2026-12-11 (UTC) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
 | **Branch** | `arena/89059f91-iips-review-recovered`, based on `c57fc3f9` |
@@ -17,6 +17,7 @@
 | R2 | 2026-12-11 | Targeted revision answering an external design review. Adds a continuation contract (§11), separates valuation status from quote/execution outcomes (§12), corrects the rate-limit arithmetic and records two unresolved evidence conflicts (§8.1, §8.6), fixes the `rowsByExchangeSource` contract omission (§4.3), adds the exchange containment prohibition (§5.2), strengthens gain/loss qualification (§5.4), adds the post-market five-way presentation (§7.2), corrects the ordinal row-identity defect (§4.3, G11), records the `averageBuyPrice` type/runtime mismatch (G12), and adds three independently testable acceptance criteria (A15–A17). |
 | **R3** | 2026-12-11 | **Batching analysis corrected.** Establishes from IPD source that D01 freshness is **cache-peek only** and consumes no vendor token, resolving Q2 and correcting R2's own "possibly understated by half" caveat. Separates quote batching from freshness batching (§8.4, R18), replaces the `≤ 4 vendor requests` target with separate quote/freshness accounting, adopts the six-point per-identity evidence checklist as A18, adds A19 for partial-failure isolation, states explicitly that fewer requests do not remove throttling, and adds §17 distinguishing what works today from what acceptance needs from what scaling needs. |
 | **R4** | 2026-12-11 | Expands A19 from positional misalignment to the full **nine-case batch-integrity matrix** (B1–B9: missing, duplicate, unexpected, partial, malformed, freshness-absent, out-of-order, short, batch-level) in §8.4.4. Audits every occurrence of "vendor call" and "400" to confirm no text calls all 400 requests vendor calls; annotates the one quoted runbook figure whose own wording blurs the distinction. No change to the accounting conclusions of R3. |
+| **R5** | 2026-12-11 | Splits A19 's B9 into **B9a** (no fabricated per-identity success — a batch failure may not be back-filled from a prior read or from `stored.currentPrice`), **B9b** (no cross-batch contamination — a failed batch leaves no state that alters the next), and **B9c** (failure not sticky across reads). No other change. |
 
 **What R2 does not do:** it does not resolve contradictory evidence. Where two records disagree, both are carried and marked (see §8.6 and §13).
 | **Requested by** | The owner, 2026-12-11: a daily-use screen that opens on the whole portfolio with market value, per-position freshness, weights, sector grouping, gain/loss against stored cost, and a total that is explicitly labelled partial when any active position is unvalued. |
@@ -60,7 +61,7 @@ One screen, reachable from global navigation, that answers "what is my portfolio
 | **A16** | **Rate-limit safety is evidenced, not assumed.** The system counts *attempted*, *served*, *refused* and *not-attempted* identities separately and never presents an unverified cap as a capacity. Proven by test against the boundary, and by the Phase 4 measurement — see §8.6. |
 | **A17** | **Valuation status, quote outcome and execution status are three separate fields**, drawn from three separate closed vocabularies, and no UI copy collapses them into one word — see §12. |
 | **A18** | **(R3) Per-identity evidence survives batching.** Any batched quote or freshness path establishes PE1–PE6 (§8.4.3) independently for every requested identity. If it cannot, batching is not adopted. |
-| **A19** | **(R4) Partial failure cannot contaminate a sibling.** Every one of the nine batch-integrity cases in §8.4.4 — missing, duplicate, unexpected, partial, malformed, freshness-absent, reordered, short, and batch-level failure — preserves correct attribution for every **unaffected** holding. A batch-level failure degrades to N explicit per-identity absences, never one error standing for all. |
+| **A19** | **(R5) Partial failure cannot contaminate a sibling, and batch failure cannot fabricate or persist.** Every one of the nine batch-integrity cases in §8.4.4 (B1–B9) preserves correct attribution for every **unaffected** holding. A batch-level failure degrades to N explicit per-identity absences — never one error standing for all, **never** a fabricated success (B9a), **never** state that alters the next batch (B9b), and **never** failure that sticks across reads (B9c). |
 
 ### 1.3 Non-goals (explicit)
 
@@ -702,9 +703,19 @@ The failure mode that makes batching dangerous is **contamination**: one identit
 | **B6** | **Freshness response missing for one identity** — quote present, freshness absent | The position is **not** valued: freshness is a precondition (§12), and its absence yields `NOT_VALUED_STATUS_UNREADABLE`, never "assume fresh" | A quote promoted to `VALUED` on an unproven freshness claim |
 | **B7** | **Out-of-order response** — entries returned in a different order than requested | Attribution is by **identity**, never by array position. Every row's result is identical to the ordered case | The classic positional-misalignment bug: correct data attached to the wrong holding |
 | **B8** | **Short response** — fewer entries than requested, with no indication which | Now indistinguishable from B1 by construction, so the contract must require **explicit per-identity echo** (PE1). Without it the shortfall cannot be attributed and the batch is unusable | Silent truncation read as "those holdings have no quote" |
-| **B9** | **Batch-level failure** — transport error, 5xx, timeout | N explicit per-identity `UNAVAILABLE` entries, each carrying the batch failure as its reason. **Never** one error object standing in for all | A partial result that cannot be told apart from a complete one |
+| **B9** | **Batch-level failure** — transport error, 5xx, timeout | N explicit per-identity `UNAVAILABLE` entries, each carrying the batch failure as its reason. **Never** one error object standing in for all, **never** a fabricated per-identity success, and **never** reuse of a prior batch's results — see B9a–B9c below | A partial result that cannot be told apart from a complete one; a fabricated value; or one failure poisoning the next batch |
 
 **The invariant across all nine:** for any case, every identity that was *not* the subject of the defect must return **exactly** what a single-identity request would have returned. A test per case asserts that, by comparing against the single-identity baseline.
+
+**B9 splits into three sub-cases, because "batch-level failure" hides two worse failures than mis-shapen output.**
+
+| # | Sub-case | Required behaviour |
+|---|---|---|
+| **B9a** | **No fabricated success.** A batch-level failure must not synthesise a plausible per-entry result from a *prior* successful read, a stored `currentPrice`, or a default. | Each affected identity is `UNAVAILABLE` with the batch failure as its reason. A stale-but-real prior observation may be reported **only** as `NOT_VALUED_STALE` with its own `asOf` (§7.2 P2), never dressed as a fresh success. `stored.currentPrice` is **never** promoted to `ltp`. |
+| **B9b** | **No cross-batch contamination.** A failed batch must not leave state that alters the next batch: no cached failure, no poisoned coalescer key, no carried-over partial array, no "last error" applied to subsequent identities. | The next batch is evaluated from scratch. A test asserts that a batch which fails at *t* produces byte-identical results to the same batch run without the preceding failure. |
+| **B9c** | **Failure is not sticky across reads.** A batch-level failure in one read must not mark identities as permanently unavailable, nor suppress retry on the next read beyond IPD's own cache semantics. | The next read re-asks normally; only the 900 s cache window (§8.1, CC3) governs whether it pays. Failure state is never persisted in IRR. |
+
+B9a is the sharpest of the three: the cheapest way to make a failed batch "look fine" is to fill it from the stored portfolio value, which would silently convert a broker-stored fact from commit time into an apparent market observation. That is precisely the confusion `G2` and H1 exist to prevent.
 
 **B8 is why PE1 (echo the requested identity) is load-bearing rather than decorative.** Without a per-identity echo in the response, B1 and B8 collapse into an unattributable shortfall, and no amount of client-side logic can recover which holding is missing. If an array route cannot echo what it was asked, it fails A18 and batching must not be adopted.
 
