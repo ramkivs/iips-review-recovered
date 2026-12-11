@@ -739,7 +739,6 @@ try {
           totalDataCalls = $callsMade
           coverageOutcomeCounts = $outcomeCounts
           quoteOutcomeCounts = $quoteErrorCounts
-          measurementApplicable = $measurementApplicable
           identitiesAttempted = $attemptedRows.Count
           identitiesNotAttemptedThrottled = $notAttemptedCount
           throttleVerdict = $throttleVerdict

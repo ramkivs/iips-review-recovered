@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Twenty-six static W06 contract tests, all derived from the actual W06 script source. This file is
+  Twenty-seven static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (26 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (27 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -599,5 +599,51 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (26 static tests
     $text | Should -Match "Add-StlCheck -Id 'measurement-applicable' -Ok \`$true" -Because 'measurement coverage is stated, not turned into a verdict'
     $text | Should -Match 'measurementApplicable = \$measurementApplicable' -Because 'it is serialised into the summary'
     $text | Should -Match 'identitiesNotAttemptedThrottled = \$notAttemptedCount'
+  }
+
+  It 'W06-28: no hash literal in the W06 script repeats a key' {
+    # 2026-12-11: the refusal-budget change added `measurementApplicable` to the summary hash a
+    # second time (once in the applicability block, once beside the new counters). Windows
+    # PowerShell rejects that at PARSE time - "Duplicate keys 'measurementApplicable' are not
+    # allowed in hash literals" - so the run died before its first HTTP call. W06-1 would have
+    # caught it on the host, but W06-1 is only run when Pester is run; the step itself is run
+    # directly, so a parse-breaking edit reaches the operator. This makes the contract explicit.
+    #
+    # The check is structural, not textual: every `[pscustomobject]@{ ... }` body in the file is
+    # isolated by brace matching, and its top-level assignment keys are compared case-insensitively
+    # (PowerShell hash keys are case-insensitive, so `Foo =` and `foo =` collide too).
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $lines = @(Get-Content -LiteralPath $w06)
+    $text = $lines -join [Environment]::NewLine
+
+    $offenders = New-Object System.Collections.Generic.List[string]
+    $marker = '[pscustomobject]@{'
+    $index = 0
+    while ($true) {
+      $at = $text.IndexOf($marker, $index, [System.StringComparison]::Ordinal)
+      if ($at -lt 0) { break }
+      $open = $at + $marker.Length - 1
+      $depth = 0
+      $end = -1
+      for ($i = $open; $i -lt $text.Length; $i++) {
+        if ($text[$i] -eq '{') { $depth++ }
+        elseif ($text[$i] -eq '}') { $depth--; if ($depth -eq 0) { $end = $i; break } }
+      }
+      if ($end -lt 0) { break }
+      $body = $text.Substring($open + 1, $end - $open - 1)
+      $startLine = ($text.Substring(0, $at).Split([Environment]::NewLine)).Count
+      # top-level keys only: an assignment whose line starts at 4+ spaces and is not nested deeper
+      $keys = New-Object System.Collections.Generic.List[string]
+      foreach ($bl in $body.Split([Environment]::NewLine)) {
+        if ($bl -match '^\s{4,}([A-Za-z_][A-Za-z0-9_]*)\s*=') { $keys.Add($Matches[1].ToLowerInvariant()) }
+      }
+      foreach ($k in @($keys | Select-Object -Unique)) {
+        $count = @($keys | Where-Object { $_ -eq $k }).Count
+        if ($count -gt 1) { $offenders.Add('line ' + $startLine + ': ' + $k + ' x' + $count) }
+      }
+      $index = $end
+    }
+
+    $offenders.Count | Should -Be 0 -Because ('a repeated hash key is a PARSE error, so the script cannot run at all: ' + ($offenders -join '; '))
   }
 }
