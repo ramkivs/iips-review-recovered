@@ -35,6 +35,17 @@ export class HistoricalSeriesProjectionError extends Error {
   constructor(message: string) { super(message); this.name = 'HistoricalSeriesProjectionError'; }
 }
 
+const DAILY_INTERVAL = '1d';
+const DAILY_INTERVAL_MS = 86_400_000;
+const IST_OFFSET_MS = 330 * 60_000;
+
+/** D02/IPD session dates are calendar dates in Asia/Kolkata, not UTC date slices. */
+export function dailySessionDate(timestamp: string): string {
+  const millis = Date.parse(timestamp);
+  if (!Number.isFinite(millis)) throw new HistoricalSeriesProjectionError('Historical candle timestamp is invalid.');
+  return new Date(millis + IST_OFFSET_MS).toISOString().slice(0, 10);
+}
+
 function recordOf(value: unknown): Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
     ? value as Record<string, unknown>
@@ -43,6 +54,12 @@ function recordOf(value: unknown): Record<string, unknown> {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function validUtcTimestamp(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(value)) return false;
+  const millis = Date.parse(value);
+  return Number.isFinite(millis) && new Date(millis).toISOString().slice(0, 19) === value.slice(0, 19);
 }
 
 function isoDate(value: unknown): value is string {
@@ -54,6 +71,15 @@ function isoDate(value: unknown): value is string {
 function strings(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
+
+const COMPLETENESS_BASES = [
+  'COMPLETE_FOR_REQUESTED_WINDOW',
+  'INCOMPLETE_MISSING_SESSIONS',
+  'INCOMPLETE_UNEXPECTED_BARS',
+  'INCOMPLETE_DUPLICATE_BARS',
+  'NOT_ASSESSABLE_CALENDAR_COVERAGE',
+  'NOT_ASSESSABLE_TIMESTAMPS',
+] as const;
 
 function validAssessment(kind: 'dailyFreshness' | 'dailyCompleteness' | 'latestCompletedSession' | 'dailyPublication', value: unknown): boolean {
   if (kind === 'dailyFreshness') {
@@ -67,18 +93,33 @@ function validAssessment(kind: 'dailyFreshness' | 'dailyCompleteness' | 'latestC
   }
   if (kind === 'dailyCompleteness') {
     if (!isRecord(value)) return false;
-    return isoDate(value.requestedFromDate) && isoDate(value.requestedToDate) &&
-      typeof value.calendarCoversWindow === 'boolean' && Number.isSafeInteger(value.expectedSessionCount) &&
-      Number.isSafeInteger(value.returnedCandleCount) && strings(value.missingDates) && strings(value.duplicateDates) &&
-      strings(value.unexpectedDates) && strings(value.unresolvedDates) && typeof value.complete === 'boolean' &&
-      Array.isArray(value.findings) && typeof value.basis === 'string';
+    const findingValid = (entry: unknown): boolean => isRecord(entry) && isoDate(entry.date) &&
+      ['PRESENT', 'ABSENT', 'UNEXPECTED', 'UNRESOLVED'].includes(String(entry.presence)) &&
+      typeof entry.calendarCovered === 'boolean' &&
+      (entry.calendarStatus === null || ['OPEN', 'CLOSED', 'UNKNOWN'].includes(String(entry.calendarStatus))) &&
+      (entry.absenceExplained === undefined || entry.absenceExplained === 'WEEKEND_OR_HOLIDAY') &&
+      (entry.anomaly === undefined || ['BAR_ON_NON_TRADING_DAY', 'BAR_OUTSIDE_REQUESTED_RANGE'].includes(String(entry.anomaly)));
+    return isoDate(value.requestedFromDate) && isoDate(value.requestedToDate) && value.requestedFromDate <= value.requestedToDate &&
+      (value.calendarVersion === null || typeof value.calendarVersion === 'string') &&
+      ['NSE', 'BSE'].includes(String(value.exchange)) && typeof value.calendarCoversWindow === 'boolean' &&
+      Number.isSafeInteger(value.expectedSessionCount) && Number(value.expectedSessionCount) >= 0 &&
+      Number.isSafeInteger(value.returnedCandleCount) && Number(value.returnedCandleCount) >= 0 &&
+      strings(value.missingDates) && value.missingDates.every(isoDate) &&
+      strings(value.duplicateDates) && value.duplicateDates.every(isoDate) &&
+      strings(value.unexpectedDates) && value.unexpectedDates.every(isoDate) &&
+      strings(value.unresolvedDates) && value.unresolvedDates.every(isoDate) &&
+      strings(value.malformedTimestamps) && typeof value.complete === 'boolean' &&
+      Array.isArray(value.findings) && value.findings.every(findingValid) &&
+      COMPLETENESS_BASES.includes(value.basis as (typeof COMPLETENESS_BASES)[number]);
   }
   if (kind === 'latestCompletedSession') {
     if (!isRecord(value)) return false;
-    return isoDate(value.asOfDate) && (value.latestCompletedSessionDate === null || isoDate(value.latestCompletedSessionDate)) &&
+    const valid = isoDate(value.asOfDate) && (value.latestCompletedSessionDate === null || isoDate(value.latestCompletedSessionDate)) &&
       typeof value.barPresent === 'boolean' &&
       ['LATEST_BAR_PRESENT', 'LATEST_BAR_PENDING', 'LATEST_BAR_OVERDUE', 'LATEST_SESSION_UNRESOLVED'].includes(String(value.outcome)) &&
       (value.calendarVersion === null || typeof value.calendarVersion === 'string');
+    return valid && (value.outcome !== 'LATEST_BAR_PRESENT' || value.barPresent === true) &&
+      (!['LATEST_BAR_PENDING', 'LATEST_BAR_OVERDUE'].includes(String(value.outcome)) || value.barPresent === false);
   }
   return Array.isArray(value) && value.every((entry) => {
     if (!isRecord(entry)) return false;
@@ -90,6 +131,54 @@ function validAssessment(kind: 'dailyFreshness' | 'dailyCompleteness' | 'latestC
   });
 }
 
+function completenessConsistent(value: Record<string, unknown>, context: { readonly fromDate: string; readonly toDate: string; readonly candleDates: readonly string[] }): boolean {
+  const missing = value.missingDates as readonly string[];
+  const duplicates = value.duplicateDates as readonly string[];
+  const unexpected = value.unexpectedDates as readonly string[];
+  const unresolved = value.unresolvedDates as readonly string[];
+  const malformed = value.malformedTimestamps as readonly string[];
+  const findings = value.findings as readonly Record<string, unknown>[];
+  const hasFinding = (date: string, presence: string): boolean => findings.some((finding) => finding.date === date && finding.presence === presence);
+  const completeBasis = value.basis === 'COMPLETE_FOR_REQUESTED_WINDOW';
+  const expectedBasis = malformed.length > 0 ? 'NOT_ASSESSABLE_TIMESTAMPS'
+    : !value.calendarCoversWindow ? 'NOT_ASSESSABLE_CALENDAR_COVERAGE'
+      : duplicates.length > 0 ? 'INCOMPLETE_DUPLICATE_BARS'
+        : missing.length > 0 ? 'INCOMPLETE_MISSING_SESSIONS'
+          : unexpected.length > 0 ? 'INCOMPLETE_UNEXPECTED_BARS'
+            : 'COMPLETE_FOR_REQUESTED_WINDOW';
+  const expectedFromFindings = findings.filter((finding) => typeof finding.date === 'string' && finding.date >= context.fromDate && finding.date <= context.toDate && finding.calendarCovered === true && finding.calendarStatus === 'OPEN').length;
+  const listFindingsAgree = missing.every((date) => hasFinding(date, 'ABSENT')) &&
+    unresolved.every((date) => hasFinding(date, 'UNRESOLVED')) &&
+    unexpected.every((date) => hasFinding(date, 'UNEXPECTED')) &&
+    duplicates.every((date) => findings.some((finding) => finding.date === date));
+  const sessionFindings = findings.filter((finding) => typeof finding.date === 'string' && finding.date >= context.fromDate && finding.date <= context.toDate);
+  const uniqueFindingDates = new Set(findings.map((finding) => finding.date));
+  const windowDays: string[] = [];
+  for (let millis = Date.parse(`${context.fromDate}T00:00:00.000Z`), end = Date.parse(`${context.toDate}T00:00:00.000Z`); millis <= end; millis += DAILY_INTERVAL_MS) {
+    windowDays.push(new Date(millis).toISOString().slice(0, 10));
+  }
+  const findingsCoverWindow = sessionFindings.length === windowDays.length && windowDays.every((date) => findings.some((finding) => finding.date === date));
+  const malformedTimestampsValid = malformed.every((timestamp) => timestamp.length > 0 && !Number.isFinite(Date.parse(timestamp)));
+  const listCandleAgreement = missing.every((date) => !context.candleDates.includes(date)) &&
+    context.candleDates.every((date) => !missing.includes(date)) &&
+    unexpected.every((date) => date < context.fromDate || date > context.toDate || context.candleDates.includes(date)) &&
+    findings.every((finding) => {
+      const hasCandle = context.candleDates.includes(String(finding.date));
+      if (finding.presence === 'ABSENT') return missing.includes(String(finding.date)) && !hasCandle;
+      if (finding.presence === 'UNEXPECTED') return unexpected.includes(String(finding.date)) && hasCandle;
+      if (finding.presence === 'UNRESOLVED') return unresolved.includes(String(finding.date)) && (!hasCandle || finding.anomaly === 'BAR_OUTSIDE_REQUESTED_RANGE');
+      if (finding.absenceExplained === 'WEEKEND_OR_HOLIDAY') return !hasCandle && finding.calendarStatus === 'CLOSED';
+      return hasCandle;
+    });
+  return value.requestedFromDate === context.fromDate && value.requestedToDate === context.toDate &&
+    value.returnedCandleCount === context.candleDates.length &&
+    value.calendarCoversWindow === (unresolved.length === 0) &&
+    Number(value.expectedSessionCount) === expectedFromFindings && listFindingsAgree && findingsCoverWindow &&
+    uniqueFindingDates.size === findings.length && malformedTimestampsValid && listCandleAgreement &&
+    value.basis === expectedBasis && value.complete === completeBasis &&
+    (!completeBasis || (value.calendarCoversWindow === true && value.expectedSessionCount === context.candleDates.length &&
+      missing.length === 0 && duplicates.length === 0 && unexpected.length === 0 && unresolved.length === 0 && malformed.length === 0));
+}
 function assessment(
   kind: 'dailyFreshness' | 'dailyCompleteness' | 'latestCompletedSession' | 'dailyPublication',
   value: unknown,
@@ -98,8 +187,7 @@ function assessment(
 ): AssessmentValue {
   if (!present) return { state: 'UNKNOWN', value: null };
   if (!validAssessment(kind, value)) return { state: 'MALFORMED', value: null };
-  if (kind === 'dailyCompleteness' && isRecord(value) &&
-      (value.requestedFromDate !== context.fromDate || value.requestedToDate !== context.toDate)) {
+  if (kind === 'dailyCompleteness' && isRecord(value) && !completenessConsistent(value, context)) {
     return { state: 'MALFORMED', value: null };
   }
   if ((kind === 'dailyFreshness' || kind === 'dailyPublication') && Array.isArray(value) && value.length !== context.candleDates.length) {
@@ -141,40 +229,71 @@ export function projectHistoricalSeries(
       throw new HistoricalSeriesProjectionError(`Historical response ${field} contradicts the requested range.`);
     }
   }
+  let previousStartMs = -Infinity;
+  const seenSessionDates = new Set<string>();
   const candles = result.candles.map((rawCandle, index): ProjectedHistoricalCandle => {
     const candle = recordOf(rawCandle);
     const candleStart = candle.candleStart;
     const candleEnd = candle.candleEnd;
     const interval = candle.interval;
-    if (typeof candleStart !== 'string' || candleStart.length === 0 || typeof candleEnd !== 'string' || candleEnd.length === 0 || typeof interval !== 'string' || interval.length === 0) {
+    if (typeof candleStart !== 'string' || candleStart.length === 0 || typeof candleEnd !== 'string' || candleEnd.length === 0 || typeof interval !== 'string') {
       throw new HistoricalSeriesProjectionError(`Historical candle ${index} has missing time/interval metadata.`);
     }
-    const timestampPattern = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
-    if (!timestampPattern.test(candleStart) || !Number.isFinite(Date.parse(candleStart)) || !timestampPattern.test(candleEnd) || !Number.isFinite(Date.parse(candleEnd))) {
+    if (interval !== DAILY_INTERVAL) {
+      throw new HistoricalSeriesProjectionError(`Historical candle ${index} interval must be canonical daily (${DAILY_INTERVAL}).`);
+    }
+    if (!validUtcTimestamp(candleStart) || !validUtcTimestamp(candleEnd)) {
       throw new HistoricalSeriesProjectionError(`Historical candle ${index} has an invalid UTC timestamp.`);
     }
-    const candleDate = candleStart.slice(0, 10);
-    if (!isoDate(candleDate) || !isoDate(candleEnd.slice(0, 10)) || candleDate !== candleEnd.slice(0, 10)) {
-      throw new HistoricalSeriesProjectionError(`Historical candle ${index} has an invalid daily date interval.`);
+    const startMs = Date.parse(candleStart);
+    const endMs = Date.parse(candleEnd);
+    if (endMs <= startMs || endMs - startMs !== DAILY_INTERVAL_MS) {
+      throw new HistoricalSeriesProjectionError(`Historical candle ${index} must end exactly one daily interval after its start.`);
     }
-    if (candleDate < requested.fromDate || candleDate > requested.toDate) {
+    const sessionDate = dailySessionDate(candleStart);
+    if (!isoDate(sessionDate)) throw new HistoricalSeriesProjectionError(`Historical candle ${index} has an invalid session date.`);
+    if (sessionDate < requested.fromDate || sessionDate > requested.toDate) {
       throw new HistoricalSeriesProjectionError(`Historical candle ${index} falls outside the requested inclusive range.`);
+    }
+    if (startMs <= previousStartMs || seenSessionDates.has(sessionDate)) {
+      throw new HistoricalSeriesProjectionError(`Historical candle ${index} is duplicated or out of chronological order.`);
+    }
+    previousStartMs = startMs;
+    seenSessionDates.add(sessionDate);
+    const open = requiredNumber(candle.open, 'open');
+    const high = requiredNumber(candle.high, 'high');
+    const low = requiredNumber(candle.low, 'low');
+    const close = requiredNumber(candle.close, 'close');
+    const volume = requiredNumber(candle.volume, 'volume');
+    if (open <= 0 || high <= 0 || low <= 0 || close <= 0) {
+      throw new HistoricalSeriesProjectionError(`Historical candle ${index} OHLC prices must be positive.`);
+    }
+    if (high < Math.max(open, close, low) || low > Math.min(open, close, high)) {
+      throw new HistoricalSeriesProjectionError(`Historical candle ${index} has contradictory OHLC values.`);
+    }
+    if (!Number.isInteger(volume) || volume < 0) {
+      throw new HistoricalSeriesProjectionError(`Historical candle ${index} volume must be a non-negative integer.`);
+    }
+    const vwap = optionalNumber(candle.vwap, 'vwap');
+    const tradeCount = optionalNumber(candle.tradeCount, 'tradeCount');
+    if (tradeCount !== undefined && (!Number.isInteger(tradeCount) || tradeCount < 0)) {
+      throw new HistoricalSeriesProjectionError(`Historical candle ${index} tradeCount must be a non-negative integer.`);
     }
     return {
       candleStart,
       candleEnd,
       interval,
-      open: requiredNumber(candle.open, 'open'),
-      high: requiredNumber(candle.high, 'high'),
-      low: requiredNumber(candle.low, 'low'),
-      close: requiredNumber(candle.close, 'close'),
-      volume: requiredNumber(candle.volume, 'volume'),
-      ...(optionalNumber(candle.vwap, 'vwap') !== undefined ? { vwap: optionalNumber(candle.vwap, 'vwap') } : {}),
-      ...(optionalNumber(candle.tradeCount, 'tradeCount') !== undefined ? { tradeCount: optionalNumber(candle.tradeCount, 'tradeCount') } : {}),
+      open,
+      high,
+      low,
+      close,
+      volume,
+      ...(vwap !== undefined ? { vwap } : {}),
+      ...(tradeCount !== undefined ? { tradeCount } : {}),
       isAdjusted: typeof candle.isAdjusted === 'boolean' ? candle.isAdjusted : null,
     };
   });
-  const candleDates = candles.map((candle) => candle.candleStart.slice(0, 10));
+  const candleDates = candles.map((candle) => dailySessionDate(candle.candleStart));
   const assessmentContext = { fromDate: requested.fromDate, toDate: requested.toDate, candleDates };
   const count = result.returnedCandleCount;
   if (count !== undefined && (!Number.isSafeInteger(count) || count !== candles.length)) {

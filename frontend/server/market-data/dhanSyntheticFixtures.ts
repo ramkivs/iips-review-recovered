@@ -115,7 +115,7 @@ export function syntheticHistoricalResult(options: {
       symbol: 'SYNTH',
       interval: '1d',
       candleStart: `2026-11-${day}T00:00:00.000Z`,
-      candleEnd: `2026-11-${day}T23:59:59.999Z`,
+      candleEnd: new Date(Date.parse(`2026-11-${day}T00:00:00.000Z`) + 86_400_000).toISOString(),
       open: 100 + index,
       high: 101 + index,
       low: 99 + index,

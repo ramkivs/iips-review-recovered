@@ -37,7 +37,7 @@ describe('historicalConsumptionBoundary — source selection & D-4.2 non-fallbac
       requestedFromDate: '2026-11-25', requestedToDate: '2026-11-27', returnedCandleCount: 1,
       coverageClaim: null, providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
       adjustmentBasis: 'UNKNOWN_UNVERIFIED', freshness: 'SNAPSHOT', upstreamIdentityEcho: { securityId: 'UNKNOWN', exchangeSegment: 'UNKNOWN' },
-      candles: [{ candleStart: '2026-11-25T00:00:00.000Z', candleEnd: '2026-11-25T23:59:59.999Z', interval: '1d', open: 100, high: 110, low: 90, close: 105, volume: 0, ...(isAdjusted === undefined ? {} : { isAdjusted }) }],
+      candles: [{ candleStart: '2026-11-25T00:00:00.000Z', candleEnd: '2026-11-26T00:00:00.000Z', interval: '1d', open: 100, high: 110, low: 90, close: 105, volume: 0, ...(isAdjusted === undefined ? {} : { isAdjusted }) }],
       dailyFreshness: { state: 'UNKNOWN', value: null }, dailyCompleteness: { state: 'UNKNOWN', value: null }, latestCompletedSession: { state: 'UNKNOWN', value: null }, dailyPublication: { state: 'UNKNOWN', value: null },
       freshnessStatus: null, freshnessStatusFailure: { code: 'UNAVAILABLE', message: 'synthetic failed lookup' }, blended: false, fallbackAttempted: false,
     };
@@ -47,15 +47,15 @@ describe('historicalConsumptionBoundary — source selection & D-4.2 non-fallbac
   it('consumes a synthetic Dhan daily result without promoting stale/suppressed series or failed domain freshness', async () => {
     const result = {
       candles: [
-        { candleStart: '2026-11-25T00:00:00.000Z', candleEnd: '2026-11-25T23:59:59.999Z', interval: '1d', open: 100, high: 110, low: 95, close: 105, volume: 0, isAdjusted: false },
-        { candleStart: '2026-11-27T00:00:00.000Z', candleEnd: '2026-11-27T23:59:59.999Z', interval: '1d', open: 105, high: 112, low: 103, close: 108, volume: 17, isAdjusted: false },
+        { candleStart: '2026-11-25T00:00:00.000Z', candleEnd: '2026-11-26T00:00:00.000Z', interval: '1d', open: 100, high: 110, low: 95, close: 105, volume: 0, isAdjusted: false },
+        { candleStart: '2026-11-27T00:00:00.000Z', candleEnd: '2026-11-28T00:00:00.000Z', interval: '1d', open: 105, high: 112, low: 103, close: 108, volume: 17, isAdjusted: false },
       ],
       returnedCandleCount: 2,
       dailyFreshness: [
         { quality: 'UNAVAILABLE', ageSeconds: null, nominalThresholdSeconds: 86400, staleConcessionActive: false, suppressExecution: true },
         { quality: 'STALE', ageSeconds: 90000, nominalThresholdSeconds: 86400, staleConcessionActive: true, suppressExecution: true },
       ],
-      dailyCompleteness: { requestedFromDate: '2026-11-25', requestedToDate: '2026-11-27', calendarVersion: null, exchange: 'NSE', calendarCoversWindow: false, expectedSessionCount: 2, returnedCandleCount: 2, missingDates: ['2026-11-26'], duplicateDates: [], unexpectedDates: [], unresolvedDates: ['2026-11-26'], malformedTimestamps: [], complete: false, findings: [], basis: 'NOT_ASSESSABLE_CALENDAR_COVERAGE' },
+      dailyCompleteness: { requestedFromDate: '2026-11-25', requestedToDate: '2026-11-27', calendarVersion: null, exchange: 'NSE', calendarCoversWindow: true, expectedSessionCount: 3, returnedCandleCount: 2, missingDates: ['2026-11-26'], duplicateDates: [], unexpectedDates: [], unresolvedDates: [], malformedTimestamps: [], complete: false, findings: [{ date: '2026-11-25', presence: 'PRESENT', calendarCovered: true, calendarStatus: 'OPEN' }, { date: '2026-11-26', presence: 'ABSENT', calendarCovered: true, calendarStatus: 'OPEN' }, { date: '2026-11-27', presence: 'PRESENT', calendarCovered: true, calendarStatus: 'OPEN' }], basis: 'INCOMPLETE_MISSING_SESSIONS' },
       latestCompletedSession: { asOfDate: '2026-11-27', latestCompletedSessionDate: null, barPresent: false, outcome: 'LATEST_SESSION_UNRESOLVED', calendarVersion: null },
       dailyPublication: [
         { date: '2026-11-25', state: 'PUBLISHED', secondsSinceSessionClose: 10, publicationToleranceSeconds: 21600, derivation: 'EXCHANGE_SESSION_CLOSE_PLUS_DECLARED_TOLERANCE', vendorPublicationInstantDeclared: false },
