@@ -295,6 +295,11 @@ const bundleCrossCheck: {
   absentInBundle: Set<string>;
   acquiredButNotInBundle: string[];
   screening: Map<string, Record<string, boolean>>;
+  unscreened: Map<string, string>;
+  recordsInFile: number;
+  recordsForIssuer: number;
+  duplicateSlots: number;
+  bundleIssuer?: string;
 } = {
   supplied: bundleArg !== undefined,
   digestMatches: 0,
@@ -303,6 +308,10 @@ const bundleCrossCheck: {
   absentInBundle: new Set<string>(),
   acquiredButNotInBundle: [],
   screening: new Map<string, Record<string, boolean>>(),
+  unscreened: new Map<string, string>(),
+  recordsInFile: 0,
+  recordsForIssuer: 0,
+  duplicateSlots: 0,
 };
 
 if (bundleArg !== undefined) {
@@ -312,8 +321,16 @@ if (bundleArg !== undefined) {
     process.exit(2);
   }
   const bundle = JSON.parse(readFileSync(bundlePath, 'utf8')) as {
-    register_rows?: ReadonlyArray<{ financial_year: string; doc_type: string; sha256?: string; byte_length?: string }>;
-    manifest_slice?: { records?: ReadonlyArray<{ financial_year: string; doc_type: string; pdf_screening?: { hits?: Record<string, { matched?: boolean }> } }> };
+    issuer?: string;
+    register_rows?: ReadonlyArray<{ candidate_key?: string; financial_year: string; doc_type: string; sha256?: string; byte_length?: string }>;
+    manifest_slice?: {
+      records?: ReadonlyArray<{
+        candidate_key?: string;
+        financial_year: string;
+        doc_type: string;
+        pdf_screening?: { screened?: boolean; reason?: string | null; hits?: Record<string, { matched?: boolean }> };
+      }>;
+    };
   };
 
   /* A missing document is recorded by the acquisition tool as `sha256: ''` and `byte_length: ''` — an empty
@@ -322,6 +339,35 @@ if (bundleArg !== undefined) {
    * not a disagreement: a slot the bundle says is missing and the register says is missing agree with each
    * other, and must be counted as absent, never as a discrepancy. */
   const isPresent = (v: string | null | undefined): v is string => typeof v === 'string' && v.trim() !== '';
+
+  /* ---------------------------------------------------------------- */
+  /* Which issuer's records are we looking at?                          */
+  /* ---------------------------------------------------------------- */
+  /* `manifest_slice.records` is the OPPORTUNITY SET — every candidate × every slot, 144 rows for twelve issuers.
+   * It is not an issuer slice despite the name. Keying its records by `${financial_year}|${doc_type}` alone
+   * therefore let the LAST candidate in the file decide the screening verdict for every other candidate: for
+   * CHALET that was a candidate whose every slot is unscreened, so `occupancy`, `revpar` and `revparGrowth` were
+   * reported `TERM_ABSENT_IN_ALL_CANDIDATES` even though the operator's own screening of Chalet's own PDFs said
+   * all three were present. The slice has to be narrowed to the issuer being registered before anything is read
+   * from it. `issuer` on the bundle is the operator's declared identity; `register_rows` is the purchased slice
+   * and is authoritative when present. A disagreement between the two is a finding, not a silent choice. */
+  const declaredIssuer = isPresent(bundle.issuer) ? bundle.issuer.toUpperCase() : undefined;
+  const rowIssuers = [
+    ...new Set((bundle.register_rows ?? []).map((r) => r.candidate_key).filter((k): k is string => isPresent(k))),
+  ].map((k) => k.toUpperCase());
+
+  if (rowIssuers.length > 1) {
+    console.error(`REFUSED — ${bundleArg} carries register_rows for more than one issuer (${rowIssuers.join(', ')}).`);
+    console.error('  One bundle is one issuer slice; a mixed bundle cannot say whose bytes a digest belongs to.');
+    process.exit(2);
+  }
+
+  const bundleIssuer = rowIssuers[0] ?? declaredIssuer;
+  if (bundleIssuer !== undefined && bundleIssuer !== issuerArg.toUpperCase()) {
+    console.error(`REFUSED — ${bundleArg} is ${bundleIssuer}, but ${issuerArg} is being registered.`);
+    console.error('  Cross-checking another issuer\'s bundle would compare your bytes against theirs.');
+    process.exit(2);
+  }
 
   const bySlot = new Map<string, { sha256?: string; bytes?: number }>();
   const absentInBundle = new Set<string>();
@@ -348,6 +394,7 @@ if (bundleArg !== undefined) {
   }
 
   bundleCrossCheck.absentInBundle = absentInBundle;
+  bundleCrossCheck.bundleIssuer = bundleIssuer;
 
   /* A slot the bundle declares absent but which has bytes on disk is a genuine discrepancy worth naming: the
    * operator acquired something the bundle does not record. The reverse (bundle absent, disk absent) agrees. */
@@ -358,13 +405,44 @@ if (bundleArg !== undefined) {
     }
   }
 
-  for (const record of bundle.manifest_slice?.records ?? []) {
-    const hits = record.pdf_screening?.hits;
-    if (hits === undefined) continue;
+  /* ---------------------------------------------------------------- */
+  /* Screening, narrowed to this issuer                                 */
+  /* ---------------------------------------------------------------- */
+  /* A record counts only when it belongs to the issuer being registered. Records with no `candidate_key` (a
+   * single-issuer bundle) are accepted, because there is nothing for them to collide with. */
+  const belongsToIssuer = (record: { candidate_key?: string }): boolean =>
+    !isPresent(record.candidate_key) ||
+    bundleIssuer === undefined ||
+    record.candidate_key.toUpperCase() === bundleIssuer;
+
+  const allRecords = bundle.manifest_slice?.records ?? [];
+  const issuerRecords = allRecords.filter(belongsToIssuer);
+  bundleCrossCheck.recordsInFile = allRecords.length;
+  bundleCrossCheck.recordsForIssuer = issuerRecords.length;
+
+  let duplicates = 0;
+  for (const record of issuerRecords) {
+    const hitting = record.pdf_screening?.hits;
+    const key = `${record.financial_year}|${record.doc_type}`;
+
+    /* A slot that was never screened carries no verdict. Storing `{}` for it would be indistinguishable from
+     * "screened, and every term was absent", which is a claim the operator never made — and it is exactly the
+     * shape that produced the false `TERM_ABSENT_IN_ALL_CANDIDATES` verdicts. Unscreened is recorded as
+     * unscreened, with the reason the packer gave. */
+    if (record.pdf_screening?.screened !== true) {
+      const reason = isPresent(record.pdf_screening?.reason ?? undefined) ? record.pdf_screening!.reason : 'not_screened';
+      bundleCrossCheck.unscreened.set(key, String(reason));
+      continue;
+    }
+
     const flags: Record<string, boolean> = {};
-    for (const [term, info] of Object.entries(hits)) flags[term] = info.matched === true;
-    bundleCrossCheck.screening.set(`${record.financial_year}|${record.doc_type}`, flags);
+    for (const [term, info] of Object.entries(hitting ?? {})) flags[term] = info.matched === true;
+    /* Within one issuer a slot must be unique. If it is not, the later record would silently replace the earlier
+     * verdict — the same class of defect as the cross-issuer overwrite, so it is counted and refused loudly. */
+    if (bundleCrossCheck.screening.has(key)) duplicates += 1;
+    bundleCrossCheck.screening.set(key, flags);
   }
+  bundleCrossCheck.duplicateSlots = duplicates;
 }
 
 /* ---------------------------------------------------------------- */
@@ -413,9 +491,29 @@ const coverage = fiscalYears.map((fy) => {
       return { field, supported: true, basis: 'KIND_LEVEL_ONLY' as const, documents: eligible.map((c) => c.docType) };
     }
     const hitting = eligible.filter((c) => bundleCrossCheck.screening.get(`${c.fiscalYear}|${c.docType}`)?.[term] === true);
-    return hitting.length > 0
-      ? { field, supported: true, basis: 'CONTENT_CONFIRMED' as const, documents: hitting.map((c) => c.docType) }
-      : { field, supported: false, basis: 'TERM_ABSENT_IN_ALL_CANDIDATES' as const, documents: eligible.map((c) => c.docType) };
+    if (hitting.length > 0) {
+      return { field, supported: true, basis: 'CONTENT_CONFIRMED' as const, documents: hitting.map((c) => c.docType) };
+    }
+
+    /* Distinguish "we looked and it was not there" from "nobody looked".
+     *
+     * `TERM_ABSENT_IN_ALL_CANDIDATES` is a real, negative finding about the documents — it is only true when every
+     * eligible document was actually screened and the term was absent from each. When some (or all) of them were
+     * never screened, the honest answer is that the content is unknown: the input is unsupported, but for a
+     * reason that another run could remove. Reporting the two identically is how a screening gap turns into a
+     * phantom content gap that sends the operator hunting for a document they already have. */
+    const verdicts = eligible.map((c) => bundleCrossCheck.screening.get(`${c.fiscalYear}|${c.docType}`));
+    const unscanned = eligible.filter((c) => verdicts[eligible.indexOf(c)] === undefined);
+    if (unscanned.length > 0) {
+      return {
+        field,
+        supported: false,
+        basis: 'NOT_SCREENED' as const,
+        documents: eligible.map((c) => c.docType),
+        detail: `${unscanned.length}/${eligible.length} candidate(s) carry no screening verdict in the bundle`,
+      };
+    }
+    return { field, supported: false, basis: 'TERM_ABSENT_IN_ALL_CANDIDATES' as const, documents: eligible.map((c) => c.docType) };
   });
 
   const supported = perField.filter((f) => f.supported).map((f) => f.field);
@@ -477,6 +575,11 @@ const footprint = {
         byteCountsDiffering: bundleCrossCheck.byteMismatches,
         slotsRecordedAbsentInBundle: bundleCrossCheck.absentInBundle.size,
         acquiredButNotInBundle: bundleCrossCheck.acquiredButNotInBundle,
+        bundleIssuer: bundleCrossCheck.bundleIssuer ?? null,
+        manifestRecordsInFile: bundleCrossCheck.recordsInFile,
+        manifestRecordsForIssuer: bundleCrossCheck.recordsForIssuer,
+        duplicateSlots: bundleCrossCheck.duplicateSlots,
+        slotsWithoutScreeningVerdict: bundleCrossCheck.unscreened.size,
       }
     : null,
   documents: references.map((r) => {
@@ -524,6 +627,12 @@ for (const d of footprint.documents) {
 
 if (bundleCrossCheck.supplied) {
   console.log(`\n  Bundle cross-check (${bundleArg}):`);
+  console.log(
+    `    bundle issuer                     : ${bundleCrossCheck.bundleIssuer ?? '(undeclared)'}` +
+      (bundleCrossCheck.recordsInFile > 0
+        ? ` — ${bundleCrossCheck.recordsForIssuer} of ${bundleCrossCheck.recordsInFile} manifest records belong to it`
+        : ''),
+  );
   console.log(`    digests matching the bytes on disk : ${bundleCrossCheck.digestMatches}`);
   console.log(`    digests DIFFERING                  : ${bundleCrossCheck.digestMismatches.length}`);
   for (const m of bundleCrossCheck.digestMismatches) console.log(`      ${m}`);
@@ -532,6 +641,12 @@ if (bundleCrossCheck.supplied) {
   /* Slots the bundle itself records as missing. Agreeing absences are not a discrepancy and must not be
    * reported as one — that was the defect this line exists to prevent. */
   console.log(`    slots bundle records as missing (agreed, not a mismatch) : ${bundleCrossCheck.absentInBundle.size}`);
+  if (bundleCrossCheck.duplicateSlots > 0) {
+    console.log(`    DUPLICATE SLOTS within this issuer (later verdict replaced an earlier one) : ${bundleCrossCheck.duplicateSlots}`);
+  }
+  if (bundleCrossCheck.unscreened.size > 0) {
+    console.log(`    slots with no screening verdict (content unknown, NOT "term absent") : ${bundleCrossCheck.unscreened.size}`);
+  }
   if (bundleCrossCheck.acquiredButNotInBundle.length > 0) {
     console.log(`    ACQUIRED BUT NOT IN THE BUNDLE : ${bundleCrossCheck.acquiredButNotInBundle.length}`);
     for (const m of bundleCrossCheck.acquiredButNotInBundle) console.log(`      ${m}`);
@@ -557,9 +672,23 @@ const contentGaps = coverage.flatMap((row) =>
     .map((f: { field: string }) => `${row.fiscalYear} ${f.field}`),
 );
 if (contentGaps.length > 0) {
-  console.log('\n  CONTENT GAPS — a document of an accepted kind exists, but the term is absent from every one of them:');
+  console.log('\n  CONTENT GAPS — a document of an accepted kind exists and was screened, but the term is absent from every one of them:');
   for (const gap of contentGaps) console.log(`    ${gap}`);
   console.log('    → these inputs cannot be extracted for that year without another document');
+}
+
+/* Weaker than a content gap, and deliberately reported separately: the documents may well contain the term, but
+ * nothing in the bundle says so. Filing these under CONTENT GAPS would send the operator looking for another
+ * filing when what is missing is a screening pass over documents already held. */
+const screeningGaps = coverage.flatMap((row) =>
+  row.perField
+    .filter((f: { basis: string }) => f.basis === 'NOT_SCREENED')
+    .map((f: { field: string }) => `${row.fiscalYear} ${f.field}`),
+);
+if (screeningGaps.length > 0) {
+  console.log('\n  SCREENING GAPS — no verdict in the bundle, so content is UNKNOWN (not absent):');
+  for (const gap of screeningGaps) console.log(`    ${gap}`);
+  console.log('    → re-run the packer over these documents and pass the refreshed bundle to settle them');
 }
 
 if (findings.length > 0) {

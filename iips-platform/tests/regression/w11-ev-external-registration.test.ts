@@ -288,6 +288,7 @@ test('W11-EV — content screening overrides kind-level coverage, and a term abs
           financial_year: fy,
           doc_type: kind,
           pdf_screening: {
+            screened: true,
             hits: {
               revpar: { matched: true },
               revpar_growth: { matched: growthPresent },
@@ -354,7 +355,11 @@ test('W11-EV — a slot the bundle records as missing (empty sha256) is an agree
       for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
         // FY2024-25 RESULTS_RELEASE is the absent slot: empty strings, exactly as the acquisition tool writes it.
         registerRows.push({ financial_year: fy, doc_type: kind, sha256: 'a'.repeat(64), byte_length: '3000' });
-        records.push({ financial_year: fy, doc_type: kind, pdf_screening: { hits: { revpar: { matched: true } } } });
+        records.push({
+          financial_year: fy,
+          doc_type: kind,
+          pdf_screening: { screened: true, hits: { revpar: { matched: true } } },
+        });
       }
       registerRows.push({ financial_year: fy, doc_type: 'RESULTS_RELEASE', sha256: '', byte_length: '' });
       records.push({ financial_year: fy, doc_type: 'RESULTS_RELEASE', pdf_screening: { screened: false, reason: 'no_local_pdf', hits: {} } });
@@ -402,5 +407,114 @@ test('W11-EV — a slot the bundle says is missing but which has bytes on disk i
     tree.cleanup();
     rmSync(bundlePath, { force: true });
     rmSync(registerPath('GHOSTCO'), { force: true });
+  }
+});
+
+/**
+ * `manifest_slice.records` is the whole opportunity set — every candidate × every slot — not an issuer slice.
+ * Keying it by `${financial_year}|${doc_type}` let the LAST candidate in the file decide every other candidate's
+ * screening verdict. Measured against CHALET's real bundle: Chalet's FY2025-26 INVESTOR_PRESENTATION was screened
+ * and matched `revpar`, `revpar_growth` and `occupancy`, yet all three were reported
+ * `TERM_ABSENT_IN_ALL_CANDIDATES` because an unscreened record from a later candidate overwrote it.
+ */
+test('W11-EV — screening is read only from the issuer being registered, never from a later candidate', () => {
+  const tree = fourYearTree('SCOPECO');
+  const bundlePath = join(tmpdir(), `w11ev-scope-${process.pid}.json`);
+  try {
+    const registerRows: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        registerRows.push({ candidate_key: 'SCOPECO', financial_year: fy, doc_type: kind, sha256: 'a'.repeat(64), byte_length: '3000' });
+      }
+    }
+    const records: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        // Our issuer WAS screened and the terms ARE present.
+        records.push({
+          candidate_key: 'SCOPECO',
+          financial_year: fy,
+          doc_type: kind,
+          pdf_screening: { screened: true, hits: { revpar: { matched: true }, revpar_growth: { matched: true }, occupancy: { matched: true } } },
+        });
+        // A later candidate in the same file, never screened — must not speak for us.
+        records.push({
+          candidate_key: 'LATERCO',
+          financial_year: fy,
+          doc_type: kind,
+          pdf_screening: { screened: false, reason: 'no_local_pdf', hits: {} },
+        });
+      }
+    }
+    writeFileSync(bundlePath, JSON.stringify({ issuer: 'SCOPECO', register_rows: registerRows, manifest_slice: { records } }), 'utf8');
+
+    const { stdout } = run(tree.root, 'SCOPECO', ['--bundle', bundlePath]);
+    assert.match(stdout, /8 of 16 manifest records belong to it/);
+    // Every year must be fully content-confirmed: the later unscreened candidate must be invisible to us.
+    assert.ok(!/TERM_ABSENT_IN_ALL_CANDIDATES/.test(stdout), 'another issuer\'s unscreened record must never become our verdict');
+    for (const fy of FOUR_YEARS) {
+      assert.ok(new RegExp(`${fy}\\s+8/8 inputs`).test(stdout), `${fy} must be fully content-confirmed, saw: ${stdout}`);
+    }
+
+    const footprint = JSON.parse(readFileSync(registerPath('SCOPECO'), 'utf8'));
+    assert.equal(footprint.bundleCrossCheck.manifestRecordsInFile, 16);
+    assert.equal(footprint.bundleCrossCheck.manifestRecordsForIssuer, 8);
+    assert.equal(footprint.bundleCrossCheck.slotsWithoutScreeningVerdict, 0);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('SCOPECO'), { force: true });
+  }
+});
+
+test('W11-EV — an unscreened slot is reported UNKNOWN, never as "term absent"', () => {
+  const tree = fourYearTree('BLINDCO');
+  const bundlePath = join(tmpdir(), `w11ev-blind-${process.pid}.json`);
+  try {
+    const registerRows: Array<Record<string, unknown>> = [];
+    const records: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        registerRows.push({ financial_year: fy, doc_type: kind, sha256: 'a'.repeat(64), byte_length: '3000' });
+        // The packer could not read these PDFs, so it made no claim about their content.
+        records.push({ financial_year: fy, doc_type: kind, pdf_screening: { screened: false, reason: 'no_local_pdf', hits: {} } });
+      }
+    }
+    writeFileSync(bundlePath, JSON.stringify({ register_rows: registerRows, manifest_slice: { records } }), 'utf8');
+
+    const { stdout } = run(tree.root, 'BLINDCO', ['--bundle', bundlePath]);
+    assert.match(stdout, /SCREENING GAPS — no verdict in the bundle, so content is UNKNOWN/);
+    assert.ok(
+      !/CONTENT GAPS/.test(stdout),
+      'an unscreened document is not evidence that the term is absent — filing it under CONTENT GAPS sends the operator hunting for a document they already hold',
+    );
+    assert.match(stdout, /occupancy \(NOT_SCREENED\)/);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('BLINDCO'), { force: true });
+  }
+});
+
+test('W11-EV — a bundle for a different issuer is refused, not silently cross-checked', () => {
+  const tree = fourYearTree('WRONGCO');
+  const bundlePath = join(tmpdir(), `w11ev-wrong-${process.pid}.json`);
+  try {
+    writeFileSync(
+      bundlePath,
+      JSON.stringify({
+        issuer: 'SOMEONE_ELSE',
+        register_rows: [{ candidate_key: 'SOMEONE_ELSE', financial_year: 'FY2024-25', doc_type: 'ANNUAL_REPORT', sha256: 'a'.repeat(64), byte_length: '3000' }],
+        manifest_slice: { records: [] },
+      }),
+      'utf8',
+    );
+    const { stdout, code } = run(tree.root, 'WRONGCO', ['--bundle', bundlePath]);
+    assert.match(stdout, /REFUSED — .* is SOMEONE_ELSE, but WRONGCO is being registered/);
+    assert.notEqual(code, 0);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('WRONGCO'), { force: true });
   }
 });
