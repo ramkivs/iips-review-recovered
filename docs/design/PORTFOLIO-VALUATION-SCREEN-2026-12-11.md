@@ -3,14 +3,24 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `PORTFOLIO-VALUATION-SCREEN-2026-12-11` |
+| **Revision** | **R2** — 2026-12-11 (UTC). Targeted revision after external design review. See the revision log below. |
 | **Date** | 2026-12-11 (UTC) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
 | **Branch** | `arena/89059f91-iips-review-recovered`, based on `c57fc3f9` |
-| **Status** | **DESIGN ONLY — FOR OWNER REVIEW. No code changes. No boundary amendments. No W06/W12/W13/W20 acceptance changes.** |
+| **Status** | **DESIGN ONLY — FOR OWNER REVIEW. No code changes. No boundary amendments. No W06/W12/W13/W20 acceptance changes.** R2 is **not** implementation approval; it answers the review and adds testable acceptance criteria. |
+
+## Revision log
+
+| Rev | Date | Change |
+|---|---|---|
+| R1 | 2026-12-11 | First issue. |
+| **R2** | 2026-12-11 | Targeted revision answering an external design review. Adds a continuation contract (§11), separates valuation status from quote/execution outcomes (§12), corrects the rate-limit arithmetic and records two unresolved evidence conflicts (§8.1, §8.6), fixes the `rowsByExchangeSource` contract omission (§4.3), adds the exchange containment prohibition (§5.2), strengthens gain/loss qualification (§5.4), adds the post-market five-way presentation (§7.2), corrects the ordinal row-identity defect (§4.3, G11), records the `averageBuyPrice` type/runtime mismatch (G12), and adds three independently testable acceptance criteria (A15–A17). |
+
+**What R2 does not do:** it does not resolve contradictory evidence. Where two records disagree, both are carried and marked (see §8.6 and §13).
 | **Requested by** | The owner, 2026-12-11: a daily-use screen that opens on the whole portfolio with market value, per-position freshness, weights, sector grouping, gain/loss against stored cost, and a total that is explicitly labelled partial when any active position is unvalued. |
 | **Owner scoping answers** | refresh = auto on open **and** a button · scope = full dashboard (value, freshness, weights, sector, gain/loss) · batching = **ship on the existing one-call-per-identity path now, design batching as the follow-on target** · depth = design + phased plan + test strategy |
 
-This document is a **proposal**. Every place where it would need to change a governance record, a certified contract, a vendor-spend posture, or an authority rule, it **stops and presents options** rather than deciding. Those points are collected in §11 as a numbered decision register (`DUV-1` … `DUV-10`).
+This document is a **proposal**. Every place where it would need to change a governance record, a certified contract, a vendor-spend posture, or an authority rule, it **stops and presents options** rather than deciding. Those points are collected in §14 as a numbered decision register (`DUV-1` … `DUV-13`).
 
 ---
 
@@ -30,7 +40,7 @@ One screen, reachable from global navigation, that answers "what is my portfolio
 
 | # | Criterion |
 |---|---|
-| A1 | Opening the screen performs exactly one valuation read for the default portfolio and renders every active holding, with no script, no file, and no operator step. |
+| A1 | Opening the screen performs exactly one valuation read for the default portfolio and renders every active holding, with no script, no file, and no operator step. **Default selection is defined in `DUV-11`** (R2): the route requires a `portfolioId`, so the screen resolves it from `/api/user-portfolios`, names the portfolio on screen, and allows switching. |
 | A2 | Every active holding carries exactly one status from the closed W13 vocabulary — never a blank, never a guess. |
 | A3 | Every valued holding shows: observed market value, the LTP it came from, the observation instant, and an IRR freshness badge. A `STALE` or `UNAVAILABLE` observation is **never** rendered as a current price. |
 | A4 | The portfolio total is shown **with an explicit partial marker** whenever at least one active holding is unvalued, and the count of unvalued active holdings is stated numerically beside it. |
@@ -44,6 +54,9 @@ One screen, reachable from global navigation, that answers "what is my portfolio
 | A12 | No provider token, daemon URL, trace id, or raw vendor payload reaches the browser. |
 | A13 | At 200 active holdings the screen remains usable and truthful: it either completes, or completes a labelled prefix and offers to continue. |
 | A14 | `npm run typecheck`, `npm test`, `npm run build` and the browser-bundle verifier pass; the W18 route inventory stays in lock-step with `App.tsx`. |
+| **A15** | **Continuation is revision-safe.** A continuation request is addressed by a **revision-scoped, ordinal-free holding key**; it may never attach a prior read's valuation to a different holding. No cross-revision reuse is possible. Proven by test, not by inspection — see §11. |
+| **A16** | **Rate-limit safety is evidenced, not assumed.** The system counts *attempted*, *served*, *refused* and *not-attempted* identities separately and never presents an unverified cap as a capacity. Proven by test against the boundary, and by the Phase 4 measurement — see §8.6. |
+| **A17** | **Valuation status, quote outcome and execution status are three separate fields**, drawn from three separate closed vocabularies, and no UI copy collapses them into one word — see §12. |
 
 ### 1.3 Non-goals (explicit)
 
@@ -145,8 +158,8 @@ Reusable presentation primitives: `components/data/DataComponents.tsx` (`MetricC
 |---|---|
 | `W12-METHODOLOGY-OWNER-DECISION-RECORD-2026-12-08` | D1 denominator = full eligible population, missing/stale never excluded. D2 **no stale concession**. D3 both weightings published side by side, no silent switch. No numeric parameter set. |
 | `W12-ACTUAL-DATA-COVERAGE-ASSESSMENT-2026-12-06` | 65 active / 0 inactive (rev 4/5). Roster qualification **1/65**. Stored active total **₹479,438.10** (revision fact, never a coverage claim). Zeros fabricated: 0. Mixed currencies: false. All INR. `providerQualification = SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` (static). |
-| `W12-VALUATION-METHODOLOGY-TECHNICAL-DESIGN-2026-11-23` §10–§13 | Section K reconciliation: gross exposure is `|qty|×ltp`, unrounded; rounding is presentation-only; `C`/`t` alignment unselected; W12/W13/W20/IPD responsibility split. |
-| `docs/snapshot-to-live-runbooks/05-W06.md` §9 | Pacing 20 identities (40 vendor calls) / 60 000 ms still drew refusals: 28 served, 37 refused of 65. A refusal consumes the allowance it was refused on. **Pacing is not the fix.** |
+| `W12-VALUATION-METHODOLOGY-TECHNICAL-DESIGN-2026-11-23` §10–§13 | Section K reconciliation: gross exposure is `\|qty\|×ltp`, unrounded; rounding is presentation-only; `C`/`t` alignment unselected; W12/W13/W20/IPD responsibility split. |
+| `docs/snapshot-to-live-runbooks/05-W06.md` §9 | Pacing 20 identities (40 vendor calls) / 60 000 ms still drew refusals: 28 served, and **35 or 37** refused of 65 — the runbook line says "35 of 65" while citing `contacts 1–28 served, 29–65 refused`, which is 37. See §13 Q1; this document quotes neither as fact. A refusal consumes the allowance it was refused on. **Pacing is not the fix.** |
 | `DHAN-D4-OWNER-DECISION-PROPOSAL-2026-11-23` §6 | Batching facts: vendor quote API and IPD's `buildQuoteRequestBody` support **multi-ID arrays per segment**; IPD `/v1/quotes` and IRR `POST /api/dhan/quotes` accept **1 security per request**; limiter 60/60 s. |
 | `docs/integration/W18-…-2026-12-05.md` + `src/app/w18SurfaceInventory.ts` | Every route in `App.tsx` must have a disposition entry; `w18SurfaceInventory.test.ts` **fails** the moment a route is added without one. |
 
@@ -195,6 +208,20 @@ At 200 active holdings the current per-identity path needs 400 IPD HTTP calls an
 ### G10 — Nothing renders "partial" at portfolio level
 
 `observedTotalIsPartial` exists in the report but no surface shows it. The requested screen's central honesty requirement (A4) has a data source and no presentation.
+
+### G11 — **No stable per-holding identifier exists** (found during R2 review)
+
+`G2HoldingView` (`userPortfolioContract.ts:325-349`) carries **no holding id**. Its identifying-adjacent fields are `symbol`, `companyId`, `isin`, `exchange`, `securityIdentity`, `sourceBroker`, `lineageDigest` — and none is guaranteed unique within a portfolio. Two lots of the same security are two rows with identical `symbol`/`companyId`/`isin`/`exchange` and can share `lineageDigest`.
+
+Consequence: any "holding key" the screen invents is **positional**. R1's envelope used `rowId: "holding:DHAN_PORTFOLIO:0031"` and `holdingIndex: 30` as if it were an identity. An ordinal is exactly what changes when a revision inserts, removes or reorders a row, so a continuation keyed on it can silently attach revision *N*'s valuation to a *different* holding at revision *N+1*.
+
+This is a defect in the R1 document, not in the code. §11 replaces the key with a **composed, revision-scoped key** and states plainly what it can and cannot guarantee.
+
+### G12 — `averageBuyPrice` is declared mandatory but validated as optional (found during R2 review)
+
+`G2HoldingView.averageBuyPrice` is `readonly averageBuyPrice: number` (`userPortfolioContract.ts:332`), while the request validator uses `isOptionalNumber` for the same field (`:539`), so **absent is reachable at runtime** and the declared type does not admit it.
+
+A consumer that trusts the type will never test for absence, and `undefined` flowing into arithmetic yields `NaN` — which, if rendered, is neither a value nor an honest `null`. R1's §5.4 guard is therefore correct but **must be implemented as a runtime check, never as a type-level one**. The contract itself is inconsistent and should be reconciled by its owner; that reconciliation is outside this design (see §13, Q5).
 
 ---
 
@@ -260,16 +287,33 @@ It does **not** modify `positionValuation.ts`, does not import `w20MonetaryCover
   ],
   "identitySources": { "rosterLabel": "…", "rosterDataClass": "SYNTHETIC_FIXTURE",
                        "rosterVersion": "…", "issuerCount": 0, "securityCount": 0 },
+  // R2: the aggregate that §5.2 and R3 both cite as the control for risk R3. It was named in
+  // prose and missing from the contract. Every row's exchangeSource must appear here exactly once.
+  "rowsByExchangeSource": [
+    { "exchangeSource": "GOVERNED_LISTING",   "authoritative": true,  "rows": 1,  "valued": 1 },
+    { "exchangeSource": "STORED_HOLDING_ROW", "authoritative": false, "rows": 64, "valued": 27 },
+    { "exchangeSource": "UNRESOLVED",         "authoritative": false, "rows": 0,  "valued": 0 }
+  ],
   "providerQualification": "SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED",
   "read": {
     "transportConfigured": true, "rateLimited": true,
+    "concurrency": 4,
+    // R2: the three counts are kept apart. "Attempted" is what cost the user; "served" is what
+    // produced a value; "notAttempted" is what the boundary refused to send at all.
     "quoteCallsAttempted": 50, "freshnessCallsAttempted": 50,
-    "concurrency": 4, "windowPlan": { "identitiesThisRead": 25, "identitiesRemaining": 40 }
+    "identitiesAttempted": 25, "identitiesServed": 18,
+    "identitiesRefused": 3, "identitiesNotAttempted": 4,
+    "windowPlan": { "identitiesThisRead": 25, "identitiesRemaining": 40 },
+    // R2: the continuation handle. See §11 — revision-scoped, ordinal-free, opaque to the browser.
+    "continuation": { "available": true, "token": "opaque…", "issuedForRevision": 5,
+                      "expiresAt": "…" }
   },
   "rows": [
     {
-      "rowId": "holding:DHAN_PORTFOLIO:0031",
-      "holdingIndex": 30,
+      // R2: NOT a holding id and never presented as one. It is `holdingKey` = a revision-scoped,
+      // composed key. `ordinal` is carried SEPARATELY and labelled as positional. See G11 and §11.
+      "holdingKey": "r5:sha256:6f1c…",        // revision 5 + composed fingerprint of the row
+      "ordinal": 30,                           // POSITIONAL. Changes when the revision changes.
       "symbol": "INFY", "companyId": "EQ_INFY_IN",
       "quantity": 10,
       "stored": { "currentPrice": 1096.40, "marketValue": 10964.00, "weightPct": 2.29,
@@ -281,25 +325,43 @@ It does **not** modify `positionValuation.ts`, does not import `w20MonetaryCover
         "sector": "IT_SERVICES"                    // or UNCLASSIFIED
       },
       "valuation": {
-        "status": "VALUED",
-        "observedMarketValue": 11836.00,
+        // R2: THREE INDEPENDENT DIMENSIONS. See §12. Exactly one valuation status (closed W13 set),
+        // exactly one quote outcome (closed boundary set), exactly one execution status.
+        "status": "NOT_VALUED_UNAVAILABLE",
+        "observedMarketValue": null,
         "currency": "INR",
-        "ltp": 1183.60,
-        "observation": { "asOf": "…", "receivedAt": "…", "freshnessVerdict": "GOOD",
+        "ltp": null,
+        "observation": { "asOf": "…", "receivedAt": "…", "freshnessVerdict": "UNAVAILABLE",
                          "sourceClassification": "…", "lineageHash": "…" },
-        "freshness": "SNAPSHOT",                   // IRR vocabulary; never "LIVE"
-        "storedDivergence": 872.00,
+        "freshness": "UNAVAILABLE",              // IRR vocabulary; never "LIVE"
+        "storedDivergence": null,
         "readError": null
       },
-      "weight": { "storedPct": 2.29, "observedShareOfValuedPct": 2.87, "basis": "OF_VALUED_SUBTOTAL" },
-      "gainLoss": { "costBasis": 10501.00, "amount": 1335.00, "pct": 12.71,
-                    "basis": "BROKER_STORED_AVERAGE_BUY_PRICE" }
+      "quote": { "outcome": "UNAVAILABLE", "failureCode": "RATE_LIMITED", "notAttempted": false },
+      "execution": { "status": "ATTEMPTED_AND_REFUSED" },
+      "weight": { "storedPct": 2.29, "observedShareOfValuedPct": null, "basis": "OF_VALUED_SUBTOTAL" },
+      "gainLoss": { "costBasis": null, "amount": null, "pct": null,
+                    "basis": "BROKER_STORED_AVERAGE_BUY_PRICE",
+                    "exclusion": "COST_BASIS_MISSING" }
     }
   ]
 }
 ```
 
 Every field the browser can misinterpret is either paired with its basis or absent. There is no field named `total` without an adjacent `partial`; there is no `0` anywhere that means "unknown".
+
+### 4.3.1 The three dimensions are not interchangeable (R2)
+
+`notAttempted: true` is **not** a valuation status, and `RATE_LIMITED` is **not** one either. Both live on the quote-consumption entry (`quoteConsumptionBoundary.ts:260, :738`), separate from the closed `PositionValuationStatus` union (`positionValuation.ts:60-69`). R1's rule H9 described a "not attempted *row*", which conflated a presentation state with a vocabulary member. §12 fixes the model; Appendix C gives the exhaustive mapping.
+
+### 4.3.2 `holdingKey` semantics — what it does and does not guarantee (R2)
+
+`holdingKey` is computed as `r<revision>:sha256(<canonical serialisation of every identifying field the view carries>)`, using `symbol`, `companyId`, `isin`, `exchange`, `securityIdentity`, `sourceBroker`, `lineageDigest`, `quantity` and `averageBuyPrice`.
+
+- **Guarantees:** the key is **revision-scoped** (the revision is a prefix, so keys from two revisions never compare equal) and **ordinal-free** (reordering rows does not change any key).
+- **Does not guarantee:** uniqueness across lots. Two lots of the same security with identical quantity, cost basis and lineage produce the *same* key. This is **detected, not assumed away**: the server computes keys first and, on collision, appends a `lotDisambiguator` derived from the row's ordinal **within that revision**. Because the revision is part of the key, an ordinal used *inside one revision* is stable for that revision; it can never link across revisions.
+- **Never exposed as an identity.** The browser receives the key as an opaque continuation handle and the `ordinal` as a separate, labelled positional field. No UI copy calls either one "holding id".
+
 
 ### 4.4 New browser feature — `features/portfolio-valuation/`
 
@@ -370,6 +432,22 @@ That is a real capability increase, and it is exactly the kind of thing that sho
 
 Rung 2 is what makes the screen useful today; it must be **labelled on every row it applies to**, counted in the envelope (`rowsByExchangeSource`), and disclosed in a banner: "37 of 65 rows were quoted using the exchange stored on the broker row. That exchange is not a governed listing resolution." With `DUV-2` = "governed only", the screen would show 1 valued row — honest, and useless.
 
+#### 5.2.1 Containment — the five prohibitions (R2, mandatory)
+
+Rung 2 is a **presentation-only concession**. It is acceptable *only* under all five of the following, and each is an acceptance requirement, not a note:
+
+| # | Prohibition |
+|---|---|
+| **C1** | Rung 2 is permitted **exclusively** for this read-only screen's valuation read. |
+| **C2** | It does **not** modify W13 identity resolution. `w13W06IdentityHandoff` keeps refusing non-W06 exchange; that rule is untouched. |
+| **C3** | A rung-2 segment may **not** be consumed as governed identity evidence, by this screen or by anything downstream of it. |
+| **C4** | It may **not** influence W06, W12, W13 or W20 acceptance in any way. A valuation produced from a stored-row exchange is not evidence for any of those work items. |
+| **C5** | Every valuation retains its `exchangeSource` classification end to end — through the envelope, the presentation, any continuation, and any export. There is no code path that drops it. |
+
+The distinction must survive **in the response contract**, not only in presentation: `rowsByExchangeSource` is a required envelope member (§4.3), and `exchangeSource` is a required per-row member. A missing or unrecognised value is a contract error, never a default.
+
+**If any of C1–C5 cannot be enforced by test, rung 2 must be withdrawn and `DUV-2` becomes "(a) governed only"** — accepting 1 of 65 valued as the honest result. Containment is not optional for the feature to exist.
+
 ### 5.3 Sector (`DUV-5`)
 
 - Join: `issuerId → roster.issuers[].sector`, built once per request into a `Map`. No per-row search, no `MAX_RESULTS` truncation.
@@ -388,6 +466,23 @@ Alternatives for the owner: (A) no gain/loss at all — the strictest reading, s
 
 Guard: `averageBuyPrice` of `0`, negative, or absent → `gainLoss: null` with reason `COST_BASIS_MISSING`. `quantity × averageBuyPrice = 0` is **not** a 100% gain.
 
+#### 5.4.1 What Option B does *not* establish (R2)
+
+`BROKER_STORED_AVERAGE_BUY_PRICE` labels the source of a number. It does **not** make that number a cost of acquisition, and the following limitations survive the label. Each is an explicit acceptance requirement.
+
+| # | Limitation | Required behaviour |
+|---|---|---|
+| **GL1** | **Corporate actions.** A stored average may predate a split, bonus, merger or demerger. Nothing in the row records whether it does. | The gain/loss column carries a standing caption that the basis is unadjusted for corporate actions. No per-row inference is attempted. |
+| **GL2** | **Multiple lots.** A broker average may be weighted across lots the screen cannot see, so the per-row figure looks exact and is not. | Caption states the basis is the broker's aggregate for the row, not a lot-level cost. |
+| **GL3** | **Charges and transaction costs** — brokerage, STT, stamp duty, GST — are **not** in the basis. | Caption states the figure excludes transaction costs, so it is an indicative difference, not a net return. |
+| **GL4** | **Non-positive or non-finite quantity** (short positions, data faults). A negative quantity flips the sign of the difference and reads as a plausible gain. | `quantity <= 0` or non-finite → `gainLoss: null`, `exclusion: POSITION_QUANTITY_NOT_POSITIVE`. Never computed. |
+| **GL5** | **Vocabulary.** The figure must never be labelled "realised", "unrealised", "return", "profit", "P&L", or "cost basis for tax". | The only permitted labels are the neutral pair *"difference vs stored average buy price"* and the basis string itself. Enforced by a presentation test that greps the rendered copy. |
+| **GL6** | **Missing vs zero.** A zero basis excused as "missing" hides a real 100% gain; a zero displayed as a basis invents a division by zero. | Two distinct reasons: `COST_BASIS_MISSING` (absent/null/NaN) and `COST_BASIS_ZERO` (present and `0`). Never merged. |
+| **GL7** | **Aggregate honesty.** An aggregate over `VALUED` rows from a partial portfolio is not "portfolio gain". | `aggregate.total` is `null` whenever `unvaluedActive > 0`; `partial: true`, `excludedRows` counted, and the basis string repeated on the aggregate. |
+| **GL8** | **Runtime, not type-level.** `averageBuyPrice` is declared non-optional but validated as optional (G12). | The guard is a runtime check on the value, with an explicit test for the absent case. Code must not rely on the declared type to rule absence out. |
+
+Option B remains defensible for a personal-use screen **only with GL1–GL8 in force**. If the caption cannot be shown without overwhelming the table, the fallback is `DUV-4` option (a) — no gain/loss at all — not a quieter caption.
+
 ### 5.5 Weights (`DUV-6`)
 
 Three weights exist and they answer different questions:
@@ -399,6 +494,10 @@ Three weights exist and they answer different questions:
 | `observedShareOfStoredPct` | `observedMarketValue / storedActiveMarketValue` | Labelled reference; mixes an observed numerator with a stored denominator, so it is a diagnostic, not a weight. |
 
 Recommendation: display stored weight as the primary (it is complete and honest), display `observedShareOfValuedPct` as a secondary column with its basis in the header. W12 D3 already requires both weightings side by side with no silent switch — this satisfies it.
+
+**Mixed currencies (`DUV-12`, R2).** When `mixedCurrencies: true`, a share of the valued subtotal would divide values in different currencies — a number with no meaning and no exchange rate behind it. All `observedShareOfValuedPct` values become `null`; `storedPct` (IPD's own, already per-currency-consistent) remains. No cross-currency percentage is ever displayed.
+
+**Precision (`DUV-13`, R2).** `positionValuation.ts:352` rounds each position to 2 dp (`round2`) and `:374` sums **already-rounded** values. The screen must therefore aggregate from the rounded per-row figures, so the total equals the column the user can add up. Aggregating unrounded and rounding once would produce a total that disagrees with its own visible rows — a reconciliation failure a reviewer would rightly treat as a defect. Any W12 comparison must use the same basis.
 
 ---
 
@@ -412,11 +511,11 @@ These are testable assertions, not prose.
 | H2 | A total is accompanied by `partial` iff `unvaluedActive > 0`. There is no code path that renders a total without its partial state. |
 | H3 | `mixedCurrencies: true` → the single total is `null` and the UI shows per-currency blocks. No FX rate is invented, implied or displayed. |
 | H4 | `NOT_VALUED_STALE` renders a stale badge and **no value**. D2 grants no stale concession; the screen does not invent one by showing yesterday's close as today's price. |
-| H5 | Freshness is IRR's vocabulary (`SNAPSHOT | STALE | UNAVAILABLE`). `LIVE` is never produced, never inferred from "the call succeeded". |
+| H5 | Freshness is IRR's vocabulary (`SNAPSHOT \| STALE \| UNAVAILABLE`). `LIVE` is never produced, never inferred from "the call succeeded". |
 | H6 | `storedActiveMarketValue` is always labelled "stored (revision fact)" and never called a valuation or a coverage denominator without the word "reference". |
 | H7 | `observedCoverageOfStoredPct` renders with the literal word **reference**, because the W12 assessment forbids citing it as coverage. |
 | H8 | `providerQualification` renders verbatim, including `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED`. |
-| H9 | A `RATE_LIMITED` / `notAttempted` row renders as "not attempted", distinct from "unavailable" and from "no observation exists". Three different facts, three different words. |
+| H9 | **(R2)** "Not attempted" is an **execution** fact, not a valuation status. A row whose execution status is `NOT_ATTEMPTED` also carries a valuation status (`NOT_VALUED_UNKNOWN` — no observation exists — because nothing was asked). The screen must render the *reason* it was not attempted (budget) **and** the valuation status, as two separate statements, never as one merged word. See §12 and Appendix C. |
 | H10 | The revision (`portfolioId` + `revision` + `provenanceDigest`) renders on the screen. If a refresh returns a different revision, the UI **discards** the mix, states the change, and re-renders from the new read. |
 | H11 | A refresh failure leaves the previous result on screen, visibly marked "as of <earlier time>", or replaces it with an error state — never with an empty table implying an empty portfolio. |
 | H12 | `readAt` (IRR read instant) and `observation.asOf` (provider instant) are shown as two different things. Neither is called "now". |
@@ -436,16 +535,16 @@ Every state has a defined render. `S0`–`S6` are load/lifecycle; `S7`–`S15` a
 | S3 | **Owner context unavailable (503)** | binding carrier absent/invalid | `UnavailableState`: "The application's owner context is not established, so no portfolio data was read." No retry loop. |
 | S4 | **IPD unreachable (503)** | IPC failure | "Portfolio data unavailable" naming the surface; the stored facts already held may render, marked as such. |
 | S5 | **Market-data transport unconfigured** | `transportConfigured: false` | Every row `UNAVAILABLE`/`NOT_CONFIGURED`; banner explains no request was attempted; the stored columns are still shown. Not an error state — a configuration state. |
-| S6 | **Rate limited (partial window)** | `rateLimited: true` | Valued rows render; `notAttempted` rows render "not attempted (request budget)"; banner states how many were attempted and offers **Continue valuation** (§7.1). |
+| S6 | **Rate limited (partial window)** | `rateLimited: true` | Valued rows render; `NOT_ATTEMPTED` execution rows render "not attempted (request budget)" **alongside their valuation status** (§12); banner states attempted / served / refused / not-attempted as four separate counts and offers **Continue valuation** (§11). |
 | S7 | **Partial valuation** | `unvaluedActive > 0` | Total shown with `PARTIAL` marker + "37 of 65 active holdings are unvalued"; a compact reason breakdown (stale / unavailable / unknown / unresolved / unreadable). |
 | S8 | **Complete valuation** | `unvaluedActive === 0` | Total without partial marker; W17 mode may become `ACTUAL`. |
 | S9 | **Mixed currency** | `mixedCurrencies: true` | No single total; per-currency blocks; a notice that no FX rate exists. |
 | S10 | **Nothing valued** | `valued === 0` | No total at all (not `₹0`); explicit "No active holding could be valued" plus per-row reasons. |
 | S11 | **All inactive** | `active === 0` | W17 → `REFERENCE`; stored facts shown; "This revision holds no active positions." |
-| S12 | **Post-close staleness** | mass `NOT_VALUED_STALE`, `ageSeconds` far above 900 | Banner: quotes are from the last session; IPD's D01 threshold is 900 s wall-clock with no session calendar configured, so post-close observations classify `STALE` as a **clock-basis artefact**, not illiquidity. Values suppressed per H4. |
+| S12 | **Post-close staleness** | mass `NOT_VALUED_STALE`, `ageSeconds` far above 900 | Not a bare banner (R2). Rows render as **P2** of §7.2: *"last observed <instant> — not eligible for current valuation"*, visually distinct, excluded from every total, with the banner still stating that D01's 900 s threshold is wall-clock with no session calendar, so post-close `STALE` is a **clock-basis artefact**, not illiquidity. H4 is unchanged: nothing is promoted into current valuation. |
 | S13 | **Revision drift** | `revision` changed between reads | Discard merged view, reload, notice "Portfolio revision changed from 4 to 5; the view was reloaded." |
 | S14 | **Refresh error with prior result** | network/transport failure mid-refresh | Prior result retained with "as of <time>" + error banner (H11). |
-| S15 | **Scale: 200 holdings, prefix completed** | window plan exhausted | "Valued 25 of 200. 175 remain. [Continue]" — with the arithmetic from §9 shown to the user in one sentence, so the wait is explained rather than mysterious. |
+| S15 | **Scale: 200 holdings, prefix completed** | window plan exhausted | "Valued <n> of 200, 175 remain. [Continue]" — where `<n>` is the *actual served count of this read*, never a planned or promised number. The arithmetic from §8 is shown to the user in one sentence (attempted / served / refused / not attempted, four separate counts), so the wait is explained rather than mysterious, and no unverified capacity figure is presented as a guarantee. |
 | S16 | **Manual portfolio** | every row `MANUAL_PERSONAL_ENTRY` | Whole-screen notice: manual entries carry no governed security identity, so they cannot be quoted. Values shown as `null`. |
 
 ### 7.1 The auto-on-open + button refresh model
@@ -456,6 +555,31 @@ Owner's decision: auto-refresh on open, then a button.
 - The button re-issues the same read. It does **not** force a vendor refresh: IPD's cache decides. Re-opening within 900 s costs **zero** vendor calls because IPD returns `SKIPPED_FRESH` for every scope. There is no `forceRefresh` on the quote path and none should be invented (`DUV-7`).
 - The button is disabled while a read is in flight, with the elapsed time visible after 3 s so a slow window is not mistaken for a hang.
 - Auto-refresh is a **spend** decision at 200 holdings. §9 gives the arithmetic; `DUV-8` records the alternative (stored-only on open, valued only on explicit click).
+
+### 7.2 Post-market presentation — five distinct facts (R2)
+
+**The problem this section fixes.** R1 answered the post-close case (S12) with a banner explaining a clock-basis artefact. That is an *explanation*, not a design. A screen whose whole purpose is daily use and which is empty every evening has failed A1 in practice, even while every individual rule is correct.
+
+**The constraint is unchanged:** H4 stands. A `NOT_VALUED_STALE` observation is **not** promoted into current valuation, and no stale concession is invented. What changes is that the screen stops collapsing five different facts into one "no value" cell.
+
+| # | Fact | Source field(s) | Render |
+|---|---|---|---|
+| **P1** | **Current qualified observation** | `status: VALUED`, `freshness: SNAPSHOT` | The value, with its instant. The only cell that reads as a current price. |
+| **P2** | **Last available observation, not eligible now** | `status: NOT_VALUED_STALE` + `observation.asOf`, `observation.ltp` | The value is shown **in a visually distinct, non-numeric-dominant form** — labelled *"last observed <instant> — not eligible for current valuation"* — and is **excluded from every total**. It is never formatted like a P1 value and never shares a column header with one. |
+| **P3** | **Observation unavailable** | `NOT_VALUED_UNAVAILABLE` | "Unavailable" + reason. No value at all. |
+| **P4** | **Not attempted** | `execution.status = NOT_ATTEMPTED` | "Not attempted (request budget)" + the valuation status. No value. Offers Continue. |
+| **P5** | **Stored portfolio value at the committed revision** | `stored.*` | Shown in its own always-visible block, labelled "stored (revision fact)". Never mixed into the observed column. |
+
+P2 is the substantive addition. It is renderable **today, with no methodology change**: `PositionValuationStatus` already distinguishes `NOT_VALUED_STALE` from `NOT_VALUED_UNAVAILABLE` and `NOT_VALUED_UNKNOWN`, and `observation.asOf` is already carried on the row.
+
+**Guard rails on P2, so it cannot become stale promotion:**
+
+- P2 values are **never** summed. `observedTotal` includes P1 only. A separate, separately-labelled `lastObservedReference` block may show the P2 population's coverage count — never as a portfolio total.
+- P2 requires a **non-null `observation.asOf`**. If the verdict is STALE but no instant is available, the row degrades to P3, because "last observed" without a time is not a fact.
+- P2 is **excluded from gain/loss** aggregation for the same reason it is excluded from totals.
+- A presentation test asserts that no P2 value reaches any total field, and that P1 and P2 cannot share a formatting class.
+
+This satisfies the review's point without weakening H4: the user sees last session's prices, clearly marked as last session's, and the total stays honest.
 
 ---
 
@@ -475,7 +599,25 @@ Let `N` = active, identity-resolved holdings; `D` = distinct canonical identitie
 | First read of a fresh process, warm cache | 0 vendor calls | 0 vendor calls |
 | Repeat read within 900 s | 0 vendor calls, 0 tokens | 0 vendor calls, 0 tokens |
 
-**The observed reality is worse than the budget.** W06 at 20 identities (40 vendor calls) per 60 000 ms still had **37 of 65 refused**, with `contacts 1–28 served`. So the binding constraint sits **below** IPD's 60/min limiter — it is vendor-side, per-run. Design consequence: never plan to 60 per window. Plan to **25 identities (50 calls) per window with headroom**, and treat refusals as an expected outcome that the UI must render honestly rather than an exception to retry.
+**The observed reality is worse than the budget, and the numbers do not reconcile.** W06 was paced at 20 identities per 60 000 ms window for 65 identities across four windows and the vendor **still refused** a large share. Two records disagree on how many:
+
+| Source | Refused | Served | Note |
+|---|---|---|---|
+| `04-w06-quote-freshness-measure.ps1` header, prose | **35 of 65** | — | "the vendor STILL refused 35 of 65 rows" |
+| Same header, detail | — | `contacts 1–28 served` | which arithmetically implies **37** refused (contacts 29–65) |
+
+**This conflict is unresolved in R2 and is carried forward as an open question (§13, Q1).** R1 asserted "37 of 65 refused" as fact; that figure is *derived* from the served range, not stated. Neither figure is verified in this checkout — the `STL-04-W06-20261211T092952Z` package is not present.
+
+What the evidence *does* support, without choosing a refusal count: the **first refusal was observed at contact 29**, because 1–28 were served. So the binding constraint sits **below** IPD's 60/min limiter and is vendor-side, per run.
+
+**Correction to R1's capacity claim.** R1 said "plan to 25 identities (50 calls) per window with headroom". That is wrong on two counts:
+
+1. A 25-identity cap sits **three identities below** the single observed refusal point (29), not one — R1's own "one identity of clearance" claim did not follow from its evidence.
+2. "Three below one observation from one run" is not headroom. It is a **proposal awaiting measurement**, with three identities of nominal margin and no repeated observation to support it.
+
+R2 therefore states **25 is an unverified operational proposal, not a capacity and not a safe limit.** It is retained as the default for `DUV-8` option (c) only because something must be chosen to ship, and it is to be replaced by the Phase 4 measurement. The screen must never present it to the user as a guarantee.
+
+**Also unresolved (§13, Q2): the vendor-call count per identity.** The W06 script states each identity costs **two** vendor calls — "one quote + one freshness" — and its own `boundary-respected` check asserts `calls == 2 × resolved`. R1's §8.5 instead lists freshness as cache-local and vendor-free. Both cannot be true, and the answer depends on whether IPD's `/v1/freshness` reads its own cache or re-queries the vendor — which IRR cannot determine alone. Until resolved, the "vendor budget tokens = N" row in the table above is **possibly understated by half**, and must be read as a lower bound.
 
 ### 8.2 Cache behaviour (IPD's, not IRR's)
 
@@ -510,10 +652,34 @@ Until all three exist, the honest thing is the interim window plan. **This is th
 | Roster load + join (65–200 rows) | 5–20 ms |
 | Per identity: IPD quote (cached) | 2–10 ms |
 | Per identity: IPD quote (vendor) | 100–600 ms, dominated by vendor |
-| Per identity: IPD freshness (always cache-local) | 2–8 ms |
+| Per identity: IPD freshness | 2–8 ms **if** cache-local — see §13 Q2; may be vendor-bound |
 | 65 identities, all cached, concurrency 4 | < 1 s |
 | 65 identities, all vendor, concurrency 4 | 3–10 s |
 | 200 identities, all vendor, 4 windows | > 4 min |
+
+### 8.6 Measurement protocol — how capacity stops being an assumption (R2)
+
+A16 requires that rate-limit safety be *evidenced*. The following is the protocol that replaces the R1 guess. It is deliberately a measurement plan, not a table of promises.
+
+**The five quantities must be counted separately and never combined into one "calls" number:**
+
+| # | Quantity | Where it comes from | Status in R2 |
+|---|---|---|---|
+| 1 | IPD HTTP request capacity | IPD's limiter, 60/60 s, concurrency 8, cache 256 | **Known** (IPD source, Appendix A) |
+| 2 | IPD rate-limit budget | the limiter's own accounting | **Known** |
+| 3 | Vendor request capacity | vendor allowance, documented 60/60 s | **Documented, unverified from IRR** |
+| 4 | Observed vendor refusal threshold | the identity at which the first refusal occurred | **One observation: contact 29.** Not repeated. |
+| 5 | Actual successful identities per window | served count in the run | **Conflicting: 30 or 28**, see §8.1 |
+
+**The screen's own counters (A16).** Each read must report `identitiesAttempted`, `identitiesServed`, `identitiesRefused`, `identitiesNotAttempted` as separate fields (§4.3). These are the data the Phase 4 shakeout records. A single "how many did we get" number is not acceptable, because it cannot distinguish "the vendor refused us" from "we chose not to ask".
+
+**How Q1 and Q2 get resolved — owner action, with the package:**
+
+1. Locate `STL-04-W06-20261211T092952Z` (or a re-run) and read the per-row outcomes, which are authoritative over both prose figures. That settles 35 vs 37.
+2. Re-run W06 at a **decreasing** identity count (20, 15, 12) and record the first refusal point each time. One run gives one point; capacity needs a distribution. **Do not raise `-IdentitiesPerWindow`** as a shortcut — pacing is to be left working.
+3. Determine from IPD whether `/v1/freshness` is served from cache (resolves Q2 and therefore whether the token budget is `N` or `2N`).
+
+Nothing in this protocol changes W06 methodology; it measures what W06 already records.
 
 ---
 
@@ -574,7 +740,7 @@ Effort is engineer-days for one engineer familiar with the repo; it excludes rev
 
 ### Phase 0 — Decisions (0.5 d, blocking)
 
-Owner answers `DUV-1` … `DUV-8`. Without `DUV-2` the screen has no exchange source; without `DUV-4` there is no gain/loss; without `DUV-8` there is no refresh policy. **No code is written before these are answered**, because three of them change the shape of the response envelope.
+Owner answers `DUV-1` … `DUV-13` (R2 adds `DUV-11`–`DUV-13`: default portfolio, mixed-currency weights, precision basis). Without `DUV-2` the screen has no exchange source; without `DUV-4` there is no gain/loss; without `DUV-8` there is no refresh policy; without `DUV-11` A1 has no entry point. **No code is written before these are answered**, because three of them change the shape of the response envelope.
 
 ### Phase 1 — Server composition, no UI (2–3 d) · depends on DUV-2, DUV-4
 
@@ -596,8 +762,8 @@ Owner answers `DUV-1` … `DUV-8`. Without `DUV-2` the screen has no exchange so
 
 ### Phase 3 — Daily-use polish (1–2 d)
 
-11. Window plan and the **Continue valuation** path (S6/S15) — the only thing that makes 200 holdings usable on the interim path.
-12. Revision-drift handling (S13), refresh-single-flight, elapsed indicator.
+11. Window plan and the **Continue valuation** path (S6/S15) — the only thing that makes 200 holdings usable on the interim path. **Builds to §11; the five A15 tests are its exit criteria.**
+12. Revision-drift handling (S13), refresh-single-flight, elapsed indicator. **Plus the three-dimension rendering of §12 and the P1–P5 post-market presentation of §7.2.**
 13. Per-portfolio panel on `/user-portfolios/:id`, feeding real coverage into `selectPortfolioMode` so that page stops being permanently `REFERENCE`.
 14. Accessibility: partial marker is text, not colour; table headers carry basis labels; screen-reader summary of the partial state.
 
@@ -605,6 +771,7 @@ Owner answers `DUV-1` … `DUV-8`. Without `DUV-2` the screen has no exchange so
 
 15. First real read against `DHAN_PORTFOLIO` rev 5. Record: how many valued, how many refused, elapsed, and whether the window plan behaved as designed.
 16. File the numbers in an evidence note. **No acceptance claim is made from a screen read**; the package remains the acceptance path.
+16a. **Run the §8.6 measurement protocol** — decreasing identity counts until the first refusal is found each time, and resolve Q1 and Q2. This is what converts the 25-identity proposal (A16) from an assumption into a measurement.
 
 ### Phase 5 — Batching (blocked on IPD; design only here, 3–5 d IRR side)
 
@@ -621,12 +788,123 @@ Phase 0 ──┬─> Phase 1 ──> Phase 2 ──> Phase 3 ──> Phase 4
           └─ DUV-2 exchange              └─ needs Phase 1 envelope stable
              DUV-4 cost basis
              DUV-8 refresh/spend
+             DUV-11 default portfolio
                                    IPD array route ──> Phase 5  (external)
 ```
 
 ---
 
-## 11. Decision register — reserved to the owner
+## 11. The continuation contract (R2 — A15)
+
+R1 treated `consumeQuotes` as though it provided a controlled, resumable window. **It does not.** Verified behaviour:
+
+- `rateLimited` is a **shared stop flag inside one batch** (`quoteConsumptionBoundary.ts:926`). On IPD's first `RATE_LIMITED`, it stops dispatching and every remaining entry is returned `RATE_LIMITED, notAttempted: true` (`:934-940`).
+- There is **no cursor, no cross-request state, and no notion of "previously attempted"**. Each call to `consumeQuotes` starts fresh.
+- The batch is **all-or-nothing in intent**: you pass the identities you want, and the boundary decides how many it will dispatch before refusing the rest.
+
+So a "Continue" button cannot ask the boundary to resume — it must **re-ask for a subset**. That is the contract below.
+
+### 11.1 What continuation actually is
+
+Continuation is **re-derivation of a subset**, not resumption of a suspended job:
+
+1. The server holds the read's identity list in the **same order** it used the first time.
+2. It records, per identity, one of `SERVED`, `REFUSED`, `NOT_ATTEMPTED`.
+3. A continuation request carries an **opaque token** that names (a) the portfolio revision, (b) the set of identities already `SERVED`, and (c) a signature binding it to the server's secret — not a client-supplied list, which would let a forged token cause an unsanctioned spend.
+4. The server re-asks `consumeQuotes` for the identities that were `REFUSED` or `NOT_ATTEMPTED **only**`. `SERVED` identities are **not** re-requested.
+
+### 11.2 The four conditions the review required, and their status
+
+| # | Condition | Status | Evidence / requirement |
+|---|---|---|---|
+| **CC1** | `SKIPPED_FRESH` returns enough to reconstruct the prior valuation | **DEMONSTRATED** | Cached reads return the same `asOf`/`receivedAt`/`evaluatedAt` (`dhanFreshnessRoutes.test.ts:160-164`); non-null `asOf` on cache hit (`DHAN-LIVE-MARKET-DATA-…-2026-11-11.md:471`); `toQuoteView` is total, "a served entry always carries a complete validated quote, so no field is defaulted, inferred or zero-filled" (`dhanMarketDataRoutes.ts:692-704`). A valuation is `quantity × entry.value`; both are available. |
+| **CC2** | The data remains bound to the same portfolio revision | **NOT ACHIEVABLE AT THE BOUNDARY — enforced above it** | `consumeQuotes` takes identities, not revisions; the quote request is `{companyId, securityId, exchangeSegment}` and carries no revision. Binding must be enforced in the composition layer by the revision-scoped `holdingKey` (§4.3.2) and by rejecting a token whose `issuedForRevision` differs from the portfolio's current revision. |
+| **CC3** | A repeated request cannot accidentally trigger another vendor call | **CONDITIONAL** | Inside the 900 s D01 window, a cache hit yields `SKIPPED_FRESH` and **no provider call**. Outside it, re-derivation **pays again**. R1's "free re-open" assumed the whole continuation completes within 900 s — an assumption, not a property. The continuation token therefore carries `expiresAt` and the UI must state that a continuation after expiry re-pays. |
+| **CC4** | A changed revision cannot reuse prior results | **ENFORCED, and this is where R1 was defective** | R1 keyed rows on an **ordinal** (`rowId: "…:0031"`, `holdingIndex: 30`) against a view with **no holding id at all** (G11). An ordinal changes with the revision, so a prior result could attach to a different holding. R2 replaces it with the revision-prefixed `holdingKey` (§4.3.2) and rejects any token whose revision no longer matches — `S13`/`H10` cover only intra-render mixing and did **not** cover this. |
+
+### 11.3 What is preserved, and what cannot be
+
+The review asked for preservation of original revision, provenance digest, holding order, previously completed results, unattempted list, rate-limit outcomes and per-identity provenance.
+
+| Item | Preserved? | How |
+|---|---|---|
+| Original revision + provenance digest | **Yes** | Encoded in the token; mismatch → reject, reload |
+| Original holding order | **Yes** | Server-held, same order; `ordinal` carried separately as positional |
+| Previously completed results | **Re-derived, not stored** | There is no server-side result store and none may be added (no IRR cache, §8.2). Inside 900 s re-derivation is free via `SKIPPED_FRESH`; outside it, it re-pays. **This is a deliberate correction to R1's implied promise.** |
+| Unattempted identity list | **Yes** | In the token, signatures binding |
+| Rate-limit and refusal outcomes | **Yes** | Per identity, as three separate counters (§4.3) |
+| Per-identity observation provenance | **Yes** | `observation` + `provenance` on each row, unchanged by continuation |
+
+### 11.4 Mid-read interruption (refresh / navigate away)
+
+The token is **idempotent and stateless on the server** except for a short-lived signature. Consequences, stated plainly:
+
+- Navigating away mid-read leaves nothing to clean up; no job is suspended.
+- Re-opening creates a **new** read. Whether it re-pays depends only on IPD's 900 s window — the previous attempt confers no credit.
+- A partially-completed read leaves IPD's cache populated for whatever was `SERVED`, so a re-open inside 900 s is cheap for those identities and full-price for the rest. That asymmetry is honest and is shown by per-row state, not hidden.
+
+### 11.5 Acceptance tests for A15 (individually testable — see §12.4)
+
+1. Token from revision 5 presented when the portfolio is at revision 6 → **rejected**, full reload, no partial merge.
+2. Two lots of one security at one revision produce **distinct** keys, or an explicit `lotDisambiguator`; a test asserts no two rows share a `holdingKey`.
+3. Reordering the portfolio rows at the same revision changes **no** `holdingKey`, and **does** change `ordinal`.
+4. A continuation requests **only** `REFUSED` + `NOT_ATTEMPTED` identities; a test asserts `SERVED` identities are absent from the second `consumeQuotes` argument.
+5. A forged/tampered token is refused before any transport use.
+
+---
+
+## 12. Three dimensions, not one (R2 — A17)
+
+### 12.1 The defect
+
+R1's A2 requires every active holding to carry exactly one status from the closed W13 vocabulary. R1's S6 simultaneously gives rate-limited rows a "not attempted" outcome. Those are different kinds of fact, and merging them would either extend a closed vocabulary or lose information.
+
+### 12.2 The model
+
+| Dimension | Closed vocabulary | Source of truth | Answers |
+|---|---|---|---|
+| **Valuation status** | `VALUED \| IDENTITY_UNRESOLVED \| OBSERVATION_UNREADABLE \| OBSERVATION_MISSING \| NOT_VALUED_STALE \| NOT_VALUED_UNAVAILABLE \| NOT_VALUED_UNKNOWN \| NOT_VALUED_STATUS_UNREADABLE \| POSITION_INACTIVE` | `PositionValuationStatus` (`positionValuation.ts:60-69`) | *What do we know about this position's value?* |
+| **Quote outcome** | `CURRENT \| STALE \| UNAVAILABLE \| UNMAPPED \| MALFORMED_IDENTITY` (+ boundary `failure.code` e.g. `RATE_LIMITED`) | quote-consumption entry (`quoteConsumptionBoundary.ts:260, :738`) | *What did the boundary do, and why?* |
+| **Execution status** | `NOT_REQUIRED \| ATTEMPTED_AND_SERVED \| ATTEMPTED_AND_REFUSED \| NOT_ATTEMPTED` | derived from the entry's `notAttempted` + outcome | *Did we even ask?* |
+
+The three are **orthogonal**: `NOT_ATTEMPTED` execution coexists with `NOT_VALUED_UNKNOWN` valuation (nothing was asked, so nothing is known) and with a null quote outcome. `ATTEMPTED_AND_REFUSED` coexists with `NOT_VALUED_UNAVAILABLE` and a `RATE_LIMITED` failure code.
+
+**No dimension is extended.** `RATE_LIMITED` stays where it lives — a boundary `failure.code` — and `NOT_ATTEMPTED` is a derived execution status, not a new W13 member. Appendix C is the exhaustive cross-tabulation and is normative.
+
+### 12.3 Why it matters for the UI
+
+A rate-limited position and an ordinary unavailable observation look identical if the statuses are collapsed. They are different facts: one means *the market data said no*, the other means *we never asked*. The screen must say which. This also makes the presentation testable: three fields, three assertions per row.
+
+### 12.4 Three independently testable acceptance requirements
+
+The review's qualification is accepted: these share a **cause** (R1 modelled an imagined boundary) but must not share a **test**.
+
+| Req | Tests | Fails if |
+|---|---|---|
+| **A15** continuation | §11.5 tests 1–5 | an ordinal key is reintroduced; a token survives a revision change; `SERVED` identities are re-requested |
+| **A16** rate-limit safety | §8.6 counters; a boundary test asserting the four counters are populated distinctly; refusal is reported as refusal, not as zero | a single "calls" number is used; an unverified cap is presented as capacity |
+| **A17** dimension separation | Appendix C cross-tabulation tested as a table; a presentation test that no copy merges the three | a row has no quote outcome; `NOT_ATTEMPTED` renders as a valuation status |
+
+Fixing one does not close the others. Each ships with its own test or it is not done.
+
+---
+
+## 13. Open evidence questions (R2)
+
+R2 does **not** resolve these. They are carried, marked, and owned.
+
+| # | Question | Conflicting evidence | Effect on the design | Owner / route to resolution |
+|---|---|---|---|---|
+| **Q1** | How many identities did W06 actually have refused — 35 or 37? | **Three** records disagree, two of them internally: (a) `04-w06-quote-freshness-measure.ps1` header prose says "refused 35 of 65"; (b) the same header's "contacts 1–28 served" implies 37; (c) `docs/snapshot-to-live-runbooks/05-W06.md:94` says "refuse 35 of 65 rows — contacts 1–28 served, 29–65 refused" in a **single line that contradicts itself**. | The refusal count is quoted nowhere as fact in R2. The *first refusal at contact 29* is used instead, because both readings agree on it. | Read `STL-04-W06-20261211T092952Z` per-row outcomes (§8.6 step 1). Package not in this checkout. |
+| **Q2** | Does one identity cost one vendor call or two? | W06 script: "one quote + one freshness" = 2, and `boundary-respected` asserts `calls == 2 × resolved`. R1 §8.5: freshness "always cache-local" and free. | The vendor-token budget is **possibly half** what §8.1 states. §8.5 now marks freshness as "if cache-local". | Determine whether IPD's `/v1/freshness` is served from cache (§8.6 step 3). |
+| **Q3** | Is 25 identities per window safe? | One run, one observation (first refusal at 29). No repeat. | 25 is an **unverified operational proposal**, explicitly not capacity (A16). | §8.6 step 2: decreasing-count re-runs. Do not raise `-IdentitiesPerWindow`. |
+| **Q4** | Is there a stable per-holding identifier anywhere? | `G2HoldingView` has none (G11). | Continuation uses the composed, revision-scoped `holdingKey` (§4.3.2), which cannot guarantee lot-level uniqueness without an ordinal disambiguator. | If IPD exposes a holding id, replace `holdingKey`'s collision fallback. Out of scope here. |
+| **Q5** | Should `averageBuyPrice` be optional in the view contract? | Declared `averageBuyPrice: number` (`:332`), validated with `isOptionalNumber` (`:539`). | The screen must runtime-guard; GL8 makes that an acceptance criterion. The contract mismatch itself is not fixed here. | The contract's owner; outside this design. |
+| **Q6** | Does `SKIPPED_FRESH` survive a 900 s lapse? | No — the cache classifies by `asOf`, so after 900 s a re-read is a real fetch. | Continuation is free only within 900 s; the token carries `expiresAt` and the UI says re-pay is possible (CC3). | No action; stated as a property, not a gap. |
+
+---
+
+## 14. Decision register — reserved to the owner
 
 | ID | Question | Options | Recommendation | Consequence of deferring |
 |---|---|---|---|---|
@@ -637,13 +915,16 @@ Phase 0 ──┬─> Phase 1 ──> Phase 2 ──> Phase 3 ──> Phase 4
 | **DUV-5** | Sector grouping when the roster classifies almost nothing | (a) show `UNCLASSIFIED` as a first-class bucket with `rosterDataClass`; (b) hide sectors until qualification improves | (a) | (b) removes a requested feature; (a) shows an honest, degenerate chart |
 | **DUV-6** | Which weight(s) | (a) stored only; (b) stored + observed share of valued subtotal, both labelled; (c) observed share of stored total | (b) — satisfies W12 D3 without a silent switch | Blocks the table columns |
 | **DUV-7** | Force a vendor refresh from the screen? | (a) no — IPD's cache decides; (b) add a force flag | (a) | (b) would need an IPD change and would make the button spend by design |
-| **DUV-8** | Refresh/spend policy at scale | (a) auto on open, full price; (b) stored-only on open; (c) auto on open capped at one 25-identity window, remainder on click | **(c)** — identical to (a) at 65 holdings, survivable at 200 | Blocks Phase 3; a wrong choice spends vendor budget on every page open |
+| **DUV-8** | Refresh/spend policy at scale | (a) auto on open, full price; (b) stored-only on open; (c) auto on open capped at one 25-identity window, remainder on click | **(c)** — identical to (a) at 65 holdings, survivable at 200 **only after §8.6 measures the cap** | Blocks Phase 3; a wrong choice spends vendor budget on every page open |
 | **DUV-9** | Is the screen a *valuation authority* or a *view*? | (a) view only, cites the package; (b) the screen's numbers become acceptance evidence | **(a)** — no acceptance claim may come from a screen read | (b) would create a second acceptance path and would need W12/W13 amendment |
 | **DUV-10** | Do we pursue IPD batching? | (a) yes, file the cross-repo proposal now; (b) wait for 200 holdings to be real | (a) — the lead time is on IPD's side | At 200 holdings, every open costs 4 windows until IPD ships |
+| **DUV-11** (R2) | How is the **default portfolio** selected, given the route requires `portfolioId`? | (a) most-recently-updated active portfolio from `/api/user-portfolios`; (b) an explicit stored preference; (c) always `DHAN_PORTFOLIO` | **(a)**, with the chosen portfolio named on screen and switchable | A1 cannot be satisfied; the screen has no defined entry point |
+| **DUV-12** (R2) | Weight basis when currencies are mixed | (a) suppress all `observedShareOfValuedPct`, keep stored %; (b) show per-currency shares; (c) show a cross-currency share with a notice | **(a)** — a cross-currency share is meaningless without FX, and (b) multiplies columns | A6 covers totals only; weights would silently mix currencies |
+| **DUV-13** (R2) | Monetary precision for the aggregate | (a) aggregate from `round2` per-row values (matches `positionValuation.ts:352/:374`); (b) re-sum unrounded and round once | **(a)** — the total must equal the sum of the values the user can add up on screen; (b) would make the total differ from the visible rows | A total that does not reconcile with its own column |
 
 ---
 
-## 12. Risks
+## 15. Risks
 
 | # | Risk | Likelihood | Effect | Mitigation |
 |---|---|---|---|---|
@@ -659,10 +940,15 @@ Phase 0 ──┬─> Phase 1 ──> Phase 2 ──> Phase 3 ──> Phase 4
 | R10 | Revision changes mid-read | Low | Mixed-revision table | S13 discard-and-reload |
 | R11 | W18 lock-step is forgotten | Medium | Red build | Explicitly in Phase 2 step 9 and §9.4 |
 | R12 | `MANUAL:` rows are mistaken for holdings that should value | Medium | Confusion on `/personal-portfolio` | S16 whole-screen notice; those rows never render a value |
+| **R13** (R2) | **A continuation attaches revision *N*'s value to a different holding at revision *N+1*** | **High if ordinal keys persist** | A wrong number against the wrong security — the worst failure mode on this screen | Revision-prefixed `holdingKey` (§4.3.2); token `issuedForRevision` reject; A15 tests 1 and 3 |
+| **R14** (R2) | **The 25-identity cap is treated as proven capacity** | High | Silent under-provisioning, or a "safe" plan that refuses anyway | A16; §8.6 five-counter protocol; §8.1 states 25 is an unverified proposal |
+| **R15** (R2) | **Gain/loss read as net return despite the label** | Medium | Financial misstatement surviving a correct basis label | GL1–GL7 captions and vocabulary prohibition (GL5), enforced by a copy test |
+| **R16** (R2) | **Post-close screen is empty and judged unusable** | High (daily) | The screen fails its own purpose every evening | §7.2 P1–P5; P2 shows last-session values, clearly marked and excluded from totals |
+| **R17** (R2) | **`averageBuyPrice` absence escapes a type-level guard** | Medium | `NaN` reaches the DOM, rendered as neither value nor honest `null` | GL8: runtime guard + explicit absent-case test; G12 records the contract mismatch |
 
 ---
 
-## 13. What this design deliberately does **not** do
+## 16. What this design deliberately does **not** do
 
 - It does not change `positionValuation.ts`, `quoteConsumptionBoundary.ts`, `dhanRevisionCoverage.ts`, `w20MonetaryCoverageGate.ts`, or any W06/W12/W13/W20 record.
 - It does not set θM, any threshold (θI/θF/θA), any numeric percentage, or any multiplier.
@@ -670,6 +956,10 @@ Phase 0 ──┬─> Phase 1 ──> Phase 2 ──> Phase 3 ──> Phase 4
 - It does not add a cache to IRR, a refresh trigger to IPD, or a write anywhere.
 - It does not claim coverage. The screen reports; the package proves.
 - It does not resolve roster qualification. It renders its current state honestly, including when that state is "1 of 65".
+- (R2) It does not promote a stale observation into a current value, aggregate a stale population into a total, or add a stale concession. §7.2 P2 shows last-session values **outside** every total.
+- (R2) It does not extend the W13 status vocabulary. `RATE_LIMITED` stays a boundary failure code and `NOT_ATTEMPTED` is a derived execution status (§12, Appendix C).
+- (R2) It does not modify `w13W06IdentityHandoff` or grant the stored-row exchange any authority anywhere outside this read-only screen (§5.2.1 C1–C5).
+- (R2) It does not resolve the 35-vs-37 or 1-vs-2 vendor-call conflicts. Both are recorded as open (§13).
 
 ---
 
@@ -720,3 +1010,51 @@ Phase 0 ──┬─> Phase 1 ──> Phase 2 ──> Phase 3 ──> Phase 4
 - **Identity resolution state**: `RESOLVED | AMBIGUOUS | UNMATCHED | INELIGIBLE | OUT_OF_SCOPE_SECURITY | STALE_REFERENCE | REJECTED_MALFORMED_ISIN | ISSUER_KEY_CONFLICT | AMBIGUOUS_LISTING`
 
 A new status word on this screen is a design change, not a presentation detail.
+
+---
+
+## Appendix C — The three dimensions, cross-tabulated (normative, R2)
+
+Every active holding has exactly one row here. **No combination introduces a vocabulary member.**
+
+| Valuation status (W13) | Quote outcome (+ `failure.code`) | Execution status | Renders as |
+|---|---|---|---|
+| `VALUED` | `CURRENT` | `ATTEMPTED_AND_SERVED` | **P1** — value + instant |
+| `NOT_VALUED_STALE` | `STALE` | `ATTEMPTED_AND_SERVED` | **P2** — last observed, excluded from totals |
+| `NOT_VALUED_UNAVAILABLE` | `UNAVAILABLE` (`RATE_LIMITED`) | `ATTEMPTED_AND_REFUSED` | **P3** — unavailable, reason = refusal |
+| `NOT_VALUED_UNAVAILABLE` | `UNAVAILABLE` (other code) | `ATTEMPTED_AND_SERVED` | **P3** — unavailable, reason = that code |
+| `NOT_VALUED_UNKNOWN` | *(none — nothing asked)* | `NOT_ATTEMPTED` | **P4** — not attempted (budget) + "no observation exists" |
+| `NOT_VALUED_UNKNOWN` | `UNAVAILABLE` (`NOT_CONFIGURED`) | `NOT_ATTEMPTED` | **S5/P4** — configuration state, no request attempted |
+| `NOT_VALUED_STATUS_UNREADABLE` | `CURRENT` or `UNAVAILABLE` | `ATTEMPTED_AND_SERVED` / `_REFUSED` | "Freshness unreadable" — never treated as fresh |
+| `OBSERVATION_MISSING` | *(served, null quote)* | `ATTEMPTED_AND_SERVED` | "No quote returned" — stored price never substituted |
+| `OBSERVATION_UNREADABLE` | `UNAVAILABLE` / `UNMAPPED` | `ATTEMPTED_AND_SERVED` / `_REFUSED` | "Read failed" + code |
+| `IDENTITY_UNRESOLVED` | *(none — no call made)* | `NOT_REQUIRED` | **P3 variant** — identity unresolved, zero data calls |
+| `POSITION_INACTIVE` | *(none)* | `NOT_REQUIRED` | Excluded, counted (S11) |
+
+**Invariants a test must assert:**
+
+1. Every active holding appears exactly once.
+2. `execution.status = NOT_REQUIRED` ⟺ `IDENTITY_UNRESOLVED` or `POSITION_INACTIVE`.
+3. `execution.status = NOT_ATTEMPTED` ⟹ valuation status is `NOT_VALUED_UNKNOWN` (nothing was asked, so nothing is known).
+4. `quote.outcome = CURRENT` ⟹ `valuation.status = VALUED`.
+5. No row carries a status word from outside the three vocabularies in Appendix B.
+
+---
+
+## Appendix D — Change map for R2 (observation → section)
+
+| # | Accepted observation | Revised section |
+|---|---|---|
+| 1 | Continuation contract undefined; `consumeQuotes` has no resume | **§11** (new), A15, §11.5 tests |
+| 2 | Exchange authority containment | **§5.2.1** C1–C5, `rowsByExchangeSource` in §4.3 |
+| 3 | Rate-limit arithmetic + 25 is not capacity | **§8.1** (corrected), **§8.6** (new protocol), A16 |
+| 4 | Gain/loss financial qualification | **§5.4.1** GL1–GL8 |
+| 5 | Post-market presentation | **§7.2** P1–P5, S12 rewritten |
+| 6 | Valuation vs quote vs execution separation | **§12** (new), **Appendix C**, H9 rewritten, A17 |
+| 7 | Row identity is ordinal-derived | **G11**, **§4.3.2**, R13, A15 |
+| 8 | `averageBuyPrice` type mismatch | **G12**, GL8, R17, Q5 |
+| 9 | Mixed-currency weights | **§5.5** (DUV-12) |
+| 10 | Precision reconciliation | **§5.5** (DUV-13) |
+| 11 | Default portfolio selection | **A1**, DUV-11 |
+| 12 | Cache eviction / batching as targets | Unchanged — already hedged in §8.2, §8.4, R5 |
+| 13 | Navigation lock-step | Unchanged — G8, Phase 2 step 9, R11 |
