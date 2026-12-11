@@ -135,6 +135,14 @@ describe('W18 route inventory ↔ App.tsx route table', () => {
     );
   });
 
+  it('keeps W-32 price context on the issuer route, never on the sector-reference Company Intelligence route', () => {
+    const sectorCompany = W18_SURFACE_INVENTORY.find((surface) => surface.path === '/research/company/:id');
+    const issuerCompany = W18_SURFACE_INVENTORY.find((surface) => surface.path === '/investment/company/:issuerId');
+    expect(sectorCompany?.scopeNote).toMatch(/sector reference/i);
+    expect(sectorCompany?.scopeNote).toMatch(/never attaches a quote/i);
+    expect(issuerCompany?.source).toContain('W-32 issuer-scoped W-29 quote context');
+  });
+
   it('routes outside W18 (W04–W17 scope) are listed for completeness and marked as such', () => {
     for (const s of W18_SURFACE_INVENTORY.filter((x) => x.scope === 'W04-W17')) {
       expect(s.disposition === 'COVERED_BY_W04_W17' || s.disposition === 'PLACEHOLDER_RETAIN').toBe(true);
