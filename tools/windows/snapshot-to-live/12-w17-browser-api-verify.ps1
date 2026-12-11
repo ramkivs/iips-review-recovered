@@ -140,19 +140,42 @@ try {
 
       # C. browser checklist template (operator fills after the manual browser pass)
       $checklistPath = Join-Path $outDir 'browser-checklist.json'
+      $checklistInstructions = 'Open ' + $UiBaseUrl + ' -> User Portfolios -> ' + $PortfolioId + '; read the mode badge (ACTUAL/REFERENCE/DEGRADED) + details (revision, short digest, read time, coverage x/y, missing list); save a screenshot into output\browser\; fill observedBadge + screenshotFile + notes. ACTUAL is expected ONLY if w13 fully valued: ' + $fullyValued
+      # The checklist used to be written and then immediately read back, so the operator's answer
+      # could never be seen: every re-run minted a NEW timestamped package, wrote a BLANK template
+      # into it, and read that blank template. W17 therefore could never reach PASS.
+      # Read BEFORE writing, and carry a completed answer forward from the newest prior package so
+      # the manual browser pass is done once rather than once per re-run.
+      $browserDone = $false
+      $existing = $null
+      if (Test-Path -LiteralPath $checklistPath) { $existing = Read-StlJson -Path $checklistPath }
+      if ($null -eq $existing -or ('' + $existing.observedBadge).Trim() -eq '') {
+        $priorRoot = Join-Path $EvidenceRoot 'snapshot-to-live\12-W17'
+        $prior = $null
+        $priorPackage = ''
+        if (Test-Path -LiteralPath $priorRoot) {
+          foreach ($pkg in @(Get-ChildItem -LiteralPath $priorRoot -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc -Descending)) {
+            if ($pkg.FullName -eq $ctx.packageDir) { continue }
+            $candidate = Join-Path $pkg.FullName 'output\browser-checklist.json'
+            if (-not (Test-Path -LiteralPath $candidate)) { continue }
+            $doc = Read-StlJson -Path $candidate
+            if ($null -ne $doc -and $null -ne $doc.PSObject.Properties['observedBadge'] -and ('' + $doc.observedBadge).Trim() -ne '' -and ('' + $doc.completedAtUtc).Trim() -ne '') { $prior = $doc; $priorPackage = $pkg.Name; break }
+          }
+        }
+        if ($null -ne $prior) {
+          $existing = $prior
+          $diagnostics.Add('browser checklist carried forward from ' + $priorPackage + ' (observedBadge=' + ('' + $prior.observedBadge) + ') - the operator records the manual browser pass once, not once per re-run.')
+        }
+      }
+      if ($null -ne $existing -and ('' + $existing.observedBadge).Trim() -ne '' -and ('' + $existing.completedAtUtc).Trim() -ne '') { $browserDone = $true }
       $checklist = [pscustomobject]@{
-        instructions = 'Open ' + $UiBaseUrl + ' -> User Portfolios -> ' + $PortfolioId + '; read the mode badge (ACTUAL/REFERENCE/DEGRADED) + details (revision, short digest, read time, coverage x/y, missing list); save a screenshot into output\browser\; fill observedBadge + screenshotFile + notes. ACTUAL is expected ONLY if w13 fully valued: ' + $fullyValued
-        observedBadge = ''
-        screenshotFile = ''
-        notes = ''
-        completedAtUtc = ''
+        instructions = $checklistInstructions
+        observedBadge = $(if ($browserDone) { '' + $existing.observedBadge } else { '' })
+        screenshotFile = $(if ($browserDone -and $null -ne $existing.PSObject.Properties['screenshotFile']) { '' + $existing.screenshotFile } else { '' })
+        notes = $(if ($browserDone -and $null -ne $existing.PSObject.Properties['notes']) { '' + $existing.notes } else { '' })
+        completedAtUtc = $(if ($browserDone) { '' + $existing.completedAtUtc } else { '' })
       }
       Write-StlUtf8NoBom -Path $checklistPath -Text ($checklist | ConvertTo-Json -Depth 4)
-      $browserDone = $false
-      if (Test-Path -LiteralPath $checklistPath) {
-        $existing = Read-StlJson -Path $checklistPath
-        if ($null -ne $existing.observedBadge -and ('' + $existing.observedBadge) -ne '' -and ('' + $existing.completedAtUtc) -ne '') { $browserDone = $true }
-      }
       Add-StlCheck -Id 'browser-badge-recorded' -Ok $browserDone `
         -Detail (IIf-StlStr $browserDone ('browser checklist completed with observedBadge=' + (Read-StlJson -Path $checklistPath).observedBadge) 'browser checklist NOT yet completed by the operator - fill output\browser-checklist.json after the manual browser pass, then re-run this script') -Checks $checks
       if ($browserDone) {

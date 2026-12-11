@@ -982,4 +982,28 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     # -UiBaseUrl must still drive the port, or the override would be ignored
     $text | Should -Match "if \(\`$UiBaseUrl -match ':\(\\\\d\+\)'\) \{ \`$uiPort = \[int\]\`$Matches\[1\] \}"
   }
+
+  It '12-w17: the browser checklist is read BEFORE it is written and survives re-runs' {
+    # The checklist was written and then read back from the SAME path, inside a package whose
+    # directory is NEW on every run ($ctx.packageDir is timestamped). The operator's answer could
+    # therefore never be observed: each re-run wrote a blank template and read that blank template.
+    # W17 was unreachable - it could only ever return INCONCLUSIVE.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    # the read of the existing answer must come before the write of the template
+    $readAt = $text.IndexOf("if (Test-Path -LiteralPath `$checklistPath) { `$existing = Read-StlJson -Path `$checklistPath }")
+    $writeAt = $text.IndexOf("Write-StlUtf8NoBom -Path `$checklistPath")
+    $readAt | Should -BeGreaterThan -1 -Because 'the existing checklist must be read explicitly'
+    $writeAt | Should -BeGreaterThan -1
+    $readAt | Should -BeLessThan $writeAt -Because 'reading after writing discards the operator answer'
+
+    # a completed answer must be carried forward, or the manual pass is repeated every re-run
+    $text | Should -Match '\$priorRoot' -Because 'prior packages must be searched'
+    $text | Should -Match 'browser-checklist\.json' -Because 'the carry-forward source must be the checklist'
+    $text | Should -Match 'carried forward from' -Because 'the carry-forward must be recorded as a diagnostic, not silent'
+
+    # the write must preserve what was read rather than unconditionally blanking it
+    $text | Should -Match 'observedBadge = \$\(if \(\$browserDone\)'
+    $text | Should -Match 'completedAtUtc = \$\(if \(\$browserDone\)'
+  }
 }
