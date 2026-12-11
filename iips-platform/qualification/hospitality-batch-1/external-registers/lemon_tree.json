@@ -112,11 +112,9 @@
         "ANNUAL_REPORT",
         "INVESTOR_PRESENTATION"
       ],
-      "inputsSupported": 7,
-      "inputsUnsupported": [
-        "revparGrowth"
-      ],
-      "contentConfirmed": 2,
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
       "coverageBasis": "CONTENT",
       "perField": [
         {
@@ -139,8 +137,8 @@
         },
         {
           "field": "revparGrowth",
-          "supported": false,
-          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
           "documents": [
             "INVESTOR_PRESENTATION"
           ]
@@ -197,11 +195,9 @@
         "INVESTOR_PRESENTATION",
         "RESULTS_RELEASE"
       ],
-      "inputsSupported": 7,
-      "inputsUnsupported": [
-        "revparGrowth"
-      ],
-      "contentConfirmed": 2,
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
       "coverageBasis": "CONTENT",
       "perField": [
         {
@@ -224,11 +220,10 @@
         },
         {
           "field": "revparGrowth",
-          "supported": false,
-          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
           "documents": [
-            "INVESTOR_PRESENTATION",
-            "RESULTS_RELEASE"
+            "INVESTOR_PRESENTATION"
           ]
         },
         {
@@ -363,7 +358,14 @@
   "bundleCrossCheck": {
     "digestsMatching": 11,
     "digestsDiffering": [],
-    "byteCountsDiffering": []
+    "byteCountsDiffering": [],
+    "slotsRecordedAbsentInBundle": 1,
+    "acquiredButNotInBundle": [],
+    "bundleIssuer": "LEMON_TREE",
+    "manifestRecordsInFile": 12,
+    "manifestRecordsForIssuer": 12,
+    "duplicateSlots": 0,
+    "slotsWithoutScreeningVerdict": 1
   },
   "documents": [
     {
@@ -522,5 +524,5 @@
     }
   ],
   "refusals": [],
-  "registerDigest": "95da27997d372e1efaf3192f032098e8eded58c1d2e6f63b060360799001f702"
+  "registerDigest": "ebf09e27a340af43af0d5f20deadac0ce918aeb77ae329314c95523c0666aa27"
 }
