@@ -1018,7 +1018,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     # 2026-12-01. Making it blocking retroactively changed what PASS meant.
     $text | Should -Match 'browser-screenshot-present.*ADVISORY|ADVISORY.*browser-screenshot' -Because 'it must not block'
     $text | Should -Not -Match "browser-screenshot-present' -Ok \`$shotOk -Detail" -Because 'a bare Ok=$shotOk would make it blocking again'
-    $text | Should -Match '\$shotOk = \(\$shotItem\.Length -gt 0\)' -Because 'an empty file is not a screenshot'
+    $text | Should -Match 'if \(\$item\.Length -gt 0\) \{ \$foundShot = \$item; break \}' -Because 'an empty file is not a screenshot'
     $text | Should -Match "Add-StlCheck -Id 'browser-badge-ported'"  -Because 'the badge attribution must be recorded'
     $text | Should -Match 'api-detail\.json' -Because 'attribution comes from the captured API body, not from the operator note'
 
