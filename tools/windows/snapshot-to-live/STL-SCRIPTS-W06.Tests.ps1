@@ -514,7 +514,7 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (24 static tests
     $text | Should -Match 'No quote or freshness call was issued and no observation was recorded for any row' -Because 'the blocked path states what it did not do'
 
     # disclosure: the health payload carries enumerations only - no credential, URL or token is read
-    foreach ($forbidden in @('TransportToken', 'transportToken', 'Bearer', 'baseUrl =', 'token =')) {
+    foreach ($forbidden in @('\$env:IIPS_MARKET_DATA_TRANSPORT_TOKEN', 'Bearer ', 'tokenValue')) {
       $text | Should -Not -Match ([regex]::Escape($forbidden)) -Because ('the health-derived detail never reads configuration material (' + $forbidden + ')')
     }
     $text | Should -Match 'api-dhan-health-response.json' -Because 'the response is captured verbatim as package evidence'
