@@ -723,7 +723,11 @@ export async function consumeHistoricalSeries(
 
   let projected;
   try {
-    projected = projectHistoricalSeries(outcome.result, { fromDate: dateCheck.fromDate, toDate: dateCheck.toDate });
+    projected = projectHistoricalSeries(outcome.result, {
+      fromDate: dateCheck.fromDate,
+      toDate: dateCheck.toDate,
+      exchange: identity.exchangeSegment === 'BSE_EQ' ? 'BSE' : 'NSE',
+    });
   } catch (error) {
     return failureOutcome({
       source,

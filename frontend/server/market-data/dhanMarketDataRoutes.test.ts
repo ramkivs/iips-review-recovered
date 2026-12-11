@@ -27,6 +27,7 @@ import {
   validateDhanQuoteRequest,
   type DhanMarketDataRouteDeps,
 } from './dhanMarketDataRoutes';
+import { pinnedIpdDailyResult } from './pinnedIpdHistorical.fixture';
 import {
   syntheticBehaviourForRoute,
   syntheticHistoricalResult,
@@ -563,6 +564,54 @@ describe('DHAN-P3 freshness mapping', () => {
 });
 
 describe('DHAN-P3 envelope projection', () => {
+  it('projects actual pinned-IPD normalizer output using the validated request exchange', () => {
+    for (const exchange of ['NSE', 'BSE'] as const) {
+      const normalized = pinnedIpdDailyResult(['2025-11-27'], true, exchange);
+      const view = projectIpdHistoricalResult(
+        normalized,
+        null,
+        null,
+        { securityId: 'ISIN:INE009A01021:EQ', exchangeSegment: exchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ' },
+        { fromDate: '2025-11-27', toDate: '2025-11-27' },
+      );
+      expect(view.candles).toHaveLength(1);
+      expect(view.dailyCompleteness).toMatchObject({ state: 'PRESENT', value: { exchange, complete: true } });
+      expect(view.dailyPublication).toMatchObject({ state: 'PRESENT', value: [{ date: '2025-11-27' }] });
+    }
+  });
+
+  it('marks cross-exchange completeness claims malformed in both request directions', () => {
+    const assessment = (exchange: 'NSE' | 'BSE') => ({
+      requestedFromDate: '2026-11-01', requestedToDate: '2026-11-02', calendarVersion: 'fixture', exchange,
+      calendarCoversWindow: true, expectedSessionCount: 2, returnedCandleCount: 2,
+      missingDates: [], duplicateDates: [], unexpectedDates: [], unresolvedDates: [], malformedTimestamps: [],
+      complete: true, basis: 'COMPLETE_FOR_REQUESTED_WINDOW', findings: [
+        { date: '2026-11-01', presence: 'PRESENT', calendarCovered: true, calendarStatus: 'OPEN' },
+        { date: '2026-11-02', presence: 'PRESENT', calendarCovered: true, calendarStatus: 'OPEN' },
+      ],
+    });
+    for (const [requestedExchange, claimedExchange] of [['NSE', 'NSE'], ['BSE', 'BSE']] as const) {
+      const result = syntheticHistoricalResult({ candleCount: 2 });
+      result.requestedFromDate = '2026-11-01';
+      result.requestedToDate = '2026-11-02';
+      result.dailyCompleteness = assessment(claimedExchange);
+      const view = projectIpdHistoricalResult(result, null, null, {
+        securityId: 'ISIN:INE009A01021:EQ', exchangeSegment: requestedExchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ',
+      }, { fromDate: '2026-11-01', toDate: '2026-11-02' });
+      expect(view.dailyCompleteness.state).toBe('PRESENT');
+    }
+    for (const [requestedExchange, claimedExchange] of [['NSE', 'BSE'], ['BSE', 'NSE']] as const) {
+      const result = syntheticHistoricalResult({ candleCount: 2 });
+      result.requestedFromDate = '2026-11-01';
+      result.requestedToDate = '2026-11-02';
+      result.dailyCompleteness = assessment(claimedExchange);
+      const view = projectIpdHistoricalResult(result, null, null, {
+        securityId: 'ISIN:INE009A01021:EQ', exchangeSegment: requestedExchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ',
+      }, { fromDate: '2026-11-01', toDate: '2026-11-02' });
+      expect(view.dailyCompleteness).toEqual({ state: 'MALFORMED', value: null });
+    }
+  });
+
   it('projects a canonical envelope without inventing fields', () => {
     const view = projectIpdQuoteEnvelope(syntheticQuoteEnvelope({ qualityState: 'GOOD' }), 'CURRENT');
     expect(view?.quote?.ltp).toBe(100.6);
@@ -633,7 +682,7 @@ describe('DHAN-P3 envelope projection', () => {
       { date: '2026-11-01', state: 'PUBLISHED', secondsSinceSessionClose: 10, publicationToleranceSeconds: 21600, derivation: 'EXCHANGE_SESSION_CLOSE_PLUS_DECLARED_TOLERANCE', vendorPublicationInstantDeclared: false },
       { date: '2026-11-02', state: 'UNRESOLVED', secondsSinceSessionClose: null, publicationToleranceSeconds: 21600, derivation: 'EXCHANGE_SESSION_CLOSE_PLUS_DECLARED_TOLERANCE', vendorPublicationInstantDeclared: false },
     ];
-    const view = projectIpdHistoricalResult(result);
+    const view = projectIpdHistoricalResult(result, null, null, { securityId: 'ISIN:INE009A01021:EQ', exchangeSegment: 'NSE_EQ' });
     expect(view.dailyFreshness).toEqual({ state: 'PRESENT', value: result.dailyFreshness });
     expect(view.dailyCompleteness).toEqual({ state: 'PRESENT', value: result.dailyCompleteness });
     expect(view.latestCompletedSession.value).toMatchObject({ outcome: 'LATEST_SESSION_UNRESOLVED' });

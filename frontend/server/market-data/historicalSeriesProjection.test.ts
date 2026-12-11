@@ -1,6 +1,6 @@
 /** @vitest-environment node */
 import { describe, expect, it } from 'vitest';
-import { normalizeDhanHistoricalToCandles } from 'iips-production-market-data/dhan-server';
+import { pinnedIpdDailyResult } from './pinnedIpdHistorical.fixture';
 import { dailySessionDate, projectHistoricalSeries, HistoricalSeriesProjectionError } from './historicalSeriesProjection';
 
 const candle = (overrides: Record<string, unknown> = {}) => {
@@ -11,39 +11,8 @@ const candle = (overrides: Record<string, unknown> = {}) => {
     interval: '1d', open: 100, high: 110, low: 95, close: 105, volume: 0, isAdjusted: false, ...overrides,
   };
 };
-const dates = { fromDate: '2026-11-25', toDate: '2026-11-27' };
+const dates = { fromDate: '2026-11-25', toDate: '2026-11-27', exchange: 'NSE' as const };
 
-function pinnedIpdDailyResult(sessionDates: readonly string[], withCalendar = false) {
-  const calendar = {
-    schemaVersion: 1 as const,
-    id: 'synthetic-normalizer-calendar',
-    version: 'synthetic-v1',
-    reviewedBy: 'offline test fixture',
-    days: sessionDates.map((date) => ({
-      exchange: 'NSE' as const,
-      date,
-      status: 'OPEN' as const,
-      source: 'synthetic offline fixture',
-      sessions: [{ opensAt: `${date}T09:15:00+05:30`, closesAt: `${date}T15:30:00+05:30` }],
-    })),
-  };
-  const normalized = normalizeDhanHistoricalToCandles({
-    dto: {
-      timestamp: sessionDates.map((date) => Date.parse(`${date}T00:00:00+05:30`) / 1000),
-      open: sessionDates.map(() => 100), high: sessionDates.map(() => 110),
-      low: sessionDates.map(() => 95), close: sessionDates.map(() => 105), volume: sessionDates.map(() => 0),
-    },
-    mapping: {
-      companyId: 'SYNTHETIC:COMPANY', isin: 'INE009A01021', securityId: 'ISIN:INE009A01021:EQ',
-      exchange: 'NSE', symbol: 'SYNTH', exchangeSegment: 'NSE_EQ', dhanSecurityId: 'SYNTHETIC:Dhan-ID',
-      mappingProvenance: 'SYNTHETIC_PRE_ACCESS_FIXTURE',
-    },
-    interval: '1D', fromDate: sessionDates[0]!, toDate: sessionDates[sessionDates.length - 1]!,
-    ...(withCalendar ? { tradingCalendar: calendar, evaluationTime: `${sessionDates[sessionDates.length - 1]}T23:00:00+05:30` } : {}),
-  });
-  if (!normalized.ok) throw new Error(`Pinned IPD normalizer fixture failed: ${normalized.failure.code}`);
-  return normalized.value;
-}
 
 describe('shared historical projection — synthetic boundary regressions', () => {
   it('accepts actual pinned-IPD normalizer daily output across UTC dates and aligns IST inclusivity/publication dates', () => {
@@ -53,7 +22,7 @@ describe('shared historical projection — synthetic boundary regressions', () =
     });
     expect(dailySessionDate(normalized.candles[0]!.candleStart)).toBe('2025-11-27');
     expect(dailySessionDate(normalized.candles[1]!.candleStart)).toBe('2025-11-28');
-    const projected = projectHistoricalSeries(normalized, { fromDate: '2025-11-27', toDate: '2025-11-28' });
+    const projected = projectHistoricalSeries(normalized, { fromDate: '2025-11-27', toDate: '2025-11-28', exchange: 'NSE' });
     expect(projected.candles).toHaveLength(2);
     expect(projected.requestedFromDate).toBe('2025-11-27');
     expect(projected.requestedToDate).toBe('2025-11-28');
@@ -65,7 +34,7 @@ describe('shared historical projection — synthetic boundary regressions', () =
 
   it('accepts the pinned normalizer single-session/same-day inclusive window', () => {
     const normalized = pinnedIpdDailyResult(['2025-11-27'], true);
-    const projected = projectHistoricalSeries(normalized, { fromDate: '2025-11-27', toDate: '2025-11-27' });
+    const projected = projectHistoricalSeries(normalized, { fromDate: '2025-11-27', toDate: '2025-11-27', exchange: 'NSE' });
     expect(projected.candles).toHaveLength(1);
     expect(projected.dailyPublication).toMatchObject({ state: 'PRESENT', value: [{ date: '2025-11-27' }] });
   });
@@ -134,6 +103,33 @@ describe('shared historical projection — synthetic boundary regressions', () =
       .toEqual({ state: 'MALFORMED', value: null });
     expect(projectHistoricalSeries({ candles, dailyCompleteness: { ...complete, unresolvedDates: ['2026-11-26'] } }, dates).dailyCompleteness)
       .toEqual({ state: 'MALFORMED', value: null });
+  });
+
+  it('validates latest-session date, bar-presence and outcome invariants without inferring sessions', () => {
+    const latest = {
+      asOfDate: '2026-11-27', latestCompletedSessionDate: '2026-11-27', barPresent: true,
+      outcome: 'LATEST_BAR_PRESENT', calendarVersion: 'fixture',
+    };
+    const projectLatest = (value: unknown) => projectHistoricalSeries({ candles: [], latestCompletedSession: value }, dates).latestCompletedSession;
+    expect(projectLatest(latest)).toEqual({ state: 'PRESENT', value: latest });
+    for (const value of [
+      { ...latest, latestCompletedSessionDate: null },
+      { ...latest, latestCompletedSessionDate: null, outcome: 'LATEST_SESSION_UNRESOLVED', barPresent: true },
+      { ...latest, latestCompletedSessionDate: null, outcome: 'LATEST_BAR_PENDING', barPresent: false },
+      { ...latest, outcome: 'LATEST_BAR_PRESENT', barPresent: false },
+      { ...latest, outcome: 'LATEST_BAR_PENDING', barPresent: true },
+      { ...latest, outcome: 'LATEST_BAR_OVERDUE', barPresent: true },
+      { ...latest, latestCompletedSessionDate: '2026-11-28' },
+    ]) {
+      expect(projectLatest(value)).toEqual({ state: 'MALFORMED', value: null });
+    }
+    for (const value of [
+      { ...latest, latestCompletedSessionDate: null, outcome: 'LATEST_SESSION_UNRESOLVED', barPresent: false },
+      { ...latest, outcome: 'LATEST_BAR_PENDING', barPresent: false },
+      { ...latest, outcome: 'LATEST_BAR_OVERDUE', barPresent: false },
+    ]) {
+      expect(projectLatest(value).state).toBe('PRESENT');
+    }
   });
 
   it('keeps absent and malformed assessment explicit; never infers completeness from count', () => {

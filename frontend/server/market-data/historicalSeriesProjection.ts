@@ -114,12 +114,18 @@ function validAssessment(kind: 'dailyFreshness' | 'dailyCompleteness' | 'latestC
   }
   if (kind === 'latestCompletedSession') {
     if (!isRecord(value)) return false;
-    const valid = isoDate(value.asOfDate) && (value.latestCompletedSessionDate === null || isoDate(value.latestCompletedSessionDate)) &&
-      typeof value.barPresent === 'boolean' &&
-      ['LATEST_BAR_PRESENT', 'LATEST_BAR_PENDING', 'LATEST_BAR_OVERDUE', 'LATEST_SESSION_UNRESOLVED'].includes(String(value.outcome)) &&
-      (value.calendarVersion === null || typeof value.calendarVersion === 'string');
-    return valid && (value.outcome !== 'LATEST_BAR_PRESENT' || value.barPresent === true) &&
-      (!['LATEST_BAR_PENDING', 'LATEST_BAR_OVERDUE'].includes(String(value.outcome)) || value.barPresent === false);
+    if (!isoDate(value.asOfDate) || !(value.latestCompletedSessionDate === null || isoDate(value.latestCompletedSessionDate)) ||
+      typeof value.barPresent !== 'boolean' ||
+      !['LATEST_BAR_PRESENT', 'LATEST_BAR_PENDING', 'LATEST_BAR_OVERDUE', 'LATEST_SESSION_UNRESOLVED'].includes(String(value.outcome)) ||
+      !(value.calendarVersion === null || typeof value.calendarVersion === 'string')) return false;
+    const asOfDate = value.asOfDate;
+    const sessionDate = value.latestCompletedSessionDate;
+    const unresolved = value.outcome === 'LATEST_SESSION_UNRESOLVED';
+    if (unresolved) return sessionDate === null && value.barPresent === false;
+    if (sessionDate === null || sessionDate > asOfDate) return false;
+    return value.outcome === 'LATEST_BAR_PRESENT'
+      ? value.barPresent === true
+      : value.barPresent === false;
   }
   return Array.isArray(value) && value.every((entry) => {
     if (!isRecord(entry)) return false;
@@ -131,7 +137,7 @@ function validAssessment(kind: 'dailyFreshness' | 'dailyCompleteness' | 'latestC
   });
 }
 
-function completenessConsistent(value: Record<string, unknown>, context: { readonly fromDate: string; readonly toDate: string; readonly candleDates: readonly string[] }): boolean {
+function completenessConsistent(value: Record<string, unknown>, context: { readonly fromDate: string; readonly toDate: string; readonly exchange: 'NSE' | 'BSE' | null; readonly candleDates: readonly string[] }): boolean {
   const missing = value.missingDates as readonly string[];
   const duplicates = value.duplicateDates as readonly string[];
   const unexpected = value.unexpectedDates as readonly string[];
@@ -170,7 +176,8 @@ function completenessConsistent(value: Record<string, unknown>, context: { reado
       if (finding.absenceExplained === 'WEEKEND_OR_HOLIDAY') return !hasCandle && finding.calendarStatus === 'CLOSED';
       return hasCandle;
     });
-  return value.requestedFromDate === context.fromDate && value.requestedToDate === context.toDate &&
+  return context.exchange !== null && value.exchange === context.exchange &&
+    value.requestedFromDate === context.fromDate && value.requestedToDate === context.toDate &&
     value.returnedCandleCount === context.candleDates.length &&
     value.calendarCoversWindow === (unresolved.length === 0) &&
     Number(value.expectedSessionCount) === expectedFromFindings && listFindingsAgree && findingsCoverWindow &&
@@ -183,7 +190,7 @@ function assessment(
   kind: 'dailyFreshness' | 'dailyCompleteness' | 'latestCompletedSession' | 'dailyPublication',
   value: unknown,
   present: boolean,
-  context: { readonly fromDate: string; readonly toDate: string; readonly candleDates: readonly string[] },
+  context: { readonly fromDate: string; readonly toDate: string; readonly exchange: 'NSE' | 'BSE' | null; readonly candleDates: readonly string[] },
 ): AssessmentValue {
   if (!present) return { state: 'UNKNOWN', value: null };
   if (!validAssessment(kind, value)) return { state: 'MALFORMED', value: null };
@@ -216,7 +223,7 @@ function optionalNumber(raw: unknown, field: string): number | undefined {
 
 export function projectHistoricalSeries(
   raw: unknown,
-  requested: { readonly fromDate: string; readonly toDate: string },
+  requested: { readonly fromDate: string; readonly toDate: string; readonly exchange: 'NSE' | 'BSE' | null },
 ): ProjectedHistoricalSeries {
   if (!isoDate(requested.fromDate) || !isoDate(requested.toDate) || requested.fromDate > requested.toDate) {
     throw new HistoricalSeriesProjectionError('Requested historical range must contain ordered ISO calendar dates.');
@@ -294,7 +301,7 @@ export function projectHistoricalSeries(
     };
   });
   const candleDates = candles.map((candle) => dailySessionDate(candle.candleStart));
-  const assessmentContext = { fromDate: requested.fromDate, toDate: requested.toDate, candleDates };
+  const assessmentContext = { fromDate: requested.fromDate, toDate: requested.toDate, exchange: requested.exchange, candleDates };
   const count = result.returnedCandleCount;
   if (count !== undefined && (!Number.isSafeInteger(count) || count !== candles.length)) {
     throw new HistoricalSeriesProjectionError('Historical response returnedCandleCount does not match its candles.');

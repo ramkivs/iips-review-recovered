@@ -465,6 +465,7 @@ export function projectIpdHistoricalResult(
   const projected = projectHistoricalSeries(result, {
     fromDate: requestedRange?.fromDate ?? String((result as Record<string, unknown> | null)?.requestedFromDate ?? ''),
     toDate: requestedRange?.toDate ?? String((result as Record<string, unknown> | null)?.requestedToDate ?? ''),
+    exchange: requestedIdentity?.exchangeSegment === 'NSE_EQ' ? 'NSE' : requestedIdentity?.exchangeSegment === 'BSE_EQ' ? 'BSE' : null,
   });
   const record = (result ?? {}) as Record<string, unknown>;
   const candles = projected.candles;

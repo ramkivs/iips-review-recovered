@@ -14,6 +14,7 @@ import {
 } from './historicalConsumptionBoundary';
 import { validateHistoricalPriceEvidence } from '../reports/historicalEvidence';
 import { resolveIpdMarketDataTransportConfig } from './dhanMarketDataTransport';
+import { pinnedIpdDailyResult } from './pinnedIpdHistorical.fixture';
 
 const TOKEN = 'synthetic-boundary-token';
 const EQUICORE_URL = 'http://127.0.0.1:8614';
@@ -97,6 +98,38 @@ describe('historicalConsumptionBoundary — source selection & D-4.2 non-fallbac
       });
       expect(outcome.data.freshnessStatusFailure).not.toBeNull();
       expect(outcome.data.dailyFreshness.value).toEqual(result.dailyFreshness);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
+  it('consumes actual pinned-IPD normalizer output through the historical boundary with exchange-bound assessments', async () => {
+    const normalized = pinnedIpdDailyResult(['2025-11-27', '2025-11-28'], true, 'NSE');
+    const server = http.createServer((req, res) => {
+      if (req.url?.startsWith('/v1/historical')) {
+        const body = JSON.stringify({ ok: true, result: normalized });
+        res.writeHead(200, { 'content-type': 'application/json', 'content-length': Buffer.byteLength(body) });
+        res.end(body);
+      } else {
+        req.socket.destroy();
+      }
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const port = (server.address() as AddressInfo).port;
+      const ipdTransport = resolveIpdMarketDataTransportConfig({
+        IIPS_MARKET_DATA_BASE_URL: `http://127.0.0.1:${port}`,
+        IIPS_MARKET_DATA_TRANSPORT_TOKEN: 'synthetic-boundary-token',
+      });
+      const outcome = await consumeHistoricalSeries({
+        source: 'DHAN_D02_OHLCV', companyId: 'SYNTHETIC:COMPANY', securityId: 'ISIN:INE009A01021:EQ',
+        exchangeSegment: 'NSE_EQ', interval: '1D', fromDate: '2025-11-27', toDate: '2025-11-28',
+      }, { ipdTransport: ipdTransport as never });
+      expect(outcome.ok).toBe(true);
+      if (!outcome.ok || outcome.data.source !== 'DHAN_D02_OHLCV') return;
+      expect(outcome.data.candles).toHaveLength(2);
+      expect(outcome.data.dailyCompleteness).toMatchObject({ state: 'PRESENT', value: { exchange: 'NSE', complete: true } });
+      expect(outcome.data.dailyPublication).toMatchObject({ state: 'PRESENT', value: [{ date: '2025-11-27' }, { date: '2025-11-28' }] });
     } finally {
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
