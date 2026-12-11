@@ -20,7 +20,17 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 
-const REPO = resolve(__dirname, '../..');
+/**
+ * The repository root — NOT `iips-platform`.
+ *
+ * This test lives in `iips-platform/tests/regression`, so `resolve(__dirname, '../..')` is `iips-platform`, while
+ * the script under test (in `iips-platform/scripts`) resolves the same expression to the repo root. The mismatch was
+ * silent and corrosive: `git status --porcelain evidence/` ran with `cwd = iips-platform`, where no `evidence/`
+ * directory exists, so git warned `could not open directory` and printed nothing — and the "nothing was written
+ * under the evidence root" assertion passed *vacuously*, whether or not a document had leaked.
+ */
+const REPO = resolve(__dirname, '../../..');
+const PLATFORM = resolve(__dirname, '../..');
 
 /** A minimal PDF-shaped payload above the 2048-byte floor, distinct per `tag`. */
 function payload(tag: string, size = 3000): Buffer {
@@ -51,14 +61,27 @@ function fourYearTree(issuer = 'TESTCO'): { root: string; cleanup: () => void } 
   return makeTree(files);
 }
 
+/**
+ * Launch the script through the running Node binary, not through `npx`.
+ *
+ * `npx` is a `.cmd` shim on Windows, and `execFileSync` cannot launch a `.cmd` without a shell — it fails with
+ * `EINVAL`, which every test reported as a registration failure. That made this suite pass on Linux and fail 9 of
+ * 10 on Windows for a reason that had nothing to do with the behaviour under test. `process.execPath` is a real
+ * executable on every platform, and `--import tsx` gives the same loader `npx tsx` would have given us. This is the
+ * precedent already used by `tests/investment/assessment-engine.test.ts`.
+ */
 function run(root: string, issuer: string, args: string[] = []): { stdout: string; code: number } {
   try {
-    const stdout = execFileSync('npx', ['tsx', 'scripts/w11-ev-register-external.ts', issuer, ...args], {
-      cwd: REPO,
-      env: { ...process.env, IIPS_EVIDENCE_ARCHIVE_DIR: root },
-      encoding: 'utf8',
-      stdio: 'pipe',
-    });
+    const stdout = execFileSync(
+      process.execPath,
+      ['--import', 'tsx', join(PLATFORM, 'scripts/w11-ev-register-external.ts'), issuer, ...args],
+      {
+        cwd: PLATFORM,
+        env: { ...process.env, IIPS_EVIDENCE_ARCHIVE_DIR: root },
+        encoding: 'utf8',
+        stdio: 'pipe',
+      },
+    );
     return { stdout, code: 0 };
   } catch (error) {
     const e = error as { stdout?: string; stderr?: string; status?: number };
@@ -67,7 +90,7 @@ function run(root: string, issuer: string, args: string[] = []): { stdout: strin
 }
 
 const registerPath = (issuer: string): string =>
-  join(REPO, 'qualification/hospitality-batch-1/external-registers', `${issuer.toLowerCase()}.json`);
+  join(PLATFORM, 'qualification/hospitality-batch-1/external-registers', `${issuer.toLowerCase()}.json`);
 
 test('W11-EV — a four-year tree registers every document and reports no blocking finding', () => {
   const tree = fourYearTree();
@@ -161,13 +184,17 @@ test('W11-EV — a missing root and a root inside the repository are both refuse
 
     // Unconfigured root: a missing root is not an empty archive. The script exits non-zero, so the assertion is
     // made on the combined output the child produced rather than on a return value.
+    // `env -u` is a POSIX utility with no Windows equivalent, so the variable is unset on the child's environment
+    // directly. Same guarantee, no external dependency.
+    const unconfiguredEnv = { ...process.env };
+    delete unconfiguredEnv.IIPS_EVIDENCE_ARCHIVE_DIR;
     let unconfiguredOutput = '';
     try {
-      execFileSync('env', ['-u', 'IIPS_EVIDENCE_ARCHIVE_DIR', 'npx', 'tsx', 'scripts/w11-ev-register-external.ts', 'REFUSECO'], {
-        cwd: REPO,
-        encoding: 'utf8',
-        stdio: 'pipe',
-      });
+      execFileSync(
+        process.execPath,
+        ['--import', 'tsx', join(PLATFORM, 'scripts/w11-ev-register-external.ts'), 'REFUSECO'],
+        { cwd: PLATFORM, env: unconfiguredEnv, encoding: 'utf8', stdio: 'pipe' },
+      );
     } catch (error) {
       const e = error as { stdout?: string; stderr?: string };
       unconfiguredOutput = `${e.stdout ?? ''}${e.stderr ?? ''}`;
@@ -205,7 +232,19 @@ test('W11-EV — registration never writes a file under the governed evidence ro
   try {
     run(tree.root, 'NOROOTCO');
     // Nothing new may appear under evidence/: the whole contract exists to keep bytes out of the tree.
-    const status = execFileSync('git', ['status', '--porcelain', 'evidence/'], { cwd: REPO, encoding: 'utf8' });
+    //
+    // `git status` prints nothing AND warns on stderr when the pathspec does not resolve, so a bare empty-string
+    // assertion passes whether or not a document leaked. The pathspec is therefore proven to be real before the
+    // empty-string check is allowed to mean anything.
+    const status = execFileSync('git', ['status', '--porcelain', 'evidence/'], {
+      cwd: REPO,
+      encoding: 'utf8',
+      stdio: 'pipe',
+    });
+    assert.ok(
+      existsSync(join(REPO, 'evidence')),
+      `the guard must look at a real directory; ${join(REPO, 'evidence')} does not exist, so an empty status would prove nothing`,
+    );
     assert.equal(status.trim(), '', `evidence/ must be untouched, saw: ${status}`);
   } finally {
     tree.cleanup();
