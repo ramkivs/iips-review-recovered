@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "countedAtHead": {
-    "lineItemsInClosedVocabulary": 53,
+    "lineItemsInClosedVocabulary": 61,
     "xbrlTagsMapped": 22,
     "distinctLineItemsWithAnXbrlTag": 21,
     "derivationsInClosedSet": 8,
@@ -19,7 +19,7 @@
   "csvIngestPath": {
     "columns": 48,
     "lineItemColumns": 37,
-    "lineItemsNotReachableViaCsv": 16,
+    "lineItemsNotReachableViaCsv": 24,
     "notReachable": [
       {
         "lineItem": "INTEREST_EARNED",
@@ -64,7 +64,31 @@
         "hasXbrlTag": false
       },
       {
+        "lineItem": "MANAGEMENT_AND_FRANCHISE_FEE_REVENUE",
+        "statement": "PNL",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
+        "lineItem": "RD_EXPENSE_RECOGNISED",
+        "statement": "PNL",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
+        "lineItem": "IN_ORDER_INTAKE",
+        "statement": "PNL",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
         "lineItem": "INVENTORIES",
+        "statement": "BS",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
+        "lineItem": "CONTRACT_ASSETS_UNBILLED",
         "statement": "BS",
         "derivable": false,
         "hasXbrlTag": false
@@ -76,7 +100,31 @@
         "hasXbrlTag": true
       },
       {
+        "lineItem": "SHARES_OUTSTANDING",
+        "statement": "BS",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
         "lineItem": "INTEREST_PAID",
+        "statement": "CF",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
+        "lineItem": "OCF_BEFORE_WORKING_CAPITAL",
+        "statement": "CF",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
+        "lineItem": "LEASE_PRINCIPAL_PAID",
+        "statement": "CF",
+        "derivable": false,
+        "hasXbrlTag": false
+      },
+      {
+        "lineItem": "RD_DEVELOPMENT_CAPITALISED",
         "statement": "CF",
         "derivable": false,
         "hasXbrlTag": false
@@ -124,7 +172,7 @@
     "exercisedByThisIssuer": false,
     "reason": "no Ind AS XBRL instance was ingested for this issuer in any bundle; the tag map is therefore unexercised on real filings and L-002 stands",
     "tagsMapped": 22,
-    "lineItemsWithNoTag": 32
+    "lineItemsWithNoTag": 40
   },
   "thisIssuerNewestPeriod": {
     "periodEnd": "2024-03-31",
