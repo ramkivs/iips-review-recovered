@@ -1,17 +1,34 @@
 import { afterAll, describe, expect, it } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { openDatabase, GovernedArtifactStore } from 'iips-np04-governed-persistence/persistence';
 
-import { loadIdentitySourcesFromDir } from '../../../../iips-platform/src/investment/identity/sources';
+import { IDENTITY_FILE_NAMES, loadIdentitySourcesFromDir } from '../../../../iips-platform/src/investment/identity/sources';
 import { SYNTHETIC_AS_OF, syntheticFreshnessStatus, syntheticQuoteEnvelope } from '../../market-data/dhanSyntheticFixtures';
 import { ASSESSMENT_REPORT_TYPE } from '../assessmentComposition';
 import { createInvestmentArtifactService } from '../investmentArtifacts';
 import { prepareM1Environment } from '../demo/m1Pipeline';
-import { M1_ISSUER_ID } from '../demo/m1Data';
+import { M1_ISSUER_ID, M1_SECURITY_ID } from '../demo/m1Data';
 import { readDataset } from '../../../../iips-platform/src/investment/ingestion/writer';
 import { parseArgs, runCli } from './generate-investment-artifacts';
 
 const env = prepareM1Environment();
 afterAll(() => env.cleanup());
+
+function addSyntheticCoverageAttestation(): void {
+  const path = join(env.identityDir, IDENTITY_FILE_NAMES.corporateActions);
+  const table = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
+  table.coverage = [{
+    issuerId: M1_ISSUER_ID,
+    securityId: M1_SECURITY_ID,
+    coveredFrom: '1900-01-01',
+    coveredThrough: '2026-11-06',
+    checkedAt: '2026-11-06T10:18:00.000Z',
+    sourceRef: 'synthetic-m1-corporate-action-coverage',
+    status: 'COMPLETE',
+  }];
+  writeFileSync(path, `${JSON.stringify(table, null, 2)}\n`, 'utf8');
+}
 
 function serviceAt(dbPath: string) {
   const database = openDatabase({ path: dbPath, createDirectory: false, migrate: false });
@@ -93,6 +110,7 @@ describe('W-33 quote-backed assessment persistence', () => {
   });
 
   it('sets the default assessment clock after quote retrieval and freshness evaluation', async () => {
+    addSyntheticCoverageAttestation();
     const loaded = loadIdentitySourcesFromDir(env.identityDir);
     expect(loaded.available).toBe(true);
     if (!loaded.available) return;
@@ -111,6 +129,7 @@ describe('W-33 quote-backed assessment persistence', () => {
   });
 
   it('requires an explicit listing, stores quote evidence in a new version, and leaves the old version verbatim', async () => {
+    addSyntheticCoverageAttestation();
     const loaded = loadIdentitySourcesFromDir(env.identityDir);
     expect(loaded.available).toBe(true);
     if (!loaded.available) return;
