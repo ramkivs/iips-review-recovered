@@ -350,4 +350,44 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     # And the definition must not be duplicated: a second copy after the write would reintroduce drift.
     ([regex]::Matches($before, '\$resolvedRows = @\(\$rows')).Count | Should -Be 1 -Because '$resolvedRows is defined exactly once, before the write'
   }
+
+  It 'W06-19: pacing changes WHEN calls are made, not HOW MANY - the boundary is intact' {
+    # 2026-12-11: 65 resolved identities = 130 requests issued back to back. The vendor rate-limits
+    # inside one 60s window, and from about the 33rd identity every call returns HTTP 429. The
+    # recorded body was {"error":{"code":"RATE_LIMITED","message":"Dhan rate limit exceeded",
+    # "identityFailure":false,...}} - dhan_api_client.js maps a VENDOR 429 (it sets httpStatus)
+    # to that message. IPD's own limiter says "provider request budget exhausted", carries no
+    # httpStatus, and is not on the quote path at all, so the vendor is the throttler.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+
+    # pacing must exist and be parameterised
+    $text | Should -Match '\$IdentitiesPerWindow' -Because 'the window size must be adjustable'
+    $text | Should -Match '\$RateLimitMs' -Because 'the window length must be adjustable'
+    $text | Should -Match 'Start-Sleep -Milliseconds' -Because 'pacing must actually wait'
+
+    # ... and must be recordable in the evidence, so a package proves how it was obtained
+    $text | Should -Match 'windows used=' -Because 'the run must state how many windows it consumed'
+    $text | Should -Match 'DISABLED \(-IdentitiesPerWindow 0\)' -Because 'disabling pacing must be visible, never silent'
+
+    # THE POINT: per-identity call count is unchanged. Pacing must not add a retry or a loop.
+    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$resolvedRows\.Count \* 2\)'
+    $text | Should -Not -Match '\$retry' -Because 'a retry would raise the call count above 2 x resolved'
+    $text | Should -Not -Match 'for \(\$attempt' -Because 'no attempt loop may be introduced around a call'
+  }
+
+  It 'W06-20: the vendor allowance this paces against is documented, not invented' {
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+    # the 60 req / 60 s figure must be traceable to a repo record, not asserted from memory
+    $text | Should -Match 'DHAN-D4-OWNER-DECISION-PROPOSAL-2026-11-23\.md:147'
+    $text | Should -Match '60 requests / 60 s|60 req / 60s|60 requests per 60'
+    # the default must sit BELOW the allowance, with margin
+    $text | Should -Match '\[ValidateRange\(0, 1000\)\]\[int\]\$IdentitiesPerWindow = 20' -Because '20 identities = 40 vendor calls per 60s, 67% of the documented 60'
+    # the parameter counts IDENTITIES (x2 calls), not calls - the units must stay stated
+    $text | Should -Match 'counts RESOLVED IDENTITIES, not HTTP calls'
+    # and the reasoning must name the vendor message so a future reader can re-derive the attribution
+    $text | Should -Match 'Dhan rate limit exceeded'
+    $text | Should -Match 'provider request budget exhausted'
+  }
 }

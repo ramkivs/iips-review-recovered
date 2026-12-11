@@ -102,6 +102,21 @@ param(
   [AllowEmptyString()][string]$OrchestrationRunId = '',
   # The W09 package of the same orchestration run (binding provenance; never modified).
   [AllowEmptyString()][string]$W09PackageDir = '',
+  # --- PACING (added 2026-12-11) -------------------------------------------------------------
+  # The vendor allowance is documented as 60 requests / 60 s
+  # (DHAN-D4-OWNER-DECISION-PROPOSAL-2026-11-23.md:147).
+  #
+  # -IdentitiesPerWindow counts RESOLVED IDENTITIES, not HTTP calls. Each identity costs TWO vendor
+  # calls (one quote + one freshness), so the value here must be halved when comparing against the
+  # allowance. The default of 20 identities = 40 vendor calls per window, which is 67% of the
+  # documented allowance; 65 identities therefore span 4 windows (~4 minutes at the default).
+  # Lower it if the vendor still throttles - the evidence shows that as a 429 on a row and the run
+  # continues, so the correct value is whatever produces no 429s.
+  # Set -IdentitiesPerWindow 0 to disable pacing entirely (restores pre-2026-12-11 burst behaviour).
+  # PACING CHANGES WHEN CALLS ARE MADE, NOT HOW MANY: one quote and one freshness per resolved
+  # identity, no retry, no coalescing, no refresh. 'boundary-respected' still asserts calls == 2 x resolved.
+  [ValidateRange(0, 1000)][int]$IdentitiesPerWindow = 20,
+  [ValidateRange(0, 600000)][int]$RateLimitMs = 60000,
   [ValidateRange(30, 900)][int]$TimeoutSeconds = 300
 )
 
@@ -278,6 +293,7 @@ try {
         [void](New-Item -ItemType Directory -Path $obsDir -Force)
         $rows = New-Object System.Collections.Generic.List[object]
         $callsMade = 0
+        $pacer = [pscustomobject]@{ SentInWindow = 0; WindowStartUtc = [datetime]::UtcNow; WindowsUsed = 0; WaitedMs = 0 }
         $excludedCount = 0
         foreach ($item in $items) {
           if ($null -eq $item) { continue }
@@ -342,7 +358,35 @@ try {
             listingId = $listingId
           }
           if ($identityResolved) {
-            # exactly ONE quote + ONE freshness through the boundary
+            # ---- PACING (2026-12-11) ------------------------------------------------------------
+            # STILL exactly ONE quote + ONE freshness per resolved identity. The consumption
+            # boundary (W-29) is unchanged; what changes is when those calls are issued.
+            #
+            # Why: 65 identities = 130 requests issued back to back. The vendor rate-limits the
+            # daemon inside roughly one 60-second window, and from about the 33rd identity every
+            # call returns HTTP 429. The body recorded in the evidence is
+            #   {"error":{"code":"RATE_LIMITED","message":"Dhan rate limit exceeded",...}}
+            # which is dhan_api_client.js's mapping of a VENDOR 429 (httpStatus present), not IPD's
+            # own limiter (which says "provider request budget exhausted", carries no httpStatus,
+            # and does not sit on the quote path at all - it guards historical refresh and probes).
+            # 60 requests per 60 s is one request per 1000 ms sustained, so this paces below it.
+            #
+            # Pacing does not weaken the boundary: it cannot add, retry, coalesce or drop a call.
+            # The 'boundary-respected' check still asserts callsMade == resolved * 2.
+            if ($IdentitiesPerWindow -gt 0 -and $RateLimitMs -gt 0) {
+              if ($pacer.SentInWindow -ge $IdentitiesPerWindow) {
+                $msLeft = [int]($RateLimitMs - ([datetime]::UtcNow - $pacer.WindowStartUtc).TotalMilliseconds)
+                if ($msLeft -gt 0) {
+                  $pacer.WaitedMs = $pacer.WaitedMs + $msLeft
+                  Start-Sleep -Milliseconds $msLeft
+                }
+                $pacer.WindowStartUtc = [datetime]::UtcNow
+                $pacer.SentInWindow = 0
+                $pacer.WindowsUsed = $pacer.WindowsUsed + 1
+              }
+              $pacer.SentInWindow = $pacer.SentInWindow + 1
+            }
+            # ------------------------------------------------------------------------------------
             $rowObsDir = Join-Path $obsDir $obsDirName
             [void](New-Item -ItemType Directory -Path $rowObsDir -Force)
             $qBody = '{"companyId":"' + $entry.companyId + '","securityId":"' + $sid + '","exchangeSegment":"' + $entry.exchangeSegment + '"}'
@@ -511,7 +555,7 @@ try {
         Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\w06-capture-binding.json') -Text ($bindingDoc | ConvertTo-Json -Depth 6)
         Add-StlCheck -Id 'capture-binding-recorded' -Ok ($null -ne $captureResolved) -Detail ('output\w06-capture-binding.json records capture ' + $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '(none)' }) + '; exact capture contents never read (path + digest only)') -Checks $checks
         Add-StlCheck -Id 'boundary-respected' -Ok ($callsMade -eq ($resolvedRows.Count * 2)) `
-          -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved)') -Checks $checks
+          -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved); pacing: ' + $(if ($IdentitiesPerWindow -gt 0 -and $RateLimitMs -gt 0) { ('' + $IdentitiesPerWindow + ' identities (' + ($IdentitiesPerWindow * 2) + ' vendor calls) per ' + $RateLimitMs + 'ms window, windows used=' + $pacer.WindowsUsed + ', total wait=' + $pacer.WaitedMs + 'ms') } else { 'DISABLED (-IdentitiesPerWindow 0) - burst, vendor may throttle' })) -Checks $checks
         Add-StlCheck -Id 'rows-recorded' -Ok ($rows.Count -gt 0) -Detail ('rows measured=' + $rows.Count) -Checks $checks
 
         $allOk = $true
