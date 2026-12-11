@@ -392,11 +392,13 @@ describe('DHAN-P5 freshness status projection', () => {
       calendarAssessment: 'COVERED',
       sessionState: 'OPEN',
       calendarVersion: 'synthetic-session-calendar-v1',
+      calendarDigest: `sha256:${'a'.repeat(64)}`,
       sessionOpenAt: '2026-11-06T03:45:00.000Z',
       sessionCloseAt: '2026-11-06T10:00:00.000Z',
     }) as never);
     expect(view.sessionOpenAt).toBe('2026-11-06T03:45:00.000Z');
     expect(view.sessionCloseAt).toBe('2026-11-06T10:00:00.000Z');
+    expect(view.calendarDigest).toBe(`sha256:${'a'.repeat(64)}`);
   });
 
   it('preserves W-19 D02 provenance and W-22 calendar fields verbatim', () => {

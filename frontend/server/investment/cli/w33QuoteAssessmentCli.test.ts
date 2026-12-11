@@ -206,26 +206,25 @@ describe('W-33 quote-backed assessment persistence', () => {
       .map((period) => period.period.periodEnd)
       .sort()[0]!;
     expect(firstPayload.valuation.marginOfSafety.quoteEvidence.corporateActionCoverage.requiredFrom).toBe(financialStart);
-    // The freshness status from the typed W-29/IPD path carries calendar version/state but
-    // no instants. W-33 completes those fields from the matching explicit-date reviewed
-    // calendar and admits the quote only within that bounded session.
+    // The current pinned IPD validator returns the session version/state but no content digest.
+    // Matching version labels alone must not bind IRR's separately loaded calendar to IPD's
+    // in-memory snapshot, so the quote remains withheld even though the local file has a session.
     expect(firstPayload.valuation.marginOfSafety).toMatchObject({
-      price: { value: 1180.65 }, priceBasis: 'PERSONAL_W29_QUOTE', refusal: null,
+      price: { value: null }, priceBasis: 'PERSONAL_W29_QUOTE', refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED',
       quoteEvidence: {
         asOf: '2026-11-06T09:55:00.000Z', value: 1180.65, listingId: listing.listingId,
         freshnessStatus: {
           calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED',
           sessionState: 'OPEN', calendarVersion: 'synthetic-session-calendar-v1',
-          sessionOpenAt: '2026-11-06T03:45:00.000Z', sessionCloseAt: '2026-11-06T10:00:00.000Z',
-          sessionCalendarId: 'w33-offline-test-calendar',
-          sessionCalendarReviewedBy: 'W-33 offline regression fixture',
-          sessionCalendarSource: 'synthetic fixture; no live market data',
+          calendarDigest: null, sessionCalendarDigest: null,
+          sessionOpenAt: null, sessionCloseAt: null,
+          sessionCalendarId: null, sessionCalendarReviewedBy: null, sessionCalendarSource: null,
         },
         corporateActionCoverage: {
           issuerId: M1_ISSUER_ID, securityId: loaded.sources.roster.securities.find((security) => security.issuerId === M1_ISSUER_ID)!.securityId,
           status: 'COMPLETE', sourceRef: 'synthetic-m1-corporate-action-coverage',
         },
-        eligibility: { eligible: true, refusal: null },
+        eligibility: { eligible: false, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED' },
       },
     });
 
@@ -256,7 +255,7 @@ describe('W-33 quote-backed assessment persistence', () => {
     ).payload);
     expect(afterClosePayload.valuation.marginOfSafety).toMatchObject({
       price: { value: null }, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED',
-      quoteEvidence: { freshnessStatus: { sessionCloseAt: '2026-11-06T10:00:00.000Z' }, eligibility: { eligible: false, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED' } },
+      quoteEvidence: { freshnessStatus: { calendarDigest: null, sessionCloseAt: null }, eligibility: { eligible: false, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED' } },
     });
 
     const chain = opened.service.readChain(`co:${M1_ISSUER_ID}`, ASSESSMENT_REPORT_TYPE);

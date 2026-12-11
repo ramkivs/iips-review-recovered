@@ -329,7 +329,9 @@ export type IpdFreshnessReadOutcome =
  * It is declared structurally rather than imported wholesale so the server boundary stays
  * explicit about which IPD fields it consumes. Optional W-22 calendar and W-19 D02 evidence
  * fields are typed directly from IPD's `FreshnessStatus`: they are passed through verbatim,
- * never recomputed or invented. `cacheState` remains a string because IRR's synthetic
+ * never recomputed or invented. W-33's `calendarDigest` is a proposed additive IPD contract
+ * extension; the currently pinned client does not yet preserve it, so absence remains a refusal.
+ * `cacheState` remains a string because IRR's synthetic
  * fixtures use the legacy `'HIT'`/`'EMPTY'` spellings in addition to IPD's own vocabulary.
  */
 export interface IpdFreshnessStatus {
@@ -358,6 +360,8 @@ export interface IpdFreshnessStatus {
   readonly basis?: FreshnessStatus['basis'];
   readonly sessionState?: FreshnessStatus['sessionState'];
   readonly calendarVersion?: FreshnessStatus['calendarVersion'];
+  /** SHA-256 of the exact calendar snapshot held by the running IPD process (contract extension required). */
+  readonly calendarDigest?: string;
   /** Session bounds, when the provider's calendar projection supplies them. */
   readonly sessionOpenAt?: string;
   readonly sessionCloseAt?: string;

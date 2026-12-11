@@ -224,6 +224,7 @@ export function syntheticFreshnessStatus(options: {
   readonly calendarAssessment?: FreshnessStatus['calendarAssessment'];
   readonly sessionState?: FreshnessStatus['sessionState'];
   readonly calendarVersion?: FreshnessStatus['calendarVersion'];
+  readonly calendarDigest?: string;
   readonly sessionOpenAt?: string;
   readonly sessionCloseAt?: string;
   readonly timestamps?: DhanFreshnessTimestamps;
@@ -265,6 +266,7 @@ export function syntheticFreshnessStatus(options: {
       options.calendarAssessment ?? (noD02Evidence ? 'NOT_EVALUATED' : 'NOT_CONFIGURED'),
     ...(options.sessionState !== undefined ? { sessionState: options.sessionState } : {}),
     ...(options.calendarVersion !== undefined ? { calendarVersion: options.calendarVersion } : {}),
+    ...(options.calendarDigest !== undefined ? { calendarDigest: options.calendarDigest } : {}),
     ...(options.sessionOpenAt !== undefined ? { sessionOpenAt: options.sessionOpenAt } : {}),
     ...(options.sessionCloseAt !== undefined ? { sessionCloseAt: options.sessionCloseAt } : {}),
     ...(options.timestamps !== undefined ? { timestamps: options.timestamps } : {}),

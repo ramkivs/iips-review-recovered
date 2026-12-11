@@ -353,6 +353,8 @@ describe('DHAN-W26 live IPD freshness parity', () => {
       expect(before.status.cacheState).toBe('MISS');
       expect(before.status.verdict).toBe('UNKNOWN');
       expect(before.status.calendarMode).toBe('LEGACY_ELAPSED_UNQUALIFIED');
+      // Pinned IPD currently returns no loaded-calendar content digest; W-33 must remain withheld.
+      expect(before.status.calendarDigest).toBeUndefined();
       expect(rig.vendor.quoteCalls).toBe(0);
 
       expect((await rig.ipdClient.getQuote(D01_QUOTE_REQUEST)).ok).toBe(true);

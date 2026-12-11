@@ -186,6 +186,10 @@ export interface QuoteValuationEvidence {
     readonly calendarAssessment: string | null;
     readonly sessionState: string | null;
     readonly calendarVersion: string | null;
+    /** Content digest computed by the running IPD process for its loaded calendar snapshot. */
+    readonly calendarDigest: string | null;
+    /** Digest of the IRR-projected calendar; eligibility requires exact digest equality. */
+    readonly sessionCalendarDigest: string | null;
     /** Verified trading-session interval used to decide whether assessment time is still open. */
     readonly sessionOpenAt: string | null;
     readonly sessionCloseAt: string | null;

@@ -47,6 +47,10 @@ export const PERSONAL_QUOTE_VALUATION_POLICY = {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+function isSha256Digest(value: string | null): value is string {
+  return typeof value === 'string' && /^sha256:[0-9a-f]{64}$/.test(value);
+}
+
 function isIsoInstant(value: string | null): value is string {
   if (value === null || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return false;
   const day = value.slice(0, 10);
@@ -203,6 +207,9 @@ export function selectPersonalQuotePrice(input: {
   else if (quote.freshnessStatus?.calendarMode !== 'SESSION_CALENDAR_CONFIGURED' ||
     quote.freshnessStatus.calendarAssessment !== 'COVERED' || quote.freshnessStatus.sessionState !== 'OPEN' ||
     typeof quote.freshnessStatus.calendarVersion !== 'string' || quote.freshnessStatus.calendarVersion.trim() === '' ||
+    !isSha256Digest(quote.freshnessStatus.calendarDigest) ||
+    !isSha256Digest(quote.freshnessStatus.sessionCalendarDigest) ||
+    quote.freshnessStatus.calendarDigest !== quote.freshnessStatus.sessionCalendarDigest ||
     !isIsoInstant(quote.freshnessStatus.sessionOpenAt) || !isIsoInstant(quote.freshnessStatus.sessionCloseAt) ||
     Date.parse(quote.freshnessStatus.sessionOpenAt!) >= Date.parse(quote.freshnessStatus.sessionCloseAt!) ||
     Date.parse(quote.freshnessStatus.evaluatedAt!) < Date.parse(quote.freshnessStatus.sessionOpenAt!) ||

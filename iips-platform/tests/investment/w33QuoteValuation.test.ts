@@ -47,6 +47,8 @@ const quote = (overrides: Partial<QuoteValuationEvidence> = {}): QuoteValuationE
     calendarAssessment: 'COVERED',
     sessionState: 'OPEN',
     calendarVersion: 'synthetic-session-calendar-v1',
+    calendarDigest: `sha256:${'a'.repeat(64)}`,
+    sessionCalendarDigest: `sha256:${'a'.repeat(64)}`,
     sessionOpenAt: '2026-07-25T00:00:00.000Z',
     sessionCloseAt: '2026-07-25T01:00:00.000Z',
   },
@@ -124,6 +126,13 @@ describe('W-33 personal quote valuation policy', () => {
   test('empty corporate-action rows do not establish issuer/security coverage', () => {
     const q = quote({ corporateActionCoverage: null });
     assert.equal(select(q).refusal, 'CORPORATE_ACTION_COVERAGE_UNESTABLISHED');
+  });
+
+  test('refuses a same-version local calendar whose content digest differs from IPD', () => {
+    const q = quote({
+      freshnessStatus: { ...quote().freshnessStatus!, sessionCalendarDigest: `sha256:${'b'.repeat(64)}` },
+    });
+    assert.equal(select(q).refusal, 'QUOTE_SESSION_NOT_OPEN_OR_COVERED');
   });
 
   test('refuses after-hours or unproven session evidence', () => {

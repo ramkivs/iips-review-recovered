@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
@@ -13,6 +14,8 @@ export interface W33SessionCalendarEvidence {
   readonly sessionCloseAt: string;
   readonly calendarId: string;
   readonly calendarVersion: string;
+  /** Canonical SHA-256 of the exact calendar contract data, not its mutable version label. */
+  readonly calendarDigest: string;
   readonly reviewedBy: string;
   readonly source: string;
 }
@@ -24,12 +27,38 @@ export interface W33FreshnessCalendarClaim {
   readonly calendarAssessment: string | null | undefined;
   readonly sessionState: string | null | undefined;
   readonly calendarVersion: string | null | undefined;
+  /** SHA-256 digest reported by the running IPD process for its already-loaded calendar bytes. */
+  readonly calendarDigest: string | null | undefined;
   readonly sessionOpenAt?: string | null;
   readonly sessionCloseAt?: string | null;
 }
 
 function istDate(ms: number): string {
   return new Date(ms + 330 * 60_000).toISOString().slice(0, 10);
+}
+
+/**
+ * sha256 over compact UTF-8 JSON of the normalized calendar contract, with days sorted by
+ * exchange/date and object keys emitted in the order below. IPD must compute this from the
+ * in-memory calendar snapshot it loaded at startup and return it as `calendarDigest`.
+ */
+export function w33TradingCalendarDigest(calendar: TradingCalendar): string {
+  const normalized = {
+    schemaVersion: calendar.schemaVersion,
+    id: calendar.id,
+    version: calendar.version,
+    reviewedBy: calendar.reviewedBy,
+    days: [...calendar.days]
+      .sort((a, b) => a.exchange.localeCompare(b.exchange) || a.date.localeCompare(b.date))
+      .map((day) => ({
+        exchange: day.exchange,
+        date: day.date,
+        status: day.status,
+        sessions: day.sessions.map((session) => ({ opensAt: session.opensAt, closesAt: session.closesAt })),
+        source: day.source,
+      })),
+  };
+  return `sha256:${createHash('sha256').update(JSON.stringify(normalized), 'utf8').digest('hex')}`;
 }
 
 function parseConfiguredCalendar(env: NodeJS.ProcessEnv): TradingCalendar | null {
@@ -45,10 +74,11 @@ function parseConfiguredCalendar(env: NodeJS.ProcessEnv): TradingCalendar | null
 
 /**
  * Completes the pinned IPD freshness contract from its matching reviewed calendar snapshot.
- * IPD's response validator currently retains the calendar version/state but not session
- * instants. We only project the exact explicit-date session when the versions agree and the
- * freshness evaluation and quote timestamp fall inside that session. No weekday/holiday or
- * default-hours inference is performed.
+ * The pinned IPD response contract currently retains only the calendar version/state, not
+ * session instants or a digest. W-33 therefore requires the future `calendarDigest` contract
+ * field as well as matching version text before projecting anything. The digest binds this
+ * parsed snapshot to the calendar held by the running IPD process; no version-label-only
+ * matching, weekday/holiday inference, or default-hours inference is permitted.
  */
 export function resolveW33SessionCalendarEvidence(input: {
   readonly status: W33FreshnessCalendarClaim;
@@ -59,7 +89,7 @@ export function resolveW33SessionCalendarEvidence(input: {
   const { status, exchange } = input;
   if (status.calendarMode !== 'SESSION_CALENDAR_CONFIGURED' ||
     status.calendarAssessment !== 'COVERED' || status.sessionState !== 'OPEN' ||
-    !status.calendarVersion || !status.evaluatedAt || !status.asOf) return null;
+    !status.calendarVersion || !status.calendarDigest || !status.evaluatedAt || !status.asOf) return null;
 
   const configuredCalendar = input.calendar ?? parseConfiguredCalendar(input.env);
   if (!configuredCalendar) return null;
@@ -71,6 +101,8 @@ export function resolveW33SessionCalendarEvidence(input: {
     return null;
   }
   if (calendar.version !== status.calendarVersion) return null;
+  const localDigest = w33TradingCalendarDigest(calendar);
+  if (!/^sha256:[0-9a-f]{64}$/.test(status.calendarDigest) || status.calendarDigest !== localDigest) return null;
   const evaluatedMs = Date.parse(status.evaluatedAt);
   const quoteMs = Date.parse(status.asOf);
   if (!Number.isFinite(evaluatedMs) || !Number.isFinite(quoteMs) || quoteMs > evaluatedMs) return null;
@@ -95,6 +127,7 @@ export function resolveW33SessionCalendarEvidence(input: {
     sessionCloseAt: session.closesAt,
     calendarId: calendar.id,
     calendarVersion: calendar.version,
+    calendarDigest: localDigest,
     reviewedBy: calendar.reviewedBy,
     source: day.source,
   };
