@@ -213,3 +213,72 @@ test('W11-EV — registration never writes a file under the governed evidence ro
     assert.equal(existsSync(join(REPO, 'evidence/real-issuer')), before);
   }
 });
+
+test('W11-EV — content screening overrides kind-level coverage, and a term absent from every candidate blocks the input', () => {
+  // Two documents of accepted kinds exist for FY2023-24, so a KIND-level check would report 8/8. The operator's
+  // screening says neither contains a like-for-like growth figure, so the truthful answer is 7/8 with
+  // `revparGrowth` unsupported. This is the failure mode that looks complete on paper and strands extraction.
+  const tree = fourYearTree('SCREENCO');
+  const bundlePath = join(tmpdir(), `w11ev-bundle-${process.pid}.json`);
+  try {
+    const registerRows: Array<Record<string, unknown>> = [];
+    const records: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      // FY2023-24 is the year where growth is absent from both admitted kinds.
+      const growthPresent = fy !== 'FY2023-24';
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        registerRows.push({ financial_year: fy, doc_type: kind, sha256: 'a'.repeat(64), byte_length: '3000' });
+        records.push({
+          financial_year: fy,
+          doc_type: kind,
+          pdf_screening: {
+            hits: {
+              revpar: { matched: true },
+              revpar_growth: { matched: growthPresent },
+              occupancy: { matched: true },
+            },
+          },
+        });
+      }
+    }
+    writeFileSync(bundlePath, JSON.stringify({ register_rows: registerRows, manifest_slice: { records } }), 'utf8');
+
+    const { stdout } = run(tree.root, 'SCREENCO', ['--bundle', bundlePath]);
+    assert.match(stdout, /CONTENT GAPS/);
+    assert.match(stdout, /FY2023-24 revparGrowth/);
+    // FY2023-24 must drop to 7/8 while every other year stays complete.
+    assert.match(stdout, /FY2023-24  7\/8 inputs/);
+    assert.match(stdout, /FY2022-23  8\/8 inputs/);
+
+    // The bundle's digests do not match the synthetic bytes, and that must be reported, not swallowed.
+    assert.match(stdout, /digests DIFFERING\s+: 8/);
+    assert.match(stdout, /byte counts DIFFERING\s+: 0/);
+
+    const footprint = JSON.parse(readFileSync(registerPath('SCREENCO'), 'utf8'));
+    assert.equal(footprint.coverageBasis, 'CONTENT');
+    const fy2324 = footprint.coverage.find((c: { fiscalYear: string }) => c.fiscalYear === 'FY2023-24');
+    assert.equal(fy2324.inputsSupported, 7);
+    assert.deepEqual(fy2324.inputsUnsupported, ['revparGrowth']);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('SCREENCO'), { force: true });
+  }
+});
+
+test('W11-EV — without a bundle, coverage is labelled KIND so a reader cannot mistake it for screened', () => {
+  const tree = fourYearTree('KINDCO');
+  try {
+    run(tree.root, 'KINDCO');
+    const footprint = JSON.parse(readFileSync(registerPath('KINDCO'), 'utf8'));
+    assert.equal(footprint.coverageBasis, 'KIND');
+    assert.equal(footprint.bundleCrossCheck, null);
+    for (const row of footprint.coverage) {
+      assert.equal(row.coverageBasis, 'KIND');
+      assert.equal(row.contentConfirmed, 0, 'nothing may be reported as content-confirmed without screening');
+    }
+  } finally {
+    tree.cleanup();
+    rmSync(registerPath('KINDCO'), { force: true });
+  }
+});

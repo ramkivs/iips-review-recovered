@@ -101,6 +101,9 @@ const verifyOnly = argv.includes('--verify');
 const positional = argv.filter((a) => !a.startsWith('--'));
 const issuerArg = positional[0];
 const rightsBasisArg = argv.includes('--rights-basis') ? argv[argv.indexOf('--rights-basis') + 1] : undefined;
+/** Optional: the operator's own audit bundle. When supplied, its digests and byte counts are checked against the
+ *  bytes on disk, and its PDF screening is used for CONTENT-level coverage instead of kind-level coverage. */
+const bundleArg = argv.includes('--bundle') ? argv[argv.indexOf('--bundle') + 1] : undefined;
 
 if (issuerArg === undefined) {
   console.error('usage: tsx scripts/w11-ev-register-external.ts <ISSUER_FOLDER> [--verify] [--rights-basis "<basis>"]');
@@ -277,6 +280,60 @@ for (const candidate of candidates) {
 }
 
 /* ---------------------------------------------------------------- */
+/* 2b. Cross-check against the operator's audit bundle, if supplied    */
+/* ---------------------------------------------------------------- */
+
+/* Kind-level coverage answers "could a document of this kind carry the input". Content-level coverage answers
+ * "does this PDF actually contain it". They are different questions and the second one is the operative one: a
+ * 190-page annual report that never prints a like-for-like growth figure cannot supply `revparGrowth` no matter
+ * what kind of document it is. When the operator supplies their screening bundle, the stronger check is used. */
+const bundleCrossCheck: { supplied: boolean; digestMatches: number; digestMismatches: string[]; byteMismatches: string[]; screening: Map<string, Record<string, boolean>> } = {
+  supplied: bundleArg !== undefined,
+  digestMatches: 0,
+  digestMismatches: [],
+  byteMismatches: [],
+  screening: new Map<string, Record<string, boolean>>(),
+};
+
+if (bundleArg !== undefined) {
+  const bundlePath = resolve(process.cwd(), bundleArg);
+  if (!existsSync(bundlePath)) {
+    console.error(`REFUSED — --bundle path does not exist: ${bundleArg}`);
+    process.exit(2);
+  }
+  const bundle = JSON.parse(readFileSync(bundlePath, 'utf8')) as {
+    register_rows?: ReadonlyArray<{ financial_year: string; doc_type: string; sha256?: string; byte_length?: string }>;
+    manifest_slice?: { records?: ReadonlyArray<{ financial_year: string; doc_type: string; pdf_screening?: { hits?: Record<string, { matched?: boolean }> } }> };
+  };
+
+  const bySlot = new Map<string, { sha256?: string; bytes?: number }>();
+  for (const row of bundle.register_rows ?? []) {
+    if (row.sha256 === undefined) continue;
+    bySlot.set(`${row.financial_year}|${row.doc_type}`, { sha256: row.sha256, bytes: Number(row.byte_length ?? 0) });
+  }
+
+  for (const candidate of candidates) {
+    const key = `${candidate.fiscalYear}|${candidate.docType}`;
+    const declared = bySlot.get(key);
+    if (declared?.sha256 !== undefined) {
+      if (declared.sha256 === candidate.sha256) bundleCrossCheck.digestMatches += 1;
+      else bundleCrossCheck.digestMismatches.push(`${key}: bundle ${declared.sha256.slice(0, 12)}… vs disk ${candidate.sha256.slice(0, 12)}…`);
+    }
+    if (declared?.bytes !== undefined && declared.bytes !== candidate.bytes) {
+      bundleCrossCheck.byteMismatches.push(`${key}: bundle ${declared.bytes} vs disk ${candidate.bytes}`);
+    }
+  }
+
+  for (const record of bundle.manifest_slice?.records ?? []) {
+    const hits = record.pdf_screening?.hits;
+    if (hits === undefined) continue;
+    const flags: Record<string, boolean> = {};
+    for (const [term, info] of Object.entries(hits)) flags[term] = info.matched === true;
+    bundleCrossCheck.screening.set(`${record.financial_year}|${record.doc_type}`, flags);
+  }
+}
+
+/* ---------------------------------------------------------------- */
 /* 3. Coverage against FIELD_SOURCES                                  */
 /* ---------------------------------------------------------------- */
 
@@ -294,15 +351,55 @@ const INPUT_SOURCES: Readonly<Record<string, readonly string[]>> = Object.freeze
   roic: ['ANNUAL_REPORT', 'REGULATORY_FILING'],
 });
 
+/**
+ * Map an input field to the screening term the operator's bundle uses, where one exists. Only inputs with a
+ * direct screening term can be checked at content level; the rest stay kind-level and are labelled as such
+ * rather than being reported as verified when they are not.
+ */
+const SCREENING_TERM: Readonly<Record<string, string>> = Object.freeze({
+  revpar: 'revpar',
+  revparGrowth: 'revpar_growth',
+  occupancy: 'occupancy',
+});
+
 const fiscalYears = [...new Set(candidates.map((c) => c.fiscalYear))].sort();
 const coverage = fiscalYears.map((fy) => {
   const present = new Set(candidates.filter((c) => c.fiscalYear === fy).map((c) => c.docType));
-  const supported = Object.entries(INPUT_SOURCES)
-    .filter(([, kinds]) => kinds.some((k) => present.has(k)))
-    .map(([field]) => field);
-  const unsupported = Object.keys(INPUT_SOURCES).filter((f) => !supported.includes(f));
+
+  /* A field is supported when at least one document of an accepted kind exists AND, if the operator supplied
+   * screening, that document actually contains the term. Screening absent => kind-level only, which the row
+   * records explicitly so a reader can tell "checked" from "assumed". */
+  const perField = Object.entries(INPUT_SOURCES).map(([field, kinds]) => {
+    const eligible = candidates.filter((c) => c.fiscalYear === fy && kinds.includes(c.docType));
+    if (eligible.length === 0) {
+      return { field, supported: false, basis: 'NO_ACCEPTED_DOCUMENT' as const, documents: [] as string[] };
+    }
+    const term = SCREENING_TERM[field];
+    if (!bundleCrossCheck.supplied || term === undefined) {
+      return { field, supported: true, basis: 'KIND_LEVEL_ONLY' as const, documents: eligible.map((c) => c.docType) };
+    }
+    const hitting = eligible.filter((c) => bundleCrossCheck.screening.get(`${c.fiscalYear}|${c.docType}`)?.[term] === true);
+    return hitting.length > 0
+      ? { field, supported: true, basis: 'CONTENT_CONFIRMED' as const, documents: hitting.map((c) => c.docType) }
+      : { field, supported: false, basis: 'TERM_ABSENT_IN_ALL_CANDIDATES' as const, documents: eligible.map((c) => c.docType) };
+  });
+
+  const supported = perField.filter((f) => f.supported).map((f) => f.field);
+  const unsupported = perField.filter((f) => !f.supported).map((f) => f.field);
   const largest = candidates.filter((c) => c.fiscalYear === fy).reduce((max, c) => Math.max(max, c.bytes), 0);
-  return { fiscalYear: fy, periodEnd: periodEndFor(fy), docTypesPresent: [...present].sort(), inputsSupported: supported.length, inputsUnsupported: unsupported, largestDocumentBytes: largest };
+
+  return {
+    fiscalYear: fy,
+    periodEnd: periodEndFor(fy),
+    docTypesPresent: [...present].sort(),
+    inputsSupported: supported.length,
+    inputsUnsupported: unsupported,
+    /* Only meaningful when screening was supplied. Without it, every supported row is `KIND_LEVEL_ONLY`. */
+    contentConfirmed: perField.filter((f) => f.basis === 'CONTENT_CONFIRMED').length,
+    coverageBasis: bundleCrossCheck.supplied ? 'CONTENT' : 'KIND',
+    perField,
+    largestDocumentBytes: largest,
+  };
 });
 
 /* ---------------------------------------------------------------- */
@@ -338,6 +435,10 @@ const footprint = {
     totalMiB: Math.round((totalBytes / (1024 * 1024)) * 100) / 100,
   },
   coverage,
+  coverageBasis: bundleCrossCheck.supplied ? 'CONTENT' : 'KIND',
+  bundleCrossCheck: bundleCrossCheck.supplied
+    ? { digestsMatching: bundleCrossCheck.digestMatches, digestsDiffering: bundleCrossCheck.digestMismatches, byteCountsDiffering: bundleCrossCheck.byteMismatches }
+    : null,
   documents: references.map((r) => {
     const c = candidates.find((x) => x.externalRef === r.externalRef);
     if (c === undefined) throw new Error(`reference ${r.externalRef} has no candidate`);
@@ -381,10 +482,37 @@ for (const d of footprint.documents) {
   );
 }
 
-console.log('\n  Coverage by fiscal year (against FIELD_SOURCES):');
+if (bundleCrossCheck.supplied) {
+  console.log(`\n  Bundle cross-check (${bundleArg}):`);
+  console.log(`    digests matching the bytes on disk : ${bundleCrossCheck.digestMatches}`);
+  console.log(`    digests DIFFERING                  : ${bundleCrossCheck.digestMismatches.length}`);
+  for (const m of bundleCrossCheck.digestMismatches) console.log(`      ${m}`);
+  console.log(`    byte counts DIFFERING              : ${bundleCrossCheck.byteMismatches.length}`);
+  for (const m of bundleCrossCheck.byteMismatches) console.log(`      ${m}`);
+}
+
+console.log(`\n  Coverage by fiscal year (against FIELD_SOURCES) — basis: ${bundleCrossCheck.supplied ? 'CONTENT (screened)' : 'KIND (no screening supplied)'}:`);
 for (const row of coverage) {
   console.log(`    ${row.fiscalYear}  ${row.inputsSupported}/8 inputs   present: ${row.docTypesPresent.join(', ')}`);
-  if (row.inputsUnsupported.length > 0) console.log(`                 unsupported: ${row.inputsUnsupported.join(', ')}`);
+  if (row.inputsUnsupported.length > 0) {
+    const detail = row.perField
+      .filter((f: { supported: boolean }) => !f.supported)
+      .map((f: { field: string; basis: string }) => `${f.field} (${f.basis})`);
+    console.log(`                 UNSUPPORTED: ${detail.join(', ')}`);
+  }
+}
+
+/* A field that is kind-supported but content-absent is the failure mode that looks fine on paper and blocks
+ * extraction later, so it is called out separately rather than buried in a per-year count. */
+const contentGaps = coverage.flatMap((row) =>
+  row.perField
+    .filter((f: { basis: string }) => f.basis === 'TERM_ABSENT_IN_ALL_CANDIDATES')
+    .map((f: { field: string }) => `${row.fiscalYear} ${f.field}`),
+);
+if (contentGaps.length > 0) {
+  console.log('\n  CONTENT GAPS — a document of an accepted kind exists, but the term is absent from every one of them:');
+  for (const gap of contentGaps) console.log(`    ${gap}`);
+  console.log('    → these inputs cannot be extracted for that year without another document');
 }
 
 if (findings.length > 0) {
