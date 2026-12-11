@@ -190,11 +190,64 @@ try {
     $mdMissing = [System.Collections.Generic.List[string]]@()
     foreach ($n in $mdNames) { if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($n))) { $mdMissing.Add($n) } }
     Add-StlCheck -Id 'market-data-config-names' -Ok ($mdMissing.Count -eq 0) -Detail ('market-data settings checked in the managed startup environment (names only, values never exposed) - MISSING/blank: ' + ($mdMissing -join ',')) -Checks $checks
+
+    # ---- MARKET-DATA TRANSPORT IN THE SERVING PROCESS (2026-12-11) -----------------------------
+    # 'market-data-config-names' above reads THIS window's environment. That is a proxy, not the
+    # fact: every quote and freshness call is executed by the API process, which holds its OWN
+    # environment, fixed when it was started. On 2026-12-10 the operator window carried the three
+    # names while the serving process did not; every row came back NOT_CONFIGURED, every row was
+    # published as COVERAGE_UNKNOWN, and the run returned PASS with FailedChecks {} - because
+    # nothing in the script had ever asked the serving process whether its transport was usable.
+    #
+    # This check asks exactly that, once, over the documented read-only route GET /api/dhan/health:
+    # it is credential-free, takes no request input, issues ONE loopback diagnostics read to IPD and
+    # NO quote, and reports whether THAT process attempted the transport read and reached the
+    # daemon. connectionAttempted=false means the serving process has no usable transport
+    # configuration (missing/blank/unhygienic token or unusable URL); transportReachable=false with
+    # connectionAttempted=true means the daemon refused the credential or the connection.
+    # Either way the measurement cannot produce data, so it stays BLOCKED instead of spending 2
+    # calls per resolved identity to produce 65 recorded absences.
+    # No value, token, URL or credential is read into this detail - the health payload carries
+    # governed status enumerations only.
+    $apiMdAttempted = $false
+    $apiMdReachable = $false
+    $apiMdState = '(unreadable)'
+    $apiMdProviderState = '(unknown)'
+    $apiMdHygieneNote = ''
+    $mdHealth = Get-StlHttp -Uri ($ApiBaseUrl.TrimEnd('/') + '/api/dhan/health') -TimeoutSeconds 30
+    Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\api-dhan-health-response.json') -Text $mdHealth.Body
+    if ($mdHealth.Status -eq 200) {
+      $hj = Read-StlJson -Path (Join-Path $ctx.packageDir 'output\api-dhan-health-response.json')
+      if ($null -ne $hj) {
+        $hSrc = $hj
+        $dp = $hj.PSObject.Properties['data']
+        if ($null -ne $dp -and $null -ne $dp.Value) { $hSrc = $dp.Value }
+        $pA = $hSrc.PSObject.Properties['connectionAttempted']; if ($null -ne $pA -and $null -ne $pA.Value) { $apiMdAttempted = ($pA.Value -eq $true) }
+        $pR = $hSrc.PSObject.Properties['transportReachable']; if ($null -ne $pR -and $null -ne $pR.Value) { $apiMdReachable = ($pR.Value -eq $true) }
+        $pS = $hSrc.PSObject.Properties['state']; if ($null -ne $pS -and $null -ne $pS.Value) { $apiMdState = '' + $pS.Value }
+        $pP = $hSrc.PSObject.Properties['providerState']; if ($null -ne $pP -and $null -ne $pP.Value) { $apiMdProviderState = '' + $pP.Value }
+      }
+    }
+    if ($mdHealth.Status -eq 200 -and -not $apiMdAttempted) {
+      $apiMdHygieneNote = ' -- the SERVING API PROCESS has no usable transport configuration, so no call it makes can produce data; this window''s settings are not what the API runs with. Restart the API from a window that carries the three IIPS_MARKET_DATA_* settings.'
+    }
+    elseif ($mdHealth.Status -eq 200 -and -not $apiMdReachable) {
+      $apiMdHygieneNote = ' -- the serving API process attempted the transport read but did not reach the daemon: the daemon refused the transport credential or the connection failed. Both the daemon and the API must carry the SAME token.'
+    }
+    $apiMdOk = ($mdHealth.Status -eq 200) -and $apiMdAttempted -and $apiMdReachable
+    Add-StlCheck -Id 'api-market-data-transport' -Ok $apiMdOk -Detail ('GET /api/dhan/health -> ' + $mdHealth.Status + ' (one loopback diagnostics read, no quote): state=' + $apiMdState + ' connectionAttempted=' + $apiMdAttempted + ' transportReachable=' + $apiMdReachable + ' providerState=' + $apiMdProviderState + $apiMdHygieneNote) -Checks $checks
     if (-not $api.Ok) { $result = 'BLOCKED'; $diagnostics.Add('IRR API not healthy.') }
     if ($result -ne 'BLOCKED') {
       if (-not $daemon.Ok -or $mdMissing.Count -gt 0) {
         $result = 'BLOCKED'
         $diagnostics.Add('resume requires: IPD market-data daemon listening on 127.0.0.1:8791 (npm run start:market-data-daemon in the IPD checkout) and the three IIPS_MARKET_DATA_* settings present-and-nonempty in the MANAGED STARTUP environment (run in the startup-loaded operator window; no .env.local entries are required or read) with the API restarted.')
+      }
+      elseif (-not $apiMdOk) {
+        $result = 'BLOCKED'
+        $diagnostics.Add('the SERVING API process cannot use the market-data transport (GET /api/dhan/health: connectionAttempted=' + $apiMdAttempted + ', transportReachable=' + $apiMdReachable + '). ' +
+          'The three IIPS_MARKET_DATA_* settings are validated in the operator window, but the API process holds its own environment from when it was started. ' +
+          'Restart the API from a window carrying the three settings (the daemon and the API must carry the same token), then re-run W06 on the same capture. ' +
+          'No quote or freshness call was issued and no observation was recorded for any row.')
       }
     }
 

@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Seventeen static W06 contract tests, all derived from the actual W06 script source. This file is
+  Twenty-four static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (24 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -304,7 +304,10 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     $text | Should -Match 'IDENTITY COVERAGE IS SHORT' -Because 'the shortfall is stated, not left to be discovered'
     # BLOCKED, not FAIL, and not PASS: the run was sound, the operator act is what is missing
     $text | Should -Match '\$result = ''BLOCKED''' -Because 'a coverage shortfall is a blocked state'
-    $text | Should -Match '-not \$coverageApplicable -and \$result -eq ''PASS''' -Because 'PASS is downgraded to BLOCKED when coverage is short'
+    # The gate must be the REACHABLE form: the original `-and $result -eq 'PASS'` could never fire,
+    # because the coverage shortfall is itself one of the checks (see W06-21).
+    $text | Should -Match '-not \$coverageApplicable -and \$nonCoverageFailures\.Count -eq 0' -Because 'PASS is downgraded to BLOCKED when coverage - and nothing else - is short'
+    $text | Should -Not -Match "coverageApplicable -and \`$result -eq 'PASS'" -Because 'that form can never fire'
     $text | Should -Match '12-d6-install-accepted-roster' -Because 'the diagnostic names the exact remediation'
   }
 
@@ -485,5 +488,38 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     # failure is not a measurement defect.
     $text | Should -Match "api-serving-tree' -Ok \`$true" -Because 'diagnostic only, never a verdict'
     $text | Should -Match 'unreadable: '
+  }
+
+  It 'W06-25: the SERVING API process is asked whether its transport is usable - the operator window is not the fact' {
+    # 2026-12-10: the operator window carried all three IIPS_MARKET_DATA_* settings; the serving API
+    # process was started without the token. Every quote came back NOT_CONFIGURED, every row was
+    # published COVERAGE_UNKNOWN and the run returned PASS with FailedChecks {} - because the only
+    # configuration check read THIS window's environment, which is a proxy for the process that
+    # actually issues the calls, not the fact.
+    #
+    # The script now asks the serving process, once, over the documented read-only route
+    # GET /api/dhan/health (credential-free, no request input, one loopback diagnostics read, no
+    # quote) and blocks when that process cannot attempt or reach the transport.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+
+    $text | Should -Match "Add-StlCheck -Id 'api-market-data-transport'" -Because 'the serving-process fact is a named check'
+    $text | Should -Match "'/api/dhan/health'" -Because 'it is read from the documented credential-free route'
+    $text | Should -Match 'Properties\[''connectionAttempted''\]' -Because 'attempted-vs-not distinguishes unconfigured from unreachable'
+    $text | Should -Match 'Properties\[''transportReachable''\]' -Because 'reachability is IPD''s answer, not an inference'
+    $text | Should -Match '\$apiMdOk = \(\$mdHealth\.Status -eq 200\) -and \$apiMdAttempted -and \$apiMdReachable' -Because 'only an attempted and reachable transport is Ok'
+
+    # it must BLOCK rather than spend 2 calls per identity recording 65 known absences
+    $text | Should -Match 'elseif \(-not \$apiMdOk\)' -Because 'the serving-process failure blocks the measurement'
+    $text | Should -Match 'No quote or freshness call was issued and no observation was recorded for any row' -Because 'the blocked path states what it did not do'
+
+    # disclosure: the health payload carries enumerations only - no credential, URL or token is read
+    foreach ($forbidden in @('TransportToken', 'transportToken', 'Bearer', 'baseUrl =', 'token =')) {
+      $text | Should -Not -Match ([regex]::Escape($forbidden)) -Because ('the health-derived detail never reads configuration material (' + $forbidden + ')')
+    }
+    $text | Should -Match 'api-dhan-health-response.json' -Because 'the response is captured verbatim as package evidence'
+
+    # the pre-existing window-level check stays exactly as it was, fail-closed on names
+    $text | Should -Match 'Add-StlCheck -Id ''market-data-config-names'' -Ok \(\$mdMissing\.Count -eq 0\)'
   }
 }
