@@ -885,6 +885,24 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // W-32 — issuer-specific price context. Mounted before IID-3's broader company prefix.
+  // Identity is resolved from the governed issuer/security/listing sources before W-29 can be called;
+  // sector-reference Company Intelligence routes never enter this path.
+  if (req.url !== undefined && /^\/api\/investment\/company\/[^/?#]+\/price-context(?:[?#]|$)/.test(req.url)) {
+    void (async () => {
+      try {
+        const priceContext = await import('./investment/companyPriceContext');
+        await priceContext.handleCompanyPriceContextRequest(req, res);
+      } catch {
+        if (!res.headersSent && !res.destroyed) {
+          res.writeHead(503, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+          res.end(JSON.stringify({ status: 'UNAVAILABLE', reason: 'PRICE_CONTEXT_UNAVAILABLE' }));
+        }
+      }
+    })();
+    return;
+  }
+
   // IID-3 — investment assessment read transport (GET/HEAD only, IRR-owned).
   // The surface exposes exactly two routes: the chain head for one issuer scope, and one version inside a
   // validated chain. Creation and versioning happen only through the operator CLI, so a browser can never

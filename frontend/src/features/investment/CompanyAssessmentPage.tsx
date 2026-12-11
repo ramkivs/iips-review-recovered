@@ -27,6 +27,7 @@ import {
   type NumericObservationView,
 } from '../../api/investment';
 import ChangeTimeline from './ChangeTimeline';
+import CompanyPriceContext from './CompanyPriceContext';
 import DispositionPanel from './DispositionPanel';
 import SectorReferenceDisclosure from './SectorReferenceDisclosure';
 import { AbsentValue, Badge, ReadOnlyDisclosure, SurfaceSection } from './InvestmentStates';
@@ -652,6 +653,9 @@ export default function CompanyAssessmentPage({
           <Link to={changeHistoryHref(issuerId, displayedContext)}>Historical changes</Link>
         </nav>
       </header>
+
+      {/* W-32: price context belongs to the issuer-specific IID surface, never the sector-reference route. */}
+      <CompanyPriceContext key={assessment.subject.issuerId} issuerId={assessment.subject.issuerId} />
 
       <SurfaceSection
         id="versions"
