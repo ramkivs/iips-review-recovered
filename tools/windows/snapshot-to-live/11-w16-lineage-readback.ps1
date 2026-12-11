@@ -110,9 +110,14 @@ try {
 
     if ($result -ne 'BLOCKED') {
       $outDir = Join-Path $ctx.packageDir 'output'
-      $psVersion = '' + $PSVersionTable.PSVersion
-      $psEdition = '' + $PSVersionTable.PSEdition
-      $runnerArgs = @('tsx', 'tools/windows/snapshot-to-live/stl-host-verify.ts', '--mode', 'w16', '--capture-exact', $exact, '--observations-dir', $obs, '--w13-report', $w13, '--out', $outDir, '--powershell-version', $psVersion, '--powershell-edition', $psEdition)
+      # NOT $psVersion / $psEdition: PowerShell automatic variables are case-INSENSITIVE, so
+      # '$psEdition' IS '$PSEDITION', which is read-only. Assigning to it throws
+      # SessionStateUnauthorizedAccessException / VariableNotWritable before any check runs, so the
+      # run FAILed with FailedChecks {} and only an exception diagnostic. (2026-12-11,
+      # STL-11-W16-20261211T051805Z.) These names do not collide.
+      $hostPsVersion = '' + $PSVersionTable.PSVersion
+      $hostPsEdition = '' + $PSVersionTable.PSEdition
+      $runnerArgs = @('tsx', 'tools/windows/snapshot-to-live/stl-host-verify.ts', '--mode', 'w16', '--capture-exact', $exact, '--observations-dir', $obs, '--w13-report', $w13, '--out', $outDir, '--powershell-version', $hostPsVersion, '--powershell-edition', $hostPsEdition)
       if ($null -ne $w11) { $runnerArgs += @('--w11-report', $w11) }
       if ($null -ne $arts) { $runnerArgs += @('--reports-artifacts', $arts) }
       if ($null -ne $cycleA) { $runnerArgs += @('--cycle-a', $cycleA, '--cycle-b', $cycleB) }

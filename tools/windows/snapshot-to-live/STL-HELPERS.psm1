@@ -1479,12 +1479,16 @@ function Compare-StlW04EvidenceBases {
   # available route with zero unresolved rows correctly reports 0 (not $null)
   $rowCount = 0; $resolvedCount = 0; $unresolvedCount = 0
   foreach ($item in @($items | Where-Object { $null -ne $_ })) {
-    $pid = ''
-    if ($null -ne $item.PSObject.Properties['portfolioId'] -and $null -ne $item.portfolioId) { $pid = '' + $item.portfolioId }
-    if ($pid -ne $PortfolioId) {
+    # NOT $pid: PowerShell automatic variables are case-INSENSITIVE, so '$pid' IS '$PID', which is
+    # read-only. Assigning to it throws SessionStateUnauthorizedAccessException / VariableNotWritable
+    # and aborts the whole census. (Found 2026-12-11 alongside the same defect in
+    # 11-w16-lineage-readback.ps1:114, which failed a real run.)
+    $itemPortfolioId = ''
+    if ($null -ne $item.PSObject.Properties['portfolioId'] -and $null -ne $item.portfolioId) { $itemPortfolioId = '' + $item.portfolioId }
+    if ($itemPortfolioId -ne $PortfolioId) {
       $obs = ''
       if ($null -ne $item.PSObject.Properties['observationId'] -and $null -ne $item.observationId) { $obs = '' + $item.observationId }
-      $excluded.Add([pscustomobject]@{ observationId = $obs; portfolioId = $pid; reason = 'different portfolio population - the coverage route intentionally spans all portfolios; excluded from the census, recorded not dropped' })
+      $excluded.Add([pscustomobject]@{ observationId = $obs; portfolioId = $itemPortfolioId; reason = 'different portfolio population - the coverage route intentionally spans all portfolios; excluded from the census, recorded not dropped' })
       continue
     }
     $rowCount = $rowCount + 1

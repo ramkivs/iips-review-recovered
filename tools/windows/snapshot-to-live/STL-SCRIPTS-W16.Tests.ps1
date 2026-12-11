@@ -395,4 +395,46 @@ Describe 'STL W16 - 11-w16-lineage-readback.ps1 + Test-StlW16LineageReport (stat
     $PSCommandPath | Should -Match 'STL-SCRIPTS-W16\.Tests\.ps1$'
     $PSCommandPath | Should -Match '\.Tests\.ps1$'
   }
+
+  It 'W16-14: no script assigns a READ-ONLY PowerShell automatic variable (case-insensitive)' {
+    # 2026-12-11: STL-11-W16-20261211T051805Z FAILed with
+    #   SessionStateUnauthorizedAccessException / VariableNotWritable / "Cannot overwrite variable PSEdition"
+    # The script did '$psEdition = ... $PSVersionTable.PSEdition'. PowerShell automatic variables are
+    # case-INSENSITIVE, so '$psEdition' IS the read-only '$PSEdition'. The exception landed in the catch
+    # block BEFORE any check was added, so the package recorded FailedChecks {} and Result FAIL - the
+    # failure named itself only in diagnostics.
+    #
+    # Two siblings of the same class were found by the same scan and fixed in the same change:
+    #   STL-HELPERS.psm1 census: '$pid' (read-only $PID) - would have aborted any caller of the helper
+    #   06-w09-readpath-verify.ps1: '$matches' - assignable, so it did NOT throw; the -match in the loop
+    #     silently overwrote the counter and the revision check drifted. Silent is worse than loud.
+    #
+    # $ErrorActionPreference / $ProgressPreference / $OutputEncoding / $Matches are deliberately NOT
+    # listed: they are assignable by design and are used correctly across the repository.
+    $readOnly = @(
+      'PID', 'PSEdition', 'HOME', 'PWD', 'Host', 'Input', 'This', 'Args', 'Error',
+      'MyInvocation', 'StackTrace', 'ShellId', 'ExecutionContext', 'PSHOME',
+      'PSUICulture', 'PSVersionTable', 'PSCommandPath', 'PSScriptRoot', 'LASTEXITCODE'
+    )
+    $offenders = New-Object System.Collections.Generic.List[string]
+    $scanned = 0
+    foreach ($f in @(Get-ChildItem -LiteralPath $PSScriptRoot -File | Where-Object { $null -ne $_ -and ($_.Extension -eq '.ps1' -or $_.Extension -eq '.psm1') })) {
+      $scanned = $scanned + 1
+      $lineNo = 0
+      foreach ($line in @(Get-Content -LiteralPath $f.FullName)) {
+        $lineNo = $lineNo + 1
+        if ($null -eq $line) { continue }
+        if ($line.TrimStart().StartsWith('#')) { continue }
+        foreach ($auto in $readOnly) {
+          # assignment only: $name = / $name += / $name -=  (never ==, never a comparison)
+          $pattern = '(?<![\w$])\$' + [regex]::Escape($auto) + '\s*(\+|-|\*)?=(?!=)'
+          if ($line -match $pattern) {
+            $offenders.Add(($f.Name + ':' + $lineNo + ' assigns $' + $auto + ' (read-only automatic variable)'))
+          }
+        }
+      }
+    }
+    $scanned | Should -BeGreaterThan 0 -Because 'the scan must actually read the script set'
+    ($offenders -join [Environment]::NewLine) | Should -Be '' -Because 'assigning a read-only automatic variable throws before any check can record it'
+  }
 }
