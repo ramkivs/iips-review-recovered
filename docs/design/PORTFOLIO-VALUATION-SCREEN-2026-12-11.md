@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `PORTFOLIO-VALUATION-SCREEN-2026-12-11` |
-| **Revision** | **R5** — 2026-12-11 (UTC). B9 split into fabricated-success, cross-batch and sticky-failure sub-cases after a fourth review. See the revision log below. |
+| **Revision** | **R6** — 2026-12-11 (UTC). B9b/B9c made deterministically testable. See the revision log below. |
 | **Date** | 2026-12-11 (UTC) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
 | **Branch** | `arena/89059f91-iips-review-recovered`, based on `c57fc3f9` |
@@ -18,6 +18,7 @@
 | **R3** | 2026-12-11 | **Batching analysis corrected.** Establishes from IPD source that D01 freshness is **cache-peek only** and consumes no vendor token, resolving Q2 and correcting R2's own "possibly understated by half" caveat. Separates quote batching from freshness batching (§8.4, R18), replaces the `≤ 4 vendor requests` target with separate quote/freshness accounting, adopts the six-point per-identity evidence checklist as A18, adds A19 for partial-failure isolation, states explicitly that fewer requests do not remove throttling, and adds §17 distinguishing what works today from what acceptance needs from what scaling needs. |
 | **R4** | 2026-12-11 | Expands A19 from positional misalignment to the full **nine-case batch-integrity matrix** (B1–B9: missing, duplicate, unexpected, partial, malformed, freshness-absent, out-of-order, short, batch-level) in §8.4.4. Audits every occurrence of "vendor call" and "400" to confirm no text calls all 400 requests vendor calls; annotates the one quoted runbook figure whose own wording blurs the distinction. No change to the accounting conclusions of R3. |
 | **R5** | 2026-12-11 | Splits A19 's B9 into **B9a** (no fabricated per-identity success — a batch failure may not be back-filled from a prior read or from `stored.currentPrice`), **B9b** (no cross-batch contamination — a failed batch leaves no state that alters the next), and **B9c** (failure not sticky across reads). No other change. |
+| **R6** | 2026-12-11 | Adds **§8.4.5** specifying how B9b and B9c are tested: freeze the clock, the `rng` jitter source and id minting; compare the canonical response **and** observable state (cache contents, coalescer `pendingCount`). Confirms from source that `DhanRequestCoalescer` deletes its key in `.finally()` and that `withBoundedRetry` caches nothing on failure — both now **asserted, not assumed**. Renumbers the throttling subsection to §8.4.6. |
 
 **What R2 does not do:** it does not resolve contradictory evidence. Where two records disagree, both are carried and marked (see §8.6 and §13).
 | **Requested by** | The owner, 2026-12-11: a daily-use screen that opens on the whole portfolio with market value, per-position freshness, weights, sector grouping, gain/loss against stored cost, and a total that is explicitly labelled partial when any active position is unvalued. |
@@ -712,18 +713,43 @@ The failure mode that makes batching dangerous is **contamination**: one identit
 | # | Sub-case | Required behaviour |
 |---|---|---|
 | **B9a** | **No fabricated success.** A batch-level failure must not synthesise a plausible per-entry result from a *prior* successful read, a stored `currentPrice`, or a default. | Each affected identity is `UNAVAILABLE` with the batch failure as its reason. A stale-but-real prior observation may be reported **only** as `NOT_VALUED_STALE` with its own `asOf` (§7.2 P2), never dressed as a fresh success. `stored.currentPrice` is **never** promoted to `ltp`. |
-| **B9b** | **No cross-batch contamination.** A failed batch must not leave state that alters the next batch: no cached failure, no poisoned coalescer key, no carried-over partial array, no "last error" applied to subsequent identities. | The next batch is evaluated from scratch. A test asserts that a batch which fails at *t* produces byte-identical results to the same batch run without the preceding failure. |
-| **B9c** | **Failure is not sticky across reads.** A batch-level failure in one read must not mark identities as permanently unavailable, nor suppress retry on the next read beyond IPD's own cache semantics. | The next read re-asks normally; only the 900 s cache window (§8.1, CC3) governs whether it pays. Failure state is never persisted in IRR. |
+| **B9b** | **No cross-batch contamination.** A failed batch must not leave state that alters the next batch: no cached failure, no poisoned coalescer key, no carried-over partial array, no "last error" applied to subsequent identities. | The next batch is evaluated from scratch. A test asserts the failed-then-retried batch is **identical** to the same batch run without the preceding failure — on a **frozen clock**, comparing the canonical deterministic response **and** the underlying state (§8.4.5). |
+| **B9c** | **Failure is not sticky across reads.** A batch-level failure in one read must not mark identities as permanently unavailable, nor suppress retry on the next read beyond IPD's own cache semantics. **The 900 s window governs *fresh successes*; a failed attempt is not a cached failure and must not become a persistent one.** | The next read re-asks normally; only the 900 s cache window (§8.1, CC3) governs whether it **pays**. Failure state is never persisted in IRR. Coalescer drain is asserted, not assumed — see §8.4.5. |
 
 B9a is the sharpest of the three: the cheapest way to make a failed batch "look fine" is to fill it from the stored portfolio value, which would silently convert a broker-stored fact from commit time into an apparent market observation. That is precisely the confusion `G2` and H1 exist to prevent.
 
 **B8 is why PE1 (echo the requested identity) is load-bearing rather than decorative.** Without a per-identity echo in the response, B1 and B8 collapse into an unattributable shortfall, and no amount of client-side logic can recover which holding is missing. If an array route cannot echo what it was asked, it fails A18 and batching must not be adopted.
 
-#### 8.4.5 Fewer requests does not mean no throttling
+#### 8.4.5 How B9b and B9c are actually tested (deterministic comparison)
+
+A "byte-identical" assertion is only meaningful if nothing else can move. Two specifications, because the reviewer's point is that a naive comparison would fail for the wrong reason and pass for the wrong reason.
+
+**Freeze everything that is not the system under test.** Before comparing two batch runs, the test must pin:
+
+| Input | Why |
+|---|---|
+| `now()` / the injected clock | `asOf`, `receivedAt`, `evaluatedAt`, `ageSeconds` and the freshness verdict are all clock-derived. A wall clock makes every comparison differ. |
+| The random source (`rng`) | `withBoundedRetry` applies jitter (`operational_controls.js:284-291`), so retry timing is nondeterministic unless injected. |
+| Any id minting (`actionId`, `workId`, `attemptId`) | W24 trace ids are minted per call (`createIrrActionContext`, `generateWorkId`) and would otherwise differ on every run. |
+
+Given those pins, compare **two things**:
+
+1. **The canonical response** — every field the screen consumes, including per-row `valuation.status`, `quote.outcome`, `execution.status`, `observation.asOf` and `provenance.lineageHash`. Not a subset, and not `JSON.stringify` of a structure whose key order is unstable.
+2. **The underlying state, where observable** — IPD's cache contents for the touched keys, and the coalescer's `pendingCount`. State comparison is what turns "the output looked the same" into "nothing was left behind".
+
+**The coalescer, specifically.** `DhanRequestCoalescer.run` deletes its key in a `.finally()` (`operational_controls.js:253-265`), so a settled failure should already leave no entry. That is a property to **assert, not to assume**:
+
+- after a batch-level failure, `pendingCount === 0`;
+- a subsequent read **re-executes** the fetch rather than joining a settled promise;
+- `withBoundedRetry` returns its failure and **caches nothing** — the cache is written only on success (`operational_controls.js:333-350`), and a prior valid observation is preserved rather than replaced.
+
+If any of these fail, B9c is violated even though the response happened to look right — which is exactly why the state assertion is separate from the output assertion.
+
+#### 8.4.6 Fewer requests does not mean no throttling
 
 **Stated explicitly, because it was over-claimed elsewhere.** Reducing 200 quote dispatches to 2 does not remove vendor refusal. The observed refusal point (first refusal at contact 29, §8.1/§13 Q1) is a property of the vendor's per-run contact budget, and a batched request consumes **more** of that budget per call, not less — it carries many instruments. Whether the vendor counts a batch as one contact or as *n* is **unverified** and is its own open question (§13 Q7). Batching may reduce request *overhead*; it does not establish freedom from throttling, and no plan should assume it does.
 
-#### 8.4.6 What R3 does not do
+#### 8.4.7 What R3 does not do
 
 No change to `consumeQuotes`, the D01 route, W20, or any application code. No batching is implemented. Phase 5 remains a **cross-repo proposal** requiring two separate IPD changes (an array quote route **and** a batch D01 freshness route), the second of which this document now shows is the larger one.
 
@@ -989,7 +1015,7 @@ R2 does **not** resolve these. They are carried, marked, and owned.
 | **Q4** | Is there a stable per-holding identifier anywhere? | `G2HoldingView` has none (G11). | Continuation uses the composed, revision-scoped `holdingKey` (§4.3.2), which cannot guarantee lot-level uniqueness without an ordinal disambiguator. | If IPD exposes a holding id, replace `holdingKey`'s collision fallback. Out of scope here. |
 | **Q5** | Should `averageBuyPrice` be optional in the view contract? | Declared `averageBuyPrice: number` (`:332`), validated with `isOptionalNumber` (`:539`). | The screen must runtime-guard; GL8 makes that an acceptance criterion. The contract mismatch itself is not fixed here. | The contract's owner; outside this design. |
 | **Q6** | Does `SKIPPED_FRESH` survive a 900 s lapse? | No — the cache classifies by `asOf`, so after 900 s a re-read is a real fetch. | Continuation is free only within 900 s; the token carries `expiresAt` and the UI says re-pay is possible (CC3). | No action; stated as a property, not a gap. |
-| **Q7** | Does the vendor count a batched quote request as one contact or as *n*? | No evidence either way. The vendor body is array-capable, but contact accounting is a vendor-side rule not visible from IPD source. | Determines whether batching relieves throttling (§8.4.5) or merely reduces overhead. **No relief may be assumed.** | Measure on the Phase 5 path once an array route exists; cannot be established before then. |
+| **Q7** | Does the vendor count a batched quote request as one contact or as *n*? | No evidence either way. The vendor body is array-capable, but contact accounting is a vendor-side rule not visible from IPD source. | Determines whether batching relieves throttling (§8.4.6) or merely reduces overhead. **No relief may be assumed.** | Measure on the Phase 5 path once an array route exists; cannot be established before then. |
 
 ---
 
@@ -1036,7 +1062,7 @@ R2 does **not** resolve these. They are carried, marked, and owned.
 | **R17** (R2) | **`averageBuyPrice` absence escapes a type-level guard** | Medium | `NaN` reaches the DOM, rendered as neither value nor honest `null` | GL8: runtime guard + explicit absent-case test; G12 records the contract mismatch |
 | **R18** (R3) | **Quote batching is mistaken for a complete scalability solution** | **High** | 200 freshness requests remain; the "≤ 4 requests" expectation is not met and the shortfall looks like a defect | §8.4.1 states D01 is structurally per-identity; Phase 5 lists freshness batching as a **separate** IPD change |
 | **R19** (R3) | **A batched response contaminates one identity with another's result** | High if batching proceeds naively | A wrong price against the wrong security, and a partial result indistinguishable from a complete one | PE1–PE6 (A18) and isolation (A19) as preconditions; §8.4.3 says batching is **not adopted** if they cannot be met |
-| **R20** (R3) | **Batching is assumed to remove vendor refusal** | Medium | A plan silently relies on relief that was never measured | §8.4.5 states the opposite explicitly; §13 Q7 treats vendor batch-counting as unverified |
+| **R20** (R3) | **Batching is assumed to remove vendor refusal** | Medium | A plan silently relies on relief that was never measured | §8.4.6 states the opposite explicitly; §13 Q7 treats vendor batch-counting as unverified |
 | **R21** (R3) | **Vendor-token accounting is misquoted from boundary call counts** | Low (now) | Planning against 2N tokens instead of N over-provisions, or the reverse under-provisions | §8.1's three-currency table; §13 Q2 resolved with IPD source line references |
 
 ---
@@ -1054,7 +1080,7 @@ R2 does **not** resolve these. They are carried, marked, and owned.
 - (R2) It does not modify `w13W06IdentityHandoff` or grant the stored-row exchange any authority anywhere outside this read-only screen (§5.2.1 C1–C5).
 - (R2) It does not resolve the 35-vs-37 refusal-count conflict. It **does** resolve the 1-vs-2 vendor-call question, from IPD source (§13 Q2), and records why R2's caveat was wrong.
 - (R3) It does not implement quote batching, freshness batching, or any change to `consumeQuotes`, the D01 route, or W20. Phase 5 is a proposal with two IPD preconditions.
-- (R3) It does not assume batching relieves vendor throttling. That is unverified (§13 Q7) and explicitly not claimed (§8.4.5).
+- (R3) It does not assume batching relieves vendor throttling. That is unverified (§13 Q7) and explicitly not claimed (§8.4.6).
 
 ---
 
@@ -1186,7 +1212,7 @@ Every active holding has exactly one row here. **No combination introduces a voc
 | 4 | Quote batching is not end-to-end support | **§8.4.2** |
 | 5 | Six per-identity guarantees | **§8.4.3**, **A18** |
 | 6 | Partial-failure isolation | **§8.4.4**, **A19** |
-| 7 | Fewer requests ≠ no throttling | **§8.4.5**, **R20**, **Q7** |
+| 7 | Fewer requests ≠ no throttling | **§8.4.6**, **R20**, **Q7** |
 | 8 | `≤ 4 requests` target replaced | **Phase 5** steps 17–21 |
 | 9 | Freshness route documented as separate IPD proposal | **§8.4.1**, **R18**, Phase 5 |
 | 10 | Three-way distinction (today / acceptance / scaling) | **§17** |
