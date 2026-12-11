@@ -169,13 +169,14 @@ try {
         $priorRoot = Join-Path $EvidenceRoot 'snapshot-to-live\12-W17'
         $prior = $null
         $priorPackage = ''
+        $priorOutDir = ''
         if (Test-Path -LiteralPath $priorRoot) {
           foreach ($pkg in @(Get-ChildItem -LiteralPath $priorRoot -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc -Descending)) {
             if ($pkg.FullName -eq $ctx.packageDir) { continue }
             $candidate = Join-Path $pkg.FullName 'output\browser-checklist.json'
             if (-not (Test-Path -LiteralPath $candidate)) { continue }
             $doc = Read-StlJson -Path $candidate
-            if ($null -ne $doc -and $null -ne $doc.PSObject.Properties['observedBadge'] -and ('' + $doc.observedBadge).Trim() -ne '' -and ('' + $doc.completedAtUtc).Trim() -ne '') { $prior = $doc; $priorPackage = $pkg.Name; break }
+            if ($null -ne $doc -and $null -ne $doc.PSObject.Properties['observedBadge'] -and ('' + $doc.observedBadge).Trim() -ne '' -and ('' + $doc.completedAtUtc).Trim() -ne '') { $prior = $doc; $priorPackage = $pkg.Name; $priorOutDir = (Join-Path $pkg.FullName 'output'); break }
           }
         }
         if ($null -ne $prior) {
@@ -207,18 +208,49 @@ try {
         # could contradict it. These checks make the manual claim cost something to assert.
         $shotPath = ''
         if ($null -ne $existing -and $null -ne $existing.PSObject.Properties['screenshotFile']) { $shotPath = ('' + $existing.screenshotFile).Trim() }
+        # A carried-forward checklist names a RELATIVE artefact path, e.g. 'browser/w17-....txt'.
+        # Resolving that against THIS run's output dir looks for the file in a brand-new package,
+        # where it can never be - the artefact lives with the package that recorded it. Search
+        # this package first (operator may have added it here), then the carrying package, then
+        # any other 12-W17 package newest-first.
         $shotOk = $false
         $shotDetail = 'screenshotFile is empty - the browser pass left no artefact'
         if ($shotPath -ne '') {
-          if (-not [System.IO.Path]::IsPathRooted($shotPath)) { $shotPath = Join-Path $outDir $shotPath }
-          if (Test-Path -LiteralPath $shotPath -PathType Leaf) {
-            $shotItem = Get-Item -LiteralPath $shotPath
-            $shotOk = ($shotItem.Length -gt 0)
-            $shotDetail = 'screenshot ' + $shotItem.FullName + ' (' + $shotItem.Length + ' bytes)'
-            if (-not $shotOk) { $shotDetail = 'screenshot ' + $shotItem.FullName + ' is EMPTY (0 bytes)' }
+          $candidates = @()
+          if ([System.IO.Path]::IsPathRooted($shotPath)) {
+            $candidates += $shotPath
           }
           else {
-            $shotDetail = 'screenshotFile recorded as ' + ('' + $existing.screenshotFile) + ' but no such file exists (searched ' + $shotPath + ')'
+            $candidates += (Join-Path $outDir $shotPath)
+            if ($priorOutDir -ne '') { $candidates += (Join-Path $priorOutDir $shotPath) }
+            # also allow an evidence-root-relative or package-relative record, since the template
+            # never constrained the form and an operator may reasonably paste either
+            $candidates += (Join-Path $EvidenceRoot $shotPath)
+            $candidates += (Join-Path $ctx.packageDir $shotPath)
+            $priorRootScan = Join-Path $EvidenceRoot 'snapshot-to-live\12-W17'
+            if (Test-Path -LiteralPath $priorRootScan) {
+              foreach ($pkg in @(Get-ChildItem -LiteralPath $priorRootScan -Directory -ErrorAction SilentlyContinue | Sort-Object LastWriteTimeUtc -Descending)) {
+                $candidates += (Join-Path (Join-Path $pkg.FullName 'output') $shotPath)
+              }
+            }
+          }
+          $foundShot = $null
+          foreach ($candidate in $candidates) {
+            if ([string]::IsNullOrWhiteSpace($candidate)) { continue }
+            if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+              $item = Get-Item -LiteralPath $candidate
+              if ($item.Length -gt 0) { $foundShot = $item; break }
+            }
+          }
+          if ($null -ne $foundShot) {
+            $shotOk = $true
+            $shotDetail = 'screenshot ' + $foundShot.FullName + ' (' + $foundShot.Length + ' bytes)'
+            if ($foundShot.FullName -notlike ($outDir + '*')) {
+              $shotDetail = $shotDetail + ' - lives in an earlier package; carried forward with the checklist'
+            }
+          }
+          else {
+            $shotDetail = 'screenshotFile recorded as ' + ('' + $existing.screenshotFile) + ' but no non-empty file exists at any of: ' + (($candidates | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join ' | ')
           }
         }
         Add-StlCheck -Id 'browser-screenshot-present' -Ok $shotOk -Detail $shotDetail -Checks $checks

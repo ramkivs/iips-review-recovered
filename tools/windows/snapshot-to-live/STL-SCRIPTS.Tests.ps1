@@ -1028,4 +1028,22 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $text | Should -Not -Match '1/64 identity' -Because 'W13 is 33/65 now; the detail must report the measured totals'
     $text | Should -Match 'unvaluedActive=' -Because 'the reader must see the totals that decided fullyValued'
   }
+
+  It '12-w17: a carried-forward screenshot is resolved against the package that recorded it' {
+    # STL-12-W17-20261211T064139Z failed browser-screenshot-present with
+    #   screenshotFile recorded as browser/w17-dhan-portfolio-reference.txt but no such file exists
+    #   (searched ...\STL-12-W17-20261211T064139Z\output\browser\...)
+    # The checklist was carried forward, so the RELATIVE path was carried forward too, but it was
+    # resolved against the NEW package's output dir. The artefact lives in the package that recorded
+    # it and could never be found in a directory created seconds later.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    $text | Should -Match '\$priorOutDir' -Because 'the carrying package output dir must be captured'
+    $text | Should -Match '\$candidates = @\(\)' -Because 'resolution must try several roots, not one'
+    $text | Should -Match 'Join-Path \$priorOutDir \$shotPath' -Because 'the recorded package is the first place the artefact can exist'
+    # it must not regress to single-root resolution
+    $text | Should -Not -Match 'if \(-not \[System\.IO\.Path\]::IsPathRooted\(\$shotPath\)\) \{ \$shotPath = Join-Path \$outDir \$shotPath \}'
+    # a found-in-an-earlier-package screenshot must say so rather than pass silently
+    $text | Should -Match 'carried forward with the checklist'
+  }
 }
