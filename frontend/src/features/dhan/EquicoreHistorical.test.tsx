@@ -152,10 +152,16 @@ describe('DhanHistorical explicit EQUICORE_NSE_EOD source selection (Phase C)', 
     vi.stubGlobal('fetch', fetchMock);
 
     render(<DhanHistorical />);
+    expect(screen.getByTestId('dhan-historical-surface').textContent).toContain('not a measured or guaranteed vendor limit');
+    expect(screen.getByTestId('dhan-historical-surface').textContent).toContain('historical depth, or coverage claim');
 
     fireEvent.change(screen.getByTestId('historical-source-select'), {
       target: { value: 'EQUICORE_NSE_EOD' },
     });
+    expect(screen.getByTestId('dhan-historical-surface').textContent).toContain('No EquiCore historical depth or maximum range is asserted');
+    expect(screen.getByTestId('dhan-historical-surface').textContent).not.toContain('local Dhan/IPD request cap');
+    fireEvent.change(screen.getByTestId('dhan-historical-from'), { target: { value: '2020-01-01' } });
+    fireEvent.change(screen.getByTestId('dhan-historical-to'), { target: { value: '2026-10-31' } });
     fireEvent.change(screen.getByTestId('dhan-historical-search-query'), {
       target: { value: 'SYNTH' },
     });
@@ -180,6 +186,40 @@ describe('DhanHistorical explicit EQUICORE_NSE_EOD source selection (Phase C)', 
     expect(
       fetchMock.mock.calls.some((call) => String(call[0]).includes('/api/dhan/historical')),
     ).toBe(false);
+    expect(fetchMock.mock.calls.filter((call) => String(call[0]).includes('/api/equicore/historical'))).toHaveLength(1);
+  });
+
+  it.each([
+    ['impossible', '2024-02-30', '2024-03-01'],
+    ['inverted', '2026-10-31', '2026-10-01'],
+  ])('rejects %s EquiCore dates before any historical transport', async (_label, from, to) => {
+    const fetchMock = vi.fn((url: string) => {
+      if (url.includes('/api/dhan/instruments/search')) {
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: () => Promise.resolve({
+            data: { results: [NSE_ROW] },
+            provenance: { authority: 'IPD', mode: 'SNAPSHOT', dataVersion: 'synthetic-fixture' },
+          }),
+        } as Response);
+      }
+      return Promise.reject(new Error(`Unexpected transport ${url}`));
+    });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<DhanHistorical />);
+    fireEvent.change(screen.getByTestId('historical-source-select'), {
+      target: { value: 'EQUICORE_NSE_EOD' },
+    });
+    fireEvent.change(screen.getByTestId('dhan-historical-search-query'), { target: { value: 'SYNTH' } });
+    fireEvent.click(screen.getByTestId('dhan-historical-search-submit'));
+    await waitFor(() => screen.getByTestId('dhan-historical-pick'));
+    fireEvent.click(screen.getByTestId('dhan-historical-pick'));
+    fireEvent.change(screen.getByTestId('dhan-historical-from'), { target: { value: from } });
+    fireEvent.change(screen.getByTestId('dhan-historical-to'), { target: { value: to } });
+    fireEvent.click(screen.getByTestId('dhan-historical-submit'));
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-range-error')).toBeTruthy());
+    expect(fetchMock.mock.calls.some((call) => String(call[0]).includes('/api/equicore/historical'))).toBe(false);
   });
 
   it('refuses BSE_EQ when EQUICORE_NSE_EOD is selected without falling back to DHAN_D02_OHLCV', async () => {
