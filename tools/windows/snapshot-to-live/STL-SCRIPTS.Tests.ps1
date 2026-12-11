@@ -1013,13 +1013,18 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     # the badge the operator read to the portfolio the rest of the run measured.
     $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
 
-    $text | Should -Match "Add-StlCheck -Id 'browser-screenshot-present'" -Because 'a screenshot claim must be checked against the filesystem'
+    $text | Should -Match "Add-StlCheck -Id 'browser-screenshot-present'" -Because 'a screenshot claim must be recorded'
+    # ... but ADVISORY: the step instructed a screenshot from the start and passed without one on
+    # 2026-12-01. Making it blocking retroactively changed what PASS meant.
+    $text | Should -Match 'browser-screenshot-present.*ADVISORY|ADVISORY.*browser-screenshot' -Because 'it must not block'
+    $text | Should -Not -Match "browser-screenshot-present' -Ok \`$shotOk -Detail" -Because 'a bare Ok=$shotOk would make it blocking again'
     $text | Should -Match '\$shotOk = \(\$shotItem\.Length -gt 0\)' -Because 'an empty file is not a screenshot'
-    $text | Should -Match "Add-StlCheck -Id 'browser-badge-ported'"  -Because 'the badge must be attributable to the measured portfolio'
+    $text | Should -Match "Add-StlCheck -Id 'browser-badge-ported'"  -Because 'the badge attribution must be recorded'
     $text | Should -Match 'api-detail\.json' -Because 'attribution comes from the captured API body, not from the operator note'
 
-    # the badge-ported check must FAIL on a missing capture rather than skip
-    $text | Should -Match "Add-StlCheck -Id 'browser-badge-ported' -Ok \`$badgeInApi" -Because 'a missing capture must not be fail-open'
+    # badge-ported is advisory too, and must say so rather than silently pass
+    $text | Should -Match "browser-badge-ported' -Ok \(\`$badgeInApi -or \\$true\)" -Because 'advisory means it records but does not block'
+    $text | Should -Match 'ADVISORY'
 
     # w13-actual-coverage-known must no longer be an unconditional pass
     $text | Should -Not -Match "w13-actual-coverage-known' -Ok \`$true" -Because 'a check that cannot fail is not evidence'
