@@ -1,0 +1,136 @@
+import { afterAll, describe, expect, it } from 'vitest';
+import { openDatabase, GovernedArtifactStore } from 'iips-np04-governed-persistence/persistence';
+
+import { loadIdentitySourcesFromDir } from '../../../../iips-platform/src/investment/identity/sources';
+import { SYNTHETIC_AS_OF, syntheticFreshnessStatus, syntheticQuoteEnvelope } from '../../market-data/dhanSyntheticFixtures';
+import { ASSESSMENT_REPORT_TYPE } from '../assessmentComposition';
+import { createInvestmentArtifactService } from '../investmentArtifacts';
+import { prepareM1Environment } from '../demo/m1Pipeline';
+import { M1_ISSUER_ID } from '../demo/m1Data';
+import { parseArgs, runCli } from './generate-investment-artifacts';
+
+const env = prepareM1Environment();
+afterAll(() => env.cleanup());
+
+function serviceAt(dbPath: string) {
+  const database = openDatabase({ path: dbPath, createDirectory: false, migrate: false });
+  const store = new GovernedArtifactStore(database);
+  const service = createInvestmentArtifactService({
+    port: {
+      createInstance: store.createInstance.bind(store),
+      appendVersion: store.appendVersion.bind(store),
+      resolveById: store.resolveById.bind(store),
+      queryByOwner: store.queryByOwner.bind(store),
+      listSupersededBy: store.listSupersededBy.bind(store),
+    },
+    owner: { tenantId: 'irr-reports-personal', userId: 'owner-irr-reports-personal' },
+  });
+  return { service, close: () => (database as { close?: () => void }).close?.() };
+}
+
+function priceContext(asOf: string, ltp: number) {
+  const companyId = 'EQ_W33_SYNTHETIC';
+  const fetchImpl: typeof fetch = async (input, init) => {
+    const url = new URL(String(input));
+    if (url.pathname.endsWith('/freshness')) {
+      return new Response(JSON.stringify(syntheticFreshnessStatus({
+        asOf, evaluatedAt: '2026-11-06T10:16:01.000Z', ageSeconds: 1,
+        cacheState: 'CURRENT', verdict: 'GOOD', eligibleForUse: true,
+        staleConcessionActive: false, suppressExecution: false,
+      })), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    const request = JSON.parse(String(init?.body ?? '{}')) as { exchangeSegment?: string };
+    const exchange = request.exchangeSegment === 'BSE_EQ' ? 'BSE' : 'NSE';
+    const raw = syntheticQuoteEnvelope({ asOf, companyId });
+    const payload = raw.payload as Record<string, unknown>;
+    return new Response(JSON.stringify({
+      ok: true,
+      envelope: { ...raw, payload: { ...payload, companyId, exchange, ltp, symbol: exchange === 'BSE' ? '500209' : 'INFY' } },
+      freshness: 'CURRENT',
+    }), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+
+  return {
+    quoteDeps: {
+      transport: { ok: true as const, config: { baseUrl: 'http://127.0.0.1:8791', token: 'synthetic-only', timeoutMs: 1000, configured: true as const } },
+      fetchImpl,
+    },
+    qualifyIpd: async (isin: string, exchange: 'NSE' | 'BSE') => ({
+      ok: true as const,
+      data: {
+        status: 'QUALIFIED', companyId, exchange, isinAuthority: 'NON_AUTHORITATIVE',
+        securityIdentity: { securityId: `ISIN:${isin}:${exchange === 'BSE' ? 'A' : 'EQ'}`, isin, series: exchange === 'BSE' ? 'A' : 'EQ', isinAuthority: 'NON_AUTHORITATIVE' },
+      },
+    }),
+    resolveIpdIdentity: async (resolvedCompanyId: string, exchange: 'NSE' | 'BSE', securityId: string) => {
+      const isin = securityId.split(':')[1] ?? '';
+      const series = exchange === 'BSE' ? 'A' : 'EQ';
+      return {
+        ok: true as const,
+        data: {
+          status: 'QUALIFIED', companyId: resolvedCompanyId, exchange, isinAuthority: 'NON_AUTHORITATIVE',
+          securityIdentity: { securityId: `ISIN:${isin}:${series}`, isin, series, isinAuthority: 'NON_AUTHORITATIVE' },
+        },
+      };
+    },
+    today: () => '2026-11-06',
+  };
+}
+
+describe('W-33 quote-backed assessment persistence', () => {
+  it('rejects quote mode unless exactly one listing and exchange are explicit', () => {
+    const base = ['--issuer', M1_ISSUER_ID, '--data-dir', env.datasetV1Dir];
+    expect(() => parseArgs([...base, '--quote-valuation'])).toThrow(/explicit --listing-id and --exchange/);
+    expect(() => parseArgs([...base, '--quote-valuation', '--listing-id', 'IN:NSE:X:EQ:EQUITY', '--exchange', 'NSE', '--exchange', 'BSE']))
+      .toThrow(/explicit --listing-id and --exchange/);
+  });
+
+  it('requires an explicit listing, stores quote evidence in a new version, and leaves the old version verbatim', async () => {
+    const loaded = loadIdentitySourcesFromDir(env.identityDir);
+    expect(loaded.available).toBe(true);
+    if (!loaded.available) return;
+    const listing = loaded.sources.listingMap.entries.find((entry) => entry.issuerId === M1_ISSUER_ID)!;
+    expect(listing).toBeDefined();
+    const exchange = listing.exchange as 'NSE' | 'BSE';
+    const dbPath = `${env.root}/w33-quote-assessments.db`;
+    const args = [
+      '--issuer', M1_ISSUER_ID, '--data-dir', env.datasetV1Dir, '--identity-dir', env.identityDir,
+      '--db', dbPath, '--owner-carrier', env.carrierPath, '--generated-at', '2026-11-06T10:20:00.000Z',
+      '--quote-valuation', '--listing-id', listing.listingId, '--exchange', exchange,
+    ];
+    const first = await runCli(args, { priceContext: priceContext(SYNTHETIC_AS_OF, 1180.65) });
+    expect(first.exitCode, JSON.stringify(first.summary.failure)).toBe(0);
+    expect(first.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
+    expect(first.summary.artifact).toMatchObject({ outcome: 'CREATED', artifactVersion: 1, wrote: true });
+
+    const opened = serviceAt(dbPath);
+    const firstReportId = first.summary.artifact!.reportId!;
+    const firstRead = opened.service.readVersionWithPayload(`co:${M1_ISSUER_ID}`, firstReportId, ASSESSMENT_REPORT_TYPE);
+    const firstPayload = JSON.parse(firstRead.payload) as {
+      valuation: { runLabel: string; marginOfSafety: { price: { value: number }; priceBasis: string; quoteEvidence: { asOf: string; value: number; listingId: string; eligibility: { eligible: boolean } } } };
+    };
+    expect(firstPayload.valuation.runLabel).toBe('PERSONAL_QUOTE_BACKED_NON_PRODUCTION');
+    // M-1 carries a synthetic prior split without an applicable quote adjustment source; the new run must
+    // persist the quote evidence and its refusal instead of bypassing the corporate-action gate.
+    expect(firstPayload.valuation.marginOfSafety).toMatchObject({
+      price: { value: null }, priceBasis: 'PERSONAL_W29_QUOTE',
+      refusal: 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION',
+      quoteEvidence: {
+        asOf: SYNTHETIC_AS_OF, value: 1180.65, listingId: listing.listingId,
+        eligibility: { eligible: false, refusal: 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION' },
+      },
+    });
+
+    const second = await runCli(args, { priceContext: priceContext('2026-11-06T10:16:00.000Z', 1181.25) });
+    expect(second.exitCode).toBe(0);
+    expect(second.summary.artifact).toMatchObject({ outcome: 'APPENDED', artifactVersion: 2, wrote: true });
+    expect(second.summary.artifact?.inputDigest).not.toBe(first.summary.artifact?.inputDigest);
+
+    const rereadOld = opened.service.readVersionWithPayload(`co:${M1_ISSUER_ID}`, firstReportId, ASSESSMENT_REPORT_TYPE);
+    expect(rereadOld.payload).toBe(firstRead.payload);
+    expect(JSON.parse(rereadOld.payload).valuation.marginOfSafety.quoteEvidence.asOf).toBe(SYNTHETIC_AS_OF);
+    const chain = opened.service.readChain(`co:${M1_ISSUER_ID}`, ASSESSMENT_REPORT_TYPE);
+    expect(chain.versionCount).toBe(2);
+    opened.close();
+  });
+});

@@ -146,9 +146,76 @@ export interface IntrinsicRange {
 
 export type MosBand = 'DEEP_DISCOUNT' | 'DISCOUNT' | 'FAIR' | 'PREMIUM' | 'SIGNIFICANT_PREMIUM';
 
+/** W-33: full, immutable evidence for a quote-backed personal valuation attempt. */
+export interface QuoteValuationEvidence {
+  readonly source: 'W29_D01_QUOTE';
+  readonly issuerId: string;
+  /** IID governed security ID. */
+  readonly securityId: string;
+  /** Provider-qualified D01 security identity returned by W-32 (may use a different provider series). */
+  readonly providerSecurityId: string;
+  readonly listingId: string;
+  readonly identityMatch: 'MATCHED' | 'MISMATCHED' | null;
+  readonly exchange: 'NSE' | 'BSE';
+  readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ';
+  readonly companyId: string;
+  readonly returnedCompanyId: string | null;
+  readonly returnedExchange: string | null;
+  readonly providerSymbol: string | null;
+  readonly value: number | null;
+  readonly currency: string | null;
+  readonly asOf: string | null;
+  readonly receivedAt: string | null;
+  readonly evaluatedAt: string | null;
+  readonly outcome: string;
+  readonly qualityState: string | null;
+  readonly freshness: string;
+  readonly freshnessVerdict: string | null;
+  readonly freshnessStatus: {
+    readonly asOf: string | null;
+    readonly evaluatedAt: string | null;
+    readonly verdict: string | null;
+    readonly freshness: string | null;
+    readonly eligibleForUse: boolean | null;
+    readonly staleConcessionActive: boolean | null;
+    readonly suppressExecution: boolean | null;
+    readonly timestampEvidence: string | null;
+    readonly ageSeconds: number | null;
+    readonly thresholdSeconds: number | null;
+  } | null;
+  readonly providerQualification: string | null;
+  readonly corporateActionTableVersion: string;
+  readonly corporateActions: readonly {
+    readonly actionId: string;
+    readonly type: string;
+    readonly effectiveDate: string;
+    readonly perShareComparable: boolean;
+    readonly adjustmentFactor: number | null;
+    readonly factorBasis: string | null;
+    readonly sourceRef: string;
+  }[];
+  readonly provenance: {
+    readonly sourceClassification: string | null;
+    readonly dataVersion: string | null;
+    readonly lineageHash: string | null;
+    readonly vendorTier: string | null;
+  } | null;
+  readonly adjustment: null;
+  readonly eligibility: {
+    readonly eligible: boolean;
+    readonly policy: 'personal-quote-valuation/1.0.0';
+    readonly maxAgeSeconds: number;
+    readonly observedAgeSeconds: number | null;
+    readonly refusal: string | null;
+  };
+}
+
 export interface MarginOfSafetyBlock {
   readonly price: NumericObservation;
   readonly priceAsOf: string | null;
+  /** Present only when this assessment was explicitly run from a W-29 current quote. Immutable source evidence. */
+  readonly quoteEvidence?: QuoteValuationEvidence | null;
+  readonly priceBasis?: 'R6_DATASET' | 'PERSONAL_W29_QUOTE';
   readonly mosVsMid: NumericObservation;
   readonly mosVsLow: NumericObservation;
   readonly band: MosBand | null;
@@ -609,6 +676,8 @@ export interface CompanyAssessmentPayload {
   readonly completeness: CompletenessBlock;
   readonly quality: QualityBlock;
   readonly valuation: {
+    /** Present only for W-33 quote-backed runs; explicitly non-production personal decision support. */
+    readonly runLabel?: 'PERSONAL_QUOTE_BACKED_NON_PRODUCTION';
     readonly methodSelection: MethodSelection;
     readonly methods: readonly ValuationMethodResult[];
     readonly intrinsic: IntrinsicRange | null;

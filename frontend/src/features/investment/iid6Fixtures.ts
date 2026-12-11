@@ -122,6 +122,7 @@ export const ASSESSMENT_ENVELOPE = {
     },
     quality: { verdict: 'MATERIAL_CONCERNS', flags: [{ code: 'STALE_DATA', detail: 'beyond policy' }] },
     valuation: {
+      runLabel: 'SYNTHETIC_TEST_FIXTURE_NOT_PRODUCTION_EVIDENCE',
       methodSelection: {
         sector: 'Technology',
         considered: [{ methodId: 'DCF_FCFF', role: 'PRIMARY', reason: 'Free cash flow to firm' }],

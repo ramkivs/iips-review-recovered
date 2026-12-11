@@ -4,7 +4,8 @@
  *
  *   tsx server/investment/cli/generate-investment-artifacts.ts \
  *     --issuer <issuerId> --data-dir <datasetDir> [--identity-dir <dir>] [--db <path>] \
- *     [--owner-carrier <path>] [--generated-at <iso>] [--out <summary.json>] [--dry-run]
+ *     [--owner-carrier <path>] [--generated-at <iso>] [--out <summary.json>] [--dry-run] \
+ *     [--quote-valuation --listing-id <governedListingId> --exchange NSE|BSE]
  *
  * THE SEQUENCE IS THE CONTRACT (roadmap IID-3 §E). Each step is recorded in the machine-readable summary,
  * and any failed step stops the sequence:
@@ -28,6 +29,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 import { assessCompany } from '../../../../iips-platform/src/investment/assessment/engine';
+import type { QuoteValuationEvidence } from '../../../../iips-platform/src/investment/assessment/types';
+import { PERSONAL_QUOTE_VALUATION_POLICY } from '../../../../iips-platform/src/investment/assessment/margin';
 import type { SectorName } from '../../../../iips-platform/src/investment/contracts/operatingMetrics';
 import { loadIdentitySources, IDENTITY_FILE_NAMES } from '../../../../iips-platform/src/investment/identity/sources';
 import { buildBinding, resolveIdentity } from '../../../../iips-platform/src/investment/identity/resolver';
@@ -52,6 +55,7 @@ import {
   type ComposedAssessment,
   type DatasetClass,
 } from '../assessmentComposition.js';
+import { buildCompanyPriceContext, type CompanyPriceContextDependencies, type CompanyPriceContextView } from '../companyPriceContext.js';
 import {
   InvestmentArtifactError,
   createInvestmentArtifactService,
@@ -61,6 +65,65 @@ import {
 } from '../investmentArtifacts.js';
 
 export const CLI_SCHEMA_VERSION = 1 as const;
+
+function valuationEvidenceFromContext(
+  context: CompanyPriceContextView,
+  issuerId: string,
+  governedSecurityId: string,
+  listing: NonNullable<CompanyPriceContextView['selectedListing']>,
+  corporateActionTableVersion: string,
+): QuoteValuationEvidence | null {
+  const quote = context.quote;
+  if (quote === null) return null;
+  const status = quote.freshnessStatus;
+  return {
+    source: 'W29_D01_QUOTE',
+    issuerId,
+    securityId: governedSecurityId,
+    providerSecurityId: quote.securityId ?? '',
+    listingId: listing.listingId,
+    identityMatch: context.observationIdentityMatch,
+    exchange: listing.exchange,
+    exchangeSegment: quote.request.exchangeSegment ?? (listing.exchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ'),
+    companyId: quote.request.companyId ?? '',
+    returnedCompanyId: quote.value?.companyId ?? null,
+    returnedExchange: quote.value?.exchange ?? null,
+    providerSymbol: quote.value?.symbol ?? null,
+    value: quote.value?.ltp ?? null,
+    currency: quote.value?.currency ?? null,
+    asOf: quote.asOf,
+    receivedAt: quote.receivedAt,
+    evaluatedAt: quote.evaluatedAt,
+    outcome: quote.outcome,
+    qualityState: quote.qualityState,
+    freshness: quote.freshness,
+    freshnessVerdict: quote.freshnessVerdict,
+    freshnessStatus: status === null ? null : {
+      asOf: status.asOf,
+      evaluatedAt: status.evaluatedAt,
+      verdict: status.verdict,
+      freshness: status.freshness,
+      eligibleForUse: status.eligibleForUse,
+      staleConcessionActive: status.staleConcessionActive,
+      suppressExecution: status.suppressExecution,
+      timestampEvidence: status.timestampEvidence,
+      ageSeconds: status.ageSeconds,
+      thresholdSeconds: status.thresholdSeconds,
+    },
+    providerQualification: quote.providerQualification,
+    corporateActionTableVersion,
+    corporateActions: [],
+    provenance: quote.provenance,
+    adjustment: null,
+    eligibility: {
+      eligible: false,
+      policy: 'personal-quote-valuation/1.0.0',
+      maxAgeSeconds: PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds,
+      observedAgeSeconds: null,
+      refusal: 'NOT_EVALUATED',
+    },
+  };
+}
 
 export type CliStepStatus = 'OK' | 'SKIPPED' | 'FAILED';
 
@@ -141,6 +204,8 @@ export interface CliDependencies {
   /** Resolve the owner context. Injected for the same reason. */
   readonly resolveOwner?: (env: NodeJS.ProcessEnv) => ReportsOwnerContext | null;
   readonly now?: () => Date;
+  /** W-32/W-29 boundary dependencies, injectable for synthetic verification. */
+  readonly priceContext?: CompanyPriceContextDependencies;
 }
 
 interface CliArgs {
@@ -152,6 +217,9 @@ interface CliArgs {
   readonly dryRun: boolean;
   readonly dbPath: string | null;
   readonly carrierPath: string | null;
+  readonly quoteValuation: boolean;
+  readonly listingId: string | null;
+  readonly exchange: 'NSE' | 'BSE' | null;
 }
 
 class CliFailure extends Error {
@@ -172,13 +240,25 @@ export function parseArgs(argv: readonly string[]): CliArgs {
     throw new CliFailure(
       'USAGE',
       'usage: generate-investment-artifacts.ts --issuer <issuerId> --data-dir <datasetDir> ' +
-        '[--identity-dir <dir>] [--db <path>] [--owner-carrier <path>] [--generated-at <iso>] [--out <file>] [--dry-run]',
+        '[--identity-dir <dir>] [--db <path>] [--owner-carrier <path>] [--generated-at <iso>] [--out <file>] [--dry-run] ' +
+        '[--quote-valuation --listing-id <governedListingId> --exchange NSE|BSE]',
     );
   }
   const env = process.env;
   const identityDir =
     get('--identity-dir') ??
     resolve(env.IIPS_DATA_DIR ?? resolve(process.cwd(), '.iips-data'), 'investment', 'identity');
+  const quoteValuation = argv.includes('--quote-valuation');
+  const listingId = get('--listing-id') ?? null;
+  const rawExchange = get('--exchange') ?? null;
+  const occurrences = (flag: string): number => argv.filter((entry) => entry === flag).length;
+  if (quoteValuation && (occurrences('--quote-valuation') !== 1 || occurrences('--listing-id') !== 1 || occurrences('--exchange') !== 1 ||
+    listingId === null || listingId.trim() === '' || (rawExchange !== 'NSE' && rawExchange !== 'BSE'))) {
+    throw new CliFailure('QUOTE_SELECTION_REQUIRED', 'quote valuation requires an explicit --listing-id and --exchange NSE|BSE');
+  }
+  if (!quoteValuation && (listingId !== null || rawExchange !== null)) {
+    throw new CliFailure('QUOTE_SELECTION_REQUIRES_MODE', '--listing-id and --exchange are accepted only with --quote-valuation');
+  }
   return {
     issuer,
     dataDir: resolve(dataDir),
@@ -188,6 +268,9 @@ export function parseArgs(argv: readonly string[]): CliArgs {
     dryRun: argv.includes('--dry-run'),
     dbPath: get('--db') ?? null,
     carrierPath: get('--owner-carrier') ?? null,
+    quoteValuation,
+    listingId,
+    exchange: rawExchange === 'NSE' || rawExchange === 'BSE' ? rawExchange : null,
   };
 }
 
@@ -196,16 +279,28 @@ function observationForIssuer(
   issuerId: string,
   sources: IdentitySources,
   asOf: string,
+  selectedListingId: string | null = null,
+  selectedExchange: 'NSE' | 'BSE' | null = null,
 ): IdentityObservation | null {
   const issuer = sources.roster.issuers.find((entry) => entry.issuerId === issuerId);
   if (issuer === undefined) return null;
   const securities = sources.roster.securities.filter(
     (entry) => entry.issuerId === issuerId && entry.status === 'ASSESSABLE',
   );
-  const security = securities[0];
-  const listing = sources.listingMap.entries.find(
+  const requestedListings = selectedListingId === null ? [] : sources.listingMap.entries.filter((entry) =>
+    entry.listingId === selectedListingId && entry.issuerId === issuerId &&
+    entry.effectiveFrom <= asOf && (entry.effectiveTo === null || entry.effectiveTo >= asOf) &&
+    (selectedExchange === null || entry.exchange === selectedExchange),
+  );
+  if (selectedListingId !== null && requestedListings.length !== 1) return null;
+  const selected = requestedListings[0];
+  const security = selected === undefined
+    ? securities[0]
+    : securities.find((entry) => entry.securityId === selected.securityId);
+  const listing = selected ?? sources.listingMap.entries.find(
     (entry) =>
       (security === undefined || entry.securityId === security.securityId) &&
+      entry.issuerId === issuerId &&
       (entry.effectiveTo === null || entry.effectiveTo >= asOf) &&
       entry.effectiveFrom <= asOf,
   );
@@ -378,7 +473,7 @@ export async function runCli(
 
     // ---- 2 identity -------------------------------------------------------------------------
     const sources = loadSources(args.identityDir, datasetClass === 'SYNTHETIC_REFERENCE' ? 'SYNTHETIC_FIXTURE' : 'OPERATOR_SUPPLIED');
-    const observation = observationForIssuer(args.issuer, sources, asOf);
+    const observation = observationForIssuer(args.issuer, sources, asOf, args.quoteValuation ? args.listingId : null, args.quoteValuation ? args.exchange : null);
     if (observation === null) {
       throw new CliFailure('ISSUER_NOT_IN_ROSTER', `issuer ${args.issuer} is not in the identity roster`);
     }
@@ -419,7 +514,33 @@ export async function runCli(
         `resolved issuer ${String(resolution.issuerId)} does not match the requested issuer`,
       );
     }
+    if (args.quoteValuation && (resolution.listingId !== args.listingId ||
+      observation.exchange !== args.exchange || observation.symbol === null)) {
+      throw new CliFailure('QUOTE_LISTING_REVALIDATION_FAILED', 'selected listing did not resolve exactly to the requested issuer and exchange');
+    }
     steps.push({ step: 'identity', status: 'OK', detail: `RESOLVED via ${resolution.resolutionBasis}` });
+
+    // ---- W-33 optional quote source ----------------------------------------------------------
+    let marketQuote: QuoteValuationEvidence | undefined;
+    if (args.quoteValuation) {
+      const context = await buildCompanyPriceContext(args.issuer, args.exchange, args.listingId, {
+        ...deps.priceContext,
+        // Use the exact identity snapshot used by the resolver above; never re-resolve against a different file set.
+        loadSources: () => ({ available: true, sources }),
+        today: () => asOf,
+      });
+      if (context.status !== 'OK' || context.identityState !== 'RESOLVED' ||
+        context.selectedListing?.listingId !== args.listingId || context.selectedListing.exchange !== args.exchange ||
+        resolution.securityId === null || context.selectedListing.securityId.split(':')[1] !== resolution.securityId.split(':')[2]) {
+        throw new CliFailure('QUOTE_IDENTITY_UNRESOLVED', 'W-32 could not revalidate the exact selected listing and exchange; quote valuation stopped');
+      }
+      const evidence = valuationEvidenceFromContext(context, args.issuer, resolution.securityId!, context.selectedListing, sources.versions.corporateActionTableVersion);
+      if (evidence === null) {
+        throw new CliFailure('QUOTE_EVIDENCE_UNAVAILABLE', 'W-29 returned no quote evidence; no quote-backed assessment was created');
+      }
+      marketQuote = evidence;
+      steps.push({ step: 'quote', status: 'OK', detail: `W-29 ${evidence.outcome}; identity ${evidence.identityMatch ?? 'UNKNOWN'}; source W29_D01_QUOTE` });
+    }
 
     // ---- 3 assessment -----------------------------------------------------------------------
     const issuerRecord = sources.roster.issuers.find((entry) => entry.issuerId === args.issuer)!;
@@ -441,6 +562,10 @@ export async function runCli(
       },
       generatedAt,
       knownAsOf: manifest.knownAsOf ?? generatedAt,
+      ...(marketQuote === undefined ? {} : {
+        marketQuote,
+        marketQuoteCorporateActions: sources.corporateActionTable.actions,
+      }),
     });
     const payload = engineResult.payload;
     assessment = {

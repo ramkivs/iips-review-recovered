@@ -93,6 +93,12 @@ describe('fundamentals are read from the stored payload, not reconstructed', () 
 });
 
 describe('confidence, assumptions and risk are shown with their qualifiers', () => {
+  it('labels the iid6 2450 value as a synthetic test fixture, not a production observation', async () => {
+    stub(() => jsonOk(ASSESSMENT_ENVELOPE));
+    renderAt(`/investment/company/${encodeURIComponent(ISSUER)}`);
+    expect(await screen.findByTestId('synthetic-assessment-fixture-label')).toHaveTextContent('not a production market observation');
+    expect(screen.getByText(/2,450/)).toBeInTheDocument();
+  });
   it('shows the components, every applied cap and the formula in force', async () => {
     stub(() => jsonOk(ASSESSMENT_ENVELOPE));
     renderAt(`/investment/company/${encodeURIComponent(ISSUER)}`);
