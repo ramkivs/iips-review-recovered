@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/**/*.test.ts tests/regression/*.test.ts",
     "test:iid": "tsx --test tests/investment/*.test.ts",
-    "lint:rosters": "tsx scripts/lint-roster-sectors.ts"
+    "lint:rosters": "tsx scripts/lint-roster-sectors.ts",
+    "test:regression": "tsx --test tests/regression/*.test.ts"
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
