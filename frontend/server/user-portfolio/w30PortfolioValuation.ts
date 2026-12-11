@@ -16,17 +16,17 @@ import {
 import { validateCanonicalDhanIdentity } from '../market-data/dhanCanonicalIdentity';
 import type { DhanQuoteView } from '../market-data/dhanMarketDataRoutes';
 import type { IpdFreshnessStatus } from '../market-data/dhanMarketDataTransport';
-import type {
-  RevisionCoverageReaders,
-  RevisionFreshnessReadOutcome,
-  RevisionQuoteReadOutcome,
-} from '../market-data/dhanRevisionCoverage';
 import {
   MAX_COVERAGE_ROWS,
+  validateCapturedRevisionRef,
+  type RevisionCoverageReaders,
+  type RevisionFreshnessReadOutcome,
+  type RevisionQuoteReadOutcome,
+} from '../market-data/dhanRevisionCoverage';
+import {
   measurePositionValuation,
   type PositionValuationInput,
 } from '../investment/positionValuation';
-import { validateCapturedRevisionRef } from '../market-data/dhanRevisionCoverage';
 import { formatCanonicalDhanIdentityKey } from '../market-data/dhanCanonicalIdentity';
 
 export interface W30PortfolioValuationDeps {
