@@ -287,11 +287,21 @@ for (const candidate of candidates) {
  * "does this PDF actually contain it". They are different questions and the second one is the operative one: a
  * 190-page annual report that never prints a like-for-like growth figure cannot supply `revparGrowth` no matter
  * what kind of document it is. When the operator supplies their screening bundle, the stronger check is used. */
-const bundleCrossCheck: { supplied: boolean; digestMatches: number; digestMismatches: string[]; byteMismatches: string[]; screening: Map<string, Record<string, boolean>> } = {
+const bundleCrossCheck: {
+  supplied: boolean;
+  digestMatches: number;
+  digestMismatches: string[];
+  byteMismatches: string[];
+  absentInBundle: Set<string>;
+  acquiredButNotInBundle: string[];
+  screening: Map<string, Record<string, boolean>>;
+} = {
   supplied: bundleArg !== undefined,
   digestMatches: 0,
   digestMismatches: [],
   byteMismatches: [],
+  absentInBundle: new Set<string>(),
+  acquiredButNotInBundle: [],
   screening: new Map<string, Record<string, boolean>>(),
 };
 
@@ -306,10 +316,23 @@ if (bundleArg !== undefined) {
     manifest_slice?: { records?: ReadonlyArray<{ financial_year: string; doc_type: string; pdf_screening?: { hits?: Record<string, { matched?: boolean }> } }> };
   };
 
+  /* A missing document is recorded by the acquisition tool as `sha256: ''` and `byte_length: ''` — an empty
+   * string, not `undefined`. Treating the empty string as a value compared "" against a real digest and
+   * `Number('') === 0` against a real byte count, so every absent slot was reported as a *mismatch*. Absence is
+   * not a disagreement: a slot the bundle says is missing and the register says is missing agree with each
+   * other, and must be counted as absent, never as a discrepancy. */
+  const isPresent = (v: string | null | undefined): v is string => typeof v === 'string' && v.trim() !== '';
+
   const bySlot = new Map<string, { sha256?: string; bytes?: number }>();
+  const absentInBundle = new Set<string>();
   for (const row of bundle.register_rows ?? []) {
-    if (row.sha256 === undefined) continue;
-    bySlot.set(`${row.financial_year}|${row.doc_type}`, { sha256: row.sha256, bytes: Number(row.byte_length ?? 0) });
+    const key = `${row.financial_year}|${row.doc_type}`;
+    if (!isPresent(row.sha256)) {
+      absentInBundle.add(key);
+      continue;
+    }
+    const declaredBytes = isPresent(row.byte_length) ? Number(row.byte_length) : undefined;
+    bySlot.set(key, { sha256: row.sha256, bytes: Number.isFinite(declaredBytes) ? declaredBytes : undefined });
   }
 
   for (const candidate of candidates) {
@@ -319,8 +342,19 @@ if (bundleArg !== undefined) {
       if (declared.sha256 === candidate.sha256) bundleCrossCheck.digestMatches += 1;
       else bundleCrossCheck.digestMismatches.push(`${key}: bundle ${declared.sha256.slice(0, 12)}… vs disk ${candidate.sha256.slice(0, 12)}…`);
     }
-    if (declared?.bytes !== undefined && declared.bytes !== candidate.bytes) {
+    if (declared !== undefined && declared.bytes !== undefined && declared.bytes !== candidate.bytes) {
       bundleCrossCheck.byteMismatches.push(`${key}: bundle ${declared.bytes} vs disk ${candidate.bytes}`);
+    }
+  }
+
+  bundleCrossCheck.absentInBundle = absentInBundle;
+
+  /* A slot the bundle declares absent but which has bytes on disk is a genuine discrepancy worth naming: the
+   * operator acquired something the bundle does not record. The reverse (bundle absent, disk absent) agrees. */
+  for (const candidate of candidates) {
+    const key = `${candidate.fiscalYear}|${candidate.docType}`;
+    if (absentInBundle.has(key)) {
+      bundleCrossCheck.acquiredButNotInBundle.push(`${key}: ${candidate.bytes} bytes on disk, bundle records the slot as missing`);
     }
   }
 
@@ -437,7 +471,13 @@ const footprint = {
   coverage,
   coverageBasis: bundleCrossCheck.supplied ? 'CONTENT' : 'KIND',
   bundleCrossCheck: bundleCrossCheck.supplied
-    ? { digestsMatching: bundleCrossCheck.digestMatches, digestsDiffering: bundleCrossCheck.digestMismatches, byteCountsDiffering: bundleCrossCheck.byteMismatches }
+    ? {
+        digestsMatching: bundleCrossCheck.digestMatches,
+        digestsDiffering: bundleCrossCheck.digestMismatches,
+        byteCountsDiffering: bundleCrossCheck.byteMismatches,
+        slotsRecordedAbsentInBundle: bundleCrossCheck.absentInBundle.size,
+        acquiredButNotInBundle: bundleCrossCheck.acquiredButNotInBundle,
+      }
     : null,
   documents: references.map((r) => {
     const c = candidates.find((x) => x.externalRef === r.externalRef);
@@ -489,6 +529,13 @@ if (bundleCrossCheck.supplied) {
   for (const m of bundleCrossCheck.digestMismatches) console.log(`      ${m}`);
   console.log(`    byte counts DIFFERING              : ${bundleCrossCheck.byteMismatches.length}`);
   for (const m of bundleCrossCheck.byteMismatches) console.log(`      ${m}`);
+  /* Slots the bundle itself records as missing. Agreeing absences are not a discrepancy and must not be
+   * reported as one — that was the defect this line exists to prevent. */
+  console.log(`    slots bundle records as missing (agreed, not a mismatch) : ${bundleCrossCheck.absentInBundle.size}`);
+  if (bundleCrossCheck.acquiredButNotInBundle.length > 0) {
+    console.log(`    ACQUIRED BUT NOT IN THE BUNDLE : ${bundleCrossCheck.acquiredButNotInBundle.length}`);
+    for (const m of bundleCrossCheck.acquiredButNotInBundle) console.log(`      ${m}`);
+  }
 }
 
 console.log(`\n  Coverage by fiscal year (against FIELD_SOURCES) — basis: ${bundleCrossCheck.supplied ? 'CONTENT (screened)' : 'KIND (no screening supplied)'}:`);

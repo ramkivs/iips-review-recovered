@@ -282,3 +282,69 @@ test('W11-EV — without a bundle, coverage is labelled KIND so a reader cannot 
     rmSync(registerPath('KINDCO'), { force: true });
   }
 });
+
+test('W11-EV — a slot the bundle records as missing (empty sha256) is an agreed absence, never a mismatch', () => {
+  // Measured defect: the acquisition tool writes `sha256: ''` and `byte_length: ''` for a missing document, not
+  // `undefined`/absent. The first version of the cross-check compared "" against the disk digest and
+  // `Number('') === 0` against the byte count, so EVERY absent slot was reported as a mismatch. Against a real
+  // bundle (CHALET) that produced "digests DIFFERING: 2 / byte counts DIFFERING: 2" for slots that simply had no
+  // documents — a fabricated discrepancy. Absence is not disagreement.
+  const tree = fourYearTree('ABSENTCO');
+  const bundlePath = join(tmpdir(), `w11ev-absent-${process.pid}.json`);
+  try {
+    const registerRows: Array<Record<string, unknown>> = [];
+    const records: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        // FY2024-25 RESULTS_RELEASE is the absent slot: empty strings, exactly as the acquisition tool writes it.
+        registerRows.push({ financial_year: fy, doc_type: kind, sha256: 'a'.repeat(64), byte_length: '3000' });
+        records.push({ financial_year: fy, doc_type: kind, pdf_screening: { hits: { revpar: { matched: true } } } });
+      }
+      registerRows.push({ financial_year: fy, doc_type: 'RESULTS_RELEASE', sha256: '', byte_length: '' });
+      records.push({ financial_year: fy, doc_type: 'RESULTS_RELEASE', pdf_screening: { screened: false, reason: 'no_local_pdf', hits: {} } });
+    }
+    writeFileSync(bundlePath, JSON.stringify({ register_rows: registerRows, manifest_slice: { records } }), 'utf8');
+
+    const { stdout } = run(tree.root, 'ABSENTCO', ['--bundle', bundlePath]);
+
+    // The four empty RESULTS_RELEASE slots must be counted as agreed absences, and must NOT produce byte
+    // mismatches: the fabricated "bundle 0 vs disk N" line was the defect.
+    assert.match(stdout, /slots bundle records as missing \(agreed, not a mismatch\) : 4/);
+    assert.match(stdout, /byte counts DIFFERING\s+: 0/);
+    assert.ok(!/bundle 0 vs disk/.test(stdout), 'a missing slot must never be reported as "bundle 0 vs disk N"');
+    // No empty-string digest may be rendered as a mismatch either.
+    assert.ok(!/bundle\s+\.\.\. vs disk/.test(stdout), 'an empty digest must not be interpolated as a mismatch');
+
+    const footprint = JSON.parse(readFileSync(registerPath('ABSENTCO'), 'utf8'));
+    assert.equal(footprint.bundleCrossCheck.slotsRecordedAbsentInBundle, 4);
+    assert.equal(footprint.bundleCrossCheck.byteCountsDiffering.length, 0);
+    assert.deepEqual(footprint.bundleCrossCheck.acquiredButNotInBundle, []);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('ABSENTCO'), { force: true });
+  }
+});
+
+test('W11-EV — a slot the bundle says is missing but which has bytes on disk is named, not silently accepted', () => {
+  const tree = fourYearTree('GHOSTCO');
+  const bundlePath = join(tmpdir(), `w11ev-ghost-${process.pid}.json`);
+  try {
+    const registerRows: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        // The bundle claims these are absent; the tree has them on disk.
+        registerRows.push({ financial_year: fy, doc_type: kind, sha256: '', byte_length: '' });
+      }
+    }
+    writeFileSync(bundlePath, JSON.stringify({ register_rows: registerRows, manifest_slice: { records: [] } }), 'utf8');
+
+    const { stdout } = run(tree.root, 'GHOSTCO', ['--bundle', bundlePath]);
+    assert.match(stdout, /ACQUIRED BUT NOT IN THE BUNDLE : 8/);
+    assert.match(stdout, /bundle records the slot as missing/);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('GHOSTCO'), { force: true });
+  }
+});
