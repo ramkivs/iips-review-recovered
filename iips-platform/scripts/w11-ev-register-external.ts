@@ -566,7 +566,13 @@ const totalBytes = references.reduce((sum, r) => sum + r.bytes, 0);
 const register = buildExternalArchiveRegister(references, {
   generatedFor: `Hospitality E-06 batch-1 external archive — ${issuerArg}`,
   root: resolution.root,
-  findings: findings.map((f) => ({ code: f.code, path: f.path, detail: f.detail })),
+  /* `severity` is required by `ExternalArchiveFinding`, and every finding this walk produces is a rejection:
+   * a folder that is empty, a document kind that is not governed, or a slot holding more than one file. None of
+   * them is advisory. Note that `buildExternalArchiveRegister` accepts this array and does not read it — the
+   * field is required by the type and discarded by the implementation — so supplying it changes no byte of the
+   * committed footprint. It is stated rather than omitted because a required field that is quietly missing is
+   * exactly the kind of thing a widened `include` is meant to stop. */
+  findings: findings.map((f) => ({ code: f.code, path: f.path, detail: f.detail, severity: 'REJECT' as const })),
 });
 
 const footprint = {
