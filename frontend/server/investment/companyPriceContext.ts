@@ -82,55 +82,70 @@ type BrowserQuoteEntry = Omit<QuoteConsumptionEntry, 'trace' | 'provenance'> & {
 export interface CompanyPriceContextDependencies {
   readonly loadSources?: () => ReturnType<typeof loadRuntimeIdentitySources>;
   readonly quoteDeps?: QuoteConsumptionDeps;
-  /** Published IPD search and exact-resolve contracts, injectable only for synthetic verification. */
-  readonly searchIpd?: (query: string) => Promise<{ readonly ok: true; readonly data: unknown } | { readonly ok: false }>;
+  /** Published IPD ISIN qualification and exact-resolve contracts, injectable for synthetic verification. */
+  readonly qualifyIpd?: (isin: string, exchange: 'NSE' | 'BSE') => Promise<{ readonly ok: true; readonly data: unknown } | { readonly ok: false }>;
   readonly resolveIpdIdentity?: (companyId: string, exchange: 'NSE' | 'BSE', securityId: string) => Promise<{ readonly ok: true; readonly data: unknown } | { readonly ok: false }>;
   readonly today?: () => string;
 }
 
-interface IpdSearchRow {
-  readonly symbol: string;
-  readonly exchange: string;
-  readonly result: {
-    readonly status: string;
-    readonly companyId?: string;
-    readonly exchange?: string;
-    readonly securityIdentity?: { readonly securityId?: string };
+interface IpdQualifiedIdentity {
+  readonly status: 'QUALIFIED';
+  readonly companyId: string;
+  readonly exchange: 'NSE' | 'BSE';
+  readonly isinAuthority: 'NON_AUTHORITATIVE';
+  readonly securityIdentity: {
+    readonly securityId: string;
+    readonly isin: string;
+    readonly series: string;
+    readonly isinAuthority: 'NON_AUTHORITATIVE';
   };
 }
 
-/** Resolve only from one exact QUALIFIED row in IPD's published instrument-search contract. */
-async function resolveIpdCompanyId(
+/**
+ * Resolve the IPD identity from its governed P04-ISIN/P7 qualification contract, not search
+ * display text. IPD owns provider-series qualification (e.g. BSE `A` vs IID `EQ`).
+ */
+async function resolveIpdIdentity(
   listing: CompanyPriceListingChoice,
+  issuerId: string,
   deps: CompanyPriceContextDependencies,
-): Promise<string | null> {
-  const search = deps.searchIpd ?? (async (query: string) => {
-    const result = await requestDhanIdentity(DHAN_IDENTITY_ROUTES.search, { query });
+): Promise<IpdQualifiedIdentity | null> {
+  const isin = listing.securityId.startsWith('ISIN:') ? listing.securityId.split(':')[1] : undefined;
+  if (!isin) return null;
+  const qualify = deps.qualifyIpd ?? (async (value: string, exchange: 'NSE' | 'BSE') => {
+    const result = await requestDhanIdentity(DHAN_IDENTITY_ROUTES.qualify, { isin: value, exchange });
     return result.ok ? { ok: true as const, data: result.data } : { ok: false as const };
   });
-  let response: Awaited<ReturnType<typeof search>>;
-  try { response = await search(listing.symbol); }
+  let outcome: Awaited<ReturnType<typeof qualify>>;
+  try { outcome = await qualify(isin, listing.exchange); }
   catch { return null; }
-  if (!response.ok || typeof response.data !== 'object' || response.data === null || !('results' in response.data) || !Array.isArray(response.data.results)) return null;
-  const rows = (response.data as { results: unknown[] }).results as IpdSearchRow[];
-  const matches = rows.filter((row) => row !== null && typeof row === 'object' && row.symbol === listing.symbol &&
-    row.exchange === listing.exchange && row.result?.status === 'QUALIFIED' &&
-    row.result.exchange === listing.exchange && row.result.securityIdentity?.securityId === listing.securityId &&
-    typeof row.result.companyId === 'string' && row.result.companyId.trim() !== '');
-  if (matches.length !== 1) return null;
-  const companyId = matches[0]!.result.companyId!.trim();
-  const resolve = deps.resolveIpdIdentity ?? (async (id: string, exchange: 'NSE' | 'BSE', securityId: string) => {
-    const result = await requestDhanIdentity(DHAN_IDENTITY_ROUTES.resolve, { companyId: id, exchange, securityId });
+  if (!outcome.ok || typeof outcome.data !== 'object' || outcome.data === null) return null;
+  const qualified = outcome.data as Partial<IpdQualifiedIdentity> & { readonly securityIdentity?: Partial<IpdQualifiedIdentity['securityIdentity']> };
+  const identity = qualified.securityIdentity;
+  if (qualified.status !== 'QUALIFIED' || typeof qualified.companyId !== 'string' || qualified.companyId.trim() === '' ||
+      qualified.companyId.trim().toUpperCase() === issuerId.trim().toUpperCase() || qualified.exchange !== listing.exchange || qualified.isinAuthority !== 'NON_AUTHORITATIVE' ||
+      identity?.isin !== isin || identity.isinAuthority !== 'NON_AUTHORITATIVE' || typeof identity.series !== 'string' || identity.series.trim() === '' ||
+      identity.securityId !== `ISIN:${isin}:${identity.series}`) return null;
+  const companyId = qualified.companyId.trim();
+  const securityId = identity.securityId;
+  const resolve = deps.resolveIpdIdentity ?? (async (id: string, exchange: 'NSE' | 'BSE', resolvedSecurityId: string) => {
+    const result = await requestDhanIdentity(DHAN_IDENTITY_ROUTES.resolve, { companyId: id, exchange, securityId: resolvedSecurityId });
     return result.ok ? { ok: true as const, data: result.data } : { ok: false as const };
   });
   let exact: Awaited<ReturnType<typeof resolve>>;
-  try { exact = await resolve(companyId, listing.exchange, listing.securityId); }
+  try { exact = await resolve(companyId, listing.exchange, securityId); }
   catch { return null; }
   if (!exact.ok || typeof exact.data !== 'object' || exact.data === null) return null;
-  const resolved = exact.data as IpdSearchRow['result'];
+  const resolved = exact.data as Partial<IpdQualifiedIdentity> & { readonly securityIdentity?: Partial<IpdQualifiedIdentity['securityIdentity']> };
   if (resolved.status !== 'QUALIFIED' || resolved.companyId !== companyId || resolved.exchange !== listing.exchange ||
-      resolved.securityIdentity?.securityId !== listing.securityId) return null;
-  return companyId;
+      resolved.securityIdentity?.isin !== isin || resolved.securityIdentity.securityId !== securityId ||
+      resolved.securityIdentity.series !== identity.series || resolved.isinAuthority !== 'NON_AUTHORITATIVE' ||
+      resolved.securityIdentity.isinAuthority !== 'NON_AUTHORITATIVE') return null;
+  return {
+    ...qualified,
+    companyId,
+    securityIdentity: { ...identity, securityId },
+  } as IpdQualifiedIdentity;
 }
 
 interface ParsedRoute {
@@ -322,14 +337,15 @@ export async function buildCompanyPriceContext(
   if (venueChoices.length > 1) return emptyView(issuerId, sources, 'AMBIGUOUS', rawExchange === null ? 'VENUE_SELECTION_REQUIRED' : 'MULTIPLE_LISTINGS_AT_VENUE', venueChoices, asOf);
 
   const selectedListing = venueChoices[0]!;
-  const ipdCompanyId = await resolveIpdCompanyId(selectedListing, deps);
-  if (ipdCompanyId === null || ipdCompanyId === issuerId) {
+  const ipdIdentity = await resolveIpdIdentity(selectedListing, issuerId, deps);
+  if (ipdIdentity === null) {
     return emptyView(issuerId, sources, 'UNRESOLVED', 'IPD_COMPANY_ID_UNRESOLVED_OR_AMBIGUOUS', validChoices, asOf);
   }
+  const ipdCompanyId = ipdIdentity.companyId;
   const exchangeSegment = selectedListing.exchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ';
   const batch = await consumeQuotes([{
     companyId: ipdCompanyId,
-    securityId: selectedListing.securityId,
+    securityId: ipdIdentity.securityIdentity.securityId,
     exchangeSegment,
   }], deps.quoteDeps);
   const consumed = batch.entries[0];
@@ -337,11 +353,11 @@ export async function buildCompanyPriceContext(
     return emptyView(issuerId, sources, 'UNRESOLVED', 'QUOTE_CONSUMER_RETURNED_NO_ENTRY', validChoices, asOf);
   }
   const hasObservation = (consumed.outcome === 'CURRENT' || consumed.outcome === 'STALE') && consumed.value !== null;
-  const observationMatchesListing = hasObservation && consumed.securityId === selectedListing.securityId &&
-    consumed.request.companyId === ipdCompanyId && consumed.request.securityId === selectedListing.securityId &&
+  const observationMatchesResolvedIdentity = hasObservation && consumed.securityId === ipdIdentity.securityIdentity.securityId &&
+    consumed.request.companyId === ipdCompanyId && consumed.request.securityId === ipdIdentity.securityIdentity.securityId &&
     consumed.request.exchangeSegment === exchangeSegment && consumed.value?.companyId === ipdCompanyId &&
-    consumed.value.exchange === selectedListing.exchange && consumed.value.symbol === selectedListing.symbol;
-  const safeConsumed: QuoteConsumptionEntry = hasObservation && !observationMatchesListing
+    consumed.value.exchange === selectedListing.exchange;
+  const safeConsumed: QuoteConsumptionEntry = hasObservation && !observationMatchesResolvedIdentity
     ? {
         ...consumed,
         outcome: 'UNAVAILABLE',
@@ -382,10 +398,10 @@ export async function buildCompanyPriceContext(
     quoteCoverage: {
       requestedCount: batch.requestedCount,
       providerPricedCount: batch.pricedCount,
-      displayedPriceCount: observationMatchesListing ? 1 : 0,
+      displayedPriceCount: observationMatchesResolvedIdentity ? 1 : 0,
       counts: batch.counts,
     },
-    observationIdentityMatch: hasObservation ? observationMatchesListing ? 'MATCHED' : 'MISMATCHED' : null,
+    observationIdentityMatch: hasObservation ? observationMatchesResolvedIdentity ? 'MATCHED' : 'MISMATCHED' : null,
     providerQualification: consumed.providerQualification,
   };
 }

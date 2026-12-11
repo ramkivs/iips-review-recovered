@@ -29,6 +29,8 @@ export interface CompanyPriceFreshnessStatus {
 
 export interface CompanyPriceQuote {
   readonly outcome: 'CURRENT' | 'STALE' | 'UNAVAILABLE' | 'UNMAPPED' | 'MALFORMED_IDENTITY';
+  /** Resolved IPD provider security identity used for the exact W-29 request. */
+  readonly securityId: string | null;
   readonly value: {
     readonly companyId: string;
     readonly ltp: number;

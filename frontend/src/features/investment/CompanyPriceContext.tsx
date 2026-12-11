@@ -39,7 +39,8 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
     ? quote?.value ?? null
     : null;
   const freshnessStatus = quote?.freshnessStatus ?? null;
-  const statusSupportsCurrentUse = freshnessStatus?.verdict === 'GOOD' && freshnessStatus.evidenceAvailable &&
+  const statusSupportsCurrentUse = quote?.outcome === 'CURRENT' && quote.asOf !== null && freshnessStatus?.asOf === quote.asOf &&
+    freshnessStatus.timestampEvidence === 'VALID' && freshnessStatus.verdict === 'GOOD' && freshnessStatus.evidenceAvailable &&
     freshnessStatus.cacheState !== 'NOT_AVAILABLE' && freshnessStatus.eligibleForUse && !freshnessStatus.suppressExecution;
   const observationLabel = quote?.outcome === 'STALE' || quote?.freshness === 'STALE'
     ? 'Stale observation'
@@ -89,9 +90,11 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
         <div data-testid="company-price-value">
           <p>
             {observationLabel}:{' '}
-            {price.ltp} {price.currency} · {price.symbol} · {price.exchange}
+            {price.ltp} {price.currency} · {price.exchange}
           </p>
           <dl>
+            <dt>IPD display name</dt><dd>{price.symbol || 'Not supplied'} (not the governed listing symbol)</dd>
+            <dt>IPD company / security ID</dt><dd>{price.companyId} / {quote.securityId ?? 'Not supplied'}</dd>
             <dt>Observation source</dt><dd>{quote.provenance?.sourceClassification ?? 'Not supplied'}</dd>
             <dt>Observation as of</dt><dd>{quote.asOf ?? 'Not supplied'}</dd>
             <dt>Freshness</dt><dd>{quote.freshness}{quote.freshnessVerdict ? ` · provider verdict ${quote.freshnessVerdict}` : ''}</dd>

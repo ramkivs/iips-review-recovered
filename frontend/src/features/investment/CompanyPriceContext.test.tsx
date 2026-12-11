@@ -20,8 +20,8 @@ function context(overrides: Partial<CompanyPriceContextView> = {}): CompanyPrice
       identityAsOf: '2026-12-11', candidateListings: 1, quoteRequested: true,
     },
     quote: {
-      outcome: 'CURRENT',
-      value: { companyId: issuerId, symbol: 'INFY', exchange: 'NSE', currency: 'INR', ltp: 1450.25 },
+      outcome: 'CURRENT', securityId: 'ISIN:INE009A01021:EQ',
+      value: { companyId: 'EQ_INFY_IN', symbol: 'INFOSYS LIMITED', exchange: 'NSE', currency: 'INR', ltp: 1450.25 },
       asOf: '2026-12-11T10:30:00.000Z', freshness: 'SNAPSHOT', freshnessVerdict: 'GOOD',
       freshnessStatus: {
         domain: 'D01_QUOTES', freshness: 'SNAPSHOT', verdict: 'GOOD', cacheState: 'CURRENT',
@@ -65,6 +65,7 @@ describe('W-32 Company price context presentation', () => {
     await waitFor(() => expect(fetchContext).toHaveBeenCalledTimes(2));
     expect(fetchContext).toHaveBeenLastCalledWith(issuerId, { listingId: listing.listingId, exchange: 'NSE' });
     expect(await screen.findByText(/1450\.25 INR/)).toBeTruthy();
+    expect(screen.getByTestId('company-price-value').textContent).toContain('Observation (freshness status supports eligible use)');
   });
 
   it('labels a stale observation, its source and asOf separately from provider qualification', async () => {
@@ -99,6 +100,25 @@ describe('W-32 Company price context presentation', () => {
     expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('UNKNOWN');
     expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('suppress execution: true');
     expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('eligible for use: false');
+  });
+
+  it('does not treat GOOD status for a different asOf as evidence about the displayed quote', async () => {
+    fetchContext.mockResolvedValue(context({
+      quote: {
+        ...context().quote!,
+        asOf: '2026-12-11T10:30:00.000Z',
+        freshnessStatus: {
+          ...context().quote!.freshnessStatus!,
+          asOf: '2026-12-11T10:29:59.000Z',
+          verdict: 'GOOD', eligibleForUse: true, suppressExecution: false,
+        },
+      },
+    }));
+    render(<CompanyPriceContext issuerId={issuerId} />);
+    expect((await screen.findByTestId('company-price-value')).textContent).toContain('Retained observation (freshness status does not establish current use)');
+    expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('GOOD');
+    expect(screen.getByTestId('company-price-value').textContent).toContain('INFOSYS LIMITED (not the governed listing symbol)');
+    expect(screen.getByTestId('company-price-value').textContent).toContain('EQ_INFY_IN / ISIN:INE009A01021:EQ');
   });
 
   it('labels unreadable freshness status without promoting a CURRENT outcome', async () => {
