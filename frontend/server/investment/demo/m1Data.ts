@@ -192,7 +192,20 @@ export const M1_LISTING_MAP = {
   ],
 };
 
-export const M1_CORPORATE_ACTIONS = { schemaVersion: IDENTITY_SCHEMA, actions: [] };
+export const M1_CORPORATE_ACTIONS = {
+  schemaVersion: IDENTITY_SCHEMA,
+  actions: [],
+  // Synthetic-only complete coverage attestation; it is not real issuer/provider evidence.
+  coverage: [{
+    issuerId: M1_ISSUER_ID,
+    securityId: M1_SECURITY_ID,
+    coveredFrom: '2026-01-01',
+    coveredThrough: '2026-11-06',
+    checkedAt: '2026-11-06T10:18:00.000Z',
+    sourceRef: 'synthetic-m1-corporate-action-coverage',
+    status: 'COMPLETE',
+  }],
+};
 
 /** The observation the resolver is asked to resolve: ISIN + exchange symbol of the demo issuer. */
 export const M1_OBSERVATION = Object.freeze({

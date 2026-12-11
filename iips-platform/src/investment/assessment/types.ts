@@ -182,9 +182,23 @@ export interface QuoteValuationEvidence {
     readonly timestampEvidence: string | null;
     readonly ageSeconds: number | null;
     readonly thresholdSeconds: number | null;
+    readonly calendarMode: string | null;
+    readonly calendarAssessment: string | null;
+    readonly sessionState: string | null;
+    readonly calendarVersion: string | null;
   } | null;
   readonly providerQualification: string | null;
   readonly corporateActionTableVersion: string;
+  readonly corporateActionCoverage: {
+    readonly requiredFrom?: string;
+    readonly issuerId: string;
+    readonly securityId: string;
+    readonly coveredFrom: string;
+    readonly coveredThrough: string;
+    readonly checkedAt: string;
+    readonly sourceRef: string;
+    readonly status: 'COMPLETE';
+  } | null;
   readonly corporateActions: readonly {
     readonly actionId: string;
     readonly type: string;
@@ -205,6 +219,8 @@ export interface QuoteValuationEvidence {
     readonly eligible: boolean;
     readonly policy: 'personal-quote-valuation/1.0.0';
     readonly maxAgeSeconds: number;
+    readonly providerThresholdSeconds: number | null;
+    readonly effectiveAgeLimitSeconds: number | null;
     readonly observedAgeSeconds: number | null;
     readonly refusal: string | null;
   };

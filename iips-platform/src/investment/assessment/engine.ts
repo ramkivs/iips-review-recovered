@@ -76,6 +76,8 @@ export interface AssessCompanyInput {
   readonly marketQuote?: QuoteValuationEvidence;
   /** Identity-table corporate actions accompany the quote but do not mutate the dataset digest. */
   readonly marketQuoteCorporateActions?: DatasetContent['corporateActions'];
+  readonly marketQuoteCorporateActionCoverage?: QuoteValuationEvidence['corporateActionCoverage'];
+  readonly marketQuoteCoverageRequiredFrom?: string;
   readonly dividendDeclarations?: readonly DividendDeclaration[];
   readonly sectorReference?: { readonly sectorRefId: string; readonly engineVerdict: string | null; readonly composite: number | null };
   readonly wacc?: number;
@@ -270,6 +272,8 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
         ],
         knownAsOf: input.knownAsOf,
         generatedAt: input.generatedAt,
+        coverageRequiredFrom: input.marketQuoteCoverageRequiredFrom ?? input.knownAsOf.slice(0, 10),
+        corporateActionCoverage: input.marketQuoteCorporateActionCoverage ?? null,
       });
   const marginOfSafety = {
     ...buildMarginOfSafety(price, intrinsicOutcome.intrinsic),

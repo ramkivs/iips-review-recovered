@@ -34,14 +34,19 @@ function priceContext(asOf: string, ltp: number) {
     const url = new URL(String(input));
     if (url.pathname.endsWith('/freshness')) {
       return new Response(JSON.stringify(syntheticFreshnessStatus({
-        asOf, evaluatedAt: '2026-11-06T10:16:01.000Z', ageSeconds: 1,
+        asOf, receivedAt: new Date(Date.parse(asOf) + 100).toISOString(),
+        evaluatedAt: new Date(Date.parse(asOf) + 1000).toISOString(), ageSeconds: 1,
         cacheState: 'CURRENT', verdict: 'GOOD', eligibleForUse: true,
         staleConcessionActive: false, suppressExecution: false,
+        calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED',
+        sessionState: 'OPEN', calendarVersion: 'synthetic-session-calendar-v1',
       })), { status: 200, headers: { 'content-type': 'application/json' } });
     }
     const request = JSON.parse(String(init?.body ?? '{}')) as { exchangeSegment?: string };
     const exchange = request.exchangeSegment === 'BSE_EQ' ? 'BSE' : 'NSE';
     const raw = syntheticQuoteEnvelope({ asOf, companyId });
+    const rawProvenance = raw.provenance as Record<string, unknown>;
+    raw.provenance = { ...rawProvenance, receivedAt: new Date(Date.parse(asOf) + 100).toISOString(), evaluatedAt: new Date(Date.parse(asOf) + 200).toISOString() };
     const payload = raw.payload as Record<string, unknown>;
     return new Response(JSON.stringify({
       ok: true,
@@ -85,6 +90,24 @@ describe('W-33 quote-backed assessment persistence', () => {
       .toThrow(/explicit --listing-id and --exchange/);
   });
 
+  it('sets the default assessment clock after quote retrieval and freshness evaluation', async () => {
+    const loaded = loadIdentitySourcesFromDir(env.identityDir);
+    expect(loaded.available).toBe(true);
+    if (!loaded.available) return;
+    const listing = loaded.sources.listingMap.entries.find((entry) => entry.issuerId === M1_ISSUER_ID)!;
+    const times = ['2026-11-06T10:15:59.000Z', '2026-11-06T10:16:02.000Z'];
+    let clockCalls = 0;
+    const summary = await runCli([
+      '--issuer', M1_ISSUER_ID, '--data-dir', env.datasetV1Dir, '--identity-dir', env.identityDir,
+      '--dry-run', '--quote-valuation', '--listing-id', listing.listingId, '--exchange', listing.exchange,
+    ], {
+      now: () => new Date(times[Math.min(clockCalls++, times.length - 1)]!),
+      priceContext: priceContext('2026-11-06T10:15:00.000Z', 1180.65),
+    });
+    expect(summary.summary.generatedAt).toBe('2026-11-06T10:16:02.000Z');
+    expect(summary.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
+  });
+
   it('requires an explicit listing, stores quote evidence in a new version, and leaves the old version verbatim', async () => {
     const loaded = loadIdentitySourcesFromDir(env.identityDir);
     expect(loaded.available).toBe(true);
@@ -117,6 +140,14 @@ describe('W-33 quote-backed assessment persistence', () => {
       refusal: 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION',
       quoteEvidence: {
         asOf: SYNTHETIC_AS_OF, value: 1180.65, listingId: listing.listingId,
+        freshnessStatus: {
+          calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED',
+          sessionState: 'OPEN', calendarVersion: 'synthetic-session-calendar-v1',
+        },
+        corporateActionCoverage: {
+          issuerId: M1_ISSUER_ID, securityId: loaded.sources.roster.securities.find((security) => security.issuerId === M1_ISSUER_ID)!.securityId,
+          status: 'COMPLETE', sourceRef: 'synthetic-m1-corporate-action-coverage',
+        },
         eligibility: { eligible: false, refusal: 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION' },
       },
     });

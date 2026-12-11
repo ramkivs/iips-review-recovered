@@ -43,10 +43,20 @@ const quote = (overrides: Partial<QuoteValuationEvidence> = {}): QuoteValuationE
     timestampEvidence: 'VALID',
     ageSeconds: 1,
     thresholdSeconds: 900,
+    calendarMode: 'SESSION_CALENDAR_CONFIGURED',
+    calendarAssessment: 'COVERED',
+    sessionState: 'OPEN',
+    calendarVersion: 'synthetic-session-calendar-v1',
   },
   providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
   corporateActionTableVersion: 'sha256:synthetic-actions-v1',
+  corporateActionCoverage: {
+    requiredFrom: '2026-07-23', issuerId: TECH_ISSUER, securityId: TECH_ISSUER,
+    coveredFrom: '2026-07-23', coveredThrough: '2026-07-25',
+    checkedAt: '2026-07-25T00:12:00.000Z', sourceRef: 'synthetic-coverage-attestation', status: 'COMPLETE',
+  },
   corporateActions: [],
+
   provenance: {
     sourceClassification: 'SYNTHETIC_FIXTURE',
     dataVersion: 'synthetic-fixture-v1',
@@ -58,6 +68,8 @@ const quote = (overrides: Partial<QuoteValuationEvidence> = {}): QuoteValuationE
     eligible: false,
     policy: 'personal-quote-valuation/1.0.0',
     maxAgeSeconds: PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds,
+    providerThresholdSeconds: 900,
+    effectiveAgeLimitSeconds: 900,
     observedAgeSeconds: null,
     refusal: 'NOT_EVALUATED',
   },
@@ -71,6 +83,8 @@ function select(q: QuoteValuationEvidence, extra: Partial<Parameters<typeof sele
     securityId: TECH_ISSUER,
     knownAsOf: '2026-07-23T17:44:46Z',
     generatedAt: GENERATED_AT,
+    coverageRequiredFrom: '2026-07-23',
+    corporateActionCoverage: extra.corporateActionCoverage === undefined ? q.corporateActionCoverage : extra.corporateActionCoverage,
     corporateActions: [],
     ...extra,
   });
@@ -95,9 +109,35 @@ describe('W-33 personal quote valuation policy', () => {
 
   test('rejects a stale quote even when upstream still says CURRENT, using the valuation-specific 15 minute limit', () => {
     const selected = select(quote(), { generatedAt: '2026-07-25T00:26:00.000Z' });
-    assert.equal(selected.refusal, 'QUOTE_OUTSIDE_VALUATION_AGE_LIMIT');
+    assert.equal(selected.refusal, 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT');
     assert.equal(selected.quoteEvidence?.eligibility.maxAgeSeconds, 900);
     assert.equal(selected.observation.presence, 'MISSING');
+  });
+
+  test('rechecks stricter provider threshold against assessment clock, even when source verdict says GOOD', () => {
+    const q = quote({ freshnessStatus: { ...quote().freshnessStatus!, thresholdSeconds: 60 } });
+    assert.equal(select(q, { generatedAt: '2026-07-25T00:12:00.000Z' }).refusal, 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT');
+  });
+
+  test('empty corporate-action rows do not establish issuer/security coverage', () => {
+    const q = quote({ corporateActionCoverage: null });
+    assert.equal(select(q).refusal, 'CORPORATE_ACTION_COVERAGE_UNESTABLISHED');
+  });
+
+  test('refuses after-hours or unproven session evidence', () => {
+    const q = quote({ freshnessStatus: { ...quote().freshnessStatus!, sessionState: 'CLOSED' } });
+    assert.equal(select(q).refusal, 'QUOTE_SESSION_NOT_OPEN_OR_COVERED');
+    const missingCalendar = quote({ freshnessStatus: { ...quote().freshnessStatus!, calendarAssessment: 'NOT_CONFIGURED' } });
+    assert.equal(select(missingCalendar).refusal, 'QUOTE_SESSION_NOT_OPEN_OR_COVERED');
+  });
+
+  test('rejects freshness evaluations later than the stated assessment clock', () => {
+    assert.equal(select(quote(), { generatedAt: '2026-07-25T00:10:00.500Z' }).refusal, 'QUOTE_EVALUATION_AFTER_RUN_CLOCK');
+  });
+
+  test('requires observation, receipt, quote evaluation, freshness evaluation, and assessment clocks in order', () => {
+    const badOrder = quote({ receivedAt: '2026-07-25T00:10:00.300Z' });
+    assert.equal(select(badOrder).refusal, 'QUOTE_EVALUATED_BEFORE_RECEIPT');
   });
 
   test('rejects quote/freshness timestamp disagreement', () => {
@@ -154,7 +194,7 @@ describe('W-33 personal quote valuation policy', () => {
   test('a different selected quote changes the input digest without changing dataset content identity', () => {
     const base = techAssessmentInput({ generatedAt: GENERATED_AT, knownAsOf: '2026-07-23T17:44:46Z' });
     const q1 = quote();
-    const q2 = quote({ value: 851.25, asOf: '2026-07-25T00:11:00.000Z', freshnessStatus: { ...q1.freshnessStatus!, asOf: '2026-07-25T00:11:00.000Z' } });
+    const q2 = quote({ value: 851.25, asOf: '2026-07-25T00:11:00.000Z', receivedAt: '2026-07-25T00:11:00.100Z', evaluatedAt: '2026-07-25T00:11:00.200Z', freshnessStatus: { ...q1.freshnessStatus!, asOf: '2026-07-25T00:11:00.000Z', evaluatedAt: '2026-07-25T00:11:01.000Z', ageSeconds: 1 } });
     const first = assessCompany({ ...base, marketQuote: q1 });
     const second = assessCompany({ ...base, marketQuote: q2 });
     assert.notEqual(first.inputDigest, second.inputDigest);

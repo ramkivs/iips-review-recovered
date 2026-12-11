@@ -48,7 +48,10 @@ export const PERSONAL_QUOTE_VALUATION_POLICY = {
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 function isIsoInstant(value: string | null): value is string {
-  return value !== null && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) && Number.isFinite(Date.parse(value));
+  if (value === null || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return false;
+  const day = value.slice(0, 10);
+  const parsedDay = new Date(`${day}T00:00:00.000Z`);
+  return !Number.isNaN(parsedDay.getTime()) && parsedDay.toISOString().slice(0, 10) === day && Number.isFinite(Date.parse(value));
 }
 
 function daysBetween(earlier: string, later: string): number {
@@ -166,6 +169,8 @@ export function selectPersonalQuotePrice(input: {
   readonly securityId: string;
   readonly knownAsOf: string;
   readonly generatedAt: string;
+  readonly coverageRequiredFrom: string;
+  readonly corporateActionCoverage: QuoteValuationEvidence['corporateActionCoverage'];
   readonly corporateActions: readonly CorporateActionRecord[];
 }): PriceSelection {
   const quote = input.quote;
@@ -187,20 +192,43 @@ export function selectPersonalQuotePrice(input: {
   else if (!isIsoInstant(input.generatedAt) || !isIsoInstant(quote.asOf) || !isIsoInstant(quote.receivedAt) ||
     !isIsoInstant(quote.evaluatedAt) || !isIsoInstant(quote.freshnessStatus?.evaluatedAt ?? null)) refusal = 'QUOTE_TEMPORAL_PROVENANCE_INCOMPLETE';
   else if (quote.freshnessStatus?.asOf !== quote.asOf || quote.freshnessStatus?.timestampEvidence !== 'VALID') refusal = 'QUOTE_FRESHNESS_TIMESTAMP_MISMATCH';
+  else if (Date.parse(quote.asOf!) > Date.parse(quote.receivedAt!)) refusal = 'QUOTE_RECEIVED_BEFORE_OBSERVATION';
+  else if (Date.parse(quote.receivedAt!) > Date.parse(quote.evaluatedAt!)) refusal = 'QUOTE_EVALUATED_BEFORE_RECEIPT';
+  else if (Date.parse(quote.evaluatedAt!) > Date.parse(quote.freshnessStatus!.evaluatedAt!)) refusal = 'QUOTE_FRESHNESS_EVALUATED_BEFORE_QUOTE';
+  else if (Date.parse(quote.freshnessStatus!.evaluatedAt!) > generatedMs) refusal = 'QUOTE_EVALUATION_AFTER_RUN_CLOCK';
   else if (quote.qualityState !== 'GOOD' || quote.freshness !== 'SNAPSHOT' || quote.freshnessVerdict !== 'GOOD' ||
     quote.freshnessStatus?.freshness !== 'SNAPSHOT' || quote.freshnessStatus.verdict !== 'GOOD' ||
     quote.freshnessStatus.eligibleForUse !== true || quote.freshnessStatus.suppressExecution !== false ||
     quote.freshnessStatus.staleConcessionActive !== false) refusal = 'QUOTE_NOT_ELIGIBLE';
+  else if (quote.freshnessStatus?.calendarMode !== 'SESSION_CALENDAR_CONFIGURED' ||
+    quote.freshnessStatus.calendarAssessment !== 'COVERED' || quote.freshnessStatus.sessionState !== 'OPEN' ||
+    typeof quote.freshnessStatus.calendarVersion !== 'string' || quote.freshnessStatus.calendarVersion.trim() === '') refusal = 'QUOTE_SESSION_NOT_OPEN_OR_COVERED';
   else if (!Number.isFinite(generatedMs) || !Number.isFinite(quoteMs) || ageSeconds === null || ageSeconds < 0) refusal = 'QUOTE_TIMESTAMP_INVALID_OR_FUTURE';
+  else if (quote.freshnessStatus?.thresholdSeconds === null || !Number.isFinite(quote.freshnessStatus?.thresholdSeconds) ||
+    quote.freshnessStatus.thresholdSeconds <= 0 || quote.freshnessStatus.ageSeconds === null ||
+    !Number.isFinite(quote.freshnessStatus.ageSeconds) || quote.freshnessStatus.ageSeconds < 0 ||
+    Math.abs((Date.parse(quote.freshnessStatus.evaluatedAt!) - quoteMs) / 1000 - quote.freshnessStatus.ageSeconds) > 2) refusal = 'QUOTE_FRESHNESS_AGE_INCONSISTENT';
+  else if (ageSeconds > quote.freshnessStatus.thresholdSeconds) refusal = 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT';
   else if (ageSeconds > PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds) refusal = 'QUOTE_OUTSIDE_VALUATION_AGE_LIMIT';
   else if (quote.asOf.slice(0, 10) < input.knownAsOf.slice(0, 10)) refusal = 'PRICE_PREDATES_KNOWLEDGE_CUTOFF';
   else if (!Number.isFinite(quote.value) || quote.value <= 0 || quote.currency !== 'INR') refusal = 'QUOTE_VALUE_INVALID';
+  else if (input.corporateActionCoverage === null || input.corporateActionCoverage.status !== 'COMPLETE' ||
+    input.corporateActionCoverage.issuerId !== input.issuerId || input.corporateActionCoverage.securityId !== input.securityId ||
+    input.corporateActionCoverage.coveredFrom > input.coverageRequiredFrom ||
+    input.corporateActionCoverage.coveredThrough < input.generatedAt.slice(0, 10) ||
+    !isIsoInstant(input.corporateActionCoverage.checkedAt) ||
+    Date.parse(input.corporateActionCoverage.checkedAt) > generatedMs) refusal = 'CORPORATE_ACTION_COVERAGE_UNESTABLISHED';
   else if (relatedActions.some((action) =>
     action.perShareComparable === false && action.effectiveDate <= input.generatedAt.slice(0, 10),
   )) refusal = 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION';
 
+  const providerThresholdSeconds = quote.freshnessStatus?.thresholdSeconds ?? null;
   const evidence: QuoteValuationEvidence = {
     ...quote,
+    corporateActionCoverage: input.corporateActionCoverage === null ? null : {
+      ...input.corporateActionCoverage,
+      requiredFrom: input.coverageRequiredFrom,
+    },
     corporateActions: relatedActions.map((action) => ({
       actionId: action.actionId,
       type: action.type,
@@ -214,6 +242,8 @@ export function selectPersonalQuotePrice(input: {
       eligible: refusal === null,
       policy: PERSONAL_QUOTE_VALUATION_POLICY.version,
       maxAgeSeconds: PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds,
+      providerThresholdSeconds,
+      effectiveAgeLimitSeconds: providerThresholdSeconds === null ? null : Math.min(PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds, providerThresholdSeconds),
       observedAgeSeconds: ageSeconds,
       refusal,
     },
@@ -230,7 +260,7 @@ export function selectPersonalQuotePrice(input: {
         ...(presentQuote ?? { value: null, presence: 'MISSING' as const, reason: 'PRICE_UNAVAILABLE' as const, source }),
         value: null,
         presence: 'MISSING',
-        reason: refusal === 'PRICE_OUTSIDE_VALUATION_AGE_LIMIT' || refusal === 'PRICE_PREDATES_KNOWLEDGE_CUTOFF' || refusal === 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION'
+        reason: refusal === 'PRICE_OUTSIDE_VALUATION_AGE_LIMIT' || refusal === 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT' || refusal === 'QUOTE_FRESHNESS_AGE_INCONSISTENT' || refusal === 'PRICE_PREDATES_KNOWLEDGE_CUTOFF' || refusal === 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION'
           ? 'PRICE_STALE'
           : 'PRICE_UNAVAILABLE',
         note: refusal ?? 'QUOTE_UNAVAILABLE',

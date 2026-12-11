@@ -72,6 +72,8 @@ function valuationEvidenceFromContext(
   governedSecurityId: string,
   listing: NonNullable<CompanyPriceContextView['selectedListing']>,
   corporateActionTableVersion: string,
+  corporateActionCoverage: IdentitySources['corporateActionTable']['coverage'],
+  requiredCoverageFrom: string,
 ): QuoteValuationEvidence | null {
   const quote = context.quote;
   if (quote === null) return null;
@@ -109,16 +111,24 @@ function valuationEvidenceFromContext(
       timestampEvidence: status.timestampEvidence,
       ageSeconds: status.ageSeconds,
       thresholdSeconds: status.thresholdSeconds,
+      calendarMode: status.calendarMode ?? null,
+      calendarAssessment: status.calendarAssessment ?? null,
+      sessionState: status.sessionState ?? null,
+      calendarVersion: status.calendarVersion ?? null,
     },
     providerQualification: quote.providerQualification,
     corporateActionTableVersion,
+    corporateActionCoverage: corporateActionCoverage?.find((row) => row.issuerId === issuerId && row.securityId === governedSecurityId) ?? null,
     corporateActions: [],
+
     provenance: quote.provenance,
     adjustment: null,
     eligibility: {
       eligible: false,
       policy: 'personal-quote-valuation/1.0.0',
       maxAgeSeconds: PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds,
+      providerThresholdSeconds: status?.thresholdSeconds ?? null,
+      effectiveAgeLimitSeconds: status?.thresholdSeconds == null ? null : Math.min(PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds, status.thresholdSeconds),
       observedAgeSeconds: null,
       refusal: 'NOT_EVALUATED',
     },
@@ -213,6 +223,7 @@ interface CliArgs {
   readonly dataDir: string;
   readonly identityDir: string;
   readonly generatedAt: string;
+  readonly generatedAtExplicit: boolean;
   readonly out: string | null;
   readonly dryRun: boolean;
   readonly dbPath: string | null;
@@ -264,6 +275,7 @@ export function parseArgs(argv: readonly string[]): CliArgs {
     dataDir: resolve(dataDir),
     identityDir: resolve(identityDir),
     generatedAt: get('--generated-at') ?? new Date().toISOString(),
+    generatedAtExplicit: get('--generated-at') !== undefined,
     out: get('--out') === undefined ? null : resolve(get('--out')!),
     dryRun: argv.includes('--dry-run'),
     dbPath: get('--db') ?? null,
@@ -534,7 +546,14 @@ export async function runCli(
         resolution.securityId === null || context.selectedListing.securityId.split(':')[1] !== resolution.securityId.split(':')[2]) {
         throw new CliFailure('QUOTE_IDENTITY_UNRESOLVED', 'W-32 could not revalidate the exact selected listing and exchange; quote valuation stopped');
       }
-      const evidence = valuationEvidenceFromContext(context, args.issuer, resolution.securityId!, context.selectedListing, sources.versions.corporateActionTableVersion);
+      // The assessment clock is captured only after quote and freshness evidence have been received.
+      // Explicit historical/test clocks remain authoritative and are rejected if evidence is later.
+      if (!args.generatedAtExplicit) generatedAt = now().toISOString();
+      const coverageFrom = (manifest.knownAsOf ?? manifest.dataAsOf ?? generatedAt).slice(0, 10);
+      const evidence = valuationEvidenceFromContext(
+        context, args.issuer, resolution.securityId!, context.selectedListing,
+        sources.versions.corporateActionTableVersion, sources.corporateActionTable.coverage, coverageFrom,
+      );
       if (evidence === null) {
         throw new CliFailure('QUOTE_EVIDENCE_UNAVAILABLE', 'W-29 returned no quote evidence; no quote-backed assessment was created');
       }
@@ -565,6 +584,8 @@ export async function runCli(
       ...(marketQuote === undefined ? {} : {
         marketQuote,
         marketQuoteCorporateActions: sources.corporateActionTable.actions,
+        marketQuoteCorporateActionCoverage: marketQuote.corporateActionCoverage,
+        marketQuoteCoverageRequiredFrom: marketQuote.corporateActionCoverage?.requiredFrom ?? (manifest.knownAsOf ?? manifest.dataAsOf ?? generatedAt).slice(0, 10),
       }),
     });
     const payload = engineResult.payload;
