@@ -7,13 +7,13 @@
     "engineId": "sector.hospitality",
     "engineVersion": "3.0.0",
     "calibration": {
-      "version": "3.0.0",
-      "digest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4"
+      "version": "3.1.0",
+      "digest": "aea0e6b42d3e3bc7bd92f5591b8c2645b32a45eeb09009100e353b53e18830b9"
     },
     "window": {
       "asOf": "2026-12-04",
       "windowStart": "2022-04-01",
-      "maxStalenessMonths": 30
+      "maxStalenessMonths": 48
     },
     "correlation": {
       "auditFraction": 0.2,
@@ -249,7 +249,7 @@
         "notApplicable": [
           "capital-risk"
         ],
-        "digest": "de11072dddd6d4a62179104a47b3be62185c83558843f0d6c7083dad09236994"
+        "digest": "8d32d26a5b36184bfa760d523600b085e1788a120e5766bd1fb92a8167694186"
       },
       {
         "recordId": "ST-MANAGED-RENORMALISED-FY2026",
@@ -263,7 +263,7 @@
         "auditPassed": true,
         "composite": 45.3,
         "notApplicable": [],
-        "digest": "750705ceb8360c52e1c93a06d290a96fd92072d91b4503f292af99e84510e4ad"
+        "digest": "be95d9a7b068f39e2a7c632f415b6ed04aef1b34d5cbedd910c8871c83cbd14e"
       },
       {
         "recordId": "ST-OWNED-FULL-FY2026",
@@ -277,7 +277,7 @@
         "auditPassed": true,
         "composite": 75,
         "notApplicable": [],
-        "digest": "d7b7246cde78a316e5da23c9723cf5af44adbb9b767c67ed809f1d8d5a57af6f"
+        "digest": "9e87fc4d5d3f2273aac40492ff5a482fd17dff4e2f69046232af8c9b5d49b53e"
       }
     ]
   },
@@ -303,5 +303,5 @@
     "The alternative — constructing plausible figures — is excluded by W-R4 and rejected by the validator as ESTIMATED_VALUE."
   ],
   "supersedes": null,
-  "digest": "10f17f566d39f714b7daf73a63db8fa6d56541a18b77edd69411d2934ccfa2cd"
+  "digest": "b8d348d7684f46424ff9ee9f41c9073fbac130a8914e2452506b83d76b5f4909"
 }

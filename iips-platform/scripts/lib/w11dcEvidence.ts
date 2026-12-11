@@ -1499,11 +1499,13 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
   'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json':
     'W11-DD / HC-R3 healthcare calibration declaration: bands, weights, posture, PA-W11-SCORE-01 ratification',
   'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts':
-    'PA 014 undoubled EBITDA margin (HM-011), PA 017 return-scale ROIC (HM-012)',
+    'PA 014 undoubled EBITDA margin (HM-011), PA 017 return-scale ROIC (HM-012), PA-W11-VER-02 retire demandQualityMix',
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts':
-    'typed loader for the additive 3.0.0 profile',
+    'typed loader for the additive 3.1.0 profile; refuses a 3.1.0 file that reinstates the retired ladder',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json':
     'HM-011 / HM-012 band families; W11-DD / HM-R1 ratification block',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json':
+    'PA-W11-VER-02 / Revision 11: demandRevpar re-based to RevPAR 1.0; demandQualityBands retired',
   'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts':
     'PA 034 return-scale ROIC (CM-005); PA 029/031 inputs read through the existing families',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts':
@@ -1620,16 +1622,38 @@ export function buildPinManifestRev5(): PinManifestRev5 {
    * changed since, so recomputing would misstate what Revision 4 actually recorded. */
   const REV4_RATIFIED_DIGEST =
     'd55d7faf47be28cab2a7a81a24004beae30c91a9000054c115f8a0744b9888b9';
+  /* A frozen generation must reproduce from its RECORD, not from today's working tree. The twenty-four
+   * live files are the wrong input for Revision 5: once a later ratified revision supersedes a pinned blob
+   * (PA-W11-VER-02 did exactly that to two Hospitality files at Revision 11), re-hashing the working tree
+   * makes this reproduction disagree with an artifact that is, and must stay, correct.
+   *
+   * So the entry bytes/sha256 come from the frozen Revision 5 artifact, and the working tree is used only
+   * to CHECK them: a pinned path whose live bytes differ must be re-pinned by the live generation, or this
+   * throws. The guard the reproduction test exists to provide is therefore unchanged — an unratified edit
+   * is still caught — while a ratified supersession no longer reads as corruption. */
+  const frozenRev5 = JSON.parse(
+    readFileSync(resolve(REPO, 'docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json'), 'utf8'),
+  ) as { entries: { path: string; bytes: number; sha256: string; role: string }[] };
+  const livePinned = new Set(
+    (buildPinManifestCurrentV10().entries ?? []).map((entry: { path: string }) => entry.path),
+  );
   const entries = Object.entries(PIN_ROLES_REV5)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, role]) => {
-      const bytes = readFileSync(resolve(REPO, path));
+      const recorded = frozenRev5.entries.find((entry) => entry.path === path);
+      if (recorded === undefined) throw new Error(`Revision 5 records no entry for ${path}`);
+      const live = createHash('sha256').update(readFileSync(resolve(REPO, path))).digest('hex');
+      if (live !== recorded.sha256 && !livePinned.has(path)) {
+        throw new Error(
+          `${path} changed after Revision 5 was ratified and is not re-pinned by the live revision`,
+        );
+      }
       return {
         path,
         class: 'A' as const,
         statusSinceBaseline: 'A' as const,
-        bytes: bytes.length,
-        sha256: createHash('sha256').update(bytes).digest('hex'),
+        bytes: recorded.bytes,
+        sha256: recorded.sha256,
         role,
       };
     });
@@ -1737,8 +1761,17 @@ export function buildPinManifestRev5(): PinManifestRev5 {
  * unchanged apart from the one corrected blob.
  */
 export function buildPinManifestCurrentV10(): PinManifestRev5 {
-  const REV9_RATIFIED_DIGEST =
-    '20c1240f992983ec60e543ff1b0ebdddc12095c52c04fe659d00661a0d680e41';
+  /* The Revision 10 digest is read from its frozen artifact, never typed. A hand-entered digest is a
+   * claim; reading the file makes it checkable. This is the failure mode W11-DS recorded when a rebuilt
+   * block drifted to `4d929449…` and matched neither the record nor the live generation. */
+  const REV10_RATIFIED_DIGEST = (
+    JSON.parse(
+      readFileSync(
+        resolve(REPO, 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json'),
+        'utf8',
+      ),
+    ) as { digest: string }
+  ).digest;
   const entries = Object.entries(PIN_ROLES)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, role]) => {
@@ -1755,14 +1788,14 @@ export function buildPinManifestCurrentV10(): PinManifestRev5 {
 
   const body = {
     manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 10 as const,
-    workItem: 'PR-699-DEFECT-REPAIR' as const,
+    revision: 11 as const,
+    workItem: 'W11-DE-PA-W11-VER-02' as const,
     date: EVIDENCE_DATE,
-    status: 'CORRECTED — STAGE 2 CONTENT REPAIR' as const,
+    status: 'MEMBERSHIP — HOSPITALITY 3.1.0 ADMITTED' as const,
     supersedes: {
-      digest: REV9_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json',
-      workItem: 'W11-EQ',
+      digest: REV10_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json',
+      workItem: 'PR-699-DEFECT-REPAIR',
     },
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
     introducedBy: '627b84f' as const,
@@ -1770,17 +1803,18 @@ export function buildPinManifestCurrentV10(): PinManifestRev5 {
     barrels: 0 as const,
     entries,
     notProposed: [
-      'no membership change: the same 24 paths remain pinned, with the same roles, as Revision 9',
-      'no indexV3.ts barrel (zero barrels, as in Revisions 1-9 and Batch 4 Choice 2a)',
-      'no change to the admitted Utilities scoring logic, boundaries, scores or calibration',
-      'no energy, materials, capital-markets, telecom, consumer, insurance, healthcare, hospitality or auto v3.0.0 content change',
-      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-11 and Batch 4 Choice 2a)',
+      'no change to consumer, healthcare, energy, materials, capital-markets, telecom, insurance, utilities or auto content',
+      'no band threshold, score value or pillar weight change in the hospitality calibration: the eight band families and the 40/60/75/90 ladder are unchanged',
+      'hospitality-calibration-3.0.0.json is NOT modified and keeps its Revision 10 content hash: it is frozen history',
+      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 and v3.1.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
     ],
     appliedChanges: [
-      'Revision 10 moves exactly one pinned blob: UtilitiesScoreEngineV3.ts 47240e31 -> 88289904',
-      'the corrected blob is the admitted content plus the single restored `import type { UtilitiesInput }` line',
-      'the change is type-only: emitted JavaScript is unchanged, so scoring behaviour is unchanged',
-      'Revision 9 remains frozen at docs/integration/artifacts/w11-eq-2026-12-08/ and is never rewritten',
+      'Revision 11 changes membership from 24 to 25 pinned paths: hospitality-calibration-3.1.0.json is added',
+      'Revision 11 moves exactly two pinned blobs: HospitalityScoreEngineV3.ts and HospitalityCalibrationV3.ts',
+      'the two moves implement PA-W11-VER-02 Determination 1: demandQualityMix retired, demandRevpar re-based to RevPAR weight 1.0',
+      'the retired input carried 0.3 against a metric no issuer discloses, so the engine already renormalised to RevPAR 1.0 on every observation; the change states that outcome rather than computing it',
+      'Revision 10 remains frozen at docs/integration/artifacts/pr-699-2026-12-10/ and is never rewritten',
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };

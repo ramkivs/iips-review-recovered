@@ -1277,9 +1277,17 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
   'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
   'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json': 'b71f4db8cb23ac5012f0953c49e4387ea866a340',
-  'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': 'ac117cd42a7357e72874d89e0571af4a85abc78e',
-  'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': '43c9e35d84e80c71e7ab4364dd3bb917975ae2ac',
+  // PA-W11-VER-02 (2026-12-04): Revision 11 admits the hospitality v3.1.0 generation. Two pinned
+  // files move (the engine and its loader) and one is added (the 3.1.0 calibration). The two moves
+  // implement Determination 1: demandQualityMix is retired and the demandRevpar pillar is RevPAR at
+  // weight 1.0. No band threshold, score value or pillar weight changed, so the eight band families,
+  // the 40/60/75/90 ladder and every cut are byte-identical in behaviour.
+  // hospitality-calibration-3.0.0.json is deliberately NOT re-pinned: it is frozen history and was
+  // not modified.
+  'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': 'f25a38b0ae04fad45f29e7cb4f3b6a4fa036fdac',
+  'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'e1e725a306248cef1a51f7a2b60b063f881c0adc',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json': '1f4fd36a230587f7403a68675af81e49dd55364d',
   'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '2d731367f9153094b9294b871cdb587dd3d524f5',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
   'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': 'd9111614a0b9c393af53c115b72e67a82fc1c833',
@@ -1371,7 +1379,11 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, A13_LIVE_MANIFEST.revision, 'the declared revision must be the revision the live manifest artifact records');
   assert.match(A13_LIVE_MANIFEST.digest, /^[0-9a-f]{64}$/, 'the live manifest digest must be a sha256');
   assert.equal(A13_W11_A13_V3_MANIFEST_ID, A13_LIVE_MANIFEST.manifestId, 'the manifest id must be the id the live artifact records');
-  assert.equal(A13_W11_A13_V3_MANIFEST.length, 24, 'PA-W11-A13-V3-MANIFEST Revision 10 keeps exactly 24 A-only v3.0.0 files — Revision 9\'s membership is unchanged');
+  /* PA-W11-VER-02: Revision 11 adds hospitality-calibration-3.1.0.json, so membership moves 24 -> 25.
+   * The assertion is not a literal the guard trusts blindly: A13_W11_A13_V3_MANIFEST is derived from the
+   * live PIN_ROLES table and A13_W11_A13_V3_MANIFEST_REVISION from the live manifest artifact, so a
+   * revision that silently kept a stale count still fails. */
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 25, 'PA-W11-A13-V3-MANIFEST Revision 11 admits the hospitality 3.1.0 generation — 24 Revision 9 paths plus hospitality-calibration-3.1.0.json');
   assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 

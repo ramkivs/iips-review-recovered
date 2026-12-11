@@ -3,7 +3,7 @@
   "recordId": "ST-LEASED-CAPITAL-NA-FY2025",
   "engineId": "sector.hospitality",
   "engineVersion": "3.0.0",
-  "calibrationDigest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4",
+  "calibrationDigest": "aea0e6b42d3e3bc7bd92f5591b8c2645b32a45eeb09009100e353b53e18830b9",
   "issuer": {
     "lei": "SYNTHETICFIXTURE0001",
     "issuerId": "FIXTURE-ONLY",
@@ -226,6 +226,26 @@
     "notApplicable": [
       "capital-risk"
     ],
+    "verdict": "Strong Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 6,
+      "required": 8,
+      "ratio": 0.75,
+      "missingFields": [
+        "debtEbitda",
+        "roic"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "capital-risk",
+        "missingInput": "debtEbitda",
+        "basisUsed": [],
+        "expectedWeight": 0.7,
+        "reason": "NOT_REPORTED"
+      }
+    ],
     "inputDigest": "f7cdd60fe1807ca76ed298c7fc20d91c8a733111fafdd00b6248f73339327991"
   },
   "audit": {
@@ -236,5 +256,5 @@
     "agreementPercent": null,
     "findings": []
   },
-  "digest": "de11072dddd6d4a62179104a47b3be62185c83558843f0d6c7083dad09236994"
+  "digest": "8d32d26a5b36184bfa760d523600b085e1788a120e5766bd1fb92a8167694186"
 }

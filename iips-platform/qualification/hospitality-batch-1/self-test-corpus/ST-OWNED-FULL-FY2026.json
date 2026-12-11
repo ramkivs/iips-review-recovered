@@ -3,7 +3,7 @@
   "recordId": "ST-OWNED-FULL-FY2026",
   "engineId": "sector.hospitality",
   "engineVersion": "3.0.0",
-  "calibrationDigest": "7fc22e495d27478846a53f9a1abcace2cceaba1b6cd512621375b055abce4df4",
+  "calibrationDigest": "aea0e6b42d3e3bc7bd92f5591b8c2645b32a45eeb09009100e353b53e18830b9",
   "issuer": {
     "lei": "SYNTHETICFIXTURE0001",
     "issuerId": "FIXTURE-ONLY",
@@ -213,6 +213,15 @@
     },
     "composite": 75,
     "notApplicable": [],
+    "verdict": "Buy",
+    "qualifiedVerdict": "Buy",
+    "coverage": {
+      "present": 8,
+      "required": 8,
+      "ratio": 1,
+      "missingFields": []
+    },
+    "absences": [],
     "inputDigest": "fa2763cb5f1a6d18bd48e229f8fb23cd1512c2400f2ac6581d4afead9b377fd7"
   },
   "audit": {
@@ -223,5 +232,5 @@
     "agreementPercent": null,
     "findings": []
   },
-  "digest": "d7b7246cde78a316e5da23c9723cf5af44adbb9b767c67ed809f1d8d5a57af6f"
+  "digest": "9e87fc4d5d3f2273aac40492ff5a482fd17dff4e2f69046232af8c9b5d49b53e"
 }

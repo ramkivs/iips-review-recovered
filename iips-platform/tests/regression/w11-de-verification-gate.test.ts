@@ -36,6 +36,9 @@ import {
   GATE_REVISION,
   GATE_ROLES,
   OBSERVATION_FLOORS,
+  OBSERVATION_RULES,
+  e06Shortfalls,
+  type ObservationFloor,
   RESIDUAL_TREATMENTS,
   STATE_ARTIFACT,
   TEMPLATE_ARTIFACT,
@@ -346,4 +349,227 @@ test('W11-DE — authoring the gate moved no posture', () => {
     assert.equal(calibration.governance.certified, false);
   }
   assert.equal(gate.engines.every((engine: { certified: boolean }) => engine.certified === false), true);
+});
+
+/* ------------------------------------------------------------------ */
+/* 9. E-06 — every declared floor is actually enforced (PA-W11-VER-02) */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Before `PA-W11-VER-02`, `E-06` checked only `count >= floor` and a non-empty `datasetDigest`. Six
+ * requirements were declared in `OBSERVATION_FLOORS`, `OBSERVATION_RULES` and §5.2/§5.3 and read by
+ * nothing, so twelve records covering one band family, carrying estimates and no audit, passed the gate.
+ * These tests exist to make that regression impossible: each one removes exactly ONE property from a
+ * fully-satisfying record and asserts the specific shortfall appears.
+ */
+const hospitalityFloor = (): ObservationFloor =>
+  OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.hospitality')!;
+
+/** A hospitality observation set that satisfies every floor and every sector-specific rule. */
+const satisfiedObservations = (): Record<string, unknown> => ({
+  engineId: 'sector.hospitality',
+  realIssuerObservations: 12,
+  datasetDigest: 'a'.repeat(64),
+  evidencePath: 'docs/integration/artifacts/example/observation-set.json',
+  fiscalYears: 2,
+  bandFamiliesExercised: 8,
+  businessModels: ['owned', 'managed'],
+  notApplicableObservations: [{ genuine: true, reason: 'non-RevPAR model: RevPAR is undefined' }],
+  estimatedObservations: 0,
+  auditSamplePercent: 20,
+  auditAgreementPercent: 100,
+});
+
+test('E-06 — a fully satisfying hospitality set reports no shortfall', () => {
+  assert.deepEqual(e06Shortfalls('sector.hospitality', hospitalityFloor(), satisfiedObservations()), []);
+});
+
+test('E-06 — the observation floor is enforced, and is a count of observations not of issuers', () => {
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    realIssuerObservations: 11,
+  });
+  assert.equal(short.length, 1);
+  assert.match(short[0], /11 real observations; floor 12/);
+  /* No distinct-issuer requirement is imposed: 12 observations from one issuer satisfies E-06's floor,
+   * because the evidence establishes no issuer minimum. */
+  const oneIssuer = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    realIssuerObservations: 12,
+  });
+  assert.deepEqual(oneIssuer, []);
+});
+
+test('E-06 — band-family coverage is enforced and cannot be over-claimed', () => {
+  const under = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    bandFamiliesExercised: 7,
+  });
+  assert.equal(under.length, 1);
+  assert.match(under[0], /7 band families exercised; floor 8/);
+
+  const over = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    bandFamiliesExercised: 9,
+  });
+  assert.equal(over.length, 1);
+  assert.match(over[0], /9 band families claimed but sector\.hospitality declares 8/);
+});
+
+test('E-06 — fiscal-year coverage is enforced', () => {
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    fiscalYears: 1,
+  });
+  assert.equal(short.length, 1);
+  assert.match(short[0], /1 fiscal years; floor 2/);
+});
+
+test('E-06 — business-model diversity is enforced', () => {
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    businessModels: ['owned'],
+  });
+  assert.equal(short.length, 1);
+  assert.match(short[0], /1 business model represented; floor 2/);
+});
+
+test('E-06 — a missing-evidence record does NOT satisfy the genuine-NA requirement', () => {
+  /* The distinction the whole determination rests on: something the issuer did not report is MISSING,
+   * and only a metric that is undefined for the business model is NOT_APPLICABLE. A record that presents
+   * a missing input as NA must not discharge the requirement. */
+  const missingAsNa = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations: [{ genuine: false, reason: 'NOT_REPORTED' }],
+  });
+  assert.equal(missingAsNa.length, 1);
+  assert.match(missingAsNa[0], /no observation reports a genuine NOT_APPLICABLE/);
+
+  const noReason = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations: [{ genuine: true, reason: '' }],
+  });
+  assert.equal(noReason.length, 1);
+  assert.match(noReason[0], /no observation reports a genuine NOT_APPLICABLE/);
+});
+
+test('E-06 — one estimated observation voids the whole set', () => {
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    estimatedObservations: 1,
+  });
+  assert.equal(short.length, 1);
+  assert.match(short[0], /1 estimated observations counted toward the floor; §5\.1 voids the set/);
+});
+
+test('E-06 — the audit sample and 100% agreement are both enforced', () => {
+  const thinSample = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    auditSamplePercent: 19,
+  });
+  assert.equal(thinSample.length, 1);
+  assert.match(thinSample[0], /audit sample 19% is below the required 20%/);
+
+  const disagreement = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    auditAgreementPercent: 99,
+  });
+  assert.equal(disagreement.length, 1);
+  assert.match(disagreement[0], /audit agreement 99% is not the required 100%/);
+
+  const unaudited = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    auditSamplePercent: 0,
+    auditAgreementPercent: 0,
+  });
+  assert.equal(unaudited.length, 2, 'an unaudited set fails both halves, not neither');
+});
+
+test('E-06 — a set with no dataset digest is not a frozen set', () => {
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    datasetDigest: '',
+  });
+  assert.equal(short.length, 1);
+  assert.match(short[0], /no dataset digest/);
+});
+
+test('E-06 — the pre-PA-W11-VER-02 shape would now fail: 12 records, one family, estimates, no audit', () => {
+  /* The exact scenario the old criterion accepted. It must now fail on several grounds at once. */
+  const legacy = {
+    engineId: 'sector.hospitality',
+    realIssuerObservations: 12,
+    datasetDigest: 'a'.repeat(64),
+  };
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), legacy);
+  assert.ok(short.length >= 6, `expected the legacy shape to fail broadly, got ${short.length}`);
+  assert.ok(short.some((problem) => /band families exercised/.test(problem)));
+  assert.ok(short.some((problem) => /fiscal years/.test(problem)));
+  assert.ok(short.some((problem) => /business model/.test(problem)));
+  assert.ok(short.some((problem) => /NOT_APPLICABLE/.test(problem)));
+  assert.ok(short.some((problem) => /audit sample/.test(problem)));
+  assert.ok(short.some((problem) => /audit agreement/.test(problem)));
+});
+
+test('E-06 — the live gate still reports E-06 as the sole blocker on every engine', () => {
+  /* Implementing a gate is not passing it. This asserts the outcome the whole change must not move. */
+  assert.equal(gate.enginesEntered, 0);
+  for (const engine of gate.engines) {
+    assert.deepEqual(engine.blocking, ['E-06'], `${engine.engineId} blocked by ${engine.blocking.join(', ')}`);
+  }
+});
+
+/* ------------------------------------------------------------------ */
+/* 10. No distinct-issuer requirement exists (PA-W11-VER-02 review)    */
+/* ------------------------------------------------------------------ */
+
+test('E-06 — no distinct-issuer minimum is imposed by the gate', () => {
+  /* The 12-observation floor is a count of OBSERVATIONS. A recurring misreading — that it means
+   * 12 issuers, or that the window's arithmetic consequence (>= 6 issuers over a two-period window)
+   * is a gate rule — has been corrected in the specification rationale, the instrument and the
+   * tracker. This test pins the property so the misreading cannot return silently: a set built from
+   * a SINGLE issuer, with 12 observations, satisfies every E-06 rule. */
+  const singleIssuer = {
+    ...satisfiedObservations(),
+    realIssuerObservations: 12,
+  };
+  assert.deepEqual(
+    e06Shortfalls('sector.hospitality', hospitalityFloor(), singleIssuer),
+    [],
+    'one issuer with 12 governed observations must satisfy E-06 — no issuer count is imposed',
+  );
+});
+
+test('E-06 — the gate exposes no issuer-count field to enforce even if one were wanted', () => {
+  /* The absence is structural, not an oversight in one function: neither the machine-readable floor
+   * nor the state shape carries a distinct-issuer counter. */
+  for (const floor of OBSERVATION_FLOORS) {
+    const keys = Object.keys(floor);
+    assert.equal(
+      keys.some((key) => /issuer/i.test(key) && !/observations/i.test(key)),
+      false,
+      `${floor.engineId} carries an issuer-count field (${keys.join(', ')})`,
+    );
+  }
+});
+
+test('E-06 — the specification states no issuer count, and says so where it could be misread', () => {
+  /* The §5.2 column header is the authoritative unit. The rationale paragraph used to read
+   * "Twelve issuers", which is where the misreading originated; it must not come back. */
+  const spec = readFileSync(resolve(REPO, 'docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md'), 'utf8');
+  assert.match(spec, /Minimum real-issuer observations/, 'the §5.2 column header must name observations');
+  /* The phrase survives only inside the correction that quotes it. Assert it appears no more often
+   * than in that one quoted mention, so a reinstated *assertion* still fails. */
+  const mentions = spec.match(/Twelve issuers across two fiscal years/g) ?? [];
+  assert.ok(
+    mentions.length <= 1,
+    `the "Twelve issuers" rationale must not be asserted again (found ${mentions.length} mentions)`,
+  );
+  assert.match(spec, /The floor is a count of observations, not of issuers/, 'the correction must remain stated');
+});
+
+test('E-06 — the rules state the absence explicitly, so it is documented and not merely untested', () => {
+  const rule = OBSERVATION_RULES.find((entry) => /distinct issuer/i.test(entry));
+  assert.ok(rule !== undefined, 'OBSERVATION_RULES must state the no-distinct-issuer position');
+  assert.match(rule!, /No minimum distinct-issuer count is imposed/);
 });

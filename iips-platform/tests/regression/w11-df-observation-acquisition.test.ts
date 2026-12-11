@@ -124,6 +124,8 @@ test('W11-DF — a period that is not twelve months is refused', () => {
 });
 
 test('W11-DF — a stale or future period is refused', () => {
+  // PA-WR4-063 (48-month window): FY2023–FY2026 are admissible, so the stale probe uses FY2022-23's
+  // predecessor. `2022-03-31` sits 56 months before `asOf` and is refused by the rolling boundary.
   const stale = clone(owned);
   (stale.period as { periodEnd: string }).periodEnd = '2022-03-31';
   assert.ok(codesOf(reseal(stale)).includes('PERIOD_OUT_OF_WINDOW'));

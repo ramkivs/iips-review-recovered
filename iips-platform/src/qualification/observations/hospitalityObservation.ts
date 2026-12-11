@@ -38,7 +38,8 @@ export const HOSPITALITY_ENGINE_VERSION = '3.0.0' as const;
 /* Closed vocabularies                                                 */
 /* ------------------------------------------------------------------ */
 
-/** The nine engine inputs, each with the metric id whose band family scores it. */
+/** The nine inputs the engine recognises. `demandQualityMix` is retained in the vocabulary so a record
+ * sealed under v3.0.0 still parses, but it is no longer required — see `HOSPITALITY_REQUIRED_INPUT_FIELDS`. */
 export const HOSPITALITY_INPUT_FIELDS = [
   'occupancy',
   'revpar',
@@ -53,7 +54,21 @@ export const HOSPITALITY_INPUT_FIELDS = [
 
 export type HospitalityInputField = (typeof HOSPITALITY_INPUT_FIELDS)[number];
 
-/** Field → band family. `demandQualityMix` is scored by the demand-quality table, not a band family. */
+/**
+ * The eight inputs a v3.1.0 record must supply. `PA-W11-VER-02` retired `demandQualityMix`: no canonical
+ * demand-quality metric exists and no issuer in the target universe discloses a quantified demand-segment
+ * split, so the demandRevpar pillar is RevPAR at weight 1.0.
+ *
+ * The retired field stays in `HOSPITALITY_INPUT_FIELDS` so that the sealed IHCL-FY2026 record — extracted
+ * and sealed under v3.0.0, when the field was still required — remains parseable and auditable. Removing it
+ * from the vocabulary would make a truthful historical record unreadable, which is not the same thing as
+ * making it wrong. Coverage is measured against this list, not that one.
+ */
+export const HOSPITALITY_REQUIRED_INPUT_FIELDS = HOSPITALITY_INPUT_FIELDS.filter(
+  (field): field is Exclude<HospitalityInputField, 'demandQualityMix'> => field !== 'demandQualityMix',
+);
+
+/** Field → band family. `demandQualityMix` is retired (`PA-W11-VER-02`); it was never a band family. */
 export const FIELD_TO_METRIC: Readonly<Record<HospitalityInputField, string>> = Object.freeze({
   occupancy: 'HM-005-occupancy',
   revpar: 'HM-007-revpar',
