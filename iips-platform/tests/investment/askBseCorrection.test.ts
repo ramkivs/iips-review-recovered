@@ -160,6 +160,12 @@ describe('one-time ASK BSE correction — the change set', () => {
       assert.equal(bse.issuerId, 'IN:CIN:L34300DL1988PLC030342', 'attached to the existing CIN-keyed issuer');
       assert.equal(bse.instrumentType, 'EQUITY');
       assert.equal(bse.effectiveTo, null);
+      /*
+       * The symbol alias that makes the W06 1-of-65 holding resolvable. BSE's own record of the scrip is
+       * `544022` and stays that way; the broker reports the NSE trading symbol, and the declaration is
+       * the symbol counterpart of the ODR-D5 `seriesVariants: ["B"]` on the NSE EQ listing.
+       */
+      assert.deepEqual(bse.symbolVariants, ['ASKAUTOLTD']);
 
       const nse = ask.find((entry) => entry.exchange === 'NSE')!;
       assert.equal(nse.series, 'EQ');

@@ -68,6 +68,7 @@ function failure(
     listingId: null,
     resolutionBasis: null,
     seriesVariantUsed: null,
+    symbolVariantUsed: null,
     failure: { state, reason, detail, candidates },
   };
 }
@@ -165,12 +166,57 @@ function declaredVariantCandidates(
   return listings.filter((entry) => entry.seriesVariants?.includes(series) === true);
 }
 
+/**
+ * DECLARED SYMBOL VARIANTS — the same owner-authorized treatment as `seriesVariants`, for the symbol.
+ *
+ * ASKAUTOLTD is why this exists. The broker export reports ASK as NSE-only, yet the holding's D114
+ * `securityIdentity` carries series `B`, which is BSE group B. The owner-accepted D5 treatment puts
+ * that observation on the NSE `EQ` listing through `seriesVariants: ["B"]`. When the observation ALSO
+ * carries `exchange: BSE`, the venue pre-filter removes the NSE listing, the surviving BSE candidate
+ * is `IN:BSE:544022:B:EQUITY`, and the strict `symbol === input.symbol` filter rejects it because the
+ * BSE listing's governed symbol is the scrip code `544022`, not `ASKAUTOLTD`:
+ *
+ *   security IN:ISIN:INE491J01022 is listed under BSE:544022:B at 2026-12-09,
+ *   not under the observed BSE:ASKAUTOLTD                      (AMBIGUOUS_LISTING)
+ *
+ * That is the observed 64/65 W06 failure. Nothing about it is ambiguous: the ISIN identified exactly
+ * one security, and that security has exactly ONE BSE listing. Only the symbol spelling differed.
+ *
+ * ADMISSION IS DELIBERATELY NARROW. The observed symbol is accepted in place of the listing's governed
+ * symbol only when ALL of the following hold:
+ *
+ *   - the listing declares `symbolVariants` (owner-authorized data, exactly like `seriesVariants`;
+ *     this function adds no rule of its own and never invents an alias);
+ *   - the declared variant EQUALS the observed symbol (exact, case-normalised);
+ *   - it applies to EXACTLY ONE candidate listing — two listings declaring one alias would make the
+ *     observation genuinely ambiguous, and ambiguity must never be resolved by preference;
+ *   - the code then requires `distinctSecurities.length === 1`, which it already did, so a symbol can
+ *     never pull a second security into a resolution.
+ *
+ * A listing's own symbol always wins: this is a fallback consulted only after the exact filter found
+ * nothing. No distinct securities are merged, and an undeclared symbol still fails closed with the
+ * unchanged diagnosis.
+ */
+function declaredSymbolVariantCandidates(
+  listings: readonly ListingMapEntry[],
+  symbol: string,
+  exchange: string,
+): ListingMapEntry[] {
+  return listings.filter(
+    (entry) =>
+      entry.exchange === exchange &&
+      entry.symbol !== symbol &&
+      entry.symbolVariants?.includes(symbol) === true,
+  );
+}
+
 function resolvedWith(
   issuer: RosterIssuer,
   security: RosterSecurity,
   listing: ListingMapEntry | null,
   basis: 'ISIN' | 'EXCHANGE_SYMBOL',
   seriesVariantUsed: string | null = null,
+  symbolVariantUsed: string | null = null,
 ): IdentityResolution {
   const decision = assess(issuer, security);
   return {
@@ -181,6 +227,7 @@ function resolvedWith(
     listingId: listing === null ? null : listing.listingId,
     resolutionBasis: basis,
     seriesVariantUsed,
+    symbolVariantUsed,
     failure:
       decision.reason === null
         ? null
@@ -401,11 +448,24 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
         input.observationId,
       );
     }
-    const symbolCandidates =
+    const exactSymbolCandidates =
       input.symbol === null || input.exchange === null
         ? seriesCandidates
         : seriesCandidates.filter((entry) => entry.symbol === input.symbol && entry.exchange === input.exchange);
-    if (input.symbol !== null && input.exchange !== null) {
+    /*
+     * A declared symbol variant is consulted ONLY when the exact symbol matched nothing. It never
+     * competes with a listing's own symbol, and it is accepted only when exactly one candidate
+     * declares it (see `declaredSymbolVariantCandidates`).
+     */
+    const symbolVariantCandidates =
+      input.symbol === null || input.exchange === null || exactSymbolCandidates.length > 0
+        ? []
+        : declaredSymbolVariantCandidates(seriesCandidates, input.symbol, input.exchange);
+    const symbolVariantListing =
+      symbolVariantCandidates.length === 1 ? symbolVariantCandidates[0]! : null;
+    const symbolCandidates =
+      symbolVariantListing === null ? exactSymbolCandidates : [symbolVariantListing];
+    if (input.symbol !== null && input.exchange !== null && symbolVariantListing === null) {
       const exact = listings.filter((entry) => entry.symbol === input.symbol && entry.exchange === input.exchange);
       if (exact.length > 0 && exact.every((entry) => !activeAt(entry, asOf))) {
         const expired = exact.every((entry) => entry.effectiveTo !== null && entry.effectiveTo < asOf);
@@ -475,7 +535,16 @@ export function resolveIdentity(rawInput: IdentityInput, context: ResolveContext
       );
     }
 
-    return withObservationId(resolvedWith(issuer, security, preferListing(active), 'ISIN', seriesVariantUsed), input.observationId);
+    /*
+     * `symbolVariantUsed` is recorded only when the resolution actually went through a declared
+     * symbol variant, so an auditor can always tell `BSE:ASKAUTOLTD` (declared alias admitted) from
+     * an exact `BSE:544022` match. An exact symbol match always wins and leaves this null.
+     */
+    const symbolVariantUsed = symbolVariantListing === null ? null : input.symbol;
+    return withObservationId(
+      resolvedWith(issuer, security, preferListing(active), 'ISIN', seriesVariantUsed, symbolVariantUsed),
+      input.observationId,
+    );
   }
 
   /* ---------------------------------------------------------- symbol path */
@@ -619,6 +688,7 @@ export function buildBinding(
     listingId: resolution.listingId,
     resolutionBasis: resolution.resolutionBasis,
     seriesVariantUsed: resolution.seriesVariantUsed,
+    symbolVariantUsed: resolution.symbolVariantUsed,
     assessable: resolution.state === 'RESOLVED',
     effectiveFrom: listing === null ? null : listing.effectiveFrom,
     effectiveTo: listing === null ? null : listing.effectiveTo,

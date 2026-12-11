@@ -113,7 +113,9 @@ function buildReport(positions: PositionValuationEntry[], evaluatedAt: string = 
     evaluatedAt,
     positions,
     totals,
-    openMethodologyDecisions: ['W12 denominator policy (D1) UNDECIDED', 'W12 stale concession (D2) UNDECIDED', 'W12 value-vs-count θ (D3) UNDECIDED'],
+    // The gate echoes whatever the report carries; it never interprets these strings. Kept as
+    // deliberately unrecognisable labels so this fixture cannot be mistaken for the real set.
+    openMethodologyDecisions: ['gate-echo-fixture-1', 'gate-echo-fixture-2', 'gate-echo-fixture-3'],
   };
 }
 

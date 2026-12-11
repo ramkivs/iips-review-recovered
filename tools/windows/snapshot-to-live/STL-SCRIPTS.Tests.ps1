@@ -33,7 +33,7 @@
     P0  every .ps1/.psm1 parses with ZERO errors via [System.Management.Automation.Language.Parser]
         (the real PowerShell parser - structural scans are not a substitute); failures are
         aggregated with file name and line number
-    P0b STL-HELPERS.psm1 imports and exports all 32 shared helper functions
+    P0b STL-HELPERS.psm1 imports and exports all 36 shared helper functions
     R1  no line may START with else / elseif / finally (all package files)
     R2  no 'exit' statement at line start (all package files)
     R3  no 'switch' statement at line start (all package files)
@@ -102,7 +102,12 @@ BeforeAll {
     'Test-StlNamedPipePresent', 'Get-StlProcessCountByCommandLine', 'Get-StlEnvNamesFromEnvFile',
     'New-StlExecution', 'New-StlManifestForDir', 'Test-StlManifestFile', 'Complete-StlExecution',
     'Compare-StlW03Inventory', 'Find-StlAcceptedCaptureOfRecord', 'Get-StlW03ExecutionEvidence',
-    'Compare-StlW04EvidenceBases', 'Test-StlW16LineageReport'
+    'Compare-StlW04EvidenceBases', 'Test-StlW16LineageReport',
+    # same-run evidence binding (W09 capture discovery -> W06 -> W13)
+    'Find-StlW09CaptureDirectory', 'Test-StlCaptureSummaryRevision',
+    'Test-StlSameRunCaptureBinding', 'Find-StlBoundCaptureUnderPackage',
+    # path containment: runner provenance (every invoked script must live under the resolved root)
+    'Test-StlPathUnder'
   )
   $script:ExportedFunctions = @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ })
 }
@@ -138,7 +143,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $failures.Count | Should -Be 0 -Because ('parser errors: ' + ($failures -join ' | '))
   }
 
-  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 32 shared helpers from THIS package dir (no stale same-named module shadow)' {
+  It 'P0b: STL-HELPERS.psm1 imports and exports every one of the 37 shared helpers from THIS package dir (no stale same-named module shadow)' {
     # regression assertion: the loaded module must be the sibling file of this test file's
     # directory - if an old module from another extraction path is loaded, exports are stale
     # and every helper-calling It fails with CommandNotFoundException
@@ -146,8 +151,8 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     foreach ($h in @($script:ExpectedHelpers | Where-Object { $null -ne $_ })) {
       $script:ExportedFunctions | Should -Contain $h
     }
-    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 32
-    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 32
+    @($script:ExpectedHelpers | Where-Object { $null -ne $_ }).Count | Should -Be 37
+    @($script:StlModule.ExportedCommands.Keys | Where-Object { $null -ne $_ }).Count | Should -Be 37
   }
 
   It 'R1-R4: no else/elseif/finally/switch/exit at line starts, no Invoke-Expression, no Write-Host (all 17 files, violations aggregated)' {
@@ -921,5 +926,150 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $outerViaGuard = $obj.PSObject.Properties['outer'].Value
     $innerViaGuard = $outerViaGuard.PSObject.Properties['inner'].Value
     (Get-StlProp -Object $innerViaGuard -Name 'value') | Should -Be 'ok'
+  }
+
+  It 'Helper: Test-StlPortOpen always names the outcome - a refused connect must not return Detail empty' {
+    # STL-12-W17-20261211T053729Z published ui-port as Ok=False with Detail=''. The port was closed;
+    # Windows refuses such connects immediately, so $waited was true and $tcp.Connected false, and
+    # neither the success nor the timeout branch assigned a detail. A failing check with no stated
+    # reason is unreviewable - the operator has to guess which port and what happened.
+    #
+    # Uses a port that is bound then released so the connect is refused promptly. If the environment
+    # cannot produce a refusal the assertion still holds: Detail must never be empty when Ok is false.
+    $listener = $null
+    $probePort = 0
+    try {
+      $listener = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
+      $listener.Start()
+      $probePort = ([System.Net.IPEndPoint]$listener.LocalEndpoint).Port
+    }
+    catch { $probePort = 0 }
+    if ($null -ne $listener) { $listener.Stop() }
+    $probePort | Should -BeGreaterThan 0 -Because 'a loopback port must be allocatable to test the refusal path'
+
+    $released = Test-StlPortOpen -ComputerName '127.0.0.1' -Port $probePort -TimeoutSeconds 5
+    # the port was just released, so nothing is listening -> Ok should be false, and Detail must say why
+    if (-not [bool]$released.Ok) {
+      ('' + $released.Detail).Trim() | Should -Not -Be '' -Because 'a refused connect must state the port and the refusal'
+      ('' + $released.Detail) | Should -Match ([string]$probePort)
+    }
+    # invariant regardless of the race: Detail is never empty when the check did not pass
+    if (-not [bool]$released.Ok) { ('' + $released.Detail).Length | Should -BeGreaterThan 0 }
+    # and a port that IS listening reports a success detail naming the port
+    $open = New-Object System.Net.Sockets.TcpListener([System.Net.IPAddress]::Loopback, 0)
+    $open.Start()
+    $openPort = ([System.Net.IPEndPoint]$open.LocalEndpoint).Port
+    try {
+      $live = Test-StlPortOpen -ComputerName '127.0.0.1' -Port $openPort -TimeoutSeconds 5
+      $live.Ok | Should -Be $true -Because ('a listening socket must be reachable: ' + $live.Detail)
+      ('' + $live.Detail) | Should -Match 'succeeded'
+    }
+    finally { $open.Stop() }
+  }
+
+  It '12-w17: a closed 5173 does not imply the UI is absent - the probe names a nearby listener' {
+    # 2026-12-11: the operator had Vite on 5176 (vite.config.ts sets port 5173 without strictPort,
+    # so it auto-increments). 12-w17 probed 5173 only, published ui-port Ok=False, and the
+    # diagnostic told them to start a UI that was already running. The step must either find the
+    # real port or say which port it found.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+    $text | Should -Match '\$uiElsewhere' -Because 'the neighbourhood scan must exist'
+    $text | Should -Match '5173\.\.5183' -Because 'the scan window must be explicit'
+    $text | Should -Match 'strictPort' -Because 'the diagnostic must name the actual mechanism'
+    $text | Should -Match '-UiBaseUrl http://127\.0\.0\.1:' -Because 'the operator must be handed a runnable command'
+    # it must not regress to publishing the bare Detail again
+    $text | Should -Not -Match "ui-port' -Ok \`$ui\.Ok -Detail \`$ui\.Detail"
+    # -UiBaseUrl must still drive the port, or the override would be ignored
+    $text | Should -Match "if \(\`$UiBaseUrl -match ':\(\\d\+\)'\) \{ \`$uiPort = \[int\]\`$Matches\[1\] \}"
+  }
+
+  It '12-w17: the browser checklist is read BEFORE it is written and survives re-runs' {
+    # The checklist was written and then read back from the SAME path, inside a package whose
+    # directory is NEW on every run ($ctx.packageDir is timestamped). The operator's answer could
+    # therefore never be observed: each re-run wrote a blank template and read that blank template.
+    # W17 was unreachable - it could only ever return INCONCLUSIVE.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    # the read of the existing answer must come before the write of the template
+    $readAt = $text.IndexOf("if (Test-Path -LiteralPath `$checklistPath) { `$existing = Read-StlJson -Path `$checklistPath }")
+    $writeAt = $text.IndexOf("Write-StlUtf8NoBom -Path `$checklistPath")
+    $readAt | Should -BeGreaterThan -1 -Because 'the existing checklist must be read explicitly'
+    $writeAt | Should -BeGreaterThan -1
+    $readAt | Should -BeLessThan $writeAt -Because 'reading after writing discards the operator answer'
+
+    # a completed answer must be carried forward, or the manual pass is repeated every re-run
+    $text | Should -Match '\$priorRoot' -Because 'prior packages must be searched'
+    $text | Should -Match 'browser-checklist\.json' -Because 'the carry-forward source must be the checklist'
+    $text | Should -Match 'carried forward from' -Because 'the carry-forward must be recorded as a diagnostic, not silent'
+
+    # the write must preserve what was read rather than unconditionally blanking it
+    $text | Should -Match 'observedBadge = \$\(if \(\$browserDone\)'
+    $text | Should -Match 'completedAtUtc = \$\(if \(\$browserDone\)'
+  }
+
+  It '12-w17: the manual browser leg must cost something to assert' {
+    # STL-12-W17-20261211T063336Z PASSed on two typed fields. Neither package checked that the
+    # screenshot named in the checklist existed - both screenshots were absent - and nothing bound
+    # the badge the operator read to the portfolio the rest of the run measured.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    $text | Should -Match "Add-StlCheck -Id 'browser-screenshot-present'" -Because 'a screenshot claim must be recorded'
+    # ... but ADVISORY: the step instructed a screenshot from the start and passed without one on
+    # 2026-12-01. Making it blocking retroactively changed what PASS meant.
+    $text | Should -Match 'browser-screenshot-present.*ADVISORY|ADVISORY.*browser-screenshot' -Because 'it must not block'
+    $text | Should -Not -Match "browser-screenshot-present' -Ok \`$shotOk -Detail" -Because 'a bare Ok=$shotOk would make it blocking again'
+    $text | Should -Match 'if \(\$item\.Length -gt 0\) \{ \$foundShot = \$item; break \}' -Because 'an empty file is not a screenshot'
+    $text | Should -Match "Add-StlCheck -Id 'browser-badge-ported'"  -Because 'the badge attribution must be recorded'
+    $text | Should -Match 'api-detail\.json' -Because 'attribution comes from the captured API body, not from the operator note'
+
+    # badge-ported is advisory too, and must say so rather than silently pass
+    $text | Should -Match ([regex]::Escape('browser-badge-ported'' -Ok ($badgeInApi -or $true)')) -Because 'advisory means it records but does not block'
+    $text | Should -Match 'ADVISORY'
+
+    # w13-actual-coverage-known must no longer be an unconditional pass
+    $text | Should -Not -Match ([regex]::Escape('w13-actual-coverage-known'' -Ok $true')) -Because 'a check that cannot fail is not evidence'
+    $text | Should -Match "w13-actual-coverage-known' -Ok \`$w13Grounded"
+    # ... and its stale hard-coded claim must be gone
+    # the phrase survives only in the comment that documents its removal, so scope the scan to code
+    $text | Should -Not -Match '(?m)^(?!\s*#).*1/64 identity' -Because 'W13 is 33/65 now; the detail must report the measured totals'
+    $text | Should -Match 'unvaluedActive=' -Because 'the reader must see the totals that decided fullyValued'
+  }
+
+  It '12-w17: a carried-forward screenshot is resolved against the package that recorded it' {
+    # STL-12-W17-20261211T064139Z failed browser-screenshot-present with
+    #   screenshotFile recorded as browser/w17-dhan-portfolio-reference.txt but no such file exists
+    #   (searched ...\STL-12-W17-20261211T064139Z\output\browser\...)
+    # The checklist was carried forward, so the RELATIVE path was carried forward too, but it was
+    # resolved against the NEW package's output dir. The artefact lives in the package that recorded
+    # it and could never be found in a directory created seconds later.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    $text | Should -Match '\$priorOutDir' -Because 'the carrying package output dir must be captured'
+    $text | Should -Match '\$candidates = @\(\)' -Because 'resolution must try several roots, not one'
+    $text | Should -Match 'Join-Path \$priorOutDir \$shotPath' -Because 'the recorded package is the first place the artefact can exist'
+    # it must not regress to single-root resolution
+    $text | Should -Not -Match 'if \(-not \[System\.IO\.Path\]::IsPathRooted\(\$shotPath\)\) \{ \$shotPath = Join-Path \$outDir \$shotPath \}'
+    # a found-in-an-earlier-package screenshot must say so rather than pass silently
+    $text | Should -Match 'carried forward with the checklist'
+  }
+
+  It '12-w17: the W13 that decides the badge is bound to a W06 run, not to write order' {
+    # The tree-wide newest-file search has no execution binding: whichever W13 was written last
+    # wins, and it may describe a different portfolio series. On 2026-12-11 it landed on the right
+    # report (33 valued / 32 unvalued / 0 unresolved) but the package could not prove that in
+    # advance, and a revision-16 / 19-position report was on the same host.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+
+    $text | Should -Match 'bound-to-w06-run' -Because 'a bound selection must be distinguishable from a search'
+    $text | Should -Match 'w06-capture-binding\.json' -Because 'the W06 binding record is the same-run anchor'
+    $text | Should -Match 'NO same-run binding found - unbound' -Because 'falling back to write order must be labelled, never silent'
+    $text | Should -Match '\[selected: ' -Because 'the chosen report and how it was chosen must appear in the check detail'
+
+    # the bound path must be tried before the fallback search
+    $boundAt = $text.IndexOf('bound-to-w06-run:')
+    $searchAt = $text.IndexOf("Get-ChildItem -LiteralPath `$stlRoot -Recurse -File -Filter 'w13-valuation-report.json'")
+    $boundAt | Should -BeGreaterThan -1
+    $searchAt | Should -BeGreaterThan -1
+    $boundAt | Should -BeLessThan $searchAt -Because 'binding must be preferred over last-write-wins'
   }
 }

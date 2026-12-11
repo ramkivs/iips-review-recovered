@@ -367,6 +367,22 @@ describe('v2 read channel e2e — Stage 5 construction sites', () => {
     expect(sent.map((r) => [r.op, r.v])).toEqual([['portfolio.list', 2], ['portfolio.get', 2], ['portfolio.get', 2]]);
   });
 
+  it('createHoldingsProvider takes (asOf, portfolioId) and scopes at enumeration, never mistaking asOf for a portfolio', async () => {
+    const start = peer!.requests.length;
+    // position 1 is asOf, position 2 is the scope. If the provider read the scope from position 1 it
+    // would treat the date string as a portfolio id and refuse; that is the defect this pins.
+    const scoped = await createHoldingsProvider()('2026-12-09', 'SHARED');
+    expect(scoped).toHaveLength(1);
+    expect(scoped[0]).toMatchObject({ portfolioId: 'SHARED' });
+
+    // a scope the owner does not hold fails closed rather than reporting an empty population
+    await expect(createHoldingsProvider()('2026-12-09', 'NOT_HELD')).rejects.toThrow(/not held by the owner/);
+
+    const sent = peer!.requests.slice(start);
+    // two list+get cycles: one for the scoped success, and the refused one stops after listing
+    expect(sent.map((r) => r.op)).toEqual(['portfolio.list', 'portfolio.get', 'portfolio.list']);
+  });
+
   it('an empty v2 portfolio yields an empty holdings list and an empty ledger (no refusal, nothing invented)', async () => {
     const empty = await startPeer((request) => {
       const op = String(request.op);

@@ -314,10 +314,19 @@ async function main(): Promise<number> {
       } else {
         const w11 = asRecord(parsed.value);
         const report = (w11 !== null ? asRecord(w11['report']) : null) ?? w11;
-        if (report && typeof report['schema'] === 'string') {
+        // The W11 execution report carries its version as `schemaVersion`
+        // (W11_EXECUTION_SCHEMA_VERSION = 'w11-issuer-engine-execution/1.0.0', set in
+        // iips-platform/src/investment/execution/execute.ts buildReport). It has NO `schema`
+        // property at all - the string 'schema:' does not occur in that file. This guard used to
+        // test `typeof report['schema'] === 'string'`, which is false for every real W11 report,
+        // so W11_EXECUTION could never be built and every run pushed the leg into
+        // unreadableInputs. 09-w11-execution.ps1 validates the same document correctly, checking
+        // both the envelope's top-level `schema` and the inner `schemaVersion`.
+        const w11Version = report === null ? null : (report['schema'] ?? report['schemaVersion']);
+        if (report !== null && typeof w11Version === 'string' && w11Version !== '') {
           envelopes['W11_EXECUTION'] = mapExecutionReportToEnvelope(report as unknown as W11ExecutionReportShape);
         } else {
-          unreadableInputs.push({ role: 'w11-report', path: w11Path, reason: 'no execution report object with a schema (recorded absent, never fabricated)' });
+          unreadableInputs.push({ role: 'w11-report', path: w11Path, reason: 'no execution report object with a schema or schemaVersion (recorded absent, never fabricated)' });
         }
       }
     }

@@ -163,10 +163,18 @@ export type MeasurePositionValuationOutcome =
   | { readonly ok: true; readonly report: PositionValuationReport }
   | { readonly ok: false; readonly code: string; readonly message: string };
 
+// Every string below previously asserted that its question was UNDECIDED. D1, D2 and D3 were decided
+// at policy level on 2026-12-08 (W12-METHODOLOGY-OWNER-DECISION-RECORD-2026-12-08), so for every W13
+// report published after that date the old text was false - it told the reader the opposite of the
+// governing record. What genuinely remains open is narrower and numeric: the denominator needs a
+// completed measurement, the weighting rule needs a threshold number, and no stale concession exists
+// to parameterise because none was granted.
+// The array is still named OPEN_W13_METHODOLOGY_DECISIONS and still carries the open items, so the
+// published schema key and its meaning (what this report cannot yet settle) are unchanged.
 export const OPEN_W13_METHODOLOGY_DECISIONS: readonly string[] = [
-  'W12 denominator policy for coverage: the stored active total is used here only as a labelled reference denominator; the final denominator rule is a W12 decision.',
-  'W12 stale-concession valuation: no stale price is used here; whether any STALE observation may ever be valued is undecided.',
-  'W12 value-weighting vs count-weighting threshold (GD-4): not decided; this report carries both stored weights and observed values separately.',
+  'W12 denominator policy for coverage (D1): DECIDED 2026-12-08 - the denominator is the full eligible portfolio population, and missing or stale valuation data is never excluded from it. What remains open is numeric, not methodological: an exact denominator requires every eligible row to carry a qualified valuation with a known exposure, so the stored active total is used here only as a labelled reference and this report publishes observedTotalIsPartial status.',
+  'W12 stale-concession valuation (D2): DECIDED 2026-12-08 - no stale concession is granted. A STALE observation is never a qualified valuation, is never valued at a discount or at last trade, and remains in the eligible population with a null exposure. Nothing is open here: no stale price is used and no concession parameter exists to set.',
+  'W12 value-weighting vs count-weighting (D3, GD-4): DECIDED 2026-12-08 - both weightings are published side by side and there is no silent switch between them. The numeric threshold at which one is preferred over the other remains UNSET because it must be derived from a complete actual-data distribution, which this report does not yet represent.',
 ] as const;
 
 function round2(value: number): number {

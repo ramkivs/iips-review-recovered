@@ -162,7 +162,12 @@ export interface CoverageSourceOptions {
 
 /** Read-only G3 holdings via the existing IPC port. */
 export function createHoldingsProvider(options: CoverageSourceOptions = {}) {
-  return async (): Promise<readonly IdentityObservation[]> => {
+  /*
+   * The provider contract is `(asOf, portfolioId)` — the same shape `CoverageTransportProviders.holdings`
+   * declares and the transport invokes. The scope therefore lives in the SECOND position; reading it from
+   * the first would silently take `asOf` as a portfolio id.
+   */
+  return async (_asOf?: string, portfolioId?: string | null): Promise<readonly IdentityObservation[]> => {
     const env = options.env ?? process.env;
     const precondition = readBindingPrecondition(env);
     if (!isOwnerContextEstablished(ownerContextFromBinding(precondition, env))) {
@@ -173,8 +178,29 @@ export function createHoldingsProvider(options: CoverageSourceOptions = {}) {
     // An empty scope is intentional: IPD resolves the owner from its own active binding.
     const scope: G2Scope = {};
     const summaries: readonly G2PortfolioSummary[] = await port.listPortfolios({ scope });
+    /*
+     * PORTFOLIO SCOPE — applied here, at ENUMERATION, not after.
+     *
+     * Unscoped, this provider concatenates EVERY portfolio the owner holds, which is correct for the
+     * whole-owner HTML view but wrong for a caller measuring one portfolio. The 2026-12-09 W06 run
+     * requested `?asOf=…` with no scope, so the served totals described 66 observations
+     * (`observed: 66`, `UNMATCHED: 65`) for a 65-holding DHAN capture: the extra row was an unrelated
+     * inactive manual P0 holding from a different portfolio, and its `NO_IDENTIFIER_PROVIDED`
+     * unresolved status was carried into a population that was supposed to be DHAN's 65.
+     *
+     * A requested portfolio that the owner does not hold is NOT silently treated as empty: that would
+     * report a confident zero for a typo. It fails closed so the endpoint answers 503 rather than
+     * serving a total that looks complete and is not.
+     */
+    let selected = summaries;
+    if (portfolioId !== undefined && portfolioId !== null) {
+      selected = summaries.filter((summary) => summary.portfolioId === portfolioId);
+      if (selected.length === 0) {
+        throw new Error(`requested portfolio ${portfolioId} is not held by the owner's active binding`);
+      }
+    }
     const observations: IdentityObservation[] = [];
-    for (const summary of summaries) {
+    for (const summary of selected) {
       const view = await port.getPortfolio({ scope, portfolioId: summary.portfolioId });
       view.holdings.forEach((holding, index) => {
         observations.push(toHoldingObservation(summary.portfolioId, holding, index, view.revision));
