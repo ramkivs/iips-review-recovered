@@ -4,16 +4,37 @@ import { join } from 'node:path';
 import { openDatabase, GovernedArtifactStore } from 'iips-np04-governed-persistence/persistence';
 
 import { IDENTITY_FILE_NAMES, loadIdentitySourcesFromDir } from '../../../../iips-platform/src/investment/identity/sources';
-import { SYNTHETIC_AS_OF, syntheticFreshnessStatus, syntheticQuoteEnvelope } from '../../market-data/dhanSyntheticFixtures';
+import { syntheticFreshnessStatus, syntheticQuoteEnvelope } from '../../market-data/dhanSyntheticFixtures';
 import { ASSESSMENT_REPORT_TYPE } from '../assessmentComposition';
 import { createInvestmentArtifactService } from '../investmentArtifacts';
 import { prepareM1Environment } from '../demo/m1Pipeline';
 import { M1_ISSUER_ID, M1_SECURITY_ID } from '../demo/m1Data';
-import { readDataset } from '../../../../iips-platform/src/investment/ingestion/writer';
+import { readDataset, writeDataset } from '../../../../iips-platform/src/investment/ingestion/writer';
 import { parseArgs, runCli } from './generate-investment-artifacts';
+import type { TradingCalendar } from 'iips-production-market-data/dhan-server';
+import { W33_TRADING_CALENDAR_PATH_ENV } from '../w33SessionCalendar';
 
 const env = prepareM1Environment();
-afterAll(() => env.cleanup());
+const previousSessionCalendarPath = process.env[W33_TRADING_CALENDAR_PATH_ENV];
+afterAll(() => {
+  if (previousSessionCalendarPath === undefined) delete process.env[W33_TRADING_CALENDAR_PATH_ENV];
+  else process.env[W33_TRADING_CALENDAR_PATH_ENV] = previousSessionCalendarPath;
+  env.cleanup();
+});
+
+const syntheticSessionCalendar: TradingCalendar = {
+  schemaVersion: 1,
+  id: 'w33-offline-test-calendar',
+  version: 'synthetic-session-calendar-v1',
+  reviewedBy: 'W-33 offline regression fixture',
+  days: (['NSE', 'BSE'] as const).map((exchange) => ({
+    exchange,
+    date: '2026-11-06',
+    status: 'OPEN' as const,
+    sessions: [{ opensAt: '2026-11-06T03:45:00.000Z', closesAt: '2026-11-06T10:00:00.000Z' }],
+    source: 'synthetic fixture; no live market data',
+  })),
+};
 
 function addSyntheticCoverageAttestation(): void {
   const path = join(env.identityDir, IDENTITY_FILE_NAMES.corporateActions);
@@ -23,11 +44,33 @@ function addSyntheticCoverageAttestation(): void {
     securityId: M1_SECURITY_ID,
     coveredFrom: '1900-01-01',
     coveredThrough: '2026-11-06',
-    checkedAt: '2026-11-06T10:18:00.000Z',
+    checkedAt: '2026-11-06T09:50:00.000Z',
     sourceRef: 'synthetic-m1-corporate-action-coverage',
     status: 'COMPLETE',
   }];
   writeFileSync(path, `${JSON.stringify(table, null, 2)}\n`, 'utf8');
+}
+
+function datasetWithoutCorporateActions(): string {
+  const source = readDataset(env.datasetV1Dir);
+  const dir = join(env.root, 'w33-no-action-dataset');
+  writeDataset({
+    dir,
+    content: { ...source.content, corporateActions: [] },
+    provider: source.manifest.provider,
+    licence: source.manifest.licence,
+    now: source.manifest.lastImportAt,
+    importRunId: 'w33-session-calendar-offline-test',
+    sourceRights: source.manifest.sourceRights,
+  });
+  return dir;
+}
+
+function syntheticCalendarEnv(): NodeJS.ProcessEnv {
+  const path = join(env.root, 'w33-session-calendar.json');
+  writeFileSync(path, `${JSON.stringify(syntheticSessionCalendar, null, 2)}\n`, 'utf8');
+  process.env[W33_TRADING_CALENDAR_PATH_ENV] = path;
+  return process.env;
 }
 
 function serviceAt(dbPath: string) {
@@ -58,7 +101,6 @@ function priceContext(asOf: string, ltp: number) {
         staleConcessionActive: false, suppressExecution: false,
         calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED',
         sessionState: 'OPEN', calendarVersion: 'synthetic-session-calendar-v1',
-        sessionOpenAt: '2026-11-06T00:00:00.000Z', sessionCloseAt: '2026-11-06T23:59:59.000Z',
       })), { status: 200, headers: { 'content-type': 'application/json' } });
     }
     const request = JSON.parse(String(init?.body ?? '{}')) as { exchangeSegment?: string };
@@ -136,13 +178,18 @@ describe('W-33 quote-backed assessment persistence', () => {
     const listing = loaded.sources.listingMap.entries.find((entry) => entry.issuerId === M1_ISSUER_ID)!;
     expect(listing).toBeDefined();
     const exchange = listing.exchange as 'NSE' | 'BSE';
+    const quoteDatasetDir = datasetWithoutCorporateActions();
+    const sessionEnv = syntheticCalendarEnv();
     const dbPath = `${env.root}/w33-quote-assessments.db`;
     const args = [
-      '--issuer', M1_ISSUER_ID, '--data-dir', env.datasetV1Dir, '--identity-dir', env.identityDir,
-      '--db', dbPath, '--owner-carrier', env.carrierPath, '--generated-at', '2026-11-06T10:20:00.000Z',
+      '--issuer', M1_ISSUER_ID, '--data-dir', quoteDatasetDir, '--identity-dir', env.identityDir,
+      '--db', dbPath, '--owner-carrier', env.carrierPath, '--generated-at', '2026-11-06T09:56:00.000Z',
       '--quote-valuation', '--listing-id', listing.listingId, '--exchange', exchange,
     ];
-    const first = await runCli(args, { priceContext: priceContext(SYNTHETIC_AS_OF, 1180.65) });
+    const first = await runCli(args, {
+      env: sessionEnv,
+      priceContext: priceContext('2026-11-06T09:55:00.000Z', 1180.65),
+    });
     expect(first.exitCode, JSON.stringify(first.summary.failure)).toBe(0);
     expect(first.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
     expect(first.summary.artifact).toMatchObject({ outcome: 'CREATED', artifactVersion: 1, wrote: true });
@@ -154,41 +201,66 @@ describe('W-33 quote-backed assessment persistence', () => {
       valuation: { runLabel: string; marginOfSafety: { price: { value: number }; priceBasis: string; quoteEvidence: { asOf: string; value: number; listingId: string; corporateActionCoverage: { coveredFrom: string; requiredFrom: string }; eligibility: { eligible: boolean } } } };
     };
     expect(firstPayload.valuation.runLabel).toBe('PERSONAL_QUOTE_BACKED_NON_PRODUCTION');
-    const financialStart = readDataset(env.datasetV1Dir).content.periods
+    const financialStart = readDataset(quoteDatasetDir).content.periods
       .filter((period) => period.issuerId === M1_ISSUER_ID)
       .map((period) => period.period.periodEnd)
       .sort()[0]!;
     expect(firstPayload.valuation.marginOfSafety.quoteEvidence.corporateActionCoverage.requiredFrom).toBe(financialStart);
-    // The pinned freshness transport does not provide session interval bounds. W-33 therefore
-    // keeps this otherwise-current quote withheld and records the reason with its source evidence.
+    // The freshness status from the typed W-29/IPD path carries calendar version/state but
+    // no instants. W-33 completes those fields from the matching explicit-date reviewed
+    // calendar and admits the quote only within that bounded session.
     expect(firstPayload.valuation.marginOfSafety).toMatchObject({
-      price: { value: null }, priceBasis: 'PERSONAL_W29_QUOTE',
-      refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED',
+      price: { value: 1180.65 }, priceBasis: 'PERSONAL_W29_QUOTE', refusal: null,
       quoteEvidence: {
-        asOf: SYNTHETIC_AS_OF, value: 1180.65, listingId: listing.listingId,
+        asOf: '2026-11-06T09:55:00.000Z', value: 1180.65, listingId: listing.listingId,
         freshnessStatus: {
           calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED',
           sessionState: 'OPEN', calendarVersion: 'synthetic-session-calendar-v1',
-          sessionOpenAt: null, sessionCloseAt: null,
+          sessionOpenAt: '2026-11-06T03:45:00.000Z', sessionCloseAt: '2026-11-06T10:00:00.000Z',
+          sessionCalendarId: 'w33-offline-test-calendar',
+          sessionCalendarReviewedBy: 'W-33 offline regression fixture',
+          sessionCalendarSource: 'synthetic fixture; no live market data',
         },
         corporateActionCoverage: {
           issuerId: M1_ISSUER_ID, securityId: loaded.sources.roster.securities.find((security) => security.issuerId === M1_ISSUER_ID)!.securityId,
           status: 'COMPLETE', sourceRef: 'synthetic-m1-corporate-action-coverage',
         },
-        eligibility: { eligible: false, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED' },
+        eligibility: { eligible: true, refusal: null },
       },
     });
 
-    const second = await runCli(args, { priceContext: priceContext('2026-11-06T10:16:00.000Z', 1181.25) });
+    const secondArgs = [...args];
+    secondArgs[secondArgs.indexOf('--generated-at') + 1] = '2026-11-06T09:57:00.000Z';
+    const second = await runCli(secondArgs, {
+      env: sessionEnv,
+      priceContext: priceContext('2026-11-06T09:56:00.000Z', 1181.25),
+    });
     expect(second.exitCode).toBe(0);
     expect(second.summary.artifact).toMatchObject({ outcome: 'APPENDED', artifactVersion: 2, wrote: true });
     expect(second.summary.artifact?.inputDigest).not.toBe(first.summary.artifact?.inputDigest);
 
     const rereadOld = opened.service.readVersionWithPayload(`co:${M1_ISSUER_ID}`, firstReportId, ASSESSMENT_REPORT_TYPE);
     expect(rereadOld.payload).toBe(firstRead.payload);
-    expect(JSON.parse(rereadOld.payload).valuation.marginOfSafety.quoteEvidence.asOf).toBe(SYNTHETIC_AS_OF);
+    expect(JSON.parse(rereadOld.payload).valuation.marginOfSafety.quoteEvidence.asOf).toBe('2026-11-06T09:55:00.000Z');
+
+    const afterCloseArgs = [...args];
+    afterCloseArgs[afterCloseArgs.indexOf('--generated-at') + 1] = '2026-11-06T10:01:00.000Z';
+    const afterClose = await runCli(afterCloseArgs, {
+      env: sessionEnv,
+      priceContext: priceContext('2026-11-06T09:55:00.000Z', 1182),
+    });
+    expect(afterClose.exitCode).toBe(0);
+    expect(afterClose.summary.artifact).toMatchObject({ outcome: 'APPENDED', artifactVersion: 3, wrote: true });
+    const afterClosePayload = JSON.parse(opened.service.readVersionWithPayload(
+      `co:${M1_ISSUER_ID}`, afterClose.summary.artifact!.reportId!, ASSESSMENT_REPORT_TYPE,
+    ).payload);
+    expect(afterClosePayload.valuation.marginOfSafety).toMatchObject({
+      price: { value: null }, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED',
+      quoteEvidence: { freshnessStatus: { sessionCloseAt: '2026-11-06T10:00:00.000Z' }, eligibility: { eligible: false, refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED' } },
+    });
+
     const chain = opened.service.readChain(`co:${M1_ISSUER_ID}`, ASSESSMENT_REPORT_TYPE);
-    expect(chain.versionCount).toBe(2);
+    expect(chain.versionCount).toBe(3);
     opened.close();
   });
 });

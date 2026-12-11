@@ -189,6 +189,10 @@ export interface QuoteValuationEvidence {
     /** Verified trading-session interval used to decide whether assessment time is still open. */
     readonly sessionOpenAt: string | null;
     readonly sessionCloseAt: string | null;
+    /** Provenance for bounds projected from the reviewed explicit-date calendar snapshot. */
+    readonly sessionCalendarId?: string | null;
+    readonly sessionCalendarReviewedBy?: string | null;
+    readonly sessionCalendarSource?: string | null;
   } | null;
   readonly providerQualification: string | null;
   readonly corporateActionTableVersion: string;

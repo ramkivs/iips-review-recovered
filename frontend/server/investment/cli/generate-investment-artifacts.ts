@@ -56,6 +56,8 @@ import {
   type DatasetClass,
 } from '../assessmentComposition.js';
 import { buildCompanyPriceContext, type CompanyPriceContextDependencies, type CompanyPriceContextView } from '../companyPriceContext.js';
+import { resolveW33SessionCalendarEvidence } from '../w33SessionCalendar.js';
+import type { TradingCalendar } from 'iips-production-market-data/dhan-server';
 import {
   InvestmentArtifactError,
   createInvestmentArtifactService,
@@ -73,6 +75,7 @@ function valuationEvidenceFromContext(
   listing: NonNullable<CompanyPriceContextView['selectedListing']>,
   corporateActionTableVersion: string,
   corporateActionCoverage: IdentitySources['corporateActionTable']['coverage'],
+  sessionCalendarEvidence: ReturnType<typeof resolveW33SessionCalendarEvidence>,
 ): QuoteValuationEvidence | null {
   const quote = context.quote;
   if (quote === null) return null;
@@ -114,8 +117,11 @@ function valuationEvidenceFromContext(
       calendarAssessment: status.calendarAssessment ?? null,
       sessionState: status.sessionState ?? null,
       calendarVersion: status.calendarVersion ?? null,
-      sessionOpenAt: status.sessionOpenAt ?? null,
-      sessionCloseAt: status.sessionCloseAt ?? null,
+      sessionOpenAt: sessionCalendarEvidence?.sessionOpenAt ?? null,
+      sessionCloseAt: sessionCalendarEvidence?.sessionCloseAt ?? null,
+      sessionCalendarId: sessionCalendarEvidence?.calendarId ?? null,
+      sessionCalendarReviewedBy: sessionCalendarEvidence?.reviewedBy ?? null,
+      sessionCalendarSource: sessionCalendarEvidence?.source ?? null,
     },
     providerQualification: quote.providerQualification,
     corporateActionTableVersion,
@@ -217,6 +223,8 @@ export interface CliDependencies {
   readonly now?: () => Date;
   /** W-32/W-29 boundary dependencies, injectable for synthetic verification. */
   readonly priceContext?: CompanyPriceContextDependencies;
+  /** Optional already-parsed governed snapshot; production normally uses the configured env path. */
+  readonly sessionCalendar?: TradingCalendar;
 }
 
 interface CliArgs {
@@ -550,9 +558,28 @@ export async function runCli(
       // The assessment clock is captured only after quote and freshness evidence have been received.
       // Explicit historical/test clocks remain authoritative and are rejected if evidence is later.
       if (!args.generatedAtExplicit) generatedAt = now().toISOString();
+      const freshnessStatus = context.quote?.freshnessStatus;
+      const sessionCalendarEvidence = freshnessStatus === null || freshnessStatus === undefined
+        ? null
+        : resolveW33SessionCalendarEvidence({
+          status: {
+            evaluatedAt: freshnessStatus.evaluatedAt,
+            asOf: freshnessStatus.asOf,
+            calendarMode: freshnessStatus.calendarMode,
+            calendarAssessment: freshnessStatus.calendarAssessment,
+            sessionState: freshnessStatus.sessionState,
+            calendarVersion: freshnessStatus.calendarVersion,
+            sessionOpenAt: freshnessStatus.sessionOpenAt,
+            sessionCloseAt: freshnessStatus.sessionCloseAt,
+          },
+          exchange: context.selectedListing.exchange,
+          env: deps.env ?? process.env,
+          calendar: deps.sessionCalendar,
+        });
       const evidence = valuationEvidenceFromContext(
         context, args.issuer, resolution.securityId!, context.selectedListing,
         sources.versions.corporateActionTableVersion, sources.corporateActionTable.coverage,
+        sessionCalendarEvidence,
       );
       if (evidence === null) {
         throw new CliFailure('QUOTE_EVIDENCE_UNAVAILABLE', 'W-29 returned no quote evidence; no quote-backed assessment was created');
