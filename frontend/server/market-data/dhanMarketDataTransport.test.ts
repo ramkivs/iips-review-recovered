@@ -405,7 +405,7 @@ describe('DHAN-W26 live IPD freshness parity', () => {
     const changedSnapshotRig = await startLiveIpdRig({ tradingCalendar: earlierCloseCalendar });
     try {
       // This mutates caller-owned input after IPD has validated/detached its loaded snapshot.
-      callerOwnedCalendar.days[0]!.sessions[0]!.closesAt = '2026-11-20T09:00:00.000Z';
+      Object.assign(callerOwnedCalendar.days[0]!.sessions[0]!, { closesAt: '2026-11-20T09:00:00.000Z' });
       expect((await sameSnapshotRig.ipdClient.getQuote(D01_QUOTE_REQUEST)).ok).toBe(true);
       expect((await changedSnapshotRig.ipdClient.getQuote(D01_QUOTE_REQUEST)).ok).toBe(true);
 

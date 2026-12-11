@@ -21,14 +21,14 @@ export interface W33SessionCalendarEvidence {
 }
 
 export interface W33FreshnessCalendarClaim {
-  readonly evaluatedAt: string | null | undefined;
-  readonly asOf: string | null | undefined;
-  readonly calendarMode: string | null | undefined;
-  readonly calendarAssessment: string | null | undefined;
-  readonly sessionState: string | null | undefined;
-  readonly calendarVersion: string | null | undefined;
+  readonly evaluatedAt?: string | null;
+  readonly asOf?: string | null;
+  readonly calendarMode?: string | null;
+  readonly calendarAssessment?: string | null;
+  readonly sessionState?: string | null;
+  readonly calendarVersion?: string | null;
   /** SHA-256 digest reported by the running IPD process for its already-loaded calendar bytes. */
-  readonly calendarDigest: string | null | undefined;
+  readonly calendarDigest?: string | null;
   readonly sessionOpenAt?: string | null;
   readonly sessionCloseAt?: string | null;
 }
