@@ -1023,14 +1023,15 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $text | Should -Match 'api-detail\.json' -Because 'attribution comes from the captured API body, not from the operator note'
 
     # badge-ported is advisory too, and must say so rather than silently pass
-    $text | Should -Match "browser-badge-ported' -Ok \(\`$badgeInApi -or \$true\)" -Because 'advisory means it records but does not block'
+    $text | Should -Match ([regex]::Escape('browser-badge-ported'' -Ok ($badgeInApi -or $true)')) -Because 'advisory means it records but does not block'
     $text | Should -Match 'ADVISORY'
 
     # w13-actual-coverage-known must no longer be an unconditional pass
-    $text | Should -Not -Match "w13-actual-coverage-known' -Ok \`$true" -Because 'a check that cannot fail is not evidence'
+    $text | Should -Not -Match ([regex]::Escape('w13-actual-coverage-known'' -Ok $true')) -Because 'a check that cannot fail is not evidence'
     $text | Should -Match "w13-actual-coverage-known' -Ok \`$w13Grounded"
     # ... and its stale hard-coded claim must be gone
-    $text | Should -Not -Match '1/64 identity' -Because 'W13 is 33/65 now; the detail must report the measured totals'
+    # the phrase survives only in the comment that documents its removal, so scope the scan to code
+    $text | Should -Not -Match '(?m)^(?!\s*#).*1/64 identity' -Because 'W13 is 33/65 now; the detail must report the measured totals'
     $text | Should -Match 'unvaluedActive=' -Because 'the reader must see the totals that decided fullyValued'
   }
 
