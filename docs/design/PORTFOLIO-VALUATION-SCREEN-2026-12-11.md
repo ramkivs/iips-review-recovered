@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `PORTFOLIO-VALUATION-SCREEN-2026-12-11` |
-| **Revision** | **R2** — 2026-12-11 (UTC). Targeted revision after external design review. See the revision log below. |
+| **Revision** | **R3** — 2026-12-11 (UTC). Batching analysis corrected after a second external review. See the revision log below. |
 | **Date** | 2026-12-11 (UTC) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
 | **Branch** | `arena/89059f91-iips-review-recovered`, based on `c57fc3f9` |
@@ -14,7 +14,8 @@
 | Rev | Date | Change |
 |---|---|---|
 | R1 | 2026-12-11 | First issue. |
-| **R2** | 2026-12-11 | Targeted revision answering an external design review. Adds a continuation contract (§11), separates valuation status from quote/execution outcomes (§12), corrects the rate-limit arithmetic and records two unresolved evidence conflicts (§8.1, §8.6), fixes the `rowsByExchangeSource` contract omission (§4.3), adds the exchange containment prohibition (§5.2), strengthens gain/loss qualification (§5.4), adds the post-market five-way presentation (§7.2), corrects the ordinal row-identity defect (§4.3, G11), records the `averageBuyPrice` type/runtime mismatch (G12), and adds three independently testable acceptance criteria (A15–A17). |
+| R2 | 2026-12-11 | Targeted revision answering an external design review. Adds a continuation contract (§11), separates valuation status from quote/execution outcomes (§12), corrects the rate-limit arithmetic and records two unresolved evidence conflicts (§8.1, §8.6), fixes the `rowsByExchangeSource` contract omission (§4.3), adds the exchange containment prohibition (§5.2), strengthens gain/loss qualification (§5.4), adds the post-market five-way presentation (§7.2), corrects the ordinal row-identity defect (§4.3, G11), records the `averageBuyPrice` type/runtime mismatch (G12), and adds three independently testable acceptance criteria (A15–A17). |
+| **R3** | 2026-12-11 | **Batching analysis corrected.** Establishes from IPD source that D01 freshness is **cache-peek only** and consumes no vendor token, resolving Q2 and correcting R2's own "possibly understated by half" caveat. Separates quote batching from freshness batching (§8.4, R18), replaces the `≤ 4 vendor requests` target with separate quote/freshness accounting, adopts the six-point per-identity evidence checklist as A18, adds A19 for partial-failure isolation, states explicitly that fewer requests do not remove throttling, and adds §17 distinguishing what works today from what acceptance needs from what scaling needs. |
 
 **What R2 does not do:** it does not resolve contradictory evidence. Where two records disagree, both are carried and marked (see §8.6 and §13).
 | **Requested by** | The owner, 2026-12-11: a daily-use screen that opens on the whole portfolio with market value, per-position freshness, weights, sector grouping, gain/loss against stored cost, and a total that is explicitly labelled partial when any active position is unvalued. |
@@ -57,6 +58,8 @@ One screen, reachable from global navigation, that answers "what is my portfolio
 | **A15** | **Continuation is revision-safe.** A continuation request is addressed by a **revision-scoped, ordinal-free holding key**; it may never attach a prior read's valuation to a different holding. No cross-revision reuse is possible. Proven by test, not by inspection — see §11. |
 | **A16** | **Rate-limit safety is evidenced, not assumed.** The system counts *attempted*, *served*, *refused* and *not-attempted* identities separately and never presents an unverified cap as a capacity. Proven by test against the boundary, and by the Phase 4 measurement — see §8.6. |
 | **A17** | **Valuation status, quote outcome and execution status are three separate fields**, drawn from three separate closed vocabularies, and no UI copy collapses them into one word — see §12. |
+| **A18** | **(R3) Per-identity evidence survives batching.** Any batched quote or freshness path establishes PE1–PE6 (§8.4.3) independently for every requested identity. If it cannot, batching is not adopted. |
+| **A19** | **(R3) Partial failure cannot contaminate a sibling.** A failure at position *k* affects only *k*; a batch-level failure degrades to N explicit per-identity absences, never one error standing for all (§8.4.4). |
 
 ### 1.3 Non-goals (explicit)
 
@@ -159,7 +162,7 @@ Reusable presentation primitives: `components/data/DataComponents.tsx` (`MetricC
 | `W12-METHODOLOGY-OWNER-DECISION-RECORD-2026-12-08` | D1 denominator = full eligible population, missing/stale never excluded. D2 **no stale concession**. D3 both weightings published side by side, no silent switch. No numeric parameter set. |
 | `W12-ACTUAL-DATA-COVERAGE-ASSESSMENT-2026-12-06` | 65 active / 0 inactive (rev 4/5). Roster qualification **1/65**. Stored active total **₹479,438.10** (revision fact, never a coverage claim). Zeros fabricated: 0. Mixed currencies: false. All INR. `providerQualification = SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` (static). |
 | `W12-VALUATION-METHODOLOGY-TECHNICAL-DESIGN-2026-11-23` §10–§13 | Section K reconciliation: gross exposure is `\|qty\|×ltp`, unrounded; rounding is presentation-only; `C`/`t` alignment unselected; W12/W13/W20/IPD responsibility split. |
-| `docs/snapshot-to-live-runbooks/05-W06.md` §9 | Pacing 20 identities (40 vendor calls) / 60 000 ms still drew refusals: 28 served, and **35 or 37** refused of 65 — the runbook line says "35 of 65" while citing `contacts 1–28 served, 29–65 refused`, which is 37. See §13 Q1; this document quotes neither as fact. A refusal consumes the allowance it was refused on. **Pacing is not the fix.** |
+| `docs/snapshot-to-live-runbooks/05-W06.md` §9 | Pacing 20 identities (40 vendor calls) / 60 000 ms still drew refusals: **28 contacts served**, and **35 or 37** refused of 65 — the runbook line says "35 of 65" while citing `contacts 1–28 served, 29–65 refused`, which is 37. See §13 Q1; this document quotes neither as fact. A refusal consumes the allowance it was refused on. **Pacing is not the fix.** |
 | `DHAN-D4-OWNER-DECISION-PROPOSAL-2026-11-23` §6 | Batching facts: vendor quote API and IPD's `buildQuoteRequestBody` support **multi-ID arrays per segment**; IPD `/v1/quotes` and IRR `POST /api/dhan/quotes` accept **1 security per request**; limiter 60/60 s. |
 | `docs/integration/W18-…-2026-12-05.md` + `src/app/w18SurfaceInventory.ts` | Every route in `App.tsx` must have a disposition entry; `w18SurfaceInventory.test.ts` **fails** the moment a route is added without one. |
 
@@ -203,7 +206,7 @@ Sector lives on `roster.issuers[].sector`, keyed by `issuerId`. `companyDirector
 
 ### G9 — No 200-holding spend plan
 
-At 200 active holdings the current per-identity path needs 400 IPD HTTP calls and 200 vendor-budget tokens: **more than three 60-second windows**, and the observed refusal rate suggests the vendor gives up well before 60 per minute. Without a window plan, "200 holdings" means a four-minute screen that fails partway.
+At 200 active holdings the current per-identity path needs **400 IPD HTTP calls** — 200 quote + 200 freshness (§8.4.1) — of which only the 200 **quote dispatches** consume vendor budget tokens. That is **more than three 60-second windows** of vendor budget, and the observed refusal rate suggests the vendor gives up well before 60 per minute (§8.1, §13 Q1). The 200 freshness requests cost no vendor budget but are still 200 IPD round-trips. Without a window plan, "200 holdings" means a four-minute screen that fails partway. **R3 note:** this gap is not closed by quote batching — see §8.4.1.
 
 ### G10 — Nothing renders "partial" at portfolio level
 
@@ -544,7 +547,7 @@ Every state has a defined render. `S0`–`S6` are load/lifecycle; `S7`–`S15` a
 | S12 | **Post-close staleness** | mass `NOT_VALUED_STALE`, `ageSeconds` far above 900 | Not a bare banner (R2). Rows render as **P2** of §7.2: *"last observed <instant> — not eligible for current valuation"*, visually distinct, excluded from every total, with the banner still stating that D01's 900 s threshold is wall-clock with no session calendar, so post-close `STALE` is a **clock-basis artefact**, not illiquidity. H4 is unchanged: nothing is promoted into current valuation. |
 | S13 | **Revision drift** | `revision` changed between reads | Discard merged view, reload, notice "Portfolio revision changed from 4 to 5; the view was reloaded." |
 | S14 | **Refresh error with prior result** | network/transport failure mid-refresh | Prior result retained with "as of <time>" + error banner (H11). |
-| S15 | **Scale: 200 holdings, prefix completed** | window plan exhausted | "Valued <n> of 200, 175 remain. [Continue]" — where `<n>` is the *actual served count of this read*, never a planned or promised number. The arithmetic from §8 is shown to the user in one sentence (attempted / served / refused / not attempted, four separate counts), so the wait is explained rather than mysterious, and no unverified capacity figure is presented as a guarantee. |
+| S15 | **Scale: 200 holdings, prefix completed** | window plan exhausted | "Valued <n> of 200, **<n>** remain. [Continue]" — where `<n>` is the *actual served count of this read*, never a planned or promised number. The arithmetic from §8 is shown to the user in one sentence (attempted / served / refused / not attempted, four separate counts), so the wait is explained rather than mysterious, and no unverified capacity figure is presented as a guarantee. |
 | S16 | **Manual portfolio** | every row `MANUAL_PERSONAL_ENTRY` | Whole-screen notice: manual entries carry no governed security identity, so they cannot be quoted. Values shown as `null`. |
 
 ### 7.1 The auto-on-open + button refresh model
@@ -589,15 +592,20 @@ This satisfies the review's point without weakening H4: the user sees last sessi
 
 Let `N` = active, identity-resolved holdings; `D` = distinct canonical identities (dedup applies across positions of one security — W13 already dedups, but two rows of the same security in one portfolio are two positions and one identity, so `D ≤ N`).
 
-| Quantity | N = 65 | N = 200 |
-|---|---|---|
-| IPD HTTP calls (quote + freshness) | `2N` = 130 | `2N` = 400 |
-| Vendor **budget tokens** (`tryAcquire`) | `N` = 65 | `N` = 200 |
-| 60 s windows at 60 tokens/window | `ceil(65/60)` = 2 | `ceil(200/60)` = 4 |
-| Wall-clock floor if fully budget-bound | ~2 min | ~4 min |
-| Serialised round-trips at concurrency 4 | 130/4 ≈ 33 | 400/4 = 100 |
-| First read of a fresh process, warm cache | 0 vendor calls | 0 vendor calls |
-| Repeat read within 900 s | 0 vendor calls, 0 tokens | 0 vendor calls, 0 tokens |
+**R3 restates this table in three separate currencies.** R2 conflated them, and its "possibly understated by half" caveat is now resolved: D01 freshness is **cache-peek only** and consumes no vendor token (§13 Q2, resolved).
+
+| Quantity | N = 65 | N = 200 | Basis |
+|---|---|---|---|
+| **IPD freshness requests** | 65 | **200** | one per identity, structurally (§8.4.1). **Not vendor calls** — cache peek only. |
+| **IPD HTTP calls** (quote + freshness) | 130 | **400** | 1 quote + 1 freshness per identity |
+| **Vendor budget tokens** (`tryAcquire`) | **65** | **200** | quote dispatch only. Freshness acquires none. |
+| 60 s windows at 60 tokens/window | `ceil(65/60)` = 2 | `ceil(200/60)` = 4 | if every identity needs a vendor dispatch |
+| Wall-clock floor if fully budget-bound | ~2 min | ~4 min | vendor-bound, not freshness-bound |
+| Serialised round-trips at concurrency 4 | 130/4 ≈ 33 | 400/4 = 100 | IPD HTTP round-trips, mixed cost |
+| First read of a fresh process, warm cache | 0 vendor calls | 0 vendor calls | `SKIPPED_FRESH` |
+| Repeat read within 900 s | 0 vendor calls, 0 tokens | 0 vendor calls, 0 tokens | cache hit |
+
+**The conditional is now settled, so read this carefully:** the 400 figure is **not** conditional on freshness being a vendor call — freshness never was one. It is conditional only on **whether a given identity needs a vendor quote dispatch at all**, which depends on cache state. 400 IPD HTTP calls and 200 vendor budget tokens are the correct pair to plan against. An earlier reading of the W06 script's "two calls per identity" (one quote + one freshness) was correct as *HTTP accounting* but wrong as *vendor-token accounting*; the script's `2 × resolved` assertion counts boundary calls, not vendor dispatches.
 
 **The observed reality is worse than the budget, and the numbers do not reconcile.** W06 was paced at 20 identities per 60 000 ms window for 65 identities across four windows and the vendor **still refused** a large share. Two records disagree on how many:
 
@@ -617,7 +625,12 @@ What the evidence *does* support, without choosing a refusal count: the **first 
 
 R2 therefore states **25 is an unverified operational proposal, not a capacity and not a safe limit.** It is retained as the default for `DUV-8` option (c) only because something must be chosen to ship, and it is to be replaced by the Phase 4 measurement. The screen must never present it to the user as a guarantee.
 
-**Also unresolved (§13, Q2): the vendor-call count per identity.** The W06 script states each identity costs **two** vendor calls — "one quote + one freshness" — and its own `boundary-respected` check asserts `calls == 2 × resolved`. R1's §8.5 instead lists freshness as cache-local and vendor-free. Both cannot be true, and the answer depends on whether IPD's `/v1/freshness` reads its own cache or re-queries the vendor — which IRR cannot determine alone. Until resolved, the "vendor budget tokens = N" row in the table above is **possibly understated by half**, and must be read as a lower bound.
+**R3 resolved Q2 — and corrected R2's own caveat.** R2 wrote that the vendor-token budget was "possibly understated by half" because the W06 script says each identity costs "one quote + one freshness". Reading IPD's implementation settles it:
+
+- `getFreshness` (`dhan_market_data_service.js:1178-1262`) does a **`cache.peek`** and returns `freshnessStatus(...)`. Its range contains **no** `tryAcquire`, **no** fetch, **no** client call. It records W24 events and returns.
+- Every `tryAcquire` site is quote, historical or probe: `dhan_market_data_service.js:1357` (historical), `:1737` (probe permit), `dhan_operational_controls.js:334` (quote dispatch, after a cache miss).
+
+So **one vendor budget token per identity, not two.** R2's caveat was wrong in the pessimistic direction, and the W06 script's "40 vendor calls per window" for 20 identities counts **IPD HTTP calls**, not vendor dispatches — a distinction the script's own wording blurs and which this document now keeps separate. The 400/200 pair in the table above stands.
 
 ### 8.2 Cache behaviour (IPD's, not IRR's)
 
@@ -633,16 +646,62 @@ A daily-use screen will mostly be opened **outside** the 15-minute D01 window. T
 - **(b)** stored-only on open, valued on click (cheapest, one extra interaction);
 - **(c)** auto on open but capped at one window per open (25 identities), remainder on click — **recommended for 200 holdings**, and identical to (a) at 65 holdings.
 
-### 8.4 Batching — why it is the lever, and why IRR cannot pull it alone
+### 8.4 Batching — quote batching does **not** solve freshness (R3, rewritten)
 
-Vendor quote requests are **array-capable per segment**: `buildQuoteRequestBody` groups instruments into `{NSE_EQ:[ids], BSE_EQ:[ids]}`. Two segments ⇒ a 200-holding portfolio is **2 requests**, or ~4 if the vendor imposes a per-request instrument cap (not verified here — must be measured, not assumed).
+R2 treated "batching" as one lever and produced a `≤ 4 vendor requests` target. **That target was wrong**: it counted quotes only. R3 splits the path into two independent problems with two different owners and two different costs.
 
-But **IPD `/v1/quotes` accepts exactly one security per request**, and IRR `POST /api/dhan/quotes` validates one identity. So batching is **not an IRR change**. It requires:
-1. an IPD route accepting an array of identities per segment,
-2. a response that still yields per-identity provenance, freshness and quality state (otherwise per-row honesty is lost — a batch must not widen one identity's failure into another's value),
-3. an IRR boundary method (`consumeQuotesBatch`) that preserves the existing one-entry-per-identity contract.
+#### 8.4.1 Freshness is structurally per-identity — the binding constraint
 
-Until all three exist, the honest thing is the interim window plan. **This is the single most important cross-repo finding in this design:** the owner's "increasing the call" ambition is blocked outside IRR.
+The D01 freshness route accepts **exactly one identity per request** and has no array form. Verified twice:
+
+- IRR's own validator (`dhanFreshnessRoutes.ts:358-378`): D01 requires `companyId` **and** `exchangeSegment` **and** an exact canonical `securityId` (`ISIN:<isin>:<series>`), each as a single scalar. There is no plural parameter and no field that could carry a list.
+- IPD's route (`dhan_market_data_http.js:297-329`): `allowed = {domain, companyId, exchangeSegment, securityId}` with `params.getAll(k).length !== 1` rejected as `MALFORMED_REQUEST`. A repeated key is a 400, not a batch.
+
+Contrast the D02 path at `:311-315`, which accepts `domain` alone because it reports a domain-wide retained projection. D01 is scoped **per security by construction**, because its answer is per security.
+
+**Consequence:** batching quotes, however well executed, leaves **N freshness requests** for N holdings. At 200 holdings that is 200 IPD HTTP requests remaining after quote batching succeeds. R2's "2 requests, or ~4 with a cap" described only half the path.
+
+**Countervailing fact, and the reason this is not urgent:** a D01 freshness request is a **cache peek** — no vendor dispatch, no budget token (§8.1, §13 Q2). It costs an IPD round-trip (2-8 ms loopback, §8.5), not vendor budget. So 200 freshness requests are a *latency and IPD-load* concern, not a *vendor-throttling* concern. That distinction is exactly what R2 failed to draw.
+
+#### 8.4.2 Quote batching is a separate, smaller problem
+
+- Vendor quote requests are **array-capable per segment**: `buildQuoteRequestBody` groups into `{NSE_EQ:[ids], BSE_EQ:[ids]}`.
+- **This is not proof that batching is supported end to end.** It is proof that one function *can express* an array. Four further things must exist before a batched quote is usable, and none of them does today:
+  1. IPD `/v1/quotes` accepts one security per request — an array route is needed.
+  2. IRR `POST /api/dhan/quotes` validates one identity — a batch boundary method is needed.
+  3. The response must yield **per-identity** provenance, freshness and quality state (§8.4.3).
+  4. A partial batch failure must not contaminate sibling identities (§8.4.4).
+
+#### 8.4.3 The six per-identity guarantees any batch must preserve (A18)
+
+The one-request-per-identity rule exists for **evidence clarity**, not for symmetry. Any replacement must establish, independently for **every** requested identity:
+
+| # | Guarantee |
+|---|---|
+| **PE1** | **Requested** — the identity is echoed in the response, so a caller can prove what was asked. A short response is detectable, not silent. |
+| **PE2** | **Returned or missing** — explicit presence, or an explicit typed absence. "Absent from the array" is never inferred as "returned null". |
+| **PE3** | **Identity mapping valid** — the returned instrument maps to the requested canonical identity, or the mapping failure is reported for that entry alone. |
+| **PE4** | **Quote validity and freshness** — each entry carries its own quality state and freshness verdict, never a batch-wide one. |
+| **PE5** | **Individual failure classification** — `RATE_LIMITED`, `MALFORMED_IDENTITY`, `UNAVAILABLE`, `UNMAPPED` are per entry, and a batch-level failure cannot overwrite a per-entry success. |
+| **PE6** | **Observation and provenance** — each entry carries its own `asOf`, `receivedAt`, `sourceClassification`, `lineageHash`. No shared or positional provenance. |
+
+If any of PE1-PE6 cannot be met, **batching must not be adopted** — the honest outcome is to keep the single-identity path and pay the request cost. This mirrors §5.2.1's containment rule for the exchange ladder.
+
+#### 8.4.4 Partial-failure isolation (A19)
+
+The failure mode that makes batching dangerous is **contamination**: one identity's refusal becoming another identity's value, or a batch-level error collapsing N results into one. Required, and testable:
+
+- A batch where identity *k* fails returns *k*'s failure **only at position *k***; every other entry is byte-identical to what a single-identity request would have returned.
+- A batch-level transport failure yields **N** explicit per-identity `UNAVAILABLE` entries, never one error object standing in for all — otherwise a partial result cannot be distinguished from a total one.
+- No entry inherits its neighbour's `asOf`, quality state or provenance. Positional misalignment is the specific bug this test exists to catch.
+
+#### 8.4.5 Fewer requests does not mean no throttling
+
+**Stated explicitly, because it was over-claimed elsewhere.** Reducing 200 quote dispatches to 2 does not remove vendor refusal. The observed refusal point (first refusal at contact 29, §8.1/§13 Q1) is a property of the vendor's per-run contact budget, and a batched request consumes **more** of that budget per call, not less — it carries many instruments. Whether the vendor counts a batch as one contact or as *n* is **unverified** and is its own open question (§13 Q7). Batching may reduce request *overhead*; it does not establish freedom from throttling, and no plan should assume it does.
+
+#### 8.4.6 What R3 does not do
+
+No change to `consumeQuotes`, the D01 route, W20, or any application code. No batching is implemented. Phase 5 remains a **cross-repo proposal** requiring two separate IPD changes (an array quote route **and** a batch D01 freshness route), the second of which this document now shows is the larger one.
 
 ### 8.5 Latency budget (indicative, loopback)
 
@@ -697,7 +756,7 @@ Nothing in this protocol changes W06 methodology; it measures what W06 already r
 | Partial totals | `unvaluedActive = 0` → no marker; `> 0` → marker + count; nothing valued → `null`, never `0`; mixed currency → `null` |
 | Gain/loss | valued + basis → computed; unvalued → `null`; `averageBuyPrice = 0` → `COST_BASIS_MISSING`, **not** a 100% gain; aggregate `null` when partial |
 | Weights | three bases labelled distinctly; `observedShareOfValuedPct` sums to 100 only over valued rows |
-| Mode | `selectPortfolioMode` fed real coverage → `DEGRADED` at 28/65; `ACTUAL` only at full coverage |
+| Mode | `selectPortfolioMode` fed real coverage → `DEGRADED` at **28/65**; `ACTUAL` only at full coverage. **28 here is W13 positions valued, a different quantity from the 28 contacts the vendor served (§13 Q1); they coincide numerically and must not be conflated.** |
 | Row ordering | deterministic; stable across reads; no reordering by value (a user looking for a holding must find it where it was) |
 
 ### 9.2 Contract — the route
@@ -773,12 +832,17 @@ Owner answers `DUV-1` … `DUV-13` (R2 adds `DUV-11`–`DUV-13`: default portfol
 16. File the numbers in an evidence note. **No acceptance claim is made from a screen read**; the package remains the acceptance path.
 16a. **Run the §8.6 measurement protocol** — decreasing identity counts until the first refusal is found each time, and resolve Q1 and Q2. This is what converts the 25-identity proposal (A16) from an assumption into a measurement.
 
-### Phase 5 — Batching (blocked on IPD; design only here, 3–5 d IRR side)
+### Phase 5 — Batching (blocked on IPD; **two** cross-repo changes; design only here)
 
-17. Cross-repo proposal: IPD array quote route + per-identity response fidelity.
+17. **Quote batching**, cross-repo proposal: IPD array quote route + per-identity response fidelity satisfying PE1–PE6 (A18) and isolation (A19).
 18. IRR `consumeQuotesBatch` preserving the one-entry-per-identity contract.
-19. Re-run the call-count test: 200 holdings → ≤ 4 vendor requests.
-- **This phase cannot start until IPD ships the array route.** Stated as a dependency, not a plan.
+19. **Freshness batching**, a **separate** cross-repo proposal: a batch D01 freshness route returning per-identity verdicts. §8.4.1 shows D01 is structurally per-identity today, so quote batching alone leaves N requests.
+20. Call-count accounting, stated in three currencies (**not** a single `≤ 4` target): quote dispatches, vendor budget tokens, and IPD freshness requests after each stage.
+21. Measure whether the vendor counts a batched request as one contact or *n* (§13 Q7). Until measured, **no throttling relief is assumed**.
+
+- **Quote batching cannot start until IPD ships the array quote route.**
+- **Freshness batching cannot start until IPD ships a batch D01 route**, which is the larger of the two changes and the one that actually reduces the 200-request count.
+- Neither phase is approved by this document. R3 is a design for review, not authorisation to implement batching.
 
 ### Dependency graph
 
@@ -896,11 +960,12 @@ R2 does **not** resolve these. They are carried, marked, and owned.
 | # | Question | Conflicting evidence | Effect on the design | Owner / route to resolution |
 |---|---|---|---|---|
 | **Q1** | How many identities did W06 actually have refused — 35 or 37? | **Three** records disagree, two of them internally: (a) `04-w06-quote-freshness-measure.ps1` header prose says "refused 35 of 65"; (b) the same header's "contacts 1–28 served" implies 37; (c) `docs/snapshot-to-live-runbooks/05-W06.md:94` says "refuse 35 of 65 rows — contacts 1–28 served, 29–65 refused" in a **single line that contradicts itself**. | The refusal count is quoted nowhere as fact in R2. The *first refusal at contact 29* is used instead, because both readings agree on it. | Read `STL-04-W06-20261211T092952Z` per-row outcomes (§8.6 step 1). Package not in this checkout. |
-| **Q2** | Does one identity cost one vendor call or two? | W06 script: "one quote + one freshness" = 2, and `boundary-respected` asserts `calls == 2 × resolved`. R1 §8.5: freshness "always cache-local" and free. | The vendor-token budget is **possibly half** what §8.1 states. §8.5 now marks freshness as "if cache-local". | Determine whether IPD's `/v1/freshness` is served from cache (§8.6 step 3). |
+| **Q2** | Does one identity cost one vendor call or two? | **RESOLVED in R3 — and R2's caveat was wrong.** `getFreshness` (`dhan_market_data_service.js:1178-1262`) is a `cache.peek` with no `tryAcquire`, no fetch, no client call. All `tryAcquire` sites are quote/historical/probe (`:1357`, `:1737`, `operational_controls.js:334`). One vendor budget token per identity, not two. | §8.1 corrected; the three-currency table now separates IPD freshness requests from vendor tokens. | Closed. The W06 script's "2 × resolved" counts **boundary calls**, not vendor dispatches. |
 | **Q3** | Is 25 identities per window safe? | One run, one observation (first refusal at 29). No repeat. | 25 is an **unverified operational proposal**, explicitly not capacity (A16). | §8.6 step 2: decreasing-count re-runs. Do not raise `-IdentitiesPerWindow`. |
 | **Q4** | Is there a stable per-holding identifier anywhere? | `G2HoldingView` has none (G11). | Continuation uses the composed, revision-scoped `holdingKey` (§4.3.2), which cannot guarantee lot-level uniqueness without an ordinal disambiguator. | If IPD exposes a holding id, replace `holdingKey`'s collision fallback. Out of scope here. |
 | **Q5** | Should `averageBuyPrice` be optional in the view contract? | Declared `averageBuyPrice: number` (`:332`), validated with `isOptionalNumber` (`:539`). | The screen must runtime-guard; GL8 makes that an acceptance criterion. The contract mismatch itself is not fixed here. | The contract's owner; outside this design. |
 | **Q6** | Does `SKIPPED_FRESH` survive a 900 s lapse? | No — the cache classifies by `asOf`, so after 900 s a re-read is a real fetch. | Continuation is free only within 900 s; the token carries `expiresAt` and the UI says re-pay is possible (CC3). | No action; stated as a property, not a gap. |
+| **Q7** | Does the vendor count a batched quote request as one contact or as *n*? | No evidence either way. The vendor body is array-capable, but contact accounting is a vendor-side rule not visible from IPD source. | Determines whether batching relieves throttling (§8.4.5) or merely reduces overhead. **No relief may be assumed.** | Measure on the Phase 5 path once an array route exists; cannot be established before then. |
 
 ---
 
@@ -945,6 +1010,10 @@ R2 does **not** resolve these. They are carried, marked, and owned.
 | **R15** (R2) | **Gain/loss read as net return despite the label** | Medium | Financial misstatement surviving a correct basis label | GL1–GL7 captions and vocabulary prohibition (GL5), enforced by a copy test |
 | **R16** (R2) | **Post-close screen is empty and judged unusable** | High (daily) | The screen fails its own purpose every evening | §7.2 P1–P5; P2 shows last-session values, clearly marked and excluded from totals |
 | **R17** (R2) | **`averageBuyPrice` absence escapes a type-level guard** | Medium | `NaN` reaches the DOM, rendered as neither value nor honest `null` | GL8: runtime guard + explicit absent-case test; G12 records the contract mismatch |
+| **R18** (R3) | **Quote batching is mistaken for a complete scalability solution** | **High** | 200 freshness requests remain; the "≤ 4 requests" expectation is not met and the shortfall looks like a defect | §8.4.1 states D01 is structurally per-identity; Phase 5 lists freshness batching as a **separate** IPD change |
+| **R19** (R3) | **A batched response contaminates one identity with another's result** | High if batching proceeds naively | A wrong price against the wrong security, and a partial result indistinguishable from a complete one | PE1–PE6 (A18) and isolation (A19) as preconditions; §8.4.3 says batching is **not adopted** if they cannot be met |
+| **R20** (R3) | **Batching is assumed to remove vendor refusal** | Medium | A plan silently relies on relief that was never measured | §8.4.5 states the opposite explicitly; §13 Q7 treats vendor batch-counting as unverified |
+| **R21** (R3) | **Vendor-token accounting is misquoted from boundary call counts** | Low (now) | Planning against 2N tokens instead of N over-provisions, or the reverse under-provisions | §8.1's three-currency table; §13 Q2 resolved with IPD source line references |
 
 ---
 
@@ -959,7 +1028,26 @@ R2 does **not** resolve these. They are carried, marked, and owned.
 - (R2) It does not promote a stale observation into a current value, aggregate a stale population into a total, or add a stale concession. §7.2 P2 shows last-session values **outside** every total.
 - (R2) It does not extend the W13 status vocabulary. `RATE_LIMITED` stays a boundary failure code and `NOT_ATTEMPTED` is a derived execution status (§12, Appendix C).
 - (R2) It does not modify `w13W06IdentityHandoff` or grant the stored-row exchange any authority anywhere outside this read-only screen (§5.2.1 C1–C5).
-- (R2) It does not resolve the 35-vs-37 or 1-vs-2 vendor-call conflicts. Both are recorded as open (§13).
+- (R2) It does not resolve the 35-vs-37 refusal-count conflict. It **does** resolve the 1-vs-2 vendor-call question, from IPD source (§13 Q2), and records why R2's caveat was wrong.
+- (R3) It does not implement quote batching, freshness batching, or any change to `consumeQuotes`, the D01 route, or W20. Phase 5 is a proposal with two IPD preconditions.
+- (R3) It does not assume batching relieves vendor throttling. That is unverified (§13 Q7) and explicitly not claimed (§8.4.5).
+
+---
+
+## 17. Three questions, three answers (R3)
+
+The review asked that the design keep three things distinct. They have different owners, different blockers, and different failure modes — and conflating them is what produced R2's batching error.
+
+| | **1. What works today** | **2. What W06/W12 acceptance needs** | **3. What scaling to 200 needs** |
+|---|---|---|---|
+| **Question** | Can the owner open the screen and see an honest portfolio? | Can a defensible monetary coverage ratio be established? | Can 200 holdings be valued without minutes of waiting or vendor refusal? |
+| **Requires** | One route, the existing `positionValuation` engine, in-process readers, the three-dimension split | **Every** eligible holding measured — a known, complete denominator. Sampling cannot establish coverage. | Quote batching **and** freshness batching, both in IPD (§8.4) |
+| **Blocked by** | Nothing architectural. Depends on `DUV-1`…`DUV-13`. | Vendor contact budget; the same constraint that produced 28/65 (§13 Q1, Q3) | Two IPD routes that do not exist; vendor batch-counting unverified (§13 Q7) |
+| **Owner** | IRR | The W06/W12 acceptance path, **not this screen** | IPD, then IRR |
+| **Failure mode if conflated** | The screen is judged by acceptance standards and becomes a second acceptance authority — forbidden by §8.2 and `DUV-9` | The screen is credited with coverage it never measured | Batching is believed to fix daily use, or daily use is blocked waiting for batching |
+| **Status in R3** | **Designed, not built.** Nothing here is implemented. | **Not in scope.** The package proves; the screen reports. | **Hypotheses with a stated precondition.** Not approved, not implemented. |
+
+**The load-bearing point:** per-position `GOOD / STALE / UNAVAILABLE / NOT_ATTEMPTED` is *sufficient* for daily use and *insufficient* for acceptance. The screen must never be the thing that closes an acceptance question, and the acceptance exercise must never be the thing that dictates every daily refresh succeed. R2 §1.3 said this in prose; R3 states it as the structural separation above.
 
 ---
 
@@ -1000,6 +1088,11 @@ R2 does **not** resolve these. They are carried, marked, and owned.
 | W17 mode semantics (reused) | `frontend/src/features/user-portfolios/portfolioMode.ts:22-160` |
 | W18 lock-step test | `frontend/src/app/w18SurfaceInventory.test.ts:63-95` |
 | Vite `/api` proxy | `frontend/vite.config.ts:15-18` |
+| **D01 freshness requires one identity** (no array form) | `frontend/server/market-data/dhanFreshnessRoutes.ts:358-378` |
+| **IPD freshness route rejects repeated params** (`getAll(k).length !== 1` → 400) | `node_modules/iips-production-market-data/.../providers/dhan/dhan_market_data_http.js:297-329` |
+| **D02 freshness accepts domain alone** (contrast: D01 cannot) | `…/dhan_market_data_http.js:311-315` |
+| **`getFreshness` is cache-peek only — no `tryAcquire`, no fetch** | `…/dhan_market_data_service.js:1178-1262` |
+| **All `tryAcquire` sites are quote / historical / probe** | `…/dhan_market_data_service.js:1357, :1737`; `…/dhan_operational_controls.js:334` |
 
 ## Appendix B — Closed vocabularies the screen must not extend
 
@@ -1058,3 +1151,19 @@ Every active holding has exactly one row here. **No combination introduces a voc
 | 11 | Default portfolio selection | **A1**, DUV-11 |
 | 12 | Cache eviction / batching as targets | Unchanged — already hedged in §8.2, §8.4, R5 |
 | 13 | Navigation lock-step | Unchanged — G8, Phase 2 step 9, R11 |
+
+### R3 change map
+
+| # | R3 change | Section |
+|---|---|---|
+| 1 | Conflated call arithmetic → three currencies | **§8.1** table |
+| 2 | Q2 resolved: freshness consumes no vendor token | **§8.1**, **§13 Q2** |
+| 3 | Batching split: freshness is the binding constraint | **§8.4.1** |
+| 4 | Quote batching is not end-to-end support | **§8.4.2** |
+| 5 | Six per-identity guarantees | **§8.4.3**, **A18** |
+| 6 | Partial-failure isolation | **§8.4.4**, **A19** |
+| 7 | Fewer requests ≠ no throttling | **§8.4.5**, **R20**, **Q7** |
+| 8 | `≤ 4 requests` target replaced | **Phase 5** steps 17–21 |
+| 9 | Freshness route documented as separate IPD proposal | **§8.4.1**, **R18**, Phase 5 |
+| 10 | Three-way distinction (today / acceptance / scaling) | **§17** |
+| 11 | 28/65 vs 28 served kept distinct | **§9.1** mode row, **§2.5** |
