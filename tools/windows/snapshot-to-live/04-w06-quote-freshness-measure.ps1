@@ -362,14 +362,24 @@ try {
             # STILL exactly ONE quote + ONE freshness per resolved identity. The consumption
             # boundary (W-29) is unchanged; what changes is when those calls are issued.
             #
-            # Why: 65 identities = 130 requests issued back to back. The vendor rate-limits the
-            # daemon inside roughly one 60-second window, and from about the 33rd identity every
-            # call returns HTTP 429. The body recorded in the evidence is
+            # Why: 65 identities = 130 requests issued back to back, and TWO separate throttles sit
+            # on this path. Both must be respected, so pacing serves both:
+            #
+            #   1. IPD's own rate limiter - 60 requests / 60 s
+            #      (dhan_market_data_service.js:725). The quote refresh orchestrator DOES consult it
+            #      (dhan_operational_controls.js:334 - tryAcquire on the quote path), and on refusal
+            #      returns code RATE_LIMITED with message 'quote refresh failed' and NO httpStatus.
+            #      So IPD blocks at 60 requests in a window regardless of the vendor.
+            #
+            #   2. The vendor - on a real HTTP 429, dhan_api_client.js:1146 returns
+            #      RATE_LIMITED with message 'Dhan rate limit exceeded' and httpStatus 429.
+            #
+            # The 2026-12-11 evidence body was
             #   {"error":{"code":"RATE_LIMITED","message":"Dhan rate limit exceeded",...}}
-            # which is dhan_api_client.js's mapping of a VENDOR 429 (httpStatus present), not IPD's
-            # own limiter (which says "provider request budget exhausted", carries no httpStatus,
-            # and does not sit on the quote path at all - it guards historical refresh and probes).
-            # 60 requests per 60 s is one request per 1000 ms sustained, so this paces below it.
+            # i.e. the VENDOR message, so the vendor refused the call that time - but the limit that
+            # produced the 33/32 split is consistent with either, because 33 identities x 2 = 66
+            # requests exceeds BOTH the vendor allowance and IPD's own 60/60 s limiter.
+            # Both are therefore paced below.
             #
             # Pacing does not weaken the boundary: it cannot add, retry, coalesce or drop a call.
             # The 'boundary-respected' check still asserts callsMade == resolved * 2.

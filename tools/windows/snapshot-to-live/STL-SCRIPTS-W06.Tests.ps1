@@ -355,9 +355,9 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     # 2026-12-11: 65 resolved identities = 130 requests issued back to back. The vendor rate-limits
     # inside one 60s window, and from about the 33rd identity every call returns HTTP 429. The
     # recorded body was {"error":{"code":"RATE_LIMITED","message":"Dhan rate limit exceeded",
-    # "identityFailure":false,...}} - dhan_api_client.js maps a VENDOR 429 (it sets httpStatus)
-    # to that message. IPD's own limiter says "provider request budget exhausted", carries no
-    # httpStatus, and is not on the quote path at all, so the vendor is the throttler.
+    # "identityFailure":false,...}} which is dhan_api_client.js's mapping of a VENDOR 429.
+    # BUT IPD's own limiter also guards the quote path (dhan_operational_controls.js:334), and
+    # 66 requests exceeds both limits, so pacing must respect both - see W06-20.
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
     $text = [System.IO.File]::ReadAllText($w06)
 
@@ -386,8 +386,12 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     $text | Should -Match '\[ValidateRange\(0, 1000\)\]\[int\]\$IdentitiesPerWindow = 20' -Because '20 identities = 40 vendor calls per 60s, 67% of the documented 60'
     # the parameter counts IDENTITIES (x2 calls), not calls - the units must stay stated
     $text | Should -Match 'counts RESOLVED IDENTITIES, not HTTP calls'
-    # and the reasoning must name the vendor message so a future reader can re-derive the attribution
-    $text | Should -Match 'Dhan rate limit exceeded'
-    $text | Should -Match 'provider request budget exhausted'
+    # BOTH throttles must be named and located, because both sit on the quote path and either can
+    # produce RATE_LIMITED. Asserting only one is how the first version of this got it wrong.
+    $text | Should -Match 'Dhan rate limit exceeded' -Because 'the vendor 429 message must be named'
+    $text | Should -Match 'dhan_api_client\.js:1146' -Because 'the vendor mapping must be located'
+    $text | Should -Match 'dhan_operational_controls\.js:334' -Because 'IPD own limiter guards the quote path too'
+    $text | Should -Match 'quote refresh failed' -Because 'IPD limiter refusal has its own message, not the vendor one'
+    $text | Should -Not -Match 'does not sit on the quote path' -Because 'that claim was wrong and must not return'
   }
 }
