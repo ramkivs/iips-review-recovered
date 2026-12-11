@@ -70,6 +70,7 @@ import {
   type Freshness as BoundaryFreshness,
   type QuoteConsumptionEntry,
 } from './quoteConsumptionBoundary';
+import { projectHistoricalSeries } from './historicalSeriesProjection';
 import {
   correlateIrrAction,
   getIrrDiagnosticRing,
@@ -121,7 +122,7 @@ export const DHAN_HISTORICAL_PATH = '/api/dhan/historical';
 export const DHAN_TRACE_PATH = '/api/dhan/trace';
 
 /** The supported historical intervals, exactly IPD's `DHAN_SUPPORTED_HISTORICAL_INTERVALS`. */
-export const DHAN_HISTORICAL_INTERVALS = ['1m', '5m', '15m', '1h', '1D'] as const;
+export const DHAN_HISTORICAL_INTERVALS = ['1D'] as const;
 export type DhanHistoricalInterval = (typeof DHAN_HISTORICAL_INTERVALS)[number];
 
 /**
@@ -155,8 +156,10 @@ export type DhanQuoteView = BoundaryQuoteView;
 
 /** The IRR-facing historical view. */
 export interface DhanHistoricalView {
-  /** IRR's freshness vocabulary applied to the requested range. */
+  /** Legacy historical display label only; not a quality or eligibility verdict. */
   readonly freshness: Freshness;
+  /** False adapter flags are not proof of a raw series. */
+  readonly adjustmentBasis: 'UNKNOWN_UNVERIFIED';
   /** The canonical candles, exactly as IPD normalized them. */
   readonly candles: readonly {
     readonly candleStart: string;
@@ -169,11 +172,15 @@ export interface DhanHistoricalView {
     readonly volume: number;
     readonly vwap?: number;
     readonly tradeCount?: number;
-    readonly isAdjusted: boolean;
+    readonly isAdjusted: boolean | null;
   }[];
+  readonly dailyFreshness: import('./historicalSeriesProjection').AssessmentValue;
+  readonly dailyCompleteness: import('./historicalSeriesProjection').AssessmentValue;
+  readonly latestCompletedSession: import('./historicalSeriesProjection').AssessmentValue;
+  readonly dailyPublication: import('./historicalSeriesProjection').AssessmentValue;
   /** The number of candles IPD actually returned. */
   readonly returnedCandleCount: number;
-  /** The requested range, echoed verbatim. */
+  /** The exact requested inclusive range (validated against any optional upstream echo). */
   readonly requestedFromDate: string;
   readonly requestedToDate: string;
   /** IPD's own coverage claim, echoed verbatim. Never upgraded to a coverage assertion. */
@@ -182,6 +189,8 @@ export interface DhanHistoricalView {
   readonly securityId?: string | null;
   /** The canonical exchange segment resolved for this series, when carried through. */
   readonly exchangeSegment?: DhanExchangeSegment | null;
+  /** Whether identity values were actually echoed upstream; request identity is separate. */
+  readonly upstreamIdentityEcho: { readonly securityId: 'PRESENT' | 'UNKNOWN'; readonly exchangeSegment: 'PRESENT' | 'UNKNOWN' };
   /** The provider qualification, for the same reason as on a quote view. */
   readonly providerQualification: string;
   /**
@@ -451,28 +460,16 @@ export function projectIpdHistoricalResult(
   freshnessStatus: DhanFreshnessView | null = null,
   freshnessStatusFailure: { readonly code: string; readonly message: string } | null = null,
   requestedIdentity: { readonly securityId: string; readonly exchangeSegment: DhanExchangeSegment } | null = null,
+  requestedRange?: { readonly fromDate: string; readonly toDate: string },
 ): DhanHistoricalView {
-  const record = (result ?? {}) as Record<string, unknown>;
-  const rawCandles = Array.isArray(record.candles) ? record.candles : [];
-  const candles = rawCandles.map((entry) => {
-    const candle = (entry ?? {}) as Record<string, unknown>;
-    return {
-      candleStart: String(candle.candleStart ?? ''),
-      candleEnd: String(candle.candleEnd ?? ''),
-      interval: String(candle.interval ?? ''),
-      open: Number(candle.open ?? 0),
-      high: Number(candle.high ?? 0),
-      low: Number(candle.low ?? 0),
-      close: Number(candle.close ?? 0),
-      volume: Number(candle.volume ?? 0),
-      ...(typeof candle.vwap === 'number' ? { vwap: candle.vwap } : {}),
-      ...(typeof candle.tradeCount === 'number' ? { tradeCount: candle.tradeCount } : {}),
-      isAdjusted: candle.isAdjusted === true,
-    };
+  const projected = projectHistoricalSeries(result, {
+    fromDate: requestedRange?.fromDate ?? String((result as Record<string, unknown> | null)?.requestedFromDate ?? ''),
+    toDate: requestedRange?.toDate ?? String((result as Record<string, unknown> | null)?.requestedToDate ?? ''),
   });
+  const record = (result ?? {}) as Record<string, unknown>;
+  const candles = projected.candles;
+  const returnedCandleCount = projected.returnedCandleCount;
 
-  const returnedCandleCount =
-    typeof record.returnedCandleCount === 'number' ? record.returnedCandleCount : candles.length;
   const securityId =
     typeof record.securityId === 'string' && record.securityId.trim() !== ''
       ? record.securityId.trim()
@@ -483,16 +480,24 @@ export function projectIpdHistoricalResult(
       : requestedIdentity?.exchangeSegment ?? null;
 
   return {
-    // IPD's historical result carries no per-series quality verdict, so IRR does not invent
-    // one: a returned series is a SNAPSHOT of the requested range, never LIVE.
+    // SNAPSHOT denotes a historical snapshot only; it is not a quality or execution verdict.
     freshness: 'SNAPSHOT',
+    adjustmentBasis: 'UNKNOWN_UNVERIFIED',
     candles,
     returnedCandleCount,
-    requestedFromDate: String(record.requestedFromDate ?? ''),
-    requestedToDate: String(record.requestedToDate ?? ''),
-    coverageClaim: typeof record.coverageClaim === 'string' ? record.coverageClaim : null,
+    requestedFromDate: projected.requestedFromDate,
+    requestedToDate: projected.requestedToDate,
+    coverageClaim: projected.coverageClaim,
+    dailyFreshness: projected.dailyFreshness,
+    dailyCompleteness: projected.dailyCompleteness,
+    latestCompletedSession: projected.latestCompletedSession,
+    dailyPublication: projected.dailyPublication,
     ...(securityId !== null ? { securityId } : {}),
     ...(exchangeSegment !== null ? { exchangeSegment } : {}),
+    upstreamIdentityEcho: {
+      securityId: typeof record.securityId === 'string' && record.securityId.trim() !== '' ? 'PRESENT' : 'UNKNOWN',
+      exchangeSegment: record.exchangeSegment === 'NSE_EQ' || record.exchangeSegment === 'BSE_EQ' ? 'PRESENT' : 'UNKNOWN',
+    },
     providerQualification: IRR_PROVIDER_QUALIFICATION,
     freshnessStatus,
     freshnessStatusFailure,
@@ -796,7 +801,13 @@ export async function handleDhanHistoricalRequest(
     typeof resultRecord.exchangeSegment === 'string' && resultRecord.exchangeSegment.trim() !== ''
       ? resultRecord.exchangeSegment.trim()
       : null;
+  const malformedIdentityEcho =
+    (resultRecord.securityId !== undefined && resultRecord.securityId !== null &&
+      (typeof resultRecord.securityId !== 'string' || resultRecord.securityId.trim() === '')) ||
+    (resultRecord.exchangeSegment !== undefined && resultRecord.exchangeSegment !== null &&
+      resultRecord.exchangeSegment !== 'NSE_EQ' && resultRecord.exchangeSegment !== 'BSE_EQ');
   if (
+    malformedIdentityEcho ||
     (returnedSecurityId !== null && returnedSecurityId !== validation.securityId) ||
     (returnedSegment !== null && returnedSegment !== validation.exchangeSegment)
   ) {
@@ -816,14 +827,19 @@ export async function handleDhanHistoricalRequest(
   // refresh evidence as NOT_AVAILABLE / UNKNOWN, and IRR carries that unchanged.
   const freshness = await readFreshnessForScope(deps, { domain: 'D02_OHLCV' });
 
-  sendJson(res, 200, {
-    data: projectIpdHistoricalResult(
-      outcome.result,
-      freshness.status,
-      freshness.failure,
-      { securityId: validation.securityId!, exchangeSegment: validation.exchangeSegment! },
-    ),
-  });
+  try {
+    sendJson(res, 200, {
+      data: projectIpdHistoricalResult(
+        outcome.result,
+        freshness.status,
+        freshness.failure,
+        { securityId: validation.securityId!, exchangeSegment: validation.exchangeSegment! },
+        { fromDate: validation.fromDate!, toDate: validation.toDate! },
+      ),
+    });
+  } catch (error) {
+    sendJson(res, 502, { error: { code: 'INVALID_HISTORICAL_RESPONSE', message: error instanceof Error ? error.message : 'Invalid historical response.', identityFailure: false, connectionAttempted: true } } satisfies DhanMarketDataErrorEnvelope);
+  }
 }
 
 /* ------------------------------------------------------------------------------------- *

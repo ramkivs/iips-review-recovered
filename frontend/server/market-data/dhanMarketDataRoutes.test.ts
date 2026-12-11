@@ -198,8 +198,8 @@ const VALID_HISTORICAL = {
   securityId: 'ISIN:INE002A01018:EQ',
   exchangeSegment: 'NSE_EQ' as const,
   interval: '1D',
-  fromDate: '2026-10-01',
-  toDate: '2026-10-31',
+  fromDate: '2026-11-01',
+  toDate: '2026-11-03',
 };
 
 describe('DHAN-P3 quote route', () => {
@@ -424,6 +424,16 @@ describe('DHAN-P3 historical route', () => {
     expect(candles[0]!.close).toBe(100.5);
   });
 
+  it('keeps a failed domain-freshness lookup separate from the per-series unknown assessment', async () => {
+    const response = await callHistorical(VALID_HISTORICAL, 'HISTORICAL_FRESHNESS_FAILURE');
+    expect(response.status).toBe(200);
+    const data = (response.body as { data: Record<string, unknown> }).data;
+    expect(data.dailyFreshness).toEqual({ state: 'UNKNOWN', value: null });
+    expect(data.freshnessStatus).toBeNull();
+    expect(data.freshnessStatusFailure).toMatchObject({ code: expect.any(String) });
+    expect(data.freshness).toBe('SNAPSHOT');
+  });
+
   it('reports an empty series as an explicit empty result', async () => {
     const response = await callHistorical(VALID_HISTORICAL, 'HISTORICAL_EMPTY');
     expect(response.status).toBe(200);
@@ -495,14 +505,17 @@ describe('DHAN-P3 historical route', () => {
     expect(validation.ok).toBe(true);
   });
 
-  it('preserves every supported interval', () => {
-    for (const interval of ['1m', '5m', '15m', '1h', '1D']) {
+  it('accepts daily history only; intraday is not implemented by the pinned IPD adapter', () => {
+    for (const interval of ['1D']) {
       const validation = validateDhanHistoricalRequest({
         ...VALID_HISTORICAL,
         interval,
       });
       expect(validation.ok, `expected ${interval} to be accepted`).toBe(true);
     }
+    expect(validateDhanHistoricalRequest({ ...VALID_HISTORICAL, interval: '1m' })).toMatchObject({
+      ok: false, code: 'UNSUPPORTED_INTERVAL',
+    });
   });
 
   it('reports a transport failure distinctly', async () => {
@@ -601,9 +614,40 @@ describe('DHAN-P3 envelope projection', () => {
     expect(view.candles).toHaveLength(2);
     expect(view.returnedCandleCount).toBe(2);
     expect(view.coverageClaim).toBe('ACCESS_PENDING_UNVERIFIED');
-    // A historical series carries no per-series quality verdict, so IRR does not invent one.
+    expect(view.adjustmentBasis).toBe('UNKNOWN_UNVERIFIED');
+    expect(view.dailyFreshness.state).toBe('UNKNOWN');
+    expect(view.dailyCompleteness.state).toBe('UNKNOWN');
+    expect(view.upstreamIdentityEcho).toEqual({ securityId: 'UNKNOWN', exchangeSegment: 'UNKNOWN' });
+    // SNAPSHOT is a historical-display label only; quality and execution eligibility stay unknown.
     expect(view.freshness).toBe('SNAPSHOT');
     expect(view.freshness).not.toBe('LIVE');
+  });
+
+  it('projects series assessments without upgrading stale, suppressed, unknown, or incomplete results', () => {
+    const result = syntheticHistoricalResult({ candleCount: 2 });
+    result.dailyFreshness = [{ quality: 'UNAVAILABLE', ageSeconds: null, nominalThresholdSeconds: 86400, staleConcessionActive: false, suppressExecution: true }, { quality: 'STALE', ageSeconds: 90000, nominalThresholdSeconds: 86400, staleConcessionActive: true, suppressExecution: true }];
+    result.dailyCompleteness = { requestedFromDate: '2026-11-01', requestedToDate: '2026-11-03', calendarVersion: null, exchange: 'NSE', calendarCoversWindow: false, expectedSessionCount: 2, returnedCandleCount: 2, missingDates: ['2026-11-02'], duplicateDates: [], unexpectedDates: [], unresolvedDates: ['2026-11-02'], malformedTimestamps: [], complete: false, findings: [], basis: 'NOT_ASSESSABLE_CALENDAR_COVERAGE' };
+    result.latestCompletedSession = { asOfDate: '2026-11-03', latestCompletedSessionDate: null, barPresent: false, outcome: 'LATEST_SESSION_UNRESOLVED', calendarVersion: null };
+    result.dailyPublication = [
+      { date: '2026-11-01', state: 'PUBLISHED', secondsSinceSessionClose: 10, publicationToleranceSeconds: 21600, derivation: 'EXCHANGE_SESSION_CLOSE_PLUS_DECLARED_TOLERANCE', vendorPublicationInstantDeclared: false },
+      { date: '2026-11-02', state: 'UNRESOLVED', secondsSinceSessionClose: null, publicationToleranceSeconds: 21600, derivation: 'EXCHANGE_SESSION_CLOSE_PLUS_DECLARED_TOLERANCE', vendorPublicationInstantDeclared: false },
+    ];
+    const view = projectIpdHistoricalResult(result);
+    expect(view.dailyFreshness).toEqual({ state: 'PRESENT', value: result.dailyFreshness });
+    expect(view.dailyCompleteness).toEqual({ state: 'PRESENT', value: result.dailyCompleteness });
+    expect(view.latestCompletedSession.value).toMatchObject({ outcome: 'LATEST_SESSION_UNRESOLVED' });
+    expect(view.dailyPublication.value).toMatchObject([{}, { state: 'UNRESOLVED' }]);
+    expect(view.freshness).toBe('SNAPSHOT');
+  });
+
+  it('rejects malformed OHLCV instead of zero-filling and retains empty results', () => {
+    const malformed = syntheticHistoricalResult({ candleCount: 1 });
+    const row = (malformed.candles as Record<string, unknown>[])[0]!;
+    delete row.close;
+    expect(() => projectIpdHistoricalResult(malformed)).toThrow(/close/);
+    const empty = projectIpdHistoricalResult(syntheticHistoricalResult({ candleCount: 0 }));
+    expect(empty.candles).toEqual([]);
+    expect(empty.returnedCandleCount).toBe(0);
   });
 
   it('publishes the provider qualification on both views and never a live one', () => {
@@ -764,8 +808,8 @@ describe('D-4.6 — D01/D02 exact security-identity symmetry', () => {
         securityId: 'ISIN:INE009A01021:EQ',
         exchangeSegment: 'NSE_EQ',
         interval: '1D',
-        fromDate: '2026-10-01',
-        toDate: '2026-10-31',
+        fromDate: '2026-11-01',
+        toDate: '2026-11-03',
       },
       'HISTORICAL_SUCCESS',
     );
@@ -784,8 +828,8 @@ describe('D-4.6 — D01/D02 exact security-identity symmetry', () => {
         securityId: 'ISIN:INE009A01021:A',
         exchangeSegment: 'BSE_EQ',
         interval: '1D',
-        fromDate: '2026-10-01',
-        toDate: '2026-10-31',
+        fromDate: '2026-11-01',
+        toDate: '2026-11-03',
       },
       'HISTORICAL_SUCCESS',
     );

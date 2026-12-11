@@ -189,6 +189,13 @@ function makeEngineOutput(evidence: HistoricalPriceEvidence) {
 }
 
 describe('D-4.7 HistoricalPriceEvidence v1 contract, NP-04 persistence, offline replay & W16 diff', () => {
+  it('blocks creating new Dhan v1 evidence while preserving supported EquiCore v1 evidence', () => {
+    expect(() => embedHistoricalPriceEvidence({}, {
+      sourceIdentity: { source: 'DHAN_D02_OHLCV' },
+    } as unknown as HistoricalPriceEvidence)).toThrow(HistoricalPriceEvidenceError);
+    const equicore = makeEvidence({ close: '2950.00' });
+    expect(embedHistoricalPriceEvidence({}, equicore).historicalPriceEvidence.sourceIdentity.source).toBe('EQUICORE_NSE_EOD');
+  });
   it('validates all 6 mandatory blocks and rejects tampered observationDigest or missing EQUICORE provenance', () => {
     const valid = makeEvidence({ close: '2975.50' });
     expect(validateHistoricalPriceEvidence(valid).observationDigest).toMatch(/^[0-9a-f]{64}$/);

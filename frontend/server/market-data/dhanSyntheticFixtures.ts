@@ -114,8 +114,8 @@ export function syntheticHistoricalResult(options: {
       companyId: 'SYNTHETIC:COMPANY',
       symbol: 'SYNTH',
       interval: '1d',
-      candleStart: `2026-11-0${day}T00:00:00.000Z`,
-      candleEnd: `2026-11-0${day}T23:59:59.999Z`,
+      candleStart: `2026-11-${day}T00:00:00.000Z`,
+      candleEnd: `2026-11-${day}T23:59:59.999Z`,
       open: 100 + index,
       high: 101 + index,
       low: 99 + index,
@@ -159,6 +159,7 @@ export type SyntheticScenario =
   | 'PROVIDER_FAILURE'
   | 'HISTORICAL_SUCCESS'
   | 'HISTORICAL_EMPTY'
+  | 'HISTORICAL_FRESHNESS_FAILURE'
   | 'TRANSPORT_UNAVAILABLE'
   | 'TRANSPORT_TIMEOUT'
   | 'TRANSPORT_UNAUTHENTICATED'
@@ -353,6 +354,9 @@ export function syntheticBehaviourFor(
         body: { ok: true, result: syntheticHistoricalResult({ candleCount: 0 }) },
       };
 
+    case 'HISTORICAL_FRESHNESS_FAILURE':
+      return { kind: 'RESPOND', status: 200, body: { ok: true, result: syntheticHistoricalResult() } };
+
     case 'TRANSPORT_UNAVAILABLE':
       return { kind: 'CLOSE' };
 
@@ -533,6 +537,7 @@ export function syntheticBehaviourForRoute(
   // the data routes: IPD's freshness endpoint has its own contract, and a data-route
   // scenario must not make the freshness endpoint answer with a quote envelope.
   if (route === 'freshness') {
+    if (scenario === 'HISTORICAL_FRESHNESS_FAILURE') return { kind: 'CLOSE' };
     if (scenario.startsWith('FRESHNESS_')) {
       return syntheticBehaviourFor(scenario);
     }
