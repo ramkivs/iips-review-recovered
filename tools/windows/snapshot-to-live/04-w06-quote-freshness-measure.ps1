@@ -117,6 +117,23 @@ param(
   # identity, no retry, no coalescing, no refresh. 'boundary-respected' still asserts calls == 2 x resolved.
   [ValidateRange(0, 1000)][int]$IdentitiesPerWindow = 20,
   [ValidateRange(0, 600000)][int]$RateLimitMs = 60000,
+  # --- PRE-SPEND BUDGET (added 2026-12-11) ---------------------------------------------------
+  # Measured, not modelled. STL-04-W06-20261211T092952Z paced at 20 identities / 60000 ms (40 vendor
+  # calls per window) for 65 identities across 4 windows, and the vendor STILL refused 35 of 65 rows
+  # with RATE_LIMITED: contacts 1-28 were served, contacts 29-65 were refused. So the allowance is not
+  # a sliding 60-per-60s window that a calendar-minute pacing can stay inside; refusing from the 29th
+  # contact within a single run means the run's contact budget is shorter than the population.
+  #
+  # Worse, a refusal is not free: it consumes the allowance it was refused on. Issuing all 65 while
+  # being throttled leaves nothing for a later attempt in the same window. Refusals are therefore
+  # treated as diagnostic on the FIRST one and not repeated: once -MaxRefusedQuotes consecutive
+  # refusals are observed, the remaining identities are recorded as NOT ATTEMPTED - with zero calls -
+  # rather than being sent to be refused. The boundary check still proves calls == 2 x ATTEMPTED, and
+  # the shortfall is stated as a throttle verdict.
+  #
+  # This changes WHEN the run stops, never how many calls a measured row makes: still one quote and
+  # one freshness per attempted identity, no retry, no coalescing, no refresh.
+  [ValidateRange(0, 1000)][int]$MaxRefusedQuotes = 3,
   [ValidateRange(30, 900)][int]$TimeoutSeconds = 300
 )
 
@@ -131,6 +148,9 @@ $ctx = $null
 $captureResolved = $null
 $captureSelection = 'NONE'
 $captureRev = $null
+# stated in the downstream note: what this run actually measured (assigned once the rows are known;
+# never read before assignment - the 2026-12-10 null-fields lesson)
+$measuredNote = ''
 
 try {
   $root = Test-StlPathWritable -Path $EvidenceRoot
@@ -384,6 +404,12 @@ try {
         $callsMade = 0
         $pacer = [pscustomobject]@{ SentInWindow = 0; WindowStartUtc = [datetime]::UtcNow; WindowsUsed = 0; WaitedMs = 0 }
         $excludedCount = 0
+        # pre-spend budget state: how many consecutive refusals we have accepted, and whether the
+        # refusal budget is spent (after which remaining identities are recorded with zero calls)
+        $refusedConsecutive = 0
+        $budgetSpent = $false
+        $notAttemptedCount = 0
+        $throttleVerdict = 'NOT_OBSERVED'
         foreach ($item in $items) {
           if ($null -eq $item) { continue }
           $itemSource = '' + $item.source
@@ -453,7 +479,15 @@ try {
             identityReason = $identityReason
             listingId = $listingId
           }
-          if ($identityResolved) {
+          if ($identityResolved -and $budgetSpent) {
+            # The refusal budget is spent: this identity is NOT attempted, so it costs zero calls.
+            # It is recorded distinctly, never as "no observation exists" - nothing was asked.
+            $notAttemptedCount = $notAttemptedCount + 1
+            $entry.calls = @()
+            $entry.category = 'NOT_ATTEMPTED_THROTTLED'
+            Add-StlCheck -Id ('not-attempted-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': not attempted - the vendor refused ' + $refusedConsecutive + ' consecutive quote calls earlier in this run, so this row was NOT sent (zero data calls). Its category is NOT_ATTEMPTED_THROTTLED, which is not the same fact as COVERAGE_UNKNOWN (no observation exists).') -Checks $checks
+          }
+          elseif ($identityResolved) {
             # ---- PACING (2026-12-11) ------------------------------------------------------------
             # STILL exactly ONE quote + ONE freshness per resolved identity. The consumption
             # boundary (W-29) is unchanged; what changes is when those calls are issued.
@@ -539,6 +573,26 @@ try {
             if (-not $map.ContainsKey($verdict)) { $entry.category = 'COVERAGE_UNKNOWN' }
             Add-StlCheck -Id ('obs-' + $rowId) -Ok ($q.Status -ge 200 -and $q.Status -lt 600 -and $f.Status -ge 200) `
               -Detail ('row ' + $rowId + ' securityId present: quote -> ' + $q.Status + $(if ($quoteErrCode -ne '') { ' (' + $quoteErrCode + ')' } else { '' }) + ', freshness -> ' + $f.Status + ' verdict=' + $verdict + ' (one call each, no retry)') -Checks $checks
+            # ---- REFUSAL BUDGET (2026-12-11) ---------------------------------------------------
+            # RATE_LIMITED is the vendor refusing on rate, not a data fact. Tolerate a few (so a single
+            # transient refusal is visible in the package), then stop SPENDING: a refusal consumes the
+            # allowance it was refused on, so continuing to issue refused calls makes the next attempt
+            # harder rather than easier. Once the budget is spent, remaining identities are recorded
+            # with zero calls as NOT_ATTEMPTED_THROTTLED.
+            if ($quoteErrCode -eq 'RATE_LIMITED') {
+              $refusedConsecutive = $refusedConsecutive + 1
+              if ($throttleVerdict -eq 'NOT_OBSERVED') { $throttleVerdict = 'RATE_LIMITED' }
+              if ($MaxRefusedQuotes -gt 0 -and $refusedConsecutive -ge $MaxRefusedQuotes) {
+                $budgetSpent = $true
+                $diagnostics.Add('refusal budget spent at row ' + $rowId + ': ' + $refusedConsecutive +
+                  ' consecutive RATE_LIMITED refusals (vendor allowance is exhausted for this run). ' +
+                  'The remaining identities are recorded as NOT_ATTEMPTED_THROTTLED with zero calls, ' +
+                  'not sent to be refused. No retry was performed and no row was re-requested.')
+              }
+            }
+            elseif ($q.Status -eq 200) {
+              $refusedConsecutive = 0
+            }
           }
           if (-not $identityResolved) {
             Add-StlCheck -Id ('no-call-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': unresolved (state=' + $itemState + ') -> zero data calls') -Checks $checks
@@ -599,9 +653,16 @@ try {
         # as null in STL-04-W06-20261210T111300Z for exactly that reason; the checks and the PASS
         # verdict were unaffected, the evidence record was not.)
         $resolvedRows = @($rows | Where-Object { $_.identityResolved -eq $true })
+        $attemptedRows = @($resolvedRows | Where-Object { $_.category -ne 'NOT_ATTEMPTED_THROTTLED' })
         $inScopeRows = $rows.Count
         $resolvedInScope = $resolvedRows.Count
+        # IDENTITY coverage and MEASUREMENT coverage are two facts. Identity coverage is whether the
+        # served roster resolves each in-scope holding; measurement coverage is whether the run
+        # obtained an answer for each. STL-04-W06-20261211T092952Z had 65/65 identities and 28/65
+        # measurements - the identity check alone would have called that complete.
         $coverageApplicable = ($inScopeRows -gt 0) -and ($resolvedInScope -eq $inScopeRows)
+        $measurementApplicable = ($inScopeRows -gt 0) -and ($attemptedRows.Count -eq $inScopeRows)
+        $measuredNote = $attemptedRows.Count.ToString() + ' of ' + $inScopeRows + ' in-scope positions (' + $(if ($measurementApplicable) { 'COMPLETE' } else { 'PARTIAL - the remainder are stated per row as NOT_ATTEMPTED_THROTTLED or COVERAGE_UNKNOWN with their quoteErrorCode' }) + '), throttle verdict ' + $throttleVerdict
         $coverageDetail = 'in-scope rows=' + $inScopeRows + '; identity-resolved=' + $resolvedInScope +
           '; served rosterVersion=' + $(if ($servedRosterVersion -ne '') { $servedRosterVersion } else { '(absent)' }) +
           '; served listingMapVersion=' + $(if ($servedListingMapVersion -ne '') { $servedListingMapVersion } else { '(absent)' }) +
@@ -644,7 +705,7 @@ try {
           if (-not $quoteErrorCounts.Contains($k)) { $quoteErrorCounts[$k] = 0 }
           $quoteErrorCounts[$k] = $quoteErrorCounts[$k] + 1
         }
-        $outcomeDetail = 'rows=' + $inScopeRows + '; categories: ' + (($outcomeCounts.Keys | ForEach-Object { '' + $_ + '=' + $outcomeCounts[$_] }) -join ', ') +
+        $outcomeDetail = 'rows=' + $inScopeRows + '; measured=' + $attemptedRows.Count + '; not attempted=' + $notAttemptedCount + '; categories: ' + (($outcomeCounts.Keys | ForEach-Object { '' + $_ + '=' + $outcomeCounts[$_] }) -join ', ') +
           '; quote outcomes: ' + (($quoteErrorCounts.Keys | ForEach-Object { '' + $_ + '=' + $quoteErrorCounts[$_] }) -join ', ')
         Add-StlCheck -Id 'quote-outcome-counts' -Ok $true -Detail $outcomeDetail -Checks $checks
         $notConfiguredRows = 0
@@ -671,13 +732,19 @@ try {
           rows = $rows
           routeResolvedIdentities = @($rows | Where-Object { $_.identityResolved -eq $true }).Count
           identityCoverageApplicable = $coverageApplicable
+          measurementApplicable = $measurementApplicable
           inScopeRows = $inScopeRows
           identityResolvedInScope = $resolvedInScope
           excludedOutOfScope = $excludedCount
           totalDataCalls = $callsMade
           coverageOutcomeCounts = $outcomeCounts
           quoteOutcomeCounts = $quoteErrorCounts
-          coverageOutcomeNote = 'coverageOutcomeCounts is the measured mix of this run, NOT a coverage ratio: COVERAGE_UNKNOWN means no observation was served and the per-row quoteErrorCode in rows[] says why.'
+          measurementApplicable = $measurementApplicable
+          identitiesAttempted = $attemptedRows.Count
+          identitiesNotAttemptedThrottled = $notAttemptedCount
+          throttleVerdict = $throttleVerdict
+          maxRefusedQuotes = $MaxRefusedQuotes
+          coverageOutcomeNote = 'coverageOutcomeCounts is the measured mix of this run, NOT a coverage ratio: COVERAGE_UNKNOWN means no observation was served and the per-row quoteErrorCode in rows[] says why; NOT_ATTEMPTED_THROTTLED means the call was deliberately NOT made.'
           servedIdentityDataset = $servedIdentityDataset
           boundary = 'one POST /api/dhan/quotes + one GET /api/dhan/freshness per resolved identity; none for unresolved; no retry/refresh'
           capture = [pscustomobject]@{
@@ -724,9 +791,22 @@ try {
         }
         Write-StlUtf8NoBom -Path (Join-Path $ctx.packageDir 'output\w06-capture-binding.json') -Text ($bindingDoc | ConvertTo-Json -Depth 6)
         Add-StlCheck -Id 'capture-binding-recorded' -Ok ($null -ne $captureResolved) -Detail ('output\w06-capture-binding.json records capture ' + $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '(none)' }) + '; exact capture contents never read (path + digest only)') -Checks $checks
-        Add-StlCheck -Id 'boundary-respected' -Ok ($callsMade -eq ($resolvedRows.Count * 2)) `
-          -Detail ('resolved identities=' + $resolvedRows.Count + '; data calls made=' + $callsMade + ' (must equal 2 x resolved); pacing: ' + $(if ($IdentitiesPerWindow -gt 0 -and $RateLimitMs -gt 0) { ('' + $IdentitiesPerWindow + ' identities (' + ($IdentitiesPerWindow * 2) + ' vendor calls) per ' + $RateLimitMs + 'ms window, windows used=' + $pacer.WindowsUsed + ', total wait=' + $pacer.WaitedMs + 'ms') } else { 'DISABLED (-IdentitiesPerWindow 0) - burst, vendor may throttle' })) -Checks $checks
+        Add-StlCheck -Id 'boundary-respected' -Ok ($callsMade -eq ($attemptedRows.Count * 2)) `
+          -Detail ('resolved identities=' + $resolvedRows.Count + '; attempted=' + $attemptedRows.Count + ' (NOT_ATTEMPTED_THROTTLED=' + $notAttemptedCount + ', zero calls each); data calls made=' + $callsMade + ' (must equal 2 x attempted); pacing: ' + $(if ($IdentitiesPerWindow -gt 0 -and $RateLimitMs -gt 0) { ('' + $IdentitiesPerWindow + ' identities (' + ($IdentitiesPerWindow * 2) + ' vendor calls) per ' + $RateLimitMs + 'ms window, windows used=' + $pacer.WindowsUsed + ', total wait=' + $pacer.WaitedMs + 'ms') } else { 'DISABLED (-IdentitiesPerWindow 0) - burst, vendor may throttle' })) -Checks $checks
         Add-StlCheck -Id 'rows-recorded' -Ok ($rows.Count -gt 0) -Detail ('rows measured=' + $rows.Count) -Checks $checks
+        # The throttle is a MEASURED OUTCOME, stated as such. This is not a verdict: a throttled row is
+        # not a measurement defect, and this check never fails the run. It exists so that a partial
+        # run cannot be read as a complete one without the reader being told.
+        Add-StlCheck -Id 'throttle-outcome' -Ok $true `
+          -Detail ('throttle verdict=' + $throttleVerdict + '; quote calls refused RATE_LIMITED=' + $(if ($quoteErrorCounts.Contains('RATE_LIMITED')) { $quoteErrorCounts['RATE_LIMITED'] } else { 0 }) + '; identities not attempted=' + $notAttemptedCount + ' (refusal budget -MaxRefusedQuotes=' + $MaxRefusedQuotes + '; a refusal consumes the allowance it was refused on, so refused calls are not repeated). This run measured ' + $attemptedRows.Count + ' of ' + $resolvedRows.Count + ' resolved identities.') -Checks $checks
+
+        # MEASUREMENT coverage is stated in the package but is NOT a verdict condition. A throttled run
+        # is an honest partial measurement, not a defect; converting it to BLOCKED/FAIL would blame the
+        # measurement for the vendor's allowance and would contradict the owner's stance that verdicts
+        # may honestly be UNKNOWN. What must never happen is a partial run being read as complete
+        # without being told - which 'throttle-outcome' and 'quote-outcome-counts' now prevent.
+        Add-StlCheck -Id 'measurement-applicable' -Ok $true `
+          -Detail ('measured ' + $attemptedRows.Count + ' of ' + $inScopeRows + ' in-scope positions this run (' + $(if ($measurementApplicable) { 'COMPLETE' } else { 'PARTIAL - the remaining rows are stated as NOT_ATTEMPTED_THROTTLED or COVERAGE_UNKNOWN with their quoteErrorCode' }) + '). This is a stated fact, not a verdict.') -Checks $checks
 
         $allOk = $true
         $nonCoverageFailures = New-Object System.Collections.Generic.List[string]
@@ -769,7 +849,7 @@ catch {
 
 if ($null -ne $ctx) {
   $out = Complete-StlExecution -Context $ctx -Result $result -Checks $checks -Diagnostics $diagnostics `
-    -DownstreamNote ('PASS supplies the actual observations that step 08 (W13) consumes via stl-host-verify.ts (readers injected from output/observations - no live calls there), feeds W12 methodology evaluation (step 05 dependency), and re-assesses W06 decision B. Verdicts may honestly be STALE/UNAVAILABLE/UNKNOWN. Capture bound: ' + $captureSelection + ' / ' + $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '(unresolved)' }) + ' (revision ' + $(if ($null -ne $captureRev) { $captureRev.Revision } else { '?' }) + '); the same-run binding record is output/w06-capture-binding.json.') `
+    -DownstreamNote ('Measured this run: ' + $(if ($measuredNote -ne '') { $measuredNote } else { '(no rows measured)' }) + '. PASS supplies the actual observations that step 08 (W13) consumes via stl-host-verify.ts (readers injected from output/observations - no live calls there), feeds W12 methodology evaluation (step 05 dependency), and re-assesses W06 decision B. Verdicts may honestly be STALE/UNAVAILABLE/UNKNOWN. Capture bound: ' + $captureSelection + ' / ' + $(if ($null -ne $captureResolved) { $captureResolved.CaptureDirName } else { '(unresolved)' }) + ' (revision ' + $(if ($null -ne $captureRev) { $captureRev.Revision } else { '?' }) + '); the same-run binding record is output/w06-capture-binding.json.') `
     -ResumeRequirement 'IPD market-data daemon on 127.0.0.1:8791 + the three IIPS_MARKET_DATA_* settings present-and-nonempty in the managed startup environment (startup-loaded operator window; no env-file inspection) + healthy IRR API + identities route 200. Without the daemon this step stays BLOCKED and W13 actual valuation stays blocked (synthetic-only).'
   Write-Output $out
 }

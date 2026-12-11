@@ -7,7 +7,7 @@
 
     Invoke-Pester .\STL-SCRIPTS-W06.Tests.ps1
 
-  Twenty-five static W06 contract tests, all derived from the actual W06 script source. This file is
+  Twenty-six static W06 contract tests, all derived from the actual W06 script source. This file is
   a Pester TEST file (*.Tests.ps1): the package discovery in STL-SCRIPTS.Tests.ps1 classifies
   every *.Tests.ps1 as NON-EXECUTABLE, so this file is never scanned by the executable rules
   (R1-R11) and the 17-executable guard count is unchanged by adding it.
@@ -42,7 +42,7 @@
   `Where-Object { $null -ne $_ }` before any member access, so blank lines cannot throw.
 #>
 
-Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (25 static tests)' {
+Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (26 static tests)' {
 
   It 'W06-1: the W06 script parses with ZERO errors via the real PowerShell parser' {
     $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
@@ -123,7 +123,7 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (25 static tests
     }
     $text | Should -Match '''/api/dhan/quotes''' -Because 'exactly one POST /api/dhan/quotes per resolved identity stays'
     $text | Should -Match '/api/dhan/freshness\?domain=D01_QUOTES' -Because 'exactly one GET /api/dhan/freshness per resolved identity stays'
-    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$resolvedRows\.Count \* 2\)' -Because 'the boundary check (calls == 2 x resolved) stays'
+    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$attemptedRows\.Count \* 2\)' -Because 'the boundary check (calls == 2 x resolved) stays'
     $text | Should -Match 'IDENTITY_UNRESOLVED' -Because 'unresolved identities still get zero data calls'
     $text | Should -Match 'w06-observation-summary\.json' -Because 'the summary evidence capture stays'
     foreach ($st in @('INCONCLUSIVE', 'BLOCKED', 'PASS', 'FAIL')) {
@@ -376,7 +376,7 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (25 static tests
     $text | Should -Match 'DISABLED \(-IdentitiesPerWindow 0\)' -Because 'disabling pacing must be visible, never silent'
 
     # THE POINT: per-identity call count is unchanged. Pacing must not add a retry or a loop.
-    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$resolvedRows\.Count \* 2\)'
+    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$attemptedRows\.Count \* 2\)'
     $text | Should -Not -Match '\$retry' -Because 'a retry would raise the call count above 2 x resolved'
     $text | Should -Not -Match 'for \(\$attempt' -Because 'no attempt loop may be introduced around a call'
   }
@@ -556,11 +556,48 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (25 static tests
     $text | Should -Match "\$notConfiguredRows = \[int\]\$quoteErrorCounts\['NOT_CONFIGURED'\]"
 
     # POLICY UNCHANGED: the quote boundary, the call count and the honest-UNKNOWN stance are untouched
-    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$resolvedRows\.Count \* 2\)'
+    $text | Should -Match 'boundary-respected.*\$callsMade -eq \(\$attemptedRows\.Count \* 2\)'
     $text | Should -Not -Match '\$retry'
     $text | Should -Not -Match 'for \(\$attempt'
     # the per-row check remains a status/answer check, deliberately: changing it to a success check
     # would convert a vendor throttle into a failed measurement, which the owner's stance forbids.
     $text | Should -Match '\$q\.Status -ge 200 -and \$q\.Status -lt 600' -Because 'an answered call is still a recorded call, whatever the answer was'
+  }
+
+  It 'W06-27: a throttled run STOPS SPENDING the allowance instead of sending 37 rows to be refused' {
+    # STL-04-W06-20261211T092952Z paced at 20 identities / 60000 ms - four windows, 149091 ms of
+    # waiting - and the vendor STILL refused 35 of 65 rows: the first 28 contacts were served, the
+    # 29th-65th were refused. So calendar-minute pacing cannot stay inside a per-run contact budget.
+    # Worse, a refusal consumes the allowance it was refused on, so each refused call made the next
+    # attempt harder: 130 calls spent to obtain 28 answers is 4.6 calls per answer.
+    #
+    # The fix is a pre-spend budget, not a retry: after -MaxRefusedQuotes consecutive refusals the
+    # remaining identities are recorded with ZERO calls as NOT_ATTEMPTED_THROTTLED.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+
+    $text | Should -Match '\[ValidateRange\(0, 1000\)\]\[int\]\$MaxRefusedQuotes = 3' -Because 'the budget is a parameter with a small default'
+    $text | Should -Match '\$refusedConsecutive' -Because 'consecutive refusals are counted'
+    $text | Should -Match '\$budgetSpent = \$true' -Because 'the budget must actually stop the run'
+    $text | Should -Match 'NOT_ATTEMPTED_THROTTLED' -Because 'a skipped row is its own category, never COVERAGE_UNKNOWN'
+    $text | Should -Match "Add-StlCheck -Id \('not-attempted-' \+ \$rowId\)" -Because 'each skipped row states zero calls were made'
+    $text | Should -Match 'elseif \(\$q\.Status -eq 200\)' -Because 'a served quote resets the streak - only CONSECUTIVE refusals spend the budget'
+    $text | Should -Match '\$refusedConsecutive = 0'
+
+    # the boundary is now calls == 2 x ATTEMPTED, and the skipped rows are not attempted rows
+    $text | Should -Match '\$attemptedRows = @\(\$resolvedRows \| Where-Object \{ \$_\.category -ne ''NOT_ATTEMPTED_THROTTLED'' \}\)'
+    $text | Should -Match '\$callsMade -eq \(\$attemptedRows\.Count \* 2\)'
+    $text | Should -Not -Match '\$callsMade -eq \(\$resolvedRows\.Count \* 2\)' -Because 'a skipped row must not be counted as two calls'
+
+    # a refusal is never repeated and a row is never re-requested
+    $text | Should -Not -Match '\$retry'
+    $text | Should -Not -Match 'for \(\$attempt'
+    $text | Should -Match 'No retry was performed and no row was re-requested'
+
+    # the outcome is stated, and stating it is NOT a verdict
+    $text | Should -Match "Add-StlCheck -Id 'throttle-outcome' -Ok \`$true" -Because 'a throttle is a measured outcome, not a failure'
+    $text | Should -Match "Add-StlCheck -Id 'measurement-applicable' -Ok \`$true" -Because 'measurement coverage is stated, not turned into a verdict'
+    $text | Should -Match 'measurementApplicable = \$measurementApplicable' -Because 'it is serialised into the summary'
+    $text | Should -Match 'identitiesNotAttemptedThrottled = \$notAttemptedCount'
   }
 }
