@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `PORTFOLIO-VALUATION-SCREEN-2026-12-11` |
-| **Revision** | **R7** — 2026-12-11 (UTC). B9b/B9c test specification completed. See the revision log below. |
+| **Revision** | **R8** — 2026-12-11 (UTC). Instrumentation corrected; ring-retention precondition added. See the revision log below. |
 | **Date** | 2026-12-11 (UTC) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
 | **Branch** | `arena/89059f91-iips-review-recovered`, based on `c57fc3f9` |
@@ -20,6 +20,7 @@
 | **R5** | 2026-12-11 | Splits A19 's B9 into **B9a** (no fabricated per-identity success — a batch failure may not be back-filled from a prior read or from `stored.currentPrice`), **B9b** (no cross-batch contamination — a failed batch leaves no state that alters the next), and **B9c** (failure not sticky across reads). No other change. |
 | **R6** | 2026-12-11 | Adds **§8.4.5** specifying how B9b and B9c are tested: freeze the clock, the `rng` jitter source and id minting; compare the canonical response **and** observable state (cache contents, coalescer `pendingCount`). Confirms from source that `DhanRequestCoalescer` deletes its key in `.finally()` and that `withBoundedRetry` caches nothing on failure — both now **asserted, not assumed**. Renumbers the throttling subsection to §8.4.6. |
 | **R7** | 2026-12-11 | Completes the B9b/B9c test specification: each run gets **independently constructed** clock/rng/id-minter instances from the same seed (a shared stateful generator would differ despite equivalent behaviour); B9b is defined as comparing **the subsequent read after a failed batch** against the same read in a clean control run; `pendingCount` is asserted with no concurrent request in flight; and dispatch is proven from IPD's W24 ring via `WORK_START` vs `WORK_JOIN` vs `CACHE_HIT`, since `pendingCount === 0` cannot distinguish a join from a fresh execution. |
+| **R8** | 2026-12-11 | **Corrects the instrumentation claim.** R7 said `WORK_START` proves dispatch; it proves only work-item creation — a work item can be created and blocked at the limiter. The ladder is now explicit: `ATTEMPT_START` proves an attempt was *initiated* (emitted only on cache miss, immediately before `orchestrator.refresh`), but the limiter is consulted *inside* `refresh`, so only `ATTEMPT_START` + a non-rate-limited `ATTEMPT_END` establishes vendor transport. `WORK_JOIN` is read as coalescer joining only. `CACHE_HIT` is accepted only with a genuine prior success and its provenance. Adds the **ring-retention precondition** — the ring is bounded and evicting, so silence is not proof; `evictedCount`, `resetCount`, `nextSequence` and id-based correlation must be checked, and an inconclusive observation fails as inconclusive. |
 
 **What R2 does not do:** it does not resolve contradictory evidence. Where two records disagree, both are carried and marked (see §8.6 and §13).
 | **Requested by** | The owner, 2026-12-11: a daily-use screen that opens on the whole portfolio with market value, per-position freshness, weights, sector grouping, gain/loss against stored cost, and a total that is explicitly labelled partial when any active position is unvalued. |
@@ -63,7 +64,7 @@ One screen, reachable from global navigation, that answers "what is my portfolio
 | **A16** | **Rate-limit safety is evidenced, not assumed.** The system counts *attempted*, *served*, *refused* and *not-attempted* identities separately and never presents an unverified cap as a capacity. Proven by test against the boundary, and by the Phase 4 measurement — see §8.6. |
 | **A17** | **Valuation status, quote outcome and execution status are three separate fields**, drawn from three separate closed vocabularies, and no UI copy collapses them into one word — see §12. |
 | **A18** | **(R3) Per-identity evidence survives batching.** Any batched quote or freshness path establishes PE1–PE6 (§8.4.3) independently for every requested identity. If it cannot, batching is not adopted. |
-| **A19** | **(R5) Partial failure cannot contaminate a sibling, and batch failure cannot fabricate or persist.** Every one of the nine batch-integrity cases in §8.4.4 (B1–B9) preserves correct attribution for every **unaffected** holding. A batch-level failure degrades to N explicit per-identity absences — never one error standing for all, **never** a fabricated success (B9a), **never** state that alters the next batch (B9b), and **never** failure that sticks across reads (B9c). |
+| **A19** | **(R5) Partial failure cannot contaminate a sibling, and batch failure cannot fabricate or persist.** Every one of the nine batch-integrity cases in §8.4.4 (B1–B9) preserves correct attribution for every **unaffected** holding. A batch-level failure degrades to N explicit per-identity absences — never one error standing for all, **never** a fabricated success (B9a), **never** state that alters the next batch (B9b), and **never** failure that sticks across reads (B9c). B9c's evidence is read from a **bounded, evicting** diagnostic ring, so conclusion from silence requires `evictedCount`/`resetCount` unchanged and id-based correlation (§8.4.5). |
 
 ### 1.3 Non-goals (explicit)
 
@@ -715,7 +716,7 @@ The failure mode that makes batching dangerous is **contamination**: one identit
 |---|---|---|
 | **B9a** | **No fabricated success.** A batch-level failure must not synthesise a plausible per-entry result from a *prior* successful read, a stored `currentPrice`, or a default. | Each affected identity is `UNAVAILABLE` with the batch failure as its reason. A stale-but-real prior observation may be reported **only** as `NOT_VALUED_STALE` with its own `asOf` (§7.2 P2), never dressed as a fresh success. `stored.currentPrice` is **never** promoted to `ltp`. |
 | **B9b** | **No cross-batch contamination.** A failed batch must not leave state that alters the next batch: no cached failure, no poisoned coalescer key, no carried-over partial array, no "last error" applied to subsequent identities. | The next batch is evaluated from scratch. The test compares **the read following the failure** against **that same read in a clean control run**, with clock/rng/id-minters freshly constructed per run from one seed; it compares the canonical response, the observable state, and that the next read dispatched (§8.4.5). |
-| **B9c** | **Failure is not sticky across reads.** A batch-level failure in one read must not mark identities as permanently unavailable, nor suppress retry on the next read beyond IPD's own cache semantics. **The 900 s window governs *fresh successes*; a failed attempt is not a cached failure and must not become a persistent one.** | The next read re-asks normally; only the 900 s cache window (§8.1, CC3) governs whether it **pays**. Failure state is never persisted in IRR. Coalescer drain is asserted, not assumed — see §8.4.5. |
+| **B9c** | **Failure is not sticky across reads.** A batch-level failure in one read must not mark identities as permanently unavailable, nor suppress retry on the next read beyond IPD's own cache semantics. **The 900 s window governs *fresh successes*; a failed attempt is not a cached failure and must not become a persistent one.** | The next read re-asks normally; only the 900 s cache window (§8.1, CC3) governs whether it **pays**. Proven from the W24 ring at the `WORK_START` rung minimum and `ATTEMPT_START` + non-rate-limited `ATTEMPT_END` at the strong rung — **after** establishing no eviction, no reset and id-based correlation (§8.4.5). Silencer is never treated as proof. |
 
 B9a is the sharpest of the three: the cheapest way to make a failed batch "look fine" is to fill it from the stored portfolio value, which would silently convert a broker-stored fact from commit time into an apparent market observation. That is precisely the confusion `G2` and H1 exist to prevent.
 
@@ -748,15 +749,44 @@ The rule is therefore: construct the clock, the `rng` and the id minters **per r
 
 **Assert state in isolation.** `pendingCount` is process-wide. An unrelated concurrent request would make it non-zero and fail the test for an unrelated reason, so the assertion must run with no other request in flight — a serialized test, or one holding the transport to a single in-flight read.
 
-**Prove the next read dispatched — this is the decisive assertion.** "Did not join a settled promise" cannot be established from `pendingCount` alone, because a join and a fresh execution both leave `pendingCount === 0` once settled. The evidence is in IPD's own W24 diagnostic ring, which IRR already reads via `readIpdTraceEventsForAction` (`quoteConsumptionBoundary.ts:1058`):
+**Prove the next read attempted — and be precise about what the ring proves.**
 
-| Observed event for the next read's `actionId` | Meaning | Verdict |
+The decisive assertion cannot rest on `pendingCount`, because a join and a fresh execution both settle to zero. It must rest on IPD's W24 ring, which IRR already reads via `readIpdTraceEventsForAction` (`quoteConsumptionBoundary.ts:1058`). But each event proves a different thing, and conflating them would overstate the evidence:
+
+| Ring event | What it actually proves | What it does **not** prove |
 |---|---|---|
-| **`WORK_START`** | a work item was **created** for this scope | re-executed — correct |
-| **`WORK_JOIN`** | the request joined an **existing** work item (`dhan_market_data_service.js:985`) | joined — **B9c violated** |
-| **`CACHE_HIT` with no `ATTEMPT_START`** | served from a populated cache | acceptable *only* if the cache entry is a genuine prior success with its own `asOf`; a cache hit against a **failed** attempt is a violation |
+| `REQUEST_ADMITTED` | the request entered the service | nothing about work or transport |
+| `WORK_START` (`:998`, `:1378`) | a **work item was created** for this scope | **not** vendor dispatch. A work item can be created and then blocked at the limiter |
+| `WORK_JOIN` (`:985`) | the request **joined an existing work item** | that the work was new |
+| `CACHE_HIT` | served from a populated cache entry | that any attempt occurred |
+| `ATTEMPT_START` (`:1066`) | an **attempt was initiated** — emitted only when `cache.peek(...).entry` is `undefined`, immediately before `orchestrator.refresh([scope])` | **still not transport.** The limiter (`operational_controls.js:334`) is consulted *inside* `refresh`, after this event |
+| `ATTEMPT_END` | how that attempt concluded — `outcome` plus `failureCategory` | — |
 
-The ring also makes the negative case provable: if the next read produces no `WORK_START` and no `ATTEMPT_START`, it never dispatched, and the test fails regardless of what the response contained. That is stronger than comparing outputs, because a reused poisoned result could otherwise return a well-formed response and pass.
+**The precise ladder, and the assertion that follows:**
+
+| Observed for the next read | Conclusion |
+|---|---|
+| `WORK_JOIN` | joined existing work → **B9c violated** |
+| no `WORK_START` and no `WORK_JOIN` | no work item was created → never dispatched → **test fails** |
+| `WORK_START`, no `ATTEMPT_START` before `ACTION_END` | work created but no attempt → nothing was tried → **inconclusive, test fails** |
+| `ATTEMPT_START` + `ATTEMPT_END` with `failureCategory: RATE_LIMITED` | the attempt was **refused before transport** — correct behaviour if the budget is exhausted, but it is **not** evidence of a fresh vendor call |
+| `ATTEMPT_START` + `ATTEMPT_END` with `outcome: SUCCESS` (no failure category) | an actual vendor round-trip completed → **re-executed, correct** |
+| `CACHE_HIT` with no `ATTEMPT_START` | acceptable **only** if the entry is a genuine prior success with its own `asOf` and `provenance.lineageHash`; a hit against a **failed** attempt is a violation |
+
+So `ATTEMPT_START` alone is necessary but not sufficient: it precedes the limiter, so it cannot distinguish "called the vendor" from "was refused at the budget". **Only `ATTEMPT_START` paired with a non-rate-limited `ATTEMPT_END` establishes vendor transport.** For B9c's purpose — proving the read did not join a settled promise or reuse a poisoned result — `WORK_START` is the required minimum and `ATTEMPT_START` is the stronger form; the test should assert the stronger form and report which rung it reached.
+
+**Ring retention, overflow and correlation — a precondition, not an afterthought.**
+
+The ring is **bounded** (1,024 events for IPD, 512 for IRR) with **oldest-eviction** (`dhan_diagnostic_ring.js:20-23, 238`). Therefore **the absence of an event is not proof that nothing happened** — it may have been evicted. Any test that reads silence as non-dispatch must first establish the silence is meaningful:
+
+| Precondition | How it is checked |
+|---|---|
+| No eviction during the observation window | Capture `ring.getStats()` before and after; require `evictedCount` unchanged (`:275`) |
+| No test-driven reset | Require `resetCount` unchanged — `clearForTest()` bumps it |
+| The events are in range | Bound reads with `sinceSequence`; `nextSequence` must have advanced by at least the count of events the run should have produced |
+| Correlation is by id, not by order | Match on `actionId` + `workId` + `attemptId` (all lowercase UUIDv4, validated on ingest at `:147-151`). **Never** infer correlation from array position or adjacency |
+
+If `evictedCount` increased, if `resetCount` changed, or if `nextSequence` did not advance as expected, the observation is **inconclusive** and the test must fail as inconclusive rather than pass. `list()` silently returns only the most recent `limit` events when the buffer is fuller than the requested limit (`:262-264`), which is another way a genuine event can be missed without any eviction — so the read must request the full capacity or use `sinceSequence`.
 
 If any of these fail, B9c is violated even though the response happened to look right — which is exactly why the state and dispatch assertions are separate from the output assertion.
 
@@ -1160,7 +1190,13 @@ The review asked that the design keep three things distinct. They have different
 | **All `tryAcquire` sites are quote / historical / probe** | `…/dhan_market_data_service.js:1357, :1737`; `…/dhan_operational_controls.js:334` |
 | **Coalescer deletes its key in `.finally()`** | `…/dhan_operational_controls.js:253-265` |
 | **Failure caches nothing; success writes the cache** | `…/dhan_operational_controls.js:333-350` |
-| **`WORK_START` vs `WORK_JOIN` distinguishes re-execute from join** | `…/dhan_market_data_service.js:985, :998`; ring event kinds `…/dhan_diagnostic_ring.js:50-51` |
+| **`WORK_START` = work-item creation; `WORK_JOIN` = coalescer join** | `…/dhan_market_data_service.js:985, :998, :1378`; event kinds `…/dhan_diagnostic_ring.js:50-51` |
+| **`ATTEMPT_START` emitted only on cache miss, before `orchestrator.refresh`** | `…/dhan_market_data_service.js:1057-1080` |
+| **Limiter is consulted inside `refresh`, after `ATTEMPT_START`** | `…/dhan_operational_controls.js:334` |
+| **Ring is bounded 1024 (IPD) / 512 (IRR), oldest-evicting** | `…/dhan_diagnostic_ring.js:20-23, 238` |
+| **Ring exposes `evictedCount`, `resetCount`, `nextSequence`** | `…/dhan_diagnostic_ring.js:269-277` |
+| **Ring `list()` truncates to the newest `limit` without eviction** | `…/dhan_diagnostic_ring.js:253-265` |
+| **Correlation ids are lowercase UUIDv4, validated on ingest** | `…/dhan_diagnostic_ring.js:147-151` |
 | **IRR already reads the IPD trace ring per action** | `frontend/server/market-data/quoteConsumptionBoundary.ts:1058` |
 
 ## Appendix B — Closed vocabularies the screen must not extend
