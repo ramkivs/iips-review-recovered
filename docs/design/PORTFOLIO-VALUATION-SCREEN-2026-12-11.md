@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Document ID** | `PORTFOLIO-VALUATION-SCREEN-2026-12-11` |
-| **Revision** | **R6** — 2026-12-11 (UTC). B9b/B9c made deterministically testable. See the revision log below. |
+| **Revision** | **R7** — 2026-12-11 (UTC). B9b/B9c test specification completed. See the revision log below. |
 | **Date** | 2026-12-11 (UTC) |
 | **Repository** | `ramkivs/iips-review-recovered` (IRR) |
 | **Branch** | `arena/89059f91-iips-review-recovered`, based on `c57fc3f9` |
@@ -19,6 +19,7 @@
 | **R4** | 2026-12-11 | Expands A19 from positional misalignment to the full **nine-case batch-integrity matrix** (B1–B9: missing, duplicate, unexpected, partial, malformed, freshness-absent, out-of-order, short, batch-level) in §8.4.4. Audits every occurrence of "vendor call" and "400" to confirm no text calls all 400 requests vendor calls; annotates the one quoted runbook figure whose own wording blurs the distinction. No change to the accounting conclusions of R3. |
 | **R5** | 2026-12-11 | Splits A19 's B9 into **B9a** (no fabricated per-identity success — a batch failure may not be back-filled from a prior read or from `stored.currentPrice`), **B9b** (no cross-batch contamination — a failed batch leaves no state that alters the next), and **B9c** (failure not sticky across reads). No other change. |
 | **R6** | 2026-12-11 | Adds **§8.4.5** specifying how B9b and B9c are tested: freeze the clock, the `rng` jitter source and id minting; compare the canonical response **and** observable state (cache contents, coalescer `pendingCount`). Confirms from source that `DhanRequestCoalescer` deletes its key in `.finally()` and that `withBoundedRetry` caches nothing on failure — both now **asserted, not assumed**. Renumbers the throttling subsection to §8.4.6. |
+| **R7** | 2026-12-11 | Completes the B9b/B9c test specification: each run gets **independently constructed** clock/rng/id-minter instances from the same seed (a shared stateful generator would differ despite equivalent behaviour); B9b is defined as comparing **the subsequent read after a failed batch** against the same read in a clean control run; `pendingCount` is asserted with no concurrent request in flight; and dispatch is proven from IPD's W24 ring via `WORK_START` vs `WORK_JOIN` vs `CACHE_HIT`, since `pendingCount === 0` cannot distinguish a join from a fresh execution. |
 
 **What R2 does not do:** it does not resolve contradictory evidence. Where two records disagree, both are carried and marked (see §8.6 and §13).
 | **Requested by** | The owner, 2026-12-11: a daily-use screen that opens on the whole portfolio with market value, per-position freshness, weights, sector grouping, gain/loss against stored cost, and a total that is explicitly labelled partial when any active position is unvalued. |
@@ -713,7 +714,7 @@ The failure mode that makes batching dangerous is **contamination**: one identit
 | # | Sub-case | Required behaviour |
 |---|---|---|
 | **B9a** | **No fabricated success.** A batch-level failure must not synthesise a plausible per-entry result from a *prior* successful read, a stored `currentPrice`, or a default. | Each affected identity is `UNAVAILABLE` with the batch failure as its reason. A stale-but-real prior observation may be reported **only** as `NOT_VALUED_STALE` with its own `asOf` (§7.2 P2), never dressed as a fresh success. `stored.currentPrice` is **never** promoted to `ltp`. |
-| **B9b** | **No cross-batch contamination.** A failed batch must not leave state that alters the next batch: no cached failure, no poisoned coalescer key, no carried-over partial array, no "last error" applied to subsequent identities. | The next batch is evaluated from scratch. A test asserts the failed-then-retried batch is **identical** to the same batch run without the preceding failure — on a **frozen clock**, comparing the canonical deterministic response **and** the underlying state (§8.4.5). |
+| **B9b** | **No cross-batch contamination.** A failed batch must not leave state that alters the next batch: no cached failure, no poisoned coalescer key, no carried-over partial array, no "last error" applied to subsequent identities. | The next batch is evaluated from scratch. The test compares **the read following the failure** against **that same read in a clean control run**, with clock/rng/id-minters freshly constructed per run from one seed; it compares the canonical response, the observable state, and that the next read dispatched (§8.4.5). |
 | **B9c** | **Failure is not sticky across reads.** A batch-level failure in one read must not mark identities as permanently unavailable, nor suppress retry on the next read beyond IPD's own cache semantics. **The 900 s window governs *fresh successes*; a failed attempt is not a cached failure and must not become a persistent one.** | The next read re-asks normally; only the 900 s cache window (§8.1, CC3) governs whether it **pays**. Failure state is never persisted in IRR. Coalescer drain is asserted, not assumed — see §8.4.5. |
 
 B9a is the sharpest of the three: the cheapest way to make a failed batch "look fine" is to fill it from the stored portfolio value, which would silently convert a broker-stored fact from commit time into an apparent market observation. That is precisely the confusion `G2` and H1 exist to prevent.
@@ -724,7 +725,7 @@ B9a is the sharpest of the three: the cheapest way to make a failed batch "look 
 
 A "byte-identical" assertion is only meaningful if nothing else can move. Two specifications, because the reviewer's point is that a naive comparison would fail for the wrong reason and pass for the wrong reason.
 
-**Freeze everything that is not the system under test.** Before comparing two batch runs, the test must pin:
+**Freeze everything that is not the system under test, and reset each source independently per run.** Before comparing two batch runs, the test must pin:
 
 | Input | Why |
 |---|---|
@@ -732,18 +733,32 @@ A "byte-identical" assertion is only meaningful if nothing else can move. Two sp
 | The random source (`rng`) | `withBoundedRetry` applies jitter (`operational_controls.js:284-291`), so retry timing is nondeterministic unless injected. |
 | Any id minting (`actionId`, `workId`, `attemptId`) | W24 trace ids are minted per call (`createIrrActionContext`, `generateWorkId`) and would otherwise differ on every run. |
 
-Given those pins, compare **two things**:
+**Each run gets its own freshly-constructed instances, not a re-seeded shared one.** This is the failure mode a naive test hits: a *stateful* id generator or counter object constructed once and used for both the control run and the failure-path run will emit different ids on the second run even though behaviour is identical, and the comparison fails for a reason that has nothing to do with contamination.
 
-1. **The canonical response** — every field the screen consumes, including per-row `valuation.status`, `quote.outcome`, `execution.status`, `observation.asOf` and `provenance.lineageHash`. Not a subset, and not `JSON.stringify` of a structure whose key order is unstable.
+The rule is therefore: construct the clock, the `rng` and the id minters **per run**, from the same fixed seed. Two separate harness instances, seeded identically. Given that, compare **three things**:
+
+1. **The canonical response of the *subsequent read*** — this is the point of B9b. The comparison is *not* the failed batch against a clean batch. It is **the next read after a failed batch** against **the same next read in a clean control run that never saw a failure**. That is the only comparison that tests cross-batch contamination rather than batch output. Every field the screen consumes is compared, including per-row `valuation.status`, `quote.outcome`, `execution.status`, `observation.asOf` and `provenance.lineageHash`. Not a subset, and not `JSON.stringify` of a structure whose key order is unstable.
 2. **The underlying state, where observable** — IPD's cache contents for the touched keys, and the coalescer's `pendingCount`. State comparison is what turns "the output looked the same" into "nothing was left behind".
+3. **That the next read actually dispatched** — the decisive proof (see below).
 
-**The coalescer, specifically.** `DhanRequestCoalescer.run` deletes its key in a `.finally()` (`operational_controls.js:253-265`), so a settled failure should already leave no entry. That is a property to **assert, not to assume**:
+**The coalescer, specifically.** `DhanRequestCoalescer.run` deletes its key in a `.finally()` (`operational_controls.js:253-265`), so a settled failure should already leave no entry. That is a property to **assert, not to assume** — and these must remain **tests**, never guarantees inferred from implementation structure, because a future refactor to that class would silently break B9c while every derived argument still reads as sound.
 
 - after a batch-level failure, `pendingCount === 0`;
-- a subsequent read **re-executes** the fetch rather than joining a settled promise;
 - `withBoundedRetry` returns its failure and **caches nothing** — the cache is written only on success (`operational_controls.js:333-350`), and a prior valid observation is preserved rather than replaced.
 
-If any of these fail, B9c is violated even though the response happened to look right — which is exactly why the state assertion is separate from the output assertion.
+**Assert state in isolation.** `pendingCount` is process-wide. An unrelated concurrent request would make it non-zero and fail the test for an unrelated reason, so the assertion must run with no other request in flight — a serialized test, or one holding the transport to a single in-flight read.
+
+**Prove the next read dispatched — this is the decisive assertion.** "Did not join a settled promise" cannot be established from `pendingCount` alone, because a join and a fresh execution both leave `pendingCount === 0` once settled. The evidence is in IPD's own W24 diagnostic ring, which IRR already reads via `readIpdTraceEventsForAction` (`quoteConsumptionBoundary.ts:1058`):
+
+| Observed event for the next read's `actionId` | Meaning | Verdict |
+|---|---|---|
+| **`WORK_START`** | a work item was **created** for this scope | re-executed — correct |
+| **`WORK_JOIN`** | the request joined an **existing** work item (`dhan_market_data_service.js:985`) | joined — **B9c violated** |
+| **`CACHE_HIT` with no `ATTEMPT_START`** | served from a populated cache | acceptable *only* if the cache entry is a genuine prior success with its own `asOf`; a cache hit against a **failed** attempt is a violation |
+
+The ring also makes the negative case provable: if the next read produces no `WORK_START` and no `ATTEMPT_START`, it never dispatched, and the test fails regardless of what the response contained. That is stronger than comparing outputs, because a reused poisoned result could otherwise return a well-formed response and pass.
+
+If any of these fail, B9c is violated even though the response happened to look right — which is exactly why the state and dispatch assertions are separate from the output assertion.
 
 #### 8.4.6 Fewer requests does not mean no throttling
 
@@ -1143,6 +1158,10 @@ The review asked that the design keep three things distinct. They have different
 | **D02 freshness accepts domain alone** (contrast: D01 cannot) | `…/dhan_market_data_http.js:311-315` |
 | **`getFreshness` is cache-peek only — no `tryAcquire`, no fetch** | `…/dhan_market_data_service.js:1178-1262` |
 | **All `tryAcquire` sites are quote / historical / probe** | `…/dhan_market_data_service.js:1357, :1737`; `…/dhan_operational_controls.js:334` |
+| **Coalescer deletes its key in `.finally()`** | `…/dhan_operational_controls.js:253-265` |
+| **Failure caches nothing; success writes the cache** | `…/dhan_operational_controls.js:333-350` |
+| **`WORK_START` vs `WORK_JOIN` distinguishes re-execute from join** | `…/dhan_market_data_service.js:985, :998`; ring event kinds `…/dhan_diagnostic_ring.js:50-51` |
+| **IRR already reads the IPD trace ring per action** | `frontend/server/market-data/quoteConsumptionBoundary.ts:1058` |
 
 ## Appendix B — Closed vocabularies the screen must not extend
 
