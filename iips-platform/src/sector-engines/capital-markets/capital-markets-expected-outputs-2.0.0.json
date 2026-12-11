@@ -1,0 +1,86 @@
+{
+  "basis": "Authoritative capital-markets v2.0.0 expected outputs (IES-008 v2.0 + PA-B4-NA-02).",
+  "version": "2.0.0",
+  "expected": [
+    {
+      "firmId": "CM-001",
+      "subSegment": "asset-management",
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 82.5,
+        "profitability": 78,
+        "franchise": 82.5,
+        "operating-efficiency": 90
+      },
+      "compositeScore": 84.6,
+      "verdict": "Strong Buy",
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "confidence": 0.8
+    },
+    {
+      "firmId": "CM-002",
+      "subSegment": "brokerage",
+      "pillars": {
+        "earnings-quality": 70,
+        "growth": 60,
+        "profitability": 69,
+        "franchise": 75,
+        "operating-efficiency": 75
+      },
+      "compositeScore": 69.5,
+      "verdict": "Accumulate",
+      "notApplicableFields": ["CM-002"],
+      "omittedPillars": [],
+      "confidence": 0.8
+    },
+    {
+      "firmId": "CM-003",
+      "subSegment": "investment-banking",
+      "pillars": {
+        "earnings-quality": 40,
+        "growth": 90,
+        "profitability": 69,
+        "franchise": 90,
+        "operating-efficiency": 75
+      },
+      "compositeScore": 71,
+      "verdict": "Buy",
+      "notApplicableFields": ["CM-002"],
+      "omittedPillars": [],
+      "confidence": 0.8
+    },
+    {
+      "firmId": "CM-004",
+      "subSegment": "infrastructure",
+      "pillars": {
+        "earnings-quality": 90,
+        "growth": 90,
+        "profitability": 78,
+        "franchise": 90,
+        "operating-efficiency": 90
+      },
+      "compositeScore": 87.6,
+      "verdict": "Strong Buy",
+      "notApplicableFields": ["CM-002"],
+      "omittedPillars": [],
+      "confidence": 0.8
+    },
+    {
+      "firmId": "CM-005",
+      "subSegment": "brokerage",
+      "pillars": {
+        "earnings-quality": 40,
+        "growth": 40,
+        "profitability": 45,
+        "franchise": 65,
+        "operating-efficiency": 35
+      },
+      "compositeScore": 45.2,
+      "verdict": "Watch",
+      "notApplicableFields": ["CM-002"],
+      "omittedPillars": [],
+      "confidence": 0.8
+    }
+  ]
+}

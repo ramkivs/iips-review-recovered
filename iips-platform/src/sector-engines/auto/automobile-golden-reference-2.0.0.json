@@ -1,0 +1,76 @@
+{
+  "dataset": "automobile-golden-reference-2.0.0",
+  "standard": "IES-017",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "contractVersion": "IES-017 v2.0 (PA-B4-CAL-055 AU-002 % utilization + PA-B4-NA-01 AU-001 NA on supplier; Option-A left-to-right)",
+  "purpose": "Authoritative v2.0.0 golden reference inputs for Automobile Sector Engine.",
+  "providers": [
+    {
+      "id": "AU-001",
+      "name": "Auto OEM Leader (PA055 Pct Utilization 86%)",
+      "subSegment": "oem",
+      "AU-001": 125000,
+      "AU-002": 86,
+      "AU-003": 22,
+      "AU-004": 18,
+      "AU-005": 45,
+      "AU-006": 9.5,
+      "AU-007": 14,
+      "AU-008": 1.8
+    },
+    {
+      "id": "AU-002",
+      "name": "OEM Moderate Utilization 75%",
+      "subSegment": "oem",
+      "AU-001": 80000,
+      "AU-002": 75,
+      "AU-003": 12,
+      "AU-004": 12,
+      "AU-005": 25,
+      "AU-006": 6,
+      "AU-007": 10,
+      "AU-008": 2.0
+    },
+    {
+      "id": "AU-003",
+      "name": "Auto Component Supplier (PA-B4-NA-01 AU-001 NA)",
+      "subSegment": "supplier",
+      "notApplicableFields": ["AU-001"],
+      "AU-002": 88,
+      "AU-003": 18,
+      "AU-004": 18,
+      "AU-005": 40,
+      "AU-006": 7.5,
+      "AU-007": 12,
+      "AU-008": 1.8
+    },
+    {
+      "id": "AU-004",
+      "name": "Leverage Stressed Auto",
+      "subSegment": "oem",
+      "AU-001": 40000,
+      "AU-002": 52,
+      "AU-003": 1,
+      "AU-004": 5,
+      "AU-005": 15,
+      "AU-006": 2,
+      "AU-007": 6,
+      "AU-008": 6.0
+    },
+    {
+      "id": "AU-005",
+      "name": "Recall Governance",
+      "subSegment": "oem",
+      "AU-001": 125000,
+      "AU-002": 82,
+      "AU-003": 22,
+      "AU-004": 18,
+      "AU-005": 45,
+      "AU-006": 9.5,
+      "AU-007": 14,
+      "AU-008": 1.8,
+      "governance": true
+    }
+  ]
+}

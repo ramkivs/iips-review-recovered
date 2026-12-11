@@ -1,0 +1,126 @@
+{
+  "basis": "Authoritative materials-metals v2.0.0 expected outputs (IES-020 v2.0 + PA-B4-CAL-059 + PA-B4-NA-10).",
+  "standard": "IES-020",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "contractVersion": "IES-020 v2.0",
+  "expected": [
+    {
+      "providerId": "MM-001",
+      "subsegment": "steel",
+      "archetype": "integrated",
+      "composite": 78.1,
+      "verdict": "Buy",
+      "pillars": {
+        "quality": 74.9,
+        "growth": 82.45,
+        "risk": 85.47,
+        "profitability": 74.9,
+        "capitalEfficiency": 74.9,
+        "valuation": 74.9
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "MM-002",
+      "subsegment": "cement",
+      "archetype": "producer",
+      "composite": 90.3,
+      "verdict": "Strong Buy",
+      "pillars": {
+        "quality": 90,
+        "growth": 90,
+        "risk": 90,
+        "profitability": 90,
+        "capitalEfficiency": 90,
+        "valuation": 74.9
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "MM-003",
+      "subsegment": "aluminium",
+      "archetype": "processor",
+      "composite": 78.7,
+      "verdict": "Buy",
+      "pillars": {
+        "quality": 74.9,
+        "growth": 82.45,
+        "risk": 85.47,
+        "profitability": 74.9,
+        "capitalEfficiency": 74.9,
+        "valuation": 74.9
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "MM-004",
+      "subsegment": "diversified",
+      "archetype": "hybrid",
+      "composite": 80.8,
+      "verdict": "Strong Buy",
+      "pillars": {
+        "quality": 74.9,
+        "growth": 90,
+        "risk": 85.47,
+        "profitability": 82.45,
+        "capitalEfficiency": 74.9,
+        "valuation": 74.9
+      },
+      "overrides": [],
+      "notApplicableFields": ["MM-002"],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "MM-005",
+      "subsegment": "steel",
+      "archetype": "integrated",
+      "composite": 78.1,
+      "verdict": "Buy",
+      "pillars": {
+        "quality": 74.9,
+        "growth": 82.45,
+        "risk": 85.47,
+        "profitability": 74.9,
+        "capitalEfficiency": 74.9,
+        "valuation": 74.9
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "warnings": [
+        "plausibility-warning: MM-002=600000 kt exceeds 500000 kt (verify kt unit normalization)"
+      ],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "MM-006",
+      "subsegment": "steel",
+      "archetype": "integrated",
+      "composite": 73.9,
+      "verdict": "Avoid",
+      "pillars": {
+        "quality": 74.9,
+        "growth": 82.45,
+        "risk": 64.47,
+        "profitability": 74.9,
+        "capitalEfficiency": 74.9,
+        "valuation": 74.9
+      },
+      "overrides": ["governance-failure"],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "basis": "Authoritative insurance v2.0.0 expected outputs (IES-007 v2.0 + PA-B4-NA-05/06).",
+  "version": "2.0.0",
+  "expected": [
+    {
+      "insurerId": "IN-001",
+      "subSegment": "life-insurance",
+      "pillars": { "underwriting": 72.2, "solvency": 75, "growth": 72.5, "persistency": 75, "profitability": 66 },
+      "compositeScore": 72.3,
+      "verdict": "Buy",
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "confidence": 0.8
+    },
+    {
+      "insurerId": "IN-002",
+      "subSegment": "general-insurance",
+      "pillars": { "underwriting": 56.6, "solvency": 90, "growth": null, "persistency": 60, "profitability": 60 },
+      "compositeScore": 66.2,
+      "verdict": "Accumulate",
+      "notApplicableFields": ["IM-003", "IM-004"],
+      "omittedPillars": ["growth"],
+      "confidence": 0.8
+    },
+    {
+      "insurerId": "IN-003",
+      "subSegment": "health-insurance",
+      "pillars": { "underwriting": 51, "solvency": 75, "growth": null, "persistency": 75, "profitability": 66 },
+      "compositeScore": 64.3,
+      "verdict": "Accumulate",
+      "notApplicableFields": ["IM-003", "IM-004"],
+      "omittedPillars": ["growth"],
+      "confidence": 0.8
+    },
+    {
+      "insurerId": "IN-004",
+      "subSegment": "life",
+      "pillars": { "underwriting": 82.8, "solvency": 90, "growth": 90, "persistency": 90, "profitability": 72 },
+      "compositeScore": 85.1,
+      "verdict": "Strong Buy",
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "confidence": 0.8
+    },
+    {
+      "insurerId": "IN-005",
+      "subSegment": "life",
+      "pillars": { "underwriting": 21.8, "solvency": 40, "growth": 32.5, "persistency": 40, "profitability": 52 },
+      "compositeScore": 34.8,
+      "verdict": "Avoid",
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "confidence": 0.8
+    }
+  ]
+}

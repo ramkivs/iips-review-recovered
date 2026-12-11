@@ -1,0 +1,554 @@
+{
+  "consistency": {
+    "instruments": [
+      "PA-W11-SCORE-01"
+    ],
+    "laddersMatchEmitted": true,
+    "oneInstrument": true,
+    "oneRatifier": true,
+    "ratifiers": [
+      "Principal / Program Authority (Ramki)"
+    ],
+    "thresholdRulings": [
+      "HM-R1",
+      "CM-R4",
+      "HC-R3"
+    ]
+  },
+  "date": "2026-12-04",
+  "digest": "e7fbbaf485dc55c1582edb48e1044ef2a635868d31b76c33c2ae7bd92f2920a4",
+  "engines": [
+    {
+      "calibrationFile": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        30,
+        35,
+        40,
+        55,
+        60,
+        75,
+        90
+      ],
+      "engineClass": "HospitalityScoreEngineV3",
+      "engineId": "sector.hospitality",
+      "families": [
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "debtEbitda"
+          ],
+          "metricId": "HM-003-leverage",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            2,
+            3.5,
+            5
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "occupancy"
+          ],
+          "metricId": "HM-005-occupancy",
+          "scores": [
+            35,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            60,
+            70,
+            80
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "revpar"
+          ],
+          "metricId": "HM-007-revpar",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            3000,
+            5000,
+            8000
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "gopMargin"
+          ],
+          "metricId": "HM-008-gop",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            25,
+            35
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "revparGrowth"
+          ],
+          "metricId": "HM-009-revpar-growth",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            3,
+            8,
+            15
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "feeMix"
+          ],
+          "metricId": "HM-010-fee-mix",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            30,
+            50
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ebitdaMargin"
+          ],
+          "metricId": "HM-011-ebitda-margin",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            15,
+            25,
+            35
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "roic"
+          ],
+          "metricId": "HM-012-roic",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            6,
+            10,
+            15
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "W11-DB Batch 5 methodology implementation — PA 014 (EBITDA margin), PA 017 (ROIC), owner-approved 2026-12-04",
+        "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new, so no new score value is invented. Ratified under PA-W11-SCORE-01 (W11-DD / HM-R1); certification still requires the W11 verification gate and an owner pin.",
+        "certified": false,
+        "deviations": [
+          "HM-011-ebitda-margin replaces the v1.0.0 ebitdaMargin x 2 read against HM-008-gop: the input is banded once, undoubled",
+          "HM-012-roic replaces the v1.0.0 roic x 2 read against HM-009-revpar-growth: a return measure is no longer banded with a growth table"
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified"
+      },
+      "ratification": {
+        "declaration": "W11-DD / HM-R1: HM-011-ebitda-margin (15 / 25 / 35) and HM-012-roic (6 / 10 / 15) ratified",
+        "instrument": "PA-W11-SCORE-01",
+        "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+        "ratifiedAt": "2026-12-04",
+        "ratifiedScores": [
+          30,
+          35,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+        "thresholdRulings": [
+          "HM-R1"
+        ],
+        "workItem": "W11-DD"
+      },
+      "ratifiedScores": [
+        30,
+        35,
+        40,
+        55,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "calibrationFile": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ],
+      "engineClass": "ConsumerScoreEngineV3",
+      "engineId": "sector.consumer",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "ebitdaMargin"
+          ],
+          "metricId": "CM-001-ebitda-margin",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            15,
+            25
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "revenueGrowth"
+          ],
+          "metricId": "CM-002-revenue-growth",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            2,
+            5,
+            10
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "debtEbitda"
+          ],
+          "metricId": "CM-003-leverage",
+          "scores": [
+            30,
+            55,
+            75,
+            90
+          ],
+          "thresholds": [
+            1.5,
+            2.5,
+            3.5
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "roic"
+          ],
+          "metricId": "CM-005-roic",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            8,
+            14,
+            22
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "priceContribution"
+          ],
+          "metricId": "CM-006-pricing-power",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            30,
+            50,
+            70
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "brandLoyalty"
+          ],
+          "metricId": "CM-007-brand-loyalty",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            40,
+            60,
+            80
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "marginResilience"
+          ],
+          "metricId": "CM-008-margin-resilience",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            0.4,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "peRatio"
+          ],
+          "metricId": "CM-009-valuation",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            12,
+            20,
+            32
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "W11-DB Batch 5 methodology implementation — PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
+        "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new. Ratified under PA-W11-SCORE-01 (W11-DD / CM-R4); certification still requires the W11 verification gate and an owner pin.",
+        "certified": false,
+        "deviations": [
+          "CM-005-roic replaces the v1.0.0 roic read against CM-002-revenue-growth: a return measure is no longer banded with a growth table",
+          "CM-008-margin-resilience keeps its 0.4 / 0.6 / 0.8 thresholds; only the derivation that feeds it is new"
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified"
+      },
+      "ratification": {
+        "declaration": "W11-DD / CM-R4: CM-005-roic (8 / 14 / 22) and CM-008-margin-resilience (0.4 / 0.6 / 0.8) ratified together with the MARGIN_RESILIENCE_INDEX derivation they band",
+        "instrument": "PA-W11-SCORE-01",
+        "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+        "ratifiedAt": "2026-12-04",
+        "ratifiedScores": [
+          30,
+          40,
+          55,
+          60,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+        "thresholdRulings": [
+          "CM-R4"
+        ],
+        "workItem": "W11-DD"
+      },
+      "ratifiedScores": [
+        30,
+        40,
+        55,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "calibrationFile": "iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json",
+      "calibrationVersion": "3.0.0",
+      "emittedScores": [
+        35,
+        40,
+        60,
+        70,
+        75,
+        90
+      ],
+      "engineClass": "HealthcareScoreEngineV3",
+      "engineId": "sector.healthcare",
+      "families": [
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "HC-001"
+          ],
+          "metricId": "HC-001-utilization",
+          "scores": [
+            35,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            60,
+            70,
+            80
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "HC-004"
+          ],
+          "metricId": "HC-004-profitability",
+          "scores": [
+            40,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            10,
+            15,
+            25
+          ]
+        },
+        {
+          "direction": "LOWER_BETTER",
+          "fields": [
+            "HC-007"
+          ],
+          "metricId": "HC-007-efficiency",
+          "scores": [
+            35,
+            60,
+            75,
+            90
+          ],
+          "thresholds": [
+            30,
+            40,
+            50
+          ]
+        },
+        {
+          "direction": "HIGHER_BETTER",
+          "fields": [
+            "HC-012"
+          ],
+          "metricId": "HC-012-revenue-quality",
+          "scores": [
+            40,
+            70,
+            90
+          ],
+          "thresholds": [
+            50,
+            70
+          ]
+        }
+      ],
+      "posture": {
+        "authority": "W11-DB Batch 5 methodology implementation — PA 008 (single read of HC-007), PA 009 (scoped HC-012); calibration declared under W11-DD / HC-R3, owner work order 2026-12-04",
+        "bandScoreBasis": "The 35/40/60/70/75/90 ladder is the sector convention already published in v1.0.0; no score value is new. Thresholds are frozen v1.0.0 constants. Ratified under PA-W11-SCORE-01; certification still requires the W11 verification gate and an owner pin.",
+        "certified": false,
+        "deviations": [
+          "HC-007 is read once, as trade-receivable days, by the efficiency pillar only; it no longer substitutes for HC-012 revenue quality",
+          "a missing pillar is NOT_APPLICABLE and the composite renormalises over what is present, instead of the v1.0.0 neutral defaults (occupancy 75, revenue quality 55, profitability 60, efficiency 60, clinical quality 90)"
+        ],
+        "liveQualificationAllowed": false,
+        "status": "PENDING_VERIFICATION",
+        "supersedes": "nothing: the bands are the frozen v1.0.0 constants, now declared as data instead of inlined in the engine; v1.0.0 remains the live frozen engine and is not modified"
+      },
+      "ratification": {
+        "declaration": "W11-DD / HC-R3: this profile is the healthcare v3.0.0 calibration declaration that W11-DC AC-08 found missing",
+        "instrument": "PA-W11-SCORE-01",
+        "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+        "ratifiedAt": "2026-12-04",
+        "ratifiedScores": [
+          35,
+          40,
+          60,
+          70,
+          75,
+          90
+        ],
+        "ratifier": "Principal / Program Authority (Ramki)",
+        "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+        "thresholdRulings": [
+          "HC-R3"
+        ],
+        "workItem": "W11-DD"
+      },
+      "ratifiedScores": [
+        35,
+        40,
+        60,
+        70,
+        75,
+        90
+      ]
+    }
+  ],
+  "instrument": "PA-W11-SCORE-01",
+  "ratifier": "Principal / Program Authority (Ramki)",
+  "workItem": "W11-DD"
+}

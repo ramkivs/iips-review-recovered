@@ -1,0 +1,310 @@
+#!/usr/bin/env tsx
+/**
+ * W11-DD — consolidated ratification checker.
+ *
+ * The `W11-DD` tranche ratified five decisions: `W-R3` (A13 Stage 2 pins), `W-R6` (score ratifier),
+ * `HM-R1`, `CM-R4` (band ladders) and `HC-R3` (healthcare calibration). This script checks that the
+ * repository still *is* what the decision document says it is:
+ *
+ *   1. all four artifacts rebuild to their published digests (no stale evidence);
+ *   2. the acceptance evidence is 33 / 33 / 0 / 0 with `AC-11` on every engine;
+ *   3. the manifest is Revision 2, Stage 2, nine entries, and every entry's `sha256` matches the file on
+ *      disk while every blob matches the A13 guard's pin table and the git index;
+ *   4. one instrument, one ratifier, and every ratified ladder equals the set its engine can emit;
+ *   5. the healthcare identity proof still reports zero divergences;
+ *   6. the posture did not move: no certification, no registry entry, no release;
+ *   7. the governance prose exists and cites these digests, and the superseded `W11-C` snapshot is intact.
+ *
+ * Ratification only: this script reads and compares, it changes nothing.
+ */
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import {
+  buildAcceptanceEvidence,
+  buildPinManifestCurrentV10,
+  buildScoreLadder,
+  stableStringify,
+  SCORE_INSTRUMENT,
+  SUPERSEDED_EVIDENCE,
+  SUPERSEDED_PIN_MANIFEST,
+} from './lib/w11dcEvidence';
+
+const ROOT = resolve(__dirname, '../..');
+const ARTIFACTS = 'docs/integration/artifacts/w11-dd-2026-12-04';
+const EVIDENCE = `${ARTIFACTS}/v3-acceptance-evidence.json`;
+const MANIFEST = `${ARTIFACTS}/v3-a13-pin-manifest-rev2.json`;
+const LADDER = `${ARTIFACTS}/ratified-score-ladder.json`;
+const VALIDATION = `${ARTIFACTS}/validation-evidence.json`;
+/* Revision 3 generation (PA-W11-DK-01 / W11-DL) is now FROZEN: W11-DO superseded it and it is
+ * asserted by digest, never rebuilt. The live generation is Revision 5. */
+const ARTIFACTS_V3 = 'docs/integration/artifacts/w11-dl-2026-12-07';
+const EVIDENCE_V3 = `${ARTIFACTS_V3}/v3-acceptance-evidence-rev3.json`;
+const MANIFEST_V3 = `${ARTIFACTS_V3}/v3-a13-pin-manifest-rev3.json`;
+const LADDER_V3 = `${ARTIFACTS_V3}/ratified-score-ladder-rev3.json`;
+const VALIDATION_V3 = `${ARTIFACTS_V3}/validation-evidence-rev3.json`;
+/* Revision 4 generation (W11-DO / G-3.Materials) — FROZEN, superseded by Revision 5. */
+const ARTIFACTS_V4 = 'docs/integration/artifacts/w11-do-2026-12-08';
+const MANIFEST_V4 = `${ARTIFACTS_V4}/v3-a13-pin-manifest-rev4.json`;
+const REV3_MANIFEST_DIGEST = 'e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b';
+const REV4_MANIFEST_DIGEST = 'd55d7faf47be28cab2a7a81a24004beae30c91a9000054c115f8a0744b9888b9';
+/* Revision 5 generation (W11-DS / G-3.Capital-Markets) — the live basis. */
+const ARTIFACTS_V5 = 'docs/integration/artifacts/w11-ds-2026-12-08';
+const EVIDENCE_V5 = `${ARTIFACTS_V5}/v3-acceptance-evidence-rev5.json`;
+const MANIFEST_V5_FROZEN = `${ARTIFACTS_V5}/v3-a13-pin-manifest-rev5.json`;
+const MANIFEST_V6 = 'docs/integration/artifacts/w11-ed-2026-12-08/v3-a13-pin-manifest-rev6.json';
+const MANIFEST_V7 = 'docs/integration/artifacts/w11-em-2026-12-08/v3-a13-pin-manifest-rev7.json';
+const MANIFEST_V8 = 'docs/integration/artifacts/w11-en-2026-12-08/v3-a13-pin-manifest-rev8.json';
+const MANIFEST_V10 = 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json';
+const LADDER_V5 = `${ARTIFACTS_V5}/ratified-score-ladder-rev5.json`;
+const VALIDATION_V5 = `${ARTIFACTS_V5}/validation-evidence-rev5.json`;
+const DECISION = 'docs/integration/W11-DD-CONSOLIDATED-GOVERNANCE-RATIFICATION-2026-12-04.md';
+const TRACKER = 'IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md';
+const A13_TEST = 'iips-platform/tests/regression/np12-n4-screen-producer.test.ts';
+const PHASE_A = 'iips-platform/tests/investment/phase-a-band-free-mappings.test.ts';
+const REGISTRY = 'iips-platform/src/integration/EngineRegistry.ts';
+const CALIBRATIONS = [
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
+  'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json',
+];
+
+const failures: string[] = [];
+const passes: string[] = [];
+function check(name: string, ok: boolean, detail = ''): void {
+  if (ok) passes.push(name);
+  else failures.push(`${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8');
+const sha256 = (path: string): string => createHash('sha256').update(readFileSync(resolve(ROOT, path))).digest('hex');
+
+/* 1. Artifacts are current ---------------------------------------------------- */
+/*
+ * The Revision 2 generation in `w11-dd-2026-12-04/` is FROZEN at the digests W11-DD
+ * ratified. It is not rebuilt: `W11-DL` changed the consumer engine and calibration, so a
+ * rebuild would rewrite ratified evidence. Instead the frozen digests are asserted against
+ * the values of record, and the live rebuild is checked against the Revision 3 generation.
+ */
+const REV2_EVIDENCE_DIGEST = '41fedd6f678a510c7c3903153c4e2aab51bae95bfea9ef1761a01fda026bf447';
+const REV2_MANIFEST_DIGEST = '78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807';
+const REV2_LADDER_DIGEST = 'ff00abf254dcf3aab11b8cfd594c9d73d809e7f5b4ac381fe9f51786917fc8d3';
+const REV2_VALIDATION_DIGEST = '32e79cef9943bdb6cfc170bd3320da7a87d25fa0bc16a3cfcdae6a91c880b656';
+
+const frozenEvidence = JSON.parse(read(EVIDENCE));
+const frozenManifest = JSON.parse(read(MANIFEST));
+check('Revision 2 acceptance evidence is frozen at its ratified digest', frozenEvidence.digest === REV2_EVIDENCE_DIGEST);
+check('Revision 2 pin manifest is frozen at its ratified digest', frozenManifest.digest === REV2_MANIFEST_DIGEST);
+check('Revision 2 score ladder is frozen at its ratified digest', JSON.parse(read(LADDER)).digest === REV2_LADDER_DIGEST);
+check('Revision 2 validation evidence is frozen at its ratified digest', JSON.parse(read(VALIDATION)).digest === REV2_VALIDATION_DIGEST);
+
+/* Revision 3 is now ALSO frozen: W11-DO superseded it. Assert the digest of record, never rebuild. */
+check('Revision 3 pin manifest is frozen at its ratified digest', JSON.parse(read(MANIFEST_V3)).digest === REV3_MANIFEST_DIGEST);
+
+/* Revision 4 is now ALSO frozen: W11-DS superseded it. Assert the digest of record, never rebuild. */
+check('Revision 4 pin manifest is frozen at its recorded digest', JSON.parse(read(MANIFEST_V4)).digest === REV4_MANIFEST_DIGEST);
+
+/* Revision 5 — the live generation (W11-DS / G-3.Capital-Markets). */
+const evidence = JSON.parse(read(EVIDENCE_V5));
+/* The live generation is Revision 10 (PR #699). Revision 5 stays frozen and is read separately wherever a
+ * check is about what W11-DS recorded, not about what is live now. */
+const manifest = JSON.parse(read(MANIFEST_V10));
+const manifestV5Frozen = JSON.parse(read(MANIFEST_V5_FROZEN));
+/* W11-EQ: Revision 7 is a supersession record; Revision 8 is now the frozen one. */
+const manifestV6Frozen = JSON.parse(read(MANIFEST_V6));
+const manifestV7Frozen = JSON.parse(read(MANIFEST_V7));
+const manifestV8Frozen = JSON.parse(read(MANIFEST_V8));
+const manifestV9Frozen = JSON.parse(read('docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json'));
+const ladder = JSON.parse(read(LADDER_V5));
+const validation = JSON.parse(read(VALIDATION_V5));
+
+const freshEvidence = buildAcceptanceEvidence();
+const freshManifest = buildPinManifestCurrentV10();
+const freshLadder = buildScoreLadder();
+/* `buildValidationEvidence` is W11-DD's instrument and names the Revision 5 manifest. W11-ED changes no
+ * validation measurement, so the frozen artifact is asserted as recorded and is NOT rebuilt against the
+ * live Revision 6 manifest — rebuilding would silently re-attribute W11-DD's measurements to W11-ED. */
+const frozenValidation = JSON.parse(read(VALIDATION_V5));
+
+check('Revision 5 acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
+check('Revision 5 acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
+check('Revision 10 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
+check('Revision 10 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
+check('Revision 5 score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
+check('Revision 5 validation evidence retains its recorded digest', validation.digest === frozenValidation.digest, validation.digest);
+check('Revision 5 validation evidence is unchanged from the frozen artifact', stableStringify(validation) === stableStringify(frozenValidation));
+/* Revision 10 supersedes Revision 9; the Revision 8 artifact is frozen and must still name Revision 7. */
+check('Revision 10 manifest supersedes the Revision 9 digest of record',
+  manifest.supersedes?.digest === manifestV9Frozen.digest, manifest.supersedes?.digest);
+check('the frozen Revision 8 artifact still supersedes the Revision 7 digest of record',
+  manifestV8Frozen.supersedes?.digest === manifestV7Frozen.digest, manifestV8Frozen.supersedes?.digest);
+check('the frozen Revision 7 artifact still supersedes the Revision 6 digest of record',
+  manifestV7Frozen.supersedes?.digest === manifestV6Frozen.digest, manifestV7Frozen.supersedes?.digest);
+check('the frozen Revision 6 artifact still supersedes the Revision 5 digest of record',
+  manifestV6Frozen.supersedes?.digest === manifestV5Frozen.digest, manifestV6Frozen.supersedes?.digest);
+check('the frozen Revision 5 artifact still supersedes the Revision 4 digest of record',
+  manifestV5Frozen.supersedes?.digest === REV4_MANIFEST_DIGEST, manifestV5Frozen.supersedes?.digest);
+
+/* 2. Acceptance evidence ------------------------------------------------------ */
+check('three engines evidenced', evidence.engines.length === 3, String(evidence.engines.length));
+check('eleven criteria per engine', evidence.engines.every((engine: any) => engine.criteria.length === 11));
+check('33 criteria in total', evidence.counts.criteria === 33, String(evidence.counts.criteria));
+check('no criterion fails', evidence.counts.fail === 0, String(evidence.counts.fail));
+check('no criterion is open — HC-R3 closed', evidence.counts.open === 0, String(evidence.counts.open));
+check('every criterion passes', evidence.counts.pass === 33, String(evidence.counts.pass));
+check('AC-11 is present on all three engines', evidence.engines.every((engine: any) =>
+  engine.criteria.some((criterion: any) => criterion.id === 'AC-11' && criterion.status === 'PASS')));
+check('healthcare AC-08 passes (the artifact it waited for now exists)', evidence.engines
+  .find((engine: any) => engine.engineId === 'sector.healthcare')
+  ?.criteria.some((criterion: any) => criterion.id === 'AC-08' && criterion.status === 'PASS'));
+check('evidence states it is preparation only', /PREPARATION ONLY/.test(evidence.classification));
+check('five explicit non-claims survive', evidence.nonClaims.length === 5, String(evidence.nonClaims.length));
+
+/* 3. One authority across three engines --------------------------------------- */
+check('one instrument across all engines', evidence.consistency.oneInstrumentAcrossAllEngines === true);
+check('one ratifier across all engines', evidence.consistency.oneRatifierAcrossAllEngines === true);
+check('the instrument is PA-W11-SCORE-01', JSON.stringify(evidence.consistency.instruments) === JSON.stringify([SCORE_INSTRUMENT]));
+check('the three threshold rulings are named', JSON.stringify(evidence.consistency.rulings) === JSON.stringify(['CM-R4', 'HC-R3', 'HM-R1']));
+check('every engine records a ratification', evidence.ratifications.length === 3);
+check('every ladder equals the set its engine emits', ladder.consistency.laddersMatchEmitted === true);
+
+const expectedLadders: Record<string, number[]> = {
+  'sector.hospitality': [30, 35, 40, 55, 60, 75, 90],
+  'sector.consumer': [30, 40, 55, 60, 75, 90],
+  'sector.healthcare': [35, 40, 60, 70, 75, 90],
+};
+for (const [engineId, scores] of Object.entries(expectedLadders)) {
+  const entry = ladder.engines.find((candidate: any) => candidate.engineId === engineId);
+  check(`${engineId}: ratified ladder is the recorded one`, JSON.stringify(entry?.ratifiedScores) === JSON.stringify(scores));
+  check(`${engineId}: emitted set equals the ratified ladder`, JSON.stringify(entry?.emittedScores) === JSON.stringify(scores));
+  check(`${engineId}: ladder carries its thresholds`, (entry?.families?.length ?? 0) > 0);
+}
+
+/* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
+check('manifest is Revision 10', manifest.revision === 10, String(manifest.revision));
+check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
+check('manifest status is ratified', manifest.status === 'CORRECTED — STAGE 2 CONTENT REPAIR', manifest.status);
+check('manifest carries twenty-four entries', manifest.entries.length === 24, String(manifest.entries.length));  // W11-EQ: membership revision, 21 -> 24
+check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
+check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
+
+const index = new Map<string, string>();
+for (const line of execFileSync('git', ['ls-files', '-s'], { cwd: ROOT, encoding: 'utf8' }).split('\n')) {
+  const match = line.match(/^\d+ ([0-9a-f]{40}) \d\t(.+)$/);
+  if (match) index.set(match[2], match[1]);
+}
+
+const a13Source = read(A13_TEST);
+const a13Match = a13Source.match(/A13_W11_A13_V3_MANIFEST_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/);
+const a13Pins: Record<string, string> = {};
+if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
+check('A13 guard pins the Revision 9 manifest (Revision 8 + the 3 W11-EQ insurance files)', Object.keys(a13Pins).length === 24, String(Object.keys(a13Pins).length));
+
+for (const entry of manifest.entries) {
+  check(`${entry.path}: content hash matches the working tree`, sha256(entry.path) === entry.sha256);
+  check(`${entry.path}: blob matches the A13 pin`, index.get(entry.path) === a13Pins[entry.path],
+    `${index.get(entry.path)?.slice(0, 8)} vs ${a13Pins[entry.path]?.slice(0, 8)}`);
+  check(`${entry.path}: was absent at baseline`, entry.statusSinceBaseline === 'A');
+}
+check('manifest path set equals the A13 pin set',
+  JSON.stringify(manifest.entries.map((entry: any) => entry.path).sort()) === JSON.stringify(Object.keys(a13Pins).sort()));
+check('the two healthcare files entered at Revision 2', manifest.entries
+  .filter((entry: any) => entry.path.includes('/healthcare/'))
+  .every((entry: any) => entry.path.endsWith('HealthcareScoreEngineV3.ts') || entry.path.endsWith('HealthcareCalibrationV3.ts') || entry.path.endsWith('healthcare-calibration-3.0.0.json')));
+
+/* 5. Healthcare identity ------------------------------------------------------ */
+check('healthcare identity grid ran', validation.healthcareIdentity.checked >= 24192, String(validation.healthcareIdentity.checked));
+check('healthcare identity has zero divergences', validation.healthcareIdentity.divergences === 0);
+check('healthcare identity asserts IDENTICAL', validation.healthcareIdentity.assertion === 'IDENTICAL');
+check('the frozen validation evidence still names the Revision 5 manifest it was recorded against',
+  validation.manifest.digest === manifestV5Frozen.digest);
+
+/* 6. Posture did not move ------------------------------------------------------ */
+for (const path of CALIBRATIONS) {
+  const calibration = JSON.parse(read(path));
+  check(`${path}: still PENDING_VERIFICATION`, calibration.governance.status === 'PENDING_VERIFICATION', calibration.governance.status);
+  check(`${path}: live qualification still refused`, calibration.governance.liveQualificationAllowed === false);
+  check(`${path}: not certified`, calibration.governance.certified === false);
+  check(`${path}: cites ${SCORE_INSTRUMENT}`, calibration.ratification?.instrument === SCORE_INSTRUMENT, calibration.ratification?.instrument);
+  check(`${path}: ratified on 2026-12-04 by the Principal`, calibration.ratification?.ratifiedAt === '2026-12-04' && /Principal/.test(calibration.ratification?.ratifier ?? ''));
+  check(`${path}: ratified under W11-DD`, calibration.ratification?.workItem === 'W11-DD');
+}
+
+/*
+ * STRONGER, not weaker. `W11-DL` / D-2 adds the v3 registry entries, so the old
+ * `!/V3/.test(registry)` absence assertion can no longer hold. It is replaced by a
+ * positive posture assertion: the entries must EXIST, all be PENDING_VERIFICATION, and
+ * all be non-routable. Deleting the check instead would be a regression dressed as a
+ * ratification; this replacement proves strictly more than the original did.
+ */
+const registry = read(REGISTRY);
+check('the registry defines the v3 entry type', /interface EngineRegistryEntryV3\b/.test(registry));
+check('the registry holds exactly three v3 entries', (registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length === 3,
+  String((registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length));
+/* Count only *entry fields* (indented object properties), not prose in doc comments. */
+const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
+check('all eleven registry entries are PENDING_VERIFICATION (8 v2 + 3 v3)', pendingFieldCount === 11, `${pendingFieldCount}`);
+check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 3);
+check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 11);
+check('the registry still holds zero CERTIFIED v3 entries', !/verificationStatus: 'CERTIFIED'/.test(registry));
+check('the v3 gate is PA-W11-VER-01, not a Batch 4 gate', (registry.match(/verificationGate: 'PA-W11-VER-01',/g) ?? []).length === 3);
+check('D-1 is applied: an unrecognised version throws rather than falling through',
+  /unrecognised engine version/.test(registry));
+check('no certification constant was added', !existsSync(resolve(ROOT, 'iips-platform/src/sector-engines/CERTIFIED_ENGINES_V3.ts')));
+
+/* 7. The superseded snapshot is intact, not overwritten ------------------------ */
+check('the W11-C evidence snapshot is still frozen', JSON.parse(read(SUPERSEDED_EVIDENCE.path)).digest === SUPERSEDED_EVIDENCE.digest);
+check('the W11-C Stage-1 manifest is still frozen', JSON.parse(read(SUPERSEDED_PIN_MANIFEST.path)).digest === SUPERSEDED_PIN_MANIFEST.digest);
+
+/* 8. Prose --------------------------------------------------------------------- */
+const decision = read(DECISION);
+check('the consolidated decision document exists', decision.length > 4000, `${decision.length} chars`);
+for (const ruling of ['W-R3', 'W-R6', 'HM-R1', 'CM-R4', 'HC-R3']) {
+  check(`the decision document records ${ruling}`, decision.includes(ruling));
+}
+check('the decision document distinguishes ratification from certification', /ratification ≠ certification|Ratification of a score|ratification is not certification/i.test(decision));
+check('the W11-DD decision document carries its own Revision 2 artifact digests', [REV2_EVIDENCE_DIGEST, REV2_MANIFEST_DIGEST, REV2_LADDER_DIGEST, REV2_VALIDATION_DIGEST]
+  .every((digest: string) => decision.includes(digest)));
+check('the decision document states the readiness verdict is unchanged', /NOT READY FOR CERTIFICATION/.test(decision));
+check('the decision document names the six remaining requirements', ['W-R1', 'W-R2', 'W-R4', 'W-R5', 'HM-R2', 'CM-R1', 'CM-R2', 'CM-R3', 'HC-R1', 'HC-R2'].every((id) => decision.includes(id)));
+
+const tracker = read(TRACKER);
+check('the tracker carries §16.445', /^## 16\.445 /m.test(tracker));
+const entry445 = tracker.slice(tracker.indexOf('## 16.445 '), tracker.lastIndexOf('Next free line:'));
+check('the tracker entry records the five decisions', ['W-R3', 'W-R6', 'HM-R1', 'CM-R4', 'HC-R3'].every((ruling) => entry445.includes(ruling)));
+check('the tracker §16.445 entry cites the Revision 2 manifest digest', entry445.includes(REV2_MANIFEST_DIGEST));
+check('the tracker next free line advanced past §16.445', /Next free line: §16\.(44[6-9]|4[5-9]\d|[5-9]\d\d)\./.test(tracker));
+check('the tracker §16.444 is preserved', /^## 16\.444 /m.test(tracker));
+
+/* 9. The v3 calibration allowlist is exactly four (W11-DO added materials) ----- */
+const phaseA = read(PHASE_A);
+check(
+  'the band-free mapping test allows seven v3.0.0 calibrations',
+  // The utilities and energy paths are each asserted twice (allowlist entry + the "granted rows only"
+  // assertion); count the seven distinct sector calibration basenames instead of raw occurrences.
+  ['capital-markets', 'consumer', 'energy', 'healthcare', 'hospitality', 'materials', 'utilities'].every((sector) =>
+    new RegExp(`${sector}/(?:${sector}-|materials-metals-)?[a-z-]*calibration-3\\.0\\.0\\.json'`).test(phaseA),
+  ) && !/telecom/.test((phaseA.match(/^\s+'(?:[a-z-]+)\/(?:[a-z-]+-)calibration-3\.0\.0\.json',$/gm) ?? []).join()),
+);
+check(
+  'the materials, capital-markets, utilities and energy calibrations are allowlisted, and telecom stays barred',
+  phaseA.includes('materials/materials-metals-calibration-3.0.0.json') &&
+    phaseA.includes('capital-markets/capital-markets-calibration-3.0.0.json') &&
+    phaseA.includes('utilities/utilities-calibration-3.0.0.json') &&
+    phaseA.includes('energy/energy-calibration-3.0.0.json') &&
+    /telecom/.test(phaseA),
+);
+
+/* ---------------------------------------------------------------------------- */
+const total = passes.length + failures.length;
+if (failures.length > 0) {
+  console.error(`FAIL — ${failures.length} of ${total} checks failed`);
+  for (const failure of failures) console.error(`  x ${failure}`);
+  process.exit(1);
+}
+console.log(
+  `PASS — ${total} checks: five decisions ratified (${evidence.counts.criteria} criteria, ${manifest.entries.length} pinned paths, ` +
+    `one instrument, three ladders, identity ${validation.healthcareIdentity.checked} cases), nothing certified.`,
+);

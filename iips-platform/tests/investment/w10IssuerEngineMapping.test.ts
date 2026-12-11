@@ -133,9 +133,16 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
   });
 
   test('MAPPED selectors are the only enum mappings, and DERIVED fields name a closed derivation', () => {
+    const allowedSelectorKinds = new Set([
+      'ISSUER_SUBSECTOR',
+      'ISSUER_CLINICAL_QUALITY',
+      'ISSUER_BUSINESS_MODEL',
+      'ISSUER_ARCHETYPE',
+      'ISSUER_HYBRID_DOMINANT',
+    ]);
     for (const mapping of MAPPINGS) {
       if (mapping.status === 'MAPPED' && mapping.source.kind !== 'OPERATING_METRIC') {
-        assert.equal(mapping.source.kind, 'ISSUER_SUBSECTOR', `${mapping.engineId}/${mapping.field}: unexpected mapped source`);
+        assert.equal(allowedSelectorKinds.has(mapping.source.kind), true, `${mapping.engineId}/${mapping.field}: unexpected mapped source`);
         assert.equal(mapping.units.engineUnit, 'ENUM');
       }
       if (mapping.status === 'DERIVED') {
@@ -145,6 +152,17 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
         for (const item of DERIVATIONS[id].requires) {
           assert.ok(LINE_ITEMS[item] !== undefined, `${id} requires unknown line item ${item}`);
         }
+        for (const metricId of DERIVATIONS[id].requiresMetrics ?? []) {
+          assert.ok(OPERATING_METRICS[metricId] !== undefined, `${id} requires unknown operating metric ${metricId}`);
+        }
+      }
+      if (mapping.applicability.kind === 'SUBSECTOR') {
+        assert.ok(mapping.applicability.applicableSubsectors.length > 0, `${mapping.engineId}/${mapping.field}: empty applicableSubsectors`);
+        assert.ok(mapping.applicability.notApplicableSubsectors.length > 0, `${mapping.engineId}/${mapping.field}: empty notApplicableSubsectors`);
+        const overlap = mapping.applicability.applicableSubsectors.filter((sub) =>
+          mapping.applicability.kind === 'SUBSECTOR' && mapping.applicability.notApplicableSubsectors.includes(sub),
+        );
+        assert.deepEqual(overlap, [], `${mapping.engineId}/${mapping.field}: overlapping subsector applicability rules`);
       }
       if (mapping.status === 'UNMAPPED') {
         assert.equal(mapping.transformation.startsWith('none'), true, `${mapping.engineId}/${mapping.field}: an unmapped field must not declare a transformation`);
@@ -171,7 +189,118 @@ describe('W10 mapping — registry completeness against the frozen engines', () 
     const totals = mappingTotals();
     assert.equal(totals.engines, 13);
     assert.equal(totals.fields, MAPPINGS.length);
-    assert.equal(totals.enginesWithNoStructuralBlocker, 1, 'only Banking has no structural blocker (with its declared closing-balance ratio gate)');
+    // G-2b (PA-PH-A-20) promotes materials archetype from CONDITIONAL/UNMAPPED to REQUIRED/MAPPED: 115 -> 116.
+    assert.equal(totals.required, 116);
+    // G-2a (PA-PH-A-09, -11, -16) wires three previously UNMAPPED REQUIRED rows
+    // (utilities ffoDebt, industrials orderGrowth, industrials projectRiskExposure) to closed derivations,
+    // and G-2b maps materials archetype, so mapped-or-derived rises 80 -> 84.
+    // G-2a band-free wiring (PA-PH-A-03, PA-PH-A-10): industrials and technology fcfYield -> the common
+    // FCF_YIELD_MCAP_PCT derivation, utilities omEfficiency -> UM_OM_EFFICIENCY_PCT. 84 -> 87, 32 -> 29.
+    // W11-DB (Batch 5 methodology, owner-approved 2026-12-04) wires the last eight no-method rows
+    // (HC-007, HC-012, hospitality ebitdaMargin/roic, consumer priceContribution/marginResilience/roic,
+    // technology evRevenue): 87 -> 95, 29 -> 21 (9 UNMAPPED + 12 CONFLICT).
+    // W11-DO (G-3.Materials, 2026-12-08) resolved MM-004 and MM-008: 95 -> 97, 21 -> 19. W11-DS
+    // (G-3.Capital-Markets, 2026-12-08) resolved CM-001: 97 -> 98, 19 -> 18 (7 UNMAPPED + 11 CONFLICT).
+    // W11-ED (G-3.Utilities, 2026-12-08) resolves utilities peRatio to DERIVED: 98 -> 99, 18 -> 17.
+    // W11-EL (G-3.Energy, 2026-12-08) resolves energy roce (ROCE_CLOSING_PCT) and evEbitda
+    // (EV_TO_TRAILING_EBITDA_X) to DERIVED: 99 -> 101, 17 -> 15. W11-EN resolves energy fcfYield
+    // (FCF_YIELD_MCAP_PCT): 101 -> 102, 15 -> 14. W11-EQ resolves insurance IM-007 (IM_EXPENSE_RATIO_PCT):
+    // 102 -> 103, 14 -> 13 (6 UNMAPPED + 7 CONFLICT). W11-EU (G-3.Consumer, 2026-12-08) resolves
+    // consumer peRatio to DERIVED (PE_RATIO_X): 103 -> 104, 13 -> 12 (6 UNMAPPED + 6 CONFLICT).
+    assert.equal(totals.requiredMappedOrDerived, 104);
+    assert.equal(totals.required - totals.requiredMappedOrDerived, 12);
+    // W11-DB closes the last two healthcare rows, so healthcare joins banking and industrials as an engine with
+    // no structurally blocked required input: 2 -> 3. W11-DS closes CM-001, the only blocked Capital Markets
+    // row, so capital markets joins them: 3 -> 4. W11-ED resolves the last blocked Utilities row (peRatio),
+    // so utilities joins too: 4 -> 5.
+    //
+    // "Structurally unblocked" is a mapping statement, NOT a qualification claim: every REQUIRED Utilities
+    // row now names a governed source, but the engine is still uncertified, `PENDING_VERIFICATION`, and the
+    // six other Utilities G-3 items and the Q-GAP-3 selectors remain unresolved.
+    // W11-EL resolved energy roce and evEbitda but left `fcfYield` CONFLICT, so energy stayed out of this set
+    // and the count stayed 5 — W11-EL §8's projection was unachievable within that grant's own scope and was
+    // recorded as a corrected projection. W11-EN resolves `fcfYield`, energy's last blocked REQUIRED row, so
+    // energy now joins: 5 -> 6. A mapping statement only — the v3 generation ships PENDING_VERIFICATION with
+    // liveQualificationAllowed false, so `sector.energy` is no closer to certification or routing.
+    // W11-EQ resolves insurance IM-007, the only blocked Insurance REQUIRED row, so insurance joins: 6 -> 7.
+    // A mapping statement only: `insurance-calibration-3.0.0.json` ships PENDING_VERIFICATION with
+    // liveQualificationAllowed false, so `sector.insurance` is no closer to certification or routing.
+    assert.equal(
+      totals.enginesWithNoStructuralBlocker,
+      7,
+      'Banking (closing-balance ratio gate), Capital Markets (after CM-001), Energy (after roce/evEbitda/fcfYield), Healthcare (after HC-007/HC-012), Industrials, Insurance (after IM-007), Utilities (after peRatio)',
+    );
+
+    const indArchetype = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'archetype');
+    assert.equal(indArchetype?.status, 'MAPPED');
+    assert.equal(indArchetype?.source.kind, 'ISSUER_ARCHETYPE');
+
+    const evEbitda = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'evEbitda');
+    assert.equal(evEbitda?.status, 'DERIVED');
+    assert.deepEqual(evEbitda?.source, { kind: 'DERIVATION', derivationId: 'EV_TO_TRAILING_EBITDA_X' });
+
+    // W11-EL: the two Energy rows resolve CONFLICT -> DERIVED. They are DERIVED and not MAPPED: both are
+    // derivation-sourced (ROCE needs closing capital employed, EV/EBITDA needs a governed price and net debt),
+    // so neither has a canonical metric to pass through unchanged.
+    const energyRoce = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'roce');
+    assert.equal(energyRoce?.status, 'DERIVED');
+    assert.notEqual(energyRoce?.status, 'MAPPED');
+    assert.deepEqual(energyRoce?.source, { kind: 'DERIVATION', derivationId: 'ROCE_CLOSING_PCT' });
+
+    const energyEvEbitda = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'evEbitda');
+    assert.equal(energyEvEbitda?.status, 'DERIVED');
+    assert.notEqual(energyEvEbitda?.status, 'MAPPED');
+    assert.deepEqual(energyEvEbitda?.source, { kind: 'DERIVATION', derivationId: 'EV_TO_TRAILING_EBITDA_X' });
+
+    // W11-EN resolves the last Energy row, fcfYield, on FCF_YIELD_MCAP_PCT. The OTHER sector's fcfYield rows
+    // were already resolved and are untouched; `sector.consumer::fcfYield` is governed by the same PA-PH-A-03
+    // ruling but is outside this grant and must still be held.
+    const energyFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.energy' && candidate.field === 'fcfYield');
+    assert.equal(energyFcf?.status, 'DERIVED');
+    assert.deepEqual(energyFcf?.source, { kind: 'DERIVATION', derivationId: 'FCF_YIELD_MCAP_PCT' });
+    const consumerFcf = MAPPINGS.find((candidate) => candidate.engineId === 'sector.consumer' && candidate.field === 'fcfYield');
+    assert.equal(consumerFcf?.status, 'CONFLICT');
+
+    const rdTech = MAPPINGS.find((candidate) => candidate.engineId === 'sector.technology' && candidate.field === 'rdIntensity');
+    assert.equal(rdTech?.status, 'DERIVED');
+    assert.deepEqual(rdTech?.source, { kind: 'DERIVATION', derivationId: 'RD_INTENSITY_PCT' });
+
+    const rdAuto = MAPPINGS.find((candidate) => candidate.engineId === 'sector.auto' && candidate.field === 'AU-006');
+    assert.equal(rdAuto?.status, 'DERIVED');
+    assert.deepEqual(rdAuto?.source, { kind: 'DERIVATION', derivationId: 'RD_INTENSITY_PCT' });
+
+    const au001 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.auto' && candidate.field === 'AU-001');
+    assert.equal(au001?.status, 'MAPPED');
+    assert.equal(au001?.applicability.kind, 'SUBSECTOR');
+
+    const mm002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.materials' && candidate.field === 'MM-002');
+    assert.equal(mm002?.status, 'CONFLICT');
+
+    const feeMix = MAPPINGS.find((candidate) => candidate.engineId === 'sector.hospitality' && candidate.field === 'feeMix');
+    assert.equal(feeMix?.status, 'DERIVED');
+    assert.deepEqual(feeMix?.source, { kind: 'DERIVATION', derivationId: 'FEE_MIX_PCT' });
+
+    const rabGrowth = MAPPINGS.find((candidate) => candidate.engineId === 'sector.utilities' && candidate.field === 'rateBaseGrowth');
+    assert.equal(rabGrowth?.status, 'DERIVED');
+    assert.deepEqual(rabGrowth?.source, { kind: 'DERIVATION', derivationId: 'RAB_GROWTH_YOY_PCT' });
+    assert.equal(rabGrowth?.applicability.kind, 'SUBSECTOR');
+    assert.equal(rabGrowth?.freshnessKind, 'BALANCE_SHEET');
+
+    const cm002 = MAPPINGS.find((candidate) => candidate.engineId === 'sector.capital-markets' && candidate.field === 'CM-002');
+    assert.equal(cm002?.status, 'DERIVED');
+    assert.deepEqual(cm002?.source, { kind: 'DERIVATION', derivationId: 'CM_AUM_GROWTH_YOY_PCT' });
+    assert.equal(cm002?.applicability.kind, 'SUBSECTOR');
+
+    const backlog = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'backlog');
+    assert.equal(backlog?.status, 'DERIVED');
+    assert.deepEqual(backlog?.source, { kind: 'DERIVATION', derivationId: 'BACKLOG_TO_REVENUE_X' });
+    assert.equal(backlog?.applicability.kind, 'SUBSECTOR');
+
+    const roce = MAPPINGS.find((candidate) => candidate.engineId === 'sector.industrials' && candidate.field === 'roce');
+    assert.equal(roce?.status, 'DERIVED');
+    assert.deepEqual(roce?.source, { kind: 'DERIVATION', derivationId: 'ROCE_CLOSING_PCT' });
+    assert.equal(DERIVATIONS.ROCE_CLOSING_PCT.policyGate, 'CLOSING_BALANCE_DENOMINATOR');
+    assert.equal(roce?.freshnessKind, 'BALANCE_SHEET');
   });
 
   test('the published matrix is generated from this registry, byte for byte', () => {
@@ -224,11 +353,11 @@ describe('W10 mapping — status semantics are enforced by the resolver, not jus
       asOf: AS_OF,
       engineIds: ['sector.auto'],
     });
-    const au001 = fieldOf(autoReport, 'sector.auto', 'AU-001');
-    assert.equal(au001.status, 'UNMAPPED');
-    assert.equal(au001.outcome, 'UNSUPPORTED');
-    assert.equal(au001.value, null);
-    assert.deepEqual(au001.codes, ['FIELD_SOURCE_UNSUPPORTED']);
+    const au007 = fieldOf(autoReport, 'sector.auto', 'AU-007');
+    assert.equal(au007.status, 'UNMAPPED');
+    assert.equal(au007.outcome, 'UNSUPPORTED');
+    assert.equal(au007.value, null);
+    assert.deepEqual(au007.codes, ['FIELD_SOURCE_UNSUPPORTED']);
     assert.equal(report.engines[0]!.state, 'NOT_APPLICABLE');
   });
 
@@ -277,6 +406,19 @@ describe('W10 mapping — status semantics are enforced by the resolver, not jus
     assert.match(first.mappingDigest, /^[0-9a-f]{64}$/);
     assert.equal(first.mappingDigest, second.mappingDigest);
     assert.equal(first.mappingDigest, third.mappingDigest, 'the digest pins the registry, not the filtered evaluation set');
+  });
+});
+
+describe('W11-ES — the IM-007 registry row publishes the interface truth', () => {
+  test('the insurance IM-007 row agrees with InsuranceInput on optionality', () => {
+    // `W11-EQ` published `optional: false` for a field `InsuranceInput` declares as `'IM-007'?: number`.
+    // A false statement about the codebase cannot be ratified; `W11-ES` corrects it. This assertion pins
+    // the registry surface so the error cannot silently return.
+    const row = MAPPINGS.find((m) => m.engineId === 'sector.insurance' && m.field === 'IM-007');
+    assert.ok(row, 'IM-007 is present in the tracked registry');
+    assert.equal(row.optionalInInterface, true, 'InsuranceInput declares `\'IM-007\'?: number`');
+    // The nine ratified dispositions are untouched: the row still states the refusing ANNUAL period.
+    assert.match(row.period, /no quarter, TTM or mixed-period figure is substituted/);
   });
 });
 

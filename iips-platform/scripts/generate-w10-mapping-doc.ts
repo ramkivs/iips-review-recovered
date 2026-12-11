@@ -10,6 +10,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import {
+  DERIVATIONS,
   MATRIX_BEGIN,
   MATRIX_END,
   QUALIFICATION_CODE_SEVERITY,
@@ -82,7 +83,7 @@ function render(): string {
   lines.push('2. **Consumption.** The field was traced into the engine’s metrics, scoring, calibration and decision code to establish whether the path actually reads it, how many times, with what transform, and against which calibration band table. This step is why the registry distinguishes `DECLARED_UNUSED` (declared, never read) and `CONFLICT` (read, but the canonical quantity the engine expects cannot be reproduced without an undeclared transform) from `MAPPED`/`DERIVED`.');
   lines.push('3. **Evidence.** A source was authorized only where a governed IID contract supplies exactly that quantity: a canonical line item through the closed line-item table, a canonical operating metric through the closed `MetricId` table (with its unit, range and minimum source class), or a statement-derived ratio whose inputs are canonical line items and whose formula is declared on the field. No mapping was inferred from a similar-looking name, and no mapping was authorized by a calibration band that merely happens to fit.');
   lines.push('');
-  lines.push('Derived ratios are computed by the qualification itself (seven declared derivations) and published with `basis=DERIVED`, their formula, their inputs and their declared deviation. Nothing is backfilled into the dataset, and a derived value is never presented as a filed figure.');
+  lines.push(`Derived ratios are computed by the qualification itself (${Object.keys(DERIVATIONS).length} declared derivations) and published with \`basis=DERIVED\`, their formula, their inputs and their declared deviation. Nothing is backfilled into the dataset, and a derived value is never presented as a filed figure.`);
   lines.push('');
   lines.push(`## 3. Field-level determination`);
   lines.push('');
@@ -135,6 +136,7 @@ function render(): string {
   lines.push('| Outcome | Meaning |');
   lines.push('|---|---|');
   lines.push('| `RESOLVED` | A governed value exists at the evaluated period, scope and basis, and passes every check. |');
+  lines.push('| `NOT_APPLICABLE` | A closed subsector applicability rule establishes that the field does not apply to the issuer’s governed normalized `subSegment` (no value or zero is fabricated). |');
   lines.push('| `MISSING` | The source exists in the contracts but carries no record for this issuer; absence is not zero. |');
   lines.push('| `NIL_NOT_ZERO` | The source positively declares nil; a nil is not a number. |');
   lines.push('| `STALE` | The latest evidenced period is outside the frozen freshness window (P&L 200 days, balance sheet 250 days). |');
@@ -154,16 +156,16 @@ function render(): string {
   lines.push(row(['---', '---']));
   for (const [code, severity] of Object.entries(QUALIFICATION_CODE_SEVERITY)) lines.push(row([`\`${code}\``, severity]));
   lines.push('');
-  lines.push('Engine state is derived, never assumed: an engine whose sector does not match the issuer is `NOT_APPLICABLE`; an applicable engine with any non-`RESOLVED` **required** input, or with any blocking engine code, is `NOT_QUALIFIED`; otherwise it is `QUALIFIED`. Cross-field contradictions stated in the canonical contracts (NNPA ≤ GNPA, CET1 ≤ CAR, RevPAR = ADR × occupancy) fail both participating fields and the engine.');
+  lines.push('Engine state is derived, never assumed: an engine whose sector does not match the issuer is `NOT_APPLICABLE`; an applicable engine with any `REQUIRED` input whose outcome is neither `RESOLVED` nor `NOT_APPLICABLE`, with any active `CONDITIONAL` input that failed to resolve (for example Technology `hybridDominant` when `archetype = hybrid`), or with any blocking engine code, is `NOT_QUALIFIED`; otherwise it is `QUALIFIED`. Cross-field contradictions stated in the canonical contracts (NNPA ≤ GNPA, CET1 ≤ CAR, RevPAR = ADR × occupancy) fail both participating fields and the engine.');
   lines.push('');
   lines.push('## 9. W07 and W05 interplay');
   lines.push('');
   lines.push('The qualification consumes the W07 capital-structure block unchanged (`capital-structure/1.0.0`) rather than recomputing debt:');
   lines.push('');
   lines.push('- Gross debt is the W07 aggregate over short-term borrowings, current maturities, long-term borrowings and lease liabilities. A component that is absent blocks the aggregate; a component the filer declared nil is counted as zero only under the W07 aggregation contract, and the nil keeps its source and period.');
-  lines.push('- Net debt is never substituted for gross debt. Where W07 cannot build net debt (for example the unresolved KEC `CURRENT_INVESTMENTS`), the qualification simply does not need it: no engine input is mapped to net debt.');
+  lines.push('- Net debt is derived strictly for `EV_TO_TRAILING_EBITDA_X` (PA `036`), where W07’s same-instant debt, cash, current investments, minority interest, preference capital, and `L-036` associates/JV are guarded directly: leverage ratios (`GROSS_DEBT_TO_EBITDA_X`) never substitute net debt, and unresolved KEC `CURRENT_INVESTMENTS` (`L-039`) or Marico `PREFERENCE_CAPITAL` (`L-038`) explicitly refuse `EV_TO_TRAILING_EBITDA_X` rather than turning into zero.');
   lines.push('- A leverage multiple is refused when the debt instant differs from the period the EBITDA belongs to. W07 will resolve borrowings from the latest year that reported them; the qualification will not divide this year’s earnings by last year’s balance sheet, so a missing current-year borrowing block yields `PERIOD_MISMATCH`, not a stale ratio.');
-  lines.push('- The unresolved Marico `PREFERENCE_CAPITAL` (W07 `L-038`) and KEC `CURRENT_INVESTMENTS` (W07 `L-039`) remain unresolved and unvalued here. Neither is mapped to any engine input, and neither is turned into a zero by this work.');
+  lines.push('- The unresolved Marico `PREFERENCE_CAPITAL` (W07 `L-038`) and KEC `CURRENT_INVESTMENTS` (W07 `L-039`) remain unresolved and unvalued here. Neither is turned into a zero by this work: missing `CURRENT_INVESTMENTS` blocks W07 `netDebt` (`FIELD_DERIVATION_INPUT_MISSING`) and missing `PREFERENCE_CAPITAL` blocks the `EV_TO_TRAILING_EBITDA_X` bridge (`FIELD_DERIVATION_INPUT_MISSING`).');
   lines.push('');
   lines.push('## 10. What this document and the qualification do not do');
   lines.push('');

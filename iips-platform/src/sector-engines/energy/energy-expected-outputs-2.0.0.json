@@ -1,0 +1,15 @@
+{
+  "basis": "Authoritative energy v2.0.0 expected outputs (IES-011 v2.0 + PA-B4-NA-03).",
+  "standard": "IES-011",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "expected": [
+    { "providerId": "EN-001", "segment": "integrated", "composite": 66.9, "verdict": "Accumulate", "pillars": { "quality": 75, "growth": 60, "risk": 75, "profitability": 79.5, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": ["liftingCost"], "omittedPillars": [] },
+    { "providerId": "EN-002", "segment": "upstream", "composite": 76.4, "verdict": "Buy", "pillars": { "quality": 90, "growth": 64.5, "risk": 75, "profitability": 90, "capitalEfficiency": 82.5, "valuation": 30 }, "notApplicableFields": [], "omittedPillars": [] },
+    { "providerId": "EN-003", "segment": "midstream", "composite": 66, "verdict": "Accumulate", "pillars": { "quality": 75, "growth": 60, "risk": 55, "profitability": 90, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": ["liftingCost"], "omittedPillars": [] },
+    { "providerId": "EN-004", "segment": "downstream", "composite": 65.8, "verdict": "Accumulate", "pillars": { "quality": 75, "growth": 54, "risk": 75, "profitability": 69, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": ["liftingCost"], "omittedPillars": [] },
+    { "providerId": "EN-005", "segment": "renewables", "composite": 73.4, "verdict": "Buy", "pillars": { "quality": 75, "growth": 90, "risk": 55, "profitability": 85.5, "capitalEfficiency": 67.5, "valuation": 30 }, "notApplicableFields": ["liftingCost"], "omittedPillars": [] },
+    { "providerId": "EN-006", "segment": "utility", "composite": 62.7, "verdict": "Accumulate", "pillars": { "quality": 75, "growth": 64.5, "risk": 30, "profitability": 75, "capitalEfficiency": 75, "valuation": 30 }, "notApplicableFields": ["liftingCost"], "omittedPillars": [] },
+    { "providerId": "EN-007", "segment": "upstream", "composite": 42.5, "verdict": "Watch", "overrides": ["price-collapse", "leverage-alert"], "pillars": { "quality": 52, "growth": 40, "risk": 30, "profitability": 46, "capitalEfficiency": 50, "valuation": 30 }, "notApplicableFields": [], "omittedPillars": [] }
+  ]
+}

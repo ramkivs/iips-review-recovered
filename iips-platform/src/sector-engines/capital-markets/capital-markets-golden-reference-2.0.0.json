@@ -1,0 +1,54 @@
+{
+  "dataset": "capital-markets-golden-reference-2.0.0",
+  "version": "2.0.0",
+  "methodologyVersion": "IES-008 v2.0",
+  "calibrationProfile": "capital-markets-calibration-2.0.0",
+  "purpose": "Authoritative v2.0.0 regression benchmark for Capital Markets (PA-B4-NA-02: CM-002 NA on non-AMC, CM-001 always required).",
+  "firms": [
+    {
+      "id": "CM-001",
+      "name": "AssetManager-Alpha",
+      "subSegment": "asset-management",
+      "inputs": {
+        "CM-001": 5000, "CM-002": 22, "CM-003": 0.6, "CM-004": 45,
+        "CM-005": 85, "CM-006": 12, "CM-008": 800
+      }
+    },
+    {
+      "id": "CM-002",
+      "name": "Brokerage-Beta",
+      "subSegment": "brokerage",
+      "notApplicableFields": ["CM-002"],
+      "inputs": {
+        "CM-001": 1200, "CM-004": 55, "CM-005": 60, "CM-006": 8, "CM-007": 1500
+      }
+    },
+    {
+      "id": "CM-003",
+      "name": "InvestmentBank-Gamma",
+      "subSegment": "investment-banking",
+      "notApplicableFields": ["CM-002"],
+      "inputs": {
+        "CM-001": 900, "CM-004": 52, "CM-005": 45, "CM-006": 15
+      }
+    },
+    {
+      "id": "CM-004",
+      "name": "Exchange-Delta",
+      "subSegment": "infrastructure",
+      "notApplicableFields": ["CM-002"],
+      "inputs": {
+        "CM-001": 3500, "CM-004": 38, "CM-005": 90, "CM-006": 55
+      }
+    },
+    {
+      "id": "CM-005",
+      "name": "Distressed-Zeta",
+      "subSegment": "brokerage",
+      "notApplicableFields": ["CM-002"],
+      "inputs": {
+        "CM-001": 200, "CM-004": 78, "CM-005": 35, "CM-006": 3, "CM-007": 400
+      }
+    }
+  ]
+}

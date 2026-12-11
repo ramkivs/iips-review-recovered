@@ -23,6 +23,7 @@ import type { LineItemId } from '../contracts/lineItems';
 import type {
   DerivationId,
   EngineQualificationProfile,
+  FieldApplicability,
   FieldMapping,
   FieldRequirement,
   FieldSource,
@@ -37,6 +38,7 @@ export interface DerivationDefinition {
   readonly label: string;
   readonly formula: string;
   readonly requires: readonly LineItemId[];
+  readonly requiresMetrics?: readonly MetricId[];
   readonly unit: string;
   /** How the derivation gets its inputs, stated so a reader can re-perform it. */
   readonly evidence: string;
@@ -117,6 +119,208 @@ export const DERIVATIONS: Readonly<Record<DerivationId, DerivationDefinition>> =
     deviation: 'capex is measured against revenue because the frozen bands (2/4/10 and 5/15/30 percentage points) are percentage thresholds; the engines do not state an alternative denominator.',
     policyGate: 'NONE',
   },
+  CM_AUM_GROWTH_YOY_PCT: {
+    id: 'CM_AUM_GROWTH_YOY_PCT',
+    label: 'Closing AUM growth (year on year)',
+    formula: '100 × (CM_AUM_t − CM_AUM_t−1) ÷ CM_AUM_t−1',
+    requires: [],
+    requiresMetrics: ['CM_AUM'],
+    unit: 'PERCENT',
+    evidence:
+      'two consecutive annual consolidated observations of canonical operating metric CM_AUM (fiscalYear_t = fiscalYear_t−1 + 1), both validation=VALID, PRESENT, finite, freshness-checked, with CM_AUM_t−1 > 0; scoped to AMC subsectors only',
+    deviation:
+      'computes YoY closing AUM growth from two consecutive annual CM_AUM observations rather than requiring a separate pre-computed growth metric; applies only to asset-management / AMC issuers (PA 005).',
+    policyGate: 'NONE',
+  },
+  BACKLOG_TO_REVENUE_X: {
+    id: 'BACKLOG_TO_REVENUE_X',
+    label: 'Order backlog / revenue',
+    formula: '(IN_ORDER_BOOK × 10,000,000) ÷ REVENUE_FROM_OPERATIONS',
+    requires: ['REVENUE_FROM_OPERATIONS'],
+    requiresMetrics: ['IN_ORDER_BOOK'],
+    unit: 'TIMES',
+    evidence:
+      'same pinned annual consolidated period: canonical IN_ORDER_BOOK (INR_CRORE, scaled by 1e7 to INR, BALANCE_SHEET freshness window) divided by REVENUE_FROM_OPERATIONS (INR at UNIT scale, P&L freshness window, > 0); scoped to order-book industrials subsectors (PA 038)',
+    deviation:
+      'bridges canonical IN_ORDER_BOOK level (INR_CRORE) into the engine’s backlog-to-revenue multiple by explicit 1e7 crore-to-INR conversion at identical periodEnd and CONSOLIDATED scope; explicit non-order-book subsectors resolve to NOT_APPLICABLE.',
+    policyGate: 'NONE',
+  },
+  ROCE_CLOSING_PCT: {
+    id: 'ROCE_CLOSING_PCT',
+    label: 'Return on capital employed (closing balance)',
+    formula: '100 × EBIT ÷ (TOTAL_EQUITY + GROSS_DEBT), EBIT = PROFIT_BEFORE_TAX + FINANCE_COSTS and GROSS_DEBT = W07 capital-structure/1.0.0 aggregate at the same pinned period end',
+    requires: ['EBIT', 'TOTAL_EQUITY'],
+    unit: 'PERCENT',
+    evidence:
+      'normalized annual period: derived EBIT, as-filed (or restated) TOTAL_EQUITY, and assessment `buildCapitalStructure` grossDebt observation (period-aligned, declared-nil aware) at the same pinned periodEnd and CONSOLIDATED scope (PA 037)',
+    deviation:
+      'period-end capital employed (TOTAL_EQUITY + W07 GROSS_DEBT), not average capital employed: the IID contract carries no opening capital-employed balance, and the engine calibration does not state which convention its bands assume.',
+    policyGate: 'CLOSING_BALANCE_DENOMINATOR',
+  },
+  FEE_MIX_PCT: {
+    id: 'FEE_MIX_PCT',
+    label: 'Management and franchise fee mix',
+    formula: '100 × MANAGEMENT_AND_FRANCHISE_FEE_REVENUE ÷ REVENUE_FROM_OPERATIONS (V4 line item; verified filed 0 or bound V3/V4 NIL_BY_DISCLOSURE yields 0%; MISSING refuses)',
+    requires: ['MANAGEMENT_AND_FRANCHISE_FEE_REVENUE', 'REVENUE_FROM_OPERATIONS'],
+    unit: 'PERCENT',
+    evidence:
+      'normalized annual consolidated period (dataset schema V4): as-filed MANAGEMENT_AND_FRANCHISE_FEE_REVENUE (PRESENT >= 0 or bound NIL_BY_DISCLOSURE with nilBinding section=PNL, class=INCOME) divided by REVENUE_FROM_OPERATIONS (> 0), same period and CONSOLIDATED scope (PA 015)',
+    deviation:
+      'bound NIL_BY_DISCLOSURE on MANAGEMENT_AND_FRANCHISE_FEE_REVENUE is explicitly permitted to contribute 0 fee revenue (like W07 gross-debt components); omitted/blank rows stay MISSING and unbound NIL rows are refused.',
+    policyGate: 'NONE',
+  },
+  RAB_GROWTH_YOY_PCT: {
+    id: 'RAB_GROWTH_YOY_PCT',
+    label: 'Regulated asset-base growth (year on year)',
+    formula: '100 × (UM_RAB_t − UM_RAB_t−1) ÷ UM_RAB_t−1',
+    requires: [],
+    requiresMetrics: ['UM_RAB'],
+    unit: 'PERCENT',
+    evidence:
+      'two consecutive annual consolidated observations of canonical operating metric UM_RAB (fiscalYear_t = fiscalYear_t−1 + 1), both validation=VALID, PRESENT, finite, freshness-checked, with UM_RAB_t−1 > 0; scoped to regulated utilities subsectors only (PA 024)',
+    deviation:
+      'computes YoY regulated asset-base growth from two consecutive annual UM_RAB observations rather than requiring a pre-computed growth metric; applies only to regulated utility subsectors (not ipp-merchant).',
+    policyGate: 'NONE',
+  },
+  EV_TO_TRAILING_EBITDA_X: {
+    id: 'EV_TO_TRAILING_EBITDA_X',
+    label: 'EV / trailing consolidated EBITDA',
+    formula:
+      '((price × SHARES_OUTSTANDING) + netDebt + NON_CONTROLLING_INTEREST + PREFERENCE_CAPITAL − associatesAndJV) ÷ EBITDA at one pinned consolidated period end',
+    requires: ['EBITDA', 'SHARES_OUTSTANDING', 'NON_CONTROLLING_INTEREST', 'PREFERENCE_CAPITAL'],
+    unit: 'TIMES',
+    evidence:
+      'dataset schema V5 CONSOLIDATED annual period: governed R-6 selectPrice INR share price (within 7 days of asOf, corporate-action adjusted across [periodEnd, priceAsOf]), closing SHARES_OUTSTANDING > 0 (never DILUTED_SHARES), W07 netDebt (complete same-instant debt and cash/investments), PRESENT or V3/V4/V5 bound NIL_BY_DISCLOSURE NON_CONTROLLING_INTEREST and PREFERENCE_CAPITAL at periodEnd, L-036 associatesAndJV (carrying value if PRESENT at periodEnd, 0 if NIL_BY_DISCLOSURE or POLICY_ZERO_UNAVAILABLE), divided by same-period EBITDA > 0 (PA 036)',
+    deviation:
+      'uses trailing 1y consolidated EBITDA rather than a cyclically-adjusted mid-cycle EBITDA (explicitly authorized by PA 036); W07 capital-structure refusal applies for incomplete netDebt / minority / preference claims, missing closing SHARES_OUTSTANDING, unadjusted corporate-action boundary, or non-positive EBITDA.',
+    policyGate: 'NONE',
+  },
+  RD_INTENSITY_PCT: {
+    id: 'RD_INTENSITY_PCT',
+    label: 'R&D intensity',
+    formula:
+      '100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS (V5 line items; verified filed 0 or bound V3/V4/V5 NIL_BY_DISCLOSURE contributes 0; omitted rows refuse)',
+    requires: ['RD_EXPENSE_RECOGNISED', 'RD_DEVELOPMENT_CAPITALISED', 'REVENUE_FROM_OPERATIONS'],
+    unit: 'PERCENT',
+    evidence:
+      'dataset schema V5 CONSOLIDATED annual period: RD_EXPENSE_RECOGNISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=PNL, class=EXPENSES) plus RD_DEVELOPMENT_CAPITALISED (PRESENT ≥ 0 or bound NIL_BY_DISCLOSURE with nilBinding section=CF, class=CASH_FLOW) divided by REVENUE_FROM_OPERATIONS > 0 at one periodEnd within P&L freshness window (PA 047 / 056)',
+    deviation:
+      'bound NIL_BY_DISCLOSURE on RD_EXPENSE_RECOGNISED or RD_DEVELOPMENT_CAPITALISED is explicitly permitted to contribute 0; blank/omitted items remain MISSING (`FIELD_DERIVATION_INPUT_MISSING`) and unbound NIL cells refuse (`FIELD_NIL_NOT_ZERO`).',
+    policyGate: 'NONE',
+  },
+  FCF_YIELD_MCAP_PCT: {
+    id: 'FCF_YIELD_MCAP_PCT',
+    label: 'FCF yield on market capitalisation',
+    formula:
+      '100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 closing price × SHARES_OUTSTANDING), closing SHARES_OUTSTANDING only (DILUTED_SHARES is never substituted, PA 036), signed free cash flow preserved (PA-PH-A-03)',
+    requires: ['OPERATING_CASH_FLOW', 'CAPITAL_EXPENDITURE', 'SHARES_OUTSTANDING'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: as-filed OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE for the period, one ASSESSABLE EQUITY security with an admissible R-6 price on or before the evaluation clock, and closing SHARES_OUTSTANDING evidenced at the same period end (dataset schema V5+). A negative numerator stays negative and is carried into the lowest band rather than floored at zero.',
+    deviation:
+      'Market capitalisation is computed from a closing share count and a point-in-time R-6 price; the engine’s bands were calibrated on reported FCF yield, so the ratio basis is declared here rather than averaged.',
+    policyGate: 'NONE',
+  },
+  TELECOM_FCF_YIELD_MCAP_PCT: {
+    id: 'TELECOM_FCF_YIELD_MCAP_PCT',
+    label: 'Telecom FCF yield on market capitalisation',
+    formula:
+      '100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE − LEASE_PRINCIPAL_PAID) ÷ (R-6 closing price × SHARES_OUTSTANDING); spectrum/licence payments stay inside CAPITAL_EXPENDITURE (PA-PH-A-04)',
+    requires: ['OPERATING_CASH_FLOW', 'CAPITAL_EXPENDITURE', 'LEASE_PRINCIPAL_PAID', 'SHARES_OUTSTANDING'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: as-filed OPERATING_CASH_FLOW, CAPITAL_EXPENDITURE and Ind AS 7 LEASE_PRINCIPAL_PAID for the same period, one ASSESSABLE EQUITY security with an admissible R-6 price, and closing SHARES_OUTSTANDING at the same period end (dataset schema V6). Ind AS 116 tower-lease principal is deducted once and is never netted into operating cash flow.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  PE_RATIO_X: {
+    id: 'PE_RATIO_X',
+    label: 'Price/earnings multiple',
+    formula:
+      '(R-6 closing price × SHARES_OUTSTANDING) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS; earnings ≤ 0 are refused, never inverted into a cheap multiple (PA-PH-A-05)',
+    requires: ['SHARES_OUTSTANDING', 'NET_PROFIT_ATTRIBUTABLE_TO_OWNERS'],
+    unit: 'TIMES',
+    evidence:
+      'CONSOLIDATED annual period: one ASSESSABLE EQUITY security with an admissible R-6 price on or before the evaluation clock, closing SHARES_OUTSTANDING at the period end (dataset schema V5+), and net profit attributable to owners of the same period and scope. Zero earnings refuse with FIELD_ZERO_DENOMINATOR; negative earnings refuse with FIELD_NEGATIVE_BASE — the two existing refusal codes, whose meanings already cover this boundary.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  FFO_TO_GROSS_DEBT_PCT: {
+    id: 'FFO_TO_GROSS_DEBT_PCT',
+    label: 'FFO / gross debt',
+    formula:
+      '100 × (OCF_BEFORE_WORKING_CAPITAL − INCOME_TAX_PAID − INTEREST_PAID) ÷ GROSS_DEBT, where GROSS_DEBT is the W07 aggregate; GROSS_DEBT ≤ 0 refuses with FIELD_ZERO_DENOMINATOR rather than scoring a debt-free issuer (PA-PH-A-09)',
+    requires: ['OCF_BEFORE_WORKING_CAPITAL', 'INCOME_TAX_PAID', 'INTEREST_PAID'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: Ind AS 7 OCF_BEFORE_WORKING_CAPITAL (V6), INCOME_TAX_PAID and INTEREST_PAID of the same period, and the W07 gross-debt aggregate evidenced at one balance-sheet instant matching the period end. FFO is not operating cash flow: the working-capital swing is excluded at the source instead of being netted out of OCF.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  IN_ORDER_GROWTH_YOY_PCT: {
+    id: 'IN_ORDER_GROWTH_YOY_PCT',
+    label: 'Order growth (year on year)',
+    formula:
+      '100 × (IN_ORDER_INTAKE_t − IN_ORDER_INTAKE_t−1) ÷ IN_ORDER_INTAKE_t−1 on the approved order-intake basis: binding order value only, net of cancellations, consolidated scope (PA-PH-A-11)',
+    requires: ['IN_ORDER_INTAKE'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period and the immediately preceding fiscal year of the same scope: IN_ORDER_INTAKE (V6) present as a number in both. The prior base must be positive; a zero prior base refuses with FIELD_ZERO_DENOMINATOR and a negative one with FIELD_NEGATIVE_BASE. No substitute intake measure, cancellation adjustment or vendor order series is used.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+  PROJECT_RISK_EXPOSURE_PCT: {
+    id: 'PROJECT_RISK_EXPOSURE_PCT',
+    label: 'Project risk exposure',
+    formula:
+      '100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS (PA-PH-A-16); applicable strictly to Industrials eandc/epc, NOT_APPLICABLE elsewhere with the risk pillar renormalised to 100% IM-003',
+    requires: ['CONTRACT_ASSETS_UNBILLED', 'REVENUE_FROM_OPERATIONS'],
+    unit: 'PERCENT',
+    evidence:
+      'CONSOLIDATED annual period: the disclosed unbilled portion of Ind AS 115 contract assets (V6) and revenue from operations of the same period and scope. The unbilled subset is never inferred from the contract-asset total, and no fallback order-book or receivables proxy is substituted.',
+    deviation: null,
+    policyGate: 'NONE',
+  },
+
+  // ---- W11-DB (Batch 5 methodology; owner-approved 2026-12-04) ----------------
+  RECEIVABLE_DAYS: {
+    id: 'RECEIVABLE_DAYS',
+    label: 'Trade receivables days (closing balance)',
+    formula: '365 × TRADE_RECEIVABLES ÷ REVENUE_FROM_OPERATIONS, both at the same pinned period end (closing receivables, never an average)',
+    requires: ['TRADE_RECEIVABLES', 'REVENUE_FROM_OPERATIONS'],
+    unit: 'DAYS',
+    evidence:
+      'normalized annual period: as-filed (or restated) trade receivables at the pinned period end and revenue from operations for the same period, CONSOLIDATED scope (PA 008)',
+    deviation:
+      'period-end receivables (closing), not average receivables: the IID contract carries no opening receivables balance and the calibration states no averaging convention.',
+    policyGate: 'CLOSING_BALANCE_DENOMINATOR',
+  },
+  ROIC_PCT: {
+    id: 'ROIC_PCT',
+    label: 'Return on invested capital (closing balance)',
+    formula:
+      '100 × NOPAT ÷ (TOTAL_EQUITY + GROSS_DEBT − CASH_AND_CASH_EQUIVALENTS); NOPAT = EBIT × (1 − effective tax rate), EBIT = PROFIT_BEFORE_TAX + FINANCE_COSTS and GROSS_DEBT = W07 capital-structure/1.0.0 aggregate at the same pinned period end',
+    requires: ['PROFIT_BEFORE_TAX', 'FINANCE_COSTS', 'TAX_EXPENSE', 'TOTAL_EQUITY', 'CASH_AND_CASH_EQUIVALENTS'],
+    unit: 'PERCENT',
+    evidence:
+      'normalized annual period: as-filed (or restated) profit before tax, finance costs, tax expense, total equity and cash at one period end, plus the W07 gross-debt aggregate (PA 017 / PA 034, shared definition)',
+    deviation:
+      'closing invested capital that excludes CURRENT_INVESTMENTS and deducts cash; the effective tax rate is taken from the same period and refused outside [0, 1], with no statutory fallback. Both choices are declared because the contract carries no opening capital-employed balance and W07 refuses a missing CURRENT_INVESTMENTS.',
+    policyGate: 'CLOSING_BALANCE_DENOMINATOR',
+  },
+  MARGIN_RESILIENCE_INDEX: {
+    id: 'MARGIN_RESILIENCE_INDEX',
+    label: 'Margin resilience index',
+    formula:
+      'clamp(1 − population standard deviation ÷ mean, 0, 1) over the EBITDA-margin series of up to five consecutive annual CONSOLIDATED periods (three minimum)',
+    requires: ['EBITDA', 'REVENUE_FROM_OPERATIONS'],
+    unit: 'INDEX',
+    evidence:
+      'three to five consecutive annual consolidated periods of as-filed (or restated) EBITDA and revenue from operations, ending at the target period end (PA 031)',
+    deviation:
+      'three-period minimum when five consecutive periods are not filed, and population (not sample) deviation so the result does not depend on a statistical convention; a mean margin at or below zero is refused rather than divided into a meaningless index.',
+    policyGate: 'NONE',
+  },
 });
 
 /* ----------------------------------------------------------------- helpers */
@@ -135,6 +339,7 @@ export type FieldDeclaration = {
   readonly scale: string;
   readonly sourceUnit: string | null;
   readonly calibration: string;
+  readonly applicability?: FieldApplicability;
   readonly source: FieldSource;
   readonly evidenceSource?: string;
   readonly transformation?: string;
@@ -167,7 +372,27 @@ function defaultEvidenceSource(source: FieldSource, reason: string, status: Mapp
   }
   if (source.kind === 'DERIVATION') return DERIVATIONS[source.derivationId].evidence;
   if (source.kind === 'ISSUER_SUBSECTOR') return 'dataset roster issuer.subSegment (governed classification field), matched against a closed vocabulary';
+  if (source.kind === 'ISSUER_CLINICAL_QUALITY') {
+    return 'dataset roster issuer.clinicalQuality (governed V5 regulatory/clinical quality standing: status PASS | FAIL, closed reasonCode, asOf, sourceRef)';
+  }
+  if (source.kind === 'ISSUER_BUSINESS_MODEL') {
+    return 'dataset roster issuer.businessModel and optional hospitalityInventorySharePct (governed V5 Hospitality operating-model field)';
+  }
+  if (source.kind === 'ISSUER_ARCHETYPE') {
+    if (isMaterialsArchetypeVocabulary(source.vocabulary)) {
+      return 'dataset roster issuer.archetype (governed V5 materials archetype field; revenueMixPct is not consulted for materials)';
+    }
+    return 'dataset roster issuer.archetype and optional revenueMixPct (governed V5 archetype field)';
+  }
+  if (source.kind === 'ISSUER_HYBRID_DOMINANT') {
+    return 'dataset roster issuer.hybridDominant (governed V5 Technology dominant atomic archetype required when archetype = hybrid)';
+  }
   return `none established — ${reason}`;
+}
+
+/** The materials archetype vocabulary is the only 4-value archetype set; it is never mix-cross-checked. */
+function isMaterialsArchetypeVocabulary(vocabulary: readonly string[]): boolean {
+  return vocabulary.length === 4 && ['integrated', 'producer', 'processor', 'hybrid'].every((value) => vocabulary.includes(value));
 }
 
 function defaultTransformation(source: FieldSource, status: MappingStatus, reason: string): string {
@@ -175,12 +400,38 @@ function defaultTransformation(source: FieldSource, status: MappingStatus, reaso
   if (status === 'UNMAPPED' || source.kind === 'NONE') return `none — no mapping authorized${reason === '' ? '' : ` (${reason})`}`;
   if (source.kind === 'OPERATING_METRIC') return 'identity — the canonical observation is passed unchanged: no scaling, currency conversion, sign change or unit reinterpretation';
   if (source.kind === 'DERIVATION') return DERIVATIONS[source.derivationId].formula;
+  if (source.kind === 'ISSUER_CLINICAL_QUALITY') {
+    return 'validate governed regulatory standing (status, closed reasonCode consistency, non-future asOf within balance-sheet freshness window, non-empty sourceRef), then pass PASS | FAIL unchanged';
+  }
+  if (source.kind === 'ISSUER_BUSINESS_MODEL') {
+    return 'case/separator normalisation against 5-enum vocabulary (owned | leased | managed | franchised | asset-light), cross-checked against hospitalityInventorySharePct when supplied (>=50% atomic, else >=60% managed+franchised => asset-light; tie/conflict refused)';
+  }
+  if (source.kind === 'ISSUER_ARCHETYPE') {
+    if (isMaterialsArchetypeVocabulary(source.vocabulary)) {
+      return 'case/separator normalisation against the closed 4-enum materials vocabulary (integrated | producer | processor | hybrid); revenueMixPct is never substituted for materials';
+    }
+    return source.vocabulary.includes('hybrid')
+      ? 'case/separator normalisation against closed 9-enum Technology archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% atomic, else hybrid)'
+      : 'case/separator normalisation against closed 5-enum Industrials archetype vocabulary, cross-checked against revenueMixPct when supplied (>=60% single archetype, else diversified)';
+  }
+  if (source.kind === 'ISSUER_HYBRID_DOMINANT') {
+    return 'resolved only when Technology archetype = hybrid: case/separator normalisation of hybridDominant against closed 8-enum atomic archetype vocabulary; OPTIONAL_ABSENT when non-hybrid';
+  }
   return 'case/separator normalisation, then exact membership of the closed vocabulary; no fuzzy or partial match';
 }
 
 function materialize(engineId: string, declaration: FieldDeclaration): FieldMapping {
   const reason = declaration.source.kind === 'NONE' ? declaration.source.reason : '';
-  const balanceSheetDerivations: readonly DerivationId[] = ['GROSS_DEBT_TO_EBITDA_X', 'NET_PROFIT_TO_ASSETS_PCT', 'NET_PROFIT_TO_EQUITY_PCT'];
+  const balanceSheetDerivations: readonly DerivationId[] = [
+    'GROSS_DEBT_TO_EBITDA_X',
+    'NET_PROFIT_TO_ASSETS_PCT',
+    'NET_PROFIT_TO_EQUITY_PCT',
+    'CM_AUM_GROWTH_YOY_PCT',
+    'BACKLOG_TO_REVENUE_X',
+    'ROCE_CLOSING_PCT',
+    'RAB_GROWTH_YOY_PCT',
+    'EV_TO_TRAILING_EBITDA_X',
+  ];
   const freshnessKind: 'PNL' | 'BALANCE_SHEET' =
     declaration.freshness === FRESH_BS ||
     (declaration.source.kind === 'DERIVATION' && balanceSheetDerivations.includes(declaration.source.derivationId))
@@ -242,6 +493,7 @@ function materialize(engineId: string, declaration: FieldDeclaration): FieldMapp
     dataQuality: declaration.dataQuality ?? (status === 'DERIVED' ? QUALITY_DERIVED : QUALITY_DIRECT),
     confidence,
     calibrationImplication: declaration.calibration,
+    applicability: declaration.applicability ?? Object.freeze({ kind: 'ALWAYS' }),
     source: declaration.source,
   });
 }
@@ -256,6 +508,22 @@ function derived(id: DerivationId): FieldSource {
 
 function subsector(vocabulary: readonly string[]): FieldSource {
   return { kind: 'ISSUER_SUBSECTOR', vocabulary: Object.freeze([...vocabulary]) };
+}
+
+function clinicalQuality(vocabulary: readonly ('PASS' | 'FAIL')[]): FieldSource {
+  return { kind: 'ISSUER_CLINICAL_QUALITY', vocabulary: Object.freeze([...vocabulary]) };
+}
+
+function businessModel(vocabulary: readonly string[]): FieldSource {
+  return { kind: 'ISSUER_BUSINESS_MODEL', vocabulary: Object.freeze([...vocabulary]) };
+}
+
+function archetypeSource(vocabulary: readonly string[]): FieldSource {
+  return { kind: 'ISSUER_ARCHETYPE', vocabulary: Object.freeze([...vocabulary]) };
+}
+
+function hybridDominantSource(vocabulary: readonly string[]): FieldSource {
+  return { kind: 'ISSUER_HYBRID_DOMINANT', vocabulary: Object.freeze([...vocabulary]) };
 }
 
 function none(reason: string): FieldSource {
@@ -297,15 +565,26 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Units produced in the period (volume of vehicles/units manufactured).',
-    engineUnit: 'COUNT (units per period)',
+    status: 'MAPPED',
+    meaning: 'Annual OEM vehicle production or wholesale dispatch count in raw units (OEM issuers only; suppliers/auto-components are NOT_APPLICABLE).',
+    engineUnit: 'COUNT',
     currency: null,
-    scale: '1 = one produced unit; frozen bands 50,000 / 100,000 / 150,000',
-    sourceUnit: null,
+    scale: '1 = one produced vehicle; frozen bands <50,000 / 50,000–100,000 / 100,000–150,000 / ≥150,000',
+    sourceUnit: 'COUNT; canonical AU_PRODUCTION_VOLUME range 0+ (V5)',
     calibration:
-      'Feeds the quality pillar (weight 0.5, paired with market share) and the valuation pillar (weight 0.5). It is a volume count, not revenue; no canonical line item or operating metric represents it.',
-    source: none('no canonical production-volume line item or operating metric exists'),
+      'Feeds quality (weight 0.5, paired with market share) and valuation (weight 0.5). Mapped under dataset schema V5 to canonical AU_PRODUCTION_VOLUME in raw annual vehicle production/dispatch units (PA 054). Applies to OEM subsegments only; auto-component / supplier issuers resolve to NOT_APPLICABLE (never proxy SKU component volume), and W11 refuses v1.0.0 execution when omitted because AutoScoreEngine drops 50% of quality and valuation weight without governed v2.0.0 handling.',
+    applicability: Object.freeze({
+      kind: 'SUBSECTOR',
+      applicableSubsectors: Object.freeze(['oem']),
+      notApplicableSubsectors: Object.freeze(['supplier', 'auto-component', 'auto-components', 'components', 'tier-1', 'tier-2']),
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale: 'PA 054: vehicle unit volume applies to OEMs only; auto-component/supplier issuers resolve NOT_APPLICABLE and require v2.0.0.',
+    }),
+    source: metric('AU_PRODUCTION_VOLUME'),
+    missing:
+      'An absent AU_PRODUCTION_VOLUME observation for an OEM is MISSING, never zero; supplier / auto-component subsegments resolve to NOT_APPLICABLE without substituting component SKU counts.',
+    dataQuality:
+      'Canonical AU_PRODUCTION_VOLUME record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit COUNT (raw units, not thousands/lakhs), observedAt not after asOf',
   },
   {
     field: 'AU-002',
@@ -375,15 +654,18 @@ const AUTO_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Research and development spend as a share of revenue.',
+    status: 'DERIVED',
+    meaning: 'Research and development spend (recognised expense + capitalised development expenditure) as a share of revenue.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands 5 / 8 / 12',
-    sourceUnit: null,
+    scale: '1 = one percentage point; frozen bands <5 / 5–8 / 8–12 / ≥12',
+    sourceUnit: 'INR (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ INR REVENUE_FROM_OPERATIONS, converted to percent (V5)',
     calibration:
-      'Feeds the risk pillar (weight 0.4, with leverage) and the capital-efficiency pillar alone (weight 1.0). No canonical R&D line item exists (India does not mandate separate R&D disclosure), so neither a statement derivation nor an operating metric is authorized.',
-    source: none('no canonical R&D line item and no canonical operating metric'),
+      'Feeds risk (weight 0.4, paired with leverage) and capital-efficiency (weight 1.0). PA 056 authorizes 100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS under dataset schema V5 using explicit filings or verified bound V3/V4/V5 NIL_BY_DISCLOSURE.',
+    source: derived('RD_INTENSITY_PCT'),
+    freshness: FRESH_PNL,
+    dataQuality:
+      'CONSOLIDATED annual V5 period: RD_EXPENSE_RECOGNISED (PRESENT >= 0 or bound NIL PNL/EXPENSES), RD_DEVELOPMENT_CAPITALISED (PRESENT >= 0 or bound NIL CF/CASH_FLOW), and REVENUE_FROM_OPERATIONS > 0 at one periodEnd',
   },
   {
     field: 'AU-007',
@@ -565,14 +847,15 @@ const CAPITAL_MARKETS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'MAPPED',
     meaning: 'Closing assets under management.',
     engineUnit: 'INR_CRORE',
     currency: 'INR',
-    scale: '1 = ₹1 crore; the franchise pillar treats ≥5,000 as 90 and otherwise applies market-share bands',
+    scale:
+      '1 = ₹1 crore; `CapitalMarketsScoreEngineV3` bands AUM on the approved INR-crore level ladder <50,000 / 50,000–2,00,000 / 2,00,000–5,00,000 / ≥5,00,000 % → 40 / 60 / 75 / 90 (`PA-W11-SCORE-02`). The v1.0.0/v2.0.0 `bandShare` percentage bands are removed from the consumption path.',
     sourceUnit: 'INR_CRORE; canonical CM_AUM range 0+',
     calibration:
-      'The franchise pillar applies `bandShare` (market-share percentage bands 5/10/15) to an AUM figure in crore, so any AUM above ₹15 crore scores 90 and the magnitude is meaningless. The canonical metric is a monetary amount; the consumption path expects a percentage. That is a calibration conflict, not a source gap.',
+      'Resolved by `PA-W11-SCORE-02` (`IRR-W11-SCORE-02-CM001-AUM-BANDS-2026-12-08`): the franchise pillar no longer applies the market-share percentage bands (5/10/15) to an AUM amount. The approved basis is FY-end Q4 `QAAuM` from AMC SEBI filings (`PA-PH-A-08`), banded on `INR_CRORE` levels derived from a 46-AMC corpus (`W11-DQ`). `CM-001` is `NOT_APPLICABLE` for the `PA-B4-NA-02` non-AMC subsegments, renormalising `franchise = 100% CM-006`.',
     source: metric('CM_AUM'),
   },
   {
@@ -581,15 +864,36 @@ const CAPITAL_MARKETS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Growth in assets under management.',
+    status: 'DERIVED',
+    meaning: 'Year-on-year growth in closing assets under management (AMC subsectors only).',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point, but the frozen scoring reads it as an AUM scale (bands >20 / ≥10 / ≥5)',
-    sourceUnit: null,
+    scale: '1 = one percentage point; frozen bandAum / capital-markets-calibration-1.0.0.json thresholds >20 / ≥10 / ≥5 percent (ascending score)',
+    sourceUnit: 'INR_CRORE closing CM_AUM at t and t−1, converted to PERCENT by CM_AUM_GROWTH_YOY_PCT',
     calibration:
-      'The scoring path feeds `CM-002` into `bandAum`, whose thresholds (>20, ≥10, ≥5) are AUM magnitudes, not growth percentages; the decision engine also receives it as `aumGrowth`. No canonical AUM-growth metric exists and the two consumption paths disagree, so no mapping is authorized.',
-    source: none('no canonical AUM-growth metric; the frozen consumption treats the field as an AUM scale'),
+      'CapitalMarketsScoreEngine.bandAum and capital-markets-calibration-1.0.0.json calibrate CM-002 ("AUM Growth", %) at >20 / ≥10 / ≥5 / <5%, matching CapitalMarketsDecision (aumGrowth < -5 severe outflow override). Applicable only to AMC subsectors (asset-management, amc, asset-manager, mutual-fund); explicit non-AMC subsectors (brokerage, broking, investment-banking, infrastructure, exchange, depository, distribution-wealth, wealth-management, wealth) resolve to NOT_APPLICABLE. Because v1.0.0 assigns a hardcoded neutral score of 60 when CM-002 is undefined, W11 refuses v1.0.0 execution whenever CM-002 is NOT_APPLICABLE until governed v2.0.0 exclusion is introduced.',
+    applicability: Object.freeze({
+      kind: 'SUBSECTOR',
+      applicableSubsectors: Object.freeze(['asset-management', 'amc', 'asset-manager', 'mutual-fund']),
+      notApplicableSubsectors: Object.freeze([
+        'brokerage',
+        'broking',
+        'investment-banking',
+        'infrastructure',
+        'exchange',
+        'depository',
+        'distribution-wealth',
+        'wealth-management',
+        'wealth',
+      ]),
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale: 'PA 005: annual closing AUM growth applies to AMC / asset-management issuers only; CapitalMarketsScoreEngine v1.0.0 falls back to 60 when omitted.',
+    }),
+    source: derived('CM_AUM_GROWTH_YOY_PCT'),
+    period: 'Two consecutive annual consolidated periods (fiscalYear_t = fiscalYear_t−1 + 1) at the pinned period end; no quarter, TTM or mixed-period figure is substituted',
+    freshness: FRESH_BS,
+    dataQuality:
+      'Two PRESENT, finite, validation=VALID consolidated CM_AUM records at t and t−1 with sourceClass at or above CM_AUM minimum, unit INR_CRORE, observedAt not after asOf, t within 250-day balance-sheet window, and CM_AUM_t−1 > 0 (NIL_BY_DISCLOSURE and IMPUTED refused); non-AMC governed subSegment resolves to NOT_APPLICABLE',
   },
   unused({
     field: 'CM-003',
@@ -626,15 +930,17 @@ const CAPITAL_MARKETS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of revenue that is recurring (management/advisory fees rather than transactional).',
+    status: 'MAPPED',
+    meaning: 'Share of revenue that is recurring (disclosed management, advisory, or recurring wealth fee revenue share, or 100% where business is strictly contractual AMC fees).',
     engineUnit: 'PERCENT',
     currency: null,
-    scale: '1 = one percentage point; frozen bands <50 / 50–70 / >70',
-    sourceUnit: null,
+    scale: '1 = one percentage point; frozen bands <50 / 50–70 / ≥70',
+    sourceUnit: 'PERCENT; canonical CM_RECURRING_REVENUE_PCT range 0–100 (V5)',
     calibration:
-      'Drives the earnings-quality pillar (weight 0.25). The only canonical recurring-revenue metric (`TM_RECURRING_REVENUE_PCT`) is bound to the Technology sector; reusing it here would equate two different sector definitions, so it is not mapped.',
-    source: none('no canonical Capital Markets recurring-revenue metric'),
+      'Drives earnings quality (weight 0.25). Mapped under dataset schema V5 to dedicated sector-bound CM_RECURRING_REVENUE_PCT per PA 006 (disclosed wealth/advisory/contractual fee share only; never substitutes OTHER_INCOME or Technology TM_RECURRING_REVENUE_PCT).',
+    source: metric('CM_RECURRING_REVENUE_PCT'),
+    dataQuality:
+      'Canonical CM_RECURRING_REVENUE_PCT record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf',
   },
   {
     field: 'CM-006',
@@ -642,15 +948,17 @@ const CAPITAL_MARKETS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Market share of the segment(s) served.',
+    status: 'MAPPED',
+    meaning: 'Disclosed AMC AUM, exchange turnover, or depository market share (reported/disclosed only; no estimates).',
     engineUnit: 'PERCENT',
     currency: null,
-    scale: '1 = one percentage point; frozen bands 5 / 10 / 15',
-    sourceUnit: null,
+    scale: '1 = one percentage point; frozen bands <5 / 5–10 / 10–15 / ≥15',
+    sourceUnit: 'PERCENT; canonical CM_MARKET_SHARE range 0–100 (V4)',
     calibration:
-      'Drives growth (weight 0.5) and franchise (weight 0.5). `AU_MARKET_SHARE` is an Auto-sector metric with Auto bounds and cannot be silently reused across sectors.',
-    source: none('no sector-bound Capital Markets market-share metric'),
+      'Drives growth (weight 0.5) and franchise (weight 0.5). Uses dedicated sector-bound CM_MARKET_SHARE (V4) strictly from disclosed AMC AUM, exchange turnover, or depository market share with W05 provenance (PA 007); no estimates and never substitutes Auto AU_MARKET_SHARE.',
+    source: metric('CM_MARKET_SHARE'),
+    dataQuality:
+      'Canonical CM_MARKET_SHARE record (dataset schema V4): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf; disclosed regulatory/filing share only (no estimates)',
   },
   unused({
     field: 'CM-007',
@@ -743,15 +1051,14 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of revenue growth delivered by price rather than volume.',
+    status: 'MAPPED',
+    meaning: 'Share of revenue growth delivered by price rather than volume (a price-plus-mix residual).',
     engineUnit: 'PERCENT',
     currency: null,
-    scale: '1 = one percentage point; frozen pricing-power bands <30 / 30–50 / 50–70 / >70',
-    sourceUnit: null,
-    calibration:
-      'Weight 0.4 of the quality pillar (up to 35% of the composite). The split of growth into price and volume is not a financial-statement item and has no canonical operating metric.',
-    source: none('no canonical price/volume decomposition metric'),
+    scale: '1 = one percentage point; frozen bands <30 / 30–50 / 50–70 / >70 (0.40 of the quality pillar). A negative contribution is a real observation and lands in the <30 band.',
+    sourceUnit: 'PERCENT',
+    calibration: '`ConsumerScoreEngine` (v1.0.0 and v3.0.0) bands this input directly through `CM-006-pricing-power`; the only change is that a governed source now exists (PA 029). Values outside [−100, 100] are refused, never clamped.',
+    source: metric('CM_PRICE_CONTRIBUTION_PCT'),
   },
   {
     field: 'brandLoyalty',
@@ -774,15 +1081,14 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
+    status: 'DERIVED',
     meaning: 'Ability of margins to hold through input-cost cycles, expressed as an index.',
     engineUnit: 'INDEX',
     currency: null,
-    scale: 'frozen bands 0.4 / 0.6 / 0.8 (index, not percent)',
+    scale: 'frozen bands 0.4 / 0.6 / 0.8 (index, not percent); unchanged by W11-DB',
     sourceUnit: null,
-    calibration:
-      'Weight 0.3 of the quality pillar. The calibration is a unitless index; no canonical index exists and no statement derivation defines one.',
-    source: none('no canonical margin-resilience index'),
+    calibration: '`ConsumerScoreEngine` bands the index through `CM-008-margin-resilience` (0.30 of the quality pillar). The calibration always expected a [0, 1] index; W11-DB supplies the closed formula rather than a new band.',
+    source: derived('MARGIN_RESILIENCE_INDEX'),
   },
   unused({
     field: 'dtcShare',
@@ -880,15 +1186,15 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Price-to-earnings multiple.',
     engineUnit: 'TIMES',
     currency: 'INR',
     scale: '1 = one turn',
     sourceUnit: null,
     calibration:
-      'The frozen scoring reads `peRatio` through the `CM-003-leverage` band family (thresholds 1.5 / 2.5 / 3.5, descending), so a P/E of 25 scores 30 — the leverage bands are being applied to a valuation multiple. No market-multiple derivation is authorized for this input.',
-    source: none('no canonical P/E metric; frozen consumption applies leverage bands'),
+      'The v3 scoring reads `peRatio` through the `CM-009-valuation` family (<12 → 90, 12–20 → 75, 20–32 → 60, >32 → 40, descending) — a valuation ladder, not the withdrawn `CM-003-leverage` cross-wiring that scored a P/E of 25 as 30 by treating a price multiple as a debt multiple. Provenance is the `PE_RATIO_X` derivation, (R-6 price × closing SHARES_OUTSTANDING) ÷ NET_PROFIT_ATTRIBUTABLE_TO_OWNERS, which refuses non-positive earnings outright (`FIELD_ZERO_DENOMINATOR` / `FIELD_NEGATIVE_BASE`) rather than inverting a loss into a cheap multiple. Boundaries are `PA-PH-A-05 §11.1(5)` for the common derivation; the `CM-009-valuation` family and its four scores are `PA-W11-DK-01` D-4, ratified in Revision 3 and `CLOSED`.',
+    source: derived('PE_RATIO_X'),
   },
   {
     field: 'roic',
@@ -896,15 +1202,14 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Return on invested capital as a share of invested capital.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point',
+    scale: 'v3.0.0 CM-005-roic bands: <8 / 8–14 / 14–22 / ≥22 % score 40 / 60 / 75 / 90. The v1.0.0 CM-002 revenue-growth family is removed.',
     sourceUnit: null,
-    calibration:
-      'The frozen scoring bands `roic` with `CM-002-revenue-growth` (thresholds 2/5/10), substituting a growth band family for a return-on-capital measure. Invested-capital definitions also vary, so no derivation is authorized.',
-    source: none('no canonical ROIC metric; frozen consumption applies revenue-growth bands'),
+    calibration: '`ConsumerScoreEngineV3` bands the shared `ROIC_PCT` derivation through `CM-005-roic` (0.30 of the profitability pillar, which is `CM-001` 0.70 + `CM-005` 0.30). v1.0.0 used the revenue-growth thresholds 2 / 5 / 10, so every ROIC above 10 % scored 90.',
+    source: derived('ROIC_PCT'),
   },
   flag('governance', 'Governance flag', 'Consumer decision `governance` override'),
   flag('brandErosion', 'Brand erosion', 'Consumer decision `brandErosion` override'),
@@ -954,15 +1259,17 @@ const ENERGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Growth in production volume.',
+    status: 'MAPPED',
+    meaning: 'Comparable segment-specific production, generation, or throughput YoY growth (never equate unlike energy streams across segments).',
     engineUnit: 'PERCENT',
     currency: null,
     scale: '1 = one percentage point; frozen bands <0 / 0–5 / 5–10 / >10',
-    sourceUnit: null,
+    sourceUnit: 'PERCENT; canonical EM_PRODUCTION_GROWTH_PCT range −100…500 (V5)',
     calibration:
-      'Weight 0.7 of the growth pillar. Production volume is not a statement line item; deriving growth would require a volume series the dataset contract does not carry.',
-    source: none('no canonical production-volume metric or series'),
+      'Weight 0.7 of the growth pillar. Mapped under dataset schema V5 to EM_PRODUCTION_GROWTH_PCT per PA 018; requires explicit closed Energy issuer.subSegment so oil/gas production, refining throughput, and renewable generation are never conflated.',
+    source: metric('EM_PRODUCTION_GROWTH_PCT'),
+    dataQuality:
+      'Canonical EM_PRODUCTION_GROWTH_PCT record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, explicit Energy subSegment populated, observedAt not after asOf',
   },
   {
     field: 'liftingCost',
@@ -970,15 +1277,27 @@ const ENERGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
-    meaning: 'Cost of lifting one barrel of oil equivalent.',
-    engineUnit: 'USD per boe (calibration)',
+    status: 'MAPPED',
+    meaning: 'Upstream oil and gas lifting cost in USD per barrel of oil equivalent (upstream only; other Energy segments are NOT_APPLICABLE).',
+    engineUnit: 'USD_PER_BOE',
     currency: 'USD',
     scale: '1 = USD 1/boe; frozen bands <20 / 20–35 / 35–50 / >50',
-    sourceUnit: 'INR per boe; canonical EM_LIFTING_COST unit INR, range 0+',
+    sourceUnit: 'USD_PER_BOE; canonical EM_LIFTING_COST_USD_BOE range 0+ (V4)',
     calibration:
-      'The calibration thresholds (20/35/50) are USD/boe magnitudes. The canonical metric is INR/boe, roughly 80× larger, so a genuine ₹2,000/boe cost would score 40 (worst) while a ₹60/boe figure would score well. No FX conversion is authorized without a verified basis and rate, and the canonical metric does not declare a currency of denomination.',
-    source: metric('EM_LIFTING_COST'),
+      'Weight 0.6 of the quality pillar. Mapped under dataset schema V4 to canonical EM_LIFTING_COST_USD_BOE (USD/boe, matching the frozen USD/boe thresholds <20/20–35/35–50/>50 without any unverified INR→USD FX conversion). Applicable only to upstream issuers per PA 019; non-upstream segments resolve to NOT_APPLICABLE, and W11 refuses v1.0.0 execution until v2.0.0 omission support because EnergyScoreEngine.ts:L35,65-73 throws if omitted.',
+    applicability: {
+      kind: 'SUBSECTOR',
+      applicableSubsectors: ['upstream'],
+      notApplicableSubsectors: ['integrated', 'midstream', 'downstream', 'renewables', 'utility'],
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale:
+        'Lifting cost in USD/boe applies to upstream oil and gas producers only (PA 019); non-upstream segments resolve to NOT_APPLICABLE without fabricated values, and EnergyScoreEngine.ts:L35,65-73 throws when liftingCost is omitted on v1.0.0.',
+    },
+    source: metric('EM_LIFTING_COST_USD_BOE'),
+    missing:
+      'An absent EM_LIFTING_COST_USD_BOE observation for an upstream issuer is MISSING, never zero; non-upstream governed subsegments resolve to NOT_APPLICABLE without fabricating 0 or converting INR via an unverified FX rate.',
+    dataQuality:
+      'Canonical EM_LIFTING_COST_USD_BOE record (dataset schema V4): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit USD_PER_BOE, observedAt not after asOf; legacy INR EM_LIFTING_COST is never silently FX-converted',
   },
   {
     field: 'reserveReplacement',
@@ -1046,15 +1365,15 @@ const ENERGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Return on capital employed.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point',
-    sourceUnit: null,
+    scale: '1 = one percentage point; Energy v3 bands <8 / 8–12 / 12–18 / >18 (ascending score)',
+    sourceUnit: 'PERCENT; derived from EBIT over closing capital employed',
     calibration:
-      'The frozen scoring bands `roce` with `EM-006-production-growth` (thresholds 0/5/10), so a 12% ROCE would be read as 12% production growth. Capital-employed definitions also vary, so no derivation is authorized.',
-    source: none('no canonical ROCE metric; frozen consumption applies production-growth bands'),
+      'Energy v3.0.0 bands `roce` on the dedicated `EM-ROCE` family (<8 → 40, 8–12 → 60, 12–18 → 75, >18 → 90), so a 12% ROCE is scored as a 12% capital return rather than as 12% production growth. The binding is `PA-PH-A-06` §12.1(1); the boundary values are the separate decision `PA-W11-SCORE-05`. The derivation is the closing-balance capital-employed form of `PA 037`, gated by `CLOSING_BALANCE_DENOMINATOR`, because the IID contract carries no opening capital-employed balance — so this row is DERIVED, not MAPPED to a canonical ROCE metric.',
+    source: derived('ROCE_CLOSING_PCT'),
   },
   {
     field: 'transitionMix',
@@ -1062,14 +1381,17 @@ const ENERGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of the portfolio in transition / low-carbon assets.',
+    status: 'MAPPED',
+    meaning: 'Share of revenue/capex in qualifying low-carbon transition activities (renewables, green hydrogen, clean storage/EV infrastructure; ordinary natural gas & LNG excluded).',
     engineUnit: 'PERCENT',
     currency: null,
     scale: '1 = one percentage point; frozen bands <10 / 10–20 / 20–40 / >40',
-    sourceUnit: null,
-    calibration: 'Weight 0.3 of growth. A portfolio-classification measure with no canonical metric.',
-    source: none('no canonical transition-mix metric'),
+    sourceUnit: 'PERCENT; canonical EM_TRANSITION_MIX_PCT range 0–100 (V5)',
+    calibration:
+      'Weight 0.3 of growth. Mapped under dataset schema V5 to canonical EM_TRANSITION_MIX_PCT per PA 021; ordinary natural gas and LNG are excluded by definition and undisclosed issuers remain MISSING (`FIELD_METRIC_ABSENT`).',
+    source: metric('EM_TRANSITION_MIX_PCT'),
+    dataQuality:
+      'Canonical EM_TRANSITION_MIX_PCT record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, low-carbon qualifying share only, observedAt not after asOf',
   },
   {
     field: 'fcfYield',
@@ -1077,15 +1399,21 @@ const ENERGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
-    meaning: 'Free cash flow relative to value.',
+    status: 'DERIVED',
+    meaning: 'Free cash flow over market capitalisation: (OPERATING_CASH_FLOW - CAPITAL_EXPENDITURE) divided by R-6 price times closing SHARES_OUTSTANDING.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point',
-    sourceUnit: null,
+    scale: '1 = one percentage point; Energy v3 bands <0 / 0–3 / 3–6 / >6 (ascending score)',
+    sourceUnit:
+      'PERCENT; derived 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING) — signed negative free cash flow preserved (V6)',
     calibration:
-      'The frozen scoring bands `fcfYield` with `EM-006-production-growth` (0/5/10), substituting a growth band family for a yield measure. No derivation is authorized.',
-    source: none('no canonical FCF-yield metric; frozen consumption applies production-growth bands'),
+      'Energy v3.0.0 bands `fcfYield` on the dedicated `EM-FCF-YIELD` family (<0 → 40, 0–3 → 60, 3–6 → 75, >6 → 90), so a yield measure is scored on a yield ladder rather than on `EM-006-production-growth` (0/5/10), which substituted a growth ladder for a yield measure and remains in force for `productionGrowth` only. The four band values are enumerated by `PA-PH-A-03 §9.1(7)` itself — not by a separate score decision; `§9.2` withholds implementation authority, which the grant `PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3` supplies. The derivation is `PA-PH-A-03 §9.1(1)`: closing SHARES_OUTSTANDING only (DILUTED_SHARES is never substituted), non-negative CAPITAL_EXPENDITURE subtracted, and signed negative free cash flow carried into the lowest band rather than floored at zero.',
+    source: derived('FCF_YIELD_MCAP_PCT'),
+    period:
+      'CONSOLIDATED annual period: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE duration, closing SHARES_OUTSTANDING instant and an admissible R-6 price, all at the pinned period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V5 or later, CONSOLIDATED: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE PRESENT as finite numbers, SHARES_OUTSTANDING PRESENT at the pinned period end > 0, and one ASSESSABLE EQUITY security with an admissible INR R-6 price on or before asOf. A missing input blocks; absence is never read as zero; a negative numerator is preserved and never floored.',
   },
   {
     field: 'evEbitda',
@@ -1093,15 +1421,15 @@ const ENERGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Enterprise value over EBITDA.',
     engineUnit: 'TIMES',
     currency: 'INR',
-    scale: '1 = one turn',
-    sourceUnit: null,
+    scale: '1 = one turn; Energy v3 bands <5 / 5–8 / 8–12 / >12 (descending score)',
+    sourceUnit: 'TIMES; derived from governed price, SHARES_OUTSTANDING, W07 net debt and same-period EBITDA',
     calibration:
-      'The frozen scoring bands `evEbitda` with `EM-003-leverage` (1.5/2.5/3.5, descending): an 8× EV/EBITDA scores 30, the same score as 3.5× leverage. Enterprise value would also need price, share count and a net-debt side that W07 blocks when unresolved, so no mapping is authorized.',
-    source: none('no canonical EV/EBITDA metric; frozen consumption applies leverage bands'),
+      'Energy v3.0.0 bands `evEbitda` on the dedicated `EM-EV-EBITDA` family (<5 → 90, 5–8 → 75, 8–12 → 55, >12 → 30), so a normal 8× multiple scores 55 on valuation instead of 30 on leverage thresholds meant for debt/EBITDA. The binding is `PA-PH-A-06` §12.1(2); the boundary values are the separate decision `PA-W11-SCORE-05`. The derivation is `PA 036`: it needs governed R-6 price, closing SHARES_OUTSTANDING, a complete W07 net-debt side, NON_CONTROLLING_INTEREST and PREFERENCE_CAPITAL, and refuses when any of those is unresolved — so this row is DERIVED, not MAPPED to a canonical EV/EBITDA metric.',
+    source: derived('EV_TO_TRAILING_EBITDA_X'),
   },
   flag('governance', 'Governance flag', 'Energy decision `governance` override'),
   flag('strandedAsset', 'Stranded asset', 'Energy decision `strandedAsset` override'),
@@ -1206,15 +1534,14 @@ const HEALTHCARE_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
-    meaning: 'Receivables-based proxy read as a payer-mix indicator.',
-    engineUnit: 'PERCENT or DAYS (ambiguous)',
+    status: 'DERIVED',
+    meaning: 'Trade-receivable days: how long revenue sits uncollected. The efficiency pillar owns this number; payer-mix quality belongs to HC-012.',
+    engineUnit: 'DAYS',
     currency: 'INR',
-    scale: 'frozen bands are applied in two opposite directions: revenue-quality ≥70/50 scores 90/70/40, efficiency <30/40/50 scores 90/75/60/35',
+    scale: 'v3.0.0 DSO bands, efficiency pillar only, one direction: <30 / <40 / <50 / ≥50 days score 90 / 75 / 60 / 35 (thresholds unchanged; the double read is removed)',
     sourceUnit: null,
-    calibration:
-      'The same field is read twice with opposite band directions: `bandRevenueQuality` treats a high value as better, `bandEff` treats a low value as better, and it also substitutes for HC-012 when that is absent (weight of the 0.20 revenue-quality pillar). A single observation cannot satisfy both, so no mapping is authorized.',
-    source: none('no canonical receivables proxy; the frozen scoring reads the field in two opposing directions'),
+    calibration: 'W11-DB split (PA 008). `HealthcareScoreEngineV3` reads HC-007 only through `bandEff` as DAYS and no longer substitutes it for HC-012, so one observation has one direction. The v1.0.0 `bandRevenueQuality` fallback is the defect this closes.',
+    source: derived('RECEIVABLE_DAYS'),
   },
   unused({
     field: 'HC-008',
@@ -1278,15 +1605,21 @@ const HEALTHCARE_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of revenue that is recurring.',
+    status: 'MAPPED',
+    meaning: 'Share of consolidated revenue that recurs by contract or chronic-therapy basis.',
     engineUnit: 'PERCENT',
     currency: null,
-    scale: '1 = one percentage point; frozen bands ≥70 / 50–70 / <50',
-    sourceUnit: null,
-    calibration:
-      'Weight 0.20 of the composite (revenue quality), and it displaces the HC-007 proxy path when present. The only canonical recurring-revenue metric is Technology-bound; reusing it would import another sector’s definition.',
-    source: none('no canonical Healthcare recurring-revenue metric'),
+    scale: '1 = one percentage point; frozen bands ≥70 / 50–70 / <50 (revenue-quality pillar, 0.20 of the composite)',
+    sourceUnit: 'PERCENT',
+    calibration: '`HealthcareScoreEngineV3` scores the revenue-quality pillar from HC-012 alone and renormalises over the remaining pillars when the input is NOT_APPLICABLE; v1.0.0 would substitute HC-007 or a neutral default. Applicable only where the issuer discloses a recurring base (PA 009); no vendor panel is admissible (CR-3).',
+    applicability: {
+      kind: 'SUBSECTOR',
+      applicableSubsectors: ['pharma', 'pharmaceuticals', 'branded-pharma', 'pharma-branded', 'api', 'api-cdmo', 'cdmo', 'crams', 'diagnostics', 'diagnostic-labs'],
+      notApplicableSubsectors: ['hospitals', 'hospital', 'hospital-networks', 'acute-care', 'healthcare-providers', 'clinics', 'single-specialty-hospitals'],
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale: 'A recurring-revenue share exists only where a recurring base is disclosed (chronic therapy, long-term supply, subscription panels). Acute hospitals have no such base, so the input resolves to NOT_APPLICABLE rather than a neutral score (PA 009 / CR-5). On v1.0.0 the omitted field falls back to HC-007 or a neutral 55, which is why the omission is unsafe there; v3.0.0 renormalises.',
+    },
+    source: metric('HC_RECURRING_REVENUE_PCT'),
   },
   {
     field: 'qualityFlag',
@@ -1294,17 +1627,21 @@ const HEALTHCARE_FIELDS: readonly FieldDeclaration[] = [
     type: 'string',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Clinical-quality failure declaration; the engine reads the literal `FAIL`.',
+    status: 'MAPPED',
+    meaning: 'Governed binary clinical/regulatory quality standing (`PASS` or `FAIL`) backed by closed reason codes, date, and filing/inspectorate source reference.',
     engineUnit: 'ENUM',
     currency: null,
-    scale: 'literal `FAIL` triggers a zero clinical-quality pillar',
-    sourceUnit: null,
+    scale: 'literal `FAIL` forces clinical-quality pillar to 0; literal `PASS` preserves standing 90',
+    sourceUnit: 'ENUM (PASS | FAIL) from V5 IssuerRecord.clinicalQuality',
     calibration:
-      'Load-bearing, not advisory: the engine sets clinicalQuality = 0 when the flag equals `FAIL` and 90 otherwise, so an absent flag awards 90 to 20% of the composite. The dataset contract has no clinical-quality declaration, so the field cannot be supplied and the engine cannot be qualified on it.',
-    source: none('the dataset contract has no clinical-quality declaration field'),
-    missing: 'Absence is NOT neutral here: it awards a 90 clinical-quality pillar. Qualification therefore treats the field as required and refuses to run without it.',
-    zero: 'Not applicable: an absent flag is not a zero and must not be read as “no failure”.',
+      'Load-bearing, not advisory: HealthcareScoreEngine sets clinicalQuality = 0 when qualityFlag === FAIL and 90 otherwise. Mapped under dataset schema V5 to IssuerRecord.clinicalQuality per PA 010 (non-escalated Form 483 cannot emit FAIL; OAI/warning letter/import alert/GMP suspension emit FAIL; absent clinicalQuality remains SELECTOR_UNRESOLVED so neutral defaults can never manufacture 90).',
+    source: clinicalQuality(['PASS', 'FAIL']),
+    period: 'Governed clinicalQuality.asOf date evaluated against asOf and balance-sheet freshness window',
+    freshness: FRESH_BS,
+    missing: 'Absence is NOT neutral: missing IssuerRecord.clinicalQuality refuses with FIELD_SELECTOR_UNRESOLVED so no unverified issuer receives 90.',
+    zero: 'Not applicable: clinical standing is an evidenced binary literal (`PASS` | `FAIL`), never a zero.',
+    dataQuality:
+      'V5 IssuerRecord.clinicalQuality: status in {PASS, FAIL}, closed reasonCode consistent with status, non-future asOf within 250-day balance-sheet freshness window, non-empty sourceRef',
   },
   flag('regulatoryFlag', 'Regulatory flag', 'Healthcare decision `regulatoryFlag` override', 'string'),
   flag('pipelineFlag', 'Pipeline flag', 'Healthcare decision `pipelineFlag` override', 'string'),
@@ -1319,15 +1656,17 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     type: 'string',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
+    status: 'MAPPED',
     meaning: 'Ownership model selecting frozen weights (owned | leased | managed | franchised | asset-light).',
     engineUnit: 'ENUM',
     currency: null,
-    scale: 'exact enum literal; selects composite weights',
-    sourceUnit: null,
+    scale: 'exact enum literal; selects composite weights in hospitality-calibration-1.0.0.json',
+    sourceUnit: 'ENUM (owned | leased | managed | franchised | asset-light) from V5 IssuerRecord.businessModel / hospitalityInventorySharePct',
     calibration:
-      'Selects the composite weights and would throw on an unknown value. `issuer.subSegment` describes a property segment, not an ownership model, so it is not a substitute; the dataset contract has no ownership-model field.',
-    source: none('the dataset contract has no ownership-model field'),
+      'Selects the composite weights and leverage alert threshold. Mapped under dataset schema V5 to IssuerRecord.businessModel (optionally verified or derived from hospitalityInventorySharePct: >=50% single category else >=60% managed+franchised -> asset-light; ties/conflicts refuse fail-closed) per PA 011; never falls back to issuer.subSegment.',
+    source: businessModel(['owned', 'leased', 'managed', 'franchised', 'asset-light']),
+    dataQuality:
+      'V5 IssuerRecord.businessModel in closed 5-enum set; when hospitalityInventorySharePct is supplied, must sum to 100±0.5% and agree strictly with businessModel without ties',
   },
   {
     field: 'occupancy',
@@ -1381,15 +1720,17 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Year-on-year growth in RevPAR.',
+    status: 'MAPPED',
+    meaning: 'Like-for-like annual RevPAR growth across comparable hotels (excluding newly opened properties).',
     engineUnit: 'PERCENT',
-    currency: 'INR',
+    currency: null,
     scale: '1 = one percentage point; frozen bands <3 / 3–8 / 8–15 / >15',
-    sourceUnit: null,
+    sourceUnit: 'PERCENT; canonical HM_LFL_REVPAR_GROWTH_PCT range −100–500 (V4)',
     calibration:
-      'Is the whole growth pillar and 0.3 of capital risk. Deriving it needs two consecutive annual HM_REVPAR observations; the dataset contract records operating metrics per period but W10 does not authorize a metric-history derivation it cannot audit, so the field is unmapped rather than approximated from revenue growth.',
-    source: none('no canonical RevPAR-growth metric; revenue growth is not RevPAR growth'),
+      'Drives the growth pillar and 0.3 of capital risk. Mapped under dataset schema V4 to canonical HM_LFL_REVPAR_GROWTH_PCT (disclosed like-for-like annual RevPAR growth with filing provenance; CR-3 bars unauthorized third-party STR feeds, and portfolio-wide HM_REVPAR YoY or consolidated revenue growth is never substituted so newly opened hotels cannot distort comparability per PA 012).',
+    source: metric('HM_LFL_REVPAR_GROWTH_PCT'),
+    dataQuality:
+      'Canonical HM_LFL_REVPAR_GROWTH_PCT record (dataset schema V4): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf; disclosed LFL basis only',
   },
   {
     field: 'gopMargin',
@@ -1397,15 +1738,17 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Gross operating profit as a share of revenue.',
+    status: 'MAPPED',
+    meaning: 'Disclosed hotel-level gross operating profit as a share of hotel operating revenue.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <35 / 35–50 (same band family as EBITDA margin)',
-    sourceUnit: null,
+    scale: '1 = one percentage point; frozen HM-008-gop bands <15 / 15–25 / 25–35 / >35',
+    sourceUnit: 'PERCENT; canonical HM_GOP_MARGIN_PCT range −100–100 (V4)',
     calibration:
-      'Weight 0.6 of profitability. Gross operating profit is a hotel-specific measure (before management fees, rent and fixed charges) that no canonical line item or operating metric carries; EBITDA margin is not GOP margin.',
-    source: none('no canonical GOP metric'),
+      'Weight 0.6 of profitability (`HM-008-gop`). Mapped under dataset schema V4 to canonical HM_GOP_MARGIN_PCT strictly for disclosed, properly defined hotel-level GOP/EBITDA margin (PA 013); consolidated EBITDA margin is never substituted.',
+    source: metric('HM_GOP_MARGIN_PCT'),
+    dataQuality:
+      'Canonical HM_GOP_MARGIN_PCT record (dataset schema V4): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf; disclosed hotel-level GOP margin only',
   },
   {
     field: 'ebitdaMargin',
@@ -1413,14 +1756,13 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'EBITDA as a share of revenue.',
-    engineUnit: 'PERCENT (but the frozen engine doubles the input before banding)',
+    engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: 'the scoring path evaluates `ebitdaMargin × 2` against the HM-008 GOP bands (15/25/35)',
+    scale: 'v3.0.0 HM-011 EBITDA-margin bands: <15 / 15–25 / 25–35 / >35 % score 40 / 60 / 75 / 90. The v1.0.0 `ebitdaMargin × 2` and the GOP band family are removed.',
     sourceUnit: 'INR numerator and denominator, converted to percent',
-    calibration:
-      'The frozen scoring multiplies EBITDA margin by 2 before applying GOP-margin bands, which restates a 20% EBITDA margin as 40% before scoring. A derived EBITDA margin fed here would be silently doubled, so no mapping is authorized.',
+    calibration: '`HospitalityScoreEngineV3` applies `HM-011-ebitda-margin` to the derived margin with no multiplier (0.40 of the profitability pillar, which is `HM-008-gop` 0.60 + `HM-011` 0.40). v1.0.0 doubled the input into the GOP table, so a 20 % margin scored the 90 ceiling.',
     source: derived('EBITDA_MARGIN_PCT'),
   },
   {
@@ -1429,14 +1771,21 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of earnings from management/franchise fees.',
+    status: 'DERIVED',
+    meaning: 'Share of operating revenue from management and franchise fee revenue.',
     engineUnit: 'PERCENT',
-    currency: null,
+    currency: 'INR',
     scale: '1 = one percentage point; frozen bands <15 / 15–30 / 30–50 / >50',
-    sourceUnit: null,
-    calibration: 'Is the whole earnings-quality pillar. Fee mix is a segmental disclosure the dataset contract does not carry.',
-    source: none('no canonical fee-mix metric'),
+    sourceUnit: 'INR numerator (V4 MANAGEMENT_AND_FRANCHISE_FEE_REVENUE) and denominator (REVENUE_FROM_OPERATIONS), converted to percent',
+    calibration:
+      'Drives the earnings-quality pillar (`HM-010-fee-mix`). Derived by FEE_MIX_PCT = 100 × MANAGEMENT_AND_FRANCHISE_FEE_REVENUE ÷ REVENUE_FROM_OPERATIONS under dataset schema V4 (PA 015): an explicitly filed 0 or a V3/V4 bound NIL_BY_DISCLOSURE (section=PNL;class=INCOME) resolves to 0%, whereas omitted/missing disclosure is blocked by FIELD_DERIVATION_INPUT_MISSING and unbound nil is refused by FIELD_NIL_NOT_ZERO.',
+    source: derived('FEE_MIX_PCT'),
+    missing:
+      'An omitted/blank MANAGEMENT_AND_FRANCHISE_FEE_REVENUE cell is MISSING (FIELD_DERIVATION_INPUT_MISSING) and never becomes 0%; only an explicitly filed 0 (PRESENT) or a verified bound NIL_BY_DISCLOSURE resolves fee mix to 0% (CR-4, PA 015).',
+    zero:
+      'An explicitly filed 0 (PRESENT) or bound NIL_BY_DISCLOSURE (section=PNL;class=INCOME) for MANAGEMENT_AND_FRANCHISE_FEE_REVENUE yields 0% (with REVENUE_FROM_OPERATIONS > 0); zero denominator is refused with FIELD_ZERO_DENOMINATOR.',
+    invalid:
+      'Under V1/V2/V3 datasets carrying V4 line item MANAGEMENT_AND_FRANCHISE_FEE_REVENUE, unbound NIL cells, imputed values, negative fee revenue, fee revenue exceeding REVENUE_FROM_OPERATIONS, stale periods, or scope mismatches are each refused with their own code.',
   },
   {
     field: 'demandQualityMix',
@@ -1475,15 +1824,14 @@ const HOSPITALITY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Return on invested capital.',
-    engineUnit: 'PERCENT (but the frozen engine doubles the input before banding)',
+    engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: 'the scoring path evaluates `roic × 2` against HM-009 RevPAR-growth bands (3/8/15)',
+    scale: 'v3.0.0 HM-012 ROIC bands: <6 / 6–10 / 10–15 / ≥15 % score 40 / 60 / 75 / 90. The v1.0.0 `roic × 2` and the HM-009 RevPAR-growth family are removed.',
     sourceUnit: null,
-    calibration:
-      'The frozen scoring doubles ROIC and bands it with RevPAR-growth thresholds, so a 9% ROIC becomes 18% and scores 90 as if it were RevPAR growth. Two independent defects (scaling and band family) leave no defensible mapping.',
-    source: none('no canonical ROIC metric; frozen consumption doubles the value and applies RevPAR-growth bands'),
+    calibration: '`HospitalityScoreEngineV3` bands the shared `ROIC_PCT` derivation with `HM-012-roic` (0.30 of the capital-risk pillar, which is `HM-003-leverage` 0.70 + `HM-012` 0.30). v1.0.0 doubled ROIC and compared it with RevPAR-growth thresholds, scoring a 9 % ROIC as 90.',
+    source: derived('ROIC_PCT'),
   },
   flag('demandShock', 'Demand shock', 'Hospitality decision `demandShock` override'),
   flag('occupancyCollapse', 'Occupancy collapse', 'Hospitality decision `occupancyCollapse` override'),
@@ -1518,15 +1866,17 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'string',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
+    status: 'MAPPED',
     meaning: 'Archetype multiplying the risk-pillar weight (oem | aftermarket | epc | distributor | diversified).',
     engineUnit: 'ENUM',
     currency: null,
     scale: 'multiplier 1.2 / 0.8 / 1.3 / 1.0 / 1.0 applied to the risk weight without renormalisation',
-    sourceUnit: null,
+    sourceUnit: 'ENUM from V5 IssuerRecord.archetype / revenueMixPct',
     calibration:
-      'Multiplies the risk weight (e.g. epc 1.3) without renormalising, so the archetype changes the composite. An absent archetype silently defaults to 1.0. The dataset contract has no archetype field.',
-    source: none('the dataset contract has no archetype field'),
+      'Required by IndustrialsScoreEngine and selects the archetype risk multiplier (`archetypeRisk`). Mapped under dataset schema V5 to IssuerRecord.archetype (optionally cross-checked against revenueMixPct: >=60% dominant single archetype in [oem, aftermarket, epc, distributor] => that archetype, else diversified) per PA 035; absent or unlisted values fail closed with FIELD_SELECTOR_UNRESOLVED rather than defaulting to 1.0.',
+    source: archetypeSource(['oem', 'aftermarket', 'epc', 'distributor', 'diversified']),
+    dataQuality:
+      'V5 IssuerRecord.archetype in closed 5-enum industrials-calibration-1.0.0 archetypeRisk set; when revenueMixPct is supplied, keys must be non-diversified Industrials archetypes summing to 100±0.5% and agreeing with the >=60% dominance threshold',
   },
   {
     field: 'ebitdaMargin',
@@ -1581,15 +1931,19 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Enterprise value over mid-cycle EBITDA.',
+    status: 'DERIVED',
+    meaning: 'Enterprise value over trailing one-year consolidated EBITDA (PA 036 authorizes trailing 1y consolidated EBITDA consistent with qualification; frozen label says mid-cycle; W07 capital-structure refusal applies).',
     engineUnit: 'TIMES',
     currency: 'INR',
     scale: '1 = one turn; frozen bands <8 / 8–12 / 12–16 / ≥16 (descending score)',
-    sourceUnit: null,
+    sourceUnit: '((R-6 price INR × closing SHARES_OUTSTANDING) + W07 netDebt + minority + preference − L-036 associatesAndJV) ÷ trailing 1y CONSOLIDATED EBITDA (V5)',
     calibration:
-      'Is the whole valuation pillar. Enterprise value needs a market price, share count and a net-debt side; W07 blocks net debt whenever CURRENT_INVESTMENTS or PREFERENCE_CAPITAL is unresolved, and mid-cycle EBITDA is a normalised figure the dataset does not carry.',
-    source: none('no canonical EV/EBITDA metric; EV requires market data and a W07-guarded net-debt side'),
+      'Is the whole valuation pillar. PA 036 authorizes ((selectPrice INR × SHARES_OUTSTANDING) + W07 netDebt + NON_CONTROLLING_INTEREST + PREFERENCE_CAPITAL − L-036 associatesAndJV) ÷ EBITDA at one pinned CONSOLIDATED period end. Missing closing SHARES_OUTSTANDING, incomplete W07 netDebt/minority/preference (KEC L-039, Marico L-038), stale/unadjusted R-6 price across corporate actions, or non-positive EBITDA fail closed.',
+    source: derived('EV_TO_TRAILING_EBITDA_X'),
+    period: 'Trailing 1y consolidated EBITDA duration, closing SHARES_OUTSTANDING & W07 capital structure at the same pinned period end, and governed R-6 market price inside policy window',
+    freshness: 'freshness-policy/1.0.0: EBITDA within 200 days (PNL), SHARES_OUTSTANDING and W07 components within 250 days (BALANCE_SHEET), and R-6 market price within 7 days of asOf',
+    dataQuality:
+      'Dataset schema V5 CONSOLIDATED period: EBITDA > 0, SHARES_OUTSTANDING > 0 (COUNT, never DILUTED_SHARES), single ASSESSABLE EQUITY security with fresh adjusted R-6 selectPrice, complete same-instant W07 netDebt, PRESENT or bound NIL minorityInterest and preferenceCapital, and L-036 associatesAndJV treatment',
   },
   {
     field: 'roce',
@@ -1597,15 +1951,19 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Return on capital employed.',
+    status: 'DERIVED',
+    meaning: 'Return on capital employed (closing capital employed: equity plus W07 gross debt).',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen bands <8 / 8–15 / 15–25 / ≥25',
-    sourceUnit: null,
+    sourceUnit: 'INR EBIT over INR closing capital employed (TOTAL_EQUITY + W07 GROSS_DEBT), converted to percent',
     calibration:
-      'Weight 0.30 of capital efficiency and 0.20 of profitability. Capital-employed definitions (equity + debt − cash, or + leases) are not fixed by the dataset contract, so no derivation is authorized.',
-    source: none('no canonical ROCE metric; capital-employed definition is not fixed'),
+      'Weight 0.50 of capital efficiency and 0.20 of profitability. PA 037 authorizes 100 × EBIT ÷ (TOTAL_EQUITY + W07 GROSS_DEBT) using consistent closing balances at one periodEnd and CONSOLIDATED scope, refusing ≤ 0 denominators and gated by allowClosingBalanceRatioDerivations (false by default). Uses W07 gross debt, never net debt.',
+    source: derived('ROCE_CLOSING_PCT'),
+    period: 'EBIT duration and closing TOTAL_EQUITY / W07 GROSS_DEBT instant at the same pinned annual period end (W07 one-instant rule)',
+    freshness: 'freshness-policy/1.0.0: EBIT within 200 days (PNL) and TOTAL_EQUITY / W07 GROSS_DEBT within 250 days (BALANCE_SHEET) after period end',
+    dataQuality:
+      'Derived EBIT (PROFIT_BEFORE_TAX + FINANCE_COSTS), PRESENT as-filed/restated TOTAL_EQUITY, and PRESENT W07 grossDebt at one CONSOLIDATED periodEnd with CapitalEmployed > 0; requires allowClosingBalanceRatioDerivations=true',
   },
   {
     field: 'backlog',
@@ -1613,15 +1971,26 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
-    meaning: 'Backlog expressed as a multiple of revenue.',
+    status: 'DERIVED',
+    meaning: 'Order backlog expressed as a multiple of revenue (order-book industrials subsectors only).',
     engineUnit: 'TIMES (backlog ÷ revenue)',
     currency: 'INR',
     scale: '1 = one year of revenue; frozen bands <1 / 1–2 / 2–3 / ≥3',
-    sourceUnit: 'INR_CRORE (level); canonical IN_ORDER_BOOK range 0+',
+    sourceUnit: 'IN_ORDER_BOOK (INR_CRORE × 1e7) divided by REVENUE_FROM_OPERATIONS (INR at UNIT scale)',
     calibration:
-      'The frozen bands expect a backlog-to-revenue multiple, but the canonical metric is a monetary level in crore. Feeding ₹12,000 crore into a band set expecting 1–3 would always score 90, so the canonical metric is not a mapping for this field.',
-    source: metric('IN_ORDER_BOOK'),
+      'Weight 0.40 of growth. PA 038 converts canonical IN_ORDER_BOOK (INR_CRORE) via × 1e7 into INR and divides by same-period consolidated REVENUE_FROM_OPERATIONS (> 0) to produce the exact revenue-multiple expected by IM-006 (<1 / 1–2 / 2–3 / ≥3). Applies to order-book industrials subsectors (capital-goods, aero-defense, eandc, electrical-equipment, diversified); explicit non-order-book subsectors (transportation, distributor, logistics, trading) resolve to NOT_APPLICABLE. Because IndustrialsScoreEngine v1.0.0 passes undefined IM-006 directly into pair(NaN, 0.40) and poisons composite to NaN, W11 refuses v1.0.0 execution whenever backlog is NOT_APPLICABLE.',
+    applicability: Object.freeze({
+      kind: 'SUBSECTOR',
+      applicableSubsectors: Object.freeze(['capital-goods', 'aero-defense', 'eandc', 'electrical-equipment', 'diversified']),
+      notApplicableSubsectors: Object.freeze(['transportation', 'distributor', 'logistics', 'trading']),
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale: 'PA 038: backlog/revenue applies to order-book industrials only; IndustrialsScoreEngine v1.0.0 propagates NaN when omitted.',
+    }),
+    source: derived('BACKLOG_TO_REVENUE_X'),
+    period: 'Same pinned annual period end for both IN_ORDER_BOOK instant and REVENUE_FROM_OPERATIONS flow; no cross-period substitution',
+    freshness: 'freshness-policy/1.0.0: IN_ORDER_BOOK within 250 days (BALANCE_SHEET) and REVENUE_FROM_OPERATIONS within 200 days (PNL) after period end',
+    dataQuality:
+      'IN_ORDER_BOOK PRESENT, finite, validation=VALID, sourceClass ≥ minimum, unit=INR_CRORE, observedAt ≤ asOf at CONSOLIDATED scope, paired with PRESENT as-filed/restated CONSOLIDATED REVENUE_FROM_OPERATIONS > 0 at the same periodEnd',
   },
   {
     field: 'bookToBill',
@@ -1644,14 +2013,26 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of revenue from aftermarket/service.',
+    status: 'MAPPED',
+    meaning: 'Disclosed spares, service, and aftermarket share of revenue (equipment/capital-goods subsectors; E&C/EPC/transport/logistics are NOT_APPLICABLE; ordinary O&M excluded).',
     engineUnit: 'PERCENT',
     currency: null,
     scale: '1 = one percentage point; frozen bands <15 / 15–30 / 30–50 / ≥50',
-    sourceUnit: null,
-    calibration: 'Weight 0.40 of the quality pillar. A segmental disclosure with no canonical metric.',
-    source: none('no canonical aftermarket-share metric'),
+    sourceUnit: 'PERCENT; canonical IN_AFTERMARKET_SHARE_PCT range 0–100 (V5)',
+    calibration:
+      'Weight 0.40 of quality pillar. Mapped under dataset schema V5 to IN_AFTERMARKET_SHARE_PCT per PA 039 for product/equipment subsectors; E&C/EPC/transportation/logistics resolve to NOT_APPLICABLE and are safe to omit on v1.0.0 (`SAFE_RENORM_OR_IGNORED`, IndustrialsScoreEngine.ts:L65-71 renormalises IM-008 cleanly).',
+    applicability: Object.freeze({
+      kind: 'SUBSECTOR',
+      applicableSubsectors: Object.freeze(['capital-goods', 'aero-defense', 'electrical-equipment', 'diversified', 'distributor', 'oem', 'aftermarket']),
+      notApplicableSubsectors: Object.freeze(['eandc', 'epc', 'transportation', 'logistics']),
+      engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+      rationale: 'PA 039: spares/service aftermarket share applies to equipment/capital goods; E&C/transport/logistics resolve NOT_APPLICABLE and IndustrialsScoreEngine renormalises quality pillar weights safely.',
+    }),
+    source: metric('IN_AFTERMARKET_SHARE_PCT'),
+    missing:
+      'An absent IN_AFTERMARKET_SHARE_PCT observation for an applicable equipment subsector is MISSING, never zero; E&C/EPC/transportation/logistics subsegments resolve to NOT_APPLICABLE without substituting maintenance O&M.',
+    dataQuality:
+      'Canonical IN_AFTERMARKET_SHARE_PCT record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, disclosed spares/service/aftermarket revenue share only',
   },
   {
     field: 'fcfYield',
@@ -1659,15 +2040,21 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Free cash flow relative to value.',
+    status: 'DERIVED',
+    meaning: 'Free cash flow over market capitalisation: (OPERATING_CASH_FLOW - CAPITAL_EXPENDITURE) divided by R-6 price times closing SHARES_OUTSTANDING.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <3 / 3–6 / 6–10 / ≥10',
-    sourceUnit: null,
+    scale: '1 = one percentage point; frozen bands <3 / 3–6 / 6–10 / ≥10 (unchanged by this mapping)',
+    sourceUnit:
+      'PERCENT; derived 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING) — signed negative free cash flow preserved (V5)',
     calibration:
-      'Weight 0.50 of capital efficiency. A yield needs a value denominator (market or enterprise value); no canonical yield metric exists and W07 guards the net-debt side of enterprise value.',
-    source: none('no canonical FCF-yield metric'),
+      'Weight 0.50 of capital efficiency. PA-PH-A-03 authorizes the common FCF_YIELD_MCAP_PCT derivation for this input: 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING), closing share count only (DILUTED_SHARES is never substituted), signed negative free cash flow carried into the lowest frozen band rather than floored at zero. The frozen band family (<3 / 3–6 / 6–10 / ≥10) is a yield family and is NOT modified here; no calibration value changes and no band is added or re-anchored.',
+    source: derived('FCF_YIELD_MCAP_PCT'),
+    period:
+      'CONSOLIDATED annual period: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE duration, closing SHARES_OUTSTANDING instant and an admissible R-6 price, all at the pinned period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V5 or later, CONSOLIDATED: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE PRESENT as finite numbers, SHARES_OUTSTANDING PRESENT at the pinned period end > 0, and one ASSESSABLE EQUITY security with an admissible INR R-6 price on or before asOf. A missing input blocks; absence is never read as zero; a negative numerator is preserved and never floored.',
   },
   {
     field: 'orderGrowth',
@@ -1675,14 +2062,19 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Year-on-year growth in orders received.',
+    status: 'DERIVED',
+    meaning: 'Year-on-year growth in orders received on the approved order-intake basis (binding order value net of cancellations).',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen bands <0 / 0–5 / 5–10 / ≥10',
-    sourceUnit: null,
-    calibration: 'Weight 0.35 of growth. Order intake is not a statement line item.',
-    source: none('no canonical order-growth metric'),
+    sourceUnit: 'PERCENT; derived 100 × (IN_ORDER_INTAKE_t − IN_ORDER_INTAKE_t−1) ÷ IN_ORDER_INTAKE_t−1 on the approved intake basis (V6)',
+    calibration:
+      'Weight 0.35 of growth. PA-PH-A-11 authorizes IN_ORDER_GROWTH_YOY_PCT over two consecutive CONSOLIDATED annual periods of IN_ORDER_INTAKE (V6) on the approved order-intake basis: binding order value only, net of cancellations. A zero prior base refuses with FIELD_ZERO_DENOMINATOR and a negative one with FIELD_NEGATIVE_BASE; vendor order series, book-to-bill and revenue are never substituted for intake.',
+    source: derived('IN_ORDER_GROWTH_YOY_PCT'),
+    period: 'IN_ORDER_INTAKE duration at the pinned annual period end and the immediately preceding fiscal year, same scope',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V6, CONSOLIDATED: IN_ORDER_INTAKE PRESENT as a finite number at t and t−1 with the preceding fiscal year exactly one year earlier, prior base > 0. An absent or omitted intake row blocks the derivation and is never read as zero.',
   },
   {
     field: 'operatingMargin',
@@ -1706,14 +2098,38 @@ const INDUSTRIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of revenue exposed to fixed-price / project risk.',
+    status: 'DERIVED',
+    meaning: 'Share of revenue represented by the unbilled portion of Ind AS 115 contract assets (project risk exposure).',
     engineUnit: 'PERCENT',
     currency: null,
     scale: '1 = one percentage point; frozen bands <15 / 15–30 / 30–50 / ≥50 (descending score)',
-    sourceUnit: null,
-    calibration: 'Weight 0.30 of risk. A contract-mix measure with no canonical metric.',
-    source: none('no canonical project-risk metric'),
+    sourceUnit: 'PERCENT; derived 100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS (V6)',
+    calibration:
+      'Weight 0.30 of risk. PA-PH-A-16 authorizes PROJECT_RISK_EXPOSURE_PCT as 100 × CONTRACT_ASSETS_UNBILLED ÷ REVENUE_FROM_OPERATIONS and applies it strictly to E&C/EPC. The unbilled subset is taken as disclosed and is never inferred from total contract assets, order book or receivables; revenue ≤ 0 refuses instead of producing a multiple.',
+    source: derived('PROJECT_RISK_EXPOSURE_PCT'),
+    applicability: Object.freeze({
+      kind: 'SUBSECTOR',
+      applicableSubsectors: Object.freeze(['eandc', 'epc']),
+      notApplicableSubsectors: Object.freeze([
+        'capital-goods',
+        'aero-defense',
+        'electrical-equipment',
+        'diversified',
+        'transportation',
+        'distributor',
+        'logistics',
+        'trading',
+        'oem',
+        'aftermarket',
+      ]),
+      engineOmissionSafety: 'SAFE_RENORM_OR_IGNORED',
+      rationale:
+        'PA-PH-A-16: project risk exposure applies to E&C/EPC only; every other Industrials subsector resolves to NOT_APPLICABLE and the frozen IndustrialsScoreEngine renormalises the risk pillar to 100% IM-003 (`renorm(pair(IM-003, 0.70), pair(IM-012, 0.30))`).',
+    }),
+    period: 'CONTRACT_ASSETS_UNBILLED instant and REVENUE_FROM_OPERATIONS duration at the same pinned annual period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V6, CONSOLIDATED: the disclosed unbilled contract-asset balance PRESENT as a finite number, REVENUE_FROM_OPERATIONS PRESENT and > 0 at the same period end. No balance-sheet fallback is used.',
   },
   flag('governance', 'Governance flag', 'Industrials decision `governance` override'),
   flag('orderCancellation', 'Order cancellation', 'Industrials decision `orderCancellation` override'),
@@ -1761,15 +2177,27 @@ const INSURANCE_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Annualised premium equivalent written in the period.',
+    status: 'MAPPED',
+    meaning: 'Total annualised premium equivalent including group single premiums; life insurers only.',
     engineUnit: 'INR_CRORE',
     currency: 'INR',
     scale: '1 = ₹1 crore; frozen bands <500 / 500–1,000 / 1,000–1,500 / 1,500–2,000 / ≥2,000',
-    sourceUnit: null,
+    sourceUnit: 'INR_CRORE; canonical IM_APE range 0+ (V4)',
     calibration:
-      'Drives 0.5 of growth (`bandApe`), and its ratio to VNB defines the VNB margin score. APE is an actuarial new-business measure, not a statement line item; the dataset contract has no APE metric.',
-    source: none('no canonical APE metric'),
+      'Drives 0.5 of growth (`bandApe`) and serves as the denominator of VNB margin (`IM-004 ÷ IM-003`). Mapped under dataset schema V4 to canonical IM_APE (total APE incl. group single premiums) for life insurers only (PA 001); non-life subsectors resolve to NOT_APPLICABLE, and W11 refuses v1.0.0 execution when NOT_APPLICABLE because InsuranceScoreEngine.ts:L55,65,73 applies neutral default 50 and apeRaw()=0.',
+    applicability: {
+      kind: 'SUBSECTOR',
+      applicableSubsectors: ['life', 'life-insurance', 'life-insurer'],
+      notApplicableSubsectors: ['general', 'general-insurance', 'property-casualty', 'p-c', 'pc', 'health', 'health-insurance', 'reinsurance', 'reinsurer', 'multi-line', 'composite-non-life'],
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale:
+        'Total APE applies to life insurers only (PA 001); non-life insurance subsectors resolve to NOT_APPLICABLE without fabricated values, and InsuranceScoreEngine.ts:L55,65,73 substitutes neutral default 50 / apeRaw()=0 when omitted on v1.0.0.',
+    },
+    source: metric('IM_APE'),
+    missing:
+      'An absent IM_APE observation for a life insurer is MISSING, never zero; non-life insurance subsectors resolve to NOT_APPLICABLE without fabricating 0.',
+    dataQuality:
+      'Canonical IM_APE record (dataset schema V4): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit INR_CRORE, observedAt not after asOf',
   },
   {
     field: 'IM-004',
@@ -1777,15 +2205,27 @@ const INSURANCE_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
-    meaning: 'Value of new business written in the period (raw amount).',
+    status: 'MAPPED',
+    meaning: 'Actual value of new business written in the period in INR crore (not VNB margin); life insurers only.',
     engineUnit: 'INR_CRORE',
     currency: 'INR',
-    scale: '1 = ₹1 crore, divided by APE and expressed as a VNB-margin percentage for scoring (≥20% → 90)',
-    sourceUnit: 'PERCENT; canonical IM_VNB_MARGIN range −50…100',
+    scale: '1 = ₹1 crore, divided by IM-003 (APE) in InsuranceScoreEngine to form VNB-margin percentage (≥20% → 90)',
+    sourceUnit: 'INR_CRORE; canonical IM_VNB unbounded range (V4)',
     calibration:
-      'The engine expects a raw VNB amount and computes VNB margin = VNB ÷ APE. The only canonical metric is the margin itself. Feeding a margin percentage as if it were crore of VNB would produce a nonsense ratio, so the canonical metric is not a mapping for this field.',
-    source: metric('IM_VNB_MARGIN'),
+      'Mapped under dataset schema V4 to canonical raw IM_VNB in INR crore (not VNB margin IM_VNB_MARGIN) for life insurers only (PA 002). InsuranceScoreEngine divides IM-004 by IM-003; non-life subsectors resolve to NOT_APPLICABLE, and W11 refuses v1.0.0 execution when NOT_APPLICABLE because InsuranceScoreEngine.ts:L65,72-73 substitutes neutral default 50 if omitted.',
+    applicability: {
+      kind: 'SUBSECTOR',
+      applicableSubsectors: ['life', 'life-insurance', 'life-insurer'],
+      notApplicableSubsectors: ['general', 'general-insurance', 'property-casualty', 'p-c', 'pc', 'health', 'health-insurance', 'reinsurance', 'reinsurer', 'multi-line', 'composite-non-life'],
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale:
+        'Actual VNB in INR crore applies to life insurers only (PA 002); non-life insurance subsectors resolve to NOT_APPLICABLE without fabricated values, and InsuranceScoreEngine.ts:L65,72-73 substitutes neutral default 50 when omitted on v1.0.0.',
+    },
+    source: metric('IM_VNB'),
+    missing:
+      'An absent IM_VNB observation for a life insurer is MISSING, never zero; non-life insurance subsectors resolve to NOT_APPLICABLE without fabricating 0.',
+    dataQuality:
+      'Canonical IM_VNB record (dataset schema V4): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit INR_CRORE, observedAt not after asOf; VNB margin IM_VNB_MARGIN is never substituted',
   },
   {
     field: 'IM-005',
@@ -1822,15 +2262,19 @@ const INSURANCE_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Operating expense ratio.',
-    engineUnit: 'PERCENT, transformed as `100 − min(100, 2 × value)`',
+    status: 'MAPPED',
+    meaning:
+      'Operating expense ratio on the IRDAI Total EoM basis: (Operating Expenses + Commission) ÷ Gross Written Premium × 100, per `PA-PH-A-07 §13.1(3)` (L-22 life / NL-30 non-life).',
+    engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; the frozen path doubles the input before inverting it',
-    sourceUnit: null,
+    scale: '1 = one percentage point; Insurance v3 bands <15 / 15–<20 / 20–<30 / ≥30 (descending score)',
+    sourceUnit: 'PERCENT; canonical IM_EXPENSE_RATIO_PCT record (OPERATOR_ENTERED)',
     calibration:
-      'Weight 0.4 of underwriting. The frozen path computes `100 − min(100, value × 2)`, an undeclared doubling and inversion; no canonical expense-ratio metric exists for Insurance and no derivation reproduces that transform. It is not authorized.',
-    source: none('no canonical Insurance expense-ratio metric; frozen transform is undeclared'),
+      'Weight 0.4 of underwriting and 0.12 of the composite. Insurance v3.0.0 bands this input on the dedicated `IM-007` family (<15 → 90, 15–<20 → 75, 20–<30 → 60, ≥30 → 40), so an expense ratio is scored on an expense ladder rather than on the undeclared doubling and inversion `100 − min(100, value × 2)`. That transform saturates at 50 %, scoring every ratio at or above 50 % as 0, and it remains in force for the frozen v1.0.0 and v2.0.0 engines only. The four band values are enumerated by `PA-W11-SCORE-07` (IRR-W11-INSURANCE-IM007-SCORES-2026-12-08); `PA-PH-A-07 §13.1` approved the formula and the L-22/NL-30 basis but expressly withheld boundaries and scores, and §13.2 fixes implementation authority at zero, which the grant `PHASEA-IMPL-G3-INSURANCE-IM007-V3` supplies.',
+    source: metric('IM_EXPENSE_RATIO_PCT'),
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Canonical IM_EXPENSE_RATIO_PCT record: validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf, measured on the approved IRDAI Total EoM basis. An absent record is MISSING and never zero; a missing expense ratio blocks rather than scoring a neutral 50.',
   },
   unused({
     field: 'IM-008',
@@ -1859,15 +2303,17 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Commodity price trend index for the issuer’s basket.',
+    status: 'MAPPED',
+    meaning: 'Five-year rolling commodity price percentile index (0–100) matched to the issuer’s commodity subsector or defensible diversified revenue basket.',
     engineUnit: 'INDEX',
     currency: null,
-    scale: 'frozen bands <40 / 40–60 / 60–75 / ≥75 (an index, ascending)',
-    sourceUnit: null,
+    scale: 'frozen bands <40 / 40–60 / 60–75 / ≥75 (0–100 rolling percentile index, ascending)',
+    sourceUnit: 'INDEX; canonical MM_COMMODITY_PRICE_INDEX range 0–100 (V5)',
     calibration:
-      'Weight 0.6 of quality. A commodity price index is a market series, not a statement item or a canonical operating metric; the dataset carries only issuer prices, not a basket index.',
-    source: none('no canonical commodity-price-index metric'),
+      'Weight 0.6 of quality. Mapped under dataset schema V5 to MM_COMMODITY_PRICE_INDEX per PA 058: subsector-specific (diversified requires IssuerRecord.commodityBasketWeights >= 2 weights summing to 100±0.5%), and rejects unauthorized commercial feed citations (CRU, Platts, Fastmarkets, Wood Mackenzie per CR-3).',
+    source: metric('MM_COMMODITY_PRICE_INDEX'),
+    dataQuality:
+      'Canonical MM_COMMODITY_PRICE_INDEX record (dataset schema V5): validation=VALID, sourceClass >= OPERATOR_ENTERED, unit INDEX (0–100), non-commercial sourceRef (CR-3), explicit subSegment (plus commodityBasketWeights when diversified)',
   },
   {
     field: 'MM-002',
@@ -1875,14 +2321,17 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Production volume in the period.',
+    status: 'CONFLICT',
+    meaning: 'Production volume in the period (frozen unnormalised raw band scale cannot evaluate subsector-specific steel/cement/aluminium kt).',
     engineUnit: 'COUNT (tonnes/units)',
     currency: null,
     scale: '1 = one unit; frozen bands <1,000 / 1,000–2,500 / 2,500–4,000 / ≥4,000',
-    sourceUnit: null,
-    calibration: 'Weight 0.5 of growth and 0.4 of valuation. Volume is not a statement item and has no canonical metric.',
-    source: none('no canonical production-volume metric'),
+    sourceUnit: 'COUNT (kt) via MM_STEEL_PRODUCTION_KT | MM_CEMENT_PRODUCTION_KT | MM_ALUMINIUM_PRODUCTION_KT (V5)',
+    calibration:
+      'PA 059 records a structural calibration conflict (`CONFLICT`) on frozen Materials v1.0.0: `<1,000 / 1,000–2,500 / 2,500–4,000 / ≥4,000` conflates diverse commodities on one hard-coded scale (e.g., 1,500 kt steel vs 1,500 kt aluminium). V5 defines MM_STEEL_PRODUCTION_KT, MM_CEMENT_PRODUCTION_KT, and MM_ALUMINIUM_PRODUCTION_KT for governed v2.0.0 normalised scaling; v1.0.0 keeps MM-002 blocked with FIELD_SEMANTIC_CONFLICT.',
+    source: none(
+      'frozen MM-002 unnormalised scale conflicts across steel/cement/aluminium kt; V5 defines commodity-specific *_KT metrics pending Materials v2.0.0 normalisation (PA 059)',
+    ),
   },
   {
     field: 'MM-003',
@@ -1905,15 +2354,19 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Return on capital employed.',
+    status: 'DERIVED',
+    meaning: 'Return on capital employed (closing capital employed: equity plus W07 gross debt).',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <25 / 25–35 / 35–50 / ≥50',
-    sourceUnit: null,
+    scale: '1 = one percentage point; v3.0.0 bands <8 / 8–14 / 14–20 / ≥20',
+    sourceUnit: 'INR EBIT over INR closing capital employed (TOTAL_EQUITY + W07 GROSS_DEBT), converted to percent',
     calibration:
-      'Weight 0.5 of profitability. Capital-employed definitions are not fixed by the dataset contract and the 25–50% bands suggest a sector-specific basis that is not declared, so no derivation is authorized.',
-    source: none('no canonical ROCE metric; band basis is not declared'),
+      'Weight 0.50 of profitability. G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08) implements PA-PH-A-06 §12.1(2): MM-004 is bound to ROCE_CLOSING_PCT on the approved cyclical ladder <8 → 40 / 8–14 → 60 / 14–20 → 75 / ≥20 → 90, replacing <25 / 25–35 / 35–45 / ≥45 which scored most Indian steel and cement issuers at the floor. The PA-PH-A-06 §12.1(3) axis is acknowledged, not flipped: the CLOSING_BALANCE_DENOMINATOR gate is honoured unchanged and allowClosingBalanceRatioDerivations stays false by default, so this row refuses until that policy is enabled. Uses W07 gross debt, never net debt.',
+    source: derived('ROCE_CLOSING_PCT'),
+    period: 'EBIT duration and closing TOTAL_EQUITY / W07 GROSS_DEBT instant at the same pinned annual period end (W07 one-instant rule)',
+    freshness: 'freshness-policy/1.0.0: EBIT within 200 days (PNL) and TOTAL_EQUITY / W07 GROSS_DEBT within 250 days (BALANCE_SHEET) after period end',
+    dataQuality:
+      'Derived EBIT (PROFIT_BEFORE_TAX + FINANCE_COSTS), PRESENT as-filed/restated TOTAL_EQUITY, and PRESENT W07 grossDebt at one CONSOLIDATED periodEnd with CapitalEmployed > 0; requires allowClosingBalanceRatioDerivations=true',
   },
   {
     field: 'MM-005',
@@ -1969,15 +2422,19 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Valuation multiple for the issuer.',
+    status: 'DERIVED',
+    meaning: 'Valuation multiple for the issuer (EV / trailing EBITDA).',
     engineUnit: 'TIMES (descending score)',
     currency: 'INR',
-    scale: '1 = one turn; frozen bands <10 / 10–25 / 25–30 / ≥30',
-    sourceUnit: null,
+    scale: '1 = one turn; v3.0.0 subsegment bands — steel/aluminium <5 / 5–7.5 / 7.5–10 / ≥10; cement <8 / 8–12 / 12–16 / ≥16; diversified <5 / 5–8 / 8–11 / ≥11',
+    sourceUnit: 'INR enterprise value over INR trailing EBITDA',
     calibration:
-      'Weight 0.6 of valuation. The field does not declare which multiple it is; market data would also need a W07-guarded net-debt side where enterprise value is used.',
-    source: none('the field does not declare its multiple; no canonical valuation metric'),
+      'Weight 0.6 of valuation and, under Option 59-Pillar-1, 100% of it. G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08) implements PA-PH-A-06 §12.1(1): the field is designated EV_TO_TRAILING_EBITDA_X and the single undeclared 10 / 25 / 30 ladder is replaced by dedicated subsegment ladders (steel & aluminium share one; cement and diversified each have their own), because an EV/EBITDA multiple of 5–16 is normal in Indian metals and cement and the old ladder scored it trivially. The engine refuses to score MM-008 without a declared subsegment rather than defaulting to one.',
+    source: derived('EV_TO_TRAILING_EBITDA_X'),
+    period: 'Trailing 1y consolidated EBITDA duration, closing SHARES_OUTSTANDING & W07 capital structure at the same pinned period end, and governed R-6 market price inside policy window',
+    freshness: 'freshness-policy/1.0.0: EBITDA within 200 days (PNL), SHARES_OUTSTANDING and W07 components within 250 days (BALANCE_SHEET), and R-6 market price within 7 days of asOf',
+    dataQuality:
+      'Dataset schema V5 CONSOLIDATED period: EBITDA > 0, SHARES_OUTSTANDING > 0 (COUNT, never DILUTED_SHARES), single ASSESSABLE EQUITY security with fresh adjusted R-6 selectPrice, complete same-instant W07 netDebt, PRESENT or bound NIL minorityInterest and preferenceCapital, and L-036 associatesAndJV treatment',
   },
   {
     field: 'subsegment',
@@ -2002,18 +2459,19 @@ const MATERIALS_FIELDS: readonly FieldDeclaration[] = [
     field: 'archetype',
     label: 'Materials archetype',
     type: 'string',
-    optional: true,
-    requirement: 'CONDITIONAL',
-    status: 'UNMAPPED',
+    optional: false,
+    requirement: 'REQUIRED',
+    status: 'MAPPED',
     meaning: 'Archetype multiplying the risk weight (integrated | producer | processor | hybrid).',
     engineUnit: 'ENUM',
     currency: null,
     scale: 'multiplier 1.0 / 1.1 / 1.0 / 1.0 applied to the risk weight',
-    sourceUnit: null,
+    sourceUnit: 'ENUM from V5 IssuerRecord.archetype',
     calibration:
-      'Multiplies the risk weight (producer 1.1) without renormalisation and silently defaults to 1.0. The dataset contract has no archetype field; the default is recorded as a limitation rather than treated as a classification.',
-    source: none('the dataset contract has no archetype field'),
-    missing: 'Absent archetype defaults to a 1.0 risk multiplier. That default is published as FIELD_CONDITIONAL_INPUT_DEFAULTED and is not read as evidence of the issuer’s archetype.',
+      'Multiplies the risk weight (producer 1.1) without renormalisation. PA-PH-A-20 makes `sector.materials::archetype` REQUIRED for the frozen v2.0.0/v3.0.0 Materials contract and maps it to IssuerRecord.archetype over the closed four-value vocabulary. The frozen v2.0.0 scorer retains its `?? integrated` fallback: withdrawing it would edit a byte-frozen v2.0.0 artifact and re-baseline one of the 70 Stage-2 pins, which no current decision authorises (packet C-2/C-9), so no engine edit is made here. The qualification resolver branch authorised by `G-2c` makes the row operational: `IssuerRecord.archetype` is read from the governed dataset on schema V5 or later (including opt-in V6), case/separator normalised against the closed four-value vocabulary, and resolves to the enum that the frozen `archetypeRisk` array keys on. An archetype on a pre-V5 dataset refuses FIELD_SOURCE_UNSUPPORTED; an absent or unlisted archetype refuses FIELD_SELECTOR_UNRESOLVED; `revenueMixPct` is never substituted for materials. Because the row must resolve before execution, the scorer fallback stays unreachable on the governed path while remaining byte-frozen.',
+    source: archetypeSource(['integrated', 'producer', 'processor', 'hybrid']),
+    dataQuality:
+      'V5 IssuerRecord.archetype in the closed four-value materials vocabulary (integrated | producer | processor | hybrid); the multiplier comes from the frozen materials-metals-calibration-2.0.0 array `archetypeRisk`. Resolution reads IssuerRecord.archetype only on dataset schema V5 or later (opt-in V6 included), refuses FIELD_SOURCE_UNSUPPORTED on a pre-V5 dataset, and refuses FIELD_SELECTOR_UNRESOLVED for an absent or unlisted value; a refusal blocks the engine and never defaults the archetype.',
   },
   flag('governance', 'Governance flag', 'Materials decision `governance` override'),
   flag('commodityShock', 'Commodity shock', 'Materials decision `commodityShock` override'),
@@ -2090,15 +2548,27 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'string',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
+    status: 'MAPPED',
     meaning: 'Archetype selecting the risk multiplier (license | subscription | usage-based | transaction-platform | hardware | foundry-manufacturing | services-project | managed-services | hybrid).',
     engineUnit: 'ENUM',
     currency: null,
-    scale: 'risk multiplier 0.8–1.3 applied to the risk weight',
-    sourceUnit: null,
+    scale: 'risk multiplier 0.8–1.3 applied to the risk weight in technology-calibration-1.0.0.json',
+    sourceUnit: 'ENUM from V5 IssuerRecord.archetype / revenueMixPct',
     calibration:
-      'Required by the interface and used to select the archetype risk multiplier; `hybrid` additionally needs `hybridDominant`. The dataset contract has no archetype field.',
-    source: none('the dataset contract has no archetype field'),
+      'Required by TechnologyScoreEngine and selects the archetype risk multiplier (`archetypeRisk`). Mapped under dataset schema V5 to IssuerRecord.archetype (optionally cross-checked against revenueMixPct: >=60% atomic => atomic, else hybrid) per PA 043; absent or unlisted values fail closed with FIELD_SELECTOR_UNRESOLVED.',
+    source: archetypeSource([
+      'license',
+      'subscription',
+      'usage-based',
+      'transaction-platform',
+      'hardware',
+      'foundry-manufacturing',
+      'services-project',
+      'managed-services',
+      'hybrid',
+    ]),
+    dataQuality:
+      'V5 IssuerRecord.archetype in closed 9-enum technology-calibration-1.0.0 archetypeRisk set; when revenueMixPct is supplied, keys must be atomic archetypes summing to 100±0.5% and agreeing with archetype',
   },
   {
     field: 'hybridDominant',
@@ -2106,14 +2576,28 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'string',
     optional: true,
     requirement: 'CONDITIONAL',
-    status: 'UNMAPPED',
-    meaning: 'Archetype used when the declared archetype is `hybrid`.',
+    status: 'MAPPED',
+    meaning: 'Dominant atomic archetype used when Technology `archetype` is `hybrid` (no silent fallback to risk 1.0 when dominant pillar is unverified).',
     engineUnit: 'ENUM',
     currency: null,
-    scale: 'enum literal',
-    sourceUnit: null,
-    calibration: 'Read only when archetype = hybrid; defaults to `hybrid` risk 1.0. Not representable from the dataset contract.',
-    source: none('the dataset contract has no archetype field'),
+    scale: 'atomic archetype enum literal in technology-calibration-1.0.0.json (excluding `hybrid`)',
+    sourceUnit: 'ENUM from V5 IssuerRecord.hybridDominant',
+    calibration:
+      'Conditional on `archetype = hybrid` (PA 043). Resolves to OPTIONAL_ABSENT when `archetype` is an atomic value; when `archetype = hybrid`, requires an unambiguous atomic archetype from IssuerRecord.hybridDominant (cross-checked against max share in revenueMixPct when supplied) and refuses `FIELD_SELECTOR_UNRESOLVED` rather than allowing risk 1.0 silent fallback.',
+    source: hybridDominantSource([
+      'license',
+      'subscription',
+      'usage-based',
+      'transaction-platform',
+      'hardware',
+      'foundry-manufacturing',
+      'services-project',
+      'managed-services',
+    ]),
+    missing:
+      'When Technology archetype is non-hybrid, resolves safely to OPTIONAL_ABSENT; when archetype is hybrid, absence of hybridDominant fails closed (`FIELD_SELECTOR_UNRESOLVED`).',
+    dataQuality:
+      'V5 IssuerRecord.hybridDominant in closed 8-enum atomic archetype set when archetype=hybrid (must match strict leader when revenueMixPct is provided)',
   },
   {
     field: 'ebitdaMargin',
@@ -2168,15 +2652,21 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Enterprise value over revenue (or EV/EBITDA per subsegment).',
+    status: 'DERIVED',
+    meaning: 'Enterprise value over the subsegment-declared multiple: EBITDA for it-services, with no approved family yet for the other subsegments.',
     engineUnit: 'TIMES',
     currency: 'INR',
-    scale: '1 = one turn; frozen bands <8 / 8–12 / 12–16 / ≥16 (descending score)',
+    scale: 'frozen TM-004 bands <8 / 8–12 / 12–16 / ≥16, scored descending 90 / 75 / 60 / 40, applied to an EV/EBITDA multiple for it-services; no revenue-multiple family is approved',
     sourceUnit: null,
-    calibration:
-      'The interface allows either EV/Revenue or EV/EBITDA per subsegment without declaring which; enterprise value needs market data and a W07-guarded net-debt side. Ambiguity plus guarded inputs leave no mapping.',
-    source: none('the field’s denominator is not declared; EV needs market data and a guarded net-debt side'),
+    calibration: '`TechnologyScoreEngine` bands whatever multiple arrives (100 % of the valuation pillar) and needs no change. What changes is the numerator family: only `it-services` has an approved multiple (EV/EBITDA via `EV_TO_TRAILING_EBITDA_X`), so the other subsegments are left unpopulated rather than scored on an EBITDA table applied to a revenue multiple (PA 044).',
+    applicability: {
+      kind: 'SUBSECTOR',
+      applicableSubsectors: ['it-services', 'it-services-export', 'software-services', 'technology-services'],
+      notApplicableSubsectors: ['software-saas', 'digital-platforms', 'internet-consumer-tech', 'semiconductors', 'electronics-hardware', 'cybersecurity', 'data-infrastructure', 'tech-enabled-services'],
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale: 'PA 044 declares one multiple family per subsegment. Only it-services has one (EV/EBITDA, bands 8 / 12 / 16). The other subsegments are NOT APPLICABLE until a v3.0.0 table declares their family: leaving them unpopulated is a refusal to guess, not a claim that valuation is irrelevant, and on v1.0.0 the omission still reaches a neutral path.',
+    },
+    source: derived('EV_TO_TRAILING_EBITDA_X'),
   },
   {
     field: 'fcfYield',
@@ -2184,14 +2674,21 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Free cash flow relative to value.',
+    status: 'DERIVED',
+    meaning: 'Free cash flow over market capitalisation: (OPERATING_CASH_FLOW - CAPITAL_EXPENDITURE) divided by R-6 price times closing SHARES_OUTSTANDING.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <2 / 2–4 / 4–7 / ≥7',
-    sourceUnit: null,
-    calibration: 'Capital-efficiency pillar. A yield needs a value denominator; no canonical yield metric exists.',
-    source: none('no canonical FCF-yield metric'),
+    scale: '1 = one percentage point; frozen bands <2 / 2–4 / 4–7 / ≥7 (unchanged by this mapping)',
+    sourceUnit:
+      'PERCENT; derived 100 × (OPERATING_CASH_FLOW − CAPITAL_EXPENDITURE) ÷ (R-6 price × closing SHARES_OUTSTANDING) — signed negative free cash flow preserved (V5)',
+    calibration:
+      'Capital-efficiency pillar. PA-PH-A-03 authorizes the common FCF_YIELD_MCAP_PCT derivation for this input, with closing share count only (no DILUTED_SHARES proxy) and signed negative free cash flow carried into the lowest frozen band. The frozen band family (<2 / 2–4 / 4–7 / ≥7) is a yield family and is NOT modified here; no calibration value changes and no band is added or re-anchored.',
+    source: derived('FCF_YIELD_MCAP_PCT'),
+    period:
+      'CONSOLIDATED annual period: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE duration, closing SHARES_OUTSTANDING instant and an admissible R-6 price, all at the pinned period end',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V5 or later, CONSOLIDATED: OPERATING_CASH_FLOW and CAPITAL_EXPENDITURE PRESENT as finite numbers, SHARES_OUTSTANDING PRESENT at the pinned period end > 0, and one ASSESSABLE EQUITY security with an admissible INR R-6 price on or before asOf. A missing input blocks; absence is never read as zero; a negative numerator is preserved and never floored.',
   },
   {
     field: 'recurringRevenuePct',
@@ -2229,15 +2726,17 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Gross profit as a share of revenue.',
+    status: 'MAPPED',
+    meaning: 'Disclosed software/technology gross margin including cost of services, hosting, support, and engineering delivery COGS (never derive from Schedule III nature-of-expense items).',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen bands <30 / 30–50 / 50–70 / ≥70',
-    sourceUnit: null,
+    sourceUnit: 'PERCENT; canonical TM_GROSS_MARGIN_PCT range −100…100 (V5)',
     calibration:
-      'Cost of goods sold is not represented as a single line item for technology issuers (cost of materials, purchases and inventory changes do not compose a service gross margin), and no canonical margin metric exists. Deriving it would invent a definition.',
-    source: none('no canonical gross-margin metric and no unambiguous COGS composition'),
+      'Quality (weight 0.30) and profitability (weight 0.50). Mapped under dataset schema V5 to canonical TM_GROSS_MARGIN_PCT per PA 046; Schedule III does not report functional COGS, so undisclosed issuers remain MISSING (`FIELD_METRIC_ABSENT`) rather than approximated.',
+    source: metric('TM_GROSS_MARGIN_PCT'),
+    dataQuality:
+      'Canonical TM_GROSS_MARGIN_PCT record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, disclosed gross margin only',
   },
   {
     field: 'rdIntensity',
@@ -2245,14 +2744,18 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'R&D spend as a share of revenue.',
+    status: 'DERIVED',
+    meaning: 'R&D spend (recognised expense + capitalised development expenditure) as a share of revenue.',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen 3-band set <5 / 5–10 / ≥10',
-    sourceUnit: null,
-    calibration: 'Quality pillar component. No canonical R&D line item exists, so no derivation is authorized.',
-    source: none('no canonical R&D metric or line item'),
+    sourceUnit: 'INR (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ INR REVENUE_FROM_OPERATIONS, converted to percent (V5)',
+    calibration:
+      'Growth pillar component (weight 0.25 of growth per TechnologyScoreEngine.ts). PA 047 authorizes 100 × (RD_EXPENSE_RECOGNISED + RD_DEVELOPMENT_CAPITALISED) ÷ REVENUE_FROM_OPERATIONS under dataset schema V5 using explicit filings or verified bound V3/V4/V5 NIL_BY_DISCLOSURE.',
+    source: derived('RD_INTENSITY_PCT'),
+    freshness: FRESH_PNL,
+    dataQuality:
+      'CONSOLIDATED annual V5 period: RD_EXPENSE_RECOGNISED (PRESENT >= 0 or bound NIL PNL/EXPENSES), RD_DEVELOPMENT_CAPITALISED (PRESENT >= 0 or bound NIL CF/CASH_FLOW), and REVENUE_FROM_OPERATIONS > 0 at one periodEnd',
   },
   {
     field: 'customerConcentration',
@@ -2260,14 +2763,17 @@ const TECHNOLOGY_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: true,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Share of revenue from the largest customer(s).',
+    status: 'MAPPED',
+    meaning: 'Share of consolidated revenue from top-ten customers combined (never substitute single-customer Ind AS 108.34 disclosure).',
     engineUnit: 'PERCENT',
     currency: null,
     scale: '1 = one percentage point; frozen bands <10 / 10–25 / 25–50 / ≥50 (descending score)',
-    sourceUnit: null,
-    calibration: 'Risk pillar component. A concentration disclosure with no canonical metric.',
-    source: none('no canonical customer-concentration metric'),
+    sourceUnit: 'PERCENT; canonical TM_TOP10_CUSTOMER_PCT range 0–100 (V4)',
+    calibration:
+      'Risk pillar component (`TM-010`). Mapped under dataset schema V4 to canonical TM_TOP10_CUSTOMER_PCT (top-ten customer revenue concentration per PA 048). Issuers disclosing only Ind AS 108.34 single-customer >=10% revenue without Top-10 concentration remain MISSING (`FIELD_METRIC_ABSENT`) per CR-4.',
+    source: metric('TM_TOP10_CUSTOMER_PCT'),
+    dataQuality:
+      'Canonical TM_TOP10_CUSTOMER_PCT record (dataset schema V4): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf; Ind AS 108.34 single-customer disclosure is never substituted',
   },
   {
     field: 'capexIntensity',
@@ -2478,15 +2984,26 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Growth in the regulated asset base.',
+    status: 'DERIVED',
+    meaning: 'Consecutive-year growth in the regulated asset base; regulated utility businesses only.',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen bands <2 / 2–5 / 5–8 / >8',
-    sourceUnit: null,
+    sourceUnit: 'INR_CRORE at t and t−1, converted to YoY percent growth via RAB_GROWTH_YOY_PCT',
     calibration:
-      'Weight 0.8 of growth and recorded in the frozen snapshot. The regulated asset base is a regulatory filing measure; the canonical UM_RAB metric is a level in crore, not a growth rate, and no growth metric exists.',
-    source: none('no canonical rate-base-growth metric'),
+      'Weight 0.8 of growth and recorded in the frozen snapshot. Derived from two consecutive annual consolidated UM_RAB observations via RAB_GROWTH_YOY_PCT (`100 × (UM_RAB_t − UM_RAB_t−1) ÷ UM_RAB_t−1`) for regulated utility subsectors only (PA 024). Unregulated / IPP merchant segments resolve to NOT_APPLICABLE, and W11 refuses v1.0.0 execution because UtilitiesScoreEngine.ts:L33,60-68 throws if omitted.',
+    applicability: {
+      kind: 'SUBSECTOR',
+      applicableSubsectors: ['regulated-electric', 'gas-distribution', 'water-utilities', 'multi-utility', 'regulated-transmission', 'regulated-distribution'],
+      notApplicableSubsectors: ['ipp-merchant', 'merchant', 'unregulated', 'merchant-generation', 'ipp'],
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale:
+        'Rate-base growth applies to regulated utility businesses only (PA 024); unregulated / merchant generation (ipp-merchant) resolves to NOT_APPLICABLE without fabricated values, and UtilitiesScoreEngine.ts:L33,60-68 throws when rateBaseGrowth is omitted on v1.0.0.',
+    },
+    source: derived('RAB_GROWTH_YOY_PCT'),
+    freshness: FRESH_BS,
+    dataQuality:
+      'Two PRESENT, finite, validation=VALID consolidated UM_RAB records at t and t−1 with sourceClass at or above UM_RAB minimum, unit INR_CRORE, observedAt not after asOf, t within 250-day balance-sheet window, and UM_RAB_t−1 > 0 (NIL_BY_DISCLOSURE and IMPUTED refused); non-regulated governed subSegment resolves to NOT_APPLICABLE',
   },
   unused({
     field: 'allowedRoe',
@@ -2509,15 +3026,19 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Funds from operations over debt.',
+    status: 'DERIVED',
+    meaning: 'Funds from operations over gross debt, where FFO is operating cash flow before working capital less tax and interest paid.',
     engineUnit: 'PERCENT',
     currency: 'INR',
     scale: '1 = one percentage point; frozen bands <10 / 10–15 / 15–20 / >20',
-    sourceUnit: null,
+    sourceUnit: 'PERCENT; derived 100 × (OCF_BEFORE_WORKING_CAPITAL − INCOME_TAX_PAID − INTEREST_PAID) ÷ W07 GROSS_DEBT (V6)',
     calibration:
-      'Weight 0.3 of quality, 0.4 of profitability and the whole capital-efficiency pillar. Funds from operations is not operating cash flow: FFO adds back non-cash items and excludes working-capital swings, and the dataset carries only OPERATING_CASH_FLOW. Equating them would be a false mapping.',
-    source: none('no canonical FFO metric; operating cash flow is not FFO'),
+      'Weight 0.3 of quality, 0.4 of profitability and the whole capital-efficiency pillar. PA-PH-A-09 authorizes FFO_TO_GROSS_DEBT_PCT using the Ind AS 7 operating cash flow before working-capital changes, less tax paid and interest paid, over the W07 gross-debt aggregate at one balance-sheet instant. Operating cash flow is never equated with FFO, and GROSS_DEBT ≤ 0 refuses instead of scoring a debt-free issuer as maximally efficient.',
+    source: derived('FFO_TO_GROSS_DEBT_PCT'),
+    period: 'OCF_BEFORE_WORKING_CAPITAL / INCOME_TAX_PAID / INTEREST_PAID duration and the closing W07 GROSS_DEBT instant at the same pinned annual period end (W07 one-instant rule)',
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Dataset schema V6, CONSOLIDATED: the three cash-flow lines PRESENT as finite numbers for the pinned annual period, W07 grossDebt PRESENT at the same instant with GROSS_DEBT > 0. A missing debt component refuses; absence is never zero and net debt is never substituted.',
   },
   {
     field: 'omEfficiency',
@@ -2525,14 +3046,18 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'Operation and maintenance cost efficiency.',
+    status: 'MAPPED',
+    meaning: 'Non-fuel operation and maintenance cost as a share of revenue: (employee + repairs & maintenance + administration & general, excluding fuel and impairment) divided by revenue.',
     engineUnit: 'PERCENT',
     currency: 'INR',
-    scale: '1 = one percentage point; frozen bands <15 / 15–25 / 25–35 / >35 (descending score)',
-    sourceUnit: null,
-    calibration: 'Weight 0.4 of quality. The denominator of the efficiency measure is not declared; no canonical metric exists.',
-    source: none('no canonical O&M-efficiency metric; denominator not declared'),
+    scale: '1 = one percentage point; frozen bands <15 / 15–25 / 25–35 / >35 (descending score) — unchanged by this mapping',
+    sourceUnit: 'PERCENT; canonical UM_OM_EFFICIENCY_PCT record (dataset schema V6, OPERATOR_ENTERED)',
+    calibration:
+      'Weight 0.4 of quality. PA-PH-A-10 authorizes UM_OM_EFFICIENCY_PCT as a dedicated operator-entered disclosure on the CERC/SERC non-fuel O&M basis: (Employee + Repairs & Maintenance + Administration & General, excluding fuel and impairment) ÷ Revenue × 100. The denominator and the composition are therefore declared by the PA rather than inferred, and Schedule III provisions inside OTHER_EXPENSES are never substituted. The frozen band calibration (<15 / 15–25 / 25–35 / >35, descending score) is NOT modified: no band is added, moved or re-anchored.',
+    source: metric('UM_OM_EFFICIENCY_PCT'),
+    freshness: FRESH_PNL,
+    dataQuality:
+      'Canonical UM_OM_EFFICIENCY_PCT record (dataset schema V6): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit PERCENT, observedAt not after asOf, measured on the approved non-fuel O&M definition. An absent record is MISSING and never zero; these costs are never reconstructed from OTHER_EXPENSES.',
   },
   unused({
     field: 'demandGrowth',
@@ -2554,14 +3079,36 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'UNMAPPED',
-    meaning: 'System Average Interruption Duration Index.',
+    status: 'MAPPED',
+    meaning: 'System Average Interruption Duration Index in annual customer interruption minutes (electricity DISCOMs only; non-distribution utilities resolve NOT_APPLICABLE).',
     engineUnit: 'MINUTES',
     currency: null,
     scale: '1 = one minute; frozen bands <100 / 100–200 / 200–300 / >300 (descending score)',
-    sourceUnit: null,
-    calibration: 'Weight 0.3 of quality. A regulatory reliability statistic with no canonical metric or line item.',
-    source: none('no canonical SAIDI metric'),
+    sourceUnit: 'MINUTES; canonical UM_SAIDI range 0–527,040 (V5)',
+    calibration:
+      'Weight 0.3 of quality. Mapped under dataset schema V5 to UM_SAIDI (annual customer interruption minutes, SERC/DISCOM regulatory disclosures) per PA 027. Applies strictly to electricity distribution subsegments (`discom` / `electric-distribution` / `electricity-distribution`; undifferentiated `regulated-electric` stays SELECTOR_UNRESOLVED so gencos/transcos are never misclassified); explicit non-DISCOM utilities resolve NOT_APPLICABLE, and W11 refuses v1.0.0 execution because UtilitiesScoreEngine.ts:L36,60-68 throws when saidi is omitted.',
+    applicability: Object.freeze({
+      kind: 'SUBSECTOR',
+      applicableSubsectors: Object.freeze(['discom', 'electric-distribution', 'electricity-distribution']),
+      notApplicableSubsectors: Object.freeze([
+        'gas-distribution',
+        'water-utilities',
+        'ipp-merchant',
+        'multi-utility',
+        'generation',
+        'power-generation',
+        'transmission',
+        'power-transmission',
+      ]),
+      engineOmissionSafety: 'UNSAFE_THROWS_OR_NEUTRAL_DEFAULT',
+      rationale: 'PA 027: distribution SAIDI applies strictly to electricity distribution utilities (DISCOMs); UtilitiesScoreEngine v1.0.0 throws when omitted.',
+    }),
+    source: metric('UM_SAIDI'),
+    freshness: FRESH_BS,
+    missing:
+      'An absent UM_SAIDI observation for a DISCOM is MISSING, never zero; non-distribution utilities resolve to NOT_APPLICABLE and undifferentiated regulated-electric issuers fail closed with FIELD_SELECTOR_UNRESOLVED.',
+    dataQuality:
+      'Canonical UM_SAIDI record (dataset schema V5): validation=VALID, sourceClass at or above OPERATOR_ENTERED, unit MINUTES (0–527,040), observedAt not after asOf; SERC/DISCOM reliability filings only',
   },
   unused({
     field: 'transitionCapexIntensity',
@@ -2630,15 +3177,21 @@ const UTILITIES_FIELDS: readonly FieldDeclaration[] = [
     type: 'number',
     optional: false,
     requirement: 'REQUIRED',
-    status: 'CONFLICT',
+    status: 'DERIVED',
     meaning: 'Price-to-earnings multiple.',
     engineUnit: 'TIMES',
     currency: 'INR',
-    scale: '1 = one turn; the frozen path applies UM-003 leverage bands (3 / 4.5 / 6, descending)',
-    sourceUnit: null,
+    scale:
+      '1 = one turn; v3.0.0 `UM-PE-RATIO` bands <12 / 12–18 / 18–25 / >25, descending score 90 / 75 / 55 / 30 (cheaper scores higher)',
+    sourceUnit: 'INR market capitalisation over INR net profit attributable to owners, converted to a multiple',
     calibration:
-      'The valuation pillar bands `peRatio` with the leverage band family, so a 25× P/E scores 30 — the same score as 6× leverage. No market multiple derivation is authorized for this input.',
-    source: none('no canonical P/E metric; frozen consumption applies leverage bands'),
+      'The whole valuation pillar (weight 0.05 on regulated-electric; segment weights unchanged). G-3.Utilities (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3, 2026-12-08) replaces the `UM-003-leverage` cross-wiring, which scored a P/E of 25 the same 30 as 6× leverage and therefore scored every normal utility at the floor. The four boundaries are PA-PH-A-05 §11.1(5); the four scores are the SEPARATE decision PA-W11-SCORE-04 and were expressly withheld by PA-PH-A-05. Earnings ≤ 0 are refused upstream by PE_RATIO_X (FIELD_ZERO_DENOMINATOR / FIELD_NEGATIVE_BASE), never inverted into a cheap multiple; closing SHARES_OUTSTANDING only, never DILUTED_SHARES.',
+    source: derived('PE_RATIO_X'),
+    period: 'Latest annual period (periodType=ANNUAL) at the pinned period end; net profit attributable to owners of the same period, and closing SHARES_OUTSTANDING with an admissible R-6 price at that period end',
+    freshness:
+      'freshness-policy/1.0.0: P&L value no older than 200 days after period end, closing SHARES_OUTSTANDING within 250 days (BALANCE_SHEET), and R-6 market price within 7 days of asOf',
+    dataQuality:
+      'CONSOLIDATED annual period: NET_PROFIT_ATTRIBUTABLE_TO_OWNERS > 0 as-filed or restated, closing SHARES_OUTSTANDING > 0 (COUNT, never DILUTED_SHARES), one ASSESSABLE EQUITY security with a fresh adjusted R-6 price, and no unadjusted corporate action between the share count and the price',
   },
   unused({
     field: 'roe',

@@ -1,0 +1,113 @@
+{
+  "appliedChanges": [
+    "the integration-registry exclusion carried by Revision 2 is LIFTED by PA decision D-2: EngineRegistryEntryV3, CERTIFIED_ENGINES_V3 and getEngineEntryByVersion(3.0.0) now exist",
+    "D-1 is applied in the same act: getEngineEntryByVersion refuses an unrecognised version instead of returning the v1.0.0 entry",
+    "the nine A-only pinned files are unchanged in membership and count; the registry is an M-only file tracked by A13_B4_INTEGRATION_UPDATES, not an A-only addition",
+    "certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION without PA-W11-VER-01 and a further PA act"
+  ],
+  "barrels": 0,
+  "baseline": "5ca181c7564a063a01265efdfdc5996563888d49",
+  "date": "2026-12-04",
+  "digest": "e6f2f3bbb09d98edc6c02a026c902d0ad12ffb6b4a000285175e40d7cfed9b4b",
+  "entries": [
+    {
+      "bytes": 2104,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts",
+      "role": "typed loader for the additive 3.0.0 profile",
+      "sha256": "b5d5cb170ee9101e97015df668006f0074bc57ec10b3d604c9c01960cf3b6b07",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6102,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json",
+      "role": "CM-005-roic band family; W11-DD / CM-R4 ratification block",
+      "sha256": "f232d9d05c93d33127fc1ad69df66e742c459fb1de5cb85a5a0706fe5f2411f9",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6639,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts",
+      "role": "PA 034 return-scale ROIC (CM-005); PA 029/031 inputs read through the existing families",
+      "sha256": "6fed9ab7493f052589fdd32097524da2d618c8faeff995641469efd6d5f8e8ea",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 3056,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts",
+      "role": "W11-DD / HC-R3 typed loader for the healthcare 3.0.0 profile",
+      "sha256": "5093ee09b5adc8acf9cdd358e90dfa0c53baa430b1211d47f5b63928d435ad65",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 3327,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json",
+      "role": "W11-DD / HC-R3 healthcare calibration declaration: bands, weights, posture, PA-W11-SCORE-01 ratification",
+      "sha256": "ec229f36d9e7dbed4f9cf8b96a501ff3ade9f3971ecac6c02591bdec2abff53c",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6374,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts",
+      "role": "PA 008 single read of HC-007, PA 009 scoped HC-012; W11-DD made the bands data-driven",
+      "sha256": "16411cba58808630496d3d6d5622d953e82429492fa0309457f76829df280ec0",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 2201,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts",
+      "role": "typed loader for the additive 3.0.0 profile",
+      "sha256": "9fac357bc49600a4e1b245cb7453a1fa128d69221cf45d1df36673cbaa65ec87",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 5928,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json",
+      "role": "HM-011 / HM-012 band families; W11-DD / HM-R1 ratification block",
+      "sha256": "7b8b8ad5d34b836e0fafee39c7d12dc64406b357f3b8916db0d7d4dd9b8849c8",
+      "statusSinceBaseline": "A"
+    },
+    {
+      "bytes": 6803,
+      "class": "A",
+      "path": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts",
+      "role": "PA 014 undoubled EBITDA margin (HM-011), PA 017 return-scale ROIC (HM-012)",
+      "sha256": "985d5cc6a80a41960a2ccdfaa91032babe1bbd12a6ec26d29450282a0320c9b9",
+      "statusSinceBaseline": "A"
+    }
+  ],
+  "introducedBy": "627b84f",
+  "manifestId": "PA-W11-A13-V3-MANIFEST",
+  "notProposed": [
+    "no indexV3.ts barrel (zero barrels, as in Revision 1, Revision 2 and Batch 4 Choice 2a)",
+    "no v1.0.0 engine, calibration, golden, expected-output or validation fixture edit",
+    "no change to qualification/mapping.ts, the derivations or the dataset schema",
+    "no telecom, energy, utilities or materials v3.0.0 work (G-3 remains ungranted)",
+    "no engine is certified, verified, qualified or routable by this manifest: the three v3.0.0 registry entries are PENDING_VERIFICATION and routingEligible is false"
+  ],
+  "ratification": {
+    "authority": "PA-W11-DK-01 approval act (2026-12-07, decision package at 2ad0ed3): D-2 approves the Revision 3 registry event. The repository holds the instruction, not a signature image.",
+    "instrument": "PA-W11-SCORE-01",
+    "ratifiedAt": "2026-12-04",
+    "ratifier": "Principal / Program Authority (Ramki)"
+  },
+  "revision": 3,
+  "stage": {
+    "stage1Proposed": true,
+    "stage2Approved": true
+  },
+  "status": "RATIFIED — STAGE 2 RECORDED",
+  "supersedes": {
+    "digest": "78b83cdb31d3d30116bcf4b3371524811f1f538c8bdedeccf2c768ac692c2807",
+    "path": "docs/integration/artifacts/w11-dd-2026-12-04/v3-a13-pin-manifest-rev2.json",
+    "workItem": "W11-DD"
+  },
+  "workItem": "W11-DL"
+}

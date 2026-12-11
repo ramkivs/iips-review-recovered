@@ -62,6 +62,7 @@
  */
 import type { DatasetSchema } from '../contracts/lineItems';
 import type { LineItemId } from '../contracts/lineItems';
+import { assertSupportedDatasetSchema, itemsPermittedBy } from '../contracts/lineItems';
 import type { NumericObservation } from '../contracts/observation';
 import { missing, notComputable, present } from '../contracts/observation';
 import type {
@@ -280,13 +281,17 @@ export function buildCapitalStructure(series: SeriesSelection, options: CapitalS
   // so the block shows "not reported" where a reader would look for it — never a zero.
   components.restrictedCash = notComputable('NOT_REPORTED');
   // `L-036` — dataset schema V1 cannot represent an associates/JV investment at all, so the term is
-  // `NOT_COMPUTABLE` (the schema is the obstacle, not the filing). Under V2 the item exists: the standard
-  // component lookup then yields `PRESENT` for a filed carrying value, `NIL_BY_DISCLOSURE` for a filer's declared
-  // nil, and `MISSING: NOT_REPORTED` when the row simply does not carry it. Absence is never zero.
-  components.associatesAndJV =
-    options.datasetSchema === 'IIPS_INVESTMENT_FUNDAMENTALS_V2'
-      ? component('associatesAndJV', 'INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES')
-      : notComputable('NOT_REPORTED');
+  // `NOT_COMPUTABLE` (the schema is the obstacle, not the filing). Under V2 and later schemas the item exists:
+  // the standard component lookup yields `PRESENT` for a filed carrying value, `NIL_BY_DISCLOSURE` for a filer's
+  // declared nil, and `MISSING: NOT_REPORTED` when the row simply does not carry it. Absence is never zero.
+  const associatesSupported =
+    options.datasetSchema !== undefined &&
+    itemsPermittedBy(assertSupportedDatasetSchema(options.datasetSchema)).includes(
+      'INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES',
+    );
+  components.associatesAndJV = associatesSupported
+    ? component('associatesAndJV', 'INVESTMENTS_IN_ASSOCIATES_AND_JOINT_VENTURES')
+    : notComputable('NOT_REPORTED');
 
   const grossDebt = grossDebtOf([
     { name: 'shortTermBorrowings', periodEnd: componentPeriods.shortTermBorrowings ?? null, observation: shortTerm },

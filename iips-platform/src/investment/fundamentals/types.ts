@@ -12,6 +12,54 @@ import type { DatasetSchema } from '../contracts/lineItems';
 
 export type InstrumentStatus = 'ASSESSABLE' | 'OUT_OF_SCOPE' | 'INELIGIBLE';
 
+/** Closed Healthcare quality-standing reason codes (Dataset schema V5 / PA 010). */
+export type ClinicalQualityReasonCode =
+  | 'CDSCO_WHO_GMP_CLEAN'
+  | 'USFDA_NAI'
+  | 'USFDA_VAI_NON_MATERIAL'
+  | 'FORM_483_NON_ESCALATED_ONLY'
+  | 'USFDA_OAI'
+  | 'USFDA_WARNING_LETTER'
+  | 'USFDA_IMPORT_ALERT'
+  | 'RECALL_OR_GMP_SUSPENSION';
+
+/** Governed binary clinical/regulatory quality standing (Dataset schema V5 / PA 010). */
+export interface ClinicalQualityEvidence {
+  readonly status: 'PASS' | 'FAIL';
+  readonly reasonCode: ClinicalQualityReasonCode | string;
+  readonly asOf: string;
+  readonly sourceRef: string;
+  readonly form483Count?: number;
+}
+
+/** Closed Hospitality operating-model classifications (Dataset schema V5 / PA 011). */
+export type HospitalityBusinessModel = 'owned' | 'leased' | 'managed' | 'franchised' | 'asset-light';
+
+/** Closed Industrials archetype classifications (Dataset schema V5 / PA 035). */
+export type IndustrialsArchetype = 'oem' | 'aftermarket' | 'epc' | 'distributor' | 'diversified';
+
+/** Closed Technology archetype classifications (Dataset schema V5 / PA 043). */
+export type TechnologyAtomicArchetype =
+  | 'license'
+  | 'subscription'
+  | 'usage-based'
+  | 'transaction-platform'
+  | 'hardware'
+  | 'foundry-manufacturing'
+  | 'services-project'
+  | 'managed-services';
+
+export type TechnologyArchetype = TechnologyAtomicArchetype | 'hybrid';
+
+/*
+ * Conflict resolution at the PR #699 merge. Both sides are additive and both are kept:
+ * this branch contributes the Dataset-V5 sector archetypes (Healthcare/Hospitality/
+ * Industrials/Technology, PA 010/011/035/043), and `main` contributes `IssuerSector`
+ * (W12 DEP-9 Option B). They declare different names and do not overlap. `IssuerSector`
+ * is placed after the archetypes so the sector-state contract reads immediately above the
+ * `IssuerRecord.sector` field it types.
+ */
+
 /**
  * W12 DEP-9 (Option B) — the sector state an issuer carries in a dataset.
  *
@@ -36,6 +84,37 @@ export interface IssuerRecord {
   readonly subSegment: string | null;
   readonly reportingCurrency: ReportingCurrency;
   readonly fiscalYearEnd: string;
+  /** Dataset schema V5+ only: governed regulatory/clinical quality standing (PA 010). */
+  readonly clinicalQuality?: ClinicalQualityEvidence | null;
+  /** Dataset schema V5+ only: explicit Hospitality inventory model (PA 011). */
+  readonly businessModel?: HospitalityBusinessModel | string | null;
+  /** Dataset schema V5+ only: optional Hospitality room-inventory mix shares for threshold validation (PA 011). */
+  readonly hospitalityInventorySharePct?: Readonly<Record<string, number>> | null;
+  /** Dataset schema V5+ only: explicit sector archetype (PA 035 Industrials, PA 043 Technology). */
+  readonly archetype?: TechnologyArchetype | IndustrialsArchetype | string | null;
+  /** Dataset schema V5+ only: dominant atomic archetype when Technology `archetype === 'hybrid'` (PA 043). */
+  readonly hybridDominant?: TechnologyAtomicArchetype | string | null;
+  /** Dataset schema V5+ only: audited revenue-mix shares across sector archetypes (PA 035 Industrials, PA 043 Technology). */
+  readonly revenueMixPct?: Readonly<Record<string, number>> | null;
+  /** Dataset schema V5+ only: defensible revenue-weighted basket for diversified Materials (PA 058). */
+  readonly commodityBasketWeights?: Readonly<Record<string, number>> | null;
+}
+
+export const ISSUER_ATTRIBUTES_INTRODUCED_BY_V5 = Object.freeze([
+  'clinicalQuality',
+  'businessModel',
+  'hospitalityInventorySharePct',
+  'archetype',
+  'hybridDominant',
+  'revenueMixPct',
+  'commodityBasketWeights',
+] as const);
+
+export type V5IssuerAttributeName = (typeof ISSUER_ATTRIBUTES_INTRODUCED_BY_V5)[number];
+
+/** Returns any V5-only optional classification/governance keys carried by an `IssuerRecord` (`!== undefined`). */
+export function v5IssuerAttributeNames(issuer: IssuerRecord): readonly V5IssuerAttributeName[] {
+  return ISSUER_ATTRIBUTES_INTRODUCED_BY_V5.filter((key) => issuer[key] !== undefined);
 }
 
 export interface SecurityRecord {

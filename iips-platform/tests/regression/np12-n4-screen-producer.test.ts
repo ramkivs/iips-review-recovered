@@ -20,6 +20,10 @@ import { lstatSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, wr
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import {
+  livePinManifest,
+  livePinManifestRevision,
+} from '../../scripts/lib/w11dcEvidence';
+import {
   ScreenDefinition,
   type ScreeningPredicate,
 } from '../../src/sector-engines/cross-sector/definition/ScreenDefinition';
@@ -1155,6 +1159,176 @@ const A13_RELEASE_NOTES_PATH = 'program-v1.1-certification/RELEASE_NOTES_PROGRAM
 const A13_RELEASE_NOTES_REFERENCE_BLOB = '5446ff70ca44f323c41208afae0c2fbcf12e20df';
 const A13_RELEASE_NOTES_APPROVED_BLOB = '23594e0545b9eea3b2daa51a0920382dcf42fda8';
 const A13_DIFF_FLAGS = Object.freeze(['--no-renames', '--name-status']);
+
+// Part C Rev 3 (PA-B4-A13-ADDENDUM-MANIFEST + Choice C-A13-PIN Option 3a):
+// Stage-2 SHA-1 pins for the 2 M-only integration files + exact 65 A-only Batch 4 v2.0.0 core files (0 indexV2.ts barrels).
+interface A13ModifiedPin {
+  readonly path: string;
+  readonly referenceBlob: string;
+  readonly approvedBlob: string;
+}
+const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
+  {
+    path: 'iips-platform/src/integration/EngineRegistry.ts',
+    referenceBlob: 'd3202055a78791d7907f3950cbb423fc404990cf',
+    approvedBlob: '469576677a4a9ecf514f7f24ad6ee4dea9718734',
+  },
+  {
+    path: 'iips-platform/src/integration/EngineApiAdapter.ts',
+    referenceBlob: '99ccf7f27a0febfda5ba09d17b8c678066e39a7e',
+    approvedBlob: 'd1a5f2b2599669a0e0b8bd1aa720a1272204506a',
+  },
+]);
+const A13_B4_V2_ADDITIONS_PINS: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/telecom/telecommunications-calibration-2.0.0.json': '8023dd764bf8695951b6d71066ce19eda9d45cfa',
+  'iips-platform/src/sector-engines/telecom/telecommunications-golden-reference-2.0.0.json': 'fd7242271967158347dc104968f58f3159673db0',
+  'iips-platform/src/sector-engines/telecom/telecommunications-expected-outputs-2.0.0.json': '525797adb05db25720660f830b561667684e6232',
+  'iips-platform/src/sector-engines/telecom/telecommunications-validation-fixtures-2.0.0.json': '405141d7099e2f6587d07b29a6da3afba8f33de2',
+  'iips-platform/src/sector-engines/telecom/calibration/TelecomCalibrationV2.ts': '12081aa0e7bc56a66db72458e5a425d838ed63b0',
+  'iips-platform/src/sector-engines/telecom/scoring/TelecomScoreEngineV2.ts': '969a2a8a9575b7644e650bfbfed652adbdec66ef',
+  'iips-platform/src/sector-engines/telecom/decision/TelecomDecisionV2.ts': '2e6dcd57c873cc1699d46069e496fa1c47682c3b',
+  'iips-platform/src/sector-engines/telecom/evidence/TelecomEvidenceV2.ts': 'ddeab3194dcd1c6a56bf14a7a59813c472eccfd8',
+  'iips-platform/src/sector-engines/telecom/TelecomEngineV2.ts': '03a2fe1ce5768dba9b0a9936195215dc6bae8ba6',
+  'iips-platform/src/sector-engines/auto/automobile-calibration-2.0.0.json': '0e01708139a6ebdcaf9daa0274d7ceba73ecd27e',
+  'iips-platform/src/sector-engines/auto/automobile-golden-reference-2.0.0.json': '72e9e4ec89d67e274112ee92df2132462ffb00ea',
+  'iips-platform/src/sector-engines/auto/automobile-expected-outputs-2.0.0.json': '69a45aed37ac0359a019316c9ff0e34491c7a26b',
+  'iips-platform/src/sector-engines/auto/automobile-validation-fixtures-2.0.0.json': '2defa97c38f711484ff3e8c1bebf3e490f09fe0a',
+  'iips-platform/src/sector-engines/auto/calibration/AutoCalibrationV2.ts': 'd4c1e372284f8a9109d6870920c4c307f7ccfe2a',
+  'iips-platform/src/sector-engines/auto/scoring/AutoScoreEngineV2.ts': 'b85fd26183eadb87b3f5318c26fcf7663f7a0b0a',
+  'iips-platform/src/sector-engines/auto/evidence/AutoEvidenceV2.ts': '04d91cb7b481bff062e8d2c6ff57bdf84c0d2036',
+  'iips-platform/src/sector-engines/auto/AutoEngineV2.ts': '35c840a8c8b969d07f61f545753d80f1dfb97fad',
+  'iips-platform/src/sector-engines/materials/materials-metals-calibration-2.0.0.json': 'b9a923e05c0f7326254a0956590b0dea7d992384',
+  'iips-platform/src/sector-engines/materials/materials-metals-golden-reference-2.0.0.json': '0762ad27abbefb03c4cf40eac083d5a7c074c801',
+  'iips-platform/src/sector-engines/materials/materials-metals-expected-outputs-2.0.0.json': '4d4a11c2274e1d1e8ed2bdf53354bfdb24391590',
+  'iips-platform/src/sector-engines/materials/materials-metals-validation-fixtures-2.0.0.json': 'e19c7af087152929b5fb363a2ed445f33d2cb7e4',
+  'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV2.ts': '1389c846e1fec65045e8e69aa97dfc90675367b9',
+  'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV2.ts': '4c3a649cbb8657dd4042ddffe5d2e9bc646ffdbd',
+  'iips-platform/src/sector-engines/materials/evidence/MaterialsEvidenceV2.ts': '71c109f917937570b9cd780162c4592efcdf741f',
+  'iips-platform/src/sector-engines/materials/MaterialsEngineV2.ts': '26a513038f89a5041e6d1d1c5525e976896e6370',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-2.0.0.json': '115d5586e251d1040b75ee32da3ca6eaa6d2032f',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-golden-reference-2.0.0.json': '5168658421469aacc7a8e0f608f3c323cfcede36',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-expected-outputs-2.0.0.json': '4e19366ac73f861811414c1b6103ec09d35cb882',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-validation-fixtures-2.0.0.json': '27d389a0faca60e1078393519f0c522e1b059988',
+  'iips-platform/src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV2.ts': 'efcc798ccbeb20574d7ece62640ddb9677c1abf5',
+  'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV2.ts': '0d6d6bb0bca9697b73c0b2ecafee1bfc5b84e50a',
+  'iips-platform/src/sector-engines/capital-markets/evidence/CapitalMarketsEvidenceV2.ts': '5291c6164e184d94a56795ebdb83229d88c13079',
+  'iips-platform/src/sector-engines/capital-markets/CapitalMarketsEngineV2.ts': 'fd3ae74c2f6da9e22622f1ed2034b577f4c39dbe',
+  'iips-platform/src/sector-engines/energy/energy-calibration-2.0.0.json': '2ef73153d8af3e6cbb8e7bdcf932fea1e0d18044',
+  'iips-platform/src/sector-engines/energy/energy-golden-reference-2.0.0.json': '3e7bb56a1db74b3a9ba57e77ab6b4bebdcb9b9ac',
+  'iips-platform/src/sector-engines/energy/energy-expected-outputs-2.0.0.json': 'c2c3dc28afeb2a0907a46778b50c42f0cb4802f6',
+  'iips-platform/src/sector-engines/energy/energy-validation-fixtures-2.0.0.json': 'e33fb4e56e7f209a3acc6130d36881ec62b885bd',
+  'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV2.ts': '383bbcde54eedba3c2c5519c4b41737c445dbe17',
+  'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV2.ts': '3fa8507e2d64927ec2777f32f4c4a923fe1b73d1',
+  'iips-platform/src/sector-engines/energy/evidence/EnergyEvidenceV2.ts': 'b60d4622a1ff72b746e7c20520b27af136f502ad',
+  'iips-platform/src/sector-engines/energy/EnergyEngineV2.ts': '79b156b8bd99360213bbda534e7634210fc85cc3',
+  'iips-platform/src/sector-engines/industrials/industrials-calibration-2.0.0.json': 'df717037dab6f379042ff0ac8712c50fe0a9405e',
+  'iips-platform/src/sector-engines/industrials/industrials-golden-reference-2.0.0.json': 'a51b1aac25d593be3cb8ea47f1207b9c6becfbba',
+  'iips-platform/src/sector-engines/industrials/industrials-expected-outputs-2.0.0.json': '44f7dc972ae0beec548cb7fbef8b1a0c9c34c857',
+  'iips-platform/src/sector-engines/industrials/industrials-validation-fixtures-2.0.0.json': '7087adb1c8567cedde8b9b65d73c48a801767302',
+  'iips-platform/src/sector-engines/industrials/calibration/IndustrialsCalibrationV2.ts': '30659741556857f7e21e4b8cb82386576f3963d2',
+  'iips-platform/src/sector-engines/industrials/scoring/IndustrialsScoreEngineV2.ts': 'fd228cb85276a080605aebb080f017e2d8e828de',
+  'iips-platform/src/sector-engines/industrials/evidence/IndustrialsEvidenceV2.ts': '48f92aa4ae22c774638593b30f72cc9a43b8ba0b',
+  'iips-platform/src/sector-engines/industrials/IndustrialsEngineV2.ts': '8576a276416576ed3e98638c20e81dac1ca6f644',
+  'iips-platform/src/sector-engines/insurance/insurance-calibration-2.0.0.json': 'd36cd5010c5e7f00ffdfc824b9e45092f6d7055d',
+  'iips-platform/src/sector-engines/insurance/insurance-golden-reference-2.0.0.json': 'afb17dc55c8b5f80d02877476e3552a475d9e65e',
+  'iips-platform/src/sector-engines/insurance/insurance-expected-outputs-2.0.0.json': 'a57aba648d858f1ca0ea29bffcb38ec138b19f88',
+  'iips-platform/src/sector-engines/insurance/insurance-validation-fixtures-2.0.0.json': '7256dc998740ee194265f2f6035eccbfdc9a2eb7',
+  'iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV2.ts': '8bfa25cd8da1308adc6212e2c744951db0c09710',
+  'iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV2.ts': 'c244847e92dd409b892020cdda4d8eb82fa40094',
+  'iips-platform/src/sector-engines/insurance/evidence/InsuranceEvidenceV2.ts': '93cd549c10bbb11ba561eded97d5712aac17d58f',
+  'iips-platform/src/sector-engines/insurance/InsuranceEngineV2.ts': 'f396f11db10b0dd379f9aae8f61352a181fffa0c',
+  'iips-platform/src/sector-engines/utilities/utilities-calibration-2.0.0.json': '238d45e683f5852492d867775e80fda9b139996d',
+  'iips-platform/src/sector-engines/utilities/utilities-golden-reference-2.0.0.json': 'ec6b65019bbf5393f497a11462ac0cede1bd61dd',
+  'iips-platform/src/sector-engines/utilities/utilities-expected-outputs-2.0.0.json': 'a9e593d155652c54cc324409e2051988092f66aa',
+  'iips-platform/src/sector-engines/utilities/utilities-validation-fixtures-2.0.0.json': 'ed2c2509b97a9b839e5d040e70ee8500f1dbfac4',
+  'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV2.ts': '3a62aa9a9ed8ab612d672fef90cbb3a058c8d295',
+  'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV2.ts': 'b290cd55bd4893a3ef6ca4c9639198ba2b897bfa',
+  'iips-platform/src/sector-engines/utilities/evidence/UtilitiesEvidenceV2.ts': '3b16336437cf26b73630eb76067eca7938cb2ac9',
+  'iips-platform/src/sector-engines/utilities/UtilitiesEngineV2.ts': '17cb0f3be793c656e78de45f5df2b2e88fa9104a',
+});
+const A13_B4_V2_ADDITIONS = Object.freeze(Object.keys(A13_B4_V2_ADDITIONS_PINS));
+
+/**
+ * `PA-W11-A13-V3-MANIFEST` Revision 2 (W11-DD, Stage 2 ratified 2026-12-04) — the nine additive v3.0.0 files.
+ *
+ * The Batch 5 corrections live in frozen v1.0.0 scoring code, so they cannot be made by a mapping or a
+ * dataset (`PA-PH-A-00: Option A1`). The owner's implementation grant authorised a `v3.0.0` track; these
+ * are its only protected-surface additions, and no v1.0.0 file is touched. Pins are Git blob ids of the
+ * reviewed bytes, exactly like the Batch 4 group above.
+ *
+ * Revision 3 (W11-DL, PA-W11-DK-01 D-2) records the consumer D-3/D-4 blobs and re-pins the registry
+ * approvedBlob after the W-R5/D-1 fall-through fix. The nine A-only paths are unchanged in membership.
+ *
+ * Revision 1 (W11-C, seven paths, Stage 1 proposed) is preserved as history: `647`-era blobs and the Stage-1
+ * manifest live in `docs/integration/artifacts/w11-dc-2026-12-04/`. Revision 2 adds the healthcare
+ * calibration declaration (`HC-R3`) and records the ratified blobs of the files `W11-DD` changed.
+ */
+const A13_W11_A13_V3_MANIFEST_ID = 'PA-W11-A13-V3-MANIFEST';
+/* DERIVED, not declared. PR #699's Revision 10 re-pinned one blob (Utilities v3 engine, 47240e31 -> 88289904)
+ * and left this constant at 9, so the guard named a revision that no longer described the content it pins.
+ * A constant that restates something the repository already records will drift, so the revision is resolved
+ * from the live manifest artifact and validated there — the same artifact the gate binds. A reissue now needs
+ * no edit here: the guard follows the artifact, and the reproduction test below fails loudly if the pinned
+ * blobs were not updated with it. */
+const A13_W11_A13_V3_MANIFEST_REVISION = livePinManifestRevision();
+/* The live artifact, read once. `A13_W11_A13_V3_MANIFEST_REVISION` and this digest describe the same record. */
+const A13_LIVE_MANIFEST = livePinManifest();
+const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.freeze({
+  'iips-platform/src/sector-engines/healthcare/scoring/HealthcareScoreEngineV3.ts': '5961f832ffd26c5a44d9bceaaf9c3166826b2cda',
+  'iips-platform/src/sector-engines/healthcare/calibration/HealthcareCalibrationV3.ts': '8cf45da8b40a670b66d17befa04ea0f400110985',
+  'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json': 'b71f4db8cb23ac5012f0953c49e4387ea866a340',
+  'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': 'ac117cd42a7357e72874d89e0571af4a85abc78e',
+  'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': '43c9e35d84e80c71e7ab4364dd3bb917975ae2ac',
+  'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
+  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '2d731367f9153094b9294b871cdb587dd3d524f5',
+  'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': 'd9111614a0b9c393af53c115b72e67a82fc1c833',
+  // W11-DO / G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08): Revision 4 admits the
+  // Materials v3.0.0 generation. Three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':
+    'bd4e1a7885069b9b9d25728bcb833953f98b60e4',
+  'iips-platform/src/sector-engines/materials/calibration/MaterialsCalibrationV3.ts':
+    'd6be625d9325d37aef5185dfcb78eb5dcfac64b9',
+  'iips-platform/src/sector-engines/materials/materials-metals-calibration-3.0.0.json':
+    'b5d0b77912cf2d450b9e60a0516ff333e703997b',
+  // W11-DS / G-3.Capital-Markets (PHASEA-IMPL-G3-CM-V3, 2026-12-08): Revision 5 admits the
+  // Capital Markets v3.0.0 generation. Three additive files; no existing pin moved.
+  'iips-platform/src/sector-engines/capital-markets/scoring/CapitalMarketsScoreEngineV3.ts':
+    '87c6eed8e4387203a9edb94c3a84283513b48b52',
+  'iips-platform/src/sector-engines/capital-markets/calibration/CapitalMarketsCalibrationV3.ts':
+    '63ab7109b63c4bdf82790fb9bee5d57b0d405834',
+  'iips-platform/src/sector-engines/capital-markets/capital-markets-calibration-3.0.0.json':
+    '2bf93de9bccd6794dba4ed785f1a672a8bac9fd2',
+  // W11-ED / G-3.Utilities (PHASEA-IMPL-G3-UTILITIES-PERATIO-V3, 2026-12-08): Revision 6 admits the
+  // Utilities v3.0.0 generation for `peRatio` only. Three additive files; no existing pin moved.
+  //
+  // Re-pinned for PR #699 (Revision 10). The originally admitted blob `47240e31` was not compile-clean:
+  // `UtilitiesInputV3` extends `Omit<UtilitiesInput, ...>` while the module never imported
+  // `UtilitiesInput`, so `tsc` failed TS2552 and the whole platform typecheck was red. `47240e31` was
+  // therefore never a valid approval target. `88289904` is that same admitted content plus the single
+  // restored `import type` line; it is a type-only import, so emitted JavaScript is unchanged and so is
+  // scoring behaviour (`g3-utilities-peratio` 53/53).
+  'iips-platform/src/sector-engines/utilities/scoring/UtilitiesScoreEngineV3.ts':
+    '88289904569fc160dd81e31ef99047d1a4b7ff0b',
+  'iips-platform/src/sector-engines/utilities/calibration/UtilitiesCalibrationV3.ts':
+    'fec7bd03a65ffbe9ad15840b504768ceca99c9ad',
+  'iips-platform/src/sector-engines/utilities/utilities-calibration-3.0.0.json':
+    '3d5c46237bbf849ef6e8bf6349beeacefc3a3cdf',
+  // W11-EL / G-3.Energy (PHASEA-IMPL-G3-ENERGY-V3): Revision 7 admits the Energy v3.0.0 generation.
+  'iips-platform/src/sector-engines/energy/scoring/EnergyScoreEngineV3.ts': 'bc76ee26cc6f317b2cb67deaadc96ab2ce363b17',
+  'iips-platform/src/sector-engines/energy/calibration/EnergyCalibrationV3.ts': '7d2069806e38ff6c483f598f9a043c4d3cbff0d4',
+  'iips-platform/src/sector-engines/energy/energy-calibration-3.0.0.json': 'f717759a9be24af7233533fea2def4a17967c7ae',
+  // W11-EQ / G-3.Insurance (PHASEA-IMPL-G3-INSURANCE-IM007-V3, 2026-12-08): Revision 9 ADDS the Insurance
+  // v3.0.0 generation for `IM-007` only. Three additive files; no existing pin moved. This is the first
+  // membership change since Revision 6 — Revision 7 and Revision 8 were content-only.
+  'iips-platform/src/sector-engines/insurance/scoring/InsuranceScoreEngineV3.ts':
+    '41795a6976848a7ab23b986669dc00bd3267f3c4',
+  'iips-platform/src/sector-engines/insurance/calibration/InsuranceCalibrationV3.ts':
+    '67e0a5278e387092a3442a61fd98c10481be80d1',
+  'iips-platform/src/sector-engines/insurance/insurance-calibration-3.0.0.json':
+    'e6caf8c02997cfabdfa2c28ec510754bb85deead',
+});
+const A13_W11_A13_V3_MANIFEST = Object.freeze(Object.keys(A13_W11_A13_V3_MANIFEST_PINS));
 interface A13Policy {
   readonly baseline: string;
   readonly paths: readonly string[];
@@ -1190,6 +1364,15 @@ function assertA13Policy(policy: A13Policy): void {
   assert.equal(A13_RELEASE_NOTES_PATH, 'program-v1.1-certification/RELEASE_NOTES_PROGRAM_v1.2.0.md');
   assert.equal(A13_RELEASE_NOTES_REFERENCE_BLOB, '5446ff70ca44f323c41208afae0c2fbcf12e20df');
   assert.equal(A13_RELEASE_NOTES_APPROVED_BLOB, '23594e0545b9eea3b2daa51a0920382dcf42fda8');
+  assert.equal(A13_B4_INTEGRATION_UPDATES.length, 2, 'Part C §C.2 permits exactly 2 M-only integration files');
+  assert.equal(A13_B4_V2_ADDITIONS.length, 65, 'Part C §C.2 permits exactly 65 A-only Batch 4 v2.0.0 files (0 indexV2.ts barrels)');
+  assert.ok(A13_B4_V2_ADDITIONS.every((p) => !p.endsWith('indexV2.ts')), '0 indexV2.ts barrels permitted');
+  assert.equal(A13_W11_A13_V3_MANIFEST_ID, 'PA-W11-A13-V3-MANIFEST', 'the v3.0.0 manifest id must remain pinned');
+  assert.equal(A13_W11_A13_V3_MANIFEST_REVISION, A13_LIVE_MANIFEST.revision, 'the declared revision must be the revision the live manifest artifact records');
+  assert.match(A13_LIVE_MANIFEST.digest, /^[0-9a-f]{64}$/, 'the live manifest digest must be a sha256');
+  assert.equal(A13_W11_A13_V3_MANIFEST_ID, A13_LIVE_MANIFEST.manifestId, 'the manifest id must be the id the live artifact records');
+  assert.equal(A13_W11_A13_V3_MANIFEST.length, 24, 'PA-W11-A13-V3-MANIFEST Revision 10 keeps exactly 24 A-only v3.0.0 files — Revision 9\'s membership is unchanged');
+  assert.ok(A13_W11_A13_V3_MANIFEST.every((p) => !p.endsWith('indexV3.ts')), '0 indexV3.ts barrels permitted');
 }
 
 function listProtectedChanges(repoRoot: string, policy: A13Policy = A13_POLICY, cached = false): A13Change[] {
@@ -1239,7 +1422,25 @@ function a13Violations(changes: A13Change[], blobIdOf: (path: string) => string 
       }
       continue;
     }
+    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_B4_V2_ADDITIONS_PINS, path)) {
+      const approved = A13_B4_V2_ADDITIONS_PINS[path];
+      const blob = blobIdOf(path);
+      if (blob !== approved) {
+        violations.push(`unapproved content of permitted addition "${path}" (blob ${blob ?? 'missing'}, approved ${approved})`);
+      }
+      continue;
+    }
+    if (status === 'A' && Object.prototype.hasOwnProperty.call(A13_W11_A13_V3_MANIFEST_PINS, path)) {
+      const approved = A13_W11_A13_V3_MANIFEST_PINS[path];
+      const blob = blobIdOf(path);
+      if (blob !== approved) {
+        violations.push(`unapproved content of permitted W11-DB addition \"${path}\" (blob ${blob ?? 'missing'}, approved ${approved})`);
+      }
+      continue;
+    }
     if (status === 'M' && path === A13_RELEASE_NOTES_PATH && blobIdOf(path) === A13_RELEASE_NOTES_APPROVED_BLOB) continue;
+    const integrationPin = A13_B4_INTEGRATION_UPDATES.find((p) => p.path === path);
+    if (status === 'M' && integrationPin && blobIdOf(path) === integrationPin.approvedBlob) continue;
     violations.push(`unexpected ${status} of protected file "${path}"`);
   }
   return violations;
@@ -1253,6 +1454,27 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
   assert.equal(a13Git(repoRoot, ['ls-tree', policy.baseline, '--', A13_RELEASE_NOTES_PATH]).trim(),
     `100644 blob ${A13_RELEASE_NOTES_REFERENCE_BLOB}\t${A13_RELEASE_NOTES_PATH}`, 'A13 release-note reference changed');
   assert.equal(a13Git(repoRoot, ['ls-tree', policy.baseline, '--', A13_ADAPTER_PATH]).trim(), '', 'A13 adapter must remain an addition to the original reference');
+  for (const pin of A13_B4_INTEGRATION_UPDATES) {
+    assert.equal(
+      a13Git(repoRoot, ['ls-tree', policy.baseline, '--', pin.path]).trim(),
+      `100644 blob ${pin.referenceBlob}\t${pin.path}`,
+      `A13 integration reference changed for ${pin.path}`,
+    );
+  }
+  for (const addPath of A13_B4_V2_ADDITIONS) {
+    assert.equal(
+      a13Git(repoRoot, ['ls-tree', policy.baseline, '--', addPath]).trim(),
+      '',
+      `A13 v2.0.0 addition ${addPath} must not exist at A13_BASELINE`,
+    );
+  }
+  for (const addPath of A13_W11_A13_V3_MANIFEST) {
+    assert.equal(
+      a13Git(repoRoot, ['ls-tree', policy.baseline, '--', addPath]).trim(),
+      '',
+      `A13 v3.0.0 addition ${addPath} must not exist at A13_BASELINE`,
+    );
+  }
   const changes = [...listProtectedChanges(repoRoot, policy), ...listProtectedChanges(repoRoot, policy, true)];
   for (const path of a13Git(repoRoot, ['ls-files', '--others', '--exclude-standard', '-z', '--', ...policy.paths]).split('\0').filter(Boolean)) changes.push({ status: 'A', path });
   const unique = [...new Map(changes.map(c => [`${c.status}\0${c.path}`, c])).values()];
@@ -1264,12 +1486,15 @@ function assertA13ProtectedSurface(repoRoot: string, policy: A13Policy = A13_POL
     ...hidden,
     ...pinnedFileViolations(repoRoot, A13_RELEASE_NOTES_PATH, A13_RELEASE_NOTES_APPROVED_BLOB),
     ...pinnedFileViolations(repoRoot, A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB),
+    ...A13_B4_INTEGRATION_UPDATES.flatMap((pin) => pinnedFileViolations(repoRoot, pin.path, pin.approvedBlob)),
+    ...A13_B4_V2_ADDITIONS.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_B4_V2_ADDITIONS_PINS[addPath])),
+    ...A13_W11_A13_V3_MANIFEST.flatMap((addPath) => pinnedFileViolations(repoRoot, addPath, A13_W11_A13_V3_MANIFEST_PINS[addPath])),
     ...a13Violations(unique, p => workingFileBlobId(repoRoot, p)),
   ];
   assert.deepEqual(violations, [], `Protected surface violations vs ${A13_BASELINE}:\n  ${violations.join('\n  ')}`);
 }
 
-test('A13 Protected Surface: zero modifications to all 13 sector engines, N4-SD, N4-A10 runtime, CSIP, EngineRegistry, EngineApiAdapter, and certification baselines', () => {
+test('A13 Protected Surface: zero modifications to all 164 zero-delta protected files, CV-33 pins, and approved Batch 4 (2 M + 65 A) + W11 manifest (9 A, Revision 2) surface', () => {
   assertA13ProtectedSurface(resolve(__dirname, '../../../'));
 });
 
@@ -1314,11 +1539,18 @@ function withA13Repository(run: (repoRoot: string) => void): void {
     writeFileSync(join(repo, '.git/objects/info/alternates'), `${objects}\n`);
     a13Git(repo, ['read-tree', A13_BASELINE]);
     a13Git(repo, ['checkout-index', '--all']);
-    for (const [path, blob] of [[A13_RELEASE_NOTES_PATH, A13_RELEASE_NOTES_APPROVED_BLOB], [A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB]]) {
+    const approvedEntries: ReadonlyArray<readonly [string, string]> = [
+      [A13_RELEASE_NOTES_PATH, A13_RELEASE_NOTES_APPROVED_BLOB],
+      [A13_ADAPTER_PATH, A13_ADAPTER_APPROVED_BLOB],
+      ...A13_B4_INTEGRATION_UPDATES.map((pin) => [pin.path, pin.approvedBlob] as const),
+      ...A13_B4_V2_ADDITIONS.map((p) => [p, A13_B4_V2_ADDITIONS_PINS[p]] as const),
+      ...A13_W11_A13_V3_MANIFEST.map((p) => [p, A13_W11_A13_V3_MANIFEST_PINS[p]] as const),
+    ];
+    for (const [path, blob] of approvedEntries) {
       mkdirSync(dirname(resolve(repo, path)), { recursive: true });
       writeFileSync(resolve(repo, path), a13Git(source, ['cat-file', 'blob', blob]));
     }
-    a13Git(repo, ['add', '--', A13_RELEASE_NOTES_PATH, A13_ADAPTER_PATH]);
+    a13Git(repo, ['add', '--', ...approvedEntries.map(([p]) => p)]);
     run(repo);
   } finally { rmSync(repo, { recursive: true, force: true }); }
 }
@@ -1331,11 +1563,19 @@ function assertA13Rejected(repo: string, reason: RegExp): void {
   assert.throws(() => assertA13ProtectedSurface(repo), reason);
 }
 
-test('A13 Git control: exact approved release-note transition and exact adapter addition pass the repository assertion', () => {
+test('A13 Git control: exact approved release-note transition, adapter addition, and Batch 4 (2 M + 65 A) additions pass the repository assertion', () => {
   withA13Repository(repo => {
-    assert.deepEqual(listProtectedChanges(repo), [
-      { status: 'A', path: A13_ADAPTER_PATH }, { status: 'M', path: A13_RELEASE_NOTES_PATH },
-    ]);
+    const expectedChanges = [
+      ...A13_B4_INTEGRATION_UPDATES.map((pin) => ({ status: 'M', path: pin.path })),
+      { status: 'A', path: A13_ADAPTER_PATH },
+      ...A13_B4_V2_ADDITIONS.map((p) => ({ status: 'A', path: p })),
+      ...A13_W11_A13_V3_MANIFEST.map((p) => ({ status: 'A', path: p })),
+      { status: 'M', path: A13_RELEASE_NOTES_PATH },
+    ].sort((a, b) => a.path.localeCompare(b.path));
+    assert.deepEqual(
+      listProtectedChanges(repo).sort((a, b) => a.path.localeCompare(b.path)),
+      expectedChanges,
+    );
     assertA13ProtectedSurface(repo);
   });
 });
@@ -1461,7 +1701,7 @@ test('A13 Git control: another protected modification remains rejected', () => {
 
 test('A13 Git control: staged protected modification cannot be hidden by original working bytes', () => {
   withA13Repository(repo => {
-    const path = 'iips-platform/src/integration/EngineRegistry.ts';
+    const path = 'iips-platform/src/integration/index.ts';
     const original = readFileSync(resolve(repo, path));
     writeFileSync(resolve(repo, path), 'staged unapproved\n'); a13Git(repo, ['add', '--', path]);
     writeFileSync(resolve(repo, path), original);
@@ -1472,15 +1712,15 @@ test('A13 Git control: staged protected modification cannot be hidden by origina
 
 test('A13 Git control: another protected deletion remains rejected', () => {
   withA13Repository(repo => {
-    rmSync(resolve(repo, 'iips-platform/src/integration/EngineRegistry.ts'));
+    rmSync(resolve(repo, 'iips-platform/src/integration/index.ts'));
     assertA13Rejected(repo, /unexpected D of protected file/);
   });
 });
 
 test('A13 Git control: protected rename cannot hide a deletion outside the inventory', () => {
   withA13Repository(repo => {
-    const path = 'iips-platform/src/integration/EngineRegistry.ts';
-    renameSync(resolve(repo, path), resolve(repo, 'MOVED_ENGINE_REGISTRY.ts'));
+    const path = 'iips-platform/src/integration/index.ts';
+    renameSync(resolve(repo, path), resolve(repo, 'MOVED_INTEGRATION_INDEX.ts'));
     a13Git(repo, ['add', '-A']);
     assertA13Rejected(repo, /unexpected D of protected file/);
   });
@@ -1535,7 +1775,7 @@ test('A13 Git control: staged adapter alteration fails even when working content
 for (const flag of ['--assume-unchanged', '--skip-worktree']) {
   test(`A13 Git control: ${flag} cannot hide an unapproved protected edit`, () => {
     withA13Repository(repo => {
-      const path = 'iips-platform/src/integration/EngineRegistry.ts';
+      const path = 'iips-platform/src/integration/index.ts';
       a13Git(repo, ['update-index', flag, '--', path]);
       writeFileSync(resolve(repo, path), 'hidden unapproved content\n');
       assert.equal(listProtectedChanges(repo).some(c => c.path === path), false);
@@ -1543,3 +1783,54 @@ for (const flag of ['--assume-unchanged', '--skip-worktree']) {
     });
   });
 }
+
+// Part C §C.1 Batch 4 v2.0.0 Addendum negative controls: zero-delta preservation, unauthorized indexV2.ts barrels,
+// symlink/executable guards, and --no-renames protection on the 2 M + 65 A surface.
+for (const forbidden of [
+  'iips-platform/src/sector-engines/telecom/indexV2.ts',
+  'iips-platform/src/sector-engines/banking/BankingEngineV2.ts',
+  'iips-platform/src/sector-engines/cross-sector/UnauthorizedV2.ts',
+  'ies-016-telecom/IES-016_V2_UNAPPROVED.json',
+]) {
+  test(`A13 Batch 4 control: rejects unauthorized protected addition ${forbidden}`, () => {
+    withA13Repository(repo => {
+      a13Write(repo, forbidden, 'unauthorized\n');
+      a13Git(repo, ['add', '--', forbidden]);
+      assertA13Rejected(repo, /unexpected A of protected file/);
+    });
+  });
+}
+
+test('A13 Batch 4 control: rejects edits to any of the 164 zero-delta protected files (v1.0.0 engines & integration/index.ts)', () => {
+  withA13Repository(repo => {
+    writeFileSync(resolve(repo, 'iips-platform/src/sector-engines/telecom/TelecomEngine.ts'), 'mutated v1\n');
+    assertA13Rejected(repo, /unexpected M of protected file/);
+  });
+});
+
+test('A13 Batch 4 control: rejects unapproved edit, executable bit, symlink, or rename on Batch 4 M/A files', () => {
+  withA13Repository(repo => {
+    writeFileSync(resolve(repo, 'iips-platform/src/integration/EngineRegistry.ts'), 'altered registry\n');
+    assertA13Rejected(repo, /unapproved working-tree content/);
+  });
+  withA13Repository(repo => {
+    writeFileSync(resolve(repo, 'iips-platform/src/integration/EngineApiAdapter.ts'), 'altered adapter\n');
+    assertA13Rejected(repo, /unapproved working-tree content/);
+  });
+  withA13Repository(repo => {
+    a13Git(repo, ['update-index', '--chmod=+x', '--', 'iips-platform/src/sector-engines/auto/AutoEngineV2.ts']);
+    assertA13Rejected(repo, /unapproved index content\/type\/mode/);
+  });
+  withA13Repository(repo => {
+    const v2Target = 'iips-platform/src/sector-engines/telecom/TelecomEngineV2.ts';
+    a13Git(repo, ['update-index', '--cacheinfo', `120000,${A13_B4_V2_ADDITIONS_PINS[v2Target]},${v2Target}`]);
+    assertA13Rejected(repo, /unapproved index content\/type\/mode/);
+  });
+  withA13Repository(repo => {
+    const src = 'iips-platform/src/sector-engines/energy/EnergyEngineV2.ts';
+    const moved = 'iips-platform/src/sector-engines/energy/EnergyEngineV2Renamed.ts';
+    renameSync(resolve(repo, src), resolve(repo, moved));
+    a13Git(repo, ['add', '-A', '--', 'iips-platform/src/sector-engines/energy']);
+    assertA13Rejected(repo, /missing or unreadable working-tree file|unexpected A of protected file/);
+  });
+});

@@ -1,0 +1,26 @@
+{
+  "workItem": "W11-DH",
+  "pilot": "single hospitality issuer, operator-supplied documents",
+  "date": "2026-12-04",
+  "bundle": "evidence/real-issuer/W11-DH-HOSPITALITY-INTAKE-2026-12-04",
+  "status": "NO_DOCUMENT_SUPPLIED",
+  "intakeStatus": "EMPTY",
+  "received": 0,
+  "accepted": 0,
+  "rejected": 0,
+  "readyForObservation": false,
+  "missingFiscalYears": [
+    "FY2025",
+    "FY2026"
+  ],
+  "documentCount": 0,
+  "identityVerified": false,
+  "downstreamPilotStatus": "NOT_STARTED",
+  "blockers": [
+    "PILOT_NO_IDENTITY: no authoritative identity evidence is held"
+  ],
+  "nextStep": "an operator places the two annual reports and one results release for one hospitality issuer in the bundle and records them in intake-manifest.json; no network access and no code change are required",
+  "assurance": "No document was supplied for a hospitality issuer, so no bytes were archived, no identity was verified and no observation exists. Nothing here is a fixture and no figure was invented.",
+  "registerDigest": "f77f7153c3fead285561cfe71653a774e4a5c02f10f8440e9ba7244bb36b581c",
+  "digest": "6c182304a263fce8521bc57ecbbfb14b439e2ee9910b87be536ad2df4bd2d7a2"
+}

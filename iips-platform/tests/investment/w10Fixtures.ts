@@ -193,6 +193,7 @@ export function tradingPeriodValues(options: {
   }
   const derived: Record<string, NumericObservation> = {
     EBITDA: present(options.ebitda, { kind: 'DERIVED', ref: 'derive/EBITDA' }, { periodEnd: end, basis: 'DERIVED' }),
+    EBIT: present(options.ebitda - 30, { kind: 'DERIVED', ref: 'derive/EBIT' }, { periodEnd: end, basis: 'DERIVED' }),
   };
   return { values, derived };
 }
@@ -250,6 +251,7 @@ export function industrialsDataset(options: {
   readonly ebitda?: number;
   readonly revenue?: number;
   readonly capex?: number;
+  readonly totalEquity?: number;
   readonly asOfPeriodEnd?: string;
 } = {}): DatasetContent {
   const revenue = options.revenue ?? 1_000;
@@ -262,6 +264,7 @@ export function industrialsDataset(options: {
     netProfit: 90,
     grossDebt: options.grossDebt === undefined ? { shortTerm: 100, currentMaturities: 20, longTerm: 300, leases: 30 } : options.grossDebt,
     capex,
+    totalEquity: options.totalEquity,
   });
   const prior = tradingPeriodValues({
     fiscal: FY25,
@@ -294,11 +297,11 @@ export function fieldOf(
   report: { readonly engines: readonly { readonly engineId: string; readonly fields: readonly { readonly field: string }[] }[] },
   engineId: string,
   field: string,
-): { readonly outcome: string; readonly status: string; readonly codes: readonly string[]; readonly value: unknown; readonly note: string; readonly requirement: string; readonly evidence: unknown } {
+): { readonly outcome: string; readonly status: string; readonly unit: string | null; readonly codes: readonly string[]; readonly value: unknown; readonly note: string; readonly deviation: string | null; readonly requirement: string; readonly evidence: { readonly basis: string; readonly components: readonly unknown[] } | null } {
   const engine = report.engines.find((candidate) => candidate.engineId === engineId);
   if (engine === undefined) throw new Error(`engine ${engineId} not evaluated`);
   const found = engine.fields.find((candidate) => candidate.field === field) as
-    | { outcome: string; status: string; codes: readonly string[]; value: unknown; note: string; requirement: string; evidence: unknown }
+    | { outcome: string; status: string; unit: string | null; codes: readonly string[]; value: unknown; note: string; deviation: string | null; requirement: string; evidence: { readonly basis: string; readonly components: readonly unknown[] } | null }
     | undefined;
   if (found === undefined) throw new Error(`field ${field} not present on ${engineId}`);
   return found;

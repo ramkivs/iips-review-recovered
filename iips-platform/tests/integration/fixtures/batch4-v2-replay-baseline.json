@@ -1,0 +1,79 @@
+{
+  "baseline": "batch4-v2-replay-baseline",
+  "version": "2.0.0",
+  "description": "Standalone v2.0.0 replay baseline dataset across all 8 Batch 4 sectors (outside A13_PROTECTED_PATHSPECS under Choice 4a; PROGRAM_v1.1_REPLAY_BASELINE.json kept 100% byte-identical).",
+  "sectors": [
+    {
+      "sector": "Telecommunications",
+      "engineId": "sector.telecom",
+      "engineVersion": "2.0.0",
+      "input": { "id": "TL-002", "segment": "wireless", "TL-001": 85, "TL-002": 6000, "TL-003": 22, "TL-004": 25, "TL-005": 2.0, "TL-006": 6, "TL-007": 35, "TL-008": 12 },
+      "expectedOutput": { "composite": 81.7, "verdict": "Strong Buy", "notApplicableFields": [], "omittedPillars": [] }
+    },
+    {
+      "sector": "Automobile",
+      "engineId": "sector.auto",
+      "engineVersion": "2.0.0",
+      "subSegment": "supplier",
+      "notApplicableFields": ["AU-001"],
+      "input": { "id": "AU-003", "AU-002": 88, "AU-003": 18, "AU-004": 18, "AU-005": 40, "AU-006": 7.5, "AU-007": 12, "AU-008": 1.8 },
+      "expectedOutput": { "composite": 71.6, "verdict": "Buy", "notApplicableFields": ["AU-001"], "omittedPillars": ["valuation"] }
+    },
+    {
+      "sector": "Materials & Metals",
+      "engineId": "sector.materials",
+      "engineVersion": "2.0.0",
+      "subSegment": "diversified",
+      "archetype": "hybrid",
+      "notApplicableFields": ["MM-002"],
+      "input": { "id": "MM-004", "subsegment": "diversified", "archetype": "hybrid", "MM-001": 68, "MM-003": 16, "MM-004": 40, "MM-005": 2.4, "MM-006": 20, "MM-007": 6.5, "MM-008": 14 },
+      "expectedOutput": { "composite": 80.8, "verdict": "Strong Buy", "notApplicableFields": ["MM-002"], "omittedPillars": [] }
+    },
+    {
+      "sector": "Capital Markets",
+      "engineId": "sector.capital-markets",
+      "engineVersion": "2.0.0",
+      "subSegment": "brokerage",
+      "notApplicableFields": ["CM-002"],
+      "input": { "CM-001": 1200, "CM-004": 55, "CM-005": 60, "CM-006": 8, "CM-007": 1500 },
+      "expectedOutput": { "composite": 69.5, "verdict": "Accumulate", "notApplicableFields": ["CM-002"], "omittedPillars": [] }
+    },
+    {
+      "sector": "Energy",
+      "engineId": "sector.energy",
+      "engineVersion": "2.0.0",
+      "subSegment": "integrated",
+      "notApplicableFields": ["liftingCost"],
+      "input": { "segment": "integrated", "commodityExposure": "diversified", "productionGrowth": 4, "reserveReplacement": 1.1, "ebitdaMargin": 32, "revenueGrowth": 6, "debtEbitda": 2.0, "roce": 14, "transitionMix": 15, "fcfYield": 7, "evEbitda": 5, "governance": false, "strandedAsset": false, "reserveWriteDown": false, "costBlowout": false, "priceCollapse": false },
+      "expectedOutput": { "composite": 66.9, "verdict": "Accumulate", "notApplicableFields": ["liftingCost"], "omittedPillars": [] }
+    },
+    {
+      "sector": "Industrials",
+      "engineId": "sector.industrials",
+      "engineVersion": "2.0.0",
+      "subSegment": "transportation",
+      "archetype": "aftermarket",
+      "notApplicableFields": ["backlog"],
+      "input": { "subsegment": "transportation", "archetype": "aftermarket", "ebitdaMargin": 20, "revenueGrowth": 5, "debtEbitda": 3.0, "evEbitda": 9, "roce": 15, "bookToBill": 1.0, "aftermarketShare": 55, "fcfYield": 8, "orderGrowth": 5, "operatingMargin": 18, "projectRiskExposure": 15, "governance": false, "orderCancellation": false, "epcCostOverrun": false, "defenseProgramFail": false, "marginCompression": false },
+      "expectedOutput": { "composite": 70, "verdict": "Buy", "notApplicableFields": ["backlog"], "omittedPillars": [] }
+    },
+    {
+      "sector": "Insurance",
+      "engineId": "sector.insurance",
+      "engineVersion": "2.0.0",
+      "subSegment": "general-insurance",
+      "notApplicableFields": ["IM-003", "IM-004"],
+      "input": { "IM-001": 96, "IM-002": 2.3, "IM-005": 76, "IM-007": 28, "IM-008": 5.8 },
+      "expectedOutput": { "composite": 66.2, "verdict": "Accumulate", "notApplicableFields": ["IM-003", "IM-004"], "omittedPillars": ["growth"] }
+    },
+    {
+      "sector": "Utilities",
+      "engineId": "sector.utilities",
+      "engineVersion": "2.0.0",
+      "subSegment": "ipp-merchant",
+      "notApplicableFields": ["rateBaseGrowth", "saidi"],
+      "input": { "segment": "ipp-merchant", "regulatoryPosture": "neutral", "allowedRoe": 8, "ffoDebt": 14, "omEfficiency": 24, "demandGrowth": 4, "transitionCapexIntensity": 20, "ebitdaMargin": 35, "revenueGrowth": 6, "debtEbitda": 4.5, "peRatio": 12, "roe": 9, "governance": false, "adverseRateCase": false, "regulatoryLag": false, "capexOverrun": false, "strandedAsset": false },
+      "expectedOutput": { "composite": 67.1, "verdict": "Accumulate", "notApplicableFields": ["rateBaseGrowth", "saidi"], "omittedPillars": ["growth"] }
+    }
+  ]
+}

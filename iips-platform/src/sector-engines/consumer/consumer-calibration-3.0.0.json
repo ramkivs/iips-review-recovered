@@ -1,0 +1,340 @@
+{
+  "profile": "consumer-calibration-3.0.0",
+  "standard": "IES-013",
+  "version": "3.0.0",
+  "program": "v3.0.0 Track (W11-DB)",
+  "bandScores": {
+    "CM-001-ebitda-margin": [
+      [
+        "gt",
+        25,
+        90
+      ],
+      [
+        "range",
+        15,
+        25,
+        75
+      ],
+      [
+        "range",
+        8,
+        15,
+        60
+      ],
+      [
+        "lt",
+        8,
+        40
+      ]
+    ],
+    "CM-005-roic": [
+      [
+        "gt",
+        22,
+        90
+      ],
+      [
+        "range",
+        14,
+        22,
+        75
+      ],
+      [
+        "range",
+        8,
+        14,
+        60
+      ],
+      [
+        "lt",
+        8,
+        40
+      ]
+    ],
+    "CM-002-revenue-growth": [
+      [
+        "gt",
+        10,
+        90
+      ],
+      [
+        "range",
+        5,
+        10,
+        75
+      ],
+      [
+        "range",
+        2,
+        5,
+        60
+      ],
+      [
+        "lt",
+        2,
+        40
+      ]
+    ],
+    "CM-006-pricing-power": [
+      [
+        "gt",
+        70,
+        90
+      ],
+      [
+        "range",
+        50,
+        70,
+        75
+      ],
+      [
+        "range",
+        30,
+        50,
+        60
+      ],
+      [
+        "lt",
+        30,
+        40
+      ]
+    ],
+    "CM-007-brand-loyalty": [
+      [
+        "gt",
+        80,
+        90
+      ],
+      [
+        "range",
+        60,
+        80,
+        75
+      ],
+      [
+        "range",
+        40,
+        60,
+        60
+      ],
+      [
+        "lt",
+        40,
+        40
+      ]
+    ],
+    "CM-008-margin-resilience": [
+      [
+        "gt",
+        0.8,
+        90
+      ],
+      [
+        "range",
+        0.6,
+        0.8,
+        75
+      ],
+      [
+        "range",
+        0.4,
+        0.6,
+        60
+      ],
+      [
+        "lt",
+        0.4,
+        40
+      ]
+    ],
+    "CM-003-leverage": [
+      [
+        "lt",
+        1.5,
+        90
+      ],
+      [
+        "range",
+        1.5,
+        2.5,
+        75
+      ],
+      [
+        "range",
+        2.5,
+        3.5,
+        55
+      ],
+      [
+        "gt",
+        3.5,
+        30
+      ]
+    ],
+    "CM-009-valuation": [
+      [
+        "lt",
+        12,
+        90
+      ],
+      [
+        "range",
+        12,
+        20,
+        75
+      ],
+      [
+        "range",
+        20,
+        32,
+        60
+      ],
+      [
+        "gt",
+        32,
+        40
+      ]
+    ]
+  },
+  "segments": {
+    "staples": {
+      "weights": {
+        "quality": 0.35,
+        "growth": 0.15,
+        "risk": 0.15,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      },
+      "leverageAlert": 3.5
+    },
+    "discretionary": {
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.25,
+        "risk": 0.2,
+        "profitability": 0.15,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      },
+      "leverageAlert": 3.0
+    },
+    "luxury": {
+      "weights": {
+        "quality": 0.35,
+        "growth": 0.15,
+        "risk": 0.15,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      },
+      "leverageAlert": 3.0
+    },
+    "retailer": {
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.2,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      },
+      "leverageAlert": 3.0
+    },
+    "restaurant": {
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.2,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      },
+      "leverageAlert": 3.5
+    },
+    "dtc": {
+      "weights": {
+        "quality": 0.3,
+        "growth": 0.25,
+        "risk": 0.15,
+        "profitability": 0.15,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      },
+      "leverageAlert": 3.5
+    }
+  },
+  "demandDurabilityRisk": {
+    "staples": 0.8,
+    "luxury": 1.0,
+    "discretionary": 1.2,
+    "retailer": 1.0,
+    "restaurant": 1.0,
+    "dtc": 1.0
+  },
+  "verdictMapping": [
+    {
+      "min": 80,
+      "max": 100,
+      "verdict": "Strong Buy"
+    },
+    {
+      "min": 70,
+      "max": 80,
+      "verdict": "Buy"
+    },
+    {
+      "min": 60,
+      "max": 70,
+      "verdict": "Accumulate"
+    },
+    {
+      "min": 50,
+      "max": 60,
+      "verdict": "Hold"
+    },
+    {
+      "min": 40,
+      "max": 50,
+      "verdict": "Watch"
+    },
+    {
+      "min": 0,
+      "max": 40,
+      "verdict": "Avoid"
+    }
+  ],
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "authority": "W11-DB Batch 5 methodology implementation — PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
+    "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified",
+    "deviations": [
+      "CM-005-roic replaces the v1.0.0 roic read against CM-002-revenue-growth: a return measure is no longer banded with a growth table",
+      "CM-008-margin-resilience keeps its 0.4 / 0.6 / 0.8 thresholds; only the derivation that feeds it is new"
+    ],
+    "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new. Ratified under PA-W11-SCORE-01 (W11-DD / CM-R4); certification still requires the W11 verification gate and an owner pin."
+  },
+  "ratification": {
+    "instrument": "PA-W11-SCORE-01",
+    "ratifier": "Principal / Program Authority (Ramki)",
+    "ratifiedAt": "2026-12-04",
+    "workItem": "W11-DD",
+    "scope": "score values and band thresholds for this sector's v3.0.0 profile",
+    "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+    "ratifiedScores": [
+      30,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "thresholdRulings": [
+      "CM-R4"
+    ],
+    "declaration": "W11-DD / CM-R4: CM-005-roic (8 / 14 / 22) and CM-008-margin-resilience (0.4 / 0.6 / 0.8) ratified together with the MARGIN_RESILIENCE_INDEX derivation they band"
+  }
+}

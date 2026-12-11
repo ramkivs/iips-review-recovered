@@ -1,0 +1,94 @@
+{
+  "basis": "Authoritative automobile v2.0.0 expected outputs (IES-017 v2.0 Option-A + PA-B4-CAL-055 + PA-B4-NA-01).",
+  "standard": "IES-017",
+  "version": "2.0.0",
+  "program": "W10 Batch 4 v2.0.0",
+  "contractVersion": "IES-017 v2.0",
+  "expected": [
+    {
+      "providerId": "AU-001",
+      "composite": 73.8,
+      "verdict": "Buy",
+      "pillars": {
+        "quality": 71.6,
+        "growth": 80.8,
+        "risk": 73.64,
+        "profitability": 71.6,
+        "capitalEfficiency": 71.6,
+        "valuation": 73.3
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "AU-002",
+      "composite": 63.3,
+      "verdict": "Accumulate",
+      "pillars": {
+        "quality": 60,
+        "growth": 67.5,
+        "risk": 66.96,
+        "profitability": 60,
+        "capitalEfficiency": 60,
+        "valuation": 65.8
+      },
+      "overrides": [],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "AU-003",
+      "composite": 71.6,
+      "verdict": "Buy",
+      "pillars": {
+        "quality": 71.6,
+        "growth": 80.8,
+        "risk": 69,
+        "profitability": 71.6,
+        "capitalEfficiency": 60,
+        "valuation": null
+      },
+      "overrides": [],
+      "notApplicableFields": ["AU-001"],
+      "omittedPillars": ["valuation"],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "AU-004",
+      "composite": 40,
+      "verdict": "Watch",
+      "pillars": {
+        "quality": 40,
+        "growth": 40,
+        "risk": 40,
+        "profitability": 40,
+        "capitalEfficiency": 40,
+        "valuation": 40
+      },
+      "overrides": ["leverage-alert"],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    },
+    {
+      "providerId": "AU-005",
+      "composite": 72.5,
+      "verdict": "Avoid",
+      "pillars": {
+        "quality": 71.6,
+        "growth": 73.3,
+        "risk": 73.64,
+        "profitability": 71.6,
+        "capitalEfficiency": 71.6,
+        "valuation": 73.3
+      },
+      "overrides": ["governance-failure"],
+      "notApplicableFields": [],
+      "omittedPillars": [],
+      "calibrationVersion": "2.0.0"
+    }
+  ]
+}

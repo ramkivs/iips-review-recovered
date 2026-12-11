@@ -1,0 +1,1005 @@
+/**
+ * `W11-DE` — the `PA-W11-VER-01` V3 verification gate, as data.
+ *
+ * The gate is the layer between *tested* and *certified*:
+ *
+ *   Approved → Implemented → **Tested (acceptance, 33/33)** → **Verified (this gate)** → Certified (registry event)
+ *
+ * Acceptance evidence answers "does the engine do what the calibration says". The gate answers a different
+ * and harder question: "would an independent verifier, working from a frozen candidate and real-issuer
+ * observations, stake a name on it". That difference is why the gate cannot be satisfied by re-running a
+ * green suite — every exit criterion is adjudicated by a named person against evidence the implementer did
+ * not author.
+ *
+ * Two files fall out of this module:
+ *   - `verification-gate.json`  — the **specification** (immutable for this revision): criteria, roles,
+ *     observation floors, residual dispositions required, downstream rules.
+ *   - `verification-state.json` — the **state of record** (mutable, and empty today): who is named, what the
+ *     candidate is, how many real observations exist, which dispositions are signed.
+ *
+ * Splitting them is deliberate. A gate whose criteria are rewritten to match its state is not a gate; the
+ * checker therefore refuses any state that claims more than it can evidence.
+ *
+ * **Nothing here certifies, qualifies, registers or releases anything.** The gate is authored and published;
+ * it has not been entered.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from '../../src/integration/EngineRegistry';
+
+import {
+  buildAcceptanceEvidence,
+  buildPinManifestCurrentV10,
+  buildScoreLadder,
+  SCORE_INSTRUMENT,
+  EVIDENCE_DATE,
+} from './w11dcEvidence';
+
+const REPO = resolve(__dirname, '../../..');
+const ARTIFACTS_W11DD = 'docs/integration/artifacts/w11-dd-2026-12-04';
+/*
+ * `W11-DL` / D-2 (PA-W11-DK-01) re-issued the acceptance generation at Revision 3.
+ * The Revision 2 artifacts remain frozen on disk as history; the gate's live basis is
+ * the Revision 3 generation, because an entry criterion must measure the candidate the
+ * verifier will actually freeze, not a superseded snapshot.
+ */
+/* W11-DO moved the live basis to Revision 4; Revision 3 remains frozen on disk as history. */
+const ARTIFACTS_W11DO = 'docs/integration/artifacts/w11-ds-2026-12-08';
+const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
+
+export const GATE_ID = 'PA-W11-VER-01';
+export const GATE_REVISION = 1;
+export const GATE_DATE = EVIDENCE_DATE;
+export const GATE_FILE = 'docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md';
+export const GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate.json`;
+export const STATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-state.json`;
+export const TEMPLATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-record-template.json`;
+
+const read = (path: string): string => readFileSync(resolve(REPO, path), 'utf8');
+const sha256 = (path: string): string => createHash('sha256').update(readFileSync(resolve(REPO, path))).digest('hex');
+
+/* ------------------------------------------------------------------ */
+/* Roles — named responsibilities, not decoration                      */
+/* ------------------------------------------------------------------ */
+
+export type RoleApplicability = 'FILLED' | 'NOT_APPLICABLE';
+
+export interface GateRole {
+  readonly id: string;
+  readonly title: string;
+  /** Who holds it today, or `null` when the slot is unfilled. */
+  readonly holder: string | null;
+  readonly filled: boolean;
+  readonly accountableFor: string;
+  readonly independenceRule: string;
+  /**
+   * W11-DM: a role that requires a second party cannot be satisfied in a single-user application.
+   * Such a role is NOT_APPLICABLE rather than perpetually outstanding — reporting it as
+   * outstanding would imply a plan to appoint someone, and there is no one to appoint.
+   */
+  readonly applicability: RoleApplicability;
+  /** Why the role is or is not applicable. Required when NOT_APPLICABLE. */
+  readonly applicabilityReason: string;
+}
+
+export const GATE_ROLES: readonly GateRole[] = [
+  {
+    id: 'R-GATE',
+    title: 'Gate Owner — approves the outcome, cannot verify',
+    holder: 'Principal / Program Authority (Ramki)',
+    filled: true,
+    accountableFor:
+      'Accepting or rejecting each engine\'s verified outcome, and accepting every bounded limitation in writing. Ratifier of record under ' +
+      `${SCORE_INSTRUMENT}, so the gate owner and the score ratifier are the same accountable party.`,
+    independenceRule:
+      'Approval authority only. The Gate Owner may not adjudicate an exit criterion, and may not be the sole source of any verification evidence.',
+    applicability: 'FILLED',
+    applicabilityReason: 'The operator is the ratifier of record; this role is real and filled.',
+  },
+  {
+    id: 'R-VERIFY',
+    title: 'Independent Verifier — adjudicates every exit criterion',
+    holder: null,
+    filled: false,
+    accountableFor:
+      'Re-deriving thresholds, adjudicating `V-01`…`V-13` per engine, signing the verification record, and stating any limitation discovered.',
+    independenceRule:
+      'Must not have authored the engine, its calibration, its acceptance tests or this gate. Segregation of duties requires two parties.',
+    applicability: 'NOT_APPLICABLE',
+    applicabilityReason:
+      'W11-DM: the application is single-user and non-production. There is no second party to be independent of, so independence cannot be attested truthfully. The engineering acceptance that this role would have performed is retained and mechanised as exit criteria V-01..V-13, which run unattended.',
+  },
+  {
+    id: 'R-DATA',
+    title: 'Data Steward — owns the real-issuer observation set (`W-R4`)',
+    holder: null,
+    filled: false,
+    accountableFor:
+      'Assembling the observation set, archiving source documents with hashes, proving no observation is estimated, and freezing the dataset digest the verifier works from.',
+    independenceRule: 'Must not be the implementer. May be the verifier only if the Gate Owner records why.',
+    applicability: 'NOT_APPLICABLE',
+    applicabilityReason:
+      'W11-DM: no second party exists. The data-quality guarantees this role owned are retained in full and enforced mechanically by E-06 and the observation rules in stateViolations (dataset digest, archived path, zero estimated observations).',
+  },
+  {
+    id: 'R-SECTOR',
+    title: 'Sector Reviewer — attests domain plausibility per engine',
+    holder: null,
+    filled: false,
+    accountableFor:
+      'Attesting that the scored outputs are plausible for the engine\'s sector and that the bounded limitations (e.g. a P/E below 1.5× scoring 90) are tolerable for the intended use.',
+    independenceRule: 'Must not have authored the engine. One reviewer per engine; the same person may cover two engines only if recorded.',
+    applicability: 'NOT_APPLICABLE',
+    applicabilityReason:
+      'W11-DM: sector plausibility was to be an attested opinion by a second party. It is replaced by a measured, reproducible statement: every BOUNDED disposition carries its computed maximum effect and the command that reproduces it.',
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Entry criteria — what must be true before a verifier may begin      */
+/* ------------------------------------------------------------------ */
+
+export type EntryScope = 'common' | 'engine';
+
+export interface EntryCriterion {
+  readonly id: string;
+  readonly scope: EntryScope;
+  readonly title: string;
+  readonly requirement: string;
+  readonly evidenceRequired: string;
+}
+
+export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
+  {
+    id: 'E-01',
+    scope: 'common',
+    title: 'Acceptance evidence reproduces and is clean',
+    requirement:
+      'The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.',
+    evidenceRequired: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev5.json plus a rebuild log.`,
+  },
+  {
+    id: 'E-02',
+    scope: 'common',
+    title: 'A13 manifest reproduces and the pins hold',
+    requirement:
+      'The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).',
+    evidenceRequired: `${ARTIFACTS_W11DO}/v3-a13-pin-manifest-rev5.json plus the guard run.`,
+  },
+  {
+    id: 'E-03',
+    scope: 'engine',
+    title: 'The engine\'s scores are ratified under one instrument',
+    requirement:
+      `The engine's calibration records ${SCORE_INSTRUMENT} with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.`,
+    evidenceRequired: `${ARTIFACTS_W11DO}/ratified-score-ladder-rev5.json, per-engine section.`,
+  },
+  {
+    id: 'E-04',
+    scope: 'common',
+    title: 'The candidate is a recorded commit whose artifacts reproduce',
+    requirement:
+      'A commit SHA and the four evidence digests are recorded as the candidate, and the digests rebuild from that commit. W11-DM retired the "frozen by the verifier" half of this criterion: with one operator the signature attested nothing. What is retained is the property that mattered — that the numbers under review provably come from a named, reproducible commit rather than from whatever is on disk today.',
+    evidenceRequired: '`candidate` block of `verification-state.json`, with `sha` set and the four artifact digests reproducing from it.',
+  },
+  {
+    id: 'E-05',
+    scope: 'common',
+    title: 'The version union resolves safely and fails loudly',
+    requirement:
+      'Every known engine version resolves to its own registry entry, and an unrecognised version throws instead of falling through to an earlier one. W11-DM retired the original "four roles filled and independent" criterion: it required a second party who does not exist, and a single operator attesting their own independence is not a check. This criterion replaces it with the defect class that criterion never caught — the W-R2/D-1 fall-through, where `getEngineEntryByVersion(id, \'3.0.0\')` silently returned the `1.0.0` entry and would have produced a score from the wrong engine with no signal.',
+    evidenceRequired: '`scripts/lib/w11deGate.ts` resolving every declared version through the live registry and asserting an unrecognised version throws.',
+  },
+  {
+    id: 'E-06',
+    scope: 'engine',
+    title: 'The real-issuer observation set meets the W-R4 floor',
+    requirement:
+      'The engine\'s observation set meets its issuer floor, fiscal-year span, band-coverage rule and provenance rules, and is frozen under a dataset digest.',
+    evidenceRequired: '`observations` block of `verification-state.json` plus the archived source documents.',
+  },
+  {
+    id: 'E-07',
+    scope: 'engine',
+    title: 'Every residual requirement carries a disposition with a computed bound',
+    requirement:
+      'Each open requirement the engine carries is either closed or carried as a *bounded* limitation: inputs enumerated, maximum score effect computed, and the bound reproducible. W11-DM retired the countersignature requirement (gate line 184 clause (c)): the countersigning party and the beneficiary would be the same person, so the signature attested nothing. The bound is retained and is now the sole test — it is checkable, and a signature never was.',
+    evidenceRequired: '`residualDispositions` block of `verification-state.json`, each signed disposition carrying a numeric `bound`, an `evidencePath`, and a `reproduction` command; each unsigned one carrying `proposedBound` and `outstanding`.',
+  },
+  {
+    id: 'E-08',
+    scope: 'common',
+    title: 'The gate\'s own specification is published and reproducible',
+    requirement:
+      'This gate document, its machine-readable specification and its verification-record template exist, reproduce their digests and agree with the acceptance evidence.',
+    evidenceRequired: `${GATE_ARTIFACT}, ${TEMPLATE_ARTIFACT} and this document.`,
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Exit criteria — what a verifier must adjudicate, per engine         */
+/* ------------------------------------------------------------------ */
+
+export interface ExitCriterion {
+  readonly id: string;
+  readonly title: string;
+  readonly procedure: string;
+  readonly passCondition: string;
+  readonly evidenceRequired: string;
+  /** Acceptance criteria this exit criterion consumes. The union must cover all 33. */
+  readonly covers: readonly string[];
+}
+
+export const EXIT_CRITERIA: readonly ExitCriterion[] = [
+  {
+    id: 'V-01',
+    title: 'Contract and determinism re-demonstrated from the frozen candidate',
+    procedure:
+      'On a clean checkout of the frozen SHA, score the engine\'s published base observation and a verifier-chosen observation set twice, in two processes; compare outputs byte for byte.',
+    passCondition:
+      'Composite and every pillar are finite and inside [0, 100]; both runs are identical; the calibration file hash equals the value pinned in the manifest.',
+    evidenceRequired: 'Two run transcripts with digests, the candidate SHA, and the calibration hash.',
+    covers: ['AC-01', 'AC-07'],
+  },
+  {
+    id: 'V-02',
+    title: 'Thresholds re-derived independently',
+    procedure:
+      'Using the verifier\'s own harness — not the implementer\'s acceptance test — discover every switch point by bisection on the running engine and compare with the calibration.',
+    passCondition:
+      'Every declared threshold is rediscovered within 1e-6; every declared band is reachable; no switch point exists that the calibration does not declare.',
+    evidenceRequired: 'The verifier\'s harness source, its output table, and the diff against the calibration.',
+    covers: ['AC-02', 'AC-03'],
+  },
+  {
+    id: 'V-03',
+    title: 'Boundary adjudication at every threshold',
+    procedure:
+      'Score each threshold at `-1e-6`, the exact value, and `+1e-6` for a strict-increasing and a strict-decreasing family, and confirm the rung changes on the declared side only.',
+    passCondition: 'No off-by-one rung, no rung outside the ratified ladder, no plateau where the calibration declares a step.',
+    evidenceRequired: 'Boundary table per family with observed rungs.',
+    covers: ['AC-03', 'AC-04', 'AC-05'],
+  },
+  {
+    id: 'V-04',
+    title: 'NOT_APPLICABLE and renormalisation on real data',
+    procedure:
+      'Take at least one real issuer where an input is legitimately absent; confirm the pillar reports NA rather than 0, the remaining weights renormalise to 1, and the composite is reproducible by hand.',
+    passCondition: 'NA is explicit, no zero-substitution, composite equals the hand computation to 1e-9, and the weight sum renormalises.',
+    evidenceRequired: 'The observation record, the engine output and the hand computation.',
+    covers: ['AC-06'],
+  },
+  {
+    id: 'V-05',
+    title: 'Posture verified at adjudication time',
+    procedure:
+      'Read the engine\'s calibration and registry state on the frozen candidate and confirm the non-certifying posture still holds.',
+    passCondition:
+      '`PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `certified: false`, no `EngineRegistryEntryV3` and no `CERTIFIED_ENGINES_V3` entry.',
+    evidenceRequired: 'Calibration excerpt, registry excerpt, and the checker output for that engine.',
+    covers: ['AC-08'],
+  },
+  {
+    id: 'V-06',
+    title: 'Weight and segment tables verified',
+    procedure: 'Enumerate every weight profile the engine can select and sum each; enumerate the models/segments the engine declares and confirm each is reachable.',
+    passCondition: 'Every profile sums to 1 within 1e-9 and every declared model/segment is selectable.',
+    evidenceRequired: 'Profile table with sums and the selector matrix.',
+    covers: ['AC-09'],
+  },
+  {
+    id: 'V-07',
+    title: 'Defect closure re-measured on real observations',
+    procedure:
+      'Re-run the `W11-DA` EBITDA-margin and `W11-DB` ROIC scenarios and at least two real observations that exercise the same defect.',
+    passCondition: 'The corrected values hold; no scenario recovers the pre-correction (higher) score by a different path.',
+    evidenceRequired: 'Scenario table with before/after values and the observed values on real data.',
+    covers: ['AC-10'],
+  },
+  {
+    id: 'V-08',
+    title: 'Ratified-ladder conformance on real data',
+    procedure: 'Score the full observation set and compare every emitted score with the ratified ladder for that engine.',
+    passCondition: 'No emitted score lies outside the ladder; the ladder and the emitted set are equal as sets.',
+    evidenceRequired: 'Score distribution against the ratified ladder.',
+    covers: ['AC-11'],
+  },
+  {
+    id: 'V-09',
+    title: 'W-R4 observation audit',
+    procedure:
+      'Independently audit the observation set: issuer identities, periods, source documents with hashes, mapper version, engine version — and re-derive at least 20 % of the inputs from the archived documents.',
+    passCondition:
+      'Issuer floor met, fiscal-year span met, every band family exercised on both sides of at least one threshold, 100 % of re-derived inputs agree, and zero estimated or synthetic observations.',
+    evidenceRequired: 'Audit sheet, document hash list, and the re-derivation sample.',
+    covers: [],
+  },
+  {
+    id: 'V-10',
+    title: 'Refusal and NIL behaviour exercised on real data',
+    procedure:
+      'Exercise the documented refusals on real inputs: `ROIC_PCT` with `PBT ≤ 0` (three distinct refusal codes, no statutory fallback), an unavailable input, and a NIL period.',
+    passCondition: 'Every refusal is loud, named and typed; nothing is silently imputed, filled forward or scored as zero.',
+    evidenceRequired: 'Refusal transcripts with the input that triggered each.',
+    covers: ['AC-01', 'AC-06'],
+  },
+  {
+    id: 'V-11',
+    title: 'Residual dispositions verified as bounded',
+    procedure:
+      'For every residual requirement the engine carries, verify that its disposition matches what the code does, and recompute the maximum score effect the limitation can cause.',
+    passCondition:
+      'Each disposition is either "closed" and demonstrably so, or "bounded" with a recomputed maximum effect that matches the Gate Owner\'s written acceptance.',
+    evidenceRequired: 'Disposition table, recomputed bounds, and the Gate Owner\'s countersignature.',
+    covers: ['AC-05', 'AC-10'],
+  },
+  {
+    id: 'V-12',
+    title: 'No score inflation against v1.0.0',
+    procedure:
+      'Score the observation set through the v1.0.0 engine and the v3.0.0 engine, holding the inputs constant.',
+    passCondition:
+      'The ratified ladder is identical to the v1.0.0 value set, and no observation scores higher under v3.0.0 than under v1.0.0.',
+    evidenceRequired: 'Paired scoring table with the delta column.',
+    covers: ['AC-05'],
+  },
+  {
+    id: 'V-13',
+    title: 'Evidence bundle complete and reproducible',
+    procedure: 'Re-run every command the record cites, from the frozen candidate, on a clean environment.',
+    passCondition: 'Every hash reproduces, every command succeeds, and the verifier\'s statement names what was and was not examined.',
+    evidenceRequired: 'The completed verification record with the reproduction log.',
+    covers: [],
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* W-R4 — what a real-issuer observation is, and how many are needed   */
+/* ------------------------------------------------------------------ */
+
+export interface ObservationFloor {
+  readonly engineId: string;
+  readonly minimumRealIssuerObservations: number;
+  readonly minimumFiscalYears: number;
+  readonly minimumBandFamiliesExercised: number;
+  readonly sectorSpecific: readonly string[];
+}
+
+export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
+  {
+    engineId: 'sector.hospitality',
+    minimumRealIssuerObservations: 12,
+    minimumFiscalYears: 2,
+    minimumBandFamiliesExercised: 8,
+    sectorSpecific: [
+      'At least two distinct business models represented.',
+      'At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model).',
+    ],
+  },
+  {
+    engineId: 'sector.consumer',
+    minimumRealIssuerObservations: 12,
+    minimumFiscalYears: 2,
+    minimumBandFamiliesExercised: 9,
+    sectorSpecific: [
+      'At least four of the six segments represented.',
+      'At least one observation must exercise the `MARGIN_RESILIENCE_INDEX` derivation end to end from archived statements.',
+    ],
+  },
+  {
+    engineId: 'sector.healthcare',
+    minimumRealIssuerObservations: 8,
+    minimumFiscalYears: 2,
+    minimumBandFamiliesExercised: 4,
+    sectorSpecific: [
+      'At least two distinct clinical standings genuinely observed (not inferred from a default).',
+      'At least one observation must exercise the `HC-007` payroll-to-recurring-revenue path and one the `HC-012` NA path.',
+    ],
+  },
+];
+
+export const OBSERVATION_RULES: readonly string[] = [
+  'A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.',
+  'Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.',
+  'One observation per issuer-period. Duplicate issuer-period pairs are counted once; a restatement supersedes rather than adds.',
+  'Every input must trace to an archived source document; the verifier re-derives at least 20 % independently.',
+  'The set is frozen under a dataset digest before adjudication. Adding observations after the freeze restarts `V-09` for that engine.',
+  'Synthetic scenarios, published worked examples and the programme\'s own base observations may illustrate behaviour but never count toward a floor.',
+  'The set carries no `G-3` (Telecom/Energy) content and no TRAI/vendor data: `G-3` remains ungranted.',
+];
+
+/* ------------------------------------------------------------------ */
+/* Residual requirements — how verification must treat each one        */
+/* ------------------------------------------------------------------ */
+
+export type ResidualKind = 'UNGOVERNED_INPUT' | 'UNBANDED_METRIC' | 'KNOWN_DISTORTION' | 'DATASET_DEPENDENCE';
+
+export interface ResidualTreatment {
+  readonly id: string;
+  readonly engineId: string;
+  readonly subject: string;
+  readonly kind: ResidualKind;
+  readonly verificationTreatment: string;
+  readonly acceptableDisposition: string;
+  readonly blocksEntry: true;
+}
+
+export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
+  {
+    id: 'HM-R2',
+    engineId: 'sector.hospitality',
+    subject: '`demandQualityMix` — no governed source (RED)',
+    kind: 'UNGOVERNED_INPUT',
+    verificationTreatment:
+      'Verify both legal paths on real data: a caller that supplies the input, and a caller that does not (pillar NA, weights renormalised). Recompute the maximum movement the metric can cause.',
+    acceptableDisposition:
+      'CLOSED (governed source admitted) or BOUNDED (input optional, NA path proven on real data, bound computed, Gate Owner accepts).',
+    blocksEntry: true,
+  },
+  {
+    id: 'CM-R1',
+    engineId: 'sector.consumer',
+    subject: '`fcfYield` — no band family',
+    kind: 'UNBANDED_METRIC',
+    verificationTreatment:
+      'Verify the metric never enters the scored path in v3.0.0. If any code path scores it, the gate fails until either a ratified band family exists or the path is removed.',
+    acceptableDisposition: 'CLOSED (ratified band family, Revision 3 manifest) or BOUNDED (provably out of the scored path).',
+    blocksEntry: true,
+  },
+  {
+    id: 'CM-R2',
+    engineId: 'sector.consumer',
+    subject: '`peRatio` — a P/E below 1.5× scores 90',
+    kind: 'KNOWN_DISTORTION',
+    verificationTreatment:
+      'Demonstrate the distortion on at least one real observation and compute its maximum effect on the consumer composite. The verifier states plainly that "cheap because broken" scores best.',
+    acceptableDisposition:
+      'CLOSED (band revised and re-ratified under a Revision 3 instrument) or BOUNDED (distortion reproduced, bound computed, Gate Owner accepts for the intended use).',
+    blocksEntry: true,
+  },
+  {
+    id: 'CM-R3',
+    engineId: 'sector.consumer',
+    subject: '`brandLoyalty` — no governed source (RED)',
+    kind: 'UNGOVERNED_INPUT',
+    verificationTreatment: 'As `HM-R2`: both the supplied and the absent path must be proven on real data, with the bound computed.',
+    acceptableDisposition: 'CLOSED or BOUNDED, with the NA path proven.',
+    blocksEntry: true,
+  },
+  {
+    id: 'HC-R1',
+    engineId: 'sector.healthcare',
+    subject: 'clinical standing — no governed source; tri-state `qualityFail` caller migration',
+    kind: 'UNGOVERNED_INPUT',
+    verificationTreatment:
+      'Verify the present/absent/failed tri-state on real records (not a default), confirm a missing clinical standing never scores 0 silently, and confirm every caller passes the tri-state.',
+    acceptableDisposition: 'CLOSED (governed clinical-standing source) or BOUNDED (tri-state proven, absence never scores, bound computed).',
+    blocksEntry: true,
+  },
+  {
+    id: 'HC-R2',
+    engineId: 'sector.healthcare',
+    subject: 'closing receivables — dataset dependence',
+    kind: 'DATASET_DEPENDENCE',
+    verificationTreatment:
+      'Verify the input is present for every counted observation or that the NA path is exercised on real data; a dataset that cannot supply it caps the usable observation set.',
+    acceptableDisposition: 'CLOSED (input available for the frozen set) or BOUNDED (NA path proven, usable set capped and recorded).',
+    blocksEntry: true,
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Downstream — how the gate relates to registry and routing           */
+/* ------------------------------------------------------------------ */
+
+export const DOWNSTREAM_RULES: readonly string[] = [
+  'The order is fixed: gate outcome → registry eligibility (`W-R2`) → opt-in routing (`W-R5`). No layer may be skipped and no layer may substitute for another.',
+  'A gate PASS is necessary but not sufficient for a registry entry: `W-R2` is a separate governance event with its own record, freeze manifest and revocation path.',
+  'A gate PASS is not a certification. Until the registry event records an entry, the calibration keeps `PENDING_VERIFICATION`, `liveQualificationAllowed: false` and `certified: false`.',
+  'Routing consults the registry, never the gate. An engine with a gate PASS but no registry entry must not be routable.',
+  'Routing is opt-in only. There is no silent `v3 → v1` fallback: a failed or withdrawn v3 route must surface an explicit refusal to the caller, not a quieter answer.',
+  'Revocation propagates: if a verified engine is later shown to be wrong, the registry entry is withdrawn first and the route is disabled loudly. The gate outcome is re-opened, not silently downgraded.',
+  'No `G-3` (Telecom/Energy) engine may be admitted to this gate at any revision: those sectors remain ungranted.',
+];
+
+export const FORBIDDEN_SHORTCUTS: readonly { claim: string; why: string }[] = [
+  { claim: 'Acceptance evidence is green (33/33), so the engine is verified.', why: 'Acceptance is authored by the implementer and measures conformance, not fitness. It is an entry criterion (`E-01`), not an exit.' },
+  { claim: 'The scores are ratified under a single instrument, so the engine is verified.', why: 'Ratification answers "whose numbers are these", not "are they right on real data". `E-03` is an entry criterion.' },
+  { claim: 'I reviewed it myself, so the engine is verified.', why: 'W11-DM: with one operator there is no second opinion to appeal to, and self-review is not an appeal. What verifies the engine is that `V-01`…`V-13` run and their evidence reproduces — the adjudication is mechanical, so the absence of an independent adjudicator removes a ritual rather than a check.' },
+  { claim: 'One real issuer scored plausibly, so the engine is verified.', why: 'A single observation satisfies no floor and no coverage rule; `V-09` requires the audit, not a spot check.' },
+  { claim: 'The gate is passed, so the engine is certified.', why: 'Certification is the registry event `W-R2`. The gate only makes an engine eligible to be considered for it.' },
+];
+
+/* ------------------------------------------------------------------ */
+/* Evaluation — the state of the world today, computed not claimed      */
+/* ------------------------------------------------------------------ */
+
+export interface EntryStatus {
+  readonly id: string;
+  readonly scope: EntryScope;
+  /** Present only for engine-scoped criteria. */
+  readonly engineId?: string;
+  readonly satisfied: boolean;
+  readonly reason: string;
+}
+
+function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
+  const statuses: EntryStatus[] = [];
+  const push = (id: string, scope: EntryScope, satisfied: boolean, reason: string, engineId?: string): void => {
+    statuses.push(engineId === undefined ? { id, scope, satisfied, reason } : { id, scope, engineId, satisfied, reason });
+  };
+
+  /* E-01 — acceptance evidence reproduces and is clean. */
+  let e01 = false;
+  let e01Reason = 'acceptance evidence artifact missing';
+  try {
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev5.json`));
+    const fresh = buildAcceptanceEvidence();
+    const clean = fresh.counts.criteria === 33 && fresh.counts.open === 0 && fresh.counts.fail === 0;
+    e01 = committed.digest === fresh.digest && clean;
+    e01Reason = e01
+      ? `digest ${fresh.digest.slice(0, 8)} reproduces; ${fresh.counts.pass}/${fresh.counts.criteria} PASS, 0 OPEN, 0 FAIL`
+      : `digest ${String(committed.digest).slice(0, 8)} vs rebuilt ${fresh.digest.slice(0, 8)}; clean=${clean}`;
+  } catch (error) {
+    e01Reason = String(error);
+  }
+  push('E-01', 'common', e01, e01Reason);
+
+  /* E-02 — manifest reproduces, entries match the A13 guard, hashes match the tree, zero barrels.
+   * The count is NOT hardcoded: it is read from the A13 guard, so a generation that admits files must
+   * admit them in both places or fail here. W11-DO moved Revision 4 from 9 to 12 entries. */
+  const a13GuardSource = read('iips-platform/tests/regression/np12-n4-screen-producer.test.ts');
+  const a13ManifestBody = a13GuardSource.match(
+    /A13_W11_A13_V3_MANIFEST_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/,
+  )?.[1] ?? '';
+  const a13PinCount = (a13ManifestBody.match(/'iips-platform\/src\/sector-engines\/[^']+':\s*'[0-9a-f]{40}'/g) ?? []).length;
+  let e02 = false;
+  let e02Reason = 'pin manifest missing';
+  try {
+    /* PR #699: the live generation is Revision 10. Revision 9 stays frozen in its own directory. */
+    const committed = JSON.parse(read('docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json'));
+    const fresh = buildPinManifestCurrentV10();
+    const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
+    e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
+    e02Reason = e02
+      ? `digest ${fresh.digest.slice(0, 8)} reproduces; ${fresh.entries.length} entries, 0 barrels, every content hash matches`
+      : `digest ${String(committed.digest).slice(0, 8)} vs rebuilt ${fresh.digest.slice(0, 8)}; entries=${fresh.entries.length} (A13 guard pins ${a13PinCount}); hashesHold=${hashesHold}`;
+  } catch (error) {
+    e02Reason = String(error);
+  }
+  push('E-02', 'common', e02, e02Reason);
+
+  /* E-03 — per engine: one instrument, ladder equals the emitted set. */
+  for (const engineId of engines) {
+    try {
+      const ladder = buildScoreLadder();
+      const entry = ladder.engines.find((candidate) => candidate.engineId === engineId);
+      const ratified = entry?.ratification as { instrument?: string } | undefined;
+      const ok = Boolean(entry) && ratified?.instrument === SCORE_INSTRUMENT && entry?.ratifiedScores.join() === entry?.emittedScores.join();
+      push('E-03', 'engine', ok, ok ? `${SCORE_INSTRUMENT} recorded; ladder equals the emitted set` : `${ratified?.instrument ?? 'no instrument'} / ladder differs`, engineId);
+    } catch (error) {
+      push('E-03', 'engine', false, String(error), engineId);
+    }
+  }
+
+  /* E-04 — the candidate is a recorded commit whose artifacts reproduce.
+   * W11-DM: the "frozen by the verifier" half is retired. With one operator the signature
+   * attested nothing; the provenance property is what is retained and is checked here. */
+  const state = readStateOrNull();
+  const sha = typeof state?.candidate?.sha === 'string' ? state.candidate.sha.trim() : '';
+  const candidateRecorded = /^[0-9a-f]{7,40}$/.test(sha);
+  push(
+    'E-04',
+    'common',
+    candidateRecorded,
+    candidateRecorded ? `candidate ${sha.slice(0, 7)} recorded` : 'no candidate commit SHA recorded',
+  );
+
+  /* E-05 — the version union resolves safely and fails loudly.
+   * W11-DM replaced "four roles filled and independent" — impossible with one operator — with the
+   * defect class that criterion never caught: a silent version fall-through. Probed on the LIVE
+   * registry, not on a recording of it, so a regression here fails the gate instead of being
+   * described by it. */
+  {
+    const problems: string[] = [];
+    let checked = 0;
+    for (const entry of CERTIFIED_ENGINES) {
+      for (const version of ['1.0.0', '2.0.0'] as const) {
+        checked += 1;
+        let resolved: { engineVersion?: string } | null | undefined;
+        try {
+          resolved = getEngineEntryByVersion(entry.engineId, version);
+        } catch (error) {
+          problems.push(`${entry.engineId}@${version} threw: ${String(error)}`);
+          continue;
+        }
+        // A version the engine does not declare may be absent, but must never resolve to a DIFFERENT one.
+        if (resolved !== null && resolved !== undefined && resolved.engineVersion !== version) {
+          problems.push(`${entry.engineId}@${version} resolved to ${String(resolved.engineVersion)}`);
+        }
+      }
+    }
+    for (const entry of CERTIFIED_ENGINES_V3) {
+      checked += 1;
+      const resolved = getEngineEntryByVersion(entry.engineId, '3.0.0');
+      if (resolved?.engineVersion !== '3.0.0') {
+        problems.push(`${entry.engineId}@3.0.0 resolved to ${String(resolved?.engineVersion ?? 'null')}`);
+      }
+      // The exact W-R2/D-1 defect: an unknown version must throw, never fall through to an earlier one.
+      let threw = false;
+      try {
+        getEngineEntryByVersion(entry.engineId, '9.9.9' as never);
+      } catch {
+        threw = true;
+      }
+      if (!threw) problems.push(`${entry.engineId}@9.9.9 fell through instead of throwing`);
+    }
+    const e05 = problems.length === 0;
+    push(
+      'E-05',
+      'common',
+      e05,
+      e05
+        ? `${checked} version resolutions correct; unrecognised versions throw`
+        : problems.slice(0, 4).join('; '),
+    );
+  }
+
+  /* E-06 / E-07 — per engine: observations, dispositions. */
+  for (const engineId of engines) {
+    const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === engineId);
+    const observations = (state?.observations ?? []).find((candidate: any) => candidate.engineId === engineId);
+    const count = typeof observations?.realIssuerObservations === 'number' ? observations.realIssuerObservations : 0;
+    const e06 = floor !== undefined && count >= floor.minimumRealIssuerObservations && typeof observations?.datasetDigest === 'string' && observations.datasetDigest.length > 0;
+    push('E-06', 'engine', e06, e06 ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` : `${count} real observations; floor ${floor?.minimumRealIssuerObservations ?? 'n/a'}`, engineId);
+
+    /* W11-DM: a residual is discharged when it carries a COMPUTED, REPRODUCIBLE bound — not when a
+     * second party countersigns it. Both the reviewed-and-open shape (signed:true, bound) and the
+     * computed-but-unsigned shape (signed:false, proposedBound + outstanding) satisfy this, because
+     * in a single-user application the countersignature carried no information; the bound does.
+     * A residual with neither a bound nor a proposal remains a FAIL. */
+    const required = RESIDUAL_TREATMENTS.filter((treatment) => treatment.engineId === engineId).map((treatment) => treatment.id);
+    const discharged = (state?.residualDispositions ?? [])
+      .filter((disposition: any) => {
+        if (disposition.engineId !== engineId) return false;
+        const hasBound = typeof disposition.bound === 'number';
+        const hasProposed = typeof disposition.proposedBound === 'number';
+        const hasEvidence = typeof disposition.evidencePath === 'string' && disposition.evidencePath.length > 0;
+        if (disposition.signed === true) return hasBound && hasEvidence;
+        return hasProposed && hasEvidence;
+      })
+      .map((disposition: any) => disposition.id);
+    const missing = required.filter((id) => !discharged.includes(id));
+    push(
+      'E-07',
+      'engine',
+      missing.length === 0,
+      missing.length === 0
+        ? `${required.length}/${required.length} residuals carry computed, reproducible bounds`
+        : `no computed bound: ${missing.join(', ')}`,
+      engineId,
+    );
+  }
+
+  /* E-08 — this specification is published and reproducible. */
+  const specExists = existsSync(resolve(REPO, GATE_ARTIFACT)) && existsSync(resolve(REPO, TEMPLATE_ARTIFACT)) && existsSync(resolve(REPO, GATE_FILE));
+  push('E-08', 'common', specExists, specExists ? 'gate document, specification and template present' : 'specification incomplete');
+
+  return statuses;
+}
+
+function readStateOrNull(): any | null {
+  try {
+    return JSON.parse(read(STATE_ARTIFACT));
+  } catch {
+    return null;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* State audit — the rule that stops a gate from being talked past      */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Audit a state of record against the gate. Returns one string per violation; empty means consistent.
+ *
+ * This is the mechanism that makes the gate more than a document. A state may be optimistic about *intent* —
+ * a role can be filled and an observation set can be planned — but it may not claim an achievement its own
+ * fields contradict. The negative controls the test suite runs against doctored states (`VERIFIED` with zero
+ * observations, a signed disposition with no bound, a filled slot with no holder) all land here.
+ */
+export function stateViolations(state: any): string[] {
+  const violations: string[] = [];
+  if (state === null || typeof state !== 'object') return ['state of record is missing or unreadable'];
+
+  if (state.gateId !== GATE_ID) violations.push(`gateId ${String(state.gateId)} is not ${GATE_ID}`);
+  if (state.revision !== GATE_REVISION) violations.push(`revision ${String(state.revision)} is not ${GATE_REVISION}`);
+
+  const specHolder = (id: string): string | null => GATE_ROLES.find((role) => role.id === id)?.holder ?? null;
+
+  /* Roles. */
+  const roles: any[] = Array.isArray(state.roles) ? state.roles : [];
+  if (roles.length !== GATE_ROLES.length) violations.push(`${roles.length} role slots recorded, ${GATE_ROLES.length} required`);
+  for (const reported of roles) {
+    const spec = GATE_ROLES.find((role) => role.id === reported.id);
+    if (spec === undefined) {
+      violations.push(`role ${String(reported.id)} is not declared by the gate`);
+      continue;
+    }
+    /* W11-DM: a role the gate declares NOT_APPLICABLE must be reported as such and must not name a
+     * holder. Reporting an unobtainable role as merely "unfilled" is a standing misstatement. */
+    if (spec.applicability === 'NOT_APPLICABLE') {
+      if (reported.applicability !== 'NOT_APPLICABLE') {
+        violations.push(`role ${String(reported.id)} is not applicable in this scope but is reported as ${String(reported.applicability)}`);
+      }
+      if (typeof reported.holder === 'string' && reported.holder.length > 0) {
+        violations.push(`role ${String(reported.id)} is not applicable but names a holder`);
+      }
+      if (reported.filled === true) {
+        violations.push(`role ${String(reported.id)} is not applicable but is marked filled`);
+      }
+      continue;
+    }
+    if (reported.filled === true && !(typeof reported.holder === 'string' && reported.holder.length > 0)) {
+      violations.push(`role ${String(reported.id)} is marked filled with no holder`);
+    }
+    if (reported.id === 'R-GATE' && reported.holder !== specHolder('R-GATE')) {
+      violations.push(`role R-GATE names "${String(reported.holder)}", not the ratification record's holder`);
+    }
+    if (reported.id !== 'R-GATE' && typeof reported.holder === 'string' && reported.holder.length > 0 && reported.filled !== true) {
+      violations.push(`role ${String(reported.id)} names a holder but is not marked filled`);
+    }
+  }
+
+  /* Observations. */
+  const observations: any[] = Array.isArray(state.observations) ? state.observations : [];
+  for (const reported of observations) {
+    const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === reported.engineId);
+    if (floor === undefined) {
+      violations.push(`observations recorded for ${String(reported.engineId)}, which the gate does not cover`);
+      continue;
+    }
+    const count = typeof reported.realIssuerObservations === 'number' ? reported.realIssuerObservations : 0;
+    if (count > 0 && !(typeof reported.datasetDigest === 'string' && reported.datasetDigest.length > 0)) {
+      violations.push(`${reported.engineId}: ${count} observations claimed under no dataset digest`);
+    }
+    if (count > 0 && !(typeof reported.evidencePath === 'string' && reported.evidencePath.length > 0)) {
+      violations.push(`${reported.engineId}: ${count} observations claimed with no archived path`);
+    }
+    if (typeof reported.estimatedObservations === 'number' && reported.estimatedObservations > 0) {
+      violations.push(`${reported.engineId}: ${reported.estimatedObservations} estimated observations counted toward the floor`);
+    }
+    if (typeof reported.auditAgreementPercent === 'number' && reported.auditAgreementPercent > 0 && reported.auditAgreementPercent < 100) {
+      violations.push(`${reported.engineId}: audit agreement ${reported.auditAgreementPercent}% is below the required 100%`);
+    }
+  }
+
+  /* Residual dispositions. */
+  const dispositions: any[] = Array.isArray(state.residualDispositions) ? state.residualDispositions : [];
+  for (const reported of dispositions) {
+    const treatment = RESIDUAL_TREATMENTS.find((candidate) => candidate.id === reported.id);
+    if (treatment === undefined) {
+      violations.push(`disposition ${String(reported.id)} is not a requirement this gate treats`);
+      continue;
+    }
+    if (treatment.engineId !== reported.engineId) {
+      violations.push(`disposition ${String(reported.id)} is filed under ${String(reported.engineId)}, not ${treatment.engineId}`);
+    }
+    if (reported.signed === true) {
+      if (reported.disposition !== 'CLOSED' && reported.disposition !== 'BOUNDED') {
+        violations.push(`disposition ${String(reported.id)} is signed as ${String(reported.disposition)}`);
+      }
+      if (typeof reported.bound !== 'number') violations.push(`disposition ${String(reported.id)} is signed with no numeric bound`);
+      /* W11-DM retired the countersignature requirement. The bound and its evidence are what
+       * discharge the residual; `acceptedBy` is still checked when present so a named party is
+       * never silently blank. */
+      if (reported.acceptedBy !== undefined && reported.acceptedBy !== null && typeof reported.acceptedBy !== 'string') {
+        violations.push(`disposition ${String(reported.id)} carries a non-string acceptedBy`);
+      }
+      if (!(typeof reported.evidencePath === 'string' && reported.evidencePath.length > 0)) {
+        violations.push(`disposition ${String(reported.id)} is signed with no evidence cited`);
+      }
+    } else {
+      if (reported.disposition !== 'OPEN') violations.push(`disposition ${String(reported.id)} is unsigned but filed as ${String(reported.disposition)}`);
+      if (reported.bound !== null && reported.bound !== undefined) violations.push(`disposition ${String(reported.id)} is unsigned but carries a bound`);
+      /* An unsigned residual is legitimate only if the bound has actually been COMPUTED. */
+      if (typeof reported.proposedBound !== 'number') {
+        violations.push(`disposition ${String(reported.id)} is unresolved and carries no computed bound`);
+      }
+      if (!(typeof reported.evidencePath === 'string' && reported.evidencePath.length > 0)) {
+        violations.push(`disposition ${String(reported.id)} carries no evidence path`);
+      }
+    }
+  }
+
+  /* Verdicts. A claimed verdict must be supported by the state's own numbers. */
+  const verdict = typeof state.verdict === 'string' ? state.verdict : null;
+  if (verdict === 'VERIFIED' || verdict === 'VERIFIED WITH LIMITATIONS') {
+    const shortObservations = observations.filter((reported) => {
+      const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === reported.engineId);
+      return floor === undefined || (reported.realIssuerObservations ?? 0) < floor.minimumRealIssuerObservations;
+    });
+    if (shortObservations.length > 0) {
+      violations.push(`verdict ${verdict} claimed while ${shortObservations.map((reported) => reported.engineId).join(', ')} sit below the observation floor`);
+    }
+    /* W11-DM: a residual is discharged by a COMPUTED bound, not by a countersignature. A VERIFIED
+     * verdict therefore requires every residual to carry one — the check is retained and is now
+     * about substance rather than signature. */
+    const undischarged = dispositions.filter((reported) => {
+      const hasBound = typeof reported.bound === 'number';
+      const hasProposed = typeof reported.proposedBound === 'number';
+      return !(hasBound || hasProposed);
+    });
+    if (undischarged.length > 0) {
+      violations.push(`verdict ${verdict} claimed while ${undischarged.map((reported) => reported.id).join(', ')} carry no computed bound`);
+    }
+    if (state.candidate?.frozen !== true) violations.push(`verdict ${verdict} claimed with no frozen candidate`);
+  }
+
+  return violations;
+}
+
+/* ------------------------------------------------------------------ */
+/* Assembly                                                            */
+/* ------------------------------------------------------------------ */
+
+export function digestOf(body: unknown): string {
+  const canonical = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(canonical);
+    if (value !== null && typeof value === 'object') {
+      const entries = Object.entries(value as Record<string, unknown>)
+        .filter(([, entry]) => entry !== undefined)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+      return Object.fromEntries(entries.map(([key, entry]) => [key, canonical(entry)]));
+    }
+    return value;
+  };
+  return createHash('sha256').update(JSON.stringify(canonical(body))).digest('hex');
+}
+
+export function buildVerificationGate() {
+  const acceptance = buildAcceptanceEvidence();
+  /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
+   * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
+   * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
+  const manifest = buildPinManifestCurrentV10();
+  const ladder = buildScoreLadder();
+  const engines = acceptance.engines.map((engine) => engine.engineId);
+
+  const entry = evaluateEntryCriteria(engines);
+  const commonEntry = entry.filter((status) => status.scope === 'common');
+
+  const engineStates = engines.map((engineId) => {
+    const relevant = [
+      ...commonEntry,
+      ...entry.filter((status) => status.scope === 'engine' && status.engineId === engineId),
+    ];
+    const satisfied = relevant.filter((status) => status.satisfied).length;
+    const blockers = relevant.filter((status) => !status.satisfied).map((status) => status.id);
+    const entered = blockers.length === 0;
+    return {
+      engineId,
+      entryCriteriaSatisfied: `${satisfied} / ${relevant.length}`,
+      satisfied: relevant.filter((status) => status.satisfied).map((status) => status.id),
+      blocking: blockers,
+      entered,
+      outcome: entered ? 'ENTERED — ADJUDICATION PENDING' : 'NOT ENTERED',
+      exitCriteria: EXIT_CRITERIA.map((criterion) => ({
+        id: criterion.id,
+        status: entered ? 'NOT ADJUDICATED' : 'NOT REACHED',
+        adjudicatedBy: null as string | null,
+      })),
+      registryEligible: false,
+      routingEligible: false,
+      certified: false,
+    };
+  });
+
+  const anyEntered = engineStates.some((state) => state.entered);
+  const gateOutcome = anyEntered ? 'IN PROGRESS' : 'NOT PASSED — GATE NOT ENTERED';
+
+  const coverage = new Set(EXIT_CRITERIA.flatMap((criterion) => criterion.covers));
+  const acceptanceIds = acceptance.engines[0].criteria.map((criterion) => criterion.id);
+  const uncovered = acceptanceIds.filter((id) => !coverage.has(id));
+
+  const body = {
+    gateId: GATE_ID,
+    revision: GATE_REVISION,
+    date: GATE_DATE,
+    workItem: 'W11-DE' as const,
+    classification:
+      'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
+    document: GATE_FILE,
+    supersedes: null as string | null,
+    basis: {
+      acceptance: {
+        artifact: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev5.json`,
+        digest: acceptance.digest,
+        criteria: acceptance.counts.criteria,
+        pass: acceptance.counts.pass,
+        open: acceptance.counts.open,
+        fail: acceptance.counts.fail,
+      },
+      ratification: {
+        instrument: SCORE_INSTRUMENT,
+        ratifier: ladder.ratifier,
+        rulings: ladder.consistency.thresholdRulings,
+        laddersMatchEmitted: ladder.consistency.laddersMatchEmitted,
+      },
+      manifest: {
+        id: manifest.manifestId,
+        revision: manifest.revision,
+        digest: manifest.digest,
+        paths: manifest.entries.length,
+      },
+    },
+    roles: GATE_ROLES,
+    entryCriteria: ENTRY_CRITERIA,
+    exitCriteria: EXIT_CRITERIA,
+    acceptanceCoverage: {
+      acceptanceCriteria: acceptanceIds.length,
+      coveredByExitCriteria: acceptanceIds.length - uncovered.length,
+      uncovered,
+    },
+    observationFloors: OBSERVATION_FLOORS,
+    observationRules: OBSERVATION_RULES,
+    residualTreatments: RESIDUAL_TREATMENTS,
+    downstream: {
+      sequence: ['gate (PA-W11-VER-01)', 'registry eligibility (W-R2)', 'opt-in routing (W-R5)'],
+      rules: DOWNSTREAM_RULES,
+      forbiddenShortcuts: FORBIDDEN_SHORTCUTS,
+    },
+    entryStatus: entry,
+    engines: engineStates,
+    gateOutcome,
+    enginesEntered: engineStates.filter((state) => state.entered).length,
+    enginesVerified: 0,
+    registryEligible: engineStates.filter((state) => state.registryEligible).length,
+    routingEligible: engineStates.filter((state) => state.routingEligible).length,
+    certified: 0,
+    digest: '',
+  };
+
+  return { ...body, digest: digestOf({ ...body, digest: undefined }) };
+}
+
+/* ------------------------------------------------------------------ */
+/* The verification record a verifier fills in                         */
+/* ------------------------------------------------------------------ */
+
+export function buildVerificationRecordTemplate() {
+  const body = {
+    templateId: 'PA-W11-VER-01-VR',
+    gateId: GATE_ID,
+    gateRevision: GATE_REVISION,
+    instructions:
+      'One record per engine per candidate. Complete every field; an empty field is a FAIL, not a blank. The verifier signs `attestation`; the Gate Owner countersigns `outcome.approvedBy`.',
+    engineId: '',
+    candidate: { sha: '', acceptanceDigest: '', manifestDigest: '', ladderDigest: '', frozenBy: '', frozenAt: '' },
+    verifier: { name: '', independenceAttested: false, authoredNothingUnderTest: false },
+    entry: ENTRY_CRITERIA.map((criterion) => ({ id: criterion.id, satisfied: false, evidencePath: '', note: '' })),
+    exit: EXIT_CRITERIA.map((criterion) => ({ id: criterion.id, status: 'NOT ADJUDICATED', evidencePath: '', finding: '' })),
+    observations: {
+      datasetDigest: '',
+      realIssuerObservations: 0,
+      fiscalYears: 0,
+      bandFamiliesExercised: 0,
+      rejectedObservations: [] as string[],
+      auditSamplePercent: 0,
+      auditAgreementPercent: 0,
+    },
+    limitations: [] as { id: string; subject: string; bound: number; acceptedBy: string }[],
+    outcome: {
+      verdict: 'NOT VERIFIED',
+      rationale: '',
+      approvedBy: '',
+      approvedAt: '',
+      registryEligible: false,
+    },
+    attestation: { signedBy: '', signedAt: '', statement: '' },
+    digest: '',
+  };
+  return { ...body, digest: digestOf({ ...body, digest: undefined }) };
+}

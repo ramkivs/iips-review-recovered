@@ -15,7 +15,7 @@ import { createHash } from 'node:crypto';
 
 import type { DatasetContent } from '../fundamentals/types';
 import { TRACKED_ENGINE_PROFILES, canonicalJson, getEngineProfile, qualifyIssuerToEngines } from '../qualification';
-import type { EngineQualification, FieldQualification, QualificationPolicy } from '../qualification/types';
+import type { EngineQualification, EngineQualificationProfile, FieldQualification, QualificationPolicy } from '../qualification/types';
 import type {
   EngineExecutionPlan,
   EngineInputLine,
@@ -78,9 +78,24 @@ function inputLine(field: FieldQualification): EngineInputLine {
   });
 }
 
+function isBlockingField(field: FieldQualification): boolean {
+  if (field.requirement === 'REQUIRED') {
+    return field.outcome !== 'RESOLVED' && field.outcome !== 'NOT_APPLICABLE';
+  }
+  if (field.requirement === 'CONDITIONAL') {
+    return (
+      field.outcome !== 'RESOLVED' &&
+      field.outcome !== 'OPTIONAL_ABSENT' &&
+      field.outcome !== 'NOT_APPLICABLE' &&
+      field.outcome !== 'NOT_EVALUATED'
+    );
+  }
+  return false;
+}
+
 function blockingFields(engine: EngineQualification): readonly { field: string; outcome: string; codes: readonly string[] }[] {
   return engine.fields
-    .filter((field) => field.requirement === 'REQUIRED' && field.outcome !== 'RESOLVED')
+    .filter(isBlockingField)
     .map((field) => Object.freeze({ field: field.field, outcome: field.outcome, codes: field.codes }));
 }
 
@@ -91,6 +106,8 @@ export interface PrepareInput {
   /** Optional explicit engine; when omitted the engine certified for the issuer's sector is used. */
   readonly engineId?: string;
   readonly policy?: Partial<QualificationPolicy>;
+  /** Optional qualification profiles override (mirrors `QualificationRequest.profiles`; defaults to `TRACKED_ENGINE_PROFILES`). */
+  readonly profiles?: readonly EngineQualificationProfile[];
   /** A digest the caller believes describes this dataset; a mismatch is refused. */
   readonly expectedDatasetDigest?: string | null;
 }
@@ -125,6 +142,11 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
    * `W12 DEP-9` — an issuer whose sector is a governed absence state cannot run a sector engine.
    * Refused by name, before any profile lookup; an unmeasurable holding is never executed and never
    * treated as a zero or as "the closest engine".
+   *
+   * Ordering note (conflict resolution at the PR #699 merge): this guard is `main`'s and must stay
+   * FIRST. It is what narrows `issuer.sector` from `IssuerSector` (`SectorName | 'UNCLASSIFIED' | null`)
+   * to `SectorName` for every later use, so the sector lookup below receives a non-nullable string.
+   * Swapping the two would reintroduce the null/UNCLASSIFIED comparison.
    */
   if (issuer.sector === null || issuer.sector === 'UNCLASSIFIED') {
     return refused(
@@ -135,7 +157,21 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     );
   }
 
-  const profile = input.engineId === undefined ? getEngineProfileForSector(issuer.sector) : getEngineProfile(input.engineId);
+  /*
+   * The branch's explicit-profile override. `input.profiles` is an additive parameter that did not
+   * exist on `main`; when supplied it is consulted instead of the registry, and it is consulted
+   * AFTER the absence guard above so an unmeasurable issuer cannot be rescued by a caller-supplied
+   * profile for a sector it does not have.
+   */
+  const customProfiles = input.profiles;
+  const profile =
+    customProfiles !== undefined
+      ? (input.engineId === undefined
+          ? customProfiles.find((candidate) => candidate.sectorFamily === issuer.sector)
+          : customProfiles.find((candidate) => candidate.engineId === input.engineId))
+      : input.engineId === undefined
+        ? getEngineProfileForSector(issuer.sector)
+        : getEngineProfile(input.engineId);
   if (profile === undefined) {
     if (input.engineId === undefined) {
       return refused('NO_ENGINE_FOR_SECTOR', `No certified engine is registered for sector '${issuer.sector}'.`, { issuerId });
@@ -158,6 +194,7 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
       issuerId,
       asOf,
       engineIds: [profile.engineId],
+      ...(customProfiles === undefined ? {} : { profiles: customProfiles }),
       ...(input.policy === undefined ? {} : { policy: input.policy }),
     });
     const found = report.engines.find((candidate) => candidate.engineId === profile.engineId);
@@ -195,13 +232,32 @@ export function prepareEngineExecution(input: PrepareInput): EngineExecutionPlan
     );
   }
 
+  const unsafeNotApplicable = engine.fields
+    .filter((field) => field.requirement === 'REQUIRED' && field.outcome === 'NOT_APPLICABLE')
+    .filter((field) => {
+      const mapping = profile.fields.find((candidate) => candidate.field === field.field);
+      return mapping === undefined || mapping.applicability.kind !== 'SUBSECTOR' || mapping.applicability.engineOmissionSafety !== 'SAFE_RENORM_OR_IGNORED';
+    });
+  if (unsafeNotApplicable.length > 0) {
+    return refused(
+      'ENGINE_INPUT_UNAUTHORIZED',
+      `${profile.engineId} resolved required input(s) [${unsafeNotApplicable.map((field) => field.field).join(', ')}] to NOT_APPLICABLE, which cannot be safely omitted on v1.0.0 without triggering neutral defaults, NaN arithmetic, or errors (CR-5).`,
+      {
+        issuerId,
+        engineId: profile.engineId,
+        qualificationState: engine.state,
+        fieldRefusals: unsafeNotApplicable.map((field) => Object.freeze({ field: field.field, outcome: field.outcome, codes: field.codes })),
+      },
+    );
+  }
+
   const resolved = engine.fields.filter((field) => field.outcome === 'RESOLVED');
   const inputs: Record<string, number | string | boolean> = {};
   const inputLineage: EngineInputLine[] = [];
   for (const field of resolved) {
     if (field.requirement === 'DECLARED_UNUSED') continue;
     const value = field.value;
-    if (typeof value !== 'number' && typeof value !== 'string' && typeof value !== 'boolean') {
+    if ((typeof value !== 'number' && typeof value !== 'string' && typeof value !== 'boolean') || (typeof value === 'number' && !Number.isFinite(value))) {
       return refused(
         'ENGINE_INPUT_UNAUTHORIZED',
         `${field.field} resolved to ${String(value)}; only a finite number, string or boolean may reach an engine.`,

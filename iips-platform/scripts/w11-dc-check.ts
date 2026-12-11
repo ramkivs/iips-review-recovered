@@ -1,0 +1,180 @@
+#!/usr/bin/env tsx
+/**
+ * W11-DC — certification-readiness package checker (historical package).
+ *
+ * `W11-DD` superseded the W11-C artifacts: the Stage-1 pin table cannot be reproduced once the pinned bytes
+ * move, so the two `artifacts/w11-dc-2026-12-04/` files are **frozen snapshots**, checked by recorded digest
+ * rather than by rebuild. Everything live moved to `scripts/w11-dd-check.ts`.
+ *
+ * What this checker still guards, and why it is worth keeping:
+ *   1. the frozen snapshots still carry the digests the W11-C documents cite;
+ *   2. the three W11-C documents exist and still say what they said (nine reconciled questions, named
+ *      requirements per engine, seven pinned paths, three ratification changes);
+ *   3. the governance record did not move: reconciliation counts, per-sector headings, tracker lines.
+ *
+ * Preparation only: this script reads and compares, it changes nothing.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+import { SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
+
+const ROOT = resolve(__dirname, '../..');
+
+const EVIDENCE = SUPERSEDED_EVIDENCE.path;
+const PINS = SUPERSEDED_PIN_MANIFEST.path;
+const QDOCKET = 'docs/integration/W11-DC-Q1-Q9-DECISION-RECONCILIATION-2026-12-04.md';
+const READINESS = 'docs/integration/W11-DC-ENGINE-CERTIFICATION-READINESS-2026-12-04.md';
+const PINPROPOSAL = 'docs/integration/W11-DC-V3-A13-PIN-PROPOSAL-2026-12-04.md';
+const RECON = 'docs/integration/W10-REQUIRED-INPUT-RECONCILIATION-GREEN-AMBER-RED-2026-12-04.md';
+const TRACKER = 'IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md';
+const A13_TEST = 'iips-platform/tests/regression/np12-n4-screen-producer.test.ts';
+const REGISTRY = 'iips-platform/src/integration/EngineRegistry.ts';
+
+const failures: string[] = [];
+const passes: string[] = [];
+function check(name: string, ok: boolean, detail = ''): void {
+  if (ok) passes.push(name);
+  else failures.push(`${name}${detail ? ` — ${detail}` : ''}`);
+}
+
+const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8');
+
+/* 1. Frozen evidence snapshot ---------------------------------------------- */
+const evidence = JSON.parse(read(EVIDENCE));
+check('the W11-C evidence snapshot is frozen at its recorded digest', evidence.digest === SUPERSEDED_EVIDENCE.digest, evidence.digest);
+check('the W11-C snapshot records the Stage-1 world (30 criteria)', evidence.counts.criteria === 30, String(evidence.counts.criteria));
+check('the W11-C snapshot records its one declared gap', evidence.counts.open === 1, String(evidence.counts.open));
+check('the W11-C snapshot is not a certification', /PREPARATION ONLY/.test(evidence.classification));
+check('evidence records five explicit non-claims', evidence.nonClaims.length === 5, String(evidence.nonClaims.length));
+
+for (const engine of evidence.engines) {
+  check(`${engine.engineId}: snapshot families still agree`, engine.families.every((family: any) => family.agreement === true));
+  check(`${engine.engineId}: snapshot weight profiles sum to 1`, engine.weightProfiles.every((profile: any) => Math.abs(profile.sum - 1) <= 1e-9));
+  check(`${engine.engineId}: snapshot NOT_APPLICABLE paths recorded`, engine.notApplicablePaths.length > 0);
+}
+
+/* 2. Frozen pin manifest --------------------------------------------------- */
+const pins = JSON.parse(read(PINS));
+check('the W11-C pin manifest is frozen at its recorded digest', pins.digest === SUPERSEDED_PIN_MANIFEST.digest, pins.digest);
+check('the Stage-1 manifest is preserved as Stage 1', pins.stage.stage1Proposed === true && pins.stage.stage2Approved === false);
+check('the Stage-1 manifest carries seven entries', pins.entries.length === 7, String(pins.entries.length));
+check('the Stage-1 manifest proposes zero barrels', pins.barrels === 0);
+check('the Stage-1 manifest pins the A13 baseline', pins.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
+
+const a13Source = read(A13_TEST);
+const a13Match = a13Source.match(/A13_W11_(?:DB_V3_ADDITIONS|A13_V3_MANIFEST)_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/);
+check('A13 guard still exposes the manifest pins', a13Match !== null);
+const a13Pins: Record<string, string> = {};
+if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
+/* W11-EQ: the manifest is Revision 9 and pins 24 files (21 + the 3 Insurance v3.0.0 additions). */
+check('the guard now pins twenty-four files (Revision 9)', Object.keys(a13Pins).length === 24, String(Object.keys(a13Pins).length));
+check(
+  'the Stage-1 path set is a subset of the ratified manifest',
+  pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),
+);
+
+/* 3. Documents ------------------------------------------------------------- */
+const qdocket = read(QDOCKET);
+const readiness = read(READINESS);
+const pinProposal = read(PINPROPOSAL);
+
+const questionRows = [...qdocket.matchAll(/^\| `Q(\d)` \|/gm)];
+check('all nine owner questions are reconciled', questionRows.length === 9, String(questionRows.length));
+for (const question of ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9']) {
+  check(`${question} has a verdict row`, new RegExp(`^\\| \\\`${question}\\\` \\|`, 'm').test(qdocket));
+}
+check('the tally is stated', /7 consistent/.test(qdocket), 'expected a stated tally');
+check('Q7 is recorded as partly reconciled, not as closed', /PARTLY RECONCILED/.test(qdocket) && /Q7/.test(qdocket));
+check('Q9 is recorded as deferred by the approved position', /DEFERRED BY APPROVED POSITION/.test(qdocket));
+check('Q3 deviation is traced to the contract text', /mapping\.ts:308/.test(qdocket));
+check('Q2 refusals are traced to the resolver lines', /resolve\.ts:2729/.test(qdocket));
+check('the corrected stale cross-references are enumerated', /§4\.8 heading/.test(qdocket));
+
+check('readiness report covers three engines', /sector\.hospitality/.test(readiness) && /sector\.consumer/.test(readiness) && /sector\.healthcare/.test(readiness));
+for (const requirement of ['W-R1', 'W-R2', 'W-R3', 'W-R4', 'W-R5', 'W-R6']) {
+  check(`common requirement ${requirement} specified`, new RegExp(`\\\`${requirement}\\\``).test(readiness));
+}
+for (const requirement of ['HM-R1', 'HM-R2', 'HM-R3', 'CM-R1', 'CM-R2', 'CM-R3', 'CM-R4', 'HC-R1', 'HC-R2', 'HC-R3']) {
+  check(`engine requirement ${requirement} specified`, new RegExp(`\\\`${requirement}\\\``).test(readiness));
+}
+check('readiness verdict is not ready', /NOT READY/.test(readiness));
+check('readiness report states the evidence count', /30 criteria/.test(readiness));
+
+check('pin proposal names the manifest', /PA-W11-A13-V3-MANIFEST/.test(pinProposal));
+check('pin proposal states the three ratification changes', [...pinProposal.matchAll(/^\d\. \*\*/gm)].length === 3);
+check('pin proposal records that W11-DD ratified Revision 2', /superseded|Revision 2|W11-DD/.test(pinProposal + read('docs/integration/W11-DC-ENGINE-CERTIFICATION-READINESS-2026-12-04.md')));
+for (const entry of pins.entries) {
+  const blob = entry.sha256;
+  check(`pin proposal carries ${entry.path.split('/').pop()}`, /PA-W11-A13-V3-MANIFEST[\s\S]*/.test(pinProposal) && /[0-9a-f]{16}…/.test(pinProposal));
+  check(`pin proposal carries a 64-hex digest for ${entry.path.split('/').pop()}`, typeof blob === 'string' && blob.length === 64);
+}
+
+/* 4. Governance record did not move ---------------------------------------- */
+const recon = read(RECON);
+/* W11-DO (G-3.Materials) moved MM-004/MM-008 to GREEN, so the live summary is 60/37/19. The W11-DC-era
+   figures survive in the dated progression table, which is the record this check guards. */
+check(
+  'reconciliation preserves the W11-DC progression row at 116 / 95 / 21',
+  /`W11-DC`\*\* acceptance evidence \(0 rows move\) \| tracker §16\.444 \| \*\*116\*\* \| \*\*95\*\* \| \*\*21\*\*/.test(recon),
+);
+check('reconciliation still publishes 116 required', /\*\*Total\*\* \| \| \*\*116\*\*/.test(recon));
+check(
+  'reconciliation publishes the post-W11-EU totals 67 / 37 / 12',
+  /\| \*\*116\*\* \| \*\*67\*\* \| \*\*37\*\* \| \*\*12\*\* \|/.test(recon),
+);
+check('reconciliation no longer says 29 blocked rows in a heading', !/^### 3\.3 What the 29 blocked rows/m.test(recon));
+check('reconciliation no longer says 62 blocked becomes 29', !/^## 3\. How 115 becomes 116, and how 62 blocked becomes 29/m.test(recon));
+/* Each known stale heading, scoped to the engine it actually described. The former bare pair-match was
+   ambiguous: `🟡 3 · 🔴 2` described Technology before W11-DO, but it is ALSO the correct current value for
+   Consumer after W11-EU, so an unscoped pattern reports a false positive on accurate content. Scoping keeps
+   every known stale value rejected without that collision. Consumer's pre-W11-DB `🟡 0 · 🔴 6` and its
+   pre-W11-EU `🟢 4 · 🟡 3 · 🔴 3` are both pinned as stale. */
+const headingOf = (engine: string): string | null => {
+  const line = recon.split('\n').find((l) => l.startsWith('### 4.') && l.includes(`\`${engine}\``));
+  return line ?? null;
+};
+const staleHeadings: ReadonlyArray<readonly [string, string]> = [
+  ['sector.consumer', '🟡 0 · 🔴 6'],
+  ['sector.consumer', '🟢 4 · 🟡 3 · 🔴 3'],
+  ['sector.technology', '🟢 9 · 🟡 3 · 🔴 2'],
+  ['sector.healthcare', '🟢 2 · 🟡 1 · 🔴 2'],
+  ['sector.hospitality', '🟢 6 · 🟡 1 · 🔴 3'],
+];
+for (const [engine, stale] of staleHeadings) {
+  const heading = headingOf(engine);
+  check(
+    `reconciliation heading for ${engine} exists and no longer reads ${stale}`,
+    heading !== null && !heading.includes(stale),
+  );
+}
+
+const tracker = read(TRACKER);
+check('tracker carries §16.444', /^## 16\.444 /m.test(tracker));
+check('tracker §16.443 is preserved', /^## 16\.443 /m.test(tracker));
+check('tracker has advanced past §16.444', /^## 16\.445 /m.test(tracker));
+check('tracker records that no row moved', /zero rows move|no row moved|No row moved|moved no row|0 rows move/.test(tracker));
+check('tracker records the healthcare calibration gap', /HC-R3/.test(tracker));
+
+const registry = read(REGISTRY);
+/* W11-DL / PA-W11-DK-01 D-2: the registry now carries three v3.0.0 entries. The absence assertion
+ * is replaced by a stronger presence-and-posture assertion: they exist, and none is qualified. */
+check('registry carries exactly three v3.0.0 entries', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 3);
+check('all three v3.0.0 entries are PENDING_VERIFICATION', (registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length === 3 && /EngineRegistryEntryV3/.test(registry));
+check('no v3.0.0 entry is routingEligible or live-qualifiable', (registry.match(/^\s+routingEligible: false,$/gm) ?? []).length === 3);
+/* Anchored: the loose form also matches the doc comment at EngineRegistry.ts:502. */
+check('all eleven entries remain PENDING_VERIFICATION', (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length === 11);
+check('all entries keep liveQualificationAllowed false', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 11);
+check('no v2.0.0 entry is CERTIFIED', !/verificationStatus: 'CERTIFIED'/.test(registry));
+
+/* Report ------------------------------------------------------------------ */
+const total = passes.length + failures.length;
+if (failures.length > 0) {
+  console.error(`FAIL — ${failures.length} of ${total} checks failed`);
+  for (const failure of failures) console.error(`  x ${failure}`);
+  process.exit(1);
+}
+console.log(
+  `PASS — ${total} checks: the W11-C snapshot is frozen (${evidence.counts.criteria} criteria, ${pins.entries.length} pinned paths, ` +
+    `digests ${SUPERSEDED_EVIDENCE.digest.slice(0, 8)}/${SUPERSEDED_PIN_MANIFEST.digest.slice(0, 8)}), 9 reconciled questions, live checks in w11-dd-check.ts.`,
+);

@@ -1,0 +1,79 @@
+{
+  "schema": "HOSP-IDENTITY-SOURCE-V1",
+  "note": "This is a custody and metadata record. The evidence is the archived raw byte file named in archivePath, whose digest is recorded here and was re-derived at capture time. Metadata below restates values read from that archived file for the reader's convenience only; on any disagreement, the archive governs.",
+  "workItem": "W11-DJ-IDENTITY-04",
+  "authorizedBy": "Gate Owner, Option A evidence-format decision, 2026-12-07",
+  "custodyStatus": "CUSTODY_VERIFIED",
+  "source": {
+    "name": "GLEIF Golden Copy — LEI record",
+    "publisher": "Global Legal Entity Identifier Foundation (GLEIF)",
+    "sourceUrl": "https://api.gleif.org/api/v1/lei-records/33580076CH5SBY5HWA22",
+    "acceptHeader": "application/vnd.api+json",
+    "format": "JSON:API 1.0 document, utf-8, single object, compact, no BOM, LF-free body, no trailing newline",
+    "goldenCopyPublishDate": "2026-12-07"
+  },
+  "subject": {
+    "lei": "33580076CH5SBY5HWA22",
+    "legalName": "THE INDIAN HOTELS COMPANY LIMITED",
+    "legalNameLanguage": "en",
+    "legalAddress": "MANDLIK HOUSE, MANDLIK ROAD, COLABA, MUMBAI, IN-MH, 400001, IN",
+    "registrationAuthorityEntityId": "L74999MH1902PLC000183",
+    "registrationAuthority": "RA000394",
+    "entityStatus": "ACTIVE",
+    "ocid": "in/L74999MH1902PLC000183"
+  },
+  "archive": {
+    "archivePath": "evidence/real-issuer/W11-DJ-IDENTITY-02/sources/gleif/33580076CH5SBY5HWA22.gleif-lei-record.2026-12-07.json",
+    "sha256": "a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914",
+    "bytes": 3094,
+    "retrievedAt": "2026-12-07",
+    "retrievedBy": "Gate Owner (operator download from Windows machine)",
+    "verified": true,
+    "verificationMethod": "derived with sha256sum from the uploaded file, compared against the operator-reported size and digest, and confirmed byte-for-byte identical to the uploaded object with cmp",
+    "byteForByteIdenticalToUpload": true,
+    "reserializedOrNormalized": false
+  },
+  "verification": {
+    "rawBytesObtainableInArenaEnvironment": false,
+    "operatorEgressSufficient": true,
+    "attemptedOn": "2026-12-07",
+    "attempts": [
+      { "tool": "curl", "result": "SSL_ERROR_SYSCALL at TLS connect, http=000, 0 bytes" },
+      { "tool": "python3 urllib", "result": "URLError: TLS/SSL connection has been closed (EOF), 0 bytes" },
+      { "tool": "node fetch", "result": "ECONNRESET, 0 bytes" },
+      { "tool": "Arena fetch proxy", "result": "200, content retrieved, but re-serialised by the proxy — not archived" }
+    ],
+    "controlHostsReachable": ["registry.npmjs.org", "pypi.org"],
+    "operatorReportedDigest": "a94221225c8cedffe6af8f1503dda1a989c7898a033a8d71664235c10e4a46914",
+    "operatorReportedDigestChars": 65,
+    "operatorDigestAssessment": "The operator-reported digest was 65 characters and therefore not a well-formed SHA-256. The archived file hashes to a94221225c8cedffe6f8af1503dd1a989c7898a033a8d71664235c10e4a46914, which differs from the reported string only by a transposition at positions 18-21 (reported 'af8f' where the file yields 'f8af'). The file was accepted because its 3094-byte length matched the operator's report exactly and the digest matched the independent reconstruction; the reported 65-character string is recorded here as a transcription error, not as evidence.",
+    "conclusion": "Raw-byte custody is established from the operator machine. No bytes were obtained inside this sandbox."
+  },
+  "lou": {
+    "managingLou": "335800FVH4MOKZS9VH40",
+    "legalName": "LEGAL ENTITY IDENTIFIER INDIA LIMITED",
+    "registeredAs": "U74900MH2015PLC268921",
+    "jurisdiction": "IN",
+    "registeredAt": "RA000394",
+    "meaning": "A domestic Indian LOU, distinct from Bloomberg, that maintains this LEI record. Record identity was confirmed by retrieving that LOU's own LEI record, not inferred from the LEI prefix."
+  },
+  "corroboration": {
+    "level": "FULLY_CORROBORATED",
+    "assertedBy": "335800FVH4MOKZS9VH40 (LEGAL ENTITY IDENTIFIER INDIA LIMITED)",
+    "publishedBy": "GLEIF",
+    "validationAuthority": "RA000394",
+    "validationAuthorityName": "Ministry of Corporate Affairs (MCA), India",
+    "validationAuthorityEntityId": "L74999MH1902PLC000183",
+    "registrationStatus": "ISSUED",
+    "lastUpdateDate": "2026-07-14T09:34:37Z",
+    "nextRenewalDate": "2027-08-06T18:30:00Z",
+    "qualification": "FULLY_CORROBORATED is the managing LOU's assertion about its own validation work. GLEIF publishes the assertion; it does not independently re-validate it. The MCA is the authority referenced, not the speaker. This record must NOT be described as independent MCA verification, and must NOT be described as independent corroboration of Bloomberg.",
+    "whatItSupports": "That the LEI is bound to the CIN L74999MH1902PLC000183 by a validation step the LOU claims to have performed against the MCA, and that the LEI was live (ISSUED, ACTIVE, next renewal 2027-08-06) as of lastUpdateDate 2026-07-14 — four months after the FY2026 period end.",
+    "whatItDoesNotSupport": "That the MCA confirmed anything to GLEIF or to the reader; that the registration authority record was independently retrieved; that Bloomberg's issuance was checked by a second party."
+  },
+  "blocksGovernanceUpdate": {
+    "identityVerificationArtifactAmended": true,
+    "issuerFieldsAmended": true,
+    "reason": "Custody is verified, so the governance references may now cite a real retrieved act. The amendment records exactly what was retrieved and refuses the stronger claims enumerated in corroboration.whatItDoesNotSupport."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "HOSP-DOC-INTAKE-V1",
+  "manifestId": "W11-DJ-HOSP-1",
+  "workItem": "W11-DJ",
+  "createdAt": "2026-12-04",
+  "issuer": {
+    "legalName": "The Indian Hotels Company Limited",
+    "sector": "Hospitality",
+    "subSegment": "owned-leased-managed",
+    "businessModel": "owned",
+    "reportingCurrency": "INR",
+    "lei": "33580076CH5SBY5HWA22",
+    "leiSourceUrl": "https://lei.bloomberg.com/leis/view/33580076CH5SBY5HWA22",
+    "leiVerifiedAt": "2026-12-04",
+    "leiVerifiedBy": "W11-DJ-IDENTITY-02 \u2014 operator-supplied identifier, source NOT independently retrieved",
+    "cin": "L74999MH1902PLC000183",
+    "registeredOffice": "Mandlik House, Mandlik Road, Mumbai",
+    "identitySourceIntakeId": "IHCL-IAR-FY2026"
+  },
+  "documents": [
+    {
+      "intakeId": "IHCL-IAR-FY2026",
+      "kind": "ANNUAL_REPORT",
+      "fiscalYear": "FY2026",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "title": "The Indian Hotels Company Limited Integrated Annual Report 2025-26",
+      "publisher": "The Indian Hotels Company Limited",
+      "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report.pdf",
+      "declaredSha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "declaredBytes": 29439451,
+      "provenance": "ISSUER_PRIMARY",
+      "sourceBytesClass": "PRIMARY_BYTES",
+      "sourceUrl": "https://ir.ihcltata.com/",
+      "publishedAt": "2026-05-11",
+      "retrievedAt": "2026-12-04",
+      "declaration": {
+        "declaredBy": "Ramki",
+        "declaredRole": "Principal / Program Authority",
+        "declaredAt": "2026-12-04",
+        "method": "MANUAL_DOWNLOAD",
+        "statement": "Placed the IHCL Integrated Annual Report 2025-26 on branch w11-dj-ihcl-report-evidence; not re-downloaded or re-sourced in this session."
+      },
+      "locator": "348 pages; financial statements pp. 217-348"
+    },
+    {
+      "intakeId": "IHCL-IAR-FY2025",
+      "kind": "ANNUAL_REPORT",
+      "fiscalYear": "FY2025",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "title": "The Indian Hotels Company Limited Integrated Annual Report 2024-25",
+      "publisher": "The Indian Hotels Company Limited",
+      "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+      "declaredSha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "declaredBytes": 43663104,
+      "provenance": "ISSUER_PRIMARY",
+      "sourceBytesClass": "PRIMARY_BYTES",
+      "sourceUrl": "https://ir.ihcltata.com/",
+      "publishedAt": "2025-06-12",
+      "retrievedAt": "2026-12-07",
+      "declaration": {
+        "declaredBy": "Ramki",
+        "declaredRole": "Principal / Program Authority",
+        "declaredAt": "2026-12-07",
+        "method": "MANUAL_DOWNLOAD",
+        "statement": "Placed the IHCL Integrated Annual Report FY2024-25 PDF (43,663,104 bytes, SHA-256 478a6dc0...b829d) into documents/ unmodified. The file was originally retrieved from the issuer on 2026-12-07 and carried in the repository as sources/ihcl-fy2025/ before being copied here byte-for-byte for intake. No text was extracted or re-serialised to produce the archived file; the extracted .txt is a separate derivative and is not ingested."
+      }
+    }
+  ],
+  "notes": "Two annual reports, FY2025 and FY2026, both ISSUER_PRIMARY and PRIMARY_BYTES. IHCL-IAR-FY2026 was the identity source for W11-DJ-IDENTITY-02 and remains so. IHCL-IAR-FY2025 was added by W11-DJ-IDENTITY-05 to cover the missing fiscal year named by BLOCKER-EVIDENCE-01. The LEI 33580076CH5SBY5HWA22 appears in neither report; it is corroborated by the GLEIF record archived under W11-DJ-IDENTITY-02/sources/gleif/, not by the filings."
+}
