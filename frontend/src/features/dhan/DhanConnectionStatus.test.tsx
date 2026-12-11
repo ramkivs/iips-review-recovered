@@ -71,7 +71,7 @@ function report(overrides: Record<string, unknown> = {}) {
     liveQualified: false,
     reasons: ["IPD reported provider state 'UNCONFIGURED': nothing is configured for the provider."],
     summary: 'DHAN health: UNAVAILABLE (DHAN_PROVIDER); no provider state claimed',
-    disclosure: 'PRE-ACCESS / SYNTHETIC / OFFLINE: not live-qualified; not production readiness.',
+    disclosure: 'Provider diagnostics snapshot: bounded personal-use observations do not establish broader provider qualification or production readiness.',
     ...overrides,
   };
 }
@@ -222,9 +222,9 @@ describe('DHAN-P2 connection status surface', () => {
 
     await waitFor(() => expect(screen.getByTestId('dhan-health-surface')).toBeTruthy());
     const disclosure = screen.getByTestId('dhan-health-surface').textContent ?? '';
-    expect(disclosure).toContain('PRE-ACCESS');
-    expect(disclosure).toContain('not live-qualified');
-    expect(disclosure).toContain('not production readiness');
+    expect(disclosure).toContain('Provider diagnostics snapshot');
+    expect(disclosure).toContain('bounded personal-use observations do not establish broader provider qualification');
+    expect(disclosure).toContain('or production readiness');
   });
 
   it('never renders a SecretRef pointer or a vault reference', async () => {

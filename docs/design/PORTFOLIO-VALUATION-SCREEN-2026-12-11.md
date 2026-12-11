@@ -144,7 +144,7 @@ Reusable presentation primitives: `components/data/DataComponents.tsx` (`MetricC
 | Record | What it fixes |
 |---|---|
 | `W12-METHODOLOGY-OWNER-DECISION-RECORD-2026-12-08` | D1 denominator = full eligible population, missing/stale never excluded. D2 **no stale concession**. D3 both weightings published side by side, no silent switch. No numeric parameter set. |
-| `W12-ACTUAL-DATA-COVERAGE-ASSESSMENT-2026-12-06` | 65 active / 0 inactive (rev 4/5). Roster qualification **1/65**. Stored active total **₹479,438.10** (revision fact, never a coverage claim). Zeros fabricated: 0. Mixed currencies: false. All INR. `providerQualification = SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` (static). |
+| `W12-ACTUAL-DATA-COVERAGE-ASSESSMENT-2026-12-06` | 65 active / 0 inactive (rev 4/5). Roster qualification **1/65**. Stored active total **₹479,438.10** (revision fact, never a coverage claim). Zeros fabricated: 0. Mixed currencies: false. All INR. `providerQualification = SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` is a static, provider-level qualification marker—not the source classification of each quote. See [`DHAN-OBSERVATION-SOURCE-AND-QUALIFICATION-CORRECTION-2026-12-11.md`](../integration/DHAN-OBSERVATION-SOURCE-AND-QUALIFICATION-CORRECTION-2026-12-11.md). |
 | `W12-VALUATION-METHODOLOGY-TECHNICAL-DESIGN-2026-11-23` §10–§13 | Section K reconciliation: gross exposure is `|qty|×ltp`, unrounded; rounding is presentation-only; `C`/`t` alignment unselected; W12/W13/W20/IPD responsibility split. |
 | `docs/snapshot-to-live-runbooks/05-W06.md` §9 | Pacing 20 identities (40 vendor calls) / 60 000 ms still drew refusals: 28 served, 37 refused of 65. A refusal consumes the allowance it was refused on. **Pacing is not the fix.** |
 | `DHAN-D4-OWNER-DECISION-PROPOSAL-2026-11-23` §6 | Batching facts: vendor quote API and IPD's `buildQuoteRequestBody` support **multi-ID arrays per segment**; IPD `/v1/quotes` and IRR `POST /api/dhan/quotes` accept **1 security per request**; limiter 60/60 s. |
@@ -415,7 +415,7 @@ These are testable assertions, not prose.
 | H5 | Freshness is IRR's vocabulary (`SNAPSHOT | STALE | UNAVAILABLE`). `LIVE` is never produced, never inferred from "the call succeeded". |
 | H6 | `storedActiveMarketValue` is always labelled "stored (revision fact)" and never called a valuation or a coverage denominator without the word "reference". |
 | H7 | `observedCoverageOfStoredPct` renders with the literal word **reference**, because the W12 assessment forbids citing it as coverage. |
-| H8 | `providerQualification` renders verbatim, including `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED`. |
+| H8 | Preserve the `providerQualification` wire value unchanged for compatibility, but explain it as provider-level qualification. Show each observation's source classification, timestamp(s), and freshness separately; never interpret the legacy marker as that observation's source or as a blanket claim that all quotes are synthetic/live. |
 | H9 | A `RATE_LIMITED` / `notAttempted` row renders as "not attempted", distinct from "unavailable" and from "no observation exists". Three different facts, three different words. |
 | H10 | The revision (`portfolioId` + `revision` + `provenanceDigest`) renders on the screen. If a refresh returns a different revision, the UI **discards** the mix, states the change, and re-renders from the new read. |
 | H11 | A refresh failure leaves the previous result on screen, visibly marked "as of <earlier time>", or replaces it with an error state — never with an empty table implying an empty portfolio. |

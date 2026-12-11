@@ -934,7 +934,7 @@ describe('W-29 — vocabulary invariants', () => {
     expect(IDENTITY_UNMAPPED_CODES.has('RATE_LIMITED')).toBe(false);
   });
 
-  it('publishes the synthetic-only qualification as the only provider qualification', () => {
+  it('preserves the legacy provider-qualification marker without changing the wire value', () => {
     expect(IRR_PROVIDER_QUALIFICATION).toBe('SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED');
   });
 });

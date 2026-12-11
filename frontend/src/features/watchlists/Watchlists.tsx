@@ -44,10 +44,51 @@ function fmtPrice(v: number | null | undefined): string {
   return String(v);
 }
 
+/** Full stable quote-request identity; missing/unsupported venue remains null, never guessed. */
+function quoteIdentity(item: WatchlistView['items'][number]) {
+  const segment = item.baseline.exchangeSegment;
+  const exchange = typeof item.baseline.exchange === 'string' ? item.baseline.exchange.trim().toUpperCase() : '';
+  const fromSegment = segment === 'NSE_EQ' || segment === 'BSE_EQ' ? segment : null;
+  const fromExchange = exchange === 'NSE' || exchange === 'NSE_EQ'
+    ? 'NSE_EQ'
+    : exchange === 'BSE' || exchange === 'BSE_EQ' ? 'BSE_EQ' : null;
+  const segmentMalformed = typeof segment === 'string' && segment.trim() !== '' && fromSegment === null;
+  const exchangeMalformed = exchange !== '' && fromExchange === null;
+  const venueConflicts = fromSegment !== null && fromExchange !== null && fromSegment !== fromExchange;
+  const exchangeSegment = segmentMalformed || exchangeMalformed || venueConflicts ? null : fromSegment ?? fromExchange;
+  const rawCompanyId = typeof item.baseline.companyId === 'string' ? item.baseline.companyId.trim() : '';
+  return {
+    companyId: rawCompanyId || item.canonicalSecurityId,
+    securityId: item.canonicalSecurityId,
+    exchangeSegment,
+  } as const;
+}
+
+function quoteIdentityKey(identity: {
+  readonly companyId: string | null;
+  readonly securityId: string | null;
+  readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
+}): string {
+  return JSON.stringify([identity.companyId, identity.securityId, identity.exchangeSegment]);
+}
+
+/** Match only unique full identities on both sides; ambiguous duplicate rows fail closed. */
+function quoteEntryForItem(
+  item: WatchlistView['items'][number],
+  quotes: WatchlistQuotesView | null,
+): WatchlistQuoteEntry | null {
+  if (quotes === null) return null;
+  const target = quoteIdentityKey(quoteIdentity(item));
+  const itemMatches = quotes.quotes.filter((entry) => quoteIdentityKey(entry.request) === target);
+  // A repeated request identity cannot be disambiguated safely from the response contract.
+  if (itemMatches.length !== 1) return null;
+  return itemMatches[0];
+}
+
 /** Freshness badge — truthful, stale never presented as current */
 function FreshnessBadge({ freshness }: { freshness: string }) {
   const label =
-    freshness === 'SNAPSHOT' ? 'Current' : freshness === 'STALE' ? 'Stale' : freshness === 'UNAVAILABLE' ? 'Unavailable' : freshness;
+    freshness === 'SNAPSHOT' ? 'Within threshold' : freshness === 'STALE' ? 'Stale' : freshness === 'UNAVAILABLE' ? 'Unavailable' : freshness;
   const color =
     freshness === 'SNAPSHOT' ? 'var(--color-status-positive)' : freshness === 'STALE' ? 'var(--color-status-warning, #b7791f)' : 'var(--color-status-negative)';
   const testId = `freshness-${freshness.toLowerCase()}`;
@@ -116,34 +157,46 @@ function QuoteStatus({ entry }: { entry: WatchlistQuoteEntry }) {
  * W-31 — per-watchlist sourced market-data panel.
  *
  * Fetches quotes for one watchlist through ONE batch endpoint (bounded, rate-limit aware).
- * Ordering is preserved: quotes[i] answers watchlist.items[i]. Unresolved/unavailable items
- * are never rendered as zero, and stale is never presented as current.
+ * Results are associated by the complete echoed request identity, never by array index.
+ * Ambiguous duplicate identities fail closed. Unresolved/unavailable items are never rendered
+ * as zero, and stale is never presented as current.
  */
-function WatchlistMarketDataPanel({ watchlist }: { watchlist: WatchlistView }) {
-  const [quotesView, setQuotesView] = useState<WatchlistQuotesView | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const loadQuotes = useCallback(async () => {
-    if (watchlist.items.length === 0) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    setError(null);
-    try {
-      const env = await fetchWatchlistQuotes(watchlist.watchlistId);
-      setQuotesView(env.data);
-    } catch (e: unknown) {
-      setError(String(e));
-    } finally {
-      setLoading(false);
-    }
-  }, [watchlist.watchlistId, watchlist.items.length]);
+export function WatchlistMarketDataPanel({ watchlist }: { watchlist: WatchlistView }) {
+  const requestVersion = `${watchlist.watchlistId}:${JSON.stringify(watchlist.items.map((item) => quoteIdentity(item)))}`;
+  const [quotesState, setQuotesState] = useState<{ version: string; view: WatchlistQuotesView } | null>(null);
+  const [loadingVersion, setLoadingVersion] = useState<string | null>(requestVersion);
+  const [errorState, setErrorState] = useState<{ version: string; message: string } | null>(null);
+  const quotesView = quotesState?.version === requestVersion ? quotesState.view : null;
+  const loading = watchlist.items.length > 0 && loadingVersion === requestVersion;
+  const error = errorState?.version === requestVersion ? errorState.message : null;
 
   useEffect(() => {
-    void loadQuotes();
-  }, [loadQuotes]);
+    let active = true;
+    if (watchlist.items.length === 0) {
+      setLoadingVersion(null);
+      setQuotesState(null);
+      setErrorState(null);
+      return () => { active = false; };
+    }
+    const version = requestVersion;
+    setLoadingVersion(version);
+    setQuotesState(null);
+    setErrorState(null);
+    void fetchWatchlistQuotes(watchlist.watchlistId).then((env) => {
+      if (!active) return;
+      if (env.data.watchlistId !== watchlist.watchlistId ||
+          env.data.totalItems !== watchlist.items.length ||
+          env.data.summary.requestedCount !== watchlist.items.length) {
+        throw new Error('watchlist quote response does not match the requested list version');
+      }
+      setQuotesState({ version, view: env.data });
+    }).catch((e: unknown) => {
+      if (active) setErrorState({ version, message: String(e) });
+    }).finally(() => {
+      if (active) setLoadingVersion((current) => current === version ? null : current);
+    });
+    return () => { active = false; };
+  }, [watchlist.watchlistId, requestVersion]);
 
   if (watchlist.items.length === 0) return null;
 
@@ -152,8 +205,11 @@ function WatchlistMarketDataPanel({ watchlist }: { watchlist: WatchlistView }) {
       <h3 style={{ fontSize: 14, margin: '0 0 8px', fontWeight: 600 }}>Market prices (sourced)</h3>
       <p style={{ fontSize: 12, color: 'var(--color-ink-secondary)', margin: '0 0 8px' }}>
         Sourced through the shared quote-consumption boundary. One batch per watchlist (bounded concurrency, rate-limit aware).
+        Each row shows IPD-reported source classification, timestamps, and freshness when available. Broader provider qualification is separate from per-observation source and does not mean every quote is synthetic or live.
         {quotesView?.summary.providerQualification && (
-          <span> · Qualification: {quotesView.summary.providerQualification}</span>
+          <span> · Provider-level qualification: {quotesView.summary.providerQualification === 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED'
+            ? 'not established (legacy marker: SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED)'
+            : quotesView.summary.providerQualification}</span>
         )}
       </p>
 
@@ -180,35 +236,51 @@ function WatchlistMarketDataPanel({ watchlist }: { watchlist: WatchlistView }) {
                 <th style={{ textAlign: 'left', padding: '4px 8px' }}>Change</th>
                 <th style={{ textAlign: 'left', padding: '4px 8px' }}>Freshness</th>
                 <th style={{ textAlign: 'left', padding: '4px 8px' }}>Status</th>
-                <th style={{ textAlign: 'left', padding: '4px 8px' }}>As of</th>
+                <th style={{ textAlign: 'left', padding: '4px 8px' }}>Source classification</th>
+                <th style={{ textAlign: 'left', padding: '4px 8px' }}>Observed as of</th>
+                <th style={{ textAlign: 'left', padding: '4px 8px' }}>Received at</th>
+                <th style={{ textAlign: 'left', padding: '4px 8px' }}>Evaluated at</th>
+                <th style={{ textAlign: 'left', padding: '4px 8px' }}>Freshness verdict</th>
               </tr>
             </thead>
             <tbody>
               {watchlist.items.map((item, index) => {
-                const entry = quotesView.quotes[index];
-                if (!entry) return null;
-                // Preserve ordering: quotes[index] answers items[index]; verify association by canonicalSecurityId
+                const entry = quoteEntryForItem(item, quotesView);
+                const duplicateRows = watchlist.items.filter((candidate) => candidate.canonicalSecurityId === item.canonicalSecurityId).length > 1;
+                const rowId = duplicateRows ? `${item.canonicalSecurityId}-${index}` : item.canonicalSecurityId;
                 return (
                   <tr
-                    key={`quote-${item.canonicalSecurityId}-${index}`}
-                    data-testid={`watchlist-quote-row-${item.canonicalSecurityId}`}
+                    key={`quote-${rowId}`}
+                    data-testid={`watchlist-quote-row-${rowId}`}
                     style={{ borderTop: '1px solid var(--color-border)' }}
                   >
                     <td style={{ padding: '6px 8px' }}>{item.canonicalSecurityId}</td>
-                    <td data-testid={`quote-ltp-${item.canonicalSecurityId}`} style={{ padding: '6px 8px' }}>
-                      <QuoteLtp entry={entry} />
+                    <td data-testid={`quote-ltp-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry ? <QuoteLtp entry={entry} /> : '—'}
                     </td>
-                    <td data-testid={`quote-change-${item.canonicalSecurityId}`} style={{ padding: '6px 8px' }}>
-                      <QuoteChange entry={entry} />
+                    <td data-testid={`quote-change-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry ? <QuoteChange entry={entry} /> : '—'}
                     </td>
-                    <td data-testid={`quote-freshness-${item.canonicalSecurityId}`} style={{ padding: '6px 8px' }}>
-                      <FreshnessBadge freshness={entry.freshness} />
+                    <td data-testid={`quote-freshness-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry ? <FreshnessBadge freshness={entry.freshness} /> : 'Unknown'}
                     </td>
-                    <td data-testid={`quote-status-${item.canonicalSecurityId}`} style={{ padding: '6px 8px' }}>
-                      <QuoteStatus entry={entry} />
+                    <td data-testid={`quote-status-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry ? <QuoteStatus entry={entry} /> : 'Quote identity association unavailable'}
                     </td>
-                    <td data-testid={`quote-asof-${item.canonicalSecurityId}`} style={{ padding: '6px 8px' }}>
-                      {entry.asOf ?? '—'}
+                    <td data-testid={`quote-source-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry?.provenance?.sourceClassification ?? 'Not reported'}
+                    </td>
+                    <td data-testid={`quote-asof-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry?.asOf ?? '—'}
+                    </td>
+                    <td data-testid={`quote-received-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry?.receivedAt ?? '—'}
+                    </td>
+                    <td data-testid={`quote-evaluated-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry?.evaluatedAt ?? '—'}
+                    </td>
+                    <td data-testid={`quote-verdict-${rowId}`} style={{ padding: '6px 8px' }}>
+                      {entry?.freshnessVerdict ?? 'Not available'}
                     </td>
                   </tr>
                 );

@@ -18,10 +18,10 @@
  *     the server-side tests.
  *
  * SYNTHETIC LABELLING
- *   Every synthetic response carries an explicit marker so it can never be mistaken for a
- *   live observation: the envelopes use IPD's `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED`
- *   qualification value and a `dataVersion` that names the fixture. The scenario names
- *   themselves state that they are synthetic.
+ *   Fixture responses are identified by the fixture-named `dataVersion` and the synthetic
+ *   scenario/test names. They also retain IPD's legacy provider-level
+ *   `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` marker for contract shape, but that marker alone is
+ *   NOT per-observation source evidence. Nothing here may be used to classify a real response.
  */
 
 import type {

@@ -107,6 +107,34 @@ describe('UI07 — Watchlists surface', () => {
     expect(screen.getByTestId('delta-Banking')).toHaveTextContent('0');
   });
 
+  it('associates reordered quote results by full request identity rather than array position', async () => {
+    const items = [
+      item({ canonicalSecurityId: 'SEC-A', baseline: { companyId: 'COMP-A', exchangeSegment: 'NSE_EQ' } }),
+      item({ canonicalSecurityId: 'SEC-B', baseline: { companyId: 'COMP-B', exchangeSegment: 'BSE_EQ' } }),
+    ];
+    const quote = (companyId: string, securityId: string, exchangeSegment: 'NSE_EQ' | 'BSE_EQ', ltp: number) => ({
+      outcome: 'CURRENT', request: { companyId, securityId, exchangeSegment }, securityId,
+      value: { companyId, symbol: securityId, exchange: exchangeSegment, currency: 'INR', ltp, open: ltp, high: ltp, low: ltp, previousClose: ltp, volume: 1, change: 0, pctChange: 0 },
+      asOf: '2026-08-09T00:00:00.000Z', receivedAt: null, evaluatedAt: null, qualityState: 'GOOD',
+      freshness: 'SNAPSHOT', freshnessVerdict: null, providerQualification: 'SYNTHETIC', unmapped: null,
+      unavailable: null, malformedIdentity: null, provenance: null, freshnessStatus: null, freshnessStatusFailure: null,
+    });
+    const response = {
+      data: {
+        watchlistId: 'wl-1', name: 'Core banks', createdAt: '2026-08-09T00:00:00.000Z', totalItems: 2,
+        quotes: [quote('COMP-B', 'SEC-B', 'BSE_EQ', 202), quote('COMP-A', 'SEC-A', 'NSE_EQ', 101)],
+        summary: { requestedCount: 2, pricedCount: 2, counts: { CURRENT: 2, STALE: 0, UNAVAILABLE: 0, UNMAPPED: 0, MALFORMED_IDENTITY: 0 }, worstFreshness: 'SNAPSHOT', providerQualification: 'SYNTHETIC', transportConfigured: true, transportFailureCode: null, rateLimited: false, concurrency: 4 },
+      },
+    };
+    const f = vi.fn((url: string) => Promise.resolve({
+      ok: true, status: 200, json: () => Promise.resolve(url.includes('/quotes') ? response : envelope(items)),
+    } as Response));
+    vi.stubGlobal('fetch', f);
+    renderComponent();
+    await waitFor(() => expect(screen.getByTestId('quote-ltp-SEC-A')).toHaveTextContent('101'));
+    expect(screen.getByTestId('quote-ltp-SEC-B')).toHaveTextContent('202');
+  });
+
   it('shows a signed delta when the governed value has moved', async () => {
     vi.stubGlobal('fetch', mockFetch(envelope([item({
       deltas: [{ field: 'composite', baselineValue: 72, currentValue: 80, delta: 8, changed: true }],

@@ -288,8 +288,9 @@ describe('DHAN-P3 quote surface', () => {
 
     await waitFor(() => expect(screen.getByTestId('dhan-quote-result')).toBeTruthy());
     expect(screen.getByTestId('dhan-quote-qualification').textContent).toBe(
-      'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
+      'Not established (legacy marker: SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED)',
     );
+    expect(screen.getByTestId('dhan-qualification-scope-note')).toHaveTextContent('not this observation\'s source');
   });
 
   it('never renders a quote as LIVE', async () => {
@@ -995,7 +996,8 @@ describe('W-15 quote identity picker', () => {
     expect(screen.getByTestId('dhan-quote-security-id').textContent).toBe('ISIN:INE002A01018:EQ');
     expect(screen.getByTestId('dhan-quote-source-classification').textContent).toBe('CANONICAL_MARKET_DATA');
     expect(screen.getByTestId('dhan-quote-data-version').textContent).toBe('synthetic-fixture-v1');
-    expect(screen.getByTestId('dhan-quote-qualification').textContent).toBe('SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED');
+    expect(screen.getByTestId('dhan-quote-qualification').textContent).toBe('Not established (legacy marker: SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED)');
+    expect(screen.getByTestId('dhan-qualification-scope-note')).toHaveTextContent('not this observation\'s source');
     expect(screen.getByTestId('freshness-snapshot')).toBeTruthy();
     expect(screen.queryByTestId('freshness-live')).toBeNull();
     // the search went to the identity route, the quote to the quotes route — and nothing else

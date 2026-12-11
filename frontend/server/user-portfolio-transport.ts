@@ -43,10 +43,11 @@ import {
   readBindingPrecondition,
 } from './user-portfolio/ownerContextFromBinding.js';
 import type { G2Scope, UserPortfolioPort } from './user-portfolio/userPortfolioPort.js';
+import { measureW30PortfolioValuation, type W30PortfolioValuationDeps } from './user-portfolio/w30PortfolioValuation.js';
 
 interface UserPortfolioRoute {
   readonly methods: readonly string[];
-  readonly operation: 'context' | 'list' | 'detail' | 'revisions' | 'write';
+  readonly operation: 'context' | 'list' | 'detail' | 'revisions' | 'valuation' | 'write';
 }
 
 const USER_PORTFOLIO_ROUTES: ReadonlyMap<string, UserPortfolioRoute> = new Map([
@@ -55,6 +56,7 @@ const USER_PORTFOLIO_ROUTES: ReadonlyMap<string, UserPortfolioRoute> = new Map([
   ['/api/user-portfolios/:portfolioId', { methods: ['GET', 'HEAD', 'DELETE'], operation: 'detail' }],
   ['/api/user-portfolios/:portfolioId/holdings', { methods: ['PUT'], operation: 'write' }],
   ['/api/user-portfolios/:portfolioId/revisions', { methods: ['GET', 'HEAD'], operation: 'revisions' }],
+  ['/api/user-portfolios/:portfolioId/valuation', { methods: ['GET'], operation: 'valuation' }],
   ['/api/user-portfolios/:portfolioId/reset', { methods: ['POST'], operation: 'write' }],
 ]);
 
@@ -174,6 +176,8 @@ export interface UserPortfolioTransportDeps {
   readonly portFactory?: () => UserPortfolioPort;
   /** Server-owned environment; never sourced from the HTTP request. */
   readonly env?: NodeJS.ProcessEnv;
+  /** Synthetic-only test seam; production always uses the W29 server boundary. */
+  readonly valuationDeps?: W30PortfolioValuationDeps;
 }
 
 function sendJson(
@@ -471,6 +475,16 @@ export async function handleUserPortfolioRequest(
     if (route.operation === 'detail') {
       const portfolio: G2PortfolioView = await port.getPortfolio({ scope, portfolioId: portfolioId! });
       sendJson(res, 200, { portfolio }, head);
+      return;
+    }
+    if (route.operation === 'valuation') {
+      const portfolio: G2PortfolioView = await port.getPortfolio({ scope, portfolioId: portfolioId! });
+      const outcome = await measureW30PortfolioValuation(portfolio, deps.valuationDeps);
+      if (!outcome.ok) {
+        sendJson(res, 422, { error: 'portfolio-valuation-unavailable', code: outcome.code, message: outcome.message }, head);
+        return;
+      }
+      sendJson(res, 200, { valuation: outcome.report }, head);
       return;
     }
     const revisions: readonly G2RevisionEntry[] = await port.revisionHistory({

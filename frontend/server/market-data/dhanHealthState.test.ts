@@ -291,11 +291,12 @@ describe('DHAN-P2 health state model — reasons and summary', () => {
 });
 
 describe('DHAN-P2 health report', () => {
-  it('carries the phase disclosure and the pre-access honesty flags', () => {
+  it('carries the diagnostics-scope disclosure and provider-qualification caution', () => {
     const report = buildDhanHealthReport(CONFIGURED_EVIDENCE);
     expect(report.state).toBe('PRE_ACCESS');
     expect(report.disclosure).toBe(DHAN_HEALTH_DISCLOSURE);
-    expect(report.disclosure).toContain('NOT live-qualified');
+    expect(report.disclosure).toContain('Bounded personal-use observations do not establish broader provider qualification');
+    expect(report.disclosure).toContain('does not classify individual quote or historical observations');
     expect(report.liveProviderContacted).toBe(false);
     expect(report.liveQualified).toBe(false);
     expect(report.transportReachable).toBe(true);

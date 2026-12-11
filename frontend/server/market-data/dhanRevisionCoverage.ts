@@ -32,8 +32,9 @@
  *   - NOT an identity resolver: a holding without a stored canonical D114 identity is
  *     `IDENTITY_UNRESOLVED` and NO market-data call is made for it. That is the W04 63-of-64
  *     case and it is reported as an identity gap, not as a market-data gap.
- *   - NOT live qualification: the provider qualification is published verbatim as
- *     `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` (IRR's only permitted value) on every report.
+ *   - NOT provider qualification: the legacy provider-level marker is published verbatim as
+ *     `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` on every report for contract compatibility. It is
+ *     not a per-observation source classification, and this module never promotes it.
  *
  * REVISION BINDING
  *   Every report is bound to the EXACT captured revision: `portfolioId` + `revision` +

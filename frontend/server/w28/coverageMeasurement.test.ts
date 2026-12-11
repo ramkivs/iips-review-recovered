@@ -20,6 +20,7 @@ import { describe, it, expect } from 'vitest';
 import type { G2HoldingView, G2PortfolioView } from '../user-portfolio/userPortfolioContract';
 import {
   measureCoverage,
+  CoverageInputConsistencyError,
   maskIsin,
   sanitizeForPublication,
   type RegistrySnapshot,
@@ -106,7 +107,7 @@ describe('W-28 #1 — exact ISIN and exchange mapping succeeds', () => {
   });
 
   it('BSE entry resolves via BSE_EQ segment', () => {
-    const h = holding({ isin: 'INE009A01021', exchange: 'BSE', securityIdentity: { securityId: 'ISIN:INE009A01021:EQ', isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
+    const h = holding({ companyId: 'C-INFY', isin: 'INE009A01021', exchange: 'BSE', securityIdentity: { securityId: 'ISIN:INE009A01021:EQ', isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
     const pv = portfolioView([h]);
     const { results } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot());
     expect(results[0]!.result).toBe('RESOLVED');
@@ -168,7 +169,7 @@ describe('W-28 #4 — no provider row', () => {
 
 describe('W-28 #5 — proposed not counted as qualified', () => {
   it('PROPOSED_MAPPING_NOT_QUALIFIED is unresolved and not in qualified counts', () => {
-    const h = holding({ isin: 'INE040A01034', exchange: 'NSE', securityIdentity: { securityId: 'ISIN:INE040A01034:EQ', isin: 'INE040A01034', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
+    const h = holding({ companyId: 'C-PROP', isin: 'INE040A01034', exchange: 'NSE', securityIdentity: { securityId: 'ISIN:INE040A01034:EQ', isin: 'INE040A01034', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
     const pv = portfolioView([h]);
     const { results, summary } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot());
     expect(results[0]!.reason).toBe('PROPOSED_MAPPING_NOT_QUALIFIED');
@@ -335,6 +336,89 @@ describe('W-28 #11 — deterministic re-run', () => {
   });
 });
 
+describe('W-28 fail-closed identity and population reconciliation', () => {
+  it('rejects a listing suffix present under a different company identity', () => {
+    const h = holding({ companyId: 'C-DIFFERENT' });
+    const pv = portfolioView([h]);
+    const { results } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot());
+    expect(results[0]!.result).toBe('UNRESOLVED');
+    expect(results[0]!.exactRegistryMatch).toBe('NO');
+    expect(results[0]!.reason).toBe('COMPANY_IDENTITY_MISMATCH');
+  });
+
+  it('rejects duplicate listing suffixes across multiple company identities', () => {
+    const h = holding();
+    const pv = portfolioView([h]);
+    const registry = registrySnapshot({ qualifiedRegistry: new Set([
+      'C-RL|NSE_EQ|ISIN:INE002A01018:EQ',
+      'C-ALSO|NSE_EQ|ISIN:INE002A01018:EQ',
+    ]) });
+    const { results } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registry);
+    expect(results[0]!.result).toBe('UNRESOLVED');
+    expect(results[0]!.reason).toBe('AMBIGUOUS_REGISTRY_LISTING');
+  });
+
+  it('rejects nested ISIN and securityId series contradictions before lookup', () => {
+    const h = holding({
+      securityIdentity: {
+        securityId: 'ISIN:INE002A01018:BE',
+        isin: 'INE999A99999',
+        series: 'EQ',
+        isinAuthority: 'NON_AUTHORITATIVE',
+      },
+    });
+    const pv = portfolioView([h]);
+    const { results } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot());
+    expect(results[0]!.result).toBe('UNRESOLVED');
+    expect(results[0]!.reason).toBe('AMBIGUOUS_IDENTITY');
+  });
+
+  it('fails closed on missing nested series/ISIN authority and missing resolved status', () => {
+    const missingSeries = holding({ securityIdentity: { securityId: 'ISIN:INE002A01018:EQ', isin: 'INE002A01018', isinAuthority: 'NON_AUTHORITATIVE' } as G2HoldingView['securityIdentity'] });
+    const pvSeries = portfolioView([missingSeries]);
+    const seriesResult = measureCoverage([missingSeries], new Map([[pvSeries.portfolioId, pvSeries]]), registrySnapshot()).results[0]!;
+    expect(seriesResult.reason).toBe('AMBIGUOUS_IDENTITY');
+
+    const missingAuthority = holding({ securityIdentity: { securityId: 'ISIN:INE002A01018:EQ', isin: 'INE002A01018', series: 'EQ' } as G2HoldingView['securityIdentity'] });
+    const pvAuthority = portfolioView([missingAuthority]);
+    expect(measureCoverage([missingAuthority], new Map([[pvAuthority.portfolioId, pvAuthority]]), registrySnapshot()).results[0]!.reason).toBe('AMBIGUOUS_IDENTITY');
+
+    const missingStatus = holding({ identityStatus: undefined });
+    const pvStatus = portfolioView([missingStatus]);
+    expect(measureCoverage([missingStatus], new Map([[pvStatus.portfolioId, pvStatus]]), registrySnapshot()).results[0]!.reason).toBe('IDENTITY_NOT_RESOLVED');
+  });
+
+  it('fails closed when the required company identity is absent', () => {
+    const h = holding({ companyId: '' });
+    const pv = portfolioView([h]);
+    const { results } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot());
+    expect(results[0]!.result).toBe('UNRESOLVED');
+    expect(results[0]!.reason).toBe('AMBIGUOUS_IDENTITY');
+  });
+
+  it('rejects flat/view length mismatch rather than returning a changed population', () => {
+    const h = holding();
+    const pv = portfolioView([h]);
+    expect(() => measureCoverage([], new Map([[pv.portfolioId, pv]]), registrySnapshot()))
+      .toThrow(CoverageInputConsistencyError);
+    expect(() => measureCoverage([h, h], new Map([[pv.portfolioId, pv]]), registrySnapshot()))
+      .toThrow(CoverageInputConsistencyError);
+  });
+
+  it('retains duplicate positions and labels active and inactive scope separately across portfolios', () => {
+    const active = holding({ active: true });
+    const inactive = holding({ active: false });
+    const first = portfolioView([active], 'portfolio-one', 4);
+    const second = portfolioView([inactive], 'portfolio-two', 9);
+    const { results, summary } = measureCoverage([active, inactive], new Map([
+      [first.portfolioId, first], [second.portfolioId, second],
+    ]), registrySnapshot());
+    expect(results).toHaveLength(2);
+    expect(results.map((row) => row.active)).toEqual([true, false]);
+    expect(summary).toMatchObject({ totalHoldings: 2, activeHoldings: 1, inactiveHoldings: 1 });
+  });
+});
+
 // ── Additional: privacy and exchange handling ───────────────────────────────
 
 describe('W-28 privacy and utilities', () => {
@@ -351,7 +435,12 @@ describe('W-28 privacy and utilities', () => {
     const sanitized = sanitizeForPublication(results);
     expect(sanitized[0]!.isin).toBeNull();
     expect(sanitized[0]!.maskedIsin).toBe('INE***018');
-    // Original retains raw
+    const publishedText = JSON.stringify(sanitized);
+    expect(publishedText).not.toContain('INE002A01018');
+    expect(publishedText).not.toContain('ISIN:INE002A01018:EQ');
+    expect(publishedText).not.toContain('portfolio-1');
+    expect(publishedText).not.toContain('C-RL');
+    // Original owner-local result retains raw identity for local diagnosis.
     expect(results[0]!.isin).toBe('INE002A01018');
   });
 

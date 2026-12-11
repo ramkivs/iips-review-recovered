@@ -98,8 +98,9 @@ const D114_SECURITY_ID_PATTERN = /^ISIN:[A-Za-z0-9]{12}:[^:\s]+$/;
  *
  * THE MAPPING IS DELIBERATELY CONSERVATIVE:
  *   - IPD `GOOD` maps to IRR `SNAPSHOT`, NOT `LIVE`. IPD `GOOD` means "the observation is
- *     within its freshness threshold". It does NOT mean the data came from a live provider,
- *     and IPD's own provider qualification remains `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED`.
+ *     within its freshness threshold". It does NOT identify the observation source. The
+ *     legacy provider-level qualification marker remains separate; it is not a per-observation
+ *     source classification and does not mean that every returned observation is synthetic.
  *   - IPD `STALE` maps to IRR `STALE`.
  *   - IPD `UNAVAILABLE` maps to IRR `UNAVAILABLE`.
  *   - IPD `UNKNOWN` maps to IRR `UNAVAILABLE`. An unknown verdict is never promoted to a

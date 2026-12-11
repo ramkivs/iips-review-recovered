@@ -81,7 +81,7 @@ test('1. exact ISIN and exchange mapping succeeds', () => {
   eq(results[0].reason, 'EXACT_QUALIFIED_MATCH', 'reason');
 });
 test('1b. BSE entry resolves via BSE_EQ', () => {
-  const h = holding({ isin: 'INE009A01021', exchange: 'BSE', securityIdentity: { securityId: 'ISIN:INE009A01021:EQ', isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
+  const h = holding({ companyId: 'C-INFY', isin: 'INE009A01021', exchange: 'BSE', securityIdentity: { securityId: 'ISIN:INE009A01021:EQ', isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
   const pv = portfolioView([h]);
   const { results } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot());
   eq(results[0].result, 'RESOLVED', 'BSE');
@@ -123,7 +123,7 @@ test('4. no provider row', () => {
 });
 // 5
 test('5. proposed not counted as qualified', () => {
-  const h = holding({ isin: 'INE040A01034', exchange: 'NSE', securityIdentity: { securityId: 'ISIN:INE040A01034:EQ', isin: 'INE040A01034', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
+  const h = holding({ companyId: 'C-PROP', isin: 'INE040A01034', exchange: 'NSE', securityIdentity: { securityId: 'ISIN:INE040A01034:EQ', isin: 'INE040A01034', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
   const pv = portfolioView([h]);
   const { results, summary } = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot());
   eq(results[0].reason, 'PROPOSED_MAPPING_NOT_QUALIFIED', 'proposed reason');

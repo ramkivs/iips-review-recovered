@@ -10,9 +10,9 @@
  * Per-holding results use ONLY persisted exact identity (ISIN+exchange+series).
  *
  * Privacy:
- *   --ownerOutput (default: $IIPS_W28_OWNER_LOCAL_OUTPUT or /tmp/iips-w28-owner-local-<ts>.json)
+ *   --ownerOutput <absolute path> (required; owner-controlled local storage)
  *     Contains raw ISINs. Stays on the operator's host, never committed/uploaded.
- *   --publicOutput (default: ./evidence/w28-coverage-summary.json)
+ *   --publicOutput <absolute path> (required; created only if the file does not exist)
  *     Sanitized aggregates only (masked ISINs, counts). Safe to commit.
  *
  * Exit codes:
@@ -27,13 +27,14 @@
  *   70 internal error
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
-import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import { captureOwnerBoundPortfolio, CAPTURE_EXIT_CODES, buildExactCaptureDocument, buildSanitizedSummary, sha256Hex } from '../user-portfolio/capture/ownerBoundPortfolioCapture';
+import { captureOwnerBoundPortfolio, buildExactCaptureDocument } from '../user-portfolio/capture/ownerBoundPortfolioCapture';
 import { loadRegistrySnapshotFromFile } from './registrySnapshot';
-import { measureCoverage, buildHoldingsSnapshotRef, sanitizeForPublication, maskIsin } from './coverageMeasurement';
+import { measureCoverage, buildHoldingsSnapshotRef } from './coverageMeasurement';
+import { buildPublicBlockerSummary, buildPublicCoverageSummary } from './publication';
 import type { G2PortfolioView } from '../user-portfolio/userPortfolioContract';
 
 function parseArgs(argv: string[]): Record<string, string | boolean> {
@@ -60,10 +61,9 @@ Options:
   --manifest <path>      Path to the downloaded qualification-manifest.json
                          (exact artifact 371bf3bd..., SHA 69a918f7...). Required.
   --portfolioId <id>     When multiple portfolios are listed, select this one.
-  --ownerOutput <path>   Owner-local detailed report (raw ISINs). Default:
-                         $IIPS_W28_OWNER_LOCAL_OUTPUT or /tmp/iips-w28-owner-local-<ts>.json
-  --publicOutput <path>  Publishable sanitized summary (no raw ISINs). Default:
-                         evidence/w28-coverage-summary.json (relative to repo root)
+  --ownerOutput <path>   Required absolute path outside the repo; parent must already exist.
+  --publicOutput <path>  Required absolute path for the allowlisted candidate. Existing files
+                         are never overwritten; manual review is required before publication.
   --help                 Show this help.
 
 Prerequisites (same as W11-Dep1 capture):
@@ -72,9 +72,31 @@ Prerequisites (same as W11-Dep1 capture):
   - The manifest downloaded read-only from GitHub contents API at the exact commit.
 
 Privacy:
-  The owner-local output contains real ISINs and must stay on the operator host.
-  Only the sanitized summary is publishable.
+  The owner-local output contains raw identifiers and must remain on the operator host.
+  Public output is an allowlisted DTO; logs never echo capture messages or output paths.
 `);
+}
+
+const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+
+function installedIpdPackageCommit(): string {
+  const lockPath = resolve(REPOSITORY_ROOT, 'frontend/package-lock.json');
+  const installedPath = resolve(REPOSITORY_ROOT, 'frontend/node_modules/iips-production-market-data/package.json');
+  const lock = JSON.parse(readFileSync(lockPath, 'utf8')) as {
+    packages?: Record<string, { version?: string; resolved?: string }>;
+  };
+  const locked = lock.packages?.['node_modules/iips-production-market-data'];
+  const installed = JSON.parse(readFileSync(installedPath, 'utf8')) as { version?: string };
+  const commit = /#([0-9a-f]{40})$/i.exec(locked?.resolved ?? '')?.[1];
+  if (!commit || !locked?.version || locked.version !== installed.version) {
+    throw new Error('Installed IPD package pin could not be verified.');
+  }
+  return commit;
+}
+
+function writeNewJson(path: string, value: unknown): void {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(path, JSON.stringify(value, null, 2), { encoding: 'utf8', flag: 'wx' });
 }
 
 async function main(): Promise<void> {
@@ -82,26 +104,42 @@ async function main(): Promise<void> {
   if (args.help) { printHelp(); process.exit(0); }
 
   const manifestPath = args.manifest as string | undefined;
-  if (!manifestPath) {
-    console.error('ERROR: --manifest <path> is required. The manifest must be the exact immutable artifact 371bf3bd... downloaded read-only from GitHub.');
+  if (typeof manifestPath !== 'string' || !isAbsolute(manifestPath)) {
+    console.error('ERROR: an explicit absolute --manifest path is required for the exact immutable artifact.');
     console.error('Run with --help for usage.');
     process.exit(2);
   }
 
-  const ownerOutput = (args.ownerOutput as string | undefined) ?? process.env.IIPS_W28_OWNER_LOCAL_OUTPUT ?? `/tmp/iips-w28-owner-local-${Date.now()}.json`;
-  const publicOutput = (args.publicOutput as string | undefined) ?? resolve(process.cwd(), 'evidence/w28-coverage-summary.json');
+  const ownerArg = args.ownerOutput as string | undefined;
+  const publicArg = args.publicOutput as string | undefined;
+  if (typeof ownerArg !== 'string' || typeof publicArg !== 'string' || !isAbsolute(ownerArg) || !isAbsolute(publicArg)) {
+    console.error('ERROR: explicit absolute --ownerOutput and --publicOutput paths are required.');
+    process.exit(2);
+  }
+  const ownerOutput = resolve(ownerArg);
+  const publicOutput = resolve(publicArg);
+  const ownerParent = dirname(ownerOutput);
+  const ownerParentExists = existsSync(ownerParent);
+  const realOwnerParent = ownerParentExists ? realpathSync(ownerParent) : '';
+  const realRepositoryRoot = realpathSync(REPOSITORY_ROOT);
+  const ownerParentFromRepo = realOwnerParent ? relative(realRepositoryRoot, realOwnerParent) : '';
+  const ownerIsInsideRepo = !realOwnerParent || ownerParentFromRepo === '' || (!ownerParentFromRepo.startsWith('..') && !isAbsolute(ownerParentFromRepo));
+  if (ownerOutput === publicOutput || ownerIsInsideRepo || existsSync(ownerOutput) || existsSync(publicOutput)) {
+    console.error('ERROR: owner output must be outside the repository; paths must differ and neither file may already exist.')
+    process.exit(2);
+  }
   const operatorPortfolioId = args.portfolioId as string | undefined;
+  let installedPackageCommit: string;
+  try { installedPackageCommit = installedIpdPackageCommit(); }
+  catch { console.error('ERROR: installed IPD package pin could not be verified.'); process.exit(2); }
 
   // 1. Load and validate registry snapshot
   let registry: ReturnType<typeof loadRegistrySnapshotFromFile>;
   try {
     registry = loadRegistrySnapshotFromFile(manifestPath);
-    console.log(`Registry snapshot: ${registry.registryVersion} (${registry.qualifiedCount} qualified, manifest ${registry.manifestCommit.slice(0, 7)}, pipeline ${registry.pipelineCommit.slice(0, 7)}, SHA ${registry.manifestSha256.slice(0, 12)}…)`);
-    if (registry.counts && typeof registry.counts.qualified === 'number') {
-      console.log(`Manifest counts: qualified=${registry.counts.qualified}, non_equity=${registry.counts.non_equity ?? 'n/a'}, no_p04=${registry.counts.no_p04 ?? 'n/a'}, invalid=${registry.counts.invalid ?? 'n/a'}`);
-    }
-  } catch (e) {
-    console.error(`ERROR loading registry snapshot from ${manifestPath}: ${(e as Error).message}`);
+    console.log(`Loaded historical registry snapshot: ${registry.qualifiedCount} qualified mappings; runtime registry equivalence is not established.`);
+  } catch {
+    console.error('ERROR loading or verifying the supplied historical registry snapshot.');
     process.exit(2);
   }
 
@@ -114,30 +152,28 @@ async function main(): Promise<void> {
   });
 
   if (captureResult.outcome !== 'CONSISTENT_CAPTURE' || !captureResult.accepted) {
-    console.error(`Capture ${captureResult.outcome}: ${captureResult.message}`);
-    console.error(`Exit ${captureResult.exitCode}. No measurement can be produced without a consistent holdings snapshot.`);
-    // Still write a blocker summary for evidence of attempt
-    const exactRef = { written: false, fileName: null as string | null, sha256: null as string | null, bytes: null as number | null };
-    const summary = buildSanitizedSummary(captureResult, {}, exactRef);
-    const blocker = {
-      schema: 'iips.w28.coverage-blocked/v1',
-      at: new Date().toISOString(),
-      registrySnapshot: { manifestCommit: registry.manifestCommit, pipelineCommit: registry.pipelineCommit, manifestSha256: registry.manifestSha256, qualifiedCount: registry.qualifiedCount, registryVersion: registry.registryVersion },
-      holdingsSource: { attempted: true, outcome: captureResult.outcome, reasonCode: captureResult.reasonCode, exitCode: captureResult.exitCode, configurationProblems: captureResult.configuration.problems },
-      measurement: null,
-      note: 'Holdings snapshot unavailable in this environment. Re-run on an authorized Windows host with IPD running and binding provisioned. See docs/integration/DHAN-W28-COVERAGE-BLOCKER-2026-11-15.md.',
-    };
+    console.error(`Capture did not produce a consistent owner-bound snapshot (${captureResult.outcome}, exit ${captureResult.exitCode}).`);
+    const blocker = buildPublicBlockerSummary({
+      generatedAt: new Date().toISOString(),
+      registry,
+      installedIpdPackageCommit: installedPackageCommit,
+      outcome: captureResult.outcome,
+      exitCode: captureResult.exitCode,
+      attemptCount: captureResult.attempts.length,
+      configurationProblemCount: captureResult.configuration.problems.length,
+    });
     try {
-      mkdirSync(dirname(publicOutput), { recursive: true });
-      writeFileSync(publicOutput, JSON.stringify({ captureSummary: summary, blocker }, null, 2), 'utf8');
-      console.error(`Wrote blocker summary to ${publicOutput}`);
-    } catch (e) { console.error(`Failed to write blocker summary: ${(e as Error).message}`); }
+      writeNewJson(publicOutput, blocker);
+      console.error('A sanitized blocker summary was created at the explicitly selected destination.');
+    } catch {
+      console.error('The blocker summary could not be written; output details were not logged.');
+    }
     process.exit(captureResult.exitCode);
   }
 
   const accepted = captureResult.accepted;
   const holdingsSnapshotRef = buildHoldingsSnapshotRef([accepted.firstView], accepted.completedAtUtc);
-  console.log(`Holdings snapshot: portfolio ${accepted.identifiedPortfolioId} revision ${accepted.firstView.revision} provenance ${accepted.firstView.provenanceDigest.slice(0, 12)}… holdings=${accepted.firstView.holdings.length} listed=${accepted.listedPortfolioCount}`);
+  console.log(`Captured one selected portfolio: ${accepted.firstView.holdings.length} positions (${accepted.firstView.holdings.filter((row) => row.active).length} active, ${accepted.firstView.holdings.filter((row) => !row.active).length} inactive); listed portfolios=${accepted.listedPortfolioCount}.`);
 
   // Capture all portfolios if needed: re-run capture for each listed portfolio when there are multiple.
   // For W-28 the requirement is to measure against ALL actual persisted holdings. If multiple portfolios
@@ -146,7 +182,6 @@ async function main(): Promise<void> {
   // If there is exactly one, we have all holdings. If the operator wants all, they can run with each id.
   const portfolioViews: G2PortfolioView[] = [accepted.firstView];
   const totalHoldings = portfolioViews.reduce((s, p) => s + p.holdings.length, 0);
-  holdingsSnapshotRef.portfolioIds.forEach(() => {});
 
   // 3. Measure coverage
   const allHoldings = portfolioViews.flatMap((pv) => pv.holdings);
@@ -155,14 +190,12 @@ async function main(): Promise<void> {
 
   console.log(`Coverage: ${summary.holdingsWithQualifiedMappings}/${summary.totalHoldings} qualified (${summary.coveragePercentage}%), ${summary.holdingsWithProposedOnly} proposed, ${summary.unresolvedHoldings} unresolved`);
   if (gaps.gaps.length > 0) {
-    console.log('Top gaps:');
-    for (const g of gaps.gaps.slice(0, 5)) console.log(`  ${g.reason}: ${g.count} (${g.percentage}%) — ${g.description}`);
+    console.log('Gap counts are based on the supplied registry snapshot; causes remain limited by its retained evidence.');
+    for (const g of gaps.gaps.slice(0, 5)) console.log(`  ${g.reason}: ${g.count} (${g.percentage}%)`);
   }
 
   // 4. Write owner-local detailed report (raw ISINs) — never commit
   const exactCaptureDoc = buildExactCaptureDocument(captureResult, {});
-  const exactBytes = JSON.stringify(exactCaptureDoc, null, 2);
-  const exactSha = sha256Hex(exactBytes);
 
   const ownerLocalDoc = {
     schema: 'iips.w28.coverage-detailed-owner-local/v1',
@@ -171,55 +204,44 @@ async function main(): Promise<void> {
     registrySnapshot: { manifestCommit: registry.manifestCommit, pipelineCommit: registry.pipelineCommit, manifestSha256: registry.manifestSha256, qualifiedCount: registry.qualifiedCount, counts: registry.counts, registryVersion: registry.registryVersion },
     holdingsSnapshotRef: { ...holdingsSnapshotRef, totalHoldings, capturedAt: accepted.completedAtUtc },
     capture: { outcome: captureResult.outcome, captureId: captureResult.captureId, attempts: captureResult.attempts.length, acceptedRevision: accepted.firstView.revision, provenanceDigest: accepted.firstView.provenanceDigest },
+    exactCapture: exactCaptureDoc,
     results, // raw ISINs
     summary,
     gaps,
   };
   const ownerLocalBytes = JSON.stringify(ownerLocalDoc, null, 2);
-  const ownerLocalSha = createHash('sha256').update(ownerLocalBytes).digest('hex');
   try {
-    mkdirSync(dirname(resolve(ownerOutput)), { recursive: true });
-    writeFileSync(resolve(ownerOutput), ownerLocalBytes, 'utf8');
-    console.log(`Owner-local detailed report: ${resolve(ownerOutput)} (SHA ${ownerLocalSha.slice(0, 12)}…, ${Buffer.byteLength(ownerLocalBytes)} bytes) — DO NOT COMMIT`);
-  } catch (e) {
-    console.error(`ERROR writing owner-local report to ${ownerOutput}: ${(e as Error).message}`);
+    writeFileSync(ownerOutput, ownerLocalBytes, { encoding: 'utf8', flag: 'wx' });
+    console.log(`Owner-local detailed report created (${Buffer.byteLength(ownerLocalBytes)} bytes); retain on the owner host.`);
+  } catch {
     process.exit(15);
   }
 
-  // 5. Write publishable sanitized summary (no raw ISINs)
-  const sanitizedResults = sanitizeForPublication(results);
-  const captureSanitizedSummary = buildSanitizedSummary(captureResult, {}, { written: true, fileName: null, sha256: exactSha, bytes: Buffer.byteLength(exactBytes) });
-  const publicDoc = {
-    schema: 'iips.w28.coverage-summary-public/v1',
-    at: new Date().toISOString(),
-    registrySnapshot: { manifestCommit: registry.manifestCommit, pipelineCommit: registry.pipelineCommit, manifestSha256: registry.manifestSha256, qualifiedCount: registry.qualifiedCount, registryVersion: registry.registryVersion },
-    holdingsSnapshotRef: { portfolioIds: holdingsSnapshotRef.portfolioIds, revisions: holdingsSnapshotRef.revisions, totalHoldings, capturedAt: accepted.completedAtUtc, provenanceDigests: holdingsSnapshotRef.provenanceDigests },
-    captureSummary: captureSanitizedSummary,
-    // Holdings and registry linkage
-    holdingsSource: { outcome: captureResult.outcome, listedPortfolioCount: captureResult.listedPortfolioCount, attempts: captureResult.attempts.length },
-    results: sanitizedResults, // masked ISINs only, isin=null
+  // 5. Write a strict allowlisted public DTO. Exact capture refs and raw details remain local.
+  const publicDoc = buildPublicCoverageSummary({
+    generatedAt: new Date().toISOString(),
+    registry,
+    installedIpdPackageCommit: installedPackageCommit,
+    captureOutcome: captureResult.outcome,
+    captureAttempts: captureResult.attempts.length,
+    listedPortfolioCount: captureResult.listedPortfolioCount ?? 0,
+    totalHoldings: summary.totalHoldings,
+    activeHoldings: summary.activeHoldings,
+    inactiveHoldings: summary.inactiveHoldings,
     summary,
     gaps,
-    privacy: { rawIsinsPublished: false, ownerLocalSha256: ownerLocalSha, ownerLocalLocation: 'LOCAL_ONLY_NOT_PUBLISHED', note: 'Per-holding results here have isin=null and maskedIsin for publication; raw ISINs are only in the owner-local report on the capturing host.' },
-    limitations: [
-      'Manifest retains only 4680 qualified + 500 sampled non-equity; 19,060 no-P04 rows not individually retained — NO_QUALIFIED_MAPPING_EVIDENCE_LIMITED used when p04/provider universes absent.',
-      'Measurement is exact ISIN+exchange+series only; no name/symbol/fuzzy/company-level matching; ambiguous stays unresolved; proposed never counts as qualified.',
-      'Holdings snapshot is read-only via IpcUserPortfolioPort (list/get/revisions/get) with bounded consistency checks; not atomicity.',
-    ],
-  };
-  const publicBytes = JSON.stringify(publicDoc, null, 2);
-  const publicSha = createHash('sha256').update(publicBytes).digest('hex');
+    results,
+  });
   try {
-    mkdirSync(dirname(resolve(publicOutput)), { recursive: true });
-    writeFileSync(resolve(publicOutput), publicBytes, 'utf8');
-    console.log(`Publishable summary: ${resolve(publicOutput)} (SHA ${publicSha.slice(0, 12)}…, ${Buffer.byteLength(publicBytes)} bytes)`);
-  } catch (e) {
-    console.error(`ERROR writing public summary to ${publicOutput}: ${(e as Error).message}`);
+    writeNewJson(publicOutput, publicDoc);
+    console.log('Allowlisted public summary created at the explicitly selected destination.');
+  } catch {
+    console.error('ERROR writing the public summary; paths and filesystem details were not logged.');
     process.exit(15);
   }
 
-  console.log(`Done. Coverage ${summary.coveragePercentage}% qualified. Owner-local SHA ${ownerLocalSha.slice(0, 16)}…, public SHA ${publicSha.slice(0, 16)}….`);
+  console.log(`Done. Qualified mapping count: ${summary.holdingsWithQualifiedMappings}/${summary.totalHoldings}.`);
   process.exit(0);
 }
 
-main().catch((e) => { console.error(`Internal error: ${(e as Error).message}\n${(e as Error).stack}`); process.exit(70); });
+main().catch(() => { console.error('Internal error. Sensitive error details and stack traces were suppressed.'); process.exit(70); });
