@@ -142,6 +142,38 @@ try {
 
     $api = Test-StlIrrApiHealth -ApiBaseUrl $ApiBaseUrl -TimeoutSeconds 30
     Add-StlCheck -Id 'irr-api-health' -Ok $api.Ok -Detail ('GET /api/health -> ' + $api.Status) -Checks $checks
+
+    # ---- API PROVENANCE (2026-12-11) -----------------------------------------------------------
+    # The identity resolution this step measures happens SERVER-SIDE, in whichever checkout the
+    # process on 8787 is running. On 2026-12-11 that process was `server/executive-transport.ts`
+    # launched from C:\tmp\iips-irr-policy-pr295 at resolver e98f5c42 - one commit BEFORE the ASK
+    # symbolVariants fix (5a2b254f) - while the scripts and evidence all came from
+    # C:\tmp\iips-review-recovered. Data was correct in every root; the CODE was not the code
+    # being edited. Four rounds were spent on install/restart/data hypotheses before the process
+    # command line was read.
+    # This records which tree is serving, so the mismatch is visible in the package rather than
+    # needing a separate investigation. It never changes the verdict: reading a process command
+    # line is best-effort and may fail by permissions, and a missing answer is not a defect.
+    $apiPid = $null
+    $apiTree = '(unknown)'
+    try {
+      $conn = Get-NetTCPConnection -State Listen -LocalPort 8787 -ErrorAction Stop | Select-Object -First 1
+      if ($null -ne $conn) {
+        $apiPid = $conn.OwningProcess
+        $proc = Get-CimInstance Win32_Process -Filter ('ProcessId=' + $apiPid) -ErrorAction Stop
+        $cmd = '' + $proc.CommandLine
+        # the working directory is not in Win32_Process.CommandLine; the loader path reveals the tree
+        $treeMatch = [regex]::Match($cmd, '([A-Za-z]:\\[^"]*?)\\frontend\\node_modules')
+        if (-not $treeMatch.Success) { $treeMatch = [regex]::Match($cmd, '([A-Za-z]:\\[^"]*?)\\server\\executive-transport\.ts') }
+        if ($treeMatch.Success) { $apiTree = $treeMatch.Groups[1].Value }
+      }
+    }
+    catch { $apiTree = '(unreadable: ' + $_.Exception.Message + ')' }
+    $apiTreeDetail = 'port 8787 served by pid=' + $(if ($null -ne $apiPid) { '' + $apiPid } else { '?' }) + ' from tree=' + $apiTree
+    if ($apiTree -ne '(unknown)' -and $apiTree -ne '' -and $IrrRoot -ne '' -and $apiTree.TrimEnd('\') -ne ($IrrRoot.TrimEnd('\'))) {
+      $apiTreeDetail = $apiTreeDetail + ' -- WARNING: this is NOT the checkout these scripts live in (' + $IrrRoot + '). Identity resolution runs in that tree, so a fix present here may be absent there.'
+    }
+    Add-StlCheck -Id 'api-serving-tree' -Ok $true -Detail $apiTreeDetail -Checks $checks
     $daemon = Test-StlPortOpen -ComputerName '127.0.0.1' -Port 8791 -TimeoutSeconds 10
     Add-StlCheck -Id 'daemon-port-8791' -Ok $daemon.Ok -Detail $daemon.Detail -Checks $checks
     # Market-data settings come from the EXISTING MANAGED STARTUP ENVIRONMENT (the process
@@ -506,6 +538,8 @@ try {
         $servedIdentityDataset = [pscustomobject]@{
           rosterVersion = $servedRosterVersion
           listingMapVersion = $servedListingMapVersion
+          apiServingPid = $apiPid
+          apiServingTree = $apiTree
           rosterLabel = $servedRosterLabel
           rosterDataClass = $servedDataClass
           issuerCount = $servedIssuerCount

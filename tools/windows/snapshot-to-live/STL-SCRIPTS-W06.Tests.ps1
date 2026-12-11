@@ -455,4 +455,30 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     # the roster alone must no longer be the only identity fact reported
     $text | Should -Match 'listingMapVersion='
   }
+
+  It 'W06-24: the package records which checkout SERVED identity resolution' {
+    # 2026-12-11: four rounds were spent on install/restart/data hypotheses while the actual cause
+    # was that port 8787 was served by server/executive-transport.ts launched from
+    # C:\tmp\iips-irr-policy-pr295 - at resolver e98f5c42, one commit BEFORE the ASK symbolVariants
+    # fix 5a2b254f - while the scripts and all evidence came from C:\tmp\iips-review-recovered.
+    # Every identity fact and every file digest agreed; the CODE was simply not the code in hand.
+    # Nothing in the packages recorded which tree was executing, so the mismatch could not be seen
+    # from the evidence and had to be found by reading a process command line by hand.
+    $w06 = Join-Path $PSScriptRoot '04-w06-quote-freshness-measure.ps1'
+    $text = [System.IO.File]::ReadAllText($w06)
+
+    $text | Should -Match "Add-StlCheck -Id 'api-serving-tree'" -Because 'provenance must be in the package'
+    $text | Should -Match 'Get-NetTCPConnection -State Listen -LocalPort 8787' -Because 'the owner of the listening socket identifies the process'
+    $text | Should -Match 'Win32_Process' -Because 'the command line reveals the tree'
+    $text | Should -Match 'frontend\\node_modules' -Because 'the loader path is what carries the checkout path'
+    $text | Should -Match 'apiServingTree' -Because 'it must be serialised into w06-observation-summary.json'
+    $text | Should -Match 'apiServingPid'
+
+    # it must WARN on a mismatch with the checkout these scripts live in ...
+    $text | Should -Match 'this is NOT the checkout these scripts live in'
+    # ... but must never fail the run on it: reading a command line is best-effort and a permission
+    # failure is not a measurement defect.
+    $text | Should -Match "api-serving-tree' -Ok \`$true" -Because 'diagnostic only, never a verdict'
+    $text | Should -Match 'unreadable: '
+  }
 }
