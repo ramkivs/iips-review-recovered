@@ -7,9 +7,12 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
+| **Revision** | **R2 (2026-12-11)** — owner review corrections C1–C4 applied; one new open item raised (`P2-1`). See §9. |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
+
+**R2 note.** Four owner corrections were applied and one further defect was found while applying them. The correction log is §9; nothing else in the plan is re-litigated.
 
 ---
 
@@ -123,14 +126,48 @@ Rationale: the composition layer is the only part where a design error is *silen
 |---|---|
 | Quote read returns `UNAVAILABLE`; position has non-null `stored.currentPrice` | `observedMarketValue` is `null`; **`storedMarketValue` unchanged and never appears as `ltp`** |
 | Batch-level failure; every position has a stored price | Every row `NOT_VALUED_UNAVAILABLE` or `OBSERVATION_MISSING`; **no row `VALUED`** |
-| Same, but a *prior successful* observation exists and is still within threshold | Row is `NOT_VALUED_STALE` with its own `asOf` and P2 presentation — **never** `VALUED` |
+| Same, but a *prior successful* observation exists **beyond** the current eligibility threshold yet **within** the permitted stale-display window | Row is `NOT_VALUED_STALE` — **never** `VALUED`; `observedMarketValue` is `null`; the row contributes nothing to any total |
 | Assert `stored.currentPrice` never appears in any `observation` object | Structural assertion over the whole envelope |
 
 **Existing coverage to extend, not duplicate:** `positionValuation.test.ts:227` already proves `OBSERVATION_MISSING` keeps the stored value as a revision fact. The new tests add the *failure-path* and *envelope-wide* assertions.
 
+#### 2.1.1 Exact age semantics for the stale case (corrected 2026-12-11)
+
+The earlier wording — "still within threshold" — was ambiguous and would have produced a test that proves the opposite of what it intends. The three IPD states are disjoint and the boundaries are exact (`freshness_evaluator.js:9-60`):
+
+| Condition | Age | IPD verdict | `eligibleForUse` | IRR status |
+|---|---|---|---|---|
+| Fresh / current | `age ≤ 900 s` | `GOOD` | `true` | `VALUED` — the **only** state that may be valued |
+| Beyond current eligibility, within the stale-display window | `900 s < age ≤ 1800 s` | `STALE` | `false` | `NOT_VALUED_STALE` — P2, last observed, excluded from every total |
+| Beyond the stale-display window | `age > 1800 s` | `UNAVAILABLE` | `false` | `NOT_VALUED_UNAVAILABLE` — P3, **no value at all** |
+
+The test must therefore construct an observation at **`900 s < age ≤ 1800 s`** — *past* the D01 900 s threshold and *inside* the 1800 s (2× threshold) stale window. Constructing it at `age ≤ 900 s` would produce `GOOD`, and the assertion would silently test the `VALUED` path while claiming to test the stale one.
+
+**What the test asserts:** the row's `status` is `NOT_VALUED_STALE`; `observedMarketValue` is `null`; the row is absent from `observedMarketValueTotal` and from every per-currency total; and `observation.asOf`, *if present*, equals the original observation instant and never the read instant.
+
+#### 2.1.2 A defect found in the accepted design while specifying this test
+
+**`positionValuation.ts:341` discards the observation on a STALE verdict.** The stale branch pushes `observation: null` alongside `observedMarketValue: null`:
+
+```ts
+entries.push({ ...base, securityId, status, observedMarketValue: null, currency: null, observation: null, ... });
+```
+
+Design §7.2 states that P2 "is renderable **today**, with no methodology change" because "`observation.asOf` is already carried on the row". **For `NOT_VALUED_STALE` rows that is not true.** The quote *was* read and its `asOf` *was* available at `:267` — it is discarded one branch later. So the "carries its own `asOf`" half of §7.2's P2 cannot be satisfied from the current engine output.
+
+This is recorded as an **open item, not resolved here** (`P2-1`, §5.3). It does not block the status half of the test above, which is testable now. It does block any P2 *rendering* and the `asOf` assertion. Three options are on the table and the owner must choose:
+
+| Option | Change | Cost | Consequence |
+|---|---|---|---|
+| **P2-1(a)** | `positionValuation.ts` carries the observation on `NOT_VALUED_STALE` (status unchanged, no valuation) | ~20 lines + 2 tests | Directly contradicts this plan's §6.4 "byte-identical" criterion; requires owner approval to touch the W13 engine |
+| **P2-1(b)** | The view composes P2 from the reader layer, which retains the observation it just read | 0.5 d, no engine change | Two sources for one row's provenance; the view must prove the retained observation is the same one the verdict was computed from |
+| **P2-1(c)** | Defer P2 to a later increment; increment 1 asserts only that a STALE row is never `VALUED` and never summed | 0 d | Post-close screen has no value column until the deferring increment; S12 unsatisfied until then |
+
+**Recommendation is deliberately withheld** — this touches an accepted design statement and the W13 engine boundary, both of which are owner territory.
+
 **Completion criteria:** the four tests pass; a mutation (temporarily making the view read `stored.currentPrice` on failure) causes at least one to fail — proving the test has teeth.
 
-**Effort:** 1 d. **Dependency:** Unit 1 (for the batch-failure variant).
+**Effort:** 1 d. **Dependency:** Unit 1 (for the batch-failure variant). The `asOf` assertion is additionally dependent on `P2-1`.
 
 **Why this is second:** it is the single highest-consequence failure mode identified across eight review cycles. A stored broker price silently promoted to a market observation is the one bug that would make the whole screen dishonest.
 
@@ -156,21 +193,56 @@ Rationale: the composition layer is the only part where a design error is *silen
 
 ### Unit 4 — The view (`portfolioValuationView.ts`)
 
-**Test first.** This is where A15–A19 and the three-dimension split land.
+**This unit is split, because it was not unblocked as a whole.** The earlier version of this plan listed a restricted first slice containing "Unit 4" *and* described the slice as "blocked on nothing" (§7) — while this unit's own dependency line said `DUV-2` blocked it. Both statements cannot be true. The resolution is that **most of Unit 4 does not need `DUV-2` at all**, and the part that does is separable.
+
+`DUV-2` decides **which source may supply `exchangeSegment`** — i.e. whether rung 2 (the stored holding row) may exist. It does not decide the envelope shape, the `exchangeSource` vocabulary, the per-row label, the aggregate, or the three-dimension projection. Those are properties of the ladder *structure* and can be built and tested with **governed data alone**: every row rung 1, `UNRESOLVED` for the rest.
+
+#### Unit 4a — Unblocked: shape, ladder-rung-1, projection
+
+Testable **now**, with no owner decision.
 
 | Test | Expected outcome |
 |---|---|
 | 3-holding fixture: valued / stale / unresolved | Envelope matches §4.3; three dimensions populated independently (§12) |
-| Exchange ladder: rung 1, rung 2, unresolved | `exchangeSource` per row; `rowsByExchangeSource` aggregate present **and sums to the row count** |
+| Exchange ladder rung 1 only | Every row carries `exchangeSource: 'GOVERNED_LISTING'`; `rowsByExchangeSource` present **and sums to the row count** |
+| Exchange ladder unresolved | A holding with no governed listing is `exchangeSource: 'UNRESOLVED'` and `IDENTITY_UNRESOLVED`; **no market-data call made** |
 | C5: no code path drops `exchangeSource` | Structural assertion over all rows |
+| No default segment literal | Assert `'NSE_EQ'`/`'BSE_EQ'` never appears as a fallback — grep-style assertion over the source |
 | Partial total: `unvaluedActive > 0` | `observedTotalIsPartial: true`, count stated numerically |
-| Mixed currency | single total `null`; `observedShareOfValuedPct` all `null` (DUV-12) |
-| Aggregate reconciles with visible rows | Sum of rounded per-row values equals the total (DUV-13) |
 | **A17 invariants** (Appendix C) | Every active holding appears exactly once; `NOT_REQUIRED` ⟺ unresolved/inactive; `NOT_ATTEMPTED` ⟹ `NOT_VALUED_UNKNOWN` |
+| `holdingKey` collision fallback (Q4) | Two lots of one security produce two entries with distinct keys; uniqueness asserted, not assumed |
+| **DUV-13 guard (cheap):** the view does not re-round | The view passes through per-row `round2` values unchanged; total equals the sum of visible rows |
 
-**Completion criteria:** all seven pass; the Appendix C cross-tabulation is asserted as a table, not spot-checked.
+**Completion criteria for 4a:** all nine pass. No `DUV-2`, no `DUV-11`. The view is constructible from a fixed synthetic portfolio supplied directly in the test.
 
-**Effort:** 2–3 d. **Dependency:** Units 1–3, **and `DUV-2` + `DUV-11` decided** (§5).
+#### Unit 4b — Blocked on `DUV-2`: the rung-2 branch
+
+Not written until `DUV-2` is answered. It exists so the deferred work is visible rather than assumed.
+
+| Test | Expected outcome |
+|---|---|
+| Rung 2: no governed listing, stored row carries `exchange` | `exchangeSource: 'STORED_HOLDING_ROW'`, `authoritative: false`; the row is quoted |
+| Rung 1 wins over rung 2 | When both exist, `GOVERNED_LISTING` — rung 2 is never consulted |
+| Containment C1–C5 enforced by test | §5.2.1 prohibitions; a rung-2 segment never reaches governed identity evidence |
+| Withdrawal trigger | If any of C1–C5 cannot be enforced by test, rung 2 is withdrawn and `DUV-2` becomes "(a) governed only" |
+
+**If `DUV-2` = (a)**, 4b does not exist and the screen shows 1 of 65 valued. That is the honest outcome and 4a still ships.
+
+#### Deferred out of increment 1: `DUV-12` and `DUV-13`
+
+Corrected — the earlier version required "all seven" tests including two whose decisions this plan itself said affect later increments. Three separate things were conflated; they are now separated:
+
+| Item | Status | Where it belongs |
+|---|---|---|
+| **Mixed-currency single total is `null`** | **Already implemented and tested** — `positionValuation.ts:381`, `positionValuation.test.ts:336-355` | Nothing to do. Not a Unit 4 test. |
+| **`DUV-13` aggregate-from-rounded-rows** | **Already implemented and tested** — `:369-374` sums per-row `observedMarketValue`, each already `round2`; asserted at `:301-325` | The engine satisfies it. Only the cheap view no-re-round guard above remains, and it needs no decision. |
+| **`DUV-12` mixed-currency *weights*** (`observedShareOfValuedPct`) | **Blocked** — the field does not exist yet and its shape depends on `DUV-12` (a)/(b)/(c) | **Later increment**, wherever weights are introduced. Not in the 4a criteria. |
+
+So `DUV-12` does not block increment 1 — but only because the weights it governs are not built in increment 1. If a later increment adds weights, `DUV-12` blocks *that* increment.
+
+**Effort:** 4a **1.5–2 d**; 4b **0.5–1 d** once `DUV-2` is answered. **Dependency:** 4a on Units 1–3 and nothing else; 4b on `DUV-2`.
+
+**`DUV-11` is no longer a Unit 4 dependency either** — it concerns how the *screen* picks a portfolio id, which is a route/UI concern (Unit 6 and later), not how the view renders a portfolio it is handed. It was wrongly attached to the view.
 
 ---
 
@@ -218,12 +290,28 @@ Rationale: the composition layer is the only part where a design error is *silen
 
 | Deliverable | Detail |
 |---|---|
-| A documented read-only procedure | Uses the new route against `DHAN_PORTFOLIO` at its current revision |
+| A documented **non-mutating** procedure | Uses the new route against `DHAN_PORTFOLIO` at its current revision. **Read-only with respect to the portfolio; the market-data side still spends** — see the qualification below |
 | The four counters recorded per read | `identitiesAttempted`, `identitiesServed`, `identitiesRefused`, `identitiesNotAttempted` (A16) |
 | A results template | Satisfies §8.6's evidence requirement so the run produces a citable note |
 | **No acceptance claim** | The plan states, and the template repeats, that a screen read is not acceptance evidence (`DUV-9`) |
 
-**Completion criteria:** the owner can execute the procedure and file a note without engineer involvement. Q3 stays open until they do.
+#### 7.1 "Read-only" is not the same as "free" — mandatory wording (corrected 2026-12-11)
+
+The earlier version called this a **read-only procedure** and said nothing else. That word would mislead an operator into treating the run as spend-free.
+
+| Dimension | Is the procedure read-only? | Evidence |
+|---|---|---|
+| **Portfolio state** | **Yes.** No write, no revision change, no mutation of `DHAN_PORTFOLIO` | The route is a valuation read bound to a captured revision; no write path exists in Units 3–6 |
+| **Market data** | **No.** A read can dispatch quote requests and consume vendor budget | §8.1: one vendor budget token per identity per quote dispatch (`tryAcquire`, `dhan_operational_controls.js:334`). Out of the 900 s D01 window, a full-price read of 65 identities costs **65 vendor budget tokens** and **130 IPD HTTP calls** |
+| **Freshness requests** | **No vendor cost**, but not zero cost | Cache-peek only — no `tryAcquire`, §13 Q2 resolved. Still 1 IPD HTTP call per identity |
+
+**The procedure document and the results template must both state, above the first instruction:**
+
+> This procedure makes **no portfolio mutations**. It does **not** avoid market-data spend: each run may dispatch vendor quote requests, up to one vendor budget token per identity, and may be refused once the limiter or the vendor constrains the run. A run inside IPD's 900 s window for an identity costs zero vendor tokens for that identity; a run outside it costs one. **Do not run this procedure to "check something quickly" without accounting for the spend.**
+
+**Why this matters operationally, not pedantically:** the accepted W06 record shows the vendor refusing a large share of identities well below IPD's own limiter — the first refusal at contact 29 of 65 (§8.1, Q1). A procedure described as "read-only" invites repeated casual execution, which is exactly the pattern that would make a later measurement run *worse* and confound Q3. The procedure must also state that **repeat runs within the 900 s window are not free from the user's point of view either** — they return the same `asOf`, so a second run "to confirm" confirms nothing and cannot be used as independent evidence.
+
+**Completion criteria:** the owner can execute the procedure and file a note without engineer involvement; the note records the four counters **and the vendor-spend qualifier above**. Q3 stays open until they do.
 
 **Effort:** 0.5 d. **Dependency:** Unit 6.
 
@@ -237,13 +325,16 @@ Rationale: the composition layer is the only part where a design error is *silen
 | `frontend/server/investment/positionValuation.test.ts` | **Extend** — B9a failure-path tests | 2 |
 | `frontend/server/investment/portfolioValuationReaders.ts` | **New** | 3 |
 | `frontend/server/investment/portfolioValuationReaders.test.ts` | **New** | 3 |
-| `frontend/server/investment/portfolioValuationView.ts` | **New** | 4 |
-| `frontend/server/investment/portfolioValuationView.test.ts` | **New** | 4 |
+| `frontend/server/investment/portfolioValuationView.ts` | **New** — shape + rung 1 | 4a |
+| `frontend/server/investment/portfolioValuationView.test.ts` | **New** — shape + rung 1 | 4a |
+| — same two files — | **Extend** — rung 2 branch | **4b**, only if `DUV-2` ≠ (a) |
 | `frontend/server/investment/portfolioValuationContamination.test.ts` | **New** — B9b/B9c | 5 |
 | `frontend/server/investment/portfolioValuationTransport.ts` | **New** | 6 |
 | `frontend/server/investment/portfolioValuationTransport.test.ts` | **New** | 6 |
 | `frontend/server/executive-transport.ts` | **Modify** — one mount, exact path | 6 |
 | `docs/snapshot-to-live-runbooks/…` | **New** — Phase 4 procedure | 7 |
+
+**Possibly changed, owner decision only:** `positionValuation.ts` is on this list **solely** under `P2-1(a)` (§5.3). Absent that decision it is unchanged.
 
 **Unchanged, deliberately:** `positionValuation.ts`, `quoteConsumptionBoundary.ts`, `dhanFreshnessRoutes.ts`, `dhanRevisionCoverage.ts`, `w20MonetaryCoverageGate.ts`, `w13W06IdentityHandoff.ts`, and every W06/W12/W13/W20 record. The design's §16 non-goals hold.
 
@@ -269,15 +360,19 @@ Rationale: the composition layer is the only part where a design error is *silen
 
 ## 5. Dependencies and owner decisions
 
-### 5.1 Blocking this increment
+### 5.1 Decisions that block something — and exactly what
 
-| ID | Question | Blocks | Consequence of deferring |
-|---|---|---|---|
-| **DUV-2** | May the stored holding row supply `exchangeSegment` (`STORED_HOLDING_ROW`, non-authoritative)? | Unit 4 | With "governed only", the screen shows 1 of 65 valued. Must be decided **before** the ladder is coded, and the five containment prohibitions (§5.2.1) enforced by test |
-| **DUV-11** | How is the default portfolio selected? | Unit 4 | A1 has no entry point |
-| **DUV-3** | `POST` or `GET` for a read that spends? | Unit 6 | Route shape undecided |
+Corrected. The previous version listed `DUV-2` and `DUV-11` as blocking "Unit 4" wholesale, which is what made §7's "blocked on nothing" claim false.
 
-`DUV-1` (where the screen lives), `DUV-4` (cost basis), `DUV-5` (sector), `DUV-6` (weights), `DUV-12`, `DUV-13` affect **later** increments and do not block this one.
+| ID | Question | Blocks **precisely** | Does **not** block | Consequence of deferring |
+|---|---|---|---|---|
+| **DUV-2** | May the stored holding row supply `exchangeSegment` (`STORED_HOLDING_ROW`, non-authoritative)? | **Unit 4b only** — the rung-2 branch and its five containment prohibitions (§5.2.1) | Unit 4a: envelope shape, ladder rung 1, `UNRESOLVED`, `exchangeSource` vocabulary, `rowsByExchangeSource`, the projection, `holdingKey` | With "governed only", the screen shows 1 of 65 valued. Must be decided before rung 2 is coded |
+| **DUV-11** | How is the default portfolio selected? | **Unit 6 and the screen** — anything that must choose a portfolio id | Unit 4a *and* 4b: the view renders whatever portfolio it is handed | A1 has no entry point; the view is still correct |
+| **DUV-3** | `POST` or `GET` for a read that spends? | **Unit 6** — the route verb | Nothing else | Route shape undecided; no view or reader work affected |
+
+`DUV-1` (where the screen lives), `DUV-4` (cost basis), `DUV-5` (sector), `DUV-6` (weights) affect **later** increments and do not block this one. `DUV-12` and `DUV-13` are addressed in §2 Unit 4: the parts the engine already implements are done and tested, and `DUV-12`'s weights are not built in this increment — so it does not block it, and it *would* block whichever increment adds weights.
+
+**Nothing in Units 1, 2, 3 or 4a is blocked by any owner decision.** That is the specific claim §7 relies on.
 
 ### 5.2 Carried open, unchanged ownership
 
@@ -288,7 +383,19 @@ Rationale: the composition layer is the only part where a design error is *silen
 | **Q4** | Stable per-holding identifier | IPD | Only if IPD exposes one; `holdingKey` collision fallback stands until then |
 | **Q7** | Does the vendor count a batch as 1 contact or *n*? | Post-array-route measurement | Cannot be established before such a route exists |
 
-**Q4 has a concrete consequence for increment 1:** `holdingKey` (§4.3.2) needs the ordinal disambiguator fallback because two lots can collide. Unit 4 must implement and test that fallback, not assume uniqueness.
+**Q4 has a concrete consequence for increment 1:** `holdingKey` (§4.3.2) needs the ordinal disambiguator fallback because two lots can collide. Unit 4a must implement and test that fallback, not assume uniqueness.
+
+### 5.3 New open item found while specifying Unit 2 — `P2-1`
+
+Not a design change and not resolved here; recorded so it is not discovered mid-implementation.
+
+| Field | Value |
+|---|---|
+| **Item** | **P2-1 — a STALE row cannot currently carry its own `asOf`** |
+| **Evidence** | `positionValuation.ts:341` pushes `observation: null` on the `NOT_VALUED_STALE` branch, discarding a quote the reader had already returned at `:267`. Design §7.2 states P2 is renderable today because "`observation.asOf` is already carried on the row" — true for `VALUED`, **false for `NOT_VALUED_STALE`** |
+| **Impact** | Blocks the `asOf` half of P2 and any P2 rendering. Does **not** block the status half of the Unit 2 stale test, which asserts the row is not `VALUED` |
+| **Options** | (a) execute the change in `positionValuation.ts` — touches the W13 engine and breaks §6.4's byte-identical criterion; (b) compose P2 in the view from a retained reader observation; (c) defer P2 |
+| **Owner** | Owner — touches an accepted design statement and the W13 engine boundary. Recommendation withheld deliberately |
 
 ---
 
@@ -296,35 +403,40 @@ Rationale: the composition layer is the only part where a design error is *silen
 
 Increment 1 is complete when **all** of the following hold:
 
-1. **Units 1–6 tests pass**, and each unit's completion criteria (§2) are met.
+1. **Units 1–6 tests pass**, and each unit's completion criteria (§2) are met. Where a unit is split, its unblocked half must pass and its blocked half must be **absent rather than stubbed**.
 2. **`npm run typecheck`, `npm test`, `npm run build` and the browser-bundle verifier pass.** No new W18 failure, because no route is registered in `App.tsx` in this increment.
 3. **A mutation check is recorded** for B9a and B9c: deliberately breaking the guard makes the corresponding test fail. A test that cannot fail is not evidence.
-4. **No production file outside the listed set is modified.** Specifically `positionValuation.ts` and `quoteConsumptionBoundary.ts` are byte-identical to the baseline.
+4. **No production file outside the listed set is modified.** Specifically `positionValuation.ts` and `quoteConsumptionBoundary.ts` are byte-identical to the baseline — **unless `P2-1(a)` is chosen**, which is the only circumstance in which this criterion is amended, and then only by owner decision.
 5. **The route serves a correct envelope for a synthetic 3-holding portfolio with zero vendor calls.**
 6. **The secret-scan test passes** — no token, daemon URL, trace id or raw payload in the response body.
 7. **B-group cases (B2/B3/B8) are recorded as deferred with the reason** (§1.3), not silently skipped.
+8. **`DUV-12`'s weights are absent, not stubbed** — no `observedShareOfValuedPct` field is emitted in increment 1, so no undecided shape is pre-committed.
 
 ---
 
 ## 7. Recommended first increment
 
-**Recommendation: Units 1, 2 and 4a-b, in that order — not the whole of increment 1.**
+**Recommendation: Units 1, 2 and 4a, in that order — not the whole of increment 1.**
 
 Concretely, the first thing to build is:
 
 1. **Unit 1** — ring-retention helper (0.5 d).
 2. **Unit 2** — B9a no-fabrication tests (1 d).
-3. **Unit 4, restricted** — the view for a *fixed synthetic* portfolio: identity tuple, exchange ladder with the `exchangeSource` label, and the three-dimension projection. No route, no readers, no UI (2 d).
+3. **Unit 4a** — the view for a *fixed synthetic* portfolio: envelope shape, exchange ladder **rung 1 and `UNRESOLVED` only**, `exchangeSource` labelling and aggregation, and the three-dimension projection. No rung 2, no route, no readers, no UI (1.5–2 d).
 
-**Then stop and demonstrate.** That is roughly **3.5 days** and it delivers the three properties that cannot be recovered from later:
+**Then stop and demonstrate.** That is roughly **3–3.5 days** and it delivers three properties that cannot be recovered from later:
 
 - **A ring observation that is provably intact** — without it, every later "no dispatch occurred" claim is unsound.
 - **Proof that a stored broker price can never become a market observation** — the highest-consequence failure identified in the design, tested with a mutation check that demonstrates the test has teeth.
 - **The envelope shape, with `exchangeSource` and the three dimensions** — the two things eight review cycles converged on, validated before anything is built on top.
 
+**This slice is unblocked, and that is now a precise claim.** It was previously false: it included "Unit 4" while `DUV-2` was listed as blocking Unit 4. It is true because rung 2 is now separated into Unit 4b. With `DUV-2` unanswered, every row is rung 1 or `UNRESOLVED` — which is a complete, testable ladder state, not a degraded one, and it is the state the code will be in if `DUV-2` resolves to "(a) governed only".
+
+**What it does not need:** `DUV-2`, `DUV-11`, `DUV-3`, `DUV-12`, `DUV-13`, or any decision on `P2-1`.
+
 **What completing it delivers:** a demonstrated, tested server-side contract that the screen can be built against with confidence, and a decision record proving the two riskiest design properties hold. It does not deliver a screen, and does not claim coverage or acceptance.
 
-**Why not the full increment:** Units 3 and 5–6 depend on `DUV-2`, `DUV-11` and `DUV-3`. Building the composition layer before those are answered risks rework in the one place where a wrong shape is expensive to unpick. The first increment produces a decision-ready artifact at low cost while those are resolved.
+**Why not the full increment:** Unit 4b depends on `DUV-2`; Unit 6 depends on `DUV-3` and `DUV-11`. Building rung 2 or the route before those are answered risks rework in the one place where a wrong shape is expensive to unpick. The first increment produces a decision-ready artifact at low cost while those are resolved.
 
 ---
 
@@ -333,13 +445,39 @@ Concretely, the first thing to build is:
 | Unit | Effort | Blocked by |
 |---|---|---|
 | 1 — Ring retention | 0.5 d | — |
-| 2 — B9a | 1 d | Unit 1 |
+| 2 — B9a | 1 d | Unit 1 (status half unblocked; `asOf` half needs `P2-1`) |
 | 3 — Readers | 1–1.5 d | Units 1–2 |
-| 4 — View | 2–3 d | `DUV-2`, `DUV-11` |
-| 5 — B9b/B9c | 1.5–2 d | Units 1, 4 |
-| 6 — Route | 1 d | `DUV-3` |
+| 4a — View, shape + rung 1 | 1.5–2 d | Units 1–3 |
+| 4b — View, rung 2 | 0.5–1 d | `DUV-2` |
+| 5 — B9b/B9c | 1.5–2 d | Units 1, 4a |
+| 6 — Route | 1 d | `DUV-3`, `DUV-11` |
 | 7 — Phase 4 prep | 0.5 d | Unit 6 |
-| **Total increment 1** | **8–10 d** | |
-| **Recommended first slice** (1 + 2 + 4a-b) | **3.5 d** | Units 1, 2 unblocked |
+| **Total increment 1** (with 4b) | **8–10.5 d** | |
+| **Recommended first slice** (1 + 2 + 4a) | **3–3.5 d** | **nothing** |
 
 Estimates are for one engineer familiar with the repository, and exclude review.
+
+---
+
+## 9. Correction log
+
+### 9.1 Owner review corrections (R1 → R2)
+
+| # | Correction | What changed | Where |
+|---|---|---|---|
+| **C1** | The recommended first slice was not demonstrably unblocked — it contained "Unit 4" while `DUV-2` was listed as blocking Unit 4 | **Unit 4 split.** 4a (shape, ladder rung 1, `UNRESOLVED`, projection, `holdingKey` fallback) needs no decision; 4b (rung 2, `STORED_HOLDING_ROW`, containment C1–C5) is blocked on `DUV-2`. `DUV-11` was also detached from the view — it governs how a *screen* picks a portfolio id, not how the view renders one. The first slice is now 1 + 2 + 4a and the "blocked on nothing" claim is itemised in §5.1 | §2 Unit 4, §5.1, §7, §8 |
+| **C2** | `DUV-12`/`DUV-13` were deferred in §5 but required by Unit 4's "all seven" criteria | **Three things separated that had been conflated.** Mixed-currency `null` total is already implemented and tested (`:381`, `:336-355`); `DUV-13`'s aggregate-from-rounded-rows is already implemented and tested (`:369-374`, `:301-325`); only `DUV-12`'s *weights* are genuinely undecided and they are **not built in increment 1**. 4a asserts the engine is not re-rounded by the view. A new acceptance criterion requires the weight field to be absent, not stubbed | §2 Unit 4, §6.8 |
+| **C3** | B9a's stale test was ambiguous — "still within threshold" could mean still eligible | **Exact age semantics stated.** The test must construct `900 s < age ≤ 1800 s` (`freshness_evaluator.js:9-60`): past the D01 threshold, inside the 2× stale window. `age ≤ 900 s` would be `GOOD` and would silently test the `VALUED` path. The three states and their exact boundaries are tabulated, and the assertion is on `status`, `observedMarketValue: null`, and exclusion from totals | §2.1.1 |
+| **C4** | "Read-only procedure" for Phase 4 omitted the vendor-budget consequence | **Qualified per dimension** — portfolio state: read-only; market data: **spends**, up to one vendor budget token per identity, 65/130 at N=65; freshness: no token but 1 HTTP call each. Mandatory wording for the procedure document and template. Added the operational reason: "read-only" invites repeated casual runs, which would degrade a later measurement and confound Q3; and repeat runs inside 900 s are not independent evidence | §7.1 |
+
+### 9.2 Raised in R2 (not an owner correction)
+
+| # | Item | Status | Where |
+|---|---|---|---|
+| **P2-1** | `positionValuation.ts:341` discards the observation on a `NOT_VALUED_STALE` verdict, so a stale row cannot carry its own `asOf` — contradicting design §7.2's claim that P2 is renderable today with no change | **Open, owner decision.** Three options tabled, no recommendation given. Touches the W13 engine and an accepted design statement | §5.3 |
+
+### 9.3 Effect on the recommendation
+
+**Unchanged in substance, narrower in scope.** The first slice is **Units 1, 2 and 4a — 3–3.5 days** (previously stated as 3.5 d including a Unit 4 that was, in fact, partly blocked). Nothing in it requires an owner decision. The full increment remains 8–10.5 d with 4b included.
+
+No decision was resolved by this correction pass. `DUV-2`, `DUV-3`, `DUV-11` remain open, `DUV-12` remains open, and `P2-1` is newly open.
