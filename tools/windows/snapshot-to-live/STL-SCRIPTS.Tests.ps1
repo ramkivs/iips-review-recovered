@@ -980,7 +980,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     # it must not regress to publishing the bare Detail again
     $text | Should -Not -Match "ui-port' -Ok \`$ui\.Ok -Detail \`$ui\.Detail"
     # -UiBaseUrl must still drive the port, or the override would be ignored
-    $text | Should -Match "if \(\`$UiBaseUrl -match ':\(\\\\d\+\)'\) \{ \`$uiPort = \[int\]\`$Matches\[1\] \}"
+    $text | Should -Match "if \(\`$UiBaseUrl -match ':\(\\d\+\)'\) \{ \`$uiPort = \[int\]\`$Matches\[1\] \}"
   }
 
   It '12-w17: the browser checklist is read BEFORE it is written and survives re-runs' {
@@ -1023,7 +1023,7 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     $text | Should -Match 'api-detail\.json' -Because 'attribution comes from the captured API body, not from the operator note'
 
     # badge-ported is advisory too, and must say so rather than silently pass
-    $text | Should -Match "browser-badge-ported' -Ok \(\`$badgeInApi -or \\$true\)" -Because 'advisory means it records but does not block'
+    $text | Should -Match "browser-badge-ported' -Ok \(\`$badgeInApi -or \$true\)" -Because 'advisory means it records but does not block'
     $text | Should -Match 'ADVISORY'
 
     # w13-actual-coverage-known must no longer be an unconditional pass
