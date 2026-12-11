@@ -17,8 +17,9 @@
  * THE CONTRACT PRESERVED HERE
  *   - The pinned IPD Dhan adapter currently supports daily (`1D`) history only; intraday is not implemented.
  *   - The date range is INCLUSIVE on both ends, exactly as IPD computes it.
- *   - The maximum window is IPD's 1,825 days. The range is validated in the browser as a
- *     UX affordance; IPD re-validates and remains the authority.
+ *   - 1,825 inclusive calendar days is a local per-request cap for the Dhan/IPD path only.
+ *     It is not a measured vendor limit, historical depth, or a coverage guarantee. IPD
+ *     re-validates its request; EquiCore has no cap asserted here.
  *
  * THE EMPTY CASE
  *   A returned series with zero candles is a VALID, EXPLICIT outcome: IPD distinguishes "no
@@ -61,8 +62,8 @@ export { buildDhanHistoricalRequest, exchangeSegmentFor };
 const INTERVALS = ['1D'] as const;
 type Interval = (typeof INTERVALS)[number];
 
-/** IPD's maximum historical window, in days. */
-const MAX_WINDOW_DAYS = 1825;
+/** Local Dhan/IPD per-request cap, in inclusive calendar days; not vendor qualification. */
+const DHAN_LOCAL_MAX_WINDOW_DAYS = 1825;
 
 const FAILURE_LABEL: Record<DhanMarketDataFailureKind, string> = {
   request: 'Request rejected',
@@ -90,17 +91,14 @@ const EQUICORE_BAR_COLUMNS: readonly Column<EquiCoreBarDto>[] = [
 ];
 
 /**
- * Validates the requested range with IPD's inclusive semantics, calendar validity, and
- * maximum window.
- *
- * This is a UX affordance, not a re-implementation of IPD's validation: it exists so an
- * invalid range is reported before the request leaves the browser. IPD remains the
- * authority and re-validates the same rules server-side.
+ * Validates ISO calendar validity and inclusive span without imposing a source maximum.
+ * The Dhan-only local cap is applied by validateHistoricalRange; EquiCore shares only these
+ * basic date checks. Server-side validation remains authoritative for each source.
  */
-export function validateHistoricalRange(fromDate: string, toDate: string): string | null {
+function validateCalendarDateRange(fromDate: string, toDate: string): { error: string | null; spanDays: number | null } {
   const isoDate = /^\d{4}-\d{2}-\d{2}$/;
   if (!isoDate.test(fromDate) || !isoDate.test(toDate)) {
-    return 'Both dates must be ISO calendar dates (YYYY-MM-DD).';
+    return { error: 'Both dates must be ISO calendar dates (YYYY-MM-DD).', spanDays: null };
   }
   const fromMs = Date.parse(`${fromDate}T00:00:00.000Z`);
   const toMs = Date.parse(`${toDate}T00:00:00.000Z`);
@@ -110,23 +108,29 @@ export function validateHistoricalRange(fromDate: string, toDate: string): strin
     new Date(fromMs).toISOString().slice(0, 10) !== fromDate ||
     new Date(toMs).toISOString().slice(0, 10) !== toDate
   ) {
-    return 'Both dates must be valid calendar dates.';
+    return { error: 'Both dates must be valid calendar dates.', spanDays: null };
   }
   if (fromMs > toMs) {
-    return 'The start date must not be after the end date.';
+    return { error: 'The start date must not be after the end date.', spanDays: null };
   }
-  const spanDays = Math.round((toMs - fromMs) / 86_400_000) + 1;
-  if (spanDays > MAX_WINDOW_DAYS) {
-    return `The requested window of ${spanDays} days exceeds the maximum of ${MAX_WINDOW_DAYS} days.`;
+  return { error: null, spanDays: Math.round((toMs - fromMs) / 86_400_000) + 1 };
+}
+
+/** Dhan-only UX cap. IPD remains authoritative and EquiCore does not inherit it. */
+export function validateHistoricalRange(fromDate: string, toDate: string): string | null {
+  const range = validateCalendarDateRange(fromDate, toDate);
+  if (range.error !== null) return range.error;
+  if (range.spanDays! > DHAN_LOCAL_MAX_WINDOW_DAYS) {
+    return `The requested window of ${range.spanDays} inclusive calendar days exceeds the maximum local Dhan/IPD per-request cap of ${DHAN_LOCAL_MAX_WINDOW_DAYS} days.`;
   }
   return null;
 }
 
 function summarizeAssessment(value: DhanHistoricalDto['dailyFreshness'] | undefined): string {
-  if (!value) return 'unknown (assessment not supplied)';
-  if (value.state !== 'PRESENT') return `${value.state.toLowerCase()} (value unavailable)`;
-  try { return `${value.state.toLowerCase()}: ${JSON.stringify(value.value)}`; }
-  catch { return `${value.state.toLowerCase()} (unserializable assessment)`; }
+  if (!value) return 'UNKNOWN (assessment not supplied)';
+  if (value.state !== 'PRESENT') return `${value.state} (value unavailable)`;
+  try { return `${value.state}: ${JSON.stringify(value.value)}`; }
+  catch { return `${value.state} (unserializable assessment)`; }
 }
 
 const CANDLE_COLUMNS: readonly Column<DhanHistoricalDto['candles'][number]>[] = [
@@ -197,16 +201,7 @@ export function DhanHistorical() {
     const trimmedTo = toDate.trim();
     const rangeProblem = source === 'DHAN_D02_OHLCV'
       ? validateHistoricalRange(trimmedFrom, trimmedTo)
-      : (() => {
-          const iso = /^\d{4}-\d{2}-\d{2}$/;
-          if (!iso.test(trimmedFrom) || !iso.test(trimmedTo)) {
-            return 'Both dates must be ISO calendar dates (YYYY-MM-DD).';
-          }
-          if (Date.parse(`${trimmedFrom}T00:00:00.000Z`) > Date.parse(`${trimmedTo}T00:00:00.000Z`)) {
-            return 'The start date must not be after the end date.';
-          }
-          return null;
-        })();
+      : validateCalendarDateRange(trimmedFrom, trimmedTo).error;
     setRangeError(rangeProblem);
     if (rangeProblem !== null) {
       // An invalid range never leaves the browser.
@@ -345,10 +340,11 @@ export function DhanHistorical() {
     <section data-testid="dhan-historical-surface">
       <h1 style={{ fontSize: 22, margin: 0 }}>DHAN Historical Data</h1>
       <p style={{ color: 'var(--color-ink-secondary)', fontSize: 13, margin: '6px 0 0' }}>
-        Historical OHLCV is read from the IPD market-data service, which normalizes the
-        provider payload into canonical candles. The date range is inclusive on both ends and
-        spans at most {MAX_WINDOW_DAYS} days. Select a qualified instrument from search so
-        company id, canonical security id, and exchange segment match D01 quotes identically.
+        Historical OHLCV is read from the explicitly selected source; Dhan/IPD normalizes its
+        provider payload into canonical candles. No source fallback or blending occurs. Date
+        ranges are inclusive on both ends. {source === 'DHAN_D02_OHLCV'
+          ? `The local Dhan/IPD request cap is ${DHAN_LOCAL_MAX_WINDOW_DAYS} inclusive calendar days. This is an IPD per-request validation cap—not a measured or guaranteed vendor limit, historical depth, or coverage claim.`
+          : 'No EquiCore historical depth or maximum range is asserted here.'} Select a qualified instrument from search so company id, canonical security id, and exchange segment match D01 quotes identically.
       </p>
 
       <form
@@ -374,7 +370,7 @@ export function DhanHistorical() {
           }}
           style={{ padding: 6, border: '1px solid var(--color-border)', borderRadius: 4, fontSize: 13 }}
         >
-          <option value="DHAN_D02_OHLCV">DHAN_D02_OHLCV (IPD D02 · NSE_EQ / BSE_EQ · 1m..1D)</option>
+          <option value="DHAN_D02_OHLCV">DHAN_D02_OHLCV (IPD D02 · NSE_EQ / BSE_EQ · daily 1D only)</option>
           <option value="EQUICORE_NSE_EOD">EQUICORE_NSE_EOD (EquiCore M2 · NSE_EQ · 1D · RAW_UNADJUSTED)</option>
         </select>
 
@@ -456,7 +452,7 @@ export function DhanHistorical() {
           ))}
         </select>
         <span data-testid="dhan-historical-interval-limitation" style={{ gridColumn: '2', fontSize: 12, color: 'var(--color-ink-secondary)' }}>
-          The pinned IPD Dhan adapter implements daily history only; intraday history is not available here.
+          This screen requests daily (1D) bars only; intraday history is not available here.
         </span>
 
         <label htmlFor="dhan-historical-from" style={{ fontSize: 13 }}>From (inclusive)</label>
@@ -579,6 +575,12 @@ export function DhanHistorical() {
               latest completed session: {summarizeAssessment(result.latestCompletedSession)}; publication: {summarizeAssessment(result.dailyPublication)}.
               These assessments are not execution or valuation eligibility.
             </dd>
+            <dt style={{ color: 'var(--color-ink-secondary)' }}>Calendar interpretation</dt>
+            <dd data-testid="dhan-historical-calendar-interpretation" style={{ margin: 0 }}>
+              {result.dailyCompleteness?.state === 'PRESENT'
+                ? 'Date-level calendar and gap findings are shown only as supplied in the completeness assessment. UNKNOWN or uncovered calendar evidence remains unknown; no additional dates are inferred.'
+                : 'Calendar evidence is unknown or malformed; non-trading dates and calendar gaps cannot be determined from this response.'}
+            </dd>
           </dl>
 
           {/* The D02 freshness status. IPD reports that no cache or refresh evidence
@@ -604,7 +606,7 @@ export function DhanHistorical() {
               }}
             >
               <strong>Adjustment basis is unknown / unverified.</strong>{' '}
-              Do not infer raw or adjusted prices from the adapter flag, or apply an additional corporate-action factor on this basis.
+              Do not infer raw or adjusted prices from the adapter flag, or apply an additional corporate-action factor on this basis. This uncertainty prevents treating the series as execution- or valuation-ready.
             </div>
           )}
 
@@ -612,8 +614,9 @@ export function DhanHistorical() {
             <div style={{ marginTop: 16 }}>
               <UnavailableState reason="No candles in the requested range" />
               <p data-testid="dhan-historical-empty" style={{ fontSize: 13, color: 'var(--color-ink-secondary)' }}>
-                The provider returned zero candles for the requested inclusive range. This is an
-                empty result, not a failure.
+                No candles were returned for the requested inclusive range. This is an empty
+                result, not a failure; it does not establish whether dates were holidays, trading
+                days, or missing data.
               </p>
             </div>
           ) : (
@@ -632,6 +635,7 @@ export function DhanHistorical() {
             <StatusBadge status="informational" label={`Source: ${equicoreResult.source}`} />
             <StatusBadge status="informational" label={`Bars: ${equicoreResult.returnedBarCount} / ${equicoreResult.total}`} />
             <StatusBadge status="warning" label="Unadjusted for corporate actions (RAW_UNADJUSTED)" />
+            <span style={{ fontSize: 12 }}>SNAPSHOT is an informational historical display label, not completeness or execution eligibility.</span>
           </div>
 
           <dl
@@ -739,6 +743,11 @@ export function DhanHistorical() {
           {equicoreResult.bars.length === 0 ? (
             <div style={{ marginTop: 16 }}>
               <UnavailableState reason="No EquiCore bars in the requested range" />
+              <p data-testid="equicore-historical-empty" style={{ fontSize: 13, color: 'var(--color-ink-secondary)' }}>
+                No bars were returned for this range. This does not establish whether dates were non-trading days or missing data. {equicoreResult.completeness.status === 'calendar-unavailable'
+                  ? 'Calendar evidence is unavailable, so non-trading dates and calendar gaps are unknown.'
+                  : 'Calendar interpretation is limited to the completeness evidence above.'}
+              </p>
             </div>
           ) : (
             <div style={{ marginTop: 16 }}>

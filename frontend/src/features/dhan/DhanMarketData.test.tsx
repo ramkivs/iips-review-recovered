@@ -542,8 +542,8 @@ describe('DHAN-P3 historical surface', () => {
     const body = historicalBody() as { data: Record<string, unknown> };
     body.data.dailyFreshness = { state: 'PRESENT', value: [{ status: 'UNAVAILABLE', suppressExecution: true, eligibleForExecution: false }, { status: 'STALE' }] };
     body.data.dailyCompleteness = { state: 'PRESENT', value: { status: 'MISSING_COVERAGE', missingCalendarCoverage: ['2026-11-02'] } };
-    body.data.latestCompletedSession = { state: 'PRESENT', value: { status: 'UNKNOWN' } };
-    body.data.dailyPublication = { state: 'PRESENT', value: { status: 'MISSING_COVERAGE' } };
+    body.data.latestCompletedSession = { state: 'PRESENT', value: { status: 'UNKNOWN', latestCompletedSessionDate: '2026-11-02', barPresent: false } };
+    body.data.dailyPublication = { state: 'MALFORMED', value: null };
     body.data.freshnessStatus = null;
     body.data.freshnessStatusFailure = { code: 'TRANSPORT_FAILURE', message: 'synthetic freshness lookup failure' };
     vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(body)]));
@@ -555,8 +555,51 @@ describe('DHAN-P3 historical surface', () => {
     expect(seriesAssessment).toContain('suppressExecution');
     expect(seriesAssessment).toContain('MISSING_COVERAGE');
     expect(seriesAssessment).toContain('missingCalendarCoverage');
+    expect(seriesAssessment).toContain('MALFORMED (value unavailable)');
+    expect(seriesAssessment).toContain('latestCompletedSessionDate');
     expect(screen.getByTestId('dhan-freshness-panel').textContent).toContain('TRANSPORT_FAILURE');
     expect(screen.getByTestId('dhan-freshness-panel').textContent).toContain('synthetic freshness lookup failure');
+  });
+
+  it('renders supplied complete session and publication assessments without upgrading eligibility', async () => {
+    const body = historicalBody() as { data: Record<string, unknown> };
+    body.data.dailyCompleteness = {
+      state: 'PRESENT',
+      value: { status: 'COMPLETE', complete: true, expectedSessionCount: 1, returnedCandleCount: 1, missingDates: [], unexpectedDates: [] },
+    };
+    body.data.latestCompletedSession = {
+      state: 'PRESENT',
+      value: { latestCompletedSessionDate: '2026-11-01', barPresent: true, status: 'PRESENT' },
+    };
+    body.data.dailyPublication = { state: 'PRESENT', value: { status: 'PUBLISHED' } };
+    vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(body)]));
+    render(<DhanHistorical />);
+    await submitHistorical();
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
+    const assessment = screen.getByTestId('dhan-historical-series-assessment').textContent ?? '';
+    expect(assessment).toContain('COMPLETE');
+    expect(assessment).toContain('latestCompletedSessionDate');
+    expect(assessment).toContain('PUBLISHED');
+    expect(assessment).toContain('not execution or valuation eligibility');
+  });
+
+  it('renders only supplied calendar findings and does not infer closure from an empty result', async () => {
+    const body = historicalBody({ candles: [], returnedCandleCount: 0 }) as { data: Record<string, unknown> };
+    body.data.dailyCompleteness = {
+      state: 'PRESENT',
+      value: {
+        findings: [{ date: '2026-11-02', presence: 'ABSENT', calendarCovered: true, calendarStatus: 'CLOSED', absenceExplained: 'WEEKEND_OR_HOLIDAY' }],
+        missingDates: ['2026-11-02'],
+        unexpectedDates: [],
+      },
+    };
+    vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(body)]));
+    render(<DhanHistorical />);
+    await submitHistorical();
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
+    expect(screen.getByTestId('dhan-historical-series-assessment').textContent).toContain('CLOSED');
+    expect(screen.getByTestId('dhan-historical-calendar-interpretation').textContent).toContain('only as supplied');
+    expect(screen.getByTestId('dhan-historical-empty').textContent).toContain('does not establish whether dates were holidays');
   });
 
   it('renders an empty series as an explicit empty result, not a failure', async () => {
@@ -652,7 +695,7 @@ describe('DHAN-P3 historical surface', () => {
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/api/dhan/historical'))).toHaveLength(0);
   });
 
-  it('rejects a window beyond the maximum without contacting the historical route', async () => {
+  it('rejects a Dhan window beyond the local per-request cap without contacting the historical route', async () => {
     const fetchMock = dhanHistoricalFetch(searchBody(), [historicalOk(historicalBody())]);
     vi.stubGlobal('fetch', fetchMock);
     render(<DhanHistorical />);
@@ -664,6 +707,20 @@ describe('DHAN-P3 historical surface', () => {
 
     await waitFor(() => expect(screen.getByTestId('dhan-historical-range-error')).toBeTruthy());
     expect(screen.getByTestId('dhan-historical-range-error').textContent).toContain('1825');
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/api/dhan/historical'))).toHaveLength(0);
+  });
+
+  it('rejects impossible dates before contacting the historical route', async () => {
+    const fetchMock = dhanHistoricalFetch(searchBody(), [historicalOk(historicalBody())]);
+    vi.stubGlobal('fetch', fetchMock);
+    render(<DhanHistorical />);
+
+    await searchAndPickHistorical(0);
+    fireEvent.change(screen.getByTestId('dhan-historical-from'), { target: { value: '2024-02-30' } });
+    fireEvent.change(screen.getByTestId('dhan-historical-to'), { target: { value: '2024-03-01' } });
+    fireEvent.click(screen.getByTestId('dhan-historical-submit'));
+
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-range-error').textContent).toContain('valid calendar dates'));
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/api/dhan/historical'))).toHaveLength(0);
   });
 
@@ -746,6 +803,15 @@ describe('DHAN-P3 historical range validation', () => {
 
   it('rejects a window beyond 1825 days', () => {
     expect(validateHistoricalRange('2020-01-01', '2026-10-31')).toContain('exceeds the maximum');
+  });
+
+  it('counts leap days as inclusive calendar days at the exact local boundary', () => {
+    expect(validateHistoricalRange('2020-01-01', '2024-12-29')).toBeNull();
+    expect(validateHistoricalRange('2020-01-01', '2024-12-30')).toContain('1826');
+  });
+
+  it('rejects impossible dates', () => {
+    expect(validateHistoricalRange('2024-02-30', '2024-03-01')).toContain('valid calendar dates');
   });
 
   it('accepts exactly 1825 inclusive days', () => {
