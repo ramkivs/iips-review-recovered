@@ -250,8 +250,7 @@ try {
     }
     if ($mdHealth.Status -eq 200 -and -not $apiMdAttempted) {
       $apiMdHygieneNote = ' -- the SERVING API PROCESS has no usable transport configuration, so no call it makes can produce data; this window''s settings are not what the API runs with. Restart the API from a window that carries the three IIPS_MARKET_DATA_* settings.'
-    }
-    elseif ($mdHealth.Status -eq 200 -and -not $apiMdReachable) {
+    } elseif ($mdHealth.Status -eq 200 -and -not $apiMdReachable) {
       $apiMdHygieneNote = ' -- the serving API process attempted the transport read but did not reach the daemon: the daemon refused the transport credential or the connection failed. Both the daemon and the API must carry the SAME token.'
     }
     $apiMdOk = ($mdHealth.Status -eq 200) -and $apiMdAttempted -and $apiMdReachable
@@ -261,8 +260,7 @@ try {
       if (-not $daemon.Ok -or $mdMissing.Count -gt 0) {
         $result = 'BLOCKED'
         $diagnostics.Add('resume requires: IPD market-data daemon listening on 127.0.0.1:8791 (npm run start:market-data-daemon in the IPD checkout) and the three IIPS_MARKET_DATA_* settings present-and-nonempty in the MANAGED STARTUP environment (run in the startup-loaded operator window; no .env.local entries are required or read) with the API restarted.')
-      }
-      elseif (-not $apiMdOk) {
+      } elseif (-not $apiMdOk) {
         $result = 'BLOCKED'
         $diagnostics.Add('the SERVING API process cannot use the market-data transport (GET /api/dhan/health: connectionAttempted=' + $apiMdAttempted + ', transportReachable=' + $apiMdReachable + '). ' +
           'The three IIPS_MARKET_DATA_* settings are validated in the operator window, but the API process holds its own environment from when it was started. ' +
@@ -486,8 +484,7 @@ try {
             $entry.calls = @()
             $entry.category = 'NOT_ATTEMPTED_THROTTLED'
             Add-StlCheck -Id ('not-attempted-' + $rowId) -Ok $true -Detail ('row ' + $rowId + ': not attempted - the vendor refused ' + $refusedConsecutive + ' consecutive quote calls earlier in this run, so this row was NOT sent (zero data calls). Its category is NOT_ATTEMPTED_THROTTLED, which is not the same fact as COVERAGE_UNKNOWN (no observation exists).') -Checks $checks
-          }
-          elseif ($identityResolved) {
+          } elseif ($identityResolved) {
             # ---- PACING (2026-12-11) ------------------------------------------------------------
             # STILL exactly ONE quote + ONE freshness per resolved identity. The consumption
             # boundary (W-29) is unchanged; what changes is when those calls are issued.
@@ -589,8 +586,7 @@ try {
                   'The remaining identities are recorded as NOT_ATTEMPTED_THROTTLED with zero calls, ' +
                   'not sent to be refused. No retry was performed and no row was re-requested.')
               }
-            }
-            elseif ($q.Status -eq 200) {
+            } elseif ($q.Status -eq 200) {
               $refusedConsecutive = 0
             }
           }

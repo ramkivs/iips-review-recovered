@@ -161,8 +161,7 @@ try {
         if ($null -ne $w.outcome -and $null -ne $w.outcome.PSObject.Properties['report'] -and $null -ne $w.outcome.report -and $null -ne $w.outcome.report.PSObject.Properties['totals']) {
           $t = $w.outcome.report.totals
           $w13Facts = $w13Facts + '; totals valued=' + $t.valued + ' unvaluedActive=' + $t.unvaluedActive + ' identityUnresolved=' + $t.identityUnresolved
-        }
-        else {
+        } else {
           $w13Facts = $w13Facts + '; report.totals absent (outcome.ok=' + $(if ($null -ne $w.outcome) { '' + $w.outcome.ok } else { 'outcome absent' }) + ')'
         }
       }
@@ -240,8 +239,7 @@ try {
           $candidates = @()
           if ([System.IO.Path]::IsPathRooted($shotPath)) {
             $candidates += $shotPath
-          }
-          else {
+          } else {
             $candidates += (Join-Path $outDir $shotPath)
             if ($priorOutDir -ne '') { $candidates += (Join-Path $priorOutDir $shotPath) }
             # also allow an evidence-root-relative or package-relative record, since the template
@@ -269,8 +267,7 @@ try {
             if ($foundShot.FullName -notlike ($outDir + '*')) {
               $shotDetail = $shotDetail + ' - lives in an earlier package; carried forward with the checklist'
             }
-          }
-          else {
+          } else {
             $shotDetail = 'screenshotFile recorded as ' + ('' + $existing.screenshotFile) + ' but no non-empty file exists at any of: ' + (($candidates | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }) -join ' | ')
           }
         }
@@ -295,8 +292,7 @@ try {
             $badgeInApi = ($detailRaw -match [regex]::Escape($PortfolioId))
             if ($badgeInApi) { $badgeApiDetail = 'portfolioId ' + $PortfolioId + ' present in captured api-detail.json' }
             if (-not $badgeInApi) { $badgeApiDetail = 'captured api-detail.json does not mention ' + $PortfolioId + ' - the badge the operator read cannot be attributed to the portfolio this run measured' }
-          }
-          else { $badgeApiDetail = 'api-detail.json is empty - the badge cannot be attributed to a portfolio' }
+          } else { $badgeApiDetail = 'api-detail.json is empty - the badge cannot be attributed to a portfolio' }
         }
         # strict: a missing capture is a defect, never a pass (unlike the fail-open pattern used for
         # non-applicable coverage checks, this one is applicable whenever the browser leg ran)
