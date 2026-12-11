@@ -966,4 +966,20 @@ Describe 'STL script package - static Pester 5 suite (37 tests, per-file coverag
     }
     finally { $open.Stop() }
   }
+
+  It '12-w17: a closed 5173 does not imply the UI is absent - the probe names a nearby listener' {
+    # 2026-12-11: the operator had Vite on 5176 (vite.config.ts sets port 5173 without strictPort,
+    # so it auto-increments). 12-w17 probed 5173 only, published ui-port Ok=False, and the
+    # diagnostic told them to start a UI that was already running. The step must either find the
+    # real port or say which port it found.
+    $text = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot '12-w17-browser-api-verify.ps1'))
+    $text | Should -Match '\$uiElsewhere' -Because 'the neighbourhood scan must exist'
+    $text | Should -Match '5173\.\.5183' -Because 'the scan window must be explicit'
+    $text | Should -Match 'strictPort' -Because 'the diagnostic must name the actual mechanism'
+    $text | Should -Match '-UiBaseUrl http://127\.0\.0\.1:' -Because 'the operator must be handed a runnable command'
+    # it must not regress to publishing the bare Detail again
+    $text | Should -Not -Match "ui-port' -Ok \`$ui\.Ok -Detail \`$ui\.Detail"
+    # -UiBaseUrl must still drive the port, or the override would be ignored
+    $text | Should -Match "if \(\`$UiBaseUrl -match ':\(\\\\d\+\)'\) \{ \`$uiPort = \[int\]\`$Matches\[1\] \}"
+  }
 }

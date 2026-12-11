@@ -71,10 +71,28 @@ try {
     $uiPort = 5173
     if ($UiBaseUrl -match ':(\d+)') { $uiPort = [int]$Matches[1] }
     $ui = Test-StlPortOpen -ComputerName '127.0.0.1' -Port $uiPort -TimeoutSeconds 10
-    Add-StlCheck -Id 'ui-port' -Ok $ui.Ok -Detail $ui.Detail -Checks $checks
+    # frontend/vite.config.ts sets server.port = 5173 but NOT strictPort, so Vite takes the next
+    # free port instead of failing. On 2026-12-11 it came up on 5176 and this check reported the
+    # UI down while it was serving fine. Do not infer "absent" from one closed port: look for a
+    # listener in the neighbourhood and name it, so the operator gets an actionable port.
+    $uiDetail = $ui.Detail
+    $uiElsewhere = @()
+    if (-not $ui.Ok) {
+      foreach ($candidate in 5173..5183) {
+        if ($candidate -eq $uiPort) { continue }
+        $probe = Test-StlPortOpen -ComputerName '127.0.0.1' -Port $candidate -TimeoutSeconds 1
+        if ($probe.Ok) { $uiElsewhere += $candidate }
+      }
+      if ($uiElsewhere.Count -gt 0) {
+        $uiDetail = $uiDetail + ('; UI appears to be listening on ' + ($uiElsewhere -join ', ') + ' instead - Vite auto-increments when server.port is taken and strictPort is not set. Re-run with -UiBaseUrl http://127.0.0.1:' + $uiElsewhere[0])
+      }
+    }
+    Add-StlCheck -Id 'ui-port' -Ok $ui.Ok -Detail $uiDetail -Checks $checks
     if (-not $api.Ok -or -not $ui.Ok) {
       $result = 'BLOCKED'
-      $diagnostics.Add('resume requires: IRR API on 8787 (npm run server:dev) and UI on 5173 (npm run dev).')
+      $resume = 'resume requires: IRR API on 8787 (npm run server:dev) and UI on ' + $uiPort + ' (npm run dev).'
+      if ($uiElsewhere.Count -gt 0) { $resume = $resume + ' A Vite server is listening on ' + ($uiElsewhere -join ', ') + ' - re-run with -UiBaseUrl http://127.0.0.1:' + $uiElsewhere[0] + ' (frontend/vite.config.ts sets port 5173 without strictPort, so the port can drift).' }
+      $diagnostics.Add($resume)
     }
 
     if ($result -ne 'BLOCKED') {
