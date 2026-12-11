@@ -1,4 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
+import http from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { openDatabase, GovernedArtifactStore } from 'iips-np04-governed-persistence/persistence';
@@ -11,8 +13,21 @@ import { prepareM1Environment } from '../demo/m1Pipeline';
 import { M1_ISSUER_ID, M1_SECURITY_ID } from '../demo/m1Data';
 import { readDataset, writeDataset } from '../../../../iips-platform/src/investment/ingestion/writer';
 import { parseArgs, runCli } from './generate-investment-artifacts';
-import type { TradingCalendar } from 'iips-production-market-data/dhan-server';
-import { W33_TRADING_CALENDAR_PATH_ENV } from '../w33SessionCalendar';
+import {
+  DhanApiClient,
+  DhanHistoricalCache,
+  DhanInstrumentRegistry,
+  DhanMarketDataService,
+  DhanRateLimiter,
+  SecurityMaster,
+  createMarketDataHttpServer,
+  type DhanHttpRequest,
+  type DhanHttpResponse,
+  type DhanHttpTransport,
+  type TradingCalendar,
+} from 'iips-production-market-data/dhan-server';
+import { SecurityMaster } from 'iips-production-market-data/portfolio-ui';
+import { w33TradingCalendarDigest, W33_TRADING_CALENDAR_PATH_ENV } from '../w33SessionCalendar';
 
 const env = prepareM1Environment();
 const previousSessionCalendarPath = process.env[W33_TRADING_CALENDAR_PATH_ENV];
@@ -36,15 +51,18 @@ const syntheticSessionCalendar: TradingCalendar = {
   })),
 };
 
-function addSyntheticCoverageAttestation(): void {
+function addSyntheticCoverageAttestation(
+  coveredThrough = '2026-11-06',
+  checkedAt = '2026-11-06T09:50:00.000Z',
+): void {
   const path = join(env.identityDir, IDENTITY_FILE_NAMES.corporateActions);
   const table = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>;
   table.coverage = [{
     issuerId: M1_ISSUER_ID,
     securityId: M1_SECURITY_ID,
     coveredFrom: '1900-01-01',
-    coveredThrough: '2026-11-06',
-    checkedAt: '2026-11-06T09:50:00.000Z',
+    coveredThrough,
+    checkedAt,
     sourceRef: 'synthetic-m1-corporate-action-coverage',
     status: 'COMPLETE',
   }];
@@ -87,6 +105,116 @@ function serviceAt(dbPath: string) {
     owner: { tenantId: 'irr-reports-personal', userId: 'owner-irr-reports-personal' },
   });
   return { service, close: () => (database as { close?: () => void }).close?.() };
+}
+
+const IPD_TEST_TOKEN = 'w33-real-ipd-http-synthetic-token';
+const IPD_TEST_COMPANY_ID = 'EQ_W33_SYNTHETIC';
+
+class W33SyntheticVendor implements DhanHttpTransport {
+  public async send(request: DhanHttpRequest): Promise<DhanHttpResponse> {
+    if (request.url.endsWith('/charts/historical')) {
+      return { status: 500, bodyText: '{}' };
+    }
+    const requestBody = JSON.parse(request.body ?? '{}') as Record<string, string[]>;
+    const segment = Object.keys(requestBody)[0] ?? 'NSE_EQ';
+    const securityId = requestBody[segment]?.[0] ?? '1594';
+    return {
+      status: 200,
+      bodyText: JSON.stringify({
+        status: 'success',
+        data: {
+          [segment]: {
+            [securityId]: {
+              last_price: 1180.65,
+              ohlc: { open: 1178, close: 1175, high: 1182, low: 1170 },
+              volume: 1200,
+              net_change: 5.65,
+              last_trade_time: '20/11/2026 11:29:00',
+            },
+          },
+        },
+      }),
+    };
+  }
+}
+
+async function startCalendarBoundIpd(calendar: TradingCalendar, selected: {
+  readonly isin: string;
+  readonly series: string;
+  readonly symbol: string;
+  readonly exchange: 'NSE' | 'BSE';
+}): Promise<{ baseUrl: string; close: () => Promise<void> }> {
+  let nowMs = Date.parse('2026-11-20T06:00:00.000Z');
+  const exchangeSegment = selected.exchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ';
+  const securityId = `ISIN:${selected.isin}:${selected.series}`;
+  const vendor = new W33SyntheticVendor();
+  const registry = new DhanInstrumentRegistry();
+  registry.register({
+    companyId: IPD_TEST_COMPANY_ID,
+    isin: selected.isin,
+    securityId,
+    exchange: selected.exchange,
+    exchangeSegment,
+    symbol: selected.symbol,
+    dhanSecurityId: '1594',
+    mappingProvenance: 'SYNTHETIC_PRE_ACCESS_FIXTURE',
+    instrumentType: 'EQUITY',
+    active: true,
+  });
+  const securityMaster = new SecurityMaster();
+  securityMaster.registerEntity({
+    companyId: IPD_TEST_COMPANY_ID,
+    isin: selected.isin,
+    companyName: 'Synthetic W-33 issuer',
+    industry: 'Technology',
+    sector: 'Technology',
+    effectiveFrom: '1900-01-01',
+    listings: [{
+      exchange: selected.exchange,
+      symbol: selected.symbol,
+      status: 'ACTIVE',
+      lotSize: 1,
+      tickSize: 0.05,
+      ...(selected.exchange === 'BSE' ? { scripCode: selected.symbol } : {}),
+    }],
+  });
+  const client = new DhanApiClient({
+    config: {
+      providerId: 'DHAN_PROVIDER',
+      baseUrl: 'https://synthetic.invalid',
+      timeoutMs: 1000,
+      readiness: 'PRE_ACCESS_CREDENTIALS_UNAVAILABLE',
+    } as never,
+    credentialResolver: {
+      resolve: async () => ({ accessToken: 'synthetic-dhan-token', clientId: 'synthetic-client' }),
+    } as never,
+    transport: vendor,
+    now: () => nowMs,
+  });
+  const service = new DhanMarketDataService({
+    tradingCalendar: calendar,
+    client,
+    securityMaster,
+    instrumentRegistry: registry,
+    historicalCache: new DhanHistoricalCache(16),
+    limiter: new DhanRateLimiter({ maxRequests: 100, windowMs: 1000, now: () => nowMs }),
+    now: () => new Date(nowMs),
+  });
+  service.start();
+  const server = createMarketDataHttpServer({ service, token: IPD_TEST_TOKEN, env: {} });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const baseUrl = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  // Mutating this test's caller-owned object after construction must not alter IPD's detached snapshot.
+  const callerMutation = calendar as unknown as { days: Array<{ sessions: Array<{ closesAt: string }> }> };
+  callerMutation.days[0]!.sessions[0]!.closesAt = '2026-11-20T09:00:00.000Z';
+  return {
+    baseUrl,
+    close: async () => {
+      service.stop();
+      server.closeAllConnections();
+      await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+    },
+  };
 }
 
 function priceContext(asOf: string, ltp: number) {
@@ -170,6 +298,124 @@ describe('W-33 quote-backed assessment persistence', () => {
     expect(summary.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
   });
 
+  it('persists eligible digest-bound quote evidence through the real IPD HTTP/client and assessment path', async () => {
+    const loaded = loadIdentitySourcesFromDir(env.identityDir);
+    expect(loaded.available).toBe(true);
+    if (!loaded.available) return;
+    const listing = loaded.sources.listingMap.entries.find((entry) =>
+      entry.issuerId === M1_ISSUER_ID && entry.exchange === 'NSE',
+    );
+    expect(listing).toBeDefined();
+    if (!listing) return;
+    const isin = M1_SECURITY_ID.split(':')[2]!;
+    const series = 'EQ';
+    const calendar: TradingCalendar = {
+      schemaVersion: 1,
+      id: 'w33-real-ipd-http-calendar',
+      version: 'w33-real-ipd-http-v1',
+      reviewedBy: 'offline IPD server integration test',
+      days: [{
+        exchange: 'NSE',
+        date: '2026-11-20',
+        status: 'OPEN',
+        sessions: [{ opensAt: '2026-11-20T03:45:00.000Z', closesAt: '2026-11-20T10:30:00.000Z' }],
+        source: 'synthetic fixture; no live market data',
+      }],
+    };
+    const expectedDigest = w33TradingCalendarDigest(calendar);
+    const ipd = await startCalendarBoundIpd(calendar, {
+      isin, series, symbol: listing.symbol, exchange: 'NSE',
+    });
+    addSyntheticCoverageAttestation('2026-11-20', '2026-11-20T06:00:00.000Z');
+    const quoteDatasetDir = datasetWithoutCorporateActions();
+    const calendarPath = join(env.root, 'w33-real-ipd-calendar.json');
+    writeFileSync(calendarPath, `${JSON.stringify({
+      ...calendar,
+      days: [{ ...calendar.days[0]!, sessions: [{ ...calendar.days[0]!.sessions[0]!, closesAt: '2026-11-20T10:30:00.000Z' }] }],
+    }, null, 2)}\n`, 'utf8');
+    process.env[W33_TRADING_CALENDAR_PATH_ENV] = calendarPath;
+    const sessionEnv = process.env;
+    const dbPath = `${env.root}/w33-real-ipd-quote-assessment.db`;
+    const args = [
+      '--issuer', M1_ISSUER_ID, '--data-dir', quoteDatasetDir, '--identity-dir', env.identityDir,
+      '--db', dbPath, '--owner-carrier', env.carrierPath, '--generated-at', '2026-11-20T06:01:00.000Z',
+      '--quote-valuation', '--listing-id', listing.listingId, '--exchange', 'NSE',
+    ];
+    try {
+      const result = await runCli(args, {
+        env: sessionEnv,
+        priceContext: {
+          quoteDeps: {
+            transport: { ok: true as const, config: { baseUrl: ipd.baseUrl, token: IPD_TEST_TOKEN, timeoutMs: 2000, configured: true as const } },
+          },
+          qualifyIpd: async (requestedIsin: string, exchange: 'NSE' | 'BSE') => ({
+            ok: true as const,
+            data: {
+              status: 'QUALIFIED', companyId: IPD_TEST_COMPANY_ID, exchange, isinAuthority: 'NON_AUTHORITATIVE',
+              securityIdentity: { securityId: `ISIN:${requestedIsin}:${series}`, isin: requestedIsin, series, isinAuthority: 'NON_AUTHORITATIVE' },
+            },
+          }),
+          resolveIpdIdentity: async (companyId: string, exchange: 'NSE' | 'BSE', securityId: string) => {
+            const requestedIsin = securityId.split(':')[1] ?? '';
+            return {
+              ok: true as const,
+              data: {
+                status: 'QUALIFIED', companyId, exchange, isinAuthority: 'NON_AUTHORITATIVE',
+                securityIdentity: { securityId: `ISIN:${requestedIsin}:${series}`, isin: requestedIsin, series, isinAuthority: 'NON_AUTHORITATIVE' },
+              },
+            };
+          },
+          today: () => '2026-11-20',
+        },
+      });
+      expect(result.exitCode, JSON.stringify(result.summary.failure)).toBe(0);
+      expect(result.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
+      expect(result.summary.artifact).toMatchObject({ outcome: 'CREATED', artifactVersion: 1, wrote: true });
+
+      const opened = serviceAt(dbPath);
+      try {
+        const reportId = result.summary.artifact!.reportId!;
+        const saved = opened.service.readVersionWithPayload(`co:${M1_ISSUER_ID}`, reportId, ASSESSMENT_REPORT_TYPE);
+        const payload = JSON.parse(saved.payload) as {
+          valuation: { runLabel: string; marginOfSafety: { price: { value: number | null }; priceBasis: string; quoteEvidence: Record<string, unknown> } };
+        };
+        expect(payload.valuation.runLabel).toBe('PERSONAL_QUOTE_BACKED_NON_PRODUCTION');
+        expect(payload.valuation.marginOfSafety).toMatchObject({ price: { value: 1180.65 }, priceBasis: 'PERSONAL_W29_QUOTE' });
+        expect(payload.valuation.marginOfSafety.quoteEvidence).toMatchObject({
+          source: 'W29_D01_QUOTE', issuerId: M1_ISSUER_ID, securityId: M1_SECURITY_ID,
+          listingId: listing.listingId, exchange: 'NSE', exchangeSegment: 'NSE_EQ',
+          companyId: IPD_TEST_COMPANY_ID, returnedCompanyId: IPD_TEST_COMPANY_ID, returnedExchange: 'NSE',
+          value: 1180.65, currency: 'INR', asOf: '2026-11-20T05:59:00.000Z',
+          receivedAt: '2026-11-20T06:00:00.000Z', evaluatedAt: '2026-11-20T06:00:00.000Z',
+          outcome: 'CURRENT', qualityState: 'GOOD', freshness: 'SNAPSHOT', freshnessVerdict: 'GOOD',
+          providerSecurityId: `ISIN:${isin}:${series}`, providerSymbol: listing.symbol,
+          freshnessStatus: {
+            asOf: '2026-11-20T05:59:00.000Z', evaluatedAt: '2026-11-20T06:00:00.000Z',
+            verdict: 'GOOD', eligibleForUse: true, timestampEvidence: 'VALID', ageSeconds: 60, thresholdSeconds: 900,
+            calendarMode: 'SESSION_CALENDAR_CONFIGURED', calendarAssessment: 'COVERED', sessionState: 'OPEN',
+            calendarVersion: 'w33-real-ipd-http-v1', calendarDigest: expectedDigest,
+            sessionCalendarDigest: expectedDigest, sessionCalendarId: 'w33-real-ipd-http-calendar',
+            sessionCalendarReviewedBy: 'offline IPD server integration test',
+            sessionCalendarSource: 'synthetic fixture; no live market data',
+            sessionOpenAt: '2026-11-20T03:45:00.000Z', sessionCloseAt: '2026-11-20T10:30:00.000Z',
+          },
+          corporateActionCoverage: {
+            issuerId: M1_ISSUER_ID, securityId: M1_SECURITY_ID,
+            status: 'COMPLETE', coveredFrom: '1900-01-01', coveredThrough: '2026-11-20',
+          },
+          eligibility: { eligible: true, refusal: null },
+        });
+        expect(result.summary.artifact?.inputDigest).toMatch(/^sha256:[0-9a-f]{64}$/);
+        expect(saved.payload).toContain(expectedDigest);
+        expect(saved.payload).toContain('synthetic fixture; no live market data');
+      } finally {
+        opened.close();
+      }
+    } finally {
+      await ipd.close();
+    }
+  });
+
   it('requires an explicit listing, stores quote evidence in a new version, and leaves the old version verbatim', async () => {
     addSyntheticCoverageAttestation();
     const loaded = loadIdentitySourcesFromDir(env.identityDir);
@@ -206,9 +452,9 @@ describe('W-33 quote-backed assessment persistence', () => {
       .map((period) => period.period.periodEnd)
       .sort()[0]!;
     expect(firstPayload.valuation.marginOfSafety.quoteEvidence.corporateActionCoverage.requiredFrom).toBe(financialStart);
-    // The current pinned IPD validator returns the session version/state but no content digest.
-    // Matching version labels alone must not bind IRR's separately loaded calendar to IPD's
-    // in-memory snapshot, so the quote remains withheld even though the local file has a session.
+    // This fixture models a legacy IPD daemon response without a content digest. Matching
+    // version labels alone must not bind IRR's separately loaded calendar to IPD's in-memory
+    // snapshot, so that response remains withheld even though the local file has a session.
     expect(firstPayload.valuation.marginOfSafety).toMatchObject({
       price: { value: null }, priceBasis: 'PERSONAL_W29_QUOTE', refusal: 'QUOTE_SESSION_NOT_OPEN_OR_COVERED',
       quoteEvidence: {

@@ -23,6 +23,7 @@ import {
   type DhanHttpRequest,
   type DhanHttpResponse,
   type DhanHttpTransport,
+  type TradingCalendar,
 } from 'iips-production-market-data/dhan-server';
 import { getGovernedBroadSecurityMaster } from 'iips-production-market-data/portfolio-ui';
 
@@ -38,6 +39,7 @@ import {
   resolveIpdMarketDataTransportConfig,
   type IpdMarketDataTransportConfig,
 } from './dhanMarketDataTransport';
+import { resolveW33SessionCalendarEvidence, w33TradingCalendarDigest } from '../investment/w33SessionCalendar';
 
 /** The transport credential env name is IPD's own. */
 const TRANSPORT_TOKEN_ENV = 'IIPS_MARKET_DATA_TRANSPORT_TOKEN';
@@ -280,7 +282,7 @@ const D02_HISTORICAL_REQUEST = {
 } as const;
 
 /** A real IPD HTTP server over a scripted in-memory vendor transport. */
-async function startLiveIpdRig(): Promise<{
+async function startLiveIpdRig(options: { tradingCalendar?: TradingCalendar } = {}): Promise<{
   ipdClient: MarketDataTransportClient;
   irrConfig: IpdMarketDataTransportConfig;
   vendor: ScriptedVendorTransport;
@@ -315,6 +317,7 @@ async function startLiveIpdRig(): Promise<{
     now: () => nowMs,
   });
   const service = new DhanMarketDataService({
+    ...(options.tradingCalendar ? { tradingCalendar: options.tradingCalendar } : {}),
     client: apiClient,
     securityMaster: getGovernedBroadSecurityMaster(),
     instrumentRegistry: registry,
@@ -353,7 +356,7 @@ describe('DHAN-W26 live IPD freshness parity', () => {
       expect(before.status.cacheState).toBe('MISS');
       expect(before.status.verdict).toBe('UNKNOWN');
       expect(before.status.calendarMode).toBe('LEGACY_ELAPSED_UNQUALIFIED');
-      // Pinned IPD currently returns no loaded-calendar content digest; W-33 must remain withheld.
+      // No calendar was configured for this rig, so it correctly emits no snapshot fingerprint.
       expect(before.status.calendarDigest).toBeUndefined();
       expect(rig.vendor.quoteCalls).toBe(0);
 
@@ -369,6 +372,78 @@ describe('DHAN-W26 live IPD freshness parity', () => {
       expect(rig.vendor.quoteCalls).toBe(1);
     } finally {
       await rig.close();
+    }
+  });
+
+  it('carries the loaded calendar fingerprint through IPD HTTP/client and IRR, detached from caller mutation', async () => {
+    const calendar = {
+      schemaVersion: 1,
+      id: 'irr-ipd-transport-calendar',
+      version: 'same-version-for-distinct-session-fixtures',
+      reviewedBy: 'offline W-33 transport integration',
+      days: [{
+        exchange: 'NSE' as const,
+        date: '2026-11-20',
+        status: 'OPEN' as const,
+        sessions: [{ opensAt: '2026-11-20T03:45:00.000Z', closesAt: '2026-11-20T10:30:00.000Z' }],
+        source: 'offline synthetic integration fixture',
+      }],
+    } satisfies TradingCalendar;
+    const callerOwnedCalendar = JSON.parse(JSON.stringify(calendar)) as TradingCalendar;
+    const earlierCloseCalendar: TradingCalendar = {
+      ...calendar,
+      days: [{ ...calendar.days[0]!, sessions: [{
+        ...calendar.days[0]!.sessions[0]!, closesAt: '2026-11-20T10:00:00.000Z',
+      }] }],
+    };
+    const expectedDigest = w33TradingCalendarDigest(calendar);
+    const earlierCloseDigest = w33TradingCalendarDigest(earlierCloseCalendar);
+    expect(expectedDigest).toMatch(/^sha256:[0-9a-f]{64}$/);
+    expect(earlierCloseDigest).not.toBe(expectedDigest);
+
+    const sameSnapshotRig = await startLiveIpdRig({ tradingCalendar: callerOwnedCalendar });
+    const changedSnapshotRig = await startLiveIpdRig({ tradingCalendar: earlierCloseCalendar });
+    try {
+      // This mutates caller-owned input after IPD has validated/detached its loaded snapshot.
+      callerOwnedCalendar.days[0]!.sessions[0]!.closesAt = '2026-11-20T09:00:00.000Z';
+      expect((await sameSnapshotRig.ipdClient.getQuote(D01_QUOTE_REQUEST)).ok).toBe(true);
+      expect((await changedSnapshotRig.ipdClient.getQuote(D01_QUOTE_REQUEST)).ok).toBe(true);
+
+      const sameStatus = await readIpdFreshnessStatus(sameSnapshotRig.irrConfig, D01_QUERY);
+      const changedStatus = await readIpdFreshnessStatus(changedSnapshotRig.irrConfig, D01_QUERY);
+      expect(sameStatus.ok && changedStatus.ok).toBe(true);
+      if (!sameStatus.ok || !changedStatus.ok) return;
+      expect(sameStatus.status.calendarDigest).toBe(expectedDigest);
+      expect(changedStatus.status.calendarDigest).toBe(earlierCloseDigest);
+      expect(sameStatus.status.calendarVersion).toBe(changedStatus.status.calendarVersion);
+      expect(sameStatus.status.calendarAssessment).toBe('COVERED');
+      expect(sameStatus.status.sessionState).toBe('OPEN');
+
+      // IRR derives bounds only from its governed snapshot after digest equality, not from
+      // session-bound claims in the IPD response. The earlier-close daemon digest is refused.
+      const sameProjection = resolveW33SessionCalendarEvidence({
+        status: sameStatus.status,
+        exchange: 'NSE',
+        env: {},
+        calendar,
+      });
+      expect(sameProjection?.sessionCloseAt).toBe('2026-11-20T10:30:00.000Z');
+      const rejected = resolveW33SessionCalendarEvidence({
+        status: {
+          ...changedStatus.status,
+          evaluatedAt: '2026-11-20T10:01:00.000Z',
+          asOf: '2026-11-20T10:00:59.000Z',
+        },
+        exchange: 'NSE',
+        env: {},
+        calendar,
+      });
+      expect(rejected).toBeNull();
+      expect(sameSnapshotRig.vendor.quoteCalls).toBe(1);
+      expect(changedSnapshotRig.vendor.quoteCalls).toBe(1);
+    } finally {
+      await sameSnapshotRig.close();
+      await changedSnapshotRig.close();
     }
   });
 

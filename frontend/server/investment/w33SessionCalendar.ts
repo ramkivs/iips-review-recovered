@@ -73,12 +73,12 @@ function parseConfiguredCalendar(env: NodeJS.ProcessEnv): TradingCalendar | null
 }
 
 /**
- * Completes the pinned IPD freshness contract from its matching reviewed calendar snapshot.
- * The pinned IPD response contract currently retains only the calendar version/state, not
- * session instants or a digest. W-33 therefore requires the future `calendarDigest` contract
- * field as well as matching version text before projecting anything. The digest binds this
- * parsed snapshot to the calendar held by the running IPD process; no version-label-only
- * matching, weekday/holiday inference, or default-hours inference is permitted.
+ * Completes IPD's freshness contract from the matching reviewed calendar snapshot configured
+ * in IRR. The pinned IPD response reports a digest of its detached in-memory calendar contract;
+ * W-33 requires that digest and the version to match before projecting a local session. The
+ * digest is calendar contract identity evidence—not a quote-risk-policy raw-file digest, a
+ * fresh-price verdict, or an open-market verdict. No version-label-only matching,
+ * weekday/holiday inference, or default-hours inference is permitted.
  */
 export function resolveW33SessionCalendarEvidence(input: {
   readonly status: W33FreshnessCalendarClaim;

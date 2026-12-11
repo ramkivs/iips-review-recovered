@@ -13,7 +13,7 @@ const installedLock = readJson(resolve(frontend, 'node_modules/.package-lock.jso
 const pinned = {
   'iips-broker-import': '12a3d625d0ad603cb0bd9cea46bae314942ee40f',
   'iips-np04-governed-persistence': '2e11fa3b689d1a3674a5e4ba1f1de9a559e20494',
-  'iips-production-market-data': '97c8194b61a4afd27f54fcdc8ada198ca0891e83',
+  'iips-production-market-data': 'cb71d5b5f629aecbe51988bb61e013827e02abea',
 };
 
 for (const [name, commit] of Object.entries(pinned)) {
