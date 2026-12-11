@@ -468,7 +468,12 @@ Describe 'STL W06 contract - 04-w06-quote-freshness-measure.ps1 (17 static tests
     $text = [System.IO.File]::ReadAllText($w06)
 
     $text | Should -Match "Add-StlCheck -Id 'api-serving-tree'" -Because 'provenance must be in the package'
-    $text | Should -Match 'Get-NetTCPConnection -State Listen -LocalPort 8787' -Because 'the owner of the listening socket identifies the process'
+    $text | Should -Match 'Get-NetTCPConnection -State Listen -LocalPort \$apiProvenancePort' -Because 'the owner of the listening socket identifies the process'
+    # the port must come from -ApiBaseUrl: a hardcoded 8787 inspects the wrong process as soon as
+    # this step is pointed at a second API instance on another port.
+    $text | Should -Match '\$apiProvenancePort = 8787' -Because 'default retained'
+    $text | Should -Match "if \(\`$ApiBaseUrl -match ':\(\\\\d\+\)'\) \{ \`$apiProvenancePort" -Because 'derived from the base URL'
+    $text | Should -Not -Match 'LocalPort 8787' -Because 'hardcoding the port must not return'
     $text | Should -Match 'Win32_Process' -Because 'the command line reveals the tree'
     $text | Should -Match 'frontend\\node_modules' -Because 'the loader path is what carries the checkout path'
     $text | Should -Match 'apiServingTree' -Because 'it must be serialised into w06-observation-summary.json'

@@ -156,8 +156,12 @@ try {
     # line is best-effort and may fail by permissions, and a missing answer is not a defect.
     $apiPid = $null
     $apiTree = '(unknown)'
+    # derive the port from -ApiBaseUrl, exactly as 00-preflight does; a hardcoded 8787 would
+    # silently examine the wrong process the moment this step is pointed at a second instance.
+    $apiProvenancePort = 8787
+    if ($ApiBaseUrl -match ':(\d+)') { $apiProvenancePort = [int]$Matches[1] }
     try {
-      $conn = Get-NetTCPConnection -State Listen -LocalPort 8787 -ErrorAction Stop | Select-Object -First 1
+      $conn = Get-NetTCPConnection -State Listen -LocalPort $apiProvenancePort -ErrorAction Stop | Select-Object -First 1
       if ($null -ne $conn) {
         $apiPid = $conn.OwningProcess
         $proc = Get-CimInstance Win32_Process -Filter ('ProcessId=' + $apiPid) -ErrorAction Stop
@@ -169,7 +173,7 @@ try {
       }
     }
     catch { $apiTree = '(unreadable: ' + $_.Exception.Message + ')' }
-    $apiTreeDetail = 'port 8787 served by pid=' + $(if ($null -ne $apiPid) { '' + $apiPid } else { '?' }) + ' from tree=' + $apiTree
+    $apiTreeDetail = 'port ' + $apiProvenancePort + ' served by pid=' + $(if ($null -ne $apiPid) { '' + $apiPid } else { '?' }) + ' from tree=' + $apiTree
     if ($apiTree -ne '(unknown)' -and $apiTree -ne '' -and $IrrRoot -ne '' -and $apiTree.TrimEnd('\') -ne ($IrrRoot.TrimEnd('\'))) {
       $apiTreeDetail = $apiTreeDetail + ' -- WARNING: this is NOT the checkout these scripts live in (' + $IrrRoot + '). Identity resolution runs in that tree, so a fix present here may be absent there.'
     }
