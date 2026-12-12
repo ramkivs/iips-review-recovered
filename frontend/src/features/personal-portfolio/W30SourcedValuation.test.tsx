@@ -29,11 +29,20 @@ describe('W-30 sourced valuation panel', () => {
     expect(screen.getByText(/stored\/manual prices above remain revision references/i)).toBeInTheDocument();
   });
 
-  it('refuses to display a response bound to another revision', async () => {
+  it('refuses to display a fetched response bound to another revision', async () => {
     const wrong = { ...REPORT, capture: { ...REPORT.capture, revision: 3 } };
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ valuation: wrong }) } as Response)));
     render(<W30SourcedValuation portfolioId="P-1" revision={4} provenanceDigest={'a'.repeat(64)} />);
     await waitFor(() => expect(screen.getByText(/belongs to a different persisted revision/)).toBeInTheDocument());
     expect(screen.queryByText('201.2')).not.toBeInTheDocument();
+  });
+
+  it('withholds a supplied report completely when its revision binding differs', async () => {
+    const wrong = { ...REPORT, capture: { ...REPORT.capture, revision: 3 } };
+    render(<W30SourcedValuation portfolioId="P-1" revision={4} provenanceDigest={'a'.repeat(64)} report={wrong} />);
+    expect(screen.getByText(/belongs to a different persisted revision/)).toBeInTheDocument();
+    expect(screen.queryByText('201.2')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('w30-total-summary')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('w30-position-opaque-row')).not.toBeInTheDocument();
   });
 });

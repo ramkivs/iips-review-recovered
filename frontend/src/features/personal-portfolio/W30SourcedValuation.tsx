@@ -5,23 +5,41 @@ interface Props {
   readonly portfolioId: string;
   readonly revision: number;
   readonly provenanceDigest: string;
+  /** A report fetched only after an independent commit readback. Omit for the ordinary W-30 read path. */
+  readonly report?: W30PortfolioValuation;
 }
 
 /** Read-only W-30 overlay. Stored/editable fields remain untouched and visibly separate. */
-export function W30SourcedValuation({ portfolioId, revision, provenanceDigest }: Props) {
+export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, report: suppliedReport }: Props) {
   const [state, setState] = useState<{ key: string; report: W30PortfolioValuation } | null>(null);
   const [error, setError] = useState<{ key: string; message: string } | null>(null);
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const key = JSON.stringify([portfolioId, revision, provenanceDigest]);
-  const report = state?.key === key ? state.report : null;
-  const currentError = error?.key === key ? error.message : null;
-  const loading = loadingKey === key;
+  const suppliedReportMatches = suppliedReport !== undefined
+    && suppliedReport.capture.portfolioId === portfolioId
+    && suppliedReport.capture.revision === revision
+    && suppliedReport.capture.provenanceDigest === provenanceDigest;
+  const report = suppliedReport !== undefined
+    ? suppliedReportMatches ? suppliedReport : null
+    : state?.key === key ? state.report : null;
+  const currentError = suppliedReport !== undefined && !suppliedReportMatches
+    ? 'The sourced valuation belongs to a different persisted revision.'
+    : error?.key === key ? error.message : null;
+  const loading = suppliedReport === undefined && loadingKey === key;
 
   useEffect(() => {
     let current = true;
-    setLoadingKey(key);
     setState(null);
     setError(null);
+    if (suppliedReport !== undefined) {
+      setLoadingKey(null);
+      if (suppliedReport.capture.portfolioId !== portfolioId || suppliedReport.capture.revision !== revision ||
+          suppliedReport.capture.provenanceDigest !== provenanceDigest) {
+        setError({ key, message: 'The sourced valuation belongs to a different persisted revision.' });
+      }
+      return () => { current = false; };
+    }
+    setLoadingKey(key);
     void fetchUserPortfolioValuation(portfolioId).then((result) => {
       if (!current) return;
       if (result.capture.portfolioId !== portfolioId || result.capture.revision !== revision ||
@@ -35,7 +53,7 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest }:
       if (current) setLoadingKey((active) => active === key ? null : active);
     });
     return () => { current = false; };
-  }, [portfolioId, revision, provenanceDigest, key]);
+  }, [portfolioId, revision, provenanceDigest, key, suppliedReport]);
 
   return (
     <section data-testid="w30-sourced-valuation" aria-label="Sourced portfolio valuation" style={{ marginTop: 16 }}>
