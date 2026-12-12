@@ -51,6 +51,12 @@ function row(overrides: Record<string, unknown> = {}): Record<string, unknown> {
     },
     quote: { outcome: 'CURRENT', failureCode: null, notAttempted: false },
     execution: { status: 'ATTEMPTED_AND_SERVED' },
+    weights: {
+      storedPct: 100,
+      observedShareOfValuedPct: 100,
+      basis: 'OF_VALUED_SUBTOTAL',
+      suppressionReason: null,
+    },
     ...overrides,
   };
 }
@@ -91,7 +97,15 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
         { exchangeSource: 'UNRESOLVED', authoritative: false, rows: 0, valued: 0 },
       ],
       rows: [row()],
-      weights: 'NOT_EMITTED_DUV_12_UNDECIDED',
+      weights: {
+        basis: 'OF_VALUED_SUBTOTAL',
+        observedValuedSubtotal: 24000,
+        currency: 'INR',
+        mixedCurrencies: false,
+        asOf: '2026-11-22T10:20:00Z',
+        publishedShareSumPct: 100,
+        roundingResidualPct: 0,
+      },
       exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
       consistencyErrors: [],
       openMethodologyDecisions: ['DUV-12'],
@@ -292,14 +306,67 @@ describe('rendering the containment rules', () => {
     expect(screen.getByTestId('valuation-status-0')).toHaveTextContent('Stale — not valued');
   });
 
-  it('states that weights are absent rather than showing a figure', async () => {
-    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+  it('shows each holding weight on the valued-subtotal basis and names that basis', async () => {
+    const view = envelope().view as Record<string, unknown>;
+    fetchMock.mockResolvedValueOnce(
+      jsonOk(
+        envelope({
+          view: {
+            ...view,
+            rows: [
+              row({ weights: { storedPct: 40, observedShareOfValuedPct: 62.5, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
+              row({ ordinal: 1, weights: { storedPct: 60, observedShareOfValuedPct: 37.5, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
+            ],
+          },
+        }),
+      ),
+    );
     render(<PortfolioValuationPanel portfolioId="PF-1" />);
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-weights')).toBeInTheDocument());
-    expect(screen.getByTestId('valuation-weights')).toHaveTextContent('DUV-12');
-    // No weight column exists to render a number into.
-    expect(screen.queryByText(/^Weight$/)).toBeNull();
+
+    // Both figures are visible and labelled — never one silently chosen over the other.
+    expect(screen.getByTestId('weight-0')).toHaveTextContent('62.5000%');
+    expect(screen.getByTestId('weight-0')).toHaveTextContent('stored 40.0000%');
+    expect(screen.getByTestId('weight-1')).toHaveTextContent('37.5000%');
+
+    // The basis and the denominator are stated on screen, not just in the API.
+    const disclosure = screen.getByTestId('valuation-weights');
+    expect(disclosure).toHaveTextContent('valued subtotal');
+    expect(disclosure).toHaveTextContent('not of the whole portfolio');
+  });
+
+  it('renders an absent observed share as a reason, never as 0%', async () => {
+    const view = envelope().view as Record<string, unknown>;
+    fetchMock.mockResolvedValueOnce(
+      jsonOk(
+        envelope({
+          view: {
+            ...view,
+            rows: [
+              row({ weights: { storedPct: 40, observedShareOfValuedPct: 100, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
+              row({
+                ordinal: 1,
+                valuation: { ...(row().valuation as Record<string, unknown>), status: 'NOT_VALUED_UNAVAILABLE', observedMarketValue: null, currency: null, ltp: null, observation: null, staleObservation: null, storedDivergence: null },
+                weights: { storedPct: 60, observedShareOfValuedPct: null, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: 'ROW_NOT_VALUED' },
+              }),
+            ],
+          },
+        }),
+      ),
+    );
+    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('weight-1')).toBeInTheDocument());
+
+    expect(screen.getByTestId('weight-1')).toHaveTextContent('not valued');
+    // 0% would claim the holding is worthless; a null share must never render as a number.
+    // (Matched on the element's own text so the "60.0000%" stored figure cannot mask it.)
+    const weightCell = screen.getByTestId('weight-1');
+    expect(weightCell.textContent ?? '').not.toMatch(/^0\.0000%/);
+    expect(weightCell.firstElementChild?.tagName).not.toBe('STRONG');
+    // The stored weight is still shown: it is a revision fact independent of the observation.
+    expect(screen.getByTestId('weight-1')).toHaveTextContent('stored 60.0000%');
   });
 
   it('discloses a consistency disagreement instead of smoothing it', async () => {

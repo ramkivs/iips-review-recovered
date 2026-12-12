@@ -230,15 +230,18 @@ describe('portfolio valuation view — envelope shape and the exchange vocabular
     expect(isAuthoritativeExchangeSource('UNRESOLVED')).toBe(false);
   });
 
-  it('declares the three-rung ladder and still omits weights (DUV-12 open)', async () => {
+  it('declares the three-rung ladder and publishes weights on the decided basis (DUV-12)', async () => {
     const { view } = await buildView([position()], readersFor(() => 'GOOD'));
     expect(view.ok).toBe(true);
     if (!view.ok) return;
     expect(view.view.exchangeLadder).toBe('GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED');
     expect(EXCHANGE_SOURCES).toEqual(['GOVERNED_LISTING', 'STORED_HOLDING_ROW', 'UNRESOLVED']);
-    expect(view.view.weights).toBe('NOT_EMITTED_DUV_12_UNDECIDED');
-    // No weight field exists at all — absent, not stubbed.
-    expect(JSON.stringify(view.view.rows)).not.toContain('observedShareOfValuedPct');
+    // DUV-12 decided 2026-12-12: the basis is named on the envelope and on every row.
+    expect(view.view.weights.basis).toBe('OF_VALUED_SUBTOTAL');
+    expect(view.view.rows[0]!.weights.basis).toBe('OF_VALUED_SUBTOTAL');
+    expect(view.view.rows[0]!.weights.observedShareOfValuedPct).toBe(100);
+    // See portfolioValuationWeights.test.ts for the denominator, zero-total, mixed-currency and
+    // rounding cases; this suite only pins that the field is present and labelled.
   });
 
   it('refuses an incoherent governed segment instead of defaulting one', async () => {

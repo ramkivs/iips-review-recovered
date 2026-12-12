@@ -410,7 +410,7 @@ Increment 1 is complete when **all** of the following hold:
 5. **The route serves a correct envelope for a synthetic 3-holding portfolio with zero vendor calls.**
 6. **The secret-scan test passes** — no token, daemon URL, trace id or raw payload in the response body.
 7. **B-group cases (B2/B3/B8) are recorded as deferred with the reason** (§1.3), not silently skipped.
-8. **`DUV-12`'s weights are absent, not stubbed** — no `observedShareOfValuedPct` field is emitted in increment 1, so no undecided shape is pre-committed.
+8. **`DUV-12`'s weights were absent, not stubbed** — no `observedShareOfValuedPct` field was emitted while the decision was open, so no undecided shape was pre-committed. **Superseded by §14**, which emits them on a decided basis.
 
 ---
 
@@ -480,7 +480,7 @@ Estimates are for one engineer familiar with the repository, and exclude review.
 
 **Unchanged in substance, narrower in scope.** The first slice is **Units 1, 2 and 4a — 3–3.5 days** (previously stated as 3.5 d including a Unit 4 that was, in fact, partly blocked). Nothing in it requires an owner decision. The full increment remains 8–10.5 d with 4b included.
 
-No decision was resolved by this correction pass. `DUV-2`, `DUV-3`, `DUV-11` remain open, `DUV-12` remains open, and `P2-1` is newly open.
+No decision was resolved by this correction pass. `DUV-2`, `DUV-3`, `DUV-11` remain open, and `P2-1` is newly open. (`DUV-12`, open at the time, was decided later — see §14.)
 
 ### 9.4 R3 — first slice implemented (`55de2a90`)
 
@@ -719,7 +719,7 @@ guessed.
 | Item | State |
 |---|---|
 | **U7 Phase 4 measurement *execution*** | Prepared, **not run**. Running it is an owner action and a spend event; it is not authorized by this increment. **Q3 stays open until the owner files the note.** |
-| **`DUV-12` (weights)** | **Still open.** The weights field is **absent**, not stubbed. Nothing in U6 or U7 measures or displays weights. |
+| **`DUV-12` (weights)** | **Closed 2026-12-12 (§14).** This row records the state before that decision. |
 | **`DUV-13`** | Still open; not on this increment's critical path. |
 | 35-vs-37 refusal discrepancy (Q1) | **Unresolved and left unresolved.** §0 of the procedure repeats this so an operator cannot mistake a run for a resolution. |
 | Browser consumption of the route | **Not implemented.** The route exists and is tested; the screen wiring is outside this increment. The procedure uses `curl` deliberately, so no unshipped UI is a prerequisite for a measurement run. |
@@ -843,7 +843,7 @@ a stored-facts screen into a spending one.
 | **U7 Phase 4 execution** | **Still owner-gated and unrun.** Browser wiring is not authorization to execute a valuation or spend market data. |
 | **Q1 — 35-vs-37 refusal discrepancy** | **Explicitly open.** Untouched by this work. |
 | **Q3** | **Explicitly open.** Closes only when the owner files a run note. |
-| **`DUV-12` — weights** | **Open.** The field is absent on the server, absent in the payload, and refused by the client if it ever appears. |
+| **`DUV-12` — weights** | **DECIDED 2026-12-12 (§14).** As written here it was open and absent; it is now emitted on the `OF_VALUED_SUBTOTAL` basis. |
 | **`DUV-13`** | Open; not on this increment's path. |
 | Design/architecture already accepted | Unmodified. No new route, store, configuration or abstraction. |
 
@@ -987,7 +987,7 @@ call, that is a separate decision and is recorded as still open in §13.7.
 
 ### 13.6 What this pass did NOT resolve
 
-`DUV-12` (weights), `DUV-13`, `Q1` (35-vs-37) and `Q3` remain **open and explicitly documented**.
+`DUV-13`, `Q1` (35-vs-37) and `Q3` remain **open and explicitly documented**. (`DUV-12` was still open at this point; it was decided on 2026-12-12 — see §14.)
 Nothing in the wiring supplies evidence that resolves them. The new end-to-end test asserts that
 weights are **absent from the wire** — the deferred field stays deferred. W-30's
 `storedWeightPercentage` is a *stored revision fact*, not the `DUV-12` weight methodology, so it is
@@ -997,10 +997,104 @@ not evidence either way.
 
 | Item | State |
 |---|---|
-| **`DUV-12`** — weights methodology | **Open.** Increment 1 emits `NOT_EMITTED_DUV_12_UNDECIDED`; the client refuses a payload carrying weights. |
+| **`DUV-12`** — weights methodology | **DECIDED AND IMPLEMENTED 2026-12-12 — see §14.** Was open when §13.7 was written; the whole section above is that pass's record and is left intact. |
 | **`DUV-13`** | **Open**; not on this increment's path. |
 | **`Q1`** — 35-vs-37 refusal discrepancy | **Open and deliberately unresolved.** Neither figure is quoted as fact. |
 | **`Q3`** | **Open.** Closes only when the owner files a U7 run note. |
 | **W-30's `GET` verb for a spending read** | **Newly open.** `DUV-15` changed *when* the read fires, not its verb. A `GET` that can spend is the same inconsistency `DUV-3` rejected, now confined to one shipped route. Not changed here because it alters a certified surface. |
 | **U7 execution** | **Open and owner-gated.** Not executed; no vendor spend in this pass. |
 
+
+---
+
+## 14. `DUV-12` — weights **DECIDED AND IMPLEMENTED 2026-12-12**
+
+### 14.1 The decision
+
+`DUV-12` is closed as the design's own option **(a)**, generalised: the share is published on the
+`OF_VALUED_SUBTOTAL` basis, and it is suppressed — with a stated reason — wherever that basis cannot
+hold.
+
+| Requirement (owner's terms) | How it is satisfied |
+|---|---|
+| Weight = holding's market value ÷ total market value of **all eligible holdings** × 100 | Numerator is the row's `observedMarketValue`; the denominator is the engine's `observedMarketValueTotal`, which sums exactly the `VALUED` active holdings. Eligibility is the engine's, not the view's. |
+| Same valuation snapshot and `asOf` for numerator and denominator | Both are read from ONE `PositionValuationReport`. `composeWeights` has no reader, no cache and no second call, so it cannot mix instants. The shared instant is published as `weights.asOf`, taken from `report.evaluatedAt`, and asserted equal in tests. |
+| Display each holding's portfolio weight | New `Weight (of valued) / stored` column renders `observedShareOfValuedPct` at 4 dp with the stored weight beside it. |
+| Resolve and test unresolved/unpriced holdings; **do not silently distort the denominator** | An unvalued or unresolved holding contributes `null` and is **excluded from the denominator**. It is never counted as zero value (which would inflate every other share) and never contributes its stored value (which would put a revision fact in an observed sum). Both are asserted, and the "stored in denominator" mutation fails 8 tests. |
+| Rounding must not create misleading totals | Shares are rounded to 4 dp and SUMMED FROM THE PUBLISHED VALUES, so the total the reader can add up is the total reported. The deviation is published as `roundingResidualPct` rather than absorbed. Three equal thirds report `99.9999` and `-0.0001`, not a manufactured 100. |
+| Preserve scoping, exchange rules, revision binding, operator-initiated fetching, spend controls | Untouched. `composeWeights` is a pure function over an already-produced report; it adds no reader and no request. The W-30 surface and its `DUV-15` press-to-fetch behaviour are unchanged. |
+
+**Why the denominator is the valued subtotal and not the portfolio.** The design's `OF_VALUED_SUBTOTAL`
+basis is used because the alternative — dividing by the whole portfolio — requires valuing holdings
+that were deliberately not valued, and the only available substitute is the stored value. That is the
+`B9a` error (a stored price becoming an observation) in a different position in the fraction. The cost
+of this choice is stated on screen: while `unvaluedActive > 0` the shares **do not add to 100%**, and
+the panel says so with the count rather than letting a reader believe the column is deficient.
+
+**Mixed currencies.** `DUV-12` option (a) applied in full: `mixedCurrencies: true` ⇒ denominator
+`null`, **every** `observedShareOfValuedPct` `null`, `suppressionReason: 'MIXED_CURRENCIES'`, stored
+percentages retained. No cross-currency percentage is published, and the client refuses a payload that
+carries a denominator while claiming mixed currencies.
+
+### 14.2 The contract
+
+```
+row.weights      = { storedPct, observedShareOfValuedPct, basis, suppressionReason }
+view.weights     = { basis, observedValuedSubtotal, currency, mixedCurrencies,
+                     asOf, publishedShareSumPct, roundingResidualPct }
+suppressionReason = 'ROW_NOT_VALUED' | 'MIXED_CURRENCIES' | 'NO_VALUED_SUBTOTAL'
+basis             = 'OF_VALUED_SUBTOTAL'
+```
+
+`suppressionReason` is a closed vocabulary **on purpose**: a consumer cannot invent a reason for an
+absent share, and an absent share cannot be rendered as `0` without contradicting the payload.
+
+### 14.3 Tests (16 new, plus the updated ones)
+
+`server/investment/portfolioValuationWeights.test.ts` — one test per way a weight can go believably
+wrong: normal calculation, one-instant provenance, both bases side by side, unvalued excluded (not
+zero), stored value excluded from the denominator, `IDENTITY_UNRESOLVED`, `POSITION_INACTIVE`,
+nothing-valued, zero subtotal (no division by zero, no `NaN`/`Infinity`), empty portfolio, mixed
+currencies, three-way rounding, sum-from-published, clean 100, and a share that rounds to `0` while
+the holding is genuinely valued (distinguishable from `null`).
+
+**Mutation checks** (restore verified by `diff -q` each time, all restored identical):
+
+| Mutation | Result |
+|---|---|
+| Denominator includes `storedActiveMarketValue` | **8 fail** |
+| Unvalued row contributes a share instead of `null` | **2 fail** |
+| Mixed-currency guard removed | **1 fail** |
+| `roundingResidualPct` hardcoded to 0 | **1 fail** |
+
+### 14.4 What changed in the previously-shipped contract
+
+The increment-1 assertions that weights were **absent** were **retargeted, not deleted** — the guard
+still exists, it now protects the basis instead of a deferral:
+
+| Assertion | Before | Now |
+|---|---|---|
+| Envelope marker | `weights: 'NOT_EMITTED_DUV_12_UNDECIDED'` | real `PortfolioValuationWeights` block |
+| Client refusal | any weights payload refused | unknown basis, non-object, or a cross-currency denominator refused |
+| Panel | stated weights were absent, rendered no column | renders the column, plus the basis, denominator and suppression reasons |
+| End-to-end | asserted weights absent from the wire | asserts the basis, subtotal and `asOf` arrive, and the client still refuses a violated basis |
+
+### 14.5 Still open after `DUV-12`
+
+| Item | State |
+|---|---|
+| **`DUV-13`** precision basis | **Open, but now exercised.** `DUV-12`'s sum-from-published and residual disclosure follow `DUV-13`'s leading answer; the decision itself is not silently closed. |
+| **`Q1`** 35-vs-37 | **Open.** Unchanged by this work; no evidence either way. |
+| **`Q3`** / U7 execution | **Open and owner-gated.** Not executed; no vendor request in this pass. |
+| **W-30 `GET` verb for a spending read** | **Open** (§13.7). Unchanged. |
+| **`observedShareOfStoredPct`** | **Not built.** The design calls it a diagnostic, not a weight; building it would mix an observed numerator with a stored denominator. Left out deliberately rather than half-built. |
+| **`DUV-6`** (which weight is *primary* on screen) | **Still an owner-presentation question.** Both are shown with labels, which is what `W12 D3` requires; no basis is declared primary. |
+
+### 14.6 Next roadmap step
+
+`DUV-12` was the last field increment 1 was leaving empty on purpose. The remaining work on this
+surface is **decision-gated, not code-gated**: `DUV-13` (pin the precision basis formally), `DUV-6`
+(which weight leads on screen once `DUV-13` is pinned), `Q1`, and the W-30 `GET` verb. None of these
+should be started by an implementer. The next *buildable* step is a W12 reconciliation pass against
+these now-published weights — but that needs a real W12 reference figure, which is the same missing
+input that keeps `W12` "partially complete".

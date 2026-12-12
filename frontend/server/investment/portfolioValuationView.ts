@@ -11,8 +11,8 @@
  *   - No rung 2 (`STORED_HOLDING_ROW`). `DUV-2` is undecided, so a row's exchange source is
  *     either `GOVERNED_LISTING` (supplied by the caller's governed resolution) or
  *     `UNRESOLVED`. There is no fallback branch and no default segment literal.
- *   - No weights (`observedShareOfValuedPct`). `DUV-12` governs that shape, so the field is
- *     ABSENT rather than emitted with a placeholder.
+ *   - No weights of its own choosing. `DUV-12` is now DECIDED (2026-12-12) and the rule is
+ *     applied here, but the basis is the design's, not an invention: see `composeWeights`.
  *   - No route, no UI, no readers. Composition and presentation only.
  *
  * THE FOUR RULES THIS MODULE EXISTS TO ENFORCE
@@ -232,6 +232,8 @@ export interface PortfolioValuationRowView {
   };
   readonly quote: QuoteDimension;
   readonly execution: { readonly status: ExecutionStatus };
+  /** `DUV-12` weights for this row. Always present; the observed share may be `null`. */
+  readonly weights: RowWeights;
 }
 
 export interface RowsByExchangeSource {
@@ -263,6 +265,61 @@ export interface PortfolioValuationViewTotals {
   readonly staleObservationCount: number;
 }
 
+/**
+ * Why a row carries no observed share. A closed vocabulary, so a consumer cannot invent one.
+ */
+export type WeightSuppressionReason =
+  /** The row was not valued on this read, so it has no observed market value to divide. */
+  | 'ROW_NOT_VALUED'
+  /** The read spans more than one currency; a cross-currency share would have no meaning. */
+  | 'MIXED_CURRENCIES'
+  /** Nothing in the portfolio could be valued, so there is no subtotal to divide by. */
+  | 'NO_VALUED_SUBTOTAL';
+
+/**
+ * One row's weights (`DUV-12`).
+ *
+ * `storedPct` is IPD's stored `weightPercentage`: a labelled revision fact, always available, and
+ * the only weight that is complete (it covers the whole eligible portfolio, valued or not).
+ *
+ * `observedShareOfValuedPct` is `observedMarketValue / observedValuedSubtotal × 100`, on the
+ * `OF_VALUED_SUBTOTAL` basis. Its denominator is **the valued subtotal, not the portfolio**, so:
+ *   - it sums to 100 only over the VALUED rows;
+ *   - an unvalued holding contributes NOTHING to the denominator (it is not silently counted as
+ *     zero value, which would inflate every other row's share), and carries `null`, never `0`;
+ *   - when currencies are mixed it is `null` for every row, because dividing across currencies
+ *     would produce a number with no exchange rate behind it.
+ *
+ * The numerator and the denominator come from the SAME engine report, so they share one
+ * observation instant by construction; `asOf` is carried below so a consumer can prove it.
+ */
+export interface RowWeights {
+  readonly storedPct: number;
+  readonly observedShareOfValuedPct: number | null;
+  readonly basis: 'OF_VALUED_SUBTOTAL';
+  /** Why the observed share is absent. `null` when it is present. */
+  readonly suppressionReason: WeightSuppressionReason | null;
+}
+
+/** The envelope-level weights block: the basis, the denominator, and its provenance. */
+export interface PortfolioValuationWeights {
+  readonly basis: 'OF_VALUED_SUBTOTAL';
+  /** The exact denominator used, copied from the engine. `null` when nothing is valued or mixed. */
+  readonly observedValuedSubtotal: number | null;
+  readonly currency: string | null;
+  readonly mixedCurrencies: boolean;
+  /** The instant the numerator and denominator both come from. */
+  readonly asOf: string | null;
+  /**
+   * The sum of the rounded per-row shares, as published. 100 when every row is valued and one
+   * currency is in play; otherwise the sum over the valued rows only. Exposed so a consumer can
+   * see any rounding remainder instead of having to guess it.
+   */
+  readonly publishedShareSumPct: number;
+  /** `publishedShareSumPct` rounded to 100, i.e. the residual left by per-row rounding. */
+  readonly roundingResidualPct: number;
+}
+
 export interface PortfolioValuationView {
   readonly schema: typeof PORTFOLIO_VALUATION_VIEW_SCHEMA;
   readonly capture: PositionValuationReport['capture'];
@@ -271,8 +328,13 @@ export interface PortfolioValuationView {
   readonly totals: PortfolioValuationViewTotals;
   readonly rowsByExchangeSource: readonly RowsByExchangeSource[];
   readonly rows: readonly PortfolioValuationRowView[];
-  /** `DUV-12` governs weights; they are absent, not stubbed. */
-  readonly weights: 'NOT_EMITTED_DUV_12_UNDECIDED';
+  /**
+   * Portfolio weights (`DUV-12`, decided 2026-12-12).
+   *
+   * Two bases are published SIDE BY SIDE and never switched between (W12 D3): the stored
+   * revision weight and the observed share of the valued subtotal. Neither is silently preferred.
+   */
+  readonly weights: PortfolioValuationWeights;
   /** `DUV-2` decided: the three-rung ladder is implemented and labelled. */
   readonly exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED';
   /**
@@ -593,7 +655,12 @@ export function buildPortfolioValuationView(
 
   const revision = report.capture.revision;
   const holdingKeys = computeHoldingKeys(inputs, revision);
-  const rows: PortfolioValuationRowView[] = [];
+  /**
+   * Rows BEFORE weights are attached. Weights depend on the finished observed values, and the
+   * denominator must be computed from exactly the values published on these rows, so the two steps
+   * are ordered rather than interleaved.
+   */
+  const rows: Omit<PortfolioValuationRowView, 'weights'>[] = [];
   const consistencyErrors: ConsistencyError[] = [];
 
   for (let index = 0; index < inputs.length; index += 1) {
@@ -691,8 +758,17 @@ export function buildPortfolioValuationView(
     });
   }
 
-  const totals = composeTotals(report, rows);
-  const rowsByExchangeSource = countByExchangeSource(rows);
+  // Weights need the finished rows (they divide each row's observed value), and each row needs
+  // its weight. Compose rows first, then attach — so the denominator is computed from exactly the
+  // values published on those rows and from nothing else.
+  const weights = composeWeights(report, rows);
+  const rowsWithWeights: PortfolioValuationRowView[] = rows.map((row, index) => ({
+    ...row,
+    weights: weights.perRow[index]!,
+  }));
+
+  const totals = composeTotals(report, rowsWithWeights);
+  const rowsByExchangeSource = countByExchangeSource(rowsWithWeights);
 
   return {
     ok: true,
@@ -703,11 +779,118 @@ export function buildPortfolioValuationView(
       providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
       totals,
       rowsByExchangeSource,
-      rows,
-      weights: 'NOT_EMITTED_DUV_12_UNDECIDED',
+      rows: rowsWithWeights,
+      weights: weights.block,
       exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
       consistencyErrors,
       openMethodologyDecisions: report.openMethodologyDecisions,
+    },
+  };
+}
+
+/**
+ * `DUV-12` — portfolio weights.
+ *
+ * THE RULE (owner decision 2026-12-12, applying the design's own `DUV-12` answer)
+ *
+ *   weight_i = observedMarketValue_i / SUM(observedMarketValue over VALUED rows) × 100
+ *
+ * NUMERATOR AND DENOMINATOR SHARE ONE INSTANT. Both are read from the SAME engine report, whose
+ * per-position values were all valued against one read and whose `evaluatedAt` is the single
+ * instant the report was produced at. No second read, no cache, no recomputation: there is no
+ * code path here that can divide a value from one snapshot by a subtotal from another. The
+ * envelope carries that instant as `asOf` so a consumer can check it rather than trust it.
+ *
+ * THE DENOMINATOR IS THE VALUED SUBTOTAL, NOT THE PORTFOLIO. This is the design's
+ * `OF_VALUED_SUBTOTAL` basis and it is stated in the payload, not just in prose. Consequences:
+ *
+ *   - An UNVALUED holding contributes `null` and is EXCLUDED from the denominator. Including it
+ *     as a zero would inflate every valued row's share while looking correct; including its
+ *     STORED value would mix a revision fact into an observed denominator, which is the exact
+ *     error `storedActiveMarketValue` exists to avoid elsewhere.
+ *   - An INACTIVE holding contributes `null` and is excluded; the engine already reports it as
+ *     `POSITION_INACTIVE` and it was never in the active population.
+ *   - So the published shares sum to 100 over the VALUED rows and to less than 100 over the
+ *     portfolio whenever anything is unvalued. That is not a rounding artefact and it is not
+ *     hidden: `unvaluedActive` and `observedTotalIsPartial` say so on the same envelope.
+ *
+ * MIXED CURRENCIES (`DUV-12` option (a)). When the read spans more than one currency the
+ * denominator is `null` and EVERY observed share is `null`, with `suppressionReason:
+ * 'MIXED_CURRENCIES'`. A share across currencies would be a number with no exchange rate behind
+ * it. `storedPct` remains: IPD's stored weights are already per-currency-consistent facts.
+ *
+ * ROUNDING. Each share is rounded to 4 dp individually and then SUMMED from those published
+ * values. The sum is exposed as `publishedShareSumPct`, and `roundingResidualPct` is its
+ * deviation from 100. Publishing the residual is what stops a reader from assuming an exact 100:
+ * with three equal thirds the published shares are 33.3333 each and sum to 99.9999, and this
+ * envelope says so instead of hiding it. No largest-remainder redistribution is applied, because
+ * that would invent precision the source does not have and would make one row disagree with its
+ * own numerator.
+ */
+function round4(value: number): number {
+  return Math.round(value * 10000) / 10000;
+}
+
+function composeWeights(
+  report: PositionValuationReport,
+  rows: readonly Omit<PortfolioValuationRowView, 'weights'>[],
+): { readonly perRow: readonly RowWeights[]; readonly block: PortfolioValuationWeights } {
+  const engine = report.totals;
+
+  // The denominator is the engine's own valued subtotal. It is `null` when nothing is valued or
+  // when currencies are mixed — never 0, which would make every division undefined-but-silent.
+  const subtotal = engine.observedMarketValueTotal;
+  const denominator: number | null =
+    engine.mixedCurrencies || subtotal === null || subtotal <= 0 ? null : subtotal;
+
+  const blockReason: WeightSuppressionReason | null = engine.mixedCurrencies
+    ? 'MIXED_CURRENCIES'
+    : denominator === null
+      ? 'NO_VALUED_SUBTOTAL'
+      : null;
+
+  const perRow: RowWeights[] = rows.map((row) => {
+    const observed = row.valuation.observedMarketValue;
+    const rowIsValued = row.valuation.status === 'VALUED' && observed !== null;
+
+    // Why this row has no share, most-specific reason first.
+    const suppressionReason: WeightSuppressionReason | null = !rowIsValued
+      ? 'ROW_NOT_VALUED'
+      : blockReason;
+
+    const share =
+      suppressionReason === null && denominator !== null && observed !== null
+        ? round4((observed / denominator) * 100)
+        : null;
+
+    return {
+      storedPct: row.stored.weightPct,
+      observedShareOfValuedPct: share,
+      basis: 'OF_VALUED_SUBTOTAL',
+      suppressionReason,
+    };
+  });
+
+  // Sum the PUBLISHED (already-rounded) shares, so the figure a reader can add up on screen is
+  // the figure reported here. Summing unrounded and rounding once would disagree with the column.
+  const published = perRow.filter((row) => row.observedShareOfValuedPct !== null);
+  const publishedShareSumPct = round4(
+    published.reduce((sum, row) => sum + (row.observedShareOfValuedPct ?? 0), 0),
+  );
+  const roundingResidualPct =
+    denominator === null || published.length === 0 ? 0 : round4(publishedShareSumPct - 100);
+
+  return {
+    perRow,
+    block: {
+      basis: 'OF_VALUED_SUBTOTAL',
+      observedValuedSubtotal: denominator,
+      currency: denominator === null ? null : (engine.perCurrency[0]?.currency ?? null),
+      mixedCurrencies: engine.mixedCurrencies,
+      // The single instant numerator and denominator share: the report's own evaluation instant.
+      asOf: report.evaluatedAt,
+      publishedShareSumPct,
+      roundingResidualPct,
     },
   };
 }

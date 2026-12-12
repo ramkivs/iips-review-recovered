@@ -24,7 +24,8 @@
  *     only forwards the id the existing selector already holds, or omits it and lets the
  *     server resolve the default. There is no preference, no store, no fallback list here.
  *   - It does not compute a valuation, a total, a coverage figure or a weight. Every number
- *     rendered comes from the server envelope. `DUV-12` weights are absent, not stubbed.
+ *     rendered comes from the server envelope. Weights are computed server-side (`DUV-12`,
+ *     decided 2026-12-12) and carried verbatim; this client never divides two figures it holds.
  *   - It does not promote a non-authoritative exchange source. `identity.exchangeSource` is
  *     carried through verbatim; the caller renders the distinction.
  *   - It does not retry. A spend-incurring call retried automatically is a second spend, and
@@ -61,6 +62,34 @@ export type ValuationExecutionStatus =
   | 'ATTEMPTED_AND_SERVED'
   | 'ATTEMPTED_AND_REFUSED'
   | 'NOT_ATTEMPTED';
+
+/**
+ * `DUV-12` weights, as the server publishes them.
+ *
+ * The client validates the SHAPE and enforces the suppression contract; it never recomputes a
+ * share, so a client cannot disagree with the server about a denominator.
+ */
+export type ValuationWeightSuppressionReason =
+  | 'ROW_NOT_VALUED'
+  | 'MIXED_CURRENCIES'
+  | 'NO_VALUED_SUBTOTAL';
+
+export interface ValuationRowWeights {
+  readonly storedPct: number;
+  readonly observedShareOfValuedPct: number | null;
+  readonly basis: 'OF_VALUED_SUBTOTAL';
+  readonly suppressionReason: ValuationWeightSuppressionReason | null;
+}
+
+export interface ValuationWeights {
+  readonly basis: 'OF_VALUED_SUBTOTAL';
+  readonly observedValuedSubtotal: number | null;
+  readonly currency: string | null;
+  readonly mixedCurrencies: boolean;
+  readonly asOf: string | null;
+  readonly publishedShareSumPct: number;
+  readonly roundingResidualPct: number;
+}
 
 export interface ValuationRow {
   readonly holdingKey: string;
@@ -110,6 +139,8 @@ export interface ValuationRow {
     readonly notAttempted: boolean;
   };
   readonly execution: { readonly status: ValuationExecutionStatus };
+  /** `DUV-12`. Always present; the observed share may be `null`, which is NOT zero. */
+  readonly weights: ValuationRowWeights;
 }
 
 export interface ValuationTotals {
@@ -155,8 +186,8 @@ export interface ValuationView {
   readonly totals: ValuationTotals;
   readonly rowsByExchangeSource: readonly ValuationRowCountBySource[];
   readonly rows: readonly ValuationRow[];
-  /** `DUV-12` is open: weights are absent, not stubbed. */
-  readonly weights: 'NOT_EMITTED_DUV_12_UNDECIDED';
+  /** `DUV-12`, decided 2026-12-12: two bases side by side, never silently switched. */
+  readonly weights: ValuationWeights;
   readonly exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED';
   readonly consistencyErrors: readonly { readonly code: string; readonly message: string }[];
   readonly openMethodologyDecisions: readonly string[];
@@ -278,10 +309,20 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
       throw new ValuationApiError(500, 'valuation transport omitted an exchange ladder rung');
     }
   }
-  if (view.weights !== 'NOT_EMITTED_DUV_12_UNDECIDED') {
-    // `DUV-12` is undecided. A response carrying weights would be an unapproved change, and
-    // accepting it here is how a deferred field silently becomes live.
-    throw new ValuationApiError(500, 'valuation transport emitted weights while DUV-12 is undecided');
+  // `DUV-12` is now live, so the guard changes meaning: instead of refusing weights outright,
+  // refuse a weights block that violates the basis it claims. A share may only be present when the
+  // envelope is single-currency and has a real denominator — otherwise an absent share would read
+  // as a zero share.
+  const weights = view.weights;
+  if (!isRecord(weights)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid weights block');
+  }
+  if (weights.basis !== 'OF_VALUED_SUBTOTAL') {
+    throw new ValuationApiError(500, 'valuation transport returned an unknown weights basis');
+  }
+  if (weights.mixedCurrencies === true && weights.observedValuedSubtotal !== null) {
+    // A mixed-currency read must not carry a single-currency denominator.
+    throw new ValuationApiError(500, 'valuation transport published a cross-currency weight denominator');
   }
   return body as unknown as ValuationResponse;
 }

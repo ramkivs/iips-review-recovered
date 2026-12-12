@@ -3,7 +3,8 @@
  *
  * The properties worth pinning are the ones a UI could quietly break:
  *   - the request is a POST to the exact route, with the selection forwarded and nothing else;
- *   - a response missing a ladder rung, or carrying weights while `DUV-12` is open, is REFUSED
+ *   - a response missing a ladder rung, or carrying a weights block that violates the basis it
+ *     claims, is REFUSED
  *     rather than rendered (fail closed — otherwise a deferred field silently goes live);
  *   - statuses are classified so a disclosure is never rendered as a zero;
  *   - the error body's `code` survives, because the surface turns it into operator advice.
@@ -57,7 +58,15 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
         { exchangeSource: 'UNRESOLVED', authoritative: false, rows: 0, valued: 0 },
       ],
       rows: [],
-      weights: 'NOT_EMITTED_DUV_12_UNDECIDED',
+      weights: {
+        basis: 'OF_VALUED_SUBTOTAL',
+        observedValuedSubtotal: null,
+        currency: null,
+        mixedCurrencies: false,
+        asOf: '2026-11-22T10:20:00Z',
+        publishedShareSumPct: 0,
+        roundingResidualPct: 0,
+      },
       exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
       consistencyErrors: [],
       openMethodologyDecisions: ['DUV-12'],
@@ -202,11 +211,10 @@ describe('parseValuationResponse — fail closed, never coerce', () => {
     expect(() => parseValuationResponse(broken)).toThrow(/ladder rung/);
   });
 
-  it('refuses weights while DUV-12 is undecided', () => {
+  it('refuses a weights block that is not an object, rather than trusting its shape', () => {
     const broken = envelope();
     (broken.view as Record<string, unknown>).weights = [{ symbol: 'AGI', weightPct: 100 }];
-    // Accepting this is exactly how a deferred field becomes live without a decision.
-    expect(() => parseValuationResponse(broken)).toThrow(/DUV-12/);
+    expect(() => parseValuationResponse(broken)).toThrow(/invalid weights block/);
   });
 
   it('refuses an envelope with no rows array rather than rendering an empty valuation', () => {

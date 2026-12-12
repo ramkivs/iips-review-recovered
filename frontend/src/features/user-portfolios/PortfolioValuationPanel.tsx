@@ -48,7 +48,7 @@ import {
 import { DataTable, MetricCard, MetricGroup, type Column } from '../../components/data/DataComponents';
 import { BrokerButton, BrokerNotice, BrokerPanel } from '../../components/broker/BrokerWorkspace';
 import { LoadingState } from '../../components/state/StateComponents';
-import { formatInr } from '../user-portfolios/UserPortfolioStates';
+import { formatInr, formatPct4 } from '../user-portfolios/UserPortfolioStates';
 import { notAvailable } from '../investment/investmentCopy';
 
 /** Human labels for the three rungs. Rung 2's label carries the non-authoritative marker. */
@@ -80,6 +80,39 @@ function ExchangeSourceCell({ row }: { readonly row: ValuationRow }): JSX.Elemen
       {row.identity.exchangeSourceAuthoritative ? null : (
         <div className="muted">not authoritative</div>
       )}
+    </span>
+  );
+}
+
+/**
+ * `DUV-12` weight for one row.
+ *
+ * Two figures, both labelled, never one silently chosen:
+ *   - the observed share of the VALUED SUBTOTAL, when the server published one;
+ *   - IPD's stored revision weight, which is the complete one (it covers the whole portfolio).
+ *
+ * An absent observed share renders the server's own reason, never `0%`. A missing weight that
+ * displayed as zero would read as "this holding is worthless", which is a different and false claim.
+ */
+const SUPPRESSION_TEXT: Readonly<Record<string, string>> = {
+  ROW_NOT_VALUED: 'no observed share — this holding was not valued',
+  MIXED_CURRENCIES: 'no observed share — mixed currencies',
+  NO_VALUED_SUBTOTAL: 'no observed share — nothing in this portfolio was valued',
+};
+
+function WeightCell({ row }: { readonly row: ValuationRow }): JSX.Element {
+  const { weights } = row;
+  const share = weights.observedShareOfValuedPct;
+  return (
+    <span data-testid={`weight-${String(row.ordinal)}`}>
+      {share === null ? (
+        <span className="muted">
+          {SUPPRESSION_TEXT[weights.suppressionReason ?? ''] ?? 'no observed share'}
+        </span>
+      ) : (
+        <strong>{formatPct4(share)}</strong>
+      )}
+      <div className="muted">stored {formatPct4(weights.storedPct)}</div>
     </span>
   );
 }
@@ -129,6 +162,11 @@ const ROW_COLUMNS: readonly Column<ValuationRow>[] = [
         <div className="muted">stored, not observed</div>
       </span>
     ),
+  },
+  {
+    key: 'weight',
+    header: 'Weight (of valued) / stored',
+    render: (row) => <WeightCell row={row} />,
   },
   { key: 'exchangeSource', header: 'Exchange source', render: (row) => <ExchangeSourceCell row={row} /> },
   { key: 'valuation', header: 'Valuation', render: (row) => <ValuationCell row={row} /> },
@@ -282,9 +320,34 @@ export function PortfolioValuationPanel({ portfolioId }: PortfolioValuationPanel
             </p>
           )}
 
+          {/*
+            DUV-12. The basis is stated in words, because "weight" alone does not say which
+            denominator was used and the two bases answer different questions.
+          */}
           <p className="muted" style={{ fontSize: 12 }} data-testid="valuation-weights">
-            Weights are not emitted: the weights methodology decision (DUV-12) is still open, so no
-            weight figure is shown rather than an unreviewed one.
+            {response.view.weights.observedValuedSubtotal === null ? (
+              <>
+                Observed weights are not shown:{' '}
+                {response.view.weights.mixedCurrencies
+                  ? 'this portfolio spans more than one currency, and a share across currencies has no meaning without a rate.'
+                  : 'nothing in this portfolio could be valued, so there is no subtotal to divide by.'}{' '}
+                Stored weights are shown per holding and are revision facts.
+              </>
+            ) : (
+              <>
+                Observed weights are each holding&apos;s value as a share of the{' '}
+                <strong>valued subtotal</strong> ({formatInr(response.view.weights.observedValuedSubtotal)}
+                {response.view.weights.currency === null ? '' : ` ${response.view.weights.currency}`}),
+                not of the whole portfolio. They cover the valued holdings only
+                {totals.unvaluedActive > 0
+                  ? `, so they do not add to 100% while ${String(totals.unvaluedActive)} holding(s) remain unvalued`
+                  : ''}
+                . Stored weights are IPD&apos;s revision facts and are shown beside them.
+                {response.view.weights.roundingResidualPct === 0
+                  ? ''
+                  : ` Per-row rounding leaves these shares summing to ${response.view.weights.publishedShareSumPct.toFixed(4)}% rather than exactly 100%.`}
+              </>
+            )}
           </p>
 
           <p className="muted" style={{ fontSize: 12 }} data-testid="valuation-exchange-ladder">

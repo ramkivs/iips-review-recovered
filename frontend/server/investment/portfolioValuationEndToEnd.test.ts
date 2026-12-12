@@ -20,7 +20,8 @@
  *
  *   It also asserts the two properties the design fought hardest for, end to end rather than per unit:
  *     - a GET through the same socket path cannot spend (405, and no reader is constructed),
- *     - `DUV-12` weights are absent from the wire payload the browser actually receives.
+ *     - `DUV-12` weights reach the browser with their basis and denominator, and the client
+ *       refuses a weights block that violates the basis it claims.
  *
  * @vitest-environment node
  */
@@ -217,10 +218,13 @@ describe('end-to-end: browser client → server → engine → view', () => {
       expect(response.view.exchangeLadder).toBe('GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED');
       expect(response.view.consistencyErrors).toEqual([]);
 
-      // 6. DUV-12 is still undecided, and weights are ABSENT on the wire — not zero, not stubbed.
-      expect(response.view.weights).toBe('NOT_EMITTED_DUV_12_UNDECIDED');
-      expect(response.view.rows[0]).not.toHaveProperty('weight');
-      expect(JSON.stringify(response)).not.toContain('"weights":[');
+      // 6. DUV-12 weights reach the wire WITH their basis and the denominator behind them.
+      expect(response.view.weights.basis).toBe('OF_VALUED_SUBTOTAL');
+      expect(response.view.weights.observedValuedSubtotal).toBe(16505);
+      expect(response.view.weights.asOf).toBe(response.view.evaluatedAt);
+      expect(response.view.rows[0].weights.observedShareOfValuedPct).toBe(100);
+      // The B9a guard still holds: no stored figure reached the observed share.
+      expect(response.view.rows[0].weights.storedPct).toBe(100);
     } finally {
       await harness.close();
     }
@@ -240,7 +244,7 @@ describe('end-to-end: browser client → server → engine → view', () => {
     }
   });
 
-  it('the client refuses a weights payload, so a deferred field cannot go live silently', async () => {
+  it('the client refuses a cross-currency denominator, so the basis cannot be violated on the wire', async () => {
     // Proves the guard is reachable through the real transport, not just in a unit stub.
     const server = http.createServer((_req, res) => {
       res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({
@@ -260,7 +264,10 @@ describe('end-to-end: browser client → server → engine → view', () => {
             { exchangeSource: 'UNRESOLVED', authoritative: false, rows: 0, valued: 0 },
           ],
           rows: [],
-          weights: [{ symbol: 'INFY', weightPct: 100 }],
+          // A mixed-currency envelope carrying a single-currency denominator is incoherent.
+          weights: { basis: 'OF_VALUED_SUBTOTAL', observedValuedSubtotal: 1000, currency: 'INR',
+            mixedCurrencies: true, asOf: '2026-11-22T10:20:00Z', publishedShareSumPct: 100,
+            roundingResidualPct: 0 },
           exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
           consistencyErrors: [], openMethodologyDecisions: ['DUV-12'],
         },
@@ -275,7 +282,7 @@ describe('end-to-end: browser client → server → engine → view', () => {
       const error = await fetchPortfolioValuation({ baseUrl: `http://127.0.0.1:${String(port)}` })
         .catch((e: unknown) => e);
       expect(error).toBeInstanceOf(ValuationApiError);
-      expect((error as ValuationApiError).message).toMatch(/DUV-12/);
+      expect((error as ValuationApiError).message).toMatch(/cross-currency/);
     } finally {
       await new Promise<void>((done) => server.close(() => done()));
     }
