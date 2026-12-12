@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R4 (2026-12-11)** — U3 implemented as `5f733bdf`. First slice `55de2a90`. `P2-1` resolved by owner decision. See §9.4, §9.5. |
+| **Revision** | **R5 (2026-12-11)** — U5 implemented as `05f83b47`. U3 `5f733bdf`. First slice `55de2a90`. See §9.4–§9.6. |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -524,3 +524,35 @@ Owner decision on `P2-1`: **view-side composition**, preserving the original `as
 | **P2-2** | Engine classification vs boundary `notAttempted` can disagree. Which is authoritative for the execution dimension? | **Open, owner decision.** Blocks U6 only; the view states both facts rather than choosing silently |
 
 **Remaining:** U4b rung 2 (`DUV-2`), U5 B9b/B9c, U6 route (`DUV-3`, `DUV-11`), U7 Phase 4 prep.
+
+### 9.6 R5 — U5 implemented (`05f83b47`)
+
+| Item | Delivered |
+|---|---|
+| **B9b** | Two independently constructed, identically seeded harnesses; the next read after a failure compared against the same read in a clean control |
+| **B9c** | `pendingCount === 0` isolated as a leak check only; recovery asserted at the strong rung; `WORK_JOIN` asserted absent |
+| **Ring integrity** | `assertRingObservationIntact` must return `INTACT` before any dispatch conclusion |
+| **Negative controls** | The observer is fed a join-only window and must not report a round-trip; a ring driven past capacity must degrade to `INCONCLUSIVE` |
+| **Tests** | 10, all new |
+
+**The finding that matters — and it changes what "B9b passes" means.**
+
+A per-instance negative cache mutation was **not** caught by this suite. That is correct behaviour, not a gap: production constructs a reader per read, so the instance is destroyed before it could contaminate anything. When one reader was deliberately **shared** across reads, the same defect failed five tests.
+
+So **`B9b`'s guarantee rests on per-read instantiation rather than on the readers being stateless by accident.** That is a contract, and it is now pinned by two tests: one asserts a fresh instance starts empty, the other shows a shared instance's call log growing across reads — the exact shape production must never adopt. Without this, a future refactor to a module-level singleton would silently delete the guarantee while every test still passed.
+
+**Two framework facts confirmed the hard way** (both recorded in-file so they are not rediscovered):
+
+- IPD's ring requires **millisecond-precision** timestamps (`…:ss.SSSZ`). One without milliseconds is **refused**, `record()` returns `null`, and the ring stays silently empty — which had made an assertion pass against an empty ring.
+- `sequence` is **not** an input field on `record()`; the ring assigns it.
+
+**`pendingCount` remains a leak check, not evidence.** Its ambiguity is now demonstrated rather than described: the counter reads `1` both while an execution runs fresh and while a second caller joins.
+
+| ID | Item | Status |
+|---|---|---|
+| **P2-2** | Engine classification vs boundary `notAttempted` can disagree | **Open**, blocks U6 |
+| **B9b contract** | Readers must be per-read, never a module-level singleton | **Pinned by test.** Any future singleton refactor must fail these tests |
+
+**Remaining:** U4b rung 2 (`DUV-2`), U6 route (`DUV-3`, `DUV-11`, `P2-2`), U7 Phase 4 prep.
+
+**Increment-1 status:** every unit that needs no owner decision is now **complete**. U4b and U6 remain, and both are blocked on decisions. The next productive step is a decision round, not code.
