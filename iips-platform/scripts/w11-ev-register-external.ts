@@ -308,6 +308,9 @@ const bundleCrossCheck: {
   recordsForIssuer: number;
   duplicateSlots: number;
   bundleIssuer?: string;
+  /** Which part of the bundle supplied the declared digests. `register_rows` is preferred; the manifest records
+   *  are used when the register has none, which would otherwise make the comparison silently vacuous. */
+  digestSource?: 'register_rows' | 'manifest_slice.records';
 } = {
   supplied: bundleArg !== undefined,
   digestMatches: 0,
@@ -330,12 +333,22 @@ if (bundleArg !== undefined) {
   }
   const bundle = JSON.parse(readFileSync(bundlePath, 'utf8')) as {
     issuer?: string;
-    register_rows?: ReadonlyArray<{ candidate_key?: string; financial_year: string; doc_type: string; sha256?: string; byte_length?: string }>;
+    register_rows?: ReadonlyArray<{
+      candidate_key?: string;
+      financial_year: string;
+      doc_type: string;
+      sha256?: string;
+      byte_length?: string | number;
+    }>;
     manifest_slice?: {
       records?: ReadonlyArray<{
         candidate_key?: string;
         financial_year: string;
         doc_type: string;
+        /* `manifest_slice.records` carries the same digest and size as `register_rows` — it is the opportunity
+         * set with acquisition state attached, not just screening metadata. */
+        sha256?: string;
+        byte_length?: string | number;
         pdf_screening?: { screened?: boolean; reason?: string | null; hits?: Record<string, { matched?: boolean }> };
       }>;
     };
@@ -377,17 +390,71 @@ if (bundleArg !== undefined) {
     process.exit(2);
   }
 
-  const bySlot = new Map<string, { sha256?: string; bytes?: number }>();
-  const absentInBundle = new Set<string>();
-  for (const row of bundle.register_rows ?? []) {
-    const key = `${row.financial_year}|${row.doc_type}`;
-    if (!isPresent(row.sha256)) {
-      absentInBundle.add(key);
-      continue;
+  /* Which rows carry the declared digest?
+   *
+   * `register_rows` is the purchased slice — the operator's availability register, one row per slot it tracked.
+   * `manifest_slice.records` is the opportunity set with acquisition state attached, and it carries the same
+   * `sha256` and `byte_length`. The two are usually redundant, so the cross-check read only `register_rows`.
+   *
+   * That made the whole digest comparison silently vacuous whenever the availability register had no rows for the
+   * issuer — which is exactly what happened for INDIAN_HOTELS: the bundle had twelve fully-populated manifest
+   * records and an empty `register_rows`, so the report printed `digestsMatching: 0` with no mismatch and no
+   * explanation. Zero matches and zero mismatches reads as "clean" when it actually means "nothing was compared",
+   * which is the same class of defect as the empty-string digests this cross-check was fixed for earlier.
+   *
+   * The manifest records are therefore used whenever `register_rows` yields no comparable slot. `register_rows`
+   * stays authoritative when it has content: a disagreement between the two sources is a finding about the
+   * bundle's own consistency, not something to paper over by preferring one silently.
+   *
+   * `byte_length` is a string in the CSV-derived `register_rows` and a number in `manifest_slice.records`; both
+   * are accepted, because that difference is a property of the packer's two output shapes, not of the documents. */
+  const declaredByteCount = (raw: unknown): number | undefined => {
+    if (typeof raw === 'number') return Number.isFinite(raw) && raw > 0 ? raw : undefined;
+    if (typeof raw === 'string' && raw.trim() !== '') {
+      const parsed = Number(raw);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
     }
-    const declaredBytes = isPresent(row.byte_length) ? Number(row.byte_length) : undefined;
-    bySlot.set(key, { sha256: row.sha256, bytes: Number.isFinite(declaredBytes) ? declaredBytes : undefined });
-  }
+    return undefined;
+  };
+
+  type DeclaredSlot = { sha256?: string; bytes?: number };
+  const collect = (
+    rows: ReadonlyArray<{ financial_year: string; doc_type: string; sha256?: string; byte_length?: string | number }>,
+  ): { bySlot: Map<string, DeclaredSlot>; absentInBundle: Set<string> } => {
+    const slots = new Map<string, DeclaredSlot>();
+    const absent = new Set<string>();
+    for (const row of rows) {
+      const key = `${row.financial_year}|${row.doc_type}`;
+      if (!isPresent(row.sha256)) {
+        absent.add(key);
+        continue;
+      }
+      slots.set(key, { sha256: row.sha256, bytes: declaredByteCount(row.byte_length) });
+    }
+    return { bySlot: slots, absentInBundle: absent };
+  };
+
+  const registerRowCount = (bundle.register_rows ?? []).length;
+  const fromRegisterRows = collect(bundle.register_rows ?? []);
+
+  /* Fall back only when the register said NOTHING AT ALL — no rows, not merely no digests.
+   *
+   * The distinction is load-bearing. A register whose rows all declare `sha256: ''` is making a positive claim
+   * that those slots are empty, and a file on disk for such a slot must be reported as ACQUIRED BUT NOT IN THE
+   * BUNDLE. Falling back on `bySlot.size === 0` alone conflated "the register has no rows" with "the register
+   * says every slot is empty", and turned that warning into silence. */
+  const useManifestFallback = registerRowCount === 0 && (bundle.manifest_slice?.records ?? []).length > 0;
+  const comparable = useManifestFallback
+    ? collect(
+        (bundle.manifest_slice?.records ?? []).filter(
+          (r) => bundleIssuer === undefined || !isPresent(r.candidate_key) || r.candidate_key.toUpperCase() === bundleIssuer,
+        ),
+      )
+    : fromRegisterRows;
+
+  const bySlot = comparable.bySlot;
+  const absentInBundle = comparable.absentInBundle;
+  bundleCrossCheck.digestSource = useManifestFallback ? 'manifest_slice.records' : 'register_rows';
 
   for (const candidate of candidates) {
     const key = `${candidate.fiscalYear}|${candidate.docType}`;
@@ -606,6 +673,7 @@ const footprint = {
         slotsRecordedAbsentInBundle: bundleCrossCheck.absentInBundle.size,
         acquiredButNotInBundle: bundleCrossCheck.acquiredButNotInBundle,
         bundleIssuer: bundleCrossCheck.bundleIssuer ?? null,
+        digestSource: bundleCrossCheck.digestSource ?? null,
         manifestRecordsInFile: bundleCrossCheck.recordsInFile,
         manifestRecordsForIssuer: bundleCrossCheck.recordsForIssuer,
         duplicateSlots: bundleCrossCheck.duplicateSlots,
@@ -663,6 +731,9 @@ if (bundleCrossCheck.supplied) {
         ? ` — ${bundleCrossCheck.recordsForIssuer} of ${bundleCrossCheck.recordsInFile} manifest records belong to it`
         : ''),
   );
+  if (bundleCrossCheck.digestSource !== undefined) {
+    console.log(`    declared digests read from           : ${bundleCrossCheck.digestSource}`);
+  }
   console.log(`    digests matching the bytes on disk : ${bundleCrossCheck.digestMatches}`);
   console.log(`    digests DIFFERING                  : ${bundleCrossCheck.digestMismatches.length}`);
   for (const m of bundleCrossCheck.digestMismatches) console.log(`      ${m}`);
