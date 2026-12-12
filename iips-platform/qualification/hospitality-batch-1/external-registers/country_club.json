@@ -1,0 +1,500 @@
+{
+  "schema": "W11-EV-HOSPITALITY-EXTERNAL-FOOTPRINT-V1",
+  "workItem": "W11-EV",
+  "issuerFolder": "COUNTRY_CLUB",
+  "generatedAt": "2026-12-04",
+  "authority": "PA-WR4-063 — 48-month admissibility window (FY2022-23 … FY2025-26). Registration is provenance, not admissibility.",
+  "contract": "W11-EE / W11-EF external archive contract (externalArchive.ts). No bytes, no absolute paths, no root.",
+  "rights": {
+    "state": "OPERATOR_ASSERTED",
+    "basis": "Public disclosure published by the issuer on its own website and saved by the operator for personal local analysis; no redistribution is made or claimed",
+    "independentSourceRightsVerification": "NOT_CLAIMED",
+    "redistribution": "NOT_AUTHORISED"
+  },
+  "counts": {
+    "documentsRegistered": 8,
+    "documentsRefused": 4,
+    "fiscalYears": 4,
+    "totalBytes": 113743329,
+    "totalMiB": 108.47
+  },
+  "coverage": [
+    {
+      "fiscalYear": "FY2022-23",
+      "periodEnd": "2023-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 7,
+      "inputsUnsupported": [
+        "revparGrowth"
+      ],
+      "contentConfirmed": 2,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 27591628
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 6,
+      "inputsUnsupported": [
+        "revpar",
+        "revparGrowth"
+      ],
+      "contentConfirmed": 1,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "ANNUAL_REPORT",
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 20142573
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 7,
+      "inputsUnsupported": [
+        "revparGrowth"
+      ],
+      "contentConfirmed": 2,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 21294297
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 7,
+      "inputsUnsupported": [
+        "revparGrowth"
+      ],
+      "contentConfirmed": 2,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 20293311
+    }
+  ],
+  "coverageBasis": "CONTENT",
+  "bundleCrossCheck": {
+    "digestsMatching": 8,
+    "digestsDiffering": [],
+    "byteCountsDiffering": [],
+    "slotsRecordedAbsentInBundle": 4,
+    "acquiredButNotInBundle": [],
+    "bundleIssuer": "COUNTRY_CLUB",
+    "digestSource": "register_rows",
+    "manifestRecordsInFile": 12,
+    "manifestRecordsForIssuer": 12,
+    "duplicateSlots": 0,
+    "slotsWithoutScreeningVerdict": 4
+  },
+  "documents": [
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2022-23/ANNUAL_REPORT/COUNTRY_CLUB_FY2022-23_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "0244236d3300b1b840d5211fc54ac7e48425d23b8b5da0d01d75372f8b7c8653",
+      "bytes": 27591628,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2022-23, saved as COUNTRY_CLUB_FY2022-23_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2022-23/RESULTS_RELEASE/COUNTRY_CLUB_FY2022-23_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "6906b9d037c52f183cf5a7fbd7f0ce385611295202219479ad3b8a0df91fffc1",
+      "bytes": 15424119,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2022-23, saved as COUNTRY_CLUB_FY2022-23_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2023-24/ANNUAL_REPORT/COUNTRY_CLUB_FY2023-24_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "90f980531a5f41ef99f4c09fd96b6c962a4d4cbc6b732f646ff98528d37c9eec",
+      "bytes": 1534246,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2023-24, saved as COUNTRY_CLUB_FY2023-24_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2023-24/RESULTS_RELEASE/COUNTRY_CLUB_FY2023-24_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "5b583481ab5ce632ef72c2a814ad7e653a785e7d0bc1e82d2fcfb25170b1f5b6",
+      "bytes": 20142573,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2023-24, saved as COUNTRY_CLUB_FY2023-24_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2024-25/ANNUAL_REPORT/COUNTRY_CLUB_FY2024-25_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "f8208c44cc154eaf5f6fd64166b17acf67c6e7c9ee4b2f7b5665f69c503b812c",
+      "bytes": 5934710,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2024-25, saved as COUNTRY_CLUB_FY2024-25_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2024-25/RESULTS_RELEASE/COUNTRY_CLUB_FY2024-25_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "93dfdbe2cd06a59c8c56046f696614b3a411932561eceff95d0a39e9e4008fa9",
+      "bytes": 21294297,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2024-25, saved as COUNTRY_CLUB_FY2024-25_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2025-26/ANNUAL_REPORT/COUNTRY_CLUB_FY2025-26_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "0faffea00a87754bc1a6a1730289dda74d2e5204e1cb918c3b799902076f0e61",
+      "bytes": 1528445,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2025-26, saved as COUNTRY_CLUB_FY2025-26_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:COUNTRY_CLUB/FY2025-26/RESULTS_RELEASE/COUNTRY_CLUB_FY2025-26_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "fcff3014457621a696fb301fe27d7b41d245c84cd6fba591195158587b17268f",
+      "bytes": 20293311,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2025-26, saved as COUNTRY_CLUB_FY2025-26_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    }
+  ],
+  "refusals": [
+    {
+      "path": "COUNTRY_CLUB/FY2022-23/INVESTOR_PRESENTATION",
+      "code": "DOC_FOLDER_EMPTY",
+      "detail": "the document-kind folder holds no file"
+    },
+    {
+      "path": "COUNTRY_CLUB/FY2023-24/INVESTOR_PRESENTATION",
+      "code": "DOC_FOLDER_EMPTY",
+      "detail": "the document-kind folder holds no file"
+    },
+    {
+      "path": "COUNTRY_CLUB/FY2024-25/INVESTOR_PRESENTATION",
+      "code": "DOC_FOLDER_EMPTY",
+      "detail": "the document-kind folder holds no file"
+    },
+    {
+      "path": "COUNTRY_CLUB/FY2025-26/INVESTOR_PRESENTATION",
+      "code": "DOC_FOLDER_EMPTY",
+      "detail": "the document-kind folder holds no file"
+    }
+  ],
+  "registerDigest": "c1a32775f2eae74a993990de1a1329ab5a7804d147dc91693fb42d01f388a39f"
+}
