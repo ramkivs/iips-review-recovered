@@ -17,6 +17,10 @@
  *     - rounding quietly manufacturing an exact 100;
  *     - zero totals producing `NaN` or an infinite share.
  *
+ * `DUV-6` (observed weight primary) and `DUV-13` (2 dp display, residual at displayed precision)
+ * are also pinned here: the payload keeps full precision, states the display precision, and reports
+ * the residual on the basis the user actually adds up.
+ *
  * All engine input comes from injected readers. No vendor request, no host capture.
  *
  * @vitest-environment node
@@ -297,18 +301,52 @@ describe('DUV-12 — mixed currencies suppress every share', () => {
 });
 
 describe('DUV-12 — rounding does not create misleading totals', () => {
-  it('publishes the residual instead of manufacturing an exact 100', async () => {
-    // Three equal thirds: each share is 33.3333 and they sum to 99.9999.
+  it('publishes the residual instead of manufacturing an exact 100 (DUV-13, at display precision)', async () => {
+    // Three equal thirds: each share is 33.3333 at full precision, displayed as 33.33.
     const view = await buildView(
       [position(A, 10), position(B, 10), position(C, 10)],
       readersFor({ [A]: 100, [B]: 100, [C]: 100 }),
     );
 
+    // The CALCULATION keeps full precision — display rounding does not touch the values.
     const shares = view.rows.map((row) => row.weights.observedShareOfValuedPct);
     expect(shares).toEqual([33.3333, 33.3333, 33.3333]);
-    // The sum is reported as published, and the deviation is stated rather than hidden.
     expect(view.weights.publishedShareSumPct).toBe(99.9999);
-    expect(view.weights.roundingResidualPct).toBe(-0.0001);
+
+    // The DISPLAY precision is stated, and the residual is computed on that basis:
+    // 33.33 x 3 = 99.99, so the residual a user can see is -0.01, not the invisible -0.0001.
+    expect(view.weights.displayPrecisionPct).toBe(2);
+    expect(view.weights.displayedShareSumPct).toBe(99.99);
+    expect(view.weights.roundingResidualPct).toBe(-0.01);
+  });
+
+  it('never adjusts individual weights to force the displayed total to 100', async () => {
+    const view = await buildView(
+      [position(A, 10), position(B, 10), position(C, 10)],
+      readersFor({ [A]: 100, [B]: 100, [C]: 100 }),
+    );
+    // A largest-remainder fix would make one row 33.34 while keeping its published value only if
+    // the VALUE were changed too. It must not be: equal holdings keep equal weights.
+    const shares = view.rows.map((row) => row.weights.observedShareOfValuedPct);
+    expect(new Set(shares).size).toBe(1);
+    // Each row's weight is exactly its own numerator over the denominator, at full precision.
+    for (const row of view.rows) {
+      const own =
+        Math.round((row.valuation.observedMarketValue! / view.weights.observedValuedSubtotal!) * 100 * 10000) / 10000;
+      expect(row.weights.observedShareOfValuedPct).toBe(own);
+    }
+  });
+
+  it('displays the residual at 2 dp even when the full-precision sum is exact-ish', async () => {
+    // 33.3333 + 33.3333 + 33.3334 = 100 exactly at 4 dp, but 33.33 + 33.33 + 33.33 = 99.99
+    // at the displayed precision. The DISPLAYED residual is the one that matters to the reader.
+    const view = await buildView(
+      [position(A, 1), position(B, 1), position(C, 1)],
+      readersFor({ [A]: 100, [B]: 100, [C]: 100 }),
+    );
+    expect(view.weights.displayedShareSumPct).toBeLessThanOrEqual(100);
+    // Always a whole number of 2 dp steps, never a stray float tail.
+    expect(view.weights.roundingResidualPct * 100).toBe(Math.round(view.weights.roundingResidualPct * 100));
   });
 
   it('sums the PUBLISHED rounded shares, not the unrounded ones', async () => {
@@ -326,7 +364,9 @@ describe('DUV-12 — rounding does not create misleading totals', () => {
   it('reports an exact 100 with a zero residual when the shares divide cleanly', async () => {
     const view = await buildView([position(A, 10), position(B, 10)], readersFor({ [A]: 100, [B]: 300 }));
     expect(view.weights.publishedShareSumPct).toBe(100);
+    expect(view.weights.displayedShareSumPct).toBe(100);
     expect(view.weights.roundingResidualPct).toBe(0);
+    expect(view.weights.displayPrecisionPct).toBe(2);
   });
 
   it('never publishes a share that rounds to zero for a holding that has value', async () => {

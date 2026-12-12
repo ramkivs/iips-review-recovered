@@ -267,7 +267,7 @@ describe('end-to-end: browser client → server → engine → view', () => {
           // A mixed-currency envelope carrying a single-currency denominator is incoherent.
           weights: { basis: 'OF_VALUED_SUBTOTAL', observedValuedSubtotal: 1000, currency: 'INR',
             mixedCurrencies: true, asOf: '2026-11-22T10:20:00Z', publishedShareSumPct: 100,
-            roundingResidualPct: 0 },
+            displayPrecisionPct: 2, displayedShareSumPct: 100, roundingResidualPct: 0 },
           exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
           consistencyErrors: [], openMethodologyDecisions: ['DUV-12'],
         },

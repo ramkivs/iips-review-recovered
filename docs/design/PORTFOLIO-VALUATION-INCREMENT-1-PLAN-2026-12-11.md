@@ -1098,3 +1098,86 @@ surface is **decision-gated, not code-gated**: `DUV-13` (pin the precision basis
 should be started by an implementer. The next *buildable* step is a W12 reconciliation pass against
 these now-published weights — but that needs a real W12 reference figure, which is the same missing
 input that keeps `W12` "partially complete".
+
+---
+
+## 15. `DUV-6` primary weight and `DUV-13` display precision **DECIDED AND IMPLEMENTED 2026-12-12**
+
+### 15.1 `DUV-6` — the observed weight is primary
+
+| Requirement | How it is satisfied |
+|---|---|
+| Observed (current market value) weight is the primary, most prominent percentage | The cell leads with `observedShareOfValuedPct`, rendered as `<strong>` under `weight-primary-{ordinal}`. Emphasis **and** document order agree, so the prominent figure is also the first one read. |
+| Stored weight retained as secondary comparison | Rendered beneath, unemphasised, under `weight-stored-{ordinal}`, prefixed `stored`. |
+| Both labelled so they cannot be confused | Distinct test ids, distinct emphasis, and a disclosure that names both: the current weight is "the primary figure… each holding's present value as a share of the valued subtotal"; the stored weight is "what IPD recorded at import — a revision fact kept for comparison, not a second opinion on the current value". The column header also names the primary basis first: `Current weight (of valued) · stored at import`. |
+
+The payload is unchanged in this respect: both fields keep equal standing in `row.weights`, because
+"primary" is a **presentation** decision. A consumer that legitimately wants the stored figure is not
+making an error, and encoding a hierarchy into the contract would say it was.
+
+### 15.2 `DUV-13` — 2 dp display, full precision retained, residual at displayed precision
+
+| Requirement | How it is satisfied |
+|---|---|
+| Both weights to exactly two decimal places | A single `WEIGHT_DISPLAY_DP = 2` and one `formatWeightPct` formatter serve the column, the stored comparison and the residual. Rounding happens **only** at render. |
+| Full calculation precision retained internally | `observedShareOfValuedPct` is still computed at 4 dp and stored untouched. The display formatter is the only thing that rounds. |
+| Do not adjust individual weights to force 100% | No largest-remainder step exists, and a test asserts equal holdings keep equal weights and that each row's weight is exactly its own numerator over the denominator. |
+| Report any rounding residual transparently, at displayed precision | `displayPrecisionPct: 2` and `displayedShareSumPct` are published; `roundingResidualPct = displayedShareSumPct − 100` at 2 dp. The panel quotes the 2 dp sum and states "No weight has been adjusted to make the total tidy." |
+
+**Why the residual moved from 4 dp to 2 dp.** Before this pass the residual was computed from the
+4 dp values (`99.9999` → `−0.0001`). That is the correct arithmetic and the wrong thing to show: the
+user adds up a 2 dp column, gets `99.99`, and would be told the remainder is `−0.0001`. The residual
+is now computed on the basis that is displayed. The full-precision sum is **kept and still published**
+as `publishedShareSumPct`, so nothing is lost — the two figures now answer different questions.
+
+### 15.3 Contract additions (additive only)
+
+```
+view.weights.displayPrecisionPct   = 2          // the precision the UI must honour
+view.weights.displayedShareSumPct  = 99.99      // sum of per-row shares rounded to displayPrecisionPct
+view.weights.publishedShareSumPct  = 99.9999    // unchanged: full-precision sum
+view.weights.roundingResidualPct   = -0.01      // now at displayPrecisionPct
+```
+
+No field was removed and no calculation changed. The valuation engine
+(`positionValuation.ts`) is untouched by this pass, as are the denominator rules, mixed-currency
+suppression and unvalued-holding treatment.
+
+### 15.4 Tests
+
+`portfolioValuationWeights.test.ts` — **18 tests** (2 added): one pins that the residual is reported
+at display precision (`99.99 / −0.01`, with the 4 dp `99.9999` still published), one pins that no
+individual weight is adjusted to force a tidy total (equal holdings stay equal; each row equals its
+own numerator over the denominator), plus a 2 dp quantisation check.
+
+`PortfolioValuationPanel.test.tsx` — **20 tests**, including: primary is `<strong>` and precedes the
+stored element in document order; the stored figure is muted and labelled; neither figure's text can
+be found inside the other; `33.3333` displays as exactly `33.33%`; the residual quotes `99.99%` and
+never the 4 dp value; and the disclosure names primary, basis and precision.
+
+**Mutation checks** (restore verified with `diff -q`, both restored identical):
+
+| Mutation | Result |
+|---|---|
+| Stored line emphasised instead of observed (primary inverted) | **1 fail** |
+| Display precision changed to 4 dp | **3 fail** |
+| Residual computed from full precision instead of displayed values | **1 fail** |
+
+### 15.5 Still open after `DUV-6`/`DUV-13`
+
+| Item | State |
+|---|---|
+| **`Q1`** — 35-vs-37 refusal discrepancy | **Open.** Not touched; no new evidence. |
+| **`Q3`** / U7 execution | **Open and owner-gated.** Not executed; no vendor request in this pass. |
+| **W-30's `GET` verb for a spending read** | **Open** (§13.7). Not changed, as instructed. |
+| **`observedShareOfStoredPct`** | **Not built**, and `DUV-6` does not now require it: the design defines it as a diagnostic, and `DUV-6` (b) is satisfied by the two published bases. |
+| **W12 reconciliation** | **Blocked on input**, not on code: needs a real W12 reference figure. `W12` remains partially complete. |
+| **Stored-precision parity** | `storedPct` is displayed at 2 dp to match, but IPD's stored `weightPercentage` carries its own precision. If the two ever need to reconcile *textually*, that is a new question, not a defect of this pass. |
+
+### 15.6 Next roadmap step
+
+The valuation surface now has **no undecided field and no undecided presentation**. Everything left
+is either owner-gated (`Q3`/U7), evidence-gated (`Q1`, W12 reconciliation), or a certified-surface
+change nobody has asked for (W-30's `GET` verb). The honest next step is therefore **not more code on
+this screen**: it is to obtain a W12 reference figure so the published weights can be reconciled
+against an independent source, which is the same missing input that keeps `W12` partially complete.

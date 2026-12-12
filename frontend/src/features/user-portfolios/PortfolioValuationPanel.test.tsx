@@ -104,6 +104,8 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
         mixedCurrencies: false,
         asOf: '2026-11-22T10:20:00Z',
         publishedShareSumPct: 100,
+        displayPrecisionPct: 2,
+        displayedShareSumPct: 100,
         roundingResidualPct: 0,
       },
       exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
@@ -306,7 +308,7 @@ describe('rendering the containment rules', () => {
     expect(screen.getByTestId('valuation-status-0')).toHaveTextContent('Stale — not valued');
   });
 
-  it('shows each holding weight on the valued-subtotal basis and names that basis', async () => {
+  it('makes the observed weight primary and keeps the stored weight as labelled secondary (DUV-6)', async () => {
     const view = envelope().view as Record<string, unknown>;
     fetchMock.mockResolvedValueOnce(
       jsonOk(
@@ -325,15 +327,95 @@ describe('rendering the containment rules', () => {
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-weights')).toBeInTheDocument());
 
-    // Both figures are visible and labelled — never one silently chosen over the other.
-    expect(screen.getByTestId('weight-0')).toHaveTextContent('62.5000%');
-    expect(screen.getByTestId('weight-0')).toHaveTextContent('stored 40.0000%');
-    expect(screen.getByTestId('weight-1')).toHaveTextContent('37.5000%');
+    // PRIMARY: the current weight, emphasised and rendered first inside the cell.
+    const primary = screen.getByTestId('weight-primary-0');
+    expect(primary.tagName).toBe('STRONG');
+    expect(primary).toHaveTextContent('62.50%');
+    // It leads: the primary element precedes the stored one in document order, so the emphasis and
+    // the reading order agree rather than contradicting each other.
+    const stored = screen.getByTestId('weight-stored-0');
+    expect(primary.compareDocumentPosition(stored) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    // The basis and the denominator are stated on screen, not just in the API.
+    // SECONDARY: the stored revision weight, muted and explicitly labelled.
+    expect(stored).toHaveTextContent('stored 40.00%');
+    expect(stored.tagName).not.toBe('STRONG');
+    expect(screen.getByTestId('weight-primary-1')).toHaveTextContent('37.50%');
+    expect(screen.getByTestId('weight-stored-1')).toHaveTextContent('stored 60.00%');
+
+    // Neither figure can be read as the other: the two numbers differ and both are labelled.
+    expect(primary).not.toHaveTextContent('40.00%');
+    expect(stored).not.toHaveTextContent('62.50%');
+  });
+
+  it('states which weight is primary, what it is a share of, and the display precision (DUV-6/DUV-13)', async () => {
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-weights')).toBeInTheDocument());
+
     const disclosure = screen.getByTestId('valuation-weights');
+    expect(disclosure).toHaveTextContent('current weight');
+    expect(disclosure).toHaveTextContent('primary');
     expect(disclosure).toHaveTextContent('valued subtotal');
     expect(disclosure).toHaveTextContent('not of the whole portfolio');
+    expect(disclosure).toHaveTextContent('stored weight');
+    expect(disclosure).toHaveTextContent('at import');
+    expect(disclosure).toHaveTextContent('2 decimal places');
+  });
+
+  it('displays both weights at exactly two decimal places (DUV-13)', async () => {
+    const view = envelope().view as Record<string, unknown>;
+    fetchMock.mockResolvedValueOnce(
+      jsonOk(
+        envelope({
+          view: {
+            ...view,
+            rows: [
+              // 33.3333 is full calculation precision; it must DISPLAY as 33.33, not 33.3333.
+              row({ weights: { storedPct: 33.3333, observedShareOfValuedPct: 33.3333, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
+            ],
+          },
+        }),
+      ),
+    );
+    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('weight-primary-0')).toBeInTheDocument());
+
+    expect(screen.getByTestId('weight-primary-0')).toHaveTextContent('33.33%');
+    expect(screen.getByTestId('weight-stored-0')).toHaveTextContent('stored 33.33%');
+    // Exactly two decimals — a third would mean the calculation precision leaked into the display.
+    expect(screen.getByTestId('weight-primary-0').textContent).toBe('33.33%');
+  });
+
+  it('reports the rounding residual at displayed precision instead of showing a tidy 100%', async () => {
+    const view = envelope().view as Record<string, unknown>;
+    fetchMock.mockResolvedValueOnce(
+      jsonOk(
+        envelope({
+          view: {
+            ...view,
+            weights: {
+              ...(view.weights as Record<string, unknown>),
+              publishedShareSumPct: 99.9999,
+              displayPrecisionPct: 2,
+              displayedShareSumPct: 99.99,
+              roundingResidualPct: -0.01,
+            },
+          },
+        }),
+      ),
+    );
+    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-weights')).toBeInTheDocument());
+
+    const disclosure = screen.getByTestId('valuation-weights');
+    // The number quoted is the one the user can add up (2 dp), not the invisible 4 dp sum.
+    expect(disclosure).toHaveTextContent('99.99%');
+    expect(disclosure).not.toHaveTextContent('99.9999%');
+    // And it says plainly that nothing was nudged to hide the remainder.
+    expect(disclosure).toHaveTextContent('No weight has been adjusted');
   });
 
   it('renders an absent observed share as a reason, never as 0%', async () => {
@@ -357,16 +439,15 @@ describe('rendering the containment rules', () => {
     );
     render(<PortfolioValuationPanel portfolioId="PF-1" />);
     await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() => expect(screen.getByTestId('weight-1')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByTestId('weight-primary-1')).toBeInTheDocument());
 
-    expect(screen.getByTestId('weight-1')).toHaveTextContent('not valued');
+    const primary = screen.getByTestId('weight-primary-1');
+    expect(primary).toHaveTextContent('not valued');
     // 0% would claim the holding is worthless; a null share must never render as a number.
-    // (Matched on the element's own text so the "60.0000%" stored figure cannot mask it.)
-    const weightCell = screen.getByTestId('weight-1');
-    expect(weightCell.textContent ?? '').not.toMatch(/^0\.0000%/);
-    expect(weightCell.firstElementChild?.tagName).not.toBe('STRONG');
+    expect(primary.textContent ?? '').not.toMatch(/^\d/);
+    expect(primary.tagName).not.toBe('STRONG');
     // The stored weight is still shown: it is a revision fact independent of the observation.
-    expect(screen.getByTestId('weight-1')).toHaveTextContent('stored 60.0000%');
+    expect(screen.getByTestId('weight-stored-1')).toHaveTextContent('stored 60.00%');
   });
 
   it('discloses a consistency disagreement instead of smoothing it', async () => {

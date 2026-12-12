@@ -65,6 +65,8 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
         mixedCurrencies: false,
         asOf: '2026-11-22T10:20:00Z',
         publishedShareSumPct: 0,
+        displayPrecisionPct: 2,
+        displayedShareSumPct: 0,
         roundingResidualPct: 0,
       },
       exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',

@@ -292,6 +292,16 @@ export type WeightSuppressionReason =
  *
  * The numerator and the denominator come from the SAME engine report, so they share one
  * observation instant by construction; `asOf` is carried below so a consumer can prove it.
+ *
+ * WHICH IS PRIMARY (`DUV-6`, decided 2026-12-12). `observedShareOfValuedPct` is the PRIMARY
+ * percentage: it is what the portfolio is worth now. `storedPct` is retained as SECONDARY
+ * comparison information — the revision's own weighting, shown beside it. Both are labelled in the
+ * UI so neither can be read as the other. "Primary" is a presentation decision and is reflected in
+ * how the panel renders them; the payload keeps both as equally-named fields with no hierarchy
+ * implied, because a consumer that wants the stored figure is not making an error.
+ *
+ * DISPLAY PRECISION (`DUV-13`, decided 2026-12-12). Both are displayed at exactly 2 dp. The values
+ * here keep full calculated precision; the rounding happens in the presentation layer only.
  */
 export interface RowWeights {
   readonly storedPct: number;
@@ -311,12 +321,29 @@ export interface PortfolioValuationWeights {
   /** The instant the numerator and denominator both come from. */
   readonly asOf: string | null;
   /**
-   * The sum of the rounded per-row shares, as published. 100 when every row is valued and one
-   * currency is in play; otherwise the sum over the valued rows only. Exposed so a consumer can
-   * see any rounding remainder instead of having to guess it.
+   * The sum of the per-row shares at full calculated precision (4 dp). This is the INTERNAL
+   * figure; it is not what the user sees, because the column is displayed at 2 dp (`DUV-13`).
    */
   readonly publishedShareSumPct: number;
-  /** `publishedShareSumPct` rounded to 100, i.e. the residual left by per-row rounding. */
+  /**
+   * `DUV-13`: the decimal places the UI displays. Every weight — per row and total — is rendered
+   * at exactly this precision; the underlying values keep full precision.
+   */
+  readonly displayPrecisionPct: 2;
+  /**
+   * The sum of the per-row shares EACH ROUNDED TO `displayPrecisionPct` — i.e. the number a user
+   * gets by adding up the column as displayed. Published so the residual below is checkable
+   * against what is actually on screen rather than against an invisible 4 dp column.
+   */
+  readonly displayedShareSumPct: number;
+  /**
+   * `displayedShareSumPct - 100`, at displayed precision: the residual left by per-row rounding,
+   * expressed on the same basis the user reads. Negative when the column sums just short of 100.
+   *
+   * Individual weights are NEVER adjusted to force this to zero (`DUV-13`): nudging rows to make a
+   * tidy total would make each row disagree with its own numerator, and the residual is the honest
+   * report of what the rounding actually cost.
+   */
   readonly roundingResidualPct: number;
 }
 
@@ -877,8 +904,28 @@ function composeWeights(
   const publishedShareSumPct = round4(
     published.reduce((sum, row) => sum + (row.observedShareOfValuedPct ?? 0), 0),
   );
+
+  /*
+   * `DUV-13`. The column is DISPLAYED at 2 dp, so the residual must be computed from the 2 dp
+   * figures the user can actually add up — not from the 4 dp values behind them. Calculating it at
+   * full precision would report a remainder nobody can see while hiding the one they can.
+   *
+   * The rounding happens here, at the point of display, and nowhere else: `perRow` above keeps its
+   * 4 dp values, and no row is nudged to make the total tidy.
+   */
+  const DISPLAY_PRECISION_PCT = 2;
+  const displayedShares = published.map(
+    (row) => Math.round((row.observedShareOfValuedPct ?? 0) * 10 ** DISPLAY_PRECISION_PCT) /
+      10 ** DISPLAY_PRECISION_PCT,
+  );
+  const displayedShareSumPct = round4(
+    displayedShares.reduce((sum, share) => sum + share, 0),
+  );
   const roundingResidualPct =
-    denominator === null || published.length === 0 ? 0 : round4(publishedShareSumPct - 100);
+    denominator === null || published.length === 0
+      ? 0
+      : Math.round((displayedShareSumPct - 100) * 10 ** DISPLAY_PRECISION_PCT) /
+        10 ** DISPLAY_PRECISION_PCT;
 
   return {
     perRow,
@@ -890,6 +937,8 @@ function composeWeights(
       // The single instant numerator and denominator share: the report's own evaluation instant.
       asOf: report.evaluatedAt,
       publishedShareSumPct,
+      displayPrecisionPct: DISPLAY_PRECISION_PCT,
+      displayedShareSumPct,
       roundingResidualPct,
     },
   };

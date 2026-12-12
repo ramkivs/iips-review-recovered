@@ -26,6 +26,8 @@
  *   - It does not compute a valuation, a total, a coverage figure or a weight. Every number
  *     rendered comes from the server envelope. Weights are computed server-side (`DUV-12`,
  *     decided 2026-12-12) and carried verbatim; this client never divides two figures it holds.
+ *     It also does not choose which weight leads (`DUV-6`) or at what precision to show it
+ *     (`DUV-13`): the basis block states the precision, and the panel honours it.
  *   - It does not promote a non-authoritative exchange source. `identity.exchangeSource` is
  *     carried through verbatim; the caller renders the distinction.
  *   - It does not retry. A spend-incurring call retried automatically is a second spend, and
@@ -87,7 +89,13 @@ export interface ValuationWeights {
   readonly currency: string | null;
   readonly mixedCurrencies: boolean;
   readonly asOf: string | null;
+  /** Full-precision sum of the per-row shares (4 dp). Not what the user sees. */
   readonly publishedShareSumPct: number;
+  /** `DUV-13`: the decimal places displayed. Every weight is rendered at exactly this precision. */
+  readonly displayPrecisionPct: 2;
+  /** The sum of the per-row shares each rounded to `displayPrecisionPct` — what the user can add up. */
+  readonly displayedShareSumPct: number;
+  /** `displayedShareSumPct - 100` at displayed precision. Never forced to zero by nudging rows. */
   readonly roundingResidualPct: number;
 }
 

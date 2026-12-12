@@ -48,7 +48,7 @@ import {
 import { DataTable, MetricCard, MetricGroup, type Column } from '../../components/data/DataComponents';
 import { BrokerButton, BrokerNotice, BrokerPanel } from '../../components/broker/BrokerWorkspace';
 import { LoadingState } from '../../components/state/StateComponents';
-import { formatInr, formatPct4 } from '../user-portfolios/UserPortfolioStates';
+import { formatInr } from '../user-portfolios/UserPortfolioStates';
 import { notAvailable } from '../investment/investmentCopy';
 
 /** Human labels for the three rungs. Rung 2's label carries the non-authoritative marker. */
@@ -95,24 +95,57 @@ function ExchangeSourceCell({ row }: { readonly row: ValuationRow }): JSX.Elemen
  * displayed as zero would read as "this holding is worthless", which is a different and false claim.
  */
 const SUPPRESSION_TEXT: Readonly<Record<string, string>> = {
-  ROW_NOT_VALUED: 'no observed share — this holding was not valued',
-  MIXED_CURRENCIES: 'no observed share — mixed currencies',
-  NO_VALUED_SUBTOTAL: 'no observed share — nothing in this portfolio was valued',
+  ROW_NOT_VALUED: 'no current weight — this holding was not valued',
+  MIXED_CURRENCIES: 'no current weight — mixed currencies',
+  NO_VALUED_SUBTOTAL: 'no current weight — nothing in this portfolio was valued',
 };
 
+/**
+ * `DUV-13` — every weight is displayed at exactly this many decimal places.
+ *
+ * `formatPct` (2 dp) is used rather than `formatPct4` so both weights and the residual are shown on
+ * one basis. The server keeps full calculation precision; this is a rendering choice only, and the
+ * payload states it as `displayPrecisionPct` so the two cannot drift apart.
+ */
+const WEIGHT_DISPLAY_DP = 2;
+
+/**
+ * Renders a weight at the display precision, so the column and the residual cannot disagree.
+ *
+ * A dedicated formatter (rather than `formatPct`) keeps the precision in ONE place: if `DUV-13`
+ * ever changes, the column, the stored comparison and the residual disclosure all move together.
+ */
+function formatWeightPct(value: number): string {
+  return `${value.toFixed(WEIGHT_DISPLAY_DP)}%`;
+}
+
+/**
+ * `DUV-6` — the OBSERVED weight is primary; the stored weight is secondary comparison information.
+ *
+ * "Primary" is expressed as emphasis and order, not as a different number: the current weight leads
+ * and is bold, the stored revision weight follows in muted text with an explicit label. A reader
+ * cannot take one for the other because each carries its own label, and the label says which
+ * question it answers ("current" vs "stored, at import").
+ *
+ * `DUV-13` — both at exactly 2 dp.
+ */
 function WeightCell({ row }: { readonly row: ValuationRow }): JSX.Element {
   const { weights } = row;
   const share = weights.observedShareOfValuedPct;
   return (
     <span data-testid={`weight-${String(row.ordinal)}`}>
       {share === null ? (
-        <span className="muted">
-          {SUPPRESSION_TEXT[weights.suppressionReason ?? ''] ?? 'no observed share'}
+        <span className="muted" data-testid={`weight-primary-${String(row.ordinal)}`}>
+          {SUPPRESSION_TEXT[weights.suppressionReason ?? ''] ?? 'no current weight'}
         </span>
       ) : (
-        <strong>{formatPct4(share)}</strong>
+        <strong data-testid={`weight-primary-${String(row.ordinal)}`}>
+          {formatWeightPct(share)}
+        </strong>
       )}
-      <div className="muted">stored {formatPct4(weights.storedPct)}</div>
+      <div className="muted" data-testid={`weight-stored-${String(row.ordinal)}`}>
+        stored {formatWeightPct(weights.storedPct)}
+      </div>
     </span>
   );
 }
@@ -165,7 +198,9 @@ const ROW_COLUMNS: readonly Column<ValuationRow>[] = [
   },
   {
     key: 'weight',
-    header: 'Weight (of valued) / stored',
+    // The header names the PRIMARY basis first and what it is a share OF, so the column cannot be
+    // read as "share of the portfolio". The stored figure is named as the comparison it is.
+    header: 'Current weight (of valued) · stored at import',
     render: (row) => <WeightCell row={row} />,
   },
   { key: 'exchangeSource', header: 'Exchange source', render: (row) => <ExchangeSourceCell row={row} /> },
@@ -335,17 +370,20 @@ export function PortfolioValuationPanel({ portfolioId }: PortfolioValuationPanel
               </>
             ) : (
               <>
-                Observed weights are each holding&apos;s value as a share of the{' '}
-                <strong>valued subtotal</strong> ({formatInr(response.view.weights.observedValuedSubtotal)}
+                The <strong>current weight</strong> is the primary figure: each holding&apos;s present
+                value as a share of the <strong>valued subtotal</strong> (
+                {formatInr(response.view.weights.observedValuedSubtotal)}
                 {response.view.weights.currency === null ? '' : ` ${response.view.weights.currency}`}),
-                not of the whole portfolio. They cover the valued holdings only
+                not of the whole portfolio. It covers the valued holdings only
                 {totals.unvaluedActive > 0
-                  ? `, so they do not add to 100% while ${String(totals.unvaluedActive)} holding(s) remain unvalued`
+                  ? `, so it does not add to 100% while ${String(totals.unvaluedActive)} holding(s) remain unvalued`
                   : ''}
-                . Stored weights are IPD&apos;s revision facts and are shown beside them.
+                . The <strong>stored weight</strong> shown beneath it is what IPD recorded at import —
+                a revision fact kept for comparison, not a second opinion on the current value. Both
+                are shown to {String(response.view.weights.displayPrecisionPct)} decimal places.
                 {response.view.weights.roundingResidualPct === 0
                   ? ''
-                  : ` Per-row rounding leaves these shares summing to ${response.view.weights.publishedShareSumPct.toFixed(4)}% rather than exactly 100%.`}
+                  : ` Rounding each current weight to ${String(response.view.weights.displayPrecisionPct)} decimal places leaves the column summing to ${response.view.weights.displayedShareSumPct.toFixed(2)}% rather than exactly 100%. No weight has been adjusted to make the total tidy.`}
               </>
             )}
           </p>
