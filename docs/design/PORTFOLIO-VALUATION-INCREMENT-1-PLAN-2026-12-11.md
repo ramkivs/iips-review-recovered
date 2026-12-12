@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R5 (2026-12-11)** — U5 implemented as `05f83b47`. U3 `5f733bdf`. First slice `55de2a90`. See §9.4–§9.6. |
+| **Revision** | **R6 (2026-12-11)** — reader lifecycle pinned; **`P2-2` DECIDED and enforced** (`6d2addb2`). U5 `05f83b47`. See §9.7. |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -556,3 +556,41 @@ So **`B9b`'s guarantee rests on per-read instantiation rather than on the reader
 **Remaining:** U4b rung 2 (`DUV-2`), U6 route (`DUV-3`, `DUV-11`, `P2-2`), U7 Phase 4 prep.
 
 **Increment-1 status:** every unit that needs no owner decision is now **complete**. U4b and U6 remain, and both are blocked on decisions. The next productive step is a decision round, not code.
+
+### 9.7 R6 — reader lifecycle pinned, `P2-2` decided and enforced (`6d2addb2`)
+
+#### 9.7.1 The lifecycle finding: what could not be verified
+
+The instruction was to verify that production constructs a fresh reader per read. **It cannot be verified, because no production caller exists.** At `05f83b47` the only call sites of `createInProcessValuationReaders` are tests; the route that would construct one is U6.
+
+That is not a gap in the verification, it is the finding. "Production constructs a fresh reader per read" is neither true nor false today — it is **undecidable**, because the code that decides it does not exist yet. Pinning the contract at the constructor moves the decision from U6's discretion into the type system.
+
+| Mechanism | Effect |
+|---|---|
+| `readId` required, non-empty | An unnamed instance cannot be checked for reuse, so it is **refused** rather than excused |
+| `beginRead(cycle)` | Binds the instance to one read cycle. Same cycle → idempotent. Different cycle → `ReaderLifecycleViolation` (code `READER_LIFECYCLE_VIOLATION`, both cycles named) |
+
+**A guard I wrote and then had to discard.** The first version put `readCycle` on the constructor. That guard is **unreachable**: an option can never differ from itself, so the comparison can never fire. The test written against it passed while proving nothing. Making it a **method** is what makes the violation reachable by a real caller. Recorded because it generalises: *a guard whose inputs are fixed at construction cannot detect reuse.*
+
+#### 9.7.2 `P2-2` — decided and enforced
+
+Owner decision, 2026-12-11:
+
+| Dimension | Governing source | Rationale |
+|---|---|---|
+| **Execution status** | **Boundary** (`notAttempted`) | It alone knows whether a request was issued |
+| **Valuation outcome** | **Engine** classification | It alone knows whether a qualified observation existed |
+| `NOT_ATTEMPTED ⟹ NOT_VALUED_UNKNOWN` | **Enforced** | Appendix C, invariant 3 |
+| Disagreement | **Explicit consistency error** | Never silently reclassified |
+
+Because the engine's status is never overwritten, **enforcing the invariant and surfacing the disagreement are the same act.** A `NOT_ATTEMPTED` row whose engine status is anything else is served as-is and recorded as `NOT_ATTEMPTED_WITH_KNOWLEDGE`, carrying `holdingKey`, `ordinal`, both statuses and a detail string. The precedence itself is exported as `P2_2_PRECEDENCE` so the rule is readable by whoever builds the screen.
+
+**A U3 test was corrected, not U3's code.** The prior test asserted the violating combination as an acceptable "recorded, not smoothed" case. Under the decision it is the case that must be **reported**. The test now asserts the report.
+
+**A consistency error is not an error status.** The envelope remains valid and is still served; the disagreement is exposed to the caller rather than turning a readable report into a refusal.
+
+| ID | Status |
+|---|---|
+| **P2-2** | **RESOLVED — decided and enforced.** No longer blocks U6 |
+
+**Remaining:** U4b rung 2 (`DUV-2`), U6 route (`DUV-3`, `DUV-11`), U7 Phase 4 prep. `P2-2` is closed, so U6 now has one fewer dependency.
