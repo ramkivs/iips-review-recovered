@@ -22,6 +22,7 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 
 import {
+  ReaderLifecycleViolation,
   createInProcessValuationReaders,
   identityKeyOf,
   quoteOutcomeFromEntry,
@@ -197,7 +198,7 @@ describe('valuation readers — in-process composition (G1)', () => {
     globalThis.fetch = fetchSpy;
     http.request = requestSpy;
     try {
-      const readers = createInProcessValuationReaders({ transport: ipd.transport() });
+      const readers = createInProcessValuationReaders({ readId: 'g1-three-identities', transport: ipd.transport() });
       const outcome = await measurePositionValuation(CAPTURE, positions(), readers.readers);
       expect(outcome.ok).toBe(true);
       if (!outcome.ok) return;
@@ -255,7 +256,7 @@ describe('valuation readers — in-process composition (G1)', () => {
       { ...positions()[0]!, rowId: 'lot-1', quantity: 3 },
       { ...positions()[0]!, rowId: 'lot-2', quantity: 4 },
     ];
-    const readers = createInProcessValuationReaders({ transport: ipd.transport() });
+    const readers = createInProcessValuationReaders({ readId: 'dedup-two-lots', transport: ipd.transport() });
     const outcome = await measurePositionValuation(CAPTURE, twoLots, readers.readers);
     expect(outcome.ok).toBe(true);
     if (!outcome.ok) return;
@@ -273,7 +274,7 @@ describe('valuation readers — in-process composition (G1)', () => {
 
   it('returns a typed outcome and never throws when the read fails', async () => {
     ipd.behaviours.set(IDENTITIES[0]!.companyId, 'RATE_LIMITED');
-    const readers = createInProcessValuationReaders({ transport: ipd.transport() });
+    const readers = createInProcessValuationReaders({ readId: 'failure-path', transport: ipd.transport() });
 
     // The read itself must not throw.
     const outcome = await measurePositionValuation(CAPTURE, [positions()[0]!], readers.readers);
@@ -292,7 +293,7 @@ describe('valuation readers — in-process composition (G1)', () => {
   });
 
   it('reports an unconfigured transport as a configuration state, not a transport error', async () => {
-    const readers = createInProcessValuationReaders({ env: {} });
+    const readers = createInProcessValuationReaders({ readId: 'unconfigured-transport', env: {} });
     const outcome = await measurePositionValuation(CAPTURE, [positions()[0]!], readers.readers);
     expect(outcome.ok).toBe(true);
     if (!outcome.ok) return;
@@ -366,7 +367,7 @@ describe('valuation readers — honest dimension reporting', () => {
   });
 
   it('keeps W-24 trace ids and the daemon URL out of the diagnostics the screen may see', async () => {
-    const readers = createInProcessValuationReaders({
+    const readers = createInProcessValuationReaders({ readId: 'trace-hygiene',
       transport: ipd.transport(),
       traceContext: { traceVersion: '1', actionId: '0f0e0d0c-0b0a-4a49-8887-868584838281' },
     });
@@ -415,5 +416,101 @@ describe('valuation readers — honest dimension reporting', () => {
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+});
+
+/* ------------------------------------------------------------------------------------- *
+ * Per-read lifecycle — the contract B9b rests on
+ * ------------------------------------------------------------------------------------- */
+
+describe('valuation readers — a fresh reader per read is enforced, not merely intended', () => {
+  /**
+   * WHY THIS IS A REGRESSION TEST AND NOT A COMMENT
+   *
+   * U5 established that B9b holds because each read constructs its own reader instance; the
+   * instance dies before it can carry a negative cache into the next read. That guarantee is
+   * invisible to every other test - a module-level singleton would delete it while the whole
+   * suite stayed green.
+   *
+   * There is no production caller yet: the route is U6. So the lifecycle is pinned HERE and
+   * U6 inherits a contract it cannot break silently.
+   */
+  it('refuses to construct an unnamed reader', () => {
+    expect(() =>
+      createInProcessValuationReaders({ transport: ipd.transport() } as never),
+    ).toThrow(ReaderLifecycleViolation);
+    expect(() =>
+      createInProcessValuationReaders({ readId: '   ', transport: ipd.transport() }),
+    ).toThrow(ReaderLifecycleViolation);
+  });
+
+  it('reports the read it was constructed for', () => {
+    const readers = createInProcessValuationReaders({ readId: 'read-alpha', transport: ipd.transport() });
+    expect(readers.readId).toBe('read-alpha');
+  });
+
+  it('binds one read cycle and accepts a repeat of the same cycle', () => {
+    const readers = createInProcessValuationReaders({ readId: 'read-once', transport: ipd.transport() });
+    readers.beginRead('revision-5/read-1');
+    // Idempotent for the same cycle: a retry inside one read is not a second read.
+    expect(() => readers.beginRead('revision-5/read-1')).not.toThrow();
+  });
+
+  it('THROWS when one instance is asked to serve a second, different read', () => {
+    /**
+     * The assertion that gives the contract teeth. A module-level singleton, or a reader
+     * cached across requests, fails exactly here - on the second read - instead of silently
+     * carrying state across reads.
+     */
+    const readers = createInProcessValuationReaders({ readId: 'read-singleton-risk', transport: ipd.transport() });
+    readers.beginRead('revision-5/read-1');
+
+    expect(() => readers.beginRead('revision-5/read-2')).toThrow(ReaderLifecycleViolation);
+    // The message names both cycles, so the violation is diagnosable in a log line.
+    expect(() => readers.beginRead('revision-5/read-2')).toThrow(/read-1/);
+    try {
+      readers.beginRead('revision-5/read-2');
+      expect.unreachable('the guard should have thrown');
+    } catch (error) {
+      expect((error as ReaderLifecycleViolation).code).toBe('READER_LIFECYCLE_VIOLATION');
+    }
+  });
+
+  it('rejects an empty cycle token', () => {
+    const readers = createInProcessValuationReaders({ readId: 'read-token', transport: ipd.transport() });
+    expect(() => readers.beginRead('')).toThrow(ReaderLifecycleViolation);
+    expect(() => readers.beginRead('   ')).toThrow(ReaderLifecycleViolation);
+  });
+
+  it('two independent instances never share call state', async () => {
+    const a = createInProcessValuationReaders({ readId: 'read-a', transport: ipd.transport() });
+    const b = createInProcessValuationReaders({ readId: 'read-b', transport: ipd.transport() });
+
+    await measurePositionValuation(CAPTURE, positions(), a.readers);
+    expect(a.diagnostics().calls).toHaveLength(3);
+    // b has done nothing, so it must report nothing. A module-level singleton would show 3.
+    expect(b.diagnostics().calls).toHaveLength(0);
+    expect(b.diagnostics().quoteDispatches).toBe(0);
+  });
+
+  it('each read cycle gets its own instance in the intended production shape', async () => {
+    /**
+     * The shape U6 must adopt, exercised end to end: one instance, one cycle, one read.
+     * Two reads therefore use two instances, and neither can see the other's calls.
+     */
+    const readOne = createInProcessValuationReaders({ readId: 'read-1', transport: ipd.transport() });
+    readOne.beginRead('revision-5/read-1');
+    await measurePositionValuation(CAPTURE, positions(), readOne.readers);
+
+    const readTwo = createInProcessValuationReaders({ readId: 'read-2', transport: ipd.transport() });
+    readTwo.beginRead('revision-5/read-2');
+    await measurePositionValuation(CAPTURE, positions(), readTwo.readers);
+
+    expect(readOne.diagnostics().calls).toHaveLength(3);
+    expect(readTwo.diagnostics().calls).toHaveLength(3);
+    expect(readOne.readId).not.toBe(readTwo.readId);
+
+    // And reusing the FIRST instance for the second read is refused.
+    expect(() => readOne.beginRead('revision-5/read-2')).toThrow(ReaderLifecycleViolation);
   });
 });

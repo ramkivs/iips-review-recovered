@@ -246,9 +246,17 @@ function positions(): PositionValuationInput[] {
   ];
 }
 
+/** Monotonic ordinal so each read gets a distinguishable reader id. */
+let readOrdinal = 0;
+function nextReadOrdinal(): number {
+  readOrdinal += 1;
+  return readOrdinal;
+}
+
 /** Runs one read against one harness. Each read gets a FRESH reader instance. */
 async function readOnce(harness: Harness) {
-  const readers = createInProcessValuationReaders({
+  // A NEW instance per call IS the per-read lifecycle; the id only has to distinguish it.
+  const readers = createInProcessValuationReaders({ readId: `contamination-read-${nextReadOrdinal()}`,
     transport: {
       ok: true,
       config: { baseUrl: harness.baseUrl, token: TOKEN, timeoutMs: 5000, configured: true },
@@ -563,7 +571,7 @@ describe('B9b — the per-read reader contract (what actually makes contaminatio
     const harness = await createHarness(SEED);
 
     // A shared instance, used for two reads — the shape the production code must never adopt.
-    const shared = createInProcessValuationReaders({
+    const shared = createInProcessValuationReaders({ readId: 'deliberately-shared-across-two-reads',
       transport: {
         ok: true,
         config: { baseUrl: harness.baseUrl, token: TOKEN, timeoutMs: 5000, configured: true },

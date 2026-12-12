@@ -252,8 +252,54 @@ export interface PortfolioValuationView {
   readonly weights: 'NOT_EMITTED_DUV_12_UNDECIDED';
   /** `DUV-2` governs rung 2; it is not implemented, not forgotten. */
   readonly exchangeLadder: 'RUNG_1_AND_UNRESOLVED_ONLY_DUV_2_UNDECIDED';
+  /**
+   * Disagreements between the engine's classification and the boundary's own account.
+   *
+   * Empty on every coherent read. A non-empty array is NOT an error status: the envelope is
+   * still served, and the disagreement is exposed rather than smoothed. That is the P2-2
+   * decision (see `P2_2_PRECEDENCE`).
+   */
+  readonly consistencyErrors: readonly ConsistencyError[];
   /** Open methodology decisions carried forward verbatim from the engine. */
   readonly openMethodologyDecisions: readonly string[];
+}
+
+/**
+ * P2-2 — which source governs which dimension, decided 2026-12-11.
+ *
+ * The engine's classification and the boundary's account can disagree in one specific way:
+ * the boundary reports `notAttempted` for an identity the engine nonetheless classified (for
+ * example, a batch that stopped on a rate limit after a quote was cached). Appendix C fixes
+ * what must then be true, and the two sources do not each get a vote on the same question.
+ *
+ *   - The BOUNDARY governs EXECUTION STATUS. It is the only component that knows whether a
+ *     request was issued. `notAttempted: true` therefore means `NOT_ATTEMPTED`, always.
+ *   - The ENGINE governs VALUATION OUTCOME. It is the only component that knows whether a
+ *     qualified observation existed. Its status is carried through untouched.
+ *   - Appendix C's invariant `NOT_ATTEMPTED ⟹ NOT_VALUED_UNKNOWN` is then ENFORCED, not
+ *     merely hoped for.
+ *
+ * Because the engine's status is not overwritten, enforcing the invariant and surfacing a
+ * disagreement are the same act: a `NOT_ATTEMPTED` row whose engine status is anything other
+ * than `NOT_VALUED_UNKNOWN` is reported as a `CONSISTENCY_VIOLATION`. Nothing is silently
+ * reclassified in either direction.
+ */
+export const P2_2_PRECEDENCE = Object.freeze({
+  executionStatus: 'BOUNDARY_NOT_ATTEMPTED',
+  valuationOutcome: 'ENGINE_CLASSIFICATION',
+  invariant: 'NOT_ATTEMPTED_IMPLIES_NOT_VALUED_UNKNOWN',
+  onDisagreement: 'SURFACE_AS_CONSISTENCY_ERROR',
+} as const);
+
+/** One disagreement between the two sources. Explicit, never a silent correction. */
+export interface ConsistencyError {
+  readonly code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE';
+  /** The row this concerns, by its revision-scoped key. */
+  readonly holdingKey: string;
+  readonly ordinal: number;
+  readonly engineValuationStatus: PositionValuationEntry['status'];
+  readonly executionStatus: ExecutionStatus;
+  readonly detail: string;
 }
 
 export type PortfolioValuationViewOutcome =
@@ -505,6 +551,7 @@ export function buildPortfolioValuationView(
   const revision = report.capture.revision;
   const holdingKeys = computeHoldingKeys(inputs, revision);
   const rows: PortfolioValuationRowView[] = [];
+  const consistencyErrors: ConsistencyError[] = [];
 
   for (let index = 0; index < inputs.length; index += 1) {
     const input = inputs[index]!;
@@ -528,8 +575,30 @@ export function buildPortfolioValuationView(
     }
 
     const exchangeSource = exchangeSourceFor(input);
-    // The boundary's own account wins when present; the cross-tabulation is the fallback.
+    // The boundary's own account wins for EXECUTION; the engine's status is never overwritten.
     const dimensions = dimensionsFromBoundaryEntry(input.boundaryEntry) ?? deriveDimensions(entry);
+
+    /**
+     * P2-2 ENFORCEMENT.
+     *
+     * `NOT_ATTEMPTED` means nothing was asked, so nothing can be known: the only coherent
+     * engine status is `NOT_VALUED_UNKNOWN`. Rather than overwrite the engine's classification
+     * (which would hide the fact that the two sources disagree), the row is served as-is and
+     * the disagreement is recorded. The verification below is what makes the invariant an
+     * assertion rather than an intention.
+     */
+    if (dimensions.execution === 'NOT_ATTEMPTED' && entry.status !== 'NOT_VALUED_UNKNOWN') {
+      consistencyErrors.push({
+        code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE',
+        holdingKey: holdingKeys[index]!,
+        ordinal: index,
+        engineValuationStatus: entry.status,
+        executionStatus: dimensions.execution,
+        detail:
+          'the boundary reports this identity was never attempted, but the engine classified it as ' +
+          `${entry.status}; NOT_ATTEMPTED implies nothing was asked and therefore nothing is known`,
+      });
+    }
     const valued = entry.status === 'VALUED';
 
     rows.push({
@@ -589,6 +658,7 @@ export function buildPortfolioValuationView(
       rows,
       weights: 'NOT_EMITTED_DUV_12_UNDECIDED',
       exchangeLadder: 'RUNG_1_AND_UNRESOLVED_ONLY_DUV_2_UNDECIDED',
+      consistencyErrors,
       openMethodologyDecisions: report.openMethodologyDecisions,
     },
   };

@@ -95,9 +95,45 @@ export interface ValuationReadersOptions {
   readonly traceContext?: IpdTraceContext;
   /** Clock injection for deterministic reports. */
   readonly now?: () => Date;
+  /**
+   * The read this reader instance serves. Required, non-empty.
+   *
+   * This exists so the per-read lifecycle is OBSERVABLE rather than merely intended. Each
+   * screen read must construct its own readers (see `perReadReader` below and the lifecycle
+   * regression test); the id makes two instances distinguishable, and `assertPerRead` makes
+   * reusing one across two reads a testable error instead of a silent defect.
+   */
+  readonly readId: string;
+}
+
+/**
+ * Thrown when a reader instance is used for a second, different read.
+ *
+ * B9b's guarantee rests on per-read instantiation: the instance is destroyed before it can
+ * carry state — including a negative cache — from one read into the next. A module-level
+ * singleton, or a cached instance reused across requests, would silently delete that
+ * guarantee while every other test kept passing. This makes the violation loud.
+ */
+export class ReaderLifecycleViolation extends Error {
+  public readonly code = 'READER_LIFECYCLE_VIOLATION';
+  constructor(message: string) {
+    super(message);
+    this.name = 'ReaderLifecycleViolation';
+  }
 }
 
 export interface ValuationReaders {
+  /** The read this instance serves. Used to detect reuse. */
+  readonly readId: string;
+  /**
+   * Binds this instance to one read cycle. Called once per read by the caller (the route, in
+   * U6). Throws `ReaderLifecycleViolation` if the instance is then used for a DIFFERENT cycle.
+   *
+   * This is what makes the per-read lifecycle enforceable: a module-level singleton or a
+   * cached instance would fail here the second time it was used, instead of silently carrying
+   * state across reads.
+   */
+  readonly beginRead: (cycle: string) => void;
   readonly readers: RevisionCoverageReaders;
   /** Live, read-only view of what has been asked so far. Never mutated by the caller. */
   readonly diagnostics: () => ValuationReaderDiagnostics;
@@ -204,7 +240,14 @@ export function quoteOutcomeFromEntry(entry: QuoteConsumptionEntry | null): Revi
  * not a singleton and holds no state beyond the call log, so two reads cannot contaminate each
  * other — which is what B9b will assert later.
  */
-export function createInProcessValuationReaders(options: ValuationReadersOptions = {}): ValuationReaders {
+export function createInProcessValuationReaders(options: ValuationReadersOptions): ValuationReaders {
+  // Guarded at construction: an unnamed instance cannot be checked for reuse, so it is
+  // refused rather than silently excused from the lifecycle contract.
+  if (typeof options.readId !== 'string' || options.readId.trim() === '') {
+    throw new ReaderLifecycleViolation('a valuation reader requires a non-empty readId so its per-read lifecycle can be enforced');
+  }
+  const readId = options.readId;
+
   const calls: ValuationReaderCall[] = [];
   const entries: QuoteConsumptionEntry[] = [];
   const entryByIdentity = new Map<string, QuoteConsumptionEntry>();
@@ -236,6 +279,20 @@ export function createInProcessValuationReaders(options: ValuationReadersOptions
     }
     return resolution.config;
   };
+
+  /**
+   * Which read cycle this instance has served. `null` until `beginRead` is called.
+   *
+   * The route (U6) calls `beginRead` exactly once per screen read. A second call with a
+   * DIFFERENT cycle means one instance is serving two reads — the B9b violation — and throws.
+   * A second call with the SAME cycle is idempotent, because a retry inside one read cycle is
+   * not a second read.
+   *
+   * This is a method rather than a constructor option because a constructor option could
+   * never differ from itself: the guard would be unreachable. That is the whole reason it
+   * exists in this shape.
+   */
+  let boundReadCycle: string | null = null;
 
   const readers: RevisionCoverageReaders = {
     ...(options.now !== undefined ? { now: options.now } : {}),
@@ -342,7 +399,24 @@ export function createInProcessValuationReaders(options: ValuationReadersOptions
   };
 
   return {
+    readId,
     readers,
+    beginRead: (cycle: string) => {
+      if (typeof cycle !== 'string' || cycle.trim() === '') {
+        throw new ReaderLifecycleViolation('a read cycle token is required');
+      }
+      if (boundReadCycle === null) {
+        boundReadCycle = cycle;
+        return;
+      }
+      if (boundReadCycle !== cycle) {
+        throw new ReaderLifecycleViolation(
+          `valuation reader ${readId} already served read cycle "${boundReadCycle}" and was then used for "${cycle}"; ` +
+            'a fresh reader instance is required for every read (B9b depends on it)',
+        );
+      }
+      // Same cycle: idempotent. A retry within one read is not a second read.
+    },
     entriesByIdentity: () => new Map(entryByIdentity),
     diagnostics: () => ({
       calls: calls.map((call) => ({ ...call })),

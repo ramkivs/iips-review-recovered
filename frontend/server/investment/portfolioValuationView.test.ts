@@ -537,7 +537,7 @@ describe('portfolio valuation view — P2-1: a stale row keeps its own instant (
   });
 });
 
-describe('portfolio valuation view — the boundary entry is authoritative when supplied (U3)', () => {
+describe('portfolio valuation view — P2-2 precedence: boundary governs execution, engine governs valuation', () => {
   it('reports the boundary\'s own outcome instead of re-deriving it from the status', async () => {
     // A rate-limited read: the engine surfaces a read error, and the engine alone cannot say
     // whether that was a refusal or an ordinary failure. The boundary can.
@@ -554,22 +554,96 @@ describe('portfolio valuation view — the boundary entry is authoritative when 
     expect(derived.view.ok).toBe(true);
     if (!derived.view.ok) return;
     expect(derived.view.view.rows[0]!.execution.status).toBe('ATTEMPTED_AND_REFUSED');
+    // A coherent read reports no disagreement.
+    expect(derived.view.view.consistencyErrors).toEqual([]);
 
-    // With the boundary's entry supplied, the boundary's account wins — including the
-    // `notAttempted` flag, which the status alone cannot express.
+    // With the boundary's entry supplied, the boundary's EXECUTION account wins.
     const withEntry = await buildView([position()], rateLimited, () => ({
-      boundaryEntry: { outcome: 'UNAVAILABLE', failureCode: 'RATE_LIMITED', notAttempted: true },
+      boundaryEntry: { outcome: 'UNAVAILABLE', failureCode: 'RATE_LIMITED', notAttempted: false },
     }));
     expect(withEntry.view.ok).toBe(true);
     if (!withEntry.view.ok) return;
     const row = withEntry.view.view.rows[0]!;
     expect(row.quote.outcome).toBe('UNAVAILABLE');
     expect(row.quote.failureCode).toBe('RATE_LIMITED');
-    expect(row.quote.notAttempted).toBe(true);
-    // A boundary that never dispatched is NOT_ATTEMPTED, and Appendix C still holds:
-    // INVARIANT 3 is NOT_ATTEMPTED => NOT_VALUED_UNKNOWN, so this row is the exception —
-    // the engine classified it, the boundary says it was not sent. Recorded, not smoothed.
+    expect(row.quote.notAttempted).toBe(false);
+    expect(row.execution.status).toBe('ATTEMPTED_AND_REFUSED');
+  });
+
+  it('ENFORCES NOT_ATTEMPTED => NOT_VALUED_UNKNOWN by surfacing a disagreement, not by overwriting', async () => {
+    /**
+     * The P2-2 case, stated exactly.
+     *
+     * The engine classified this row (it has a read error, so it is OBSERVATION_UNREADABLE).
+     * The boundary says the identity was never attempted. Under P2-2:
+     *
+     *   - execution status follows the BOUNDARY  -> NOT_ATTEMPTED
+     *   - valuation outcome follows the ENGINE    -> OBSERVATION_UNREADABLE, untouched
+     *   - Appendix C is then violated, and that is REPORTED rather than smoothed
+     *
+     * The envelope is still served. A consistency error is not an error status: the read is
+     * valid, the two sources disagree, and the disagreement is visible to the caller.
+     */
+    const unreadable: RevisionCoverageReaders = {
+      now: () => new Date('2026-11-23T10:00:00Z'),
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+        ok: false, code: 'TRANSPORT_ERROR', message: 'synthetic', identityFailure: false,
+      }),
+      readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({ ok: true, status: freshness('GOOD') }),
+    };
+
+    const { view } = await buildView([position()], unreadable, () => ({
+      boundaryEntry: { outcome: 'UNAVAILABLE', failureCode: 'RATE_LIMITED', notAttempted: true },
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    const row = view.view.rows[0]!;
+    // The boundary governs execution.
     expect(row.execution.status).toBe('NOT_ATTEMPTED');
+    // The engine governs valuation, and its status is NOT overwritten.
+    expect(row.valuation.status).toBe('OBSERVATION_UNREADABLE');
+    // Appendix C is therefore violated, and that is stated explicitly.
+    expect(view.view.consistencyErrors).toHaveLength(1);
+    const error = view.view.consistencyErrors[0]!;
+    expect(error.code).toBe('NOT_ATTEMPTED_WITH_KNOWLEDGE');
+    expect(error.engineValuationStatus).toBe('OBSERVATION_UNREADABLE');
+    expect(error.executionStatus).toBe('NOT_ATTEMPTED');
+    expect(error.holdingKey).toBe(row.holdingKey);
+    expect(error.ordinal).toBe(0);
+    expect(error.detail).toContain('never attempted');
+  });
+
+  it('accepts NOT_ATTEMPTED with NOT_VALUED_UNKNOWN — the coherent combination', async () => {
+    // The engine genuinely knows nothing, and the boundary confirms nothing was sent.
+    const unknown: RevisionCoverageReaders = {
+      now: () => new Date('2026-11-23T10:00:00Z'),
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({ ok: true, view: quote(10) }),
+      readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({ ok: true, status: freshness('UNKNOWN', { ageSeconds: null }) }),
+    };
+    const { view } = await buildView([position()], unknown, () => ({
+      boundaryEntry: { outcome: 'UNAVAILABLE', failureCode: 'RATE_LIMITED', notAttempted: true },
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+    const row = view.view.rows[0]!;
+    expect(row.valuation.status).toBe('NOT_VALUED_UNKNOWN');
+    expect(row.execution.status).toBe('NOT_ATTEMPTED');
+    // Coherent: no disagreement to report.
+    expect(view.view.consistencyErrors).toEqual([]);
+  });
+
+  it('publishes the precedence it applied, so the rule is readable in the envelope', async () => {
+    const { view } = await buildView([position()], readersFor(() => 'GOOD'));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+    const exported = await import('./portfolioValuationView');
+    expect(exported.P2_2_PRECEDENCE).toEqual({
+      executionStatus: 'BOUNDARY_NOT_ATTEMPTED',
+      valuationOutcome: 'ENGINE_CLASSIFICATION',
+      invariant: 'NOT_ATTEMPTED_IMPLIES_NOT_VALUED_UNKNOWN',
+      onDisagreement: 'SURFACE_AS_CONSISTENCY_ERROR',
+    });
   });
 
   it('maps a malformed identity to NOT_REQUIRED, matching zero dispatch', async () => {
@@ -584,6 +658,7 @@ describe('portfolio valuation view — the boundary entry is authoritative when 
     expect(row.quote.outcome).toBe('MALFORMED_IDENTITY');
     // Nothing was required of the vendor, so no dispatch happened.
     expect(row.execution.status).toBe('NOT_REQUIRED');
+    expect(view.view.consistencyErrors).toEqual([]);
   });
 
   it('ignores an unrecognised boundary outcome rather than passing it through', async () => {
