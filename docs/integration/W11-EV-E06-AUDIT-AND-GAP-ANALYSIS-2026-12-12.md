@@ -423,3 +423,92 @@ metadata outside the sealed record.
 `verification-state.json` was **not modified** (`realIssuerObservations` 0, three
 per-engine specification placeholders untouched) and `E-06` remains
 **NOT ENTERED**.
+
+---
+
+## 9. Revision — the 12th observation (`7327c336` → this commit)
+
+`IHCL` FY2025-26 was staged and sealed. The observation floor is now **met**.
+
+### 9.1 `ihcl-fy2026` — sealed, admissible
+
+| | |
+| :-- | :-- |
+| Document | `evidence/real-issuer/IHCL-FY2026/IHCL-Annual-Report-2025-26.pdf` |
+| Bytes / SHA-256 | 29,439,451 · `6c6e745b…d4428d` — **both verified exact** |
+| Period | `2025-04-01 .. 2026-03-31`, `MONTH_END`, 12 months, `AS_FILED` |
+| Statement basis | "CONSOLIDATED BALANCE SHEET as at March 31, 2026" (p.250); P&L p.251 |
+| Identity | IHCL · LEI `33580076CH5SBY5HWA22` · `owned` |
+
+| Metric | Value | Source |
+| :-- | --: | :-- |
+| occupancy | 78 | p.62 MD&A statistical information |
+| revpar | 14,390 | p.62, "₹14,390 (PY: ₹13,368)" |
+| revparGrowth | 8 | p.62, as printed |
+| ebitdaMargin | 34.868218 | p.251, EBITDA 3,476.86 ÷ total income 9,971.43 |
+| feeMix | 7.072499 | p.291 Note 34, 685.27 ÷ 9,689.22 |
+| debtEbitda | −0.511930 | p.250, net cash 1,779.91 ÷ EBITDA |
+| roic | 12.644912 | p.250/251, NOPAT 2,123.325456 ÷ 1,6791.935 average capital |
+
+**Composite 77.8 · Buy · coverage 7/8** (missing `gopMargin` only).
+Seal **0 findings**, validation **0 issues / 0 data-quality issues**, audit
+**100 % agreement, digests reproduce, engine agrees**, `rehearsal: false`.
+
+**Independent corroboration.** The EBITDA derivation is not merely arithmetic:
+p.67 states *"At the consolidated level, EBITDA was maintained at 35% of turnover
+at ₹3,476.86 crores for the year."* PBT 2,925.86 − exceptional 275.51 + finance
+costs 221.35 + D&A 605.16 reproduces **3,476.86 exactly (difference 0.00)**, so
+the record and the issuer agree to the paisa.
+
+**Cross-record consistency.** Note 34's prior-year column prints
+`562.39 / 8,334.54` — precisely the pair the sealed IHCL FY2025 record extracted.
+Independent arithmetic also reproduces that record's 35.0238 % / 6.7477 %.
+
+### 9.2 NEW FINDING — IHCL rebased its like-for-like pool
+
+The two IHCL reports disagree on the FY2025 comparative, and this is recorded on
+the FY2026 artifact rather than smoothed away:
+
+| FY2025 comparative | FY2025 report (p.58) | FY2026 report (p.62) |
+| :-- | --: | --: |
+| ARR | 17,216 | **17,315** |
+| Occupancy | 78 | **77** |
+| RevPAR | **13,448** | **13,368** |
+
+The sealed IHCL FY2025 record carries **13,448**. The FY2026 record's printed 8 %
+growth is measured against **13,368**, not 13,448 — `14,390 / 13,448 = 7.00 %`.
+**Neither figure is wrong; they are different pools.** The consequence is that the
+two IHCL records **must not be chained into a single RevPAR growth series**, and
+nothing was adjusted to force agreement. Recorded in
+`revparGrowthBasis.likeForLikeRebasing` and `.occupancyRebasing`.
+
+### 9.3 E-06 status after the 12th observation
+
+| Requirement | Floor | Actual | Status |
+| :-- | :-: | :-: | :-: |
+| Admissible observations | ≥ 12 | **12 records = 12 distinct** | **PASS** |
+| Band families | 8 | **7** (`HM-008` absent) | **FAIL** |
+| Fiscal years | ≥ 2 | 3 (`2024-03-31`, `2025-03-31`, `2026-03-31`) | PASS |
+| Business models | ≥ 2 | 3 (`owned` 7, `managed` 3, `asset-light` 2) | PASS |
+| Genuine `NOT_APPLICABLE` | ≥ 1 | **0** | **FAIL** |
+| Estimated / synthetic | 0 | 0 | PASS |
+| Audit sample | ≥ 20 % | 0 % independent | **FAIL** |
+| Audit agreement | 100 % | 100 % self-audit | PASS (independent outstanding) |
+| Dataset digest / freeze | required | none | **FAIL** |
+| Freshness @ `2026-12-04` | 200 d | 8–32 months | PASS |
+| One per issuer-period | 1 | **0 duplicates** | **PASS** |
+
+**Remaining blockers — three, down from five:**
+
+1. **`HM-008` `gopMargin`** — still 0 records, unchanged by this addition (IHCL
+   FY2025-26 does not print GOP either). See §4 for the `INVESTOR_PRESENTATION` path.
+2. **Genuine `NOT_APPLICABLE`** — still 0. See §5; the two contract clarifications
+   remain outstanding and no record in the set qualifies.
+3. **Independent ≥ 20 % re-derivation and dataset freeze** — verifier actions, not
+   extraction actions.
+
+Distribution now: IHCL ×2, EIH ×3, LEMON_TREE ×3, CHALET ×2, ROYAL_ORCHID ×2.
+
+`verification-state.json` was **not modified** and `E-06` remains **NOT ENTERED**.
+All 12 records re-seal with 0 findings and validate with 0 issues; two consecutive
+full runs are byte-identical.

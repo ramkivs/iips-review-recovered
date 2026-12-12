@@ -1,0 +1,167 @@
+{
+  "workItem": "W11-EV-OBSERVATION-IHCL-FY2026",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "IHCL-IAR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "The Indian Hotels Company Limited Integrated Annual Report 2025-26",
+    "publisher": "The Indian Hotels Company Limited",
+    "publishedAt": "2026-05-11",
+    "retrievedAt": "2026-12-04",
+    "archivePath": "evidence/real-issuer/IHCL-FY2026/IHCL-Annual-Report-2025-26.pdf",
+    "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+    "bytes": 29439451,
+    "locator": "Consolidated balance sheet p.250 and statement of profit and loss p.251; Note 34 revenue p.291; MD&A statistical information p.62; MD&A EBITDA statement p.67"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "perimeter": {
+    "ebitdaMargin": "CONSOLIDATED (EBITDA 3,476.86 / total income 9,971.43)",
+    "feeMix": "CONSOLIDATED (Management & Operating fees 685.27 / revenue from operations 9,689.22)",
+    "note": "Both ratios share the consolidated perimeter. Note 34 (p.291) is the Group table, so no scope difference is carried — matching the treatment on the IHCL FY2025 record.",
+    "ebitdaCorroboration": "The derivation is not merely arithmetic: p.67 states At the consolidated level, EBITDA was maintained at 35% of turnover at Rs 3,476.86 crores for the year. PBT 2,925.86 less exceptional 275.51 plus finance costs 221.35 plus D&A 605.16 reproduces 3,476.86 exactly, a difference of 0.00, so the issuer and the record agree to the paisa."
+  },
+  "revparGrowthBasis": {
+    "input": 8,
+    "note": "The FY2026 report prints RevPAR of Rs 14,390 (PY: Rs 13,368) increased by 8% from the previous year, and states below the table that all statistics are on a like-for-like basis. The printed percentage is recorded directly rather than recomputed.",
+    "likeForLikeRebasing": "MATERIAL PERIMETER CAVEAT. The two IHCL reports disagree on the FY2025 comparative, because the like-for-like pool was rebased. The FY2025 report (p.58) printed ARR 17,216, occupancy 78 and RevPAR 13,448, and that 13,448 is the value the sealed IHCL FY2025 record carries. The FY2026 report restates the same year as ARR 17,315, occupancy 77 and RevPAR 13,368. The FY2026 growth of 8% is therefore measured against 13,368, NOT against the 13,448 in the FY2025 record: 14,390/13,448 is 7.00%, not 8%. Neither figure is wrong; they are different pools. The two IHCL records must not be chained into a single RevPAR growth series, and no figure was adjusted to force them to agree.",
+    "occupancyRebasing": "The same rebasing moves the FY2025 occupancy comparative from 78 to 77. FY2026 occupancy of 78 is recorded as printed; it should not be read as flat against the FY2025 record on a strict like-for-like basis."
+  },
+  "extractions": [
+    {
+      "extractionId": "IHCL26-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 78,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL26-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 14390,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL26-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DIRECT",
+      "value": 8,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL26-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 34.868218500255225,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL26-05-FEE-MIX",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "value": 7.072499127896776,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL26-06-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": -0.5119303049303107,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL26-07-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 12.644912310582432,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "IHCL-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-IHCL-FY2026 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "7269dc8a14697d4dd93517d765cae9e700066b29e87daf9bda215fe098aa49a6",
+      "extractionSetDigest": "d30099a076cc63f41286c68d94e6e67fcd8a90566355304b4861e4fee8616ce8",
+      "recordDigest": "e6ac00027fc5c3c974a1914dea66557c3dcb0f93f2c55f4f79f2f1b989fe6baa",
+      "provenanceDigest": "89e90801b22c9af5ccf5b67c7d1d0927d83f840aba1480ce8602842d25a308cc",
+      "extractions": 7,
+      "derived": 4,
+      "direct": 3,
+      "quotesVerified": 7,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 90,
+      "growth": 75,
+      "profitability": 75,
+      "earningsQuality": 40,
+      "capitalRisk": 85.5
+    },
+    "composite": 77.8,
+    "notApplicable": [],
+    "verdict": "Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 7,
+      "required": 8,
+      "ratio": 0.875,
+      "missingFields": [
+        "gopMargin"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "netCash": {
+      "marker": "NET_CASH_POSITION",
+      "grossDebt": 51.28,
+      "netDebt": -1779.91,
+      "cashAndBalances": 1831.19,
+      "netDebtToEbitda": -0.5119303049303107,
+      "leaseLiabilitiesIncluded": false,
+      "leaseLiabilities": 2785.27,
+      "currency": "INR crore",
+      "note": "Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x."
+    },
+    "inputDigest": "df129726cc5a98431889260c346cc91697b783449874aa1ea0763f849d2c291f"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "e8c9348da85ef169ce75dc7d2e3032175c1ce1a8aed5c6c4bff704a5c0e186f5"
+}
