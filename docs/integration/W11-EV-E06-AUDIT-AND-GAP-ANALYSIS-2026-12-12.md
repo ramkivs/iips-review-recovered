@@ -333,3 +333,93 @@ Provenance and analysis only.
 - No observation was entered, promoted or claimed admissible by this audit.
 - No gate, calibration, engine or frozen artifact was altered.
 - No business model was reclassified; the Lemon Tree disagreement is reported unresolved.
+
+---
+
+## 8. Revision — corrections applied (`bdbf5007` → this commit)
+
+The audit above is retained as the finding of record at `38cce9e9`/`bdbf5007`.
+Three corrections were then authorised and applied. **No financial value was
+altered by any of them.**
+
+### 8.1 Period labels corrected — Blocker A closed
+
+| Record | Before | After |
+| :-- | :-- | :-- |
+| `chalet-fy2024` | `2025-04-01 .. 2026-03-31` | **`2024-04-01 .. 2025-03-31`** |
+| `royal-orchid-fy2024` | `2025-04-01 .. 2026-03-31` | **`2024-04-01 .. 2025-03-31`** |
+
+`fiscalYear` was already `FY2025` in both and needed no change — Indian FY2025 is
+the year ended 2025-03-31, consistent with `eih-fy2024` and `lemon-tree-fy2024`.
+Both were re-sealed, re-validated (0 issues, 0 seal findings, 100 % agreement,
+digests reproduce) and their composites are unchanged at **79.7** and **59.6**.
+Extraction values and quotes were not touched; only `period` and the derived
+digests moved.
+
+A `period` line was added to both scripts' console output so the corrected period
+is visible on every run rather than only inside the sealed record.
+
+### 8.2 Distinct count now 11/11 — §1 and §3 are superseded on this point
+
+| | At `bdbf5007` | Now |
+| :-- | :-: | :-: |
+| Admissible records | 11 | 11 |
+| **Distinct `(issuer, periodEnd)`** | 9 | **11** |
+| Duplicate issuer-period pairs | 2 | **0** |
+
+Distribution: CHALET ×2, EIH ×3, LEMON_TREE ×3, ROYAL_ORCHID ×2, IHCL ×1.
+
+The "one observation per issuer-period" criterion now **PASSES**. §3's observation
+floor line and §5's Blocker A description are superseded accordingly.
+
+### 8.3 `lemon-tree-fy2025` stale verdict cleared
+
+The `admissibility` block read `NOT ADMISSIBLE — LEI_SHAPE_INVALID` /
+`admissible: false` while the same file carried a valid LEI. It now reads
+`ADMISSIBLE` / `admissible: true` with LEI `335800QFBWIUBBCRJN72` and CIN
+`L74899HR1992PLC140546`, plus:
+
+- the superseded verdict is **retained verbatim as history** in a `superseded`
+  field rather than deleted, so the change is legible;
+- `identityHistory` records that the GLEIF record was obtained exactly as the old
+  note said it would need to be;
+- `residualCaveat` restates the Delhi→Gurugram registered-office move.
+
+The p.4 CIN binding was re-verified against the archived PDF: the first CIN
+printed on p.4 is `L74899HR1992PLC140546`, and the document hash
+(`15de1286…`, 44,084,933 bytes) matches the record.
+
+Extractions are **byte-identical** to before, the composite is unchanged at
+**72.0**, and the `recordDigest` is unchanged — the edit touches only narrative
+metadata outside the sealed record.
+
+### 8.4 Consolidated E-06 status after the corrections
+
+| Requirement | Floor | Actual | Status |
+| :-- | :-: | :-: | :-: |
+| Admissible observations | ≥ 12 | 11 records = **11 distinct** | **FAIL — 1 short** |
+| Band families | 8 | **7** (`HM-008` absent) | **FAIL** |
+| Fiscal years | ≥ 2 | 3 | PASS |
+| Business models | ≥ 2 | 3 declared (`owned` 6, `managed` 3, `asset-light` 2) | PASS |
+| Genuine `NOT_APPLICABLE` | ≥ 1 | **0** | **FAIL** |
+| Estimated / synthetic | 0 | 0 | PASS |
+| Audit sample | ≥ 20 % | 0 % independent | **FAIL** |
+| Audit agreement | 100 % | 100 % self-audit | PASS (independent sample outstanding) |
+| Dataset digest / freeze | required | none | **FAIL** |
+| Freshness @ `2026-12-04` | 200 d | 8–32 months | PASS |
+| One per issuer-period | 1 | **0 duplicates** | **PASS (corrected)** |
+
+**Remaining blockers, unchanged in substance:**
+
+1. **1 more distinct issuer-period** (floor 12, 11 held). `IHCL` FY2023-24 and
+   FY2025-26 are both archived on disk and unsealed — either one closes this.
+2. **`HM-008`** — still 0 records across all 11 (see §4 for the
+   `INVESTOR_PRESENTATION` path).
+3. **Genuine `NOT_APPLICABLE`** — still 0 (see §5; the two contract
+   clarifications remain outstanding).
+4. **Independent ≥ 20 % re-derivation** by the verifier.
+5. **Dataset freeze.**
+
+`verification-state.json` was **not modified** (`realIssuerObservations` 0, three
+per-engine specification placeholders untouched) and `E-06` remains
+**NOT ENTERED**.

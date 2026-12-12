@@ -161,10 +161,14 @@
     "rehearsal": false
   },
   "admissibility": {
-    "verdict": "NOT ADMISSIBLE — LEI_SHAPE_INVALID",
-    "admissible": false,
-    "reason": "The issuer has no LEI on file. The annual report prints a CIN (L74899HR1992PLC140546); the repository ledger records lei: null and identityVerified: false. The validator requires a 20-character LEI-shaped identifier with no alternate path, so the empty field is refused. Nothing was substituted to make it pass.",
-    "whatWouldUnblock": "A GLEIF Golden Copy record for Lemon Tree Hotels Limited, verified the same way W11-DJ-IDENTITY-04 verified IHCL's LEI 33580076CH5SBY5HWA22. That is an identity-verification task (W11-DJ-IDENTITY series), not an extraction task."
+    "verdict": "ADMISSIBLE",
+    "admissible": true,
+    "lei": "335800QFBWIUBBCRJN72",
+    "cin": "L74899HR1992PLC140546",
+    "reason": "The issuer identity is bound: GLEIF registeredAs L74899HR1992PLC140546 equals the first CIN printed on p.4 of the filing consumed by this record, and the LEI is ISO-17442-valid (20 characters, shape checked by validateObservation). validation.admissible is true with 0 issues.",
+    "superseded": "An earlier revision of this record was NOT ADMISSIBLE — LEI_SHAPE_INVALID, because the identity block carried lei: null while only a CIN was known. That verdict is superseded: W11-EV wired the GLEIF Golden Copy record LEMON_TREE-335800QFBWIUBBCRJN72.json into the identity block and re-sealed. No financial value was added, removed or altered by that change; only the identity binding and the derived digests moved.",
+    "identityHistory": "The GLEIF record was obtained the same way W11-DJ-IDENTITY-04 obtained IHCL 33580076CH5SBY5HWA22, which is exactly the unblocking condition the superseded verdict named. That condition has been met.",
+    "residualCaveat": "The CIN printed on p.4 of this FY2025-26 report is L74899HR1992PLC140546 (Gurugram), whereas the FY2023-24 and FY2024-25 filings print L74899DL1992PLC049022 (Delhi). This is a registered-office move of the same entity, not a different issuer, and is recorded on the identity block of those two records as well."
   },
   "businessModelDisagreement": {
     "recorded": "managed",
@@ -175,5 +179,5 @@
     "note": "Identical inputs, different weights. The choice of business model moves the composite by 4.2 points and potentially the verdict band. Not resolved here."
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "0f7b8fad083391ecb415985f69e15558340a5fc9406ca9d822e9231dea477bcf"
+  "digest": "e4b78868c44f3d80609969f2ea7b097651520549b06d9edc96fa77d7c364d3ad"
 }

@@ -247,8 +247,8 @@ const sealed = sealObservation(
     },
     period: {
       fiscalYear: 'FY2025',
-      periodStart: '2025-04-01',
-      periodEnd: '2026-03-31',
+      periodStart: '2024-04-01',
+      periodEnd: '2025-03-31',
       periodEndKind: 'MONTH_END',
       months: 12,
       basis: 'AS_FILED',
@@ -335,6 +335,7 @@ if (sealed.seal !== null) {
 for (const f of sealed.findings) console.log('   !', f.code, f.detail);
 
 console.log('\n=== outputs ===');
+console.log('  period           :', record.period.fiscalYear, record.period.periodStart, '..', record.period.periodEnd, '(' + record.period.periodEndKind + ')');
 console.log('  composite        :', outputs.composite);
 console.log('  verdict          :', outputs.verdict);
 console.log('  qualifiedVerdict :', outputs.qualifiedVerdict);

@@ -99,8 +99,8 @@
       "sealedBy": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2025 — operator extraction, reviewed against the archived filing",
       "documentSetDigest": "9ef74c5acc72a41ee4dee933ba40f58406e4867622630c5095d3ddd339f66c5d",
       "extractionSetDigest": "9ac9c73e39ca48ee9620fce039339f2f435611e0ee44ee58dba369d07800e400",
-      "recordDigest": "01d1f7b35492aac2009b0f30aa71e74c14fda9c3be21cc9729ce63f1b2ec03b4",
-      "provenanceDigest": "1ace58d01a63ff2c99eaf48690cdb0382ccf9a83ace6e38ff46bfc4e560f4cb1",
+      "recordDigest": "9fbfe6850c36254b3ece484a09b3fc211cb080aac7eb2ef673a7a56a0647b211",
+      "provenanceDigest": "60e03a40971807a7ca7d661e529443b611bcaab5bcc01db18722cb983ef64e4e",
       "extractions": 4,
       "derived": 4,
       "direct": 0,
@@ -147,7 +147,7 @@
         "reason": "NOT_REPORTED"
       }
     ],
-    "inputDigest": "008af456e3e334ca228397838778f97809231fea9493a0fe6c11d946f7bfdac1"
+    "inputDigest": "2fda7c8d865cc3e729fee3c3aeae9b9374b45d3cbf20a25136a1fdde3b917280"
   },
   "dataQuality": [],
   "validation": {
@@ -164,5 +164,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "4e2cd3a5d7977868c2d86e10ec57cde047db1d1247cfd028e3ed43963b4f3102"
+  "digest": "546b20b130ae0700c990c44f4b162377fbff4bcd603738057fd14f65d16c2a81"
 }

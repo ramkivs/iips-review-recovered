@@ -1,38 +1,42 @@
 /**
  * W11-EV-OBSERVATION-ROYAL-ORCHID-FY2025 — Royal Orchid Hotels Limited FY2024-25.
  *
- * Fourth issuer on the seal path, third with a verified GLEIF identity. Chalet is the interest that sits
- * between a pure hotel operator and a real-estate company, and the document says so about itself:
- * "We are transitioning from a pure ownership model to an owner-operator framework ... The launch of
- * ATHIVA marks a structural move toward operational control" (p.16).
+ * Fourth issuer on the seal path, third with a verified GLEIF identity. Royal Orchid is an
+ * ASSET-LIGHT operator — it operates and franchises hotels it largely does not own — which is
+ * what makes it the only issuer in this set with a genuine fee-mix ratio.
  *
  * ## The thing that will go wrong here, if it is allowed to
  *
- * Chalet's consolidated FY2025-26 revenue is inflated by something that is not hotel operations at all:
- * "Sale of residential flats 7,374.89" appears for the first time this year (nil in FY2024-25), inside
- * Note 27 (p.303). Deloitte-adjacent reading of the MD&A confirms it — revenue is up 61.2% while room
- * income is only up 8.4%. Every ratio computed against "total revenue" is therefore diluted by a
- * one-off real-estate sale, and that must be stated rather than buried.
+ * Royal Orchid prints NO operational metric at all. A full-text sweep of all 276 pages finds
+ * the string "RevPAR" in no spelling, no numeric occupancy percentage, and no ARR or ADR figure
+ * attached to any number. The occupancy percentages that do appear (p.108, 70-72% rising to
+ * 72-74%) are PAN-INDIA PREMIUM HOTEL INDUSTRY FORECASTS, not this company. So occupancy,
+ * revpar and revparGrowth are all MISSING, coverage caps at 4/8, and the composite is computed
+ * on the 4 inputs that are genuinely disclosed. Nothing was back-solved from revenue and room
+ * counts to fill the gap.
  *
- * The ratios still use total revenue, because that is what the registered derivation says, but the
- * dilution is recorded in `perimeter.realEstateDistortion` so no reader mistakes 43.7% for an
- * operating margin.
+ * ## feeMix is PRESENT, and it is real
  *
- * ## feeMix is MISSING, and the reason is structural
+ * Note 35 (p.161) splits revenue: room nights 11,500.53, food and beverages 7,233.46, other
+ * services 597.81, and "From hotel management and consultancy services 963.21". That last line
+ * is a genuine fee stream, because this issuer earns management fees rather than paying them.
+ * It FELL from 1,381.41 in FY2023-24, so feeMix contracted to 3.0150% — a real weakening of the
+ * fee stream in the year before the FY2025-26 rebound to 3,636.72 (9.4669%).
  *
- * Chalet is an OWNER that PAYS management fees — Note 27 has no fee revenue line, and the related-party
- * note (p.225) records "Other income (Management Fee)" of 80.85 million, which is a recovery from
- * related parties, not an operating fee stream. The ATHIVA launch is explicitly about REDUCING third-party
- * management fees. A fee-mix ratio for a business that pays rather than earns fees has no meaning, so the
- * metric is MISSING — the taxonomy has no term for "this revenue mix does not exist here".
+ * ## ROIC is clean THIS year and distorted next year
  *
- * ## Net debt: two figures, both printed, and they disagree by design
+ * Lease liabilities were broadly stable (10,945.28 vs 12,204.56) and right-of-use assets fell
+ * slightly (10,458.61 vs 12,012.59), so 12.5807% is a like-for-like figure. The FY2025-26 ROIC
+ * of 7.8962% is NOT comparable: that year's lease liabilities step up roughly five-fold to
+ * 52,948.55 (Iconiqa Mumbai and new property leases), inflating average invested capital. The
+ * fall is an accounting event, not operating decay, and both records say so.
  *
- * p.17 states "Net debt: ₹19,206 million". The balance sheet gives borrowings 18,837.10 + 4,402.38 less
- * cash 1,639.93 less bank balances 1,445.10 = 20,154.45. The difference (948.45) is consistent with the
- * issuer netting a component the balance sheet presents separately. The DERIVED value uses the balance
- * sheet, because that is reproducible from the statements; the issuer's stated figure is recorded
- * alongside it in `perimeter.netDebtCrossCheck` rather than silently preferred.
+ * ## Net debt: derived only
+ *
+ * Net debt is computed from the balance sheet as borrowings 7,890.79 + 2,109.82 less cash
+ * 2,666.74 less bank balances 3,012.26 = 4,321.61. No issuer-stated net debt figure was located
+ * in this report to cross-check against. Lease liabilities are excluded from debt, matching the
+ * treatment used on every other record in this set.
  *
  * Run from `iips-platform/`:  npx tsx scripts/w11-ev-observation-royal-orchid-fy2024.ts
  */
@@ -232,8 +236,8 @@ const sealed = sealObservation(
     },
     period: {
       fiscalYear: 'FY2025',
-      periodStart: '2025-04-01',
-      periodEnd: '2026-03-31',
+      periodStart: '2024-04-01',
+      periodEnd: '2025-03-31',
       periodEndKind: 'MONTH_END',
       months: 12,
       basis: 'AS_FILED',
@@ -334,6 +338,7 @@ if (sealed.seal !== null) {
 for (const f of sealed.findings) console.log('   !', f.code, f.detail);
 
 console.log('\n=== outputs ===');
+console.log('  period           :', record.period.fiscalYear, record.period.periodStart, '..', record.period.periodEnd, '(' + record.period.periodEndKind + ')');
 console.log('  composite        :', outputs.composite);
 console.log('  verdict          :', outputs.verdict);
 console.log('  qualifiedVerdict :', outputs.qualifiedVerdict);
