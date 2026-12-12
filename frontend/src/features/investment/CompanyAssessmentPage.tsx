@@ -795,6 +795,13 @@ export default function CompanyAssessmentPage({
           <p>No margin of safety was produced.</p>
         ) : (
           <>
+            <p className="muted" data-testid="assessment-price-basis">
+              {assessment.valuation.marginOfSafety.priceBasis === 'R6_DATASET'
+                ? 'Price basis: stored R-6 dataset input (historical dataset evidence; not a current quote).'
+                : assessment.valuation.marginOfSafety.priceBasis === 'PERSONAL_W29_QUOTE'
+                  ? 'Price basis: saved W-29 quote-backed personal assessment input. This is not a live refresh or trading authorization; inspect the saved quote provenance and eligibility below.'
+                  : 'Price basis not recorded in this artifact; do not infer that its price is historical or a current quote.'}
+            </p>
             {assessment.valuation.marginOfSafety.quoteEvidence && (
               <p className="muted" data-testid="quote-valuation-evidence">
                 Source {assessment.valuation.marginOfSafety.quoteEvidence.source} · {assessment.valuation.marginOfSafety.quoteEvidence.exchange} listing {assessment.valuation.marginOfSafety.quoteEvidence.listingId} · provider security {assessment.valuation.marginOfSafety.quoteEvidence.providerSecurityId} · quote as of {assessment.valuation.marginOfSafety.quoteEvidence.asOf ?? 'unknown'} · freshness {assessment.valuation.marginOfSafety.quoteEvidence.freshness} ({assessment.valuation.marginOfSafety.quoteEvidence.freshnessVerdict ?? 'no verdict'}) · eligible {assessment.valuation.marginOfSafety.quoteEvidence.eligibility.eligible ? 'yes' : 'no'} · source class {assessment.valuation.marginOfSafety.quoteEvidence.provenance?.sourceClassification ?? 'unknown'} · data version {assessment.valuation.marginOfSafety.quoteEvidence.provenance?.dataVersion ?? 'unknown'} · provider qualification {assessment.valuation.marginOfSafety.quoteEvidence.providerQualification ?? 'unknown'} · adjustment {assessment.valuation.marginOfSafety.quoteEvidence.adjustment === null ? 'none recorded' : 'recorded'} · corporate-action table {assessment.valuation.marginOfSafety.quoteEvidence.corporateActionTableVersion} · related actions {assessment.valuation.marginOfSafety.quoteEvidence.corporateActions.map((action) => action.actionId).join(', ') || 'none'}.
