@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R3 (2026-12-11)** — first slice **implemented and pushed** as `55de2a90`. `P2-1` resolved by owner decision, view-side composition. See §9.4. |
+| **Revision** | **R4 (2026-12-11)** — U3 implemented as `5f733bdf`. First slice `55de2a90`. `P2-1` resolved by owner decision. See §9.4, §9.5. |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -501,3 +501,26 @@ Owner decision on `P2-1`: **view-side composition**, preserving the original `as
 2. **The `holdingKey` collision fix was a real bug caught by its own test.** The first implementation suffixed only the second and later colliding rows, leaving the first with an un-suffixed key — which would have made one lot of a colliding pair look like the canonical row. Every member of a collision now carries the ordinal-derived disambiguator.
 
 **Remaining:** U3 readers, U4b rung 2 (`DUV-2`), U5 B9b/B9c, U6 route (`DUV-3`, `DUV-11`), U7 Phase 4 prep. No owner decision was required for this slice and none was made.
+
+### 9.5 R4 — U3 implemented (`5f733bdf`)
+
+| Item | Delivered |
+|---|---|
+| **In-process readers** | `portfolioValuationReaders.ts` calls `consumeQuote` and `readIpdFreshnessStatus` directly — the same functions the routes call, one layer below HTTP |
+| **Dedup** | Two lots of one security → two valued positions, **one** paid dispatch, asserted against the daemon's own request counter |
+| **Dimensions** | The view accepts the boundary's own entry and treats it as authoritative; the cross-tabulation remains the documented fallback |
+| **Tests** | 12 reader tests + 3 view tests |
+
+**Two things worth preserving from this unit:**
+
+1. **The no-self-call test was nearly vacuous.** The obvious assertion — spy on `http.request` — would have observed nothing, because the HTTP readers go through global `fetch`. The test now measures both channels and ships with a **negative control**: it drives the W06 HTTP readers through the same census and confirms the census fires. If that control ever stops firing, the zero-assertion has gone vacuous. This is B9c's logic applied to a non-B9c test, and it should be the default whenever an assertion is of the form "X did not happen".
+
+2. **Deduplication is proven against the provider, not self-reported.** Asserting `readers.diagnostics().calls.length === 1` would only prove the reader believes it deduplicated. The test asserts the synthetic daemon received one request, which is the thing that would actually be paid for.
+
+**Open item noticed, not resolved:** with a boundary entry whose `notAttempted` is `true` on a row the engine classified as attempted, Appendix C's invariant 3 (`NOT_ATTEMPTED` ⟹ `NOT_VALUED_UNKNOWN`) can be violated. The view reports the boundary's account rather than smoothing it, and the test records the case explicitly. This needs a design ruling on which source wins — the engine's classification or the boundary's — before U6 wires a real route. Recorded as `P2-2` below.
+
+| ID | Item | Status |
+|---|---|---|
+| **P2-2** | Engine classification vs boundary `notAttempted` can disagree. Which is authoritative for the execution dimension? | **Open, owner decision.** Blocks U6 only; the view states both facts rather than choosing silently |
+
+**Remaining:** U4b rung 2 (`DUV-2`), U5 B9b/B9c, U6 route (`DUV-3`, `DUV-11`), U7 Phase 4 prep.
