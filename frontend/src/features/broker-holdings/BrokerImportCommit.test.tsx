@@ -76,11 +76,24 @@ const PORTFOLIO_SUMMARY: Record<string, unknown> = {
   provenanceDigest: DIGEST, isSaved: false,
 };
 
+const W13_VALUATION = {
+  schema: 'iips.w13.position-valuation/v1',
+  capture: { portfolioId: 'E2E_SYNTHETIC', revision: 1, provenanceDigest: DIGEST, capturedAt: '2026-11-08T09:15:00.000Z' },
+  evaluatedAt: '2026-11-08T09:16:00.000Z',
+  positions: [{ rowId: 'opaque-row', securityId: 'ISIN:INE009A01021:EQ', status: 'VALUED', quantity: 5,
+    observedMarketValue: 8100, currency: 'INR', storedCurrentPrice: 1600, storedMarketValue: 8000,
+    observation: { ltp: 1620, quoteCurrency: 'INR', asOf: '2026-11-08T09:15:00.000Z', receivedAt: '2026-11-08T09:15:01.000Z', evaluatedAt: '2026-11-08T09:15:02.000Z', freshnessVerdict: 'GOOD', sourceClassification: 'SYNTHETIC_FIXTURE', providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED' } }],
+  totals: { positions: 1, active: 1, inactive: 0, valued: 1, unvaluedActive: 0, identityUnresolved: 0,
+    observedMarketValueTotal: 8100, perCurrency: [{ currency: 'INR', valuedPositions: 1, observedMarketValue: 8100 }],
+    mixedCurrencies: false, storedActiveMarketValue: 8000, observedCoverageOfStored: 1.0125, observedTotalIsPartial: false },
+};
+
 const PORTFOLIO_READ: Record<string, unknown> = {
   portfolioId: 'E2E_SYNTHETIC', portfolioName: 'E2E_SYNTHETIC', revision: 1,
   holdings: [{
-    symbol: 'INFY', companyId: 'EQ_INFY_IN', isin: 'INE009A01021', exchange: 'NSE', quantity: 5,
-    averageBuyPrice: 1500, currentPrice: 1600, marketValue: 8000, weightPercentage: 100, active: true,
+    symbol: 'INFY', companyId: 'EQ_INFY_IN', isin: 'INE009A01021', exchange: 'NSE',
+    securityIdentity: { securityId: 'ISIN:INE009A01021:EQ', isin: 'INE009A01021', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' },
+    quantity: 5, averageBuyPrice: 1500, currentPrice: 1600, marketValue: 8000, weightPercentage: 100, active: true,
     sourceBroker: 'DHAN', lineageDigest: LINEAGE, identityStatus: 'RESOLVED', resolutionDisposition: 'CANONICAL_P04',
   }],
   totalMarketValue: 8000, totalHoldingsCount: 1, weightSumPercentage: 100,
@@ -106,6 +119,7 @@ interface Harness {
   setStatus(status: number, body: unknown): void;
   setRead(body: WireRead, status?: number): void;
   setList(body: WireList, status?: number): void;
+  setValuation(body: unknown): void;
 }
 
 /** Routes the three read/write surfaces the component legitimately uses. */
@@ -117,10 +131,12 @@ function harness(options: { status?: number; body?: unknown; list?: unknown } = 
     listStatus: 200,
     read: { portfolio: PORTFOLIO_READ, holdingSourceIndices: [0], rejectedHoldings: 0, rejectedContributions: 0 } as WireRead,
     readStatus: 200,
+    valuation: W13_VALUATION as unknown,
   };
   const commits: string[] = [];
   vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => {
     const path = String(url);
+    if (path.endsWith('/valuation')) return json(200, { valuation: state.valuation });
     if (path.includes('/api/user-portfolios?') || path === '/api/user-portfolios') {
       return json(state.listStatus, state.list);
     }
@@ -133,6 +149,7 @@ function harness(options: { status?: number; body?: unknown; list?: unknown } = 
     setStatus(status, body) { state.status = status; state.body = body; },
     setRead(body, status = 200) { state.read = body; state.readStatus = status; },
     setList(body, status = 200) { state.list = body; state.listStatus = status; },
+    setValuation(body) { state.valuation = body; },
   };
 }
 
@@ -186,15 +203,98 @@ describe('BrokerImportCommit — one click, one POST, honest receipt', () => {
     expect(onSuccess).toHaveBeenCalledTimes(1);
   });
 
-  it('confirms by an independent read, not by the receipt alone', async () => {
+  it('requests W-13 valuation only after exact independent readback and binds it to that revision', async () => {
+    harness();
+    const fetchMock = vi.mocked(fetch);
+    render(<BrokerImportCommit prepared={prepared} onSuccess={() => {}} onBusyChange={() => {}} />);
+    await screen.findByText('E2E_SYNTHETIC (revision 1)');
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/valuation'))).toBe(false);
+    fireEvent.change(screen.getByLabelText('Destination portfolio'), { target: { value: 'E2E_SYNTHETIC' } });
+    fireEvent.click(screen.getByTestId('commit-holdings'));
+    await screen.findByTestId('commit-readback');
+    expect(screen.getByTestId('commit-readback')).toHaveTextContent('revision 1 with 1 stored holdings');
+    expect(screen.getByTestId('commit-readback')).toHaveTextContent('Independent readback confirms the newly committed revision, submitted ISINs, venues and quantities.');
+    expect(await screen.findByTestId('w30-sourced-valuation')).toBeInTheDocument();
+    expect(screen.getByTestId('w30-revision-binding')).toHaveTextContent('revision 1');
+    expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('SYNTHETIC_FIXTURE');
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/valuation'))).toBe(true);
+  });
+
+  it('ignores an out-of-order older independent readback and its valuation', async () => {
     harness();
     render(<BrokerImportCommit prepared={prepared} onSuccess={() => {}} onBusyChange={() => {}} />);
     await screen.findByText('E2E_SYNTHETIC (revision 1)');
     fireEvent.change(screen.getByLabelText('Destination portfolio'), { target: { value: 'E2E_SYNTHETIC' } });
     fireEvent.click(screen.getByTestId('commit-holdings'));
+    await screen.findByTestId('w30-sourced-valuation');
+
+    let releaseOldRead!: (response: Response) => void;
+    let readCount = 0;
+    let valuationCount = 0;
+    const newerDigest = '9'.repeat(64);
+    const newerRead = { portfolio: { ...PORTFOLIO_READ, provenanceDigest: newerDigest }, holdingSourceIndices: [0], rejectedHoldings: 0, rejectedContributions: 0 };
+    const newerValuation = { ...W13_VALUATION, capture: { ...W13_VALUATION.capture, provenanceDigest: newerDigest } };
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.endsWith('/valuation')) {
+        valuationCount += 1;
+        return json(200, { valuation: newerValuation });
+      }
+      readCount += 1;
+      if (readCount === 1) return new Promise<Response>((resolve) => { releaseOldRead = resolve; });
+      return json(200, newerRead);
+    }));
+
+    const retrieveButton = screen.getByRole('button', { name: 'Retrieve committed portfolio' });
+    fireEvent.click(retrieveButton);
+    fireEvent.click(retrieveButton);
+    await waitFor(() => expect(screen.getByTestId('w30-revision-binding')).toHaveTextContent(newerDigest));
+    releaseOldRead(json(200, { portfolio: PORTFOLIO_READ, holdingSourceIndices: [0], rejectedHoldings: 0, rejectedContributions: 0 }));
+    await waitFor(() => expect(readCount).toBe(2));
+    expect(screen.getByTestId('w30-revision-binding')).toHaveTextContent(newerDigest);
+    expect(valuationCount).toBe(1);
+  });
+
+  it('withholds valuation when readback has a venue drift even if symbol, ISIN and quantity match', async () => {
+    const h = harness();
+    const drifted = JSON.parse(JSON.stringify({ portfolio: PORTFOLIO_READ, holdingSourceIndices: [0], rejectedHoldings: 0, rejectedContributions: 0 })) as WireRead;
+    (drifted.portfolio.holdings as Array<Record<string, unknown>>)[0]!.exchange = 'BSE';
+    h.setRead(drifted);
+    const fetchMock = vi.mocked(fetch);
+    render(<BrokerImportCommit prepared={prepared} onSuccess={() => {}} onBusyChange={() => {}} />);
+    await screen.findByText('E2E_SYNTHETIC (revision 1)');
+    fireEvent.change(screen.getByLabelText('Destination portfolio'), { target: { value: 'E2E_SYNTHETIC' } });
+    fireEvent.click(screen.getByTestId('commit-holdings'));
     await screen.findByTestId('commit-readback');
-    expect(screen.getByTestId('commit-readback')).toHaveTextContent('revision 1 with 1 stored holdings');
-    expect(screen.getByTestId('commit-readback')).toHaveTextContent('Readback confirms the submitted holdings and quantities.');
+    expect(screen.getByTestId('commit-readback')).toHaveTextContent('exact identity, venue or revision confirmation is incomplete');
+    expect(screen.queryByTestId('w30-sourced-valuation')).not.toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/valuation'))).toBe(false);
+  });
+
+  it('withholds valuation when readback is newer than the committed receipt revision', async () => {
+    const h = harness();
+    const newer = JSON.parse(JSON.stringify({ portfolio: PORTFOLIO_READ, holdingSourceIndices: [0], rejectedHoldings: 0, rejectedContributions: 0 })) as WireRead;
+    (newer.portfolio as Record<string, unknown>).revision = 2;
+    h.setRead(newer);
+    const fetchMock = vi.mocked(fetch);
+    render(<BrokerImportCommit prepared={prepared} onSuccess={() => {}} onBusyChange={() => {}} />);
+    await screen.findByText('E2E_SYNTHETIC (revision 1)');
+    fireEvent.change(screen.getByLabelText('Destination portfolio'), { target: { value: 'E2E_SYNTHETIC' } });
+    fireEvent.click(screen.getByTestId('commit-holdings'));
+    await screen.findByTestId('commit-readback');
+    expect(screen.getByTestId('commit-readback')).toHaveTextContent('exact identity, venue or revision confirmation is incomplete');
+    expect(screen.queryByTestId('w30-sourced-valuation')).not.toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/valuation'))).toBe(false);
+  });
+
+  it('withholds a W-13 response whose provenance digest drifted from the exact readback', async () => {
+    const h = harness();
+    h.setValuation({ ...W13_VALUATION, capture: { ...W13_VALUATION.capture, provenanceDigest: '9'.repeat(64) } });
+    render(<BrokerImportCommit prepared={prepared} onSuccess={() => {}} onBusyChange={() => {}} />);
+    await screen.findByText('E2E_SYNTHETIC (revision 1)');
+    fireEvent.change(screen.getByLabelText('Destination portfolio'), { target: { value: 'E2E_SYNTHETIC' } });
+    fireEvent.click(screen.getByTestId('commit-holdings'));
+    expect(await screen.findByTestId('commit-valuation-unavailable')).toHaveTextContent('does not match the independently retrieved portfolio revision');
+    expect(screen.queryByTestId('w30-sourced-valuation')).not.toBeInTheDocument();
   });
 
   it('does not claim confirmation when the read does not contain every submitted symbol', async () => {

@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { BrokerPartialAcceptanceApproval, BrokerPartialAcceptanceSummary } from '../../../server/broker-import/brokerPartialAcceptanceContract';
 import { buildPartialAcceptanceApproval, commitBrokerImport, type PreparedBrokerImport, type Stage4SuccessResult } from '../../api/brokerImportStage4';
 import type { PreparedFullSnapshotImport } from '../../api/brokerFullSnapshotImport';
-import { fetchUserPortfolioRead, fetchUserPortfolioSummaries, type UserPortfolioRead, type UserPortfolioSummary } from '../../api/userPortfolios';
+import { fetchUserPortfolioRead, fetchUserPortfolioSummaries, fetchUserPortfolioValuation, type UserPortfolioRead, type UserPortfolioSummary, type W30PortfolioValuation } from '../../api/userPortfolios';
+import { W30SourcedValuation } from '../personal-portfolio/W30SourcedValuation';
 import {
   BrokerChip,
   BrokerNotice,
@@ -18,6 +19,48 @@ import {
 const ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 /** The local, non-authoritative display label recorded on an approval. Confers no identity. */
 const LOCAL_APPROVER_LABEL = 'local-operator';
+
+/** Strict W-35 gate: a receipt is insufficient; only an independent exact read of a new batch can proceed. */
+function exactCommittedReadback(
+  read: UserPortfolioRead,
+  submitted: PreparedBrokerImport,
+  receipt: Stage4SuccessResult | null,
+  portfolioId: string,
+): boolean {
+  if (!receipt || receipt.disposition !== 'SAVED_NEW_BATCH' || receipt.noOp || receipt.storeEffect !== 'REVISION_COMMITTED'
+      || receipt.snapshotState !== undefined || read.portfolio.portfolioId !== portfolioId
+      || read.portfolio.revision !== receipt.revision || read.rejectedHoldings !== 0 || read.rejectedContributions !== 0
+      || read.portfolio.holdings.length !== submitted.holdings.length
+      || read.holdingSourceIndices.length !== read.portfolio.holdings.length
+      || typeof read.portfolio.provenanceDigest !== 'string' || read.portfolio.provenanceDigest.length === 0) return false;
+
+  const usedSecurityIds = new Set<string>();
+  for (const request of submitted.holdings) {
+    // A symbol-only or company-only match is explicitly insufficient. The submitted ISIN and
+    // venue must survive in the owner-scoped read, and IPD must return its resolved security ID.
+    if (typeof request.isin !== 'string' || request.isin.length === 0 || !request.exchange) return false;
+    const matches = read.portfolio.holdings.filter((saved) => saved.symbol === request.symbol
+      && saved.isin === request.isin && saved.exchange === request.exchange
+      && saved.quantity === request.quantity && saved.identityStatus === 'RESOLVED'
+      && saved.securityIdentity != null && saved.securityIdentity.isin === request.isin
+      && typeof saved.securityIdentity.securityId === 'string' && saved.securityIdentity.securityId.length > 0);
+    if (matches.length !== 1) return false;
+    const securityId = matches[0]!.securityIdentity!.securityId;
+    if (usedSecurityIds.has(securityId)) return false;
+    usedSecurityIds.add(securityId);
+  }
+  return true;
+}
+
+function valuationMatchesReadback(report: W30PortfolioValuation, read: UserPortfolioRead, portfolioId: string, revision: number): boolean {
+  if (report.capture.portfolioId !== portfolioId || report.capture.revision !== revision
+      || report.capture.provenanceDigest !== read.portfolio.provenanceDigest) return false;
+  return read.portfolio.holdings.every((holding) => {
+    const securityId = holding.securityIdentity?.securityId;
+    if (!securityId || holding.identityStatus !== 'RESOLVED') return false;
+    return report.positions.filter((position) => position.securityId === securityId && position.quantity === holding.quantity).length === 1;
+  });
+}
 
 const messages: Record<string, string> = {
   WRITE_NOT_AUTHORIZED: 'Commit refused: IPD did not authorize the local personal-use write. No holdings were persisted by this request.',
@@ -73,6 +116,8 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
   const [refusal, setRefusal] = useState('');
   const [unknown, setUnknown] = useState(false);
   const [readback, setReadback] = useState<UserPortfolioRead | null>(null);
+  const [confirmedValuation, setConfirmedValuation] = useState<{ key: string; report: W30PortfolioValuation } | null>(null);
+  const [valuationError, setValuationError] = useState('');
   const [readError, setReadError] = useState('');
   const [lastDestination, setLastDestination] = useState('');
   // IPD PR #177/#178: the operator's explicit opt-in to submit a full daily snapshot, where
@@ -82,6 +127,7 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
   // was written when this is set; an explicit "approve" action resubmits with this digest.
   const [pendingApproval, setPendingApproval] = useState<BrokerPartialAcceptanceSummary | null>(null);
   const inFlight = useRef(false);
+  const readbackGeneration = useRef(0);
   const mounted = useRef(true);
   const portfolioId = selection === '__new__' ? newId : selection;
   const activePrepared = useFullSnapshot ? fullSnapshotPrepared : prepared;
@@ -108,27 +154,55 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
     return () => { mounted.current = false; };
   }, []);
 
-  async function retrieve(id: string, minimumRevision: number) {
+  async function retrieve(id: string, minimumRevision: number, receipt: Stage4SuccessResult | null = outcome) {
+    const generation = ++readbackGeneration.current;
+    const isCurrent = () => mounted.current && generation === readbackGeneration.current;
     setReadError('');
     setReadback(null);
+    setConfirmedValuation(null);
+    setValuationError('');
+    let independentReadConfirmed = false;
     try {
       const read = await fetchUserPortfolioRead(id);
       if (read.portfolio.portfolioId !== id || !Number.isSafeInteger(read.portfolio.revision)
           || read.portfolio.revision < minimumRevision || read.rejectedHoldings !== 0) throw new Error('Invalid or incomplete readback');
-      if (mounted.current) setReadback(read);
-    } catch {
-      if (mounted.current) setReadError('Portfolio readback unavailable or incomplete. The commit receipt remains separate; saved holdings have not been confirmed by retrieval.');
+      if (!isCurrent()) return;
+      setReadback(read);
+      independentReadConfirmed = true;
+      const currentPrepared = activePrepared;
+      if (!receipt || !currentPrepared || !exactCommittedReadback(read, currentPrepared, receipt, id)) return;
+
+      // W-29/W-13 is called only AFTER an independent owner-scoped read proves the exact
+      // newly committed revision and its submitted ISIN + venue identities. No quote is
+      // requested by preview, receipt handling, or an unconfirmed/ambiguous readback.
+      const valuation = await fetchUserPortfolioValuation(id);
+      if (!isCurrent()) return;
+      if (!valuationMatchesReadback(valuation, read, id, receipt.revision)) {
+        throw new Error('The sourced valuation does not match the independently retrieved portfolio revision and identities.');
+      }
+      const key = JSON.stringify([id, receipt.revision, read.portfolio.provenanceDigest]);
+      setConfirmedValuation({ key, report: valuation });
+    } catch (cause) {
+      if (!isCurrent()) return;
+      if (!independentReadConfirmed) {
+        setReadError('Portfolio readback unavailable or incomplete. The commit receipt remains separate; saved holdings have not been confirmed by retrieval.');
+      } else {
+        setValuationError(cause instanceof Error ? cause.message : 'Sourced valuation unavailable.');
+      }
     }
   }
 
   async function commit(approval?: BrokerPartialAcceptanceApproval) {
     if (inFlight.current || !activePrepared || !portfolios || !ID_PATTERN.test(portfolioId) || unknown) return;
+    readbackGeneration.current += 1;
     const expectedRevision = portfolios.find(p => p.portfolioId === portfolioId)?.revision ?? 0;
     inFlight.current = true;
     setBusy(true);
     onBusyChange(true);
     setRefusal('');
     setReadback(null);
+    setConfirmedValuation(null);
+    setValuationError('');
     setReadError('');
     // Keep a previous receipt only until a new attempt starts: it must not describe
     // a later refusal, duplicate, or unknown result.
@@ -159,7 +233,7 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
       // The list is only a revision source; refresh from IPD, never synthesize a
       // portfolio summary from the receipt. Then independently read the actual holdings.
       await loadPortfolios();
-      await retrieve(portfolioId, result.result.revision);
+      await retrieve(portfolioId, result.result.revision, result.result);
     } finally {
       inFlight.current = false;
       if (mounted.current) setBusy(false);
@@ -180,6 +254,7 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
 
   function toggleFullSnapshot(next: boolean) {
     if (busy) return;
+    readbackGeneration.current += 1;
     setUseFullSnapshot(next);
     // Switching modes changes the active holdings entirely; a stale refusal, receipt or pending
     // approval from the other mode must not be shown against the newly active payload.
@@ -187,15 +262,21 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
     setPendingApproval(null);
     setOutcome(null);
     setReadback(null);
+    setConfirmedValuation(null);
+    setValuationError('');
     setReadError('');
   }
 
   const containsSubmitted = !!readback && !!activePrepared && activePrepared.holdings.every(h =>
     readback.portfolio.holdings.some(saved => saved.symbol === h.symbol));
-  const exactFirstBatch = !!readback && !!activePrepared && outcome?.disposition === 'SAVED_NEW_BATCH'
-    && readback.portfolio.revision === outcome.revision
-    && readback.portfolio.holdings.length === activePrepared.holdings.length
-    && activePrepared.holdings.every(h => readback.portfolio.holdings.some(saved => saved.symbol === h.symbol && saved.quantity === h.quantity));
+  const exactFirstBatch = !!readback && !!activePrepared
+    && exactCommittedReadback(readback, activePrepared, outcome, lastDestination);
+  const valuationKey = readback && outcome
+    ? JSON.stringify([lastDestination, outcome.revision, readback.portfolio.provenanceDigest])
+    : null;
+  const visibleValuation = exactFirstBatch && valuationKey !== null && confirmedValuation?.key === valuationKey
+    ? confirmedValuation.report
+    : null;
 
   const resolvedExpectedRevision = portfolios?.find(p => p.portfolioId === portfolioId)?.revision ?? 0;
   const canCommit = !!activePrepared && !!portfolios && ID_PATTERN.test(portfolioId) && !busy && !unknown && !pendingApproval;
@@ -341,7 +422,7 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
 
       {readback && <div role="status" data-testid="commit-readback">
         <p>Retrieved portfolio <code>{readback.portfolio.portfolioId}</code> at revision <strong>{readback.portfolio.revision}</strong> with {readback.portfolio.holdings.length} stored holdings.</p>
-        <p>{exactFirstBatch ? 'Readback confirms the submitted holdings and quantities.' : containsSubmitted ? 'Readback contains every submitted symbol; inspect the stored quantities below.' : 'Readback does not contain every submitted symbol; review the portfolio before claiming confirmation.'}</p>
+        <p>{exactFirstBatch ? 'Independent readback confirms the newly committed revision, submitted ISINs, venues and quantities.' : containsSubmitted ? 'Readback contains every submitted symbol; exact identity, venue or revision confirmation is incomplete.' : 'Readback does not contain every submitted symbol; review the portfolio before claiming confirmation.'}</p>
         <div className="bw-table-wrap">
           <table className="bw-table">
             <caption>Retrieved persisted holdings</caption>
@@ -350,6 +431,20 @@ export function BrokerImportCommit({ prepared, fullSnapshotPrepared = null, onSu
           </table>
         </div>
       </div>}
+
+      {exactFirstBatch && visibleValuation && readback && outcome && (
+        <W30SourcedValuation
+          portfolioId={lastDestination}
+          revision={outcome.revision}
+          provenanceDigest={readback.portfolio.provenanceDigest}
+          report={visibleValuation}
+        />
+      )}
+      {exactFirstBatch && valuationError && (
+        <BrokerNotice tone="warning" title="Sourced valuation unavailable">
+          <p data-testid="commit-valuation-unavailable">{valuationError} No stored/manual price is substituted, and the commit receipt remains distinct from valuation.</p>
+        </BrokerNotice>
+      )}
     </BrokerPanel>
   </section>;
 }
