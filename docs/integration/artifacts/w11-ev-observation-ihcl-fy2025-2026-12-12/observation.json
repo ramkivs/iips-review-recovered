@@ -1,0 +1,164 @@
+{
+  "workItem": "W11-EV-OBSERVATION-IHCL-FY2025",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "IHCL-IAR-FY2025",
+    "kind": "ANNUAL_REPORT",
+    "title": "The Indian Hotels Company Limited Integrated Annual Report 2024-25",
+    "publisher": "The Indian Hotels Company Limited",
+    "publishedAt": "2025-05-05",
+    "retrievedAt": "2026-12-04",
+    "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+    "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+    "bytes": 43663104,
+    "locator": "Consolidated financial statements pp.147-148 (PDF pp.148-149); MD&A statistical information p.58; Note 33 revenue p.169"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "perimeter": {
+    "ebitdaMargin": "CONSOLIDATED (EBITDA 2,999.79 / total income 8,565.00)",
+    "feeMix": "CONSOLIDATED (Management & Operating fees 562.39 / revenue from operations 8,334.54)",
+    "note": "Both ratios share the consolidated perimeter, unlike the FY2026 record whose feeMix is standalone. Consolidated Note 33 was available, so no scope difference is carried."
+  },
+  "revparGrowthBasis": {
+    "input": 12,
+    "note": "The FY2025 report prints \"RevPAR of H13,448 increased by 12% from the previous year\" on its own like-for-like perimeter (hotels opened after 1 April 2022 excluded). The printed percentage is recorded directly rather than recomputed, because the prior-period RevPAR on that same perimeter is not printed in this report."
+  },
+  "extractions": [
+    {
+      "extractionId": "IHCL25-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 78,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL25-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 13448,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL25-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DIRECT",
+      "value": 12,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL25-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 35.02381786339755,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL25-05-FEE-MIX",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "value": 6.747702932615356,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL25-06-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": -0.6523323299297618,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "IHCL25-07-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 12.620670742367832,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "IHCL-FY2025-OBSERVATION-01",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-IHCL-FY2025 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "95ff2f6cd41f435ad8236c373b3d0ca2bf8bd0923e496680e2a345734bdec246",
+      "extractionSetDigest": "981bb4b874789ae3976a8fbe0137053488f92d64c03c3b09002705782f4d7a8c",
+      "recordDigest": "33bc75567ced230b849d78bc4753b0b5799692c560243b5b0b3c4baccf34e0e7",
+      "provenanceDigest": "8431797d2a80e4b0a5798c0ebbbbc222863735b06d7001b2480a5b83f41651c0",
+      "extractions": 7,
+      "derived": 4,
+      "direct": 3,
+      "quotesVerified": 7,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 90,
+      "growth": 75,
+      "profitability": 90,
+      "earningsQuality": 40,
+      "capitalRisk": 85.5
+    },
+    "composite": 80.8,
+    "notApplicable": [],
+    "verdict": "Strong Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 7,
+      "required": 8,
+      "ratio": 0.875,
+      "missingFields": [
+        "gopMargin"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "netCash": {
+      "marker": "NET_CASH_POSITION",
+      "grossDebt": 51.28,
+      "netDebt": -1956.86,
+      "cashAndBalances": 1831.19,
+      "netDebtToEbitda": -0.6523323299297618,
+      "leaseLiabilitiesIncluded": false,
+      "leaseLiabilities": 2785.27,
+      "currency": "INR crore",
+      "note": "Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x."
+    },
+    "inputDigest": "1699632d413ec58ed8d99b3fa958fb5760f5fbcf2f10a104ed35974f89afe338"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "6f4c9fdb48c09d818a12b67e4baf50ab9204e3dbb04a4ecf5cdf642bc19cb5a9"
+}
