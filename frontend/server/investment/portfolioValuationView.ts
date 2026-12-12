@@ -1,0 +1,586 @@
+/**
+ * Portfolio valuation — the view contract (design §4.3, §5.2, §12, Appendix C).
+ *
+ * WHAT THIS MODULE IS
+ *   A pure projection. It takes the W13 per-position report the engine already produced and
+ *   composes the envelope the screen consumes. It performs NO valuation of its own, reads NO
+ *   market data, and holds NO cache. Every number in its output is either copied from the
+ *   report or is a count of rows.
+ *
+ * WHAT IT DELIBERATELY DOES NOT DO (this increment)
+ *   - No rung 2 (`STORED_HOLDING_ROW`). `DUV-2` is undecided, so a row's exchange source is
+ *     either `GOVERNED_LISTING` (supplied by the caller's governed resolution) or
+ *     `UNRESOLVED`. There is no fallback branch and no default segment literal.
+ *   - No weights (`observedShareOfValuedPct`). `DUV-12` governs that shape, so the field is
+ *     ABSENT rather than emitted with a placeholder.
+ *   - No route, no UI, no readers. Composition and presentation only.
+ *
+ * THE FOUR RULES THIS MODULE EXISTS TO ENFORCE
+ *
+ *   1. THREE DIMENSIONS, NOT ONE (§12 / Appendix C). Valuation status, quote outcome and
+ *      execution status are orthogonal. `RATE_LIMITED` lives on the quote outcome; it is
+ *      never a valuation status. `NOT_ATTEMPTED` is an execution status; it is never a
+ *      valuation status. Collapsing them loses the difference between "the vendor said no"
+ *      and "we never asked".
+ *
+ *   2. NO STORED PRICE BECOMES AN OBSERVATION (B9a). `stored` is carried in its own block
+ *      and every observed field is `null` unless the engine observed it.
+ *
+ *   3. P2 CARRIES ITS OWN INSTANT (P2-1). A `NOT_VALUED_STALE` row cannot currently retrieve
+ *      its prior observation from the engine — `positionValuation.ts` discards it on that
+ *      branch. The view therefore accepts the caller's captured observation for that row and
+ *      preserves its original `asOf` verbatim. It is presented as `STALE_OBSERVATION`, a
+ *      separate block from `observation`, so it cannot be mistaken for a current value and
+ *      cannot reach a total.
+ *
+ *   4. `exchangeSource` IS NEVER DROPPED (C5). It is required on every row and counted in
+ *      `rowsByExchangeSource`, which must sum to the row count. A missing classification is a
+ *      contract error, never a default.
+ *
+ * Read-only and fail-closed: any incoherent input yields a typed refusal, never a
+ * best-effort envelope.
+ */
+
+import { createHash } from 'node:crypto';
+
+import type {
+  PositionValuationEntry,
+  PositionValuationReport,
+  UnvaluedPosition,
+} from './positionValuation';
+
+/** Schema marker. A consumer that does not know this value must refuse the payload. */
+export const PORTFOLIO_VALUATION_VIEW_SCHEMA = 'iips.portfolio-valuation-view/v1';
+
+/**
+ * Where a row's `exchangeSegment` came from (design §5.2).
+ *
+ * Rung 2 (`STORED_HOLDING_ROW`) is intentionally absent from this union for increment 1: the
+ * type makes the undecided branch unrepresentable, so no code path can produce it by accident
+ * while `DUV-2` is open.
+ */
+export type ExchangeSource = 'GOVERNED_LISTING' | 'UNRESOLVED';
+
+/** The `exchangeSource` vocabulary, in reporting order. Rung 2 is not in it yet. */
+export const EXCHANGE_SOURCES: readonly ExchangeSource[] = ['GOVERNED_LISTING', 'UNRESOLVED'];
+
+/** Authoritative only for a governed listing resolution. */
+const AUTHORITATIVE_EXCHANGE_SOURCES: ReadonlySet<ExchangeSource> = new Set<ExchangeSource>(['GOVERNED_LISTING']);
+
+export function isAuthoritativeExchangeSource(source: ExchangeSource): boolean {
+  return AUTHORITATIVE_EXCHANGE_SOURCES.has(source);
+}
+
+/**
+ * The execution status: did we even ask? (Appendix C)
+ *
+ * Derived, never invented. `NOT_REQUIRED` is reserved for rows the engine never called
+ * market data for — unresolved identity or an inactive position.
+ */
+export type ExecutionStatus =
+  | 'NOT_REQUIRED'
+  | 'ATTEMPTED_AND_SERVED'
+  | 'ATTEMPTED_AND_REFUSED'
+  | 'NOT_ATTEMPTED';
+
+export const EXECUTION_STATUSES: readonly ExecutionStatus[] = [
+  'NOT_REQUIRED',
+  'ATTEMPTED_AND_SERVED',
+  'ATTEMPTED_AND_REFUSED',
+  'NOT_ATTEMPTED',
+];
+
+/** The quote outcome dimension (boundary vocabulary plus the boundary's own failure code). */
+export interface QuoteDimension {
+  readonly outcome: 'CURRENT' | 'STALE' | 'UNAVAILABLE' | 'UNMAPPED' | 'MALFORMED_IDENTITY' | null;
+  /** The boundary's failure code, e.g. `RATE_LIMITED`. Never a valuation status. */
+  readonly failureCode: string | null;
+  /** True only when the boundary stopped before dispatching this identity. */
+  readonly notAttempted: boolean;
+}
+
+/**
+ * A prior observation that is real but no longer eligible (design §7.2 P2).
+ *
+ * Separate from `observation` BY CONSTRUCTION. `asOf` is the provider's original instant and
+ * is never rewritten to the read instant; if it is unknown the field is `null` and the row is
+ * not presented as P2 at all.
+ */
+export interface StaleObservationView {
+  readonly asOf: string;
+  readonly ltp: number;
+  readonly currency: string | null;
+  readonly freshnessVerdict: string | null;
+  readonly sourceClassification: string | null;
+  readonly lineageHash: string | null;
+  /** Always `false`: a stale observation is never eligible for current valuation. */
+  readonly eligibleForCurrentValuation: false;
+  /** Always `false`: no P2 value is ever summed. */
+  readonly includedInObservedTotals: false;
+}
+
+/** What the caller knows about one holding's governed exchange resolution. */
+export interface HoldingExchangeResolution {
+  /** The governed segment, when a governed listing resolution produced one. */
+  readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
+  /** Whether that segment came from a governed listing resolution. */
+  readonly governed: boolean;
+}
+
+/**
+ * One input row: the engine's position entry plus the two facts the engine does not carry —
+ * the governed exchange resolution and (optionally) the prior observation for a stale row.
+ */
+export interface PortfolioValuationViewRowInput {
+  readonly valuation: PositionValuationEntry;
+  readonly exchange: HoldingExchangeResolution;
+  /** Presentation-only identity labels the caller already holds. Never used for valuation. */
+  readonly symbol?: string | null;
+  readonly companyId?: string | null;
+  readonly securityId?: string | null;
+  readonly isin?: string | null;
+  readonly sourceBroker?: string | null;
+  readonly lineageDigest?: string | null;
+  /**
+   * The prior observation for a `NOT_VALUED_STALE` row, supplied by the caller (P2-1
+   * view-side composition). Ignored for every other status.
+   */
+  readonly staleObservation?: {
+    readonly asOf: string | null;
+    readonly ltp: number | null;
+    readonly currency: string | null;
+    readonly freshnessVerdict: string | null;
+    readonly sourceClassification: string | null;
+    readonly lineageHash: string | null;
+  } | null;
+}
+
+/** Per-row projection. Every observed field is nullable and null means unknown. */
+export interface PortfolioValuationRowView {
+  /** Revision-scoped, ordinal-free key. Opaque; never a holding id. */
+  readonly holdingKey: string;
+  /** Positional. Changes when the revision changes. Never an identity. */
+  readonly ordinal: number;
+  readonly symbol: string | null;
+  readonly companyId: string | null;
+  readonly quantity: number;
+  /** Stored revision facts. Never observed values. */
+  readonly stored: {
+    readonly currentPrice: number;
+    readonly marketValue: number;
+    readonly weightPct: number;
+  };
+  readonly identity: {
+    readonly securityId: string | null;
+    readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
+    readonly exchangeSource: ExchangeSource;
+    readonly exchangeSourceAuthoritative: boolean;
+  };
+  readonly valuation: {
+    readonly status: PositionValuationEntry['status'];
+    readonly observedMarketValue: number | null;
+    readonly currency: string | null;
+    readonly ltp: number | null;
+    /** The CURRENT qualified observation. Null for every non-valued row, by design. */
+    readonly observation: {
+      readonly asOf: string | null;
+      readonly receivedAt: string | null;
+      readonly freshnessVerdict: string;
+      readonly sourceClassification: string | null;
+      readonly lineageHash: string | null;
+    } | null;
+    /** P2: a real prior observation, not eligible now. Never merged with `observation`. */
+    readonly staleObservation: StaleObservationView | null;
+    readonly storedDivergence: number | null;
+    readonly readError: { readonly code: string; readonly message: string } | null;
+  };
+  readonly quote: QuoteDimension;
+  readonly execution: { readonly status: ExecutionStatus };
+}
+
+export interface RowsByExchangeSource {
+  readonly exchangeSource: ExchangeSource;
+  readonly authoritative: boolean;
+  readonly rows: number;
+  readonly valued: number;
+}
+
+export interface PortfolioValuationViewTotals {
+  readonly positions: number;
+  readonly active: number;
+  readonly inactive: number;
+  readonly valued: number;
+  readonly unvaluedActive: number;
+  readonly identityUnresolved: number;
+  /** `null` when nothing is valued or currencies are mixed — never a fabricated zero. */
+  readonly observedMarketValue: number | null;
+  readonly observedTotalIsPartial: boolean;
+  readonly partialMarker: 'PARTIAL' | null;
+  readonly perCurrency: readonly { readonly currency: string; readonly valuedPositions: number; readonly observedMarketValue: number }[];
+  readonly mixedCurrencies: boolean;
+  /** A labelled revision fact: the denominator, not a valuation. */
+  readonly storedActiveMarketValue: number;
+  readonly storedActiveWeightPct: number;
+  /** A labelled reference. Never called "coverage" in presentation. */
+  readonly observedCoverageOfStoredPct: number | null;
+  /** P2 population size. A count only — never a monetary total. */
+  readonly staleObservationCount: number;
+}
+
+export interface PortfolioValuationView {
+  readonly schema: typeof PORTFOLIO_VALUATION_VIEW_SCHEMA;
+  readonly capture: PositionValuationReport['capture'];
+  readonly evaluatedAt: string;
+  readonly providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED';
+  readonly totals: PortfolioValuationViewTotals;
+  readonly rowsByExchangeSource: readonly RowsByExchangeSource[];
+  readonly rows: readonly PortfolioValuationRowView[];
+  /** `DUV-12` governs weights; they are absent, not stubbed. */
+  readonly weights: 'NOT_EMITTED_DUV_12_UNDECIDED';
+  /** `DUV-2` governs rung 2; it is not implemented, not forgotten. */
+  readonly exchangeLadder: 'RUNG_1_AND_UNRESOLVED_ONLY_DUV_2_UNDECIDED';
+  /** Open methodology decisions carried forward verbatim from the engine. */
+  readonly openMethodologyDecisions: readonly string[];
+}
+
+export type PortfolioValuationViewOutcome =
+  | { readonly ok: true; readonly view: PortfolioValuationView }
+  | { readonly ok: false; readonly code: string; readonly message: string };
+
+/* ------------------------------------------------------------------------------------- *
+ * holdingKey
+ * ------------------------------------------------------------------------------------- */
+
+/**
+ * The identifying fields that feed `holdingKey`, in a fixed order (design §4.3.2).
+ *
+ * Order matters: the key must be stable for one revision, so the serialisation is explicit
+ * rather than relying on object key order.
+ */
+function canonicalHoldingSerialisation(input: PortfolioValuationViewRowInput, revision: number): string {
+  const fields = [
+    `revision=${revision}`,
+    `symbol=${input.symbol ?? ''}`,
+    `companyId=${input.companyId ?? ''}`,
+    `isin=${input.isin ?? ''}`,
+    `securityId=${input.securityId ?? ''}`,
+    `exchangeSegment=${input.exchange.exchangeSegment ?? ''}`,
+    `exchangeSource=${exchangeSourceFor(input)}`,
+    `sourceBroker=${input.sourceBroker ?? ''}`,
+    `lineageDigest=${input.lineageDigest ?? ''}`,
+    `quantity=${input.valuation.quantity}`,
+  ];
+  return fields.join('\u001f');
+}
+
+function sha256(value: string): string {
+  return createHash('sha256').update(value, 'utf8').digest('hex');
+}
+
+/**
+ * Computes revision-scoped, ordinal-free holding keys and disambiguates collisions.
+ *
+ * Two lots of the same security with identical quantity, cost basis and lineage produce the
+ * SAME fingerprint. That is detected here, not assumed away: the collision is resolved with a
+ * `lotDisambiguator` derived from the row's ordinal WITHIN THIS REVISION. Because the
+ * revision is part of the fingerprint, a disambiguator can never link two revisions.
+ *
+ * The disambiguator is only appended when a collision actually occurs, so a non-colliding row
+ * keeps a key that does not depend on its position at all.
+ */
+export function computeHoldingKeys(
+  inputs: readonly PortfolioValuationViewRowInput[],
+  revision: number,
+): readonly string[] {
+  const fingerprints = inputs.map((input) => sha256(canonicalHoldingSerialisation(input, revision)));
+
+  // How many rows share each fingerprint. A collision is a fact about the rows, not about
+  // their order, so it is detected across the whole set before any key is emitted.
+  const occurrences = new Map<string, number>();
+  for (const fingerprint of fingerprints) {
+    occurrences.set(fingerprint, (occurrences.get(fingerprint) ?? 0) + 1);
+  }
+
+  return fingerprints.map((fingerprint, index) => {
+    const base = `r${revision}:sha256:${fingerprint}`;
+    // A unique row keeps an ordinal-free key, so reordering cannot change it. Only rows that
+    // genuinely collide carry the ordinal-derived disambiguator — and then EVERY member of
+    // the collision carries one, so no lot is silently the "primary" one.
+    return (occurrences.get(fingerprint) ?? 0) > 1 ? `${base}:lot${index}` : base;
+  });
+}
+
+/* ------------------------------------------------------------------------------------- *
+ * Dimension derivation (Appendix C)
+ * ------------------------------------------------------------------------------------- */
+
+function exchangeSourceFor(input: PortfolioValuationViewRowInput): ExchangeSource {
+  return input.exchange.governed && input.exchange.exchangeSegment !== null
+    ? 'GOVERNED_LISTING'
+    : 'UNRESOLVED';
+}
+
+/**
+ * Derives the quote outcome and execution status from the valuation entry alone.
+ *
+ * There is no separate quote read in this increment: the engine's status IS the consequence
+ * of the boundary's behaviour, so the two dimensions are derived from it by the normative
+ * cross-tabulation in Appendix C. When the readers land (Unit 3) they will pass the boundary
+ * entry through instead, and this function is the single place that changes.
+ */
+function deriveDimensions(entry: PositionValuationEntry): {
+  readonly quote: QuoteDimension;
+  readonly execution: ExecutionStatus;
+} {
+  // A valued entry is the only member WITHOUT a `readError` field, and its status is the
+  // literal `VALUED`. Narrowing first keeps the rest of the switch exhaustive over
+  // `UnvaluedPosition` and lets every branch read `readError` honestly.
+  if (entry.status === 'VALUED') {
+    return {
+      quote: { outcome: 'CURRENT', failureCode: null, notAttempted: false },
+      execution: 'ATTEMPTED_AND_SERVED',
+    };
+  }
+
+  const readErrorCode: string | null = entry.readError?.code ?? null;
+
+  switch (entry.status) {
+    case 'NOT_VALUED_STALE':
+      return {
+        quote: { outcome: 'STALE', failureCode: null, notAttempted: false },
+        execution: 'ATTEMPTED_AND_SERVED',
+      };
+    case 'OBSERVATION_MISSING':
+      // Served, but the envelope carried no quote. Never a substituted stored price.
+      return {
+        quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
+        execution: 'ATTEMPTED_AND_SERVED',
+      };
+    case 'NOT_VALUED_UNAVAILABLE':
+      return {
+        quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
+        execution: refusedOrServed(readErrorCode),
+      };
+    case 'NOT_VALUED_UNKNOWN':
+      // No observation exists. If nothing was asked, execution says so — and Appendix C
+      // requires NOT_ATTEMPTED to imply NOT_VALUED_UNKNOWN, which holds here.
+      return {
+        quote: { outcome: null, failureCode: readErrorCode, notAttempted: readErrorCode === null },
+        execution: readErrorCode === null ? 'NOT_ATTEMPTED' : refusedOrServed(readErrorCode),
+      };
+    case 'NOT_VALUED_STATUS_UNREADABLE':
+      return {
+        quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
+        execution: refusedOrServed(readErrorCode),
+      };
+    case 'OBSERVATION_UNREADABLE':
+      return {
+        quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
+        execution: refusedOrServed(readErrorCode),
+      };
+    case 'IDENTITY_UNRESOLVED':
+      // Zero data calls. The engine never asked, so the quote dimension is empty.
+      return {
+        quote: { outcome: null, failureCode: null, notAttempted: false },
+        execution: 'NOT_REQUIRED',
+      };
+    case 'POSITION_INACTIVE':
+      return {
+        quote: { outcome: null, failureCode: null, notAttempted: false },
+        execution: 'NOT_REQUIRED',
+      };
+    default: {
+      // Unreachable for a closed union; fail closed rather than defaulting to "served".
+      const unreachable: never = entry;
+      throw new Error(`unhandled valuation status: ${JSON.stringify(unreachable)}`);
+    }
+  }
+}
+
+/** A refusal is a specific, named failure to dispatch — not a generic read error. */
+function refusedOrServed(failureCode: string | null): ExecutionStatus {
+  return failureCode === 'RATE_LIMITED' ? 'ATTEMPTED_AND_REFUSED' : 'ATTEMPTED_AND_SERVED';
+}
+
+/* ------------------------------------------------------------------------------------- *
+ * P2-1 — view-side stale observation
+ * ------------------------------------------------------------------------------------- */
+
+/**
+ * Builds the P2 block for a stale row, or `null` when it cannot be built honestly.
+ *
+ * DESIGN §7.2 requires a non-null `asOf`: "last observed" without an instant is not a fact.
+ * So a stale row whose caller did not supply an instant degrades to having no P2 block at
+ * all, rather than showing a value with no time attached.
+ */
+function buildStaleObservation(
+  entry: UnvaluedPosition,
+  supplied: PortfolioValuationViewRowInput['staleObservation'],
+): StaleObservationView | null {
+  if (entry.status !== 'NOT_VALUED_STALE') return null;
+  if (supplied === null || supplied === undefined) return null;
+  if (typeof supplied.asOf !== 'string' || supplied.asOf.trim() === '') return null;
+  if (typeof supplied.ltp !== 'number' || !Number.isFinite(supplied.ltp)) return null;
+
+  return {
+    // Verbatim: the provider's own instant, never the read instant.
+    asOf: supplied.asOf,
+    ltp: supplied.ltp,
+    currency: supplied.currency,
+    freshnessVerdict: supplied.freshnessVerdict,
+    sourceClassification: supplied.sourceClassification,
+    lineageHash: supplied.lineageHash,
+    eligibleForCurrentValuation: false,
+    includedInObservedTotals: false,
+  };
+}
+
+/* ------------------------------------------------------------------------------------- *
+ * The projection
+ * ------------------------------------------------------------------------------------- */
+
+export function buildPortfolioValuationView(
+  report: PositionValuationReport,
+  inputs: readonly PortfolioValuationViewRowInput[],
+): PortfolioValuationViewOutcome {
+  if (!report || typeof report !== 'object') {
+    return { ok: false, code: 'MALFORMED_REPORT', message: 'a valued report is required.' };
+  }
+  if (!Array.isArray(inputs) || inputs.length !== report.positions.length) {
+    return {
+      ok: false,
+      code: 'ROW_COUNT_MISMATCH',
+      message: 'every engine position needs exactly one view input, in the same order.',
+    };
+  }
+
+  const revision = report.capture.revision;
+  const holdingKeys = computeHoldingKeys(inputs, revision);
+  const rows: PortfolioValuationRowView[] = [];
+
+  for (let index = 0; index < inputs.length; index += 1) {
+    const input = inputs[index]!;
+    const entry = input.valuation;
+    if (entry !== report.positions[index]) {
+      return {
+        ok: false,
+        code: 'ROW_MISMATCH',
+        message: `view input ${index} does not carry the engine's position ${index}; order must be preserved.`,
+      };
+    }
+    if (
+      (input.exchange.governed && input.exchange.exchangeSegment === null) ||
+      (!input.exchange.governed && input.exchange.exchangeSegment !== null)
+    ) {
+      return {
+        ok: false,
+        code: 'INCOHERENT_EXCHANGE_RESOLUTION',
+        message: `row ${index}: a governed resolution must carry a segment and a non-governed one must not.`,
+      };
+    }
+
+    const exchangeSource = exchangeSourceFor(input);
+    const dimensions = deriveDimensions(entry);
+    const valued = entry.status === 'VALUED';
+
+    rows.push({
+      holdingKey: holdingKeys[index]!,
+      ordinal: index,
+      symbol: input.symbol ?? null,
+      companyId: input.companyId ?? null,
+      quantity: entry.quantity,
+      stored: {
+        currentPrice: entry.storedCurrentPrice,
+        marketValue: entry.storedMarketValue,
+        weightPct: entry.storedWeightPercentage,
+      },
+      identity: {
+        securityId: entry.securityId,
+        exchangeSegment: input.exchange.exchangeSegment,
+        exchangeSource,
+        exchangeSourceAuthoritative: isAuthoritativeExchangeSource(exchangeSource),
+      },
+      valuation: {
+        status: entry.status,
+        // A stored price never becomes an observed value: this reads the ENGINE's value only.
+        observedMarketValue: valued ? entry.observedMarketValue : null,
+        currency: valued ? entry.currency : null,
+        ltp: valued ? entry.observation.ltp : null,
+        observation:
+          valued && entry.observation !== null
+            ? {
+                asOf: entry.observation.asOf,
+                receivedAt: entry.observation.receivedAt,
+                freshnessVerdict: entry.observation.freshnessVerdict,
+                sourceClassification: entry.observation.sourceClassification,
+                lineageHash: entry.observation.lineageHash,
+              }
+            : null,
+        staleObservation: valued ? null : buildStaleObservation(entry, input.staleObservation),
+        storedDivergence: valued ? entry.storedDivergence : null,
+        readError: entry.readError,
+      },
+      quote: dimensions.quote,
+      execution: { status: dimensions.execution },
+    });
+  }
+
+  const totals = composeTotals(report, rows);
+  const rowsByExchangeSource = countByExchangeSource(rows);
+
+  return {
+    ok: true,
+    view: {
+      schema: PORTFOLIO_VALUATION_VIEW_SCHEMA,
+      capture: report.capture,
+      evaluatedAt: report.evaluatedAt,
+      providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
+      totals,
+      rowsByExchangeSource,
+      rows,
+      weights: 'NOT_EMITTED_DUV_12_UNDECIDED',
+      exchangeLadder: 'RUNG_1_AND_UNRESOLVED_ONLY_DUV_2_UNDECIDED',
+      openMethodologyDecisions: report.openMethodologyDecisions,
+    },
+  };
+}
+
+function composeTotals(
+  report: PositionValuationReport,
+  rows: readonly PortfolioValuationRowView[],
+): PortfolioValuationViewTotals {
+  const engine = report.totals;
+  return {
+    positions: engine.positions,
+    active: engine.active,
+    inactive: engine.inactive,
+    valued: engine.valued,
+    unvaluedActive: engine.unvaluedActive,
+    identityUnresolved: engine.identityUnresolved,
+    // Copied from the engine, never re-derived: the aggregate is the engine's, expressed on
+    // the same rounded basis, so the total equals the sum of the rows the user can add up.
+    observedMarketValue: engine.observedMarketValueTotal,
+    observedTotalIsPartial: engine.observedTotalIsPartial,
+    partialMarker: engine.observedTotalIsPartial ? 'PARTIAL' : null,
+    perCurrency: engine.perCurrency.map((entry) => ({
+      currency: entry.currency,
+      valuedPositions: entry.valuedPositions,
+      observedMarketValue: entry.observedMarketValue,
+    })),
+    mixedCurrencies: engine.mixedCurrencies,
+    storedActiveMarketValue: engine.storedActiveMarketValue,
+    storedActiveWeightPct: engine.storedActiveWeightPct,
+    observedCoverageOfStoredPct: engine.observedCoverageOfStored,
+    // A COUNT, never a monetary total: P2 values are never summed.
+    staleObservationCount: rows.filter((row) => row.valuation.staleObservation !== null).length,
+  };
+}
+
+function countByExchangeSource(rows: readonly PortfolioValuationRowView[]): readonly RowsByExchangeSource[] {
+  return EXCHANGE_SOURCES.map((exchangeSource) => ({
+    exchangeSource,
+    authoritative: isAuthoritativeExchangeSource(exchangeSource),
+    rows: rows.filter((row) => row.identity.exchangeSource === exchangeSource).length,
+    valued: rows.filter((row) => row.identity.exchangeSource === exchangeSource && row.valuation.status === 'VALUED').length,
+  }));
+}

@@ -59,6 +59,7 @@
     "server/market-data/runW06ObservationCli.ts",
     "server/market-data/dhanTrace.ts",
     "server/market-data/dhanTrace.test.ts",
+    "server/market-data/dhanTraceObservation.ts",
     "server/market-data/quoteConsumptionBoundary.ts",
     "server/market-data/quoteConsumptionBoundary.test.ts",
     "server/market-data/equicoreTransportConfig.ts",
