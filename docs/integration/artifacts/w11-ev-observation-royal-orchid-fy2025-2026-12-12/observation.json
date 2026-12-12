@@ -1,5 +1,5 @@
 {
-  "workItem": "W11-EV-OBSERVATION-CHALET-FY2025",
+  "workItem": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2026",
   "date": "2026-12-12",
   "document": {
     "docId": "ROHL-IAR-FY2026",
@@ -15,16 +15,22 @@
   },
   "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
   "identity": {
-    "lei": "335800Q9XDG5J8BS1M67",
+    "lei": "9845007AOB4D99CUB667",
     "leiIso17442Valid": true,
-    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json",
-    "gleifRegisteredAs": "L55101MH1986PLC038538",
-    "filingCin": "L55101MH1986PLC038538",
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/ROYAL_ORCHID-9845007AOB4D99CUB667.json",
+    "gleifRegisteredAs": "L55101KA1986PLC007392",
+    "gleifLegalName": "ROYAL ORCHID HOTELS LIMITED",
+    "gleifRegistrationStatus": "ACTIVE",
+    "gleifConformityFlag": "FULLY_CORROBORATED",
+    "localOperatingUnit": "529900T8BM49AURSDO55",
+    "filingCin": "L55101KA1986PLC007392",
     "filingCinPages": [
-      1,
-      274
+      47,
+      64,
+      104
     ],
-    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.1 and p.274 of the filing consumed by this record"
+    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.47, p.64 and p.104 of the filing consumed by this record (256-page FY2025-26 annual report). Legal name also matches.",
+    "louCaveat": "The GLEIF record for this issuer is validated under local operating unit 529900T8BM49AURSDO55, NOT the Indian LOU 335800FVH4MOKZS9VH40 used by the other three issuers in this set. The LEI is still an ISO-17442-valid, ACTIVE, FULLY_CORROBORATED record; only the LOU differs."
   },
   "perimeter": {
     "allRatiosConsolidated": true,
@@ -86,11 +92,11 @@
       "schema": "HOSP-OBS-SEAL-V1",
       "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
       "sealedAt": "2026-12-12",
-      "sealedBy": "W11-EV-OBSERVATION-CHALET-FY2025 — operator extraction, reviewed against the archived filing",
+      "sealedBy": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2026 — operator extraction, reviewed against the archived filing",
       "documentSetDigest": "6a2496e7207a4a2f4491f50969cfc26bce768e70a6f80af4ed70a6c359a15679",
-      "extractionSetDigest": "92942d534e965c70b08dbf39730ff7d670c17068c57e23c97934cd729544072a",
+      "extractionSetDigest": "881a7dc969b885e478d1a00cbeaf692d5558198ff536e7c146bf3520323ce57b",
       "recordDigest": "6f015c421dec76153b31e357efb04a57ede618f4541ebe61a7256cd588c585ac",
-      "provenanceDigest": "3ade91c3cea98f23f4213f6fb9eca76da533de8a762b5cc0072b55925bc9951c",
+      "provenanceDigest": "893d81d57b49198456df2da09b34db59e72b8fc8dce7f03c6e75d07be6dd358c",
       "extractions": 4,
       "derived": 4,
       "direct": 0,
@@ -154,5 +160,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "d160b1fcdfe343676d5c6b10b582600bcde2623430af953a91e91726aad13c8c"
+  "digest": "4cf9f5d324ea41db28bb49831493af7865c6aee4d3006ab05dba856ac61ccbdb"
 }

@@ -53,7 +53,7 @@ const PAGES = 'docs/integration/artifacts/w11-ev-observation-royal-orchid-fy2025
 const CALIBRATION = 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json';
 
 const DOC_ID = 'ROHL-IAR-FY2026';
-const SEALED_BY = 'W11-EV-OBSERVATION-CHALET-FY2025 — operator extraction, reviewed against the archived filing';
+const SEALED_BY = 'W11-EV-OBSERVATION-ROYAL-ORCHID-FY2026 — operator extraction, reviewed against the archived filing';
 const SEALED_AT = '2026-12-12';
 
 const sha256 = (b: Buffer): string => createHash('sha256').update(b).digest('hex');
@@ -265,18 +265,23 @@ const validation = validateObservation(record, { calibration, repoRoot: REPO });
 const audit = auditSeal(record, sealed.seal, extractions, { ...context, documents: DOCUMENTS } as never, calibration);
 
 const artifact = {
-  workItem: 'W11-EV-OBSERVATION-CHALET-FY2025',
+  workItem: 'W11-EV-OBSERVATION-ROYAL-ORCHID-FY2026',
   date: SEALED_AT,
   document: DOCUMENTS[0],
   protocol: 'unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0',
   identity: {
-    lei: '335800Q9XDG5J8BS1M67',
+    lei: "9845007AOB4D99CUB667",
     leiIso17442Valid: true,
-    source: 'evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json',
-    gleifRegisteredAs: 'L55101MH1986PLC038538',
-    filingCin: 'L55101MH1986PLC038538',
-    filingCinPages: [1, 274],
-    binds: 'GLEIF registeredAs CIN equals the CIN printed on p.1 and p.274 of the filing consumed by this record',
+    source: "evidence/real-issuer/W11-HOSP-GLEIF-LEI/ROYAL_ORCHID-9845007AOB4D99CUB667.json",
+    gleifRegisteredAs: "L55101KA1986PLC007392",
+    gleifLegalName: "ROYAL ORCHID HOTELS LIMITED",
+    gleifRegistrationStatus: "ACTIVE",
+    gleifConformityFlag: "FULLY_CORROBORATED",
+    localOperatingUnit: "529900T8BM49AURSDO55",
+    filingCin: "L55101KA1986PLC007392",
+    filingCinPages: [47, 64, 104],
+    binds: "GLEIF registeredAs CIN equals the CIN printed on p.47, p.64 and p.104 of the filing consumed by this record (256-page FY2025-26 annual report). Legal name also matches.",
+    louCaveat: "The GLEIF record for this issuer is validated under local operating unit 529900T8BM49AURSDO55, NOT the Indian LOU 335800FVH4MOKZS9VH40 used by the other three issuers in this set. The LEI is still an ISO-17442-valid, ACTIVE, FULLY_CORROBORATED record; only the LOU differs.",
   },
   perimeter: {
     allRatiosConsolidated: true,
