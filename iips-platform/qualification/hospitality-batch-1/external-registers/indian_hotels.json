@@ -1,0 +1,540 @@
+{
+  "schema": "W11-EV-HOSPITALITY-EXTERNAL-FOOTPRINT-V1",
+  "workItem": "W11-EV",
+  "issuerFolder": "INDIAN_HOTELS",
+  "generatedAt": "2026-12-04",
+  "authority": "PA-WR4-063 — 48-month admissibility window (FY2022-23 … FY2025-26). Registration is provenance, not admissibility.",
+  "contract": "W11-EE / W11-EF external archive contract (externalArchive.ts). No bytes, no absolute paths, no root.",
+  "rights": {
+    "state": "OPERATOR_ASSERTED",
+    "basis": "Public disclosure published by the issuer on its own website and saved by the operator for personal local analysis; no redistribution is made or claimed",
+    "independentSourceRightsVerification": "NOT_CLAIMED",
+    "redistribution": "NOT_AUTHORISED"
+  },
+  "counts": {
+    "documentsRegistered": 12,
+    "documentsRefused": 0,
+    "fiscalYears": 4,
+    "totalBytes": 174425944,
+    "totalMiB": 166.35
+  },
+  "coverage": [
+    {
+      "fiscalYear": "FY2022-23",
+      "periodEnd": "2023-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 19103890
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 34141016
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 43663104
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 29439451
+    }
+  ],
+  "coverageBasis": "CONTENT",
+  "bundleCrossCheck": {
+    "digestsMatching": 0,
+    "digestsDiffering": [],
+    "byteCountsDiffering": [],
+    "slotsRecordedAbsentInBundle": 0,
+    "acquiredButNotInBundle": [],
+    "bundleIssuer": "INDIAN_HOTELS",
+    "manifestRecordsInFile": 12,
+    "manifestRecordsForIssuer": 12,
+    "duplicateSlots": 0,
+    "slotsWithoutScreeningVerdict": 0
+  },
+  "documents": [
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2022-23/ANNUAL_REPORT/Annual_Report_2022-23.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "a4a0e9f9d4230747b836bfad8e106ec1d6b9fbea10738c62e53d766b78b23591",
+      "bytes": 19103890,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2022-23, saved as Annual_Report_2022-23.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2022-23/INVESTOR_PRESENTATION/presentation_global_conference_call_presentation_q4_2022-23.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "f5391fbd546ab1832433caaf0f00751f240ad7e5671e4609ce86659cf7380b70",
+      "bytes": 2730771,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2022-23, saved as presentation_global_conference_call_presentation_q4_2022-23.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2022-23/RESULTS_RELEASE/INDHOTEL_RESULTS_FINAL_27042023175128.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "01fd7ffafdf085ca4be98e2be96fa7e7e60072875b6d440e67e6f325ac954e84",
+      "bytes": 2146162,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2022-23, saved as INDHOTEL_RESULTS_FINAL_27042023175128.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2023-24/ANNUAL_REPORT/IHCL_Integrated_Annual_Report_2023-24.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "dfbc0ba76ce00bdd9c2fa5eeab58c1fd7d0b44bd9bf851e6f2b7596a527b99a3",
+      "bytes": 34141016,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2023-24, saved as IHCL_Integrated_Annual_Report_2023-24.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2023-24/INVESTOR_PRESENTATION/presentation_global_earnings_call_q4_fy24.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "540ba540e7e7fae5a37da2a32383ebb95961f3d6452d194dead73369491acdbd",
+      "bytes": 4121786,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2023-24, saved as presentation_global_earnings_call_q4_fy24.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2023-24/RESULTS_RELEASE/INDHOTEL_OutcomeFRDividend_24042024181137.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "8c16c689a6fe2d464e50033cefa75f3ffc2051e6f12b7edacd76dac4e67732c1",
+      "bytes": 9664407,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2023-24, saved as INDHOTEL_OutcomeFRDividend_24042024181137.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2024-25/ANNUAL_REPORT/IHCL_Integrated_Annual_Report_FY-2024-25.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "bytes": 43663104,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2024-25, saved as IHCL_Integrated_Annual_Report_FY-2024-25.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2024-25/INVESTOR_PRESENTATION/presentation_global_earnings_call_ip_q4_fy-2024-25.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "461154ecf400862e63c6126d7c285ebe452e35201525e8076bae9948f574aab0",
+      "bytes": 2298428,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2024-25, saved as presentation_global_earnings_call_ip_q4_fy-2024-25.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2024-25/RESULTS_RELEASE/INDHOTELS_05052025172221_OutcomeFR.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "b9a1ec296509a449af5226b33cc4f0fe39a9881d8eb8b58ccb6fc6c3611b4369",
+      "bytes": 9998330,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2024-25, saved as INDHOTELS_05052025172221_OutcomeFR.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2025-26/ANNUAL_REPORT/IHCL-Annual-Report-2025-26.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "bytes": 29439451,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2025-26, saved as IHCL-Annual-Report-2025-26.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2025-26/INVESTOR_PRESENTATION/ihcl-global-earnings-call-q4fy26.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "54ce2fecbf99410501497f702b901b28338c411f25fbc9fcd6f64bbb208c267b",
+      "bytes": 5737996,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2025-26, saved as ihcl-global-earnings-call-q4fy26.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:INDIAN_HOTELS/FY2025-26/RESULTS_RELEASE/Audited_Financial_results_ihcl_fy-2025-26-results.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "96e3050f7af064eb69a250d4918b77ce379623ce0e0d4e5d0123374879feeb7b",
+      "bytes": 11380603,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2025-26, saved as Audited_Financial_results_ihcl_fy-2025-26-results.pdf",
+      "isPdf": true
+    }
+  ],
+  "refusals": [],
+  "registerDigest": "766407c85d09e28b0ebddd58329ebfe5789148f2c87f9668d153bd1da35c0f07"
+}
