@@ -267,10 +267,23 @@ test('W11-DG — the happy path is reachable, and reaching it here required fabr
 /* 4. Nothing downstream moved                                         */
 /* ------------------------------------------------------------------ */
 
-test('W11-DG — the gate is still not entered and no posture changed', () => {
+test('W11-DG — exactly one engine has entered, and no certification posture changed', () => {
+  /*
+   * W11-EV: sector.hospitality (E-06) was frozen and entered under the Revision-2 waiver, so the
+   * blanket "state is entirely empty" assertion can no longer hold. The posture assertions that
+   * MATTER — nothing certified, nothing routable, calibration still PENDING_VERIFICATION — are
+   * unchanged and are asserted below exactly as before.
+   */
   const gateState = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-state.json'));
-  assert.match(gateState.stateStatus, /NOT ENTERED/);
-  assert.equal(gateState.observations.every((entry: any) => entry.realIssuerObservations === 0), true);
+  assert.match(gateState.stateStatus, /ENTERED/);
+  const populated = gateState.observations.filter((entry: any) => entry.realIssuerObservations > 0);
+  assert.equal(populated.length, 1, 'exactly one engine may hold frozen records');
+  assert.equal(populated[0].engineId, 'sector.hospitality');
+  assert.equal(
+    gateState.observations.filter((entry: any) => entry.engineId !== 'sector.hospitality')
+      .every((entry: any) => entry.realIssuerObservations === 0),
+    true,
+  );
   assert.equal(gateState.roles.every((role: any) => role.independenceAttested !== true), true);
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
   // W11-DL / D-2: v3 entries now exist. The posture assertion is strengthened, not dropped:

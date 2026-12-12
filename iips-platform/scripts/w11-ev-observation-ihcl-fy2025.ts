@@ -330,6 +330,9 @@ const artifact = {
     note: 'The FY2025 report prints "RevPAR of H13,448 increased by 12% from the previous year" on its own like-for-like perimeter (hotels opened after 1 April 2022 excluded). The printed percentage is recorded directly rather than recomputed, because the prior-period RevPAR on that same perimeter is not printed in this report.',
   },
   extractions: extractionChecks,
+  /* The sealed record's own business model, surfaced explicitly. Eight of the twelve artifacts
+   * recorded it only inside the sealed record, so the freeze could not read it from the summary. */
+  businessModel: record.issuer.businessModel,
   notApplicableObservations: naEmission.notApplicableObservations,
   missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },

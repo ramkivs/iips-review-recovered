@@ -28712,3 +28712,15 @@ Every check **makes the gate harder to pass**; none relaxes a threshold. The flo
 **Reissued specification.** `verification-gate.json` was regenerated from `w11deGate.ts`; its digest changed from `1ecdf9834d0c736e8cea43120f020be6cae487b470fb717db85e660f6a638497` to `ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908`. The matching digest in the gate document was updated. No frozen Revision 5 evidence was modified.
 
 **Validation.** `npx tsc --noEmit` passes; the full `iips-platform` suite passes **921 / 921**; `w11-de-check` passes **105** checks. A negative control restored the broken E-01 path and confirmed the new existence check rejects it. This is a reference and validation correction only: the gate remains **NOT ENTERED**, 0 of 3 engines entered, 0 verified, 0 certified; E-06 remains the sole blocker and observations remain 0 / 12 / 12 / 8. No observation or verification was created.
+
+**`W11-EV` reissue (2026-12-12).** The gate specification digest narrowed from
+`ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908` to
+`bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4`, because the digest scope now covers
+the specification only and excludes the eight live-evaluation fields computed from
+`verification-state.json`. All sixteen specification fields are canonically identical; no criterion,
+floor or threshold moved. The predecessor is archived at
+`verification-gate-rev1-ee15b76e.json` and still reproduces `ee15b76e…`. In the same publication
+`sector.hospitality` (`E-06`) was frozen at
+`datasetDigest 1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1` and **entered** under
+Revision-2 waiver `14b30c14…`; `sector.consumer` and `sector.healthcare` remain unentered, and nothing
+is certified, registered, qualified or released.

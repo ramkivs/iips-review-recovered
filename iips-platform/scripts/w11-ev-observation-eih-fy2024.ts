@@ -226,6 +226,9 @@ const artifact = {
     ebitdaCaveat: "Directors' Report p.51 labels its EBITDA line 'EBIDTA' (transposed). The figure 11,533.91 agrees with the face of the consolidated P&L, so the figure is used; the typo is noted, not corrected.",
   },
   extractions: extractionChecks,
+  /* The sealed record's own business model, surfaced explicitly. Eight of the twelve artifacts
+   * recorded it only inside the sealed record, so the freeze could not read it from the summary. */
+  businessModel: record.issuer.businessModel,
   notApplicableObservations: naEmission.notApplicableObservations,
   missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },

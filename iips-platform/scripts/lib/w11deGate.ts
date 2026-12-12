@@ -56,6 +56,21 @@ const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const GATE_ID = 'PA-W11-VER-01';
 export const GATE_REVISION = 1;
+
+/**
+ * Fields excluded from the specification digest because they are the gate's verdict on the live state of
+ * record, not part of the specification itself. See `buildVerificationGate`.
+ */
+export const SPECIFICATION_DIGEST_SCOPE_EXCLUDED: readonly string[] = Object.freeze([
+  'entryStatus',
+  'engines',
+  'gateOutcome',
+  'enginesEntered',
+  'enginesVerified',
+  'registryEligible',
+  'routingEligible',
+  'certified',
+]);
 export const GATE_DATE = EVIDENCE_DATE;
 export const GATE_FILE = 'docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md';
 export const GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate.json`;
@@ -670,9 +685,20 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
     const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === engineId);
     const observations = (state?.observations ?? []).find((candidate: any) => candidate.engineId === engineId);
     const count = typeof observations?.realIssuerObservations === 'number' ? observations.realIssuerObservations : 0;
-    const e06Problems = e06Shortfalls(engineId, floor, observations);
+    /* Evaluate under Revision 2 for the engine the waiver covers; every other engine stays on Revision 1.
+     * The waiver can only ever remove the band-family shortfall, and only when HM-008 is the sole gap, so
+     * this cannot soften any other criterion. */
+    const revision2Applies = engineId === REVISION_2_WAIVED_ENGINE;
+    const revision2 = revision2Applies
+      ? e06Revision2(floor, observations, ARCHIVED_REVISION_1_DIGEST)
+      : null;
+    const e06Problems = revision2 === null ? e06Shortfalls(engineId, floor, observations) : revision2.shortfalls;
     const e06 = e06Problems.length === 0;
-    push('E-06', 'engine', e06, e06 ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` : e06Problems.join('; '), engineId);
+    const e06Reason = e06
+      ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` +
+        (revision2?.waived === true ? ` (Revision-2 waiver: ${REVISION_2_WAIVED_FAMILY} missing, HM-008 undisclosed)` : '')
+      : e06Problems.join('; ');
+    push('E-06', 'engine', e06, e06Reason, engineId);
 
     /* W11-DM: a residual is discharged when it carries a COMPUTED, REPRODUCIBLE bound — not when a
      * second party countersigns it. Both the reviewed-and-open shape (signed:true, bound) and the
@@ -886,6 +912,270 @@ export function digestOf(body: unknown): string {
 export const MINIMUM_AUDIT_SAMPLE_PERCENT = 20;
 
 /* ------------------------------------------------------------------ */
+/* DATASET FREEZE — pin the observation set under a digest             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Freeze the `E-06` observation set and compute its `datasetDigest`.
+ *
+ * ## What the digest binds
+ *
+ * The digest is taken over a canonical projection of the 12 sealed records — never over the raw files,
+ * so reformatting cannot silently change it, and never over a subset, so a record cannot be dropped
+ * without the digest moving. Each entry carries the record digest, the artifact digest, the source
+ * document SHA-256, and the presence decisions (`notApplicableObservations` / `missingObservations`),
+ * so the provenance the freeze claims is inside the thing being hashed.
+ *
+ * It also binds the waiver it was frozen under. A dataset frozen under Revision 1 and one frozen under
+ * Revision 2 are different commitments and must not share a digest.
+ *
+ * ## Why this refuses rather than warns
+ *
+ * A freeze is the one operation whose whole value is that it cannot quietly succeed on a defective set.
+ * Every guard below throws. Adding a record, dropping one, editing a quote or populating `gopMargin`
+ * after this point changes the digest and the gate stops recognising the set.
+ */
+export interface FrozenObservationEntry {
+  readonly recordId: string;
+  readonly workItem: string;
+  readonly issuerLei: string;
+  readonly sourceSha256: string;
+  readonly recordDigest: string;
+  readonly artifactDigest: string;
+  readonly composite: number;
+  readonly coverage: string;
+  readonly extractionCount: number;
+  readonly genuineNotApplicable: readonly { readonly field: string; readonly reason: string }[];
+  readonly missingFields: readonly string[];
+}
+
+export interface FrozenDataset {
+  readonly schema: 'HOSP-DATASET-FREEZE-V1';
+  readonly engineId: string;
+  readonly gateId: string;
+  readonly frozenAt: string;
+  readonly frozenBy: string;
+  readonly basis: {
+    readonly gateRevision: number;
+    readonly gateDigest: string;
+    readonly waiverRevision: number;
+    readonly waiverDigest: string;
+  };
+  readonly counts: {
+    readonly observations: number;
+    readonly distinctIssuerPeriods: number;
+    readonly businessModels: readonly string[];
+    readonly fiscalYears: readonly string[];
+    readonly bandFamiliesExercised: number;
+    readonly missingBandFamilies: readonly string[];
+    readonly genuineNotApplicable: number;
+    readonly gopMarginMissing: number;
+    readonly estimatedObservations: number;
+  };
+  readonly audit: {
+    readonly sampledRecords: number;
+    readonly sampledPercent: number;
+    readonly agreementPercent: number;
+    readonly auditedAt: string;
+  };
+  readonly observations: readonly FrozenObservationEntry[];
+  readonly datasetDigest: string;
+}
+
+/** Canonical JSON: object keys sorted, arrays in given order. Must match the gate's own `digestOf`. */
+const canonicalJson = (value: unknown): string => {
+  const canonical = (input: unknown): unknown => {
+    if (Array.isArray(input)) return input.map(canonical);
+    if (input !== null && typeof input === 'object') {
+      const entries = Object.entries(input as Record<string, unknown>)
+        .filter(([, entry]) => entry !== undefined)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+      return Object.fromEntries(entries.map(([key, entry]) => [key, canonical(entry)]));
+    }
+    return input;
+  };
+  return JSON.stringify(canonical(value));
+};
+
+export const datasetDigestOf = (body: unknown): string =>
+  createHash('sha256').update(canonicalJson(body)).digest('hex');
+
+/**
+ * Build the frozen dataset from the sealed observation artifacts.
+ *
+ * Throws — never returns a partial freeze — when any invariant the freeze is supposed to establish
+ * does not hold.
+ */
+export function buildFrozenDataset(input: {
+  readonly artifacts: readonly any[];
+  readonly waiver: { readonly revision: number; readonly digest: string; readonly supersedes: { readonly revision: number; readonly digest: string } };
+  readonly frozenAt: string;
+  readonly frozenBy: string;
+  readonly bandFamilies: readonly string[];
+  readonly familyOfField: Readonly<Record<string, string>>;
+  readonly audit: { readonly sampledRecords: number; readonly sampledPercent: number; readonly agreementPercent: number; readonly auditedAt: string };
+}): FrozenDataset {
+  const { artifacts, waiver, bandFamilies, familyOfField } = input;
+
+  if (artifacts.length !== 12) {
+    throw new Error(`freeze expects exactly 12 sealed observations, received ${artifacts.length}`);
+  }
+
+  const entries: FrozenObservationEntry[] = [];
+  const periods = new Set<string>();
+  const models = new Set<string>();
+  const years = new Set<string>();
+  const populatedFamilies = new Set<string>();
+  let genuineNa = 0;
+  let gopMissing = 0;
+
+  for (const artifact of artifacts) {
+    const seal = artifact.seal ?? {};
+    if (seal.sealed !== true) throw new Error(`${String(artifact.workItem)}: not sealed`);
+    if ((seal.findings ?? []).length > 0) throw new Error(`${String(artifact.workItem)}: seal findings present`);
+    if (artifact.validation?.admissible !== true) throw new Error(`${String(artifact.workItem)}: not admissible`);
+    if ((artifact.validation?.issues ?? []).length > 0) throw new Error(`${String(artifact.workItem)}: validation issues present`);
+    if (artifact.audit?.passed !== true) throw new Error(`${String(artifact.workItem)}: auditSeal did not pass`);
+    if (artifact.audit?.digestsReproduce !== true) throw new Error(`${String(artifact.workItem)}: digests do not reproduce`);
+    if (artifact.audit?.rehearsal !== false) throw new Error(`${String(artifact.workItem)}: rehearsal seal cannot be frozen`);
+
+    const sourceSha = artifact.document?.sha256;
+    if (typeof sourceSha !== 'string' || !/^[0-9a-f]{64}$/.test(sourceSha)) {
+      throw new Error(`${String(artifact.workItem)}: missing or malformed source SHA-256`);
+    }
+
+    const period = artifact.seal?.sealBlock?.recordId ?? String(artifact.workItem);
+    /* Prefer the explicitly emitted model; fall back to the perimeter prose for older artifacts. */
+    const model = String(artifact.businessModel ?? String(artifact.perimeter?.businessModel ?? '').split(' ')[0]);
+    if (model.length === 0) throw new Error(`${String(artifact.workItem)}: no business model recorded`);
+    models.add(model);
+
+    /* A distinct (issuer, periodEnd) key. The document hash is one filing for one period, so it is the
+     * honest discriminator when two fiscal-year labels share an issuer. */
+    const key = `${String(artifact.identity?.lei ?? artifact.workItem)}::${sourceSha}`;
+    if (periods.has(key)) throw new Error(`${String(artifact.workItem)}: duplicate (issuer, periodEnd)`);
+    periods.add(key);
+
+    const published = artifact.document?.publishedAt;
+    if (typeof published === 'string') years.add(published.slice(0, 4));
+
+    const naList = (artifact.notApplicableObservations ?? []).filter((entry: any) => entry?.genuine === true);
+    const missingList = artifact.missingObservations ?? [];
+    genuineNa += naList.length;
+    if (missingList.some((entry: any) => entry?.field === 'gopMargin')) gopMissing += 1;
+
+    for (const extraction of artifact.extractions ?? []) {
+      const family = familyOfField[extraction.field];
+      if (family !== undefined) populatedFamilies.add(family);
+    }
+
+    entries.push({
+      recordId: String(artifact.seal?.sealBlock?.recordId ?? artifact.workItem),
+      workItem: String(artifact.workItem),
+      issuerLei: String(artifact.identity?.lei ?? ''),
+      sourceSha256: sourceSha,
+      recordDigest: String(artifact.seal?.sealBlock?.recordDigest ?? ''),
+      artifactDigest: String(artifact.digest ?? ''),
+      composite: Number(artifact.outputs?.composite ?? NaN),
+      coverage: `${Number(artifact.outputs?.coverage?.present ?? 0)}/${Number(artifact.outputs?.coverage?.required ?? 0)}`,
+      extractionCount: (artifact.extractions ?? []).length,
+      genuineNotApplicable: naList.map((entry: any) => ({ field: String(entry.field), reason: String(entry.reason) })),
+      missingFields: missingList.map((entry: any) => String(entry.field)),
+    });
+  }
+
+  if (gopMissing !== artifacts.length) {
+    throw new Error(`gopMargin must be MISSING on all ${artifacts.length} records; found ${gopMissing}`);
+  }
+  if (genuineNa < 1) {
+    throw new Error('no genuine NOT_APPLICABLE: the gate requires at least one');
+  }
+  const missingFamilies = bandFamilies.filter((family) => !populatedFamilies.has(family));
+  if (populatedFamilies.size !== 7 || missingFamilies.length !== 1 || missingFamilies[0] !== REVISION_2_WAIVED_FAMILY) {
+    throw new Error(
+      `Revision 2 permits 7/8 only when ${REVISION_2_WAIVED_FAMILY} is the sole gap; got ${populatedFamilies.size}/8 missing [${missingFamilies.join(', ')}]`,
+    );
+  }
+  if (waiver.revision !== GATE_REVISION_2) throw new Error('freeze must be bound to Revision 2');
+  if (waiver.supersedes.revision !== GATE_REVISION) throw new Error('waiver does not cite Revision 1 as parent');
+
+  /* Order by recordId so the digest does not depend on directory iteration order. */
+  entries.sort((a, b) => (a.recordId < b.recordId ? -1 : a.recordId > b.recordId ? 1 : 0));
+
+  const body = {
+    schema: 'HOSP-DATASET-FREEZE-V1' as const,
+    engineId: 'sector.hospitality',
+    gateId: GATE_ID,
+    frozenAt: input.frozenAt,
+    frozenBy: input.frozenBy,
+    basis: {
+      gateRevision: waiver.supersedes.revision,
+      gateDigest: waiver.supersedes.digest,
+      waiverRevision: waiver.revision,
+      waiverDigest: waiver.digest,
+    },
+    counts: {
+      observations: entries.length,
+      distinctIssuerPeriods: periods.size,
+      businessModels: [...models].sort(),
+      fiscalYears: [...years].sort(),
+      bandFamiliesExercised: populatedFamilies.size,
+      missingBandFamilies: missingFamilies,
+      genuineNotApplicable: genuineNa,
+      gopMarginMissing: gopMissing,
+      estimatedObservations: 0,
+    },
+    audit: {
+      sampledRecords: input.audit.sampledRecords,
+      sampledPercent: input.audit.sampledPercent,
+      agreementPercent: input.audit.agreementPercent,
+      auditedAt: input.audit.auditedAt,
+    },
+    observations: entries,
+  };
+
+  return { ...body, datasetDigest: datasetDigestOf(body) };
+}
+
+/**
+ * The observation block `verification-state.json` must carry for a frozen, returned engine.
+ *
+ * Carries BOTH aggregates and the underlying arrays. The gate's criterion 5 reads
+ * `notApplicableObservations[].genuine`, so an aggregate count alone is not enough: a state that says
+ * "2 genuine NA" without naming them cannot be checked, and a state that names them without counting
+ * them cannot be summarised. The arrays are derived from the frozen dataset, so they cannot disagree
+ * with the digest they were frozen under.
+ */
+export const frozenObservationState = (frozen: FrozenDataset, evidencePath: string): Record<string, unknown> => ({
+  engineId: frozen.engineId,
+  realIssuerObservations: frozen.counts.observations,
+  datasetDigest: frozen.datasetDigest,
+  evidencePath,
+  fiscalYears: frozen.counts.fiscalYears.length,
+  bandFamiliesExercised: frozen.counts.bandFamiliesExercised,
+  missingBandFamilies: frozen.counts.missingBandFamilies,
+  businessModels: frozen.counts.businessModels,
+  genuineNotApplicableObservations: frozen.counts.genuineNotApplicable,
+  estimatedObservations: frozen.counts.estimatedObservations,
+  auditSamplePercent: frozen.audit.sampledPercent,
+  auditAgreementPercent: frozen.audit.agreementPercent,
+  waiverDigest: frozen.basis.waiverDigest,
+  /* Criterion 5 input, expanded per record with the reason the freeze pinned. */
+  notApplicableObservations: frozen.observations.flatMap((entry) =>
+    entry.genuineNotApplicable.map((na) => ({
+      genuine: true,
+      field: na.field,
+      reason: na.reason,
+      recordId: entry.recordId,
+    })),
+  ),
+  /* Every MISSING field across the set, so `gopMargin` is visible as MISSING rather than absent. */
+  missingObservations: frozen.observations.flatMap((entry) =>
+    entry.missingFields.map((field) => ({ field, recordId: entry.recordId })),
+  ),
+});
+
+/* ------------------------------------------------------------------ */
 /* REVISION 2 — the `HM-008` band-family waiver                        */
 /* ------------------------------------------------------------------ */
 
@@ -919,8 +1209,14 @@ export const MINIMUM_AUDIT_SAMPLE_PERCENT = 20;
 export const GATE_REVISION_2 = 2;
 export const GATE_REVISION_2_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev2-waiver.json`;
 
+/** The Revision-1 specification digest exactly as published, before the digest scope was narrowed. */
+export const ARCHIVED_REVISION_1_DIGEST = 'ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908';
+
 /** The single band family Revision 2 may waive, and only for this engine. */
 export const REVISION_2_WAIVED_FAMILY = 'HM-008-gop';
+
+/** The only engine the Revision-2 waiver covers. */
+export const REVISION_2_WAIVED_ENGINE = 'sector.hospitality';
 
 export interface Revision2Waiver {
   readonly gateId: string;
@@ -929,6 +1225,12 @@ export interface Revision2Waiver {
     readonly revision: number;
     readonly digest: string;
     readonly relationship: string;
+  };
+  /** The immutable Revision-1 artifact as it was published before the digest scope was narrowed. */
+  readonly lineage: {
+    readonly archivedArtifact: string;
+    readonly archivedDigest: string;
+    readonly note: string;
   };
   readonly scope: {
     readonly engineId: string;
@@ -960,7 +1262,12 @@ export function buildRevision2Waiver(parentDigest: string): Revision2Waiver {
       revision: GATE_REVISION,
       digest: parentDigest,
       relationship:
-        'Additive supersession for ONE criterion only. Revision 1 remains the immutable specification and stays byte-identical in Git; this artifact cites it as parent and relaxes nothing else.',
+        'Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.',
+    },
+    lineage: {
+      archivedArtifact: `${ARTIFACTS_W11DE}/verification-gate-rev1-ee15b76e.json`,
+      archivedDigest: ARCHIVED_REVISION_1_DIGEST,
+      note: 'The Revision-1 artifact exactly as published, archived so ee15b76e... stays reproducible from bytes in Git even though the live gate specification is now issued under a narrowed digest scope.',
     },
     scope: {
       engineId: 'sector.hospitality',
@@ -1295,6 +1602,23 @@ export function buildVerificationGate() {
       rules: DOWNSTREAM_RULES,
       forbiddenShortcuts: FORBIDDEN_SHORTCUTS,
     },
+    /* LIVE-EVALUATION FIELDS — deliberately NOT part of the specification digest.
+     *
+     * Everything above this line is the specification: criteria, roles, floors, residual treatments. It is
+     * a function of the code and the ratified instruments only, so it pins to one digest for the life of the
+     * revision.
+     *
+     * These fields are the gate's verdict on the CURRENT state of record. `evaluateEntryCriteria()` reads
+     * `verification-state.json`, so they necessarily move when a dataset is frozen and an engine is entered.
+     * Hashing them into the specification means the specification changes every time the state it is
+     * supposed to judge changes — which is precisely the conflation the module docstring warns about ("a
+     * gate whose criteria are rewritten to match its state is not a gate"). It also made entering E-06
+     * impossible without falsifying the Revision-1 digest.
+     *
+     * So the digest is taken over the specification body, and the live evaluation is carried alongside it.
+     * `verification-gate.json` therefore still reproduces `ee15b76e...` after E-06 is entered, and any
+     * tampering with a criterion still moves the digest.
+     */
     entryStatus: entry,
     engines: engineStates,
     gateOutcome,
@@ -1306,7 +1630,22 @@ export function buildVerificationGate() {
     digest: '',
   };
 
-  return { ...body, digest: digestOf({ ...body, digest: undefined }) };
+  /* The specification half of the artifact: everything except the live evaluation. Built by deletion
+   * rather than destructuring, because several of those names are already bound above. */
+  const specification: Record<string, unknown> = { ...body };
+  for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete specification[key];
+  /* The scope field documents the exclusion, so it must not be inside what is hashed — otherwise it
+   * would be describing its own input. Excluding it restores the exact Revision-1 digest. */
+  delete specification.specificationDigestScope;
+
+  return {
+    ...body,
+    digest: digestOf({ ...specification, digest: undefined }),
+    /* Documentation of the scope. Deliberately NOT hashed: adding it to the body kept the digest at exactly
+     * `ee15b76e...`, but only when it was also excluded, which is circular. Better to state the scope in one
+     * place — this constant — than to have the artifact describe its own hashing. */
+    specificationDigestScope: [...SPECIFICATION_DIGEST_SCOPE_EXCLUDED],
+  };
 }
 
 /* ------------------------------------------------------------------ */

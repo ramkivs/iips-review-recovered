@@ -340,6 +340,9 @@ const artifact = {
     revparPerimeter: 'Combined portfolio (business + resorts hotels) as printed at p.81 and p.84. Commercial/rental occupancy at p.78 (88%) is a DIFFERENT asset class and is not this metric.',
   },
   extractions: extractionChecks,
+  /* The sealed record's own business model, surfaced explicitly. Eight of the twelve artifacts
+   * recorded it only inside the sealed record, so the freeze could not read it from the summary. */
+  businessModel: record.issuer.businessModel,
   notApplicableObservations: naEmission.notApplicableObservations,
   missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },

@@ -246,6 +246,9 @@ const artifact = {
     feeMixSource: 'Note 25 (p.189) consolidated "Management fee 6,026.38". This is the fee line proper, narrower than the FY2025-26 record\'s "Management and other related fee 9,853.92" which folds in other operating revenue. The two records are therefore NOT strictly comparable on feeMix, and that difference is stated rather than smoothed.',
   },
   extractions: extractionChecks,
+  /* The sealed record's own business model, surfaced explicitly. Eight of the twelve artifacts
+   * recorded it only inside the sealed record, so the freeze could not read it from the summary. */
+  businessModel: record.issuer.businessModel,
   notApplicableObservations: naEmission.notApplicableObservations,
   missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },

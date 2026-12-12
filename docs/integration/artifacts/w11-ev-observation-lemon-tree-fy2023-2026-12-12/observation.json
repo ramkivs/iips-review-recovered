@@ -90,6 +90,7 @@
       "findings": []
     }
   ],
+  "businessModel": "managed",
   "notApplicableObservations": [],
   "missingObservations": [
     {
@@ -169,5 +170,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "d3f7ae724989eb8f2a4f24e8502cdffc70de2061a939851d1e98c6cbc440092a"
+  "digest": "64ac9ae06e6d7476e1bd974025095144c76d70186964cf3a268992f788af1de5"
 }

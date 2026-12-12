@@ -85,6 +85,7 @@
       "findings": []
     }
   ],
+  "businessModel": "asset-light",
   "notApplicableObservations": [],
   "missingObservations": [
     {
@@ -183,5 +184,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "2a8939b537a97247404e8f70c2e7ad26154341013b7369a5600477c97030543e"
+  "digest": "4bf099a32bf7e3f1fb5fc32d7b09f3fdeea15c4e20a4992c17ce58bd0ee59e1e"
 }

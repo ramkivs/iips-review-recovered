@@ -1,0 +1,261 @@
+{
+  "audit": {
+    "agreementPercent": 100,
+    "auditedAt": "2026-12-12",
+    "sampledPercent": 33.3,
+    "sampledRecords": 4
+  },
+  "basis": {
+    "gateDigest": "bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4",
+    "gateRevision": 1,
+    "waiverDigest": "14b30c14276d5674d1c8c939f151148e6923d639ae1c368ec3e9daf5abf7f538",
+    "waiverRevision": 2
+  },
+  "counts": {
+    "bandFamiliesExercised": 7,
+    "businessModels": [
+      "asset-light",
+      "managed",
+      "owned"
+    ],
+    "distinctIssuerPeriods": 12,
+    "estimatedObservations": 0,
+    "fiscalYears": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "genuineNotApplicable": 2,
+    "gopMarginMissing": 12,
+    "missingBandFamilies": [
+      "HM-008-gop"
+    ],
+    "observations": 12
+  },
+  "datasetDigest": "1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1",
+  "engineId": "sector.hospitality",
+  "frozenAt": "2026-12-12",
+  "frozenBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
+  "gateId": "PA-W11-VER-01",
+  "observations": [
+    {
+      "artifactDigest": "5e6ca3c18d1bf82e20addd09a0ef9ad634bdcef9781abcd5af01194628464684",
+      "composite": 79.7,
+      "coverage": "6/8",
+      "extractionCount": 6,
+      "genuineNotApplicable": [
+        {
+          "field": "feeMix",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+        }
+      ],
+      "issuerLei": "335800Q9XDG5J8BS1M67",
+      "missingFields": [
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "7757cc1a4cfd38e58e39d7a4cfde9c71ad3ab8f4d4cdf43f1006855d7cc2caa7",
+      "recordId": "CHALET-FY2025-OBSERVATION-02",
+      "sourceSha256": "6bb3dcb1adfe63428cbd5009d0df80a8677736e86795b737b948bb0ccdcb6f8d",
+      "workItem": "W11-EV-OBSERVATION-CHALET-FY2025"
+    },
+    {
+      "artifactDigest": "69f56bad95bd78af58b5ce242c72d6841ee3ca6b31d3857b7422752a0f4de2cc",
+      "composite": 76.7,
+      "coverage": "6/8",
+      "extractionCount": 6,
+      "genuineNotApplicable": [
+        {
+          "field": "feeMix",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+        }
+      ],
+      "issuerLei": "335800Q9XDG5J8BS1M67",
+      "missingFields": [
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "7ffd3b5929ef16a4a82a449cbdbb35133aa74fc5dab5f389bc88d21ebee6e9fb",
+      "recordId": "CHALET-FY2026-OBSERVATION-01",
+      "sourceSha256": "aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c",
+      "workItem": "W11-EV-OBSERVATION-CHALET-FY2025"
+    },
+    {
+      "artifactDigest": "b9d8f0271857a10518e6b6365f15397a4bc02b8fe2cbd28ccbfefffa95947e48",
+      "composite": 90,
+      "coverage": "3/8",
+      "extractionCount": 3,
+      "genuineNotApplicable": [],
+      "issuerLei": "3358004YVEN5OJGKKS69",
+      "missingFields": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "feeMix",
+        "demandQualityMix"
+      ],
+      "recordDigest": "a4b1b657da63903dbac3ecb0548aad2364486356b4d26153c1dbe655cb74bcfd",
+      "recordId": "EIH-FY2024-OBSERVATION-03",
+      "sourceSha256": "eb1072691ae536a00ea71881773abe44b4ef935f6b5b4ee80811ceb009b6fd34",
+      "workItem": "W11-EV-OBSERVATION-EIH-FY2024"
+    },
+    {
+      "artifactDigest": "c10b1a6a7fd5be2f70ad60729544faa6cce787bbc02e507e6a47d9d17558936e",
+      "composite": 90,
+      "coverage": "3/8",
+      "extractionCount": 3,
+      "genuineNotApplicable": [],
+      "issuerLei": "3358004YVEN5OJGKKS69",
+      "missingFields": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "feeMix",
+        "demandQualityMix"
+      ],
+      "recordDigest": "5a82e194427f563eaa58da5782010f0769b2ff2cd813986eb539f5d9499b99c8",
+      "recordId": "EIH-FY2025-OBSERVATION-02",
+      "sourceSha256": "70330417502a4b33620091e4fe48ccf11561056e4dff8b28d52bc27d41abc3ff",
+      "workItem": "W11-EV-OBSERVATION-EIH-FY2024"
+    },
+    {
+      "artifactDigest": "753f506d0424cdf505317f8723561090c6cf41fdc0386f00b99f93b7b321767b",
+      "composite": 84.5,
+      "coverage": "5/8",
+      "extractionCount": 5,
+      "genuineNotApplicable": [],
+      "issuerLei": "3358004YVEN5OJGKKS69",
+      "missingFields": [
+        "revparGrowth",
+        "gopMargin",
+        "feeMix",
+        "demandQualityMix"
+      ],
+      "recordDigest": "f8e3dda09d0776436198a1287b57da3f6494b47afc8b987651a997a261d067e8",
+      "recordId": "EIH-FY2026-OBSERVATION-01",
+      "sourceSha256": "92584e2c8001c65e4abdda6b047862b733502599f201ad204254c2d59082d06c",
+      "workItem": "W11-EV-OBSERVATION-EIH-FY2025"
+    },
+    {
+      "artifactDigest": "472cfcb04329ff30e48bfe18e9027dbc40cca0aefa0feb29431b4cf8ecc151a6",
+      "composite": 80.8,
+      "coverage": "7/8",
+      "extractionCount": 7,
+      "genuineNotApplicable": [],
+      "issuerLei": "",
+      "missingFields": [
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "33bc75567ced230b849d78bc4753b0b5799692c560243b5b0b3c4baccf34e0e7",
+      "recordId": "IHCL-FY2025-OBSERVATION-01",
+      "sourceSha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "workItem": "W11-EV-OBSERVATION-IHCL-FY2025"
+    },
+    {
+      "artifactDigest": "3584a0b4419036449f72b3550fc462d8f416182c19fd46dd0dd9d17b5daf1757",
+      "composite": 77.8,
+      "coverage": "7/8",
+      "extractionCount": 7,
+      "genuineNotApplicable": [],
+      "issuerLei": "",
+      "missingFields": [
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "e6ac00027fc5c3c974a1914dea66557c3dcb0f93f2c55f4f79f2f1b989fe6baa",
+      "recordId": "IHCL-FY2026-OBSERVATION-01",
+      "sourceSha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "workItem": "W11-EV-OBSERVATION-IHCL-FY2026"
+    },
+    {
+      "artifactDigest": "64ac9ae06e6d7476e1bd974025095144c76d70186964cf3a268992f788af1de5",
+      "composite": 66.4,
+      "coverage": "7/8",
+      "extractionCount": 7,
+      "genuineNotApplicable": [],
+      "issuerLei": "335800QFBWIUBBCRJN72",
+      "missingFields": [
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "6770456830dcf4ebb78b424c8e50f0d3bf8ed664a1b89c3dda45e31bc220cf82",
+      "recordId": "LEMON-TREE-FY2024-OBSERVATION-03",
+      "sourceSha256": "377c4a44e45181828e107199f9bbf47682da6edf7f5f4dd1961a1a76ece1f711",
+      "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2024"
+    },
+    {
+      "artifactDigest": "ad511fa3ac96a6947dda1964ae90082d0513ed57843112571d8e344e53157d72",
+      "composite": 68.2,
+      "coverage": "7/8",
+      "extractionCount": 7,
+      "genuineNotApplicable": [],
+      "issuerLei": "335800QFBWIUBBCRJN72",
+      "missingFields": [
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "5f85b62015a8aaead0f9d04a010c391ddd08a88b8464f9e19591deb09a3b3035",
+      "recordId": "LEMON-TREE-FY2025-OBSERVATION-02",
+      "sourceSha256": "0e9c3d65d4dcc11fa97e47f4e2d24efd7a8a0ddbe4c8c5a3d18e1aa9a3019a64",
+      "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2024"
+    },
+    {
+      "artifactDigest": "1b359744964d1f158706a699ee235d19317a2ed6894c426d36dfd798195eec43",
+      "composite": 72,
+      "coverage": "7/8",
+      "extractionCount": 7,
+      "genuineNotApplicable": [],
+      "issuerLei": "335800QFBWIUBBCRJN72",
+      "missingFields": [
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "6c56c262324cf868821a799f7282b3fbaf8b409e4b3fff8b2738185e4bf27ab1",
+      "recordId": "LEMON-TREE-FY2026-OBSERVATION-01",
+      "sourceSha256": "15de1286654755806391bab1b3395f5dbfbd064be0a3e113e1ac8ac95743d78b",
+      "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2025"
+    },
+    {
+      "artifactDigest": "487ad83f88ae9d888b634b3694541269e7951792ba1fb5692d5fbce3f28664bf",
+      "composite": 59.6,
+      "coverage": "4/8",
+      "extractionCount": 4,
+      "genuineNotApplicable": [],
+      "issuerLei": "9845007AOB4D99CUB667",
+      "missingFields": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "9fbfe6850c36254b3ece484a09b3fc211cb080aac7eb2ef673a7a56a0647b211",
+      "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01",
+      "sourceSha256": "62315bbf63af5bf6810048be41a36bf6e2a7f5ba4d1c6d05d836f134d68c7df0",
+      "workItem": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2025"
+    },
+    {
+      "artifactDigest": "4bf099a32bf7e3f1fb5fc32d7b09f3fdeea15c4e20a4992c17ce58bd0ee59e1e",
+      "composite": 58.7,
+      "coverage": "4/8",
+      "extractionCount": 4,
+      "genuineNotApplicable": [],
+      "issuerLei": "9845007AOB4D99CUB667",
+      "missingFields": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "6f015c421dec76153b31e357efb04a57ede618f4541ebe61a7256cd588c585ac",
+      "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+      "sourceSha256": "56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a",
+      "workItem": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2026"
+    }
+  ],
+  "schema": "HOSP-DATASET-FREEZE-V1"
+}

@@ -309,6 +309,9 @@ const artifact = {
     ebitdaReconciliation: "EBITDA of 11,062.66 lakh (Rs 110.63 crore) computed from the consolidated P&L independently reproduces the Chairman statement at p.3 of EBITDA around Rs 110 crore, confirming the derivation basis.",
   },
   extractions: extractionChecks,
+  /* The sealed record's own business model, surfaced explicitly. Eight of the twelve artifacts
+   * recorded it only inside the sealed record, so the freeze could not read it from the summary. */
+  businessModel: record.issuer.businessModel,
   notApplicableObservations: naEmission.notApplicableObservations,
   missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },

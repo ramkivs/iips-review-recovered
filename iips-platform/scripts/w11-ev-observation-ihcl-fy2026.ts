@@ -340,6 +340,9 @@ const artifact = {
       "The same rebasing moves the FY2025 occupancy comparative from 78 to 77. FY2026 occupancy of 78 is recorded as printed; it should not be read as flat against the FY2025 record on a strict like-for-like basis.",
   },
   extractions: extractionChecks,
+  /* The sealed record's own business model, surfaced explicitly. Eight of the twelve artifacts
+   * recorded it only inside the sealed record, so the freeze could not read it from the summary. */
+  businessModel: record.issuer.businessModel,
   notApplicableObservations: naEmission.notApplicableObservations,
   missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },

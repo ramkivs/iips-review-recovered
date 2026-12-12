@@ -433,3 +433,99 @@ silently widen:
 **Nothing but the freeze now stands between the sealed set and `E-06` entry**, and
 the freeze itself requires explicit authorisation because it touches
 `verification-state.json`.
+
+---
+
+## 9. Option 1 executed: digest scope decoupled; `E-06` frozen and entered (2026-12-12)
+
+Baseline `d0f42cf0`. Calibration `3.0.0`.
+
+### 9.1 The blocker, and the fix chosen
+
+`buildVerificationGate()` hashed its body, and that body included the **live evaluation** of the state of
+record (`entryStatus`, `engines`, `gateOutcome`, the counts, `certified`). Since `evaluateEntryCriteria()`
+reads `verification-state.json`, those fields move whenever the state moves. Isolation tests were decisive:
+setting `observations[0].datasetDigest` alone moved the built digest from `ee15b76e…` to `4f2a9092…`.
+
+Entering `E-06` therefore **could not** be done without either falsifying the Revision-1 digest or
+changing the digest scope. The authorised fix (Option 1) narrows the scope to the specification only.
+
+### 9.2 What moved, and what did not
+
+| | Before | After |
+| :-- | :-- | :-- |
+| Live specification digest | `ee15b76e…` | **`bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4`** |
+| Archived Revision-1 artifact | — | `verification-gate-rev1-ee15b76e.json`, still reproduces `ee15b76e…` |
+| Revision-2 waiver | `b7d0ffa6…` (cited old parent) | **`14b30c14276d5674…`** (cites `bf5a8300…`, records lineage to `ee15b76e…`) |
+
+**No criterion, floor, role, residual treatment, threshold or posture changed.** All sixteen specification
+fields were compared canonically against the archived predecessor and are identical — asserted in a
+regression test (`specification field X changed; only the digest scope may move`).
+
+The predecessor is archived byte-for-byte, so every historical gate run and audit digest remains
+verifiable. History was **appended to**, not rewritten: the gate document and the master tracker each
+carry a dated amendment rather than altered historical lines.
+
+### 9.3 Why the gate previously could not see the waiver
+
+Separate from the digest issue: `evaluateEntryCriteria` called `e06Shortfalls` (Revision-1, 8/8)
+unconditionally. `e06Revision2` existed but was never wired in, so even a perfectly frozen set stayed
+blocked on `7 band families exercised; floor 8`. The live gate now evaluates hospitality under
+`e06Revision2` and every other engine under Revision 1. The waiver can remove **only** the band-family
+shortfall, only when `HM-008` is the sole gap, so it cannot soften any other criterion.
+
+Before entry the gate reported: `0 real observations; no dataset digest; 0 band families; …` — it was
+reading an all-empty state because the freeze had not yet been authorised. After: `12 observations frozen
+under 1171d372`.
+
+### 9.4 The freeze
+
+| Field | Value |
+| :-- | :-- |
+| `datasetDigest` | `1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1` |
+| Observations | 12 distinct `(issuer, periodEnd)` |
+| Business models | owned 7 · managed 3 · asset-light 2 |
+| Band families | 7/8 — `HM-008-gop` the sole gap, waived |
+| Genuine `NOT_APPLICABLE` | 2 (Chalet `feeMix`, p.324 / p.203) |
+| `gopMargin` | `MISSING` on **12 of 12** — never fabricated |
+| Audit | 4/12 = 33.3 % at 100 % agreement |
+| Bound to | waiver `14b30c14…` (rev 2) ← gate `bf5a8300…` (rev 1) |
+
+The freeze **refuses** rather than warns: it throws on a non-sealed record, a seal finding, a
+non-admissible record, a validation issue, a failed or non-reproducing audit, a rehearsal seal, a
+malformed document hash, a duplicate `(issuer, periodEnd)`, a missing business model, `gopMargin`
+populated anywhere, fewer than one genuine NA, or a band-family profile other than 7/8 with `HM-008` sole.
+
+It also caught a real gap during the build: **8 of the 12 summary artifacts never emitted
+`businessModel`** — it lived only inside the sealed record. All 12 now emit it explicitly (owned 7,
+managed 3, asset-light 2). Zero numeric drift: composites, pillars and record digests unchanged.
+
+### 9.5 State of record
+
+```
+stateStatus   : ENTERED — sector.hospitality (E-06) frozen and returned; other engines unchanged
+observations  : 12        datasetDigest : 1171d372…
+genuine NA    : 2         bandFamilies  : 7 (missing HM-008-gop)
+audit         : 33.3% at 100%
+```
+
+`gateOutcome: IN PROGRESS` · `enginesEntered: 1` · **`certified: 0`** · `registryEligible: 0` ·
+`sector.consumer` and `sector.healthcare` unchanged and unentered.
+
+**Entry is not verification and is not certification.** Every exit criterion for `E-06` is
+`NOT ADJUDICATED` with `adjudicatedBy: null`. Nothing is certified, registered, qualified or released.
+
+### 9.6 Verification
+
+| Check | Result |
+| :-- | :-- |
+| `11` gates checks (`w11-de-check`) | **105/105 PASS** |
+| `tsc --noEmit` | **0** |
+| `npm test` | **957/957 pass, 0 fail** |
+| 12 observations re-sealed | `sealed: true`, `findings: 0`, `admissible: true`, `auditSeal 100 %` |
+| Determinism | all four gate artifacts byte-identical across full reissue |
+| Frozen digest stability | unchanged across regenerate → refreeze |
+
+Five pre-entry regression tests were **rewritten, not weakened**, to pin the exact post-entry posture:
+exactly one engine entered (`sector.hospitality`), the other two still blocked by evidence alone, nothing
+certified, exit criteria unadjudicated, and consumer/healthcare still reporting shortfalls.

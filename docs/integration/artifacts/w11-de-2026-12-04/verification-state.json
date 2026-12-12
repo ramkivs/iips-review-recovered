@@ -11,19 +11,217 @@
     "frozenBy": "Principal / Program Authority (Ramki) — W11-DM scope decision",
     "sha": "ec76ff6989f5db12bdb497f8aaa49e5230c91fbf"
   },
+  "e06Entry": {
+    "datasetDigest": "1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1",
+    "engineId": "sector.hospitality",
+    "enteredAt": "2026-12-12",
+    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
+    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
+    "parentGateDigest": "bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4",
+    "parentGateRevision": 1,
+    "waiverArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
+    "waiverDigest": "14b30c14276d5674d1c8c939f151148e6923d639ae1c368ec3e9daf5abf7f538",
+    "waiverRevision": 2
+  },
   "gateId": "PA-W11-VER-01",
-  "note": "Operating-metric records are 0 on the installed dataset (S4-R6, IID-S4-R6-OPERATING-METRICS-2026-11-18.md). No real-issuer observation exists yet, so the W-R4 floors cannot be met and the gate cannot be entered.",
+  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver 14b30c14276d5674d1c8c939f151148e6923d639ae1c368ec3e9daf5abf7f538 (parent Revision-1 gate bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. sector.consumer and sector.healthcare are unchanged and remain unentered.",
   "observations": [
     {
-      "auditAgreementPercent": 0,
-      "auditSamplePercent": 0,
-      "bandFamiliesExercised": 0,
-      "datasetDigest": "",
+      "auditAgreementPercent": 100,
+      "auditSamplePercent": 33.3,
+      "bandFamiliesExercised": 7,
+      "businessModels": [
+        "asset-light",
+        "managed",
+        "owned"
+      ],
+      "datasetDigest": "1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1",
       "engineId": "sector.hospitality",
       "estimatedObservations": 0,
-      "evidencePath": "",
-      "fiscalYears": 0,
-      "realIssuerObservations": 0
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
+      "fiscalYears": 3,
+      "genuineNotApplicableObservations": 2,
+      "missingBandFamilies": [
+        "HM-008-gop"
+      ],
+      "missingObservations": [
+        {
+          "field": "gopMargin",
+          "recordId": "CHALET-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "CHALET-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "CHALET-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "CHALET-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "occupancy",
+          "recordId": "EIH-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "revpar",
+          "recordId": "EIH-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "revparGrowth",
+          "recordId": "EIH-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "EIH-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "feeMix",
+          "recordId": "EIH-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "EIH-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "occupancy",
+          "recordId": "EIH-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "revpar",
+          "recordId": "EIH-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "revparGrowth",
+          "recordId": "EIH-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "EIH-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "feeMix",
+          "recordId": "EIH-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "EIH-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "revparGrowth",
+          "recordId": "EIH-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "EIH-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "feeMix",
+          "recordId": "EIH-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "EIH-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "IHCL-FY2025-OBSERVATION-01"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "IHCL-FY2025-OBSERVATION-01"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "IHCL-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "IHCL-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "occupancy",
+          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+        },
+        {
+          "field": "revpar",
+          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+        },
+        {
+          "field": "revparGrowth",
+          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+        },
+        {
+          "field": "occupancy",
+          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "revpar",
+          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "revparGrowth",
+          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "gopMargin",
+          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+        },
+        {
+          "field": "demandQualityMix",
+          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+        }
+      ],
+      "notApplicableObservations": [
+        {
+          "field": "feeMix",
+          "genuine": true,
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "recordId": "CHALET-FY2025-OBSERVATION-02"
+        },
+        {
+          "field": "feeMix",
+          "genuine": true,
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+          "recordId": "CHALET-FY2026-OBSERVATION-01"
+        }
+      ],
+      "realIssuerObservations": 12,
+      "waiverDigest": "14b30c14276d5674d1c8c939f151148e6923d639ae1c368ec3e9daf5abf7f538"
     },
     {
       "auditAgreementPercent": 0,
@@ -56,40 +254,40 @@
       "engineId": "sector.hospitality",
       "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §7",
       "id": "HM-R2",
-      "signed": false,
       "note": "demandQualityMix is an ungoverned input (no approved method). Absence renormalises demand-revpar 0.7/0.3 to 1.0 rather than scoring 0. Maximum composite movement measured across all five business models: managed 12.5, all others 10.0. PA-approved as BOUNDED under PA-W11-DK-01 D-6 on 2026-12-07.",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
       "paApproved": "PA-W11-DK-01 D-6",
       "paApprovedAt": "2026-12-07",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedBound": 12.5,
       "proposedDisposition": "BOUNDED",
-      "proposedBound": 12.5
+      "signed": false
     },
     {
       "acceptedBy": "Principal / Program Authority (Ramki)",
-      "bound": 0.0,
+      "bound": 0,
+      "boundBasis": "structural zero: fcfYield is removed from the scored path (D-3), so it can move the composite by 0.000 points",
       "disposition": "CLOSED",
       "engineId": "sector.consumer",
       "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
       "id": "CM-R1",
-      "signed": true,
       "note": "fcfYield has been REMOVED from the scored path under PA-W11-DK-01 D-3. The band call was deleted and the capitalEfficiency pillar now reports NOT_APPLICABLE on every assessment (verified: notApplicable includes capital-efficiency for all six segments). The gate accepts BOUNDED only where the metric is provably out of the scored path; that is now the measured state, and the code change and the matrix removal happened together, so the metric is not reachable in code.",
+      "outstanding": "",
       "paApproved": "PA-W11-DK-01 D-3",
       "paApprovedAt": "2026-12-07",
-      "outstanding": "",
-      "boundBasis": "structural zero: fcfYield is removed from the scored path (D-3), so it can move the composite by 0.000 points"
+      "signed": true
     },
     {
       "acceptedBy": "Principal / Program Authority (Ramki)",
-      "bound": 3.0,
+      "bound": 3,
       "disposition": "CLOSED",
       "engineId": "sector.consumer",
       "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
       "id": "CM-R2",
-      "signed": true,
       "note": "peRatio was banded through CM-003-leverage, whose lt 1.5 -> 90 rule made a P/E below 1.5x the best score (\"cheap because broken\"). Under PA-W11-DK-01 D-4 it now reads its own CM-009-valuation family (lt 12 -> 90, 12-20 -> 75, 20-32 -> 60, gt 32 -> 40), so valuation is no longer read through a debt-multiple ladder. The measured distortion movement of the OLD binding was 3.0 composite points; the new family removes the wrong-direction reading at its root.",
+      "outstanding": "",
       "paApproved": "PA-W11-DK-01 D-4",
       "paApprovedAt": "2026-12-07",
-      "outstanding": ""
+      "signed": true
     },
     {
       "acceptedBy": "",
@@ -98,13 +296,13 @@
       "engineId": "sector.consumer",
       "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §6",
       "id": "CM-R3",
-      "signed": false,
       "note": "brandLoyalty is an ungoverned input (RED). Absence renormalises inside the quality pillar rather than scoring 0. Maximum composite movement measured across all six segments: 5.2 (staples/luxury), 4.5 (dtc), 3.8 (retailer/restaurant), 3.7 (discretionary). PA-approved as BOUNDED under PA-W11-DK-01 D-5 on 2026-12-07.",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
       "paApproved": "PA-W11-DK-01 D-5",
       "paApprovedAt": "2026-12-07",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedBound": 5.2,
       "proposedDisposition": "BOUNDED",
-      "proposedBound": 5.2
+      "signed": false
     },
     {
       "acceptedBy": "",
@@ -113,13 +311,13 @@
       "engineId": "sector.healthcare",
       "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §8",
       "id": "HC-R1",
-      "signed": false,
       "note": "Clinical standing is tri-state. Measured on the running engine: PASS composite 72.0, FAIL 54.0, null 67.5 (pillar dropped and renormalised, never scored 0 into the composite). Absence never becomes a pass. Caller implementation deferred: no platform caller of HealthcareScoreEngineV3 exists and HealthcareEngine.ts is byte-identical to baseline 5ca181c7. PA-approved as BOUNDED under PA-W11-DK-01 D-7 on 2026-12-07.",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
       "paApproved": "PA-W11-DK-01 D-7",
       "paApprovedAt": "2026-12-07",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedBound": 5.5,
       "proposedDisposition": "BOUNDED",
-      "proposedBound": 5.5
+      "signed": false
     },
     {
       "acceptedBy": "",
@@ -128,51 +326,51 @@
       "engineId": "sector.healthcare",
       "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §9",
       "id": "HC-R2",
-      "signed": false,
       "note": "Efficiency pillar requires a CLOSING receivables balance (RECEIVABLE_DAYS, policy gate CLOSING_BALANCE_DENOMINATOR). Measured: with HC-007 absent the engine drops efficiency and renormalises, composite 78.5 vs 72.0 present (movement 6.5). Usable set capped at qualification. PA-approved as BOUNDED under PA-W11-DK-01 D-8 on 2026-12-07.",
+      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
       "paApproved": "PA-W11-DK-01 D-8",
       "paApprovedAt": "2026-12-07",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "proposedBound": 6.5,
       "proposedDisposition": "BOUNDED",
-      "proposedBound": 6.5
+      "signed": false
     }
   ],
   "revision": 1,
   "roles": [
     {
+      "applicability": "FILLED",
       "filled": true,
       "holder": "Principal / Program Authority (Ramki)",
       "id": "R-GATE",
       "independenceAttested": false,
-      "title": "Gate Owner",
-      "applicability": "FILLED"
+      "title": "Gate Owner"
     },
     {
+      "applicability": "NOT_APPLICABLE",
       "filled": false,
       "holder": "",
       "id": "R-VERIFY",
       "independenceAttested": false,
-      "title": "Independent Verifier",
-      "applicability": "NOT_APPLICABLE"
+      "title": "Independent Verifier"
     },
     {
+      "applicability": "NOT_APPLICABLE",
       "filled": false,
       "holder": "",
       "id": "R-DATA",
       "independenceAttested": false,
-      "title": "Data Steward",
-      "applicability": "NOT_APPLICABLE"
+      "title": "Data Steward"
     },
     {
+      "applicability": "NOT_APPLICABLE",
       "filled": false,
       "holder": "",
       "id": "R-SECTOR",
       "independenceAttested": false,
-      "title": "Sector Reviewer",
-      "applicability": "NOT_APPLICABLE"
+      "title": "Sector Reviewer"
     }
   ],
-  "stateStatus": "SPECIFICATION ONLY — GATE NOT ENTERED",
-  "updatedAt": "2026-12-07",
-  "updatedBy": "W11-DM application-scope decision (single-user, non-production): verifier/data/sector roles recorded NOT_APPLICABLE; candidate recorded as a reproducible commit."
+  "stateStatus": "ENTERED — sector.hospitality (E-06) frozen and returned; other engines unchanged",
+  "updatedAt": "2026-12-12",
+  "updatedBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver"
 }

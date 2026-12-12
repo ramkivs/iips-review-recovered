@@ -1,6 +1,6 @@
 {
   "boundary": "Specification only. Creates no observation, freezes no dataset, enters no gate. verification-state.json is untouched and E-06 remains NOT ENTERED.",
-  "digest": "b7d0ffa66b484bf12cec7de4f19c4182d7603fd519548d22bce298e5d7d85ca9",
+  "digest": "14b30c14276d5674d1c8c939f151148e6923d639ae1c368ec3e9daf5abf7f538",
   "empiricalBasis": [
     "All 12 sealed observations: gopMargin MISSING / NOT_REPORTED. 0 of 12 populated.",
     "IHCL FY2024-25 p.129/p.171 and FY2025-26 p.209/p.295: \"gross operating profits\" appears only in contingent-rent lease accounting policy, with no amount.",
@@ -9,6 +9,11 @@
     "gopMargin is undisclosed, not inapplicable: it is a standard hotel operating metric, defined for every issuer in the set. It therefore stays MISSING and is never NOT_APPLICABLE."
   ],
   "gateId": "PA-W11-VER-01",
+  "lineage": {
+    "archivedArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-ee15b76e.json",
+    "archivedDigest": "ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908",
+    "note": "The Revision-1 artifact exactly as published, archived so ee15b76e... stays reproducible from bytes in Git even though the live gate specification is now issued under a narrowed digest scope."
+  },
   "ratification": {
     "instrument": "Governance Specification — Revision-2 Gate Waiver for HM-008 (gopMargin) in Sector E-06 (Hospitality)",
     "ratifiedAt": "2026-12-12",
@@ -45,8 +50,8 @@
     "waivedBandFamily": "HM-008-gop"
   },
   "supersedes": {
-    "digest": "ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908",
-    "relationship": "Additive supersession for ONE criterion only. Revision 1 remains the immutable specification and stays byte-identical in Git; this artifact cites it as parent and relaxes nothing else.",
+    "digest": "bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4",
+    "relationship": "Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.",
     "revision": 1
   }
 }

@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908",
+  "digest": "bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -75,81 +75,79 @@
   },
   "engines": [
     {
-      "blocking": [
-        "E-06"
-      ],
+      "blocking": [],
       "certified": false,
       "engineId": "sector.hospitality",
-      "entered": false,
-      "entryCriteriaSatisfied": "7 / 8",
+      "entered": true,
+      "entryCriteriaSatisfied": "8 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
           "id": "V-01",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-02",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-03",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-04",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-05",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-06",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-07",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-08",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-09",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-10",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-11",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-12",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-13",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         }
       ],
-      "outcome": "NOT ENTERED",
+      "outcome": "ENTERED — ADJUDICATION PENDING",
       "registryEligible": false,
       "routingEligible": false,
       "satisfied": [
@@ -159,6 +157,7 @@
         "E-05",
         "E-08",
         "E-03",
+        "E-06",
         "E-07"
       ]
     },
@@ -339,7 +338,7 @@
       ]
     }
   ],
-  "enginesEntered": 0,
+  "enginesEntered": 1,
   "enginesVerified": 0,
   "entryCriteria": [
     {
@@ -448,8 +447,8 @@
     {
       "engineId": "sector.hospitality",
       "id": "E-06",
-      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 8; 0 fiscal years; floor 2; 1 business model represented; floor 2; no observation reports a genuine NOT_APPLICABLE for a legitimately absent input; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
-      "satisfied": false,
+      "reason": "12 observations frozen under 1171d372 (Revision-2 waiver: HM-008-gop missing, HM-008 undisclosed)",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -629,7 +628,7 @@
     }
   ],
   "gateId": "PA-W11-VER-01",
-  "gateOutcome": "NOT PASSED — GATE NOT ENTERED",
+  "gateOutcome": "IN PROGRESS",
   "observationFloors": [
     {
       "engineId": "sector.hospitality",
@@ -776,6 +775,16 @@
     }
   ],
   "routingEligible": 0,
+  "specificationDigestScope": [
+    "entryStatus",
+    "engines",
+    "gateOutcome",
+    "enginesEntered",
+    "enginesVerified",
+    "registryEligible",
+    "routingEligible",
+    "certified"
+  ],
   "supersedes": null,
   "workItem": "W11-DE"
 }

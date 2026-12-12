@@ -90,6 +90,7 @@
       "findings": []
     }
   ],
+  "businessModel": "owned",
   "notApplicableObservations": [
     {
       "genuine": true,
@@ -179,5 +180,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "db21cb92d7f1129b85362fcf66542b774c4e173572575c1f24bdf57f937f868c"
+  "digest": "5e6ca3c18d1bf82e20addd09a0ef9ad634bdcef9781abcd5af01194628464684"
 }
