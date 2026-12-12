@@ -1,0 +1,158 @@
+{
+  "workItem": "W11-EV-OBSERVATION-CHALET-FY2025",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "ROHL-IAR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Royal Orchid Hotels Limited Annual Report 2025-26",
+    "publisher": "Royal Orchid Hotels Limited",
+    "publishedAt": "2026-05-25",
+    "retrievedAt": "2026-12-12",
+    "archivePath": "evidence/real-issuer/W11-EV-ROYAL_ORCHID-INTAKE/ROYAL_ORCHID_FY2025-26_ANNUAL_REPORT.pdf",
+    "sha256": "56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a",
+    "bytes": 11272994,
+    "locator": "Consolidated BS p.184-185; consolidated P&L p.186; Note 39 revenue p.214; Chairman's letter p.3"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "identity": {
+    "lei": "335800Q9XDG5J8BS1M67",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json",
+    "gleifRegisteredAs": "L55101MH1986PLC038538",
+    "filingCin": "L55101MH1986PLC038538",
+    "filingCinPages": [
+      1,
+      274
+    ],
+    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.1 and p.274 of the filing consumed by this record"
+  },
+  "perimeter": {
+    "allRatiosConsolidated": true,
+    "businessModel": "asset-light — Royal Orchid operates and franchises hotels it largely does not own. Consolidated revenue is 38,415.05 of which 3,636.72 (9.4669%) is hotel management and consultancy fee income. The board report at p.114 describes this as the asset-light business model.",
+    "operatingMetricsAbsence": {
+      "setter": "TOTAL. No occupancy, ARR, ADR or RevPAR figure is disclosed anywhere in the 256-page report. RevPAR does not occur in any spelling; occupancy occurs only as qualitative prose and in auditor procedure text; no numeric ARR or ADR exists.",
+      "effect": "HM-005 occupancy, HM-007 revpar and HM-009 revpar-growth are all MISSING, capping coverage at 4/8. This is a genuine disclosure gap, not an extraction failure.",
+      "treatment": "Recorded as MISSING with NOT_REPORTED. No figure was estimated, interpolated or back-solved from revenue and room counts."
+    },
+    "leaseStepUp": {
+      "setter": "FY2025-26 lease liabilities rose from 10,945.28 to 52,948.55 and right-of-use assets from 10,458.61 to 55,342.20, a roughly five-fold step-up from the Iconiqa Mumbai commissioning and new property leases.",
+      "effect": "Average invested capital is inflated by this accounting event, pushing ROIC down to 7.8962% from 12.5807% a year earlier. The fall is NOT operating decay and the two ROIC figures are not a like-for-like trend.",
+      "treatment": "Recorded. Nothing adjusted; both figures are reported as computed from the filed balance sheets."
+    },
+    "netDebtCrossCheck": {
+      "derivedFromBalanceSheet": 5779.74,
+      "note": "Derived net debt is borrowings 9,798.84 less cash 1,409.77 and bank balances 2,609.33. No issuer-stated net debt figure was located to cross-check against."
+    },
+    "ebitdaReconciliation": "EBITDA of 11,062.66 lakh (Rs 110.63 crore) computed from the consolidated P&L independently reproduces the Chairman statement at p.3 of EBITDA around Rs 110 crore, confirming the derivation basis."
+  },
+  "extractions": [
+    {
+      "extractionId": "ROY25-01-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 27.21898906999626,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "ROY25-02-FEE-MIX",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "value": 9.466914659749238,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "ROY25-03-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": 0.5224548164727109,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "ROY25-04-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 7.896208972195895,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-CHALET-FY2025 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "6a2496e7207a4a2f4491f50969cfc26bce768e70a6f80af4ed70a6c359a15679",
+      "extractionSetDigest": "92942d534e965c70b08dbf39730ff7d670c17068c57e23c97934cd729544072a",
+      "recordDigest": "6f015c421dec76153b31e357efb04a57ede618f4541ebe61a7256cd588c585ac",
+      "provenanceDigest": "3ade91c3cea98f23f4213f6fb9eca76da533de8a762b5cc0072b55925bc9951c",
+      "extractions": 4,
+      "derived": 4,
+      "direct": 0,
+      "quotesVerified": 4,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 0,
+      "demandRevpar": 0,
+      "growth": 0,
+      "profitability": 75,
+      "earningsQuality": 40,
+      "capitalRisk": 81
+    },
+    "composite": 58.7,
+    "notApplicable": [
+      "occupancy",
+      "demand-revpar",
+      "growth"
+    ],
+    "verdict": "Hold",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 4,
+      "required": 8,
+      "ratio": 0.5,
+      "missingFields": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "inputDigest": "a91b9f1520b9bc0e588dc40c12f3eb875c9619cf1796d4dec3db6fa339e1e820"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "d160b1fcdfe343676d5c6b10b582600bcde2623430af953a91e91726aad13c8c"
+}
