@@ -39,6 +39,9 @@ import {
   OBSERVATION_RULES,
   e06Shortfalls,
   emitNotApplicableObservations,
+  e06Revision2,
+  buildRevision2Waiver,
+  digestOf,
   type ObservationFloor,
   RESIDUAL_TREATMENTS,
   STATE_ARTIFACT,
@@ -638,4 +641,122 @@ test('E-06 — every MISSING decision stays MISSING and is never promoted to NA'
   ]);
   assert.equal(notApplicableObservations.length, 0);
   assert.equal(missingObservations.length, 3);
+});
+
+/* ------------------------------------------------------------------ */
+/* REVISION 2 — the HM-008 band-family waiver                          */
+/* ------------------------------------------------------------------ */
+
+const rev2Observations = (over: Record<string, unknown> = {}): Record<string, unknown> => ({
+  ...satisfiedObservations(),
+  bandFamiliesExercised: 7,
+  missingBandFamilies: ['HM-008-gop'],
+  missingObservations: [{ field: 'gopMargin', reason: 'NOT_REPORTED' }],
+  gopMarginObservedCount: 0,
+  ...over,
+});
+
+test('Revision 2 — Revision 1 still fails 7/8, so the waiver has a subject', () => {
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), rev2Observations());
+  assert.ok(short.some((problem) => /7 band families exercised; floor 8/.test(problem)));
+});
+
+test('Revision 2 — waives ONLY the band-family criterion when HM-008 is the sole gap', () => {
+  const { shortfalls, waived, waiverProblems } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations(),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, true);
+  assert.deepEqual(waiverProblems, []);
+  assert.deepEqual(shortfalls, []);
+});
+
+test('Revision 2 — does not waive a second missing family', () => {
+  const { shortfalls, waived } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations({ missingBandFamilies: ['HM-008-gop', 'HM-010-fee-mix'] }),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, false);
+  assert.ok(shortfalls.some((problem) => /7 band families exercised; floor 8/.test(problem)));
+});
+
+test('Revision 2 — refuses to apply if the missing family is not HM-008', () => {
+  const { waived, waiverProblems } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations({ missingBandFamilies: ['HM-010-fee-mix'] }),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, false);
+  assert.ok(waiverProblems.some((problem) => /waiver not applicable/.test(problem)));
+});
+
+test('Revision 2 — never coexists with a populated gopMargin', () => {
+  /* The waiver is permission to stay silent, not permission to guess. */
+  const { waived, waiverProblems } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations({ gopMarginObservedCount: 1 }),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, false);
+  assert.ok(waiverProblems.some((problem) => /waiver forbidden/.test(problem)));
+});
+
+test('Revision 2 — refuses without a valid Revision-1 parent digest', () => {
+  const { waived, waiverProblems } = e06Revision2(hospitalityFloor(), rev2Observations(), 'not-a-digest');
+  assert.equal(waived, false);
+  assert.ok(waiverProblems.some((problem) => /no Revision-1 parent digest/.test(problem)));
+});
+
+test('Revision 2 — every other floor is still decided by Revision 1', () => {
+  /* The waiver may not become a second opinion on the gate. Each of these must still fail. */
+  const cases: readonly [string, Record<string, unknown>, RegExp][] = [
+    ['count', rev2Observations({ realIssuerObservations: 11 }), /11 real observations; floor 12/],
+    ['digest', rev2Observations({ datasetDigest: '' }), /no dataset digest/],
+    ['years', rev2Observations({ fiscalYears: 1 }), /1 fiscal years; floor 2/],
+    ['models', rev2Observations({ businessModels: ['owned'] }), /1 business model represented; floor 2/],
+    ['estimates', rev2Observations({ estimatedObservations: 1 }), /voids the set/],
+    ['audit sample', rev2Observations({ auditSamplePercent: 19 }), /is below the required 20%/],
+    ['audit agreement', rev2Observations({ auditAgreementPercent: 99 }), /is not the required 100%/],
+    ['genuine NA', rev2Observations({ notApplicableObservations: [] }), /no observation reports a genuine NOT_APPLICABLE/],
+  ];
+  for (const [label, observations, pattern] of cases) {
+    const { shortfalls } = e06Revision2(hospitalityFloor(), observations, 'a'.repeat(64));
+    assert.ok(
+      shortfalls.some((problem) => pattern.test(problem)),
+      `${label} must still fail under Revision 2: got ${JSON.stringify(shortfalls)}`,
+    );
+  }
+});
+
+test('Revision 2 — the waiver artifact cites Revision 1 and is itself digest-pinned', () => {
+  const rev1 = buildVerificationGate() as unknown as Record<string, unknown>;
+  const waiver = buildRevision2Waiver(String(rev1.digest));
+  assert.equal(waiver.revision, 2);
+  assert.equal(waiver.supersedes.digest, rev1.digest);
+  assert.equal(waiver.supersedes.revision, 1);
+  assert.equal(waiver.scope.permittedFamilies, 7);
+  assert.equal(waiver.scope.waivedBandFamily, 'HM-008-gop');
+  /* Every retained floor is carried through at the Revision-1 value, not relaxed. */
+  assert.equal(waiver.retainedFloors.minimumBandFamiliesExercised, 8);
+  assert.equal(waiver.retainedFloors.minimumRealIssuerObservations, 12);
+  assert.equal(waiver.retainedFloors.minimumFiscalYears, 2);
+  assert.equal(digestOf(waiver).length, 64);
+});
+
+test('Revision 2 — the published artifact reproduces from source and Revision 1 is untouched', () => {
+  const path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json');
+  const onDisk = JSON.parse(readFileSync(path, 'utf8')) as any;
+  const rev1 = buildVerificationGate() as unknown as Record<string, unknown>;
+  assert.equal(onDisk.supersedes.digest, rev1.digest, 'waiver must cite the current Revision-1 digest');
+  const { digest: recorded, ...body } = onDisk;
+  assert.equal(digestOf(body), recorded, 'waiver digest must reproduce from its own body');
+
+  /* Revision 1 is still byte-identical to a fresh build: the waiver changed nothing in it. */
+  const rev1Path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json');
+  const rev1OnDisk = JSON.parse(readFileSync(rev1Path, 'utf8')) as any;
+  assert.equal(rev1OnDisk.digest, rev1.digest);
+  assert.equal(rev1OnDisk.revision, 1);
+  assert.equal(rev1OnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
 });

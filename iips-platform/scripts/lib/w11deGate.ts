@@ -885,6 +885,173 @@ export function digestOf(body: unknown): string {
 /** The audit sample the gate requires the verifier to re-derive independently (§5.3). */
 export const MINIMUM_AUDIT_SAMPLE_PERCENT = 20;
 
+/* ------------------------------------------------------------------ */
+/* REVISION 2 — the `HM-008` band-family waiver                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * `PA-W11-VER-01` **Revision 2**: a scoped, versioned waiver of the 8/8 band-family floor for `E-06`.
+ *
+ * ## Why a new revision and not an edit
+ *
+ * Revision 1 (`verification-gate.json`, digest `ee15b76e...`) is immutable. Its digest is a function of its
+ * own body, it is asserted against a fresh build in the regression tests, and historical gate runs cite it.
+ * Rewriting it in place would silently invalidate every prior audit. So Revision 2 is published as a
+ * **separate artifact with its own digest** that *cites* the Revision-1 digest as its parent. Revision 1 stays
+ * byte-identical; the waiver is additive.
+ *
+ * ## Why the waiver is needed
+ *
+ * `HM-008` (`gopMargin`) is 0 of 12. No archived Indian listed hotel filing prints a numeric USALI gross
+ * operating profit: the only string matches are IHCL contingent-rent lease boilerplate (no amount) and one
+ * qualitative, single-property EIH anecdote (FY2025-26 p.21, no figure). `gopMargin` is *undisclosed*, not
+ * *inapplicable* — so it stays `MISSING`, and the 8/8 floor is unreachable from admissible sources.
+ *
+ * ## What the waiver does NOT do
+ *
+ * - It does **not** populate `gopMargin`, substitute a proxy, or permit an estimate. `HM-008` must remain
+ *   `MISSING` with provenance for the waiver to apply at all.
+ * - It does **not** relax any other floor: 12 observations, 2 fiscal years, 2 business models, `>= 1` genuine
+ *   `NOT_APPLICABLE`, zero estimates, `>= 20 %` audit sample and exactly 100 % agreement all still hold.
+ * - It does **not** enter the gate. `verification-state.json` is untouched.
+ * - It applies **only** when `HM-008` is the SOLE unpopulated family. A second gap re-fails the floor.
+ */
+export const GATE_REVISION_2 = 2;
+export const GATE_REVISION_2_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev2-waiver.json`;
+
+/** The single band family Revision 2 may waive, and only for this engine. */
+export const REVISION_2_WAIVED_FAMILY = 'HM-008-gop';
+
+export interface Revision2Waiver {
+  readonly gateId: string;
+  readonly revision: number;
+  readonly supersedes: {
+    readonly revision: number;
+    readonly digest: string;
+    readonly relationship: string;
+  };
+  readonly scope: {
+    readonly engineId: string;
+    readonly waivedBandFamily: string;
+    readonly exemptsFloor: string;
+    readonly permittedFamilies: number;
+    readonly appliesOnlyWhen: readonly string[];
+    readonly prohibited: readonly string[];
+  };
+  readonly retainedFloors: ObservationFloor;
+  readonly empiricalBasis: readonly string[];
+  readonly ratification: {
+    readonly status: 'RATIFIED' | 'PROPOSED';
+    readonly ratifier: string;
+    readonly ratifiedAt: string;
+    readonly instrument: string;
+  };
+  readonly boundary: string;
+}
+
+const HOSPITALITY_FLOOR = (): ObservationFloor =>
+  OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.hospitality')!;
+
+export function buildRevision2Waiver(parentDigest: string): Revision2Waiver {
+  return {
+    gateId: GATE_ID,
+    revision: GATE_REVISION_2,
+    supersedes: {
+      revision: GATE_REVISION,
+      digest: parentDigest,
+      relationship:
+        'Additive supersession for ONE criterion only. Revision 1 remains the immutable specification and stays byte-identical in Git; this artifact cites it as parent and relaxes nothing else.',
+    },
+    scope: {
+      engineId: 'sector.hospitality',
+      waivedBandFamily: REVISION_2_WAIVED_FAMILY,
+      exemptsFloor: 'minimumBandFamiliesExercised (8 -> 7)',
+      permittedFamilies: 7,
+      appliesOnlyWhen: [
+        'HM-008 (gopMargin) is the SOLE unpopulated band family; any second gap re-fails the 8/8 floor.',
+        'HM-008 is recorded MISSING with source-scan provenance; it is never fabricated, proxied or estimated.',
+        'No archived filing in the observation set prints a numeric GOP or gopMargin.',
+        'At least one observation reports a genuine NOT_APPLICABLE (genuine === true) with a recorded basis.',
+      ],
+      prohibited: [
+        'Populating gopMargin from a proxy, an estimate, an interpolation or a filled-forward value.',
+        'Applying the waiver to any other band family, engine or sector.',
+        'Citing the waiver as evidence that gopMargin was reported.',
+        'Entering E-06 without a frozen dataset digest.',
+      ],
+    },
+    retainedFloors: HOSPITALITY_FLOOR(),
+    empiricalBasis: [
+      'All 12 sealed observations: gopMargin MISSING / NOT_REPORTED. 0 of 12 populated.',
+      'IHCL FY2024-25 p.129/p.171 and FY2025-26 p.209/p.295: "gross operating profits" appears only in contingent-rent lease accounting policy, with no amount.',
+      'EIH FY2025-26 p.21: "a nearly threefold increase in Gross Operating Profit (GOP)" — qualitative, single property, no figure and no series.',
+      'EIH FY2023-24/FY2024-25, Lemon Tree x3, Royal Orchid x2, Chalet FY2024-25: zero occurrences of the string.',
+      'gopMargin is undisclosed, not inapplicable: it is a standard hotel operating metric, defined for every issuer in the set. It therefore stays MISSING and is never NOT_APPLICABLE.',
+    ],
+    ratification: {
+      status: 'RATIFIED',
+      ratifier: 'Principal / Program Authority (Ramki) — W11-EV E-06 scope decision, 2026-12-12',
+      ratifiedAt: '2026-12-12',
+      instrument: 'Governance Specification — Revision-2 Gate Waiver for HM-008 (gopMargin) in Sector E-06 (Hospitality)',
+    },
+    boundary:
+      'Specification only. Creates no observation, freezes no dataset, enters no gate. verification-state.json is untouched and E-06 remains NOT ENTERED.',
+  };
+}
+
+/**
+ * Evaluate `E-06` under Revision 2.
+ *
+ * Revision-1 shortfalls are computed first and returned unchanged, so this never becomes a second opinion on
+ * the gate. The ONLY adjustment is the band-family shortfall, and only when the waiver's own conditions hold.
+ * Everything else — count, digest, evidence path, fiscal years, models, genuine NA, estimates, audit — is
+ * decided by `e06Shortfalls` exactly as before.
+ */
+export function e06Revision2(
+  floor: ObservationFloor | undefined,
+  observations: any,
+  parentDigest: string,
+): { shortfalls: string[]; waived: boolean; waiverProblems: string[] } {
+  const waiverProblems: string[] = [];
+  const base = e06Shortfalls('sector.hospitality', floor, observations);
+
+  /* The waiver may only remove the band-family shortfall, and only when HM-008 is the sole gap. */
+  const families = typeof observations?.bandFamiliesExercised === 'number' ? observations.bandFamiliesExercised : 0;
+  const missingFamilies: string[] = Array.isArray(observations?.missingBandFamilies) ? observations.missingBandFamilies : [];
+  const soleGapIsHm008 =
+    missingFamilies.length === 1 &&
+    missingFamilies[0] === REVISION_2_WAIVED_FAMILY &&
+    families === 7;
+
+  if (!soleGapIsHm008) {
+    waiverProblems.push(
+      `waiver not applicable: band families ${families}, missing [${missingFamilies.join(', ') || 'none declared'}]; Revision 2 permits 7/8 only when ${REVISION_2_WAIVED_FAMILY} is the sole unpopulated family`,
+    );
+  }
+
+  if (typeof parentDigest !== 'string' || !/^[0-9a-f]{64}$/.test(parentDigest)) {
+    waiverProblems.push('waiver not applicable: no Revision-1 parent digest supplied');
+  }
+
+  /* gopMargin must still be MISSING on every record — the waiver is permission to be silent, not to guess. */
+  const missingObs: any[] = Array.isArray(observations?.missingObservations) ? observations.missingObservations : [];
+  const gopMissing = missingObs.filter((entry) => entry?.field === 'gopMargin').length;
+  if (gopMissing < 1) {
+    waiverProblems.push('waiver not applicable: gopMargin is not recorded MISSING anywhere, so the waiver has no subject');
+  }
+  const gopPopulated = Number(observations?.gopMarginObservedCount ?? 0);
+  if (gopPopulated > 0) {
+    waiverProblems.push(`waiver forbidden: ${gopPopulated} observation(s) populate gopMargin; the waiver cannot coexist with a reported value`);
+  }
+
+  const waived = soleGapIsHm008 && waiverProblems.length === 0;
+  /* Filter ONLY the band-family shortfall. Every other Revision-1 problem is carried through untouched. */
+  const shortfalls = waived
+    ? base.filter((problem) => !/band families exercised; floor/.test(problem))
+    : base;
+  return { shortfalls, waived, waiverProblems };
+}
+
 /**
  * Emit the `notApplicableObservations[]` array the gate reads from a sealed record's own `decisions[]`.
  *

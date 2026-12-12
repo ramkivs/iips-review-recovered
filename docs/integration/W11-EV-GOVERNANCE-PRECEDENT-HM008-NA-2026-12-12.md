@@ -342,3 +342,94 @@ Criterion 5 (**≥ 1 genuine `NOT_APPLICABLE`**) is now **satisfiable from evide
 | 3 | Freeze dataset (pin set, SHA-256, digests), then enter `E-06` | **NOT DONE** — gated on 1b |
 
 **Only 1b stands between the dataset and the freeze.**
+
+---
+
+## 8. Revision-2 gate waiver for `HM-008` — published (2026-12-12)
+
+Ratified as a **new versioned artifact**, not an edit to Revision 1. Baseline `c54fb064`,
+calibration `3.0.0`.
+
+### 8.1 The immutability discipline
+
+| Artifact | Revision | Digest | State |
+| :-- | --: | :-- | :-- |
+| `verification-gate.json` | 1 | `ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908` | **IMMUTABLE — byte-identical** |
+| `verification-gate-rev2-waiver.json` | 2 | `b7d0ffa66b484bf12cec7de4f19c4182d7603fd519548d22bce298e5d7d85ca9` | **new, additive** |
+| `verification-state.json` | 1 | unchanged | **untouched — `realIssuerObservations 0`** |
+
+Revision 1 is not superseded in place. The Revision-2 artifact **cites the Revision-1
+digest as its parent**, so the two are bound without either being rewritten. The
+publishing script (`scripts/w11-de-gate-rev2.ts`) reproduces Revision 1 from source
+first and **refuses to publish** if the on-disk digest has drifted — a waiver hanging
+off a stale parent would be worse than no waiver.
+
+### 8.2 What the waiver permits, and what it forbids
+
+**Permits:** `7/8` band families for `E-06` **only**, and only when
+`HM-008-gop` is the **sole** unpopulated family.
+
+**Forbids:** populating `gopMargin` from any proxy, estimate, interpolation or
+filled-forward value; applying the waiver to any other family, engine or sector;
+citing it as evidence that GOP was reported; entering `E-06` without a frozen
+dataset digest.
+
+**Retained unchanged (not relaxed):** 12 observations · 2 fiscal years ·
+2 business models · ≥ 1 genuine `NOT_APPLICABLE` · 0 estimates · ≥ 20 % audit
+sample at exactly 100 % agreement · a non-empty `datasetDigest`.
+
+### 8.3 Live evaluation against the sealed set
+
+`scripts/w11-de-rev2-check.ts` reads the real 12 artifacts and evaluates both
+revisions. It writes nothing.
+
+```
+observations 12 · models owned, asset-light · band families 7/8 (missing HM-008-gop)
+genuine NOT_APPLICABLE 2 · gopMargin MISSING 12 of 12
+
+Revision 1 (immutable) — 2 shortfalls
+  - no dataset digest: the set is not frozen
+  - 7 band families exercised; floor 8
+
+Revision 2 (waiver) — 1 shortfall
+  - no dataset digest: the set is not frozen
+
+discipline: Rev-2 differs from Rev-1 ONLY on band-family  ... true
+            waived family is the declared one              ... true
+            Rev-2 cites Rev-1 as its parent                ... true
+            freeze floor still bites                       ... true
+```
+
+Revision 1 still fails; Revision 2 waives exactly one criterion and nothing else.
+**The `datasetDigest` floor is not waived** — the dataset remains unfrozen, so
+`E-06` is still `NOT ENTERED`.
+
+### 8.4 Test coverage
+
+9 new regression tests, each removing exactly one property so the waiver cannot
+silently widen:
+
+1. Revision 1 still fails 7/8 — the waiver has a subject.
+2. Revision 2 waives only band-family when `HM-008` is the sole gap.
+3. A second missing family re-fails.
+4. A missing family that is not `HM-008` is refused.
+5. A populated `gopMargin` forbids the waiver.
+6. No valid parent digest → refused.
+7. Eight separate floors (count, digest, years, models, estimates, audit sample,
+   audit agreement, genuine NA) each still fail under Revision 2.
+8. The artifact cites Revision 1 and carries its own reproducible digest.
+9. The published artifact reproduces from source **and Revision 1 is byte-identical
+   to a fresh build with the floor still 8**.
+
+### 8.5 Remaining pre-gate checklist
+
+| # | Condition | Status |
+| -: | :-- | :-- |
+| 1a | Genuine `NOT_APPLICABLE` handling | **DONE** — 2 emitted, criterion satisfied |
+| 1b | `HM-008` band-family waiver ratified | **DONE** — Revision 2 published, `b7d0ffa6…` |
+| 2 | ≥ 20 % independent verifier audit | **DONE** — 4/12 (33.3 %), 100 % |
+| 3 | **Freeze the dataset** (pin set, SHA-256, digests) → then enter `E-06` | **OUTSTANDING — the only remaining step** |
+
+**Nothing but the freeze now stands between the sealed set and `E-06` entry**, and
+the freeze itself requires explicit authorisation because it touches
+`verification-state.json`.
