@@ -12,24 +12,23 @@
     "redistribution": "NOT_AUTHORISED"
   },
   "counts": {
-    "documentsRegistered": 3,
-    "documentsRefused": 9,
+    "documentsRegistered": 5,
+    "documentsRefused": 7,
     "fiscalYears": 2,
-    "totalBytes": 30920100,
-    "totalMiB": 29.49
+    "totalBytes": 44017528,
+    "totalMiB": 41.98
   },
   "coverage": [
     {
       "fiscalYear": "FY2024-25",
       "periodEnd": "2025-03-31",
       "docTypesPresent": [
-        "ANNUAL_REPORT"
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION"
       ],
-      "inputsSupported": 7,
-      "inputsUnsupported": [
-        "revparGrowth"
-      ],
-      "contentConfirmed": 2,
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
       "coverageBasis": "CONTENT",
       "perField": [
         {
@@ -37,7 +36,8 @@
           "supported": true,
           "basis": "CONTENT_CONFIRMED",
           "documents": [
-            "ANNUAL_REPORT"
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
           ]
         },
         {
@@ -45,21 +45,25 @@
           "supported": true,
           "basis": "CONTENT_CONFIRMED",
           "documents": [
-            "ANNUAL_REPORT"
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
           ]
         },
         {
           "field": "revparGrowth",
-          "supported": false,
-          "basis": "NO_ACCEPTED_DOCUMENT",
-          "documents": []
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
         },
         {
           "field": "gopMargin",
           "supported": true,
           "basis": "KIND_LEVEL_ONLY",
           "documents": [
-            "ANNUAL_REPORT"
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
           ]
         },
         {
@@ -101,16 +105,12 @@
       "fiscalYear": "FY2025-26",
       "periodEnd": "2026-03-31",
       "docTypesPresent": [
+        "ANNUAL_REPORT",
         "INVESTOR_PRESENTATION",
         "RESULTS_RELEASE"
       ],
-      "inputsSupported": 4,
-      "inputsUnsupported": [
-        "ebitdaMargin",
-        "feeMix",
-        "debtEbitda",
-        "roic"
-      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
       "contentConfirmed": 3,
       "coverageBasis": "CONTENT",
       "perField": [
@@ -119,6 +119,7 @@
           "supported": true,
           "basis": "CONTENT_CONFIRMED",
           "documents": [
+            "ANNUAL_REPORT",
             "INVESTOR_PRESENTATION"
           ]
         },
@@ -127,6 +128,7 @@
           "supported": true,
           "basis": "CONTENT_CONFIRMED",
           "documents": [
+            "ANNUAL_REPORT",
             "INVESTOR_PRESENTATION"
           ]
         },
@@ -143,49 +145,58 @@
           "supported": true,
           "basis": "KIND_LEVEL_ONLY",
           "documents": [
+            "ANNUAL_REPORT",
             "INVESTOR_PRESENTATION"
           ]
         },
         {
           "field": "ebitdaMargin",
-          "supported": false,
-          "basis": "NO_ACCEPTED_DOCUMENT",
-          "documents": []
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
         },
         {
           "field": "feeMix",
-          "supported": false,
-          "basis": "NO_ACCEPTED_DOCUMENT",
-          "documents": []
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
         },
         {
           "field": "debtEbitda",
-          "supported": false,
-          "basis": "NO_ACCEPTED_DOCUMENT",
-          "documents": []
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
         },
         {
           "field": "roic",
-          "supported": false,
-          "basis": "NO_ACCEPTED_DOCUMENT",
-          "documents": []
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
         }
       ],
-      "largestDocumentBytes": 4717143
+      "largestDocumentBytes": 9882998
     }
   ],
   "coverageBasis": "CONTENT",
   "bundleCrossCheck": {
-    "digestsMatching": 3,
+    "digestsMatching": 5,
     "digestsDiffering": [],
     "byteCountsDiffering": [],
-    "slotsRecordedAbsentInBundle": 9,
+    "slotsRecordedAbsentInBundle": 7,
     "acquiredButNotInBundle": [],
     "bundleIssuer": "CHALET",
     "manifestRecordsInFile": 12,
     "manifestRecordsForIssuer": 12,
     "duplicateSlots": 0,
-    "slotsWithoutScreeningVerdict": 9
+    "slotsWithoutScreeningVerdict": 7
   },
   "documents": [
     {
@@ -200,6 +211,34 @@
       "provenance": "ISSUER_PRIMARY",
       "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
       "locator": "ANNUAL_REPORT for FY2024-25, saved as Chalet-Hotels-Annual-Report-FY2024-25.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:CHALET/FY2024-25/INVESTOR_PRESENTATION/CorporatePresentation27052025.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "bbd4eb14134552377b6e3ecb8624f8164a580aa1680f603699e39693e9600c9c",
+      "bytes": 3214430,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2024-25, saved as CorporatePresentation27052025.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:CHALET/FY2025-26/ANNUAL_REPORT/ChaletHotelsLimitedAnnualReportFY2026.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c",
+      "bytes": 9882998,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2025-26, saved as ChaletHotelsLimitedAnnualReportFY2026.pdf",
       "isPdf": true
     },
     {
@@ -263,20 +302,10 @@
       "detail": "the document-kind folder holds no file"
     },
     {
-      "path": "CHALET/FY2024-25/INVESTOR_PRESENTATION",
-      "code": "DOC_FOLDER_EMPTY",
-      "detail": "the document-kind folder holds no file"
-    },
-    {
       "path": "CHALET/FY2024-25/RESULTS_RELEASE",
-      "code": "DOC_FOLDER_EMPTY",
-      "detail": "the document-kind folder holds no file"
-    },
-    {
-      "path": "CHALET/FY2025-26/ANNUAL_REPORT",
       "code": "DOC_FOLDER_EMPTY",
       "detail": "the document-kind folder holds no file"
     }
   ],
-  "registerDigest": "5ddf01f06e0e707fb1665deb5cd5cac823270760994c4c7a717a0eca3164bf36"
+  "registerDigest": "2ccc2ac621a6f9b2ba4c4a1563d7f6b72b9d9354f9d8b375add2f51fd64cf5de"
 }
