@@ -28,6 +28,7 @@ import {
   buildPortfolioValuationView,
   computeHoldingKeys,
   isAuthoritativeExchangeSource,
+  resolveExchangeLadder,
   type PortfolioValuationViewRowInput,
 } from './portfolioValuationView';
 import {
@@ -154,11 +155,16 @@ function readersFor(behaviourOf: (securityId: string) => Behaviour): RevisionCov
 }
 
 function governed(segment: 'NSE_EQ' | 'BSE_EQ' = 'NSE_EQ'): PortfolioValuationViewRowInput['exchange'] {
-  return { exchangeSegment: segment, governed: true };
+  return { governedSegment: segment };
 }
 
 function unresolvedExchange(): PortfolioValuationViewRowInput['exchange'] {
-  return { exchangeSegment: null, governed: false };
+  return { governedSegment: null };
+}
+
+/** Rung 2: no governed listing, but the stored broker row names an exchange. */
+function storedRow(segment: 'NSE_EQ' | 'BSE_EQ' = 'NSE_EQ'): PortfolioValuationViewRowInput['exchange'] {
+  return { governedSegment: null, storedRowSegment: segment };
 }
 
 async function buildView(
@@ -214,43 +220,41 @@ describe('portfolio valuation view — envelope shape and the exchange vocabular
     expect(total).toBe(view.view.rows.length);
     expect(view.view.rowsByExchangeSource).toEqual([
       { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 2, valued: 2 },
+      // Present with zero rows: the aggregate reports every vocabulary member, so a reader
+      // can see that rung 2 was available and NOT used.
+      { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
       { exchangeSource: 'UNRESOLVED', authoritative: false, rows: 1, valued: 0 },
     ]);
     expect(isAuthoritativeExchangeSource('GOVERNED_LISTING')).toBe(true);
+    expect(isAuthoritativeExchangeSource('STORED_HOLDING_ROW')).toBe(false);
     expect(isAuthoritativeExchangeSource('UNRESOLVED')).toBe(false);
   });
 
-  it('declares the rung-2 branch as not implemented rather than defaulting it', async () => {
+  it('declares the three-rung ladder and still omits weights (DUV-12 open)', async () => {
     const { view } = await buildView([position()], readersFor(() => 'GOOD'));
     expect(view.ok).toBe(true);
     if (!view.ok) return;
-    expect(view.view.exchangeLadder).toBe('RUNG_1_AND_UNRESOLVED_ONLY_DUV_2_UNDECIDED');
-    // The vocabulary itself does not contain rung 2 while DUV-2 is open.
-    expect(EXCHANGE_SOURCES).not.toContain('STORED_HOLDING_ROW');
+    expect(view.view.exchangeLadder).toBe('GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED');
+    expect(EXCHANGE_SOURCES).toEqual(['GOVERNED_LISTING', 'STORED_HOLDING_ROW', 'UNRESOLVED']);
     expect(view.view.weights).toBe('NOT_EMITTED_DUV_12_UNDECIDED');
     // No weight field exists at all — absent, not stubbed.
     expect(JSON.stringify(view.view.rows)).not.toContain('observedShareOfValuedPct');
   });
 
-  it('refuses an incoherent exchange resolution instead of defaulting a segment', async () => {
+  it('refuses an incoherent governed segment instead of defaulting one', async () => {
     const outcome = await measurePositionValuation(CAPTURE, [position()], readersFor(() => 'GOOD'));
     expect(outcome.ok).toBe(true);
     if (!outcome.ok) return;
     const entry = outcome.report.positions[0]!;
 
-    // Claims a governed resolution but supplies no segment.
-    const noSegment = buildPortfolioValuationView(outcome.report, [
-      { valuation: entry, exchange: { exchangeSegment: null, governed: true } },
+    // A governed segment must be one of the two valid values, or null. Anything else fails
+    // closed rather than being quoted.
+    const bogus = buildPortfolioValuationView(outcome.report, [
+      { valuation: entry, exchange: { governedSegment: 'NSE_FO' as never } },
     ]);
-    expect(noSegment.ok).toBe(false);
-    if (noSegment.ok) return;
-    expect(noSegment.code).toBe('INCOHERENT_EXCHANGE_RESOLUTION');
-
-    // Claims no governed resolution but supplies a segment.
-    const straySegment = buildPortfolioValuationView(outcome.report, [
-      { valuation: entry, exchange: { exchangeSegment: 'NSE_EQ', governed: false } },
-    ]);
-    expect(straySegment.ok).toBe(false);
+    expect(bogus.ok).toBe(false);
+    if (bogus.ok) return;
+    expect(bogus.code).toBe('INCOHERENT_EXCHANGE_RESOLUTION');
 
     // Row count must match the engine's, in order.
     const shortRows = buildPortfolioValuationView(outcome.report, []);
@@ -745,5 +749,141 @@ describe('portfolio valuation view — B9a at the envelope level and DUV-13 reco
     expect(view.view.totals.partialMarker).toBe('PARTIAL');
     expect(view.view.totals.unvaluedActive).toBe(1);
     expect(view.view.totals.valued).toBe(1);
+  });
+});
+
+/* ------------------------------------------------------------------------------------- *
+ * U4b — rung 2 and the five containment requirements (DUV-2 decided)
+ * ------------------------------------------------------------------------------------- */
+
+describe('U4b — rung 2 is available, labelled, and contained (C1-C5)', () => {
+  it('C1/C5: a stored-row segment is used ONLY through the ladder, and is labelled on the row', async () => {
+    // No governed listing; the stored broker row names NSE.
+    const { view } = await buildView([position()], readersFor(() => 'GOOD'), () => ({
+      exchange: storedRow('NSE_EQ'),
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    const row = view.view.rows[0]!;
+    // The row is still valued — rung 2 is what makes the screen useful today.
+    expect(row.valuation.status).toBe('VALUED');
+    // And the source is explicit, non-authoritative, and counted.
+    expect(row.identity.exchangeSource).toBe('STORED_HOLDING_ROW');
+    expect(row.identity.exchangeSourceAuthoritative).toBe(false);
+    expect(row.identity.exchangeSegment).toBe('NSE_EQ');
+    expect(view.view.rowsByExchangeSource).toContainEqual({
+      exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 1, valued: 1,
+    });
+  });
+
+  it('rung 1 wins over rung 2 — rung 2 is never even consulted', () => {
+    // Both supplied, and they DISAGREE. The governed answer must win unconditionally.
+    const resolution = resolveExchangeLadder({ governedSegment: 'BSE_EQ', storedRowSegment: 'NSE_EQ' });
+    expect(resolution.exchangeSource).toBe('GOVERNED_LISTING');
+    expect(resolution.exchangeSegment).toBe('BSE_EQ');
+  });
+
+  it('C3: a stored-row segment carries no authoritative marker anywhere in the envelope', async () => {
+    /**
+     * C3 forbids consuming a rung-2 segment as governed identity evidence. The envelope is the
+     * boundary at which that must already be visible: a consumer reading the JSON must be able
+     * to tell, without domain knowledge, that this row's segment is not authoritative.
+     */
+    const { view } = await buildView([position()], readersFor(() => 'GOOD'), () => ({
+      exchange: storedRow('BSE_EQ'),
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    const serialized = JSON.stringify(view.view.rows);
+    // The label travels with the row; it cannot be lost in serialisation.
+    expect(serialized).toContain('"exchangeSource":"STORED_HOLDING_ROW"');
+    expect(serialized).toContain('"exchangeSourceAuthoritative":false');
+    // And no authoritative flag is true for this row.
+    for (const row of view.view.rows) {
+      if (row.identity.exchangeSource !== 'GOVERNED_LISTING') {
+        expect(row.identity.exchangeSourceAuthoritative).toBe(false);
+      }
+    }
+  });
+
+  it('C4: a rung-2 valuation is not evidence for any acceptance gate', async () => {
+    /**
+     * C4 says a valuation produced from a stored-row exchange is not evidence for W06, W12,
+     * W13 or W20. The enforceable part is that the envelope says so: the ladder marker and the
+     * aggregate make the population separable, so no gate can consume a mixed population
+     * without noticing.
+     */
+    const { view } = await buildView([position()], readersFor(() => 'GOOD'), () => ({
+      exchange: storedRow(),
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    const storedRowPopulation = view.view.rowsByExchangeSource.find(
+      (entry) => entry.exchangeSource === 'STORED_HOLDING_ROW',
+    )!;
+    // The population is countable and separable from the authoritative one.
+    expect(storedRowPopulation.rows).toBe(1);
+    expect(storedRowPopulation.authoritative).toBe(false);
+    // The authoritative population is empty, so this read produced zero governed evidence.
+    const governedPopulation = view.view.rowsByExchangeSource.find(
+      (entry) => entry.exchangeSource === 'GOVERNED_LISTING',
+    )!;
+    expect(governedPopulation.rows).toBe(0);
+  });
+
+  it('C2: the ladder lives in the view and does not alter W13 identity resolution', async () => {
+    /**
+     * C2 forbids rung 2 from modifying W13 identity resolution. The enforceable assertion is
+     * that the ENGINE's outcome is identical whether or not a stored-row segment is available:
+     * the ladder changes the label and the segment used for the quote, never the engine's
+     * classification of the identity.
+     */
+    const withStored = await buildView([position()], readersFor(() => 'GOOD'), () => ({ exchange: storedRow() }));
+    const unresolved = await buildView([position()], readersFor(() => 'GOOD'), () => ({ exchange: unresolvedExchange() }));
+    expect(withStored.view.ok && unresolved.view.ok).toBe(true);
+    if (!withStored.view.ok || !unresolved.view.ok) return;
+
+    // Same engine status, same observed value: the ladder did not reclassify anything.
+    expect(withStored.view.view.rows[0]!.valuation.status).toBe('VALUED');
+    expect(unresolved.view.view.rows[0]!.valuation.status).toBe('VALUED');
+    expect(withStored.view.view.rows[0]!.valuation.observedMarketValue)
+      .toBe(unresolved.view.view.rows[0]!.valuation.observedMarketValue);
+    // Only the source differs.
+    expect(withStored.view.view.rows[0]!.identity.exchangeSource).toBe('STORED_HOLDING_ROW');
+    expect(unresolved.view.view.rows[0]!.identity.exchangeSource).toBe('UNRESOLVED');
+  });
+
+  it('falls through to UNRESOLVED when neither rung supplies a segment', async () => {
+    const resolution = resolveExchangeLadder({ governedSegment: null, storedRowSegment: null });
+    expect(resolution.exchangeSource).toBe('UNRESOLVED');
+    expect(resolution.exchangeSegment).toBeNull();
+  });
+
+  it('reports all three rungs in the aggregate, summing to the row count', async () => {
+    const positions = [
+      position({ rowId: 'governed' }),
+      position({ rowId: 'stored', securityId: OTHER_SECURITY }),
+      position({ rowId: 'unresolved', securityId: THIRD_SECURITY }),
+    ];
+    const { view } = await buildView(positions, readersFor(() => 'GOOD'), (_entry, index) => ({
+      exchange: index === 0 ? governed() : index === 1 ? storedRow() : unresolvedExchange(),
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    expect(view.view.rows.map((row) => row.identity.exchangeSource)).toEqual([
+      'GOVERNED_LISTING',
+      'STORED_HOLDING_ROW',
+      'UNRESOLVED',
+    ]);
+    const total = view.view.rowsByExchangeSource.reduce((sum, entry) => sum + entry.rows, 0);
+    expect(total).toBe(view.view.rows.length);
+    // Exactly one authoritative bucket, and it holds exactly the governed rows.
+    expect(view.view.rowsByExchangeSource.filter((entry) => entry.authoritative)).toEqual([
+      { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 1, valued: 1 },
+    ]);
   });
 });

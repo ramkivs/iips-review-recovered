@@ -53,18 +53,31 @@ import type {
 export const PORTFOLIO_VALUATION_VIEW_SCHEMA = 'iips.portfolio-valuation-view/v1';
 
 /**
- * Where a row's `exchangeSegment` came from (design §5.2).
+ * Where a row's `exchangeSegment` came from (design §5.2, `DUV-2` decided 2026-12-11).
  *
- * Rung 2 (`STORED_HOLDING_ROW`) is intentionally absent from this union for increment 1: the
- * type makes the undecided branch unrepresentable, so no code path can produce it by accident
- * while `DUV-2` is open.
+ * Rung 2 (`STORED_HOLDING_ROW`) is a PRESENTATION-ONLY concession: it is what makes the screen
+ * useful today, and it is the only source that is not a governed listing resolution. It is
+ * labelled on every row it applies to, counted in `rowsByExchangeSource`, and disclosed.
+ *
+ * Containment (§5.2.1 C1-C5) is enforced by the type plus five tests, not by omission.
  */
-export type ExchangeSource = 'GOVERNED_LISTING' | 'UNRESOLVED';
+export type ExchangeSource = 'GOVERNED_LISTING' | 'STORED_HOLDING_ROW' | 'UNRESOLVED';
 
-/** The `exchangeSource` vocabulary, in reporting order. Rung 2 is not in it yet. */
-export const EXCHANGE_SOURCES: readonly ExchangeSource[] = ['GOVERNED_LISTING', 'UNRESOLVED'];
+/** The `exchangeSource` vocabulary, in reporting order: authoritative first. */
+export const EXCHANGE_SOURCES: readonly ExchangeSource[] = [
+  'GOVERNED_LISTING',
+  'STORED_HOLDING_ROW',
+  'UNRESOLVED',
+];
 
-/** Authoritative only for a governed listing resolution. */
+/**
+ * C1-C4 in one place: only a governed listing resolution is authoritative.
+ *
+ * `isAuthoritativeExchangeSource` is the single predicate every consumer must use. A rung-2
+ * segment may never be treated as governed identity evidence (C3), may never influence W06,
+ * W12, W13 or W20 acceptance (C4), and may not modify W13 identity resolution (C2) - all three
+ * are consequences of this returning `false`.
+ */
 const AUTHORITATIVE_EXCHANGE_SOURCES: ReadonlySet<ExchangeSource> = new Set<ExchangeSource>(['GOVERNED_LISTING']);
 
 export function isAuthoritativeExchangeSource(source: ExchangeSource): boolean {
@@ -119,12 +132,22 @@ export interface StaleObservationView {
   readonly includedInObservedTotals: false;
 }
 
-/** What the caller knows about one holding's governed exchange resolution. */
+/**
+ * What the caller knows about one holding's exchange resolution.
+ *
+ * The ladder is applied HERE, in the view, so a caller cannot accidentally supply a rung-2
+ * segment and have it treated as governed. The caller states the two facts it has; the view
+ * decides the rung and the label.
+ */
 export interface HoldingExchangeResolution {
-  /** The governed segment, when a governed listing resolution produced one. */
-  readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
-  /** Whether that segment came from a governed listing resolution. */
-  readonly governed: boolean;
+  /** The segment from a GOVERNED listing resolution, when one produced a segment. */
+  readonly governedSegment: 'NSE_EQ' | 'BSE_EQ' | null;
+  /**
+   * The segment implied by the STORED holding row's `exchange` field (`'NSE' | 'BSE'`), when
+   * the row carries one. Used ONLY when `governedSegment` is null - rung 2 never overrides
+   * rung 1, and it is never authoritative.
+   */
+  readonly storedRowSegment?: 'NSE_EQ' | 'BSE_EQ' | null;
 }
 
 /**
@@ -250,8 +273,8 @@ export interface PortfolioValuationView {
   readonly rows: readonly PortfolioValuationRowView[];
   /** `DUV-12` governs weights; they are absent, not stubbed. */
   readonly weights: 'NOT_EMITTED_DUV_12_UNDECIDED';
-  /** `DUV-2` governs rung 2; it is not implemented, not forgotten. */
-  readonly exchangeLadder: 'RUNG_1_AND_UNRESOLVED_ONLY_DUV_2_UNDECIDED';
+  /** `DUV-2` decided: the three-rung ladder is implemented and labelled. */
+  readonly exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED';
   /**
    * Disagreements between the engine's classification and the boundary's own account.
    *
@@ -323,7 +346,7 @@ function canonicalHoldingSerialisation(input: PortfolioValuationViewRowInput, re
     `companyId=${input.companyId ?? ''}`,
     `isin=${input.isin ?? ''}`,
     `securityId=${input.securityId ?? ''}`,
-    `exchangeSegment=${input.exchange.exchangeSegment ?? ''}`,
+    `exchangeSegment=${resolveExchangeLadder(input.exchange).exchangeSegment ?? ''}`,
     `exchangeSource=${exchangeSourceFor(input)}`,
     `sourceBroker=${input.sourceBroker ?? ''}`,
     `lineageDigest=${input.lineageDigest ?? ''}`,
@@ -373,10 +396,30 @@ export function computeHoldingKeys(
  * Dimension derivation (Appendix C)
  * ------------------------------------------------------------------------------------- */
 
+/**
+ * Applies the `DUV-2` ladder. Rung 1 wins unconditionally; rung 2 is consulted only when
+ * rung 1 produced nothing; `UNRESOLVED` when neither did.
+ *
+ * `exchangeSegmentFor` returns the segment the row should be quoted with, which is `null`
+ * exactly for `UNRESOLVED` — so an unresolved row cannot carry a segment and a resolved row
+ * cannot lack one.
+ */
+export function resolveExchangeLadder(input: HoldingExchangeResolution): {
+  readonly exchangeSource: ExchangeSource;
+  readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
+} {
+  if (input.governedSegment !== null) {
+    // Rung 1: the only authoritative source. Rung 2 is never even consulted.
+    return { exchangeSource: 'GOVERNED_LISTING', exchangeSegment: input.governedSegment };
+  }
+  if (input.storedRowSegment !== null && input.storedRowSegment !== undefined) {
+    return { exchangeSource: 'STORED_HOLDING_ROW', exchangeSegment: input.storedRowSegment };
+  }
+  return { exchangeSource: 'UNRESOLVED', exchangeSegment: null };
+}
+
 function exchangeSourceFor(input: PortfolioValuationViewRowInput): ExchangeSource {
-  return input.exchange.governed && input.exchange.exchangeSegment !== null
-    ? 'GOVERNED_LISTING'
-    : 'UNRESOLVED';
+  return resolveExchangeLadder(input.exchange).exchangeSource;
 }
 
 /**
@@ -563,18 +606,23 @@ export function buildPortfolioValuationView(
         message: `view input ${index} does not carry the engine's position ${index}; order must be preserved.`,
       };
     }
+    // The ladder is total over its inputs, so the only incoherence is a CALLER claiming a
+    // governed segment that is not one of the two valid values. Failing closed here keeps a
+    // malformed segment from being quoted.
     if (
-      (input.exchange.governed && input.exchange.exchangeSegment === null) ||
-      (!input.exchange.governed && input.exchange.exchangeSegment !== null)
+      input.exchange.governedSegment !== null &&
+      input.exchange.governedSegment !== 'NSE_EQ' &&
+      input.exchange.governedSegment !== 'BSE_EQ'
     ) {
       return {
         ok: false,
         code: 'INCOHERENT_EXCHANGE_RESOLUTION',
-        message: `row ${index}: a governed resolution must carry a segment and a non-governed one must not.`,
+        message: `row ${index}: a governed segment must be NSE_EQ or BSE_EQ, or null.`,
       };
     }
 
-    const exchangeSource = exchangeSourceFor(input);
+    const ladder = resolveExchangeLadder(input.exchange);
+    const exchangeSource = ladder.exchangeSource;
     // The boundary's own account wins for EXECUTION; the engine's status is never overwritten.
     const dimensions = dimensionsFromBoundaryEntry(input.boundaryEntry) ?? deriveDimensions(entry);
 
@@ -614,7 +662,7 @@ export function buildPortfolioValuationView(
       },
       identity: {
         securityId: entry.securityId,
-        exchangeSegment: input.exchange.exchangeSegment,
+        exchangeSegment: ladder.exchangeSegment,
         exchangeSource,
         exchangeSourceAuthoritative: isAuthoritativeExchangeSource(exchangeSource),
       },
@@ -657,7 +705,7 @@ export function buildPortfolioValuationView(
       rowsByExchangeSource,
       rows,
       weights: 'NOT_EMITTED_DUV_12_UNDECIDED',
-      exchangeLadder: 'RUNG_1_AND_UNRESOLVED_ONLY_DUV_2_UNDECIDED',
+      exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
       consistencyErrors,
       openMethodologyDecisions: report.openMethodologyDecisions,
     },

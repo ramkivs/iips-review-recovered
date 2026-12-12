@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R6 (2026-12-11)** — reader lifecycle pinned; **`P2-2` DECIDED and enforced** (`6d2addb2`). U5 `05f83b47`. See §9.7. |
+| **Revision** | **R8 (2026-12-11)** — `DUV-2`, `DUV-3`, `DUV-11` decided and **applied**; **U4b, U6 complete**, **U7 prepared**. See §10 (decisions) and §11 (evidence). |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -594,3 +594,138 @@ Because the engine's status is never overwritten, **enforcing the invariant and 
 | **P2-2** | **RESOLVED — decided and enforced.** No longer blocks U6 |
 
 **Remaining:** U4b rung 2 (`DUV-2`), U6 route (`DUV-3`, `DUV-11`), U7 Phase 4 prep. `P2-2` is closed, so U6 now has one fewer dependency.
+
+---
+
+## 10. Owner decisions (2026-12-11) — R7
+
+All three blocking decisions are now recorded. Each is applied in code and in test; none was inferred.
+
+### 10.1 `DUV-2` — exchange identity: **governed first, stored row as labelled fallback**
+
+**Decision.** Accept the governed-first ladder. `STORED_HOLDING_ROW` is available as a fallback for deriving `exchangeSegment`, **clearly labelled and non-authoritative**. All five containment requirements (C1–C5) are preserved, and the source is explicit in the output.
+
+| Rung | Source | `exchangeSource` | Authoritative |
+|---|---|---|---|
+| 1 | `resolveIdentity` → `listingId` → `listingParts().exchange` | `GOVERNED_LISTING` | **yes** |
+| 2 | the stored holding row (`holding.exchange`) | `STORED_HOLDING_ROW` | **no** |
+| 3 | neither | `UNRESOLVED` | no |
+
+Applied in U4b. The `ExchangeSource` union now contains rung 2, so the containment is enforced by type plus the C1–C5 tests rather than by omission — the design's own withdrawal trigger ("if any of C1–C5 cannot be enforced by test, rung 2 must be withdrawn") is now answered by five tests.
+
+### 10.2 `DUV-3` — HTTP method: **`POST`**
+
+**Decision.** `POST` for the portfolio valuation read, because it triggers market-data consumption and can spend vendor budget. Matches the existing precedent (`POST /api/dhan/quotes`; `GET /api/dhan/freshness`).
+
+Applied in U6. `GET`/`PUT`/`DELETE` answer `405` with `Allow: POST`.
+
+### 10.3 `DUV-11` — default portfolio: **the existing owner-context mechanism**
+
+**Decision.** Resolve the active portfolio through the **established owner context**, not a new selection system.
+
+Verified against the implementation — and the finding is worth stating exactly, because "existing mechanism" is ambiguous:
+
+| Question | Verified answer |
+|---|---|
+| Is there a server-side owner context? | **Yes** — `ownerContextFromBinding` / `isOwnerContextEstablished` (`sources.ts:245-259`) |
+| Does the server hold an "active portfolio" id? | **No.** There is no such field anywhere |
+| How does the app select a portfolio today? | **The browser** lists via `GET /api/user-portfolios` and picks one. `BrokerImportCommit.tsx:92` and `PersonalPortfolio.tsx` both do this |
+| Is there a stored default preference? | **No** |
+| Precedent for "most recently updated" | **Yes** — `G2PortfolioSummary.lastUpdated` exists and is ordered-able |
+
+**Interpretation applied.** The owner context establishes *whose* portfolios may be read; it does not name one. So the route resolves the active portfolio from the owner-scoped list using `lastUpdated` descending, with `portfolioId` as a deterministic tie-break. That is the existing mechanism (owner-scoped list) plus one ordering rule — **not** a new selection system, and not a stored preference. The logic lives in `portfolioValuationSelection.ts` as a pure function so it is testable without IPC, and it returns `null` rather than guessing when the list is empty or ambiguous.
+
+`POST` accepts an optional `portfolioId`; when omitted the server resolves the default. A caller-supplied id is always honoured, so the screen's existing selector is not overridden.
+
+---
+
+## 11. Implementation record — U4b, U6, U7 (2026-12-11)
+
+### 11.1 What was completed in this slice
+
+| Unit | Deliverable | Evidence |
+|---|---|---|
+| **U4b** | Rung 2 in `portfolioValuationView.ts` | `resolveExchangeLadder`, three-member `ExchangeSource`, `rowsByExchangeSource` reporting all three rungs. **29/29** in `portfolioValuationView.test.ts` (was 22) |
+| **U6** | `portfolioValuationSelection.ts` (**new**, pure) | `selectDefaultPortfolio` / `resolveRequestedPortfolio`; **12/12** in `portfolioValuationSelection.test.ts` |
+| **U6** | `portfolioValuationTransport.ts` (**new**) | Handler + route contract; **15/15** in `portfolioValuationTransport.test.ts` |
+| **U6** | Route registration in `server/executive-transport.ts` | One mount at `/api/investment/valuation`, matched before the coverage siblings; other verbs fall to the handler's `405` |
+| **U7** | Phase 4 procedure + results template | `docs/snapshot-to-live-runbooks/19-PHASE-4-VALUATION-READ-PROCEDURE-2026-12-11.md` |
+
+`positionValuation.ts` was not touched: sha256 remains `d8fbe784…38aec63`, re-verified after the
+slice. No `consumeQuotes`, D01, W20, W06, W12 or W13 file changed.
+
+### 11.2 Route contract as implemented
+
+Precondition order, strictly enforced and each stage tested:
+
+`verb gate (405)` → `owner context (503)` → `body (400)` → `portfolio source present (503)` →
+`owner-scoped list (503)` → `selection (409)` → `portfolio read (503)` → `engine (422)` →
+`view (500)` → `200`.
+
+Tested guarantees:
+
+| Guarantee | Test |
+|---|---|
+| `GET`/`PUT`/`DELETE` → `405` with `Allow: POST`, **and no list, no read, no reader construction** | 2 tests, one of which counts all three side effects at 0 |
+| `no-store` on every response | 1 test |
+| Owner failure precedes any read | counter on `listPortfolios` stays 0 |
+| No portfolio → `409 NO_PORTFOLIOS`, body contains no `"rows":[]` | 1 test |
+| Malformed body → `400`, reader never constructed | 1 test |
+| Requested id honoured and reported as `REQUESTED` | 1 test |
+| Requested id not on this binding → `409`, never read | 1 test |
+| Rung-2 segment reaches the engine **and** stays `STORED_HOLDING_ROW` / non-authoritative | 1 test |
+| No token, `127.0.0.1:`, UUIDv4, `traceId`, `correlationId` or `Authorization` in the body | 1 test |
+| The four A16 counters are four distinct fields; no single `calls` field | 1 test |
+
+### 11.3 Mutation checks (U6)
+
+Each mutation was applied, the tests run, and the file restored byte-identically (`diff -q`
+confirmed against a pre-mutation copy).
+
+| Mutation | Result |
+|---|---|
+| Verb gate disabled (`if (false)`) | **2 fail** |
+| `no-store` → `max-age=60` | **1 fail** |
+| Rung 2 relabelled as governed before the ladder sees it | **1 fail** |
+| Empty list no longer refused | **2 fail** |
+| Tie-break removed (`return 0`) | **1 fail** |
+| Owner precondition disabled | **1 fail** |
+
+Six mutations, six caught. No mutation was caught by a test that would also pass without the
+behaviour it claims to check.
+
+### 11.4 One field renamed for a real reason
+
+The portfolio read supplies a broker **exchange** (`'NSE'|'BSE'`, the shape `G2HoldingView` actually
+carries), not a segment. The first draft accepted a segment, which would have made a
+already-mapped `'NSE_EQ'` fail `storedRowSegmentFor` and silently fall to `UNRESOLVED` — the
+rung-2 test caught exactly that on its first run. The field is now `storedRowExchange` and the
+mapping happens once, in `storedRowSegmentFor`. A segment can therefore never be mapped twice or
+guessed.
+
+### 11.5 Regression evidence
+
+| Check | Result |
+|---|---|
+| `server/investment/` suite | **753 passed / 53 files** |
+| Full suite (`npx vitest run`, all of `frontend/`) | **3955 passed, 1 skipped** / 264 files passed, 1 skipped |
+| `tsc -p tsconfig.investment-server.json` | 2 pre-existing errors only (`g10JsFreeCoverage.test.ts:87`, `iidInvestmentCoverageTransport.test.ts:30`); **0 new** |
+| `tsc -p tsconfig.replay-server.json` | clean |
+| `npm run verify:browser-bundle` | **passed** (4 files scanned) |
+| `positionValuation.ts` sha256 | `d8fbe784…38aec63` — unchanged |
+
+### 11.6 Remaining dependencies and next step
+
+| Item | State |
+|---|---|
+| **U7 Phase 4 measurement *execution*** | Prepared, **not run**. Running it is an owner action and a spend event; it is not authorized by this increment. **Q3 stays open until the owner files the note.** |
+| **`DUV-12` (weights)** | **Still open.** The weights field is **absent**, not stubbed. Nothing in U6 or U7 measures or displays weights. |
+| **`DUV-13`** | Still open; not on this increment's critical path. |
+| 35-vs-37 refusal discrepancy (Q1) | **Unresolved and left unresolved.** §0 of the procedure repeats this so an operator cannot mistake a run for a resolution. |
+| Browser consumption of the route | **Not implemented.** The route exists and is tested; the screen wiring is outside this increment. The procedure uses `curl` deliberately, so no unshipped UI is a prerequisite for a measurement run. |
+
+**Next roadmap step:** U7 execution is owner-gated, so the next engineer-actionable step is the
+**screen wiring** (browser consumption of `POST /api/investment/valuation`) — which needs its own
+owner decision on whether weights (`DUV-12`) ship with it or after it. No further unit in the
+current plan is unblocked without an owner decision.
+
