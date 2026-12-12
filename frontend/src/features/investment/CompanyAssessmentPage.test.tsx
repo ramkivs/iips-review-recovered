@@ -255,6 +255,15 @@ describe('the view shows what qualifies an assessment', () => {
     expect(screen.getByText(/SYNTHETIC_REFERENCE/)).toBeInTheDocument();
   });
 
+  it('labels quote-backed runs as personal, non-production, and separate from saved history', async () => {
+    const quoteBacked = JSON.parse(JSON.stringify(ENVELOPE)) as { assessment: { valuation: { runLabel?: string } } };
+    quoteBacked.assessment.valuation.runLabel = 'PERSONAL_QUOTE_BACKED_NON_PRODUCTION';
+    stubFetch(() => new Response(JSON.stringify(quoteBacked), { status: 200 }));
+    renderPage();
+    expect(await screen.findByTestId('personal-quote-valuation-label')).toHaveTextContent('not trading authorization');
+    expect(screen.getByTestId('personal-quote-valuation-label')).toHaveTextContent('does not fetch or recalculate a quote');
+  });
+
   it('shows every missing value with its reason, and every withheld method with its reason', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
     renderPage();

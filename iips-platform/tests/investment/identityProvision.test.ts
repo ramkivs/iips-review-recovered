@@ -117,6 +117,38 @@ function preflightReport(extra: readonly string[] = []): ProvisionReport {
 }
 
 describe('IID Stage 2 — the admitted bundles are the authoritative identity source data', () => {
+  test('reads and republishes a valid corporate-action coverage attestation instead of treating it as unread data', () => {
+    const sourceDir = mkdtempSync(join(tmpdir(), 'iid-stage2-coverage-source-'));
+    try {
+      copySource(ADMITTED_SOURCES[0]!, sourceDir);
+      const roster = JSON.parse(readFileSync(join(sourceDir, IDENTITY_FILE_NAMES.roster), 'utf8')) as {
+        issuers: { issuerId: string }[];
+        securities: { issuerId: string; securityId: string; instrumentType: string }[];
+      };
+      const issuerId = roster.issuers[0]!.issuerId;
+      const securityId = roster.securities.find((entry) => entry.issuerId === issuerId && entry.instrumentType === 'EQUITY')!.securityId;
+      const actionTablePath = join(sourceDir, IDENTITY_FILE_NAMES.corporateActions);
+      const actionTable = JSON.parse(readFileSync(actionTablePath, 'utf8')) as Record<string, unknown>;
+      actionTable.coverage = [{
+        issuerId, securityId, coveredFrom: '1900-01-01', coveredThrough: '2026-11-13',
+        checkedAt: '2026-11-14T00:00:00.000Z', sourceRef: 'synthetic-test-attestation', status: 'COMPLETE',
+      }];
+      writeFileSync(actionTablePath, JSON.stringify(actionTable, null, 2), 'utf8');
+
+      const loaded = readIdentitySourceSet(sourceDir);
+      assert.equal(loaded.ok, true, JSON.stringify(loaded.ok ? [] : loaded.refusals));
+      if (!loaded.ok) return;
+      assert.equal(loaded.set.coverage.length, 1);
+      assert.equal(loaded.set.coverageDeclared, true);
+      const merged = mergeIdentitySourceSets([loaded.set]);
+      assert.equal(merged.ok, true, JSON.stringify(merged.refusals, null, 2));
+      const publishedActions = JSON.parse(merged.candidate!.corporateActions) as { coverage: readonly unknown[] };
+      assert.equal(publishedActions.coverage.length, 1);
+    } finally {
+      rmSync(sourceDir, { recursive: true, force: true });
+    }
+  });
+
   test('each admitted bundle carries a complete, valid, operator-supplied identity triple', () => {
     for (const dir of ADMITTED_SOURCES) {
       const read = readIdentitySourceSet(dir);

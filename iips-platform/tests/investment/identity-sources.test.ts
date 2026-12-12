@@ -19,6 +19,7 @@ import {
   validateRoster,
 } from '../../src/investment/identity/sources';
 import { IDENTITY_SCHEMA } from '../../src/investment/identity/types';
+import { digestOf } from '../../src/investment/fundamentals/canonical';
 import { identitySourceTexts, loadFixtureSources, loadFixtureSourcesResult } from './identityFixture';
 
 const texts = identitySourceTexts();
@@ -163,6 +164,15 @@ describe('listing map validation', () => {
 
 describe('corporate-action table validation', () => {
   const roster = loadFixtureSources().roster;
+
+  test('an absent optional coverage field preserves the legacy table digest shape', () => {
+    const sources = loadFixtureSources();
+    assert.equal(Object.prototype.hasOwnProperty.call(sources.corporateActionTable, 'coverage'), false);
+    assert.equal(
+      sources.versions.corporateActionTableVersion,
+      digestOf({ schemaVersion: IDENTITY_SCHEMA, actions: sources.corporateActionTable.actions }),
+    );
+  });
 
   test('the reference table loads with every action type represented', () => {
     const result = validateCorporateActionTable(texts.corporateActions, roster);

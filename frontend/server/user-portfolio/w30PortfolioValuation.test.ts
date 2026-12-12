@@ -48,7 +48,12 @@ beforeAll(async () => {
       return;
     }
     if (path === '/v1/freshness') {
-      send(200, syntheticFreshnessStatus({ asOf: freshnessAsOf, verdict: 'GOOD', eligibleForUse: freshnessEligible }));
+      send(200, syntheticFreshnessStatus({
+        asOf: freshnessAsOf,
+        verdict: freshnessEligible ? 'GOOD' : 'UNAVAILABLE',
+        eligibleForUse: freshnessEligible,
+        suppressExecution: !freshnessEligible,
+      }));
       return;
     }
     send(404, { error: { code: 'NOT_FOUND', message: 'not found' } });
@@ -79,7 +84,7 @@ describe('W-30 exact revision and W13 sourced valuation', () => {
     expect(quoteCalls).toBe(1);
   });
 
-  it('keeps GOOD but ineligible observations unvalued', async () => {
+  it('keeps valid unavailable and ineligible observations unvalued', async () => {
     quoteCalls = 0; freshnessAsOf = SYNTHETIC_AS_OF; freshnessEligible = false;
     const result = await measureW30PortfolioValuation(portfolio(), deps());
     expect(result.ok).toBe(true);

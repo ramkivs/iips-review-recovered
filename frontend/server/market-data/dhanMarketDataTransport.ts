@@ -2,17 +2,12 @@
  * IRR server-side IPD market-data transport configuration (DHAN-P3).
  *
  * Authority:
- *   - IPD `ramkivs/iips-production-market-data` @ `97c8194b61a4afd27f54fcdc8ada198ca0891e83`
- *     (the published IPD `main` 2026-12-08 — merge of PR #280; DEP-8. The 198 commits since
- *     the prior `0071980f…` pin — PR #203 / W-24, adding the v1 trace contract,
- *     `DhanDiagnosticRing`, `MarketDataTransportClient.getTraceRing()` and D01
- *     `traceId`/`correlationId` — change no source, test, package or dependency file; they
- *     add W12 integration records, evidence, exchange-calendar data and one CI/`.gitattributes`
- *     change). The prior `02786a77…` pin carried W-26 (`getFreshness()`,
- *     `MARKET_DATA_ROUTES.freshness` and the fail-closed freshness wire validator); earlier
- *     pins carried W-07/W-08/W-09/W-10 and PR #176 numeric quote serialization. IRR delegates
- *     all loopback, bearer, timeout and response-validation guards to IPD's client. Consumed
- *     through the server-only `./dhan-server` subpath.
+ *   - IPD `ramkivs/iips-production-market-data` @ `cb71d5b5f629aecbe51988bb61e013827e02abea`
+ *     (merge commit for IPD PR #298, W-33 loaded-calendar fingerprint; includes the earlier
+ *     freshness-client contract and strict optional-digest validation). The prior IRR pin was
+ *     `97c8194b61a4afd27f54fcdc8ada198ca0891e83`, which did not preserve `calendarDigest`.
+ *     IRR delegates loopback, bearer, timeout and response-validation guards to IPD's client,
+ *     consumed through the server-only `./dhan-server` subpath.
  *   - The transport credential env name is IPD's own: `MARKET_DATA_TRANSPORT_TOKEN_ENV` =
  *     `IIPS_MARKET_DATA_TRANSPORT_TOKEN`. The transport credential is SEPARATE from the Dhan
  *     API credentials and is never a Dhan credential.
@@ -329,7 +324,9 @@ export type IpdFreshnessReadOutcome =
  * It is declared structurally rather than imported wholesale so the server boundary stays
  * explicit about which IPD fields it consumes. Optional W-22 calendar and W-19 D02 evidence
  * fields are typed directly from IPD's `FreshnessStatus`: they are passed through verbatim,
- * never recomputed or invented. `cacheState` remains a string because IRR's synthetic
+ * never recomputed or invented. W-33's `calendarDigest` is a proposed additive IPD contract
+ * extension; the currently pinned client does not yet preserve it, so absence remains a refusal.
+ * `cacheState` remains a string because IRR's synthetic
  * fixtures use the legacy `'HIT'`/`'EMPTY'` spellings in addition to IPD's own vocabulary.
  */
 export interface IpdFreshnessStatus {
@@ -358,6 +355,11 @@ export interface IpdFreshnessStatus {
   readonly basis?: FreshnessStatus['basis'];
   readonly sessionState?: FreshnessStatus['sessionState'];
   readonly calendarVersion?: FreshnessStatus['calendarVersion'];
+  /** SHA-256 of the exact calendar snapshot held by the running IPD process (IPD PR #298; absent from older daemons). */
+  readonly calendarDigest?: string;
+  /** Session bounds, when the provider's calendar projection supplies them. */
+  readonly sessionOpenAt?: string;
+  readonly sessionCloseAt?: string;
   readonly completedTradingDays?: FreshnessStatus['completedTradingDays'];
   readonly calendarIssue?: FreshnessStatus['calendarIssue'];
   /** W-19: D02 four-instant provenance evidence. */

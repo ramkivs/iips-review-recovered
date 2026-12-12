@@ -157,13 +157,17 @@ export interface DhanFreshnessView {
     readonly outcome: string;
     readonly lastFailure: { readonly code: string; readonly priorPreserved: boolean } | null;
   };
-  /** W-22 session-calendar fields, echoed verbatim when IPD reports them. */
+  /** W-22 session fields plus the proposed W-33 loaded-calendar digest when IPD reports them. */
   readonly calendarMode?: IpdFreshnessStatus['calendarMode'];
   readonly calendarAssessment?: IpdFreshnessStatus['calendarAssessment'];
   readonly ageBasis?: IpdFreshnessStatus['ageBasis'];
   readonly basis?: IpdFreshnessStatus['basis'];
   readonly sessionState?: IpdFreshnessStatus['sessionState'];
   readonly calendarVersion?: IpdFreshnessStatus['calendarVersion'];
+  /** IPD-computed content digest of the in-memory calendar snapshot used for this evaluation. */
+  readonly calendarDigest?: string;
+  readonly sessionOpenAt?: string;
+  readonly sessionCloseAt?: string;
   readonly completedTradingDays?: IpdFreshnessStatus['completedTradingDays'];
   readonly calendarIssue?: IpdFreshnessStatus['calendarIssue'];
   /** W-19 D02 provenance fields, echoed verbatim when IPD reports them. */
@@ -229,6 +233,9 @@ export function projectIpdFreshnessStatus(status: IpdFreshnessStatus): DhanFresh
     ...(status.basis !== undefined ? { basis: status.basis } : {}),
     ...(status.sessionState !== undefined ? { sessionState: status.sessionState } : {}),
     ...(status.calendarVersion !== undefined ? { calendarVersion: status.calendarVersion } : {}),
+    ...(status.calendarDigest !== undefined ? { calendarDigest: status.calendarDigest } : {}),
+    ...(status.sessionOpenAt !== undefined ? { sessionOpenAt: status.sessionOpenAt } : {}),
+    ...(status.sessionCloseAt !== undefined ? { sessionCloseAt: status.sessionCloseAt } : {}),
     ...(status.completedTradingDays !== undefined ? { completedTradingDays: status.completedTradingDays } : {}),
     ...(status.calendarIssue !== undefined ? { calendarIssue: status.calendarIssue } : {}),
     ...(status.timestamps !== undefined ? { timestamps: status.timestamps } : {}),

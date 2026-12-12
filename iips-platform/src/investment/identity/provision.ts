@@ -110,6 +110,9 @@ export type ProvisionRefusalCode =
   | 'DUPLICATE_ACTION_RECORD'
   /** The same `actionId` declared by two source sets, differently. */
   | 'CONFLICTING_ACTION_RECORD'
+  /** The same issuer/security coverage attestation appears in more than one source. */
+  | 'DUPLICATE_COVERAGE_RECORD'
+  | 'CONFLICTING_COVERAGE_RECORD'
   /** Corporate actions recorded under a key the validator does not read, so they would be silently dropped. */
   | 'CORPORATE_ACTIONS_UNDER_UNREAD_KEY'
   /** The merged set fails the existing validators, even though every source passed on its own. */
@@ -234,6 +237,9 @@ export interface IdentitySourceSet {
   readonly securities: readonly unknown[];
   readonly listings: readonly unknown[];
   readonly actions: readonly unknown[];
+  /** RAW corporate-action coverage attestations, preserving whether the member was present. */
+  readonly coverage: readonly unknown[];
+  readonly coverageDeclared: boolean;
   /** Data classes the loader would derive for this source on its own. */
   readonly dataClass: 'SYNTHETIC_FIXTURE' | 'OPERATOR_SUPPLIED';
   /** Non-empty arrays found under a root key the validators do not read, so their records would vanish. */
@@ -267,7 +273,7 @@ function asRecordArray(value: unknown): readonly unknown[] {
 const READ_ROOT_KEYS: Readonly<Record<ProvisionFileKey, readonly string[]>> = Object.freeze({
   roster: ['schemaVersion', 'rosterLabel', 'issuers', 'securities'],
   listingMap: ['schemaVersion', 'entries'],
-  corporateActions: ['schemaVersion', 'actions'],
+  corporateActions: ['schemaVersion', 'actions', 'coverage'],
 });
 
 /**
@@ -422,6 +428,8 @@ export function readIdentitySourceSet(dir: string): SourceSetReadResult {
       securities: asRecordArray(rosterRoot.securities),
       listings: asRecordArray(listingRoot.entries),
       actions: asRecordArray(actionsRoot.actions),
+      coverage: asRecordArray(actionsRoot.coverage),
+      coverageDeclared: Object.prototype.hasOwnProperty.call(actionsRoot, 'coverage'),
       dataClass: perSource.sources.rosterDataClass,
       unreadRecordArrays: [],
     },
@@ -613,6 +621,13 @@ export function mergeIdentitySourceSets(sets: readonly IdentitySourceSet[]): Ide
       { missing: 'MISSING_IDENTITY', duplicate: 'DUPLICATE_ACTION_RECORD', conflict: 'CONFLICTING_ACTION_RECORD' },
       'corporate action',
     ),
+    ...crossSourceClaims(
+      labelled,
+      (set) => set.coverage,
+      'securityId',
+      { missing: 'MISSING_IDENTITY', duplicate: 'DUPLICATE_COVERAGE_RECORD', conflict: 'CONFLICTING_COVERAGE_RECORD' },
+      'corporate-action coverage',
+    ),
   );
 
   // Listings are keyed by window: the same listing may legitimately appear twice with non-overlapping windows, and
@@ -692,6 +707,8 @@ export function mergeIdentitySourceSets(sets: readonly IdentitySourceSet[]): Ide
   const securities = labelled.flatMap((set) => set.securities);
   const listings = labelled.flatMap((set) => set.listings);
   const actions = labelled.flatMap((set) => set.actions);
+  const coverage = labelled.flatMap((set) => set.coverage);
+  const coverageDeclared = labelled.some((set) => set.coverageDeclared);
 
   if (issuers.length === 0) {
     refusals.push(
@@ -733,7 +750,11 @@ export function mergeIdentitySourceSets(sets: readonly IdentitySourceSet[]): Ide
 
   const roster = serializeIdentityFile({ schemaVersion: IDENTITY_SCHEMA, rosterLabel, issuers, securities });
   const listingMap = serializeIdentityFile({ schemaVersion: IDENTITY_SCHEMA, entries: listings });
-  const corporateActions = serializeIdentityFile({ schemaVersion: IDENTITY_SCHEMA, actions });
+  const corporateActions = serializeIdentityFile({
+    schemaVersion: IDENTITY_SCHEMA,
+    actions,
+    ...(coverageDeclared ? { coverage } : {}),
+  });
   const candidate: IdentitySourceTexts = { roster, listingMap, corporateActions };
 
   // The merged set is held to the runtime's own standard: the same loader that will read it from disk.

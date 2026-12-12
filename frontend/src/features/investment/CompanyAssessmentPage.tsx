@@ -775,10 +775,31 @@ export default function CompanyAssessmentPage({
           </tbody>
         </table>
         <h3>Margin of safety</h3>
+        {assessment.valuation.runLabel === 'PERSONAL_QUOTE_BACKED_NON_PRODUCTION' && (
+          <p className="muted" data-testid="personal-quote-valuation-label">
+            Personal quote-backed assessment · single-user · non-production · decision support only, not trading authorization.
+            This is a new saved assessment version; opening an older version does not fetch or recalculate a quote.
+          </p>
+        )}
+        {assessment.valuation.runLabel === 'SYNTHETIC_TEST_FIXTURE_NOT_PRODUCTION_EVIDENCE' && (
+          <p className="muted" data-testid="synthetic-assessment-fixture-label">
+            Synthetic test fixture only — displayed price is not a production market observation.
+          </p>
+        )}
+        {assessment.valuation.runLabel === undefined && (
+          <p className="muted" data-testid="stored-dataset-assessment-label">
+            Stored assessment version · R-6 dataset price basis. Historical versions are read as saved and are not revalued at read time.
+          </p>
+        )}
         {assessment.valuation.marginOfSafety === null ? (
           <p>No margin of safety was produced.</p>
         ) : (
           <>
+            {assessment.valuation.marginOfSafety.quoteEvidence && (
+              <p className="muted" data-testid="quote-valuation-evidence">
+                Source {assessment.valuation.marginOfSafety.quoteEvidence.source} · {assessment.valuation.marginOfSafety.quoteEvidence.exchange} listing {assessment.valuation.marginOfSafety.quoteEvidence.listingId} · provider security {assessment.valuation.marginOfSafety.quoteEvidence.providerSecurityId} · quote as of {assessment.valuation.marginOfSafety.quoteEvidence.asOf ?? 'unknown'} · freshness {assessment.valuation.marginOfSafety.quoteEvidence.freshness} ({assessment.valuation.marginOfSafety.quoteEvidence.freshnessVerdict ?? 'no verdict'}) · eligible {assessment.valuation.marginOfSafety.quoteEvidence.eligibility.eligible ? 'yes' : 'no'} · source class {assessment.valuation.marginOfSafety.quoteEvidence.provenance?.sourceClassification ?? 'unknown'} · data version {assessment.valuation.marginOfSafety.quoteEvidence.provenance?.dataVersion ?? 'unknown'} · provider qualification {assessment.valuation.marginOfSafety.quoteEvidence.providerQualification ?? 'unknown'} · adjustment {assessment.valuation.marginOfSafety.quoteEvidence.adjustment === null ? 'none recorded' : 'recorded'} · corporate-action table {assessment.valuation.marginOfSafety.quoteEvidence.corporateActionTableVersion} · related actions {assessment.valuation.marginOfSafety.quoteEvidence.corporateActions.map((action) => action.actionId).join(', ') || 'none'}.
+              </p>
+            )}
             <p>
               price {numeric(assessment.valuation.marginOfSafety.price)} (as of{' '}
               {assessment.valuation.marginOfSafety.priceAsOf ?? 'unknown'}) · vs mid{' '}

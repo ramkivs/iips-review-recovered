@@ -222,6 +222,11 @@ export function syntheticFreshnessStatus(options: {
   readonly lastFailure?: { readonly code: string; readonly priorPreserved: boolean } | null;
   readonly calendarMode?: FreshnessStatus['calendarMode'];
   readonly calendarAssessment?: FreshnessStatus['calendarAssessment'];
+  readonly sessionState?: FreshnessStatus['sessionState'];
+  readonly calendarVersion?: FreshnessStatus['calendarVersion'];
+  readonly calendarDigest?: string;
+  readonly sessionOpenAt?: string;
+  readonly sessionCloseAt?: string;
   readonly timestamps?: DhanFreshnessTimestamps;
   readonly timestampStates?: DhanTimestampEvidence;
   readonly revision?: DhanHistoricalRevision | null;
@@ -259,6 +264,11 @@ export function syntheticFreshnessStatus(options: {
       (noD02Evidence ? 'NOT_APPLICABLE' : 'LEGACY_ELAPSED_UNQUALIFIED'),
     calendarAssessment:
       options.calendarAssessment ?? (noD02Evidence ? 'NOT_EVALUATED' : 'NOT_CONFIGURED'),
+    ...(options.sessionState !== undefined ? { sessionState: options.sessionState } : {}),
+    ...(options.calendarVersion !== undefined ? { calendarVersion: options.calendarVersion } : {}),
+    ...(options.calendarDigest !== undefined ? { calendarDigest: options.calendarDigest } : {}),
+    ...(options.sessionOpenAt !== undefined ? { sessionOpenAt: options.sessionOpenAt } : {}),
+    ...(options.sessionCloseAt !== undefined ? { sessionCloseAt: options.sessionCloseAt } : {}),
     ...(options.timestamps !== undefined ? { timestamps: options.timestamps } : {}),
     ...(options.timestampStates !== undefined ? { timestampStates: options.timestampStates } : {}),
     ...(options.revision !== undefined ? { revision: options.revision } : {}),

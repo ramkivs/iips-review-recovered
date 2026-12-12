@@ -144,6 +144,8 @@ export interface CompanyAssessmentView {
     readonly flags: readonly { readonly code: string; readonly detail: string }[];
   };
   readonly valuation: {
+    /** Optional in older persisted assessments. W-33 value explicitly labels quote-backed personal runs. */
+    readonly runLabel?: string;
     readonly methodSelection: {
       readonly sector: string;
       readonly considered: readonly { readonly methodId: string; readonly role: string; readonly reason: string }[];
@@ -175,6 +177,24 @@ export interface CompanyAssessmentView {
     readonly marginOfSafety: {
       readonly price: NumericObservationView;
       readonly priceAsOf: string | null;
+      readonly priceBasis?: string;
+      readonly quoteEvidence?: {
+        readonly source: string;
+        readonly listingId: string;
+        readonly exchange: string;
+        readonly providerSecurityId: string;
+        readonly asOf: string | null;
+        readonly receivedAt: string | null;
+        readonly evaluatedAt: string | null;
+        readonly freshness: string;
+        readonly freshnessVerdict: string | null;
+        readonly providerQualification: string | null;
+        readonly corporateActionTableVersion: string;
+        readonly corporateActions: readonly { readonly actionId: string; readonly type: string; readonly effectiveDate: string; readonly perShareComparable: boolean; readonly adjustmentFactor: number | null; readonly factorBasis: string | null; readonly sourceRef: string }[];
+        readonly adjustment: null;
+        readonly provenance: { readonly sourceClassification: string | null; readonly dataVersion: string | null; readonly lineageHash: string | null; readonly vendorTier: string | null } | null;
+        readonly eligibility: { readonly eligible: boolean; readonly maxAgeSeconds: number; readonly observedAgeSeconds: number | null; readonly refusal: string | null };
+      } | null;
       readonly mosVsMid: NumericObservationView;
       readonly mosVsLow: NumericObservationView;
       readonly band: string | null;

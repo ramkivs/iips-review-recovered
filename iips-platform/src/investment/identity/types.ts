@@ -267,9 +267,22 @@ export interface ListingMap {
   readonly entries: readonly ListingMapEntry[];
 }
 
+/** Explicit completeness attestation; an empty action array alone never establishes coverage. */
+export interface CorporateActionCoverageRecord {
+  readonly issuerId: string;
+  readonly securityId: string;
+  readonly coveredFrom: string;
+  readonly coveredThrough: string;
+  readonly checkedAt: string;
+  readonly sourceRef: string;
+  readonly status: 'COMPLETE';
+}
+
 export interface CorporateActionTable {
   readonly schemaVersion: typeof IDENTITY_SCHEMA;
   readonly actions: readonly CorporateActionRecord[];
+  /** Optional for existing identity snapshots. W-33 requires an exact matching coverage row. */
+  readonly coverage?: readonly CorporateActionCoverageRecord[];
 }
 
 export interface IdentitySourceVersions {
