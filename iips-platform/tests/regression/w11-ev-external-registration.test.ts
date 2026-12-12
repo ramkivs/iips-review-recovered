@@ -15,6 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -516,5 +517,133 @@ test('W11-EV — a bundle for a different issuer is refused, not silently cross-
     tree.cleanup();
     rmSync(bundlePath, { force: true });
     rmSync(registerPath('WRONGCO'), { force: true });
+  }
+});
+
+/**
+ * The digest half of the bundle cross-check read only `register_rows`. When the availability register had no rows
+ * for an issuer, the comparison was skipped entirely and reported `digestsMatching: 0` with no mismatch and no
+ * explanation — zero matches and zero mismatches, which reads as "clean" while meaning "nothing was compared".
+ *
+ * Measured on INDIAN_HOTELS: a bundle with twelve fully-populated `manifest_slice.records` and an empty
+ * `register_rows` produced `digestsMatching: 0` against twelve documents on disk whose digests the bundle
+ * actually recorded. The declared digests must be read from the manifest records when the register has none.
+ */
+test('W11-EV — declared digests fall back to manifest_slice.records when register_rows is empty', () => {
+  const tree = fourYearTree('FALLBACKCO');
+  const bundlePath = join(tmpdir(), `w11ev-fallback-${process.pid}.json`);
+  try {
+    const manifestRecords: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        // The digest the file will actually have: the fixture writes payload(`${issuer}${fy}${kind}`).
+        const sha256 = createHash('sha256').update(payload(`FALLBACKCO${fy}${kind}`)).digest('hex');
+        manifestRecords.push({
+          candidate_key: 'FALLBACKCO',
+          financial_year: fy,
+          doc_type: kind,
+          sha256,
+          byte_length: payload(`FALLBACKCO${fy}${kind}`).length,
+          pdf_screening: { screened: true, hits: { revpar: { matched: true } } },
+        });
+      }
+    }
+    // register_rows deliberately EMPTY — the exact INDIAN_HOTELS shape.
+    writeFileSync(
+      bundlePath,
+      JSON.stringify({ issuer: 'FALLBACKCO', register_rows: [], manifest_slice: { records: manifestRecords } }),
+      'utf8',
+    );
+
+    const { stdout } = run(tree.root, 'FALLBACKCO', ['--bundle', bundlePath]);
+    assert.match(stdout, /declared digests read from\s+: manifest_slice\.records/);
+    assert.match(stdout, /digests matching the bytes on disk : 8/);
+    assert.match(stdout, /digests DIFFERING\s+: 0/);
+    assert.match(stdout, /byte counts DIFFERING\s+: 0/);
+    assert.ok(
+      !/digests matching the bytes on disk : 0/.test(stdout),
+      'zero matches against a populated manifest is the vacuous-comparison defect this test exists for',
+    );
+
+    const footprint = JSON.parse(readFileSync(registerPath('FALLBACKCO'), 'utf8'));
+    assert.equal(footprint.bundleCrossCheck.digestSource, 'manifest_slice.records');
+    assert.equal(footprint.bundleCrossCheck.digestsMatching, 8);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('FALLBACKCO'), { force: true });
+  }
+});
+
+test('W11-EV — a populated register_rows is preferred over the manifest records', () => {
+  const tree = fourYearTree('PREFERCO');
+  const bundlePath = join(tmpdir(), `w11ev-prefer-${process.pid}.json`);
+  try {
+    const registerRows: Array<Record<string, unknown>> = [];
+    const manifestRecords: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        const sha256 = createHash('sha256').update(payload(`PREFERCO${fy}${kind}`)).digest('hex');
+        registerRows.push({ candidate_key: 'PREFERCO', financial_year: fy, doc_type: kind, sha256, byte_length: String(payload(`PREFERCO${fy}${kind}`).length) });
+        // A deliberately WRONG digest in the manifest: if the register is preferred, this must never be compared.
+        manifestRecords.push({
+          candidate_key: 'PREFERCO',
+          financial_year: fy,
+          doc_type: kind,
+          sha256: 'deadbeef'.repeat(8),
+          byte_length: 1,
+          pdf_screening: { screened: true, hits: {} },
+        });
+      }
+    }
+    writeFileSync(
+      bundlePath,
+      JSON.stringify({ issuer: 'PREFERCO', register_rows: registerRows, manifest_slice: { records: manifestRecords } }),
+      'utf8',
+    );
+
+    const { stdout } = run(tree.root, 'PREFERCO', ['--bundle', bundlePath]);
+    assert.match(stdout, /declared digests read from\s+: register_rows/);
+    assert.match(stdout, /digests matching the bytes on disk : 8/);
+    assert.match(stdout, /digests DIFFERING\s+: 0/, 'the manifest digests are wrong and must not be used');
+    assert.equal(JSON.parse(readFileSync(registerPath('PREFERCO'), 'utf8')).bundleCrossCheck.digestSource, 'register_rows');
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('PREFERCO'), { force: true });
+  }
+});
+
+test('W11-EV — byte_length is accepted as a string or a number, and a wrong size is still caught', () => {
+  const tree = fourYearTree('SIZECO');
+  const bundlePath = join(tmpdir(), `w11ev-size-${process.pid}.json`);
+  try {
+    const manifestRecords: Array<Record<string, unknown>> = [];
+    for (const fy of FOUR_YEARS) {
+      for (const kind of ['ANNUAL_REPORT', 'INVESTOR_PRESENTATION']) {
+        const bytes = payload(`SIZECO${fy}${kind}`);
+        // manifest_slice.records carries byte_length as a NUMBER; register_rows carries it as a STRING.
+        // FY2025-26 is given a wrong size so the mismatch path is exercised through the numeric form.
+        const declaredBytes = fy === 'FY2025-26' && kind === 'ANNUAL_REPORT' ? bytes.length + 7 : bytes.length;
+        manifestRecords.push({
+          candidate_key: 'SIZECO',
+          financial_year: fy,
+          doc_type: kind,
+          sha256: createHash('sha256').update(bytes).digest('hex'),
+          byte_length: declaredBytes,
+          pdf_screening: { screened: true, hits: {} },
+        });
+      }
+    }
+    writeFileSync(bundlePath, JSON.stringify({ issuer: 'SIZECO', register_rows: [], manifest_slice: { records: manifestRecords } }), 'utf8');
+
+    const { stdout } = run(tree.root, 'SIZECO', ['--bundle', bundlePath]);
+    assert.match(stdout, /digests matching the bytes on disk : 8/);
+    assert.match(stdout, /byte counts DIFFERING\s+: 1/, 'a numeric byte_length must still be compared, not dropped');
+    assert.match(stdout, /FY2025-26\|ANNUAL_REPORT: bundle \d+ vs disk \d+/);
+  } finally {
+    tree.cleanup();
+    rmSync(bundlePath, { force: true });
+    rmSync(registerPath('SIZECO'), { force: true });
   }
 });
