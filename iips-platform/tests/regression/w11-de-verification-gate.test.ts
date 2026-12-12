@@ -38,6 +38,7 @@ import {
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
   e06Shortfalls,
+  emitNotApplicableObservations,
   type ObservationFloor,
   RESIDUAL_TREATMENTS,
   STATE_ARTIFACT,
@@ -572,4 +573,69 @@ test('E-06 — the rules state the absence explicitly, so it is documented and n
   const rule = OBSERVATION_RULES.find((entry) => /distinct issuer/i.test(entry));
   assert.ok(rule !== undefined, 'OBSERVATION_RULES must state the no-distinct-issuer position');
   assert.match(rule!, /No minimum distinct-issuer count is imposed/);
+});
+
+/* ------------------------------------------------------------------ */
+/* notApplicableObservations emission (PA-W11-VER-02)                  */
+/* ------------------------------------------------------------------ */
+
+test('E-06 — the emitter promotes only an explicit NOT_APPLICABLE, never a MISSING', () => {
+  /* Before this existed, no artifact carried `notApplicableObservations`, so criterion 5 could only ever
+   * see `[]`. The emission must keep the two states apart in the evidence, which is the whole point. */
+  const { notApplicableObservations, missingObservations } = emitNotApplicableObservations([
+    { field: 'feeMix', presence: 'NOT_APPLICABLE', reason: 'SECTOR_METHOD_NOT_APPLICABLE', note: 'fee revenue is undefined for a pure owner' },
+    { field: 'gopMargin', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+  ]);
+  assert.equal(notApplicableObservations.length, 1);
+  assert.equal(notApplicableObservations[0].field, 'feeMix');
+  assert.equal(notApplicableObservations[0].genuine, true);
+  assert.equal(missingObservations.length, 1);
+  assert.equal(missingObservations[0].field, 'gopMargin');
+});
+
+test('E-06 — an emitted NOT_APPLICABLE satisfies the genuine-NA rule end to end', () => {
+  const emitted = emitNotApplicableObservations([
+    { field: 'feeMix', presence: 'NOT_APPLICABLE', reason: 'SECTOR_METHOD_NOT_APPLICABLE', note: 'undefined for a pure owner' },
+    { field: 'gopMargin', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+  ]);
+  const satisfied = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations: emitted.notApplicableObservations,
+  });
+  assert.deepEqual(satisfied, []);
+
+  /* Negative control: the same set with the NA array emptied must fail closed. */
+  const emptied = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations: [],
+  });
+  assert.equal(emptied.length, 1);
+  assert.match(emptied[0], /no observation reports a genuine NOT_APPLICABLE/);
+});
+
+test('E-06 — a NOT_APPLICABLE with no recorded basis is emitted as NOT genuine', () => {
+  /* Fail-closed: the presence string alone does not discharge the gate. An NA with no note is recorded
+   * with genuine:false, so it cannot be used to manufacture the requirement. */
+  const { notApplicableObservations } = emitNotApplicableObservations([
+    { field: 'feeMix', presence: 'NOT_APPLICABLE', reason: 'SECTOR_METHOD_NOT_APPLICABLE', note: '' },
+  ]);
+  assert.equal(notApplicableObservations.length, 1);
+  assert.equal(notApplicableObservations[0].genuine, false);
+
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations,
+  });
+  assert.equal(short.length, 1);
+  assert.match(short[0], /no observation reports a genuine NOT_APPLICABLE/);
+});
+
+test('E-06 — every MISSING decision stays MISSING and is never promoted to NA', () => {
+  const { notApplicableObservations, missingObservations } = emitNotApplicableObservations([
+    { field: 'occupancy', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+    { field: 'revpar', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+    { field: 'feeMix', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+  ]);
+  assert.equal(notApplicableObservations.length, 0);
+  assert.equal(missingObservations.length, 3);
 });

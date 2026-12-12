@@ -93,6 +93,24 @@
       "findings": []
     }
   ],
+  "notApplicableObservations": [
+    {
+      "genuine": true,
+      "field": "feeMix",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — the metric is undefined for this business model, not undisclosed. Chalet is a pure owner that PAYS management fees rather than earning them. Note 29 (p.203) prints a complete owner-side revenue split: Room income 9,880.10 / Food, beverages and smokes 4,324.74 / Other services 1,055.79, plus retail Lease rent 2,545.49 / Operating income from finance lease 57.34 / Maintenance and other recoveries 418.82 / Revenue from other services 36.51. There is NO fee-income revenue line and no fee-earning exposure by structure. The only fee-like entry is an expense or a related-party recovery (80.85 million, p.225), never an operating fee stream; the ATHIVA launch (p.16) is explicitly about REDUCING third-party management fees. A fee-mix ratio is therefore arithmetically undefined here, recorded with its structural basis under PA-W11-VER-02."
+    }
+  ],
+  "missingObservations": [
+    {
+      "field": "gopMargin",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "demandQualityMix",
+      "reason": "DERIVATION_NOT_SUPPORTED"
+    }
+  ],
   "seal": {
     "sealed": true,
     "findings": [],
@@ -103,8 +121,8 @@
       "sealedBy": "W11-EV-OBSERVATION-CHALET-FY2025 — operator extraction, reviewed against the archived filing",
       "documentSetDigest": "331d66a9ed3650ee1bdfe9af6710c8319f6906ffa8d81fc2509c088bbb4c16ae",
       "extractionSetDigest": "eb9503d506856f01460c8fb7f6adbc78d66970a3c95579e52fedabedff3ad7c5",
-      "recordDigest": "e87d593977c5b9bbca6e61046347808299cb55df2e67eb9bbd33e847f741b8fa",
-      "provenanceDigest": "deef1e786e96f41a9f4953da353c33fee3072e99da9fdcb513c3ff8b559224ef",
+      "recordDigest": "7ffd3b5929ef16a4a82a449cbdbb35133aa74fc5dab5f389bc88d21ebee6e9fb",
+      "provenanceDigest": "803d1b17eefd072a2d5cb39e5bcaf789edf98a9baa24066a0583879b992eb871",
       "extractions": 6,
       "derived": 4,
       "direct": 2,
@@ -147,7 +165,7 @@
         "reason": "NOT_REPORTED"
       }
     ],
-    "inputDigest": "5a67e1993c8e945232d7ae2daba4209841f7045f3365f4c511f7a24999fc4d0d"
+    "inputDigest": "e06d53f50ac8ce3ccfc92e7f558d3a5355f9fe29d0c335eed5c9d520c96d0bb7"
   },
   "dataQuality": [],
   "validation": {
@@ -164,5 +182,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "3687041531ecc7707014159a5c91d458793da9e7ccbf988580c013534d23e317"
+  "digest": "92e91e61a093896f0d3a09da8faaf3d590a96348d1ede71beb132244da9d547e"
 }

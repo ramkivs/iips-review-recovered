@@ -249,3 +249,96 @@ will fail closed on a dataset that is in fact complete.
 item 1 resolves. Item 1 is not a paper exercise: the evidence points to a real
 `NOT_APPLICABLE` case (Chalet `feeMix`) that the current records mislabel as `MISSING`,
 and the artifacts cannot express the distinction the gate requires.
+
+---
+
+## 7. Executed: Chalet `feeMix` reclassified genuine `NOT_APPLICABLE` (2026-12-12)
+
+Authorised on `feat/w11-ev-next-hospitality-issuer` from `75703b8b`, calibration `3.0.0`.
+This closes the §6.3 ruling in favour of **reading A** — for Chalet only.
+
+### 7.1 What changed
+
+| Record | Field | Before | After |
+| :-- | :-- | :-- | :-- |
+| `chalet-fy2024` | `feeMix` | `MISSING / NOT_REPORTED` | **`NOT_APPLICABLE / SECTOR_METHOD_NOT_APPLICABLE`** |
+| `chalet-fy2025` | `feeMix` | `MISSING / NOT_REPORTED` | **`NOT_APPLICABLE / SECTOR_METHOD_NOT_APPLICABLE`** |
+| all 12 | `gopMargin` | `MISSING / NOT_REPORTED` | **unchanged — `MISSING`** |
+
+The structural basis is recorded on each record and cites the revenue disaggregation:
+
+- **Chalet FY2024-25**, Note 27 p.324: `Room income 9,626.17 / Food, beverages and
+  smokes 4,545.60 / Other services 1,036.70`, plus retail `Lease rent 1,672.41 /
+  Operating income from finance lease 2.85 / Maintenance and other recoveries 276.81
+  / Revenue from other services 17.71`. **No fee-income revenue line.**
+- **Chalet FY2025-26**, Note 29 p.203: `Room income 9,880.10 / Food, beverages and
+  smokes 4,324.74 / Other services 1,055.79`, plus retail `Lease rent 2,545.49 /
+  Operating income from finance lease 57.34 / Maintenance and other recoveries
+  418.82 / Revenue from other services 36.51`. **No fee-income revenue line.**
+- Fees appear only as **expenses** — `Royalty and management fees 761.52` (FY2024-25
+  p.221/p.326) — i.e. the entity *pays* them. A fee-mix ratio has no numerator.
+
+**No other issuer was reclassified.** EIH's `feeMix` stays `MISSING`: EIH is an
+owner-operator that *does* earn management fees (FY2025-26 p.169, fees receivable
+from managed hotels), so the metric is defined for its model and merely undisclosed.
+Royal Orchid, Lemon Tree, IHCL and Chalet are unaffected on every other field.
+
+### 7.2 Numbers did not move — by construction
+
+`observedValue()` returns a number only when `presence === 'PRESENT'`, so `MISSING`
+and `NOT_APPLICABLE` are numerically identical. Verified across all 12 records:
+
+| | Result |
+| :-- | :-- |
+| Composites changed | **0** (Chalet 79.7 / 76.7 unchanged; all others unchanged) |
+| Pillars changed | **0** |
+| Coverage changed | **0** (Chalet still 6/8; `missingFields` still lists `feeMix`) |
+| Record digests changed | **2** — exactly the two Chalet records, because `presence` is inside the record |
+
+### 7.3 Emission path
+
+Added `emitNotApplicableObservations()` to `scripts/lib/w11deGate.ts` and wired all
+**12** observation scripts to emit two new artifact fields:
+
+- `notApplicableObservations[]` — `{ genuine, field, reason, note }`, the array
+  `e06Shortfalls` criterion 5 reads.
+- `missingObservations[]` — `{ field, reason }`, emitted separately so `MISSING` can
+  never be mistaken for NA and both totals are visible.
+
+**Fail-closed:** `genuine` is `true` only for an explicit `presence ===
+'NOT_APPLICABLE'` **with a non-empty note**. An NA carrying no recorded basis emits
+`genuine: false` and does not discharge the gate. `MISSING` is never promoted.
+
+### 7.4 Gate evaluated
+
+Running `e06Shortfalls('sector.hospitality', …)` over the real 12 artifacts:
+
+```
+genuine NA emitted: 2   (both Chalet feeMix, SECTOR_METHOD_NOT_APPLICABLE)
+MISSING emitted:   40   (including gopMargin × 12)
+E-06 shortfalls with only the NA item in play: (none)
+NEGATIVE CONTROL — NA array emptied:
+   - no observation reports a genuine NOT_APPLICABLE for a legitimately absent input
+```
+
+Criterion 5 (**≥ 1 genuine `NOT_APPLICABLE`**) is now **satisfiable from evidence**.
+
+### 7.5 What this does **not** do
+
+- It does **not** enter `E-06`. `verification-state.json` is untouched:
+  `stateStatus` still `SPECIFICATION ONLY — GATE NOT ENTERED`, `realIssuerObservations
+  0`, revision 1. Gate still `certified: 0`, revision 1.
+- It does **not** relax the `HM-008` `7/8` band-family problem. That still requires
+  the ratified band-family waiver (or a numeric GOP from a primary deck).
+- It does **not** constitute the freeze. The dataset digest is still unpinned.
+
+### 7.6 Remaining pre-gate checklist
+
+| # | Condition | Status |
+| -: | :-- | :-- |
+| 1a | Genuine NA handling ratified **and now evidenced** | **DONE** — 2 genuine NA emitted, criterion 5 satisfied, negative control proven |
+| 1b | `HM-008` band-family waiver ratified | **OUTSTANDING — governance act.** Gate immutable for this revision (`certified: 0`, digest `ee15b76e…`); needs a new ratified revision. |
+| 2 | ≥ 20 % independent verifier audit | **DONE** — 4 of 12 (33.3 %), 100 % agreement |
+| 3 | Freeze dataset (pin set, SHA-256, digests), then enter `E-06` | **NOT DONE** — gated on 1b |
+
+**Only 1b stands between the dataset and the freeze.**

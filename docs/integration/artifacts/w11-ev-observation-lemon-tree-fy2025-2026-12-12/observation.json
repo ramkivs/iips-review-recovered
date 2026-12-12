@@ -93,6 +93,17 @@
       "findings": []
     }
   ],
+  "notApplicableObservations": [],
+  "missingObservations": [
+    {
+      "field": "gopMargin",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "demandQualityMix",
+      "reason": "DERIVATION_NOT_SUPPORTED"
+    }
+  ],
   "seal": {
     "sealed": true,
     "findings": [],
@@ -179,5 +190,5 @@
     "note": "Identical inputs, different weights. The choice of business model moves the composite by 4.2 points and potentially the verdict band. Not resolved here."
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "e4b78868c44f3d80609969f2ea7b097651520549b06d9edc96fa77d7c364d3ad"
+  "digest": "b99e81e0efcaf91dc3d7b29a9c871629b58e8e0e1b91d55fa58ecbb1118314ab"
 }

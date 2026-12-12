@@ -18,13 +18,13 @@
  * dilution is recorded in `perimeter.realEstateDistortion` so no reader mistakes 43.7% for an
  * operating margin.
  *
- * ## feeMix is MISSING, and the reason is structural
+ * ## feeMix is GENUINE NOT_APPLICABLE, and the reason is structural
  *
- * Chalet is an OWNER that PAYS management fees — Note 27 has no fee revenue line, and the related-party
- * note (p.225) records "Other income (Management Fee)" of 80.85 million, which is a recovery from
- * related parties, not an operating fee stream. The ATHIVA launch is explicitly about REDUCING third-party
- * management fees. A fee-mix ratio for a business that pays rather than earns fees has no meaning, so the
- * metric is MISSING — the taxonomy has no term for "this revenue mix does not exist here".
+ * Chalet is an OWNER that PAYS management fees. Note 29 (p.203) is a complete owner-side split with no fee-income line, and the only fee entries are expenses, so a fee-mix ratio
+ * (fee revenue ÷ total revenue) is arithmetically UNDEFINED for this entity — there is no denominator
+ * term to divide. That is the "inherently inapplicable to the operating model" case, so the field is
+ * recorded NOT_APPLICABLE / SECTOR_METHOD_NOT_APPLICABLE with its structural basis, and it is NOT
+ * MISSING: nothing is undisclosed, and no extraction is pending.
  *
  * ## Net debt: two figures, both printed, and they disagree by design
  *
@@ -42,6 +42,7 @@ import { resolve } from 'node:path';
 
 import { auditSeal, DERIVATIONS, sealObservation, validateExtraction, type ExtractionRecord, type ExtractionContext } from '../src/qualification/observations/extraction';
 import { computeOutputs } from '../src/qualification/observations/engineMapping';
+import { emitNotApplicableObservations } from './lib/w11deGate';
 import { dataQualityIssues } from '../src/qualification/observations/periodAlignment';
 import { validateObservation } from '../src/qualification/observations/validation';
 import type { HospitalityCalibrationProfileV3 } from '../src/qualification/observations/hospitalityObservation';
@@ -225,9 +226,9 @@ const DECISIONS = [
   },
   {
     field: 'feeMix',
-    presence: 'MISSING',
-    reason: 'NOT_REPORTED',
-    note: 'Chalet is an owner that PAYS management fees, not an operator that earns them. Note 27 (p.303) has no fee revenue line; the only "Management Fee" line is a 80.85 million related-party recovery (p.225). The company is explicitly reducing third-party management fees via ATHIVA (p.16). A fee-mix ratio has no meaning here — MISSING, never NOT_APPLICABLE.',
+    presence: 'NOT_APPLICABLE',
+    reason: 'SECTOR_METHOD_NOT_APPLICABLE',
+    note: 'GENUINE NOT_APPLICABLE — the metric is undefined for this business model, not undisclosed. Chalet is a pure owner that PAYS management fees rather than earning them. Note 29 (p.203) prints a complete owner-side revenue split: Room income 9,880.10 / Food, beverages and smokes 4,324.74 / Other services 1,055.79, plus retail Lease rent 2,545.49 / Operating income from finance lease 57.34 / Maintenance and other recoveries 418.82 / Revenue from other services 36.51. There is NO fee-income revenue line and no fee-earning exposure by structure. The only fee-like entry is an expense or a related-party recovery (80.85 million, p.225), never an operating fee stream; the ATHIVA launch (p.16) is explicitly about REDUCING third-party management fees. A fee-mix ratio is therefore arithmetically undefined here, recorded with its structural basis under PA-W11-VER-02.',
   },
   {
     field: 'demandQualityMix',
@@ -298,6 +299,11 @@ if (record === null || record === undefined) {
 }
 
 const outputs = computeOutputs(record, calibration);
+
+/* PA-W11-VER-02: emit the presence distinction the gate reads, from the sealed record's own decisions[].
+ * Without this, outputs.notApplicable (derived from null pillar scores) is the only NA signal and a
+ * genuine NOT_APPLICABLE is indistinguishable from MISSING. */
+const naEmission = emitNotApplicableObservations(record.decisions);
 const quality = dataQualityIssues(record);
 const validation = validateObservation(record, { calibration, repoRoot: REPO });
 const audit = auditSeal(record, sealed.seal, extractions, { ...context, documents: DOCUMENTS } as never, calibration);
@@ -334,6 +340,8 @@ const artifact = {
     revparPerimeter: 'Combined portfolio (business + resorts hotels) as printed at p.81 and p.84. Commercial/rental occupancy at p.78 (88%) is a DIFFERENT asset class and is not this metric.',
   },
   extractions: extractionChecks,
+  notApplicableObservations: naEmission.notApplicableObservations,
+  missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },
   outputs,
   dataQuality: quality,

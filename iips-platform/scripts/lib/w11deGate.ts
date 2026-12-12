@@ -886,6 +886,62 @@ export function digestOf(body: unknown): string {
 export const MINIMUM_AUDIT_SAMPLE_PERCENT = 20;
 
 /**
+ * Emit the `notApplicableObservations[]` array the gate reads from a sealed record's own `decisions[]`.
+ *
+ * ## Why this exists
+ *
+ * `e06Shortfalls` (criterion 5) reads `observations.notApplicableObservations` and counts entries where
+ * `genuine === true` and `reason` is a non-empty string. No observation artifact emitted that array, so the
+ * gate could only ever see `[]` and fail closed with "no observation reports a genuine NOT_APPLICABLE".
+ *
+ * The deeper problem was that `outputs.notApplicable` is derived purely from `null` pillar scores
+ * (`engineMapping.ts`), so `MISSING` and a genuine `NOT_APPLICABLE` render IDENTICALLY in every artifact.
+ * The two states the determination rests on were indistinguishable in the evidence.
+ *
+ * This function reads the sealed record's `decisions[]` — where `presence` and `reason` are actually
+ * recorded — and emits only the genuine cases. `MISSING` is never promoted: it is counted separately in
+ * `missing`, so a reader can see both totals and neither can be mistaken for the other.
+ *
+ * Fail-closed: `genuine` is true only for an explicit `presence === 'NOT_APPLICABLE'` carrying a
+ * non-empty note. Anything else is `false`, and the gate ignores it.
+ */
+export interface NotApplicableEmission {
+  readonly genuine: boolean;
+  readonly field: string;
+  readonly reason: string;
+  readonly note: string;
+}
+
+export function emitNotApplicableObservations(
+  decisions: readonly { readonly field: string; readonly presence: string; readonly reason?: string | null; readonly note?: string }[],
+): {
+  readonly notApplicableObservations: readonly NotApplicableEmission[];
+  readonly missingObservations: readonly { readonly field: string; readonly reason: string }[];
+} {
+  const notApplicableObservations: NotApplicableEmission[] = [];
+  const missingObservations: { readonly field: string; readonly reason: string }[] = [];
+  for (const decision of decisions) {
+    if (decision.presence === 'NOT_APPLICABLE') {
+      const note = typeof decision.note === 'string' ? decision.note : '';
+      const reason = typeof decision.reason === 'string' && decision.reason.length > 0
+        ? decision.reason
+        : 'SECTOR_METHOD_NOT_APPLICABLE';
+      /* `genuine` requires an explicit structural basis, not merely the presence string. An NA with no
+       * recorded note is treated as NOT genuine, so an unexplained NA cannot discharge the gate. */
+      notApplicableObservations.push({ genuine: note.length > 0, field: decision.field, reason, note });
+      continue;
+    }
+    if (decision.presence === 'MISSING') {
+      missingObservations.push({
+        field: decision.field,
+        reason: typeof decision.reason === 'string' ? decision.reason : 'UNKNOWN',
+      });
+    }
+  }
+  return { notApplicableObservations, missingObservations };
+}
+
+/**
  * `E-06` shortfalls for one engine, as human-readable problems. An empty array means satisfied.
  *
  * Before `PA-W11-VER-02` this criterion enforced only `count >= floor` and a non-empty `datasetDigest`.

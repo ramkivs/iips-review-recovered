@@ -85,6 +85,29 @@
       "findings": []
     }
   ],
+  "notApplicableObservations": [],
+  "missingObservations": [
+    {
+      "field": "occupancy",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "revpar",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "revparGrowth",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "gopMargin",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "demandQualityMix",
+      "reason": "DERIVATION_NOT_SUPPORTED"
+    }
+  ],
   "seal": {
     "sealed": true,
     "findings": [],
@@ -160,5 +183,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "4cf9f5d324ea41db28bb49831493af7865c6aee4d3006ab05dba856ac61ccbdb"
+  "digest": "2a8939b537a97247404e8f70c2e7ad26154341013b7369a5600477c97030543e"
 }

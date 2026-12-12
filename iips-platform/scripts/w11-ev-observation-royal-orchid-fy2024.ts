@@ -46,6 +46,7 @@ import { resolve } from 'node:path';
 
 import { auditSeal, DERIVATIONS, sealObservation, validateExtraction, type ExtractionRecord, type ExtractionContext } from '../src/qualification/observations/extraction';
 import { computeOutputs } from '../src/qualification/observations/engineMapping';
+import { emitNotApplicableObservations } from './lib/w11deGate';
 import { dataQualityIssues } from '../src/qualification/observations/periodAlignment';
 import { validateObservation } from '../src/qualification/observations/validation';
 import type { HospitalityCalibrationProfileV3 } from '../src/qualification/observations/hospitalityObservation';
@@ -264,6 +265,11 @@ if (record === null || record === undefined) {
 }
 
 const outputs = computeOutputs(record, calibration);
+
+/* PA-W11-VER-02: emit the presence distinction the gate reads, from the sealed record's own decisions[].
+ * Without this, outputs.notApplicable (derived from null pillar scores) is the only NA signal and a
+ * genuine NOT_APPLICABLE is indistinguishable from MISSING. */
+const naEmission = emitNotApplicableObservations(record.decisions);
 const quality = dataQualityIssues(record);
 const validation = validateObservation(record, { calibration, repoRoot: REPO });
 const audit = auditSeal(record, sealed.seal, extractions, { ...context, documents: DOCUMENTS } as never, calibration);
@@ -311,6 +317,8 @@ const artifact = {
     },
   },
   extractions: extractionChecks,
+  notApplicableObservations: naEmission.notApplicableObservations,
+  missingObservations: naEmission.missingObservations,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },
   outputs,
   dataQuality: quality,
