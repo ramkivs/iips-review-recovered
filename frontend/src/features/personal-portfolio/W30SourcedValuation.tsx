@@ -15,8 +15,16 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
   const [error, setError] = useState<{ key: string; message: string } | null>(null);
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
   const key = JSON.stringify([portfolioId, revision, provenanceDigest]);
-  const report = suppliedReport ?? (state?.key === key ? state.report : null);
-  const currentError = error?.key === key ? error.message : null;
+  const suppliedReportMatches = suppliedReport !== undefined
+    && suppliedReport.capture.portfolioId === portfolioId
+    && suppliedReport.capture.revision === revision
+    && suppliedReport.capture.provenanceDigest === provenanceDigest;
+  const report = suppliedReport !== undefined
+    ? suppliedReportMatches ? suppliedReport : null
+    : state?.key === key ? state.report : null;
+  const currentError = suppliedReport !== undefined && !suppliedReportMatches
+    ? 'The sourced valuation belongs to a different persisted revision.'
+    : error?.key === key ? error.message : null;
   const loading = suppliedReport === undefined && loadingKey === key;
 
   useEffect(() => {

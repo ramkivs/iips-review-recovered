@@ -270,6 +270,23 @@ describe('BrokerImportCommit — one click, one POST, honest receipt', () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/valuation'))).toBe(false);
   });
 
+  it('withholds a valuation containing an extra position even when it includes the saved holding', async () => {
+    const h = harness();
+    const extraPosition = { ...W13_VALUATION.positions[0]!, rowId: 'unexpected-row', securityId: 'ISIN:IN00000000001:EQ', quantity: 3, observedMarketValue: 900 };
+    h.setValuation({
+      ...W13_VALUATION,
+      positions: [...W13_VALUATION.positions, extraPosition],
+      totals: { ...W13_VALUATION.totals, positions: 2, active: 2, valued: 2, observedMarketValueTotal: 9000 },
+    });
+    render(<BrokerImportCommit prepared={prepared} onSuccess={() => {}} onBusyChange={() => {}} />);
+    await screen.findByText('E2E_SYNTHETIC (revision 1)');
+    fireEvent.change(screen.getByLabelText('Destination portfolio'), { target: { value: 'E2E_SYNTHETIC' } });
+    fireEvent.click(screen.getByTestId('commit-holdings'));
+    expect(await screen.findByTestId('commit-valuation-unavailable')).toHaveTextContent('does not match the independently retrieved portfolio revision and identities');
+    expect(screen.queryByTestId('w30-sourced-valuation')).not.toBeInTheDocument();
+    expect(screen.queryByText('9000')).not.toBeInTheDocument();
+  });
+
   it('withholds valuation when readback is newer than the committed receipt revision', async () => {
     const h = harness();
     const newer = JSON.parse(JSON.stringify({ portfolio: PORTFOLIO_READ, holdingSourceIndices: [0], rejectedHoldings: 0, rejectedContributions: 0 })) as WireRead;

@@ -54,12 +54,25 @@ function exactCommittedReadback(
 
 function valuationMatchesReadback(report: W30PortfolioValuation, read: UserPortfolioRead, portfolioId: string, revision: number): boolean {
   if (report.capture.portfolioId !== portfolioId || report.capture.revision !== revision
-      || report.capture.provenanceDigest !== read.portfolio.provenanceDigest) return false;
-  return read.portfolio.holdings.every((holding) => {
+      || report.capture.provenanceDigest !== read.portfolio.provenanceDigest
+      || report.positions.length !== read.portfolio.holdings.length) return false;
+
+  // The report must be a one-to-one projection of the readback, not merely contain all its
+  // holdings. Extra positions could contaminate the displayed totals even when every saved
+  // holding appears correctly. Consume each exact security/quantity pair once and reject any
+  // missing, duplicated, or additional entry.
+  const matchedPositions = new Set<number>();
+  for (const holding of read.portfolio.holdings) {
     const securityId = holding.securityIdentity?.securityId;
     if (!securityId || holding.identityStatus !== 'RESOLVED') return false;
-    return report.positions.filter((position) => position.securityId === securityId && position.quantity === holding.quantity).length === 1;
-  });
+    const candidates = report.positions
+      .map((position, index) => ({ position, index }))
+      .filter(({ position, index }) => !matchedPositions.has(index)
+        && position.securityId === securityId && position.quantity === holding.quantity);
+    if (candidates.length !== 1) return false;
+    matchedPositions.add(candidates[0]!.index);
+  }
+  return matchedPositions.size === report.positions.length;
 }
 
 const messages: Record<string, string> = {
