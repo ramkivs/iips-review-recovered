@@ -1,0 +1,536 @@
+{
+  "schema": "W11-EV-HOSPITALITY-EXTERNAL-FOOTPRINT-V1",
+  "workItem": "W11-EV",
+  "issuerFolder": "ROYAL_ORCHID",
+  "generatedAt": "2026-12-04",
+  "authority": "PA-WR4-063 — 48-month admissibility window (FY2022-23 … FY2025-26). Registration is provenance, not admissibility.",
+  "contract": "W11-EE / W11-EF external archive contract (externalArchive.ts). No bytes, no absolute paths, no root.",
+  "rights": {
+    "state": "OPERATOR_ASSERTED",
+    "basis": "Public disclosure published by the issuer on its own website and saved by the operator for personal local analysis; no redistribution is made or claimed",
+    "independentSourceRightsVerification": "NOT_CLAIMED",
+    "redistribution": "NOT_AUTHORISED"
+  },
+  "counts": {
+    "documentsRegistered": 11,
+    "documentsRefused": 1,
+    "fiscalYears": 4,
+    "totalBytes": 110569338,
+    "totalMiB": 105.45
+  },
+  "coverage": [
+    {
+      "fiscalYear": "FY2022-23",
+      "periodEnd": "2023-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 7,
+      "inputsUnsupported": [
+        "revparGrowth"
+      ],
+      "contentConfirmed": 2,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION",
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "INVESTOR_PRESENTATION",
+            "RESULTS_RELEASE"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 13210579
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 20833084
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 18826904
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION"
+      ],
+      "inputsSupported": 6,
+      "inputsUnsupported": [
+        "revpar",
+        "revparGrowth"
+      ],
+      "contentConfirmed": 1,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": false,
+          "basis": "TERM_ABSENT_IN_ALL_CANDIDATES",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 11272994
+    }
+  ],
+  "coverageBasis": "CONTENT",
+  "bundleCrossCheck": {
+    "digestsMatching": 11,
+    "digestsDiffering": [],
+    "byteCountsDiffering": [],
+    "slotsRecordedAbsentInBundle": 1,
+    "acquiredButNotInBundle": [],
+    "bundleIssuer": "ROYAL_ORCHID",
+    "digestSource": "register_rows",
+    "manifestRecordsInFile": 12,
+    "manifestRecordsForIssuer": 12,
+    "duplicateSlots": 0,
+    "slotsWithoutScreeningVerdict": 1
+  },
+  "documents": [
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2022-23/ANNUAL_REPORT/ROYAL_ORCHID_FY2022-23_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "40c4fed01f303ad51c682220c48a27a67054c205e069630f73d3a827b5c2af64",
+      "bytes": 12527777,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2022-23, saved as ROYAL_ORCHID_FY2022-23_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2022-23/INVESTOR_PRESENTATION/ROYAL_ORCHID_FY2022-23_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "34e38da52500894ad1ac0e4dbb0f00d11474e013aea5be7ac05e06cf7dc7d5c7",
+      "bytes": 13210579,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2022-23, saved as ROYAL_ORCHID_FY2022-23_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2022-23/RESULTS_RELEASE/ROYAL_ORCHID_FY2022-23_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "c45bf14ecc0b358335f056c8a812a6eb8497f9d7d37dc0052379b818ee6d27c8",
+      "bytes": 1240341,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2022-23, saved as ROYAL_ORCHID_FY2022-23_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2023-24/ANNUAL_REPORT/ROYAL_ORCHID_FY2023-24_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "0060bf8a48b5099961771a00630c39319e28965e0525ca17ad6c5554c48f459d",
+      "bytes": 20833084,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2023-24, saved as ROYAL_ORCHID_FY2023-24_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2023-24/INVESTOR_PRESENTATION/ROYAL_ORCHID_FY2023-24_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "a61b7da23a671a073a8fe3c5f9e1aaa6f4ed812de3c25af2b63551230baad73c",
+      "bytes": 4545463,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2023-24, saved as ROYAL_ORCHID_FY2023-24_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2023-24/RESULTS_RELEASE/ROYAL_ORCHID_FY2023-24_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "68291047f04f3d1a9a02acc9665f2ce4828340edcfb657e87fa8c443e611fcec",
+      "bytes": 8807431,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2023-24, saved as ROYAL_ORCHID_FY2023-24_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2024-25/ANNUAL_REPORT/ROYAL_ORCHID_FY2024-25_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "62315bbf63af5bf6810048be41a36bf6e2a7f5ba4d1c6d05d836f134d68c7df0",
+      "bytes": 18826904,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2024-25, saved as ROYAL_ORCHID_FY2024-25_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2024-25/INVESTOR_PRESENTATION/ROYAL_ORCHID_FY2024-25_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "e578c4a2d4fdac9951cfb48e09695562466f99dda92c37d66bd5b241847abe35",
+      "bytes": 8215580,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2024-25, saved as ROYAL_ORCHID_FY2024-25_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2024-25/RESULTS_RELEASE/ROYAL_ORCHID_FY2024-25_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "cdc98459979cfca13d9eb69d5b221e85703d89ab5c543bc7f0d6471e83ac2774",
+      "bytes": 1768873,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2024-25, saved as ROYAL_ORCHID_FY2024-25_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2025-26/ANNUAL_REPORT/ROYAL_ORCHID_FY2025-26_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a",
+      "bytes": 11272994,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2025-26, saved as ROYAL_ORCHID_FY2025-26_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:ROYAL_ORCHID/FY2025-26/INVESTOR_PRESENTATION/ROYAL_ORCHID_FY2025-26_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "0d20e47fb2adf60db235093a45f8381d70c0393c7c585f9887343a1bb0ec8782",
+      "bytes": 9320312,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2025-26, saved as ROYAL_ORCHID_FY2025-26_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    }
+  ],
+  "refusals": [
+    {
+      "path": "ROYAL_ORCHID/FY2025-26/RESULTS_RELEASE",
+      "code": "DOC_FOLDER_EMPTY",
+      "detail": "the document-kind folder holds no file"
+    }
+  ],
+  "registerDigest": "efda6471b5b0771d37c1ebe42d4c0e3d15fd39e08a9831ce43758eb0537bfd09"
+}
