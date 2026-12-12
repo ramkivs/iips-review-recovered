@@ -66,7 +66,7 @@
       "extractionId": "EIH-05-ROIC",
       "field": "roic",
       "method": "DERIVED",
-      "value": 16.01040329421977,
+      "value": 13.016494929089218,
       "passed": true,
       "findings": []
     }
@@ -80,9 +80,9 @@
       "sealedAt": "2026-12-12",
       "sealedBy": "W11-EV-OBSERVATION-EIH-FY2025 — operator extraction, reviewed against the archived filing",
       "documentSetDigest": "d2ce15bf7d5cccaa3dea25e326b1c64eabe0d88505d11f0755226bb6b19da0bc",
-      "extractionSetDigest": "5d49b8751ae029ce604702f05ce8fad8d740ae92666b3db719b7b921ca1efbc3",
-      "recordDigest": "4fea2dcfe10996cf437ea50899f97398d3eaf14ca3c528476be5a6c906e9d948",
-      "provenanceDigest": "38073cc8ee555906cab9ef4c261d68015d9c2f084cbafde5426ef2934c084fea",
+      "extractionSetDigest": "a20909110bac5a63be7126dea09ae0504b83372eb00d7665f609908b0b0006d4",
+      "recordDigest": "f8e3dda09d0776436198a1287b57da3f6494b47afc8b987651a997a261d067e8",
+      "provenanceDigest": "1cd02be57b906670d4a8453605507d8acf8d45f9158204cd2fd18a0bdb090717",
       "extractions": 5,
       "derived": 3,
       "direct": 2,
@@ -97,9 +97,9 @@
       "growth": 0,
       "profitability": 90,
       "earningsQuality": 0,
-      "capitalRisk": 90
+      "capitalRisk": 85.5
     },
-    "composite": 85.3,
+    "composite": 84.5,
     "notApplicable": [
       "growth",
       "earnings-quality"
@@ -138,7 +138,7 @@
       "currency": "INR crore",
       "note": "Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x."
     },
-    "inputDigest": "1e301fea66c2bf2bfa023f6d39d3b2b2f08e8bed418c454e9c42dd0a9c221359"
+    "inputDigest": "f889d3e2f4ffff54e3f66559489b5775a9151ad00e338267ec917b246c20ee5a"
   },
   "dataQuality": [],
   "validation": {
@@ -155,5 +155,5 @@
     "rehearsal": false
   },
   "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
-  "digest": "1147983c3cba028f15bc4d93bbd12cc3e63eed18b400c8994767467f10484f98"
+  "digest": "2dfc454da3641538a8e1d3d6e1a52c42b572995da92e2ad293152e02ec8ebe74"
 }

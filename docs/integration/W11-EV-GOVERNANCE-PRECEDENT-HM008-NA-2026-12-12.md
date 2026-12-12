@@ -95,10 +95,10 @@ contract clarification the adjudicator should confirm before the first NA is sea
 | # | Condition | Status |
 | -: | :-- | :-- |
 | 1 | Ratify `HM-008` **and** `NOT_APPLICABLE` handling in the gate / contract spec | **NOT DONE — governance act.** Spec is immutable for this revision; needs a new ratified revision. |
-| 2 | Complete ≥ 20 % independent verifier audit (≥ 3 of 12 independently re-derived) | **DONE at 33.3 % (4 of 12) — with one finding.** See `W11-EV-INDEPENDENT-AUDIT-2026-12-12.md`. |
+| 2 | Complete ≥ 20 % independent verifier audit (≥ 3 of 12 independently re-derived) | **DONE at 33.3 % (4 of 12), 100 % agreement post-repair.** The one finding (`eih-fy2025` `roic` sign) was repaired and re-audited to zero delta. See `W11-EV-INDEPENDENT-AUDIT-2026-12-12.md` §7. |
 | 3 | Freeze the dataset (pin observation set, SHA-256 hashes, digests), then enter `E-06` | **NOT DONE — correctly blocked** by the finding in item 2. |
 
-### 4.1 Why item 2 blocks items 3, not merely "completes" it
+### 4.1 Why item 2 blocked item 3 at the time — and its resolution
 
 The audit sampled 4 records and re-derived **18 input values**: **17 agree, 1 does
 not**. `eih-fy2025`'s `roic` adds finance income (1,138.57) where its own locator
@@ -109,8 +109,15 @@ says subtract, yielding ROIC 16.010403 instead of 13.016495.
 - Every automated check passed it — `validateObservation`, `auditSeal` and
   `digestsReproduce` all return clean, because none of them recompute a ratio.
 
-**Required order:** repair `eih-fy2025` `roic` (sign of finance income), re-seal,
-re-validate, re-audit → re-run the sample to confirm 100 % → freeze → enter `E-06`.
+**This was the required order, and steps 1–2 are now complete:** repair `eih-fy2025`
+`roic` (sign of finance income) → re-seal, re-validate, re-audit → **re-run the
+sample confirmed 100 % agreement**. The remaining sequence is **freeze → enter
+`E-06`**, and both are still gated on checklist item 1 (ratification), which is
+outstanding.
+
+**Post-repair audit status:** 4-of-12 sample re-derived at **100 % agreement**; all
+12 records re-seal at `findings: 0` / `issues: 0` / `auditSeal 100 %`; two
+consecutive full runs are byte-identical.
 
 ## 5. Boundary
 

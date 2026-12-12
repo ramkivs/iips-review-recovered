@@ -205,8 +205,8 @@ const extractions: ExtractionRecord[] = [
     'roic = nopat ÷ investedCapital × 100',
     [
       {
-        term: 'nopat', printedValue: '8893.880696', unit: 'INR_MILLION', page: 156,
-        locator: 'EBIT 12,177.37 = PBT 9,487.16 − exceptional (−1,320.75) + finance costs 230.89 − finance income 1,138.57; finance income = interest 811.40 + tax interest 38.20 + rental 0.12 + investment-property rental 288.85 (p.179 Note 31). Tax rate 26.9639% = (current 2,434.48 + deferred 479.75) ÷ (PBT − exceptional) 10,807.91',
+        term: 'nopat', printedValue: '7230.74558785186', unit: 'INR_MILLION', page: 156,
+        locator: 'EBIT 9,900.23 = PBT 9,487.16 − exceptional (−1,320.75) + finance costs 230.89 − finance income 1,138.57; finance income = interest 811.40 + tax interest 38.20 + rental 0.12 + investment-property rental 288.85 (p.179 Note 31). Finance income sits INSIDE PBT, so EBIT adds it back only once via the finance-costs leg; subtracting it here removes the double count. Tax rate 26.9639% = (current 2,434.48 + deferred 479.75) ÷ (PBT − exceptional) 10,807.91',
         quote: 'Profit before tax  9,487.16  10,279.84 ',
       },
       {
