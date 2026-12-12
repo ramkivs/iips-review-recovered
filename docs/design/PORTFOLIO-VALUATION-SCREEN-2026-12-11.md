@@ -43,10 +43,13 @@ IRR already contains a complete, honest valuation engine and a complete quote-co
 > | Route | `GET /api/user-portfolios/:portfolioId/valuation` | `POST /api/investment/valuation` |
 > | Screen | `W30SourcedValuation` on Personal Portfolio + Broker Import commit | `PortfolioValuationPanel` on `/user-portfolios/:portfolioId` |
 > | Weights | emits `storedWeightPercentage` | **absent** (`NOT_EMITTED_DUV_12_UNDECIDED`) |
-> | Spend posture | `GET`, fetched on mount | `POST`, only on an explicit operator press (`DUV-3`) |
+> | Spend posture | `GET`, **operator-pressed since 2026-12-12** (`DUV-15`); previously fetched on mount | `POST`, only on an explicit operator press (`DUV-3`) |
+> | Scope (`DUV-14`) | **post-import confirmation** | **daily portfolio valuation** |
 > | Exchange ladder | stored row only | governed → stored row → unresolved (`DUV-2`) |
 >
-> Both call the same `measurePositionValuation`; `positionValuation.ts` is byte-identical on both (`d8fbe784…38aec63`). Reconciling them — one coherent experience, one selection mechanism, one spend posture — is tracked in the increment plan §13, not decided here. This document remains the design of record for the **Increment 1** screen; it never described W-30 and does not endorse it.
+> Both call the same `measurePositionValuation`; `positionValuation.ts` is byte-identical on both (`d8fbe784…38aec63`).
+>
+> **Reconciliation decided 2026-12-12** (increment plan §13.5): `DUV-14` keeps **both** surfaces with the documented scopes above rather than merging or retiring either, and `DUV-15` makes W-30's read **operator-initiated**, removing the on-mount fetch so the two surfaces no longer hold contradictory spend postures. Each surface now states its own scope on screen. This document remains the design of record for the **Increment 1** screen; it never described W-30.
 
 ---
 

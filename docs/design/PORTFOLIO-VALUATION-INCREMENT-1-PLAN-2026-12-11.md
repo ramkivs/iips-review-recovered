@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R10 (2026-12-12)** — merged up to `main` (`4b4de886`); route **wired to existing portfolio infrastructure** (no longer inert); **two implementations reconciled** with §13; end-to-end browser→server flow verified. See §10, §11, §12, §13. |
+| **Revision** | **R11 (2026-12-12)** — `DUV-14` and `DUV-15` **decided and applied**: both surfaces kept with documented scopes; W-30's read is now operator-initiated instead of on-mount. See §13.5. |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -933,30 +933,74 @@ own venue before choosing a listing. A BSE row against a roster holding only an 
 disagree about venue. That is a stronger guarantee than the design assumed, and it is now tested
 (both rows of a two-venue portfolio get their own segment).
 
-### 13.5 Open owner decisions
+### 13.5 Owner decisions — `DUV-14` and `DUV-15` **DECIDED 2026-12-12**
 
-**`DUV-14` — which surface is the product?**
+Both were raised in §13 as genuine owner decisions rather than guessed at. The owner accepted
+**option (c)** for `DUV-14` and **changed W-30's trigger** for `DUV-15`. Both are now applied.
 
-| Option | Evidence for | Evidence against |
-|---|---|---|
-| (a) Increment 1 becomes THE valuation screen; W-30 retired | superset ladder, spend counters, `DUV-3` spend posture, weights deferred on purpose | W-30 is shipped, on `main`, and wired into two working screens; retiring it touches `PersonalPortfolio` and `BrokerImportCommit` |
-| (b) W-30 stays; Increment 1 stays a portfolio-screen feature | least risk, no shipped surface changes | two screens over one engine, with different weight and exchange stories |
-| (c) Keep both, explicit scopes (W-30 = post-import confirmation; Increment 1 = daily portfolio view) | matches how each is actually mounted today | the overlap will keep inviting divergence |
+#### `DUV-14` — keep both surfaces with documented scopes: **(c) ACCEPTED**
 
-**Recommendation: (c)**, because it describes what the code already does, and it defers (a)/(b)
-until `DUV-12` is decided. **Not implemented** — no W-30 file was changed.
+| Surface | Scope | Where it is mounted | Answers |
+|---|---|---|---|
+| **W-30 Sourced Valuation** | **Post-import confirmation** | `PersonalPortfolio`, `BrokerImportCommit` commit receipt | "what did the revision I just committed value at, and from what evidence?" |
+| **Increment 1 Portfolio Valuation** | **Daily portfolio valuation** | `/user-portfolios/:portfolioId` | "what is this portfolio worth now, and what is fresh?" |
 
-**`DUV-15` — one spend posture for a read that can spend?**
+The responsibilities stay distinct. Nothing was merged, and neither surface was retired. Each now
+**states its own scope on screen**, so an operator cannot mistake one for the other:
 
-W-30's route is `GET` and its panel fetches **on mount**; Increment 1's is `POST` and requires an
-explicit press, *because* the call can dispatch vendor quotes (`DUV-3`). Both statements are
-verified in code. This reconciliation does not change either. Whether W-30's mount-time `GET`
-should become an explicit action is a spend-posture decision affecting a shipped surface, and it
-needs owner input rather than a unilateral change.
+- W-30: `w30-scope` — "Confirms what this committed revision valued at. For a live valuation of
+  the portfolio at its current revision, use the portfolio valuation on the portfolio page."
+- Increment 1: `valuation-scope` — "Daily valuation of this portfolio at its current revision. To
+  confirm what a specific import committed, use the sourced valuation shown after the import."
+
+Both statements are asserted in their respective component tests, so removing or drifting from a
+scope is a test failure rather than a silent documentation rot.
+
+**What was deliberately NOT done under `DUV-14`:** W-30 was not retired, its route was not
+redirected to Increment 1, its per-row `storedWeightPercentage` was not removed, and the two
+payload shapes were not unified. Those would be (a) or (b), which the owner did not choose.
+
+#### `DUV-15` — W-30's read is now operator-initiated: **APPLIED**
+
+Before this change, `W30SourcedValuation` fetched in a **mount effect**. Since the read can
+dispatch vendor quote requests, opening a portfolio spent market-data budget without being asked —
+while Increment 1 refused to do exactly that under `DUV-3`. The two surfaces held contradictory
+positions on the same question.
+
+W-30 now matches Increment 1: **no request until the operator presses** "Read sourced valuation",
+which states the cost before it is pressed.
+
+| Property | Behaviour after `DUV-15` |
+|---|---|
+| Request on mount | **none** |
+| Trigger | one button press = one request |
+| Re-press | a second, deliberate request (the operator may ask twice, and each ask is priced) |
+| Revision change | **withdraws** the request; the new revision needs its own press, because it is a different read |
+| `report` supplied (Broker Import) | **never fetches**, pressed or not — the parent already performed an independent readback |
+| Revision binding | **unchanged**; a mismatched report is withheld and explained, fetched or supplied |
+| Failure | surfaced, with no stored price substituted |
+
+**What was deliberately NOT changed under `DUV-15`:** the route is still `GET`. Changing the verb
+would be a certified-surface change with its own consumers, and the decision was about *when* the
+read fires, not how it is addressed. If the `GET` verb itself is later judged wrong for a spending
+call, that is a separate decision and is recorded as still open in §13.7.
 
 ### 13.6 What this pass did NOT resolve
 
 `DUV-12` (weights), `DUV-13`, `Q1` (35-vs-37) and `Q3` remain **open and explicitly documented**.
-Nothing in the wiring supplies evidence that resolves them. In particular the new end-to-end test
-asserts that weights are **absent from the wire** — the deferred field stays deferred.
+Nothing in the wiring supplies evidence that resolves them. The new end-to-end test asserts that
+weights are **absent from the wire** — the deferred field stays deferred. W-30's
+`storedWeightPercentage` is a *stored revision fact*, not the `DUV-12` weight methodology, so it is
+not evidence either way.
+
+### 13.7 Still open after `DUV-14`/`DUV-15`
+
+| Item | State |
+|---|---|
+| **`DUV-12`** — weights methodology | **Open.** Increment 1 emits `NOT_EMITTED_DUV_12_UNDECIDED`; the client refuses a payload carrying weights. |
+| **`DUV-13`** | **Open**; not on this increment's path. |
+| **`Q1`** — 35-vs-37 refusal discrepancy | **Open and deliberately unresolved.** Neither figure is quoted as fact. |
+| **`Q3`** | **Open.** Closes only when the owner files a U7 run note. |
+| **W-30's `GET` verb for a spending read** | **Newly open.** `DUV-15` changed *when* the read fires, not its verb. A `GET` that can spend is the same inconsistency `DUV-3` rejected, now confined to one shipped route. Not changed here because it alters a certified surface. |
+| **U7 execution** | **Open and owner-gated.** Not executed; no vendor spend in this pass. |
 

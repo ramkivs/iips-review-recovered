@@ -132,6 +132,8 @@ describe('no spend without an explicit operator action', () => {
     render(<PortfolioValuationPanel portfolioId="PF-1" />);
     expect(valuationCalls()).toBe(0);
     expect(screen.getByTestId('valuation-idle')).toBeInTheDocument();
+    // DUV-14: the daily view states its own scope, reciprocal to the post-import panel.
+    expect(screen.getByTestId('valuation-scope')).toHaveTextContent(/Daily valuation/i);
     // The button states the cost before it is pressed.
     expect(screen.getByTestId('value-portfolio')).toBeInTheDocument();
   });

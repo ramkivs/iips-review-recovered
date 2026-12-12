@@ -211,6 +211,14 @@ export function PortfolioValuationPanel({ portfolioId }: PortfolioValuationPanel
         </p>
       ) : null}
 
+      {state.kind === 'idle' ? (
+        // DUV-14 scope statement, reciprocal to the post-import confirmation panel.
+        <p className="muted" style={{ fontSize: 12 }} data-testid="valuation-scope">
+          Daily valuation of this portfolio at its current revision. To confirm what a specific
+          import committed, use the sourced valuation shown after the import.
+        </p>
+      ) : null}
+
       {state.kind === 'loading' ? <LoadingState /> : null}
 
       {state.kind === 'error' ? (

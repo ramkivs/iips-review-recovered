@@ -28,3 +28,40 @@ Synthetic implementation and review record; the market-data tests use local synt
 - Windows-only checks remain unrun in this Linux environment.
 
 No registry/transport defect was identified; no IPD changes are proposed.
+
+## Amendment 2026-12-12 — W-30's read is now operator-initiated (`DUV-15`)
+
+This record described the W-30 browser section as it was built on 2026-12-11. One behaviour has since
+changed and is recorded here so the earlier description is not read as current.
+
+**What changed.** `W30SourcedValuation` fetched the sourced valuation in a **mount effect**. The read
+can dispatch vendor quote requests, so opening a portfolio spent market-data budget without the
+operator asking. The owner decided on 2026-12-12 (`DUV-15`, increment plan §13.5) that the read must
+be **operator-initiated**, matching the Increment 1 panel's `DUV-3` posture.
+
+**What is unchanged.** The route (`GET /api/user-portfolios/:portfolioId/valuation`), the transport's
+`GET`-only admission, the W-13 valuation itself, revision binding, the request-echo checks, the
+per-observation source/timestamp/freshness reporting, and the supplied-report path used by the
+Broker Import commit. The stored-vs-observed separation is untouched: nothing writes a quote back
+into an editable field, and no cross-currency sum is fabricated.
+
+**Post-import path is unaffected in substance.** `BrokerImportCommit` passes a `report` that the
+parent fetched only after an independent, exact revision readback. That path never fetched from the
+panel and still never does — pressed or not.
+
+**Scope statement (`DUV-14`).** W-30 is the **post-import confirmation** surface. The daily
+portfolio valuation is the Increment 1 screen at `/user-portfolios/:portfolioId`
+(`POST /api/investment/valuation`). The two are kept distinct by decision; neither was retired or
+merged. W-30 now states its scope on screen (`data-testid="w30-scope"`).
+
+**Verification for this amendment.** `W30SourcedValuation.test.tsx` — 9 tests, including a
+no-request-on-mount assertion, a negative control proving the harness observes a press, a
+re-press-is-a-second-request assertion, a revision-change-withdraws-the-request assertion, and the
+unchanged revision-binding refusals. Mutation checks: restoring the mount fetch fails 7 tests;
+carrying the press across a revision change fails 1; removing the fetched-report binding check
+fails 1. `BrokerImportCommit.test.tsx` and `PersonalPortfolio.test.tsx` (46 tests) pass unchanged.
+
+**Still open.** `DUV-12`, `DUV-13`, `Q1`, `Q3`. W-30's route is still `GET` for a read that can
+spend; `DUV-15` changed *when* it fires, not its verb, and that remains an open question recorded in
+plan §13.7.
+
