@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R2 (2026-12-11)** — owner review corrections C1–C4 applied; one new open item raised (`P2-1`). See §9. |
+| **Revision** | **R3 (2026-12-11)** — first slice **implemented and pushed** as `55de2a90`. `P2-1` resolved by owner decision, view-side composition. See §9.4. |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -481,3 +481,23 @@ Estimates are for one engineer familiar with the repository, and exclude review.
 **Unchanged in substance, narrower in scope.** The first slice is **Units 1, 2 and 4a — 3–3.5 days** (previously stated as 3.5 d including a Unit 4 that was, in fact, partly blocked). Nothing in it requires an owner decision. The full increment remains 8–10.5 d with 4b included.
 
 No decision was resolved by this correction pass. `DUV-2`, `DUV-3`, `DUV-11` remain open, `DUV-12` remains open, and `P2-1` is newly open.
+
+### 9.4 R3 — first slice implemented (`55de2a90`)
+
+Owner decision on `P2-1`: **view-side composition**, preserving the original `asOf` as separate stale-observation provenance, without changing valuation methodology or modifying the W13 engine.
+
+| Unit | Delivered | Tests | Evidence |
+|---|---|---|---|
+| **U1** ring retention | `dhanTraceObservation.ts` — admissibility verdict, truncation trap, id-based correlation, dispatch ladder | +7 (20 total) | Extends the existing synthetic daemon; no second harness |
+| **U2** B9a | Failure-path and envelope-wide no-fabrication tests | +4 (24 total) | Mutation: promoting `storedCurrentPrice` fails 4 tests |
+| **U4a** view | `portfolioValuationView.ts` — envelope, rung 1 + `UNRESOLVED`, `rowsByExchangeSource`, `holdingKey` collision, three dimensions | 16 new | 3 mutations, all caught |
+| **P2-1** | `staleObservation` block, structural separation, `staleObservationCount` | included above | Mutation: promoting stale `ltp` fails the P2-1 test |
+
+**`positionValuation.ts` is byte-identical** (`d8fbe784…`); `quoteConsumptionBoundary.ts` untouched. Baseline `tsc -p tsconfig.investment-server.json` had **2** pre-existing errors in files not touched here; the count is unchanged. Full server suite: **2743 passed / 165 files**. Browser-bundle gate passed.
+
+**Two implementation findings worth recording:**
+
+1. **Rung 2 is unrepresentable, not merely unimplemented.** The `ExchangeSource` union omits `STORED_HOLDING_ROW` while `DUV-2` is open, so no code path can produce it by accident. This is stronger than a TODO and should be preserved when `DUV-2` is answered — the union is the containment.
+2. **The `holdingKey` collision fix was a real bug caught by its own test.** The first implementation suffixed only the second and later colliding rows, leaving the first with an un-suffixed key — which would have made one lot of a colliding pair look like the canonical row. Every member of a collision now carries the ordinal-derived disambiguator.
+
+**Remaining:** U3 readers, U4b rung 2 (`DUV-2`), U5 B9b/B9c, U6 route (`DUV-3`, `DUV-11`), U7 Phase 4 prep. No owner decision was required for this slice and none was made.
