@@ -33,6 +33,7 @@ import { DataTable, type Column } from '../../components/data/DataComponents';
 import type { UserPortfolioHolding, UserPortfolioContribution } from '../../api/userPortfolios';
 import { UserPortfolioErrorState, formatInr, formatPct, shortDigest } from './UserPortfolioStates';
 import { PortfolioStatusSummary } from './PortfolioStatusSummary';
+import { PortfolioValuationPanel } from './PortfolioValuationPanel';
 
 /**
  * IID-6 — one holding's disposition, as the portfolio list reports it.
@@ -344,6 +345,15 @@ export function UserPortfolioDetail() {
           )}
         </p>
       ) : null}
+
+      {/*
+        Portfolio valuation (Increment 1, Unit 6 consumer). Mounted here because `:portfolioId`
+        is the portfolio the existing selector already resolved, so this adds no second
+        selection mechanism (DUV-11). The panel issues NO request until the operator presses
+        its button: the route can spend market-data budget (DUV-3), and a mount-time call
+        would quietly turn a stored-facts screen into a spending one.
+      */}
+      <PortfolioValuationPanel portfolioId={portfolioId ?? null} />
 
       <h3 style={{ marginTop: 16, fontSize: 14 }}>Holdings</h3>
       <DataTable

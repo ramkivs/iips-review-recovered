@@ -1,0 +1,338 @@
+/**
+ * Portfolio valuation — browser client for `POST /api/investment/valuation`.
+ *
+ * WHY THIS IS A SEPARATE MODULE FROM `api/userPortfolios.ts`
+ *
+ *   That client is the certified read-only G-2 consumer: `GET` only, no market data, no
+ *   spend. This one addresses a route that *may dispatch vendor quote requests and consume
+ *   vendor budget* (design §8.1). Mixing the two would put a spending call behind a client
+ *   whose contract promises nothing of the kind. The types are MIRRORED here rather than
+ *   imported from `server/`, following the same convention every other client in this
+ *   directory uses.
+ *
+ * WHY POST — AND WHY THE UI MUST NOT CALL THIS ON MOUNT
+ *
+ *   `DUV-3` decided POST precisely because the call is not free. A `GET` implied a safe peek.
+ *   The consequence for this client is a hard rule: nothing here may be called from a mount
+ *   effect or a render. The only caller is an explicit operator action ("Value this
+ *   portfolio"), so opening a screen never spends. That is enforced structurally — there is
+ *   no hook in this module — and asserted in the tests.
+ *
+ * WHAT THIS CLIENT MUST NOT DO
+ *
+ *   - It does not choose a portfolio. Selection belongs to the server (`DUV-11`); this client
+ *     only forwards the id the existing selector already holds, or omits it and lets the
+ *     server resolve the default. There is no preference, no store, no fallback list here.
+ *   - It does not compute a valuation, a total, a coverage figure or a weight. Every number
+ *     rendered comes from the server envelope. `DUV-12` weights are absent, not stubbed.
+ *   - It does not promote a non-authoritative exchange source. `identity.exchangeSource` is
+ *     carried through verbatim; the caller renders the distinction.
+ *   - It does not retry. A spend-incurring call retried automatically is a second spend, and
+ *     a partial failure cannot be safely repeated without the operator knowing.
+ *
+ * ERROR TAXONOMY
+ *
+ *   `USER_VISIBLE` — the operator can act (no portfolio yet, choose another portfolio).
+ *   `UNAVAILABLE`  — a server precondition is absent; the screen says so and offers a retry
+ *                    that DOES spend if it is pressed. Nothing is fabricated as zero.
+ *   `FAILED`       — the request itself failed (network, unreadable envelope).
+ */
+import { noAuthFetch } from '../core/network/noAuthFetch';
+
+export const PORTFOLIO_VALUATION_PATH = '/api/investment/valuation';
+
+/** The only verb the route admits (`DUV-3`). */
+export const PORTFOLIO_VALUATION_METHOD = 'POST';
+
+/* ------------------------------------------------------------------ mirrored server types */
+
+/** `DUV-2`: three rungs, only the first authoritative. */
+export type ValuationExchangeSource = 'GOVERNED_LISTING' | 'STORED_HOLDING_ROW' | 'UNRESOLVED';
+
+export type ValuationStatus =
+  | 'VALUED'
+  | 'NOT_VALUED_STALE'
+  | 'NOT_VALUED_UNAVAILABLE'
+  | 'NOT_VALUED_UNKNOWN'
+  | 'IDENTITY_UNRESOLVED';
+
+export type ValuationExecutionStatus =
+  | 'NOT_REQUIRED'
+  | 'ATTEMPTED_AND_SERVED'
+  | 'ATTEMPTED_AND_REFUSED'
+  | 'NOT_ATTEMPTED';
+
+export interface ValuationRow {
+  readonly holdingKey: string;
+  readonly ordinal: number;
+  readonly symbol: string | null;
+  readonly companyId: string | null;
+  readonly quantity: number;
+  readonly stored: {
+    readonly currentPrice: number;
+    readonly marketValue: number;
+    readonly weightPct: number;
+  };
+  readonly identity: {
+    readonly securityId: string | null;
+    readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
+    readonly exchangeSource: ValuationExchangeSource;
+    readonly exchangeSourceAuthoritative: boolean;
+  };
+  readonly valuation: {
+    readonly status: ValuationStatus;
+    readonly observedMarketValue: number | null;
+    readonly currency: string | null;
+    readonly ltp: number | null;
+    readonly observation: {
+      readonly asOf: string | null;
+      readonly receivedAt: string | null;
+      readonly freshnessVerdict: string;
+      readonly sourceClassification: string | null;
+      readonly lineageHash: string | null;
+    } | null;
+    readonly staleObservation: {
+      readonly asOf: string;
+      readonly ltp: number;
+      readonly currency: string | null;
+      readonly freshnessVerdict: string | null;
+      readonly sourceClassification: string | null;
+      readonly lineageHash: string | null;
+      readonly eligibleForCurrentValuation: false;
+      readonly includedInObservedTotals: false;
+    } | null;
+    readonly storedDivergence: number | null;
+    readonly readError: { readonly code: string; readonly message: string } | null;
+  };
+  readonly quote: {
+    readonly outcome: 'CURRENT' | 'STALE' | 'UNAVAILABLE' | 'UNMAPPED' | 'MALFORMED_IDENTITY' | null;
+    readonly failureCode: string | null;
+    readonly notAttempted: boolean;
+  };
+  readonly execution: { readonly status: ValuationExecutionStatus };
+}
+
+export interface ValuationTotals {
+  readonly positions: number;
+  readonly active: number;
+  readonly inactive: number;
+  readonly valued: number;
+  readonly unvaluedActive: number;
+  readonly identityUnresolved: number;
+  /** `null` when nothing is valued or currencies are mixed. Never a fabricated zero. */
+  readonly observedMarketValue: number | null;
+  readonly observedTotalIsPartial: boolean;
+  readonly partialMarker: 'PARTIAL' | null;
+  readonly perCurrency: readonly {
+    readonly currency: string;
+    readonly valuedPositions: number;
+    readonly observedMarketValue: number;
+  }[];
+  readonly mixedCurrencies: boolean;
+  readonly storedActiveMarketValue: number;
+  readonly storedActiveWeightPct: number;
+  readonly observedCoverageOfStoredPct: number | null;
+  readonly staleObservationCount: number;
+}
+
+export interface ValuationRowCountBySource {
+  readonly exchangeSource: ValuationExchangeSource;
+  readonly authoritative: boolean;
+  readonly rows: number;
+  readonly valued: number;
+}
+
+export interface ValuationView {
+  readonly schema: string;
+  readonly capture: {
+    readonly portfolioId: string;
+    readonly revision: number;
+    readonly provenanceDigest: string;
+    readonly capturedAt: string;
+  };
+  readonly evaluatedAt: string;
+  readonly providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED';
+  readonly totals: ValuationTotals;
+  readonly rowsByExchangeSource: readonly ValuationRowCountBySource[];
+  readonly rows: readonly ValuationRow[];
+  /** `DUV-12` is open: weights are absent, not stubbed. */
+  readonly weights: 'NOT_EMITTED_DUV_12_UNDECIDED';
+  readonly exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED';
+  readonly consistencyErrors: readonly { readonly code: string; readonly message: string }[];
+  readonly openMethodologyDecisions: readonly string[];
+}
+
+export interface ValuationSelection {
+  readonly portfolioId: string;
+  readonly reason: 'MOST_RECENTLY_UPDATED' | 'ONLY_PORTFOLIO' | 'REQUESTED';
+  readonly candidates: number;
+}
+
+/** A16 counters. Four distinct fields — deliberately not one "calls" number. */
+export interface ValuationReadCounters {
+  readonly transportConfigured: boolean;
+  readonly rateLimited: boolean;
+  readonly identitiesAttempted: number;
+  readonly identitiesServed: number;
+  readonly identitiesRefused: number;
+  readonly identitiesNotAttempted: number;
+  readonly quoteDispatches: number;
+}
+
+export interface ValuationResponse {
+  readonly ok: true;
+  readonly view: ValuationView;
+  readonly selection: ValuationSelection;
+  readonly read: ValuationReadCounters;
+}
+
+/* ---------------------------------------------------------------------------------- errors */
+
+export type ValuationErrorClass = 'USER_VISIBLE' | 'UNAVAILABLE' | 'FAILED';
+
+export class ValuationApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+    /** The server's own error code, when it published one. */
+    readonly code: string | null = null,
+    readonly kind: ValuationErrorClass = 'FAILED',
+  ) {
+    super(message);
+    this.name = 'ValuationApiError';
+  }
+}
+
+/**
+ * Maps a status onto a class. Kept separate from the fetching so the classification is
+ * testable and so no branch can quietly treat a disclosure as a zero.
+ */
+export function classifyValuationStatus(status: number, code: string | null): ValuationErrorClass {
+  if (status === 405) {
+    // A GET reached the route: a wiring fault, never an operator-facing outcome.
+    return 'FAILED';
+  }
+  if (status === 409) {
+    // NO_PORTFOLIOS / UNREADABLE_SUMMARY: the operator can act.
+    return 'USER_VISIBLE';
+  }
+  if (status === 400) return 'FAILED';
+  if (status === 503) return 'UNAVAILABLE';
+  if (status === 0) return 'FAILED';
+  if (code !== null) return 'FAILED';
+  return 'FAILED';
+}
+
+async function readErrorCode(res: Response): Promise<string | null> {
+  try {
+    const body: unknown = await res.json();
+    if (typeof body !== 'object' || body === null) return null;
+    const error = (body as { error?: unknown }).error;
+    if (typeof error !== 'object' || error === null) return null;
+    const code = (error as { code?: unknown }).code;
+    return typeof code === 'string' && code.length > 0 ? code : null;
+  } catch {
+    return null;
+  }
+}
+
+/* ----------------------------------------------------------------------------- validation */
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * Validates the envelope before anything renders it.
+ *
+ * Fail closed: a malformed success envelope is a transport fault, not an empty valuation.
+ * This deliberately checks the structural fields the surface reads and nothing about the
+ * *values* — no arithmetic, no reconciliation, no promotion. The server decides those.
+ */
+export function parseValuationResponse(body: unknown): ValuationResponse {
+  if (!isRecord(body)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid envelope');
+  }
+  const view = body.view;
+  const selection = body.selection;
+  const read = body.read;
+  if (!isRecord(view) || !isRecord(selection) || !isRecord(read)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid envelope');
+  }
+  if (!Array.isArray(view.rows) || !Array.isArray(view.rowsByExchangeSource)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid envelope');
+  }
+  if (!isRecord(view.totals) || !isRecord(view.capture)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid envelope');
+  }
+  if (typeof selection.portfolioId !== 'string' || selection.portfolioId.length === 0) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid envelope');
+  }
+  // The three-rung vocabulary must be intact. A response that dropped a rung would silently
+  // make the ladder look like it had two outcomes, so it is refused rather than tolerated.
+  const sources = view.rowsByExchangeSource.map((entry) =>
+    isRecord(entry) ? entry.exchangeSource : undefined,
+  );
+  for (const rung of ['GOVERNED_LISTING', 'STORED_HOLDING_ROW', 'UNRESOLVED'] as const) {
+    if (!sources.includes(rung)) {
+      throw new ValuationApiError(500, 'valuation transport omitted an exchange ladder rung');
+    }
+  }
+  if (view.weights !== 'NOT_EMITTED_DUV_12_UNDECIDED') {
+    // `DUV-12` is undecided. A response carrying weights would be an unapproved change, and
+    // accepting it here is how a deferred field silently becomes live.
+    throw new ValuationApiError(500, 'valuation transport emitted weights while DUV-12 is undecided');
+  }
+  return body as unknown as ValuationResponse;
+}
+
+/* ------------------------------------------------------------------------------- the call */
+
+export interface ValuationRequestOptions {
+  /** The id the existing selector holds. Omitted means the server resolves the default. */
+  readonly portfolioId?: string | null;
+  readonly baseUrl?: string;
+}
+
+/**
+ * Reads one portfolio's valuation. **This may spend vendor budget.**
+ *
+ * Call it only from an explicit operator action. It performs exactly one request and never
+ * retries, so the spend is bounded by what the operator asked for exactly once.
+ */
+export async function fetchPortfolioValuation(
+  options: ValuationRequestOptions = {},
+): Promise<ValuationResponse> {
+  const base = options.baseUrl ?? '';
+  const portfolioId = options.portfolioId ?? null;
+  const body = portfolioId === null ? {} : { portfolioId };
+
+  let res: Response;
+  try {
+    res = await noAuthFetch(`${base}${PORTFOLIO_VALUATION_PATH}`, {
+      method: PORTFOLIO_VALUATION_METHOD,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new ValuationApiError(0, 'Network error contacting the valuation transport');
+  }
+
+  if (!res.ok) {
+    const code = await readErrorCode(res);
+    throw new ValuationApiError(
+      res.status,
+      `valuation transport returned ${String(res.status)}${code === null ? '' : ` (${code})`}`,
+      code,
+      classifyValuationStatus(res.status, code),
+    );
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = await res.json();
+  } catch {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid envelope');
+  }
+  return parseValuationResponse(parsed);
+}

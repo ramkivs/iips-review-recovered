@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R8 (2026-12-11)** — `DUV-2`, `DUV-3`, `DUV-11` decided and **applied**; **U4b, U6 complete**, **U7 prepared**. See §10 (decisions) and §11 (evidence). |
+| **Revision** | **R9 (2026-12-11)** — U4b, U6, U7 preparation **and browser wiring complete**. See §10 (decisions), §11 (U6/U7 evidence), §12 (browser wiring + R9 evidence). |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -728,4 +728,131 @@ guessed.
 **screen wiring** (browser consumption of `POST /api/investment/valuation`) — which needs its own
 owner decision on whether weights (`DUV-12`) ship with it or after it. No further unit in the
 current plan is unblocked without an owner decision.
+
+---
+
+## 12. Browser wiring (2026-12-11) — R9
+
+**Status: the route is now consumed by the application. No measurement was run and no
+market-data spend was triggered by this work.** U7 execution remains owner-gated (§11.6).
+
+### 12.1 Where it was mounted, and why there
+
+The integration point is the **existing** `/user-portfolios/:portfolioId` detail surface
+(`UserPortfolioDetail.tsx`). That choice follows from `DUV-11` rather than from convenience:
+
+| Option considered | Why not / why |
+|---|---|
+| A new valuation page with its own portfolio selector | **Rejected.** That is exactly the second selection mechanism `DUV-11` forbids. |
+| `PersonalPortfolio.tsx` (the manual-entry editor) | **Rejected.** It is scoped to the personal prefix and is a write surface; a spending read does not belong in an editor. |
+| `/user-portfolios/:portfolioId` (the G-2 read-only detail) | **Accepted.** `:portfolioId` *is* the selector's own answer — the link the operator already followed. The panel receives it as a prop and forwards it. |
+
+Selection therefore stayed where it was: the server resolves the default when no id is present
+(`MOST_RECENTLY_UPDATED` / `ONLY_PORTFOLIO`), and the caller's id wins when it is present
+(`REQUESTED`). No store, no preference file, no second source of truth was added.
+
+### 12.2 The spend gate is structural, not stylistic
+
+`POST /api/investment/valuation` can dispatch vendor quote requests. The consequence enforced
+in the browser is: **nothing calls it unless the operator presses a button.**
+
+- The API module exports no hook and no mount-time call. `fetchPortfolioValuation` performs
+  **exactly one** request and **never retries** — an automatic retry would be a second spend.
+- The panel's initial state is `idle` and issues no request. The button states the cost
+  before it is pressed, and is disabled while a read is in flight.
+- A failed read leaves an error notice that says **"Retrying spends again"** rather than
+  retrying.
+
+This is the one property most likely to be broken by accident in future work, so it is pinned
+three ways: a mount test, a **negative control** proving the same harness *does* observe a
+request after one press, and a mutation check (§12.5, M4) that makes the mount test fail.
+
+### 12.3 What the surface renders, and what it refuses to
+
+| Rule | Enforced by |
+|---|---|
+| `observedMarketValue: null` renders as unavailable, never `₹0` | `valuation-no-total` branch; test asserts `₹0` is absent |
+| `STORED_HOLDING_ROW` always carries "non-authoritative"; the word "governed" never appears on a rung-2 row | label + per-row "not authoritative" note; 1 test, 1 mutation |
+| Weights are absent — the surface states `DUV-12` is open and renders no weight column | `valuation-weights` note; test asserts no `Weight` column |
+| A stale prior observation is shown as *not current, not counted*, and never as a valued row | separate `staleObservation` line; 1 test |
+| `consistencyErrors` are disclosed verbatim while the valuation is still served | notice block; 1 test |
+| The four A16 counters are counts, never capacity/headroom | `valuation-counts` note; test asserts /capacity\|headroom/ absent |
+| A dropped exchange rung, or weights in the payload, are **refused** at parse time | `parseValuationResponse`; 2 tests, 2 mutations |
+
+The parse-time refusals matter more than they look: accepting a two-rung payload would render a
+two-outcome ladder with no visible fault, and accepting a weights payload is precisely how a
+deferred field becomes live without a decision.
+
+### 12.4 Files and tests
+
+| File | Action | Tests |
+|---|---|---|
+| `frontend/src/api/portfolioValuation.ts` | **New** — POST client, fail-closed parser, status classification | — |
+| `frontend/src/api/portfolioValuation.test.ts` | **New** | **15** |
+| `frontend/src/features/user-portfolios/PortfolioValuationPanel.tsx` | **New** — operator-triggered panel | — |
+| `frontend/src/features/user-portfolios/PortfolioValuationPanel.test.tsx` | **New** | **16** |
+| `frontend/src/features/user-portfolios/UserPortfolioDetail.tsx` | **Modify** — one mount, above Holdings | (covered by the panel tests) |
+| `UserPortfolioDetail.test.tsx`, `iidWi2LinkIndependence.test.tsx`, `iidWi2aPayloadResilience.test.tsx` | **Modify** — exact button-list assertions | 0 added, 3 updated |
+
+**31 new tests.** No server file changed. `positionValuation.ts` sha256 remains
+`d8fbe784…38aec63`. `consumeQuotes`, the D01 route, the W20 gate and every W06/W12/W13/W20
+record are untouched.
+
+#### 12.4.1 Three pre-existing assertions were updated, not deleted
+
+`UserPortfolioDetail.test.tsx`, `iidWi2LinkIndependence.test.tsx` and
+`iidWi2aPayloadResilience.test.tsx` each asserted **the exact list of buttons** on the detail
+surface was `['summary-refresh']`. They exist to guarantee **no mutation control** appears
+there, and a market-data *read* button is not a mutation control.
+
+Rather than relaxing them to a count (which would stop them guarding anything), each now lists
+the exact two testids and the first additionally asserts `type="button"` for every control and
+that **no valuation request was issued on mount**. The guard is strictly stronger than before:
+it still fails if any third control appears, and it now also fails if the panel spends on mount.
+
+### 12.5 Mutation checks (R9)
+
+Each mutation applied, tests run, file restored byte-identically (`diff -q` confirmed).
+
+| Mutation | Result |
+|---|---|
+| Client verb `POST` → `GET` | **1 fail** |
+| Ladder-rung validation removed | **1 fail** |
+| `DUV-12` weights guard removed | **1 fail** |
+| Panel fires on mount (an unconditional `useEffect`) | **16 fail** |
+| Silent retry added to the client | **2 fail** |
+| Rung-2 "non-authoritative" labelling weakened | **1 fail** |
+
+Six mutations, six caught. M4 is the important one: it is the exact regression that would turn
+a stored-facts screen into a spending one.
+
+### 12.6 Regression evidence
+
+| Check | Result |
+|---|---|
+| Full suite (`npx vitest run`) | **3986 passed, 1 skipped** / 266 files passed, 1 skipped |
+| `tsc -p tsconfig.json --noEmit` | **0 errors** |
+| `npm run verify:browser-bundle` | **passed** (4 files scanned) |
+| `server/investment/` suite | unchanged at **753 / 53 files** |
+| `positionValuation.ts` sha256 | `d8fbe784…38aec63` — unchanged |
+
+### 12.7 What this does NOT change
+
+| Item | State |
+|---|---|
+| **U7 Phase 4 execution** | **Still owner-gated and unrun.** Browser wiring is not authorization to execute a valuation or spend market data. |
+| **Q1 — 35-vs-37 refusal discrepancy** | **Explicitly open.** Untouched by this work. |
+| **Q3** | **Explicitly open.** Closes only when the owner files a run note. |
+| **`DUV-12` — weights** | **Open.** The field is absent on the server, absent in the payload, and refused by the client if it ever appears. |
+| **`DUV-13`** | Open; not on this increment's path. |
+| Design/architecture already accepted | Unmodified. No new route, store, configuration or abstraction. |
+
+### 12.8 Next roadmap step
+
+**Owner-gated:** run the Phase 4 procedure (`19-PHASE-4-VALUATION-READ-PROCEDURE-2026-12-11.md`)
+and file the run note — that is what closes Q3, and it is a spend event the owner must choose.
+
+**Engineer-actionable after a decision:** `DUV-12` (weights methodology). Until it is decided,
+no unit can render a weight, and the client will refuse a payload that carries one. That is the
+only remaining feature gap between the plan and a complete screen.
 
