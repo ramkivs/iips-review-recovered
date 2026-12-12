@@ -354,6 +354,222 @@ describe('W13 — aggregation never fabricates a zero or a mixed-currency total'
   });
 });
 
+/**
+ * B9a — no fabricated valuation success (design §8.4.4, §8.4.5).
+ *
+ * THE FAILURE THIS GUARDS
+ *   A position carries a broker-stored `currentPrice`. When the market-data read fails, the
+ *   tempting bug is to fall back to that number and call it a valuation. It would make the
+ *   screen look populated while reporting a stale broker figure as a market observation.
+ *   `stored.currentPrice` is a REVISION FACT; it is never an observation.
+ *
+ * WHAT IS ASSERTED
+ *   1. A failing read yields `null` observed value on every row — never the stored price.
+ *   2. A batch-level failure yields NO row `VALUED`, even when every row has a stored price.
+ *   3. A stale-but-real observation is `NOT_VALUED_STALE`, is excluded from every total, and
+ *      is never dressed as a current value.
+ *   4. STRUCTURALLY, across a whole envelope under many failure modes, no observation object
+ *      ever carries a number equal to a stored price that was not independently observed.
+ *
+ * The engine is NOT modified by these tests; they pin behaviour that already exists and add
+ * the envelope-wide assertion the earlier tests did not make.
+ */
+describe('W13 — B9a: a stored broker price is never promoted to a market observation', () => {
+  /** Every stored price in the fixture set, distinct so a leak is identifiable. */
+  const STORED_PRICES = [2400, 1600, 800];
+  const STORED_UNIT_PRICES = [240, 160, 80];
+  /** Values deliberately distinct from every stored price, so a leak is unmistakable. */
+  const OBSERVED_LTP = 137.25;
+
+  function threePositions(): PositionValuationInput[] {
+    return [
+      position({ rowId: 'a', storedCurrentPrice: 240, storedMarketValue: 2400, storedWeightPercentage: 50 }),
+      position({ rowId: 'b', securityId: OTHER_SECURITY, storedCurrentPrice: 160, storedMarketValue: 1600, storedWeightPercentage: 30 }),
+      position({ rowId: 'c', companyId: 'COMP-2', securityId: 'ISIN:INE123A01016:EQ', storedCurrentPrice: 80, storedMarketValue: 800, storedWeightPercentage: 20 }),
+    ];
+  }
+
+  it('a failed quote read leaves the observed value null and the stored price untouched as a revision fact', async () => {
+    const r = readers({
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+        ok: false,
+        code: 'TRANSPORT_ERROR',
+        message: 'synthetic transport failure',
+        identityFailure: false,
+      }),
+    });
+    const outcome = await measurePositionValuation(CAPTURE, [position()], r);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    const entry = outcome.report.positions[0];
+    expect(entry.status).toBe('OBSERVATION_UNREADABLE');
+    expect(entry.observedMarketValue).toBeNull();
+    expect(entry.observation).toBeNull();
+    // The stored figure survives ONLY as the labelled revision fact.
+    expect(entry.storedCurrentPrice).toBe(240);
+    expect(entry.storedMarketValue).toBe(2400);
+    expect(outcome.report.totals.observedMarketValueTotal).toBeNull();
+  });
+
+  it('a batch-level failure values nothing, even though every row carries a usable stored price', async () => {
+    const r = readers({
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+        ok: false,
+        code: 'RATE_LIMITED',
+        message: 'synthetic provider budget exhausted',
+        identityFailure: false,
+      }),
+    });
+    const outcome = await measurePositionValuation(CAPTURE, threePositions(), r);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+
+    // No row is valued, and no row invents a number from its stored price.
+    expect(outcome.report.positions.map((entry) => entry.status)).toEqual([
+      'OBSERVATION_UNREADABLE',
+      'OBSERVATION_UNREADABLE',
+      'OBSERVATION_UNREADABLE',
+    ]);
+    expect(outcome.report.positions.every((entry) => entry.status !== 'VALUED')).toBe(true);
+    expect(outcome.report.positions.every((entry) => entry.observedMarketValue === null)).toBe(true);
+    expect(outcome.report.totals.valued).toBe(0);
+    expect(outcome.report.totals.observedMarketValueTotal).toBeNull();
+    expect(outcome.report.totals.observedTotalIsPartial).toBe(true);
+    // The stored total is still reported, but as a labelled denominator only.
+    expect(outcome.report.totals.storedActiveMarketValue).toBe(4800);
+  });
+
+  it('a stale-but-real observation is NOT_VALUED_STALE, excluded from every total, and never current', async () => {
+    /**
+     * EXACT AGE SEMANTICS (§2.1.1 of the increment plan, from freshness_evaluator.js:9-60):
+     *   age <= 900 s          -> GOOD         eligibleForUse true   -> VALUED
+     *   900 s < age <= 1800 s -> STALE        eligibleForUse false  -> NOT_VALUED_STALE
+     *   age > 1800 s          -> UNAVAILABLE  eligibleForUse false  -> NOT_VALUED_UNAVAILABLE
+     *
+     * This fixture is in the MIDDLE band: 1,200 s old. Constructing it at <= 900 s would
+     * produce GOOD and would silently test the VALUED path while claiming to test staleness.
+     */
+    const ageSeconds = 1200;
+    const observedAsOf = '2026-11-23T09:10:00Z';
+    const r = readers({
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => {
+        const view = quote(OBSERVED_LTP);
+        return { ok: true, view: { ...view, asOf: observedAsOf } };
+      },
+      readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({
+        ok: true,
+        status: {
+          ...freshness('STALE', false),
+          ageSeconds,
+          thresholdSeconds: 900,
+          staleConcessionActive: true,
+          suppressExecution: true,
+        },
+      }),
+    });
+
+    const outcome = await measurePositionValuation(CAPTURE, threePositions(), r);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+
+    for (const entry of outcome.report.positions) {
+      expect(entry.status).toBe('NOT_VALUED_STALE');
+      expect(entry.observedMarketValue).toBeNull();
+      // The stale price is NOT promoted into the valued column.
+      expect(entry.status).not.toBe('VALUED');
+    }
+
+    // Excluded from every total: nothing is valued, so no total exists at all.
+    expect(outcome.report.totals.valued).toBe(0);
+    expect(outcome.report.totals.observedMarketValueTotal).toBeNull();
+    expect(outcome.report.totals.perCurrency).toEqual([]);
+    expect(outcome.report.totals.observedCoverageOfStored).toBeNull();
+    expect(outcome.report.totals.observedTotalIsPartial).toBe(true);
+    // No per-currency subtotal smuggles the stale value in as a zero either.
+    expect(outcome.report.totals.perCurrency.some((entry) => entry.observedMarketValue === 0)).toBe(false);
+  });
+
+  it('structurally: no observation object in any envelope carries a stored price', async () => {
+    /**
+     * The envelope-wide assertion. Each scenario is a distinct failure mode, and in every
+     * one the serialised report must not contain any stored unit price inside an
+     * `observation` object. Checking the JSON, not the typed shape, catches a leak that a
+     * type-level assertion would miss if a field were added later.
+     */
+    const scenarios: { readonly name: string; readonly readers: RevisionCoverageReaders }[] = [
+      {
+        name: 'transport failure',
+        readers: readers({
+          readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+            ok: false, code: 'TRANSPORT_ERROR', message: 'synthetic', identityFailure: false,
+          }),
+        }),
+      },
+      {
+        name: 'rate limited',
+        readers: readers({
+          readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+            ok: false, code: 'RATE_LIMITED', message: 'synthetic', identityFailure: false,
+          }),
+        }),
+      },
+      {
+        name: 'missing quote data',
+        readers: readers({
+          readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+            ok: false, code: 'MISSING_QUOTE_DATA', message: 'synthetic', identityFailure: false,
+          }),
+        }),
+      },
+      {
+        name: 'null quote in a served envelope',
+        readers: readers({
+          readQuote: async (): Promise<RevisionQuoteReadOutcome> => {
+            const view = quote(OBSERVED_LTP);
+            return { ok: true, view: { ...view, quote: null } };
+          },
+        }),
+      },
+      {
+        name: 'stale observation',
+        readers: readers({ readFreshness: async () => ({ ok: true, status: freshness('STALE', false) }) }),
+      },
+      {
+        name: 'unavailable observation',
+        readers: readers({ readFreshness: async () => ({ ok: true, status: freshness('UNAVAILABLE', false) }) }),
+      },
+      {
+        name: 'unreadable freshness status',
+        readers: readers({
+          readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({
+            ok: false, code: 'TRANSPORT_ERROR', message: 'synthetic freshness failure',
+          }),
+        }),
+      },
+    ];
+
+    for (const scenario of scenarios) {
+      const outcome = await measurePositionValuation(CAPTURE, threePositions(), scenario.readers);
+      expect(outcome.ok, scenario.name).toBe(true);
+      if (!outcome.ok) continue;
+
+      for (const entry of outcome.report.positions) {
+        if (entry.observation !== null) {
+          // Any observation that DOES exist must be genuinely observed, never a stored value.
+          expect(STORED_UNIT_PRICES, `${scenario.name}: observation.ltp`).not.toContain(entry.observation.ltp);
+          expect(STORED_PRICES, `${scenario.name}: observedMarketValue`).not.toContain(entry.observedMarketValue);
+        }
+      }
+
+      // And the serialised envelope: no observation object may quote a stored unit price.
+      const serialized = JSON.stringify(outcome.report.positions.map((entry) => entry.observation));
+      for (const stored of STORED_UNIT_PRICES) {
+        expect(serialized, `${scenario.name}: stored unit price ${stored} leaked into an observation`).not.toContain(String(stored));
+      }
+    }
+  });
+});
+
 describe('W13 — reproducibility and disclosed open decisions', () => {
   it('is byte-identical across repeated runs with the same pinned inputs and clock', async () => {
     const positions = [position({ rowId: 'a' }), position({ rowId: 'b', securityId: OTHER_SECURITY })];

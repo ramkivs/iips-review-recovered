@@ -833,6 +833,42 @@ const server = http.createServer(async (req, res) => {
   // renders the INVESTMENT report on the server (it used to fall through to the identity view and answer
   // `503 Investment identity coverage unavailable` on a path the SPA uses for investment coverage), and
   // the identity view is served at `/identity-coverage`, where the SPA already puts that capability.
+  // Portfolio valuation read (DUV-3 decided 2026-12-11: POST, because the call spends vendor
+  // budget). Matched before the coverage routes so the two investment namespaces cannot shadow
+  // each other. The transport answers 405 for every other verb, so a GET never reaches market data.
+  if (
+    req.url === '/api/investment/valuation' ||
+    req.url?.startsWith('/api/investment/valuation?')
+  ) {
+    void (async () => {
+      try {
+        const valuation = await import('./investment/portfolioValuationTransport');
+        const owner = await import('./user-portfolio/ownerContextFromBinding');
+        const wiring = await import('./investment/portfolioValuationSources');
+        // The route's two portfolio dependencies are supplied from the SAME infrastructure every other
+        // portfolio read uses: the D03 v2 IPC list and `createPortfolioViewProvider`. Without them the
+        // route would answer 503 PORTFOLIO_SOURCE_UNAVAILABLE and be mounted but inert.
+        const sources = wiring.createPortfolioValuationSources();
+        await valuation.handlePortfolioValuationRequest(req, res, {
+          env: process.env,
+          // The SAME server-owned binding precondition the existing portfolio readers use.
+          // No second owner mechanism is introduced (DUV-11).
+          isOwnerContextEstablished: () =>
+            owner.isOwnerContextEstablished(
+              owner.ownerContextFromBinding(owner.readBindingPrecondition(process.env), process.env),
+            ),
+          listPortfolios: sources.listPortfolios,
+          readPortfolio: sources.readPortfolio,
+        });
+      } catch {
+        if (!res.headersSent && !res.destroyed) {
+          res.writeHead(503, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+          res.end(JSON.stringify({ error: { code: 'VALUATION_UNAVAILABLE', message: 'the valuation transport is unavailable' } }));
+        }
+      }
+    })();
+    return;
+  }
   if (
     req.url === '/api/investment/coverage' ||
     req.url?.startsWith('/api/investment/coverage?') ||

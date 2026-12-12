@@ -28,6 +28,7 @@ import {
   correlateIrrAction,
   createIrrActionContext,
   buildIrrTraceHeaders,
+  getIrrDiagnosticRing,
   IRR_W24_CONTRACT,
   IRR_W24_FAILURE_CATEGORIES,
   isIrrActionContext,
@@ -38,6 +39,13 @@ import {
   type IrrW24Event,
   type IrrW24EventInput,
 } from './dhanTrace';
+import {
+  assertRingObservationIntact,
+  correlateEventsByActionId,
+  evaluateDispatchEvidence,
+  listRingWindow,
+  snapshotRingStats,
+} from './dhanTraceObservation';
 import { consumeQuotes } from './quoteConsumptionBoundary';
 import { DHAN_TRACE_PATH, handleDhanTraceRequest } from './dhanMarketDataRoutes';
 import { projectWatchlistQuotesView } from '../watchlists/watchlists-quotes';
@@ -559,5 +567,184 @@ describe('W-24 — server-only operator trace reader', () => {
       await new Promise<void>((resolve) => server.close(() => resolve()));
       await daemon.close();
     }
+  });
+});
+
+/**
+ * §8.4.5 — ring-retention and correlation preconditions.
+ *
+ * Every later claim about dispatch ("the next read went to the vendor" / "it did not") is
+ * read out of a BOUNDED, OLDEST-EVICTING ring. These tests establish that the observation
+ * itself is admissible before any such claim is made, and that correlation is by identity
+ * rather than by array position.
+ *
+ * They extend THIS harness deliberately: the daemon below already speaks IPD's real wire
+ * contract through IPD's own ring and validator, so no second synthetic daemon is built.
+ */
+describe('W-24 — ring observation is admissible before anything is concluded (§8.4.5)', () => {
+  beforeEach(() => clearIrrDiagnosticRingForTest());
+
+  it('asserts no eviction, no reset and sequence advance across a real quote read', async () => {
+    const daemon = await startDaemon('SUCCESS');
+    try {
+      const context = createIrrActionContext();
+      const before = snapshotRingStats(daemon.ipdRing);
+      const irrBefore = snapshotRingStats(getIrrDiagnosticRing());
+
+      await consumeQuotes([VALID_IDENTITY], { transport: transportFor(daemon), traceContext: context });
+
+      const after = snapshotRingStats(daemon.ipdRing);
+      const irrAfter = snapshotRingStats(getIrrDiagnosticRing());
+
+      // The IPD ring: two events were recorded by the synthetic daemon
+      // (REQUEST_ADMITTED, ATTEMPT_END) and the capacity is 1,024, so nothing can have been
+      // evicted. The observation is admissible.
+      expect(assertRingObservationIntact(before, after, 2).verdict).toBe('INTACT');
+      expect(after.evictedCount).toBe(before.evictedCount);
+      expect(after.resetCount).toBe(before.resetCount);
+      expect(after.nextSequence).toBe(before.nextSequence + 2);
+      expect(after.capacity).toBe(W24_RING_CAPACITY_IPD);
+
+      // The IRR ring: ACTION_START + REQUEST_ADMITTED + ACTION_END at minimum, capacity 512.
+      expect(assertRingObservationIntact(irrBefore, irrAfter, 3).verdict).toBe('INTACT');
+      expect(irrAfter.evictedCount).toBe(irrBefore.evictedCount);
+      expect(irrAfter.resetCount).toBe(irrBefore.resetCount);
+      expect(irrAfter.capacity).toBe(512);
+    } finally {
+      await daemon.close();
+    }
+  });
+
+  it('treats an advancing evictedCount as an inadmissible observation, not as absence of dispatch', () => {
+    const before = { capacity: 1024, size: 1024, evictedCount: 0, resetCount: 0, nextSequence: 1024 };
+    const after = { capacity: 1024, size: 1024, evictedCount: 7, resetCount: 0, nextSequence: 1031 };
+    const verdict = assertRingObservationIntact(before, after);
+    expect(verdict.verdict).toBe('INCONCLUSIVE');
+    expect(verdict.defects).toContain('EVICTION_OBSERVED');
+    expect(verdict.detail.join(' ')).toContain('absence proves nothing');
+  });
+
+  it('treats a reset as an inadmissible observation', () => {
+    const before = { capacity: 512, size: 40, evictedCount: 0, resetCount: 0, nextSequence: 40 };
+    const after = { capacity: 512, size: 3, evictedCount: 0, resetCount: 1, nextSequence: 3 };
+    const verdict = assertRingObservationIntact(before, after);
+    expect(verdict.verdict).toBe('INCONCLUSIVE');
+    expect(verdict.defects).toContain('RESET_OBSERVED');
+  });
+
+  it('proves list({limit}) truncates WITHOUT incrementing evictedCount — the silent trap', () => {
+    const ring = new DhanDiagnosticRing(8);
+    for (let index = 0; index < 8; index += 1) {
+      ring.record(ipdEvent(generateTraceId(), generateTraceId(), generateTraceId(), 'WORK_START', 'SUCCESS'));
+    }
+    const statsBefore = ring.getStats();
+    const window = listRingWindow(ring, { limit: 3 });
+    const statsAfter = ring.getStats();
+
+    expect(window.events).toHaveLength(3);
+    expect(window.truncated).toBe(true);
+    expect(window.heldEvents).toBe(8);
+    // The decisive point: reading a narrow window leaves the eviction counter untouched, so
+    // a caller that only watched evictedCount would wrongly call this window complete.
+    expect(statsAfter.evictedCount).toBe(statsBefore.evictedCount);
+    expect(assertRingObservationIntact(snapshotRingStats(ring), snapshotRingStats(ring)).verdict).toBe('INTACT');
+    // And the events actually seen are the NEWEST three, by sequence.
+    expect(window.events.map((event) => event.sequence)).toEqual([5, 6, 7]);
+  });
+
+  it('correlates by actionId + workId + attemptId, never by array position', async () => {
+    const daemon = await startDaemon('COALESCED');
+    try {
+      const producer = createIrrActionContext();
+      const joiner = createIrrActionContext();
+      await consumeQuotes([VALID_IDENTITY], { transport: transportFor(daemon), traceContext: producer, joinFreshness: false });
+      await consumeQuotes([VALID_IDENTITY], { transport: transportFor(daemon), traceContext: joiner, joinFreshness: false });
+
+      const events = daemon.ipdRing.list();
+      const producerTrace = correlateEventsByActionId(events, producer.actionId);
+      const joinerTrace = correlateEventsByActionId(events, joiner.actionId);
+
+      // Identity, not position: the two actions are interleaved in insertion order but are
+      // separated exactly by id.
+      expect(producerTrace.events.length).toBeGreaterThan(0);
+      expect(joinerTrace.events.length).toBeGreaterThan(0);
+      expect(producerTrace.events.every((event) => event.actionId === producer.actionId)).toBe(true);
+      expect(joinerTrace.events.every((event) => event.actionId === joiner.actionId)).toBe(true);
+
+      // Coalescing is visible as a shared work id with distinct attempt ids.
+      expect(producerTrace.workIds).toEqual([daemon.sharedWorkId]);
+      expect(joinerTrace.workIds).toEqual([daemon.sharedWorkId]);
+      expect(producerTrace.attempts).toHaveLength(1);
+      expect(joinerTrace.attempts).toHaveLength(1);
+
+      // The joiner is a WORK_JOIN, which is the B9c violation signal — and the ladder must
+      // say so rather than reporting a dispatch.
+      const joinerEvidence = evaluateDispatchEvidence(joinerTrace.events);
+      expect(joinerEvidence.joinedExistingWork).toBe(true);
+      expect(joinerEvidence.provesVendorRoundTrip).toBe(false);
+      expect(joinerEvidence.rung).not.toBe('VENDOR_ROUND_TRIP');
+
+      // Sequence ordering within one action is monotonic, so an event list read out of a
+      // ring is stable evidence even though array index is not an identity.
+      expect(producerTrace.events.every((event, index, all) => index === 0 || event.sequence > all[index - 1]!.sequence)).toBe(true);
+    } finally {
+      await daemon.close();
+    }
+  });
+
+  it('reports the dispatch rung honestly: WORK_START alone is not vendor transport', () => {
+    const base = { actionId: generateTraceId(), workId: generateTraceId(), attemptId: generateTraceId() };
+    const started = evaluateDispatchEvidence([
+      { ...base, event: 'REQUEST_ADMITTED', sequence: 0 },
+      { ...base, event: 'WORK_START', sequence: 1 },
+    ]);
+    expect(started.rung).toBe('WORK_STARTED');
+    expect(started.provesVendorRoundTrip).toBe(false);
+
+    const attemptOnly = evaluateDispatchEvidence([
+      { ...base, event: 'ATTEMPT_START', sequence: 0 },
+    ]);
+    expect(attemptOnly.rung).toBe('ATTEMPT_STARTED');
+    expect(attemptOnly.provesVendorRoundTrip).toBe(false);
+
+    // ATTEMPT_START precedes the limiter, so an attempt that ENDED rate-limited never
+    // reached the vendor — even though ATTEMPT_START is present.
+    const rateLimited = evaluateDispatchEvidence(
+      [
+        { ...base, event: 'ATTEMPT_START', sequence: 0 },
+        { ...base, event: 'ATTEMPT_END', sequence: 1 },
+      ],
+      () => 'RATE_LIMITED',
+    );
+    expect(rateLimited.rung).toBe('ATTEMPT_STARTED');
+    expect(rateLimited.rateLimited).toBe(true);
+    expect(rateLimited.provesVendorRoundTrip).toBe(false);
+
+    const roundTrip = evaluateDispatchEvidence([
+      { ...base, event: 'ATTEMPT_START', sequence: 0 },
+      { ...base, event: 'ATTEMPT_END', sequence: 1 },
+    ]);
+    expect(roundTrip.rung).toBe('VENDOR_ROUND_TRIP');
+    expect(roundTrip.provesVendorRoundTrip).toBe(true);
+  });
+
+  it('fails as inconclusive when the ring evicted during the read under test', async () => {
+    // A deliberately small ring: eight events of headroom, sixteen events of traffic.
+    const tinyRing = new DhanDiagnosticRing(8);
+    for (let index = 0; index < 8; index += 1) {
+      tinyRing.record(ipdEvent(generateTraceId(), generateTraceId(), generateTraceId(), 'WORK_START', 'SUCCESS'));
+    }
+    const before = snapshotRingStats(tinyRing);
+    for (let index = 0; index < 8; index += 1) {
+      tinyRing.record(ipdEvent(generateTraceId(), generateTraceId(), generateTraceId(), 'ATTEMPT_START', 'UNKNOWN'));
+    }
+    const after = snapshotRingStats(tinyRing);
+
+    const verdict = assertRingObservationIntact(before, after);
+    expect(verdict.verdict).toBe('INCONCLUSIVE');
+    expect(verdict.defects).toContain('EVICTION_OBSERVED');
+    // The point of the test: the events recorded in the FIRST half are now unobservable, so
+    // anything concluded from "they are not in the ring" would be false.
+    expect(after.evictedCount).toBe(8);
   });
 });

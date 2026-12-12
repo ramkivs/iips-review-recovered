@@ -289,10 +289,14 @@ describe('P3 — company and history links do not depend on dispositions', () =>
 
     await screen.findByText(/WI-2 link independence portfolio/);
     await screen.findByRole('link', { name: 'Company assessment →' });
-    // No input surface, no form, and no control that changes data. The single button on
-    // this surface is the summary's Refresh, which re-issues the same read-only reads.
+    // No input surface, no form, and no control that changes data. The two buttons are the
+    // summary's Refresh (re-issues the same read-only reads) and the valuation panel's
+    // operator-pressed market-data read, which writes nothing.
     expect(container.querySelectorAll('input, select, textarea, form')).toHaveLength(0);
     const controls = Array.from(container.querySelectorAll('button'));
-    expect(controls.map((node) => node.getAttribute('data-testid'))).toEqual(['summary-refresh']);
+    expect(controls.map((node) => node.getAttribute('data-testid'))).toEqual([
+      'summary-refresh',
+      'value-portfolio',
+    ]);
   });
 });

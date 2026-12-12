@@ -189,10 +189,27 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
     renderDetail();
     await screen.findByRole('heading', { name: 'Primary Portfolio' });
     // No save/edit/delete/reset/import/upload/revision control; no form/input surface.
-    // The one control that exists is the status summary's Refresh, which re-issues the
-    // same read-only reads — it sends no mutation and offers no data-entry surface.
+    // Two controls exist, and neither mutates:
+    //   - the status summary's Refresh, which re-issues the same read-only reads;
+    //   - the valuation panel's "Value this portfolio", which is an explicit, operator-
+    //     pressed market-data READ. It is NOT a mutation: it writes no portfolio, changes
+    //     no revision and sends no data-entry surface. It is listed here so that adding it
+    //     stays a deliberate, reviewed act rather than something that slips in under a
+    //     test that only counted buttons.
     const controls = screen.queryAllByRole('button');
-    expect(controls.map((node) => node.getAttribute('data-testid'))).toEqual(['summary-refresh']);
+    expect(controls.map((node) => node.getAttribute('data-testid'))).toEqual([
+      'summary-refresh',
+      'value-portfolio',
+    ]);
+    for (const control of controls) {
+      expect(control.getAttribute('type')).toBe('button');
+    }
+    // The valuation control spends nothing until pressed: this surface has just mounted and
+    // must not have issued a valuation request.
+    const valuationCalls = (globalThis.fetch as unknown as { mock: { calls: unknown[][] } }).mock.calls.filter(
+      (call) => String(call[0]).includes('/api/investment/valuation'),
+    );
+    expect(valuationCalls).toHaveLength(0);
     expect(screen.queryByRole('form')).toBeNull();
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(screen.queryByText(/import more/i)).toBeNull();

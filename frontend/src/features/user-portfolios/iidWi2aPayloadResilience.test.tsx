@@ -439,10 +439,14 @@ describe('B — payload resilience does not weaken the P3 identity contract', ()
     stubTransport({ body: { portfolio: viewOf({ holdings: [{ symbol: 'BROKEN' }, holdingOf()] }) } });
     renderDetail();
     await screen.findByRole('heading', { name: 'Resilience Portfolio' });
-    // The only control on this surface is the summary's Refresh, which re-issues the
-    // same read-only reads; no control changes data.
+    // Two controls, neither of which changes data: the summary's Refresh (re-issues the
+    // same read-only reads) and the valuation panel's explicit market-data read, which is
+    // operator-pressed, writes nothing and is not a mutation control.
     const controls = screen.queryAllByRole('button');
-    expect(controls.map((node) => node.getAttribute('data-testid'))).toEqual(['summary-refresh']);
+    expect(controls.map((node) => node.getAttribute('data-testid'))).toEqual([
+      'summary-refresh',
+      'value-portfolio',
+    ]);
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(screen.queryByRole('form')).toBeNull();
   });

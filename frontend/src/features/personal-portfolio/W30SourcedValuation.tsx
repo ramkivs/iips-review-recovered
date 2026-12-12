@@ -1,4 +1,26 @@
-import { useEffect, useState } from 'react';
+/**
+ * W-30 — read-only sourced valuation of ONE persisted revision.
+ *
+ * SCOPE (`DUV-14`, decided 2026-12-12): this surface is **post-import confirmation**. It answers
+ * "what did the revision I just committed actually value at, and from what evidence?" — it is not
+ * the daily portfolio view. That remains the Increment 1 screen (`POST /api/investment/valuation`
+ * on `/user-portfolios/:portfolioId`). The two are deliberately not merged: they answer different
+ * questions and have different spend postures.
+ *
+ * SPEND POSTURE (`DUV-15`, decided 2026-12-12): the W-30 read can dispatch vendor quote requests,
+ * so it is **never issued on mount**. It is issued only when the operator presses the button below,
+ * matching the Increment 1 panel. Previously this component fetched in a mount effect, which meant
+ * opening a portfolio spent market-data budget without being asked.
+ *
+ * Two mounting modes, and only one of them fetches at all:
+ *   - `report` SUPPLIED (Broker Import commit): the parent already performed an independent
+ *     revision readback and hands the report in. No request is ever made from here, pressed or not.
+ *   - `report` ABSENT (Personal Portfolio): the operator must press to read.
+ *
+ * Everything about revision binding is unchanged: a report whose `capture` does not match the
+ * props is withheld and explained, whether it was fetched or supplied.
+ */
+import { useCallback, useEffect, useState } from 'react';
 import { fetchUserPortfolioValuation, type W30PortfolioValuation } from '../../api/userPortfolios';
 
 interface Props {
@@ -14,6 +36,17 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
   const [state, setState] = useState<{ key: string; report: W30PortfolioValuation } | null>(null);
   const [error, setError] = useState<{ key: string; message: string } | null>(null);
   const [loadingKey, setLoadingKey] = useState<string | null>(null);
+  /**
+   * The binding the operator has explicitly asked for, plus a nonce. `null` until they press.
+   *
+   * This is what makes the read operator-initiated rather than automatic: the effect below
+   * refuses to fetch unless the binding it would fetch has been requested. Storing the KEY (not a
+   * boolean) means a revision change silently withdraws the request — the new revision needs its
+   * own explicit press, because it is a different, separately-priced read. The nonce makes a
+   * RE-press a real second request; without it, setting the same key again would be a no-op state
+   * update and the second press would silently do nothing.
+   */
+  const [requested, setRequested] = useState<{ readonly key: string; readonly nonce: number } | null>(null);
   const key = JSON.stringify([portfolioId, revision, provenanceDigest]);
   const suppliedReportMatches = suppliedReport !== undefined
     && suppliedReport.capture.portfolioId === portfolioId
@@ -39,6 +72,11 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
       }
       return () => { current = false; };
     }
+    if (requested === null || requested.key !== key) {
+      // Not asked for, or asked for against a revision that no longer applies. Nothing is fetched.
+      setLoadingKey(null);
+      return () => { current = false; };
+    }
     setLoadingKey(key);
     void fetchUserPortfolioValuation(portfolioId).then((result) => {
       if (!current) return;
@@ -53,7 +91,22 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
       if (current) setLoadingKey((active) => active === key ? null : active);
     });
     return () => { current = false; };
-  }, [portfolioId, revision, provenanceDigest, key, suppliedReport]);
+  }, [portfolioId, revision, provenanceDigest, key, suppliedReport, requested]);
+
+  /**
+   * One press = one request. A re-press is a second deliberate read (the nonce changes), which is
+   * the same rule as the Increment 1 panel: the operator may ask twice, and each ask is priced.
+   */
+  const request = useCallback(() => {
+    setRequested((previous) => ({
+      key,
+      nonce: previous === null ? 1 : previous.nonce + 1,
+    }));
+  }, [key]);
+
+  /** A supplied report is never fetched from here, pressed or not. */
+  const canRequest = suppliedReport === undefined && !loading;
+  const idle = suppliedReport === undefined && !loading && report === null && currentError === null;
 
   return (
     <section data-testid="w30-sourced-valuation" aria-label="Sourced portfolio valuation" style={{ marginTop: 16 }}>
@@ -63,6 +116,38 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
         Stored/manual prices above remain revision references and are not substituted or edited here.
         The broader provider-qualification marker is separate from each observation's source and does not mean every quote is synthetic or live.
       </p>
+      {/*
+        DUV-14 scope statement. The two valuation surfaces are deliberately kept distinct, and the
+        screen says which one this is, so an operator cannot mistake a post-commit confirmation for
+        a live daily valuation.
+      */}
+      <p className="muted" style={{ fontSize: 12 }} data-testid="w30-scope">
+        Confirms what this committed revision valued at. For a live valuation of the portfolio at its
+        current revision, use the portfolio valuation on the portfolio page.
+      </p>
+      {/*
+        The read spends. Say so before it is pressed, and never press it for the operator
+        (DUV-15). The wording matches the Increment 1 panel so the two surfaces agree.
+      */}
+      {canRequest && (
+        <>
+          <button
+            type="button"
+            className="bw-btn bw-btn--primary"
+            onClick={request}
+            data-testid="w30-request-valuation"
+          >
+            Read sourced valuation
+          </button>
+          {idle && (
+            <p role="status" data-testid="w30-idle">
+              Not read yet. Reading can dispatch market-data quote requests and spend market-data
+              budget, so it happens only when you ask. Stored values above are revision references
+              and are not affected.
+            </p>
+          )}
+        </>
+      )}
       {loading && <p role="status">Reading sourced observations…</p>}
       {currentError !== null && !loading && <p role="status">Sourced valuation unavailable: {currentError}</p>}
       {report !== null && (
