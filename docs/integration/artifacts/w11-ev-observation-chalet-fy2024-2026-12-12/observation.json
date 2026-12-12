@@ -1,0 +1,165 @@
+{
+  "workItem": "W11-EV-OBSERVATION-CHALET-FY2025",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "CHALET-IAR-FY2025",
+    "kind": "ANNUAL_REPORT",
+    "title": "Chalet Hotels Limited Integrated Annual Report 2024-25",
+    "publisher": "Chalet Hotels Limited",
+    "publishedAt": "2025-05-14",
+    "retrievedAt": "2026-12-12",
+    "archivePath": "evidence/real-issuer/W11-EV-CHALET-INTAKE/Chalet-Hotels-Annual-Report-FY2024-25.pdf",
+    "sha256": "6bb3dcb1adfe63428cbd5009d0df80a8677736e86795b737b948bb0ccdcb6f8d",
+    "bytes": 23850867,
+    "locator": "Consolidated BS p.274; consolidated P&L p.275; hospitality KPI table p.95; MD&A p.91"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "identity": {
+    "lei": "335800Q9XDG5J8BS1M67",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json",
+    "gleifRegisteredAs": "L55101MH1986PLC038538",
+    "filingCin": "L55101MH1986PLC038538",
+    "filingCinPages": [
+      1,
+      274
+    ],
+    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.1 and p.274 of the filing consumed by this record"
+  },
+  "perimeter": {
+    "allRatiosConsolidated": true,
+    "businessModel": "owned — the ledger classifies Chalet as `owned`, and this year the company is still a pure owner. The ATHIVA operator transition described in the FY2025-26 report has not yet affected the FY2024-25 numbers.",
+    "realEstateDistortion": {
+      "setter": "NONE THIS YEAR. Residential flat sales began in FY2025-26 (7,374.89), not in FY2024-25. This year's consolidated revenue of 17,178.25 is hospitality plus leasing only.",
+      "effect": "The 44.0214% ebitdaMargin is therefore materially cleaner than the FY2025-26 record's 43.7372%, which was diluted by a one-off real-estate sale. The two margin figures are NOT comparable year on year for that reason.",
+      "treatment": "Recorded. Nothing was adjusted; the difference is stated so the two Chalet records are not read as a margin trend."
+    },
+    "netDebtCrossCheck": {
+      "derivedFromBalanceSheet": 23680.86,
+      "note": "No issuer-stated net debt figure was found for FY2024-25 to cross-check against, unlike the FY2025-26 report which states one on its p.17."
+    },
+    "revparPerimeter": "Combined portfolio (business + resorts hotels) as printed at p.81 and p.84. Commercial/rental occupancy at p.78 (88%) is a DIFFERENT asset class and is not this metric."
+  },
+  "extractions": [
+    {
+      "extractionId": "CHALET24-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 73,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET24-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 8781,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET24-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DERIVED",
+      "value": 12.924382716049386,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET24-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 44.02139645931127,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET24-05-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": 3.0667181221177717,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET24-06-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 3.676382827153156,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "CHALET-FY2025-OBSERVATION-02",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-CHALET-FY2025 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "676ed6c199a70111660872e0baa81b8759e6e5db4f2dcc165690536dff6dbaa6",
+      "extractionSetDigest": "66f3573982801dbb4ef12f923755dbaa4e383b6c70eddb6f53b93a534558b2e9",
+      "recordDigest": "33b65e0b7c6e4d45d4b14f9b128f68e1cda74f49fa2491b75ec279dff1501dd7",
+      "provenanceDigest": "7d0068f0d548ded61272eaf9ef6a627c675fe7849225827fe7c47cf91c7faaed",
+      "extractions": 6,
+      "derived": 4,
+      "direct": 2,
+      "quotesVerified": 6,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 90,
+      "growth": 75,
+      "profitability": 90,
+      "earningsQuality": 0,
+      "capitalRisk": 64.5
+    },
+    "composite": 79.7,
+    "notApplicable": [
+      "earnings-quality"
+    ],
+    "verdict": "Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 6,
+      "required": 8,
+      "ratio": 0.75,
+      "missingFields": [
+        "gopMargin",
+        "feeMix"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "inputDigest": "cadf6f239f3d5959b9205cce210c8b7d7a26ae161ffaeaf81435bfe71392e587"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "0fb8162d5bbccc90079026c0e8c840671adf9074ed60cc3e37b10a241d9f92ae"
+}

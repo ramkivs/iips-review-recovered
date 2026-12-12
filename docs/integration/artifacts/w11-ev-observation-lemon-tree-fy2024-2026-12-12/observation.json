@@ -1,0 +1,162 @@
+{
+  "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2024",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "LTHL-IAR-FY2025",
+    "kind": "ANNUAL_REPORT",
+    "title": "Lemon Tree Hotels Limited Integrated Annual Report 2024-25",
+    "publisher": "Lemon Tree Hotels Limited",
+    "publishedAt": "2025-09-03",
+    "retrievedAt": "2026-12-12",
+    "archivePath": "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LEMONTREE_03092025192920_Notice_Annual_Report.pdf",
+    "sha256": "0e9c3d65d4dcc11fa97e47f4e2d24efd7a8a0ddbe4c8c5a3d18e1aa9a3019a64",
+    "bytes": 14010413,
+    "locator": "Consolidated BS p.162; consolidated P&L p.108; Note 25 revenue p.189; MD&A p.106-107; FY25 highlights p.46"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "identity": {
+    "lei": "335800QFBWIUBBCRJN72",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json",
+    "gleifRegisteredAs": "L74899HR1992PLC140546",
+    "filingCin": "L74899DL1992PLC049022",
+    "filingCinPage": 2,
+    "cinMismatch": true,
+    "cinMismatchExplanation": "The GLEIF record asserts Haryana CIN L74899HR1992PLC140546. This FY2024-25 filing prints Delhi CIN L74899DL1992PLC049022 at p.2 (\"CIN: L74899DL1992PLC049022 Regd. Office: Asset No. 6, Aerocity Hospitality District, New Delhi-110037\"), and the same DL CIN recurs on 14 pages. The FY2025-26 filing prints the HR CIN throughout with a Gurugram, Haryana registered office. The company therefore changed its registered office (and consequently its CIN) between the two filings. The LEI is applied on the basis that it is the same legal entity at a different registered office — evidenced by unchanged legal name and by the FY2025-26 filing carrying over the identical FY2024-25 comparatives — but this is an INFERENCE, not a cryptographic binding, and is recorded as such rather than asserted as verified.",
+    "whatWouldResolveIt": "A GLEIF record revision history or an MCA filing showing the CIN transition from L74899DL1992PLC049022 to L74899HR1992PLC140546."
+  },
+  "perimeter": {
+    "allRatiosConsolidated": true,
+    "operatingMetricsScope": "OWNED/LEASED hotels (41 properties), footnote ² of the p.46 highlights panel — not group-wide",
+    "occupancyRevparBasis": "p.46 prints 71.7% and 4,573 with footnote ² (owned/leased). Prose at p.106 states the movement explicitly: \"Occupancy increased by 178 bps from 69.9% in FY24 to 71.7% in FY25\". RevPAR reproduces: 6,381 x 71.7% = 4,575.",
+    "priorYearNote": "The p59 Key Operational Metrics chart shows FY24 occupancy as a rounded \"70\" while the p106 prose says 69.9%. The prose is used where explicit; the 0.1pp difference is a rounding artefact, not a contradiction.",
+    "feeMixSource": "Note 25 (p.189) consolidated \"Management fee 6,026.38\". This is the fee line proper, narrower than the FY2025-26 record's \"Management and other related fee 9,853.92\" which folds in other operating revenue. The two records are therefore NOT strictly comparable on feeMix, and that difference is stated rather than smoothed."
+  },
+  "extractions": [
+    {
+      "extractionId": "LTHL24-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 71.7,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL24-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 4573,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL24-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DERIVED",
+      "value": 11.455032902754091,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL24-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 49.39856952545289,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL24-05-FEE-MIX",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "value": 4.685859960094168,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL24-06-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": 2.629231767304274,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL24-07-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 10.858056803325754,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "LEMON-TREE-FY2025-OBSERVATION-02",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-LEMON-TREE-FY2024 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "6b0f993a1974b50a65ef23dd8ec6d40ad72673ae39eae2352dc2be6b087a3035",
+      "extractionSetDigest": "56966cd0b674bf6273efc37eae94bc86b91d01e2924d2e3c9c72ee46b509259f",
+      "recordDigest": "5f85b62015a8aaead0f9d04a010c391ddd08a88b8464f9e19591deb09a3b3035",
+      "provenanceDigest": "231922f5e42aa793c1222c786bf67a2d18da2fdf6c617a3243b20c07ce901ec3",
+      "extractions": 7,
+      "derived": 5,
+      "direct": 2,
+      "quotesVerified": 7,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 60,
+      "growth": 75,
+      "profitability": 90,
+      "earningsQuality": 40,
+      "capitalRisk": 75
+    },
+    "composite": 68.2,
+    "notApplicable": [],
+    "verdict": "Accumulate",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 7,
+      "required": 8,
+      "ratio": 0.875,
+      "missingFields": [
+        "gopMargin"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "inputDigest": "b7c4b9269a0640990a3a87fdc943ca30f69792c762b1ecfeaa22402ec3cf2e2b"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "a6fbc408bc2f79f61669b2c27ee25eb84822c2f3bcedb8b339be66a6e662387d"
+}
