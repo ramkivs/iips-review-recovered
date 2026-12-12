@@ -19,7 +19,6 @@ import {
   DhanInstrumentRegistry,
   DhanMarketDataService,
   DhanRateLimiter,
-  SecurityMaster,
   createMarketDataHttpServer,
   type DhanHttpRequest,
   type DhanHttpResponse,

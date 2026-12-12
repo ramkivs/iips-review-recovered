@@ -99,6 +99,19 @@ function report(overrides: Partial<InvestmentCoverageReport> = {}): InvestmentCo
         operatingMetrics: 0,
         latestPeriodEnd: '2024-03-31',
         earliestPeriodEnd: '2022-03-31',
+        methodAvailability: {
+          basis: 'SECTOR_METHODS',
+          latestPeriodEnd: '2024-03-31',
+          annualPeriodsConsidered: 3,
+          primaryMethod: {
+            methodId: 'EV_REVENUE',
+            historicallyAvailable: true,
+            availableAtLatestPeriod: true,
+          },
+          latestPeriodAvailable: ['EV_REVENUE'],
+          earlierPeriodsOnly: [],
+          neverAvailable: ['EV_EBITDA'],
+        },
         /**
          * `S4-R3` — the row's freshness block, as the server serves it. This fixture is a rendering fixture: the
          * page does not consume the block, but the served contract carries it, so the fixture must too.
@@ -136,6 +149,8 @@ function report(overrides: Partial<InvestmentCoverageReport> = {}): InvestmentCo
     identitySourcesAvailable: false,
     identitySourceDetail: 'eligible-roster.json: IDENTITY_SOURCE_MISSING',
     ...overrides,
+    availabilitySemantics: 'EXISTENTIAL_ANNUAL_PERIOD',
+    unmeasurablePopulation: null,
   };
 }
 

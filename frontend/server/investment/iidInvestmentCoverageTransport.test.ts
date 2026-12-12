@@ -79,6 +79,8 @@ function report(overrides: Partial<InvestmentCoverageReport> = {}): InvestmentCo
     identitySourcesAvailable: true,
     identitySourceDetail: null,
     ...overrides,
+    availabilitySemantics: 'EXISTENTIAL_ANNUAL_PERIOD',
+    unmeasurablePopulation: null,
   };
 }
 
