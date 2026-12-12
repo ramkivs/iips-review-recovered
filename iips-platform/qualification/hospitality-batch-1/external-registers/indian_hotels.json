@@ -354,12 +354,13 @@
   ],
   "coverageBasis": "CONTENT",
   "bundleCrossCheck": {
-    "digestsMatching": 0,
+    "digestsMatching": 12,
     "digestsDiffering": [],
     "byteCountsDiffering": [],
     "slotsRecordedAbsentInBundle": 0,
     "acquiredButNotInBundle": [],
     "bundleIssuer": "INDIAN_HOTELS",
+    "digestSource": "manifest_slice.records",
     "manifestRecordsInFile": 12,
     "manifestRecordsForIssuer": 12,
     "duplicateSlots": 0,
@@ -536,5 +537,5 @@
     }
   ],
   "refusals": [],
-  "registerDigest": "766407c85d09e28b0ebddd58329ebfe5789148f2c87f9668d153bd1da35c0f07"
+  "registerDigest": "403e257cb9874a5a9cdda55b7571a3d7642268ea5b7f979e48e9dd0f4a3dc95a"
 }
