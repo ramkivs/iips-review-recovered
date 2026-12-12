@@ -157,8 +157,14 @@ to finance income in the ROIC derivation.
 ### 4.4 What this means for the audit criterion
 
 The gate asks for "100 % agreement on the re-derived sample". On this sample that
-is **17 of 18 inputs = 94.4 %**, so `auditAgreementPercent` **cannot be claimed as
-100** and `E-06` **must not be entered** until the record is corrected and re-audited.
+was **22 of 23 sealed metrics = 95.7 %**, so `auditAgreementPercent` **cannot be
+claimed as 100** and `E-06` **must not be entered** until the record is corrected
+and re-audited.
+
+*Correction (see §7.7): an earlier revision of this section said "17 of 18 inputs =
+94.4 %". That was imprecise — it conflated **sealed metrics** (23 across the four
+sampled records) with the **line-item terms** feeding them. The count that the gate
+actually samples is the per-record metric, so 22/23 is the correct figure.*
 
 This is precisely the failure mode the independent audit exists to catch: all 12
 records pass `validateObservation`, `auditSeal` and `digestsReproduce` — because
@@ -244,10 +250,20 @@ TypeScript path:
 
 ### 7.3 Post-repair audit result
 
-Re-derived inputs across the sample, excluding the two items in §7.4:
-**17 of 17 agree = 100 %.**
+Full re-run of the 4-of-12 sample, comparing **every sealed metric** recomputed
+from the printed figures against the sealed value:
 
-The repaired record now reproduces to **zero** floating-point difference, which is
+| Record | Metrics | Agree |
+| :-- | --: | --: |
+| `royal-orchid-fy2024` | 4 | 4 |
+| `lemon-tree-fy2024` | 7 | 7 |
+| `eih-fy2025` (repaired) | 5 | 5 |
+| `ihcl-fy2026` | 7 | 7 |
+| **Total** | **23** | **23 = 100 %** |
+
+Largest residual across all 23 is **6.96e-10** (`ihcl-fy2026` `roic`, float
+associativity); the repaired `eih-fy2025` `roic` and 20 others are **exactly
+0.00e+00**.
 stronger than the pre-repair state (the old literal `8893.880696` did not exactly
 equal its own stated formula either — it was derived from a rounded intermediate).
 
@@ -314,3 +330,72 @@ All 12 observations re-run after the repair:
   `ee15b76e…`.
 - `E-06` remains **NOT ENTERED**. No observation entered, promoted or claimed
   admissible. No gate, calibration or engine file altered.
+
+### 7.7 Self-correction on the audit count
+
+An earlier revision of §4.4 reported the pre-repair result as "17 of 18 inputs =
+94.4 %". That was imprecise and I am correcting it. It mixed two different units:
+the number of **line-item terms** I re-extracted from the PDFs versus the number of
+**sealed metrics** the gate actually samples.
+
+The gate's unit is the sealed metric (one `extractions[]` entry per record field). Across
+the four sampled records there are **23** of them. Pre-repair the correct figure was
+**22 of 23 = 95.7 %** (only `eih-fy2025` `roic` disagreed); post-repair it is
+**23 of 23 = 100 %**.
+
+The conclusion never depended on the exact denominator — one metric disagreed, which
+is enough to fail a 100 %-agreement criterion either way — but the number should be
+right, so it is corrected here rather than quietly overwritten.
+
+---
+
+## 8. 20 % independent verifier sampling checklist
+
+Operational checklist for the criterion in the governance note §4 item 2. Floor:
+**≥ 20 % of 12 = ≥ 2.4 → ≥ 3 observations**; this audit ran **4 (33.3 %)**.
+
+### 8.1 Sample construction
+
+| # | Requirement | How it was met |
+| -: | :-- | :-- |
+| 1 | Count ≥ 20 % of distinct sealed observations | 4 of 12 = **33.3 %** |
+| 2 | Span ≥ 2 business models | **3** — owned (EIH, IHCL), managed (Lemon Tree), asset-light (Royal Orchid) |
+| 3 | Include the most recently sealed record | `ihcl-fy2026` (the 12th observation) |
+| 4 | Include any record recently corrected | `eih-fy2025` (repaired in `b920bf61`) |
+| 5 | Prefer records with the most derived inputs, where error is likeliest | Lemon Tree and IHCL carry 7 metrics each |
+| 6 | Records must be distinct `(issuer, periodEnd)` | 4 distinct issuers, 4 distinct filings |
+
+### 8.2 Method — independent of the seal path
+
+| # | Step | Requirement |
+| -: | :-- | :-- |
+| 7 | Recompute the document SHA-256 from bytes on disk | must equal the record's `document.sha256` |
+| 8 | Re-open the **archived PDF**, not any cached `pages.json` | extraction must not reuse the seal path |
+| 9 | Use a different toolchain from the record's | Python + `pypdf`, vs the TypeScript extractor |
+| 10 | Re-locate every quoted figure on its cited page by independent regex | quote must resolve on the stated page |
+| 11 | Recompute each ratio from the **printed** figures only | no reuse of the record's arithmetic |
+| 12 | Compare against the sealed value in `observation.json` | tolerance ≤ 1e-6, tight where exact |
+
+### 8.3 Result recording
+
+| # | Requirement | Status |
+| -: | :-- | :-- |
+| 13 | Report agreement as metrics-agree ÷ metrics-sampled | **23 / 23 = 100 %** |
+| 14 | Disclose any residual as a number, not "matches" | max 6.96e-10 recorded |
+| 15 | Investigate every disagreement to root cause before calling it a defect | done — §4 traced `eih-fy2025` to a back-solved EBIT; two apparent mismatches (Lemon Tree associate line, Royal Orchid rounding) were cleared as auditor error |
+| 16 | Record retractions of the auditor's own false positives | done — §3.2, §7.4(b) |
+| 17 | Do not repair a defect under an audit-only authorisation | done — §4 reported, repair came as a separate authorisation |
+| 18 | Re-audit after repair and restate agreement | done — §7, 100 % |
+
+### 8.4 What this criterion does **not** establish
+
+| # | Non-claim |
+| -: | :-- |
+| 19 | It is **not** the freeze. Agreement at 100 % does not pin the dataset. |
+| 20 | It does **not** enter `E-06`, nor make any observation admissible. |
+| 21 | It does **not** satisfy the genuine-`NOT_APPLICABLE` rule — that is a separate gate condition and remains at **0**. |
+| 22 | It does **not** substitute for the `HM-008` ratification. |
+
+**Item 2 of the pre-entry checklist is therefore complete and clean. Items 1 and 3
+remain open, and item 1 requires a governance ruling — see
+`W11-EV-GOVERNANCE-PRECEDENT-HM008-NA-2026-12-12.md` §6.**

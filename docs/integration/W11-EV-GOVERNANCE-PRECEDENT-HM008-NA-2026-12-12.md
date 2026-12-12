@@ -1,7 +1,7 @@
 # W11-EV — Governance & precedent note (`HM-008` and genuine `NOT_APPLICABLE`)
 
 **Gate:** `PA-W11-VER-01` · `E-06` `sector.hospitality`
-**Branch / commit:** `feat/w11-ev-next-hospitality-issuer` @ `b8d0e9b3`
+**Branch / commit:** `feat/w11-ev-next-hospitality-issuer` @ `b8d0e9b3`, re-verified at `b920bf61`
 **Calibration / engine:** `3.0.0` (pinned)
 **Gate status:** `E-06` **NOT ENTERED**; `verification-state.json` untouched; dataset unsealed.
 **Recorded by:** operator instruction, 2026-12-12.
@@ -100,11 +100,13 @@ contract clarification the adjudicator should confirm before the first NA is sea
 
 ### 4.1 Why item 2 blocked item 3 at the time — and its resolution
 
-The audit sampled 4 records and re-derived **18 input values**: **17 agree, 1 does
+The audit sampled 4 records and re-derived **23 sealed metrics**: **22 agree, 1 does
 not**. `eih-fy2025`'s `roic` adds finance income (1,138.57) where its own locator
 says subtract, yielding ROIC 16.010403 instead of 13.016495.
 
-- `auditAgreementPercent` is therefore **94.4 %**, not the required 100 %.
+- `auditAgreementPercent` was therefore **95.7 %**, not the required 100 %.
+  *(An earlier revision said "18 inputs, 94.4 %"; that mixed line-item terms with
+  sealed metrics. Corrected — see the audit doc §7.7.)*
 - Freezing now would pin a known-wrong value into the dataset digest.
 - Every automated check passed it — `validateObservation`, `auditSeal` and
   `digestsReproduce` all return clean, because none of them recompute a ratio.
@@ -125,3 +127,125 @@ consecutive full runs are byte-identical.
 engine or frozen artifact altered. No observation entered, promoted or claimed
 admissible. The `eih-fy2025` defect is **reported, not repaired** — the repair is
 authorised separately because it changes the record digest.
+
+---
+
+## 6. Reconciliation against the authoritative note (2026-12-12)
+
+The note at the head of this document was issued against `b8d0e9b3` and restates the
+precedent. Two points need to be reconciled against the repository's own evidence
+before the checklist can proceed.
+
+### 6.1 The empirical finding is confirmed — with one correction
+
+Re-scanned every archived PDF for `gross operating profit` (case-insensitive):
+
+| Filing | Hits | Nature |
+| :-- | --: | :-- |
+| IHCL FY2024-25 (p.129, p.171) | 2 | lease contingent-rent boilerplate, **no amount** |
+| IHCL FY2025-26 (p.209, p.295) | 2 | same boilerplate, **no amount** |
+| EIH FY2025-26 (p.21) | 1 | *"a nearly threefold increase in Gross Operating Profit (GOP)"* — **qualitative, single property, no figure** |
+| EIH FY2023-24, FY2024-25 | 0 | — |
+| Lemon Tree × 3 | 0 | — |
+| Royal Orchid × 2 | 0 | — |
+| Chalet FY2024-25 | 0 | — |
+
+**Zero numeric GOP anywhere.** The note's §1 stands.
+
+**Correction to the note:** it describes the occurrence as IHCL-only, but EIH FY2025-26
+p.21 also names GOP. It is still non-numeric, so `MISSING` is unchanged — but the
+empirical statement should read "IHCL lease boilerplate **plus one qualitative EIH
+anecdote**", not "IHCL only".
+
+### 6.2 The binding blocker is the **NA requirement**, not `HM-008`
+
+The note frames `7/8` band families as the entry obstacle requiring a waiver. The
+frozen gate says otherwise. `verification-gate.json`
+`/observationFloors[0]/sectorSpecific[1]`:
+
+> "At least one observation must report NA for a legitimately absent model input
+> (e.g. a non-RevPAR model)."
+
+`w11deGate.ts:958-966` implements it as a **hard failure**:
+
+```ts
+const genuine = arr(observations?.notApplicableObservations).filter(
+  (record) => record?.genuine === true && typeof record?.reason === 'string' && record.reason.length > 0,
+);
+if (genuine.length < 1) problems.push('no observation reports a genuine NOT_APPLICABLE ...');
+```
+
+**Current state: 0 genuine `NOT_APPLICABLE` across all 12 observations.** So even a
+fully ratified `HM-008` band-family waiver leaves `E-06` unenterable. The note's
+checklist item 1 correctly bundles `HM-008` *and* NA handling — the NA half is the
+one that actually blocks.
+
+### 6.3 The NA requirement contradicts the note's own `MISSING` guidance
+
+This is the substantive conflict and it needs an explicit ruling, not an inference.
+
+The note's §3 (and §6 of the earlier internal analysis) directs that a metric which
+is *"inherently inapplicable to the issuer's operating model"* with *"explicit
+business/structural basis"* may be `NOT_APPLICABLE` — and separately that EIH's
+`feeMix` and Chalet's `feeMix` are `MISSING`.
+
+But the corpus offers exactly one structurally-clean candidate, and it is Chalet's
+`feeMix`:
+
+- Chalet's consolidated revenue note **p.324** is a pure-owner disaggregation:
+  `Room income 9,626.17 / Food, beverages and smokes 4,545.60 / Other services
+  1,036.70`, plus retail `Lease rent 1,672.41 / Operating income from finance lease
+  2.85 / Maintenance and other recoveries 276.81 / Other services 17.71`. **There is
+  no fee-income line and the entity has no fee-earning exposure.** Its only
+  fee-related entries are **expenses** — `Royalty and management fees 761.52`
+  (p.221/p.326) — i.e. it *pays* them.
+- Chalet's own record already concedes the point in prose: *"A fee-mix ratio has no
+  meaning here — MISSING, never NOT_APPLICABLE."*
+
+That last clause is a **conflation the boundary forbids in the opposite direction**.
+The boundary says never mark `NOT_APPLICABLE` merely because extraction is pending.
+Chalet is the converse case: the metric is *arithmetically undefined* for the entity
+(no fee revenue, by structure), which is precisely "inherently inapplicable to the
+operating model" with a documented structural basis.
+
+**Two defensible readings, and I am not entitled to pick one:**
+
+| Reading | Consequence |
+| :-- | :-- |
+| **A — `feeMix` NA is genuine for Chalet** (`MISSING` is the conflation) | Reclassify `chalet-fy2024` `feeMix` to `NOT_APPLICABLE` with the p.324 structural basis + a filing-wide fee scan. This satisfies the gate's ≥1 NA rule from evidence already held. **No waiver needed for NA.** |
+| **B — `feeMix` is sector-standard, so always `MISSING`** | No genuine NA exists in this corpus. The gate's NA rule then **cannot be satisfied by data at all**, and item 1 must ratify a **gate-revision change** to the NA rule itself — a larger act than a band-family waiver. |
+
+Both readings require **governance ratification**; neither is mine to enact. What is
+not defensible is leaving the records asserting `MISSING` *while* their own notes say
+the metric "has no meaning" — that is the collapse of the two states the note exists
+to prevent.
+
+### 6.4 Mechanistic finding that must be fixed regardless of the ruling
+
+`outputs.notApplicable` is **derived purely from `null` pillar scores**
+(`engineMapping.ts:238-266`), so `MISSING` and genuine `NOT_APPLICABLE` render
+**identically** in every artifact:
+
+- `chalet-fy2024` artifact: `notApplicable: ['earnings-quality']`, `earningsQuality`
+  pillar `0`, `feeMix` listed under `coverage.missingFields` — **no marker anywhere
+  distinguishes NA from missing.**
+- All 12 artifacts carry `decisions: 0`; the presence/reason evidence lives only in
+  the TypeScript scripts and cannot be machine-audited from the artifacts.
+
+Consequence: the gate reads `observations.notApplicableObservations[].genuine`, a
+field **no current artifact contains**. Whatever is ratified, the freeze step must
+emit that array with `genuine` and `reason` populated from `decisions[]`, or the gate
+will fail closed on a dataset that is in fact complete.
+
+### 6.5 Checklist status, corrected
+
+| # | Condition | Status |
+| -: | :-- | :-- |
+| 1 | Ratify `HM-008` **and** NA handling in the gate/contract spec | **BLOCKED ON A RULING.** Requires: (a) a decision on §6.3 A vs B; (b) either a gate revision or an NA reclassification; (c) emission of `notApplicableObservations[]`. Gate is immutable for this revision, so this is a governance act. |
+| 2 | ≥ 20 % independent verifier audit (≥ 3 of 12) | **DONE — 4 of 12 (33.3 %), 100 % agreement post-repair.** See `W11-EV-INDEPENDENT-AUDIT-2026-12-12.md` §7. |
+| 3 | Freeze dataset, then enter `E-06` | **NOT DONE** — gated on item 1. |
+
+**Bottom line:** item 2 is complete and clean. Item 3 is ready to execute the moment
+item 1 resolves. Item 1 is not a paper exercise: the evidence points to a real
+`NOT_APPLICABLE` case (Chalet `feeMix`) that the current records mislabel as `MISSING`,
+and the artifacts cannot express the distinction the gate requires.
