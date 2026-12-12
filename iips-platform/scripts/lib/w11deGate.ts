@@ -33,6 +33,7 @@ import {
   buildAcceptanceEvidence,
   buildPinManifestCurrentV10,
   buildScoreLadder,
+  livePinManifestArtifact,
   SCORE_INSTRUMENT,
   EVIDENCE_DATE,
 } from './w11dcEvidence';
@@ -46,7 +47,11 @@ const ARTIFACTS_W11DD = 'docs/integration/artifacts/w11-dd-2026-12-04';
  * verifier will actually freeze, not a superseded snapshot.
  */
 /* W11-DO moved the live basis to Revision 4; Revision 3 remains frozen on disk as history. */
-const ARTIFACTS_W11DO = 'docs/integration/artifacts/w11-ds-2026-12-08';
+/* PA-W11-VER-02 (2026-12-04) re-ratified the acceptance evidence on the hospitality 3.1.0 basis at
+ * Revision 6, in its own directory. Revision 5 (`w11-ds-2026-12-08/`) remains frozen on disk and is
+ * never rewritten: a supersession is a new artifact, not an overwrite. */
+const ARTIFACTS_W11DS = 'docs/integration/artifacts/w11-ds-2026-12-08';
+const ARTIFACTS_W11DO = 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const GATE_ID = 'PA-W11-VER-01';
@@ -158,7 +163,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'Acceptance evidence reproduces and is clean',
     requirement:
       'The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.',
-    evidenceRequired: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev5.json plus a rebuild log.`,
+    evidenceRequired: `${ARTIFACTS_W11DS}/v3-acceptance-evidence-rev5.json plus a rebuild log.`,
   },
   {
     id: 'E-02',
@@ -166,7 +171,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
       'The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).',
-    evidenceRequired: `${ARTIFACTS_W11DO}/v3-a13-pin-manifest-rev5.json plus the guard run.`,
+    evidenceRequired: `${ARTIFACTS_W11DS}/v3-a13-pin-manifest-rev5.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -174,7 +179,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'The engine\'s scores are ratified under one instrument',
     requirement:
       `The engine's calibration records ${SCORE_INSTRUMENT} with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.`,
-    evidenceRequired: `${ARTIFACTS_W11DO}/ratified-score-ladder-rev5.json, per-engine section.`,
+    evidenceRequired: `${ARTIFACTS_W11DS}/ratified-score-ladder-rev5.json, per-engine section.`,
   },
   {
     id: 'E-04',
@@ -382,7 +387,12 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
     engineId: 'sector.consumer',
     minimumRealIssuerObservations: 12,
     minimumFiscalYears: 2,
-    minimumBandFamiliesExercised: 9,
+    /* PA-W11-VER-02 (2026-12-04): corrected from 9. Consumer declares eight `bandScores` and
+     * `ConsumerScoreEngineV3` scores exactly those eight. The former ninth was `demandDurabilityRisk`,
+     * a segment->multiplier map with no percentage input, no thresholds and no scores, which no code
+     * path reads. A 9-family floor was therefore unsatisfiable: a complete Consumer set could never
+     * have passed. The count is asserted against the calibration in the gate tests, not typed twice. */
+    minimumBandFamiliesExercised: 8,
     sectorSpecific: [
       'At least four of the six segments represented.',
       'At least one observation must exercise the `MARGIN_RESILIENCE_INDEX` derivation end to end from archived statements.',
@@ -402,12 +412,16 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
 
 export const OBSERVATION_RULES: readonly string[] = [
   'A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.',
+  'A band family is a metric declared in the engine\'s `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 8, healthcare 4, total 20. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. (PA-W11-VER-02)',
+  'A coverage count is a claim the verifier checks against the calibration; it is not accepted from the record. `bandFamiliesExercised` must be at least the floor and must not exceed the families the engine actually declares.',
+  'A genuine `NOT_APPLICABLE` is a decision that the metric is undefined for that business model, recorded with a reason. Missing evidence is `MISSING` with a reason and never becomes `NOT_APPLICABLE`; a disclosed zero is `NIL_BY_DISCLOSURE` with the issuer wording. Only a genuine `NOT_APPLICABLE` counts toward the sector NA requirement. (PA-W11-VER-02)',
   'Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.',
   'One observation per issuer-period. Duplicate issuer-period pairs are counted once; a restatement supersedes rather than adds.',
-  'Every input must trace to an archived source document; the verifier re-derives at least 20 % independently.',
+  'Every input must trace to an archived source document; the verifier re-derives at least 20 % independently, and agreement below 100 % on the re-derived sample fails the criterion.',
   'The set is frozen under a dataset digest before adjudication. Adding observations after the freeze restarts `V-09` for that engine.',
   'Synthetic scenarios, published worked examples and the programme\'s own base observations may illustrate behaviour but never count toward a floor.',
   'The set carries no `G-3` (Telecom/Energy) content and no TRAI/vendor data: `G-3` remains ungranted.',
+  'The floor is a count of governed observations, not of distinct issuers. No minimum distinct-issuer count is imposed, because none is established by the evidence.',
 ];
 
 /* ------------------------------------------------------------------ */
@@ -535,7 +549,9 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e01 = false;
   let e01Reason = 'acceptance evidence artifact missing';
   try {
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev5.json`));
+    /* Derived from the live basis directory, not typed: a re-ratification that moves the generation
+     * must not leave a stale path behind — the defect PR #699 found in the A13 guard. */
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev6.json`));
     const fresh = buildAcceptanceEvidence();
     const clean = fresh.counts.criteria === 33 && fresh.counts.open === 0 && fresh.counts.fail === 0;
     e01 = committed.digest === fresh.digest && clean;
@@ -558,8 +574,10 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    /* PR #699: the live generation is Revision 10. Revision 9 stays frozen in its own directory. */
-    const committed = JSON.parse(read('docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json'));
+    /* PA-W11-VER-02: the live generation is Revision 11, resolved from disk rather than typed.
+     * Revisions 9 and 10 stay frozen in their own directories. */
+    const live = livePinManifestArtifact();
+    const committed = JSON.parse(JSON.stringify(live.artifact));
     const fresh = buildPinManifestCurrentV10();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
@@ -652,8 +670,9 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
     const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === engineId);
     const observations = (state?.observations ?? []).find((candidate: any) => candidate.engineId === engineId);
     const count = typeof observations?.realIssuerObservations === 'number' ? observations.realIssuerObservations : 0;
-    const e06 = floor !== undefined && count >= floor.minimumRealIssuerObservations && typeof observations?.datasetDigest === 'string' && observations.datasetDigest.length > 0;
-    push('E-06', 'engine', e06, e06 ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` : `${count} real observations; floor ${floor?.minimumRealIssuerObservations ?? 'n/a'}`, engineId);
+    const e06Problems = e06Shortfalls(engineId, floor, observations);
+    const e06 = e06Problems.length === 0;
+    push('E-06', 'engine', e06, e06 ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` : e06Problems.join('; '), engineId);
 
     /* W11-DM: a residual is discharged when it carries a COMPUTED, REPRODUCIBLE bound — not when a
      * second party countersigns it. Both the reviewed-and-open shape (signed:true, bound) and the
@@ -859,6 +878,108 @@ export function digestOf(body: unknown): string {
   return createHash('sha256').update(JSON.stringify(canonical(body))).digest('hex');
 }
 
+/* ------------------------------------------------------------------ */
+/* E-06 — every declared floor, actually enforced                      */
+/* ------------------------------------------------------------------ */
+
+/** The audit sample the gate requires the verifier to re-derive independently (§5.3). */
+export const MINIMUM_AUDIT_SAMPLE_PERCENT = 20;
+
+/**
+ * `E-06` shortfalls for one engine, as human-readable problems. An empty array means satisfied.
+ *
+ * Before `PA-W11-VER-02` this criterion enforced only `count >= floor` and a non-empty `datasetDigest`.
+ * Six requirements were declared in `OBSERVATION_FLOORS`, `OBSERVATION_RULES` and §5.2/§5.3 and read by
+ * nothing: band-family coverage, fiscal-year coverage, business-model diversity, genuine-NA evidence, the
+ * zero-estimates rule and the audit sample/agreement pair. A set of twelve records covering one family,
+ * carrying estimates and no audit, passed the gate. That is a declared gate rather than an enforced one.
+ *
+ * Every check here makes `E-06` harder to satisfy; none relaxes a threshold. The observation floor itself
+ * is unchanged at 12 governed issuer-period observations, and no distinct-issuer minimum is introduced
+ * because none is established by the evidence.
+ */
+export function e06Shortfalls(
+  engineId: string,
+  floor: ObservationFloor | undefined,
+  observations: any,
+): string[] {
+  const problems: string[] = [];
+  if (floor === undefined) return [`${engineId}: no floor is declared for this engine`];
+
+  const num = (value: unknown, fallback = 0): number =>
+    typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+  const arr = (value: unknown): any[] => (Array.isArray(value) ? value : []);
+
+  const count = num(observations?.realIssuerObservations);
+  const digest = observations?.datasetDigest;
+  const families = num(observations?.bandFamiliesExercised);
+  const fiscalYears = num(observations?.fiscalYears);
+  const estimated = num(observations?.estimatedObservations);
+  const auditSample = num(observations?.auditSamplePercent);
+  const auditAgreement = num(observations?.auditAgreementPercent);
+
+  /* 1. The floor itself, and the freeze that makes it auditable. */
+  if (count < floor.minimumRealIssuerObservations) {
+    problems.push(`${count} real observations; floor ${floor.minimumRealIssuerObservations}`);
+  }
+  if (!(typeof digest === 'string' && digest.length > 0)) {
+    problems.push('no dataset digest: the set is not frozen');
+  }
+  if (count > 0 && !(typeof observations?.evidencePath === 'string' && observations.evidencePath.length > 0)) {
+    problems.push('observations claimed with no archived path');
+  }
+
+  /* 2. Band-family coverage. Cannot exceed the families the engine declares. */
+  if (families < floor.minimumBandFamiliesExercised) {
+    problems.push(`${families} band families exercised; floor ${floor.minimumBandFamiliesExercised}`);
+  }
+  if (families > floor.minimumBandFamiliesExercised) {
+    problems.push(
+      `${families} band families claimed but ${engineId} declares ${floor.minimumBandFamiliesExercised}`,
+    );
+  }
+
+  /* 3. Fiscal-year coverage. */
+  if (fiscalYears < floor.minimumFiscalYears) {
+    problems.push(`${fiscalYears} fiscal years; floor ${floor.minimumFiscalYears}`);
+  }
+
+  /* 4. Business-model diversity, where the sector requires it. */
+  if (floor.sectorSpecific.some((rule) => /business models represented/i.test(rule))) {
+    const models = arr(observations?.businessModels).filter(
+      (model) => typeof model === 'string' && model.length > 0,
+    );
+    if (new Set(models).size < 2) {
+      problems.push(`1 business model represented; floor 2`);
+    }
+  }
+
+  /* 5. Genuine NA evidence. A missing-evidence record is NOT a NA record; that distinction is the point. */
+  if (floor.sectorSpecific.some((rule) => /report NA for a legitimately absent/i.test(rule))) {
+    const genuine = arr(observations?.notApplicableObservations).filter(
+      (record) => record?.genuine === true && typeof record?.reason === 'string' && record.reason.length > 0,
+    );
+    if (genuine.length < 1) {
+      problems.push('no observation reports a genuine NOT_APPLICABLE for a legitimately absent input');
+    }
+  }
+
+  /* 6. Zero estimated observations — §5.1 voids the WHOLE set, not just the record. */
+  if (estimated > 0) {
+    problems.push(`${estimated} estimated observations counted toward the floor; §5.1 voids the set`);
+  }
+
+  /* 7. Audit: at least the minimum sample, re-derived at 100 % agreement. */
+  if (auditSample < MINIMUM_AUDIT_SAMPLE_PERCENT) {
+    problems.push(`audit sample ${auditSample}% is below the required ${MINIMUM_AUDIT_SAMPLE_PERCENT}%`);
+  }
+  if (auditAgreement !== 100) {
+    problems.push(`audit agreement ${auditAgreement}% is not the required 100%`);
+  }
+
+  return problems;
+}
+
 export function buildVerificationGate() {
   const acceptance = buildAcceptanceEvidence();
   /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
@@ -915,7 +1036,7 @@ export function buildVerificationGate() {
     supersedes: null as string | null,
     basis: {
       acceptance: {
-        artifact: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev5.json`,
+        artifact: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev6.json`,
         digest: acceptance.digest,
         criteria: acceptance.counts.criteria,
         pass: acceptance.counts.pass,

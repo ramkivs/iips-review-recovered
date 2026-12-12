@@ -7,8 +7,8 @@
 | Work item | `W11-DH` |
 | Date | `2026-12-04` |
 | Manifest | `evidence/real-issuer/W11-DH-HOSPITALITY-INTAKE-2026-12-04/intake-manifest.json` — present, empty by design |
-| Register | `docs/integration/artifacts/w11-dh-2026-12-04/intake-register.json` — digest `f77f7153c3fead285561cfe71653a774e4a5c02f10f8440e9ba7244bb36b581c` |
-| Pilot result | `docs/integration/artifacts/w11-dh-2026-12-04/pilot-result.json` — digest `6c182304a263fce8521bc57ecbbfb14b439e2ee9910b87be536ad2df4bd2d7a2` |
+| Register | `docs/integration/artifacts/w11-dh-2026-12-04/intake-register.json` — digest `6d7a94a27041398453448280d8c28658be091d158235ccad062e61c9a96d9354` |
+| Pilot result | `docs/integration/artifacts/w11-dh-2026-12-04/pilot-result.json` — digest `05a568e7933d75f17c8623fc893ab16e4ac6c72bef91a1e7be485d8aced47b13` |
 | Enforced by | `scripts/w11-dh-check.ts`, `scripts/w11-dh-verify.ts`, `tests/regression/w11-dh-document-intake.test.ts` |
 | Reproduce | `npx tsx scripts/w11-dh-intake.ts` → `npx tsx scripts/w11-dh-verify.ts` → `npx tsx scripts/w11-dh-check.ts` |
 

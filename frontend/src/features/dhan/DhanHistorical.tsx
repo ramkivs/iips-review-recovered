@@ -15,10 +15,11 @@
  *   with no silent fallback between `NSE_EQ` and `BSE_EQ`.
  *
  * THE CONTRACT PRESERVED HERE
- *   - The supported intervals are IPD's: `1m`, `5m`, `15m`, `1h`, `1D`.
+ *   - The pinned IPD Dhan adapter currently supports daily (`1D`) history only; intraday is not implemented.
  *   - The date range is INCLUSIVE on both ends, exactly as IPD computes it.
- *   - The maximum window is IPD's 1,825 days. The range is validated in the browser as a
- *     UX affordance; IPD re-validates and remains the authority.
+ *   - 1,825 inclusive calendar days is a local per-request cap for the Dhan/IPD path only.
+ *     It is not a measured vendor limit, historical depth, or a coverage guarantee. IPD
+ *     re-validates its request; EquiCore has no cap asserted here.
  *
  * THE EMPTY CASE
  *   A returned series with zero candles is a VALID, EXPLICIT outcome: IPD distinguishes "no
@@ -58,11 +59,11 @@ import {
 export { buildDhanHistoricalRequest, exchangeSegmentFor };
 
 /** IPD's supported historical intervals. */
-const INTERVALS = ['1m', '5m', '15m', '1h', '1D'] as const;
+const INTERVALS = ['1D'] as const;
 type Interval = (typeof INTERVALS)[number];
 
-/** IPD's maximum historical window, in days. */
-const MAX_WINDOW_DAYS = 1825;
+/** Local Dhan/IPD per-request cap, in inclusive calendar days; not vendor qualification. */
+const DHAN_LOCAL_MAX_WINDOW_DAYS = 1825;
 
 const FAILURE_LABEL: Record<DhanMarketDataFailureKind, string> = {
   request: 'Request rejected',
@@ -86,21 +87,18 @@ const EQUICORE_BAR_COLUMNS: readonly Column<EquiCoreBarDto>[] = [
   { key: 'close', header: 'Close', render: (row) => row.close ?? 'unavailable' },
   { key: 'volume', header: 'Volume', render: (row) => row.volume ?? 'unavailable' },
   { key: 'isinValidity', header: 'ISIN validity', render: (row) => row.isinValidity ?? 'unavailable' },
-  { key: 'isAdjusted', header: 'Adjusted', render: () => 'no (RAW_UNADJUSTED)' },
+  { key: 'isAdjusted', header: 'Adjustment basis', render: () => 'RAW_UNADJUSTED (EquiCore-supported source)' },
 ];
 
 /**
- * Validates the requested range with IPD's inclusive semantics, calendar validity, and
- * maximum window.
- *
- * This is a UX affordance, not a re-implementation of IPD's validation: it exists so an
- * invalid range is reported before the request leaves the browser. IPD remains the
- * authority and re-validates the same rules server-side.
+ * Validates ISO calendar validity and inclusive span without imposing a source maximum.
+ * The Dhan-only local cap is applied by validateHistoricalRange; EquiCore shares only these
+ * basic date checks. Server-side validation remains authoritative for each source.
  */
-export function validateHistoricalRange(fromDate: string, toDate: string): string | null {
+function validateCalendarDateRange(fromDate: string, toDate: string): { error: string | null; spanDays: number | null } {
   const isoDate = /^\d{4}-\d{2}-\d{2}$/;
   if (!isoDate.test(fromDate) || !isoDate.test(toDate)) {
-    return 'Both dates must be ISO calendar dates (YYYY-MM-DD).';
+    return { error: 'Both dates must be ISO calendar dates (YYYY-MM-DD).', spanDays: null };
   }
   const fromMs = Date.parse(`${fromDate}T00:00:00.000Z`);
   const toMs = Date.parse(`${toDate}T00:00:00.000Z`);
@@ -110,16 +108,29 @@ export function validateHistoricalRange(fromDate: string, toDate: string): strin
     new Date(fromMs).toISOString().slice(0, 10) !== fromDate ||
     new Date(toMs).toISOString().slice(0, 10) !== toDate
   ) {
-    return 'Both dates must be valid calendar dates.';
+    return { error: 'Both dates must be valid calendar dates.', spanDays: null };
   }
   if (fromMs > toMs) {
-    return 'The start date must not be after the end date.';
+    return { error: 'The start date must not be after the end date.', spanDays: null };
   }
-  const spanDays = Math.round((toMs - fromMs) / 86_400_000) + 1;
-  if (spanDays > MAX_WINDOW_DAYS) {
-    return `The requested window of ${spanDays} days exceeds the maximum of ${MAX_WINDOW_DAYS} days.`;
+  return { error: null, spanDays: Math.round((toMs - fromMs) / 86_400_000) + 1 };
+}
+
+/** Dhan-only UX cap. IPD remains authoritative and EquiCore does not inherit it. */
+export function validateHistoricalRange(fromDate: string, toDate: string): string | null {
+  const range = validateCalendarDateRange(fromDate, toDate);
+  if (range.error !== null) return range.error;
+  if (range.spanDays! > DHAN_LOCAL_MAX_WINDOW_DAYS) {
+    return `The requested window of ${range.spanDays} inclusive calendar days exceeds the maximum local Dhan/IPD per-request cap of ${DHAN_LOCAL_MAX_WINDOW_DAYS} days.`;
   }
   return null;
+}
+
+function summarizeAssessment(value: DhanHistoricalDto['dailyFreshness'] | undefined): string {
+  if (!value) return 'UNKNOWN (assessment not supplied)';
+  if (value.state !== 'PRESENT') return `${value.state} (value unavailable)`;
+  try { return `${value.state}: ${JSON.stringify(value.value)}`; }
+  catch { return `${value.state} (unserializable assessment)`; }
 }
 
 const CANDLE_COLUMNS: readonly Column<DhanHistoricalDto['candles'][number]>[] = [
@@ -131,7 +142,7 @@ const CANDLE_COLUMNS: readonly Column<DhanHistoricalDto['candles'][number]>[] = 
   { key: 'close', header: 'Close', render: (row) => row.close },
   { key: 'volume', header: 'Volume', render: (row) => row.volume },
   { key: 'vwap', header: 'VWAP', render: (row) => row.vwap ?? 'unavailable' },
-  { key: 'isAdjusted', header: 'Adjusted', render: (row) => (row.isAdjusted ? 'yes' : 'no') },
+  { key: 'isAdjusted', header: 'Adjustment flag (not basis)', render: (row) => row.isAdjusted === true ? 'true (basis still unverified)' : row.isAdjusted === false ? 'false (basis still unverified)' : 'unknown' },
 ];
 
 /** A selectable instrument-search row. Only QUALIFIED outcomes can be selected. */
@@ -190,16 +201,7 @@ export function DhanHistorical() {
     const trimmedTo = toDate.trim();
     const rangeProblem = source === 'DHAN_D02_OHLCV'
       ? validateHistoricalRange(trimmedFrom, trimmedTo)
-      : (() => {
-          const iso = /^\d{4}-\d{2}-\d{2}$/;
-          if (!iso.test(trimmedFrom) || !iso.test(trimmedTo)) {
-            return 'Both dates must be ISO calendar dates (YYYY-MM-DD).';
-          }
-          if (Date.parse(`${trimmedFrom}T00:00:00.000Z`) > Date.parse(`${trimmedTo}T00:00:00.000Z`)) {
-            return 'The start date must not be after the end date.';
-          }
-          return null;
-        })();
+      : validateCalendarDateRange(trimmedFrom, trimmedTo).error;
     setRangeError(rangeProblem);
     if (rangeProblem !== null) {
       // An invalid range never leaves the browser.
@@ -338,10 +340,11 @@ export function DhanHistorical() {
     <section data-testid="dhan-historical-surface">
       <h1 style={{ fontSize: 22, margin: 0 }}>DHAN Historical Data</h1>
       <p style={{ color: 'var(--color-ink-secondary)', fontSize: 13, margin: '6px 0 0' }}>
-        Historical OHLCV is read from the IPD market-data service, which normalizes the
-        provider payload into canonical candles. The date range is inclusive on both ends and
-        spans at most {MAX_WINDOW_DAYS} days. Select a qualified instrument from search so
-        company id, canonical security id, and exchange segment match D01 quotes identically.
+        Historical OHLCV is read from the explicitly selected source; Dhan/IPD normalizes its
+        provider payload into canonical candles. No source fallback or blending occurs. Date
+        ranges are inclusive on both ends. {source === 'DHAN_D02_OHLCV'
+          ? `The local Dhan/IPD request cap is ${DHAN_LOCAL_MAX_WINDOW_DAYS} inclusive calendar days. This is an IPD per-request validation cap—not a measured or guaranteed vendor limit, historical depth, or coverage claim.`
+          : 'No EquiCore historical depth or maximum range is asserted here.'} Select a qualified instrument from search so company id, canonical security id, and exchange segment match D01 quotes identically.
       </p>
 
       <form
@@ -367,7 +370,7 @@ export function DhanHistorical() {
           }}
           style={{ padding: 6, border: '1px solid var(--color-border)', borderRadius: 4, fontSize: 13 }}
         >
-          <option value="DHAN_D02_OHLCV">DHAN_D02_OHLCV (IPD D02 · NSE_EQ / BSE_EQ · 1m..1D)</option>
+          <option value="DHAN_D02_OHLCV">DHAN_D02_OHLCV (IPD D02 · NSE_EQ / BSE_EQ · daily 1D only)</option>
           <option value="EQUICORE_NSE_EOD">EQUICORE_NSE_EOD (EquiCore M2 · NSE_EQ · 1D · RAW_UNADJUSTED)</option>
         </select>
 
@@ -448,6 +451,9 @@ export function DhanHistorical() {
             <option key={value} value={value}>{value}</option>
           ))}
         </select>
+        <span data-testid="dhan-historical-interval-limitation" style={{ gridColumn: '2', fontSize: 12, color: 'var(--color-ink-secondary)' }}>
+          This screen requests daily (1D) bars only; intraday history is not available here.
+        </span>
 
         <label htmlFor="dhan-historical-from" style={{ fontSize: 13 }}>From (inclusive)</label>
         <input
@@ -513,34 +519,27 @@ export function DhanHistorical() {
 
       {!loading && requested && failure === null && rangeError === null && result !== null && (() => {
         const hasCandles = result.candles.length > 0;
-        const unadjustedCount = result.candles.filter((candle) => !candle.isAdjusted).length;
-        const hasUnadjusted = unadjustedCount > 0;
-        const allAdjusted = hasCandles && !hasUnadjusted;
-        const mixedAdjustment = hasCandles && hasUnadjusted && unadjustedCount < result.candles.length;
+
         return (
         <div data-testid="dhan-historical-result" style={{ marginTop: 20 }}>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
             <FreshnessBadge state={result.freshness.toLowerCase() as 'live' | 'snapshot' | 'stale' | 'unavailable' | 'replay'} />
             <StatusBadge status="informational" label={`Candles: ${result.returnedCandleCount}`} />
-            {hasCandles && (
-              hasUnadjusted ? (
-                <StatusBadge
-                  status="warning"
-                  label={mixedAdjustment ? 'Adjustment: Mixed (contains unadjusted)' : 'Unadjusted (corporate actions)'}
-                />
-              ) : (
-                <StatusBadge status="positive" label="Adjusted for corporate actions" />
-              )
-            )}
+            <StatusBadge status="warning" label="Adjustment basis: unknown / unverified" />
+            <span style={{ fontSize: 12 }}>SNAPSHOT is a historical display label, not freshness, completeness, or execution eligibility.</span>
           </div>
 
           <dl
             data-testid="dhan-historical-provenance"
             style={{ marginTop: 16, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '4px 12px', fontSize: 13 }}
           >
-            <dt style={{ color: 'var(--color-ink-secondary)' }}>Security identity</dt>
+            <dt style={{ color: 'var(--color-ink-secondary)' }}>Requested canonical identity</dt>
             <dd data-testid="dhan-historical-security-id" style={{ margin: 0 }}>
               {result.securityId ?? securityId}
+            </dd>
+            <dt style={{ color: 'var(--color-ink-secondary)' }}>Upstream identity echo</dt>
+            <dd data-testid="dhan-historical-identity-echo" style={{ margin: 0 }}>
+              securityId: {result.upstreamIdentityEcho?.securityId ?? 'UNKNOWN'}; exchangeSegment: {result.upstreamIdentityEcho?.exchangeSegment ?? 'UNKNOWN'}
             </dd>
 
             <dt style={{ color: 'var(--color-ink-secondary)' }}>Exchange segment</dt>
@@ -568,13 +567,19 @@ export function DhanHistorical() {
 
             <dt style={{ color: 'var(--color-ink-secondary)' }}>Corporate-action adjustment</dt>
             <dd data-testid="dhan-historical-adjustment-status" style={{ margin: 0 }}>
-              {!hasCandles
-                ? 'no candles returned'
-                : allAdjusted
-                  ? 'Adjusted for corporate actions'
-                  : mixedAdjustment
-                    ? `Mixed: ${unadjustedCount} of ${result.candles.length} candles unadjusted for corporate actions (splits/bonuses/dividends)`
-                    : 'Unadjusted for corporate actions (splits/bonuses/dividends)'}
+              Unknown / unverified ({result.adjustmentBasis}). Per-candle isAdjusted values are not proof of raw or adjusted basis.
+            </dd>
+            <dt style={{ color: 'var(--color-ink-secondary)' }}>Series assessment</dt>
+            <dd data-testid="dhan-historical-series-assessment" style={{ margin: 0 }}>
+              Freshness: {summarizeAssessment(result.dailyFreshness)}; window completeness: {summarizeAssessment(result.dailyCompleteness)};
+              latest completed session: {summarizeAssessment(result.latestCompletedSession)}; publication: {summarizeAssessment(result.dailyPublication)}.
+              These assessments are not execution or valuation eligibility.
+            </dd>
+            <dt style={{ color: 'var(--color-ink-secondary)' }}>Calendar interpretation</dt>
+            <dd data-testid="dhan-historical-calendar-interpretation" style={{ margin: 0 }}>
+              {result.dailyCompleteness?.state === 'PRESENT'
+                ? 'Date-level calendar and gap findings are shown only as supplied in the completeness assessment. UNKNOWN or uncovered calendar evidence remains unknown; no additional dates are inferred.'
+                : 'Calendar evidence is unknown or malformed; non-trading dates and calendar gaps cannot be determined from this response.'}
             </dd>
           </dl>
 
@@ -587,10 +592,10 @@ export function DhanHistorical() {
             heading="Provider freshness (D02_OHLCV)"
           />
 
-          {hasUnadjusted && (
+          {hasCandles && (
             <div
               role="note"
-              data-testid="dhan-historical-unadjusted-disclosure"
+              data-testid="dhan-historical-adjustment-basis-disclosure"
               style={{
                 marginTop: 12,
                 padding: '10px 12px',
@@ -600,9 +605,8 @@ export function DhanHistorical() {
                 background: 'var(--color-surface-1)',
               }}
             >
-              <strong>Unadjusted for corporate actions (splits/bonuses/dividends).</strong>{' '}
-              Raw unadjusted D02 candles are prohibited from driving split-sensitive valuation or
-              portfolio return attribution until corporate-action adjustment is verified and modelled.
+              <strong>Adjustment basis is unknown / unverified.</strong>{' '}
+              Do not infer raw or adjusted prices from the adapter flag, or apply an additional corporate-action factor on this basis. This uncertainty prevents treating the series as execution- or valuation-ready.
             </div>
           )}
 
@@ -610,8 +614,9 @@ export function DhanHistorical() {
             <div style={{ marginTop: 16 }}>
               <UnavailableState reason="No candles in the requested range" />
               <p data-testid="dhan-historical-empty" style={{ fontSize: 13, color: 'var(--color-ink-secondary)' }}>
-                The provider returned zero candles for the requested inclusive range. This is an
-                empty result, not a failure.
+                No candles were returned for the requested inclusive range. This is an empty
+                result, not a failure; it does not establish whether dates were holidays, trading
+                days, or missing data.
               </p>
             </div>
           ) : (
@@ -629,7 +634,8 @@ export function DhanHistorical() {
             <FreshnessBadge state={equicoreResult.freshness.toLowerCase() as 'live' | 'snapshot' | 'stale' | 'unavailable' | 'replay'} />
             <StatusBadge status="informational" label={`Source: ${equicoreResult.source}`} />
             <StatusBadge status="informational" label={`Bars: ${equicoreResult.returnedBarCount} / ${equicoreResult.total}`} />
-            <StatusBadge status="warning" label="Unadjusted for corporate actions" />
+            <StatusBadge status="warning" label="Unadjusted for corporate actions (RAW_UNADJUSTED)" />
+            <span style={{ fontSize: 12 }}>SNAPSHOT is an informational historical display label, not completeness or execution eligibility.</span>
           </div>
 
           <dl
@@ -737,6 +743,11 @@ export function DhanHistorical() {
           {equicoreResult.bars.length === 0 ? (
             <div style={{ marginTop: 16 }}>
               <UnavailableState reason="No EquiCore bars in the requested range" />
+              <p data-testid="equicore-historical-empty" style={{ fontSize: 13, color: 'var(--color-ink-secondary)' }}>
+                No bars were returned for this range. This does not establish whether dates were non-trading days or missing data. {equicoreResult.completeness.status === 'calendar-unavailable'
+                  ? 'Calendar evidence is unavailable, so non-trading dates and calendar gaps are unknown.'
+                  : 'Calendar interpretation is limited to the completeness evidence above.'}
+              </p>
             </div>
           ) : (
             <div style={{ marginTop: 16 }}>

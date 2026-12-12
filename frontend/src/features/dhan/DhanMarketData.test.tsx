@@ -55,6 +55,12 @@ function historicalBody(overrides: Record<string, unknown> = {}) {
   return {
     data: {
       freshness: 'SNAPSHOT',
+      adjustmentBasis: 'UNKNOWN_UNVERIFIED',
+      upstreamIdentityEcho: { securityId: 'PRESENT', exchangeSegment: 'PRESENT' },
+      dailyFreshness: { state: 'UNKNOWN', value: null },
+      dailyCompleteness: { state: 'UNKNOWN', value: null },
+      latestCompletedSession: { state: 'UNKNOWN', value: null },
+      dailyPublication: { state: 'UNKNOWN', value: null },
       securityId: 'ISIN:INE002A01018:EQ',
       exchangeSegment: 'NSE_EQ',
       candles: [
@@ -282,8 +288,9 @@ describe('DHAN-P3 quote surface', () => {
 
     await waitFor(() => expect(screen.getByTestId('dhan-quote-result')).toBeTruthy());
     expect(screen.getByTestId('dhan-quote-qualification').textContent).toBe(
-      'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
+      'Not established (legacy marker: SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED)',
     );
+    expect(screen.getByTestId('dhan-qualification-scope-note')).toHaveTextContent('not this observation\'s source');
   });
 
   it('never renders a quote as LIVE', async () => {
@@ -521,17 +528,79 @@ describe('DHAN-P3 historical surface', () => {
     // The freshness badge must not read LIVE.
     expect(screen.getByTestId('freshness-snapshot')).toBeTruthy();
     expect(screen.queryByTestId('freshness-live')).toBeNull();
-    // D-4.4: unadjusted D02 candles must surface explicit corporate-action disclosure.
+    // Dhan's adjustment basis remains unknown regardless of the adapter's false flag.
     expect(screen.getByTestId('status-warning')).toBeTruthy();
-    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toBe(
-      'Unadjusted for corporate actions (splits/bonuses/dividends)',
+    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toContain('Unknown / unverified');
+    expect(screen.getByTestId('dhan-historical-adjustment-basis-disclosure').textContent).toContain(
+      'Do not infer raw or adjusted prices from the adapter flag',
     );
-    expect(screen.getByTestId('dhan-historical-unadjusted-disclosure').textContent).toContain(
-      'Unadjusted for corporate actions (splits/bonuses/dividends)',
+    expect(screen.getByTestId('dhan-historical-adjustment-basis-disclosure').textContent).toContain(
+      'unknown / unverified',
     );
-    expect(screen.getByTestId('dhan-historical-unadjusted-disclosure').textContent).toContain(
-      'prohibited from driving split-sensitive valuation or portfolio return attribution',
-    );
+  });
+
+  it('renders per-series suppression/completeness separately from failed domain freshness', async () => {
+    const body = historicalBody() as { data: Record<string, unknown> };
+    body.data.dailyFreshness = { state: 'PRESENT', value: [{ status: 'UNAVAILABLE', suppressExecution: true, eligibleForExecution: false }, { status: 'STALE' }] };
+    body.data.dailyCompleteness = { state: 'PRESENT', value: { status: 'MISSING_COVERAGE', missingCalendarCoverage: ['2026-11-02'] } };
+    body.data.latestCompletedSession = { state: 'PRESENT', value: { status: 'UNKNOWN', latestCompletedSessionDate: '2026-11-02', barPresent: false } };
+    body.data.dailyPublication = { state: 'MALFORMED', value: null };
+    body.data.freshnessStatus = null;
+    body.data.freshnessStatusFailure = { code: 'TRANSPORT_FAILURE', message: 'synthetic freshness lookup failure' };
+    vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(body)]));
+    render(<DhanHistorical />);
+    await submitHistorical();
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
+    const seriesAssessment = screen.getByTestId('dhan-historical-series-assessment').textContent ?? '';
+    expect(seriesAssessment).toContain('UNAVAILABLE');
+    expect(seriesAssessment).toContain('suppressExecution');
+    expect(seriesAssessment).toContain('MISSING_COVERAGE');
+    expect(seriesAssessment).toContain('missingCalendarCoverage');
+    expect(seriesAssessment).toContain('MALFORMED (value unavailable)');
+    expect(seriesAssessment).toContain('latestCompletedSessionDate');
+    expect(screen.getByTestId('dhan-freshness-panel').textContent).toContain('TRANSPORT_FAILURE');
+    expect(screen.getByTestId('dhan-freshness-panel').textContent).toContain('synthetic freshness lookup failure');
+  });
+
+  it('renders supplied complete session and publication assessments without upgrading eligibility', async () => {
+    const body = historicalBody() as { data: Record<string, unknown> };
+    body.data.dailyCompleteness = {
+      state: 'PRESENT',
+      value: { status: 'COMPLETE', complete: true, expectedSessionCount: 1, returnedCandleCount: 1, missingDates: [], unexpectedDates: [] },
+    };
+    body.data.latestCompletedSession = {
+      state: 'PRESENT',
+      value: { latestCompletedSessionDate: '2026-11-01', barPresent: true, status: 'PRESENT' },
+    };
+    body.data.dailyPublication = { state: 'PRESENT', value: { status: 'PUBLISHED' } };
+    vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(body)]));
+    render(<DhanHistorical />);
+    await submitHistorical();
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
+    const assessment = screen.getByTestId('dhan-historical-series-assessment').textContent ?? '';
+    expect(assessment).toContain('COMPLETE');
+    expect(assessment).toContain('latestCompletedSessionDate');
+    expect(assessment).toContain('PUBLISHED');
+    expect(assessment).toContain('not execution or valuation eligibility');
+  });
+
+  it('renders only supplied calendar findings and does not infer closure from an empty result', async () => {
+    const body = historicalBody({ candles: [], returnedCandleCount: 0 }) as { data: Record<string, unknown> };
+    body.data.dailyCompleteness = {
+      state: 'PRESENT',
+      value: {
+        findings: [{ date: '2026-11-02', presence: 'ABSENT', calendarCovered: true, calendarStatus: 'CLOSED', absenceExplained: 'WEEKEND_OR_HOLIDAY' }],
+        missingDates: ['2026-11-02'],
+        unexpectedDates: [],
+      },
+    };
+    vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(body)]));
+    render(<DhanHistorical />);
+    await submitHistorical();
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
+    expect(screen.getByTestId('dhan-historical-series-assessment').textContent).toContain('CLOSED');
+    expect(screen.getByTestId('dhan-historical-calendar-interpretation').textContent).toContain('only as supplied');
+    expect(screen.getByTestId('dhan-historical-empty').textContent).toContain('does not establish whether dates were holidays');
   });
 
   it('renders an empty series as an explicit empty result, not a failure', async () => {
@@ -543,12 +612,12 @@ describe('DHAN-P3 historical surface', () => {
     await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
     expect(screen.getByTestId('dhan-historical-empty')).toBeTruthy();
     expect(screen.getByTestId('dhan-historical-empty').textContent).toContain('not a failure');
-    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toBe('no candles returned');
-    expect(screen.queryByTestId('dhan-historical-unadjusted-disclosure')).toBeNull();
+    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toContain('Unknown / unverified');
+    expect(screen.queryByTestId('dhan-historical-adjustment-basis-disclosure')).toBeNull();
     expect(screen.queryByTestId('dhan-historical-failure')).toBeNull();
   });
 
-  it('discloses mixed adjustment status and retains the unadjusted warning when any candle is unadjusted', async () => {
+  it('keeps the adjustment basis unknown even when per-candle flags differ', async () => {
     vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(historicalBody({
       returnedCandleCount: 2,
       candles: [
@@ -581,14 +650,12 @@ describe('DHAN-P3 historical surface', () => {
     await submitHistorical();
 
     await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
-    expect(screen.getByTestId('status-warning').textContent).toContain('Mixed');
-    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toBe(
-      'Mixed: 1 of 2 candles unadjusted for corporate actions (splits/bonuses/dividends)',
-    );
-    expect(screen.getByTestId('dhan-historical-unadjusted-disclosure')).toBeTruthy();
+    expect(screen.getByTestId('status-warning').textContent).toContain('unknown / unverified');
+    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toContain('Unknown / unverified');
+    expect(screen.getByTestId('dhan-historical-adjustment-basis-disclosure')).toBeTruthy();
   });
 
-  it('omits the unadjusted warning banner when all returned candles are adjusted', async () => {
+  it('does not infer adjusted basis when every candle flag is true', async () => {
     vi.stubGlobal('fetch', dhanHistoricalFetch(searchBody(), [historicalOk(historicalBody({
       returnedCandleCount: 1,
       candles: [
@@ -610,11 +677,9 @@ describe('DHAN-P3 historical surface', () => {
     await submitHistorical();
 
     await waitFor(() => expect(screen.getByTestId('dhan-historical-result')).toBeTruthy());
-    expect(screen.getByTestId('status-positive').textContent).toContain('Adjusted for corporate actions');
-    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toBe(
-      'Adjusted for corporate actions',
-    );
-    expect(screen.queryByTestId('dhan-historical-unadjusted-disclosure')).toBeNull();
+    expect(screen.getByTestId('status-warning').textContent).toContain('unknown / unverified');
+    expect(screen.getByTestId('dhan-historical-adjustment-status').textContent).toContain('Unknown / unverified');
+    expect(screen.getByTestId('dhan-historical-adjustment-basis-disclosure')).toBeTruthy();
   });
 
   it('rejects an inverted date range without contacting the historical route', async () => {
@@ -631,7 +696,7 @@ describe('DHAN-P3 historical surface', () => {
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/api/dhan/historical'))).toHaveLength(0);
   });
 
-  it('rejects a window beyond the maximum without contacting the historical route', async () => {
+  it('rejects a Dhan window beyond the local per-request cap without contacting the historical route', async () => {
     const fetchMock = dhanHistoricalFetch(searchBody(), [historicalOk(historicalBody())]);
     vi.stubGlobal('fetch', fetchMock);
     render(<DhanHistorical />);
@@ -646,11 +711,26 @@ describe('DHAN-P3 historical surface', () => {
     expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/api/dhan/historical'))).toHaveLength(0);
   });
 
-  it('offers every supported interval', () => {
+  it('rejects impossible dates before contacting the historical route', async () => {
+    const fetchMock = dhanHistoricalFetch(searchBody(), [historicalOk(historicalBody())]);
+    vi.stubGlobal('fetch', fetchMock);
+    render(<DhanHistorical />);
+
+    await searchAndPickHistorical(0);
+    fireEvent.change(screen.getByTestId('dhan-historical-from'), { target: { value: '2024-02-30' } });
+    fireEvent.change(screen.getByTestId('dhan-historical-to'), { target: { value: '2024-03-01' } });
+    fireEvent.click(screen.getByTestId('dhan-historical-submit'));
+
+    await waitFor(() => expect(screen.getByTestId('dhan-historical-range-error').textContent).toContain('valid calendar dates'));
+    expect(fetchMock.mock.calls.filter(([url]) => String(url).includes('/api/dhan/historical'))).toHaveLength(0);
+  });
+
+  it('offers daily only and clearly states intraday is not implemented', () => {
     render(<DhanHistorical />);
     const select = screen.getByTestId('dhan-historical-interval') as HTMLSelectElement;
     const options = Array.from(select.options).map((o) => o.value);
-    expect(options).toEqual(['1m', '5m', '15m', '1h', '1D']);
+    expect(options).toEqual(['1D']);
+    expect(screen.getByTestId('dhan-historical-interval-limitation').textContent).toContain('intraday history is not available');
   });
 
   it('reports a transport failure distinctly', async () => {
@@ -724,6 +804,15 @@ describe('DHAN-P3 historical range validation', () => {
 
   it('rejects a window beyond 1825 days', () => {
     expect(validateHistoricalRange('2020-01-01', '2026-10-31')).toContain('exceeds the maximum');
+  });
+
+  it('counts leap days as inclusive calendar days at the exact local boundary', () => {
+    expect(validateHistoricalRange('2020-01-01', '2024-12-29')).toBeNull();
+    expect(validateHistoricalRange('2020-01-01', '2024-12-30')).toContain('1826');
+  });
+
+  it('rejects impossible dates', () => {
+    expect(validateHistoricalRange('2024-02-30', '2024-03-01')).toContain('valid calendar dates');
   });
 
   it('accepts exactly 1825 inclusive days', () => {
@@ -907,7 +996,8 @@ describe('W-15 quote identity picker', () => {
     expect(screen.getByTestId('dhan-quote-security-id').textContent).toBe('ISIN:INE002A01018:EQ');
     expect(screen.getByTestId('dhan-quote-source-classification').textContent).toBe('CANONICAL_MARKET_DATA');
     expect(screen.getByTestId('dhan-quote-data-version').textContent).toBe('synthetic-fixture-v1');
-    expect(screen.getByTestId('dhan-quote-qualification').textContent).toBe('SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED');
+    expect(screen.getByTestId('dhan-quote-qualification').textContent).toBe('Not established (legacy marker: SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED)');
+    expect(screen.getByTestId('dhan-qualification-scope-note')).toHaveTextContent('not this observation\'s source');
     expect(screen.getByTestId('freshness-snapshot')).toBeTruthy();
     expect(screen.queryByTestId('freshness-live')).toBeNull();
     // the search went to the identity route, the quote to the quotes route — and nothing else

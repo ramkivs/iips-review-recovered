@@ -457,6 +457,12 @@ export function embedHistoricalPriceEvidence<T extends Record<string, unknown>>(
   payload: T,
   evidence: HistoricalPriceEvidence,
 ): T & { readonly historicalPriceEvidence: HistoricalPriceEvidence } {
+  // v1 cannot represent an unknown adjustment basis. Do not create new Dhan evidence
+  // records from an assertion that lacks supported adjustment provenance. Existing v1
+  // persisted artifacts remain readable through validateHistoricalPriceEvidence.
+  if ((evidence as HistoricalPriceEvidence | null)?.sourceIdentity?.source === 'DHAN_D02_OHLCV') {
+    reject('New DHAN_D02_OHLCV evidence is blocked: v1 cannot encode unknown/unverified adjustment basis.');
+  }
   const validated = validateHistoricalPriceEvidence(evidence);
   return {
     ...payload,

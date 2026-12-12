@@ -18,6 +18,7 @@ import {
   digestOfInputs,
   FIELD_TO_METRIC,
   HOSPITALITY_INPUT_FIELDS,
+  HOSPITALITY_REQUIRED_INPUT_FIELDS,
   observedValue,
   type AbsenceEntry,
   type EngineOutputs,
@@ -163,18 +164,6 @@ function bandOf(bands: readonly (readonly (string | number)[])[], value: number)
   throw new Error(`no band for value ${value}`);
 }
 
-function demandQualityOf(calibration: HospitalityCalibrationProfileV3, mix: number): number {
-  const table = calibration.demandQualityBands;
-  const ordered = [
-    { minPct: table.strong.minPct, score: table.strong.score },
-    { minPct: table.good.minPct, score: table.good.score },
-    { minPct: table.adequate.minPct, score: table.adequate.score },
-    { minPct: table.weak.minPct, score: table.weak.score },
-  ];
-  for (const entry of ordered) if (mix >= entry.minPct) return entry.score;
-  return table.weak.score;
-}
-
 /**
  * The qualified verdict for any record that is short of required inputs. A single closed token rather than a
  * band name with a suffix: a suffix leaves the band name intact and in front, which is what a reader takes
@@ -255,9 +244,10 @@ export function recomputeOutputs(record: HospitalityObservationRecord, calibrati
 
   const occupancy = scoreOf('occupancy');
   if (occupancy === null) notApplicable.push('occupancy');
-  const demandMix = value('demandQualityMix');
-  const demandComponent = demandMix === null ? null : demandQualityOf(calibration, demandMix);
-  const demandRevpar = weighted(scoreOf('revpar') === null ? null : [scoreOf('revpar') as number, 0.7], demandComponent === null ? null : [demandComponent, 0.3]);
+  /* PA-W11-VER-02 (v3.1.0): demandQualityMix is retired, so the demandRevpar pillar is RevPAR alone.
+   * The independent re-implementation must mirror the engine exactly, or the audit stops being an
+   * independent check and starts being a second opinion. */
+  const demandRevpar = scoreOf('revpar');
   if (demandRevpar === null) notApplicable.push('demand-revpar');
   const profitability = weighted(
     scoreOf('gopMargin') === null ? null : [scoreOf('gopMargin') as number, 0.6],
@@ -305,15 +295,14 @@ export function recomputeOutputs(record: HospitalityObservationRecord, calibrati
       reason: decision?.reason ?? null,
     });
   };
-  noteAbsence('demand-revpar', 'demandQualityMix', 0.3, ['revpar']);
   noteAbsence('profitability', 'gopMargin', 0.6, ['ebitdaMargin']);
   noteAbsence('capital-risk', 'debtEbitda', 0.7, ['roic']);
 
-  const missingFields = HOSPITALITY_INPUT_FIELDS.filter((field) => value(field) === null);
+  const missingFields = HOSPITALITY_REQUIRED_INPUT_FIELDS.filter((field) => value(field) === null);
   const coverage: InputCoverage = {
-    present: HOSPITALITY_INPUT_FIELDS.length - missingFields.length,
-    required: HOSPITALITY_INPUT_FIELDS.length,
-    ratio: (HOSPITALITY_INPUT_FIELDS.length - missingFields.length) / HOSPITALITY_INPUT_FIELDS.length,
+    present: HOSPITALITY_REQUIRED_INPUT_FIELDS.length - missingFields.length,
+    required: HOSPITALITY_REQUIRED_INPUT_FIELDS.length,
+    ratio: (HOSPITALITY_REQUIRED_INPUT_FIELDS.length - missingFields.length) / HOSPITALITY_REQUIRED_INPUT_FIELDS.length,
     missingFields,
   };
 

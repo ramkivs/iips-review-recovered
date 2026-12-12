@@ -16,6 +16,7 @@
 import type { NumericObservation } from '../contracts/observation';
 import { missing, notComputable, present } from '../contracts/observation';
 import type { CorporateActionRecord, PriceRecord } from '../fundamentals/types';
+import type { QuoteValuationEvidence } from './types';
 import { MOS_POLICY_VERSION } from './types';
 import { VALUATION_POLICY, mosBandFor } from './policy';
 import type { IntrinsicRange, MarginOfSafetyBlock } from './types';
@@ -34,9 +35,28 @@ export interface PriceSelection {
   readonly observation: NumericObservation;
   readonly asOf: string | null;
   readonly refusal: string | null;
+  readonly quoteEvidence?: QuoteValuationEvidence | null;
+  readonly priceBasis?: 'R6_DATASET' | 'PERSONAL_W29_QUOTE';
 }
 
+/** The separately labelled personal quote rule; R-6 dataset limits remain unchanged. */
+export const PERSONAL_QUOTE_VALUATION_POLICY = {
+  version: 'personal-quote-valuation/1.0.0' as const,
+  maxAgeSeconds: 15 * 60,
+};
+
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+function isSha256Digest(value: string | null): value is string {
+  return typeof value === 'string' && /^sha256:[0-9a-f]{64}$/.test(value);
+}
+
+function isIsoInstant(value: string | null): value is string {
+  if (value === null || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return false;
+  const day = value.slice(0, 10);
+  const parsedDay = new Date(`${day}T00:00:00.000Z`);
+  return !Number.isNaN(parsedDay.getTime()) && parsedDay.toISOString().slice(0, 10) === day && Number.isFinite(Date.parse(value));
+}
 
 function daysBetween(earlier: string, later: string): number {
   return Math.round((new Date(`${later}T00:00:00Z`).getTime() - new Date(`${earlier}T00:00:00Z`).getTime()) / DAY_MS);
@@ -141,6 +161,131 @@ export function selectPrice(input: PriceAlignmentInput): PriceSelection {
   }
 
   return { observation: asObservation(), asOf: price.asOf, refusal: null };
+}
+
+/**
+ * Evaluate a W-29 quote as a distinct personal-use source. Supplying this input is an explicit source choice:
+ * every refusal remains a refusal and never falls back to the dataset's R-6 price.
+ */
+export function selectPersonalQuotePrice(input: {
+  readonly quote: QuoteValuationEvidence;
+  readonly issuerId: string;
+  readonly securityId: string;
+  readonly knownAsOf: string;
+  readonly generatedAt: string;
+  readonly coverageRequiredFrom: string | null;
+  readonly corporateActionCoverage: QuoteValuationEvidence['corporateActionCoverage'];
+  readonly corporateActions: readonly CorporateActionRecord[];
+}): PriceSelection {
+  const quote = input.quote;
+  const generatedMs = isIsoInstant(input.generatedAt) ? Date.parse(input.generatedAt) : Number.NaN;
+  const quoteMs = isIsoInstant(quote.asOf) ? Date.parse(quote.asOf) : Number.NaN;
+  const ageSeconds = Number.isFinite(generatedMs) && Number.isFinite(quoteMs) ? Math.floor((generatedMs - quoteMs) / 1000) : null;
+  const segment = quote.exchange === 'NSE' ? 'NSE_EQ' : quote.exchange === 'BSE' ? 'BSE_EQ' : null;
+  const relatedActions = input.corporateActions.filter((action) =>
+    action.subjectSecurityId === input.securityId || (action.subjectSecurityId === null && action.subjectIssuerId === input.issuerId),
+  );
+  let refusal: string | null = null;
+  if (quote.identityMatch === 'MISMATCHED' || quote.issuerId !== input.issuerId || quote.securityId !== input.securityId ||
+    quote.listingId.trim() === '' || segment === null || quote.exchangeSegment !== segment ||
+    (quote.value !== null && (quote.companyId.trim() === '' || quote.providerSecurityId.trim() === '' ||
+      quote.returnedCompanyId !== quote.companyId || quote.returnedExchange !== quote.exchange))) refusal = 'QUOTE_IDENTITY_MISMATCH';
+  else if (quote.outcome !== 'CURRENT' || quote.value === null) refusal = quote.outcome === 'UNMAPPED' ? 'QUOTE_IDENTITY_UNMAPPED' : 'QUOTE_UNAVAILABLE_OR_SUPPRESSED';
+  else if (quote.identityMatch !== 'MATCHED' || quote.companyId.trim() === '' || quote.providerSecurityId.trim() === '' ||
+    quote.returnedCompanyId !== quote.companyId || quote.returnedExchange !== quote.exchange) refusal = 'QUOTE_IDENTITY_MISMATCH';
+  else if (!isIsoInstant(input.generatedAt) || !isIsoInstant(quote.asOf) || !isIsoInstant(quote.receivedAt) ||
+    !isIsoInstant(quote.evaluatedAt) || !isIsoInstant(quote.freshnessStatus?.evaluatedAt ?? null)) refusal = 'QUOTE_TEMPORAL_PROVENANCE_INCOMPLETE';
+  else if (quote.freshnessStatus?.asOf !== quote.asOf || quote.freshnessStatus?.timestampEvidence !== 'VALID') refusal = 'QUOTE_FRESHNESS_TIMESTAMP_MISMATCH';
+  else if (Date.parse(quote.asOf!) > Date.parse(quote.receivedAt!)) refusal = 'QUOTE_RECEIVED_BEFORE_OBSERVATION';
+  else if (Date.parse(quote.receivedAt!) > Date.parse(quote.evaluatedAt!)) refusal = 'QUOTE_EVALUATED_BEFORE_RECEIPT';
+  else if (Date.parse(quote.evaluatedAt!) > Date.parse(quote.freshnessStatus!.evaluatedAt!)) refusal = 'QUOTE_FRESHNESS_EVALUATED_BEFORE_QUOTE';
+  else if (Date.parse(quote.freshnessStatus!.evaluatedAt!) > generatedMs) refusal = 'QUOTE_EVALUATION_AFTER_RUN_CLOCK';
+  else if (quote.qualityState !== 'GOOD' || quote.freshness !== 'SNAPSHOT' || quote.freshnessVerdict !== 'GOOD' ||
+    quote.freshnessStatus?.freshness !== 'SNAPSHOT' || quote.freshnessStatus.verdict !== 'GOOD' ||
+    quote.freshnessStatus.eligibleForUse !== true || quote.freshnessStatus.suppressExecution !== false ||
+    quote.freshnessStatus.staleConcessionActive !== false) refusal = 'QUOTE_NOT_ELIGIBLE';
+  else if (quote.freshnessStatus?.calendarMode !== 'SESSION_CALENDAR_CONFIGURED' ||
+    quote.freshnessStatus.calendarAssessment !== 'COVERED' || quote.freshnessStatus.sessionState !== 'OPEN' ||
+    typeof quote.freshnessStatus.calendarVersion !== 'string' || quote.freshnessStatus.calendarVersion.trim() === '' ||
+    !isSha256Digest(quote.freshnessStatus.calendarDigest) ||
+    !isSha256Digest(quote.freshnessStatus.sessionCalendarDigest) ||
+    quote.freshnessStatus.calendarDigest !== quote.freshnessStatus.sessionCalendarDigest ||
+    !isIsoInstant(quote.freshnessStatus.sessionOpenAt) || !isIsoInstant(quote.freshnessStatus.sessionCloseAt) ||
+    Date.parse(quote.freshnessStatus.sessionOpenAt!) >= Date.parse(quote.freshnessStatus.sessionCloseAt!) ||
+    Date.parse(quote.freshnessStatus.evaluatedAt!) < Date.parse(quote.freshnessStatus.sessionOpenAt!) ||
+    Date.parse(quote.freshnessStatus.evaluatedAt!) >= Date.parse(quote.freshnessStatus.sessionCloseAt!) ||
+    generatedMs < Date.parse(quote.freshnessStatus.sessionOpenAt!) ||
+    generatedMs >= Date.parse(quote.freshnessStatus.sessionCloseAt!) ||
+    quoteMs < Date.parse(quote.freshnessStatus.sessionOpenAt!)) refusal = 'QUOTE_SESSION_NOT_OPEN_OR_COVERED';
+  else if (!Number.isFinite(generatedMs) || !Number.isFinite(quoteMs) || ageSeconds === null || ageSeconds < 0) refusal = 'QUOTE_TIMESTAMP_INVALID_OR_FUTURE';
+  else if (quote.freshnessStatus?.thresholdSeconds === null || !Number.isFinite(quote.freshnessStatus?.thresholdSeconds) ||
+    quote.freshnessStatus.thresholdSeconds <= 0 || quote.freshnessStatus.ageSeconds === null ||
+    !Number.isFinite(quote.freshnessStatus.ageSeconds) || quote.freshnessStatus.ageSeconds < 0 ||
+    Math.abs((Date.parse(quote.freshnessStatus.evaluatedAt!) - quoteMs) / 1000 - quote.freshnessStatus.ageSeconds) > 2) refusal = 'QUOTE_FRESHNESS_AGE_INCONSISTENT';
+  else if (ageSeconds > quote.freshnessStatus.thresholdSeconds) refusal = 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT';
+  else if (ageSeconds > PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds) refusal = 'QUOTE_OUTSIDE_VALUATION_AGE_LIMIT';
+  else if (quote.asOf.slice(0, 10) < input.knownAsOf.slice(0, 10)) refusal = 'PRICE_PREDATES_KNOWLEDGE_CUTOFF';
+  else if (!Number.isFinite(quote.value) || quote.value <= 0 || quote.currency !== 'INR') refusal = 'QUOTE_VALUE_INVALID';
+  else if (input.coverageRequiredFrom === null || input.corporateActionCoverage === null || input.corporateActionCoverage.status !== 'COMPLETE' ||
+    input.corporateActionCoverage.issuerId !== input.issuerId || input.corporateActionCoverage.securityId !== input.securityId ||
+    input.corporateActionCoverage.coveredFrom > input.coverageRequiredFrom ||
+    input.corporateActionCoverage.coveredThrough < input.generatedAt.slice(0, 10) ||
+    !isIsoInstant(input.corporateActionCoverage.checkedAt) ||
+    Date.parse(input.corporateActionCoverage.checkedAt) > generatedMs) refusal = 'CORPORATE_ACTION_COVERAGE_UNESTABLISHED';
+  else if (relatedActions.some((action) =>
+    action.perShareComparable === false && action.effectiveDate <= input.generatedAt.slice(0, 10),
+  )) refusal = 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION';
+
+  const providerThresholdSeconds = quote.freshnessStatus?.thresholdSeconds ?? null;
+  const evidence: QuoteValuationEvidence = {
+    ...quote,
+    corporateActionCoverage: input.corporateActionCoverage === null ? null : {
+      ...input.corporateActionCoverage,
+      ...(input.coverageRequiredFrom === null ? {} : { requiredFrom: input.coverageRequiredFrom }),
+    },
+    corporateActions: relatedActions.map((action) => ({
+      actionId: action.actionId,
+      type: action.type,
+      effectiveDate: action.effectiveDate,
+      perShareComparable: action.perShareComparable,
+      adjustmentFactor: action.adjustmentFactor,
+      factorBasis: action.factorBasis,
+      sourceRef: action.sourceRef,
+    })),
+    eligibility: {
+      eligible: refusal === null,
+      policy: PERSONAL_QUOTE_VALUATION_POLICY.version,
+      maxAgeSeconds: PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds,
+      providerThresholdSeconds,
+      effectiveAgeLimitSeconds: providerThresholdSeconds === null ? null : Math.min(PERSONAL_QUOTE_VALUATION_POLICY.maxAgeSeconds, providerThresholdSeconds),
+      observedAgeSeconds: ageSeconds,
+      refusal,
+    },
+  };
+  const source = {
+    kind: 'MARKET_PRICE' as const,
+    ref: `W29_D01_QUOTE:${quote.companyId}:${quote.securityId}:${quote.listingId}:${quote.asOf ?? 'NO_AS_OF'}`,
+    filedAt: quote.asOf ?? input.generatedAt,
+  };
+  const presentQuote = quote.value === null ? null : present(quote.value, source, { basis: 'AS_FILED', periodEnd: quote.asOf?.slice(0, 10) ?? input.generatedAt.slice(0, 10) });
+  const observation: NumericObservation = refusal === null && presentQuote !== null
+    ? presentQuote
+    : {
+        ...(presentQuote ?? { value: null, presence: 'MISSING' as const, reason: 'PRICE_UNAVAILABLE' as const, source }),
+        value: null,
+        presence: 'MISSING',
+        reason: refusal === 'PRICE_OUTSIDE_VALUATION_AGE_LIMIT' || refusal === 'QUOTE_OUTSIDE_PROVIDER_FRESHNESS_LIMIT' || refusal === 'QUOTE_FRESHNESS_AGE_INCONSISTENT' || refusal === 'PRICE_PREDATES_KNOWLEDGE_CUTOFF' || refusal === 'UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION'
+          ? 'PRICE_STALE'
+          : 'PRICE_UNAVAILABLE',
+        note: refusal ?? 'QUOTE_UNAVAILABLE',
+      };
+  return {
+    observation,
+    asOf: quote.asOf,
+    refusal,
+    quoteEvidence: evidence,
+    priceBasis: 'PERSONAL_W29_QUOTE',
+  };
 }
 
 /** Margin of safety against the intrinsic midpoint and low, with the policy band. */

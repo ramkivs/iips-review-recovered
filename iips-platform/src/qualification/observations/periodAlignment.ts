@@ -25,10 +25,26 @@ export interface AcquisitionWindow {
   readonly maxStalenessMonths: number;
 }
 
+/**
+ * The admissibility window. `maxStalenessMonths` is **governed**, not a tuning constant.
+ *
+ * `PA-WR4-063` (determined 2026-12-04) fixes it at **48 months** and admits four completed Indian fiscal years
+ * — FY2022-23 through FY2025-26 — as historical qualification evidence. Before that instrument the value was
+ * `30`, an implementation parameter introduced at `449334f5` with no PA instrument, specification section, gate
+ * field or calibration clause behind it; the two-period window it produced was arithmetic, never a rule.
+ *
+ * `windowStart` stays at `2022-04-01` because it is not the binding bound: at 48 months the staleness limit
+ * evaluates to 2022-12-04, which is later, so staleness constrains every admissible year and this field binds
+ * nothing. Raising the staleness limit past 55 months would make it bind — hence 48 is effectively terminal.
+ *
+ * Widening the window admits periods; it does not supply evidence, and it grants no valuation freshness. See
+ * `PA-WR4-063` §2: a period old enough to be admissible here is still refused as a live valuation basis by
+ * `freshness-policy/1.0.0`'s 200-day P&L window.
+ */
 export const DEFAULT_WINDOW: AcquisitionWindow = Object.freeze({
   asOf: '2026-12-04',
   windowStart: '2022-04-01',
-  maxStalenessMonths: 30,
+  maxStalenessMonths: 48,
 });
 
 export const issue = (code: ObservationIssueCode, path: string, detail: string): ObservationIssue => ({ code, path, detail });

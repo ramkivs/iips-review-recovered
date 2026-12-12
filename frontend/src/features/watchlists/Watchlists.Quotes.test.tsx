@@ -9,9 +9,9 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { Watchlists } from './Watchlists';
+import { WatchlistMarketDataPanel, Watchlists } from './Watchlists';
 
 // Mock the watchlists API (governed lists)
 vi.mock('../../api/watchlists', async () => {
@@ -48,7 +48,7 @@ const MOCK_WATCHLIST = {
   items: [
     {
       canonicalSecurityId: 'ISIN:INE002A01018:EQ',
-      baseline: { canonicalSecurityId: 'ISIN:INE002A01018:EQ', companyId: 'SYNTH_CURRENT', asOf: '2026-08-09T00:00:00.000Z' },
+      baseline: { canonicalSecurityId: 'ISIN:INE002A01018:EQ', companyId: 'SYNTH_CURRENT', exchangeSegment: 'NSE_EQ', asOf: '2026-08-09T00:00:00.000Z' },
       baselineAsOf: '2026-08-09T00:00:00.000Z',
       addedAt: '2026-11-01T00:00:01.000Z',
       triggers: [],
@@ -68,7 +68,7 @@ const MOCK_WATCHLIST = {
     },
     {
       canonicalSecurityId: 'ISIN:INE467B01029:EQ',
-      baseline: { canonicalSecurityId: 'ISIN:INE467B01029:EQ', companyId: 'SYNTH_STALE', asOf: '2026-08-09T00:00:00.000Z' },
+      baseline: { canonicalSecurityId: 'ISIN:INE467B01029:EQ', companyId: 'SYNTH_STALE', exchangeSegment: 'NSE_EQ', asOf: '2026-08-09T00:00:00.000Z' },
       baselineAsOf: '2026-08-09T00:00:00.000Z',
       addedAt: '2026-11-01T00:00:03.000Z',
       triggers: [],
@@ -107,7 +107,7 @@ const MOCK_QUOTES = {
       },
       {
         outcome: 'MALFORMED_IDENTITY',
-        request: { companyId: 'Technology-H1', securityId: 'Technology', exchangeSegment: 'NSE_EQ' },
+        request: { companyId: 'Technology-H1', securityId: 'Technology', exchangeSegment: null },
         securityId: 'Technology',
         value: null,
         asOf: null,
@@ -182,12 +182,16 @@ describe('W-31 Watchlists market prices — browser', () => {
     await waitFor(() => expect(screen.getByTestId('watchlist-quotes-wl-mixed')).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId('quote-ltp-ISIN:INE002A01018:EQ')).toBeInTheDocument());
 
-    // Priced item: LTP and change present, freshness Current
+    // Priced item: LTP and change present, freshness within threshold (not a source claim)
     const pricedLtp = screen.getByTestId('quote-ltp-ISIN:INE002A01018:EQ');
     expect(pricedLtp.textContent).toBe('2500.5');
     expect(pricedLtp.textContent).not.toBe('0');
     expect(screen.getByTestId('quote-change-ISIN:INE002A01018:EQ').textContent).toContain('15.5');
-    expect(screen.getByTestId('quote-freshness-ISIN:INE002A01018:EQ').textContent).toBe('Current');
+    expect(screen.getByTestId('quote-freshness-ISIN:INE002A01018:EQ').textContent).toBe('Within threshold');
+    expect(screen.getByTestId('quote-source-ISIN:INE002A01018:EQ').textContent).toBe('Not reported');
+    expect(screen.getByTestId('quote-asof-ISIN:INE002A01018:EQ').textContent).toBe('2026-11-06T10:15:00.000Z');
+    expect(screen.getByTestId('quote-verdict-ISIN:INE002A01018:EQ').textContent).toBe('GOOD');
+    expect(screen.getByText(/Broader provider qualification is separate from per-observation source/)).toBeInTheDocument();
     expect(screen.getByTestId('quote-status-ISIN:INE002A01018:EQ').textContent).toBe('Priced');
 
     // Unresolved item: never zero, shown as unresolved
@@ -202,7 +206,7 @@ describe('W-31 Watchlists market prices — browser', () => {
     expect(screen.getByTestId('quote-ltp-ISIN:INE467B01029:EQ').textContent).toBe('1450');
     expect(screen.getByTestId('quote-freshness-ISIN:INE467B01029:EQ').textContent).toBe('Stale');
     expect(screen.getByTestId('quote-status-ISIN:INE467B01029:EQ').textContent).toContain('Stale');
-    expect(screen.getByTestId('quote-freshness-ISIN:INE467B01029:EQ').textContent).not.toBe('Current');
+    expect(screen.getByTestId('quote-freshness-ISIN:INE467B01029:EQ').textContent).not.toBe('Within threshold');
 
     // Summary reflects mixed batch
     expect(screen.getByTestId('watchlist-quotes-summary-wl-mixed').textContent).toContain('1 current');
@@ -223,6 +227,49 @@ describe('W-31 Watchlists market prices — browser', () => {
     expect(screen.getByText('Mixed Watchlist')).toBeInTheDocument();
     expect(screen.getByTestId('watchlist-item-ISIN:INE002A01018:EQ')).toBeInTheDocument();
     expect(screen.getByTestId('watchlist-item-Technology')).toBeInTheDocument();
+  });
+
+  it('ignores a delayed quote response after the watchlist membership/version is replaced', async () => {
+    const makeList = (securityId: string, companyId: string) => ({
+      ...MOCK_WATCHLIST, totalItems: 1,
+      items: [{ ...MOCK_WATCHLIST.items[0]!, canonicalSecurityId: securityId, baseline: { companyId, exchangeSegment: 'NSE_EQ' }, current: null }],
+    }) as unknown as import('../../api/watchlists').WatchlistView;
+    let resolveOld!: (value: typeof MOCK_QUOTES) => void;
+    let resolveNew!: (value: typeof MOCK_QUOTES) => void;
+    vi.mocked(fetchWatchlistQuotes)
+      .mockReturnValueOnce(new Promise((resolve) => { resolveOld = resolve; }))
+      .mockReturnValueOnce(new Promise((resolve) => { resolveNew = resolve; }));
+    const first = makeList('ISIN:INE002A01018:EQ', 'COMP-OLD');
+    const second = makeList('ISIN:INE467B01029:EQ', 'COMP-NEW');
+    const view = render(<WatchlistMarketDataPanel watchlist={first} />);
+    view.rerender(<WatchlistMarketDataPanel watchlist={second} />);
+
+    const responseFor = (companyId: string, securityId: string, code: string) => ({
+      data: {
+        watchlistId: 'wl-mixed', name: 'Mixed Watchlist', createdAt: MOCK_WATCHLIST.createdAt, totalItems: 1,
+        quotes: [{ outcome: 'UNAVAILABLE', request: { companyId, securityId, exchangeSegment: 'NSE_EQ' }, securityId, value: null, asOf: null, receivedAt: null, evaluatedAt: null, qualityState: null, freshness: 'UNAVAILABLE', freshnessVerdict: null, providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED', unmapped: null, unavailable: { code, message: 'synthetic', connectionAttempted: false, notAttempted: true }, malformedIdentity: null, provenance: null, freshnessStatus: null, freshnessStatusFailure: null }],
+        summary: { requestedCount: 1, pricedCount: 0, counts: { CURRENT: 0, STALE: 0, UNAVAILABLE: 1, UNMAPPED: 0, MALFORMED_IDENTITY: 0 }, worstFreshness: 'UNAVAILABLE', providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED', transportConfigured: true, transportFailureCode: null, rateLimited: false, concurrency: 4 },
+      },
+    }) as unknown as typeof MOCK_QUOTES;
+    await act(async () => { resolveNew(responseFor('COMP-NEW', 'ISIN:INE467B01029:EQ', 'NEW_VERSION')); });
+    await waitFor(() => expect(screen.getByText(/NEW_VERSION/)).toBeInTheDocument());
+    await act(async () => { resolveOld(responseFor('COMP-OLD', 'ISIN:INE002A01018:EQ', 'OLD_VERSION')); });
+    expect(screen.getByText(/NEW_VERSION/)).toBeInTheDocument();
+    expect(screen.queryByText(/OLD_VERSION/)).not.toBeInTheDocument();
+  });
+
+  it('fails closed on duplicate full identities instead of assigning by duplicate position', async () => {
+    const duplicate = MOCK_WATCHLIST.items[0]!;
+    const watchlist = { ...MOCK_WATCHLIST, totalItems: 2, items: [duplicate, { ...duplicate }] } as unknown as import('../../api/watchlists').WatchlistView;
+    vi.mocked(fetchWatchlistQuotes).mockResolvedValue({ data: {
+      ...MOCK_QUOTES.data,
+      totalItems: 2,
+      quotes: [MOCK_QUOTES.data.quotes[0]!, MOCK_QUOTES.data.quotes[0]!],
+      summary: { ...MOCK_QUOTES.data.summary, requestedCount: 2, pricedCount: 2, counts: { ...MOCK_QUOTES.data.summary.counts, CURRENT: 2, MALFORMED_IDENTITY: 0 } },
+    } } as unknown as typeof MOCK_QUOTES);
+    render(<MemoryRouter><WatchlistMarketDataPanel watchlist={watchlist} /></MemoryRouter>);
+    await waitFor(() => expect(screen.getByTestId('quote-status-ISIN:INE002A01018:EQ-0')).toHaveTextContent('Quote identity association unavailable'));
+    expect(screen.getByTestId('quote-status-ISIN:INE002A01018:EQ-1')).toHaveTextContent('Quote identity association unavailable');
   });
 
   it('shows rate-limited and not-configured states when present', async () => {

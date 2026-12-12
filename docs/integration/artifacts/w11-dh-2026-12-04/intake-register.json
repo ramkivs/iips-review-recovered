@@ -119,7 +119,7 @@
   "window": {
     "asOf": "2026-12-04",
     "windowStart": "2022-04-01",
-    "maxStalenessMonths": 30
+    "maxStalenessMonths": 48
   },
   "requiredFiscalYears": [
     "FY2025",
@@ -133,5 +133,5 @@
     "canValidateCreateDocuments": false
   },
   "gateOwner": "Principal / Program Authority (Ramki)",
-  "digest": "f77f7153c3fead285561cfe71653a774e4a5c02f10f8440e9ba7244bb36b581c"
+  "digest": "6d7a94a27041398453448280d8c28658be091d158235ccad062e61c9a96d9354"
 }

@@ -225,15 +225,16 @@ describe('DHAN-P2 health route — the published envelope', () => {
     }
   });
 
-  it('discloses the phase boundary in the report', async () => {
+  it('discloses diagnostics scope and keeps observation source separate', async () => {
     const daemon = await startSyntheticDaemon(diagnosticsFixture());
     try {
       const response = await callHealth(transportFor(daemon.baseUrl));
       const data = (response.body as { data: Record<string, unknown> }).data;
       const disclosure = String(data.disclosure);
-      expect(disclosure).toContain('PRE-ACCESS');
-      expect(disclosure).toContain('NOT live-qualified');
-      expect(disclosure).toContain('not production readiness');
+      expect(disclosure).toContain('Provider diagnostics snapshot');
+      expect(disclosure).toContain('does not classify individual quote or historical observations');
+      expect(disclosure).toContain('Bounded personal-use observations do not establish broader provider qualification');
+      expect(disclosure).toContain('or production readiness');
     } finally {
       await daemon.close();
     }

@@ -365,11 +365,16 @@ export function DhanQuotes() {
               {quote.provenance?.lineageHash ?? 'unavailable'}
             </dd>
 
-            <dt style={{ color: 'var(--color-ink-secondary)' }}>Provider qualification</dt>
+            <dt style={{ color: 'var(--color-ink-secondary)' }}>Provider-level qualification</dt>
             <dd data-testid="dhan-quote-qualification" style={{ margin: 0 }}>
-              {quote.providerQualification ?? 'unavailable'}
+              {quote.providerQualification === 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED'
+                ? 'Not established (legacy marker: SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED)'
+                : quote.providerQualification ?? 'unavailable'}
             </dd>
           </dl>
+          <p data-testid="dhan-qualification-scope-note" style={{ fontSize: 12, color: 'var(--color-ink-secondary)' }}>
+            Provider qualification is a broader status, not this observation's source. The source classification, timestamps, and freshness above are per observation when reported; this marker alone does not say the quote is synthetic or live.
+          </p>
 
           {/* The provider-side freshness verdict for this exact quote scope. It is the
               authoritative statement about how fresh the observation is, and it is shown

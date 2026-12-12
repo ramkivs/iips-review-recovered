@@ -103,18 +103,16 @@ const frontendRoot = resolve(here, '..', '..');
  * consumed `./dhan-server` exports remain published. The materialized broker-import alias is
  * UNCHANGED.
  *
- * `97c8194b61a4afd27f54fcdc8ada198ca0891e83` is the published IPD `main` head (merge of
- * PR #280, 2026-12-08T12:45:45Z). The 198 commits since `0071980f…` change **no source, test,
- * package or dependency file** — they add integration documentation, archived evidence,
- * exchange-calendar data and one CI/`.gitattributes` change (including the W12 DEP-1/DEP-2/
- * DEP-4/DEP-6/DEP-7/DEP-9 records). The advance is therefore contract-neutral for the frontend;
- * it aligns the pin with the IPD `main` that carries the W12 records. Pinned by DEP-8.
+ * `cb71d5b5f629aecbe51988bb61e013827e02abea` is the IPD PR #298 merge commit. It adds the
+ * W-33 loaded-calendar digest contract and validator preservation while retaining the public
+ * broker-import and server exports consumed here. The broker-import materialized alias remains
+ * separately pinned and unchanged.
  *
  * `1ce6a829…` is the prior published IPD `main` merge carrying W-10 (`POST /v1/connection/verify`),
  * superseded by `26855625…` for PR #176 numeric quote serialization, then by `02786a77…` for
  * W-26, by `0071980f…` for W-24, and by `97c8194b…` for DEP-8 (no source delta).
  */
-export const EXPECTED_IPD_PIN_SHA = '97c8194b61a4afd27f54fcdc8ada198ca0891e83';
+export const EXPECTED_IPD_PIN_SHA = 'cb71d5b5f629aecbe51988bb61e013827e02abea';
 
 /**
  * The W-10 verify pin, retained so a silent rollback cannot go unnoticed.

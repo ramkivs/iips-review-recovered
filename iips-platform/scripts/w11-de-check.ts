@@ -54,6 +54,18 @@ function check(name: string, ok: boolean, detail = ''): void {
 }
 
 const read = (path: string): string => readFileSync(resolve(ROOT, path), 'utf8');
+const gateArtifactDirectory = resolve(ROOT, GATE_ARTIFACT, '..');
+
+function evidenceReferenceExists(path: string): boolean {
+  const candidates = [resolve(ROOT, path)];
+  if (path.startsWith('scripts/')) candidates.push(resolve(ROOT, 'iips-platform', path));
+  else if (!path.includes('/')) candidates.push(resolve(gateArtifactDirectory, path));
+  return candidates.some(existsSync);
+}
+
+function extractEvidencePaths(evidenceRequired: string): string[] {
+  return evidenceRequired.match(/(?:[\w.-]+\/)*[\w.-]+\.(?:json|ts|md|txt|csv|log|pdf)\b/g) ?? [];
+}
 
 /* 1. The specification reproduces -------------------------------------------- */
 const gate = JSON.parse(read(GATE_ARTIFACT));
@@ -82,7 +94,16 @@ check('every acceptance criterion is consumed by an exit criterion', uncovered.l
 check('the gate reports complete coverage', gate.acceptanceCoverage.uncovered.length === 0 && gate.acceptanceCoverage.coveredByExitCriteria === 11);
 check('the two criteria acceptance evidence cannot satisfy are present', gate.exitCriteria.some((c: any) => c.id === 'V-09') && gate.exitCriteria.some((c: any) => c.id === 'V-13'));
 check('every exit criterion names its procedure and pass condition', gate.exitCriteria.every((criterion: any) => criterion.procedure.length > 40 && criterion.passCondition.length > 20));
-check('every entry criterion names the evidence it needs', gate.entryCriteria.every((criterion: any) => criterion.evidenceRequired.length > 10));
+const missingEntryEvidence = gate.entryCriteria.flatMap((criterion: any) => {
+  const paths = extractEvidencePaths(criterion.evidenceRequired);
+  if (paths.length === 0) return [`${criterion.id}: no file path found`];
+  return paths.filter((path) => !evidenceReferenceExists(path)).map((path) => `${criterion.id}: missing ${path}`);
+});
+check(
+  'every entry criterion names existing evidence',
+  missingEntryEvidence.length === 0,
+  missingEntryEvidence.join('; '),
+);
 
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
@@ -203,12 +224,16 @@ for (const path of CALIBRATIONS) {
 /* 8. Tracker ------------------------------------------------------------------- */
 const tracker = read(TRACKER);
 check('the tracker carries §16.446', /^## 16\.446 /m.test(tracker));
-const entry = tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('Next free line:'));
-check('the tracker entry names the gate', entry.includes(GATE_ID));
-check('the tracker entry cites the gate digest', entry.includes(gate.digest));
-check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(entry));
-check('the tracker next free line advanced past §16.446', /Next free line: §16\.(44[7-9]|4[5-9]\d|[5-9]\d\d)\./.test(tracker));
-check('the tracker §16.445 is preserved', /^## 16\.445 /m.test(tracker));
+/* The gate digest is cited by the LIVE entry, not only by the entry that first published the gate.
+ * W11-EQ moved the digest and re-pointed this check at §16.474; PA-W11-VER-02 moves it again and points
+ * at §16.531. Reading the live section means a reissue that forgets the tracker fails here. */
+const liveEntry = tracker.slice(tracker.indexOf('## 16.531 '));
+check('the live tracker entry names the gate', liveEntry.includes(GATE_ID));
+check('the live tracker entry cites the gate digest', liveEntry.includes(gate.digest));
+check('the live tracker entry records the not-entered outcome', /NOT ENTERED/.test(liveEntry));
+check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('Next free line:'))));
+check('the tracker next free line advanced past §16.531', /Next free line: §16\.(53[2-9]|5[4-9]\d|[6-9]\d\d)\d?\./.test(tracker));
+check('the tracker §16.446 and §16.530 are preserved', /^## 16\.446 /m.test(tracker) && /^## 16\.530 /m.test(tracker));
 
 /* ----------------------------------------------------------------------------- */
 const total = passes.length + failures.length;

@@ -41,6 +41,7 @@ import {
   type IpdTransportConfigResolution,
 } from './dhanMarketDataTransport';
 import { projectIpdFreshnessStatus, type DhanFreshnessView } from './dhanFreshnessRoutes';
+import { projectHistoricalSeries, HistoricalSeriesProjectionError, type AssessmentValue } from './historicalSeriesProjection';
 import {
   computeObservationDigest,
   HISTORICAL_PRICE_EVIDENCE_SCHEMA,
@@ -52,14 +53,14 @@ import {
 export const HISTORICAL_DATA_SOURCES = ['EQUICORE_NSE_EOD', 'DHAN_D02_OHLCV'] as const;
 export type HistoricalDataSource = (typeof HISTORICAL_DATA_SOURCES)[number];
 
-export const DHAN_INTERVALS = ['1m', '5m', '15m', '1h', '1D'] as const;
+export const DHAN_INTERVALS = ['1D'] as const;
 export type HistoricalInterval = (typeof DHAN_INTERVALS)[number];
 
 export const EQUICORE_UNITS_PROVENANCE_NOTE =
   'Unadjusted for corporate actions (RAW_UNADJUSTED). EquiCore serves verbatim NSE exchange price/quantity/value fields without split, bonus, or dividend adjustment.';
 
 export const DHAN_UNITS_PROVENANCE_NOTE =
-  'Vendor historical OHLCV returned by IPD D02; corporate-action adjustment is indicated per candle via isAdjusted.';
+  'Vendor historical OHLCV returned by IPD D02; adjustment basis is unknown/unverified unless separately supported.';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const DHAN_MAX_WINDOW_DAYS = 1825;
@@ -162,12 +163,14 @@ export interface EquiCoreHistoricalConsumptionData {
 export interface DhanHistoricalConsumptionData {
   readonly source: 'DHAN_D02_OHLCV';
   readonly freshness: 'SNAPSHOT';
+  readonly adjustmentBasis: 'UNKNOWN_UNVERIFIED';
   readonly companyId: string;
   readonly securityId: string;
   readonly isin: string;
   readonly series: string;
   readonly exchange: 'NSE' | 'BSE';
   readonly exchangeSegment: DhanExchangeSegment;
+  readonly upstreamIdentityEcho: { readonly securityId: 'PRESENT' | 'UNKNOWN'; readonly exchangeSegment: 'PRESENT' | 'UNKNOWN' };
   readonly frequency: HistoricalInterval;
   readonly requestedFromDate: string;
   readonly requestedToDate: string;
@@ -185,8 +188,12 @@ export interface DhanHistoricalConsumptionData {
     readonly volume: number;
     readonly vwap?: number;
     readonly tradeCount?: number;
-    readonly isAdjusted: boolean;
+    readonly isAdjusted: boolean | null;
   }[];
+  readonly dailyFreshness: AssessmentValue;
+  readonly dailyCompleteness: AssessmentValue;
+  readonly latestCompletedSession: AssessmentValue;
+  readonly dailyPublication: AssessmentValue;
   readonly freshnessStatus: DhanFreshnessView | null;
   readonly freshnessStatusFailure: { readonly code: string; readonly message: string } | null;
   readonly blended: false;
@@ -684,7 +691,13 @@ export async function consumeHistoricalSeries(
     typeof resultRecord.exchangeSegment === 'string' && resultRecord.exchangeSegment.trim() !== ''
       ? resultRecord.exchangeSegment.trim()
       : null;
+  const malformedIdentityEcho =
+    (resultRecord.securityId !== undefined && resultRecord.securityId !== null &&
+      (typeof resultRecord.securityId !== 'string' || resultRecord.securityId.trim() === '')) ||
+    (resultRecord.exchangeSegment !== undefined && resultRecord.exchangeSegment !== null &&
+      resultRecord.exchangeSegment !== 'NSE_EQ' && resultRecord.exchangeSegment !== 'BSE_EQ');
   if (
+    malformedIdentityEcho ||
     (returnedSecurityId !== null && returnedSecurityId !== identity.securityId) ||
     (returnedSegment !== null && returnedSegment !== identity.exchangeSegment)
   ) {
@@ -708,43 +721,50 @@ export async function consumeHistoricalSeries(
     ? null
     : { code: freshnessOutcome.code, message: freshnessOutcome.message };
 
-  const rawCandles = Array.isArray(resultRecord.candles) ? resultRecord.candles : [];
-  const candles = rawCandles.map((entry) => {
-    const c = (entry ?? {}) as Record<string, unknown>;
-    return {
-      candleStart: String(c.candleStart ?? ''),
-      candleEnd: String(c.candleEnd ?? ''),
-      interval: String(c.interval ?? ''),
-      open: Number(c.open ?? 0),
-      high: Number(c.high ?? 0),
-      low: Number(c.low ?? 0),
-      close: Number(c.close ?? 0),
-      volume: Number(c.volume ?? 0),
-      ...(typeof c.vwap === 'number' ? { vwap: c.vwap } : {}),
-      ...(typeof c.tradeCount === 'number' ? { tradeCount: c.tradeCount } : {}),
-      isAdjusted: c.isAdjusted === true,
-    };
-  });
+  let projected;
+  try {
+    projected = projectHistoricalSeries(outcome.result, {
+      fromDate: dateCheck.fromDate,
+      toDate: dateCheck.toDate,
+      exchange: identity.exchangeSegment === 'BSE_EQ' ? 'BSE' : 'NSE',
+    });
+  } catch (error) {
+    return failureOutcome({
+      source,
+      httpStatus: 502,
+      code: 'INVALID_HISTORICAL_RESPONSE',
+      message: error instanceof HistoricalSeriesProjectionError ? error.message : 'Invalid historical response.',
+      identityFailure: false,
+      connectionAttempted: true,
+    });
+  }
+  const { candles, returnedCandleCount } = projected;
 
   return {
     ok: true,
     data: {
       source: 'DHAN_D02_OHLCV',
       freshness: 'SNAPSHOT',
+      adjustmentBasis: 'UNKNOWN_UNVERIFIED',
       companyId: identity.companyId,
       securityId: identity.securityId,
       isin: identity.isin,
       series: identity.series,
       exchange: identity.exchangeSegment === 'BSE_EQ' ? 'BSE' : 'NSE',
       exchangeSegment: identity.exchangeSegment,
+      upstreamIdentityEcho: {
+        securityId: typeof resultRecord.securityId === 'string' && resultRecord.securityId.trim() !== '' ? 'PRESENT' : 'UNKNOWN',
+        exchangeSegment: resultRecord.exchangeSegment === 'NSE_EQ' || resultRecord.exchangeSegment === 'BSE_EQ' ? 'PRESENT' : 'UNKNOWN',
+      },
       frequency: interval as HistoricalInterval,
-      requestedFromDate: String(resultRecord.requestedFromDate ?? dateCheck.fromDate),
-      requestedToDate: String(resultRecord.requestedToDate ?? dateCheck.toDate),
-      returnedCandleCount:
-        typeof resultRecord.returnedCandleCount === 'number'
-          ? resultRecord.returnedCandleCount
-          : candles.length,
-      coverageClaim: typeof resultRecord.coverageClaim === 'string' ? resultRecord.coverageClaim : null,
+      requestedFromDate: projected.requestedFromDate,
+      requestedToDate: projected.requestedToDate,
+      returnedCandleCount,
+      coverageClaim: projected.coverageClaim,
+      dailyFreshness: projected.dailyFreshness,
+      dailyCompleteness: projected.dailyCompleteness,
+      latestCompletedSession: projected.latestCompletedSession,
+      dailyPublication: projected.dailyPublication,
       providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
       candles,
       freshnessStatus,
@@ -756,9 +776,9 @@ export async function consumeHistoricalSeries(
 }
 
 /**
- * Converts a served `EquiCoreHistoricalConsumptionData` or `DhanHistoricalConsumptionData`
- * into a validated `D-4.7` `HistoricalPriceEvidence` v1 block ready to embed in an
- * `NP-04` / `NP-06` `ReportContent.canonicalPayload`.
+ * Converts supported EquiCore consumption into a validated `D-4.7` v1 evidence block.
+ * Dhan currently fails closed because v1 cannot encode its unknown adjustment basis; it is
+ * not converted to a fabricated RAW_UNADJUSTED or ADJUSTED assertion.
  */
 export function buildHistoricalPriceEvidenceFromConsumption(
   consumed: EquiCoreHistoricalConsumptionData | DhanHistoricalConsumptionData,
@@ -850,87 +870,9 @@ export function buildHistoricalPriceEvidenceFromConsumption(
     });
   }
 
-  // DHAN_D02_OHLCV
-  const observations: HistoricalPriceObservation[] = consumed.candles.map((c) => ({
-    businessDate: c.candleStart.slice(0, 10),
-    open: c.open,
-    high: c.high,
-    low: c.low,
-    close: c.close,
-    last: null,
-    prevClose: null,
-    volume: c.volume,
-    tradedValue: null,
-    tradesCount: c.tradeCount ?? null,
-    observedSymbol: null,
-    isinValidity: null,
-    flags: [],
-    archiveSha256: null,
-    sourceArchive: null,
-    memberName: null,
-    sourceFile: null,
-    sourceLineNumber: null,
-  }));
-  const anyAdjusted = consumed.candles.some((c) => c.isAdjusted);
-  const allAdjusted = consumed.candles.length > 0 && consumed.candles.every((c) => c.isAdjusted);
+  // v1 has no UNKNOWN adjustment mode. Refuse to persist an assertion based on adapter
+  // defaults or inconsistent per-candle flags. This does not affect supported EquiCore v1.
+  throw new Error('DHAN_D02_OHLCV adjustment basis is unknown/unverified; v1 evidence cannot represent it safely.');
 
-  return validateHistoricalPriceEvidence({
-    schema: HISTORICAL_PRICE_EVIDENCE_SCHEMA,
-    observations,
-    observationDigest: computeObservationDigest(observations),
-    sourceIdentity: {
-      source: 'DHAN_D02_OHLCV',
-      exchange: consumed.exchange,
-      exchangeSegment: consumed.exchangeSegment,
-      securityId: consumed.securityId,
-      isin: consumed.isin,
-      series: consumed.series,
-      companyId: consumed.companyId,
-      isinValidity: null,
-      frequency: consumed.frequency,
-      observedSymbols: [],
-    },
-    adjustment: {
-      mode: allAdjusted ? 'ADJUSTED' : 'RAW_UNADJUSTED',
-      isAdjusted: anyAdjusted,
-      corporateActionApplied: anyAdjusted,
-      factor: null,
-      corporateActionId: null,
-      unitsProvenanceNote: DHAN_UNITS_PROVENANCE_NOTE,
-    },
-    provenance: {
-      specVersion: null,
-      runId: null,
-      baselineManifestSha256: null,
-      compositeGeneration: null,
-      servingIndexSha256: null,
-      isinIndexSha256: null,
-      engineToolSha256: null,
-      runnerSha256: null,
-      corpusCoverageFrom: null,
-      corpusCoverageTo: null,
-    },
-    temporal: {
-      temporalModel: 'VENDOR_HISTORICAL_SNAPSHOT',
-      bitemporalKnowledgeAsOf: false,
-      requestedFromDate: consumed.requestedFromDate,
-      requestedToDate: consumed.requestedToDate,
-    },
-    completeness: {
-      status: 'unverified',
-      tradingDaysWithArchive: null,
-      returnedBarCount: observations.length,
-      securityAbsentOnTradingDaysCount: null,
-      unexplainedCalendarDates: null,
-      notRetrievedCalendarDates: null,
-      officialHolidayDates: null,
-      d21HeldDates: [],
-    },
-    integrity: {
-      responseDigest: null,
-      responseDigests: [],
-      digestVerified: false,
-      retrievedAt,
-    },
-  });
+
 }

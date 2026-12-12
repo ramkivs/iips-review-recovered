@@ -32,7 +32,7 @@ import { policyDefaultPenaltyOf, type PolicyDefaultTrigger } from './confidence'
 import { buildDividends } from './dividends';
 import { assessmentNarrative } from './explain';
 import { buildIntrinsic, buildSensitivity } from './intrinsic';
-import { buildMarginOfSafety, selectPrice } from './margin';
+import { buildMarginOfSafety, selectPersonalQuotePrice, selectPrice } from './margin';
 import { evaluateMethods, selectMethods, type MethodContext } from './methods';
 import { buildMoat } from './moat';
 import { restatementDisclosure, selectSeries } from './periods';
@@ -47,6 +47,7 @@ import {
 import type {
   CompanyAssessmentPayload,
   DividendDeclaration,
+  QuoteValuationEvidence,
   SectorName,
   SeriesSelection,
   ValuationMethodResult,
@@ -71,6 +72,11 @@ export interface AssessCompanyInput {
   /** Caller-supplied clock. The engine never reads one. */
   readonly generatedAt: string;
   readonly knownAsOf: string;
+  /** Explicit W-33 source selection. When supplied, the engine never falls back to dataset prices. */
+  readonly marketQuote?: QuoteValuationEvidence;
+  /** Identity-table corporate actions accompany the quote but do not mutate the dataset digest. */
+  readonly marketQuoteCorporateActions?: DatasetContent['corporateActions'];
+  readonly marketQuoteCorporateActionCoverage?: QuoteValuationEvidence['corporateActionCoverage'];
   readonly dividendDeclarations?: readonly DividendDeclaration[];
   readonly sectorReference?: { readonly sectorRefId: string; readonly engineVerdict: string | null; readonly composite: number | null };
   readonly wacc?: number;
@@ -224,6 +230,16 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
   const datasetSchema = assertSupportedDatasetSchema(input.dataset.datasetSchema);
   assertDatasetItemsSupported(input.dataset);
   const series: SeriesSelection = selectSeries(input.dataset.periods, input.issuerId);
+  // Corporate-action coverage must start at the earliest financial period actually selected for
+  // this assessment, not the dataset's knowledge/import date (which can be much later).
+  const financialPeriodEnds = [...series.annual, ...series.quarterly]
+    .map((period) => period.periodEnd)
+    .filter((periodEnd) => /^\d{4}-\d{2}-\d{2}$/.test(periodEnd))
+    .sort();
+  const marketQuoteCoverageRequiredFrom = financialPeriodEnds[0] ?? null;
+  const marketQuoteCorporateActionCoverage = input.marketQuoteCorporateActionCoverage !== undefined
+    ? input.marketQuoteCorporateActionCoverage
+    : input.marketQuote?.corporateActionCoverage ?? null;
   const structure = buildCapitalStructure(series, { asOf: input.generatedAt, datasetSchema });
   const metrics = input.dataset.operatingMetrics
     .filter((record) => record.issuerId === input.issuerId)
@@ -245,16 +261,34 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
 
   const methods = evaluateMethods(context);
   const intrinsicOutcome = buildIntrinsic(methods);
-  const price = selectPrice({
-    issuerId: input.issuerId,
-    securityId: input.securityId,
-    prices: input.dataset.prices,
-    corporateActions: input.dataset.corporateActions,
-    knownAsOf: input.knownAsOf,
-    generatedAt: input.generatedAt,
-    dataAsOf: series.annual[0]?.periodEnd ?? input.generatedAt.slice(0, 10),
-  });
-  const marginOfSafety = buildMarginOfSafety(price, intrinsicOutcome.intrinsic);
+  const price = input.marketQuote === undefined
+    ? selectPrice({
+        issuerId: input.issuerId,
+        securityId: input.securityId,
+        prices: input.dataset.prices,
+        corporateActions: input.dataset.corporateActions,
+        knownAsOf: input.knownAsOf,
+        generatedAt: input.generatedAt,
+        dataAsOf: series.annual[0]?.periodEnd ?? input.generatedAt.slice(0, 10),
+      })
+    : selectPersonalQuotePrice({
+        quote: input.marketQuote,
+        issuerId: input.issuerId,
+        securityId: input.securityId,
+        corporateActions: [
+          ...input.dataset.corporateActions,
+          ...(input.marketQuoteCorporateActions ?? []),
+        ],
+        knownAsOf: input.knownAsOf,
+        generatedAt: input.generatedAt,
+        coverageRequiredFrom: marketQuoteCoverageRequiredFrom,
+        corporateActionCoverage: marketQuoteCorporateActionCoverage,
+      });
+  const marginOfSafety = {
+    ...buildMarginOfSafety(price, intrinsicOutcome.intrinsic),
+    ...(price.quoteEvidence === undefined ? {} : { quoteEvidence: price.quoteEvidence }),
+    ...(price.priceBasis === undefined ? {} : { priceBasis: price.priceBasis }),
+  };
   const sensitivity = buildSensitivity(context);
   const dividends = buildDividends({
     series,
@@ -327,6 +361,9 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
   const trends = buildTrends(series);
 
   const limitations: string[] = [...assumption.notes];
+  if (input.marketQuote !== undefined) {
+    limitations.push('PERSONAL_QUOTE_BACKED_NON_PRODUCTION: this single-user valuation used an explicitly selected W-29 market quote for decision support only; it is not trading authorization or provider-wide qualification. Historical assessment reads remain the stored version and are never recalculated.');
+  }
   limitations.push(
     'Dilutive potential shares (ESOP, convertibles) are not present in dataset schema v1, so the diluted count is the EPS-implied count and carries the DILUTION_PROXY cap.',
   );
@@ -469,6 +506,7 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
     completeness,
     quality,
     valuation: {
+      ...(input.marketQuote === undefined ? {} : { runLabel: 'PERSONAL_QUOTE_BACKED_NON_PRODUCTION' as const }),
       methodSelection: selectMethods(input.sector),
       methods: citedMethods,
       intrinsic: intrinsicOutcome.intrinsic,
@@ -519,6 +557,14 @@ export function assessCompany(input: AssessCompanyInput): AssessCompanyResult {
     sector: input.sector,
     datasetVersion: input.datasetVersion,
     contentDigest: input.contentDigest,
+    // External W-29 quote evidence is hashed independently; the original dataset digest stays truthful.
+    // The conditional spread preserves byte-identical input digests for legacy R-6 dataset runs.
+    ...(input.marketQuote === undefined ? {} : {
+      marketQuote: input.marketQuote,
+      marketQuoteCorporateActions: input.marketQuoteCorporateActions ?? [],
+      marketQuoteCorporateActionCoverage,
+      marketQuoteCoverageRequiredFrom,
+    }),
     generatedAt: input.generatedAt,
     knownAsOf: input.knownAsOf,
     securityId: input.securityId,

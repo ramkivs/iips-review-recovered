@@ -18,10 +18,10 @@
  *     the server-side tests.
  *
  * SYNTHETIC LABELLING
- *   Every synthetic response carries an explicit marker so it can never be mistaken for a
- *   live observation: the envelopes use IPD's `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED`
- *   qualification value and a `dataVersion` that names the fixture. The scenario names
- *   themselves state that they are synthetic.
+ *   Fixture responses are identified by the fixture-named `dataVersion` and the synthetic
+ *   scenario/test names. They also retain IPD's legacy provider-level
+ *   `SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED` marker for contract shape, but that marker alone is
+ *   NOT per-observation source evidence. Nothing here may be used to classify a real response.
  */
 
 import type {
@@ -114,8 +114,8 @@ export function syntheticHistoricalResult(options: {
       companyId: 'SYNTHETIC:COMPANY',
       symbol: 'SYNTH',
       interval: '1d',
-      candleStart: `2026-11-0${day}T00:00:00.000Z`,
-      candleEnd: `2026-11-0${day}T23:59:59.999Z`,
+      candleStart: `2026-11-${day}T00:00:00.000Z`,
+      candleEnd: new Date(Date.parse(`2026-11-${day}T00:00:00.000Z`) + 86_400_000).toISOString(),
       open: 100 + index,
       high: 101 + index,
       low: 99 + index,
@@ -159,6 +159,7 @@ export type SyntheticScenario =
   | 'PROVIDER_FAILURE'
   | 'HISTORICAL_SUCCESS'
   | 'HISTORICAL_EMPTY'
+  | 'HISTORICAL_FRESHNESS_FAILURE'
   | 'TRANSPORT_UNAVAILABLE'
   | 'TRANSPORT_TIMEOUT'
   | 'TRANSPORT_UNAUTHENTICATED'
@@ -221,6 +222,11 @@ export function syntheticFreshnessStatus(options: {
   readonly lastFailure?: { readonly code: string; readonly priorPreserved: boolean } | null;
   readonly calendarMode?: FreshnessStatus['calendarMode'];
   readonly calendarAssessment?: FreshnessStatus['calendarAssessment'];
+  readonly sessionState?: FreshnessStatus['sessionState'];
+  readonly calendarVersion?: FreshnessStatus['calendarVersion'];
+  readonly calendarDigest?: string;
+  readonly sessionOpenAt?: string;
+  readonly sessionCloseAt?: string;
   readonly timestamps?: DhanFreshnessTimestamps;
   readonly timestampStates?: DhanTimestampEvidence;
   readonly revision?: DhanHistoricalRevision | null;
@@ -258,6 +264,11 @@ export function syntheticFreshnessStatus(options: {
       (noD02Evidence ? 'NOT_APPLICABLE' : 'LEGACY_ELAPSED_UNQUALIFIED'),
     calendarAssessment:
       options.calendarAssessment ?? (noD02Evidence ? 'NOT_EVALUATED' : 'NOT_CONFIGURED'),
+    ...(options.sessionState !== undefined ? { sessionState: options.sessionState } : {}),
+    ...(options.calendarVersion !== undefined ? { calendarVersion: options.calendarVersion } : {}),
+    ...(options.calendarDigest !== undefined ? { calendarDigest: options.calendarDigest } : {}),
+    ...(options.sessionOpenAt !== undefined ? { sessionOpenAt: options.sessionOpenAt } : {}),
+    ...(options.sessionCloseAt !== undefined ? { sessionCloseAt: options.sessionCloseAt } : {}),
     ...(options.timestamps !== undefined ? { timestamps: options.timestamps } : {}),
     ...(options.timestampStates !== undefined ? { timestampStates: options.timestampStates } : {}),
     ...(options.revision !== undefined ? { revision: options.revision } : {}),
@@ -352,6 +363,9 @@ export function syntheticBehaviourFor(
         status: 200,
         body: { ok: true, result: syntheticHistoricalResult({ candleCount: 0 }) },
       };
+
+    case 'HISTORICAL_FRESHNESS_FAILURE':
+      return { kind: 'RESPOND', status: 200, body: { ok: true, result: syntheticHistoricalResult() } };
 
     case 'TRANSPORT_UNAVAILABLE':
       return { kind: 'CLOSE' };
@@ -533,6 +547,7 @@ export function syntheticBehaviourForRoute(
   // the data routes: IPD's freshness endpoint has its own contract, and a data-route
   // scenario must not make the freshness endpoint answer with a quote envelope.
   if (route === 'freshness') {
+    if (scenario === 'HISTORICAL_FRESHNESS_FAILURE') return { kind: 'CLOSE' };
     if (scenario.startsWith('FRESHNESS_')) {
       return syntheticBehaviourFor(scenario);
     }

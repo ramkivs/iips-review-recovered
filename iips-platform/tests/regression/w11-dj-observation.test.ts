@@ -16,13 +16,16 @@ import { dataQualityIssues } from '../../src/qualification/observations/periodAl
 import { FIELD_TO_METRIC, type HospitalityObservationRecord } from '../../src/qualification/observations/hospitalityObservation';
 
 const REPO = resolve(__dirname, '../../..');
+/* PA-W11-VER-02: the live v3 profile is 3.1.0 — demandQualityMix is retired and the demandRevpar
+ * pillar is RevPAR at weight 1.0. The 3.0.0 file remains on disk frozen, but it is no longer the
+ * calibration these tests exercise. */
 const calibration = JSON.parse(
-  readFileSync(resolve(REPO, 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json'), 'utf8'),
+  readFileSync(resolve(REPO, 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json'), 'utf8'),
 ) as never;
 
 const UNITS: Record<string, string> = {
   occupancy: '%', revpar: 'currency-per-room', revparGrowth: '%', gopMargin: '%',
-  ebitdaMargin: '%', feeMix: '%', demandQualityMix: '%', debtEbitda: 'x', roic: '%',
+  ebitdaMargin: '%', feeMix: '%', debtEbitda: 'x', roic: '%',
 };
 
 type Spec = { field: string; value: number | null; reason?: string; derivation?: { formula: string; terms: { field: string; value: number; docRef: string }[] } };
@@ -74,7 +77,6 @@ const PARTIAL: readonly Spec[] = [
   { field: 'gopMargin', value: null },
   { field: 'ebitdaMargin', value: 34.8682 },
   { field: 'feeMix', value: null },
-  { field: 'demandQualityMix', value: null, reason: 'DERIVATION_NOT_SUPPORTED' },
   NEGATIVE_DEBT,
   { field: 'roic', value: 12.6449 },
 ];
@@ -82,8 +84,9 @@ const PARTIAL: readonly Spec[] = [
 test('an incomplete record declares coverage and does not imply full input coverage', () => {
   const out = computeOutputs(buildRecord(PARTIAL), calibration);
   assert.equal(out.coverage.present, 6);
-  assert.equal(out.coverage.required, 9);
-  assert.deepEqual([...out.coverage.missingFields].sort(), ['demandQualityMix', 'feeMix', 'gopMargin']);
+  /* 9 -> 8 required inputs: demandQualityMix is retired, not missing. */
+  assert.equal(out.coverage.required, 8);
+  assert.deepEqual([...out.coverage.missingFields].sort(), ['feeMix', 'gopMargin']);
 });
 
 test('the profitability pillar records gopMargin as missing and ebitdaMargin as the basis actually used', () => {
@@ -96,13 +99,13 @@ test('the profitability pillar records gopMargin as missing and ebitdaMargin as 
   assert.equal(entry.reason, 'NOT_REPORTED');
 });
 
-test('the demand pillar records demandQualityMix as missing and revpar as the basis', () => {
+test('the demand pillar is RevPAR alone: demandQualityMix is retired, not missing', () => {
   const out = computeOutputs(buildRecord(PARTIAL), calibration);
-  const entry = out.absences.find((a) => a.missingInput === 'demandQualityMix');
-  assert.ok(entry !== undefined);
-  assert.equal(entry.pillar, 'demand-revpar');
-  assert.deepEqual(entry.basisUsed, ['revpar']);
-  assert.equal(entry.reason, 'DERIVATION_NOT_SUPPORTED');
+  /* The retired input must not surface as an absence against a pillar that no longer carries it. */
+  assert.equal(out.absences.find((a) => a.missingInput === 'demandQualityMix'), undefined);
+  /* RevPAR is present, so the pillar is scored and is never inapplicable. */
+  assert.equal(out.notApplicable.includes('demand-revpar'), false);
+  assert.ok(out.pillars.demandRevpar > 0);
 });
 
 /* --- W11-DJ-IDENTITY-03: feeMix captured from Note 34 (Standalone) --------------------------------
@@ -119,10 +122,10 @@ test('the demand pillar records demandQualityMix as missing and revpar as the ba
  */
 const WITH_FEE_MIX: readonly Spec[] = PARTIAL.map((s) => (s.field === 'feeMix' ? { field: 'feeMix', value: 11.9752 } : s));
 
-test('7/9: capturing feeMix lifts coverage and leaves the verdict capped', () => {
+test('7/8: capturing feeMix lifts coverage and leaves the verdict capped', () => {
   const out = computeOutputs(buildRecord(WITH_FEE_MIX), calibration);
   assert.equal(out.coverage.present, 7);
-  assert.deepEqual([...out.coverage.missingFields].sort(), ['demandQualityMix', 'gopMargin']);
+  assert.deepEqual([...out.coverage.missingFields].sort(), ['gopMargin']);
   assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);
 });
 
@@ -158,9 +161,9 @@ test('feeMix populates the earnings-quality pillar and closes that notApplicable
   assert.equal(withFee.pillars['earningsQuality'], 40);
 });
 
-test('capturing feeMix does not disturb the two remaining absences', () => {
+test('capturing feeMix leaves gopMargin as the only remaining absence', () => {
   const out = computeOutputs(buildRecord(WITH_FEE_MIX), calibration);
-  assert.deepEqual([...out.absences.map((a) => a.missingInput)].sort(), ['demandQualityMix', 'gopMargin']);
+  assert.deepEqual([...out.absences.map((a) => a.missingInput)].sort(), ['gopMargin']);
 });
 
 test('a partial record is never presented under an unqualified verdict', () => {
@@ -207,26 +210,26 @@ test('the cap holds regardless of the raw score, including a Strong Buy composit
   assert.equal(out.coverage.present, 6);
 });
 
-test('the cap applies to every shortfall, not only the 6/9 case', () => {
-  /* Fill two of the three gaps, leaving demandQualityMix absent. */
-  const eightOfNine = PARTIAL.map((s) =>
-    s.field === 'gopMargin' ? { field: 'gopMargin', value: 22 } : s.field === 'feeMix' ? { field: 'feeMix', value: 35 } : s,
+test('the cap applies to every shortfall, not only the 6/8 case', () => {
+  /* Fill one of the two gaps, leaving gopMargin absent. */
+  const sevenOfEight = PARTIAL.map((s) =>
+    s.field === 'feeMix' ? { field: 'feeMix', value: 35 } : s,
   );
-  const out = computeOutputs(buildRecord(eightOfNine), calibration);
-  assert.equal(out.coverage.present, 8);
+  const out = computeOutputs(buildRecord(sevenOfEight), calibration);
+  assert.equal(out.coverage.present, 7);
   assert.equal(out.qualifiedVerdict, PARTIAL_VERDICT);
 });
 
 test('the missing inputs are still named while the verdict is capped', () => {
   const out = computeOutputs(buildRecord(PARTIAL), calibration);
-  assert.deepEqual([...out.coverage.missingFields].sort(), ['demandQualityMix', 'feeMix', 'gopMargin']);
-  assert.equal(out.coverage.ratio, 6 / 9);
-  assert.deepEqual(out.absences.map((a) => a.missingInput).sort(), ['demandQualityMix', 'gopMargin']);
+  assert.deepEqual([...out.coverage.missingFields].sort(), ['feeMix', 'gopMargin']);
+  assert.equal(out.coverage.ratio, 6 / 8);
+  assert.deepEqual(out.absences.map((a) => a.missingInput).sort(), ['gopMargin']);
 });
 
 test('a complete record carries an unqualified verdict', () => {
   const full: readonly Spec[] = PARTIAL.map((s) =>
-    s.field === 'gopMargin' ? { field: 'gopMargin', value: 22 } : s.field === 'feeMix' ? { field: 'feeMix', value: 35 } : s.field === 'demandQualityMix' ? { field: 'demandQualityMix', value: 72 } : s,
+    s.field === 'gopMargin' ? { field: 'gopMargin', value: 22 } : s.field === 'feeMix' ? { field: 'feeMix', value: 35 } : s,
   );
   const out = computeOutputs(buildRecord(full), calibration);
   assert.equal(out.coverage.ratio, 1);

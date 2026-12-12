@@ -26,6 +26,7 @@ import {
   buildAcceptanceEvidence,
   buildPinManifestCurrentV10,
   buildScoreLadder,
+  livePinManifestArtifact,
   stableStringify,
   SCORE_INSTRUMENT,
   SUPERSEDED_EVIDENCE,
@@ -108,15 +109,21 @@ check('Revision 4 pin manifest is frozen at its recorded digest', JSON.parse(rea
 
 /* Revision 5 — the live generation (W11-DS / G-3.Capital-Markets). */
 const evidence = JSON.parse(read(EVIDENCE_V5));
-/* The live generation is Revision 10 (PR #699). Revision 5 stays frozen and is read separately wherever a
- * check is about what W11-DS recorded, not about what is live now. */
-const manifest = JSON.parse(read(MANIFEST_V10));
+/* The live generation is Revision 11 (PA-W11-VER-02), resolved from disk rather than named here so a
+ * reissue cannot leave a stale path behind. Revisions 5 and 10 stay frozen and are read separately
+ * wherever a check is about what W11-DS or PR #699 recorded, not about what is live now. */
+const manifest = JSON.parse(read(livePinManifestArtifact().path));
 const manifestV5Frozen = JSON.parse(read(MANIFEST_V5_FROZEN));
 /* W11-EQ: Revision 7 is a supersession record; Revision 8 is now the frozen one. */
 const manifestV6Frozen = JSON.parse(read(MANIFEST_V6));
 const manifestV7Frozen = JSON.parse(read(MANIFEST_V7));
 const manifestV8Frozen = JSON.parse(read(MANIFEST_V8));
 const manifestV9Frozen = JSON.parse(read('docs/integration/artifacts/w11-eq-2026-12-08/v3-a13-pin-manifest-rev9.json'));
+const manifestV10Frozen = JSON.parse(read(MANIFEST_V10));
+/* PA-W11-VER-02 re-ratified the ladder, acceptance evidence and validation evidence at Revision 6.
+ * Revision 5 stays frozen and is asserted by digest of record only. */
+const liveLadder = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/ratified-score-ladder-rev6.json'));
+const liveEvidence = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-acceptance-evidence-rev6.json'));
 const ladder = JSON.parse(read(LADDER_V5));
 const validation = JSON.parse(read(VALIDATION_V5));
 
@@ -128,16 +135,19 @@ const freshLadder = buildScoreLadder();
  * live Revision 6 manifest — rebuilding would silently re-attribute W11-DD's measurements to W11-ED. */
 const frozenValidation = JSON.parse(read(VALIDATION_V5));
 
-check('Revision 5 acceptance evidence reproduces its digest', evidence.digest === freshEvidence.digest, evidence.digest);
-check('Revision 5 acceptance evidence reproduces byte for byte', stableStringify(evidence) === stableStringify(freshEvidence));
-check('Revision 10 pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
-check('Revision 10 pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
-check('Revision 5 score ladder reproduces its digest', ladder.digest === freshLadder.digest, ladder.digest);
+/* The live acceptance evidence is Revision 6; Revision 5 is asserted by digest of record only. */
+check('Revision 6 acceptance evidence reproduces its digest', liveEvidence.digest === freshEvidence.digest, liveEvidence.digest);
+check('Revision 6 acceptance evidence reproduces byte for byte', stableStringify(liveEvidence) === stableStringify(freshEvidence));
+check('live pin manifest reproduces its digest', manifest.digest === freshManifest.digest, manifest.digest);
+check('live pin manifest reproduces byte for byte', stableStringify(manifest) === stableStringify(freshManifest));
+check('live score ladder reproduces its digest', liveLadder.digest === freshLadder.digest, liveLadder.digest);
 check('Revision 5 validation evidence retains its recorded digest', validation.digest === frozenValidation.digest, validation.digest);
 check('Revision 5 validation evidence is unchanged from the frozen artifact', stableStringify(validation) === stableStringify(frozenValidation));
-/* Revision 10 supersedes Revision 9; the Revision 8 artifact is frozen and must still name Revision 7. */
-check('Revision 10 manifest supersedes the Revision 9 digest of record',
-  manifest.supersedes?.digest === manifestV9Frozen.digest, manifest.supersedes?.digest);
+/* Revision 11 supersedes Revision 10; the frozen artifacts must still name their own predecessors. */
+check('Revision 11 manifest supersedes the Revision 10 digest of record',
+  manifest.supersedes?.digest === manifestV10Frozen.digest, manifest.supersedes?.digest);
+check('the frozen Revision 10 artifact still supersedes the Revision 9 digest of record',
+  manifestV10Frozen.supersedes?.digest === manifestV9Frozen.digest, manifestV10Frozen.supersedes?.digest);
 check('the frozen Revision 8 artifact still supersedes the Revision 7 digest of record',
   manifestV8Frozen.supersedes?.digest === manifestV7Frozen.digest, manifestV8Frozen.supersedes?.digest);
 check('the frozen Revision 7 artifact still supersedes the Revision 6 digest of record',
@@ -183,10 +193,10 @@ for (const [engineId, scores] of Object.entries(expectedLadders)) {
 }
 
 /* 4. Manifest, Revision 2, Stage 2 -------------------------------------------- */
-check('manifest is Revision 10', manifest.revision === 10, String(manifest.revision));
+check('manifest is Revision 11', manifest.revision === 11, String(manifest.revision));
 check('manifest is Stage 2 recorded', manifest.stage.stage1Proposed === true && manifest.stage.stage2Approved === true);
-check('manifest status is ratified', manifest.status === 'CORRECTED — STAGE 2 CONTENT REPAIR', manifest.status);
-check('manifest carries twenty-four entries', manifest.entries.length === 24, String(manifest.entries.length));  // W11-EQ: membership revision, 21 -> 24
+check('manifest status is recorded', manifest.status === 'MEMBERSHIP — HOSPITALITY 3.1.0 ADMITTED', manifest.status);
+check('manifest carries twenty-five entries', manifest.entries.length === 25, String(manifest.entries.length));  // PA-W11-VER-02: membership revision, 24 -> 25
 check('manifest proposes zero barrels', manifest.barrels === 0, String(manifest.barrels));
 check('manifest pins the A13 baseline', manifest.baseline === '5ca181c7564a063a01265efdfdc5996563888d49');
 
@@ -200,7 +210,7 @@ const a13Source = read(A13_TEST);
 const a13Match = a13Source.match(/A13_W11_A13_V3_MANIFEST_PINS[^=]*=\s*Object\.freeze\(\{([\s\S]*?)\n\}\);/);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-check('A13 guard pins the Revision 9 manifest (Revision 8 + the 3 W11-EQ insurance files)', Object.keys(a13Pins).length === 24, String(Object.keys(a13Pins).length));
+check('A13 guard pins the Revision 11 manifest (Revision 9 membership plus hospitality-calibration-3.1.0.json)', Object.keys(a13Pins).length === 25, String(Object.keys(a13Pins).length));
 
 for (const entry of manifest.entries) {
   check(`${entry.path}: content hash matches the working tree`, sha256(entry.path) === entry.sha256);

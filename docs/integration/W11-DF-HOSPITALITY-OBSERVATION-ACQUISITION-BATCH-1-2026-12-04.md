@@ -9,7 +9,7 @@
 | Engine | `sector.hospitality` — `HospitalityScoreEngineV3`, calibration `3.0.0` (`f7f2a508…` pin), ratified under `PA-W11-SCORE-01` |
 | Gate requirement served | `PA-W11-VER-01` `E-06` (observation floor) and `V-09` (observation audit) |
 | Corpus | `iips-platform/qualification/hospitality-batch-1/` |
-| Evidence | `docs/integration/artifacts/w11-de-2026-12-04/…` gate + `docs/integration/artifacts/w11-df-2026-12-04/acquisition-evidence.json` — digest `10f17f566d39f714b7daf73a63db8fa6d56541a18b77edd69411d2934ccfa2cd` |
+| Evidence | `docs/integration/artifacts/w11-de-2026-12-04/…` gate + `docs/integration/artifacts/w11-df-2026-12-04/acquisition-evidence.json` — digest `b8d348d7684f46424ff9ee9f41c9073fbac130a8914e2452506b83d76b5f4909` |
 | Missing-observation ledger | `docs/integration/artifacts/w11-df-2026-12-04/missing-observation-ledger.json` — digest `841a9b8356dd569a0c13ecee97e59d30fd210cda3215ea2922344824d6a296ff` |
 | Enforced by | `scripts/w11-df-check.ts`, `tests/regression/w11-df-observation-acquisition.test.ts` |
 
@@ -119,7 +119,7 @@ A document is cited by `docId` and must exist at `archivePath` with a `sha256` t
 | 12 months exactly, both declared and calendar | `PERIOD_NOT_TWELVE_MONTHS` otherwise |
 | End-kind must be `MONTH_END` or `WEEK_END` | A 53-week year is recorded, not silently normalised |
 | `periodEnd ≤ asOf` and `≥ windowStart` (`2022-04-01`) | `PERIOD_OUT_OF_WINDOW` |
-| Age ≤ 30 months at `asOf = 2026-12-04` | Admits `2025-03-31` and `2026-03-31`; refuses `2024-03-31` as stale |
+| Age ≤ **48 months** at `asOf = 2026-12-04` (`PA-WR4-063`) | Admits `2023-03-31`, `2024-03-31`, `2025-03-31`, `2026-03-31` — FY2022-23 through FY2025-26; refuses `2022-03-31` (56 months) |
 | Currency is ISO-4217 and consistent | `CURRENCY_MISMATCH` |
 | Unit per field (`%`, `x`, currency-per-room) | `UNIT_MISSING`, `UNIT_MISMATCH` |
 | Plausible ranges (`occupancy 0–100`, margins −200–100, `debtEbitda` 0–100 …) | `VALUE_OUT_OF_RANGE` — catches a torn or double-scaled figure before it becomes a score |
@@ -151,7 +151,7 @@ On the self-test corpus the audit reports **100 % on all three fixtures** and wi
 
 | Metric | Target | Obtained |
 | :--- | ---: | ---: |
-| Admissible issuers | 12 | **0** |
+| Admissible issuers | 12 *(planning target — not a gate requirement; see note)* | **0** |
 | Admissible observations | 12 (1 each) | **0** |
 | Fiscal years represented | ≥ 2 | **0** |
 | Band families exercised both sides | 8 of 8 | **0 of 8** |
@@ -159,7 +159,11 @@ On the self-test corpus the audit reports **100 % on all three fixtures** and wi
 | Engine inputs sourced | 216 (9 × 2 periods × 12 issuers) | **0** |
 | Audit | ≥ 20 % sample at 100 % | **not attemptable** |
 
-The ledger names each candidate and what is missing: `missing-observation-ledger.json`, 12 entries, each `SOURCE_DOCUMENTS_UNAVAILABLE`, with the exact document set (two annual reports, a results release or presentation disclosing occupancy and RevPAR, and the notes carrying fee income and demand mix) and the nine inputs per period.
+**Capacity under `PA-WR4-063` (added 2026-12-04).** The table above is the tranche-1 plan written against the former two-period window; it is left as written. The governed 48-month window admits **four** fiscal years, so the same twelve candidates can supply up to `12 issuers × 4 periods = 48` governed issuer-period observations against a floor of **12**, and the minimum issuer count needed to reach 12 falls from **6** to **3** (`ceil(12 ÷ 4)`). That is **capacity, not obligation**: the floor is a count of observations, no distinct-issuer minimum exists, and no figure here may be restated as an issuer requirement. At full four-period capacity the document set would be 4 annual reports per issuer rather than 2.
+
+**Note on the issuer target (added 2026-12-10).** The `12 issuers` figure in this table is a **planning target chosen for this acquisition tranche**, not a gate requirement. The `E-06` floor is **12 governed observations**; no specification, machine-gate field or check imposes a distinct-issuer count, and `OBSERVATION_RULES` states that none is imposed. How many issuers a compliant set needs follows from the admissible period window and the one-observation-per-issuer-period rule.
+
+The ledger names each candidate and what is missing: `missing-observation-ledger.json`, 12 entries, each `SOURCE_DOCUMENTS_UNAVAILABLE`, with the exact document set (an annual report for each fiscal year for which an observation is claimed — up to four under `PA-WR4-063` — a results release or presentation disclosing occupancy and RevPAR, and the notes carrying fee income and demand mix) and the nine inputs per period.
 
 **Why twelve and not three.** The floor is set by coverage, not by convenience: every band family must appear on both sides of at least one threshold, which needs a spread of issuers across the occupancy, margin and leverage ranges. Three issuers cannot do it, and a smaller set would let a misplaced threshold hide.
 

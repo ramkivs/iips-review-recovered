@@ -1,0 +1,363 @@
+{
+  "profile": "hospitality-calibration-3.1.0",
+  "standard": "IES-010",
+  "version": "3.1.0",
+  "program": "v3.1.0 Track (W11-DE / PA-W11-VER-02)",
+  "bandScores": {
+    "HM-005-occupancy": [
+      [
+        "gt",
+        80,
+        90
+      ],
+      [
+        "range",
+        70,
+        80,
+        75
+      ],
+      [
+        "range",
+        60,
+        70,
+        60
+      ],
+      [
+        "lt",
+        60,
+        35
+      ]
+    ],
+    "HM-007-revpar": [
+      [
+        "gt",
+        8000,
+        90
+      ],
+      [
+        "range",
+        5000,
+        8000,
+        75
+      ],
+      [
+        "range",
+        3000,
+        5000,
+        60
+      ],
+      [
+        "lt",
+        3000,
+        40
+      ]
+    ],
+    "HM-008-gop": [
+      [
+        "gt",
+        35,
+        90
+      ],
+      [
+        "range",
+        25,
+        35,
+        75
+      ],
+      [
+        "range",
+        15,
+        25,
+        60
+      ],
+      [
+        "lt",
+        15,
+        40
+      ]
+    ],
+    "HM-011-ebitda-margin": [
+      [
+        "gt",
+        35,
+        90
+      ],
+      [
+        "range",
+        25,
+        35,
+        75
+      ],
+      [
+        "range",
+        15,
+        25,
+        60
+      ],
+      [
+        "lt",
+        15,
+        40
+      ]
+    ],
+    "HM-009-revpar-growth": [
+      [
+        "gt",
+        15,
+        90
+      ],
+      [
+        "range",
+        8,
+        15,
+        75
+      ],
+      [
+        "range",
+        3,
+        8,
+        60
+      ],
+      [
+        "lt",
+        3,
+        40
+      ]
+    ],
+    "HM-012-roic": [
+      [
+        "gt",
+        15,
+        90
+      ],
+      [
+        "range",
+        10,
+        15,
+        75
+      ],
+      [
+        "range",
+        6,
+        10,
+        60
+      ],
+      [
+        "lt",
+        6,
+        40
+      ]
+    ],
+    "HM-010-fee-mix": [
+      [
+        "gt",
+        50,
+        90
+      ],
+      [
+        "range",
+        30,
+        50,
+        75
+      ],
+      [
+        "range",
+        15,
+        30,
+        60
+      ],
+      [
+        "lt",
+        15,
+        40
+      ]
+    ],
+    "HM-003-leverage": [
+      [
+        "lt",
+        2,
+        90
+      ],
+      [
+        "range",
+        2,
+        3.5,
+        75
+      ],
+      [
+        "range",
+        3.5,
+        5,
+        55
+      ],
+      [
+        "gt",
+        5,
+        30
+      ]
+    ]
+  },
+  "businessModels": {
+    "owned": {
+      "weights": {
+        "occupancy": 0.25,
+        "demand": 0.2,
+        "growth": 0.15,
+        "profitability": 0.2,
+        "earningsQuality": 0.05,
+        "capitalRisk": 0.15
+      },
+      "leverageAlert": 5.0
+    },
+    "leased": {
+      "weights": {
+        "occupancy": 0.25,
+        "demand": 0.2,
+        "growth": 0.15,
+        "profitability": 0.2,
+        "earningsQuality": 0.05,
+        "capitalRisk": 0.15
+      },
+      "leverageAlert": 4.5
+    },
+    "managed": {
+      "weights": {
+        "occupancy": 0.15,
+        "demand": 0.25,
+        "growth": 0.2,
+        "profitability": 0.15,
+        "earningsQuality": 0.15,
+        "capitalRisk": 0.1
+      },
+      "leverageAlert": 3.5
+    },
+    "franchised": {
+      "weights": {
+        "occupancy": 0.1,
+        "demand": 0.2,
+        "growth": 0.2,
+        "profitability": 0.1,
+        "earningsQuality": 0.3,
+        "capitalRisk": 0.1
+      },
+      "leverageAlert": 3.0
+    },
+    "asset-light": {
+      "weights": {
+        "occupancy": 0.1,
+        "demand": 0.2,
+        "growth": 0.2,
+        "profitability": 0.15,
+        "earningsQuality": 0.25,
+        "capitalRisk": 0.1
+      },
+      "leverageAlert": 3.0
+    }
+  },
+  "verdictMapping": [
+    {
+      "min": 80,
+      "max": 100,
+      "verdict": "Strong Buy"
+    },
+    {
+      "min": 70,
+      "max": 80,
+      "verdict": "Buy"
+    },
+    {
+      "min": 60,
+      "max": 70,
+      "verdict": "Accumulate"
+    },
+    {
+      "min": 50,
+      "max": 60,
+      "verdict": "Hold"
+    },
+    {
+      "min": 40,
+      "max": 50,
+      "verdict": "Watch"
+    },
+    {
+      "min": 0,
+      "max": 40,
+      "verdict": "Avoid"
+    }
+  ],
+  "governance": {
+    "status": "PENDING_VERIFICATION",
+    "liveQualificationAllowed": false,
+    "certified": false,
+    "authority": "W11-DB Batch 5 methodology implementation \u2014 PA 014 (EBITDA margin), PA 017 (ROIC), owner-approved 2026-12-04",
+    "supersedes": "hospitality-calibration-3.0.0 (frozen; not modified). 3.0.0 remains on disk as history.",
+    "deviations": [
+      "HM-011-ebitda-margin replaces the v1.0.0 ebitdaMargin x 2 read against HM-008-gop: the input is banded once, undoubled",
+      "HM-012-roic replaces the v1.0.0 roic x 2 read against HM-009-revpar-growth: a return measure is no longer banded with a growth table",
+      "v3.1.0 (PA-W11-VER-02): demandQualityMix retired and the demandRevpar pillar re-based to RevPAR 1.0 for every business model. demandQualityBands removed. No pillar weight, band threshold or score value changed."
+    ],
+    "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new, so no new score value is invented. Ratified under PA-W11-SCORE-01 (W11-DD / HM-R1); certification still requires the W11 verification gate and an owner pin. v3.1.0 retains the identical 40/60/75/90 ladder and every bandScores cut; only the retired demand-quality table and its 0.3 constituent weight are gone."
+  },
+  "ratification": {
+    "instrument": "PA-W11-SCORE-01",
+    "ratifier": "Principal / Program Authority (Ramki)",
+    "ratifiedAt": "2026-12-04",
+    "workItem": "W11-DD",
+    "scope": "score values and band thresholds for this sector's v3.1.0 profile, plus the PA-W11-VER-02 demand-quality retirement",
+    "ladderBasis": "the scores are the frozen v1.0.0 published ladder; ratification adds authority, not values",
+    "ratifiedScores": [
+      30,
+      35,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "thresholdRulings": [
+      "HM-R1"
+    ],
+    "declaration": "W11-DD / HM-R1: HM-011-ebitda-margin (15 / 25 / 35) and HM-012-roic (6 / 10 / 15) ratified | PA-W11-VER-02 (2026-12-04): demandQualityMix retired; demandRevpar = RevPAR 1.0; no score value or threshold changed"
+  },
+  "demandRevparBasis": {
+    "revision": "3.1.0",
+    "instrument": "PA-W11-VER-02",
+    "decision": "Option C \u2014 demandQualityMix retired; the demandRevpar pillar is RevPAR at weight 1.0",
+    "members": [
+      {
+        "metric": "HM-007-revpar",
+        "weight": 1.0
+      }
+    ],
+    "retiredInputs": [
+      {
+        "field": "demandQualityMix",
+        "wasWeight": 0.3,
+        "wasBandedBy": "demandQualityBands",
+        "reason": "No canonical demand-quality metric exists; no issuer in the target universe discloses a quantified demand-segment split. The registry already recorded this as UNMAPPED with source none().",
+        "disposition": "Retired. Absence is MISSING with a reason, never NOT_APPLICABLE.",
+        "preservedAlternative": "Option A \u2014 room-night segment mix, adoptable only if a standardised disclosure basis emerges and a PA act records the formula and ladder."
+      }
+    ],
+    "retiredBands": {
+      "strong": {
+        "minPct": 80,
+        "score": 90
+      },
+      "good": {
+        "minPct": 60,
+        "score": 75
+      },
+      "adequate": {
+        "minPct": 40,
+        "score": 60
+      },
+      "weak": {
+        "minPct": 0,
+        "score": 40
+      }
+    },
+    "note": "Pillar weights are unchanged: the demand constituent is still weighted 0.20 (owned/leased/franchised/asset-light) or 0.25 (managed). Only the composition of the demandRevpar pillar moved, from renorm(revpar 0.7, demandQuality 0.3) to revpar 1.0. This states what the engine already computed."
+  }
+}

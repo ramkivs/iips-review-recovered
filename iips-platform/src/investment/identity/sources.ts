@@ -33,6 +33,7 @@ import {
 import type { CorporateActionRecord } from '../fundamentals/types';
 import {
   IDENTITY_SCHEMA,
+  type CorporateActionCoverageRecord,
   type CorporateActionTable,
   type EligibleRoster,
   type IdentitySources,
@@ -75,6 +76,11 @@ function isIsoCalendarDate(value: string): boolean {
   if (!ISO_DATE_PATTERN.test(value)) return false;
   const parsed = new Date(`${value}T00:00:00.000Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function isIsoInstant(value: string): boolean {
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(value) &&
+    isIsoCalendarDate(value.slice(0, 10)) && Number.isFinite(Date.parse(value));
 }
 
 function issue(
@@ -811,8 +817,78 @@ export function validateCorporateActionTable(
   // missing or non-array `actions` fails closed.
   const rawActions = readRequiredArray(root, 'actions', file, 'actions', issues);
   if (rawActions === null) return { table: null, issues };
+  const coverageDeclared = Object.prototype.hasOwnProperty.call(root, 'coverage');
+  const rawCoverage = !coverageDeclared ? [] : Array.isArray(root.coverage) ? root.coverage : null;
+  if (rawCoverage === null) {
+    issues.push(issue(file, 'INVALID_ARRAY_TYPE', 'coverage', 'optional coverage field must be an array when supplied'));
+    return { table: null, issues };
+  }
+  const coverageResult = validateCorporateActionCoverage(rawCoverage, roster);
+  issues.push(...coverageResult.issues);
+  const actionsResult = validateCorporateActionRecords(rawActions, new Set(roster.issuers.map((issuer) => issuer.issuerId)));
+  issues.push(...actionsResult.issues);
+  if (actionsResult.table === null || issues.length > 0) return { table: null, issues };
+  // Preserve the legacy table shape when the optional coverage member was absent. Adding a defaulted
+  // `coverage: []` here would change the content version and identity binding of untouched source files.
+  return {
+    table: coverageDeclared
+      ? { ...actionsResult.table, coverage: coverageResult.coverage }
+      : actionsResult.table,
+    issues,
+  };
+}
 
-  return validateCorporateActionRecords(rawActions, new Set(roster.issuers.map((issuer) => issuer.issuerId)));
+function validateCorporateActionCoverage(
+  rawCoverage: readonly unknown[],
+  roster: EligibleRoster,
+): { readonly coverage: readonly CorporateActionCoverageRecord[]; readonly issues: readonly SourceIssue[] } {
+  const file = 'corporate-actions.json' as const;
+  const issues: SourceIssue[] = [];
+  const coverage: CorporateActionCoverageRecord[] = [];
+  const seen = new Set<string>();
+  for (const [index, raw] of rawCoverage.entries()) {
+    const subject = `coverage[${index}]`;
+    if (!isPlainObject(raw)) {
+      issues.push(issue(file, 'INVALID_RECORD_TYPE', subject, 'coverage record must be an object'));
+      continue;
+    }
+    const issuerId = readString(raw, 'issuerId');
+    const securityId = readString(raw, 'securityId');
+    const coveredFrom = readString(raw, 'coveredFrom');
+    const coveredThrough = readString(raw, 'coveredThrough');
+    const checkedAt = readString(raw, 'checkedAt');
+    const sourceRef = readString(raw, 'sourceRef');
+    const status = readString(raw, 'status');
+    if (issuerId === null || securityId === null || coveredFrom === null || coveredThrough === null || checkedAt === null || sourceRef === null || status === null) {
+      issues.push(issue(file, 'COVERAGE_INCOMPLETE', subject, 'issuerId, securityId, coveredFrom, coveredThrough, checkedAt, sourceRef, and status are required'));
+      continue;
+    }
+    const security = roster.securities.find((entry) => entry.securityId === securityId && entry.issuerId === issuerId && entry.instrumentType === 'EQUITY');
+    if (roster.issuers.every((entry) => entry.issuerId !== issuerId) || security === undefined) {
+      issues.push(issue(file, 'COVERAGE_IDENTITY_MISMATCH', subject, 'coverage issuer/security pair must identify one roster equity security'));
+      continue;
+    }
+    if (!isIsoCalendarDate(coveredFrom) || !isIsoCalendarDate(coveredThrough) || coveredFrom > coveredThrough) {
+      issues.push(issue(file, 'COVERAGE_DATE_INVALID', subject, 'coverage window must be ordered valid YYYY-MM-DD dates'));
+      continue;
+    }
+    if (!isIsoInstant(checkedAt) || checkedAt.slice(0, 10) < coveredThrough) {
+      issues.push(issue(file, 'COVERAGE_CHECK_TIME_INVALID', subject, 'checkedAt must be an ISO instant on or after coveredThrough'));
+      continue;
+    }
+    if (status !== 'COMPLETE') {
+      issues.push(issue(file, 'COVERAGE_NOT_COMPLETE', subject, 'only explicit COMPLETE coverage is admissible for W-33'));
+      continue;
+    }
+    const key = `${issuerId}\u0000${securityId}`;
+    if (seen.has(key)) {
+      issues.push(issue(file, 'COVERAGE_DUPLICATE', subject, 'only one exact issuer/security coverage row is permitted'));
+      continue;
+    }
+    seen.add(key);
+    coverage.push({ issuerId, securityId, coveredFrom, coveredThrough, checkedAt, sourceRef, status: 'COMPLETE' });
+  }
+  return { coverage, issues };
 }
 
 /** Shared fail-closed record validation for identity files and dataset ingestion. No JSON round-trip:

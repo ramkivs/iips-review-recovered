@@ -125,6 +125,7 @@ const ENVELOPE = {
       marginOfSafety: {
         price: observation(70.1),
         priceAsOf: '2026-07-23',
+        priceBasis: 'R6_DATASET',
         mosVsMid: observation(5.6),
         mosVsLow: observation(9.9),
         band: 'FAIR',
@@ -255,6 +256,18 @@ describe('the view shows what qualifies an assessment', () => {
     expect(screen.getByText(/SYNTHETIC_REFERENCE/)).toBeInTheDocument();
   });
 
+  it('labels quote-backed runs as personal, non-production, and separate from saved history', async () => {
+    const quoteBacked = JSON.parse(JSON.stringify(ENVELOPE)) as { assessment: { valuation: { runLabel?: string; marginOfSafety: { priceBasis?: string } } } };
+    quoteBacked.assessment.valuation.runLabel = 'PERSONAL_QUOTE_BACKED_NON_PRODUCTION';
+    quoteBacked.assessment.valuation.marginOfSafety.priceBasis = 'PERSONAL_W29_QUOTE';
+    stubFetch(() => new Response(JSON.stringify(quoteBacked), { status: 200 }));
+    renderPage();
+    expect(await screen.findByTestId('personal-quote-valuation-label')).toHaveTextContent('not trading authorization');
+    expect(screen.getByTestId('personal-quote-valuation-label')).toHaveTextContent('does not fetch or recalculate a quote');
+    expect(screen.getByTestId('assessment-price-basis')).toHaveTextContent('saved W-29 quote-backed personal assessment input');
+    expect(screen.getByTestId('assessment-price-basis')).not.toHaveTextContent('historical dataset evidence');
+  });
+
   it('shows every missing value with its reason, and every withheld method with its reason', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
     renderPage();
@@ -277,6 +290,7 @@ describe('the view shows what qualifies an assessment', () => {
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
     expect(screen.getByText(/intrinsic per share \(INR\) low 63\.14/)).toBeInTheDocument();
     expect(screen.getByText(/band FAIR/)).toBeInTheDocument();
+    expect(screen.getByTestId('assessment-price-basis')).toHaveTextContent('historical dataset evidence; not a current quote');
     expect(screen.getByText(/JUSTIFIED_PB · base WACC 1200bps/)).toBeInTheDocument();
     expect(screen.getByText(/severity 3/)).toBeInTheDocument();
     expect(screen.getByText(/verdict INSUFFICIENT_EVIDENCE/)).toBeInTheDocument();

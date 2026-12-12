@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV10, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
 
 const ROOT = resolve(__dirname, '../..');
 
@@ -67,8 +67,13 @@ const a13Match = a13Source.match(/A13_W11_(?:DB_V3_ADDITIONS|A13_V3_MANIFEST)_PI
 check('A13 guard still exposes the manifest pins', a13Match !== null);
 const a13Pins: Record<string, string> = {};
 if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{40})'/g)) a13Pins[entry[1]] = entry[2];
-/* W11-EQ: the manifest is Revision 9 and pins 24 files (21 + the 3 Insurance v3.0.0 additions). */
-check('the guard now pins twenty-four files (Revision 9)', Object.keys(a13Pins).length === 24, String(Object.keys(a13Pins).length));
+/* PA-W11-VER-02: Revision 11 pins 25 files (24 from Revision 9 plus hospitality-calibration-3.1.0.json).
+ * Asserted against the live manifest rather than a second literal, so a generation that adds a pin
+ * cannot leave a stale count behind here. */
+check('the guard now pins twenty-five files (Revision 11)', Object.keys(a13Pins).length === 25, String(Object.keys(a13Pins).length));
+check('the guard pin count equals the live manifest membership',
+  Object.keys(a13Pins).length === buildPinManifestCurrentV10().entries.length,
+  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV10().entries.length}`);
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),

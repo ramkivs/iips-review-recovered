@@ -130,6 +130,7 @@ export interface DhanQuoteDto {
 /** The historical view, exactly as the server publishes it. */
 export interface DhanHistoricalDto {
   readonly freshness: Freshness;
+  readonly adjustmentBasis: 'UNKNOWN_UNVERIFIED';
   readonly candles: readonly {
     readonly candleStart: string;
     readonly candleEnd: string;
@@ -141,14 +142,19 @@ export interface DhanHistoricalDto {
     readonly volume: number;
     readonly vwap?: number;
     readonly tradeCount?: number;
-    readonly isAdjusted: boolean;
+    readonly isAdjusted: boolean | null;
   }[];
+  readonly dailyFreshness: { readonly state: 'PRESENT' | 'UNKNOWN' | 'MALFORMED'; readonly value: unknown };
+  readonly dailyCompleteness: { readonly state: 'PRESENT' | 'UNKNOWN' | 'MALFORMED'; readonly value: unknown };
+  readonly latestCompletedSession: { readonly state: 'PRESENT' | 'UNKNOWN' | 'MALFORMED'; readonly value: unknown };
+  readonly dailyPublication: { readonly state: 'PRESENT' | 'UNKNOWN' | 'MALFORMED'; readonly value: unknown };
   readonly returnedCandleCount: number;
   readonly requestedFromDate: string;
   readonly requestedToDate: string;
   readonly coverageClaim: string | null;
   readonly securityId?: string | null;
   readonly exchangeSegment?: 'NSE_EQ' | 'BSE_EQ' | null;
+  readonly upstreamIdentityEcho: { readonly securityId: 'PRESENT' | 'UNKNOWN'; readonly exchangeSegment: 'PRESENT' | 'UNKNOWN' };
   /** The provider qualification. Never a live-qualification claim. */
   readonly providerQualification: string;
   /**

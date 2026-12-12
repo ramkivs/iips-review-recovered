@@ -1,5 +1,5 @@
 /**
- * IRR DHAN health/readiness STATE MODEL (DHAN-P2, synthetic / pre-access phase; W-10 boundary).
+ * IRR DHAN health/readiness STATE MODEL (DHAN-P2, IPD diagnostics; W-10 boundary).
  *
  * Authority:
  *   - IPD provider contract: `ramkivs/iips-production-market-data` @ `1ce6a829a7ce65550356a0071c108a60f2d813be`
@@ -382,19 +382,21 @@ export interface DhanHealthReport {
    * or a vendor identifier.
    */
   readonly summary: string;
-  /** Disclosure shown to the operator. States the phase boundary explicitly. */
+  /** Disclosure shown to the operator. Separates point-in-time provider status from observations. */
   readonly disclosure: string;
 }
 
 /**
- * The phase disclosure. The surface must never imply live DHAN connectivity or production
- * readiness, so the disclosure is part of the contract rather than a UI afterthought.
+ * Status-scope disclosure. This report is not evidence about the source of individual market
+ * observations, and the fixed legacy qualification marker is not used to classify them.
  */
 export const DHAN_HEALTH_DISCLOSURE =
-  'PRE-ACCESS / SYNTHETIC / OFFLINE: the DHAN provider state below is IPD\'s observed state, ' +
-  'read read-only from the local IPD daemon. IRR contacted no Dhan endpoint, resolved no ' +
-  'credential and holds no Dhan configuration of its own. The provider is NOT live-qualified ' +
-  'unless IPD reports it so. This is not live provider data and not production readiness.';
+  'Provider diagnostics snapshot: the state and qualification below are IPD-reported values, ' +
+  'read by IRR from the local IPD daemon. This health read did not contact a Dhan endpoint or ' +
+  'resolve credentials. It does not classify individual quote or historical observations; ' +
+  'those carry their own source classification, timestamps and freshness when reported. ' +
+  'Bounded personal-use observations do not establish broader provider qualification or ' +
+  'production readiness; IRR does not infer or promote IPD\'s provider qualification.';
 
 /**
  * Evidence rules, stated once and used by the classifier, the route and the tests.
