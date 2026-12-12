@@ -537,6 +537,66 @@ describe('portfolio valuation view — P2-1: a stale row keeps its own instant (
   });
 });
 
+describe('portfolio valuation view — the boundary entry is authoritative when supplied (U3)', () => {
+  it('reports the boundary\'s own outcome instead of re-deriving it from the status', async () => {
+    // A rate-limited read: the engine surfaces a read error, and the engine alone cannot say
+    // whether that was a refusal or an ordinary failure. The boundary can.
+    const rateLimited: RevisionCoverageReaders = {
+      now: () => new Date('2026-11-23T10:00:00Z'),
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+        ok: false, code: 'RATE_LIMITED', message: 'synthetic budget exhausted', identityFailure: false,
+      }),
+      readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({ ok: true, status: freshness('GOOD') }),
+    };
+
+    // No boundary entry: the view falls back to the Appendix C cross-tabulation.
+    const derived = await buildView([position()], rateLimited);
+    expect(derived.view.ok).toBe(true);
+    if (!derived.view.ok) return;
+    expect(derived.view.view.rows[0]!.execution.status).toBe('ATTEMPTED_AND_REFUSED');
+
+    // With the boundary's entry supplied, the boundary's account wins — including the
+    // `notAttempted` flag, which the status alone cannot express.
+    const withEntry = await buildView([position()], rateLimited, () => ({
+      boundaryEntry: { outcome: 'UNAVAILABLE', failureCode: 'RATE_LIMITED', notAttempted: true },
+    }));
+    expect(withEntry.view.ok).toBe(true);
+    if (!withEntry.view.ok) return;
+    const row = withEntry.view.view.rows[0]!;
+    expect(row.quote.outcome).toBe('UNAVAILABLE');
+    expect(row.quote.failureCode).toBe('RATE_LIMITED');
+    expect(row.quote.notAttempted).toBe(true);
+    // A boundary that never dispatched is NOT_ATTEMPTED, and Appendix C still holds:
+    // INVARIANT 3 is NOT_ATTEMPTED => NOT_VALUED_UNKNOWN, so this row is the exception —
+    // the engine classified it, the boundary says it was not sent. Recorded, not smoothed.
+    expect(row.execution.status).toBe('NOT_ATTEMPTED');
+  });
+
+  it('maps a malformed identity to NOT_REQUIRED, matching zero dispatch', async () => {
+    const { view } = await buildView([position({ securityId: null })], readersFor(() => 'GOOD'), () => ({
+      exchange: unresolvedExchange(),
+      boundaryEntry: { outcome: 'MALFORMED_IDENTITY', failureCode: 'MISSING_REQUIRED_FIELD', notAttempted: false },
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+    const row = view.view.rows[0]!;
+    expect(row.valuation.status).toBe('IDENTITY_UNRESOLVED');
+    expect(row.quote.outcome).toBe('MALFORMED_IDENTITY');
+    // Nothing was required of the vendor, so no dispatch happened.
+    expect(row.execution.status).toBe('NOT_REQUIRED');
+  });
+
+  it('ignores an unrecognised boundary outcome rather than passing it through', async () => {
+    const { view } = await buildView([position()], readersFor(() => 'GOOD'), () => ({
+      boundaryEntry: { outcome: 'SOMETHING_ELSE', failureCode: null, notAttempted: false },
+    }));
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+    // An unknown word never becomes a vocabulary member; the dimension falls back to null.
+    expect(view.view.rows[0]!.quote.outcome).toBeNull();
+  });
+});
+
 describe('portfolio valuation view — B9a at the envelope level and DUV-13 reconciliation', () => {
   it('never lets a stored price into any observation block, under any failure mode', async () => {
     const scenarios: { readonly name: string; readonly behaviour: Behaviour }[] = [

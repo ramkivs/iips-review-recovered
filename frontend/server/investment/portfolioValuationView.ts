@@ -142,6 +142,19 @@ export interface PortfolioValuationViewRowInput {
   readonly sourceBroker?: string | null;
   readonly lineageDigest?: string | null;
   /**
+   * The boundary's own entry for this identity, when the caller has one (Unit 3 readers).
+   *
+   * When supplied it is AUTHORITATIVE for the quote dimension: the boundary knows whether a
+   * refusal was a rate limit or an ordinary failure, and re-deriving that from the valuation
+   * status would be a guess. When absent, the dimension is derived from the status by the
+   * normative Appendix C cross-tabulation.
+   */
+  readonly boundaryEntry?: {
+    readonly outcome: string;
+    readonly failureCode: string | null;
+    readonly notAttempted: boolean;
+  } | null;
+  /**
    * The prior observation for a `NOT_VALUED_STALE` row, supplied by the caller (P2-1
    * view-side composition). Ignored for every other status.
    */
@@ -397,6 +410,41 @@ function deriveDimensions(entry: PositionValuationEntry): {
   }
 }
 
+/**
+ * Builds the quote dimension and execution status from the boundary's OWN entry.
+ *
+ * This is the honest path once Unit 3's readers are in the loop: a `RATE_LIMITED` refusal, an
+ * unmapped identity and an ordinary unavailable read are three different facts, and only the
+ * boundary can tell them apart. Returns `null` when no entry was supplied, so the caller falls
+ * back to the normative cross-tabulation rather than to a guess.
+ */
+function dimensionsFromBoundaryEntry(
+  entry: PortfolioValuationViewRowInput['boundaryEntry'],
+): { readonly quote: QuoteDimension; readonly execution: ExecutionStatus } | null {
+  if (entry === null || entry === undefined) return null;
+
+  const outcome: QuoteDimension['outcome'] =
+    entry.outcome === 'CURRENT' || entry.outcome === 'STALE' || entry.outcome === 'UNAVAILABLE' ||
+    entry.outcome === 'UNMAPPED' || entry.outcome === 'MALFORMED_IDENTITY'
+      ? entry.outcome
+      : null;
+
+  const execution: ExecutionStatus =
+    entry.notAttempted
+      ? 'NOT_ATTEMPTED'
+      : entry.outcome === 'MALFORMED_IDENTITY'
+        // A malformed identity is refused before any dispatch: nothing was required of the vendor.
+        ? 'NOT_REQUIRED'
+        : entry.failureCode === 'RATE_LIMITED'
+          ? 'ATTEMPTED_AND_REFUSED'
+          : 'ATTEMPTED_AND_SERVED';
+
+  return {
+    quote: { outcome, failureCode: entry.failureCode, notAttempted: entry.notAttempted },
+    execution,
+  };
+}
+
 /** A refusal is a specific, named failure to dispatch — not a generic read error. */
 function refusedOrServed(failureCode: string | null): ExecutionStatus {
   return failureCode === 'RATE_LIMITED' ? 'ATTEMPTED_AND_REFUSED' : 'ATTEMPTED_AND_SERVED';
@@ -480,7 +528,8 @@ export function buildPortfolioValuationView(
     }
 
     const exchangeSource = exchangeSourceFor(input);
-    const dimensions = deriveDimensions(entry);
+    // The boundary's own account wins when present; the cross-tabulation is the fallback.
+    const dimensions = dimensionsFromBoundaryEntry(input.boundaryEntry) ?? deriveDimensions(entry);
     const valued = entry.status === 'VALUED';
 
     rows.push({
