@@ -1,0 +1,541 @@
+{
+  "schema": "W11-EV-HOSPITALITY-EXTERNAL-FOOTPRINT-V1",
+  "workItem": "W11-EV",
+  "issuerFolder": "EIH",
+  "generatedAt": "2026-12-04",
+  "authority": "PA-WR4-063 — 48-month admissibility window (FY2022-23 … FY2025-26). Registration is provenance, not admissibility.",
+  "contract": "W11-EE / W11-EF external archive contract (externalArchive.ts). No bytes, no absolute paths, no root.",
+  "rights": {
+    "state": "OPERATOR_ASSERTED",
+    "basis": "Public disclosure published by the issuer on its own website and saved by the operator for personal local analysis; no redistribution is made or claimed",
+    "independentSourceRightsVerification": "NOT_CLAIMED",
+    "redistribution": "NOT_AUTHORISED"
+  },
+  "counts": {
+    "documentsRegistered": 12,
+    "documentsRefused": 0,
+    "fiscalYears": 4,
+    "totalBytes": 116068428,
+    "totalMiB": 110.69
+  },
+  "coverage": [
+    {
+      "fiscalYear": "FY2022-23",
+      "periodEnd": "2023-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 14383155
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 17935384
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 11703391
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "docTypesPresent": [
+        "ANNUAL_REPORT",
+        "INVESTOR_PRESENTATION",
+        "RESULTS_RELEASE"
+      ],
+      "inputsSupported": 8,
+      "inputsUnsupported": [],
+      "contentConfirmed": 3,
+      "coverageBasis": "CONTENT",
+      "perField": [
+        {
+          "field": "occupancy",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revpar",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "revparGrowth",
+          "supported": true,
+          "basis": "CONTENT_CONFIRMED",
+          "documents": [
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "gopMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT",
+            "INVESTOR_PRESENTATION"
+          ]
+        },
+        {
+          "field": "ebitdaMargin",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "feeMix",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "debtEbitda",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        },
+        {
+          "field": "roic",
+          "supported": true,
+          "basis": "KIND_LEVEL_ONLY",
+          "documents": [
+            "ANNUAL_REPORT"
+          ]
+        }
+      ],
+      "largestDocumentBytes": 12445675
+    }
+  ],
+  "coverageBasis": "CONTENT",
+  "bundleCrossCheck": {
+    "digestsMatching": 12,
+    "digestsDiffering": [],
+    "byteCountsDiffering": [],
+    "slotsRecordedAbsentInBundle": 0,
+    "acquiredButNotInBundle": [],
+    "bundleIssuer": "EIH",
+    "digestSource": "register_rows",
+    "manifestRecordsInFile": 12,
+    "manifestRecordsForIssuer": 12,
+    "duplicateSlots": 0,
+    "slotsWithoutScreeningVerdict": 0
+  },
+  "documents": [
+    {
+      "externalRef": "external:EIH/FY2022-23/ANNUAL_REPORT/EIH_FY2022-23_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "c40caf01a19293f525c226fe231560aeaee78117fd540c7ad74e30a28795df64",
+      "bytes": 14383155,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2022-23, saved as EIH_FY2022-23_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2022-23/INVESTOR_PRESENTATION/EIH_FY2022-23_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "4159e2addc197121b777f2a8c94d332f3fb619073f1aa9f1d66e580de961173d",
+      "bytes": 6089492,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2022-23, saved as EIH_FY2022-23_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2022-23/RESULTS_RELEASE/EIH_FY2022-23_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2022-23",
+      "periodStart": "2022-04-01",
+      "periodEnd": "2023-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "913080d790267caea4a33cbcf8928f3eefa7c61710f07ec19bacb23ee0a464fe",
+      "bytes": 7285310,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2022-23, saved as EIH_FY2022-23_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2023-24/ANNUAL_REPORT/EIH_FY2023-24_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "eb1072691ae536a00ea71881773abe44b4ef935f6b5b4ee80811ceb009b6fd34",
+      "bytes": 17935384,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2023-24, saved as EIH_FY2023-24_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2023-24/INVESTOR_PRESENTATION/EIH_FY2023-24_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "409f25d5fb9f3bd6d3c363090873aa2ccb600eb18358d8831ebf3b6685becb39",
+      "bytes": 6626593,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2023-24, saved as EIH_FY2023-24_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2023-24/RESULTS_RELEASE/EIH_FY2023-24_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2023-24",
+      "periodStart": "2023-04-01",
+      "periodEnd": "2024-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "d4f7fb07baa4a303a897664df3abd5b69e15761a9bf0d0f15961603ab0342e44",
+      "bytes": 9868752,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2023-24, saved as EIH_FY2023-24_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2024-25/ANNUAL_REPORT/EIH_FY2024-25_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "70330417502a4b33620091e4fe48ccf11561056e4dff8b28d52bc27d41abc3ff",
+      "bytes": 11703391,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2024-25, saved as EIH_FY2024-25_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2024-25/INVESTOR_PRESENTATION/EIH_FY2024-25_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "7ed84833dab5e8ca20dc9ef5fe67b7524cc58b012d74af5f06d3674fca89d315",
+      "bytes": 3415349,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2024-25, saved as EIH_FY2024-25_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2024-25/RESULTS_RELEASE/EIH_FY2024-25_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2024-25",
+      "periodStart": "2024-04-01",
+      "periodEnd": "2025-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "a1c09ffae61e0d06cba993c87864ecf8a48ab22d8998927ee4e2fcf36fd2a198",
+      "bytes": 10462520,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2024-25, saved as EIH_FY2024-25_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2025-26/ANNUAL_REPORT/EIH_FY2025-26_ANNUAL_REPORT.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "ANNUAL_REPORT",
+      "sha256": "92584e2c8001c65e4abdda6b047862b733502599f201ad204254c2d59082d06c",
+      "bytes": 12445675,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "ANNUAL_REPORT for FY2025-26, saved as EIH_FY2025-26_ANNUAL_REPORT.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2025-26/INVESTOR_PRESENTATION/EIH_FY2025-26_INVESTOR_PRESENTATION.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "INVESTOR_PRESENTATION",
+      "sha256": "de59ebf51b8769dde312adab070e34276cdc748b4ac76e43407538e748554c82",
+      "bytes": 4253756,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "INVESTOR_PRESENTATION for FY2025-26, saved as EIH_FY2025-26_INVESTOR_PRESENTATION.pdf",
+      "isPdf": true
+    },
+    {
+      "externalRef": "external:EIH/FY2025-26/RESULTS_RELEASE/EIH_FY2025-26_RESULTS_RELEASE.pdf",
+      "fiscalYear": "FY2025-26",
+      "periodStart": "2025-04-01",
+      "periodEnd": "2026-03-31",
+      "docType": "RESULTS_RELEASE",
+      "sha256": "01fc102dca99ceaf46be9f459cf77bcd8ffb411caf6826f99114abce2bcf2f9e",
+      "bytes": 11599051,
+      "fidelity": "BYTE_IDENTICAL",
+      "provenance": "ISSUER_PRIMARY",
+      "acquisitionMethod": "OPERATOR_SUPPLIED_FILE",
+      "locator": "RESULTS_RELEASE for FY2025-26, saved as EIH_FY2025-26_RESULTS_RELEASE.pdf",
+      "isPdf": true
+    }
+  ],
+  "refusals": [],
+  "registerDigest": "88c342208beadaa8bf5efb971cd87fe7c2e1a855b4623bb82fa3dbbf1c755fa4"
+}
