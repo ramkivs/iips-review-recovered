@@ -7,7 +7,7 @@
 | **Design baseline** | `9614d6a6` (R8) — **accepted**. Acceptance record `26e660d7`. |
 | **Design reference** | `docs/design/PORTFOLIO-VALUATION-SCREEN-2026-12-11.md` |
 | **Status** | **PLAN ONLY — no code in this document.** Implementation planning stage, authorized by the design acceptance. |
-| **Revision** | **R9 (2026-12-11)** — U4b, U6, U7 preparation **and browser wiring complete**. See §10 (decisions), §11 (U6/U7 evidence), §12 (browser wiring + R9 evidence). |
+| **Revision** | **R10 (2026-12-12)** — merged up to `main` (`4b4de886`); route **wired to existing portfolio infrastructure** (no longer inert); **two implementations reconciled** with §13; end-to-end browser→server flow verified. See §10, §11, §12, §13. |
 | **Operating model** | Single user, local Windows workstation, loopback only. Proportionate engineering: one user, no multi-tenant concerns, no deployment. |
 
 This plan does not re-open the design. Where it departs from the design's own phasing, the reason is stated and evidenced against the current code.
@@ -855,4 +855,108 @@ and file the run note — that is what closes Q3, and it is a spend event the ow
 **Engineer-actionable after a decision:** `DUV-12` (weights methodology). Until it is decided,
 no unit can render a weight, and the client will refuse a payload that carries one. That is the
 only remaining feature gap between the plan and a complete screen.
+
+---
+
+## 13. Reconciling the two implementations (2026-12-12) — R10
+
+### 13.1 The finding
+
+`main` carries **two** compositions over **one** valuation engine. This was not known when the
+plan was written: the design's premise (§0 at `26e660d7`) was that no route or screen existed.
+`a095e44f` (W-30) and PR #750 landed on `main` after design acceptance, and neither this plan nor
+the design doc mentioned them.
+
+`frontend/server/investment/positionValuation.ts` is **byte-identical** on both
+(`d8fbe784…38aec63`). Nothing in this reconciliation changes it.
+
+### 13.2 Side by side
+
+| Dimension | **W-30 Sourced Valuation** (`main`) | **Increment 1** (this branch) |
+|---|---|---|
+| Route | `GET /api/user-portfolios/:id/valuation` → `{ valuation }` | `POST /api/investment/valuation` → `{ ok, view, selection, read }` |
+| Route file | `server/user-portfolio/w30PortfolioValuation.ts` | `server/investment/portfolioValuationTransport.ts` |
+| Verb rationale | `GET`; fetched on mount | `POST`; explicit operator press only (`DUV-3`) |
+| Owner scoping | fixed `:portfolioId` in the path | owner-context precondition + server-resolved default (`DUV-11`) |
+| Portfolio selection | **none** — the caller supplies the id in the URL | owner-scoped list, `lastUpdated` desc, `portfolioId` tie-break |
+| Exchange resolution | stored row only (`segmentForHolding(holding.exchange)`) | three rungs: governed → stored row → unresolved (`DUV-2`) |
+| Identity gates | `storedIdentityIsCoherent` + request-echo checks | same engine gates; rung-1 from `resolveIdentity` |
+| Weights | emits `storedWeightPercentage` per row | **absent** (`NOT_EMITTED_DUV_12_UNDECIDED`) |
+| Row id | `w30:<sha256>:<n>` | `holdingKey` = `r<revision>:sha256(...)` |
+| Quote dispatch | `consumeQuotes(scopes)` — one call per read | `ValuationReaders.readQuote` per identity via `measurePositionValuation` |
+| Freshness | `readFreshness` over the same batch, with `INCOHERENT_AS_OF_EVIDENCE` guard | same boundary, per identity |
+| Spend observability | none in the payload | four A16 counters + `rateLimited` |
+| Screen | `W30SourcedValuation` (Personal Portfolio, Broker Import) | `PortfolioValuationPanel` (`/user-portfolios/:id`) |
+| Tests | 7 (`w30PortfolioValuation.test.ts`) | 100 across 7 suites + 4 end-to-end |
+
+### 13.3 What is retained, reused, integrated, retired
+
+**Retained, unchanged (not redesigned):**
+- W-30 itself, its route, its screen and its tests. It is shipped, working, and outside this
+  increment's authorization to alter.
+- `positionValuation.ts`, `consumeQuotes`, the D01 freshness route, the W20 gate, and every
+  W06/W12/W13/W20 record.
+
+**Reused rather than rebuilt:**
+- `createPortfolioViewProvider()` for the portfolio read (baseline `listPortfolios`/
+  `readPortfolio` gap, §13.4).
+- `IpcUserPortfolioPort.listPortfolios` for the owner-scoped list — the same call
+  `/api/user-portfolios` uses.
+- `resolveIdentity` → `listingId` → `listingParts()` for the governed exchange rung.
+
+**Integrated (this pass):**
+- The Increment 1 route now has real `listPortfolios`/`readPortfolio` dependencies
+  (`portfolioValuationSources.ts`), so it is no longer mounted-and-inert.
+
+**Deliberately NOT retired:** W-30. Retiring a shipped surface is a product decision, not an
+engineering one, and it would break `PersonalPortfolio` and `BrokerImportCommit` today. See
+`DUV-14`/`DUV-15` in §13.5 — these are the two genuine owner decisions this reconciliation exposes.
+
+### 13.4 The dependency gap, closed
+
+`frontend/server/investment/portfolioValuationSources.ts` (new) supplies the route's two ports:
+
+| Port | Source | Reuse |
+|---|---|---|
+| `listPortfolios` | `IpcUserPortfolioPort.listPortfolios` over D03 v2 | narrowed to `{portfolioId, lastUpdated, revision}` so it cannot become a second summary source |
+| `readPortfolio` | `createPortfolioViewProvider()` | `G2PortfolioView` → `ValuationHoldingInput`, values copied verbatim |
+| governed rung | `resolveHoldingIdentities()` → `listingId` → `listingParts().exchange` | rung 1 derives from the **governed roster**, never from the stored row |
+
+Mounted in `executive-transport.ts` alongside the existing owner precondition. A real request now
+returns `200` with rows; before, it returned `503 PORTFOLIO_SOURCE_UNAVAILABLE`. Both states are
+asserted — the `503` is kept as a **negative control** proving the wiring is what changed the
+outcome, not a test stub.
+
+**A finding from wiring rung 1 honestly.** The resolver narrows candidates by the observation's
+own venue before choosing a listing. A BSE row against a roster holding only an NSE listing is
+`AMBIGUOUS_LISTING`, not a resolved NSE listing — so rung 1 and rung 2 can never be made to
+disagree about venue. That is a stronger guarantee than the design assumed, and it is now tested
+(both rows of a two-venue portfolio get their own segment).
+
+### 13.5 Open owner decisions
+
+**`DUV-14` — which surface is the product?**
+
+| Option | Evidence for | Evidence against |
+|---|---|---|
+| (a) Increment 1 becomes THE valuation screen; W-30 retired | superset ladder, spend counters, `DUV-3` spend posture, weights deferred on purpose | W-30 is shipped, on `main`, and wired into two working screens; retiring it touches `PersonalPortfolio` and `BrokerImportCommit` |
+| (b) W-30 stays; Increment 1 stays a portfolio-screen feature | least risk, no shipped surface changes | two screens over one engine, with different weight and exchange stories |
+| (c) Keep both, explicit scopes (W-30 = post-import confirmation; Increment 1 = daily portfolio view) | matches how each is actually mounted today | the overlap will keep inviting divergence |
+
+**Recommendation: (c)**, because it describes what the code already does, and it defers (a)/(b)
+until `DUV-12` is decided. **Not implemented** — no W-30 file was changed.
+
+**`DUV-15` — one spend posture for a read that can spend?**
+
+W-30's route is `GET` and its panel fetches **on mount**; Increment 1's is `POST` and requires an
+explicit press, *because* the call can dispatch vendor quotes (`DUV-3`). Both statements are
+verified in code. This reconciliation does not change either. Whether W-30's mount-time `GET`
+should become an explicit action is a spend-posture decision affecting a shipped surface, and it
+needs owner input rather than a unilateral change.
+
+### 13.6 What this pass did NOT resolve
+
+`DUV-12` (weights), `DUV-13`, `Q1` (35-vs-37) and `Q3` remain **open and explicitly documented**.
+Nothing in the wiring supplies evidence that resolves them. In particular the new end-to-end test
+asserts that weights are **absent from the wire** — the deferred field stays deferred.
 

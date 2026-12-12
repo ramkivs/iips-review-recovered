@@ -844,6 +844,11 @@ const server = http.createServer(async (req, res) => {
       try {
         const valuation = await import('./investment/portfolioValuationTransport');
         const owner = await import('./user-portfolio/ownerContextFromBinding');
+        const wiring = await import('./investment/portfolioValuationSources');
+        // The route's two portfolio dependencies are supplied from the SAME infrastructure every other
+        // portfolio read uses: the D03 v2 IPC list and `createPortfolioViewProvider`. Without them the
+        // route would answer 503 PORTFOLIO_SOURCE_UNAVAILABLE and be mounted but inert.
+        const sources = wiring.createPortfolioValuationSources();
         await valuation.handlePortfolioValuationRequest(req, res, {
           env: process.env,
           // The SAME server-owned binding precondition the existing portfolio readers use.
@@ -852,6 +857,8 @@ const server = http.createServer(async (req, res) => {
             owner.isOwnerContextEstablished(
               owner.ownerContextFromBinding(owner.readBindingPrecondition(process.env), process.env),
             ),
+          listPortfolios: sources.listPortfolios,
+          readPortfolio: sources.readPortfolio,
         });
       } catch {
         if (!res.headersSent && !res.destroyed) {

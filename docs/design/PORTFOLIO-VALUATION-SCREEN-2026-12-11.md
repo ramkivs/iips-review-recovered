@@ -20,6 +20,7 @@
 | **R5** | 2026-12-11 | Splits A19 's B9 into **B9a** (no fabricated per-identity success — a batch failure may not be back-filled from a prior read or from `stored.currentPrice`), **B9b** (no cross-batch contamination — a failed batch leaves no state that alters the next), and **B9c** (failure not sticky across reads). No other change. |
 | **R6** | 2026-12-11 | Adds **§8.4.5** specifying how B9b and B9c are tested: freeze the clock, the `rng` jitter source and id minting; compare the canonical response **and** observable state (cache contents, coalescer `pendingCount`). Confirms from source that `DhanRequestCoalescer` deletes its key in `.finally()` and that `withBoundedRetry` caches nothing on failure — both now **asserted, not assumed**. Renumbers the throttling subsection to §8.4.6. |
 | **R7** | 2026-12-11 | Completes the B9b/B9c test specification: each run gets **independently constructed** clock/rng/id-minter instances from the same seed (a shared stateful generator would differ despite equivalent behaviour); B9b is defined as comparing **the subsequent read after a failed batch** against the same read in a clean control run; `pendingCount` is asserted with no concurrent request in flight; and dispatch is proven from IPD's W24 ring via `WORK_START` vs `WORK_JOIN` vs `CACHE_HIT`, since `pendingCount === 0` cannot distinguish a join from a fresh execution. |
+| **R9** | 2026-12-12 | **Corrects §0's premise.** Documents that `main` now carries a *second*, independent portfolio-valuation composition (W-30: `GET /api/user-portfolios/:id/valuation`, mounted on Personal Portfolio and Broker Import) which landed after design acceptance and which this document never described. Adds the side-by-side comparison and points reconciliation at the increment plan §13. No design decision in this document is changed by it; the two open questions it exposes (weights, spend posture) are recorded as `DUV-14`/`DUV-15` there rather than decided here. |
 | **R8** | 2026-12-11 | **Corrects the instrumentation claim.** R7 said `WORK_START` proves dispatch; it proves only work-item creation — a work item can be created and blocked at the limiter. The ladder is now explicit: `ATTEMPT_START` proves an attempt was *initiated* (emitted only on cache miss, immediately before `orchestrator.refresh`), but the limiter is consulted *inside* `refresh`, so only `ATTEMPT_START` + a non-rate-limited `ATTEMPT_END` establishes vendor transport. `WORK_JOIN` is read as coalescer joining only. `CACHE_HIT` is accepted only with a genuine prior success and its provenance. Adds the **ring-retention precondition** — the ring is bounded and evicting, so silence is not proof; `evictedCount`, `resetCount`, `nextSequence` and id-based correlation must be checked, and an inconclusive observation fails as inconclusive. |
 
 **What R2 does not do:** it does not resolve contradictory evidence. Where two records disagree, both are carried and marked (see §8.6 and §13).
@@ -32,7 +33,20 @@ This document is a **proposal**. Every place where it would need to change a gov
 
 ## 0. The one-sentence finding
 
-IRR already contains a complete, honest valuation engine and a complete quote-consumption boundary, but **no route and no screen connect them to a portfolio**; the work is composition and presentation, plus four small honesty-critical joins (exchange, sector, cost basis, revision binding) — and the only part that cannot be solved inside IRR at all is vendor-call batching, which lives in IPD.
+IRR already contains a complete, honest valuation engine and a complete quote-consumption boundary; the work is composition and presentation, plus four small honesty-critical joins (exchange, sector, cost basis, revision binding) — and the only part that cannot be solved inside IRR at all is vendor-call batching, which lives in IPD.
+
+> **CORRECTION (R9, 2026-12-12).** As first issued this section said IRR had "**no route and no screen** connect them to a portfolio". That was true when written (design acceptance `26e660d7`, 2026-12-11) and is **no longer true of `main`**. Two compositions now exist and they must not be confused:
+>
+> | | **W-30 Sourced Valuation** (on `main`) | **Portfolio Valuation Increment 1** (branch `arena/89059f91-…`) |
+> |---|---|---|
+> | Origin | `a095e44f`, refined by PR #750 (`9fc4840c`) | `55de2a90` … `aaa8ca42`, merged up to `main` at `4b4de886` |
+> | Route | `GET /api/user-portfolios/:portfolioId/valuation` | `POST /api/investment/valuation` |
+> | Screen | `W30SourcedValuation` on Personal Portfolio + Broker Import commit | `PortfolioValuationPanel` on `/user-portfolios/:portfolioId` |
+> | Weights | emits `storedWeightPercentage` | **absent** (`NOT_EMITTED_DUV_12_UNDECIDED`) |
+> | Spend posture | `GET`, fetched on mount | `POST`, only on an explicit operator press (`DUV-3`) |
+> | Exchange ladder | stored row only | governed → stored row → unresolved (`DUV-2`) |
+>
+> Both call the same `measurePositionValuation`; `positionValuation.ts` is byte-identical on both (`d8fbe784…38aec63`). Reconciling them — one coherent experience, one selection mechanism, one spend posture — is tracked in the increment plan §13, not decided here. This document remains the design of record for the **Increment 1** screen; it never described W-30 and does not endorse it.
 
 ---
 
