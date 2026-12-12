@@ -1,0 +1,159 @@
+{
+  "workItem": "W11-EV-OBSERVATION-EIH-FY2025",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "EIH-IAR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "EIH Limited Integrated Annual Report 2025-26",
+    "publisher": "EIH Limited",
+    "publishedAt": "2026-05-26",
+    "retrievedAt": "2026-12-12",
+    "archivePath": "evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2025-26_ANNUAL_REPORT.pdf",
+    "sha256": "92584e2c8001c65e4abdda6b047862b733502599f201ad204254c2d59082d06c",
+    "bytes": 12445675,
+    "locator": "Consolidated BS/P&L p.156; Note 30 revenue p.179; Directors Report consolidated highlights p.45; MD&A p.55; operating metrics p.5"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "identity": {
+    "lei": "3358004YVEN5OJGKKS69",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/EIH-3358004YVEN5OJGKKS69.json",
+    "gleifRegisteredAs": "L55101WB1949PLC017981",
+    "filingCin": "L55101WB1949PLC017981",
+    "filingCinPage": 1,
+    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.1 of the filing consumed by this record"
+  },
+  "perimeter": {
+    "allRatiosConsolidated": true,
+    "ebitdaMargin": "CONSOLIDATED 11,898.66 / 31,057.43 (p.156 face + p.45 consolidated highlights)",
+    "standaloneTrap": "p.55 prints Rs. 10,644 Million EBITDA under \"Standalone Financial Performance Highlights\". It is NOT used. Mixing it with the consolidated denominator would understate the margin by 5.3 points.",
+    "occupancyRevparScope": "OWNED HOTELS, footnoted \"# Owned hotels\" on p.5 — not group-wide"
+  },
+  "extractions": [
+    {
+      "extractionId": "EIH-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 76.8,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "EIH-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 17390,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "EIH-03-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 38.3117984971712,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "EIH-04-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": -0.7849270422047525,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "EIH-05-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 16.01040329421977,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "EIH-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-EIH-FY2025 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "d2ce15bf7d5cccaa3dea25e326b1c64eabe0d88505d11f0755226bb6b19da0bc",
+      "extractionSetDigest": "5d49b8751ae029ce604702f05ce8fad8d740ae92666b3db719b7b921ca1efbc3",
+      "recordDigest": "4fea2dcfe10996cf437ea50899f97398d3eaf14ca3c528476be5a6c906e9d948",
+      "provenanceDigest": "38073cc8ee555906cab9ef4c261d68015d9c2f084cbafde5426ef2934c084fea",
+      "extractions": 5,
+      "derived": 3,
+      "direct": 2,
+      "quotesVerified": 5,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 90,
+      "growth": 0,
+      "profitability": 90,
+      "earningsQuality": 0,
+      "capitalRisk": 90
+    },
+    "composite": 85.3,
+    "notApplicable": [
+      "growth",
+      "earnings-quality"
+    ],
+    "verdict": "Strong Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 5,
+      "required": 8,
+      "ratio": 0.625,
+      "missingFields": [
+        "revparGrowth",
+        "gopMargin",
+        "feeMix"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "netCash": {
+      "marker": "NET_CASH_POSITION",
+      "grossDebt": 51.28,
+      "netDebt": -933.958,
+      "cashAndBalances": 1831.19,
+      "netDebtToEbitda": -0.7849270422047525,
+      "leaseLiabilitiesIncluded": false,
+      "leaseLiabilities": 2785.27,
+      "currency": "INR crore",
+      "note": "Net debt is negative: cash and bank balances exceed total borrowings. A negative net-debt/EBITDA is a financial condition, not a missing measurement. Gross debt excludes lease liabilities; including them makes gross debt 2,836.55 crore and the ratio +0.816x."
+    },
+    "inputDigest": "1e301fea66c2bf2bfa023f6d39d3b2b2f08e8bed418c454e9c42dd0a9c221359"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "1147983c3cba028f15bc4d93bbd12cc3e63eed18b400c8994767467f10484f98"
+}

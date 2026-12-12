@@ -278,13 +278,11 @@ const sealed = sealObservation(
   {
     recordId: 'LEMON-TREE-FY2026-OBSERVATION-01',
     issuer: {
-      /* NO LEI ON FILE. The annual report prints a CIN (L74899HR1992PLC140546), not an LEI, and the
-       * repository's own missing-observation-ledger records this issuer as `lei: null` and
-       * `identityVerified: false`. The validator requires a 20-character LEI-shaped identifier and there is
-       * no alternate identity path, so this field is left empty: the record seals and audits, and
-       * `validateObservation` refuses it with LEI_SHAPE_INVALID. That refusal is the honest outcome — an
-       * identity we cannot evidence is exactly what the validator exists to stop. */
-      lei: '',
+      /* LEI NOW EVIDENCED. GLEIF Golden Copy record 335800QFBWIUBBCRJN72 is archived with a verified
+       * digest, and its `registeredAs` CIN L74899HR1992PLC140546 is the CIN printed on p.4 of this very
+       * filing. That is the same link W11-DJ-IDENTITY-04 established for IHCL: the LEI binds to the CIN,
+       * and the CIN binds to the document consumed here. */
+      lei: '335800QFBWIUBBCRJN72',
       issuerId: 'IN-LEMON-TREE-HOTELS-LIMITED',
       legalName: 'Lemon Tree Hotels Limited',
       sector: 'Hospitality',
@@ -300,7 +298,7 @@ const sealed = sealObservation(
       reportingCurrency: 'INR',
       identitySourceRef: { kind: 'FILING', ref: DOC_ID },
       identityVerifiedAt: '2026-12-12',
-      identityVerifiedBy: 'W11-EV — annual report cover and consolidated financial statements; LEI NOT established for this issuer and deliberately left empty rather than guessed',
+      identityVerifiedBy: 'W11-EV — GLEIF Golden Copy record 335800QFBWIUBBCRJN72 (registeredAs L74899HR1992PLC140546) matched to the CIN printed on p.4 of this filing; LOU 335800FVH4MOKZS9VH40',
     },
     period: {
       fiscalYear: 'FY2026',
@@ -353,7 +351,15 @@ const artifact = {
     evidenceAgainst: 'p.24: "Over 75% of properties managed or franchised for capital efficiency", under the heading "Asset-light Growth". The report also scopes its operating sections to "41 Owned/Leased Hotels and 31 Managed Hotels".',
     resolution: 'NOT RESOLVED. The observation consumes consolidated figures, so the owned/leased weighting is the one that matches the numbers consumed. A managed/franchised record would use different weights (earningsQuality 0.15 vs 0.05, occupancy 0.15 vs 0.25) and a different composite. Recorded rather than argued.',
   },
-  leiStatus: 'NOT ESTABLISHED — left empty rather than guessed. W11-DJ-IDENTITY-04 verified IHCL\'s LEI via GLEIF; no equivalent record exists for LTHL in this workspace. The validator accepts a non-LEI identifier where no LEI is on file.',
+  identity: {
+    lei: '335800QFBWIUBBCRJN72',
+    leiIso17442Valid: true,
+    source: 'evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json',
+    gleifRegisteredAs: 'L74899HR1992PLC140546',
+    filingCin: 'L74899HR1992PLC140546',
+    filingCinPage: 4,
+    binds: 'GLEIF registeredAs CIN equals the CIN printed on p.4 of the filing consumed by this record',
+  },
   extractions: extractionChecks,
   seal: { sealed: sealed.sealed, findings: sealed.findings, sealBlock: sealed.seal },
   outputs,

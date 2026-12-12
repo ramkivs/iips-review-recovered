@@ -1,0 +1,168 @@
+{
+  "workItem": "W11-EV-OBSERVATION-CHALET-FY2025",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "CHALET-IAR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Chalet Hotels Limited Integrated Annual Report 2025-26",
+    "publisher": "Chalet Hotels Limited",
+    "publishedAt": "2026-05-14",
+    "retrievedAt": "2026-12-12",
+    "archivePath": "evidence/real-issuer/W11-EV-CHALET-INTAKE/ChaletHotelsLimitedAnnualReportFY2026.pdf",
+    "sha256": "aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c",
+    "bytes": 9882998,
+    "locator": "Consolidated BS p.254; consolidated P&L p.255; Note 27 revenue p.303; KPI table p.81 and p.84; value-creation p.17"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "identity": {
+    "lei": "335800Q9XDG5J8BS1M67",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json",
+    "gleifRegisteredAs": "L55101MH1986PLC038538",
+    "filingCin": "L55101MH1986PLC038538",
+    "filingCinPages": [
+      64,
+      254
+    ],
+    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.64 and p.254 of the filing consumed by this record"
+  },
+  "perimeter": {
+    "allRatiosConsolidated": true,
+    "businessModel": "owned — \"transitioning from a pure ownership model to an owner-operator framework\" (p.16). The ledger classifies Chalet as `owned`; the document agrees it is an owner in transition.",
+    "realEstateDistortion": {
+      "setter": "Note 27 (p.303) — \"Sale of residential flats 7,374.89\" for FY2025-26 against NIL in FY2024-25, inside Revenue from operations.",
+      "effect": "Total income grew 60.3% (17,541.22 → 28,124.25) while room income grew only 8.4% (9,626.17 → 11,038.82). ebitdaMargin of 43.7372% is therefore NOT an operating margin: roughly a quarter of the denominator is a one-off real-estate sale that will not recur.",
+      "treatment": "Recorded, not removed. The registered derivation is defined on total revenue, so that is what is used; the distortion is disclosed so no reader mistakes the ratio for hotel-operating profitability."
+    },
+    "netDebtCrossCheck": {
+      "issuerStated": 19206,
+      "issuerStatedPage": 17,
+      "derivedFromBalanceSheet": 20154.45,
+      "difference": 948.45,
+      "note": "The derived figure is used because it reproduces from p.254. The issuer figure is retained here rather than reconciled by assertion — the 948.45 gap is consistent with a netting component the balance sheet presents separately, but that was NOT verified."
+    },
+    "revparPerimeter": "Combined portfolio (business + resorts hotels) as printed at p.81 and p.84. Commercial/rental occupancy at p.78 (88%) is a DIFFERENT asset class and is not this metric."
+  },
+  "extractions": [
+    {
+      "extractionId": "CHALET-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 67.2,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 9226,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DERIVED",
+      "value": 5.103668261562988,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 43.73720188093905,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-05-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": 1.6384719318155951,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-06-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 11.05380863694661,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "CHALET-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-CHALET-FY2025 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "331d66a9ed3650ee1bdfe9af6710c8319f6906ffa8d81fc2509c088bbb4c16ae",
+      "extractionSetDigest": "eb9503d506856f01460c8fb7f6adbc78d66970a3c95579e52fedabedff3ad7c5",
+      "recordDigest": "e87d593977c5b9bbca6e61046347808299cb55df2e67eb9bbd33e847f741b8fa",
+      "provenanceDigest": "deef1e786e96f41a9f4953da353c33fee3072e99da9fdcb513c3ff8b559224ef",
+      "extractions": 6,
+      "derived": 4,
+      "direct": 2,
+      "quotesVerified": 6,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 60,
+      "demandRevpar": 90,
+      "growth": 60,
+      "profitability": 90,
+      "earningsQuality": 0,
+      "capitalRisk": 85.5
+    },
+    "composite": 76.7,
+    "notApplicable": [
+      "earnings-quality"
+    ],
+    "verdict": "Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 6,
+      "required": 8,
+      "ratio": 0.75,
+      "missingFields": [
+        "gopMargin",
+        "feeMix"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "inputDigest": "5a67e1993c8e945232d7ae2daba4209841f7045f3365f4c511f7a24999fc4d0d"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "3687041531ecc7707014159a5c91d458793da9e7ccbf988580c013534d23e317"
+}
