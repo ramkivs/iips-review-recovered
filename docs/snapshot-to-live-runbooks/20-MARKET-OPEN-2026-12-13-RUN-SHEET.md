@@ -17,7 +17,7 @@ market-data budget spent, and `U7` has not been run.
 | **Q3 / U7** — Phase 4 valuation read | A run note **filed by you** (procedure §5) | After a `200` run, same session |
 | **Q1** — 35-vs-37 refusal counts | Already **evidence-reconciled** (`docs/integration/Q1-REFUSAL-COUNT-RECONCILIATION-2026-12-12.md`); Monday's run supplies fresh evidence, not a new reconciliation | Evidence captured; closure is yours |
 | **W-30 `GET` verb** | **Not in scope Monday.** Changing a certified surface is its own decision | Not Monday |
-| **W12 reconciliation** | Needs an **independent W12 reference figure** — not produceable by any IRR script | Blocked on input you must supply |
+| **W12 / W20** | Needs `unknownInE === 0` — **every eligible holding valued on one capture**. See §6c; this is a *coverage* condition, not a reference-figure condition | Only after a full-coverage run, which no run has yet achieved |
 
 **Do not treat "the run went green" as "the item is done".** That distinction is the whole point of
 the `DUV-9` rule this procedure is built around.
@@ -35,8 +35,10 @@ owner-executed read whose result was filed. That single gap blocks or gates four
 2. **Fresh post-merge evidence** — the last measurement predates both the merge and the weights work.
 3. **Q1 fresh evidence** — the reconciliation explains the old counts; Monday gives a new run whose
    counts have no 35/37 ambiguity, because the script now records per-row `quoteErrorCode`.
-4. **The W12 reference figure** — the run's stored-vs-observed comparison is the closest thing to an
-   independent reference the programme can produce without a vendor feed.
+4. **Nothing for W12 as such.** But the same read is the *only* route to the condition that blocks
+   W12's A14 and the W20 gate: `unknownInE === 0` (§6c). If Monday values every eligible holding on
+   one capture, that condition clears as a side effect. If it does not — and no run ever has — W12
+   does not move. Monday is not required to move W12; it is merely the only thing that *could*.
 
 **Explicitly not Monday's purpose:** closing W06, W12, W20 or θM. None of those move on one screen
 read, and §7 below says why.
@@ -262,12 +264,82 @@ the read returns.
 
 ---
 
+## 6c. What actually blocks W12 and W20 — and a corrected earlier claim
+
+An earlier version of this run sheet said W12 needs an "independent reference figure". **That was
+wrong, and this section replaces it.** The blocking condition is a *coverage* condition, verified in
+the gate's own source.
+
+### The gate has one route, and it needs zero unknowns
+
+`frontend/server/investment/w20MonetaryCoverageGate.ts`:
+
+```js
+const unknownInE = eligible.length - valued.length;                         // :242
+const denominatorExact = !malformedValued && unknownInE === 0 && eligible.length > 0;  // :272
+const denominator = denominatorExact ? ... : null;                         // :273
+if (eligible.length > 0 && (!denominatorExact || denominator === null || denominator <= 0))
+  reasons.push('DENOMINATOR_INDETERMINATE');                               // :281
+if (thetaMEstablished === null) reasons.push('THETA_M_UNESTABLISHED');     // :282
+```
+
+**One unvalued eligible row makes `unknownInE > 0`, which makes the denominator null, which blocks
+the gate.** There is no `N/U` upper-bound path in the file at all — so raising θM alone changes
+nothing, and supplying a "reference figure" would change nothing either.
+
+### What that means for each workstream
+
+| Workstream | Blocked by | Can Monday clear it? |
+|---|---|---|
+| **W12 / A14 / W20** | `unknownInE === 0` — **every** eligible holding valued on **one** capture | **Only if the read serves all 65.** Best run to date is 33/65. So: no, not expected. |
+| **θM** | Must be *established* (currently `null`) **and** the gate must be evaluable. Establishing θM at partial coverage would set a threshold no run could ever reach — the recorded advice is *do not adopt a threshold at low n* | **No.** It is an owner methodology decision, and it is meaningless before coverage is complete |
+| **W06** | See §6d — the record contradicts itself | Not applicable |
+
+### The three options, all of which need a decision
+
+There is **no** option that involves no decision. That is the honest position:
+
+1. **Authorise a full-coverage measurement.** Some combination of pacing, cache reuse and/or a
+   revised boundary so all 65 identities are served on one capture. Owner authorisation required
+   because it touches the spending boundary (`DUV-3`). **This is the only route that opens the gate
+   without changing the gate.**
+2. **Authorise the `N/U` bound.** Would need (a) an owner methodology decision permitting a
+   *non-qualified* broker-stored value into a denominator-side bound, and (b) a gate code change,
+   since the path does not exist. Recorded in `W12-CURRENT-STATE` §3.3 as deliberately not assumed.
+3. **Accept the items stay blocked.** Legitimate, provided it is recorded rather than left implied.
+
+Monday's read is the *only* path that could clear option 1 as a side effect. That is the real reason
+it matters beyond Q3 — not a reference figure.
+
+---
+
+## 6d. W06's status contradicts itself in the record
+
+Two records disagree, and an operator reading only one would draw the wrong conclusion:
+
+| Source | Says |
+|---|---|
+| `05-W06-FINAL-CLOSURE-2026-12-01.md:3,13,95` | **COMPLETE / ACCEPTED** — "this final disposition **supersedes** the earlier pending/partial … status" |
+| `05-W06.md:3,10` | **COMPLETE / ACCEPTED** — "no additional measurement is required for W06 closure" |
+| `W12-CURRENT-STATE-2026-12-11.md:225` | **IN PROGRESS / NOT COMPLETE / NOT ACCEPTED** — "best measured run is 33/65; the newest is 28/65" |
+
+The plain reading is that these measure **different scopes**: the 2026-12-01 acceptance covered
+W06's *operational measurement and boundary* on a run where 1 identity was assessable and 65 were
+correctly left unmatched; the 2026-12-11 note is about *coverage of the 65-position population*,
+which W06 never achieved and which it now shares with W12's A14.
+
+**This is not resolved here, and it should not be resolved by an operator at market open.** It is
+recorded so that Monday's run is not mistaken for either "re-opening W06" or "closing W06". Monday
+produces a *new measurement*; what it means for W06's disposition is an owner call.
+
+---
+
 ## 7. What Monday will NOT close, and the honest reason
 
 | Item | Why one read does not close it |
 |---|---|
 | **W06 acceptance** | W06 is a *measurement* workstream with its own accepted closure record; a valuation read is a different workstream. Monday's read does not re-open or close it |
-| **W12 acceptance** | Needs an independent reference figure to reconcile **against**. The read produces *our* numbers, not the reference |
+| **W12 acceptance** | Needs `unknownInE === 0` (all eligible valued on one capture) *plus* θM established and A12/A13 owner acts. A partial read leaves `unknownInE > 0` and the gate closed (§6c). Coverage is the binding constraint, not a missing reference figure |
 | **W20 / θM** | Blocked/`UNESTABLISHED` on inputs the read does not supply |
 | **W-30 `GET` verb** | A certified-surface change requiring its own decision. Deliberately untouched |
 | **DUV-13's precision basis beyond weights** | Pinned for weights; untouched for anything else |
@@ -282,8 +354,10 @@ unchanged.** That is a good outcome and should not be overstated.
 1. **File the Q3 note** (same day, while the spend state is fresh).
 2. **Read the new run's `quoteErrorCode` mix.** With per-row codes now recorded, this run has no
    35/37 ambiguity. If it shows a different refusal profile, that is genuinely new information.
-3. **Obtain the W12 reference figure.** This is the only outstanding item no amount of IRR execution
-   can produce, and it is what stops W12 from being reconciled.
+3. **Decide the W12/W20 route** (owner) — see §6c. Three options, each with a cost: authorise a
+   full-coverage measurement (spend/pacing/boundary decision), authorise the `N/U` bound (gate code
+   change + methodology decision), or accept the items stay blocked. There is no fourth option that
+   involves no decision.
 4. **Decide the W-30 verb** separately, if you want it changed at all. It is not urgent; it is
    recorded so it is not forgotten.
 
