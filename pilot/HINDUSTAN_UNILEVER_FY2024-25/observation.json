@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "observation_status": "VERIFIED_CONSOLIDATED_ANNUAL",
+  "finalized_at_utc": "2026-12-13T13:22:48Z",
+  "issuer_key": "HINDUSTAN_UNILEVER",
+  "legal_name": "Hindustan Unilever Limited",
+  "cin": "L15140MH1933PLC002030",
+  "nse_symbol": "HINDUNILVR",
+  "bse_scrip_code": "500696",
+  "isin": "INE030A01027",
+  "fiscal_year": "FY2024-25",
+  "period_start": "2024-04-01",
+  "period_end": "2025-03-31",
+  "statement_scope": "CONSOLIDATED",
+  "accounting_standard": "IND_AS",
+  "currency": "INR",
+  "units": "INR_CRORES",
+  "sign_off_date": "2025-04-24",
+  "brand_loyalty_score": null,
+  "brand_loyalty_status": "NOT_APPLICABLE_OR_UNREPORTED_IN_STATUTORY_FILING",
+  "consolidated_pnl": {
+    "revenue_from_operations": 63121,
+    "other_income": 1017,
+    "total_income": 64138,
+    "total_expenses": 50020,
+    "profit_before_exceptional_items_share_of_investee_and_tax": 14118,
+    "share_of_loss_of_equity_accounted_investee_net_of_tax": -8,
+    "profit_before_exceptional_items_and_tax": 14110,
+    "exceptional_items_net": 305,
+    "profit_before_tax": 14415,
+    "tax_expense_current": -3620,
+    "tax_expense_deferred": -124,
+    "tax_expense_total": -3744,
+    "profit_for_the_year": 10671,
+    "profit_attributable_to_owners": 10649,
+    "profit_attributable_to_non_controlling_interests": 22,
+    "other_comprehensive_income": -19,
+    "total_comprehensive_income": 10652,
+    "basic_eps_inr": 45.32,
+    "diluted_eps_inr": 45.32
+  },
+  "consolidated_balance_sheet": {
+    "as_at_date": "2025-03-31",
+    "non_current_assets": 57829,
+    "current_assets": 22051,
+    "cash_and_cash_equivalents": 6071,
+    "total_assets": 79880,
+    "equity_share_capital": 235,
+    "other_equity": 49167,
+    "non_controlling_interests": 207,
+    "total_equity": 49609,
+    "non_current_liabilities": 13734,
+    "current_liabilities": 16537,
+    "total_equity_and_liabilities": 79880
+  },
+  "consolidated_cash_flow": {
+    "net_cash_flows_operating_activities": 11886,
+    "net_cash_flows_financing_activities": -13101,
+    "net_increase_in_cash_and_cash_equivalents": 5258,
+    "cash_and_cash_equivalents_beginning": 812,
+    "cash_and_cash_equivalents_ending": 6070
+  },
+  "page_citations": {
+    "consolidated_balance_sheet_pdf_pages": [
+      368,
+      369
+    ],
+    "consolidated_balance_sheet_report_pages": [
+      366,
+      367
+    ],
+    "consolidated_pnl_pdf_pages": [
+      370,
+      371
+    ],
+    "consolidated_pnl_report_pages": [
+      368,
+      369
+    ],
+    "consolidated_changes_in_equity_pdf_pages": [
+      372,
+      373
+    ],
+    "consolidated_changes_in_equity_report_pages": [
+      370,
+      371
+    ],
+    "consolidated_cash_flow_pdf_pages": [
+      374,
+      375
+    ],
+    "consolidated_cash_flow_report_pages": [
+      372,
+      373
+    ]
+  },
+  "provenance": {
+    "document_type": "ANNUAL_REPORT",
+    "source_label": "HUL company website (hul.co.in)",
+    "filename": "hul-integrated-annual-report-2024-25.pdf",
+    "local_path": "G:\\W05_Filings\\consumer_e04\\docs\\HINDUSTAN_UNILEVER\\FY2024-25\\ANNUAL_REPORT\\hul-integrated-annual-report-2024-25.pdf",
+    "byte_length": 30391874,
+    "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+    "publication_date": "2025-05-29"
+  }
+}

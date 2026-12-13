@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "issuer_key": "HINDUSTAN_UNILEVER",
+  "legal_name": "Hindustan Unilever Limited",
+  "cin": "L15140MH1933PLC002030",
+  "nse_symbol": "HINDUNILVR",
+  "bse_scrip_code": "500696",
+  "isin": "INE030A01027",
+  "fiscal_year": "FY2024-25",
+  "period_start": "2024-04-01",
+  "period_end": "2025-03-31",
+  "statement_scope": "CONSOLIDATED",
+  "document_type": "ANNUAL_REPORT",
+  "publication_date": "2025-05-29",
+  "source_pdf": {
+    "local_path": "G:\\W05_Filings\\consumer_e04\\docs\\HINDUSTAN_UNILEVER\\FY2024-25\\ANNUAL_REPORT\\hul-integrated-annual-report-2024-25.pdf",
+    "filename": "hul-integrated-annual-report-2024-25.pdf",
+    "byte_length": 30391874,
+    "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+    "total_pdf_pages": 468
+  },
+  "primary_statements": {
+    "consolidated_balance_sheet": {
+      "pdf_pages": [
+        368,
+        369
+      ],
+      "report_pages": [
+        366,
+        367
+      ],
+      "currency_unit": "INR_CRORES"
+    },
+    "consolidated_pnl": {
+      "pdf_pages": [
+        370,
+        371
+      ],
+      "report_pages": [
+        368,
+        369
+      ],
+      "currency_unit": "INR_CRORES"
+    },
+    "consolidated_statement_of_changes_in_equity": {
+      "pdf_pages": [
+        372,
+        373
+      ],
+      "report_pages": [
+        370,
+        371
+      ],
+      "currency_unit": "INR_CRORES"
+    },
+    "consolidated_cash_flow": {
+      "pdf_pages": [
+        374,
+        375
+      ],
+      "report_pages": [
+        372,
+        373
+      ],
+      "currency_unit": "INR_CRORES"
+    }
+  },
+  "candidate_pages": {
+    "consolidated_balance_sheet": [
+      {
+        "pdf_page": 358,
+        "snippet": "Independent Auditor’s Report To the Members of Hindustan Unilever Limited REPORT ON THE AUDIT OF THE CONSOLIDATED FINANCIAL STATEMENTS Opinion 1. We have audited the accompanying consolidated financial statements of Hind"
+      },
+      {
+        "pdf_page": 368,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated) Consolidated Balance Sheet as at 31st March, 2025 Particulars Note As at 31st March, 2025 As at 31st March, 2024 ASSETS Non-current assets Property, plant and equipment "
+      },
+      {
+        "pdf_page": 375,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated) Year ended 31st March, 2025 Year ended 31st March, 2024 C CASH FLOWS FROM FINANCING ACTIVITIES: Dividends paid (12,473) (9,416) Repayment of amount taken for short term "
+      },
+      {
+        "pdf_page": 380,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 the preparation of consolidated fina"
+      },
+      {
+        "pdf_page": 417,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) (d) Offsetting financial instruments Financial assets and financial liabilities are offset and the net amount is report"
+      },
+      {
+        "pdf_page": 425,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) trust. Pension (Management Pension and Officer’s Pension) is managed through a Holding Company administered trust and i"
+      },
+      {
+        "pdf_page": 426,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 Retirement Benefit Plans Other Post-"
+      },
+      {
+        "pdf_page": 430,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 D. Assets The fair value of plan ass"
+      },
+      {
+        "pdf_page": 433,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Equity Settled Share Based Payments In the year 2024, the Holding Company announced “HUL PSP” scheme 2024. Under this s"
+      }
+    ],
+    "consolidated_pnl": [
+      {
+        "pdf_page": 358,
+        "snippet": "Independent Auditor’s Report To the Members of Hindustan Unilever Limited REPORT ON THE AUDIT OF THE CONSOLIDATED FINANCIAL STATEMENTS Opinion 1. We have audited the accompanying consolidated financial statements of Hind"
+      },
+      {
+        "pdf_page": 370,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated) Particulars Note Year ended 31st March, 2025 Year ended 31st March, 2024 INCOME Revenue from operations 27 63,121 61,896 Other income 28 1,017 811 TOTAL INCOME 64,138 62"
+      },
+      {
+        "pdf_page": 379,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) NOTE 2 BASIS OF PREPARATION, MEASUREMENT AND MATERIAL ACCOUNTING POLICIES 2.1 Basis of preparation and measurement (a) "
+      },
+      {
+        "pdf_page": 380,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 the preparation of consolidated fina"
+      },
+      {
+        "pdf_page": 382,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 NOTE 3 PROPERTY, PLANT AND EQUIPMENT"
+      },
+      {
+        "pdf_page": 388,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 Asset/cash generating unit whose car"
+      },
+      {
+        "pdf_page": 392,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 NOTE 9 INCOME TAXES Income tax expen"
+      },
+      {
+        "pdf_page": 395,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) NOTE 10 OTHER NON-CURRENT ASSETS As at 31st March, 2025 As at 31st March, 2024 Capital advances 56 87 Advances other th"
+      },
+      {
+        "pdf_page": 402,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 (h) Retirement Benefit Scheme Reserv"
+      },
+      {
+        "pdf_page": 411,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) NOTE 31 CHANGES IN INVENTORIES OF FINISHED GOODS, WORK-IN-PROGRESS AND STOCK-IN-TRADE Refer note 11 for accounting poli"
+      },
+      {
+        "pdf_page": 412,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 Termination benefits Termination ben"
+      },
+      {
+        "pdf_page": 414,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 NOTE 36 EXCEPTIONAL ITEMS (NET) An i"
+      },
+      {
+        "pdf_page": 415,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) NOTE 39 FINANCIAL INSTRUMENTS I Financial Assets: (a) Initial recognition and measurement Financial assets, except for "
+      },
+      {
+        "pdf_page": 416,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 (c) Derecognition The Group derecogn"
+      },
+      {
+        "pdf_page": 417,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) (d) Offsetting financial instruments Financial assets and financial liabilities are offset and the net amount is report"
+      },
+      {
+        "pdf_page": 420,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 Reconciliation of Level 3 fair value"
+      },
+      {
+        "pdf_page": 423,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) 1. Currency Risk Potential Impact Of Risk Management Policy Sensitivity To Risk The Group is exposed to foreign currenc"
+      },
+      {
+        "pdf_page": 424,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 3. Other Price Risk (Commodity Risk)"
+      },
+      {
+        "pdf_page": 429,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) C. Consolidated Statement of Profit and Loss The charge to the Consolidated Statement of Profit and Loss comprises: Ret"
+      },
+      {
+        "pdf_page": 433,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Equity Settled Share Based Payments In the year 2024, the Holding Company announced “HUL PSP” scheme 2024. Under this s"
+      },
+      {
+        "pdf_page": 434,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) Notes to the consolidated financial statements for the year ended 31st March, 2025 NOTE 43 BUSINESS COMBINATION As per "
+      },
+      {
+        "pdf_page": 435,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated)(All amounts in ₹ crores, unless otherwise stated) As part of the ‘Merger Order’ from NCLT vide order dated 16th January, 2024, the consideration to each equity sharehold"
+      }
+    ],
+    "consolidated_cash_flow": [
+      {
+        "pdf_page": 374,
+        "snippet": "(All amounts in ₹ crores, unless otherwise stated) Consolidated Statement of Cash Flows for the year ended 31st March, 2025 Year ended 31st March, 2025 Year ended 31st March, 2024 A CASH FLOWS FROM OPERATING ACTIVITIES: "
+      }
+    ]
+  }
+}
