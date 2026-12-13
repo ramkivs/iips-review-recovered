@@ -438,6 +438,13 @@ the freeze itself requires explicit authorisation because it touches
 
 ## 9. Option 1 executed: digest scope decoupled; `E-06` frozen and entered (2026-12-12)
 
+> **Superseded in part — see §10.** The digests quoted throughout §9 (`bf5a8300…` gate, `14b30c14…` waiver,
+> `1171d372…` dataset) are the state **as published at that moment**, and §9 is preserved as written rather
+> than rewritten. The enforcement remediation in §10 changed specification content and therefore re-signed
+> the chain to **`1c4d3be5…` / `f3e9c9cc…` / `9c8d3610…`**. Every observation, floor, band-family count and
+> audit figure in §9 is unchanged and still current. Read §9 for how entry was established; read §10 for the
+> digests that are live now.
+
 Baseline `d0f42cf0`. Calibration `3.0.0`.
 
 ### 9.1 The blocker, and the fix chosen

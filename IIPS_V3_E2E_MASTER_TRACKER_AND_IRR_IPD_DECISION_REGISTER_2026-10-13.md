@@ -28721,9 +28721,11 @@ the specification only and excludes the eight live-evaluation fields computed fr
 floor or threshold moved. The predecessor is archived at
 `verification-gate-rev1-ee15b76e.json` and still reproduces `ee15b76e…`. In the same publication
 `sector.hospitality` (`E-06`) was frozen at
-`datasetDigest 1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1` and **entered** under
-Revision-2 waiver `14b30c14…`; `sector.consumer` and `sector.healthcare` remain unentered, and nothing
-is certified, registered, qualified or released.
+`datasetDigest 9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da` and **entered** under
+Revision-2 waiver `f3e9c9cc…`; `sector.consumer` and `sector.healthcare` remain unentered, and nothing
+is certified, registered, qualified or released. *(All three digests were re-signed by the enforcement
+remediation recorded at the end of this register: gate `bf5a8300…` → `1c4d3be5…`, waiver `14b30c14…` →
+`f3e9c9cc…`, dataset `1171d372…` → `9c8d3610…`. Specification content changed; no observation did.)*
 
 **`W11-EV` enforcement remediation + GRA reconciliation (2026-12-12).** Three defects were corrected.
 

@@ -368,7 +368,7 @@ reproduces `ee15b76e…`, so every historical gate run and audit digest remains 
 (`f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec`):
 
 - 12 distinct `(issuer, periodEnd)` observations, frozen at
-  `datasetDigest 1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1`
+  `datasetDigest 9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da`
 - genuine `NOT_APPLICABLE` = 2 (Chalet `feeMix`, p.324 / p.203)
 - `HM-008` `gopMargin` = **`MISSING` on all 12**, waived from the 8/8 band-family floor
 - independent audit 4/12 = 33.3 % at 100 % agreement
