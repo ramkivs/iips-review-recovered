@@ -4,7 +4,7 @@
  * The IPD-owned artifact is `evidence/dhan-p7/qualification-manifest.json` at the
  * immutable commit `371bf3bd4bb3eba49bbf6ae614d3edaaa04793ed` (pipeline `325266d...`),
  * SHA-256 `69a918f78791114e8fb036ddfd2a2005facdddf785a7496bc28f541fd4964769`.
- * This module reuses the same validation as `scripts/w28_verify_manifest.py` and
+ * This module verifies the artifact digest and registry shape/counts, and
  * exposes the qualified registry as a `RegistrySnapshot` for `coverageMeasurement.ts`.
  *
  * It does NOT regenerate W-27, does not call vendors, and does not open an IPD DB.
@@ -19,17 +19,32 @@ export const W28_EXPECTED_MANIFEST_COMMIT = '371bf3bd4bb3eba49bbf6ae614d3edaaa04
 export const W28_EXPECTED_MANIFEST_COMMITTED_AT = '2026-11-15T15:24:03Z';
 export const W28_EXPECTED_PIPELINE_COMMIT = '325266d684f857a377d55b147e7306e02c7a495a';
 
-// Manifest shape (subset validated)
-interface ManifestJson {
-  manifestCommit?: string;
-  pipelineCommit?: string;
-  generatedAt?: string;
-  counts?: Record<string, number>;
-  registry: string[]; // qualified: companyId|exchangeSegment|securityId
-  // Optional when available: proposed, p04Universe, providerUniverse
-  proposed?: string[];
-  p04Universe?: string[];
-  providerUniverse?: string[];
+/** Validate shape and counts only. This is NOT an authenticity check: callers must
+ * verify the immutable artifact digest before relying on the returned entries. */
+export function validateManifestRegistry(json: unknown): { entries: Set<string>; counts: Record<string, number>; generatedAt: string } {
+  if (json === null || typeof json !== 'object' || Array.isArray(json)) throw new Error('Invalid manifest');
+  const doc = json as Record<string, unknown>;
+  if (doc.pipelineCommit !== W28_EXPECTED_PIPELINE_COMMIT) throw new Error('Manifest pipelineCommit mismatch');
+  if (doc.manifestCommit !== undefined && doc.manifestCommit !== W28_EXPECTED_MANIFEST_COMMIT) throw new Error('Manifest manifestCommit mismatch');
+  if (!Array.isArray(doc.registryEntries)) throw new Error('Manifest registryEntries missing or invalid');
+  const totals = doc.totals as Record<string, unknown> | null | undefined;
+  const dispositions = doc.countsByDisposition as Record<string, unknown> | null | undefined;
+  const expected = 4680;
+  if (!totals || !dispositions || totals.qualified !== expected || totals.registrySize !== expected || dispositions.QUALIFIED !== expected || doc.registryEntries.length !== expected) {
+    throw new Error('Manifest qualified counts do not match the pinned artifact');
+  }
+  if (typeof doc.generatedAtUtc !== 'string' || !Number.isFinite(Date.parse(doc.generatedAtUtc))) throw new Error('Invalid manifest generatedAtUtc');
+  const entries = new Set<string>();
+  for (const entry of doc.registryEntries) {
+    if (typeof entry !== 'string') throw new Error('Invalid registry entry');
+    const parts = entry.split('|');
+    if (parts.length !== 3 || !parts[0] || !/^(?:NSE_EQ|BSE_EQ)$/.test(parts[1]) || !/^ISIN:[A-Z0-9]{12}:[A-Z0-9]+$/.test(parts[2])) {
+      throw new Error('Invalid registry entry');
+    }
+    if (entries.has(entry)) throw new Error('Duplicate registry entry');
+    entries.add(entry);
+  }
+  return { entries, counts: { qualified: expected }, generatedAt: doc.generatedAtUtc };
 }
 
 export interface LoadedRegistrySnapshot extends RegistrySnapshot {
@@ -47,67 +62,27 @@ export function loadRegistrySnapshotFromFile(path: string): LoadedRegistrySnapsh
 }
 
 export function loadRegistrySnapshotFromBytes(bytes: Buffer | Uint8Array | string): LoadedRegistrySnapshot {
-  const raw = typeof bytes === 'string' ? bytes : Buffer.from(bytes).toString('utf8');
-  const sha256 = createHash('sha256').update(Buffer.from(raw, 'utf8')).digest('hex');
+  const rawBytes = typeof bytes === 'string' ? Buffer.from(bytes, 'utf8') : Buffer.from(bytes);
+  const sha256 = createHash('sha256').update(rawBytes).digest('hex');
   if (sha256 !== W28_EXPECTED_MANIFEST_SHA256) {
     throw new Error(
       `Manifest SHA-256 mismatch: expected ${W28_EXPECTED_MANIFEST_SHA256}, got ${sha256}. ` +
         `The manifest must be the exact immutable artifact at ${W28_EXPECTED_MANIFEST_COMMIT}.`,
     );
   }
-  const json = JSON.parse(raw) as ManifestJson;
-
-  // Validate pipeline identity
-  if (json.pipelineCommit !== W28_EXPECTED_PIPELINE_COMMIT) {
-    throw new Error(`Manifest pipelineCommit mismatch: expected ${W28_EXPECTED_PIPELINE_COMMIT}, got ${json.pipelineCommit}`);
-  }
-  // Manifest commit should match when present
-  if (json.manifestCommit && json.manifestCommit !== W28_EXPECTED_MANIFEST_COMMIT) {
-    throw new Error(`Manifest manifestCommit mismatch: expected ${W28_EXPECTED_MANIFEST_COMMIT}, got ${json.manifestCommit}`);
-  }
-
-  // Validate qualified registry structure: each entry is companyId|exchangeSegment|securityId where securityId = ISIN:isin:series
-  const qualifiedRegistry = new Set<string>();
-  for (const entry of json.registry ?? []) {
-    if (typeof entry !== 'string' || entry.split('|').length !== 3) {
-      throw new Error(`Invalid registry entry (expected companyId|exchangeSegment|securityId): ${entry}`);
-    }
-    const [, exchangeSegment, securityId] = entry.split('|');
-    if (!/^NSE_EQ|BSE_EQ|BSE_A|BSE_B$/.test(exchangeSegment)) {
-      throw new Error(`Invalid exchangeSegment in registry entry: ${entry}`);
-    }
-    if (!/^ISIN:[A-Z0-9]{12}:[^:]+$/.test(securityId)) {
-      throw new Error(`Invalid securityId in registry entry: ${entry}`);
-    }
-    qualifiedRegistry.add(entry);
-  }
-
-  // Validate counts when present (from W-27 instrument-master counts, not holdings counts)
-  const counts = json.counts ?? {};
-  const qualifiedFromCounts = counts.qualified;
-  if (typeof qualifiedFromCounts === 'number' && qualifiedFromCounts !== qualifiedRegistry.size) {
-    throw new Error(`Manifest counts.qualified (${qualifiedFromCounts}) != registry length (${qualifiedRegistry.size})`);
-  }
-  // Known 371bf3 qualified: 4680 (NSE:EQ 2390/BSE:A 700/BSE:B 1590) — but we validate via set, not hardcoded splits here.
-  // The verifier `scripts/w28_verify_manifest.py` checks those breakdowns; we check digest+pipeline+shape+count consistency.
-
-  const proposedRegistry = json.proposed ? new Set(json.proposed as string[]) : undefined;
-  const p04Universe = json.p04Universe ? new Set(json.p04Universe as string[]) : undefined;
-  const providerUniverse = json.providerUniverse ? new Set(json.providerUniverse as string[]) : undefined;
+  const json: unknown = JSON.parse(rawBytes.toString('utf8'));
+  const { entries: qualifiedRegistry, counts, generatedAt } = validateManifestRegistry(json);
 
   return {
-    manifestCommit: json.manifestCommit ?? W28_EXPECTED_MANIFEST_COMMIT,
-    pipelineCommit: json.pipelineCommit ?? W28_EXPECTED_PIPELINE_COMMIT,
+    manifestCommit: W28_EXPECTED_MANIFEST_COMMIT,
+    pipelineCommit: W28_EXPECTED_PIPELINE_COMMIT,
     manifestSha256: sha256,
     qualifiedRegistry,
-    proposedRegistry,
-    p04Universe,
-    providerUniverse,
-    registryVersion: `${(json.manifestCommit ?? W28_EXPECTED_MANIFEST_COMMIT).slice(0, 7)}@qualified-${qualifiedRegistry.size}`,
+    registryVersion: `${W28_EXPECTED_MANIFEST_COMMIT.slice(0, 7)}@qualified-${qualifiedRegistry.size}`,
     manifestCommittedAt: W28_EXPECTED_MANIFEST_COMMITTED_AT,
     qualifiedCount: qualifiedRegistry.size,
-    counts: counts as Readonly<Record<string, number>>,
-    generatedAt: (json as unknown as Record<string, unknown>).generatedAt as string ?? null,
+    counts,
+    generatedAt,
   };
 }
 
