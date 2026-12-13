@@ -3,6 +3,13 @@
 **Status: PREPARATION ONLY. This document is not an acceptance claim, and a run of this
 procedure is not acceptance evidence (`DUV-9`).**
 
+> **Running this at market open?** Use the prepared bundle instead of typing commands by hand:
+> `20-MARKET-OPEN-2026-12-13-RUN-SHEET.md` (order of operations and abort rules; the three scripts
+> are in `tools/windows/market-open-2026-12-13/`): `20-...-PREFLIGHT.ps1` (spend-free, repeatable),
+> `20-...-READ.ps1` (the spending read, auto-captures the run note), `20-...-CLOSE.ps1` (spend-free
+> post-run verification). This procedure remains the governing authority for *what* the run means;
+> the bundle only automates *how* it is executed.
+
 This is Unit 7 of the Portfolio Valuation Increment 1 plan
 (`docs/design/PORTFOLIO-VALUATION-INCREMENT-1-PLAN-2026-12-11.md`, §2 Unit 7). It exists so the
 owner can execute a Phase 4 measurement run and file a citable note **without engineer
@@ -33,7 +40,14 @@ Two consequences that are operational, not pedantic:
    A second run "to confirm" confirms nothing and cannot be added to the evidence set. Repeat
    runs are also the pattern most likely to make a later measurement *worse*: the accepted W06
    record already shows the vendor refusing a large share of identities well below IPD's own
-   limiter — the first refusal at contact 29 of 65 (plan §8.1, Q1, still unresolved).
+   limiter — refusals began around contact 29 of 65.
+
+   **Q1 update (2026-12-12).** The 35-vs-37 discrepancy is now **evidence-reconciled** in
+   `docs/integration/Q1-REFUSAL-COUNT-RECONCILIATION-2026-12-12.md`: 35 = rows refused
+   `RATE_LIMITED`; 37 = rows that produced no observation (35 refused + 2 other quote errors);
+   28 = rows served. They are three different counts over the same 65, not competing estimates.
+   Q1 remains **owner-open** pending a fresh run, which this procedure supplies. Do not quote
+   "37 refusals" — no record supports it.
 2. **The 28/65 figure stays what it is.** It is the newest W13 valuation result; the vendor's
    28 served contacts are a separate quantity. Do not merge them, and do not restate either as
    this procedure's result.
@@ -150,8 +164,8 @@ QUALIFIERS (state these verbatim in the note)
 | Tempting claim | Why it is not supported |
 |---|---|
 | "The screen is accepted." | A screen read is not acceptance evidence (`DUV-9`). |
-| "Capacity is proven." | Identities attempted are not a capacity proof, and the 35-vs-37 refusal discrepancy remains unresolved. |
-| "Weights are measured." | `DUV-12` is open. The weights field is **absent**, not stubbed; nothing here measures weights. |
+| "Capacity is proven." | Identities attempted are not a capacity proof. Q1's counts are now explained (35 refused / 37 unserved / 28 served), but explaining a past refusal rate does not measure capacity. |
+| "Weights are accepted." | Weights **are** measured (`DUV-12` decided and merged): the response carries a `weights` block on the `OF_VALUED_SUBTOTAL` basis, 2 dp (`DUV-13`), observed-primary (`DUV-6`). But measuring is not accepting — a screen read is not acceptance evidence (`DUV-9`). |
 | "A second run confirms the first." | Inside 900 s it returns the same `asOf`. It is the same observation, not a new one. |
 | "Read-only, so it was free." | Only the portfolio dimension is read-only. See §0. |
 
