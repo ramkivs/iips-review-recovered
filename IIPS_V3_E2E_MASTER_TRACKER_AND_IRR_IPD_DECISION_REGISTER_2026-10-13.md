@@ -28777,3 +28777,72 @@ preserved and must not be described as merged. See
 **Verification.** `w10-reconciliation-check` PASS · `w11-de-check` **105/105** · `w11-dc-check` **96** ·
 `w11-de-verification-gate` **53/53** · `tsc` 0. Nothing certified, registered, routable or released;
 consumer and healthcare unentered, no evidence acquired. **Next free tracker line: §16.534.**
+
+## 16.534 `W11-EV` merged to `main` — Hospitality E-06 entered in the programme (`PR #753`, `be6ddc5f`, 2026-12-13) — POST-MERGE
+
+**What was merged.** `feat/w11-ev-next-hospitality-issuer` (26 commits) into `main` via **PR #753**. Merge
+commit **`be6ddc5fbd68234bedf880e116c590ea318096be`**, merged 2026-12-13T07:03:06Z. `main` was an ancestor of
+the branch, so the merge was conflict-free; `mergeStateStatus` was `CLEAN` and the applicable check
+(*Python compile · source/evidence/tracker validation*) passed. 76 files, `+13,010 / −164`.
+
+**Effect — one thing moved.** `sector.hospitality` (`E-06`) is now **entered in the programme**, not merely on
+a branch. `verification-state.json` on `main` reads `ENTERED — sector.hospitality (E-06) frozen and returned;
+other engines unchanged`, with `12` real observations and
+`datasetDigest 9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da`. The prior `main` position
+(`GATE NOT ENTERED`, 0 observations) was accurate about the prior `main` and is superseded by this merge
+rather than retracted.
+
+**What did NOT move.** `gateOutcome` `IN PROGRESS`; `certified` `0`; `registryEligible` `0`; every exit
+criterion for hospitality `NOT ADJUDICATED` with `adjudicatedBy: null`. `sector.consumer` and
+`sector.healthcare` remain unentered with 0 observations. Nothing registered, qualified, routable or
+released. **Entry is not certification.**
+
+**Verification performed on `main` after the merge**, from a fresh clone at `be6ddc5f` — not from the branch:
+
+| Check | Result |
+| :--- | :--- |
+| `tsc --noEmit` | **0** |
+| `npm test` | **961 / 961**, 0 fail |
+| `w10-reconciliation-check` | **PASS** |
+| `w11-de-check` | **105 / 105** |
+| `w11-dc-check` | **96** |
+| Twelve observations re-sealed | **12 / 12** |
+| PDF `sha256` **and** `bytes` match the seal | **12 / 12** |
+| Gate / waiver reproduce from own bytes | **MATCH** `1c4d3be5…` / `f3e9c9cc…` |
+
+**GRA unchanged by this merge: `116` REQUIRED · `104` authorised · `12` blocked (6 UNMAPPED + 6 CONFLICT) ·
+`G 67 / A 37 / R 12`.** A merge moves no input's colour; the evidence satisfies a gate criterion, it does not
+re-authorise a mapping row. `G-3`: 9 of 12.
+
+**Three defects were remediated on the branch before merge** (records: `W11-EV-GOVERNANCE-PRECEDENT-HM008-NA`
+§10, `W11-EV-AUTHORITATIVE-STATUS` §6). (1) Consumer and Healthcare sector-specific E-06 rules were declared
+as prose and **never evaluated** — the two regex guards matched hospitality's phrasing only, so either engine
+could have entered with three of eight criteria testing nothing; each rule now names one of six executors and
+`assertSectorSpecificRulesImplemented()` throws at load on any gap. (2) `blocksEntry` was typed `true` on all
+six residuals and read by nothing — replaced by `entryTreatment`, consumed by `E-07` and validated in
+`stateViolations`; all six remain `bound-only` per **`W11-DM`** (the bound is the sole test), which is **not
+reopened**. (3) A reproducibility defect: the published gate could not reproduce its own digest because the
+builder excluded `specificationDigestScope` without listing it in the exported exclusion set — corrected.
+
+**Digest re-signing, disclosed.** Because (1) and (2) changed specification content, the chain moved: gate
+`bf5a8300…` → **`1c4d3be5…`**, waiver `14b30c14…` → **`f3e9c9cc…`**, dataset `1171d372…` → **`9c8d3610…`**
+(binds the waiver). **No observation changed:** 12 issuer-periods, 7/8 band families, 2 genuine NAs,
+`gopMargin` `MISSING` 12 of 12, audit 4/12 at 100 %. Stale citations in the gate document and the earlier
+reissue note were corrected; governance §9 was preserved and given a supersession notice rather than
+rewritten.
+
+**GRA reconciliation corrected.** The `W10` reconciliation published `67/37/12` in its summary while its
+thirteen engine rows summed to `64/37/15`, and its §1.1/§1.3 rosters were stale by four and six inputs. The
+checker passed because it compared each heading to a table built from the same stale aggregate. Corrected,
+and two assertions added — the totals table must sum to its own Total row, and each roster must match the CSV
+— each verified to fail on a reintroduced defect.
+
+**Repository size — disclosed, not a defect.** The branch carried **~204 MB** of source PDFs across 11 files.
+They cannot be removed: every observation's `archivePath` + `sha256` + `bytes` seal binds to them, and all
+twelve were re-verified byte-exact on `main`. This was flagged in the PR description for the reviewer.
+
+**Branch disposition.** `feat/w11-ev-next-hospitality-issuer` is merged; it holds no unmerged work.
+
+**Next free tracker line: §16.535.** Remaining E-06 work: consumer (0 of 12 observations; `CM-007` is a
+declared band family with no governed source) and healthcare (0 of 8; 4/4 families satisfiable, residuals
+bounded at 5.5 and 6.5 — evidence-only gap). No consumer or healthcare evidence has been acquired.

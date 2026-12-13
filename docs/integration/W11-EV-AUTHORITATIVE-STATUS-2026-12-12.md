@@ -67,3 +67,51 @@ Until one of those is recorded, the correct reading of any W11 status dashboard 
 `sector.consumer` and `sector.healthcare` are unentered on both refs. Nothing is certified, registered,
 qualified, routable or released. `PA-W11-VER-01` Revision 1 gates remain in force; the Revision-2 waiver is
 scoped to `E-06` / `HM-008` / `7-of-8` only and alters no other engine.
+
+---
+
+## 6. Resolution — the merge occurred (2026-12-13)
+
+The discrepancy in §1 is **closed by merge, not by reinterpretation.**
+
+| | Before | After |
+| :--- | :--- | :--- |
+| `main` | `f130e407` — `GATE NOT ENTERED`, 0 observations | **`be6ddc5f`** — `ENTERED`, 12 observations |
+| Branch | `343473a7`, 24 ahead, no PR | Merged via **PR #753** (26 commits) |
+| `stateStatus` on `main` | `SPECIFICATION ONLY — GATE NOT ENTERED` | `ENTERED — sector.hospitality (E-06) frozen and returned; other engines unchanged` |
+| `datasetDigest` on `main` | none | `9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da` |
+
+**PR #753**, base `main`, head `feat/w11-ev-next-hospitality-issuer`, merge commit
+**`be6ddc5fbd68234bedf880e116c590ea318096be`**, merged 2026-12-13T07:03:06Z. `mergeStateStatus` was
+`CLEAN` at merge and the one applicable check
+(*Python compile · source/evidence/tracker validation*) passed.
+
+### 6.1 Verification performed on `main` after the merge
+
+Run against a **fresh clone of `main` at `be6ddc5f`**, not against the branch:
+
+| Check | Result |
+| :--- | :--- |
+| `tsc --noEmit` | **0** |
+| `npm test` | **961 / 961**, 0 fail |
+| `w10-reconciliation-check` | **PASS** |
+| `w11-de-check` | **105 / 105** |
+| `w11-dc-check` | **96** |
+| Twelve observations re-sealed | **12 / 12** (`sealed: true`, `findings: 0`, `admissible: true`) |
+| Committed PDF matches recorded `sha256` **and** `bytes` | **12 / 12** |
+| Gate artifact reproduces from own bytes | **MATCH** (`1c4d3be5…`) |
+| Revision-2 waiver reproduces from own bytes | **MATCH** (`f3e9c9cc…`) |
+
+### 6.2 What the merge does and does not do
+
+**It makes E-06 entered in the programme.** That is the whole effect. It does **not** certify, register,
+qualify or route anything: `gateOutcome` is `IN PROGRESS`, `certified` is `0`, `registryEligible` is `0`,
+and every exit criterion for `sector.hospitality` remains `NOT ADJUDICATED` with `adjudicatedBy: null`.
+
+`sector.consumer` and `sector.healthcare` are **unchanged by the merge**: 0 observations on `main`, exactly
+as they were before it.
+
+### 6.3 Branch disposition
+
+`feat/w11-ev-next-hospitality-issuer` is merged and its history is on `main`. It carries no unmerged work.
+Deleting it is safe; retaining it is also safe now that `main` holds the content.
