@@ -17,7 +17,7 @@ const BROKER = 'SENTINEL-PRIVATE-BROKER';
 const ops = ['portfolio.list', 'portfolio.get', 'portfolio.revisions', 'portfolio.get'];
 
 async function syntheticCapture(holdingOverrides: Record<string, unknown> = {}): Promise<Record<string, any>> {
-  const holding = { symbol: 'SENTINEL-PRIVATE-SYMBOL', companyId: COMPANY, isin: ISIN, exchange: 'NSE', quantity: 10,
+  const holding = { symbol: 'SENTINEL-PRIVATE-SYMBOL', companyId: COMPANY, exchange: 'NSE', quantity: 10,
     averageBuyPrice: 100, currentPrice: 110, marketValue: 1100, weightPercentage: 100, active: true,
     sourceBroker: BROKER, lineageDigest: DIGEST, identityStatus: 'RESOLVED', resolutionDisposition: 'CANONICAL_P04',
     securityIdentity: { securityId: `ISIN:${ISIN}:EQ`, isin: ISIN, series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' }, ...holdingOverrides };
@@ -101,7 +101,7 @@ describe.skipIf(!manifestPath)('offline CLI with pinned public manifest and synt
       const manifest = JSON.parse(readFileSync(manifestPath!, 'utf8')) as { registryEntries: string[] };
       const [companyId, , securityId] = manifest.registryEntries.find(x => x.includes('|NSE_EQ|'))!.split('|');
       const [, isin, series] = securityId.split(':');
-      const doc = await syntheticCapture({ companyId, isin, exchange: 'NSE', securityIdentity: { securityId, isin, series, isinAuthority: 'NON_AUTHORITATIVE' } });
+      const doc = await syntheticCapture({ companyId, exchange: 'NSE', securityIdentity: { securityId, isin, series, isinAuthority: 'NON_AUTHORITATIVE' } });
       const path = join(root, 'SENTINEL-PRIVATE-CAPTURE.json');
       const bytes = Buffer.from(JSON.stringify(doc));
       writeFileSync(path, bytes);

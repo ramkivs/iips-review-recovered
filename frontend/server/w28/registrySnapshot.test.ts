@@ -56,7 +56,7 @@ describe.skipIf(!manifestPath)('pinned public IPD manifest integration', () => {
     const entry = raw.registryEntries.find(e => e.includes('|NSE_EQ|'))!;
     const [companyId, , securityId] = entry.split('|');
     const [, isin, series] = securityId.split(':');
-    const holding = { companyId, isin, exchange: 'NSE', active: true, identityStatus: 'RESOLVED', resolutionDisposition: 'CANONICAL_P04', securityIdentity: { securityId, isin, series, isinAuthority: 'NON_AUTHORITATIVE' } } as G2HoldingView;
+    const holding = { companyId, exchange: 'NSE', active: true, identityStatus: 'RESOLVED', resolutionDisposition: 'CANONICAL_P04', securityIdentity: { securityId, isin, series, isinAuthority: 'NON_AUTHORITATIVE' } } as G2HoldingView;
     const result = measureCoverage([holding], new Map(), registry).results[0];
     expect(result.result).toBe('RESOLVED');
     expect(result.reason).toBe('EXACT_QUALIFIED_MATCH');

@@ -262,9 +262,16 @@ function measureOneHolding(
   holdingIndex: number,
   registry: RegistrySnapshot,
 ): HoldingCoverageResult {
-  const isin = typeof holding.isin === 'string' && holding.isin.trim() !== '' ? holding.isin.trim() : null;
-  const exchange = typeof holding.exchange === 'string' && holding.exchange.trim() !== '' ? holding.exchange.trim() : null;
   const holdingRecord = holding as unknown as Record<string, unknown>;
+  const securityIdentity = holdingRecord.securityIdentity as
+    | { securityId?: string; isin?: string; series?: string; isinAuthority?: string } | null | undefined;
+  const hasSecurityIdentity = securityIdentity !== null && securityIdentity !== undefined && typeof securityIdentity === 'object';
+  // IPD's persisted HoldingInput projects the ISIN in securityIdentity, not at
+  // the top level. An optional top-level ISIN, when supplied, remains an
+  // independent consistency check; never replace a present invalid value.
+  const rawIsin = holdingRecord.isin === undefined && hasSecurityIdentity ? securityIdentity.isin : holdingRecord.isin;
+  const isin = typeof rawIsin === 'string' && rawIsin.trim() !== '' ? rawIsin.trim() : null;
+  const exchange = typeof holding.exchange === 'string' && holding.exchange.trim() !== '' ? holding.exchange.trim() : null;
   const identityStatus = holdingRecord.identityStatus as string | undefined ?? null;
   const resolutionDisposition = holdingRecord.resolutionDisposition as string | undefined ?? null;
   const companyId = typeof holding.companyId === 'string' && holding.companyId.trim() !== '' ? holding.companyId.trim() : null;
@@ -356,9 +363,6 @@ function measureOneHolding(
   // ── Step 2: existing G-2 identity resolution status ──────────────────────
   // If IPD's durable store already says UNRESOLVED, or securityIdentity is null,
   // we must not invent a resolution — report IDENTITY_NOT_RESOLVED.
-  const securityIdentity = (holding as unknown as Record<string, unknown>).securityIdentity as
-    | { securityId?: string; isin?: string; series?: string; isinAuthority?: string } | null | undefined;
-  const hasSecurityIdentity = securityIdentity !== null && securityIdentity !== undefined && typeof securityIdentity === 'object';
   const securityId = hasSecurityIdentity && typeof securityIdentity.securityId === 'string' ? securityIdentity.securityId.trim() : null;
   const series = hasSecurityIdentity && typeof securityIdentity.series === 'string' ? securityIdentity.series.trim() : null;
 
@@ -432,7 +436,7 @@ function measureOneHolding(
     }
   }
 
-  if (identityStatus !== 'RESOLVED' || !hasSecurityIdentity || !securityId) {
+  if (identityStatus !== 'RESOLVED' || resolutionDisposition !== 'CANONICAL_P04' || !hasSecurityIdentity || !securityId) {
     // The durable store says unresolved or no security identity — do not invent one.
     // We still check if the persisted ISIN alone would have a registry entry, but we must
     // report that identity itself was not resolved.
@@ -453,7 +457,7 @@ function measureOneHolding(
       mappingQualification: 'NOT_AVAILABLE',
       result: 'UNRESOLVED',
       reason: 'IDENTITY_NOT_RESOLVED',
-      reasonDetail: `G-2 identityStatus is '${identityStatus ?? 'null'}' and ${hasSecurityIdentity ? 'securityIdentity is incomplete' : 'no securityIdentity persisted'}; no exact security/listing was resolved for this holding.`,
+      reasonDetail: 'Persisted identity must be resolved and canonical, with a complete security identity; no exact security/listing was qualified for this holding.',
       maskedIsin,
     };
   }
@@ -699,7 +703,7 @@ function buildGapReport(summary: CoverageSummary): PrioritisedGapReport {
   const reasonDescriptions: Record<string, string> = {
     MISSING_PERSISTED_ISIN: 'Persisted ISIN absent — no exact identity can be resolved; requires backfill from broker source.',
     UNSUPPORTED_EXCHANGE: 'Exchange not NSE/BSE — Dhan mapping only for NSE_EQ/BSE_EQ; check persisted exchange.',
-    IDENTITY_NOT_RESOLVED: 'G-2 identityStatus UNRESOLVED or no securityIdentity — durable store did not resolve exact security/listing.',
+    IDENTITY_NOT_RESOLVED: 'Persisted identity is not resolved and canonical, or its security identity is incomplete.',
     AMBIGUOUS_IDENTITY: 'Persisted identity fields are missing, malformed, or contradictory — must remain unresolved.',
     COMPANY_IDENTITY_MISMATCH: 'A security/venue listing exists under a different company identity; the full quote identity does not match.',
     AMBIGUOUS_REGISTRY_LISTING: 'Multiple company identities share a security and venue in the supplied registry snapshot.',
