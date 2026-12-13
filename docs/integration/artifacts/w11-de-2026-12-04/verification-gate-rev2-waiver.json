@@ -1,6 +1,6 @@
 {
   "boundary": "Specification only. Creates no observation, freezes no dataset, enters no gate. verification-state.json is untouched and E-06 remains NOT ENTERED.",
-  "digest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
+  "digest": "f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f",
   "empiricalBasis": [
     "All 12 sealed observations: gopMargin MISSING / NOT_REPORTED. 0 of 12 populated.",
     "IHCL FY2024-25 p.129/p.171 and FY2025-26 p.209/p.295: \"gross operating profits\" appears only in contingent-rent lease accounting policy, with no amount.",
@@ -56,7 +56,7 @@
     "waivedBandFamily": "HM-008-gop"
   },
   "supersedes": {
-    "digest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "digest": "68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16",
     "relationship": "Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.",
     "revision": 1
   }

@@ -6,9 +6,9 @@
     "sampledRecords": 4
   },
   "basis": {
-    "gateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "gateDigest": "68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16",
     "gateRevision": 1,
-    "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
+    "waiverDigest": "f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f",
     "waiverRevision": 2
   },
   "counts": {
@@ -32,7 +32,7 @@
     ],
     "observations": 12
   },
-  "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
+  "datasetDigest": "a5c222f64f7f464fd36ea1929e5f1a8ae1bfbb0aa6d323ad405c88b96ff31b2b",
   "engineId": "sector.hospitality",
   "frozenAt": "2026-12-12",
   "frozenBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",

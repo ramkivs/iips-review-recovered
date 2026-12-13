@@ -31,7 +31,7 @@ import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV10,
+  buildPinManifestCurrentV12,
   buildScoreLadder,
   livePinManifestArtifact,
   SCORE_INSTRUMENT,
@@ -51,7 +51,9 @@ const ARTIFACTS_W11DD = 'docs/integration/artifacts/w11-dd-2026-12-04';
  * Revision 6, in its own directory. Revision 5 (`w11-ds-2026-12-08/`) remains frozen on disk and is
  * never rewritten: a supersession is a new artifact, not an overwrite. */
 const ARTIFACTS_W11DS = 'docs/integration/artifacts/w11-ds-2026-12-08';
-const ARTIFACTS_W11DO = 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10';
+/* PA-W11-DW-01: the live basis moved 6 -> 7. Revision 6 stays frozen on disk and is asserted by
+ * digest, never repointed. */
+const ARTIFACTS_W11DW = 'docs/integration/artifacts/w11-dw-2026-12-04';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const GATE_ID = 'PA-W11-VER-01';
@@ -192,7 +194,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
       'The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).',
-    evidenceRequired: `${ARTIFACTS_W11DS}/v3-a13-pin-manifest-rev5.json plus the guard run.`,
+    evidenceRequired: `${ARTIFACTS_W11DW}/v3-a13-pin-manifest-rev12.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -451,7 +453,14 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
      * a segment->multiplier map with no percentage input, no thresholds and no scores, which no code
      * path reads. A 9-family floor was therefore unsatisfiable: a complete Consumer set could never
      * have passed. The count is asserted against the calibration in the gate tests, not typed twice. */
-    minimumBandFamiliesExercised: 8,
+    /* PA-W11-DW-01 (2026-12-04): 8 -> 7. `CM-007-brand-loyalty` is decommissioned (no governed,
+     * comparable source — see `ConsumerScoreEngineV3`), so Consumer declares and can exercise seven
+     * families. The floor must move with the declaration in the SAME act: `e06Shortfalls` rejects both
+     * `families < floor` and `families > declared`, so a lawful 7 against a stale floor of 8 would
+     * fail on the first rule before the second could confirm it. This is a real floor amendment, not
+     * the Revision-2 hospitality waiver, which is scoped to `sector.hospitality` and `HM-008` alone
+     * and explicitly prohibits application to any other engine or family. */
+    minimumBandFamiliesExercised: 7,
     sectorSpecific: [
       {
         id: 'consumer-segment-coverage',
@@ -485,7 +494,7 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
 
 export const OBSERVATION_RULES: readonly string[] = [
   'A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.',
-  'A band family is a metric declared in the engine\'s `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 8, healthcare 4, total 20. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. (PA-W11-VER-02)',
+  'A band family is a metric declared in the engine\'s `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 7, healthcare 4, total 19. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. Consumer was 8 until `PA-W11-DW-01` decommissioned `CM-007-brand-loyalty`; the total therefore moved 20 -> 19 in the same act. (PA-W11-VER-02, amended by PA-W11-DW-01)',
   'A coverage count is a claim the verifier checks against the calibration; it is not accepted from the record. `bandFamiliesExercised` must be at least the floor and must not exceed the families the engine actually declares.',
   'A genuine `NOT_APPLICABLE` is a decision that the metric is undefined for that business model, recorded with a reason. Missing evidence is `MISSING` with a reason and never becomes `NOT_APPLICABLE`; a disclosed zero is `NIL_BY_DISCLOSURE` with the issuer wording. Only a genuine `NOT_APPLICABLE` counts toward the sector NA requirement. (PA-W11-VER-02)',
   'Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.',
@@ -568,10 +577,12 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
   {
     id: 'CM-R3',
     engineId: 'sector.consumer',
-    subject: '`brandLoyalty` — no governed source (RED)',
+    subject: '`brandLoyalty` — no governed source (RED); decommissioned from `v3.0.0`',
     kind: 'UNGOVERNED_INPUT',
-    verificationTreatment: 'As `HM-R2`: both the supplied and the absent path must be proven on real data, with the bound computed.',
-    acceptableDisposition: 'CLOSED or BOUNDED, with the NA path proven.',
+    verificationTreatment:
+      'Verify the metric never enters the scored path in v3.0.0 and that `CM-007-brand-loyalty` is absent from the `bandScores` it was removed from. The former BOUNDED path (supplied vs absent proven on real data) is superseded: the metric is decommissioned, so there is no lawful supplied path left to prove.',
+    acceptableDisposition:
+      'CLOSED (decommissioned from `v3.0.0` under `PA-W11-DW-01`; structural zero, the metric cannot enter the scored path) — the BOUNDED path is no longer available because the metric is no longer scored.',
     entryTreatment: 'bound-only',
   },
   {
@@ -643,7 +654,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   try {
     /* Derived from the live basis directory, not typed: a re-ratification that moves the generation
      * must not leave a stale path behind — the defect PR #699 found in the A13 guard. */
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev6.json`));
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DW}/v3-acceptance-evidence-rev7.json`));
     const fresh = buildAcceptanceEvidence();
     const clean = fresh.counts.criteria === 33 && fresh.counts.open === 0 && fresh.counts.fail === 0;
     e01 = committed.digest === fresh.digest && clean;
@@ -666,11 +677,11 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    /* PA-W11-VER-02: the live generation is Revision 11, resolved from disk rather than typed.
-     * Revisions 9 and 10 stay frozen in their own directories. */
+    /* PA-W11-DW-01: the live generation is Revision 12, resolved from disk rather than typed.
+     * Revisions 9, 10 and 11 stay frozen in their own directories. */
     const live = livePinManifestArtifact();
     const committed = JSON.parse(JSON.stringify(live.artifact));
-    const fresh = buildPinManifestCurrentV10();
+    const fresh = buildPinManifestCurrentV12();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -1708,7 +1719,7 @@ export function buildVerificationGate() {
   /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
    * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
    * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
-  const manifest = buildPinManifestCurrentV10();
+  const manifest = buildPinManifestCurrentV12();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 
@@ -1759,7 +1770,7 @@ export function buildVerificationGate() {
     supersedes: null as string | null,
     basis: {
       acceptance: {
-        artifact: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev6.json`,
+        artifact: `${ARTIFACTS_W11DW}/v3-acceptance-evidence-rev7.json`,
         digest: acceptance.digest,
         criteria: acceptance.counts.criteria,
         pass: acceptance.counts.pass,

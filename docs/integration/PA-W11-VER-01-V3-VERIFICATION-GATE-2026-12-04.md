@@ -375,3 +375,53 @@ reproduces `ee15b76e…`, so every historical gate run and audit digest remains 
 
 `sector.consumer` and `sector.healthcare` are **unchanged and remain unentered**. Nothing is
 certified, registered, qualified or released. **Exit criteria remain NOT ADJUDICATED.**
+
+---
+
+## Amendment — 2026-12-04 (`W11-DW`, `PA-W11-DW-01`): Consumer floor 8 → 7
+
+**Superseding specification digest:** `68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16`
+**Predecessor (unchanged, still reproducible):** `1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`
+
+### What changed
+
+| Item | Before | After |
+| :--- | :--- | :--- |
+| `sector.consumer` `minimumBandFamiliesExercised` | **8** | **7** |
+| Band-family definition, consumer count | consumer 8, total 20 | consumer **7**, total **19** |
+| `CM-R3` verification treatment | supplied vs absent paths proven on real data | metric must be provably **out of the scored path**; the BOUNDED path is superseded |
+| `CM-R3` acceptable disposition | `CLOSED` or `BOUNDED` | **`CLOSED`** (decommissioned) |
+| Live acceptance basis | `v3-acceptance-evidence-rev6.json` | `v3-acceptance-evidence-rev7.json` |
+| Live pin manifest | `PA-W11-A13-V3-MANIFEST` Revision 11 | **Revision 12** |
+
+### Why a floor may move at all
+
+`PA-W11-DW-01` decommissions `CM-007-brand-loyalty` from Consumer `v3.0.0`. The metric is removed from
+the scored path and from `bandScores` in the same act, so Consumer declares **seven** band families.
+A declared count and its floor are one fact stated twice: `e06Shortfalls` rejects `families < floor`
+before it can reject `families > declared`, so leaving the floor at 8 would have made a lawful seven
+fail as a shortfall. The floor therefore moves with the declaration in the same act.
+
+This is a **real floor amendment**, not a waiver. The Revision-2 waiver is scoped to
+`sector.hospitality` and `HM-008` alone and explicitly prohibits application to any other engine or
+family; it is not used, extended or reinterpreted here.
+
+### Revision policy, stated plainly
+
+The revision policy below says a floor or residual-treatment change requires Revision 2, and this
+amendment changes both. It is issued at **Revision 1** because that is the mechanism this gate has
+actually used for every prior in-place amendment (`W11-DM` changed entry criteria, roles and the
+`E-07` treatment; `W11-EV` narrowed the hashing scope and entered `E-06`) — and because the Revision-2
+apparatus is the hospitality `HM-008` waiver, whose `scope.engineId` is `sector.hospitality` and which
+the specification forbids applying elsewhere. The predecessor digest is archived and still
+reproduces, every change is recorded in this table, and the live evaluation is carried outside the
+specification digest, so nothing here revises silently. If the Gate Owner prefers a numbered gate
+revision instead, this amendment is the record to convert.
+
+### What did not change
+
+No entry criterion, exit criterion, role, observation count, fiscal-year floor, other engine's floor,
+or other residual took a different value. `sector.hospitality` remains `ENTERED` (8 / 8).
+`sector.consumer` now blocks on **`E-06` alone** — evidence, not structure: it still has zero real
+issuer observations. `sector.healthcare` is unchanged. Nothing is certified, registered, qualified or
+released, and exit criteria remain `NOT ADJUDICATED`.

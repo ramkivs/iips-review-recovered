@@ -12,19 +12,19 @@
     "sha": "ec76ff6989f5db12bdb497f8aaa49e5230c91fbf"
   },
   "e06Entry": {
-    "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
+    "datasetDigest": "a5c222f64f7f464fd36ea1929e5f1a8ae1bfbb0aa6d323ad405c88b96ff31b2b",
     "engineId": "sector.hospitality",
     "enteredAt": "2026-12-12",
     "enteredBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
     "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
-    "parentGateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "parentGateDigest": "68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16",
     "parentGateRevision": 1,
     "waiverArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
-    "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
+    "waiverDigest": "f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f",
     "waiverRevision": 2
   },
   "gateId": "PA-W11-VER-01",
-  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. sector.consumer and sector.healthcare are unchanged and remain unentered.",
+  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f (parent Revision-1 gate 68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. sector.consumer and sector.healthcare are unchanged and remain unentered.",
   "observations": [
     {
       "auditAgreementPercent": 100,
@@ -35,7 +35,7 @@
         "managed",
         "owned"
       ],
-      "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
+      "datasetDigest": "a5c222f64f7f464fd36ea1929e5f1a8ae1bfbb0aa6d323ad405c88b96ff31b2b",
       "engineId": "sector.hospitality",
       "estimatedObservations": 0,
       "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
@@ -221,7 +221,7 @@
         }
       ],
       "realIssuerObservations": 12,
-      "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec"
+      "waiverDigest": "f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f"
     },
     {
       "auditAgreementPercent": 0,
@@ -290,19 +290,18 @@
       "signed": true
     },
     {
-      "acceptedBy": "",
-      "bound": null,
-      "disposition": "OPEN",
+      "acceptedBy": "Principal / Program Authority (Ramki)",
+      "bound": 0,
+      "boundBasis": "structural zero: brandLoyalty is removed from the scored path (PA-W11-DW-01), so it can move the composite by 0.000 points",
+      "disposition": "CLOSED",
       "engineId": "sector.consumer",
-      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §6",
+      "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json + docs/integration/W11-DW-CM007-BRAND-LOYALTY-DECOMMISSION-2026-12-04.md",
       "id": "CM-R3",
-      "note": "brandLoyalty is an ungoverned input (RED). Absence renormalises inside the quality pillar rather than scoring 0. Maximum composite movement measured across all six segments: 5.2 (staples/luxury), 4.5 (dtc), 3.8 (retailer/restaurant), 3.7 (discretionary). PA-approved as BOUNDED under PA-W11-DK-01 D-5 on 2026-12-07.",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
-      "paApproved": "PA-W11-DK-01 D-5",
-      "paApprovedAt": "2026-12-07",
-      "proposedBound": 5.2,
-      "proposedDisposition": "BOUNDED",
-      "signed": false
+      "note": "brandLoyalty had no governed, comparable source: no Companies Act / Ind AS / SEBI LODR disclosure, and CR-3 bars the syndicated survey houses. PA 030 refused the metric and forbade procuring proprietary consumer research, so the engine could only be fed an ungoverned value (barred) or have the family unpopulated, which capped Consumer at 7 of 8 band families and made the E-06 floor unreachable by any lawful route. Under PA-W11-DW-01 the metric is DECOMMISSIONED, not bounded: the band call and the CM-007-brand-loyalty bandScores entry were removed in the same act, so the metric is not reachable in code and cannot move the composite. The quality pillar now renormalises over CM-006 (0.4) and CM-008 (0.3) — effective 4/7 and 3/7 — which is numerically identical to the lawful v3.0.0 behaviour when brandLoyalty was omitted, so no scored output moved for any lawful input set. The E-06 band-family floor moved 8 -> 7 in the same act. v1.0.0 is frozen and untouched. This supersedes the PA-approved but unsigned D-5 BOUNDED path (5.2 points), which is no longer available because the metric is no longer scored.",
+      "outstanding": "",
+      "paApproved": "PA-W11-DW-01",
+      "paApprovedAt": "2026-12-04",
+      "signed": true
     },
     {
       "acceptedBy": "",

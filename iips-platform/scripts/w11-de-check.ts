@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifestCurrentV10, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestCurrentV12, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,
@@ -120,7 +120,7 @@ check(
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
 check('acceptance basis reports 33 / 33 / 0 / 0', gate.basis.acceptance.criteria === 33 && gate.basis.acceptance.pass === 33 && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
-const manifest = buildPinManifestCurrentV10();  // PR #699: live basis is Revision 10
+const manifest = buildPinManifestCurrentV12();  // PR #699: live basis is Revision 10
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
 check('ratification basis is the single instrument', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true);
 
@@ -164,14 +164,23 @@ check(
 const _disp: any[] = Array.isArray(state.residualDispositions) ? state.residualDispositions : [];
 const _closed = _disp.filter((d) => d.signed === true);
 const _unsigned = _disp.filter((d) => d.signed !== true);
-check('exactly two dispositions are signed (CM-R1, CM-R2 closed by PA-W11-DK-01 D-3/D-4)',
-  _closed.length === 2 && _closed.every((d) => d.disposition === 'CLOSED') &&
-  _closed.map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2',
+/* PA-W11-DW-01 closed a THIRD residual: `CM-R3` is decommissioned, not bounded, so it joins the
+ * signed set with a structural-zero bound. The assertion is re-pinned to the new exact posture
+ * rather than relaxed — a count of `>= 2` would have accepted a regression back to two. */
+check('exactly three dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by W11-DW-01)',
+  _closed.length === 3 && _closed.every((d) => d.disposition === 'CLOSED') &&
+  _closed.map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2,CM-R3',
   _closed.map((d) => `${d.id}:${d.disposition}`).join(' '));
+check('the decommissioned residual carries a structural-zero bound, not a computed-range bound',
+  (() => {
+    const d = _disp.find((candidate) => candidate.id === 'CM-R3');
+    return d !== undefined && d.bound === 0 && d.paApproved === 'PA-W11-DW-01' &&
+      typeof d.boundBasis === 'string' && /structural zero/.test(d.boundBasis);
+  })());
 check('every unsigned disposition is OPEN with no committed bound (Gate Owner countersignature outstanding)',
   _unsigned.every((d) => d.disposition === 'OPEN' && (d.bound === null || d.bound === undefined)));
-check('the four BOUNDED proposals are prepared with computed bounds and await countersignature',
-  ['HM-R2', 'CM-R3', 'HC-R1', 'HC-R2'].every((id) => {
+check('the three BOUNDED proposals are prepared with computed bounds and await countersignature',
+  ['HM-R2', 'HC-R1', 'HC-R2'].every((id) => {
     const d = _disp.find((candidate) => candidate.id === id);
     return d && d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number' && d.signed === false;
   }));

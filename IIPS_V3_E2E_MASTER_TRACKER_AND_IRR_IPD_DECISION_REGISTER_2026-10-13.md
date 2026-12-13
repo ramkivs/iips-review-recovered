@@ -28843,6 +28843,88 @@ twelve were re-verified byte-exact on `main`. This was flagged in the PR descrip
 
 **Branch disposition.** `feat/w11-ev-next-hospitality-issuer` is merged; it holds no unmerged work.
 
-**Next free tracker line: §16.535.** Remaining E-06 work: consumer (0 of 12 observations; `CM-007` is a
-declared band family with no governed source) and healthcare (0 of 8; 4/4 families satisfiable, residuals
-bounded at 5.5 and 6.5 — evidence-only gap). No consumer or healthcare evidence has been acquired.
+
+## 16.535 `PA-W11-DW-01` — `CM-007-brand-loyalty` decommissioned from Consumer `v3.0.0`; band-family floor 8 → 7; `CM-R3` closed at a structural zero (2026-12-04)
+
+**Gate digest.** The gate specification now reproduces at
+`68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16` (predecessor `1c4d3be5…`, archived and
+still reproducible). It moved because the Consumer floor, the band-family rule text and the `CM-R3`
+treatment are all inside the hashed specification.
+
+**Decision.** The Principal / Program Authority approved removal of `CM-007-brand-loyalty` from Consumer
+`v3.0.0`. The reason is not that the metric is unimportant; it is that **no governed, comparable source
+exists or can be procured**. No Companies Act, Ind AS or SEBI LODR disclosure carries a brand-loyalty or
+repeat-purchase measure, and `CR-3` bars the syndicated survey houses (Kantar / NielsenIQ / Euromonitor).
+`PA 030` refused the metric as it stood and forbade procuring proprietary consumer research. The engine
+therefore had two states and no third: be fed an **ungoverned** value (barred), or leave the family
+**unpopulated**, which capped Consumer at 7 of 8 band families and made the `E-06` floor unreachable by any
+lawful route. That is a structural blocker, not an evidence gap, and it was mis-filed as one.
+
+**What changed.**
+
+| Surface | Before | After |
+| :--- | :--- | :--- |
+| `ConsumerScoreEngineV3` band call | `band('CM-007-brand-loyalty', value('brandLoyalty'))` | **removed** |
+| `consumer-calibration-3.0.0.json` `bandScores` | 8 families | **7** |
+| `quality` pillar inputs | `sPp 0.4`, `sBl 0.3`, `sMr 0.3` | **`sPp 0.4`, `sMr 0.3`** |
+| `minimumBandFamiliesExercised` (`sector.consumer`) | **8** | **7** |
+| Band-family definition text | consumer 8, total 20 | consumer **7**, total **19** |
+| `CM-R3` | `OPEN`, BOUNDED proposed 5.2, unsigned | **`CLOSED`**, bound **0**, signed |
+| Live acceptance basis | `rev6` | **`rev7`** |
+| Live pin manifest | Revision 11 | **Revision 12** |
+| Gate specification digest | `1c4d3be5…` | **`68ea41ff…`** |
+
+**The quality pillar was already renormalising — this removal is numerically neutral.** `renorm` divides by
+the sum of the weights *present*, so the lawful `v3.0.0` behaviour for any input set that omitted
+`brandLoyalty` was already `(0.4·sPp + 0.3·sMr) / 0.7`. The effective weights are therefore **4/7 ≈ 0.5714**
+and **3/7 ≈ 0.4286**, and they are left at the authored `0.4` / `0.3` rather than rescaled so the provenance
+stays visible. No scored output moved for any lawful input set. That is the test of a decommissioning that
+removes a *requirement* rather than a *calculation*.
+
+**`CM-R3` is closed on the `CM-R1` precedent, not bounded.** `D-3` closed `CM-R1` by proving `fcfYield` out
+of the scored path — a **structural zero**, not a measured range. `CM-R3` is the same shape: the band call
+and the `bandScores` entry were removed in the same act, so the metric cannot enter the scored path and its
+maximum composite movement is `0.000` points. The PA-approved but **unsigned** `D-5` BOUNDED path (5.2 points,
+Gate Owner countersignature `O-1` outstanding) is **superseded, not signed**: a bound is the measure of a
+limitation that still exists, and this limitation no longer does.
+
+**The floor and the declaration moved together, because they are one fact stated twice.** `e06Shortfalls`
+rejects `families < floor` *before* it can reject `families > declared`. Removing a family while leaving the
+floor at 8 would have made a lawful seven fail as a **shortfall**, not as an over-claim. This is a **real
+floor amendment**: the Revision-2 waiver is scoped to `sector.hospitality` and `HM-008` alone, states
+`scope.engineId: 'sector.hospitality'`, and explicitly prohibits applying it to any other engine or family.
+It is not used, extended or reinterpreted here.
+
+**Revision-policy disclosure.** The gate document's revision policy says a floor or residual-treatment change
+requires Revision 2. This amendment changes both and is issued at **Revision 1**, following the mechanism the
+gate has actually used for every prior in-place amendment — `W11-DM` changed entry criteria, roles and the
+`E-07` treatment, and `W11-EV` narrowed the hashing scope and entered `E-06`, both at Revision 1 with a
+written amendment section. The Revision-2 apparatus is the hospitality waiver and cannot carry a Consumer
+floor. The predecessor digest `1c4d3be5…` stays archived and reproduces byte for byte, every changed value is
+tabulated in the gate amendment, and the live evaluation sits outside the specification digest, so nothing
+revised silently. If the Gate Owner prefers a numbered gate revision, this entry is the record to convert.
+
+**`v1.0.0` is frozen and untouched.** Its six-family calibration, its `ConsumerScoreEngine` (which still
+scores `brandLoyalty` at weight 0.3) and the `mapping.ts` declaration that describes it are unchanged.
+Decommissioning a metric from `v3.0.0` does not rewrite the frozen basis of a certified `v1.0.0` engine, and
+the field-level mapping registry is scoped to those certified engines. The metric's visibility is preserved:
+the field remains in the catalogue with its `PA 030` provenance and its `R` colour, and its absence from
+scoring is now recorded in the engine, the calibration, the pin manifest and the residual register together.
+
+**Concurrency defect found and fixed while removing the family.** `CONSUMER_FAMILIES` in
+`scripts/lib/w11dcEvidence.ts` still listed `CM-007-brand-loyalty` after the calibration key was removed, so
+`buildScoreLadder` read `calibration.bandScores[metricId]` as `undefined` and threw `bands is not iterable`.
+Removing a family from one half and not the other is exactly the failure `PA-W11-VER-01` §4 forbids —
+"deleting a metric from the matrix while leaving it reachable in code". Both halves are removed here.
+
+**What did not change, and what this does not claim.** Hospitality remains **`ENTERED` 8 / 8**. Healthcare is
+untouched. `sector.consumer` now blocks on **`E-06` alone** — an **evidence** criterion, not a structural
+one: it still has **0** real issuer observations, and no authorisation creates one. No engine is certified,
+verified, qualified, routable or released; `registryEligible` and `routingEligible` are `0`; every exit
+criterion remains `NOT ADJUDICATED`. `CM-R1` (`fcfYield`) and `CM-R2` (`peRatio`) stay closed exactly as
+`W11-DK-01` left them, `HM-R2`, `HC-R1` and `HC-R2` stay `OPEN` with computed proposals, and `CM-R4` stays
+closed under `W11-DD` and is not reused. The GRA counts do not move: the 116 `REQUIRED` inputs are a registry
+fact and decommissioning a *scored metric* in `v3.0.0` does not delete a *declared input* from the certified
+`v1.0.0` matrix.
+
+**Next free tracker line: §16.536.**
