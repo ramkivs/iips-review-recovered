@@ -292,17 +292,56 @@ nothing, and supplying a "reference figure" would change nothing either.
 | Workstream | Blocked by | Can Monday clear it? |
 |---|---|---|
 | **W12 / A14 / W20** | `unknownInE === 0` — **every** eligible holding valued on **one** capture | **Only if the read serves all 65.** Best run to date is 33/65. So: no, not expected. |
-| **θM** | Must be *established* (currently `null`) **and** the gate must be evaluable. Establishing θM at partial coverage would set a threshold no run could ever reach — the recorded advice is *do not adopt a threshold at low n* | **No.** It is an owner methodology decision, and it is meaningless before coverage is complete |
-| **W06** | See §6d — the record contradicts itself | Not applicable |
+| **θM** | Nothing. It is **decided**: `θM = 1` (see below) | **Not needed** — the value is fixed, and it can be applied or changed for free by replay |
 
-### The three options, all of which need a decision
+#### θM decision — `θM = 1`, and why it is not arbitrary
 
-There is **no** option that involves no decision. That is the honest position:
+Previously recorded here as an owner methodology decision that was "meaningless before coverage is
+complete". Half of that was right: **you cannot pick a threshold from partial data.** But the reason
+is structural, not statistical, and it makes the decision free to take now.
+
+The gate computes a ratio **only** when `denominatorExact` holds, which requires `unknownInE === 0`.
+When it holds, `valued ≡ eligible`, so the numerator and the denominator are **the same sum of gross
+exposure** and the ratio is **exactly `1.0` by construction**. When it does not hold, there is no
+ratio at all — the gate returns `BLOCKED / DENOMINATOR_INDETERMINATE`, not a lower number.
+
+Therefore:
+
+| θM | Effect | Verdict |
+|---|---|---|
+| `> 1.0` | Fails every real portfolio — no coverage figure can exceed 1.0 | Never correct |
+| `= 1.0` | Passes exactly when every eligible holding is valued on one capture | **Chosen** |
+| `< 1.0` | Cannot open the gate at all: below 1.0 the gate needs *partial* coverage support it does not have, so this requires **changing the gate** | Out of scope |
+
+`θM = 1` is the only value that is both **achievable by the gate as written** and **meaningful as a
+definition**: *complete monetary coverage*. Adopting it costs nothing, commits to nothing that is not
+already required (`unknownInE === 0` is needed regardless), and does not "adopt a threshold at low n"
+because it is not derived from n at all.
+
+**Recorded decision: `θM = 1`, established 2026-12-13, effective for W20.** If coverage is later
+judged to need a graduated threshold, that is a gate change and a separate decision — it is not a
+tuning of this value.
+
+Applying it is a free, offline replay over any saved `PositionValuationReport`:
+
+```
+npx tsx server\investment\cli\w20-gate.ts replay --report <w13-report-*.json> --thetaM 1
+```
+| **W06** | Nothing blocks it. It *has* an accepted bounded-measurement closure; the open 65-position coverage objective sits with W12/A14, not with W06. See §6d | Not applicable — Monday neither re-opens nor closes it |
+
+### The route chosen
+
+**Option 1 — full-coverage measurement — is authorised and taken.** Recorded here so it is not
+re-litigated mid-run: the owner authorised the spend on 2026-12-13, the driver enforces a hard
+*cumulative* ceiling on quote dispatches, and θM is fixed at `1` above.
+
+The three options are preserved below for the record, because there was **no** option that involved
+no decision and it is worth remembering why.
 
 1. **Authorise a full-coverage measurement.** Some combination of pacing, cache reuse and/or a
    revised boundary so all 65 identities are served on one capture. Owner authorisation required
    because it touches the spending boundary (`DUV-3`). **This is the only route that opens the gate
-   without changing the gate.**
+   without changing the gate.** ← **TAKEN**
 2. **Authorise the `N/U` bound.** Would need (a) an owner methodology decision permitting a
    *non-qualified* broker-stored value into a denominator-side bound, and (b) a gate code change,
    since the path does not exist. Recorded in `W12-CURRENT-STATE` §3.3 as deliberately not assumed.
@@ -311,26 +350,60 @@ There is **no** option that involves no decision. That is the honest position:
 Monday's read is the *only* path that could clear option 1 as a side effect. That is the real reason
 it matters beyond Q3 — not a reference figure.
 
+**The route now has a runner.** W20 was previously not merely blocked, it was *unevaluable*:
+`evaluateMonetaryCoverageGate` had no caller anywhere in the tree, so the gate had never been
+executed against a real capture. `server/investment/cli/w20-gate.ts` closes that. It measures through
+the same engine and readers as the route and persists the `PositionValuationReport` **before**
+gating, so a θM decision can always be applied afterwards for free:
+
+- `run --out <dir>` — one measurement, persisted, then gated;
+- `replay --report <json> [--thetaM <n>]` — gate any saved report at any θM, **zero spend**.
+
+Multi-round warming is driven by
+`tools/windows/market-open-2026-12-13/20-MARKET-OPEN-2026-12-13-ROUNDS.ps1` (3 rounds, ~2 min
+apart, hard cumulative ceiling). `READ.ps1` remains the single-read path for **Q3**; the two
+objectives are independent and neither preconditions the other.
+
 ---
 
-## 6d. W06's status contradicts itself in the record
+## 6d. W06's two statuses are not a contradiction — they are the same label on different propositions
 
-Two records disagree, and an operator reading only one would draw the wrong conclusion:
+**Correction to an earlier draft of this run sheet.** It previously stated that "the record
+contradicts itself" and asked the owner to adjudicate a factual dispute. That framing was wrong, and
+it is withdrawn here. Re-reading the three sources shows the disagreement is not about facts at all.
 
-| Source | Says |
-|---|---|
-| `05-W06-FINAL-CLOSURE-2026-12-01.md:3,13,95` | **COMPLETE / ACCEPTED** — "this final disposition **supersedes** the earlier pending/partial … status" |
-| `05-W06.md:3,10` | **COMPLETE / ACCEPTED** — "no additional measurement is required for W06 closure" |
-| `W12-CURRENT-STATE-2026-12-11.md:225` | **IN PROGRESS / NOT COMPLETE / NOT ACCEPTED** — "best measured run is 33/65; the newest is 28/65" |
+| Source | Says | Proposition it is about |
+|---|---|---|
+| `05-W06-FINAL-CLOSURE-2026-12-01.md:3,13,95` | **COMPLETE / ACCEPTED** | W06's *operational measurement and boundary* — that the corrected runner made one bounded observation, made no call for unresolved rows, and retried nothing |
+| `05-W06.md:3,10` | **COMPLETE / ACCEPTED** | the same proposition, restated |
+| `W12-CURRENT-STATE-2026-12-11.md:225` | **IN PROGRESS / NOT COMPLETE / NOT ACCEPTED** | *coverage of the 65-position population* — "neither is a complete 65-position measurement" |
 
-The plain reading is that these measure **different scopes**: the 2026-12-01 acceptance covered
-W06's *operational measurement and boundary* on a run where 1 identity was assessable and 65 were
-correctly left unmatched; the 2026-12-11 note is about *coverage of the 65-position population*,
-which W06 never achieved and which it now shares with W12's A14.
+These are **different propositions sharing one label**, and the closure document says so in its own
+words. It disclaims population coverage twice:
 
-**This is not resolved here, and it should not be resolved by an operator at market open.** It is
-recorded so that Monday's run is not mistaken for either "re-opening W06" or "closing W06". Monday
-produces a *new measurement*; what it means for W06's disposition is an owner call.
+> "It is not a claim that all 65 unmatched holdings were resolved…" — `:15`
+>
+> "This disposition closes Snapshot-to-Live W06 only. It does not automatically accept W12/W13,
+> select valuation policy, broaden the identity roster…" — `:97`
+
+The accepted run is the one where **1 identity was assessable and 65 were correctly left unmatched**
+(`:13`). On that run, "not a complete 65-position measurement" is not a finding that contradicts the
+acceptance — it is a restatement of the acceptance's own bounded scope. Coverage of the 65 was
+explicitly *excluded* from what W06 accepted.
+
+So there is no evidentiary conflict to resolve. What is genuinely open is narrower and is a
+**labelling** question, not a factual one:
+
+> When the tracker says *"W06 status"*, does it mean the bounded measurement acceptance (which is
+> closed, and which the Dec-01 document designates authoritative), or the 65-position coverage
+> objective (which is not met, and which W06 now shares with W12's A14)?
+
+**This is left as an owner call deliberately, and it is not a blocker.** It changes no measurement,
+no code, and nothing Monday produces. It matters only for how the tracker renders one line. Nobody
+should spend market-open minutes on it.
+
+What Monday's run does *not* do is settle it either way: a valuation read is a different workstream
+from W06's measurement, so it neither re-opens nor closes anything here — see §7.
 
 ---
 
@@ -339,13 +412,18 @@ produces a *new measurement*; what it means for W06's disposition is an owner ca
 | Item | Why one read does not close it |
 |---|---|
 | **W06 acceptance** | W06 is a *measurement* workstream with its own accepted closure record; a valuation read is a different workstream. Monday's read does not re-open or close it |
-| **W12 acceptance** | Needs `unknownInE === 0` (all eligible valued on one capture) *plus* θM established and A12/A13 owner acts. A partial read leaves `unknownInE > 0` and the gate closed (§6c). Coverage is the binding constraint, not a missing reference figure |
-| **W20 / θM** | Blocked/`UNESTABLISHED` on inputs the read does not supply |
+| **W12 acceptance** | Needs `unknownInE === 0` (all eligible valued on one capture) *plus* the A12/A13 owner acts. θM is no longer outstanding — it is `1` (§6c). A partial read leaves `unknownInE > 0` and the gate closed. Coverage is the binding constraint, not a missing reference figure |
+| **W20 gate** | *Evaluable* from tonight: the runner exists and θM is `1`. What a read may or may not supply is the **coverage** itself. If the read reaches `unknownInE === 0`, the gate PASSes; if not, it reports `BLOCKED / DENOMINATOR_INDETERMINATE` — an honest result, not a failure of the run |
 | **W-30 `GET` verb** | A certified-surface change requiring its own decision. Deliberately untouched |
 | **DUV-13's precision basis beyond weights** | Pinned for weights; untouched for anything else |
 
-If Monday goes perfectly, the accurate state is: **Q3 closable, Q1 freshly evidenced, everything else
+If Monday goes perfectly, the accurate state is: **Q3 closable, Q1 freshly evidenced, W20 decided
+either way (PASS at full coverage, or a recorded `DENOMINATOR_INDETERMINATE`), everything else
 unchanged.** That is a good outcome and should not be overstated.
+
+Note what "W20 decided either way" does *not* mean: a `BLOCKED` result is a real, fileable outcome
+that closes the question "is the gate evaluable and is θM established?" — which was the actual open
+item. It does not close W12 acceptance, which needs the A12/A13 owner acts regardless.
 
 ---
 

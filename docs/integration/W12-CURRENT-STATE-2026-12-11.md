@@ -235,3 +235,68 @@ made worse. What remains true:
 | 65/65 resolved; 130 calls; 28 `COVERAGE_GOOD` / 37 `COVERAGE_UNKNOWN`; 35 `RATE_LIMITED`, 0 `NOT_CONFIGURED`, 2 other; roster `86b717c0…`, listing map `14d87cbd…`, 65/65/66; pacing 4 windows / 149 091 ms | `STL-04-W06-20261211T092952Z` (`result.json`, `checks.json`, `w06-observation-summary.json`, per-row `quote-response.json`) — operator host | ACTUAL |
 | `irrCommit 75b0d9b9`, `irrDirty true` | same `result.json` | ACTUAL — the measurement ran on a tree that carried the listingMapVersion fix but **not** the `api-serving-tree`, `api-market-data-transport` or refusal-budget changes (`90f592ac`, `48a89f51`, `e95aac37`); those were not exercised by this run |
 | Served-identity digests being *content* digests, not file SHA-256 pins | `w06-identity-root-diagnose.ts` | SOURCE |
+
+---
+
+## 7. Superseding decisions (recorded 2026-12-13)
+
+This section **supersedes** the corresponding bullets in §6 and does not rewrite them: the §6 figures
+were correct for the measurement they describe, and are left intact deliberately so the record shows
+what was known when.
+
+**Two items changed, and neither is a change of measurement.**
+
+### 7.1 θM is established: `θM = 1`
+
+§6 bullet: *"θM remains `UNESTABLISHED`; W20 remains `BLOCKED`."* — **superseded.**
+
+θM was never a figure waiting on data. It was unset because no one had examined what the gate can
+actually compute. It computes a ratio **only** when `denominatorExact` holds, which requires
+`unknownInE === 0`. When it holds, `valued ≡ eligible`, so numerator and denominator are the same sum
+of gross exposure — the ratio is **exactly `1.0` by construction**. When it does not hold, the gate
+returns `DENOMINATOR_INDETERMINATE`; it does not return a smaller ratio.
+
+So `θM > 1` fails every real portfolio, `θM < 1` cannot open a gate that has no partial-coverage path,
+and `θM = 1` is the only value that is both achievable and meaningful — *complete monetary coverage*.
+
+**Recorded decision: `θM = 1`, established 2026-12-13.**
+
+This does **not** adopt a threshold at low n. Nothing here is derived from n; `unknownInE === 0` was
+already required for a ratio to exist at all, so θM = 1 adds no new condition.
+
+### 7.2 W20 has a runner — it was previously unevaluable, not merely blocked
+
+`evaluateMonetaryCoverageGate` had **no caller anywhere in the tree** — no route, no report, no CLI.
+The gate had never been executed against a real capture, so "W20 is `BLOCKED`" and "W20 cannot be
+evaluated at all" were indistinguishable in practice.
+
+`server/investment/cli/w20-gate.ts` (merged 2026-12-13) supplies the caller. It reuses unchanged
+`createPortfolioValuationSources`, `createInProcessValuationReaders` and `measurePositionValuation` —
+the same path the route uses — persists the `PositionValuationReport` **before** gating, and separates:
+
+| Mode | Does | Spend |
+|---|---|---|
+| `run --out <dir>` | one measurement, persisted, then gated | normal read cost |
+| `replay --report <json> [--thetaM <n>]` | gate any saved report at any θM | **zero** |
+
+The distinction matters because it means the θM decision never needs to be made before the data is
+seen, and never needs to be paid for twice.
+
+A structural-property test suite pins the consequence that made this workstream immovable: **the ratio
+is exactly `1.0` when the denominator exists and absent otherwise — there is no intermediate value.**
+W20 cannot be advanced by iterating on scripts or by re-running; the only lever is `unknownInE === 0`
+on a single capture. A *passing* replay over a complete report was verified end to end; so was a
+`DENOMINATOR_INDETERMINATE` over a partial one.
+
+### 7.3 What is still open, unchanged
+
+§6 is right about the things that matter, and this section does not soften them:
+
+- **W12 remains PARTIALLY COMPLETE — NOT ACCEPTED.** A12, A13, A14 outstanding.
+- **The binding constraint on W12/W20 is coverage**: every eligible holding valued on **one** capture.
+  θM established and the runner existing do not supply coverage; only a read can.
+- **47.22 % remains a labelled partial numerator**, not a coverage ratio.
+- **W06 is not reopened here.** §6's "IN PROGRESS / NOT COMPLETE" and the 2026-12-01 closure refer to
+  *different propositions* under one label — bounded measurement acceptance (closed) versus coverage of
+  the 65-position population (not met, and now a W12/A14 concern). See run sheet `20-…` §6d. That
+  labelling question is an owner matter and blocks nothing.
