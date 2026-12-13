@@ -1,0 +1,314 @@
+<#
+.SYNOPSIS
+  MARKET-OPEN 2026-12-13 - multi-round cache-warming driver.
+  THIS SCRIPT CONSUMES MARKET-DATA BUDGET ACROSS SEVERAL ROUNDS.
+
+.DESCRIPTION
+  Run ON THE OWNER'S WINDOWS MACHINE, after a PASSING preflight.
+
+    powershell.exe -NoExit -ExecutionPolicy Bypass -File .\20-MARKET-OPEN-2026-12-13-ROUNDS.ps1
+
+  WHY ROUNDS AT ALL
+    The vendor refuses from roughly contact 29, so ONE read cannot serve 65 identities and the W20
+    gate cannot open - it requires unknownInE === 0, i.e. every eligible holding valued on ONE
+    capture. IPD caches observations for 900 s. So the identity set is warmed across rounds inside a
+    single 900 s window, and a later round reads a warm cache.
+
+    This is not a retry storm: no identity is re-requested within a round, and the W-29 boundary is
+    untouched. Each round is one ordinary measurement.
+
+    IT IS AN ASSUMPTION THAT THIS WORKS. Nobody has verified that a warm identity costs zero
+    dispatches rather than merely answering from cache. Round 1 tells you: compare its
+    quoteDispatches against served + refused. If dispatches stay at ~65 every round, warming is not
+    reducing cost and you should stop after round 2 rather than pay for a third.
+
+  WHY IT CALLS THE RUNNER AND NOT THE HTTP ROUTE
+    The route returns a projected view. The W20 gate needs the PositionValuationReport, which the
+    route never exposes - so an HTTP-driven script could save a response that `replay` cannot read.
+    `w20-gate.ts run` measures via the SAME engine and readers as the route, persists the report
+    verbatim, evaluates the gate, and writes both. Each round here is exactly one `run`. The script
+    aggregates; it does not re-implement measurement.
+
+  THE CUMULATIVE SPEND GUARD
+    The real risk with rounds is silent overrun: each round looks affordable, the total does not.
+    -MaxTotalTokens is a HARD CEILING on the SUM across rounds, not a per-round limit. It is checked
+    after every round against ACTUAL dispatches, and the run stops the moment it is exceeded.
+
+  WHAT IT DOES NOT DO
+    - no retry inside a round, no refresh, no batching; the W-29 boundary is untouched;
+    - no portfolio mutation;
+    - no interpretation of the result as acceptance (DUV-9).
+
+  OUTPUT
+    <EvidenceRoot>\phase-4-valuation\ROUNDS-<utc>\
+      round-<n>\                       everything the runner wrote for that round
+        w13-report-<rev>-<readId>.json   THE durable artifact (feed this to replay)
+        w20-measurement-<readId>.json    counters + spend accounting
+        w20-gate-<readId>.json           the gate evaluation
+      best-report.json                 the report from the most-covered round
+      w20-final-<thetaM>.json          gate re-evaluated over best-report (free)
+      RUN-NOTE.md                      the note to complete and file
+
+.EXAMPLE
+  ... -ROUNDS.ps1 -Rounds 3 -WaitSeconds 120 -MaxTotalTokens 150 -ThetaM 1
+#>
+[CmdletBinding()]
+param(
+  [ValidateNotNullOrEmpty()][string]$IrrRoot = 'C:\tmp\iips-review-recovered',
+  [ValidateNotNullOrEmpty()][string]$EvidenceRoot = 'G:\IIPS-Evidence',
+  [string]$PortfolioId = '',
+  [ValidateRange(1, 5)][int]$Rounds = 3,
+  [ValidateRange(30, 600)][int]$WaitSeconds = 120,
+  # HARD CEILING on the SUM of quote dispatches across all rounds.
+  [ValidateRange(1, 2000)][int]$MaxTotalTokens = 150,
+  # Omit to keep theta-M UNESTABLISHED (honest, and free to change later via replay).
+  [string]$ThetaM = '',
+  [ValidateRange(60, 600)][int]$RunnerTimeoutSeconds = 300,
+  [string]$Operator = $env:USERNAME
+)
+
+$ErrorActionPreference = 'Stop'
+$stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
+
+Write-Host ''
+Write-Host '====================================================================='
+Write-Host ' MARKET-OPEN 2026-12-13 - MULTI-ROUND WARMING READ'
+Write-Host (" *** SPENDS: up to {0} quote dispatches IN TOTAL across {1} rounds ***" -f $MaxTotalTokens, $Rounds)
+Write-Host '====================================================================='
+
+# ---------------------------------------------------------------------------------------------
+# Gate 0: merged main, clean
+# ---------------------------------------------------------------------------------------------
+Push-Location $IrrRoot
+try {
+  $branch = (& git rev-parse --abbrev-ref HEAD 2>$null | Out-String).Trim()
+  $porcelain = (& git status --porcelain 2>$null | Out-String).Trim()
+  $head = (& git rev-parse HEAD 2>$null | Out-String).Trim()
+}
+finally { Pop-Location }
+
+if ($branch -ne 'main') { Write-Host "REFUSING: branch '$branch', not main. Nothing spent."; exit 1 }
+if (-not [string]::IsNullOrEmpty($porcelain)) {
+  Write-Host 'REFUSING: dirty tree. Nothing spent.'; Write-Host $porcelain; exit 1
+}
+Write-Host " Tree: main @ $head (clean)"
+
+$frontend = Join-Path $IrrRoot 'frontend'
+$runner = Join-Path $frontend 'server\investment\cli\w20-gate.ts'
+if (-not (Test-Path $runner)) {
+  Write-Host " REFUSING: W20 runner not found at $runner. Nothing spent."
+  Write-Host ' Pull main first: this script drives the runner, it does not re-implement it.'
+  exit 1
+}
+
+$pkgDir = Join-Path (Join-Path $EvidenceRoot 'phase-4-valuation') "ROUNDS-$stamp"
+if (-not (Test-Path $pkgDir)) { New-Item -ItemType Directory -Path $pkgDir -Force | Out-Null }
+
+# ---------------------------------------------------------------------------------------------
+# Spend acknowledgement
+# ---------------------------------------------------------------------------------------------
+Write-Host ''
+Write-Host (" Plan:      {0} rounds, {1}s apart (inside the 900s cache window)" -f $Rounds, $WaitSeconds)
+Write-Host (" Ceiling:   {0} quote dispatches TOTAL (not per round)" -f $MaxTotalTokens)
+Write-Host (" Portfolio: {0}" -f $(if ($PortfolioId -eq '') { '<server default>' } else { $PortfolioId }))
+Write-Host (" theta-M:   {0}" -f $(if ($ThetaM -eq '') { 'UNESTABLISHED (apply later for free via replay)' } else { $ThetaM }))
+Write-Host ''
+$ack = Read-Host ' Type SPEND to acknowledge the cumulative cost, or anything else to abort'
+if ($ack -ne 'SPEND') { Write-Host ' Aborted. Nothing was spent.'; exit 3 }
+
+# ---------------------------------------------------------------------------------------------
+# Rounds
+# ---------------------------------------------------------------------------------------------
+$cumulativeDispatches = 0
+$roundsRun = 0
+$history = New-Object System.Collections.ArrayList
+$stopReason = ''
+$best = $null
+
+for ($round = 1; $round -le $Rounds; $round++) {
+
+  $remaining = $MaxTotalTokens - $cumulativeDispatches
+  if ($remaining -le 0) {
+    $stopReason = "cumulative ceiling reached before round $round ($cumulativeDispatches/$MaxTotalTokens)"
+    Write-Host ''
+    Write-Host " STOP: $stopReason"
+    break
+  }
+
+  Write-Host ''
+  Write-Host ("--- round {0} of {1}   (spent so far: {2}/{3}) ---" -f $round, $Rounds, $cumulativeDispatches, $MaxTotalTokens)
+
+  $roundDir = Join-Path $pkgDir "round-$round"
+  if (-not (Test-Path $roundDir)) { New-Item -ItemType Directory -Path $roundDir -Force | Out-Null }
+
+  $runArgs = @('tsx', $runner, 'run', '--out', $roundDir)
+  if ($PortfolioId -ne '') { $runArgs += @('--portfolio', $PortfolioId) }
+  if ($ThetaM -ne '') { $runArgs += @('--thetaM', $ThetaM) }
+
+  $runnerOut = ''
+  $runnerExit = $null
+  Push-Location $frontend
+  try {
+    $runnerOut = (& npx @runArgs 2>&1 | Out-String)
+    $runnerExit = $LASTEXITCODE
+  }
+  catch {
+    $runnerOut = "runner threw: $($_.Exception.Message)"
+    $runnerExit = 2
+  }
+  finally { Pop-Location }
+
+  Write-Host $runnerOut
+  Set-Content -Path (Join-Path $roundDir 'runner-output.txt') -Value $runnerOut -Encoding UTF8
+  $roundsRun = $round
+
+  # --- read what the runner persisted, rather than parsing its console text ---------------------
+  $summaryFile = Get-ChildItem -Path $roundDir -Filter 'w20-measurement-*.json' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $gateFile = Get-ChildItem -Path $roundDir -Filter 'w20-gate-*.json' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $reportFile = Get-ChildItem -Path $roundDir -Filter 'w13-report-*.json' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+
+  if (-not $summaryFile) {
+    # exit 2 with nothing written = precondition failure (owner binding / IPC). Nothing was spent.
+    $stopReason = "round $round produced no measurement (runner exit $runnerExit) - nothing was spent"
+    Write-Host ''
+    Write-Host " STOP: $stopReason"
+    Write-Host ' A precondition failed. This round is NOT evidence and NOT a W20 result.'
+    break
+  }
+
+  $summary = Get-Content $summaryFile.FullName -Raw | ConvertFrom-Json
+  $gate = $null
+  if ($gateFile) { $gate = Get-Content $gateFile.FullName -Raw | ConvertFrom-Json }
+
+  $dispatches = [int]$summary.quoteDispatches
+  $cumulativeDispatches += $dispatches
+
+  $valued = 0; $unvalued = 0; $positions = 0
+  if ($summary.totals) {
+    $valued = [int]$summary.totals.valued
+    $unvalued = [int]$summary.totals.unvaluedActive
+    $positions = [int]$summary.totals.positions
+  }
+
+  Write-Host ("  dispatches this round: {0}   CUMULATIVE: {1}/{2}" -f $dispatches, $cumulativeDispatches, $MaxTotalTokens)
+  Write-Host ("  positions: {0}   valued: {1}   unvaluedActive: {2}" -f $positions, $valued, $unvalued)
+  if ($gate) { Write-Host ("  gate: {0} {1}" -f $gate.result, (@($gate.reasonCodes) -join ',')) }
+
+  $roundRecord = [pscustomobject]@{
+    round                 = $round
+    dispatchesThisRound   = $dispatches
+    cumulativeDispatches  = $cumulativeDispatches
+    positions             = $positions
+    valued                = $valued
+    unvaluedActive        = $unvalued
+    gateResult            = $(if ($gate) { $gate.result } else { 'NOT_EVALUATED' })
+    gateReasonCodes       = $(if ($gate) { (@($gate.reasonCodes) -join ',') } else { '' })
+    reportPath            = $(if ($reportFile) { $reportFile.FullName } else { '' })
+    runnerExit            = $runnerExit
+  }
+  [void]$history.Add($roundRecord)
+
+  # Keep the round that valued the most holdings; ties go to the earlier (cheaper) round.
+  if ($null -eq $best -or $valued -gt $best.valued) { $best = $roundRecord }
+
+  # --- stop conditions -------------------------------------------------------------------------
+  if ($cumulativeDispatches -gt $MaxTotalTokens) {
+    $stopReason = "cumulative dispatches $cumulativeDispatches exceeded the ceiling $MaxTotalTokens"
+    Write-Host ''
+    Write-Host " STOP: $stopReason"
+    break
+  }
+
+  if ($positions -gt 0 -and $unvalued -eq 0 -and $valued -gt 0) {
+    $stopReason = "round $round valued every eligible holding - the W20 precondition is met, no further rounds needed"
+    Write-Host ''
+    Write-Host " SUCCESS: $stopReason"
+    break
+  }
+
+  if ($round -eq 1 -and $positions -gt 0 -and $dispatches -ge $positions) {
+    Write-Host ''
+    Write-Host '  OBSERVATION: round 1 dispatched roughly once per position - no cache saving was visible.'
+    Write-Host '  If round 2 shows the same, warming is NOT reducing cost: stop rather than pay for round 3.'
+  }
+
+  if ($round -lt $Rounds) {
+    Write-Host ("  waiting {0}s before the next round (inside the 900s window)..." -f $WaitSeconds)
+    Start-Sleep -Seconds $WaitSeconds
+  }
+}
+
+# ---------------------------------------------------------------------------------------------
+# Best report + final gate (free)
+# ---------------------------------------------------------------------------------------------
+$finalGateText = ''
+if ($best -and $best.reportPath -ne '') {
+  $bestCopy = Join-Path $pkgDir 'best-report.json'
+  Copy-Item -Path $best.reportPath -Destination $bestCopy -Force
+
+  Write-Host ''
+  Write-Host '--- final W20 gate over the best round (replay: spends nothing) ---'
+  $replayArgs = @('tsx', $runner, 'replay', '--report', $bestCopy, '--out', $pkgDir)
+  if ($ThetaM -ne '') { $replayArgs += @('--thetaM', $ThetaM) }
+  Push-Location $frontend
+  try { $finalGateText = (& npx @replayArgs 2>&1 | Out-String) | Out-String }
+  catch { $finalGateText = "replay failed: $($_.Exception.Message)" }
+  finally { Pop-Location }
+  Write-Host $finalGateText
+  Set-Content -Path (Join-Path $pkgDir 'w20-final-output.txt') -Value $finalGateText -Encoding UTF8
+}
+
+# ---------------------------------------------------------------------------------------------
+# Run note
+# ---------------------------------------------------------------------------------------------
+$note = New-Object System.Collections.ArrayList
+[void]$note.Add('PHASE 4 / W20 - MULTI-ROUND WARMING RUN NOTE')
+[void]$note.Add('')
+[void]$note.Add("Date/time (UTC):      $stamp")
+[void]$note.Add("Operator:             $Operator")
+[void]$note.Add("Rounds planned:       $Rounds")
+[void]$note.Add("Rounds run:           $roundsRun")
+[void]$note.Add("Stop reason:          $(if ($stopReason -eq '') { 'completed all planned rounds' } else { $stopReason })")
+[void]$note.Add("Cumulative ceiling:   $MaxTotalTokens dispatches")
+[void]$note.Add("Cumulative ACTUAL:    $cumulativeDispatches dispatches")
+[void]$note.Add('')
+[void]$note.Add('PER ROUND')
+foreach ($h in $history) {
+  [void]$note.Add(("  round {0}: dispatches {1} (cum {2}), positions {3}, valued {4}, unvaluedActive {5}, gate {6} [{7}]" -f `
+    $h.round, $h.dispatchesThisRound, $h.cumulativeDispatches, $h.positions, $h.valued, $h.unvaluedActive, $h.gateResult, $h.gateReasonCodes))
+}
+[void]$note.Add('')
+[void]$note.Add('BINDING (best round)')
+if ($best) {
+  [void]$note.Add("  Report:     $($best.reportPath)")
+  [void]$note.Add("  positions $($best.positions), valued $($best.valued), unvaluedActive $($best.unvaluedActive)")
+}
+[void]$note.Add('')
+[void]$note.Add('QUALIFIERS (state these verbatim when filing)')
+[void]$note.Add('- Portfolio state was not mutated; market data WAS consumed.')
+[void]$note.Add('- A read is NOT acceptance evidence (DUV-9).')
+[void]$note.Add('- theta-M is a policy value; changing it later via replay spends nothing.')
+[void]$note.Add('- If the gate is BLOCKED on coverage, the run did not reach unknownInE === 0.')
+[void]$note.Add('- BLOCKED on coverage never yields a partial ratio - the ratio is 1.0 by construction')
+[void]$note.Add('  when the denominator exists, and absent otherwise.')
+[void]$note.Add('')
+[void]$note.Add('NEXT (free, no spend)')
+[void]$note.Add('  cd ' + $frontend)
+[void]$note.Add('  npx tsx server\investment\cli\w20-gate.ts replay --report "' + (Join-Path $pkgDir 'best-report.json') + '" --thetaM <value>')
+$noteText = $note -join "`r`n"
+Set-Content -Path (Join-Path $pkgDir 'RUN-NOTE.md') -Value $noteText -Encoding UTF8
+
+Write-Host ''
+Write-Host '====================================================================='
+Write-Host (" ROUNDS COMPLETE: {0} round(s), {1}/{2} dispatches" -f $roundsRun, $cumulativeDispatches, $MaxTotalTokens)
+if ($stopReason -ne '') { Write-Host " Stop: $stopReason" }
+Write-Host ''
+Write-Host $noteText
+Write-Host ''
+Write-Host (" Evidence: {0}" -f $pkgDir)
+Write-Host '====================================================================='
+
+exit 0
