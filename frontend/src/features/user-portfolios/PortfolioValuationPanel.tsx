@@ -6,9 +6,9 @@
  *   On the existing `/user-portfolios/:portfolioId` detail surface, below the stored-facts
  *   summary. `:portfolioId` is the selector's own answer: the link the operator already
  *   followed. Nothing here introduces a second way to choose a portfolio (`DUV-11`) — the
- *   component receives the id as a prop and forwards it, and when it has none it omits the
- *   field so the server's own resolution (owner-scoped, most-recently-updated) applies. There
- *   is no local preference, no store and no fallback list.
+ *   component receives the route id and the matching identity from a successful stored read.
+ *   Without both, the spend-incurring action is disabled; the panel never falls back to the
+ *   server's default portfolio selection. There is no local preference, store or fallback list.
  *
  * WHY THERE IS A BUTTON AND WHY IT IS NOT PRESSED FOR YOU
  *
@@ -38,7 +38,7 @@
  * NOT SHOWN, DELIBERATELY: the read counters are a spend receipt. They are rendered as
  * counts of what was asked for, never as capacity, headroom or a capability claim.
  */
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   fetchPortfolioValuation,
   ValuationApiError,
@@ -66,11 +66,38 @@ const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = {
   IDENTITY_UNRESOLVED: 'Identity unresolved — not valued',
 };
 
+export interface StoredPortfolioIdentity {
+  readonly portfolioId: string;
+  readonly revision: number;
+  readonly provenanceDigest: string;
+}
+
+export type StoredFactsReadStatus = 'loading' | 'ready' | 'unavailable';
+
 type RequestState =
   | { readonly kind: 'idle' }
-  | { readonly kind: 'loading' }
-  | { readonly kind: 'loaded'; readonly response: ValuationResponse }
-  | { readonly kind: 'error'; readonly error: ValuationApiError };
+  | { readonly kind: 'loading'; readonly bindingKey: string }
+  | { readonly kind: 'loaded'; readonly bindingKey: string; readonly response: ValuationResponse }
+  | { readonly kind: 'error'; readonly bindingKey: string; readonly error: ValuationApiError }
+  | {
+      readonly kind: 'identity-mismatch';
+      readonly bindingKey: string;
+      readonly captured: StoredPortfolioIdentity;
+      readonly selectionPortfolioId: string;
+      readonly latest: StoredPortfolioIdentity;
+    };
+
+type CurrentBinding = {
+  readonly key: string;
+  readonly selectedPortfolioId: string | null;
+  readonly storedFactsStatus: StoredFactsReadStatus;
+  readonly storedIdentity: StoredPortfolioIdentity | null;
+  readonly canValue: boolean;
+};
+
+function sameStoredIdentity(a: StoredPortfolioIdentity, b: StoredPortfolioIdentity): boolean {
+  return a.portfolioId === b.portfolioId && a.revision === b.revision && a.provenanceDigest === b.provenanceDigest;
+}
 
 function ExchangeSourceCell({ row }: { readonly row: ValuationRow }): JSX.Element {
   const label = EXCHANGE_SOURCE_LABEL[row.identity.exchangeSource] ?? row.identity.exchangeSource;
@@ -218,30 +245,110 @@ const ROW_COLUMNS: readonly Column<ValuationRow>[] = [
 ];
 
 export interface PortfolioValuationPanelProps {
-  /** The portfolio the existing selector resolved. Omitted means the server decides. */
+  /** The portfolio selected by the existing detail route. A valuation is disabled without it. */
   readonly portfolioId?: string | null;
+  /** Identity from the latest successful, independent stored-portfolio read. */
+  readonly storedPortfolioIdentity: StoredPortfolioIdentity | null;
+  /** Loading/unavailable facts invalidate prior results and prevent a new spend-incurring POST. */
+  readonly storedFactsStatus: StoredFactsReadStatus;
+  /** Incremented at every detail refresh boundary, even if the stored identity is unchanged. */
+  readonly readGeneration: number;
 }
 
-export function PortfolioValuationPanel({ portfolioId }: PortfolioValuationPanelProps): JSX.Element {
+export function PortfolioValuationPanel({
+  portfolioId,
+  storedPortfolioIdentity,
+  storedFactsStatus,
+  readGeneration,
+}: PortfolioValuationPanelProps): JSX.Element {
+  const selectedPortfolioId = portfolioId ?? null;
+  const identityMatchesSelection =
+    selectedPortfolioId !== null &&
+    storedPortfolioIdentity !== null &&
+    storedPortfolioIdentity.portfolioId === selectedPortfolioId;
+  const canValue = storedFactsStatus === 'ready' && identityMatchesSelection;
+  const bindingKey = JSON.stringify([
+    selectedPortfolioId,
+    readGeneration,
+    storedFactsStatus,
+    storedPortfolioIdentity?.portfolioId ?? null,
+    storedPortfolioIdentity?.revision ?? null,
+    storedPortfolioIdentity?.provenanceDigest ?? null,
+  ]);
+  const currentBinding: CurrentBinding = {
+    key: bindingKey,
+    selectedPortfolioId,
+    storedFactsStatus,
+    storedIdentity: storedPortfolioIdentity,
+    canValue,
+  };
+  const currentBindingRef = useRef(currentBinding);
+  currentBindingRef.current = currentBinding;
+  const requestGenerationRef = useRef(0);
+  const previousBindingKeyRef = useRef(bindingKey);
   const [state, setState] = useState<RequestState>({ kind: 'idle' });
 
+  // Invalidate the in-flight request before the browser can paint the new binding. The render-time
+  // binding-key check below also hides an old result in the commit where the props first change.
+  useLayoutEffect(() => {
+    if (previousBindingKeyRef.current === bindingKey) return;
+    previousBindingKeyRef.current = bindingKey;
+    requestGenerationRef.current += 1;
+    setState({ kind: 'idle' });
+  }, [bindingKey]);
+
   const value = useCallback(async () => {
-    setState({ kind: 'loading' });
+    const requestBinding = currentBindingRef.current;
+    if (!requestBinding.canValue || requestBinding.selectedPortfolioId === null || requestBinding.storedIdentity === null) return;
+    const requestGeneration = ++requestGenerationRef.current;
+    const requestedBindingKey = requestBinding.key;
+    setState({ kind: 'loading', bindingKey: requestedBindingKey });
+    const isStillCurrent = (): boolean => {
+      const latest = currentBindingRef.current;
+      return requestGenerationRef.current === requestGeneration && latest.key === requestedBindingKey && latest.canValue;
+    };
     try {
-      const response = await fetchPortfolioValuation({ portfolioId: portfolioId ?? null });
-      setState({ kind: 'loaded', response });
+      const response = await fetchPortfolioValuation({ portfolioId: requestBinding.selectedPortfolioId });
+      if (!isStillCurrent()) return;
+      const captured = response.view.capture;
+      const capturedIdentity = {
+        portfolioId: captured.portfolioId,
+        revision: captured.revision,
+        provenanceDigest: captured.provenanceDigest,
+      };
+      const latest = currentBindingRef.current;
+      if (
+        response.selection.portfolioId !== latest.selectedPortfolioId ||
+        latest.storedIdentity === null ||
+        !sameStoredIdentity(capturedIdentity, latest.storedIdentity)
+      ) {
+        if (latest.storedIdentity !== null) {
+          setState({
+            kind: 'identity-mismatch',
+            bindingKey: requestedBindingKey,
+            captured: capturedIdentity,
+            selectionPortfolioId: response.selection.portfolioId,
+            latest: latest.storedIdentity,
+          });
+        }
+        return;
+      }
+      setState({ kind: 'loaded', bindingKey: requestedBindingKey, response });
     } catch (error: unknown) {
+      if (!isStillCurrent()) return;
       setState({
         kind: 'error',
+        bindingKey: requestedBindingKey,
         error:
           error instanceof ValuationApiError
             ? error
             : new ValuationApiError(0, 'the valuation request failed'),
       });
     }
-  }, [portfolioId]);
+  }, []);
 
-  const response = state.kind === 'loaded' ? state.response : null;
+  const visibleState = state.kind === 'idle' || state.bindingKey === bindingKey ? state : { kind: 'idle' as const };
+  const response = visibleState.kind === 'loaded' ? visibleState.response : null;
 
   const totals = response?.view.totals ?? null;
   // Counts only. Every number is the server envelope's; none is derived here.
@@ -270,44 +377,86 @@ export function PortfolioValuationPanel({ portfolioId }: PortfolioValuationPanel
         <BrokerButton
           variant="primary"
           onClick={() => void value()}
-          disabled={state.kind === 'loading'}
+          disabled={!canValue || visibleState.kind === 'loading'}
           data-testid="value-portfolio"
         >
-          {state.kind === 'loading' ? 'Valuing…' : 'Value this portfolio'}
+          {visibleState.kind === 'loading' ? 'Valuing…' : 'Value this portfolio'}
         </BrokerButton>
       }
     >
-      {state.kind === 'idle' ? (
+      {!canValue && storedFactsStatus === 'loading' ? (
+        <p className="muted" role="status" data-testid="valuation-facts-loading">
+          Stored portfolio facts are being read or refreshed. Any prior valuation has been cleared; no new
+          valuation request will be sent until the selected portfolio&apos;s revision and provenance are read.
+        </p>
+      ) : null}
+      {!canValue && storedFactsStatus === 'unavailable' ? (
+        <div data-testid="valuation-facts-unavailable">
+          <BrokerNotice tone="warning" title="Stored portfolio identity unavailable">
+            The latest stored revision and provenance could not be confirmed. No valuation result is presented,
+            and the valuation action remains disabled until those facts are available.
+          </BrokerNotice>
+        </div>
+      ) : null}
+      {!canValue && storedFactsStatus === 'ready' ? (
+        <div data-testid="valuation-facts-inconsistent">
+          <BrokerNotice tone="warning" title="Stored portfolio identity does not match selection">
+            The stored facts belong to a different portfolio than the selected route. No valuation can be run or
+            represented as current until the read is consistent.
+          </BrokerNotice>
+        </div>
+      ) : null}
+
+      {canValue && visibleState.kind === 'idle' ? (
         <p className="muted" data-testid="valuation-idle">
           Not valued yet. Valuation is run only when you ask for it, because it can spend
           market-data budget; the stored values above are the recorded ones.
         </p>
       ) : null}
 
-      {state.kind === 'idle' ? (
+      {canValue && visibleState.kind === 'idle' ? (
         // DUV-14 scope statement, reciprocal to the post-import confirmation panel.
         <p className="muted" style={{ fontSize: 12 }} data-testid="valuation-scope">
-          Daily valuation of this portfolio at its current revision. To confirm what a specific
-          import committed, use the sourced valuation shown after the import.
+          Daily valuation is available only for the successfully read stored revision and provenance.
+          To confirm what a specific import committed, use the sourced valuation shown after the import.
         </p>
       ) : null}
 
-      {state.kind === 'loading' ? <LoadingState /> : null}
+      {visibleState.kind === 'loading' ? <LoadingState /> : null}
 
-      {state.kind === 'error' ? (
+      {visibleState.kind === 'identity-mismatch' ? (
+        <div data-testid="valuation-identity-mismatch">
+          <BrokerNotice tone="warning" title="Valuation capture does not match the latest stored facts" alert>
+            <p>
+              The response selected portfolio <strong>{visibleState.selectionPortfolioId}</strong> and captured portfolio{' '}
+              <strong>{visibleState.captured.portfolioId}</strong>, revision{' '}
+              <strong>{String(visibleState.captured.revision)}</strong>, provenance{' '}
+              <code>{visibleState.captured.provenanceDigest}</code>.
+            </p>
+            <p>
+              The latest independent stored read is portfolio <strong>{visibleState.latest.portfolioId}</strong>,
+              revision <strong>{String(visibleState.latest.revision)}</strong>, provenance{' '}
+              <code>{visibleState.latest.provenanceDigest}</code>. The valuation figures are withheld; this response
+              is not presented as current. Press the button only to make a new explicit valuation request.
+            </p>
+          </BrokerNotice>
+        </div>
+      ) : null}
+
+      {visibleState.kind === 'error' ? (
         <div data-testid="valuation-error">
         <BrokerNotice tone="warning" title="Valuation not available" alert>
-          <p data-testid="valuation-error-message">{state.error.message}</p>
-          {state.error.kind === 'UNAVAILABLE' ? (
+          <p data-testid="valuation-error-message">{visibleState.error.message}</p>
+          {visibleState.error.kind === 'UNAVAILABLE' ? (
             <p className="muted">
               A server precondition is absent, so nothing was valued and no market data was requested.
               No figure is shown because none was produced.
             </p>
           ) : null}
-          {state.error.kind === 'USER_VISIBLE' || state.error.code === 'NO_PORTFOLIOS' ? (
+          {visibleState.error.kind === 'USER_VISIBLE' || visibleState.error.code === 'NO_PORTFOLIOS' ? (
             <p className="muted">No portfolio was read. Create or select a portfolio and try again.</p>
           ) : null}
-          {state.error.kind === 'USER_VISIBLE' && state.error.code !== 'NO_PORTFOLIOS' ? (
+          {visibleState.error.kind === 'USER_VISIBLE' && visibleState.error.code !== 'NO_PORTFOLIOS' ? (
             <p className="muted">
               The requested portfolio is not available on this owner binding. Choose another portfolio.
             </p>
@@ -328,8 +477,9 @@ export function PortfolioValuationPanel({ portfolioId }: PortfolioValuationPanel
           </MetricGroup>
 
           <p style={{ fontSize: 13 }} data-testid="valuation-capture">
-            Portfolio <strong>{response.selection.portfolioId}</strong> at revision{' '}
-            {String(response.view.capture.revision)}, captured {response.view.capture.capturedAt}.
+            Portfolio <strong>{response.view.capture.portfolioId}</strong> at revision{' '}
+            {String(response.view.capture.revision)}, provenance <code>{response.view.capture.provenanceDigest}</code>,
+            captured {response.view.capture.capturedAt}.
             {response.selection.reason === 'REQUESTED'
               ? ' Using the portfolio you selected.'
               : response.selection.reason === 'ONLY_PORTFOLIO'
@@ -374,11 +524,12 @@ export function PortfolioValuationPanel({ portfolioId }: PortfolioValuationPanel
                 value as a share of the <strong>valued subtotal</strong> (
                 {formatInr(response.view.weights.observedValuedSubtotal)}
                 {response.view.weights.currency === null ? '' : ` ${response.view.weights.currency}`}),
-                not of the whole portfolio. It covers the valued holdings only
+                not of the whole portfolio. These percentages cover only the holdings we could value
                 {totals.unvaluedActive > 0
-                  ? `, so it does not add to 100% while ${String(totals.unvaluedActive)} holding(s) remain unvalued`
+                  ? `; ${String(totals.unvaluedActive)} active holding(s) remain unvalued`
                   : ''}
-                . The <strong>stored weight</strong> shown beneath it is what IPD recorded at import —
+                . They may total about 100% of the valued subtotal; rounding can cause a small difference.
+                The <strong>stored weight</strong> shown beneath it is what IPD recorded at import —
                 a revision fact kept for comparison, not a second opinion on the current value. Both
                 are shown to {String(response.view.weights.displayPrecisionPct)} decimal places.
                 {response.view.weights.roundingResidualPct === 0

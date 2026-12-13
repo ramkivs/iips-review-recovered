@@ -14,10 +14,13 @@
  * @vitest-environment jsdom
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { PortfolioValuationPanel } from './PortfolioValuationPanel';
+import {
+  PortfolioValuationPanel,
+  type PortfolioValuationPanelProps,
+} from './PortfolioValuationPanel';
 
 function row(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
@@ -143,9 +146,28 @@ function valuationCalls(): number {
   return fetchMock.mock.calls.filter((call) => String((call as unknown[])[0]).includes('/api/investment/valuation')).length;
 }
 
+const DEFAULT_PANEL_PROPS: PortfolioValuationPanelProps = {
+  portfolioId: 'PF-1',
+  storedFactsStatus: 'ready',
+  storedPortfolioIdentity: {
+    portfolioId: 'PF-1',
+    revision: 5,
+    provenanceDigest: 'a'.repeat(64),
+  },
+  readGeneration: 0,
+};
+
+function panelElement(overrides: Partial<PortfolioValuationPanelProps> = {}) {
+  return <PortfolioValuationPanel {...DEFAULT_PANEL_PROPS} {...overrides} />;
+}
+
+function renderPanel(overrides: Partial<PortfolioValuationPanelProps> = {}) {
+  return render(panelElement(overrides));
+}
+
 describe('no spend without an explicit operator action', () => {
   it('issues NO valuation request on mount', () => {
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     expect(valuationCalls()).toBe(0);
     expect(screen.getByTestId('valuation-idle')).toBeInTheDocument();
     // DUV-14: the daily view states its own scope, reciprocal to the post-import panel.
@@ -157,7 +179,7 @@ describe('no spend without an explicit operator action', () => {
   it('negative control: the same harness DOES observe a request after one press', async () => {
     // Without this, the previous test could pass on a broken harness.
     fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(valuationCalls()).toBe(1));
   });
@@ -165,7 +187,7 @@ describe('no spend without an explicit operator action', () => {
   it('one press is one request, and a second press is a second deliberate request', async () => {
     fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
     fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
     expect(valuationCalls()).toBe(1);
@@ -175,20 +197,18 @@ describe('no spend without an explicit operator action', () => {
 
   it('forwards the selected portfolio and no other selector', async () => {
     fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(valuationCalls()).toBe(1));
     const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(JSON.parse(String(init.body))).toEqual({ portfolioId: 'PF-1' });
   });
 
-  it('omits the id when the surface was given none, leaving selection to the server', async () => {
-    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
-    render(<PortfolioValuationPanel portfolioId={null} />);
-    await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() => expect(valuationCalls()).toBe(1));
-    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(JSON.parse(String(init.body))).toEqual({});
+  it('does not value without a selected portfolio and a matching stored identity', async () => {
+    renderPanel({ portfolioId: null, storedPortfolioIdentity: null });
+    expect(screen.getByTestId('value-portfolio')).toBeDisabled();
+    expect(screen.getByTestId('valuation-facts-inconsistent')).toBeInTheDocument();
+    expect(valuationCalls()).toBe(0);
   });
 });
 
@@ -198,7 +218,7 @@ describe('rendering a successful read', () => {
   });
 
   it('shows counts from the envelope, with a null total as unavailable rather than zero', async () => {
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
     const result = screen.getByTestId('valuation-result');
@@ -207,7 +227,7 @@ describe('rendering a successful read', () => {
   });
 
   it('labels the exchange source and never presents the governed rung as anything else', async () => {
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
     expect(screen.getByTestId('exchange-source-0')).toHaveTextContent('Governed listing');
@@ -243,7 +263,7 @@ describe('rendering the containment rules', () => {
         }),
       ),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
     const cell = screen.getByTestId('exchange-source-0');
@@ -266,7 +286,7 @@ describe('rendering the containment rules', () => {
         }),
       ),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-no-total')).toBeInTheDocument());
     expect(screen.getByTestId('valuation-no-total').textContent).not.toContain('₹0');
@@ -299,7 +319,7 @@ describe('rendering the containment rules', () => {
     fetchMock.mockResolvedValueOnce(
       jsonOk(envelope({ view: { ...view, rows: [stale] } })),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
     const cell = screen.getByTestId('stale-observation-0');
@@ -323,7 +343,7 @@ describe('rendering the containment rules', () => {
         }),
       ),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-weights')).toBeInTheDocument());
 
@@ -349,7 +369,7 @@ describe('rendering the containment rules', () => {
 
   it('states which weight is primary, what it is a share of, and the display precision (DUV-6/DUV-13)', async () => {
     fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-weights')).toBeInTheDocument());
 
@@ -378,7 +398,7 @@ describe('rendering the containment rules', () => {
         }),
       ),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('weight-primary-0')).toBeInTheDocument());
 
@@ -395,6 +415,11 @@ describe('rendering the containment rules', () => {
         envelope({
           view: {
             ...view,
+            rows: [
+              row({ weights: { storedPct: 33.3333, observedShareOfValuedPct: 33.3333, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
+              row({ ordinal: 1, weights: { storedPct: 33.3333, observedShareOfValuedPct: 33.3333, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
+              row({ ordinal: 2, weights: { storedPct: 33.3333, observedShareOfValuedPct: 33.3333, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
+            ],
             weights: {
               ...(view.weights as Record<string, unknown>),
               publishedShareSumPct: 99.9999,
@@ -406,7 +431,7 @@ describe('rendering the containment rules', () => {
         }),
       ),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-weights')).toBeInTheDocument());
 
@@ -414,6 +439,9 @@ describe('rendering the containment rules', () => {
     // The number quoted is the one the user can add up (2 dp), not the invisible 4 dp sum.
     expect(disclosure).toHaveTextContent('99.99%');
     expect(disclosure).not.toHaveTextContent('99.9999%');
+    expect(screen.getByTestId('weight-primary-0')).toHaveTextContent('33.33%');
+    expect(screen.getByTestId('weight-primary-1')).toHaveTextContent('33.33%');
+    expect(screen.getByTestId('weight-primary-2')).toHaveTextContent('33.33%');
     // And it says plainly that nothing was nudged to hide the remainder.
     expect(disclosure).toHaveTextContent('No weight has been adjusted');
   });
@@ -425,6 +453,15 @@ describe('rendering the containment rules', () => {
         envelope({
           view: {
             ...view,
+            totals: {
+              ...(view.totals as Record<string, unknown>),
+              positions: 2,
+              active: 2,
+              valued: 1,
+              unvaluedActive: 1,
+              observedTotalIsPartial: true,
+              partialMarker: 'PARTIAL',
+            },
             rows: [
               row({ weights: { storedPct: 40, observedShareOfValuedPct: 100, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
               row({
@@ -437,7 +474,7 @@ describe('rendering the containment rules', () => {
         }),
       ),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('weight-primary-1')).toBeInTheDocument());
 
@@ -448,6 +485,51 @@ describe('rendering the containment rules', () => {
     expect(primary.tagName).not.toBe('STRONG');
     // The stored weight is still shown: it is a revision fact independent of the observation.
     expect(screen.getByTestId('weight-stored-1')).toHaveTextContent('stored 60.00%');
+    expect(screen.getByTestId('weight-primary-0')).toHaveTextContent('100.00%');
+    expect(screen.getByTestId('valuation-total')).toHaveTextContent('(partial — some holdings are not valued)');
+    const disclosure = screen.getByTestId('valuation-weights');
+    expect(disclosure).toHaveTextContent('cover only the holdings we could value');
+    expect(disclosure).toHaveTextContent('not of the whole portfolio');
+    expect(disclosure).toHaveTextContent('100% of the valued subtotal');
+    expect(disclosure).toHaveTextContent('1 active holding(s) remain unvalued');
+    expect(disclosure).not.toHaveTextContent('does not add to 100%');
+  });
+
+  it.each([
+    ['MIXED_CURRENCIES', true, 'no current weight — mixed currencies'],
+    ['NO_VALUED_SUBTOTAL', false, 'no current weight — nothing in this portfolio was valued'],
+  ])('keeps %s weights suppressed rather than displaying zero', async (reason, mixedCurrencies, expectedText) => {
+    const view = envelope().view as Record<string, unknown>;
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({
+      view: {
+        ...view,
+        totals: {
+          ...(view.totals as Record<string, unknown>),
+          valued: 0,
+          unvaluedActive: 1,
+          mixedCurrencies,
+          observedMarketValue: null,
+          observedTotalIsPartial: true,
+          partialMarker: 'PARTIAL',
+        },
+        weights: {
+          ...(view.weights as Record<string, unknown>),
+          observedValuedSubtotal: null,
+          currency: null,
+          mixedCurrencies,
+        },
+        rows: [row({
+          valuation: { ...(row().valuation as Record<string, unknown>), status: 'NOT_VALUED_UNAVAILABLE', observedMarketValue: null, currency: null, ltp: null, observation: null, staleObservation: null, storedDivergence: null },
+          weights: { storedPct: 100, observedShareOfValuedPct: null, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: reason },
+        })],
+      },
+    })));
+    renderPanel();
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('weight-primary-0')).toBeInTheDocument());
+    expect(screen.getByTestId('weight-primary-0')).toHaveTextContent(expectedText);
+    expect(screen.getByTestId('weight-primary-0').textContent ?? '').not.toMatch(/(^|\s)0(?:\.\d+)?%/);
+    expect(screen.getByTestId('weight-stored-0')).toHaveTextContent('stored 100.00%');
   });
 
   it('discloses a consistency disagreement instead of smoothing it', async () => {
@@ -464,7 +546,7 @@ describe('rendering the containment rules', () => {
         }),
       ),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-consistency-errors')).toBeInTheDocument());
     expect(screen.getByTestId('valuation-consistency-errors')).toHaveTextContent('NOT_ATTEMPTED_WITH_KNOWLEDGE');
@@ -474,13 +556,137 @@ describe('rendering the containment rules', () => {
 
   it('reports the four counters as counts, never as capacity', async () => {
     fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-counts')).toBeInTheDocument());
     const text = screen.getByTestId('valuation-counts').textContent ?? '';
     expect(text).toMatch(/served 1/);
     expect(text).toMatch(/refused 0/);
     expect(text).not.toMatch(/capacity|headroom/i);
+  });
+});
+
+describe('identity-bound results and obsolete requests', () => {
+  it.each([
+    ['revision', { portfolioId: 'PF-1', revision: 6, provenanceDigest: 'a'.repeat(64) }],
+    ['provenance', { portfolioId: 'PF-1', revision: 5, provenanceDigest: 'b'.repeat(64) }],
+  ])('immediately hides an already loaded result when the same portfolio %s changes', async (_change, latestIdentity) => {
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    const view = renderPanel();
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
+    view.rerender(panelElement({ storedPortfolioIdentity: latestIdentity }));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.queryByTestId('valuation-capture')).toBeNull();
+    expect(screen.getByTestId('valuation-idle')).toBeInTheDocument();
+    expect(valuationCalls()).toBe(1);
+  });
+
+  it('ignores late success after selected portfolio changes, without sending another POST', async () => {
+    let resolveRequest!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(new Promise<Response>((resolve) => { resolveRequest = resolve; }));
+    const view = renderPanel();
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    expect(valuationCalls()).toBe(1);
+
+    view.rerender(panelElement({
+      portfolioId: 'PF-2',
+      storedPortfolioIdentity: { portfolioId: 'PF-2', revision: 2, provenanceDigest: 'c'.repeat(64) },
+    }));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(valuationCalls()).toBe(1);
+
+    await act(async () => { resolveRequest(jsonOk(envelope())); });
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.queryByTestId('valuation-error')).toBeNull();
+    expect(screen.getByTestId('valuation-idle')).toBeInTheDocument();
+    expect(valuationCalls()).toBe(1);
+  });
+
+  it.each([
+    ['revision', { portfolioId: 'PF-1', revision: 6, provenanceDigest: 'a'.repeat(64) }],
+    ['provenance', { portfolioId: 'PF-1', revision: 5, provenanceDigest: 'b'.repeat(64) }],
+  ])('ignores a late success after same-portfolio %s changes', async (_change, latestIdentity) => {
+    let resolveRequest!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(new Promise<Response>((resolve) => { resolveRequest = resolve; }));
+    const view = renderPanel();
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    view.rerender(panelElement({ storedPortfolioIdentity: latestIdentity }));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    await act(async () => { resolveRequest(jsonOk(envelope())); });
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(valuationCalls()).toBe(1);
+  });
+
+  it('invalidates on the detail refresh generation even when revision and provenance are unchanged', async () => {
+    let resolveRequest!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(new Promise<Response>((resolve) => { resolveRequest = resolve; }));
+    const view = renderPanel();
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    view.rerender(panelElement({ readGeneration: 1 }));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    await act(async () => { resolveRequest(jsonOk(envelope())); });
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(valuationCalls()).toBe(1);
+  });
+
+  it('ignores a late failure after a selection boundary', async () => {
+    let rejectRequest!: (reason: unknown) => void;
+    fetchMock.mockReturnValueOnce(new Promise<Response>((_resolve, reject) => { rejectRequest = reject; }));
+    const view = renderPanel();
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    view.rerender(panelElement({
+      portfolioId: 'PF-2',
+      storedPortfolioIdentity: { portfolioId: 'PF-2', revision: 2, provenanceDigest: 'c'.repeat(64) },
+    }));
+    await act(async () => { rejectRequest(new Error('obsolete request failed')); });
+    expect(screen.queryByTestId('valuation-error')).toBeNull();
+    expect(screen.queryByText('obsolete request failed')).toBeNull();
+    expect(valuationCalls()).toBe(1);
+  });
+
+  it('disables valuation for loading, unavailable, and selection-inconsistent stored facts', () => {
+    const view = renderPanel({ storedFactsStatus: 'loading', storedPortfolioIdentity: null });
+    expect(screen.getByTestId('value-portfolio')).toBeDisabled();
+    expect(screen.getByTestId('valuation-facts-loading')).toBeInTheDocument();
+    view.rerender(panelElement({ storedFactsStatus: 'unavailable', storedPortfolioIdentity: null }));
+    expect(screen.getByTestId('value-portfolio')).toBeDisabled();
+    expect(screen.getByTestId('valuation-facts-unavailable')).toBeInTheDocument();
+    view.rerender(panelElement({
+      storedFactsStatus: 'ready',
+      storedPortfolioIdentity: { portfolioId: 'OTHER', revision: 5, provenanceDigest: 'a'.repeat(64) },
+    }));
+    expect(screen.getByTestId('value-portfolio')).toBeDisabled();
+    expect(screen.getByTestId('valuation-facts-inconsistent')).toBeInTheDocument();
+    expect(valuationCalls()).toBe(0);
+  });
+
+  it('withholds a response whose captured identity differs from the latest independent stored read', async () => {
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    renderPanel({
+      storedPortfolioIdentity: { portfolioId: 'PF-1', revision: 6, provenanceDigest: 'b'.repeat(64) },
+    });
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-identity-mismatch')).toBeInTheDocument());
+    const mismatch = screen.getByTestId('valuation-identity-mismatch');
+    expect(mismatch).toHaveTextContent('portfolio PF-1, revision 5');
+    expect(mismatch).toHaveTextContent('a'.repeat(64));
+    expect(mismatch).toHaveTextContent('revision 6');
+    expect(mismatch).toHaveTextContent('b'.repeat(64));
+    expect(mismatch).toHaveTextContent('figures are withheld');
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(valuationCalls()).toBe(1);
+  });
+
+  it('shows a matching response and preserves its exact captured identity', async () => {
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    renderPanel();
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
+    expect(screen.getByTestId('valuation-capture')).toHaveTextContent('PF-1');
+    expect(screen.getByTestId('valuation-capture')).toHaveTextContent('revision 5');
+    expect(screen.getByTestId('valuation-capture')).toHaveTextContent('a'.repeat(64));
+    expect(valuationCalls()).toBe(1);
   });
 });
 
@@ -491,7 +697,7 @@ describe('error states', () => {
         status: 503,
       }),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-error')).toBeInTheDocument());
     expect(screen.getByTestId('valuation-error')).toHaveTextContent('No figure is shown because none was produced');
@@ -502,7 +708,7 @@ describe('error states', () => {
     fetchMock.mockResolvedValueOnce(
       new Response(JSON.stringify({ error: { code: 'NO_PORTFOLIOS', message: 'none' } }), { status: 409 }),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-error')).toBeInTheDocument());
     expect(screen.getByTestId('valuation-error')).toHaveTextContent('Create or select a portfolio');
@@ -515,7 +721,7 @@ describe('error states', () => {
         status: 503,
       }),
     );
-    render(<PortfolioValuationPanel portfolioId="PF-1" />);
+    renderPanel();
     await userEvent.click(screen.getByTestId('value-portfolio'));
     await waitFor(() => expect(screen.getByTestId('valuation-error')).toBeInTheDocument());
     // Exactly one request: the failure did not trigger a retry, and the warning says so.
