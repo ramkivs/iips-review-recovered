@@ -11,9 +11,55 @@ Nothing here has been executed. No vendor request has been made.
 | 1 | `cd frontend && npm run server:dev` (leave running) | no |
 | 2 | `.\20-MARKET-OPEN-2026-12-13-PREFLIGHT.ps1` — repeatable | **no** |
 | 3 | Record vendor tokens remaining + reset time by hand | — |
-| 4 | `.\20-MARKET-OPEN-2026-12-13-READ.ps1` — asks you to type `SPEND` | **YES** |
+| 4 | `.\20-MARKET-OPEN-2026-12-13-ROUNDS.ps1` — asks you to type `SPEND` | **YES** |
 | 5 | `.\20-MARKET-OPEN-2026-12-13-CLOSE.ps1` | **no** |
 | 6 | Complete and file `RUN-NOTE.md` (this is what makes Q3 closable) | — |
+
+### Step 4: ROUNDS, not READ
+
+`READ` performs **one** read. That is the right tool for Q3/U7 — one clean, owner-executed,
+filed valuation read — and it is enough to close Q3.
+
+It is **not** enough to open W20. The gate requires `unknownInE === 0`: every eligible
+holding valued on **one** capture. The vendor refuses from roughly contact 29, so a single
+read cannot serve 65 identities, and W20 stays `BLOCKED`.
+
+`ROUNDS` repeats the read 3 times about 2 minutes apart inside IPD's 900 s cache window,
+with a **hard cumulative** ceiling on dispatches. It stops the moment every eligible
+holding is valued, stops if the ceiling is reached, and stops on any round that produced
+no measurement.
+
+- Use `READ.ps1` when the objective is **Q3** (one filed read).
+- Use `ROUNDS.ps1` when the objective is **W20** (attempt 65/65 coverage).
+- Neither is a precondition for the other. If ROUNDS fails to reach full coverage, run
+  `READ.ps1` anyway — Q3 does not depend on W20.
+
+**Both write the W20-replayable artefact.** `READ` saves the route's response, which is a
+projected view; `ROUNDS` saves the `PositionValuationReport` that the gate consumes. Only
+the latter can be fed to `w20-gate.ts replay`. This is not a defect — the route does not
+expose the report — but it means a θM decision belongs on the ROUNDS artefact, and
+`ROUNDS` evaluates the gate for you.
+
+### θM (the coverage threshold)
+
+Recommended value: **`1`**.
+
+The gate computes a ratio only when `unknownInE === 0`, and in that case numerator and
+denominator are the *same sum* — the ratio is exactly `1.0` **by construction**. So:
+
+- θM ≤ 1.0 → passes automatically whenever the gate can evaluate at all;
+- θM > 1.0 → fails every real portfolio (the ratio can never exceed 1.0).
+
+Any θM below 1.0 would require **changing the gate**, because the gate cannot open without
+full coverage in the first place. So `1` is not merely convenient: it is the only value
+that is both achievable by the gate as written and meaningful as a definition —
+*complete monetary coverage*. Use `-ThetaM 1`.
+
+Changing it later costs nothing and spends nothing:
+
+```
+npx tsx server\investment\cli\w20-gate.ts replay --report <saved w13-report-*.json> --thetaM <value>
+```
 
 Full instructions, abort rules and decision gates:
 `docs/snapshot-to-live-runbooks/20-MARKET-OPEN-2026-12-13-RUN-SHEET.md`
@@ -37,6 +83,14 @@ artefacts are present in the tree. Safe to run repeatedly.
 acknowledgement and a 3-second abort window. Preserves the raw response verbatim, extracts the
 counters without recomputing them, and writes a run note with every field filled or explicitly
 `UNKNOWN` (a blank reads as zero). Records refusals as a valid partial result.
+
+**ROUNDS** — spends, and says so. Drives `w20-gate.ts run` up to 3 times through the *same*
+engine and readers as the route (it does not re-implement measurement, and it never drives
+the HTTP route — that returns a view the gate cannot consume). Enforces a hard **cumulative**
+dispatch ceiling across all rounds, stops as soon as every eligible holding is valued, and
+records actual spend per round. It does **not** assume cache-warming works: it reports
+dispatches against positions each round, and if round 2 shows no saving it tells you to stop
+rather than pay for round 3.
 
 **CLOSE** — spends nothing. Verifies nothing wrote, the package is complete, the binding is
 single-revision, the weights residual is coherent at 2 dp, and mixed-currency suppression held.
