@@ -31,7 +31,7 @@ import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV10,
+  buildPinManifestCurrentV12,
   buildScoreLadder,
   livePinManifestArtifact,
   SCORE_INSTRUMENT,
@@ -51,11 +51,37 @@ const ARTIFACTS_W11DD = 'docs/integration/artifacts/w11-dd-2026-12-04';
  * Revision 6, in its own directory. Revision 5 (`w11-ds-2026-12-08/`) remains frozen on disk and is
  * never rewritten: a supersession is a new artifact, not an overwrite. */
 const ARTIFACTS_W11DS = 'docs/integration/artifacts/w11-ds-2026-12-08';
-const ARTIFACTS_W11DO = 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10';
+/* PA-W11-DW-01: the live basis moved 6 -> 7. Revision 6 stays frozen on disk and is asserted by
+ * digest, never repointed. */
+const ARTIFACTS_W11DW = 'docs/integration/artifacts/w11-dw-2026-12-04';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
+export const REVISION_1_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`;
+
+/**
+ * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
+ * archived artifact makes the supersession chain checkable. Revision 1 is immutable history and is never
+ * rewritten — Revision 3 supersedes it, it does not replace it.
+ */
+export function archivedRevision1Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_1_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 1 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_1_GATE_ARTIFACT} is not a Revision 1 gate artifact`);
+  }
+  return { revision: 1, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
-export const GATE_REVISION = 1;
+/* PA-W11-DW-01 (2026-12-04): the gate moves to Revision 3. The revision policy below requires a new
+ * revision whenever an entry/exit criterion, role, floor or residual treatment changes; this change
+ * moves a floor (Consumer band families 8 -> 7) and a residual treatment (CM-R3), so a new revision is
+ * mandatory rather than optional. Revision 1 is archived byte-for-byte at
+ * `verification-gate-rev1-1c4d3be5.json`; Revision 2 is not a gate but the hospitality `HM-008` waiver,
+ * which this revision carries forward unchanged and byte-identical. */
+export const GATE_REVISION = 3;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -192,7 +218,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
       'The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).',
-    evidenceRequired: `${ARTIFACTS_W11DS}/v3-a13-pin-manifest-rev5.json plus the guard run.`,
+    evidenceRequired: `${ARTIFACTS_W11DW}/v3-a13-pin-manifest-rev12.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -451,7 +477,14 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
      * a segment->multiplier map with no percentage input, no thresholds and no scores, which no code
      * path reads. A 9-family floor was therefore unsatisfiable: a complete Consumer set could never
      * have passed. The count is asserted against the calibration in the gate tests, not typed twice. */
-    minimumBandFamiliesExercised: 8,
+    /* PA-W11-DW-01 (2026-12-04): 8 -> 7. `CM-007-brand-loyalty` is decommissioned (no governed,
+     * comparable source — see `ConsumerScoreEngineV3`), so Consumer declares and can exercise seven
+     * families. The floor must move with the declaration in the SAME act: `e06Shortfalls` rejects both
+     * `families < floor` and `families > declared`, so a lawful 7 against a stale floor of 8 would
+     * fail on the first rule before the second could confirm it. This is a real floor amendment, not
+     * the Revision-2 hospitality waiver, which is scoped to `sector.hospitality` and `HM-008` alone
+     * and explicitly prohibits application to any other engine or family. */
+    minimumBandFamiliesExercised: 7,
     sectorSpecific: [
       {
         id: 'consumer-segment-coverage',
@@ -485,7 +518,7 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
 
 export const OBSERVATION_RULES: readonly string[] = [
   'A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.',
-  'A band family is a metric declared in the engine\'s `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 8, healthcare 4, total 20. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. (PA-W11-VER-02)',
+  'A band family is a metric declared in the engine\'s `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 7, healthcare 4, total 19. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. Consumer was 8 until `PA-W11-DW-01` decommissioned `CM-007-brand-loyalty`; the total therefore moved 20 -> 19 in the same act. (PA-W11-VER-02, amended by PA-W11-DW-01)',
   'A coverage count is a claim the verifier checks against the calibration; it is not accepted from the record. `bandFamiliesExercised` must be at least the floor and must not exceed the families the engine actually declares.',
   'A genuine `NOT_APPLICABLE` is a decision that the metric is undefined for that business model, recorded with a reason. Missing evidence is `MISSING` with a reason and never becomes `NOT_APPLICABLE`; a disclosed zero is `NIL_BY_DISCLOSURE` with the issuer wording. Only a genuine `NOT_APPLICABLE` counts toward the sector NA requirement. (PA-W11-VER-02)',
   'Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.',
@@ -568,10 +601,12 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
   {
     id: 'CM-R3',
     engineId: 'sector.consumer',
-    subject: '`brandLoyalty` — no governed source (RED)',
+    subject: '`brandLoyalty` — no governed source (RED); decommissioned from `v3.0.0`',
     kind: 'UNGOVERNED_INPUT',
-    verificationTreatment: 'As `HM-R2`: both the supplied and the absent path must be proven on real data, with the bound computed.',
-    acceptableDisposition: 'CLOSED or BOUNDED, with the NA path proven.',
+    verificationTreatment:
+      'Verify the metric never enters the scored path in v3.0.0 and that `CM-007-brand-loyalty` is absent from the `bandScores` it was removed from. The former BOUNDED path (supplied vs absent proven on real data) is superseded: the metric is decommissioned, so there is no lawful supplied path left to prove.',
+    acceptableDisposition:
+      'CLOSED (decommissioned from `v3.0.0` under `PA-W11-DW-01`; structural zero, the metric cannot enter the scored path) — the BOUNDED path is no longer available because the metric is no longer scored.',
     entryTreatment: 'bound-only',
   },
   {
@@ -643,7 +678,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   try {
     /* Derived from the live basis directory, not typed: a re-ratification that moves the generation
      * must not leave a stale path behind — the defect PR #699 found in the A13 guard. */
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev6.json`));
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DW}/v3-acceptance-evidence-rev7.json`));
     const fresh = buildAcceptanceEvidence();
     const clean = fresh.counts.criteria === 33 && fresh.counts.open === 0 && fresh.counts.fail === 0;
     e01 = committed.digest === fresh.digest && clean;
@@ -666,11 +701,11 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    /* PA-W11-VER-02: the live generation is Revision 11, resolved from disk rather than typed.
-     * Revisions 9 and 10 stay frozen in their own directories. */
+    /* PA-W11-DW-01: the live generation is Revision 12, resolved from disk rather than typed.
+     * Revisions 9, 10 and 11 stay frozen in their own directories. */
     const live = livePinManifestArtifact();
     const committed = JSON.parse(JSON.stringify(live.artifact));
-    const fresh = buildPinManifestCurrentV10();
+    const fresh = buildPinManifestCurrentV12();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -767,7 +802,8 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
      * this cannot soften any other criterion. */
     const revision2Applies = engineId === REVISION_2_WAIVED_ENGINE;
     const revision2 = revision2Applies
-      ? e06Revision2(floor, observations, ARCHIVED_REVISION_1_DIGEST)
+      /* The Revision-2 waiver's parent of record is the Revision-1 gate, archived. */
+      ? e06Revision2(floor, observations, archivedRevision1Gate().digest)
       : null;
     const e06Problems = revision2 === null ? e06Shortfalls(engineId, floor, observations) : revision2.shortfalls;
     const e06 = e06Problems.length === 0;
@@ -845,6 +881,7 @@ export function stateViolations(state: any): string[] {
   if (state === null || typeof state !== 'object') return ['state of record is missing or unreadable'];
 
   if (state.gateId !== GATE_ID) violations.push(`gateId ${String(state.gateId)} is not ${GATE_ID}`);
+  /* PA-W11-DW-01: the state of record tracks the live gate revision (now 3). */
   if (state.revision !== GATE_REVISION) violations.push(`revision ${String(state.revision)} is not ${GATE_REVISION}`);
 
   const specHolder = (id: string): string | null => GATE_ROLES.find((role) => role.id === id)?.holder ?? null;
@@ -1187,7 +1224,17 @@ export function buildFrozenDataset(input: {
     );
   }
   if (waiver.revision !== GATE_REVISION_2) throw new Error('freeze must be bound to Revision 2');
-  if (waiver.supersedes.revision !== GATE_REVISION) throw new Error('waiver does not cite Revision 1 as parent');
+  /* The waiver is a Revision-2 instrument and its parent of record is the Revision-1 gate it was
+   * ratified against — `1c4d3be5…`, archived byte-for-byte. Under PA-W11-DW-01 the LIVE gate is
+   * Revision 3, so validating the waiver against `GATE_REVISION` would silently demand that a ratified
+   * historical instrument re-parent itself onto a revision that did not exist when it was signed.
+   * The parent is therefore read from the archived Revision-1 artifact. */
+  if (waiver.supersedes.revision !== 1) throw new Error('waiver does not cite Revision 1 as parent');
+  if (waiver.supersedes.digest !== archivedRevision1Gate().digest) {
+    throw new Error(
+      `waiver cites ${String(waiver.supersedes.digest)}, not the archived Revision-1 digest ${archivedRevision1Gate().digest}`,
+    );
+  }
 
   /* Order by recordId so the digest does not depend on directory iteration order. */
   entries.sort((a, b) => (a.recordId < b.recordId ? -1 : a.recordId > b.recordId ? 1 : 0));
@@ -1297,6 +1344,8 @@ export const frozenObservationState = (frozen: FrozenDataset, evidencePath: stri
  * - It applies **only** when `HM-008` is the SOLE unpopulated family. A second gap re-fails the floor.
  */
 export const GATE_REVISION_2 = 2;
+/** The gate revision the Revision-2 waiver was ratified against. Immutable: the waiver never re-parents. */
+export const WAIVER_PARENT_REVISION = 1;
 export const GATE_REVISION_2_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev2-waiver.json`;
 
 /** The Revision-1 specification digest exactly as published, before the digest scope was narrowed. */
@@ -1349,7 +1398,10 @@ export function buildRevision2Waiver(parentDigest: string): Revision2Waiver {
     gateId: GATE_ID,
     revision: GATE_REVISION_2,
     supersedes: {
-      revision: GATE_REVISION,
+      /* The waiver's parent of record is Revision 1 of the gate — the revision it was ratified
+       * against. It is NOT `GATE_REVISION`, which is now 3: a ratified historical instrument does
+       * not re-parent itself onto a revision published after it was signed. */
+      revision: WAIVER_PARENT_REVISION,
       digest: parentDigest,
       relationship:
         'Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.',
@@ -1708,7 +1760,7 @@ export function buildVerificationGate() {
   /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
    * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
    * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
-  const manifest = buildPinManifestCurrentV10();
+  const manifest = buildPinManifestCurrentV12();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 
@@ -1756,10 +1808,17 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    supersedes: null as string | null,
+    /* Revision 3 supersedes the archived Revision 1 specification. Both fields are read from the
+     * archived artifact rather than typed, so the chain is checkable rather than asserted. */
+    supersedes: {
+      revision: 1,
+      digest: archivedRevision1Gate().digest,
+      artifact: `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`,
+      note: 'Revision 2 is the hospitality HM-008 waiver, carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.',
+    },
     basis: {
       acceptance: {
-        artifact: `${ARTIFACTS_W11DO}/v3-acceptance-evidence-rev6.json`,
+        artifact: `${ARTIFACTS_W11DW}/v3-acceptance-evidence-rev7.json`,
         digest: acceptance.digest,
         criteria: acceptance.counts.criteria,
         pass: acceptance.counts.pass,

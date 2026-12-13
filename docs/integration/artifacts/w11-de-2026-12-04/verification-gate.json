@@ -6,18 +6,18 @@
   },
   "basis": {
     "acceptance": {
-      "artifact": "docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-acceptance-evidence-rev6.json",
+      "artifact": "docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json",
       "criteria": 33,
-      "digest": "462d6cffaa8bcc1448c3e21f4f708a33f96c055ef0389ac5d2b7ede4b9a15a72",
+      "digest": "67200263dd87598ac63b7ac61b1bc38447cd803e14908e1bfd4250fcdfeebaf7",
       "fail": 0,
       "open": 0,
       "pass": 33
     },
     "manifest": {
-      "digest": "22deef968409e29e58b90e8f778cbc69a0bcdd91e3cf7301ba9dc3666c529c01",
+      "digest": "daf9528f1003e8f4c2d9467fd213c0157abcd9c5bc01814ab6213d09c9c2e2d7",
       "id": "PA-W11-A13-V3-MANIFEST",
       "paths": 25,
-      "revision": 11
+      "revision": 12
     },
     "ratification": {
       "instrument": "PA-W11-SCORE-01",
@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+  "digest": "5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -349,7 +349,7 @@
       "title": "Acceptance evidence reproduces and is clean"
     },
     {
-      "evidenceRequired": "docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json plus the guard run.",
+      "evidenceRequired": "docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json plus the guard run.",
       "id": "E-02",
       "requirement": "The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry's content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).",
       "scope": "common",
@@ -401,13 +401,13 @@
   "entryStatus": [
     {
       "id": "E-01",
-      "reason": "digest 462d6cff reproduces; 33/33 PASS, 0 OPEN, 0 FAIL",
+      "reason": "digest 67200263 reproduces; 33/33 PASS, 0 OPEN, 0 FAIL",
       "satisfied": true,
       "scope": "common"
     },
     {
       "id": "E-02",
-      "reason": "digest 22deef96 reproduces; 25 entries, 0 barrels, every content hash matches",
+      "reason": "digest daf9528f reproduces; 25 entries, 0 barrels, every content hash matches",
       "satisfied": true,
       "scope": "common"
     },
@@ -461,7 +461,7 @@
     {
       "engineId": "sector.consumer",
       "id": "E-06",
-      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 8; 0 fiscal years; floor 2; 0 of 6 segments represented; floor 4; no observation exercises the MARGIN_RESILIENCE_INDEX derivation end to end; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
+      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 7; 0 fiscal years; floor 2; 0 of 6 segments represented; floor 4; no observation exercises the MARGIN_RESILIENCE_INDEX derivation end to end; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
       "satisfied": false,
       "scope": "engine"
     },
@@ -648,7 +648,7 @@
     },
     {
       "engineId": "sector.consumer",
-      "minimumBandFamiliesExercised": 8,
+      "minimumBandFamiliesExercised": 7,
       "minimumFiscalYears": 2,
       "minimumRealIssuerObservations": 12,
       "sectorSpecific": [
@@ -681,7 +681,7 @@
   ],
   "observationRules": [
     "A real-issuer observation is one governed record: issuer identity (LEI or equivalent), fiscal period, source documents with SHA-256, mapper version, engine version, inputs, outputs, and the refusing/NA decisions taken. Anything else is not an observation.",
-    "A band family is a metric declared in the engine's `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 8, healthcare 4, total 20. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. (PA-W11-VER-02)",
+    "A band family is a metric declared in the engine's `bandScores` and scored through `maybeBand`. The count is the number of `bandScores` keys the engine bands: hospitality 8, consumer 7, healthcare 4, total 19. A calibration map that is not a `bandScores` family (for example consumer `demandDurabilityRisk`, a segment-to-multiplier map no code path reads, or the unscored `CM-010`/`CM-011`/`CM-012` inputs) is not a band family. Consumer was 8 until `PA-W11-DW-01` decommissioned `CM-007-brand-loyalty`; the total therefore moved 20 -> 19 in the same act. (PA-W11-VER-02, amended by PA-W11-DW-01)",
     "A coverage count is a claim the verifier checks against the calibration; it is not accepted from the record. `bandFamiliesExercised` must be at least the floor and must not exceed the families the engine actually declares.",
     "A genuine `NOT_APPLICABLE` is a decision that the metric is undefined for that business model, recorded with a reason. Missing evidence is `MISSING` with a reason and never becomes `NOT_APPLICABLE`; a disclosed zero is `NIL_BY_DISCLOSURE` with the issuer wording. Only a genuine `NOT_APPLICABLE` counts toward the sector NA requirement. (PA-W11-VER-02)",
     "Zero estimated, interpolated, filled-forward, synthetic or vendor-derived observations. One estimated record disqualifies the whole set until it is removed and the audit re-run.",
@@ -722,13 +722,13 @@
       "verificationTreatment": "Demonstrate the distortion on at least one real observation and compute its maximum effect on the consumer composite. The verifier states plainly that \"cheap because broken\" scores best."
     },
     {
-      "acceptableDisposition": "CLOSED or BOUNDED, with the NA path proven.",
+      "acceptableDisposition": "CLOSED (decommissioned from `v3.0.0` under `PA-W11-DW-01`; structural zero, the metric cannot enter the scored path) — the BOUNDED path is no longer available because the metric is no longer scored.",
       "engineId": "sector.consumer",
       "entryTreatment": "bound-only",
       "id": "CM-R3",
       "kind": "UNGOVERNED_INPUT",
-      "subject": "`brandLoyalty` — no governed source (RED)",
-      "verificationTreatment": "As `HM-R2`: both the supplied and the absent path must be proven on real data, with the bound computed."
+      "subject": "`brandLoyalty` — no governed source (RED); decommissioned from `v3.0.0`",
+      "verificationTreatment": "Verify the metric never enters the scored path in v3.0.0 and that `CM-007-brand-loyalty` is absent from the `bandScores` it was removed from. The former BOUNDED path (supplied vs absent proven on real data) is superseded: the metric is decommissioned, so there is no lawful supplied path left to prove."
     },
     {
       "acceptableDisposition": "CLOSED (governed clinical-standing source) or BOUNDED (tri-state proven, absence never scores, bound computed).",
@@ -749,7 +749,7 @@
       "verificationTreatment": "Verify the input is present for every counted observation or that the NA path is exercised on real data; a dataset that cannot supply it caps the usable observation set."
     }
   ],
-  "revision": 1,
+  "revision": 3,
   "roles": [
     {
       "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
@@ -804,6 +804,11 @@
     "certified",
     "specificationDigestScope"
   ],
-  "supersedes": null,
+  "supersedes": {
+    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-1c4d3be5.json",
+    "digest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "note": "Revision 2 is the hospitality HM-008 waiver, carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.",
+    "revision": 1
+  },
   "workItem": "W11-DE"
 }

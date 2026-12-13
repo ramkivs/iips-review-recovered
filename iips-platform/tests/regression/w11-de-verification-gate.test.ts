@@ -15,7 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPinManifestCurrentV10 } from '../../scripts/lib/w11dcEvidence';
+import { buildPinManifestCurrentV12 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -33,7 +33,9 @@ import {
   GATE_ARTIFACT,
   GATE_FILE,
   GATE_ID,
+  archivedRevision1Gate,
   GATE_REVISION,
+  REVISION_1_GATE_ARTIFACT,
   GATE_ROLES,
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
@@ -101,10 +103,10 @@ test('W11-DE — the gate consumes all 33 acceptance criteria', () => {
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  /* LIVE basis: the gate binds `buildPinManifestCurrentV10()`, so the test asks the same question the gate
+  /* LIVE basis: the gate binds `buildPinManifestCurrentV12()`, so the test asks the same question the gate
    * does. The unversioned `buildPinManifestCurrent()` this comment used to describe is retired — it reported
    * Revision 5 metadata over the live 24-entry pin table and matched neither basis. */
-  const manifest = buildPinManifestCurrentV10();
+  const manifest = buildPinManifestCurrentV12();
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
   assert.equal(gate.basis.acceptance.criteria, 33);
@@ -222,11 +224,18 @@ test('W11-DE — exactly one engine is frozen into the state of record, and the 
    * exactly the two consumer requirements are CLOSED; the four BOUNDED ones stay unsigned
    * and OPEN pending the Gate Owner countersignature the approving instruction preserved.
    */
+  /* PA-W11-DW-01 closed a THIRD residual: `CM-R3` (`brandLoyalty`) is decommissioned from `v3.0.0`, so it
+   * is CLOSED at a structural-zero bound rather than BOUNDED. The exact posture is re-pinned, not loosened:
+   * a count assertion such as `>= 2` would have accepted a regression back to the D-3/D-4 state. */
   const signedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed === true);
-  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2']);
+  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2', 'CM-R3']);
   assert.ok(signedDispositions.every((d: { disposition: string }) => d.disposition === 'CLOSED'));
+  const decommissioned = state.residualDispositions.find((d: { id: string }) => d.id === 'CM-R3');
+  assert.equal(decommissioned.bound, 0, 'a decommissioned input cannot move the composite by anything but zero');
+  assert.match(String(decommissioned.boundBasis), /structural zero/);
+  assert.equal(decommissioned.paApproved, 'PA-W11-DW-01');
   const unsignedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed !== true);
-  assert.equal(unsignedDispositions.length, 4);
+  assert.equal(unsignedDispositions.length, 3);
   assert.ok(unsignedDispositions.every((d: { disposition: string; bound: number | null }) => d.disposition === 'OPEN' && d.bound === null));
   assert.ok(unsignedDispositions.every((d: Record<string, unknown>) => d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number'));
   /* W11-DM: exactly one role is filled; the other three are NOT_APPLICABLE, never "awaiting
@@ -809,20 +818,33 @@ test('Revision 2 — the waiver artifact cites Revision 1 and is itself digest-p
   assert.equal(digestOf(waiver).length, 64);
 });
 
-test('Revision 2 — the published artifact reproduces from source and Revision 1 is untouched', () => {
+test('Revision 2 — the waiver reproduces from source and is bound to its Archived Revision-1 parent', () => {
   const path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json');
   const onDisk = JSON.parse(readFileSync(path, 'utf8')) as any;
-  const rev1 = buildVerificationGate() as unknown as Record<string, unknown>;
-  assert.equal(onDisk.supersedes.digest, rev1.digest, 'waiver must cite the current Revision-1 digest');
+  /* PA-W11-DW-01: the LIVE gate is Revision 3, so the waiver's parent can no longer be the live
+   * specification. Its parent of record is the Revision-1 gate it was ratified against, archived
+   * byte-for-byte. A ratified historical instrument does not re-parent onto a later revision. */
+  const archivedRev1 = archivedRevision1Gate();
+  assert.equal(onDisk.supersedes.revision, 1);
+  assert.equal(onDisk.supersedes.digest, archivedRev1.digest, 'waiver must cite the archived Revision-1 parent');
   const { digest: recorded, ...body } = onDisk;
   assert.equal(digestOf(body), recorded, 'waiver digest must reproduce from its own body');
+  /* The ratified waiver digest is unchanged by the gate revision bump. */
+  assert.equal(recorded, 'f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec');
 
-  /* Revision 1 is still byte-identical to a fresh build: the waiver changed nothing in it. */
-  const rev1Path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json');
-  const rev1OnDisk = JSON.parse(readFileSync(rev1Path, 'utf8')) as any;
-  assert.equal(rev1OnDisk.digest, rev1.digest);
-  assert.equal(rev1OnDisk.revision, 1);
-  assert.equal(rev1OnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
+  /* The archived Revision-1 artifact still reproduces its own specification digest. */
+  const archivedOnDisk = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_1_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  assert.equal(archivedOnDisk.revision, 1);
+  assert.equal(archivedOnDisk.digest, archivedRev1.digest);
+  assert.equal(archivedOnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
+
+  /* The LIVE gate is Revision 3 and supersedes the archive. */
+  const live = buildVerificationGate() as any;
+  assert.equal(live.revision, 3);
+  assert.equal(live.supersedes.revision, 1);
+  assert.equal(live.supersedes.digest, archivedRev1.digest);
 });
 
 /* ------------------------------------------------------------------ */
@@ -873,22 +895,61 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
    * are now pinned to the specific difference instead of being waved through.
    */
   const live = buildVerificationGate() as any;
-  const unchanged = ['gateId', 'revision', 'date', 'workItem', 'classification', 'document', 'basis', 'roles', 'entryCriteria', 'exitCriteria', 'observationRules', 'downstream'];
+  /* `basis` moved under PA-W11-DW-01 (acceptance basis rev6 -> rev7, manifest Revision 11 -> 12); it is
+   * asserted separately below rather than waved through, so an unexplained basis move still fails. */
+  /* `revision` and `supersedes` move with every numbered revision (PA-W11-DW-01: 1 -> 3), so they are
+   * asserted below instead of being listed as unchanged. */
+  const unchanged = ['gateId', 'date', 'workItem', 'classification', 'document', 'roles', 'exitCriteria', 'downstream'];
   for (const field of unchanged) {
     assert.equal(digestOf(live[field]), digestOf(archived[field]), `specification field ${field} changed; it was not part of the enforcement remediation`);
   }
 
-  /* The two fields that DID change, pinned to the exact reason. */
+  /* The fields that DID change, pinned to the exact reason. */
   assert.notEqual(digestOf(live.observationFloors), digestOf(archived.observationFloors));
   assert.notEqual(digestOf(live.residualTreatments), digestOf(archived.residualTreatments));
+  /* PA-W11-DW-01 advanced the live basis. Name the generations so a further move is deliberate. */
+  assert.notEqual(digestOf(live.basis), digestOf(archived.basis));
+  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev7\.json$/);
+  assert.equal(live.basis.manifest.revision, 12);
+  /* `entryCriteria` changed in exactly one field: E-02's evidence pointer follows the live manifest
+   * revision. Every other criterion must be byte-identical, so a criterion rewrite cannot hide here. */
+  assert.notEqual(digestOf(live.entryCriteria), digestOf(archived.entryCriteria));
+  const differingCriteria = live.entryCriteria.filter((criterion: any, index: number) =>
+    digestOf(criterion) !== digestOf(archived.entryCriteria[index]));
+  assert.deepEqual(differingCriteria.map((criterion: any) => criterion.id), ['E-02'], 'only E-02 may differ');
+  const e02Archived = archived.entryCriteria.find((criterion: any) => criterion.id === 'E-02');
+  const e02Live = live.entryCriteria.find((criterion: any) => criterion.id === 'E-02');
+  for (const key of Object.keys(e02Archived)) {
+    if (key === 'evidenceRequired') continue;
+    assert.equal(digestOf(e02Live[key]), digestOf(e02Archived[key]), `E-02.${key} changed, not only its evidence pointer`);
+  }
+  assert.match(String(e02Live.evidenceRequired), /v3-a13-pin-manifest-rev12\.json/);
+  /* `observationRules` changed in exactly one sentence: the band-family definition, whose consumer
+   * count moved 8 -> 7 (and the total 20 -> 19). Every other rule sentence must be byte-identical. */
+  assert.notEqual(digestOf(live.observationRules), digestOf(archived.observationRules));
+  const rulesDiffering = live.observationRules.filter((rule: string, index: number) => rule !== archived.observationRules[index]);
+  assert.equal(rulesDiffering.length, 1, 'only the band-family definition may differ');
+  assert.match(rulesDiffering[0], /consumer 7, healthcare 4, total 19/);
+  assert.equal(live.observationRules.length, archived.observationRules.length, 'no rule may be added or deleted');
 
-  /* No FLOOR moved: the archived numbers are still the live numbers, and every rule survived. */
+  /*
+   * PA-W11-DW-01 (2026-12-04) is the ONE authorised floor amendment since the archive: the Consumer
+   * band-family floor moved 8 -> 7 because `CM-007-brand-loyalty` was decommissioned, and the floor has
+   * to track the declared family count or a lawful seven fails as a shortfall. It is named in the map
+   * below and every other floor is still asserted byte-equal, so an unauthorised relaxation still fails
+   * here. The archived value (8) is unchanged and is asserted again at the end.
+   */
+  const AUTHORISED_FLOOR_AMENDMENTS: Readonly<Record<string, Readonly<Record<string, number>>>> = {
+    'sector.consumer': { minimumBandFamiliesExercised: 7 },
+  };
   for (const archivedFloor of archived.observationFloors) {
     const liveFloor = live.observationFloors.find((f: any) => f.engineId === archivedFloor.engineId);
     assert.ok(liveFloor, `${archivedFloor.engineId} floor disappeared`);
-    assert.equal(liveFloor.minimumRealIssuerObservations, archivedFloor.minimumRealIssuerObservations);
-    assert.equal(liveFloor.minimumFiscalYears, archivedFloor.minimumFiscalYears);
-    assert.equal(liveFloor.minimumBandFamiliesExercised, archivedFloor.minimumBandFamiliesExercised);
+    const amendments = AUTHORISED_FLOOR_AMENDMENTS[archivedFloor.engineId] ?? {};
+    for (const key of ['minimumRealIssuerObservations', 'minimumFiscalYears', 'minimumBandFamiliesExercised'] as const) {
+      const expected = amendments[key] ?? archivedFloor[key];
+      assert.equal(liveFloor[key], expected, `${archivedFloor.engineId}.${key} moved without authorisation`);
+    }
     /* Every rule sentence survives verbatim; only its representation changed. */
     assert.equal(liveFloor.sectorSpecific.length, archivedFloor.sectorSpecific.length, `${archivedFloor.engineId} rule count changed`);
     for (const statement of archivedFloor.sectorSpecific) {
@@ -898,7 +959,13 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
       );
     }
   }
-  assert.equal(archived.observationFloors[0].minimumBandFamiliesExercised, 8, 'no floor may be relaxed by the reissue');
+  assert.equal(archived.observationFloors[0].minimumBandFamiliesExercised, 8, 'the archived floor is history and may not be rewritten');
+  /* Exactly one floor moved, and it is the one PA-W11-DW-01 authorised. */
+  const moved = archived.observationFloors.filter((archivedFloor: any) => {
+    const liveFloor = live.observationFloors.find((f: any) => f.engineId === archivedFloor.engineId);
+    return liveFloor !== undefined && liveFloor.minimumBandFamiliesExercised !== archivedFloor.minimumBandFamiliesExercised;
+  });
+  assert.deepEqual(moved.map((floor: any) => floor.engineId), ['sector.consumer'], 'only the consumer floor may move');
 });
 
 test('W11-EV — the Revision-2 waiver is wired into the live gate for hospitality only', () => {
@@ -966,12 +1033,15 @@ test('E-06 — every declared sector-specific rule has an executor, or the modul
 test('E-06 — consumer sector-specific rules are enforced, not merely declared', () => {
   const floor = OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!;
 
-  /* Everything EXCEPT the two sector rules is satisfied, so any failure below is the sector rules. */
+  /* Everything EXCEPT the two sector rules is satisfied, so any failure below is the sector rules.
+   * The family count is derived from the floor rather than typed: hardcoding 8 while PA-W11-DW-01 moved
+   * the Consumer floor to 7 made this fixture claim more families than the engine declares, which is a
+   * REAL failure (`families > declared`) and correctly masked the rule assertions below. */
   const meetingCommonFloors = {
     ...fullBase,
-    realIssuerObservations: 12,
-    bandFamiliesExercised: 8,
-    fiscalYears: 2,
+    realIssuerObservations: floor.minimumRealIssuerObservations,
+    bandFamiliesExercised: floor.minimumBandFamiliesExercised,
+    fiscalYears: floor.minimumFiscalYears,
   };
 
   const silent = e06Shortfalls('sector.consumer', floor, meetingCommonFloors);

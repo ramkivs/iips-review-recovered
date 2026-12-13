@@ -45,6 +45,9 @@ const REPO = resolve(PLATFORM, '..');
 export const EVIDENCE_DATE = '2026-12-04';
 /* W11-DL / PA-W11-DK-01: the live generation is Revision 3. The Revision 2 artifacts in
  * `w11-dd-2026-12-04/` are FROZEN and asserted by digest, never rebuilt through this constant. */
+/* PA-W11-DW-01 (2026-12-04): the live generation moves 6 -> 7. The Revision 6 artifacts in
+ * `w11-de-pa-w11-ver-02-2026-12-10/` are FROZEN and asserted by digest, never rebuilt through this
+ * constant — the rule `W11-DD` set for `W11-C`: a supersession is a NEW artifact, not an overwrite. */
 export const EVIDENCE_REVISION = 3;
 export const PURSUANT =
   'W11-DD (consolidated ratification: W-R3, W-R6, HM-R1, CM-R4, HC-R3) — certification readiness only';
@@ -219,7 +222,12 @@ const CONSUMER_FAMILIES: readonly FamilySpec[] = [
   { metricId: 'CM-005-roic', field: 'roic', pillar: 'profitability', direction: 'HIGHER_BETTER', sweep: [-10, 60] },
   { metricId: 'CM-002-revenue-growth', field: 'revenueGrowth', pillar: 'growth', direction: 'HIGHER_BETTER', sweep: [-20, 50] },
   { metricId: 'CM-006-pricing-power', field: 'priceContribution', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 100] },
-  { metricId: 'CM-007-brand-loyalty', field: 'brandLoyalty', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 100] },
+  // W11-DW / PA-W11-DW-01: `brandLoyalty` is DECOMMISSIONED and therefore out of the family matrix.
+  // It was weight 0.3 of the quality pillar through `CM-007-brand-loyalty` but has no governed,
+  // comparable source; keeping it in `CONSUMER_FAMILIES` after removing it from `bandScores` made
+  // `buildScoreLadder` read `bands` as `undefined`. Both halves move together, exactly as D-3 did
+  // for `fcfYield`: the engine binding and the matrix row are removed in the same act, so the
+  // metric is not reachable in code and cannot appear in a regenerated ladder.
   { metricId: 'CM-008-margin-resilience', field: 'marginResilience', pillar: 'quality', direction: 'HIGHER_BETTER', sweep: [0, 1] },
   { metricId: 'CM-003-leverage', field: 'debtEbitda', pillar: 'risk', direction: 'LOWER_BETTER', sweep: [0, 8] },
   // W11-DL / D-4: `peRatio` now reads its own valuation family (PA-W11-DK-01), not `CM-003-leverage`.
@@ -1358,7 +1366,7 @@ export function healthcareIdentityGrid(): { checked: number; divergences: number
  * The `manifest` block is **Revision 5 as ratified**, read from the frozen artifact
  * (`docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json`, `48e70f91…`) rather than
  * rebuilt. Revision 5 is what this instrument recorded; the live generation is Revision 10 and is reached
- * through `buildPinManifestCurrentV10()`. Rebuilding the block from live code is what made this function
+ * through `buildPinManifestCurrentV12()`. Rebuilding the block from live code is what made this function
  * emit revision-5 metadata over a 24-entry membership and drift to `4d929449…`, an artifact matching
  * neither the record nor the live generation. Reading the frozen artifact instead reproduces the recorded
  * digest `790bbeb8…` exactly, so the artifact can be asserted by reproduction rather than trusted.
@@ -1582,7 +1590,7 @@ const PIN_ROLES: Readonly<Record<string, string>> = Object.freeze({
 /* live generation. This builder reproduces Revision 5 from its own     */
 /* frozen membership table, so it answers "what did Revision 5 pin?"    */
 /* and nothing else. It must never be used as a live-basis oracle:     */
-/* the live basis is `buildPinManifestCurrentV10()`, and                 */
+/* the live basis is `buildPinManifestCurrentV12()`, and                 */
 /* `scripts/w11-dd-check.ts` is the precedent that binds it.            */
 /*                                                                     */
 /* PR #699/RECON: this function used to be the unversioned             */
@@ -1635,7 +1643,7 @@ export function buildPinManifestRev5(): PinManifestRev5 {
     readFileSync(resolve(REPO, 'docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json'), 'utf8'),
   ) as { entries: { path: string; bytes: number; sha256: string; role: string }[] };
   const livePinned = new Set(
-    (buildPinManifestCurrentV10().entries ?? []).map((entry: { path: string }) => entry.path),
+    (buildPinManifestCurrentV12().entries ?? []).map((entry: { path: string }) => entry.path),
   );
   const entries = Object.entries(PIN_ROLES_REV5)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -1760,14 +1768,19 @@ export function buildPinManifestRev5(): PinManifestRev5 {
  * remains PENDING_VERIFICATION with liveQualificationAllowed false; the A13 protected surface is
  * unchanged apart from the one corrected blob.
  */
-export function buildPinManifestCurrentV10(): PinManifestRev5 {
+export function buildPinManifestCurrentV12(): PinManifestRev5 {
   /* The Revision 10 digest is read from its frozen artifact, never typed. A hand-entered digest is a
    * claim; reading the file makes it checkable. This is the failure mode W11-DS recorded when a rebuilt
    * block drifted to `4d929449…` and matched neither the record nor the live generation. */
-  const REV10_RATIFIED_DIGEST = (
+  /* Revision 12 supersedes Revision 11. The digest of record is READ from the frozen Revision 11
+   * artifact, never typed — the same rule this builder already applied to Revision 10. `PA-W11-DW-01`
+   * moved two pinned blobs (`ConsumerScoreEngineV3.ts` and `consumer-calibration-3.0.0.json`), so
+   * Revision 11 can no longer reproduce and the membership is re-pinned as Revision 12 while
+   * Revision 11 stays byte-identical on disk as the supersession record. */
+  const REV11_RATIFIED_DIGEST = (
     JSON.parse(
       readFileSync(
-        resolve(REPO, 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json'),
+        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev11.json'),
         'utf8',
       ),
     ) as { digest: string }
@@ -1788,14 +1801,14 @@ export function buildPinManifestCurrentV10(): PinManifestRev5 {
 
   const body = {
     manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 11 as const,
-    workItem: 'W11-DE-PA-W11-VER-02' as const,
+    revision: 12 as const,
+    workItem: 'W11-DW-PA-W11-DW-01' as const,
     date: EVIDENCE_DATE,
-    status: 'MEMBERSHIP — HOSPITALITY 3.1.0 ADMITTED' as const,
+    status: 'MEMBERSHIP — CM-007-BRAND-LOYALTY DECOMMISSIONED' as const,
     supersedes: {
-      digest: REV10_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json',
-      workItem: 'PR-699-DEFECT-REPAIR',
+      digest: REV11_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev11.json',
+      workItem: 'W11-DE-PA-W11-VER-02',
     },
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
     introducedBy: '627b84f' as const,
@@ -1831,7 +1844,7 @@ export function buildPinManifestCurrentV10(): PinManifestRev5 {
 /* content it pinned. A constant that restates a fact the repository   */
 /* already records will drift; the fact is resolved from the artifact  */
 /* instead. This module is the writer of that artifact's generation    */
-/* (see `buildPinManifestCurrentV10` and `scripts/pr699-evidence.ts`),  */
+/* (see `buildPinManifestCurrentV12` and `scripts/pr699-evidence.ts`),  */
 /* so the direction of dependency is writer -> record. The record never */
 /* reads this module, and no constant here is derived from itself.      */
 /* ------------------------------------------------------------------ */

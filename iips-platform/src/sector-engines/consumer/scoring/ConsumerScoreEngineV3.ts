@@ -62,7 +62,17 @@ export class ConsumerScoreEngineV3 {
     const sEb = band('CM-001-ebitda-margin', value('ebitdaMargin'));
     const sG = band('CM-002-revenue-growth', value('revenueGrowth'));
     const sPp = band('CM-006-pricing-power', value('priceContribution'));
-    const sBl = band('CM-007-brand-loyalty', value('brandLoyalty'));
+    // W11-DW / PA-W11-DW-01 (2026-12-04): `brandLoyalty` is REMOVED from the scored path.
+    // It carried weight 0.3 of the quality pillar through `CM-007-brand-loyalty`, but there is
+    // no governed, comparable source for it: no Companies Act / Ind AS / SEBI LODR disclosure,
+    // and `CR-3` bars the syndicated survey houses (Kantar / NielsenIQ / Euromonitor). PA 030
+    // refused the metric as it stood and forbade procuring proprietary consumer research, so
+    // the engine could only ever be fed an ungoverned value. Supplying one is barred; omitting
+    // it left the family unpopulated and capped Consumer at 7 of 8 band families, which made the
+    // E-06 floor unreachable by any lawful route. The metric is decommissioned rather than
+    // tolerated, and the family-count floor moves with it (8 -> 7) in the same act.
+    // `PA-W11-VER-01` §4 forbids deleting a metric from the matrix while leaving it reachable in
+    // code; here both halves are removed together, exactly as D-3 removed `fcfYield`.
     const sMr = band('CM-008-margin-resilience', value('marginResilience'));
     const sLev = band('CM-003-leverage', value('debtEbitda'));
     // W11-DL / D-4 (PA-W11-DK-01): `peRatio` gets its OWN valuation family. It was banded
@@ -80,9 +90,15 @@ export class ConsumerScoreEngineV3 {
     // provably out of the scored path; it also forbids deleting a metric from the
     // matrix while leaving it reachable in code — here both halves are removed together).
 
+    // W11-DW / PA-W11-DW-01: the quality pillar renormalises over the two eligible inputs.
+    // The former third input (`brandLoyalty`, weight 0.3) is decommissioned, so the two
+    // surviving weights are the whole pillar: 0.4 / (0.4 + 0.3) = 4/7 and 0.3 / 0.7 = 3/7.
+    // The weights are left as authored rather than rescaled to 1.0 because `renorm` already
+    // divides by the sum of the weights present — so this is numerically identical to the
+    // lawful v3.0.0 behaviour the engine already had when `brandLoyalty` was omitted, and it
+    // keeps the authored provenance (0.4 / 0.3) visible instead of restating it as 0.5714.
     const qualityRaw = renorm(
       sPp === null ? null : [sPp, 0.4],
-      sBl === null ? null : [sBl, 0.3],
       sMr === null ? null : [sMr, 0.3],
     );
     if (qualityRaw === null) notApplicable.push('quality');

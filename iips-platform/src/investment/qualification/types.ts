@@ -276,6 +276,43 @@ export interface FieldMapping {
   readonly calibrationImplication: string;
   readonly applicability: FieldApplicability;
   readonly source: FieldSource;
+  /**
+   * Dispositions of this field in engine versions later than the certified one. Absent means the
+   * certified contract is the whole story. The certified `status`/`requirement` above are never
+   * rewritten to express a later version's decision — see `FieldVersionDisposition`.
+   */
+  readonly laterVersions?: readonly FieldVersionDisposition[];
+}
+
+/**
+ * A field's disposition in an engine version OTHER than the one this registry certifies.
+ *
+ * The registry is scoped to the thirteen certified `v1.x` engines: `status` and `requirement` describe
+ * the *certified* contract and must keep describing it, because a live certified engine still reads the
+ * field. A later engine version can nevertheless stop reading it. Without a place to say so, that fact is
+ * recorded either by overwriting the certified row — which asserts something false about a live engine —
+ * or not at all, leaving the newer version's disposition ambiguous.
+ *
+ * This is that place. It is version-keyed, so the certified row and every later disposition coexist and
+ * neither can be mistaken for the other.
+ *
+ * - `DECOMMISSIONED` — the later version neither declares nor scores the field. It is removed from the
+ *   scored path and from the calibration, so no value can move a score and no source is required.
+ * - `SCORED` — the later version still reads the field, so the certified mapping applies unchanged.
+ */
+export interface FieldVersionDisposition {
+  /** Engine version the disposition applies to, exactly as the registry spells versions. */
+  readonly engineVersion: string;
+  readonly disposition: 'DECOMMISSIONED' | 'SCORED';
+  /** The metric family the earlier version banded it through, or `null` when it never had one. */
+  readonly bandFamily: string | null;
+  /** The governing instrument, so the disposition is traceable to a decision rather than a comment. */
+  readonly authority: string;
+  readonly authorityDate: string;
+  /** What the later version does instead, stated as a fact checkable against its code. */
+  readonly effect: string;
+  /** Files that evidence the disposition and reproduce it. */
+  readonly evidence: readonly string[];
 }
 
 /** One frozen engine's declared input contract, as certified. */

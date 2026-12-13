@@ -1288,9 +1288,9 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'e1e725a306248cef1a51f7a2b60b063f881c0adc',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json': '1f4fd36a230587f7403a68675af81e49dd55364d',
-  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '2d731367f9153094b9294b871cdb587dd3d524f5',
+  'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts': '1e98e67803f426be756d0ef461d25f1bfc2820eb',
   'iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts': 'ba1c04e2dc22d6ac3501495eedc4d5a79653bb72',
-  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': 'd9111614a0b9c393af53c115b72e67a82fc1c833',
+  'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json': '14484a8b67fb63f60b6d44414dfe84243f6346cd',
   // W11-DO / G-3.Materials (PHASEA-IMPL-G3-MATERIALS-V3, 2026-12-08): Revision 4 admits the
   // Materials v3.0.0 generation. Three additive files; no existing pin moved.
   'iips-platform/src/sector-engines/materials/scoring/MaterialsScoreEngineV3.ts':

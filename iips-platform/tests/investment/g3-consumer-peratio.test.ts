@@ -268,22 +268,26 @@ describe('W11-EU — existing Consumer scoring is preserved', () => {
     }
   });
 
-  test('EU-14 the other seven band tables are byte-identical to their frozen ladders', () => {
+  test('EU-14 the surviving band tables are byte-identical to their frozen ladders', () => {
     const bands = (calibration as unknown as { bandScores: Record<string, unknown[]> }).bandScores;
     // Exact, so a moved boundary or a nudged score in ANY family fails here.
     assert.deepEqual(bands['CM-001-ebitda-margin'], [['gt', 25, 90], ['range', 15, 25, 75], ['range', 8, 15, 60], ['lt', 8, 40]]);
     assert.deepEqual(bands['CM-005-roic'], [['gt', 22, 90], ['range', 14, 22, 75], ['range', 8, 14, 60], ['lt', 8, 40]]);
     assert.deepEqual(bands['CM-002-revenue-growth'], [['gt', 10, 90], ['range', 5, 10, 75], ['range', 2, 5, 60], ['lt', 2, 40]]);
     assert.deepEqual(bands['CM-006-pricing-power'], [['gt', 70, 90], ['range', 50, 70, 75], ['range', 30, 50, 60], ['lt', 30, 40]]);
-    assert.deepEqual(bands['CM-007-brand-loyalty'], [['gt', 80, 90], ['range', 60, 80, 75], ['range', 40, 60, 60], ['lt', 40, 40]]);
     assert.deepEqual(bands['CM-008-margin-resilience'], [['gt', 0.8, 90], ['range', 0.6, 0.8, 75], ['range', 0.4, 0.6, 60], ['lt', 0.4, 40]]);
     assert.deepEqual(bands['CM-003-leverage'], [['lt', 1.5, 90], ['range', 1.5, 2.5, 75], ['range', 2.5, 3.5, 55], ['gt', 3.5, 30]]);
   });
 
-  test('EU-15 the calibration still declares exactly eight families, CM-009-valuation unchanged', () => {
+  test('EU-15 the calibration declares exactly seven families, and CM-007 is decommissioned not re-tuned', () => {
     const bands = (calibration as unknown as { bandScores: Record<string, unknown[]> }).bandScores;
     const families = Object.keys(bands);
-    assert.equal(families.length, 8);
+    /* PA-W11-DW-01: `CM-007-brand-loyalty` is removed from the scored path and from `bandScores`. The
+     * count moves 8 -> 7 and the family must be ABSENT — this is a stricter claim than the old count
+     * alone, because a re-tuned replacement table would satisfy a bare count and fail here. */
+    assert.equal(families.length, 7);
+    assert.equal(families.includes('CM-007-brand-loyalty'), false, 'a decommissioned family may not reappear');
+    assert.equal(families.includes('CM-009-valuation'), true, 'CM-009-valuation is unaffected');
     assert.deepEqual(bands['CM-009-valuation'], [['lt', 12, 90], ['range', 12, 20, 75], ['range', 20, 32, 60], ['gt', 32, 40]]);
   });
 });

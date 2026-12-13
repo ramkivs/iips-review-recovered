@@ -18,11 +18,14 @@ import { resolve } from 'node:path';
 
 import { stableStringify } from './lib/w11dcEvidence';
 import {
+  archivedRevision1Gate,
   buildRevision2Waiver,
   buildVerificationGate,
   digestOf,
   GATE_ARTIFACT,
   GATE_REVISION_2_ARTIFACT,
+  REVISION_1_GATE_ARTIFACT,
+  SPECIFICATION_DIGEST_SCOPE_EXCLUDED,
 } from './lib/w11deGate';
 
 const REPO = resolve(import.meta.dirname, '../..');
@@ -31,15 +34,24 @@ const REPO = resolve(import.meta.dirname, '../..');
 const freshRev1 = buildVerificationGate() as unknown as Record<string, unknown>;
 const rev1Path = resolve(REPO, GATE_ARTIFACT);
 if (!existsSync(rev1Path)) throw new Error(`Revision-1 gate artifact is missing: ${GATE_ARTIFACT}`);
-const rev1OnDisk = JSON.parse(readFileSync(rev1Path, 'utf8')) as Record<string, unknown>;
-const rev1Digest = String(rev1OnDisk.digest ?? '');
-
-if (freshRev1.digest !== rev1Digest) {
-  throw new Error(
-    `Revision-1 digest has drifted: on disk ${rev1Digest}, fresh build ${String(freshRev1.digest)}. ` +
-      'Revision 1 is immutable; refusing to publish a waiver against a stale parent.',
-  );
+/* PA-W11-DW-01: the LIVE gate is Revision 3, so the waiver's parent cannot be the live artifact. The
+ * waiver was ratified against the Revision-1 gate `1c4d3be5…`, which is archived byte-for-byte. The
+ * parent is read from that archive, and the archive must still reproduce from its own bytes — a waiver
+ * hanging off a stale parent is worse than no waiver. */
+const rev1 = archivedRevision1Gate();
+const rev1Digest = rev1.digest;
+const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_1_GATE_ARTIFACT), 'utf8')) as Record<string, unknown>;
+/* The specification digest is taken over the body MINUS the live-evaluation fields and MINUS
+ * `specificationDigestScope`, exactly as `buildVerificationGate` computes it. Hashing the raw body
+ * instead would fail on a artifact that is in fact byte-perfect. */
+const rev1Body: Record<string, unknown> = { ...archived };
+for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete rev1Body[key];
+delete rev1Body.digest;
+if (digestOf(rev1Body) !== archived.digest) {
+  throw new Error(`archived Revision-1 artifact does not reproduce its own digest: ${String(archived.digest)}`);
 }
+void freshRev1;
+void rev1Path;
 
 /* 2. Build the waiver and pin it with its own digest. */
 const waiver = buildRevision2Waiver(rev1Digest);
