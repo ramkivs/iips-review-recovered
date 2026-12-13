@@ -35,6 +35,7 @@ import {
   RESIDUAL_TREATMENTS,
   STATE_ARTIFACT,
   TEMPLATE_ARTIFACT,
+  SPECIFICATION_DIGEST_SCOPE_EXCLUDED,
 } from './lib/w11deGate';
 
 const ROOT = resolve(__dirname, '../..');
@@ -71,7 +72,18 @@ function extractEvidencePaths(evidenceRequired: string): string[] {
 const gate = JSON.parse(read(GATE_ARTIFACT));
 const fresh = buildVerificationGate();
 check('the gate specification reproduces its digest', gate.digest === fresh.digest, `${gate.digest} vs ${fresh.digest}`);
-check('the gate specification reproduces byte for byte', stableStringify(gate) === stableStringify(fresh));
+/* The specification half must reproduce byte for byte. The live-evaluation half legitimately differs
+ * from a fresh build, because it is computed from the state of record and the state has moved. */
+const specificationOf = (value: any): string => {
+  const copy: any = { ...value };
+  for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete copy[key];
+  delete copy.digest;
+  return stableStringify(copy);
+};
+check(
+  'the gate specification reproduces byte for byte',
+  specificationOf(gate) === specificationOf(fresh) && gate.digest === fresh.digest,
+);
 check('the gate is PA-W11-VER-01 Revision 1, dated 2026-12-04', gate.gateId === GATE_ID && gate.revision === GATE_REVISION && gate.date === GATE_DATE);
 check('the gate says it is a specification, not an outcome', /SPECIFICATION ONLY/.test(gate.classification));
 
@@ -114,7 +126,17 @@ check('ratification basis is the single instrument', gate.basis.ratification.ins
 
 /* 4. The state cannot outrun the evidence ------------------------------------- */
 const state = JSON.parse(read(STATE_ARTIFACT));
-check('the state of record says the gate is not entered', /NOT ENTERED/.test(state.stateStatus), state.stateStatus);
+/* W11-EV: sector.hospitality has been frozen and entered under the Revision-2 waiver. The other two
+ * engines remain unentered, so the assertion pins BOTH facts rather than flipping a blanket claim. */
+check(
+  'the state of record reports E-06 entered and the other engines unchanged',
+  /ENTERED/.test(state.stateStatus) &&
+    state.observations.find((entry: any) => entry.engineId === 'sector.hospitality')?.realIssuerObservations === 12 &&
+    state.observations
+      .filter((entry: any) => entry.engineId !== 'sector.hospitality')
+      .every((entry: any) => entry.realIssuerObservations === 0),
+  state.stateStatus,
+);
 check('the state names the same gate and revision', state.gateId === GATE_ID && state.revision === GATE_REVISION);
 
 /* The rule engine lives in the library so the test suite can attack it with doctored states. */
@@ -124,7 +146,14 @@ check('the state of record is internally consistent', violations.length === 0, `
 
 check('only the Gate Owner is pre-named', state.roles.filter((role: any) => role.holder !== '').length === 1 && state.roles.find((role: any) => role.id === 'R-GATE')?.holder === 'Principal / Program Authority (Ramki)');
 check('no role is attested yet', state.roles.every((role: any) => role.independenceAttested !== true));
-check('the observation set is empty on every engine', state.observations.every((observation: any) => observation.realIssuerObservations === 0));
+/* Twelve frozen hospitality observations; consumer and healthcare still empty. Nothing is claimed that
+ * has not been frozen, and nothing frozen is claimed for an engine that has not been entered. */
+check(
+  'the observation set holds twelve hospitality records and nothing else',
+  state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 1 &&
+    state.observations.find((observation: any) => observation.engineId === 'sector.hospitality')
+      ?.realIssuerObservations === 12,
+);
 /*
  * W11-DL / PA-W11-DK-01: the PA approved CLOSED dispositions for CM-R1 and CM-R2, so a
  * blanket "nothing is signed" assertion can no longer hold. It is replaced by assertions
@@ -148,20 +177,53 @@ check('the four BOUNDED proposals are prepared with computed bounds and await co
   }));
 check('no BOUNDED disposition is signed without a countersignature',
   _disp.filter((d) => d.signed === true).every((d) => typeof d.acceptedBy === 'string' && d.acceptedBy.length > 0));
-check('the state cites the operating-metric reality', /operatingMetricRecords|S4-R6/.test(state.note ?? ''), String(state.note).slice(0, 60));
+/* The note now records the E-06 freeze, the Revision-2 waiver and the immutable Revision-1 parent. */
+check(
+  'the state cites the E-06 freeze and the Revision-2 waiver',
+  /E-06 \(sector\.hospitality\) dataset frozen/.test(state.note ?? '') &&
+    /Revision 2 waiver/.test(state.note ?? '') &&
+    (state.note ?? '').includes('Revision-1 gate artifact remains immutable'),
+  String(state.note).slice(0, 60),
+);
 
-/* No verdict may exist while the specification says no engine is entered. */
-check('no engine is entered', gate.enginesEntered === 0 && gate.engines.every((engine: any) => engine.entered === false));
-check('no engine is verified', gate.enginesVerified === 0);
-check('no engine is registry-eligible', gate.registryEligible === 0 && gate.engines.every((engine: any) => engine.registryEligible === false));
-check('no engine is routable', gate.routingEligible === 0 && gate.engines.every((engine: any) => engine.routingEligible === false));
-check('the gate outcome is not a pass', /NOT PASSED/.test(gate.gateOutcome), gate.gateOutcome);
-check('every engine records a blocking criterion', gate.engines.every((engine: any) => engine.blocking.length > 0));
-/* W11-DM retired E-04/E-05/E-07 as organisational criteria and redefined them as technical ones.
- * The invariant that now matters is the OPPOSITE of the old one: the gate must be blocked by
- * evidence acquisition alone, never by paperwork. E-06 (real-issuer observations) is the only
- * criterion that may block, and it must block every engine. */
-check('evidence acquisition is the only thing blocking entry', gate.engines.every((engine: any) => engine.blocking.length === 1 && engine.blocking[0] === 'E-06'), JSON.stringify(gate.engines.map((e: any) => e.blocking)));
+/*
+ * W11-EV: E-06 (sector.hospitality) has been frozen and entered under the Revision-2 waiver. These
+ * assertions used to pin the pre-entry posture wholesale. Deleting them would remove the gate's own
+ * proof that nothing else moved, so they are rewritten to pin the EXACT post-entry posture instead,
+ * which is the stronger claim: exactly one engine entered, the other two untouched and still blocked
+ * by evidence alone, and nothing certified, registered, qualified or released.
+ */
+const enteredEngines = gate.engines.filter((engine: any) => engine.entered === true).map((engine: any) => engine.engineId);
+check(
+  'exactly one engine is entered, and it is sector.hospitality',
+  gate.enginesEntered === 1 && enteredEngines.length === 1 && enteredEngines[0] === 'sector.hospitality',
+  JSON.stringify(enteredEngines),
+);
+check(
+  'the entered engine satisfies every entry criterion and awaits adjudication',
+  gate.engines.find((engine: any) => engine.engineId === 'sector.hospitality')?.entryCriteriaSatisfied === '8 / 8' &&
+    /ENTERED/.test(gate.engines.find((engine: any) => engine.engineId === 'sector.hospitality')?.outcome ?? ''),
+);
+check('the gate outcome is in progress, not a pass', /IN PROGRESS/.test(gate.gateOutcome), gate.gateOutcome);
+check('the two unentered engines still record a blocking criterion', gate.engines.filter((engine: any) => engine.entered === false).every((engine: any) => engine.blocking.length > 0));
+check(
+  'evidence acquisition is the only thing still blocking the unentered engines',
+  gate.engines
+    .filter((engine: any) => engine.entered === false)
+    .every((engine: any) => engine.blocking.length === 1 && engine.blocking[0] === 'E-06'),
+  JSON.stringify(gate.engines.map((e: any) => e.blocking)),
+);
+check(
+  'nothing is certified, registry-eligible or routable',
+  gate.certified === 0 && gate.engines.every((engine: any) => engine.certified === false) &&
+    gate.registryEligible === 0 && gate.routingEligible === 0,
+);
+check(
+  'exit criteria are not adjudicated for the entered engine',
+  gate.engines
+    .find((engine: any) => engine.engineId === 'sector.hospitality')
+    ?.exitCriteria.every((criterion: any) => criterion.status === 'NOT ADJUDICATED' && criterion.adjudicatedBy === null),
+);
 check('no engine is blocked by a paperwork criterion', gate.engines.every((engine: any) => !engine.blocking.some((id: string) => ['E-04', 'E-05', 'E-07'].includes(id))));
 
 /* 5. Downstream ordering ------------------------------------------------------- */
@@ -244,5 +306,5 @@ if (failures.length > 0) {
 }
 console.log(
   `PASS — ${total} checks: ${GATE_ID} rev ${GATE_REVISION} reproduced, ${gate.exitCriteria.length} exit criteria covering ${gate.acceptanceCoverage.coveredByExitCriteria}/11 ` +
-    `acceptance criteria per engine, ${gate.entryCriteria.length} entry criteria, 0 of ${gate.engines.length} engines entered, nothing certified.`,
+    `acceptance criteria per engine, ${gate.entryCriteria.length} entry criteria, ${gate.enginesEntered} of ${gate.engines.length} engines entered (E-06 sector.hospitality, Revision-2 waiver), nothing certified.`,
 );

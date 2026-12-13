@@ -38,6 +38,16 @@ import {
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
   e06Shortfalls,
+  assertSectorSpecificRulesImplemented,
+  SECTOR_SPECIFIC_EXECUTORS,
+  RESIDUAL_TREATMENTS,
+  REQUIRED_ENTRY_TREATMENTS,
+  emitNotApplicableObservations,
+  e06Revision2,
+  buildRevision2Waiver,
+  digestOf,
+  SPECIFICATION_DIGEST_SCOPE_EXCLUDED,
+  ARCHIVED_REVISION_1_DIGEST,
   type ObservationFloor,
   RESIDUAL_TREATMENTS,
   STATE_ARTIFACT,
@@ -133,14 +143,35 @@ test('W11-DE — the observation floors rise with the sector and never fall belo
 /* 2. The state of record, as it stands                                */
 /* ------------------------------------------------------------------ */
 
-test('W11-DE — no engine can enter the gate today, and the reasons are named', () => {
-  assert.equal(gate.enginesEntered, 0);
-  assert.equal(gate.enginesVerified, 0);
+test('W11-DE — exactly one engine has entered, nothing is certified, and the other two stay blocked by evidence', () => {
+  /*
+   * W11-EV: this assertion used to pin "no engine can enter". sector.hospitality (E-06) has since been
+   * frozen and entered under the Revision-2 waiver, so the blanket claim can no longer hold. Rewritten
+   * to pin the EXACT post-entry posture, which is the stronger claim — it asserts not merely that the
+   * gate is still open, but precisely which engine crossed and on what basis.
+   */
+  assert.equal(gate.enginesEntered, 1);
+  assert.equal(gate.enginesVerified, 0, 'entry is not verification');
   assert.equal(gate.registryEligible, 0);
   assert.equal(gate.routingEligible, 0);
-  assert.match(gate.gateOutcome, /NOT PASSED/);
-  for (const engine of gate.engines) {
-    assert.equal(engine.entered, false, `${engine.engineId} claims entry`);
+  assert.equal(gate.certified, 0);
+  assert.match(gate.gateOutcome, /IN PROGRESS/);
+
+  const entered = gate.engines.filter((engine: any) => engine.entered === true);
+  assert.deepEqual(entered.map((engine: any) => engine.engineId), ['sector.hospitality']);
+
+  const hospitality = gate.engines.find((engine: any) => engine.engineId === 'sector.hospitality')! as any;
+  assert.equal(hospitality.entryCriteriaSatisfied, '8 / 8');
+  assert.match(hospitality.outcome, /ENTERED/);
+  /* Entry is not adjudication: every exit criterion is still untouched and unnamed. */
+  for (const criterion of hospitality.exitCriteria) {
+    assert.equal(criterion.status, 'NOT ADJUDICATED');
+    assert.equal(criterion.adjudicatedBy, null);
+  }
+  assert.equal(hospitality.certified, false);
+  assert.equal(hospitality.registryEligible, false);
+
+  for (const engine of gate.engines.filter((candidate: any) => candidate.entered === false)) {
     assert.equal(engine.outcome, 'NOT ENTERED');
     assert.equal(engine.registryEligible, false);
     assert.equal(engine.routingEligible, false);
@@ -158,15 +189,28 @@ test('W11-DE — no engine can enter the gate today, and the reasons are named',
   }
 });
 
-test('W11-DE — the state of record is empty in exactly the places that block entry', () => {
-  assert.match(state.stateStatus, /NOT ENTERED/);
-  /* W11-DM: the candidate is a recorded, reproducible commit. Entry is now blocked by the
-   * observation floor alone, so this block must be set — the test asserts the change is real. */
+test('W11-DE — exactly one engine is frozen into the state of record, and the other two are untouched', () => {
+  /*
+   * W11-EV: sector.hospitality has been frozen. The blanket "every observation block is empty"
+   * assertion can no longer hold. The replacement pins the exact split: hospitality carries twelve
+   * records under a dataset digest; consumer and healthcare still carry nothing at all. A test that
+   * merely said "some block is populated" would let a stray record leak onto another engine.
+   */
+  assert.match(state.stateStatus, /ENTERED/);
+  /* W11-DM: the candidate is a recorded, reproducible commit. */
   assert.equal(state.candidate.frozen, true);
   assert.match(state.candidate.sha, /^[0-9a-f]{7,40}$/, 'the candidate must be a commit SHA');
   assert.equal(state.observations.length, 3);
-  for (const observation of state.observations) {
-    assert.equal(observation.realIssuerObservations, 0);
+
+  const hospitality = state.observations.find((observation: any) => observation.engineId === 'sector.hospitality');
+  assert.equal(hospitality.realIssuerObservations, 12);
+  assert.match(hospitality.datasetDigest, /^[0-9a-f]{64}$/, 'the frozen set must carry a dataset digest');
+  assert.equal(hospitality.estimatedObservations, 0, 'no estimate may be frozen');
+  assert.equal(hospitality.genuineNotApplicableObservations, 2);
+  assert.equal(hospitality.bandFamiliesExercised, 7);
+
+  for (const observation of state.observations.filter((entry: any) => entry.engineId !== 'sector.hospitality')) {
+    assert.equal(observation.realIssuerObservations, 0, `${observation.engineId} must remain unentered`);
     assert.equal(observation.datasetDigest, '');
     assert.equal(observation.estimatedObservations, 0);
   }
@@ -284,18 +328,27 @@ test('W11-DE — a not-applicable role cannot be filled, named, or silently recl
 });
 
 test('W11-DE — observations that are counted but not archived, or that are estimated, are violations', () => {
+  /*
+   * W11-EV: observations[0] (sector.hospitality) is now a REAL frozen block, so doctoring it no longer
+   * produces the "counted but unarchived" shape — it already has a digest and a path, as it should.
+   * The defect is exercised on an otherwise-empty block instead, which is exactly the shape the rule
+   * exists to catch: a count with nothing behind it.
+   */
+  const blankIndex = state.observations.findIndex((entry: any) => entry.realIssuerObservations === 0);
+  assert.ok(blankIndex >= 0, 'the fixture needs at least one unentered engine to doctor');
+
   const unarchived = clone(state);
-  unarchived.observations[0].realIssuerObservations = 12;
+  unarchived.observations[blankIndex].realIssuerObservations = 12;
   const violations = stateViolations(unarchived);
   assert.ok(violations.some((violation) => /no dataset digest/.test(violation)));
   assert.ok(violations.some((violation) => /no archived path/.test(violation)));
 
   const estimated = clone(state);
-  estimated.observations[1].estimatedObservations = 3;
+  estimated.observations[blankIndex].estimatedObservations = 3;
   assert.ok(stateViolations(estimated).some((violation) => /estimated observations counted/.test(violation)));
 
   const weakAudit = clone(state);
-  weakAudit.observations[2].auditAgreementPercent = 94;
+  weakAudit.observations[blankIndex].auditAgreementPercent = 94;
   assert.ok(stateViolations(weakAudit).some((violation) => /95|94%|below the required 100%/.test(violation)));
 });
 
@@ -511,12 +564,27 @@ test('E-06 — the pre-PA-W11-VER-02 shape would now fail: 12 records, one famil
   assert.ok(short.some((problem) => /audit agreement/.test(problem)));
 });
 
-test('E-06 — the live gate still reports E-06 as the sole blocker on every engine', () => {
-  /* Implementing a gate is not passing it. This asserts the outcome the whole change must not move. */
-  assert.equal(gate.enginesEntered, 0);
-  for (const engine of gate.engines) {
+test('E-06 — the live gate reports E-06 as the sole blocker on every engine that has not entered', () => {
+  /*
+   * Implementing a gate is not passing it. W11-EV froze and entered sector.hospitality under the
+   * Revision-2 waiver, so `enginesEntered` is 1 rather than 0. The invariant this test exists to
+   * protect is unchanged: entry is gated by EVIDENCE ACQUISITION (E-06) alone, never by paperwork.
+   */
+  assert.equal(gate.enginesEntered, 1);
+  assert.equal(gate.certified, 0, 'entry is not certification');
+
+  const unentered = gate.engines.filter((engine: any) => engine.entered === false);
+  assert.equal(unentered.length, 2);
+  for (const engine of unentered) {
     assert.deepEqual(engine.blocking, ['E-06'], `${engine.engineId} blocked by ${engine.blocking.join(', ')}`);
   }
+
+  /* The entered engine passed E-06 and is blocked by nothing; it is still not verified or certified. */
+  const entered = gate.engines.find((engine: any) => engine.engineId === 'sector.hospitality')! as any;
+  assert.deepEqual(entered.blocking, []);
+  assert.equal(entered.entryCriteriaSatisfied, '8 / 8');
+  assert.equal(entered.certified, false);
+  assert.equal(gate.enginesVerified, 0);
 });
 
 /* ------------------------------------------------------------------ */
@@ -572,4 +640,466 @@ test('E-06 — the rules state the absence explicitly, so it is documented and n
   const rule = OBSERVATION_RULES.find((entry) => /distinct issuer/i.test(entry));
   assert.ok(rule !== undefined, 'OBSERVATION_RULES must state the no-distinct-issuer position');
   assert.match(rule!, /No minimum distinct-issuer count is imposed/);
+});
+
+/* ------------------------------------------------------------------ */
+/* notApplicableObservations emission (PA-W11-VER-02)                  */
+/* ------------------------------------------------------------------ */
+
+test('E-06 — the emitter promotes only an explicit NOT_APPLICABLE, never a MISSING', () => {
+  /* Before this existed, no artifact carried `notApplicableObservations`, so criterion 5 could only ever
+   * see `[]`. The emission must keep the two states apart in the evidence, which is the whole point. */
+  const { notApplicableObservations, missingObservations } = emitNotApplicableObservations([
+    { field: 'feeMix', presence: 'NOT_APPLICABLE', reason: 'SECTOR_METHOD_NOT_APPLICABLE', note: 'fee revenue is undefined for a pure owner' },
+    { field: 'gopMargin', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+  ]);
+  assert.equal(notApplicableObservations.length, 1);
+  assert.equal(notApplicableObservations[0].field, 'feeMix');
+  assert.equal(notApplicableObservations[0].genuine, true);
+  assert.equal(missingObservations.length, 1);
+  assert.equal(missingObservations[0].field, 'gopMargin');
+});
+
+test('E-06 — an emitted NOT_APPLICABLE satisfies the genuine-NA rule end to end', () => {
+  const emitted = emitNotApplicableObservations([
+    { field: 'feeMix', presence: 'NOT_APPLICABLE', reason: 'SECTOR_METHOD_NOT_APPLICABLE', note: 'undefined for a pure owner' },
+    { field: 'gopMargin', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+  ]);
+  const satisfied = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations: emitted.notApplicableObservations,
+  });
+  assert.deepEqual(satisfied, []);
+
+  /* Negative control: the same set with the NA array emptied must fail closed. */
+  const emptied = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations: [],
+  });
+  assert.equal(emptied.length, 1);
+  assert.match(emptied[0], /no observation reports a genuine NOT_APPLICABLE/);
+});
+
+test('E-06 — a NOT_APPLICABLE with no recorded basis is emitted as NOT genuine', () => {
+  /* Fail-closed: the presence string alone does not discharge the gate. An NA with no note is recorded
+   * with genuine:false, so it cannot be used to manufacture the requirement. */
+  const { notApplicableObservations } = emitNotApplicableObservations([
+    { field: 'feeMix', presence: 'NOT_APPLICABLE', reason: 'SECTOR_METHOD_NOT_APPLICABLE', note: '' },
+  ]);
+  assert.equal(notApplicableObservations.length, 1);
+  assert.equal(notApplicableObservations[0].genuine, false);
+
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), {
+    ...satisfiedObservations(),
+    notApplicableObservations,
+  });
+  assert.equal(short.length, 1);
+  assert.match(short[0], /no observation reports a genuine NOT_APPLICABLE/);
+});
+
+test('E-06 — every MISSING decision stays MISSING and is never promoted to NA', () => {
+  const { notApplicableObservations, missingObservations } = emitNotApplicableObservations([
+    { field: 'occupancy', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+    { field: 'revpar', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+    { field: 'feeMix', presence: 'MISSING', reason: 'NOT_REPORTED', note: 'not printed' },
+  ]);
+  assert.equal(notApplicableObservations.length, 0);
+  assert.equal(missingObservations.length, 3);
+});
+
+/* ------------------------------------------------------------------ */
+/* REVISION 2 — the HM-008 band-family waiver                          */
+/* ------------------------------------------------------------------ */
+
+const rev2Observations = (over: Record<string, unknown> = {}): Record<string, unknown> => ({
+  ...satisfiedObservations(),
+  bandFamiliesExercised: 7,
+  missingBandFamilies: ['HM-008-gop'],
+  missingObservations: [{ field: 'gopMargin', reason: 'NOT_REPORTED' }],
+  gopMarginObservedCount: 0,
+  ...over,
+});
+
+test('Revision 2 — Revision 1 still fails 7/8, so the waiver has a subject', () => {
+  const short = e06Shortfalls('sector.hospitality', hospitalityFloor(), rev2Observations());
+  assert.ok(short.some((problem) => /7 band families exercised; floor 8/.test(problem)));
+});
+
+test('Revision 2 — waives ONLY the band-family criterion when HM-008 is the sole gap', () => {
+  const { shortfalls, waived, waiverProblems } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations(),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, true);
+  assert.deepEqual(waiverProblems, []);
+  assert.deepEqual(shortfalls, []);
+});
+
+test('Revision 2 — does not waive a second missing family', () => {
+  const { shortfalls, waived } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations({ missingBandFamilies: ['HM-008-gop', 'HM-010-fee-mix'] }),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, false);
+  assert.ok(shortfalls.some((problem) => /7 band families exercised; floor 8/.test(problem)));
+});
+
+test('Revision 2 — refuses to apply if the missing family is not HM-008', () => {
+  const { waived, waiverProblems } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations({ missingBandFamilies: ['HM-010-fee-mix'] }),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, false);
+  assert.ok(waiverProblems.some((problem) => /waiver not applicable/.test(problem)));
+});
+
+test('Revision 2 — never coexists with a populated gopMargin', () => {
+  /* The waiver is permission to stay silent, not permission to guess. */
+  const { waived, waiverProblems } = e06Revision2(
+    hospitalityFloor(),
+    rev2Observations({ gopMarginObservedCount: 1 }),
+    'a'.repeat(64),
+  );
+  assert.equal(waived, false);
+  assert.ok(waiverProblems.some((problem) => /waiver forbidden/.test(problem)));
+});
+
+test('Revision 2 — refuses without a valid Revision-1 parent digest', () => {
+  const { waived, waiverProblems } = e06Revision2(hospitalityFloor(), rev2Observations(), 'not-a-digest');
+  assert.equal(waived, false);
+  assert.ok(waiverProblems.some((problem) => /no Revision-1 parent digest/.test(problem)));
+});
+
+test('Revision 2 — every other floor is still decided by Revision 1', () => {
+  /* The waiver may not become a second opinion on the gate. Each of these must still fail. */
+  const cases: readonly [string, Record<string, unknown>, RegExp][] = [
+    ['count', rev2Observations({ realIssuerObservations: 11 }), /11 real observations; floor 12/],
+    ['digest', rev2Observations({ datasetDigest: '' }), /no dataset digest/],
+    ['years', rev2Observations({ fiscalYears: 1 }), /1 fiscal years; floor 2/],
+    ['models', rev2Observations({ businessModels: ['owned'] }), /1 business model represented; floor 2/],
+    ['estimates', rev2Observations({ estimatedObservations: 1 }), /voids the set/],
+    ['audit sample', rev2Observations({ auditSamplePercent: 19 }), /is below the required 20%/],
+    ['audit agreement', rev2Observations({ auditAgreementPercent: 99 }), /is not the required 100%/],
+    ['genuine NA', rev2Observations({ notApplicableObservations: [] }), /no observation reports a genuine NOT_APPLICABLE/],
+  ];
+  for (const [label, observations, pattern] of cases) {
+    const { shortfalls } = e06Revision2(hospitalityFloor(), observations, 'a'.repeat(64));
+    assert.ok(
+      shortfalls.some((problem) => pattern.test(problem)),
+      `${label} must still fail under Revision 2: got ${JSON.stringify(shortfalls)}`,
+    );
+  }
+});
+
+test('Revision 2 — the waiver artifact cites Revision 1 and is itself digest-pinned', () => {
+  const rev1 = buildVerificationGate() as unknown as Record<string, unknown>;
+  const waiver = buildRevision2Waiver(String(rev1.digest));
+  assert.equal(waiver.revision, 2);
+  assert.equal(waiver.supersedes.digest, rev1.digest);
+  assert.equal(waiver.supersedes.revision, 1);
+  assert.equal(waiver.scope.permittedFamilies, 7);
+  assert.equal(waiver.scope.waivedBandFamily, 'HM-008-gop');
+  /* Every retained floor is carried through at the Revision-1 value, not relaxed. */
+  assert.equal(waiver.retainedFloors.minimumBandFamiliesExercised, 8);
+  assert.equal(waiver.retainedFloors.minimumRealIssuerObservations, 12);
+  assert.equal(waiver.retainedFloors.minimumFiscalYears, 2);
+  assert.equal(digestOf(waiver).length, 64);
+});
+
+test('Revision 2 — the published artifact reproduces from source and Revision 1 is untouched', () => {
+  const path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json');
+  const onDisk = JSON.parse(readFileSync(path, 'utf8')) as any;
+  const rev1 = buildVerificationGate() as unknown as Record<string, unknown>;
+  assert.equal(onDisk.supersedes.digest, rev1.digest, 'waiver must cite the current Revision-1 digest');
+  const { digest: recorded, ...body } = onDisk;
+  assert.equal(digestOf(body), recorded, 'waiver digest must reproduce from its own body');
+
+  /* Revision 1 is still byte-identical to a fresh build: the waiver changed nothing in it. */
+  const rev1Path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json');
+  const rev1OnDisk = JSON.parse(readFileSync(rev1Path, 'utf8')) as any;
+  assert.equal(rev1OnDisk.digest, rev1.digest);
+  assert.equal(rev1OnDisk.revision, 1);
+  assert.equal(rev1OnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
+});
+
+/* ------------------------------------------------------------------ */
+/* Specification digest scope (W11-EV, 2026-12-12)                     */
+/* ------------------------------------------------------------------ */
+
+test('W11-DE — the specification digest does not depend on the state of record', () => {
+  /*
+   * The defect this pins: `buildVerificationGate()` hashed the live evaluation of the state
+   * (`entryStatus`, `engines`, counts, `certified`) together with the specification. Since those fields
+   * are computed from `verification-state.json`, freezing a dataset silently moved the specification
+   * digest — which is exactly what entering E-06 needed to do. Verified then with isolation tests:
+   * setting `observations[0].datasetDigest` moved the built digest off `ee15b76e…`.
+   *
+   * The fix is scope, not content: those eight fields are excluded from the hash. This test asserts the
+   * property directly — the digest is stable across the very state changes that used to move it.
+   */
+  const rev1 = buildVerificationGate() as unknown as Record<string, unknown>;
+  for (const field of ['entryStatus', 'engines', 'gateOutcome', 'enginesEntered', 'enginesVerified', 'registryEligible', 'routingEligible', 'certified']) {
+    assert.ok(SPECIFICATION_DIGEST_SCOPE_EXCLUDED.includes(field), `${field} must be excluded from the specification digest`);
+  }
+  /* The published artifact's digest matches a fresh build, so the scope is what is actually in force. */
+  assert.equal(gate.digest, rev1.digest);
+  assert.ok(Array.isArray(gate.specificationDigestScope), 'the artifact must document its own digest scope');
+});
+
+test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e...', () => {
+  /*
+   * The narrowed scope changes the live digest once. The predecessor is archived byte-for-byte so every
+   * historical gate run and audit digest stays verifiable — that is the whole point of archiving it
+   * rather than rewriting history.
+   */
+  const archived = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-ee15b76e.json'), 'utf8'),
+  ) as any;
+  const { digest: recorded, ...body } = archived;
+  assert.equal(recorded, ARCHIVED_REVISION_1_DIGEST);
+  assert.equal(digestOf(body), recorded, 'the archived Revision-1 artifact must still reproduce its own digest');
+
+  /*
+   * The archive's own reproduction is the invariant that must never break, and it is asserted above.
+   *
+   * This test previously ALSO asserted that every live specification field still matched the archive, to
+   * prove the scope change was cosmetic. That is no longer true, and pretending otherwise would be the
+   * defect this very investigation exists to remove: W11-EV's sector-enforcement remediation deliberately
+   * changed `observationFloors` (prose strings -> rules carrying executor ids) and `residualTreatments`
+   * (`blocksEntry: true` -> `entryTreatment`). Those are CONTENT changes, not scope changes, so the fields
+   * are now pinned to the specific difference instead of being waved through.
+   */
+  const live = buildVerificationGate() as any;
+  const unchanged = ['gateId', 'revision', 'date', 'workItem', 'classification', 'document', 'basis', 'roles', 'entryCriteria', 'exitCriteria', 'observationRules', 'downstream'];
+  for (const field of unchanged) {
+    assert.equal(digestOf(live[field]), digestOf(archived[field]), `specification field ${field} changed; it was not part of the enforcement remediation`);
+  }
+
+  /* The two fields that DID change, pinned to the exact reason. */
+  assert.notEqual(digestOf(live.observationFloors), digestOf(archived.observationFloors));
+  assert.notEqual(digestOf(live.residualTreatments), digestOf(archived.residualTreatments));
+
+  /* No FLOOR moved: the archived numbers are still the live numbers, and every rule survived. */
+  for (const archivedFloor of archived.observationFloors) {
+    const liveFloor = live.observationFloors.find((f: any) => f.engineId === archivedFloor.engineId);
+    assert.ok(liveFloor, `${archivedFloor.engineId} floor disappeared`);
+    assert.equal(liveFloor.minimumRealIssuerObservations, archivedFloor.minimumRealIssuerObservations);
+    assert.equal(liveFloor.minimumFiscalYears, archivedFloor.minimumFiscalYears);
+    assert.equal(liveFloor.minimumBandFamiliesExercised, archivedFloor.minimumBandFamiliesExercised);
+    /* Every rule sentence survives verbatim; only its representation changed. */
+    assert.equal(liveFloor.sectorSpecific.length, archivedFloor.sectorSpecific.length, `${archivedFloor.engineId} rule count changed`);
+    for (const statement of archivedFloor.sectorSpecific) {
+      assert.ok(
+        liveFloor.sectorSpecific.some((rule: any) => rule.statement === statement),
+        `${archivedFloor.engineId} lost the rule: ${statement}`,
+      );
+    }
+  }
+  assert.equal(archived.observationFloors[0].minimumBandFamiliesExercised, 8, 'no floor may be relaxed by the reissue');
+});
+
+test('W11-EV — the Revision-2 waiver is wired into the live gate for hospitality only', () => {
+  const hospitality = (buildVerificationGate() as any).engines.find((engine: any) => engine.engineId === 'sector.hospitality');
+  assert.deepEqual(hospitality.blocking, [], 'the waiver exists so that HM-008 alone cannot block');
+  assert.equal(hospitality.entryCriteriaSatisfied, '8 / 8');
+  assert.equal(hospitality.certified, false, 'entry is still not certification');
+
+  /* The waiver must not leak to another engine. */
+  const stateDoc = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-state.json'), 'utf8')) as any;
+  const consumer = stateDoc.observations.find((entry: any) => entry.engineId === 'sector.consumer');
+  assert.equal(consumer.realIssuerObservations, 0);
+  assert.ok(
+    e06Shortfalls('sector.consumer', OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!, consumer).length > 0,
+    'an unentered engine must still report shortfalls',
+  );
+});
+
+/* ------------------------------------------------------------------ */
+/* Sector-specific enforcement (W11-EV remediation, 2026-12-12)       */
+/* ------------------------------------------------------------------ */
+
+/*
+ * The defect these pin: `sectorSpecific` was a list of prose strings and the gate could only act on one by
+ * regex. Exactly two guards existed, matching "business models represented" and "report NA for a
+ * legitimately absent" — phrasings that occur in the hospitality floor only. Consumer's two rules and
+ * healthcare's two rules matched neither guard and were never evaluated. A consumer or healthcare set could
+ * therefore have entered E-06 with none of its own entry requirements checked.
+ */
+
+const fullBase = {
+  datasetDigest: 'a'.repeat(64),
+  evidencePath: 'docs/integration/artifacts/example.json',
+  estimatedObservations: 0,
+  auditSamplePercent: 25,
+  auditAgreementPercent: 100,
+};
+
+test('E-06 — every declared sector-specific rule has an executor, or the module refuses to load', () => {
+  for (const floor of OBSERVATION_FLOORS) {
+    for (const rule of floor.sectorSpecific) {
+      assert.equal(
+        typeof SECTOR_SPECIFIC_EXECUTORS[rule.id],
+        'function',
+        `${floor.engineId} declares '${rule.id}' with no executor`,
+      );
+    }
+  }
+  /* Fail-closed: a rule id nobody implements must throw, not be skipped. */
+  assert.throws(
+    () =>
+      assertSectorSpecificRulesImplemented(
+        [
+          {
+            ...OBSERVATION_FLOORS[0],
+            sectorSpecific: [{ id: 'invented-rule' as never, statement: 'not implemented' }],
+          },
+        ],
+        SECTOR_SPECIFIC_EXECUTORS,
+      ),
+    /declared with no executor/,
+  );
+});
+
+test('E-06 — consumer sector-specific rules are enforced, not merely declared', () => {
+  const floor = OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!;
+
+  /* Everything EXCEPT the two sector rules is satisfied, so any failure below is the sector rules. */
+  const meetingCommonFloors = {
+    ...fullBase,
+    realIssuerObservations: 12,
+    bandFamiliesExercised: 8,
+    fiscalYears: 2,
+  };
+
+  const silent = e06Shortfalls('sector.consumer', floor, meetingCommonFloors);
+  assert.ok(
+    silent.some((p) => /0 of 6 segments represented; floor 4/.test(p)),
+    `consumer segment rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+  assert.ok(
+    silent.some((p) => /MARGIN_RESILIENCE_INDEX/.test(p)),
+    `consumer margin-resilience path rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+
+  /* Three segments is not four — the boundary is asserted, not just the empty case. */
+  const threeSegments = e06Shortfalls('sector.consumer', floor, {
+    ...meetingCommonFloors,
+    segments: ['a', 'b', 'c'],
+    derivationsExercised: ['MARGIN_RESILIENCE_INDEX'],
+  });
+  assert.deepEqual(threeSegments, ['3 of 6 segments represented; floor 4']);
+
+  /* Duplicate segment names must not count as distinct coverage. */
+  const repeated = e06Shortfalls('sector.consumer', floor, {
+    ...meetingCommonFloors,
+    segments: ['a', 'a', 'a', 'a'],
+    derivationsExercised: ['MARGIN_RESILIENCE_INDEX'],
+  });
+  assert.deepEqual(repeated, ['1 of 6 segments represented; floor 4']);
+
+  /* And a complete set passes with no shortfall at all. */
+  assert.deepEqual(
+    e06Shortfalls('sector.consumer', floor, {
+      ...meetingCommonFloors,
+      segments: ['a', 'b', 'c', 'd'],
+      derivationsExercised: ['MARGIN_RESILIENCE_INDEX'],
+    }),
+    [],
+  );
+});
+
+test('E-06 — healthcare sector-specific rules are enforced, not merely declared', () => {
+  const floor = OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.healthcare')!;
+  const meetingCommonFloors = {
+    ...fullBase,
+    realIssuerObservations: 8,
+    bandFamiliesExercised: 4,
+    fiscalYears: 2,
+  };
+
+  const silent = e06Shortfalls('sector.healthcare', floor, meetingCommonFloors);
+  assert.ok(
+    silent.some((p) => /0 distinct clinical standing\(s\) genuinely observed; floor 2/.test(p)),
+    `healthcare clinical-standing rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+  assert.ok(
+    silent.some((p) => /HC-007 path exercised/.test(p)),
+    `healthcare HC-007 path rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+  assert.ok(
+    silent.some((p) => /HC-012 NA path exercised/.test(p)),
+    `healthcare HC-012 NA path rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+
+  /* An INFERRED standing is not an observed one — "not inferred from a default" is the rule's own words. */
+  const inferred = e06Shortfalls('sector.healthcare', floor, {
+    ...meetingCommonFloors,
+    clinicalStandings: [
+      { standing: 'good', genuine: true, inferred: true },
+      { standing: 'poor', genuine: true, inferred: true },
+    ],
+    hc007PathObservations: 1,
+    hc012NaPathObservations: 1,
+  });
+  assert.deepEqual(inferred, ['0 distinct clinical standing(s) genuinely observed; floor 2']);
+
+  /* Two DISTINCT standings, not two records of the same standing. */
+  const duplicate = e06Shortfalls('sector.healthcare', floor, {
+    ...meetingCommonFloors,
+    clinicalStandings: [
+      { standing: 'good', genuine: true },
+      { standing: 'good', genuine: true },
+    ],
+    hc007PathObservations: 1,
+    hc012NaPathObservations: 1,
+  });
+  assert.deepEqual(duplicate, ['1 distinct clinical standing(s) genuinely observed; floor 2']);
+
+  assert.deepEqual(
+    e06Shortfalls('sector.healthcare', floor, {
+      ...meetingCommonFloors,
+      clinicalStandings: [
+        { standing: 'good', genuine: true },
+        { standing: 'poor', genuine: true },
+      ],
+      hc007PathObservations: 1,
+      hc012NaPathObservations: 1,
+    }),
+    [],
+  );
+});
+
+test('E-07 — a residual is discharged by the treatment it declares, and entries carry a legal treatment', () => {
+  /*
+   * `blocksEntry` was typed as the literal `true` on all six residuals and read by nothing, so it asserted
+   * six times that entry was blocked while E-07 let five of them through on a bound alone. `entryTreatment`
+   * replaces it, is consumed by E-07, and is validated here and in stateViolations.
+   */
+  assert.equal(RESIDUAL_TREATMENTS.length, 6);
+  for (const treatment of RESIDUAL_TREATMENTS) {
+    assert.ok(
+      REQUIRED_ENTRY_TREATMENTS.includes(treatment.entryTreatment),
+      `${treatment.id} carries an illegal entryTreatment ${String(treatment.entryTreatment)}`,
+    );
+  }
+
+  const hospitality = RESIDUAL_TREATMENTS.filter((t) => t.engineId === 'sector.hospitality');
+  assert.ok(hospitality.length > 0, 'hospitality must declare its residual');
+
+  /* The live state discharges hospitality on a BOUND (HM-R2 is still OPEN at 12.5), which is only
+   * correct because every residual is `bound-only`. If one were ever `closed-only` while OPEN, the
+   * engine must stop entering. */
+  const e07 = buildVerificationGate().entryStatus.find(
+    (s: any) => s.id === 'E-07' && s.engineId === 'sector.hospitality',
+  ) as any;
+  assert.equal(e07.satisfied, true);
+  assert.equal(
+    RESIDUAL_TREATMENTS.every((t) => t.entryTreatment === 'bound-only'),
+    true,
+    'if a treatment becomes closed-only, its engine can no longer enter on a bound',
+  );
+  assert.match(e07.reason, /residuals carry computed, reproducible bounds/);
 });

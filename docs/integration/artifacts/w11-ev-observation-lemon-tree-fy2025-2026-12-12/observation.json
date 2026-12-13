@@ -1,0 +1,195 @@
+{
+  "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2025",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "LTHL-IAR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Lemon Tree Hotels Limited Integrated Annual Report 2025-26",
+    "publisher": "Lemon Tree Hotels Limited",
+    "publishedAt": "2026-05-28",
+    "retrievedAt": "2026-12-12",
+    "archivePath": "evidence/real-issuer/W11-EV-LEMON-TREE-INTAKE/LTHL-Integrated-Report-2025-26.pdf",
+    "sha256": "15de1286654755806391bab1b3395f5dbfbd064be0a3e113e1ac8ac95743d78b",
+    "bytes": 44084933,
+    "locator": "Consolidated financial statements p.138 (PDF p.138); MD&A operating results p.72; Note 25 revenue p.165; business model p.24"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "perimeter": {
+    "ebitdaMargin": "CONSOLIDATED (EBITDA 69,933.01 / Total Income 1,45,266.61 = 48.1411%; issuer prints 48.1%)",
+    "feeMix": "CONSOLIDATED (Management & other related fee 9,853.92 / Revenue from operations 1,44,450.33 = 6.8217%)",
+    "note": "Both ratios share the consolidated perimeter."
+  },
+  "businessModelBasis": {
+    "recorded": "owned",
+    "equivalent": "leased — the calibration gives owned and leased identical weights, so the composite is unaffected by the choice between them",
+    "evidenceFor": "Consolidated statements carry hotel revenue, food-and-beverage cost, power and fuel, borrowings 1,49,344.88 lakh and lease liabilities 44,305.38 lakh — lines that sit on an owner's books, not a manager's.",
+    "evidenceAgainst": "p.24: \"Over 75% of properties managed or franchised for capital efficiency\", under the heading \"Asset-light Growth\". The report also scopes its operating sections to \"41 Owned/Leased Hotels and 31 Managed Hotels\".",
+    "resolution": "NOT RESOLVED. The observation consumes consolidated figures, so the owned/leased weighting is the one that matches the numbers consumed. A managed/franchised record would use different weights (earningsQuality 0.15 vs 0.05, occupancy 0.15 vs 0.25) and a different composite. Recorded rather than argued."
+  },
+  "identity": {
+    "lei": "335800QFBWIUBBCRJN72",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json",
+    "gleifRegisteredAs": "L74899HR1992PLC140546",
+    "filingCin": "L74899HR1992PLC140546",
+    "filingCinPage": 4,
+    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.4 of the filing consumed by this record"
+  },
+  "extractions": [
+    {
+      "extractionId": "LTHL-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 73.5,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 5055,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DIRECT",
+      "value": 11,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 48.141145442851595,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL-05-FEE-MIX",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "value": 6.821666658705454,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL-06-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": 2.0884889696582487,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL-07-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 10.058472137343378,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "businessModel": "managed",
+  "notApplicableObservations": [],
+  "missingObservations": [
+    {
+      "field": "gopMargin",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "demandQualityMix",
+      "reason": "DERIVATION_NOT_SUPPORTED"
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "LEMON-TREE-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-LEMON-TREE-FY2025 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "be345936e607e131f4cee6e39c2812f488cc18d0656f0132243fce3017e99c27",
+      "extractionSetDigest": "149b23a8a4cc512a82156365c219b6d693ae7664f3ea5e5b34af127936365e63",
+      "recordDigest": "6c56c262324cf868821a799f7282b3fbaf8b409e4b3fff8b2738185e4bf27ab1",
+      "provenanceDigest": "b7d9bf07a899c677f8c9399168a8f3690bffe52952af90bc7ba8b71f45e83aae",
+      "extractions": 7,
+      "derived": 4,
+      "direct": 3,
+      "quotesVerified": 7,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 75,
+      "demandRevpar": 75,
+      "growth": 75,
+      "profitability": 90,
+      "earningsQuality": 40,
+      "capitalRisk": 75
+    },
+    "composite": 72,
+    "notApplicable": [],
+    "verdict": "Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 7,
+      "required": 8,
+      "ratio": 0.875,
+      "missingFields": [
+        "gopMargin"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "inputDigest": "1028f38db6e13b67b69af7d46eb412504da17fb92b401ad7b9dbe2e17a60fec7"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "admissibility": {
+    "verdict": "ADMISSIBLE",
+    "admissible": true,
+    "lei": "335800QFBWIUBBCRJN72",
+    "cin": "L74899HR1992PLC140546",
+    "reason": "The issuer identity is bound: GLEIF registeredAs L74899HR1992PLC140546 equals the first CIN printed on p.4 of the filing consumed by this record, and the LEI is ISO-17442-valid (20 characters, shape checked by validateObservation). validation.admissible is true with 0 issues.",
+    "superseded": "An earlier revision of this record was NOT ADMISSIBLE — LEI_SHAPE_INVALID, because the identity block carried lei: null while only a CIN was known. That verdict is superseded: W11-EV wired the GLEIF Golden Copy record LEMON_TREE-335800QFBWIUBBCRJN72.json into the identity block and re-sealed. No financial value was added, removed or altered by that change; only the identity binding and the derived digests moved.",
+    "identityHistory": "The GLEIF record was obtained the same way W11-DJ-IDENTITY-04 obtained IHCL 33580076CH5SBY5HWA22, which is exactly the unblocking condition the superseded verdict named. That condition has been met.",
+    "residualCaveat": "The CIN printed on p.4 of this FY2025-26 report is L74899HR1992PLC140546 (Gurugram), whereas the FY2023-24 and FY2024-25 filings print L74899DL1992PLC049022 (Delhi). This is a registered-office move of the same entity, not a different issuer, and is recorded on the identity block of those two records as well."
+  },
+  "businessModelDisagreement": {
+    "recorded": "managed",
+    "recordedSource": "docs/integration/artifacts/w11-df-2026-12-04/missing-observation-ledger.json — candidateBusinessModel: \"managed\"",
+    "compositeManaged": 72,
+    "compositeOwnedOrLeased": 76.2,
+    "material": true,
+    "note": "Identical inputs, different weights. The choice of business model moves the composite by 4.2 points and potentially the verdict band. Not resolved here."
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "1b359744964d1f158706a699ee235d19317a2ed6894c426d36dfd798195eec43"
+}

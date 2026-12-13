@@ -1,0 +1,63 @@
+{
+  "boundary": "Specification only. Creates no observation, freezes no dataset, enters no gate. verification-state.json is untouched and E-06 remains NOT ENTERED.",
+  "digest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
+  "empiricalBasis": [
+    "All 12 sealed observations: gopMargin MISSING / NOT_REPORTED. 0 of 12 populated.",
+    "IHCL FY2024-25 p.129/p.171 and FY2025-26 p.209/p.295: \"gross operating profits\" appears only in contingent-rent lease accounting policy, with no amount.",
+    "EIH FY2025-26 p.21: \"a nearly threefold increase in Gross Operating Profit (GOP)\" — qualitative, single property, no figure and no series.",
+    "EIH FY2023-24/FY2024-25, Lemon Tree x3, Royal Orchid x2, Chalet FY2024-25: zero occurrences of the string.",
+    "gopMargin is undisclosed, not inapplicable: it is a standard hotel operating metric, defined for every issuer in the set. It therefore stays MISSING and is never NOT_APPLICABLE."
+  ],
+  "gateId": "PA-W11-VER-01",
+  "lineage": {
+    "archivedArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-ee15b76e.json",
+    "archivedDigest": "ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908",
+    "note": "The Revision-1 artifact exactly as published, archived so ee15b76e... stays reproducible from bytes in Git even though the live gate specification is now issued under a narrowed digest scope."
+  },
+  "ratification": {
+    "instrument": "Governance Specification — Revision-2 Gate Waiver for HM-008 (gopMargin) in Sector E-06 (Hospitality)",
+    "ratifiedAt": "2026-12-12",
+    "ratifier": "Principal / Program Authority (Ramki) — W11-EV E-06 scope decision, 2026-12-12",
+    "status": "RATIFIED"
+  },
+  "retainedFloors": {
+    "engineId": "sector.hospitality",
+    "minimumBandFamiliesExercised": 8,
+    "minimumFiscalYears": 2,
+    "minimumRealIssuerObservations": 12,
+    "sectorSpecific": [
+      {
+        "id": "business-model-diversity",
+        "statement": "At least two distinct business models represented."
+      },
+      {
+        "id": "genuine-not-applicable",
+        "statement": "At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model)."
+      }
+    ]
+  },
+  "revision": 2,
+  "scope": {
+    "appliesOnlyWhen": [
+      "HM-008 (gopMargin) is the SOLE unpopulated band family; any second gap re-fails the 8/8 floor.",
+      "HM-008 is recorded MISSING with source-scan provenance; it is never fabricated, proxied or estimated.",
+      "No archived filing in the observation set prints a numeric GOP or gopMargin.",
+      "At least one observation reports a genuine NOT_APPLICABLE (genuine === true) with a recorded basis."
+    ],
+    "engineId": "sector.hospitality",
+    "exemptsFloor": "minimumBandFamiliesExercised (8 -> 7)",
+    "permittedFamilies": 7,
+    "prohibited": [
+      "Populating gopMargin from a proxy, an estimate, an interpolation or a filled-forward value.",
+      "Applying the waiver to any other band family, engine or sector.",
+      "Citing the waiver as evidence that gopMargin was reported.",
+      "Entering E-06 without a frozen dataset digest."
+    ],
+    "waivedBandFamily": "HM-008-gop"
+  },
+  "supersedes": {
+    "digest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "relationship": "Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.",
+    "revision": 1
+  }
+}

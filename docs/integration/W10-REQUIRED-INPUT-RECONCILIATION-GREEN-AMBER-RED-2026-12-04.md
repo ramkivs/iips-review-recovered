@@ -61,14 +61,12 @@ The programme distinguishes four different things, and the colours below keep th
 
 | Engine | RED input IDs |
 | :--- | :--- |
-| Capital Markets (`IES-008`) | `CM-001` |
 | Hospitality (`IES-010`) | `demandQualityMix` |
-| Utilities (`IES-012`) | `peRatio` |
 | Consumer (`IES-013`) | `brandLoyalty`, `fcfYield` |
 | Technology (`IES-015`) | `usageGrowth` |
 | Telecom (`IES-016`) | `TL-002`, `TL-005`, `TL-006`, `TL-007` |
 | Auto (`IES-017`) | `AU-002`, `AU-007` |
-| Materials (`IES-020`) | `MM-002`, `MM-004`, `MM-007`, `MM-008` |
+| Materials (`IES-020`) | `MM-002`, `MM-007` |
 
 ### 1.2 AMBER inputs (implemented, not fully closed)
 
@@ -91,15 +89,16 @@ The programme distinguishes four different things, and the colours below keep th
 | Engine | GREEN input IDs |
 | :--- | :--- |
 | Banking (`IES-006`) | `BM-001`, `BM-002`, `BM-003`, `BM-004`, `BM-005`, `BM-006`, `BM-014`, `BM-015` |
-| Insurance (`IES-007`) | `IM-001`, `IM-002`, `IM-003`, `IM-004`, `IM-005` |
-| Capital Markets (`IES-008`) | `CM-002`, `CM-004`, `CM-006` |
+| Insurance (`IES-007`) | `IM-001`, `IM-002`, `IM-003`, `IM-004`, `IM-005`, `IM-007` |
+| Capital Markets (`IES-008`) | `CM-001`, `CM-002`, `CM-004`, `CM-006` |
 | Healthcare (`IES-009`) | `HC-001`, `HC-004` |
 | Hospitality (`IES-010`) | `occupancy`, `revpar`, `revparGrowth`, `gopMargin`, `feeMix`, `debtEbitda` |
 | Energy (`IES-011`) | `segment`, `liftingCost`, `reserveReplacement`, `ebitdaMargin`, `debtEbitda`, `roce`, `evEbitda`, `fcfYield` |
-| Utilities (`IES-012`) | `segment`, `rateBaseGrowth`, `ffoDebt`, `omEfficiency`, `ebitdaMargin`, `debtEbitda` |
-| Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda` |
+| Utilities (`IES-012`) | `segment`, `rateBaseGrowth`, `ffoDebt`, `omEfficiency`, `ebitdaMargin`, `debtEbitda`, `peRatio` |
+| Consumer (`IES-013`) | `segment`, `revenueGrowth`, `ebitdaMargin`, `debtEbitda`, `peRatio` |
 | Industrials (`IES-014`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `backlog`, `bookToBill`, `fcfYield`, `orderGrowth`, `operatingMargin`, `projectRiskExposure` |
 | Technology (`IES-015`) | `subsegment`, `ebitdaMargin`, `revenueGrowth`, `debtEbitda`, `fcfYield`, `recurringRevenuePct`, `nrr`, `customerConcentration`, `capexIntensity` |
+| Materials (`IES-020`) | `MM-004`, `MM-008` |
 
 ---
 
@@ -109,17 +108,17 @@ The programme distinguishes four different things, and the colours below keep th
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | `sector.banking` | `IES-006` | 8 | 8 | 0 | 0 | 0 |
 | `sector.insurance` | `IES-007` | 6 | 6 | 0 | 0 | 0 |
-| `sector.capital-markets` | `IES-008` | 5 | 3 | 1 | 1 | 1 |
+| `sector.capital-markets` | `IES-008` | 5 | 4 | 1 | 0 | 0 |
 | `sector.healthcare` | `IES-009` | 5 | 2 | 3 | 0 | 0 |
 | `sector.hospitality` | `IES-010` | 10 | 6 | 3 | 1 | 1 |
 | `sector.energy` | `IES-011` | 10 | 8 | 2 | 0 | 0 |
-| `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 1 |
+| `sector.utilities` | `IES-012` | 8 | 7 | 1 | 0 | 0 |
 | `sector.consumer` | `IES-013` | 10 | 5 | 3 | 2 | 2 |
 | `sector.industrials` | `IES-014` | 14 | 10 | 4 | 0 | 0 |
 | `sector.technology` | `IES-015` | 14 | 9 | 4 | 1 | 1 |
 | `sector.telecom` | `IES-016` | 8 | 0 | 4 | 4 | 4 |
 | `sector.auto` | `IES-017` | 8 | 0 | 6 | 2 | 2 |
-| `sector.materials` | `IES-020` | 10 | 0 | 6 | 4 | 4 |
+| `sector.materials` | `IES-020` | 10 | 2 | 6 | 2 | 2 |
 | **Total** | | **116** | **67** | **37** | **12** | **12** |
 
 Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
@@ -152,11 +151,37 @@ So the request's figure of **115** is the 2026-12-05 baseline; **116** is today'
 | + **`G-2c`** materials archetype (new REQUIRED row) | `b4031d72` | **116** | **87** | **29** |
 | + **`W11-DB`** Batch 5 implementation (8 rows) | tracker §16.443 | **116** | **95** | **21** |
 | + **`W11-DC`** acceptance evidence (0 rows move) | tracker §16.444 | **116** | **95** | **21** |
+| + **`W11-DO`** `G-3.Materials` (`MM-004`, `MM-008` → `DERIVED`) | tracker §16.469 | **116** | **97** | **19** |
+| + **`W11-DS`** `CM-001` → `MAPPED CM_AUM` | tracker §16.473 | **116** | **98** | **18** |
+| + **`W11-ED`** utilities `peRatio` → `DERIVED` | tracker §16.481 | **116** | **99** | **17** |
+| + **`W11-EL`** energy `roce`, `evEbitda` → `DERIVED` | tracker §16.489 | **116** | **101** | **15** |
+| + **`W11-EN`** energy `fcfYield` → `DERIVED` | tracker §16.491 | **116** | **102** | **14** |
+| + **`W11-EQ`** insurance `IM-007` → `MAPPED` | tracker §16.494 | **116** | **103** | **13** |
+| + **`W11-EU`** consumer `peRatio` → `DERIVED` | tracker §16.497 | **116** | **104** | **12** |
 
-### 3.3 What the 21 blocked rows are waiting on
+### 3.3 What the 12 blocked rows are waiting on
 
 | Blocker | Rows | Inputs |
 | :--- | ---: | :--- |
+| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 4 | `TL-002` (A-12), `TL-006` (A-04), consumer `fcfYield` (A-03), `MM-002` (059) |
+| **Batch 4 Part A approved, implementation unauthorised** | 2 | `TL-005` (051), `AU-002` (055) |
+| **Batch 6 `REJECT` — replacement/removal not yet enacted** | 6 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `usageGrowth` (049), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
+| **Total** | **12** | |
+
+The Batch 5 `HOLD` bucket is empty: `W11-DB` implemented all eight rows. The nine rows released since the
+`W11-DB` baseline were exactly the `G-3` tranches: `MM-004` and `MM-008` (`W11-DO`), `CM-001` (`W11-DS`),
+utilities `peRatio` (`W11-ED`), energy `roce` and `evEbitda` (`W11-EL`), energy `fcfYield` (`W11-EN`),
+`IM-007` (`W11-EQ`) and consumer `peRatio` (`W11-EU`).
+
+**Correction recorded 2026-12-12.** This table previously totalled **21** and partitioned `12 + 3 + 6`, and
+its closing sentence claimed *"No blocked row is blocked for want of a method."* Both were stale: the nine
+rows listed above had since been released, and **six of the twelve remaining rows are Batch 6 `REJECT`s —
+exactly the methodology question the sentence denied.** The partition above is the corrected one, and the
+sentence that contradicted its own table has been removed rather than restated.
+
+**Correction recorded 2026-12-04 (`W11-DA-B5`).** As first published this table said `9` / `11` and put consumer `roic` under `PA-PH-A-06` while leaving `MM-004` and `MM-008` in the no-method group. `PA-PH-A-06 §12.1(4)` states its own scope: *"this ruling addresses the four Batch 5 `HOLD` inputs — `020`, `023`, `060`, `062`"*, so `060`/`062` are approved-and-unimplemented, and consumer `roic` (`034`) is outside it. The partition above is the corrected one; the colour counts (`58/29/29`) are unaffected.
+
+--- | ---: | :--- |
 | **Method approved in Phase A, implementation not granted** (`G-3` territory) | 12 | `IM-007` (A-07), ~~`CM-001` (A-08)~~ **done W11-DS**, `TL-002` (A-12), `TL-006` (A-04), energy `roce`/`evEbitda` (A-06), energy/consumer `fcfYield` (A-03), consumer `peRatio` + utilities `peRatio` (A-05), `MM-004` (A-06), `MM-008` (A-06) |
 | **Batch 4 Part A approved, implementation unauthorised** | 3 | `TL-005` (051), `AU-002` (055), `MM-002` (059) |
 | **Batch 6 `REJECT` — replacement/removal not yet enacted** | 6 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `usageGrowth` (049), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
@@ -196,7 +221,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 13 | `IM-005` | Persistency | MAPPED → MAPPED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:2184` · `operatingMetrics.ts:IM_PERSISTENCY` · `resolve.ts` | w10map · w10qual · w11exec · insurance-acceptance | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing sector suite; the row itself has no open blocker. | None at the contract layer; awaits an admitted issuer dataset. |
 | 14 | `IM-007` | Expense ratio | UNMAPPED → MAPPED | G-3.Insurance `PHASEA-IMPL-G3-INSURANCE-IM007-V3` (bands enumerated by `PA-W11-SCORE-07`) | `mapping.ts:2260` · `operatingMetrics.ts:IM_EXPENSE_RATIO_PCT` · `InsuranceScoreEngineV3` + `insurance-calibration-3.0.0.json` | w10map · w10qual · w11exec · insurance-acceptance · g3-insurance-im007 | authorized · implemented · tested | 🟢 G | Authorised, implemented and covered by a passing targeted suite; the row itself has no open blocker. | None at the contract layer. Engine is `PENDING_VERIFICATION` and uncertified; awaits an admitted issuer dataset. |
 
-### 4.3 `sector.capital-markets` — Capital Markets (`IES-008`): 5 required · 🟢 3 · 🟡 1 · 🔴 1
+### 4.3 `sector.capital-markets` — Capital Markets (`IES-008`): 5 required · 🟢 4 · 🟡 1 · 🔴 0
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -338,7 +363,7 @@ Legend — **Orig → Now**: mapping status at the 2026-12-05 baseline → at he
 | 105 | `AU-007` | Dealer network | UNMAPPED → UNMAPPED | PA 057 `REJECT CURRENT METRIC`; Batch 6 (REJECT) | `mapping.ts:631` (no source) | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | decided only · not implemented · no source | 🔴 R | No reproducible authorised source in the executing registry. | PA 057 REJECT CURRENT METRIC; `PA-PH-A-18` removal approved (policy); removal unimplemented. |
 | 106 | `AU-008` | Debt / EBITDA | DERIVED → DERIVED | Certified v1.0.0 mapping (W10, 2026-11-12) | `mapping.ts:647` · `DERIVATIONS:GROSS_DEBT_TO_EBITDA_X` (L72) · `resolve.ts` | w10map · w10qual · w11exec · batch4-v2-na-guard (pinned) | authorized · implemented · structural tests only | 🟡 A | Authorised, implemented and structurally tested, but this engine has no sector-specific acceptance suite. | No sector-specific acceptance suite for this engine; verification is the W10/W11 suites plus the pinned Batch 4 v2 test. Add a sector suite or record the sufficiency basis. |
 
-### 4.13 `sector.materials` — Materials (`IES-020`): 10 required · 🟢 0 · 🟡 6 · 🔴 4
+### 4.13 `sector.materials` — Materials (`IES-020`): 10 required · 🟢 2 · 🟡 6 · 🔴 2
 
 | # | Input | Field | Orig → Now | Authority | Implementation | Evidence | Acceptance | C | Reason | Remaining action |
 | ---: | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |

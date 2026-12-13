@@ -332,3 +332,46 @@ It does not supply observations. `operatingMetricRecords` is 0; `W-R4` is not cl
 | Sector Reviewer, healthcare (`R-SECTOR`) | — | **unfilled** |
 
 Authorised for publication by the `W11-DE` work order, `2026-12-04`. Publication is not approval of an outcome, and no outcome exists.
+
+---
+
+## Amendment — 2026-12-12 (`W11-EV`): digest scope narrowed; `E-06` entered
+
+**Superseding specification digest:** `1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`
+**Archived predecessor (unchanged, still reproducible):** `ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908`
+
+### What changed, and what did not
+
+`buildVerificationGate()` computes its digest over the artifact body, and that body included the
+**live evaluation** of the state of record — `entryStatus`, `engines`, `gateOutcome`, the counts, and
+`certified`. Because `evaluateEntryCriteria()` reads `verification-state.json`, those fields move
+whenever the state moves. That made entering `E-06` impossible without silently changing the
+specification digest, which is the one thing the split between specification and state exists to
+prevent. Verified with isolation tests: setting `observations[0].datasetDigest` alone moved the
+built digest from `ee15b76e…` to `4f2a9092…`.
+
+The digest scope is now the **specification only**. The eight live-evaluation fields are excluded
+(`SPECIFICATION_DIGEST_SCOPE_EXCLUDED`) and are carried in the artifact for information, not hashed.
+
+**No criterion, floor, role, residual treatment, posture or threshold changed.** All sixteen
+specification fields were compared canonically against the archived predecessor and are identical —
+`basis`, `roles`, `entryCriteria`, `exitCriteria`, `observationFloors`, `observationRules`,
+`residualTreatments`, `downstream` and the rest. Only the hashing scope moved.
+
+The predecessor artifact is archived byte-for-byte at
+`docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-ee15b76e.json` and still
+reproduces `ee15b76e…`, so every historical gate run and audit digest remains verifiable.
+
+### `E-06` entered
+
+`sector.hospitality` is now **ENTERED** under the **Revision-2 waiver**
+(`f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec`):
+
+- 12 distinct `(issuer, periodEnd)` observations, frozen at
+  `datasetDigest 9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da`
+- genuine `NOT_APPLICABLE` = 2 (Chalet `feeMix`, p.324 / p.203)
+- `HM-008` `gopMargin` = **`MISSING` on all 12**, waived from the 8/8 band-family floor
+- independent audit 4/12 = 33.3 % at 100 % agreement
+
+`sector.consumer` and `sector.healthcare` are **unchanged and remain unentered**. Nothing is
+certified, registered, qualified or released. **Exit criteria remain NOT ADJUDICATED.**

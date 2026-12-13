@@ -1,0 +1,187 @@
+{
+  "workItem": "W11-EV-OBSERVATION-CHALET-FY2025",
+  "date": "2026-12-12",
+  "document": {
+    "docId": "CHALET-IAR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Chalet Hotels Limited Integrated Annual Report 2025-26",
+    "publisher": "Chalet Hotels Limited",
+    "publishedAt": "2026-05-14",
+    "retrievedAt": "2026-12-12",
+    "archivePath": "evidence/real-issuer/W11-EV-CHALET-INTAKE/ChaletHotelsLimitedAnnualReportFY2026.pdf",
+    "sha256": "aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c",
+    "bytes": 9882998,
+    "locator": "Consolidated BS p.254; consolidated P&L p.255; Note 27 revenue p.303; KPI table p.81 and p.84; value-creation p.17"
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+  "identity": {
+    "lei": "335800Q9XDG5J8BS1M67",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json",
+    "gleifRegisteredAs": "L55101MH1986PLC038538",
+    "filingCin": "L55101MH1986PLC038538",
+    "filingCinPages": [
+      64,
+      254
+    ],
+    "binds": "GLEIF registeredAs CIN equals the CIN printed on p.64 and p.254 of the filing consumed by this record"
+  },
+  "perimeter": {
+    "allRatiosConsolidated": true,
+    "businessModel": "owned — \"transitioning from a pure ownership model to an owner-operator framework\" (p.16). The ledger classifies Chalet as `owned`; the document agrees it is an owner in transition.",
+    "realEstateDistortion": {
+      "setter": "Note 27 (p.303) — \"Sale of residential flats 7,374.89\" for FY2025-26 against NIL in FY2024-25, inside Revenue from operations.",
+      "effect": "Total income grew 60.3% (17,541.22 → 28,124.25) while room income grew only 8.4% (9,626.17 → 11,038.82). ebitdaMargin of 43.7372% is therefore NOT an operating margin: roughly a quarter of the denominator is a one-off real-estate sale that will not recur.",
+      "treatment": "Recorded, not removed. The registered derivation is defined on total revenue, so that is what is used; the distortion is disclosed so no reader mistakes the ratio for hotel-operating profitability."
+    },
+    "netDebtCrossCheck": {
+      "issuerStated": 19206,
+      "issuerStatedPage": 17,
+      "derivedFromBalanceSheet": 20154.45,
+      "difference": 948.45,
+      "note": "The derived figure is used because it reproduces from p.254. The issuer figure is retained here rather than reconciled by assertion — the 948.45 gap is consistent with a netting component the balance sheet presents separately, but that was NOT verified."
+    },
+    "revparPerimeter": "Combined portfolio (business + resorts hotels) as printed at p.81 and p.84. Commercial/rental occupancy at p.78 (88%) is a DIFFERENT asset class and is not this metric."
+  },
+  "extractions": [
+    {
+      "extractionId": "CHALET-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 67.2,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-02-REVPAR",
+      "field": "revpar",
+      "method": "DIRECT",
+      "value": 9226,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-03-REVPAR-GROWTH",
+      "field": "revparGrowth",
+      "method": "DERIVED",
+      "value": 5.103668261562988,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-04-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 43.73720188093905,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-05-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": 1.6384719318155951,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "CHALET-06-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 11.05380863694661,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "businessModel": "owned",
+  "notApplicableObservations": [
+    {
+      "genuine": true,
+      "field": "feeMix",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — the metric is undefined for this business model, not undisclosed. Chalet is a pure owner that PAYS management fees rather than earning them. Note 29 (p.203) prints a complete owner-side revenue split: Room income 9,880.10 / Food, beverages and smokes 4,324.74 / Other services 1,055.79, plus retail Lease rent 2,545.49 / Operating income from finance lease 57.34 / Maintenance and other recoveries 418.82 / Revenue from other services 36.51. There is NO fee-income revenue line and no fee-earning exposure by structure. The only fee-like entry is an expense or a related-party recovery (80.85 million, p.225), never an operating fee stream; the ATHIVA launch (p.16) is explicitly about REDUCING third-party management fees. A fee-mix ratio is therefore arithmetically undefined here, recorded with its structural basis under PA-W11-VER-02."
+    }
+  ],
+  "missingObservations": [
+    {
+      "field": "gopMargin",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "demandQualityMix",
+      "reason": "DERIVATION_NOT_SUPPORTED"
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "CHALET-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-12",
+      "sealedBy": "W11-EV-OBSERVATION-CHALET-FY2025 — operator extraction, reviewed against the archived filing",
+      "documentSetDigest": "331d66a9ed3650ee1bdfe9af6710c8319f6906ffa8d81fc2509c088bbb4c16ae",
+      "extractionSetDigest": "eb9503d506856f01460c8fb7f6adbc78d66970a3c95579e52fedabedff3ad7c5",
+      "recordDigest": "7ffd3b5929ef16a4a82a449cbdbb35133aa74fc5dab5f389bc88d21ebee6e9fb",
+      "provenanceDigest": "803d1b17eefd072a2d5cb39e5bcaf789edf98a9baa24066a0583879b992eb871",
+      "extractions": 6,
+      "derived": 4,
+      "direct": 2,
+      "quotesVerified": 6,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 60,
+      "demandRevpar": 90,
+      "growth": 60,
+      "profitability": 90,
+      "earningsQuality": 0,
+      "capitalRisk": 85.5
+    },
+    "composite": 76.7,
+    "notApplicable": [
+      "earnings-quality"
+    ],
+    "verdict": "Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 6,
+      "required": 8,
+      "ratio": 0.75,
+      "missingFields": [
+        "gopMargin",
+        "feeMix"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "inputDigest": "e06d53f50ac8ce3ccfc92e7f558d3a5355f9fe29d0c335eed5c9d520c96d0bb7"
+  },
+  "dataQuality": [],
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "boundary": "Provenance only. Creates no observation in verification-state.json; E-06 remains NOT ENTERED.",
+  "digest": "69f56bad95bd78af58b5ce242c72d6841ee3ca6b31d3857b7422752a0f4de2cc"
+}

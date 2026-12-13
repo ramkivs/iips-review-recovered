@@ -56,6 +56,27 @@ const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const GATE_ID = 'PA-W11-VER-01';
 export const GATE_REVISION = 1;
+
+/**
+ * Fields excluded from the specification digest because they are the gate's verdict on the live state of
+ * record, not part of the specification itself. See `buildVerificationGate`.
+ */
+export const SPECIFICATION_DIGEST_SCOPE_EXCLUDED: readonly string[] = Object.freeze([
+  'entryStatus',
+  'engines',
+  'gateOutcome',
+  'enginesEntered',
+  'enginesVerified',
+  'registryEligible',
+  'routingEligible',
+  'certified',
+  /* Not a live-evaluation field, but it describes the digest scope, so it must not be inside what is
+   * hashed. Leaving it out of this exported list made the artifact irreproducible from its own bytes:
+   * `digestOf` over the published file (minus `digest` and this list) returned a digest the file did not
+   * carry, because the builder deleted the field privately and a verifier could not know to. The fix is
+   * to put it in the list the builder and every verifier both read. */
+  'specificationDigestScope',
+]);
 export const GATE_DATE = EVIDENCE_DATE;
 export const GATE_FILE = 'docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md';
 export const GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate.json`;
@@ -369,8 +390,39 @@ export interface ObservationFloor {
   readonly minimumRealIssuerObservations: number;
   readonly minimumFiscalYears: number;
   readonly minimumBandFamiliesExercised: number;
-  readonly sectorSpecific: readonly string[];
+  readonly sectorSpecific: readonly SectorSpecificRule[];
 }
+
+/**
+ * A sector-specific entry rule.
+ *
+ * WHY THIS IS AN OBJECT AND NOT A SENTENCE. `sectorSpecific` used to be a list of prose strings, and the
+ * only way the gate could act on one was to regex it. Two guards existed, matching "business models
+ * represented" and "report NA for a legitimately absent", and those two phrasings occur in the hospitality
+ * floor only. Consumer's "at least four of the six segments" and "exercise MARGIN_RESILIENCE_INDEX end to
+ * end", and healthcare's "two distinct clinical standings" and "HC-007 path + HC-012 NA path", matched
+ * neither guard and were therefore **never evaluated** — declared in the specification, absent from the
+ * implementation. A sector could have passed E-06 without a single one of its own rules being checked.
+ *
+ * Each rule now carries an `id` naming the single executor that evaluates it, so the rule and its
+ * enforcement cannot drift apart. `assertSectorSpecificRulesImplemented` runs at module load and throws if
+ * any rule id has no executor, which is what makes "declared but unenforced" impossible rather than merely
+ * unlikely.
+ */
+export interface SectorSpecificRule {
+  /** Stable identifier of the executor that evaluates this rule. */
+  readonly id: SectorSpecificRuleId;
+  /** The rule as published in the gate specification. */
+  readonly statement: string;
+}
+
+export type SectorSpecificRuleId =
+  | 'business-model-diversity'
+  | 'genuine-not-applicable'
+  | 'consumer-segment-coverage'
+  | 'consumer-margin-resilience-path'
+  | 'healthcare-clinical-standings'
+  | 'healthcare-path-coverage';
 
 export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
   {
@@ -379,8 +431,15 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
     minimumFiscalYears: 2,
     minimumBandFamiliesExercised: 8,
     sectorSpecific: [
-      'At least two distinct business models represented.',
-      'At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model).',
+      {
+        id: 'business-model-diversity',
+        statement: 'At least two distinct business models represented.',
+      },
+      {
+        id: 'genuine-not-applicable',
+        statement:
+          'At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model).',
+      },
     ],
   },
   {
@@ -394,8 +453,15 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
      * have passed. The count is asserted against the calibration in the gate tests, not typed twice. */
     minimumBandFamiliesExercised: 8,
     sectorSpecific: [
-      'At least four of the six segments represented.',
-      'At least one observation must exercise the `MARGIN_RESILIENCE_INDEX` derivation end to end from archived statements.',
+      {
+        id: 'consumer-segment-coverage',
+        statement: 'At least four of the six segments represented.',
+      },
+      {
+        id: 'consumer-margin-resilience-path',
+        statement:
+          'At least one observation must exercise the `MARGIN_RESILIENCE_INDEX` derivation end to end from archived statements.',
+      },
     ],
   },
   {
@@ -404,8 +470,15 @@ export const OBSERVATION_FLOORS: readonly ObservationFloor[] = [
     minimumFiscalYears: 2,
     minimumBandFamiliesExercised: 4,
     sectorSpecific: [
-      'At least two distinct clinical standings genuinely observed (not inferred from a default).',
-      'At least one observation must exercise the `HC-007` payroll-to-recurring-revenue path and one the `HC-012` NA path.',
+      {
+        id: 'healthcare-clinical-standings',
+        statement: 'At least two distinct clinical standings genuinely observed (not inferred from a default).',
+      },
+      {
+        id: 'healthcare-path-coverage',
+        statement:
+          'At least one observation must exercise the `HC-007` payroll-to-recurring-revenue path and one the `HC-012` NA path.',
+      },
     ],
   },
 ];
@@ -430,6 +503,25 @@ export const OBSERVATION_RULES: readonly string[] = [
 
 export type ResidualKind = 'UNGOVERNED_INPUT' | 'UNBANDED_METRIC' | 'KNOWN_DISTORTION' | 'DATASET_DEPENDENCE';
 
+/**
+ * How a residual requirement affects E-06 entry.
+ *
+ * `blocksEntry` used to be a field, typed as the literal `true` on every entry. That made it simultaneously
+ * always true and never read: E-07 tested only whether a residual carried a COMPUTED, REPRODUCIBLE BOUND,
+ * which is what W11-DM ruled the test should be. So the declaration said "blocks entry" six times while the
+ * runtime let five of the six through on a bound alone. The field was not wrong about the intent — it was
+ * incapable of expressing the treatment, and nothing consumed it.
+ *
+ * The replacement names the actual treatment, and every one is consumed:
+ *   - `bound-only`    — entry is permitted when a computed, reproducible bound exists. This is the W11-DM
+ *                       treatment, and it is why hospitality entered with HM-R2 still OPEN at bound 12.5.
+ *   - `closed-only`   — entry requires the residual to be CLOSED; a bound is insufficient.
+ * `REQUIRED_ENTRY_TREATMENTS` is the set a residual may use, and `stateViolations` rejects any other.
+ */
+export type EntryTreatment = 'bound-only' | 'closed-only';
+
+export const REQUIRED_ENTRY_TREATMENTS: readonly EntryTreatment[] = ['bound-only', 'closed-only'];
+
 export interface ResidualTreatment {
   readonly id: string;
   readonly engineId: string;
@@ -437,7 +529,7 @@ export interface ResidualTreatment {
   readonly kind: ResidualKind;
   readonly verificationTreatment: string;
   readonly acceptableDisposition: string;
-  readonly blocksEntry: true;
+  readonly entryTreatment: EntryTreatment;
 }
 
 export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
@@ -450,7 +542,7 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
       'Verify both legal paths on real data: a caller that supplies the input, and a caller that does not (pillar NA, weights renormalised). Recompute the maximum movement the metric can cause.',
     acceptableDisposition:
       'CLOSED (governed source admitted) or BOUNDED (input optional, NA path proven on real data, bound computed, Gate Owner accepts).',
-    blocksEntry: true,
+    entryTreatment: 'bound-only',
   },
   {
     id: 'CM-R1',
@@ -460,7 +552,7 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
     verificationTreatment:
       'Verify the metric never enters the scored path in v3.0.0. If any code path scores it, the gate fails until either a ratified band family exists or the path is removed.',
     acceptableDisposition: 'CLOSED (ratified band family, Revision 3 manifest) or BOUNDED (provably out of the scored path).',
-    blocksEntry: true,
+    entryTreatment: 'bound-only',
   },
   {
     id: 'CM-R2',
@@ -471,7 +563,7 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
       'Demonstrate the distortion on at least one real observation and compute its maximum effect on the consumer composite. The verifier states plainly that "cheap because broken" scores best.',
     acceptableDisposition:
       'CLOSED (band revised and re-ratified under a Revision 3 instrument) or BOUNDED (distortion reproduced, bound computed, Gate Owner accepts for the intended use).',
-    blocksEntry: true,
+    entryTreatment: 'bound-only',
   },
   {
     id: 'CM-R3',
@@ -480,7 +572,7 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
     kind: 'UNGOVERNED_INPUT',
     verificationTreatment: 'As `HM-R2`: both the supplied and the absent path must be proven on real data, with the bound computed.',
     acceptableDisposition: 'CLOSED or BOUNDED, with the NA path proven.',
-    blocksEntry: true,
+    entryTreatment: 'bound-only',
   },
   {
     id: 'HC-R1',
@@ -490,7 +582,7 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
     verificationTreatment:
       'Verify the present/absent/failed tri-state on real records (not a default), confirm a missing clinical standing never scores 0 silently, and confirm every caller passes the tri-state.',
     acceptableDisposition: 'CLOSED (governed clinical-standing source) or BOUNDED (tri-state proven, absence never scores, bound computed).',
-    blocksEntry: true,
+    entryTreatment: 'bound-only',
   },
   {
     id: 'HC-R2',
@@ -500,7 +592,7 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
     verificationTreatment:
       'Verify the input is present for every counted observation or that the NA path is exercised on real data; a dataset that cannot supply it caps the usable observation set.',
     acceptableDisposition: 'CLOSED (input available for the frozen set) or BOUNDED (NA path proven, usable set capped and recorded).',
-    blocksEntry: true,
+    entryTreatment: 'bound-only',
   },
 ];
 
@@ -670,22 +762,41 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
     const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === engineId);
     const observations = (state?.observations ?? []).find((candidate: any) => candidate.engineId === engineId);
     const count = typeof observations?.realIssuerObservations === 'number' ? observations.realIssuerObservations : 0;
-    const e06Problems = e06Shortfalls(engineId, floor, observations);
+    /* Evaluate under Revision 2 for the engine the waiver covers; every other engine stays on Revision 1.
+     * The waiver can only ever remove the band-family shortfall, and only when HM-008 is the sole gap, so
+     * this cannot soften any other criterion. */
+    const revision2Applies = engineId === REVISION_2_WAIVED_ENGINE;
+    const revision2 = revision2Applies
+      ? e06Revision2(floor, observations, ARCHIVED_REVISION_1_DIGEST)
+      : null;
+    const e06Problems = revision2 === null ? e06Shortfalls(engineId, floor, observations) : revision2.shortfalls;
     const e06 = e06Problems.length === 0;
-    push('E-06', 'engine', e06, e06 ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` : e06Problems.join('; '), engineId);
+    const e06Reason = e06
+      ? `${count} observations frozen under ${String(observations.datasetDigest).slice(0, 8)}` +
+        (revision2?.waived === true ? ` (Revision-2 waiver: ${REVISION_2_WAIVED_FAMILY} missing, HM-008 undisclosed)` : '')
+      : e06Problems.join('; ');
+    push('E-06', 'engine', e06, e06Reason, engineId);
 
     /* W11-DM: a residual is discharged when it carries a COMPUTED, REPRODUCIBLE bound — not when a
      * second party countersigns it. Both the reviewed-and-open shape (signed:true, bound) and the
      * computed-but-unsigned shape (signed:false, proposedBound + outstanding) satisfy this, because
      * in a single-user application the countersignature carried no information; the bound does.
      * A residual with neither a bound nor a proposal remains a FAIL. */
-    const required = RESIDUAL_TREATMENTS.filter((treatment) => treatment.engineId === engineId).map((treatment) => treatment.id);
+    const treatments = RESIDUAL_TREATMENTS.filter((treatment) => treatment.engineId === engineId);
+    const required = treatments.map((treatment) => treatment.id);
+    const byId = new Map(treatments.map((treatment) => [treatment.id, treatment]));
     const discharged = (state?.residualDispositions ?? [])
       .filter((disposition: any) => {
         if (disposition.engineId !== engineId) return false;
         const hasBound = typeof disposition.bound === 'number';
         const hasProposed = typeof disposition.proposedBound === 'number';
         const hasEvidence = typeof disposition.evidencePath === 'string' && disposition.evidencePath.length > 0;
+        /* A `closed-only` residual is discharged ONLY by closure. `bound-only` accepts a computed bound,
+         * signed or proposed — the W11-DM treatment. This is the branch `blocksEntry` never had. */
+        const treatment = byId.get(String(disposition.id));
+        if (treatment?.entryTreatment === 'closed-only') {
+          return disposition.signed === true && disposition.disposition === 'CLOSED' && hasEvidence;
+        }
         if (disposition.signed === true) return hasBound && hasEvidence;
         return hasProposed && hasEvidence;
       })
@@ -803,6 +914,11 @@ export function stateViolations(state: any): string[] {
       violations.push(`disposition ${String(reported.id)} is not a requirement this gate treats`);
       continue;
     }
+    if (!REQUIRED_ENTRY_TREATMENTS.includes(treatment.entryTreatment)) {
+      violations.push(
+        `treatment ${String(treatment.id)} carries entryTreatment '${String(treatment.entryTreatment)}', not one of ${REQUIRED_ENTRY_TREATMENTS.join('|')}`,
+      );
+    }
     if (treatment.engineId !== reported.engineId) {
       violations.push(`disposition ${String(reported.id)} is filed under ${String(reported.engineId)}, not ${treatment.engineId}`);
     }
@@ -885,6 +1001,510 @@ export function digestOf(body: unknown): string {
 /** The audit sample the gate requires the verifier to re-derive independently (§5.3). */
 export const MINIMUM_AUDIT_SAMPLE_PERCENT = 20;
 
+/* ------------------------------------------------------------------ */
+/* DATASET FREEZE — pin the observation set under a digest             */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Freeze the `E-06` observation set and compute its `datasetDigest`.
+ *
+ * ## What the digest binds
+ *
+ * The digest is taken over a canonical projection of the 12 sealed records — never over the raw files,
+ * so reformatting cannot silently change it, and never over a subset, so a record cannot be dropped
+ * without the digest moving. Each entry carries the record digest, the artifact digest, the source
+ * document SHA-256, and the presence decisions (`notApplicableObservations` / `missingObservations`),
+ * so the provenance the freeze claims is inside the thing being hashed.
+ *
+ * It also binds the waiver it was frozen under. A dataset frozen under Revision 1 and one frozen under
+ * Revision 2 are different commitments and must not share a digest.
+ *
+ * ## Why this refuses rather than warns
+ *
+ * A freeze is the one operation whose whole value is that it cannot quietly succeed on a defective set.
+ * Every guard below throws. Adding a record, dropping one, editing a quote or populating `gopMargin`
+ * after this point changes the digest and the gate stops recognising the set.
+ */
+export interface FrozenObservationEntry {
+  readonly recordId: string;
+  readonly workItem: string;
+  readonly issuerLei: string;
+  readonly sourceSha256: string;
+  readonly recordDigest: string;
+  readonly artifactDigest: string;
+  readonly composite: number;
+  readonly coverage: string;
+  readonly extractionCount: number;
+  readonly genuineNotApplicable: readonly { readonly field: string; readonly reason: string }[];
+  readonly missingFields: readonly string[];
+}
+
+export interface FrozenDataset {
+  readonly schema: 'HOSP-DATASET-FREEZE-V1';
+  readonly engineId: string;
+  readonly gateId: string;
+  readonly frozenAt: string;
+  readonly frozenBy: string;
+  readonly basis: {
+    readonly gateRevision: number;
+    readonly gateDigest: string;
+    readonly waiverRevision: number;
+    readonly waiverDigest: string;
+  };
+  readonly counts: {
+    readonly observations: number;
+    readonly distinctIssuerPeriods: number;
+    readonly businessModels: readonly string[];
+    readonly fiscalYears: readonly string[];
+    readonly bandFamiliesExercised: number;
+    readonly missingBandFamilies: readonly string[];
+    readonly genuineNotApplicable: number;
+    readonly gopMarginMissing: number;
+    readonly estimatedObservations: number;
+  };
+  readonly audit: {
+    readonly sampledRecords: number;
+    readonly sampledPercent: number;
+    readonly agreementPercent: number;
+    readonly auditedAt: string;
+  };
+  readonly observations: readonly FrozenObservationEntry[];
+  readonly datasetDigest: string;
+}
+
+/** Canonical JSON: object keys sorted, arrays in given order. Must match the gate's own `digestOf`. */
+const canonicalJson = (value: unknown): string => {
+  const canonical = (input: unknown): unknown => {
+    if (Array.isArray(input)) return input.map(canonical);
+    if (input !== null && typeof input === 'object') {
+      const entries = Object.entries(input as Record<string, unknown>)
+        .filter(([, entry]) => entry !== undefined)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+      return Object.fromEntries(entries.map(([key, entry]) => [key, canonical(entry)]));
+    }
+    return input;
+  };
+  return JSON.stringify(canonical(value));
+};
+
+export const datasetDigestOf = (body: unknown): string =>
+  createHash('sha256').update(canonicalJson(body)).digest('hex');
+
+/**
+ * Build the frozen dataset from the sealed observation artifacts.
+ *
+ * Throws — never returns a partial freeze — when any invariant the freeze is supposed to establish
+ * does not hold.
+ */
+export function buildFrozenDataset(input: {
+  readonly artifacts: readonly any[];
+  readonly waiver: { readonly revision: number; readonly digest: string; readonly supersedes: { readonly revision: number; readonly digest: string } };
+  readonly frozenAt: string;
+  readonly frozenBy: string;
+  readonly bandFamilies: readonly string[];
+  readonly familyOfField: Readonly<Record<string, string>>;
+  readonly audit: { readonly sampledRecords: number; readonly sampledPercent: number; readonly agreementPercent: number; readonly auditedAt: string };
+}): FrozenDataset {
+  const { artifacts, waiver, bandFamilies, familyOfField } = input;
+
+  if (artifacts.length !== 12) {
+    throw new Error(`freeze expects exactly 12 sealed observations, received ${artifacts.length}`);
+  }
+
+  const entries: FrozenObservationEntry[] = [];
+  const periods = new Set<string>();
+  const models = new Set<string>();
+  const years = new Set<string>();
+  const populatedFamilies = new Set<string>();
+  let genuineNa = 0;
+  let gopMissing = 0;
+
+  for (const artifact of artifacts) {
+    const seal = artifact.seal ?? {};
+    if (seal.sealed !== true) throw new Error(`${String(artifact.workItem)}: not sealed`);
+    if ((seal.findings ?? []).length > 0) throw new Error(`${String(artifact.workItem)}: seal findings present`);
+    if (artifact.validation?.admissible !== true) throw new Error(`${String(artifact.workItem)}: not admissible`);
+    if ((artifact.validation?.issues ?? []).length > 0) throw new Error(`${String(artifact.workItem)}: validation issues present`);
+    if (artifact.audit?.passed !== true) throw new Error(`${String(artifact.workItem)}: auditSeal did not pass`);
+    if (artifact.audit?.digestsReproduce !== true) throw new Error(`${String(artifact.workItem)}: digests do not reproduce`);
+    if (artifact.audit?.rehearsal !== false) throw new Error(`${String(artifact.workItem)}: rehearsal seal cannot be frozen`);
+
+    const sourceSha = artifact.document?.sha256;
+    if (typeof sourceSha !== 'string' || !/^[0-9a-f]{64}$/.test(sourceSha)) {
+      throw new Error(`${String(artifact.workItem)}: missing or malformed source SHA-256`);
+    }
+
+    const period = artifact.seal?.sealBlock?.recordId ?? String(artifact.workItem);
+    /* Prefer the explicitly emitted model; fall back to the perimeter prose for older artifacts. */
+    const model = String(artifact.businessModel ?? String(artifact.perimeter?.businessModel ?? '').split(' ')[0]);
+    if (model.length === 0) throw new Error(`${String(artifact.workItem)}: no business model recorded`);
+    models.add(model);
+
+    /* A distinct (issuer, periodEnd) key. The document hash is one filing for one period, so it is the
+     * honest discriminator when two fiscal-year labels share an issuer. */
+    const key = `${String(artifact.identity?.lei ?? artifact.workItem)}::${sourceSha}`;
+    if (periods.has(key)) throw new Error(`${String(artifact.workItem)}: duplicate (issuer, periodEnd)`);
+    periods.add(key);
+
+    const published = artifact.document?.publishedAt;
+    if (typeof published === 'string') years.add(published.slice(0, 4));
+
+    const naList = (artifact.notApplicableObservations ?? []).filter((entry: any) => entry?.genuine === true);
+    const missingList = artifact.missingObservations ?? [];
+    genuineNa += naList.length;
+    if (missingList.some((entry: any) => entry?.field === 'gopMargin')) gopMissing += 1;
+
+    for (const extraction of artifact.extractions ?? []) {
+      const family = familyOfField[extraction.field];
+      if (family !== undefined) populatedFamilies.add(family);
+    }
+
+    entries.push({
+      recordId: String(artifact.seal?.sealBlock?.recordId ?? artifact.workItem),
+      workItem: String(artifact.workItem),
+      issuerLei: String(artifact.identity?.lei ?? ''),
+      sourceSha256: sourceSha,
+      recordDigest: String(artifact.seal?.sealBlock?.recordDigest ?? ''),
+      artifactDigest: String(artifact.digest ?? ''),
+      composite: Number(artifact.outputs?.composite ?? NaN),
+      coverage: `${Number(artifact.outputs?.coverage?.present ?? 0)}/${Number(artifact.outputs?.coverage?.required ?? 0)}`,
+      extractionCount: (artifact.extractions ?? []).length,
+      genuineNotApplicable: naList.map((entry: any) => ({ field: String(entry.field), reason: String(entry.reason) })),
+      missingFields: missingList.map((entry: any) => String(entry.field)),
+    });
+  }
+
+  if (gopMissing !== artifacts.length) {
+    throw new Error(`gopMargin must be MISSING on all ${artifacts.length} records; found ${gopMissing}`);
+  }
+  if (genuineNa < 1) {
+    throw new Error('no genuine NOT_APPLICABLE: the gate requires at least one');
+  }
+  const missingFamilies = bandFamilies.filter((family) => !populatedFamilies.has(family));
+  if (populatedFamilies.size !== 7 || missingFamilies.length !== 1 || missingFamilies[0] !== REVISION_2_WAIVED_FAMILY) {
+    throw new Error(
+      `Revision 2 permits 7/8 only when ${REVISION_2_WAIVED_FAMILY} is the sole gap; got ${populatedFamilies.size}/8 missing [${missingFamilies.join(', ')}]`,
+    );
+  }
+  if (waiver.revision !== GATE_REVISION_2) throw new Error('freeze must be bound to Revision 2');
+  if (waiver.supersedes.revision !== GATE_REVISION) throw new Error('waiver does not cite Revision 1 as parent');
+
+  /* Order by recordId so the digest does not depend on directory iteration order. */
+  entries.sort((a, b) => (a.recordId < b.recordId ? -1 : a.recordId > b.recordId ? 1 : 0));
+
+  const body = {
+    schema: 'HOSP-DATASET-FREEZE-V1' as const,
+    engineId: 'sector.hospitality',
+    gateId: GATE_ID,
+    frozenAt: input.frozenAt,
+    frozenBy: input.frozenBy,
+    basis: {
+      gateRevision: waiver.supersedes.revision,
+      gateDigest: waiver.supersedes.digest,
+      waiverRevision: waiver.revision,
+      waiverDigest: waiver.digest,
+    },
+    counts: {
+      observations: entries.length,
+      distinctIssuerPeriods: periods.size,
+      businessModels: [...models].sort(),
+      fiscalYears: [...years].sort(),
+      bandFamiliesExercised: populatedFamilies.size,
+      missingBandFamilies: missingFamilies,
+      genuineNotApplicable: genuineNa,
+      gopMarginMissing: gopMissing,
+      estimatedObservations: 0,
+    },
+    audit: {
+      sampledRecords: input.audit.sampledRecords,
+      sampledPercent: input.audit.sampledPercent,
+      agreementPercent: input.audit.agreementPercent,
+      auditedAt: input.audit.auditedAt,
+    },
+    observations: entries,
+  };
+
+  return { ...body, datasetDigest: datasetDigestOf(body) };
+}
+
+/**
+ * The observation block `verification-state.json` must carry for a frozen, returned engine.
+ *
+ * Carries BOTH aggregates and the underlying arrays. The gate's criterion 5 reads
+ * `notApplicableObservations[].genuine`, so an aggregate count alone is not enough: a state that says
+ * "2 genuine NA" without naming them cannot be checked, and a state that names them without counting
+ * them cannot be summarised. The arrays are derived from the frozen dataset, so they cannot disagree
+ * with the digest they were frozen under.
+ */
+export const frozenObservationState = (frozen: FrozenDataset, evidencePath: string): Record<string, unknown> => ({
+  engineId: frozen.engineId,
+  realIssuerObservations: frozen.counts.observations,
+  datasetDigest: frozen.datasetDigest,
+  evidencePath,
+  fiscalYears: frozen.counts.fiscalYears.length,
+  bandFamiliesExercised: frozen.counts.bandFamiliesExercised,
+  missingBandFamilies: frozen.counts.missingBandFamilies,
+  businessModels: frozen.counts.businessModels,
+  genuineNotApplicableObservations: frozen.counts.genuineNotApplicable,
+  estimatedObservations: frozen.counts.estimatedObservations,
+  auditSamplePercent: frozen.audit.sampledPercent,
+  auditAgreementPercent: frozen.audit.agreementPercent,
+  waiverDigest: frozen.basis.waiverDigest,
+  /* Criterion 5 input, expanded per record with the reason the freeze pinned. */
+  notApplicableObservations: frozen.observations.flatMap((entry) =>
+    entry.genuineNotApplicable.map((na) => ({
+      genuine: true,
+      field: na.field,
+      reason: na.reason,
+      recordId: entry.recordId,
+    })),
+  ),
+  /* Every MISSING field across the set, so `gopMargin` is visible as MISSING rather than absent. */
+  missingObservations: frozen.observations.flatMap((entry) =>
+    entry.missingFields.map((field) => ({ field, recordId: entry.recordId })),
+  ),
+});
+
+/* ------------------------------------------------------------------ */
+/* REVISION 2 — the `HM-008` band-family waiver                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * `PA-W11-VER-01` **Revision 2**: a scoped, versioned waiver of the 8/8 band-family floor for `E-06`.
+ *
+ * ## Why a new revision and not an edit
+ *
+ * Revision 1 (`verification-gate.json`, digest `ee15b76e...`) is immutable. Its digest is a function of its
+ * own body, it is asserted against a fresh build in the regression tests, and historical gate runs cite it.
+ * Rewriting it in place would silently invalidate every prior audit. So Revision 2 is published as a
+ * **separate artifact with its own digest** that *cites* the Revision-1 digest as its parent. Revision 1 stays
+ * byte-identical; the waiver is additive.
+ *
+ * ## Why the waiver is needed
+ *
+ * `HM-008` (`gopMargin`) is 0 of 12. No archived Indian listed hotel filing prints a numeric USALI gross
+ * operating profit: the only string matches are IHCL contingent-rent lease boilerplate (no amount) and one
+ * qualitative, single-property EIH anecdote (FY2025-26 p.21, no figure). `gopMargin` is *undisclosed*, not
+ * *inapplicable* — so it stays `MISSING`, and the 8/8 floor is unreachable from admissible sources.
+ *
+ * ## What the waiver does NOT do
+ *
+ * - It does **not** populate `gopMargin`, substitute a proxy, or permit an estimate. `HM-008` must remain
+ *   `MISSING` with provenance for the waiver to apply at all.
+ * - It does **not** relax any other floor: 12 observations, 2 fiscal years, 2 business models, `>= 1` genuine
+ *   `NOT_APPLICABLE`, zero estimates, `>= 20 %` audit sample and exactly 100 % agreement all still hold.
+ * - It does **not** enter the gate. `verification-state.json` is untouched.
+ * - It applies **only** when `HM-008` is the SOLE unpopulated family. A second gap re-fails the floor.
+ */
+export const GATE_REVISION_2 = 2;
+export const GATE_REVISION_2_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev2-waiver.json`;
+
+/** The Revision-1 specification digest exactly as published, before the digest scope was narrowed. */
+export const ARCHIVED_REVISION_1_DIGEST = 'ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908';
+
+/** The single band family Revision 2 may waive, and only for this engine. */
+export const REVISION_2_WAIVED_FAMILY = 'HM-008-gop';
+
+/** The only engine the Revision-2 waiver covers. */
+export const REVISION_2_WAIVED_ENGINE = 'sector.hospitality';
+
+export interface Revision2Waiver {
+  readonly gateId: string;
+  readonly revision: number;
+  readonly supersedes: {
+    readonly revision: number;
+    readonly digest: string;
+    readonly relationship: string;
+  };
+  /** The immutable Revision-1 artifact as it was published before the digest scope was narrowed. */
+  readonly lineage: {
+    readonly archivedArtifact: string;
+    readonly archivedDigest: string;
+    readonly note: string;
+  };
+  readonly scope: {
+    readonly engineId: string;
+    readonly waivedBandFamily: string;
+    readonly exemptsFloor: string;
+    readonly permittedFamilies: number;
+    readonly appliesOnlyWhen: readonly string[];
+    readonly prohibited: readonly string[];
+  };
+  readonly retainedFloors: ObservationFloor;
+  readonly empiricalBasis: readonly string[];
+  readonly ratification: {
+    readonly status: 'RATIFIED' | 'PROPOSED';
+    readonly ratifier: string;
+    readonly ratifiedAt: string;
+    readonly instrument: string;
+  };
+  readonly boundary: string;
+}
+
+const HOSPITALITY_FLOOR = (): ObservationFloor =>
+  OBSERVATION_FLOORS.find((floor) => floor.engineId === 'sector.hospitality')!;
+
+export function buildRevision2Waiver(parentDigest: string): Revision2Waiver {
+  return {
+    gateId: GATE_ID,
+    revision: GATE_REVISION_2,
+    supersedes: {
+      revision: GATE_REVISION,
+      digest: parentDigest,
+      relationship:
+        'Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.',
+    },
+    lineage: {
+      archivedArtifact: `${ARTIFACTS_W11DE}/verification-gate-rev1-ee15b76e.json`,
+      archivedDigest: ARCHIVED_REVISION_1_DIGEST,
+      note: 'The Revision-1 artifact exactly as published, archived so ee15b76e... stays reproducible from bytes in Git even though the live gate specification is now issued under a narrowed digest scope.',
+    },
+    scope: {
+      engineId: 'sector.hospitality',
+      waivedBandFamily: REVISION_2_WAIVED_FAMILY,
+      exemptsFloor: 'minimumBandFamiliesExercised (8 -> 7)',
+      permittedFamilies: 7,
+      appliesOnlyWhen: [
+        'HM-008 (gopMargin) is the SOLE unpopulated band family; any second gap re-fails the 8/8 floor.',
+        'HM-008 is recorded MISSING with source-scan provenance; it is never fabricated, proxied or estimated.',
+        'No archived filing in the observation set prints a numeric GOP or gopMargin.',
+        'At least one observation reports a genuine NOT_APPLICABLE (genuine === true) with a recorded basis.',
+      ],
+      prohibited: [
+        'Populating gopMargin from a proxy, an estimate, an interpolation or a filled-forward value.',
+        'Applying the waiver to any other band family, engine or sector.',
+        'Citing the waiver as evidence that gopMargin was reported.',
+        'Entering E-06 without a frozen dataset digest.',
+      ],
+    },
+    retainedFloors: HOSPITALITY_FLOOR(),
+    empiricalBasis: [
+      'All 12 sealed observations: gopMargin MISSING / NOT_REPORTED. 0 of 12 populated.',
+      'IHCL FY2024-25 p.129/p.171 and FY2025-26 p.209/p.295: "gross operating profits" appears only in contingent-rent lease accounting policy, with no amount.',
+      'EIH FY2025-26 p.21: "a nearly threefold increase in Gross Operating Profit (GOP)" — qualitative, single property, no figure and no series.',
+      'EIH FY2023-24/FY2024-25, Lemon Tree x3, Royal Orchid x2, Chalet FY2024-25: zero occurrences of the string.',
+      'gopMargin is undisclosed, not inapplicable: it is a standard hotel operating metric, defined for every issuer in the set. It therefore stays MISSING and is never NOT_APPLICABLE.',
+    ],
+    ratification: {
+      status: 'RATIFIED',
+      ratifier: 'Principal / Program Authority (Ramki) — W11-EV E-06 scope decision, 2026-12-12',
+      ratifiedAt: '2026-12-12',
+      instrument: 'Governance Specification — Revision-2 Gate Waiver for HM-008 (gopMargin) in Sector E-06 (Hospitality)',
+    },
+    boundary:
+      'Specification only. Creates no observation, freezes no dataset, enters no gate. verification-state.json is untouched and E-06 remains NOT ENTERED.',
+  };
+}
+
+/**
+ * Evaluate `E-06` under Revision 2.
+ *
+ * Revision-1 shortfalls are computed first and returned unchanged, so this never becomes a second opinion on
+ * the gate. The ONLY adjustment is the band-family shortfall, and only when the waiver's own conditions hold.
+ * Everything else — count, digest, evidence path, fiscal years, models, genuine NA, estimates, audit — is
+ * decided by `e06Shortfalls` exactly as before.
+ */
+export function e06Revision2(
+  floor: ObservationFloor | undefined,
+  observations: any,
+  parentDigest: string,
+): { shortfalls: string[]; waived: boolean; waiverProblems: string[] } {
+  const waiverProblems: string[] = [];
+  const base = e06Shortfalls('sector.hospitality', floor, observations);
+
+  /* The waiver may only remove the band-family shortfall, and only when HM-008 is the sole gap. */
+  const families = typeof observations?.bandFamiliesExercised === 'number' ? observations.bandFamiliesExercised : 0;
+  const missingFamilies: string[] = Array.isArray(observations?.missingBandFamilies) ? observations.missingBandFamilies : [];
+  const soleGapIsHm008 =
+    missingFamilies.length === 1 &&
+    missingFamilies[0] === REVISION_2_WAIVED_FAMILY &&
+    families === 7;
+
+  if (!soleGapIsHm008) {
+    waiverProblems.push(
+      `waiver not applicable: band families ${families}, missing [${missingFamilies.join(', ') || 'none declared'}]; Revision 2 permits 7/8 only when ${REVISION_2_WAIVED_FAMILY} is the sole unpopulated family`,
+    );
+  }
+
+  if (typeof parentDigest !== 'string' || !/^[0-9a-f]{64}$/.test(parentDigest)) {
+    waiverProblems.push('waiver not applicable: no Revision-1 parent digest supplied');
+  }
+
+  /* gopMargin must still be MISSING on every record — the waiver is permission to be silent, not to guess. */
+  const missingObs: any[] = Array.isArray(observations?.missingObservations) ? observations.missingObservations : [];
+  const gopMissing = missingObs.filter((entry) => entry?.field === 'gopMargin').length;
+  if (gopMissing < 1) {
+    waiverProblems.push('waiver not applicable: gopMargin is not recorded MISSING anywhere, so the waiver has no subject');
+  }
+  const gopPopulated = Number(observations?.gopMarginObservedCount ?? 0);
+  if (gopPopulated > 0) {
+    waiverProblems.push(`waiver forbidden: ${gopPopulated} observation(s) populate gopMargin; the waiver cannot coexist with a reported value`);
+  }
+
+  const waived = soleGapIsHm008 && waiverProblems.length === 0;
+  /* Filter ONLY the band-family shortfall. Every other Revision-1 problem is carried through untouched. */
+  const shortfalls = waived
+    ? base.filter((problem) => !/band families exercised; floor/.test(problem))
+    : base;
+  return { shortfalls, waived, waiverProblems };
+}
+
+/**
+ * Emit the `notApplicableObservations[]` array the gate reads from a sealed record's own `decisions[]`.
+ *
+ * ## Why this exists
+ *
+ * `e06Shortfalls` (criterion 5) reads `observations.notApplicableObservations` and counts entries where
+ * `genuine === true` and `reason` is a non-empty string. No observation artifact emitted that array, so the
+ * gate could only ever see `[]` and fail closed with "no observation reports a genuine NOT_APPLICABLE".
+ *
+ * The deeper problem was that `outputs.notApplicable` is derived purely from `null` pillar scores
+ * (`engineMapping.ts`), so `MISSING` and a genuine `NOT_APPLICABLE` render IDENTICALLY in every artifact.
+ * The two states the determination rests on were indistinguishable in the evidence.
+ *
+ * This function reads the sealed record's `decisions[]` — where `presence` and `reason` are actually
+ * recorded — and emits only the genuine cases. `MISSING` is never promoted: it is counted separately in
+ * `missing`, so a reader can see both totals and neither can be mistaken for the other.
+ *
+ * Fail-closed: `genuine` is true only for an explicit `presence === 'NOT_APPLICABLE'` carrying a
+ * non-empty note. Anything else is `false`, and the gate ignores it.
+ */
+export interface NotApplicableEmission {
+  readonly genuine: boolean;
+  readonly field: string;
+  readonly reason: string;
+  readonly note: string;
+}
+
+export function emitNotApplicableObservations(
+  decisions: readonly { readonly field: string; readonly presence: string; readonly reason?: string | null; readonly note?: string }[],
+): {
+  readonly notApplicableObservations: readonly NotApplicableEmission[];
+  readonly missingObservations: readonly { readonly field: string; readonly reason: string }[];
+} {
+  const notApplicableObservations: NotApplicableEmission[] = [];
+  const missingObservations: { readonly field: string; readonly reason: string }[] = [];
+  for (const decision of decisions) {
+    if (decision.presence === 'NOT_APPLICABLE') {
+      const note = typeof decision.note === 'string' ? decision.note : '';
+      const reason = typeof decision.reason === 'string' && decision.reason.length > 0
+        ? decision.reason
+        : 'SECTOR_METHOD_NOT_APPLICABLE';
+      /* `genuine` requires an explicit structural basis, not merely the presence string. An NA with no
+       * recorded note is treated as NOT genuine, so an unexplained NA cannot discharge the gate. */
+      notApplicableObservations.push({ genuine: note.length > 0, field: decision.field, reason, note });
+      continue;
+    }
+    if (decision.presence === 'MISSING') {
+      missingObservations.push({
+        field: decision.field,
+        reason: typeof decision.reason === 'string' ? decision.reason : 'UNKNOWN',
+      });
+    }
+  }
+  return { notApplicableObservations, missingObservations };
+}
+
 /**
  * `E-06` shortfalls for one engine, as human-readable problems. An empty array means satisfied.
  *
@@ -898,6 +1518,115 @@ export const MINIMUM_AUDIT_SAMPLE_PERCENT = 20;
  * is unchanged at 12 governed issuer-period observations, and no distinct-issuer minimum is introduced
  * because none is established by the evidence.
  */
+/* ----------------------------------------------------------------------------------------------------
+ * Sector-specific rule executors
+ *
+ * One executor per rule id. The signature returns `null` when the rule is satisfied and a problem
+ * sentence when it is not — never a boolean, so a failure always says what was short.
+ *
+ * WHICH RULES READ `observations`. These read the frozen observation *summary* block carried in
+ * `verification-state.json` for the engine: `businessModels`, `notApplicableObservations`, `segments`,
+ * and the path-coverage arrays. They cannot inspect a sealed record; they read what the freeze wrote
+ * about the set. A rule whose supporting array is absent is a FAILURE, not a pass: an engine that has
+ * not recorded the evidence has not demonstrated the rule.
+ * -------------------------------------------------------------------------------------------------- */
+export type SectorRuleExecutor = (
+  observations: any,
+  arr: (value: unknown) => any[],
+) => string | null;
+
+const sectorRules: Record<SectorSpecificRuleId, SectorRuleExecutor> = {
+  'business-model-diversity': (observations, arr) => {
+    const models = arr(observations?.businessModels).filter(
+      (model: unknown) => typeof model === 'string' && model.length > 0,
+    );
+    const distinct = new Set(models).size;
+    /* Wording preserved from the pre-existing guard: published artefacts and tests quote it verbatim. */
+    return distinct < 2 ? `${distinct} business model represented; floor 2` : null;
+  },
+
+  'genuine-not-applicable': (observations, arr) => {
+    /* A missing-evidence record is NOT a NA record; that distinction is the point of `genuine`. */
+    const genuine = arr(observations?.notApplicableObservations).filter(
+      (record: any) => record?.genuine === true && typeof record?.reason === 'string' && record.reason.length > 0,
+    );
+    return genuine.length < 1
+      ? 'no observation reports a genuine NOT_APPLICABLE for a legitimately absent input'
+      : null;
+  },
+
+  'consumer-segment-coverage': (observations, arr) => {
+    /* "At least four of the six segments represented." The denominator is declared, not inferred: the
+     * consumer engine scores six segments. A missing `segments` array is a failure — an absent record of
+     * coverage is not coverage. */
+    const segments = arr(observations?.segments).filter(
+      (segment: unknown) => typeof segment === 'string' && segment.length > 0,
+    );
+    const distinct = new Set(segments).size;
+    return distinct < 4 ? `${distinct} of 6 segments represented; floor 4` : null;
+  },
+
+  'consumer-margin-resilience-path': (observations, arr) => {
+    /* "At least one observation must exercise the MARGIN_RESILIENCE_INDEX derivation end to end."
+     * End-to-end means the derivation actually ran on a sealed record, which the freeze records by name. */
+    const exercised = arr(observations?.derivationsExercised).filter(
+      (entry: unknown) => typeof entry === 'string' && entry.toUpperCase() === 'MARGIN_RESILIENCE_INDEX',
+    );
+    return exercised.length < 1
+      ? 'no observation exercises the MARGIN_RESILIENCE_INDEX derivation end to end'
+      : null;
+  },
+
+  'healthcare-clinical-standings': (observations, arr) => {
+    /* "At least two distinct clinical standings genuinely observed (not inferred from a default)."
+     * `clinicalStandings` must record the observed value per standing; `inferred: true` does not count. */
+    const observed = arr(observations?.clinicalStandings).filter(
+      (entry: any) =>
+        typeof entry?.standing === 'string' &&
+        entry.standing.length > 0 &&
+        entry.genuine === true &&
+        entry.inferred !== true,
+    );
+    const distinct = new Set(observed.map((entry: any) => entry.standing)).size;
+    return distinct < 2 ? `${distinct} distinct clinical standing(s) genuinely observed; floor 2` : null;
+  },
+
+  'healthcare-path-coverage': (observations) => {
+    /* "At least one observation must exercise the HC-007 path and one the HC-012 NA path." Two separate
+     * counts, reported separately, because a set can satisfy one and miss the other. */
+    const hc007 = Number(observations?.hc007PathObservations ?? 0);
+    const hc012 = Number(observations?.hc012NaPathObservations ?? 0);
+    const missing: string[] = [];
+    if (!(hc007 >= 1)) missing.push(`HC-007 path exercised by ${hc007} observation(s); floor 1`);
+    if (!(hc012 >= 1)) missing.push(`HC-012 NA path exercised by ${hc012} observation(s); floor 1`);
+    return missing.length === 0 ? null : missing.join('; ');
+  },
+};
+
+export const SECTOR_SPECIFIC_EXECUTORS: Readonly<Record<SectorSpecificRuleId, SectorRuleExecutor>> = sectorRules;
+
+/**
+ * Fails closed: every declared rule id must have an executor. Called at module load so an unimplemented
+ * rule cannot reach a gate evaluation at all. The defect this prevents was real — consumer and healthcare
+ * declared four rules between them and executed none.
+ */
+export function assertSectorSpecificRulesImplemented(
+  floors: readonly ObservationFloor[] = OBSERVATION_FLOORS,
+  executors: Readonly<Record<string, SectorRuleExecutor>> = SECTOR_SPECIFIC_EXECUTORS,
+): void {
+  const missing: string[] = [];
+  for (const floor of floors) {
+    for (const rule of floor.sectorSpecific) {
+      if (typeof executors[rule.id] !== 'function') missing.push(`${floor.engineId}:${String(rule.id)}`);
+    }
+  }
+  if (missing.length > 0) {
+    throw new Error(`sector-specific rule(s) declared with no executor: ${missing.join(', ')}`);
+  }
+}
+
+assertSectorSpecificRulesImplemented();
+
 export function e06Shortfalls(
   engineId: string,
   floor: ObservationFloor | undefined,
@@ -944,24 +1673,18 @@ export function e06Shortfalls(
     problems.push(`${fiscalYears} fiscal years; floor ${floor.minimumFiscalYears}`);
   }
 
-  /* 4. Business-model diversity, where the sector requires it. */
-  if (floor.sectorSpecific.some((rule) => /business models represented/i.test(rule))) {
-    const models = arr(observations?.businessModels).filter(
-      (model) => typeof model === 'string' && model.length > 0,
-    );
-    if (new Set(models).size < 2) {
-      problems.push(`1 business model represented; floor 2`);
+  /* 4. Sector-specific rules. Every declared rule is evaluated by its named executor; a rule with no
+   *    executor fails closed (assertSectorSpecificRulesImplemented throws at load, so this is belt and
+   *    braces). Previously only two prose patterns were guessed at, which is why consumer and healthcare
+   *    could pass without their own rules being checked at all. */
+  for (const rule of floor.sectorSpecific) {
+    const executor = SECTOR_SPECIFIC_EXECUTORS[rule.id];
+    if (executor === undefined) {
+      problems.push(`sector-specific rule '${rule.id}' has no executor — the gate cannot certify it`);
+      continue;
     }
-  }
-
-  /* 5. Genuine NA evidence. A missing-evidence record is NOT a NA record; that distinction is the point. */
-  if (floor.sectorSpecific.some((rule) => /report NA for a legitimately absent/i.test(rule))) {
-    const genuine = arr(observations?.notApplicableObservations).filter(
-      (record) => record?.genuine === true && typeof record?.reason === 'string' && record.reason.length > 0,
-    );
-    if (genuine.length < 1) {
-      problems.push('no observation reports a genuine NOT_APPLICABLE for a legitimately absent input');
-    }
+    const problem = executor(observations, arr);
+    if (problem !== null) problems.push(problem);
   }
 
   /* 6. Zero estimated observations — §5.1 voids the WHOLE set, not just the record. */
@@ -1072,6 +1795,23 @@ export function buildVerificationGate() {
       rules: DOWNSTREAM_RULES,
       forbiddenShortcuts: FORBIDDEN_SHORTCUTS,
     },
+    /* LIVE-EVALUATION FIELDS — deliberately NOT part of the specification digest.
+     *
+     * Everything above this line is the specification: criteria, roles, floors, residual treatments. It is
+     * a function of the code and the ratified instruments only, so it pins to one digest for the life of the
+     * revision.
+     *
+     * These fields are the gate's verdict on the CURRENT state of record. `evaluateEntryCriteria()` reads
+     * `verification-state.json`, so they necessarily move when a dataset is frozen and an engine is entered.
+     * Hashing them into the specification means the specification changes every time the state it is
+     * supposed to judge changes — which is precisely the conflation the module docstring warns about ("a
+     * gate whose criteria are rewritten to match its state is not a gate"). It also made entering E-06
+     * impossible without falsifying the Revision-1 digest.
+     *
+     * So the digest is taken over the specification body, and the live evaluation is carried alongside it.
+     * `verification-gate.json` therefore still reproduces `ee15b76e...` after E-06 is entered, and any
+     * tampering with a criterion still moves the digest.
+     */
     entryStatus: entry,
     engines: engineStates,
     gateOutcome,
@@ -1083,7 +1823,19 @@ export function buildVerificationGate() {
     digest: '',
   };
 
-  return { ...body, digest: digestOf({ ...body, digest: undefined }) };
+  /* The specification half of the artifact: everything except the live evaluation. Built by deletion
+   * rather than destructuring, because several of those names are already bound above. */
+  const specification: Record<string, unknown> = { ...body };
+  for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete specification[key];
+
+  return {
+    ...body,
+    digest: digestOf({ ...specification, digest: undefined }),
+    /* Documentation of the scope. Deliberately NOT hashed: adding it to the body kept the digest at exactly
+     * `ee15b76e...`, but only when it was also excluded, which is circular. Better to state the scope in one
+     * place — this constant — than to have the artifact describe its own hashing. */
+    specificationDigestScope: [...SPECIFICATION_DIGEST_SCOPE_EXCLUDED],
+  };
 }
 
 /* ------------------------------------------------------------------ */

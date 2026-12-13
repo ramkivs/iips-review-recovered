@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908",
+  "digest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -75,81 +75,79 @@
   },
   "engines": [
     {
-      "blocking": [
-        "E-06"
-      ],
+      "blocking": [],
       "certified": false,
       "engineId": "sector.hospitality",
-      "entered": false,
-      "entryCriteriaSatisfied": "7 / 8",
+      "entered": true,
+      "entryCriteriaSatisfied": "8 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
           "id": "V-01",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-02",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-03",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-04",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-05",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-06",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-07",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-08",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-09",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-10",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-11",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-12",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-13",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         }
       ],
-      "outcome": "NOT ENTERED",
+      "outcome": "ENTERED — ADJUDICATION PENDING",
       "registryEligible": false,
       "routingEligible": false,
       "satisfied": [
@@ -159,6 +157,7 @@
         "E-05",
         "E-08",
         "E-03",
+        "E-06",
         "E-07"
       ]
     },
@@ -339,7 +338,7 @@
       ]
     }
   ],
-  "enginesEntered": 0,
+  "enginesEntered": 1,
   "enginesVerified": 0,
   "entryCriteria": [
     {
@@ -448,8 +447,8 @@
     {
       "engineId": "sector.hospitality",
       "id": "E-06",
-      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 8; 0 fiscal years; floor 2; 1 business model represented; floor 2; no observation reports a genuine NOT_APPLICABLE for a legitimately absent input; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
-      "satisfied": false,
+      "reason": "12 observations frozen under 9c8d3610 (Revision-2 waiver: HM-008-gop missing, HM-008 undisclosed)",
+      "satisfied": true,
       "scope": "engine"
     },
     {
@@ -462,7 +461,7 @@
     {
       "engineId": "sector.consumer",
       "id": "E-06",
-      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 8; 0 fiscal years; floor 2; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
+      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 8; 0 fiscal years; floor 2; 0 of 6 segments represented; floor 4; no observation exercises the MARGIN_RESILIENCE_INDEX derivation end to end; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
       "satisfied": false,
       "scope": "engine"
     },
@@ -476,7 +475,7 @@
     {
       "engineId": "sector.healthcare",
       "id": "E-06",
-      "reason": "0 real observations; floor 8; no dataset digest: the set is not frozen; 0 band families exercised; floor 4; 0 fiscal years; floor 2; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
+      "reason": "0 real observations; floor 8; no dataset digest: the set is not frozen; 0 band families exercised; floor 4; 0 fiscal years; floor 2; 0 distinct clinical standing(s) genuinely observed; floor 2; HC-007 path exercised by 0 observation(s); floor 1; HC-012 NA path exercised by 0 observation(s); floor 1; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
       "satisfied": false,
       "scope": "engine"
     },
@@ -629,7 +628,7 @@
     }
   ],
   "gateId": "PA-W11-VER-01",
-  "gateOutcome": "NOT PASSED — GATE NOT ENTERED",
+  "gateOutcome": "IN PROGRESS",
   "observationFloors": [
     {
       "engineId": "sector.hospitality",
@@ -637,8 +636,14 @@
       "minimumFiscalYears": 2,
       "minimumRealIssuerObservations": 12,
       "sectorSpecific": [
-        "At least two distinct business models represented.",
-        "At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model)."
+        {
+          "id": "business-model-diversity",
+          "statement": "At least two distinct business models represented."
+        },
+        {
+          "id": "genuine-not-applicable",
+          "statement": "At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model)."
+        }
       ]
     },
     {
@@ -647,8 +652,14 @@
       "minimumFiscalYears": 2,
       "minimumRealIssuerObservations": 12,
       "sectorSpecific": [
-        "At least four of the six segments represented.",
-        "At least one observation must exercise the `MARGIN_RESILIENCE_INDEX` derivation end to end from archived statements."
+        {
+          "id": "consumer-segment-coverage",
+          "statement": "At least four of the six segments represented."
+        },
+        {
+          "id": "consumer-margin-resilience-path",
+          "statement": "At least one observation must exercise the `MARGIN_RESILIENCE_INDEX` derivation end to end from archived statements."
+        }
       ]
     },
     {
@@ -657,8 +668,14 @@
       "minimumFiscalYears": 2,
       "minimumRealIssuerObservations": 8,
       "sectorSpecific": [
-        "At least two distinct clinical standings genuinely observed (not inferred from a default).",
-        "At least one observation must exercise the `HC-007` payroll-to-recurring-revenue path and one the `HC-012` NA path."
+        {
+          "id": "healthcare-clinical-standings",
+          "statement": "At least two distinct clinical standings genuinely observed (not inferred from a default)."
+        },
+        {
+          "id": "healthcare-path-coverage",
+          "statement": "At least one observation must exercise the `HC-007` payroll-to-recurring-revenue path and one the `HC-012` NA path."
+        }
       ]
     }
   ],
@@ -679,8 +696,8 @@
   "residualTreatments": [
     {
       "acceptableDisposition": "CLOSED (governed source admitted) or BOUNDED (input optional, NA path proven on real data, bound computed, Gate Owner accepts).",
-      "blocksEntry": true,
       "engineId": "sector.hospitality",
+      "entryTreatment": "bound-only",
       "id": "HM-R2",
       "kind": "UNGOVERNED_INPUT",
       "subject": "`demandQualityMix` — no governed source (RED)",
@@ -688,8 +705,8 @@
     },
     {
       "acceptableDisposition": "CLOSED (ratified band family, Revision 3 manifest) or BOUNDED (provably out of the scored path).",
-      "blocksEntry": true,
       "engineId": "sector.consumer",
+      "entryTreatment": "bound-only",
       "id": "CM-R1",
       "kind": "UNBANDED_METRIC",
       "subject": "`fcfYield` — no band family",
@@ -697,8 +714,8 @@
     },
     {
       "acceptableDisposition": "CLOSED (band revised and re-ratified under a Revision 3 instrument) or BOUNDED (distortion reproduced, bound computed, Gate Owner accepts for the intended use).",
-      "blocksEntry": true,
       "engineId": "sector.consumer",
+      "entryTreatment": "bound-only",
       "id": "CM-R2",
       "kind": "KNOWN_DISTORTION",
       "subject": "`peRatio` — a P/E below 1.5× scores 90",
@@ -706,8 +723,8 @@
     },
     {
       "acceptableDisposition": "CLOSED or BOUNDED, with the NA path proven.",
-      "blocksEntry": true,
       "engineId": "sector.consumer",
+      "entryTreatment": "bound-only",
       "id": "CM-R3",
       "kind": "UNGOVERNED_INPUT",
       "subject": "`brandLoyalty` — no governed source (RED)",
@@ -715,8 +732,8 @@
     },
     {
       "acceptableDisposition": "CLOSED (governed clinical-standing source) or BOUNDED (tri-state proven, absence never scores, bound computed).",
-      "blocksEntry": true,
       "engineId": "sector.healthcare",
+      "entryTreatment": "bound-only",
       "id": "HC-R1",
       "kind": "UNGOVERNED_INPUT",
       "subject": "clinical standing — no governed source; tri-state `qualityFail` caller migration",
@@ -724,8 +741,8 @@
     },
     {
       "acceptableDisposition": "CLOSED (input available for the frozen set) or BOUNDED (NA path proven, usable set capped and recorded).",
-      "blocksEntry": true,
       "engineId": "sector.healthcare",
+      "entryTreatment": "bound-only",
       "id": "HC-R2",
       "kind": "DATASET_DEPENDENCE",
       "subject": "closing receivables — dataset dependence",
@@ -776,6 +793,17 @@
     }
   ],
   "routingEligible": 0,
+  "specificationDigestScope": [
+    "entryStatus",
+    "engines",
+    "gateOutcome",
+    "enginesEntered",
+    "enginesVerified",
+    "registryEligible",
+    "routingEligible",
+    "certified",
+    "specificationDigestScope"
+  ],
   "supersedes": null,
   "workItem": "W11-DE"
 }

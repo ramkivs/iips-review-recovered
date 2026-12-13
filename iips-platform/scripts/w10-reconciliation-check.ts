@@ -172,6 +172,86 @@ for (const heading of headings) {
   }
 }
 
+/* ---- the summary table must sum to its own Total row ----------------------
+ * The sector-totals table publishes 13 engine rows AND a Total row. Until now only each row's agreement
+ * with its section heading was checked, and both the heading and the total were read from the same stale
+ * aggregate — so the table could contradict itself and pass. It did: capital-markets read `3/1/1` against
+ * rows that summed `4/1/0`, utilities carried a phantom blocker, and materials read `0/6/4` against
+ * `2/6/2`. The 13 rows summed to 64/37/15 while the Total row said 67/37/12, and the checker reported PASS.
+ * A total that disagrees with its own columns is self-refuting regardless of what the registry says, so it
+ * is now asserted directly.
+ */
+{
+  const sectorRow = /^\| `sector\.[a-z-]+` \| `IES-\d+` \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|/;
+  const sum = [0, 0, 0, 0, 0];
+  for (const line of doc.split('\n')) {
+    const m = line.match(sectorRow);
+    if (m) for (let i = 0; i < 5; i += 1) sum[i] += Number(m[i + 1]);
+  }
+  const totalRow = doc.match(/^\| \*\*Total\*\* \| \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \| \*\*(\d+)\*\* \|/m);
+  if (totalRow === null) {
+    fail('document sector-totals table has no parseable **Total** row');
+  } else {
+    const published = totalRow.slice(1, 6).map(Number);
+    if (sum.some((value, i) => value !== published[i])) {
+      fail(`sector-totals table does not sum to its Total row: rows total ${sum.join('/')}, Total row says ${published.join('/')}`);
+    }
+    if (sum[0] !== required.length) fail(`sector-totals rows sum to ${sum[0]} required, registry has ${required.length}`);
+    if (sum[3] !== blocked.length) fail(`sector-totals rows sum to ${sum[3]} red, registry blocks ${blocked.length}`);
+  }
+  if (sum[1] !== csvCounts.G) fail(`sector-totals rows sum to ${sum[1]} green, csv has ${csvCounts.G}`);
+  if (sum[2] !== csvCounts.A) fail(`sector-totals rows sum to ${sum[2]} amber, csv has ${csvCounts.A}`);
+}
+
+/* ---- the §1.1 / §1.2 / §1.3 rosters must match the rows -------------------
+ * The rosters are a second, hand-maintained copy of the same classification. Each drifted independently:
+ * §1.1 still listed CM-001, utilities peRatio, MM-004 and MM-008 after all four turned green (16 rows for
+ * a 12-row set), and §1.3 omitted six green rows and the entire Materials line (61 for 67). Comparing the
+ * rosters back to the csv is what makes them verifiable rather than decorative.
+ */
+{
+  const roster = (startMarker: string, endMarker: string): Map<string, string[]> => {
+    const i = doc.indexOf(startMarker);
+    if (i < 0) return new Map();
+    const j = doc.indexOf(endMarker, i);
+    const section = j > i ? doc.slice(i, j) : doc.slice(i);
+    const out = new Map<string, string[]>();
+    for (const line of section.split('\n')) {
+      const m = line.match(/^\| ([A-Za-z][^|(]*?) \(`IES-\d+`\) \| (.+?) \|$/);
+      if (m) out.set(m[1].trim(), [...m[2].matchAll(/`([^`]+)`/g)].map((x) => x[1]));
+    }
+    return out;
+  };
+  const expected = new Map<string, Set<string>>();
+  for (let i = 0; i < csvRows.length; i += 1) {
+    const colour = csvColour[i];
+    const sector = csvRows[i][idx('sector')];
+    if (!expected.has(`${colour}::${sector}`)) expected.set(`${colour}::${sector}`, new Set());
+    expected.get(`${colour}::${sector}`)!.add(csvRows[i][idx('input_id')]);
+  }
+  const rosters: Array<[string, string, string, string]> = [
+    ['§1.1 RED', '### 1.1 RED inputs', '### 1.2', 'R'],
+    ['§1.2 AMBER', '### 1.2 AMBER inputs', '### 1.3', 'A'],
+    ['§1.3 GREEN', '### 1.3 GREEN inputs', '\n---', 'G'],
+  ];
+  for (const [label, startMarker, endMarker, colour] of rosters) {
+    const published = roster(startMarker, endMarker);
+    for (const sector of new Set([...expected.keys()].filter((k) => k.startsWith(`${colour}::`)).map((k) => k.slice(`${colour}::`.length)))) {
+      const want = expected.get(`${colour}::${sector}`)!;
+      const have = new Set(published.get(sector) ?? []);
+      const missing = [...want].filter((id) => !have.has(id));
+      const stale = [...have].filter((id) => !want.has(id));
+      if (missing.length > 0) fail(`${label} roster omits ${sector} inputs that the csv marks ${colour}: ${missing.join(', ')}`);
+      if (stale.length > 0) fail(`${label} roster lists ${sector} inputs the csv does not mark ${colour}: ${stale.join(', ')}`);
+    }
+    for (const sector of published.keys()) {
+      if (![...expected.keys()].some((k) => k === `${colour}::${sector}`)) {
+        fail(`${label} roster lists sector ${sector}, which the csv marks no ${colour} rows in`);
+      }
+    }
+  }
+}
+
 const docGreen = (doc.match(/\| 🟢 G \|/g) ?? []).length;
 const docAmber = (doc.match(/\| 🟡 A \|/g) ?? []).length;
 const docRed = (doc.match(/\| 🔴 R \|/g) ?? []).length;
