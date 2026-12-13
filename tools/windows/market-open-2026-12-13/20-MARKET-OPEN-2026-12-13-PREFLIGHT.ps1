@@ -42,8 +42,13 @@ param(
   [ValidateRange(8000, 9000)][int]$DaemonPort = 8791,
   [ValidateNotNullOrEmpty()][string]$IpcPipeName = 'iips-user-portfolio-v1',
   [ValidateRange(1, 120)][int]$TimeoutSeconds = 30,
-  # The commit this preflight was written against. A later main is acceptable; an older one is not.
-  [ValidateNotNullOrEmpty()][string]$MinimumMainCommit = 'f130e407375b2d714329c12202fd89fae25b8ea1'
+  # The OLDEST acceptable main. A later commit is fine; anything older is refused.
+  #
+  # d348e6ed ("bind valuations to stored revision") is the binding point on purpose: it is the
+  # newest commit that changes what the valuation PANEL does, and a checkout from before it would
+  # let the operator press a button whose binding behaviour is not the one being described in the
+  # run sheet. It post-dates f130e407 (the Increment 1 merge), so requiring it requires both.
+  [ValidateNotNullOrEmpty()][string]$MinimumMainCommit = 'd348e6eda70f27e6f1e0a4cfb9ddbab1754d8e6a'
 )
 
 $ErrorActionPreference = 'Stop'

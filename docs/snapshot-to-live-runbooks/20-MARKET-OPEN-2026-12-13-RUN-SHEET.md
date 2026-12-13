@@ -75,7 +75,7 @@ cd C:\tmp\iips-review-recovered
 git fetch origin --prune
 git checkout main
 git pull --ff-only
-git rev-parse HEAD          # expect f130e407... (or a later main)
+git rev-parse HEAD          # expect d348e6ed or later (main has advanced past the f130e407 merge)
 git status --porcelain      # expect EMPTY. If not, stop — see §5 A5
 ```
 
@@ -231,6 +231,34 @@ one fix worth making afterwards.
 
 **What not to do:** do not change the transport on Monday. Market open is for measuring, not for
 changing the thing being measured.
+
+---
+
+## 6b. A change on `main` during preparation that affects Monday's UI check
+
+While this bundle was being prepared, `main` advanced past the merge commit. One of those commits
+matters for Monday, and it is **not** something this bundle modified:
+
+**`d348e6ed` — "fix(portfolios): bind valuations to stored revision"** (merged via PR #759) changes
+`PortfolioValuationPanel.tsx` and `UserPortfolioDetail.tsx` so the valuation panel is **bound to the
+portfolio's stored revision**, deriving its target from the stored-facts read rather than rendering
+standalone.
+
+**What this means for you:**
+
+1. **Pull before you run.** The preflight rejects a checkout older than `f130e407`, but `d348e6ed` is
+   newer than that. Make sure `git pull --ff-only` actually advanced you past it — check
+   `git log --oneline -3` contains `d348e6ed` or a later commit.
+2. **The UI check (step 6, if you do one) behaves differently.** The panel now waits on the stored-facts
+   read and shows a loading/unavailable state before the button appears. That is intended, not a
+   broken mount. Preflight's `duv-6-primary-weight-present` check reads the source file, so it passes
+   either way — it is a tree check, not a rendered-DOM check.
+3. **The API route is unaffected.** The commit touches no transport, no route, no counter and no
+   weight computation. The `curl`/`Invoke-WebRequest` read in step 4 is unchanged, and the
+   `POST /api/investment/valuation` contract is identical.
+
+**It does not change any figure Monday records.** It changes when the UI offers the button, not what
+the read returns.
 
 ---
 
