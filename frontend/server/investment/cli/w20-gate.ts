@@ -143,11 +143,46 @@ async function run(): Promise<number> {
   // The SAME sources the route uses. No second selection mechanism, no new owner mechanism.
   const sources = createPortfolioValuationSources({ env: process.env });
 
+  /**
+   * Owner-binding failures arrive as exceptions from the shared port, not as result codes.
+   *
+   * The route maps these to `503 OWNER_CONTEXT_UNAVAILABLE`; a CLI has no status line, so without
+   * this the operator gets a raw stack trace at 09:20 and cannot tell a precondition failure
+   * (nothing was read, nothing was spent) from a real fault. Naming it is the whole difference
+   * between "fix your configuration" and "the code is broken".
+   */
+  const explainPortFailure = (error: unknown): string => {
+    const message = error instanceof Error ? error.message : String(error);
+    if (/owner context/i.test(message)) {
+      return (
+        'OWNER CONTEXT UNAVAILABLE - the owner binding is not established.\n' +
+        '  Nothing was read and NO market data was requested.\n' +
+        '  This is a precondition failure, not a measurement: fix the binding ' +
+        '(IIPS_G3_IPC_BINDING_PROVISIONED and the IPD G3 IPC provider), then re-run.\n' +
+        '  Do NOT treat this as a W20 result.'
+      );
+    }
+    if (/IPC|pipe|ENOENT|ECONNREFUSED/i.test(message)) {
+      return (
+        `PORTFOLIO SOURCE UNAVAILABLE - the IPD G3 IPC provider did not answer.\n` +
+        `  ${message}\n` +
+        '  Nothing was read and no market data was requested. Start the IPD IPC provider and retry.'
+      );
+    }
+    return message;
+  };
+
   let portfolioId: string;
   if (requested !== null) {
     portfolioId = requested;
   } else {
-    const summaries = await sources.listPortfolios();
+    let summaries: Awaited<ReturnType<typeof sources.listPortfolios>>;
+    try {
+      summaries = await sources.listPortfolios();
+    } catch (error) {
+      process.stderr.write(`${explainPortFailure(error)}\n`);
+      return 2;
+    }
     if (summaries.length === 0) {
       process.stderr.write('no portfolio on this owner binding. Nothing measured, nothing spent.\n');
       return 2;
@@ -158,7 +193,13 @@ async function run(): Promise<number> {
     process.stdout.write(`portfolio: ${portfolioId} (most recently updated of ${summaries.length}; pass --portfolio to override)\n`);
   }
 
-  const portfolio = await sources.readPortfolio(portfolioId);
+  let portfolio: Awaited<ReturnType<typeof sources.readPortfolio>>;
+  try {
+    portfolio = await sources.readPortfolio(portfolioId);
+  } catch (error) {
+    process.stderr.write(`${explainPortFailure(error)}\n`);
+    return 2;
+  }
   const readId = `w20-${Date.now().toString(36)}-${createHash('sha256')
     .update(`${portfolioId}:${portfolio.revision}:${portfolio.provenanceDigest}`)
     .digest('hex')
