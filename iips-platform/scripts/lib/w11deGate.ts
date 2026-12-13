@@ -56,8 +56,32 @@ const ARTIFACTS_W11DS = 'docs/integration/artifacts/w11-ds-2026-12-08';
 const ARTIFACTS_W11DW = 'docs/integration/artifacts/w11-dw-2026-12-04';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
+export const REVISION_1_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`;
+
+/**
+ * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
+ * archived artifact makes the supersession chain checkable. Revision 1 is immutable history and is never
+ * rewritten — Revision 3 supersedes it, it does not replace it.
+ */
+export function archivedRevision1Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_1_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 1 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_1_GATE_ARTIFACT} is not a Revision 1 gate artifact`);
+  }
+  return { revision: 1, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
-export const GATE_REVISION = 1;
+/* PA-W11-DW-01 (2026-12-04): the gate moves to Revision 3. The revision policy below requires a new
+ * revision whenever an entry/exit criterion, role, floor or residual treatment changes; this change
+ * moves a floor (Consumer band families 8 -> 7) and a residual treatment (CM-R3), so a new revision is
+ * mandatory rather than optional. Revision 1 is archived byte-for-byte at
+ * `verification-gate-rev1-1c4d3be5.json`; Revision 2 is not a gate but the hospitality `HM-008` waiver,
+ * which this revision carries forward unchanged and byte-identical. */
+export const GATE_REVISION = 3;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -778,7 +802,8 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
      * this cannot soften any other criterion. */
     const revision2Applies = engineId === REVISION_2_WAIVED_ENGINE;
     const revision2 = revision2Applies
-      ? e06Revision2(floor, observations, ARCHIVED_REVISION_1_DIGEST)
+      /* The Revision-2 waiver's parent of record is the Revision-1 gate, archived. */
+      ? e06Revision2(floor, observations, archivedRevision1Gate().digest)
       : null;
     const e06Problems = revision2 === null ? e06Shortfalls(engineId, floor, observations) : revision2.shortfalls;
     const e06 = e06Problems.length === 0;
@@ -856,6 +881,7 @@ export function stateViolations(state: any): string[] {
   if (state === null || typeof state !== 'object') return ['state of record is missing or unreadable'];
 
   if (state.gateId !== GATE_ID) violations.push(`gateId ${String(state.gateId)} is not ${GATE_ID}`);
+  /* PA-W11-DW-01: the state of record tracks the live gate revision (now 3). */
   if (state.revision !== GATE_REVISION) violations.push(`revision ${String(state.revision)} is not ${GATE_REVISION}`);
 
   const specHolder = (id: string): string | null => GATE_ROLES.find((role) => role.id === id)?.holder ?? null;
@@ -1198,7 +1224,17 @@ export function buildFrozenDataset(input: {
     );
   }
   if (waiver.revision !== GATE_REVISION_2) throw new Error('freeze must be bound to Revision 2');
-  if (waiver.supersedes.revision !== GATE_REVISION) throw new Error('waiver does not cite Revision 1 as parent');
+  /* The waiver is a Revision-2 instrument and its parent of record is the Revision-1 gate it was
+   * ratified against — `1c4d3be5…`, archived byte-for-byte. Under PA-W11-DW-01 the LIVE gate is
+   * Revision 3, so validating the waiver against `GATE_REVISION` would silently demand that a ratified
+   * historical instrument re-parent itself onto a revision that did not exist when it was signed.
+   * The parent is therefore read from the archived Revision-1 artifact. */
+  if (waiver.supersedes.revision !== 1) throw new Error('waiver does not cite Revision 1 as parent');
+  if (waiver.supersedes.digest !== archivedRevision1Gate().digest) {
+    throw new Error(
+      `waiver cites ${String(waiver.supersedes.digest)}, not the archived Revision-1 digest ${archivedRevision1Gate().digest}`,
+    );
+  }
 
   /* Order by recordId so the digest does not depend on directory iteration order. */
   entries.sort((a, b) => (a.recordId < b.recordId ? -1 : a.recordId > b.recordId ? 1 : 0));
@@ -1308,6 +1344,8 @@ export const frozenObservationState = (frozen: FrozenDataset, evidencePath: stri
  * - It applies **only** when `HM-008` is the SOLE unpopulated family. A second gap re-fails the floor.
  */
 export const GATE_REVISION_2 = 2;
+/** The gate revision the Revision-2 waiver was ratified against. Immutable: the waiver never re-parents. */
+export const WAIVER_PARENT_REVISION = 1;
 export const GATE_REVISION_2_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev2-waiver.json`;
 
 /** The Revision-1 specification digest exactly as published, before the digest scope was narrowed. */
@@ -1360,7 +1398,10 @@ export function buildRevision2Waiver(parentDigest: string): Revision2Waiver {
     gateId: GATE_ID,
     revision: GATE_REVISION_2,
     supersedes: {
-      revision: GATE_REVISION,
+      /* The waiver's parent of record is Revision 1 of the gate — the revision it was ratified
+       * against. It is NOT `GATE_REVISION`, which is now 3: a ratified historical instrument does
+       * not re-parent itself onto a revision published after it was signed. */
+      revision: WAIVER_PARENT_REVISION,
       digest: parentDigest,
       relationship:
         'Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.',
@@ -1767,7 +1808,14 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    supersedes: null as string | null,
+    /* Revision 3 supersedes the archived Revision 1 specification. Both fields are read from the
+     * archived artifact rather than typed, so the chain is checkable rather than asserted. */
+    supersedes: {
+      revision: 1,
+      digest: archivedRevision1Gate().digest,
+      artifact: `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`,
+      note: 'Revision 2 is the hospitality HM-008 waiver, carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.',
+    },
     basis: {
       acceptance: {
         artifact: `${ARTIFACTS_W11DW}/v3-acceptance-evidence-rev7.json`,

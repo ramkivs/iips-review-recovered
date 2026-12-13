@@ -318,7 +318,8 @@ It does not supply observations. `operatingMetricRecords` is 0; `W-R4` is not cl
 | Exit criteria | 13 per engine, covering all 11 acceptance criteria (33/33) |
 | Checker | `scripts/w11-de-check.ts` |
 | Regression suite | `tests/regression/w11-de-verification-gate.test.ts` |
-| Revision policy | Revision 2 is required if any entry or exit criterion, role, floor or residual treatment changes; a ratified band change requires Revision 2 **and** a Revision 3 manifest; the gate never revises silently |
+| Revision policy | A new revision is required if any entry or exit criterion, role, floor or residual treatment changes; a ratified band change requires a new revision **and** a Revision 3 manifest; the gate never revises silently |
+| Current revision | **Revision 3** (`5d151a22…`), superseding Revision 1 (`1c4d3be5…`, archived). Revision 2 (`f3e9c9cc…`) is the hospitality `HM-008` band-family waiver, carried forward unchanged |
 
 ### Sign-off
 
@@ -378,10 +379,19 @@ certified, registered, qualified or released. **Exit criteria remain NOT ADJUDIC
 
 ---
 
-## Amendment — 2026-12-04 (`W11-DW`, `PA-W11-DW-01`): Consumer floor 8 → 7
+## Revision 3 — 2026-12-04 (`W11-DW`, `PA-W11-DW-01`): Consumer floor 8 → 7
 
-**Superseding specification digest:** `68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16`
-**Predecessor (unchanged, still reproducible):** `1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`
+> **This is a numbered gate revision, not an in-place amendment.** The revision policy in the control
+> table requires a new revision when any floor or residual treatment changes; this revision moves both.
+> It supersedes **Revision 1** and **carries Revision 2 forward unchanged** — Revision 2 is not a gate
+> revision but the hospitality `HM-008` band-family waiver, which is preserved byte-identically at
+> `f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec` against its own parent of record,
+> the archived Revision-1 gate.
+
+**Superseding specification digest:** `5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a`
+**Superseded Revision-1 specification (archived, still reproducible):** `1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`
+— archived byte-for-byte at `verification-gate-rev1-1c4d3be5.json`
+**Record template digest:** `78d58f0cb5565a3dce50b75bef597bec93b3241d5052c76fd4f0e0479b88ac4e` (the template carries the live `gateRevision`, so it moves with every numbered revision)
 
 ### What changed
 
@@ -391,6 +401,8 @@ certified, registered, qualified or released. **Exit criteria remain NOT ADJUDIC
 | Band-family definition, consumer count | consumer 8, total 20 | consumer **7**, total **19** |
 | `CM-R3` verification treatment | supplied vs absent paths proven on real data | metric must be provably **out of the scored path**; the BOUNDED path is superseded |
 | `CM-R3` acceptable disposition | `CLOSED` or `BOUNDED` | **`CLOSED`** (decommissioned) |
+| Gate revision | 1 | **3** |
+| Revision-2 waiver | rides on Revision 1 | **unchanged, byte-identical** `f3e9c9cc…` |
 | Live acceptance basis | `v3-acceptance-evidence-rev6.json` | `v3-acceptance-evidence-rev7.json` |
 | Live pin manifest | `PA-W11-A13-V3-MANIFEST` Revision 11 | **Revision 12** |
 
@@ -406,17 +418,18 @@ This is a **real floor amendment**, not a waiver. The Revision-2 waiver is scope
 `sector.hospitality` and `HM-008` alone and explicitly prohibits application to any other engine or
 family; it is not used, extended or reinterpreted here.
 
-### Revision policy, stated plainly
+### Revision policy, satisfied
 
-The revision policy below says a floor or residual-treatment change requires Revision 2, and this
-amendment changes both. It is issued at **Revision 1** because that is the mechanism this gate has
-actually used for every prior in-place amendment (`W11-DM` changed entry criteria, roles and the
-`E-07` treatment; `W11-EV` narrowed the hashing scope and entered `E-06`) — and because the Revision-2
-apparatus is the hospitality `HM-008` waiver, whose `scope.engineId` is `sector.hospitality` and which
-the specification forbids applying elsewhere. The predecessor digest is archived and still
-reproduces, every change is recorded in this table, and the live evaluation is carried outside the
-specification digest, so nothing here revises silently. If the Gate Owner prefers a numbered gate
-revision instead, this amendment is the record to convert.
+The revision policy in the control table requires a new revision when any entry or exit criterion, role,
+floor or residual treatment changes. An earlier draft of this change was issued at Revision 1 as an
+in-place amendment; that was wrong on the policy's own terms and has been corrected here. **Revision 3
+is the substantive revision.** It supersedes Revision 1, preserves it byte-for-byte, and leaves
+Revision 2 untouched because Revision 2 is the hospitality waiver rather than a gate revision.
+
+Revision numbering past Revision 1 therefore means two different things in this document, and the
+distinction is deliberate: **Revision 2 is a waiver** riding alongside the gate, and **Revision 3 is a
+gate revision**. The waiver's parent of record stays Revision 1 (`1c4d3be5…`), the revision it was
+ratified against; it does not re-parent onto a specification published after it was signed.
 
 ### What did not change
 

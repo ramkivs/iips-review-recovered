@@ -33,7 +33,7 @@
   "certified": 0,
   "classification": "VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.",
   "date": "2026-12-04",
-  "digest": "68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16",
+  "digest": "5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a",
   "document": "docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
   "downstream": {
     "forbiddenShortcuts": [
@@ -447,7 +447,7 @@
     {
       "engineId": "sector.hospitality",
       "id": "E-06",
-      "reason": "12 observations frozen under a5c222f6 (Revision-2 waiver: HM-008-gop missing, HM-008 undisclosed)",
+      "reason": "12 observations frozen under 9c8d3610 (Revision-2 waiver: HM-008-gop missing, HM-008 undisclosed)",
       "satisfied": true,
       "scope": "engine"
     },
@@ -749,7 +749,7 @@
       "verificationTreatment": "Verify the input is present for every counted observation or that the NA path is exercised on real data; a dataset that cannot supply it caps the usable observation set."
     }
   ],
-  "revision": 1,
+  "revision": 3,
   "roles": [
     {
       "accountableFor": "Accepting or rejecting each engine's verified outcome, and accepting every bounded limitation in writing. Ratifier of record under PA-W11-SCORE-01, so the gate owner and the score ratifier are the same accountable party.",
@@ -804,6 +804,11 @@
     "certified",
     "specificationDigestScope"
   ],
-  "supersedes": null,
+  "supersedes": {
+    "artifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-1c4d3be5.json",
+    "digest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "note": "Revision 2 is the hospitality HM-008 waiver, carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.",
+    "revision": 1
+  },
   "workItem": "W11-DE"
 }

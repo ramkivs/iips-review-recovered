@@ -67,9 +67,12 @@ Here it is precise:
 | Live acceptance basis | `rev6` | **`rev7`** |
 | Live pin manifest | Revision 11 | **Revision 12** |
 | Live validation evidence | `rev6` | **`rev7`** |
-| Gate specification digest | `1c4d3be5…` | **`68ea41ff…`** |
-| Revision-2 waiver digest | `f3e9c9cc…` | **`f413f992…`** (re-bound to the new parent) |
-| E-06 `datasetDigest` | `9c8d3610…` | **`a5c222f6…`** (same 12 sealed observations) |
+| Gate revision | 1 | **3** |
+| Gate specification digest | `1c4d3be5…` | **`5d151a22…`** |
+| Revision-1 gate | live | **archived** at `verification-gate-rev1-1c4d3be5.json`, superseded by Revision 3 |
+| Revision-2 waiver digest | `f3e9c9cc…` | **`f3e9c9cc…` — unchanged, byte-identical** |
+| E-06 `datasetDigest` | `9c8d3610…` | **`9c8d3610…` — unchanged, byte-identical** |
+| `brandLoyalty` mapping row | `REQUIRED` / `UNMAPPED` | **unchanged**, plus a `3.0.0` `DECOMMISSIONED` `laterVersions` disposition |
 
 ## 5. The quality-pillar weights, computed from the actual formula
 
@@ -122,18 +125,41 @@ This is a **real floor amendment**, not a waiver:
 - Its `prohibited` list includes *"Applying the waiver to any other band family, engine or sector."*
 - It is not used, extended or reinterpreted here.
 
-## 7. Revision-policy disclosure
+## 7. Revision policy — resolved as a numbered revision
 
-The gate document's revision policy says a floor or residual-treatment change requires **Revision 2**. This
-amendment changes both, and is issued at **Revision 1**.
+Revision 3 satisfies the policy, and it is a real supersession rather than an in-place amendment.
 
-That follows the mechanism this gate has actually used for every prior in-place amendment: `W11-DM` changed
-entry criteria, roles and the `E-07` treatment, and `W11-EV` narrowed the hashing scope and entered `E-06`
-— both at Revision 1, each with a written amendment section. The Revision-2 apparatus is the hospitality
-waiver and cannot carry a Consumer floor. Nothing revised silently: the predecessor digest stays archived and
-reproduces byte for byte, every changed value is tabulated in the gate amendment, the `entryCriteria` change
-is pinned to `E-02` alone, and the `observationRules` change is pinned to the single band-family sentence.
-**If the Gate Owner prefers a numbered gate revision, this record is the one to convert.**
+| Item | Value |
+| :--- | :--- |
+| Live gate revision | **3** |
+| Live specification digest | `5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a` |
+| Superseded Revision 1 | `1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`, archived at `verification-gate-rev1-1c4d3be5.json`, still reproducible |
+| Revision 2 (waiver) | `f3e9c9cc…`, **unchanged and byte-identical**, still bound to its own Revision-1 parent |
+| Record template | `78d58f0c…` (carries the live `gateRevision`) |
+
+### Correction recorded in place
+
+An earlier iteration of this change issued the amendment at **Revision 1**. The control table requires a
+new revision whenever a floor or residual treatment changes, and this change moves both, so that
+iteration was wrong on the policy's own terms. It is **superseded, not relabelled**: Revision 1 is
+archived byte-for-byte and the live gate is Revision 3.
+
+### Revision 2 is carried forward, not superseded
+
+Revision 2 is **not a gate revision**. It is the hospitality `HM-008` band-family waiver. It was ratified
+against the Revision-1 gate and its parent of record stays Revision 1 — a ratified historical instrument
+does not re-parent onto a specification published after it was signed. This matters mechanically: the
+waiver, the `E-06` frozen dataset and the state's `e06Entry` block all cite the waiver digest, and
+re-parenting the waiver would have cascaded a new `datasetDigest` over twelve already-sealed
+observations. Carrying it forward unchanged is what keeps `f3e9c9cc…` and `9c8d3610…` at their
+original ratified values.
+
+### Why the numbers separate cleanly
+
+`GATE_REVISION` advanced; `WAIVER_PARENT_REVISION` did not. The waiver validation, the `e06Revision2`
+evaluation and the E-06 freeze all read the parent from the **archived Revision-1 artifact** rather than
+from the live gate, so a later revision bump can never silently demand that a signed instrument
+re-parent itself. Two constants, two meanings, no shared mutable state.
 
 ## 8. What was deliberately not touched
 
@@ -163,19 +189,32 @@ is pinned to `E-02` alone, and the `observationRules` change is pinned to the si
 | `np12-n4` A13 pins | two approved blobs | re-pinned to the reviewed bytes |
 | `w11-dc-v3-engine-acceptance` live pointers | rev6 / Revision 11 | rev7 / Revision 12; the supersession assertion now derives the predecessor revision instead of hardcoding 10 |
 
-## 10. Remaining Consumer gaps and the one residual tension
+## 10. Remaining Consumer gaps and the resolved mapping question
 
 1. **Evidence, not structure.** Consumer now blocks `E-06` **alone** — `0 of 12` real issuer observations, 0
    fiscal years. No authorisation creates an observation. This is unchanged by the decision and is the
    binding constraint.
-2. **`mapping.ts` still declares `brandLoyalty` as `REQUIRED`/`UNMAPPED`.** This is deliberate and is the one
-   residual tension. The mapping registry is scoped to the **certified `v1.x`** engine set, and `v1.0.0`'s
-   `ConsumerScoreEngine` still scores the field at weight 0.3. Marking it `DECOMMISSIONED` there would assert
-   something false about a live certified engine, and `DECOMMISSIONED` is not a member of either the
-   `MappingStatus` or `FieldRequirement` union. The decommissioning is therefore recorded where it is true —
-   engine, calibration, family matrix, pin manifest, residual register and gate treatment — and the mapping row
-   is escalated to PA rather than silently rewritten. If PA wants the row retired, the lawful route is a
-   version-scoped mapping status, which is a schema change and a separate decision.
+2. **`mapping.ts` records the decommissioning version-scoped, without touching the certified row.** This
+   is resolved, and it is the whole point of the treatment. The registry is scoped to the **certified
+   `v1.x`** engines, and `v1.0.0`'s `ConsumerScoreEngine` still declares `brandLoyalty` and still scores
+   it at weight 0.3 — so `REQUIRED` / `UNMAPPED` is the *true* statement about that contract and is left
+   exactly as it was. The `v3.0.0` fact is recorded in a version-keyed `laterVersions` disposition on the
+   same field (`types.ts: FieldVersionDisposition`), carrying the disposition `DECOMMISSIONED`, the band
+   family `CM-007-brand-loyalty`, the authority `PA-W11-DW-01`, the date, the effect and the four
+   evidence paths. Neither statement can now be mistaken for the other:
+
+   | Version | Requirement | Status | Reads the field? | Where it is recorded |
+   | :--- | :--- | :--- | :--- | :--- |
+   | `1.0.0` (certified) | `REQUIRED` | `UNMAPPED` | **yes**, weight 0.3 of quality | `FieldMapping.requirement` / `.status` |
+   | `3.0.0` | — | `DECOMMISSIONED` | **no**, removed from path and `bandScores` | `FieldMapping.laterVersions[]` |
+
+   The rendered matrix (`W10-ISSUER-TO-ENGINE-MAPPING`, §7) prints the certified rows unchanged and adds a
+   **"Later engine versions"** block beneath them, which states explicitly that a later-version disposition
+   never alters the certified `requirement`, the certified `status`, or the count of structural blockers.
+   The GRA therefore stays `116 REQUIRED · 104 authorised · 12 blocked`, and `w10-reconciliation-check`
+   passes unchanged. `DECOMMISSIONED` was deliberately **not** added to `MappingStatus` or
+   `FieldRequirement`: those unions describe the certified contract, and widening them would have made
+   "the v1.0.0 engine does not read this field" expressible — which would be false.
 3. **`CM-R1`/`CM-R2`** remain closed on their `W11-DK-01` terms and are unaffected.
 
 ## 11. Verification performed
@@ -190,7 +229,9 @@ is pinned to `E-02` alone, and the `observationRules` change is pinned to the si
 | `w11-dd-check` | **PASS** 179 checks |
 | `w10-reconciliation-check` | **PASS** |
 | `np12-n4-screen-producer` (A13 protected surface) | **51 / 51** |
-| Gate / waiver / dataset reproduce from own bytes | **MATCH** `68ea41ff…` / `f413f992…` / `a5c222f6…` |
+| Gate / waiver / dataset reproduce from own bytes | **MATCH** `5d151a22…` / `f3e9c9cc…` / `9c8d3610…` |
+| Archived Revision 1 reproduces | **MATCH** `1c4d3be5…` |
+| `v1.0.0` calibration and engine byte-identical to the pre-change tree | **VERIFIED** (no diff) |
 
 **Not claimed.** No engine is certified, verified, registered, qualified, routable or released.
 `gateOutcome` is `IN PROGRESS` only because hospitality is entered; Consumer and Healthcare remain

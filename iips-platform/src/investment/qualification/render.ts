@@ -81,6 +81,29 @@ export function renderMappingMatrixMarkdown(profiles: readonly EngineQualificati
       );
     }
     lines.push('');
+
+    /* Later-version dispositions. Rendered as its own block so a decommissioning in a later engine version
+     * can never be mistaken for a change to the certified contract above: the certified `requirement` and
+     * `status` are exactly what the live `v1.x` engine still does. */
+    const laterScoped = profile.fields.filter((field) => (field.laterVersions ?? []).length > 0);
+    if (laterScoped.length > 0) {
+      lines.push(`#### Later engine versions — dispositions that do NOT change the certified contract`);
+      lines.push('');
+      lines.push(
+        `The rows above describe the certified \`${profile.engineVersion}\` contract and remain true of it. The table below records fields that a LATER engine version treats differently. A later-version disposition is not a re-mapping: it never alters the certified \`requirement\`, the certified \`status\`, or the count of structural blockers.`,
+      );
+      lines.push('');
+      lines.push('| Field | Version | Disposition | Band family | Authority | Effect |');
+      lines.push('|---|---|---|---|---|---|');
+      for (const field of laterScoped) {
+        for (const entry of field.laterVersions ?? []) {
+          lines.push(
+            `| \`${field.field}\` | ${entry.engineVersion} | **${entry.disposition}** | ${entry.bandFamily === null ? 'none' : `\`${entry.bandFamily}\``} | ${cell(`${entry.authority} (${entry.authorityDate})`)} | ${cell(entry.effect)} |`,
+          );
+        }
+      }
+      lines.push('');
+    }
   }
   return lines.join('\n');
 }

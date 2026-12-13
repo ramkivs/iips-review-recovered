@@ -12,19 +12,19 @@
     "sha": "ec76ff6989f5db12bdb497f8aaa49e5230c91fbf"
   },
   "e06Entry": {
-    "datasetDigest": "a5c222f64f7f464fd36ea1929e5f1a8ae1bfbb0aa6d323ad405c88b96ff31b2b",
+    "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
     "engineId": "sector.hospitality",
     "enteredAt": "2026-12-12",
     "enteredBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
     "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
-    "parentGateDigest": "68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16",
-    "parentGateRevision": 1,
+    "parentGateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "parentGateRevision": 3,
     "waiverArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
-    "waiverDigest": "f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f",
+    "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
     "waiverRevision": 2
   },
   "gateId": "PA-W11-VER-01",
-  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f (parent Revision-1 gate 68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. sector.consumer and sector.healthcare are unchanged and remain unentered.",
+  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 3). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. sector.consumer and sector.healthcare are unchanged and remain unentered.",
   "observations": [
     {
       "auditAgreementPercent": 100,
@@ -35,7 +35,7 @@
         "managed",
         "owned"
       ],
-      "datasetDigest": "a5c222f64f7f464fd36ea1929e5f1a8ae1bfbb0aa6d323ad405c88b96ff31b2b",
+      "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
       "engineId": "sector.hospitality",
       "estimatedObservations": 0,
       "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
@@ -221,7 +221,7 @@
         }
       ],
       "realIssuerObservations": 12,
-      "waiverDigest": "f413f992fd8a3c85428817e7b088f823ae8a59fff1e9d7134e07e29b0ccdf42f"
+      "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec"
     },
     {
       "auditAgreementPercent": 0,
@@ -334,7 +334,7 @@
       "signed": false
     }
   ],
-  "revision": 1,
+  "revision": 3,
   "roles": [
     {
       "applicability": "FILLED",

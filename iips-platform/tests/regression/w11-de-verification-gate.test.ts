@@ -33,7 +33,9 @@ import {
   GATE_ARTIFACT,
   GATE_FILE,
   GATE_ID,
+  archivedRevision1Gate,
   GATE_REVISION,
+  REVISION_1_GATE_ARTIFACT,
   GATE_ROLES,
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
@@ -816,20 +818,33 @@ test('Revision 2 — the waiver artifact cites Revision 1 and is itself digest-p
   assert.equal(digestOf(waiver).length, 64);
 });
 
-test('Revision 2 — the published artifact reproduces from source and Revision 1 is untouched', () => {
+test('Revision 2 — the waiver reproduces from source and is bound to its Archived Revision-1 parent', () => {
   const path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json');
   const onDisk = JSON.parse(readFileSync(path, 'utf8')) as any;
-  const rev1 = buildVerificationGate() as unknown as Record<string, unknown>;
-  assert.equal(onDisk.supersedes.digest, rev1.digest, 'waiver must cite the current Revision-1 digest');
+  /* PA-W11-DW-01: the LIVE gate is Revision 3, so the waiver's parent can no longer be the live
+   * specification. Its parent of record is the Revision-1 gate it was ratified against, archived
+   * byte-for-byte. A ratified historical instrument does not re-parent onto a later revision. */
+  const archivedRev1 = archivedRevision1Gate();
+  assert.equal(onDisk.supersedes.revision, 1);
+  assert.equal(onDisk.supersedes.digest, archivedRev1.digest, 'waiver must cite the archived Revision-1 parent');
   const { digest: recorded, ...body } = onDisk;
   assert.equal(digestOf(body), recorded, 'waiver digest must reproduce from its own body');
+  /* The ratified waiver digest is unchanged by the gate revision bump. */
+  assert.equal(recorded, 'f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec');
 
-  /* Revision 1 is still byte-identical to a fresh build: the waiver changed nothing in it. */
-  const rev1Path = resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json');
-  const rev1OnDisk = JSON.parse(readFileSync(rev1Path, 'utf8')) as any;
-  assert.equal(rev1OnDisk.digest, rev1.digest);
-  assert.equal(rev1OnDisk.revision, 1);
-  assert.equal(rev1OnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
+  /* The archived Revision-1 artifact still reproduces its own specification digest. */
+  const archivedOnDisk = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_1_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  assert.equal(archivedOnDisk.revision, 1);
+  assert.equal(archivedOnDisk.digest, archivedRev1.digest);
+  assert.equal(archivedOnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
+
+  /* The LIVE gate is Revision 3 and supersedes the archive. */
+  const live = buildVerificationGate() as any;
+  assert.equal(live.revision, 3);
+  assert.equal(live.supersedes.revision, 1);
+  assert.equal(live.supersedes.digest, archivedRev1.digest);
 });
 
 /* ------------------------------------------------------------------ */
@@ -882,7 +897,9 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
   const live = buildVerificationGate() as any;
   /* `basis` moved under PA-W11-DW-01 (acceptance basis rev6 -> rev7, manifest Revision 11 -> 12); it is
    * asserted separately below rather than waved through, so an unexplained basis move still fails. */
-  const unchanged = ['gateId', 'revision', 'date', 'workItem', 'classification', 'document', 'roles', 'exitCriteria', 'downstream'];
+  /* `revision` and `supersedes` move with every numbered revision (PA-W11-DW-01: 1 -> 3), so they are
+   * asserted below instead of being listed as unchanged. */
+  const unchanged = ['gateId', 'date', 'workItem', 'classification', 'document', 'roles', 'exitCriteria', 'downstream'];
   for (const field of unchanged) {
     assert.equal(digestOf(live[field]), digestOf(archived[field]), `specification field ${field} changed; it was not part of the enforcement remediation`);
   }

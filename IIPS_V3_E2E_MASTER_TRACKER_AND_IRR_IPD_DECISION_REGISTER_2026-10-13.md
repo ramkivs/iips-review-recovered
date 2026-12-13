@@ -28846,10 +28846,21 @@ twelve were re-verified byte-exact on `main`. This was flagged in the PR descrip
 
 ## 16.535 `PA-W11-DW-01` — `CM-007-brand-loyalty` decommissioned from Consumer `v3.0.0`; band-family floor 8 → 7; `CM-R3` closed at a structural zero (2026-12-04)
 
-**Gate digest.** The gate specification now reproduces at
-`68ea41ff925cab13692ed6108d9c2b4b7c0a9af570e0ea892b5eef7946429c16` (predecessor `1c4d3be5…`, archived and
-still reproducible). It moved because the Consumer floor, the band-family rule text and the `CM-R3`
-treatment are all inside the hashed specification.
+**Gate revision and digest.** `PA-W11-VER-01` moves to **Revision 3** and now reproduces at
+`5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a`. The digest moved because the Consumer
+floor, the band-family rule text and the `CM-R3` treatment are all inside the hashed specification.
+
+**Correction recorded in place.** An earlier draft of this entry issued the change at **Revision 1** as an
+in-place amendment. The control table's revision policy requires a **new revision** whenever a floor or
+residual treatment changes, and this change moves both, so Revision 1 was wrong on the policy's own terms.
+It is superseded rather than quietly relabelled: Revision 1 is archived byte-for-byte at
+`verification-gate-rev1-1c4d3be5.json` (`1c4d3be5…`, still reproducible) and the live gate is Revision 3.
+
+**Revision 2 is carried forward unchanged.** Revision 2 is not a gate revision; it is the hospitality
+`HM-008` band-family waiver, preserved byte-identically at `f3e9c9cc…` and still bound to **its own** parent
+of record, the archived Revision-1 gate. It does not re-parent onto a specification published after it was
+signed, and no waiver claim was extended to Consumer — the Consumer change is a **floor amendment in
+Revision 3**, which is the lawful route and not the waiver.
 
 **Decision.** The Principal / Program Authority approved removal of `CM-007-brand-loyalty` from Consumer
 `v3.0.0`. The reason is not that the metric is unimportant; it is that **no governed, comparable source
@@ -28926,5 +28937,32 @@ criterion remains `NOT ADJUDICATED`. `CM-R1` (`fcfYield`) and `CM-R2` (`peRatio`
 closed under `W11-DD` and is not reused. The GRA counts do not move: the 116 `REQUIRED` inputs are a registry
 fact and decommissioning a *scored metric* in `v3.0.0` does not delete a *declared input* from the certified
 `v1.0.0` matrix.
+
+**Mapping treatment — version-scoped, certified row untouched.** The `brandLoyalty` row in
+`qualification/mapping.ts` still reads `REQUIRED` / `UNMAPPED`, because that is the true statement about the
+**certified `v1.0.0`** contract: `ConsumerScoreEngine` still declares the field and still scores it at weight
+0.3. The `v3.0.0` fact is carried in a new version-keyed `laterVersions` disposition
+(`types.ts: FieldVersionDisposition`): `DECOMMISSIONED`, band family `CM-007-brand-loyalty`, authority
+`PA-W11-DW-01`, date, effect and four evidence paths. `DECOMMISSIONED` was **not** added to `MappingStatus` or
+`FieldRequirement` — those unions describe the certified contract, and widening them would make "the v1.0.0
+engine does not read this field" expressible, which would be false. The rendered matrix prints the certified
+rows unchanged and adds a "Later engine versions" block that states the disposition never alters the certified
+requirement, the certified status or the structural-blocker count. GRA is unchanged at
+**116 REQUIRED · 104 authorised · 12 blocked**, `G 67 / A 37 / R 12`; `w10-reconciliation-check` passes.
+
+**Revision 2 was carried forward, not superseded — and that is load-bearing.** Revision 2 is the hospitality
+`HM-008` **waiver**, not a gate revision. Re-parenting it onto Revision 3 would have cascaded a new
+`datasetDigest` over twelve already-sealed observations. It stays bound to its own parent of record, the
+archived Revision-1 gate, and reproduces byte-identically at `f3e9c9cc…`; the frozen dataset stays
+`9c8d3610…`. Mechanically: `GATE_REVISION` advanced to 3 while `WAIVER_PARENT_REVISION` stayed 1, and the
+waiver validation, the `e06Revision2` evaluation and the E-06 freeze all read the parent from the **archived
+Revision-1 artifact** rather than from the live gate, so a later revision bump can never silently demand that
+a signed instrument re-parent itself.
+
+**Consumer evidence plan recorded.** `W11-DW-CONSUMER-E06-EVIDENCE-PLAN-2026-12-04.md` sets out the fifteen
+candidate issuers, the seven band families that must be exercised, and the artifact set mirroring
+Hospitality's one-directory-per-`(issuer, periodEnd)` shape with `observation.json` and `pages.json`. Nothing
+was acquired: **0 of 12** observations remain, every candidate is `not assessed`, and the six-issuer figure
+derives from the two-period window rather than being a floor.
 
 **Next free tracker line: §16.536.**

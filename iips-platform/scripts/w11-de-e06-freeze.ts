@@ -22,8 +22,10 @@ import { resolve } from 'node:path';
 
 import { stableStringify } from './lib/w11dcEvidence';
 import {
+  archivedRevision1Gate,
   buildFrozenDataset,
   buildVerificationGate,
+  GATE_REVISION,
   e06Revision2,
   frozenObservationState,
   GATE_ARTIFACT,
@@ -49,20 +51,35 @@ const FAMILY_OF_FIELD: Record<string, string> = {
 };
 
 const FROZEN_AT = '2026-12-12';
+/* The freeze date and authority are those of the ORIGINAL W11-EV freeze. PA-W11-DW-01 advances the gate
+ * to Revision 3 and re-derives this artifact; it does not re-date a ratified freeze or re-sign it. */
 const FROZEN_BY =
   'Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver';
 
-/* --- 1. Revision 1 must still reproduce --------------------------------------------------------- */
-const freshRev1 = buildVerificationGate() as unknown as Record<string, unknown>;
-const rev1 = JSON.parse(readFileSync(resolve(REPO, GATE_ARTIFACT), 'utf8')) as any;
-if (freshRev1.digest !== rev1.digest) {
-  throw new Error(`Revision-1 gate has drifted: on disk ${rev1.digest}, fresh ${String(freshRev1.digest)}`);
+/* --- 1. The live gate must reproduce, and Revision 1 must remain archived ----------------------- */
+/* PA-W11-DW-01: the live gate is Revision 3. The freeze evaluates against the LIVE specification (the
+ * floor and treatments in force), and separately asserts that the archived Revision-1 parent of the
+ * waiver still reproduces from its own bytes. */
+const freshGate = buildVerificationGate() as unknown as Record<string, unknown>;
+const liveGate = JSON.parse(readFileSync(resolve(REPO, GATE_ARTIFACT), 'utf8')) as any;
+if (freshGate.digest !== liveGate.digest) {
+  throw new Error(`live gate has drifted: on disk ${liveGate.digest}, fresh ${String(freshGate.digest)}`);
 }
+if (liveGate.revision !== GATE_REVISION) {
+  throw new Error(`on-disk gate revision ${String(liveGate.revision)} is not the live ${GATE_REVISION}`);
+}
+const rev1 = liveGate;
+const archivedRev1 = archivedRevision1Gate();
 
-/* --- 2. Revision-2 waiver must cite that exact parent ------------------------------------------- */
+/* --- 2. Revision-2 waiver must cite ITS parent of record --------------------------------------- */
+/* PA-W11-DW-01: the live gate is Revision 3, so `rev1.digest` is no longer the waiver's parent. The
+ * waiver was ratified against the Revision-1 gate `1c4d3be5…`, archived byte-for-byte. The freeze
+ * therefore validates the waiver against that archive, not against the live specification — otherwise a
+ * revision bump would silently demand that a ratified historical instrument re-parent itself. */
 const waiver = JSON.parse(readFileSync(resolve(REPO, GATE_REVISION_2_ARTIFACT), 'utf8')) as any;
-if (waiver.supersedes?.digest !== rev1.digest) {
-  throw new Error(`Revision-2 waiver cites ${String(waiver.supersedes?.digest)}, not ${rev1.digest}`);
+const waiverParent = archivedRevision1Gate();
+if (waiver.supersedes?.digest !== waiverParent.digest) {
+  throw new Error(`Revision-2 waiver cites ${String(waiver.supersedes?.digest)}, not its parent of record ${waiverParent.digest}`);
 }
 
 /* --- 3. Load the sealed artifacts ---------------------------------------------------------------- */
@@ -89,7 +106,7 @@ writeFileSync(resolve(REPO, FROZEN_ARTIFACT), stableStringify(frozen) + '\n');
 /* --- 5. Evaluate against Revision 2 before touching the state ------------------------------------ */
 const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === 'sector.hospitality')!;
 const observationBlock = frozenObservationState(frozen, FROZEN_ARTIFACT);
-const evaluation = e06Revision2(floor, observationBlock, rev1.digest);
+const evaluation = e06Revision2(floor, observationBlock, archivedRev1.digest);
 
 console.log('=== E-06 freeze ===');
 console.log('  datasetDigest     :', frozen.datasetDigest);
@@ -123,7 +140,7 @@ state.updatedAt = FROZEN_AT;
 state.updatedBy = FROZEN_BY;
 state.note =
   'E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver ' +
-  `${waiver.digest} (parent Revision-1 gate ${rev1.digest}). 12 distinct (issuer, periodEnd) observations, ` +
+  `${waiver.digest} (parent Revision-1 gate ${archivedRev1.digest}; live gate Revision ${rev1.revision}). 12 distinct (issuer, periodEnd) observations, ` +
   'genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 ' +
   'band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. ' +
   'sector.consumer and sector.healthcare are unchanged and remain unentered.';
@@ -135,7 +152,7 @@ state.e06Entry = {
   waiverArtifact: GATE_REVISION_2_ARTIFACT,
   waiverDigest: waiver.digest,
   waiverRevision: waiver.revision,
-  parentGateDigest: rev1.digest,
+  parentGateDigest: archivedRev1.digest,
   parentGateRevision: rev1.revision,
   enteredAt: FROZEN_AT,
   enteredBy: FROZEN_BY,

@@ -28,6 +28,7 @@ import type {
   FieldRequirement,
   FieldSource,
   FieldUnits,
+  FieldVersionDisposition,
   MappingStatus,
 } from './types';
 
@@ -352,6 +353,12 @@ export type FieldDeclaration = {
   readonly scope?: string;
   readonly freshness?: string;
   readonly dataQuality?: string;
+  /**
+   * Dispositions of this field in engine versions LATER than the certified one. The `requirement` and
+   * `status` above always describe the certified contract and are never rewritten to express a later
+   * version's decision — see `FieldVersionDisposition` in `types.ts`.
+   */
+  readonly laterVersions?: readonly FieldVersionDisposition[];
 };
 
 const ANNUAL = 'Latest annual period (periodType=ANNUAL) at the pinned period end; no quarter, TTM or mixed-period figure is substituted';
@@ -495,6 +502,9 @@ function materialize(engineId: string, declaration: FieldDeclaration): FieldMapp
     calibrationImplication: declaration.calibration,
     applicability: declaration.applicability ?? Object.freeze({ kind: 'ALWAYS' }),
     source: declaration.source,
+    ...(declaration.laterVersions === undefined
+      ? {}
+      : { laterVersions: Object.freeze(declaration.laterVersions.map((entry) => Object.freeze({ ...entry }))) }),
   });
 }
 
@@ -1070,10 +1080,34 @@ const CONSUMER_FIELDS: readonly FieldDeclaration[] = [
     meaning: 'Brand loyalty / repeat-purchase measure.',
     engineUnit: 'PERCENT',
     currency: null,
-    scale: '1 = one percentage point; frozen bands <40 / 40–60 / 60–80 / >80',
+    scale:
+      '1 = one percentage point; v1.0.0 bands <40 / 40–60 / 60–80 / >80 (decommissioned in v3.0.0 — no band applies)',
     sourceUnit: null,
-    calibration: 'Weight 0.3 of the quality pillar. A survey-style brand measure with no canonical metric.',
+    calibration:
+      'v1.0.0: weight 0.3 of the quality pillar through `CM-007-brand-loyalty`; a survey-style brand measure with no canonical metric. ' +
+      'v3.0.0: DECOMMISSIONED under PA-W11-DW-01 — the family is removed from `bandScores` and the band call is deleted, so the field is not declared, not banded and not scored, and the quality pillar renormalises over `CM-006` (0.4) and `CM-008` (0.3).',
     source: none('no canonical brand-loyalty metric'),
+    /* PA-W11-DW-01. The certified `v1.x` rows above are deliberately untouched: `ConsumerScoreEngine`
+     * (v1.0.0) still declares `brandLoyalty` and still scores it at weight 0.3, so a `REQUIRED`/`UNMAPPED`
+     * row is the true statement about that contract. The fact that `v3.0.0` no longer reads it is recorded
+     * here, version-keyed, rather than by overwriting the certified row. */
+    laterVersions: [
+      {
+        engineVersion: '3.0.0',
+        disposition: 'DECOMMISSIONED',
+        bandFamily: 'CM-007-brand-loyalty',
+        authority: 'PA-W11-DW-01',
+        authorityDate: '2026-12-04',
+        effect:
+          'Removed from the `v3.0.0` scored path and from `consumer-calibration-3.0.0.json` `bandScores` (8 -> 7 families). No code path bands `brandLoyalty`; supplying a value cannot move any pillar or the composite. No governed, comparable source exists and none may be procured (CR-3; PA 030), so the field cannot be a required scored input. The Consumer E-06 band-family floor moved 8 -> 7 in the same act. `CM-R3` is CLOSED at a structural-zero bound.',
+        evidence: [
+          'iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts',
+          'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
+          'docs/integration/W11-DW-CM007-BRAND-LOYALTY-DECOMMISSION-2026-12-04.md',
+          'docs/integration/artifacts/w11-de-2026-12-04/verification-state.json',
+        ],
+      },
+    ],
   },
   {
     field: 'marginResilience',
