@@ -90,6 +90,38 @@ function registrySnapshot(overrides: Partial<RegistrySnapshot> = {}): RegistrySn
   };
 }
 
+describe('W-28 persisted IPD holding shape', () => {
+  it('uses the persisted nested ISIN when the optional top-level field is absent', () => {
+    const h = holding({ isin: undefined });
+    const pv = portfolioView([h]);
+    const result = measureCoverage([h], new Map([[pv.portfolioId, pv]]), registrySnapshot()).results[0]!;
+    expect(result.result).toBe('RESOLVED');
+    expect(result.reason).toBe('EXACT_QUALIFIED_MATCH');
+    expect(h.isin).toBeUndefined(); // no mutation of the stored input
+  });
+  it('never fills missing exchange from the identity or listing', () => {
+    const h = holding({ isin: undefined, exchange: undefined });
+    expect(measureCoverage([h], new Map(), registrySnapshot()).results[0]!.reason).toBe('UNSUPPORTED_EXCHANGE');
+  });
+  it('rejects conflicting or malformed identity, and present but blank top-level ISIN', () => {
+    const conflict = holding({ isin: 'INE467B01029' });
+    expect(measureCoverage([conflict], new Map(), registrySnapshot()).results[0]!.reason).toBe('AMBIGUOUS_IDENTITY');
+    const bad = holding({ isin: undefined, securityIdentity: { securityId: 'ISIN:INE002A01018:BE', isin: 'INE002A01018', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } });
+    expect(measureCoverage([bad], new Map(), registrySnapshot()).results[0]!.reason).toBe('AMBIGUOUS_IDENTITY');
+    const blank = holding({ isin: '' });
+    expect(measureCoverage([blank], new Map(), registrySnapshot()).results[0]!.reason).toBe('MISSING_PERSISTED_ISIN');
+  });
+  it('rejects noncanonical, missing or unresolved status even if registry has the exact tuple', () => {
+    for (const h of [holding({ isin: undefined, identityStatus: 'UNRESOLVED' }),
+      holding({ isin: undefined, resolutionDisposition: undefined }),
+      holding({ isin: undefined, resolutionDisposition: 'NON_PRODUCTION_OPERATOR_BYPASS' }),
+      holding({ isin: undefined, resolutionDisposition: 'MANUAL_PERSONAL_ENTRY' }),
+      holding({ resolutionDisposition: 'NON_PRODUCTION_OPERATOR_BYPASS' })]) {
+      expect(measureCoverage([h], new Map(), registrySnapshot()).results[0]!.reason).toBe('IDENTITY_NOT_RESOLVED');
+    }
+  });
+});
+
 // ── 1. Exact ISIN and exchange mapping succeeds ────────────────────────────
 
 describe('W-28 #1 — exact ISIN and exchange mapping succeeds', () => {
@@ -260,7 +292,7 @@ describe('W-28 #9 — every input holding appears exactly once', () => {
   it('one result per holding, in input order, with stable references', () => {
     const holdings = [
       holding({ isin: 'INE002A01018', exchange: 'NSE' }),
-      holding({ isin: undefined, exchange: 'NSE' }),
+      holding({ isin: undefined, exchange: 'NSE', securityIdentity: null }),
       holding({ isin: 'INE009A01021', exchange: 'NSE' }),
       holding({ isin: 'INE002A01018', exchange: 'NSE' }), // duplicate ISIN as separate holding
     ];
@@ -292,7 +324,7 @@ describe('W-28 #10 — aggregate counts reconcile', () => {
   it('summary totals equal sum of per-holding outcomes', () => {
     const holdings = [
       holding({ isin: 'INE002A01018', exchange: 'NSE' }), // qualified
-      holding({ isin: undefined, exchange: 'NSE' }), // missing isin
+      holding({ isin: undefined, exchange: 'NSE', securityIdentity: null }), // missing isin
       holding({ isin: 'INE040A01034', exchange: 'NSE', securityIdentity: { securityId: 'ISIN:INE040A01034:EQ', isin: 'INE040A01034', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } }), // proposed
       holding({ isin: 'INE999Z99999', exchange: 'NSE', securityIdentity: { securityId: 'ISIN:INE999Z99999:EQ', isin: 'INE999Z99999', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' } }), // no p04
     ];
