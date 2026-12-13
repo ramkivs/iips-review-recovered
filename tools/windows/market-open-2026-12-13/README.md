@@ -5,6 +5,8 @@ Nothing here has been executed. No vendor request has been made.
 
 ## Order of operations
 
+For the single-page ordered version, see **`TOMORROW-2026-12-13.md`**.
+
 | Step | Command | Spends? |
 |---|---|---|
 | 0 | `git checkout main && git pull --ff-only` in `C:\tmp\iips-review-recovered` | no |
