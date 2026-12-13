@@ -33,7 +33,11 @@ import { DataTable, type Column } from '../../components/data/DataComponents';
 import type { UserPortfolioHolding, UserPortfolioContribution } from '../../api/userPortfolios';
 import { UserPortfolioErrorState, formatInr, formatPct, shortDigest } from './UserPortfolioStates';
 import { PortfolioStatusSummary } from './PortfolioStatusSummary';
-import { PortfolioValuationPanel } from './PortfolioValuationPanel';
+import {
+  PortfolioValuationPanel,
+  type StoredFactsReadStatus,
+  type StoredPortfolioIdentity,
+} from './PortfolioValuationPanel';
 
 /**
  * IID-6 — one holding's disposition, as the portfolio list reports it.
@@ -166,6 +170,12 @@ function LinksCell({
   );
 }
 
+type ValuationFactsReadState = {
+  readonly key: string;
+  readonly status: StoredFactsReadStatus;
+  readonly identity: StoredPortfolioIdentity | null;
+};
+
 export function UserPortfolioDetail() {
   const { portfolioId } = useParams<{ portfolioId: string }>();
   // IID WI-2A (Correction B): the read carries admissible records plus their ORIGINAL upstream indices,
@@ -178,22 +188,39 @@ export function UserPortfolioDetail() {
   // Bumping the token re-issues every read on this surface; the summary's Refresh uses it,
   // so one action re-observes the portfolio read and the revision history together.
   const [reloadToken, setReloadToken] = useState(0);
+  const valuationReadKey = JSON.stringify([portfolioId ?? null, reloadToken]);
+  const [valuationFactsRead, setValuationFactsRead] = useState<ValuationFactsReadState | null>(null);
+  const currentValuationFactsRead = valuationFactsRead?.key === valuationReadKey ? valuationFactsRead : null;
   const reload = useCallback(() => {
     setReloadToken((token) => token + 1);
   }, []);
 
   useEffect(() => {
     let cancelled = false;
+    setValuationFactsRead({ key: valuationReadKey, status: 'loading', identity: null });
     if (portfolioId === undefined) {
+      setValuationFactsRead({ key: valuationReadKey, status: 'unavailable', identity: null });
       setError(new UserPortfolioApiError(404, 'User portfolio not found (404)'));
       return;
     }
     fetchUserPortfolioRead(portfolioId)
       .then((read) => {
-        if (!cancelled) setRead(read);
+        if (!cancelled) {
+          setRead(read);
+          setValuationFactsRead({
+            key: valuationReadKey,
+            status: 'ready',
+            identity: {
+              portfolioId: read.portfolio.portfolioId,
+              revision: read.portfolio.revision,
+              provenanceDigest: read.portfolio.provenanceDigest,
+            },
+          });
+        }
       })
       .catch((e: unknown) => {
         if (!cancelled) {
+          setValuationFactsRead({ key: valuationReadKey, status: 'unavailable', identity: null });
           setError(e instanceof UserPortfolioApiError ? e : new UserPortfolioApiError(0, String(e)));
         }
       });
@@ -217,7 +244,7 @@ export function UserPortfolioDetail() {
     return () => {
       cancelled = true;
     };
-  }, [portfolioId, reloadToken]);
+  }, [portfolioId, reloadToken, valuationReadKey]);
 
   if (error !== null) {
     return (
@@ -353,7 +380,14 @@ export function UserPortfolioDetail() {
         its button: the route can spend market-data budget (DUV-3), and a mount-time call
         would quietly turn a stored-facts screen into a spending one.
       */}
-      <PortfolioValuationPanel portfolioId={portfolioId ?? null} />
+      <PortfolioValuationPanel
+        portfolioId={portfolioId ?? null}
+        storedFactsStatus={currentValuationFactsRead?.status ?? 'loading'}
+        storedPortfolioIdentity={
+          currentValuationFactsRead?.status === 'ready' ? currentValuationFactsRead.identity : null
+        }
+        readGeneration={reloadToken}
+      />
 
       <h3 style={{ marginTop: 16, fontSize: 14 }}>Holdings</h3>
       <DataTable

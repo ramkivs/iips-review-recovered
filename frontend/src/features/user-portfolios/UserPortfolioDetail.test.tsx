@@ -8,7 +8,8 @@
  * read-only guarantee (no mutation controls).
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { UserPortfolioDetail } from './UserPortfolioDetail';
 import type { UserPortfolioView } from '../../api/userPortfolios';
@@ -70,6 +71,70 @@ function jsonOk(body: unknown): Response {
   return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 }
 
+function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
+  return {
+    ok: true,
+    view: {
+      schema: 'iips.portfolio-valuation-view/v1',
+      capture: {
+        portfolioId: view.portfolioId,
+        revision: view.revision,
+        provenanceDigest: view.provenanceDigest,
+        capturedAt: '2026-12-10T10:00:00.000Z',
+      },
+      evaluatedAt: '2026-12-10T10:01:00.000Z',
+      providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
+      totals: {
+        positions: view.totalHoldingsCount,
+        active: view.totalHoldingsCount,
+        inactive: 0,
+        valued: 1,
+        unvaluedActive: Math.max(0, view.totalHoldingsCount - 1),
+        identityUnresolved: 0,
+        observedMarketValue: 125,
+        observedTotalIsPartial: view.totalHoldingsCount > 1,
+        partialMarker: view.totalHoldingsCount > 1 ? 'PARTIAL' : null,
+        perCurrency: [{ currency: 'INR', valuedPositions: 1, observedMarketValue: 125 }],
+        mixedCurrencies: false,
+        storedActiveMarketValue: view.totalMarketValue,
+        storedActiveWeightPct: 100,
+        observedCoverageOfStoredPct: 1,
+        staleObservationCount: 0,
+      },
+      rowsByExchangeSource: [
+        { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 0, valued: 0 },
+        { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
+        { exchangeSource: 'UNRESOLVED', authoritative: false, rows: 0, valued: 0 },
+      ],
+      rows: [],
+      weights: {
+        basis: 'OF_VALUED_SUBTOTAL',
+        observedValuedSubtotal: 125,
+        currency: 'INR',
+        mixedCurrencies: false,
+        asOf: '2026-12-10T10:01:00.000Z',
+        publishedShareSumPct: 100,
+        displayPrecisionPct: 2,
+        displayedShareSumPct: 100,
+        roundingResidualPct: 0,
+      },
+      exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
+      consistencyErrors: [],
+      openMethodologyDecisions: [],
+    },
+    selection: { portfolioId: view.portfolioId, reason: 'REQUESTED', candidates: 1 },
+    read: {
+      transportConfigured: true,
+      rateLimited: false,
+      identitiesAttempted: 1,
+      identitiesServed: 1,
+      identitiesRefused: 0,
+      identitiesNotAttempted: 0,
+      quoteDispatches: 1,
+    },
+  };
+}
+
 /** The stored revision entry behind VIEW, so the status summary reads a coherent pair. */
 const REVISION = {
   revision: VIEW.revision,
@@ -98,8 +163,8 @@ function mockStatus(status: number, body: unknown): void {
   globalThis.fetch = vi.fn(async () => new Response(JSON.stringify(body), { status })) as never;
 }
 
-function renderDetail(portfolioId = 'pf-alpha'): void {
-  render(
+function renderDetail(portfolioId = 'pf-alpha') {
+  return render(
     <MemoryRouter initialEntries={[`/user-portfolios/${portfolioId}`]}>
       <Routes>
         <Route path="/user-portfolios/:portfolioId" element={<UserPortfolioDetail />} />
@@ -183,6 +248,62 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
     expect(call).toBeDefined();
     expect((call?.[1] as RequestInit).credentials).toBe('omit');
     expect(new Headers((call?.[1] as RequestInit).headers).has('authorization')).toBe(false);
+  });
+
+  it('clears a displayed valuation at the real detail refresh boundary without issuing another valuation POST', async () => {
+    const oldView = { ...VIEW, revision: 5, provenanceDigest: 'a'.repeat(64) };
+    let latestView: UserPortfolioView = oldView;
+    let deferPortfolioRead = false;
+    let resolveUpdatedRead!: (response: Response) => void;
+    const fetch = vi.fn(async (input: string) => {
+      const url = String(input);
+      if (url.endsWith('/api/investment/valuation')) {
+        return jsonOk(valuationEnvelope(oldView));
+      }
+      if (url.endsWith('/revisions')) {
+        return jsonOk({ revisions: [{ ...REVISION, revision: latestView.revision, provenanceDigest: latestView.provenanceDigest }] });
+      }
+      if (url.endsWith('/identities')) {
+        return jsonOk({ status: 'OK', portfolioId: latestView.portfolioId, count: 0, identities: [] });
+      }
+      if (url.endsWith('/dispositions')) {
+        return jsonOk({ status: 'OK', portfolioId: latestView.portfolioId, count: 0, dispositions: [], limitations: [] });
+      }
+      if (deferPortfolioRead) {
+        deferPortfolioRead = false;
+        return new Promise<Response>((resolve) => { resolveUpdatedRead = resolve; });
+      }
+      return jsonOk({ portfolio: latestView });
+    });
+    globalThis.fetch = fetch as never;
+
+    renderDetail();
+    await screen.findByRole('heading', { name: 'Primary Portfolio' });
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(0);
+
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
+
+    latestView = {
+      ...oldView,
+      revision: 6,
+      provenanceDigest: 'b'.repeat(64),
+      totalMarketValue: 60000,
+      lastUpdated: '2026-12-11T10:00:00.000Z',
+    };
+    deferPortfolioRead = true;
+    await userEvent.click(screen.getByTestId('summary-refresh'));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('valuation-facts-loading')).toBeInTheDocument();
+    await act(async () => { resolveUpdatedRead(jsonOk({ portfolio: latestView })); });
+    await waitFor(() => expect(screen.getByTestId('summary-total-value')).toHaveTextContent('₹60,000.00'));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.queryByTestId('valuation-identity-mismatch')).toBeNull();
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
   });
 
   it('is read-only: exposes no mutation control of any kind', async () => {
