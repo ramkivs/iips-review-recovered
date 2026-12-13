@@ -1,6 +1,6 @@
 {
   "boundary": "Specification only. Creates no observation, freezes no dataset, enters no gate. verification-state.json is untouched and E-06 remains NOT ENTERED.",
-  "digest": "14b30c14276d5674d1c8c939f151148e6923d639ae1c368ec3e9daf5abf7f538",
+  "digest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
   "empiricalBasis": [
     "All 12 sealed observations: gopMargin MISSING / NOT_REPORTED. 0 of 12 populated.",
     "IHCL FY2024-25 p.129/p.171 and FY2025-26 p.209/p.295: \"gross operating profits\" appears only in contingent-rent lease accounting policy, with no amount.",
@@ -26,8 +26,14 @@
     "minimumFiscalYears": 2,
     "minimumRealIssuerObservations": 12,
     "sectorSpecific": [
-      "At least two distinct business models represented.",
-      "At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model)."
+      {
+        "id": "business-model-diversity",
+        "statement": "At least two distinct business models represented."
+      },
+      {
+        "id": "genuine-not-applicable",
+        "statement": "At least one observation must report NA for a legitimately absent model input (e.g. a non-RevPAR model)."
+      }
     ]
   },
   "revision": 2,
@@ -50,7 +56,7 @@
     "waivedBandFamily": "HM-008-gop"
   },
   "supersedes": {
-    "digest": "bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4",
+    "digest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
     "relationship": "Additive supersession for ONE criterion only. The Revision-1 specification is unchanged — all sixteen specification fields are canonically identical (verified). What changed in the same publication is the HASHING SCOPE: the live-evaluation fields (entryStatus, engines, gateOutcome, counts, certified) are no longer hashed, because they are computed from verification-state.json and therefore move when a dataset is frozen. A specification whose digest depends on the state it judges cannot coexist with entering the gate. Revision 1 as published remains archived and reproducible at its original digest.",
     "revision": 1
   }

@@ -38,6 +38,10 @@ import {
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
   e06Shortfalls,
+  assertSectorSpecificRulesImplemented,
+  SECTOR_SPECIFIC_EXECUTORS,
+  RESIDUAL_TREATMENTS,
+  REQUIRED_ENTRY_TREATMENTS,
   emitNotApplicableObservations,
   e06Revision2,
   buildRevision2Waiver,
@@ -858,10 +862,41 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
   assert.equal(recorded, ARCHIVED_REVISION_1_DIGEST);
   assert.equal(digestOf(body), recorded, 'the archived Revision-1 artifact must still reproduce its own digest');
 
-  /* And the live specification agrees with it on every specification field — only the scope moved. */
+  /*
+   * The archive's own reproduction is the invariant that must never break, and it is asserted above.
+   *
+   * This test previously ALSO asserted that every live specification field still matched the archive, to
+   * prove the scope change was cosmetic. That is no longer true, and pretending otherwise would be the
+   * defect this very investigation exists to remove: W11-EV's sector-enforcement remediation deliberately
+   * changed `observationFloors` (prose strings -> rules carrying executor ids) and `residualTreatments`
+   * (`blocksEntry: true` -> `entryTreatment`). Those are CONTENT changes, not scope changes, so the fields
+   * are now pinned to the specific difference instead of being waved through.
+   */
   const live = buildVerificationGate() as any;
-  for (const field of ['gateId', 'revision', 'date', 'workItem', 'classification', 'document', 'basis', 'roles', 'entryCriteria', 'exitCriteria', 'observationFloors', 'observationRules', 'residualTreatments', 'downstream']) {
-    assert.equal(digestOf(live[field]), digestOf(archived[field]), `specification field ${field} changed; only the digest scope may move`);
+  const unchanged = ['gateId', 'revision', 'date', 'workItem', 'classification', 'document', 'basis', 'roles', 'entryCriteria', 'exitCriteria', 'observationRules', 'downstream'];
+  for (const field of unchanged) {
+    assert.equal(digestOf(live[field]), digestOf(archived[field]), `specification field ${field} changed; it was not part of the enforcement remediation`);
+  }
+
+  /* The two fields that DID change, pinned to the exact reason. */
+  assert.notEqual(digestOf(live.observationFloors), digestOf(archived.observationFloors));
+  assert.notEqual(digestOf(live.residualTreatments), digestOf(archived.residualTreatments));
+
+  /* No FLOOR moved: the archived numbers are still the live numbers, and every rule survived. */
+  for (const archivedFloor of archived.observationFloors) {
+    const liveFloor = live.observationFloors.find((f: any) => f.engineId === archivedFloor.engineId);
+    assert.ok(liveFloor, `${archivedFloor.engineId} floor disappeared`);
+    assert.equal(liveFloor.minimumRealIssuerObservations, archivedFloor.minimumRealIssuerObservations);
+    assert.equal(liveFloor.minimumFiscalYears, archivedFloor.minimumFiscalYears);
+    assert.equal(liveFloor.minimumBandFamiliesExercised, archivedFloor.minimumBandFamiliesExercised);
+    /* Every rule sentence survives verbatim; only its representation changed. */
+    assert.equal(liveFloor.sectorSpecific.length, archivedFloor.sectorSpecific.length, `${archivedFloor.engineId} rule count changed`);
+    for (const statement of archivedFloor.sectorSpecific) {
+      assert.ok(
+        liveFloor.sectorSpecific.some((rule: any) => rule.statement === statement),
+        `${archivedFloor.engineId} lost the rule: ${statement}`,
+      );
+    }
   }
   assert.equal(archived.observationFloors[0].minimumBandFamiliesExercised, 8, 'no floor may be relaxed by the reissue');
 });
@@ -880,4 +915,191 @@ test('W11-EV — the Revision-2 waiver is wired into the live gate for hospitali
     e06Shortfalls('sector.consumer', OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!, consumer).length > 0,
     'an unentered engine must still report shortfalls',
   );
+});
+
+/* ------------------------------------------------------------------ */
+/* Sector-specific enforcement (W11-EV remediation, 2026-12-12)       */
+/* ------------------------------------------------------------------ */
+
+/*
+ * The defect these pin: `sectorSpecific` was a list of prose strings and the gate could only act on one by
+ * regex. Exactly two guards existed, matching "business models represented" and "report NA for a
+ * legitimately absent" — phrasings that occur in the hospitality floor only. Consumer's two rules and
+ * healthcare's two rules matched neither guard and were never evaluated. A consumer or healthcare set could
+ * therefore have entered E-06 with none of its own entry requirements checked.
+ */
+
+const fullBase = {
+  datasetDigest: 'a'.repeat(64),
+  evidencePath: 'docs/integration/artifacts/example.json',
+  estimatedObservations: 0,
+  auditSamplePercent: 25,
+  auditAgreementPercent: 100,
+};
+
+test('E-06 — every declared sector-specific rule has an executor, or the module refuses to load', () => {
+  for (const floor of OBSERVATION_FLOORS) {
+    for (const rule of floor.sectorSpecific) {
+      assert.equal(
+        typeof SECTOR_SPECIFIC_EXECUTORS[rule.id],
+        'function',
+        `${floor.engineId} declares '${rule.id}' with no executor`,
+      );
+    }
+  }
+  /* Fail-closed: a rule id nobody implements must throw, not be skipped. */
+  assert.throws(
+    () =>
+      assertSectorSpecificRulesImplemented(
+        [
+          {
+            ...OBSERVATION_FLOORS[0],
+            sectorSpecific: [{ id: 'invented-rule' as never, statement: 'not implemented' }],
+          },
+        ],
+        SECTOR_SPECIFIC_EXECUTORS,
+      ),
+    /declared with no executor/,
+  );
+});
+
+test('E-06 — consumer sector-specific rules are enforced, not merely declared', () => {
+  const floor = OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!;
+
+  /* Everything EXCEPT the two sector rules is satisfied, so any failure below is the sector rules. */
+  const meetingCommonFloors = {
+    ...fullBase,
+    realIssuerObservations: 12,
+    bandFamiliesExercised: 8,
+    fiscalYears: 2,
+  };
+
+  const silent = e06Shortfalls('sector.consumer', floor, meetingCommonFloors);
+  assert.ok(
+    silent.some((p) => /0 of 6 segments represented; floor 4/.test(p)),
+    `consumer segment rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+  assert.ok(
+    silent.some((p) => /MARGIN_RESILIENCE_INDEX/.test(p)),
+    `consumer margin-resilience path rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+
+  /* Three segments is not four — the boundary is asserted, not just the empty case. */
+  const threeSegments = e06Shortfalls('sector.consumer', floor, {
+    ...meetingCommonFloors,
+    segments: ['a', 'b', 'c'],
+    derivationsExercised: ['MARGIN_RESILIENCE_INDEX'],
+  });
+  assert.deepEqual(threeSegments, ['3 of 6 segments represented; floor 4']);
+
+  /* Duplicate segment names must not count as distinct coverage. */
+  const repeated = e06Shortfalls('sector.consumer', floor, {
+    ...meetingCommonFloors,
+    segments: ['a', 'a', 'a', 'a'],
+    derivationsExercised: ['MARGIN_RESILIENCE_INDEX'],
+  });
+  assert.deepEqual(repeated, ['1 of 6 segments represented; floor 4']);
+
+  /* And a complete set passes with no shortfall at all. */
+  assert.deepEqual(
+    e06Shortfalls('sector.consumer', floor, {
+      ...meetingCommonFloors,
+      segments: ['a', 'b', 'c', 'd'],
+      derivationsExercised: ['MARGIN_RESILIENCE_INDEX'],
+    }),
+    [],
+  );
+});
+
+test('E-06 — healthcare sector-specific rules are enforced, not merely declared', () => {
+  const floor = OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.healthcare')!;
+  const meetingCommonFloors = {
+    ...fullBase,
+    realIssuerObservations: 8,
+    bandFamiliesExercised: 4,
+    fiscalYears: 2,
+  };
+
+  const silent = e06Shortfalls('sector.healthcare', floor, meetingCommonFloors);
+  assert.ok(
+    silent.some((p) => /0 distinct clinical standing\(s\) genuinely observed; floor 2/.test(p)),
+    `healthcare clinical-standing rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+  assert.ok(
+    silent.some((p) => /HC-007 path exercised/.test(p)),
+    `healthcare HC-007 path rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+  assert.ok(
+    silent.some((p) => /HC-012 NA path exercised/.test(p)),
+    `healthcare HC-012 NA path rule was not enforced: ${JSON.stringify(silent)}`,
+  );
+
+  /* An INFERRED standing is not an observed one — "not inferred from a default" is the rule's own words. */
+  const inferred = e06Shortfalls('sector.healthcare', floor, {
+    ...meetingCommonFloors,
+    clinicalStandings: [
+      { standing: 'good', genuine: true, inferred: true },
+      { standing: 'poor', genuine: true, inferred: true },
+    ],
+    hc007PathObservations: 1,
+    hc012NaPathObservations: 1,
+  });
+  assert.deepEqual(inferred, ['0 distinct clinical standing(s) genuinely observed; floor 2']);
+
+  /* Two DISTINCT standings, not two records of the same standing. */
+  const duplicate = e06Shortfalls('sector.healthcare', floor, {
+    ...meetingCommonFloors,
+    clinicalStandings: [
+      { standing: 'good', genuine: true },
+      { standing: 'good', genuine: true },
+    ],
+    hc007PathObservations: 1,
+    hc012NaPathObservations: 1,
+  });
+  assert.deepEqual(duplicate, ['1 distinct clinical standing(s) genuinely observed; floor 2']);
+
+  assert.deepEqual(
+    e06Shortfalls('sector.healthcare', floor, {
+      ...meetingCommonFloors,
+      clinicalStandings: [
+        { standing: 'good', genuine: true },
+        { standing: 'poor', genuine: true },
+      ],
+      hc007PathObservations: 1,
+      hc012NaPathObservations: 1,
+    }),
+    [],
+  );
+});
+
+test('E-07 — a residual is discharged by the treatment it declares, and entries carry a legal treatment', () => {
+  /*
+   * `blocksEntry` was typed as the literal `true` on all six residuals and read by nothing, so it asserted
+   * six times that entry was blocked while E-07 let five of them through on a bound alone. `entryTreatment`
+   * replaces it, is consumed by E-07, and is validated here and in stateViolations.
+   */
+  assert.equal(RESIDUAL_TREATMENTS.length, 6);
+  for (const treatment of RESIDUAL_TREATMENTS) {
+    assert.ok(
+      REQUIRED_ENTRY_TREATMENTS.includes(treatment.entryTreatment),
+      `${treatment.id} carries an illegal entryTreatment ${String(treatment.entryTreatment)}`,
+    );
+  }
+
+  const hospitality = RESIDUAL_TREATMENTS.filter((t) => t.engineId === 'sector.hospitality');
+  assert.ok(hospitality.length > 0, 'hospitality must declare its residual');
+
+  /* The live state discharges hospitality on a BOUND (HM-R2 is still OPEN at 12.5), which is only
+   * correct because every residual is `bound-only`. If one were ever `closed-only` while OPEN, the
+   * engine must stop entering. */
+  const e07 = buildVerificationGate().entryStatus.find(
+    (s: any) => s.id === 'E-07' && s.engineId === 'sector.hospitality',
+  ) as any;
+  assert.equal(e07.satisfied, true);
+  assert.equal(
+    RESIDUAL_TREATMENTS.every((t) => t.entryTreatment === 'bound-only'),
+    true,
+    'if a treatment becomes closed-only, its engine can no longer enter on a bound',
+  );
+  assert.match(e07.reason, /residuals carry computed, reproducible bounds/);
 });

@@ -454,7 +454,7 @@ changing the digest scope. The authorised fix (Option 1) narrows the scope to th
 
 | | Before | After |
 | :-- | :-- | :-- |
-| Live specification digest | `ee15b76e…` | **`bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4`** |
+| Live specification digest | `ee15b76e…` | **`1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`** |
 | Archived Revision-1 artifact | — | `verification-gate-rev1-ee15b76e.json`, still reproduces `ee15b76e…` |
 | Revision-2 waiver | `b7d0ffa6…` (cited old parent) | **`14b30c14276d5674…`** (cites `bf5a8300…`, records lineage to `ee15b76e…`) |
 
@@ -529,3 +529,94 @@ audit         : 33.3% at 100%
 Five pre-entry regression tests were **rewritten, not weakened**, to pin the exact post-entry posture:
 exactly one engine entered (`sector.hospitality`), the other two still blocked by evidence alone, nothing
 certified, exit criteria unadjudicated, and consumer/healthcare still reporting shortfalls.
+
+---
+
+## 10. Enforcement remediation (2026-12-12): declared rules made executable
+
+Two defects were found while establishing the authoritative status. Both were of the same shape: a
+requirement existed in the specification and had no runtime effect.
+
+### 10.1 Sector-specific rules were declared and never evaluated
+
+`OBSERVATION_FLOORS[*].sectorSpecific` was a list of **prose strings**, and the only way the gate could act
+on one was to regex it. Exactly two guards existed:
+
+```
+/business models represented/i
+/report NA for a legitimately absent/i
+```
+
+Those two phrasings occur in the **hospitality** floor only. The result:
+
+| Engine | Declared rule | Was it evaluated? |
+| :--- | :--- | :--- |
+| `sector.hospitality` | ≥ 2 business models | **yes** |
+| `sector.hospitality` | ≥ 1 genuine `NOT_APPLICABLE` | **yes** |
+| `sector.consumer` | ≥ 4 of 6 segments represented | **no** |
+| `sector.consumer` | exercise `MARGIN_RESILIENCE_INDEX` end to end | **no** |
+| `sector.healthcare` | ≥ 2 distinct clinical standings genuinely observed | **no** |
+| `sector.healthcare` | ≥ 1 `HC-007` path **and** ≥ 1 `HC-012` NA path | **no** |
+
+A consumer or healthcare set could therefore have entered `E-06` with **none of its own entry requirements
+checked**. The gate would have reported `8 / 8` while three of its eight criteria tested nothing.
+
+**Fix.** Each rule is now an object carrying an `id` that names its single executor, so the rule and its
+enforcement cannot drift apart. Six executors exist, one per id. `assertSectorSpecificRulesImplemented()`
+runs at module load and **throws** if any declared rule id has no executor — an unimplemented rule cannot
+reach a gate evaluation at all.
+
+The executors read the frozen observation summary (`businessModels`, `notApplicableObservations`, `segments`,
+`derivationsExercised`, `clinicalStandings`, `hc007PathObservations`, `hc012NaPathObservations`). A rule whose
+supporting array is **absent fails**: an engine that has not recorded the evidence has not demonstrated the
+rule, which is the same fail-closed direction §5.1 takes on estimated values.
+
+Boundaries are tested, not just the empty case: three segments fails (four required), four repeated segment
+names count as one distinct segment, an `inferred: true` clinical standing does not count, and two records of
+the same standing count as one.
+
+**No floor moved.** All observation counts, fiscal-year spans and band-family floors are identical to the
+archived Revision-1 artifact, asserted field by field.
+
+### 10.2 `blocksEntry` was always true and never read
+
+`ResidualTreatment.blocksEntry` was typed as the literal `true` on **all six** residuals. That made it
+simultaneously impossible to be false and impossible to be wrong — and nothing consumed it. `E-07` tested
+only whether a residual carried a computed, reproducible bound, so the declaration asserted six times that
+entry was blocked while the runtime let five of the six through on a bound alone. Hospitality entered with
+`HM-R2` still `OPEN` at `proposedBound 12.5`.
+
+**Fix.** `blocksEntry: true` → `entryTreatment: 'bound-only' | 'closed-only'`.
+
+- `bound-only` is the **W11-DM treatment** — entry permitted on a computed, reproducible bound. This is the
+  settled methodology and it is not reopened; all six residuals carry it, which is why hospitality's entry
+  remains valid and unchanged.
+- `closed-only` requires the residual to be `CLOSED`; a bound is insufficient.
+
+`E-07` now branches on the treatment, and `stateViolations` rejects any value outside
+`REQUIRED_ENTRY_TREATMENTS`. The field is no longer decorative in either direction.
+
+**Why not simply make the residuals block.** `W11-DM` ruled that in a single-user application a
+countersignature attested nothing and the computed bound is the sole test. Turning five of six into
+`closed-only` would have reversed that ruling, which is out of scope for this remediation.
+
+### 10.3 A reproducibility defect, found rather than sought
+
+While re-issuing the gate after 10.1, the published artifact was found to be **irreproducible from its own
+bytes** — and this predated the remediation:
+
+- At `343473a7`, `verification-gate.json` recorded digest `bf5a8300…` but `digestOf` over the published file
+  (minus `digest` and the exported exclusion list) returned `bf715ee0…`.
+- Cause: the builder privately deleted `specificationDigestScope` before hashing, but that field was **not in
+  the exported `SPECIFICATION_DIGEST_SCOPE_EXCLUDED` list**. The builder could reproduce the digest; no
+  external verifier could, because the exclusion was invisible to them.
+- Fix: `specificationDigestScope` joined the exported list, so the builder and every verifier read the same
+  scope. The digest is unchanged by this — the scope it describes did not change — but it is now reproducible.
+
+Both the gate artifact and the Revision-2 waiver were re-signed and now reproduce from their own bodies.
+
+**The digest moved** from `bf5a8300…` to `1c4d3be5…` because 10.1 and 10.2 genuinely changed specification
+content (`observationFloors`, `residualTreatments`). The Revision-2 waiver was re-signed to
+`f3e9c9cc…`, and the frozen dataset digest cascaded to `9c8d3610…` because it binds the waiver digest.
+**No observation changed:** 12 distinct issuer-periods, 7/8 band families, 2 genuine NAs, `gopMargin`
+`MISSING` on 12 of 12, audit 4/12 at 100 %. Only the provenance chain was re-signed.

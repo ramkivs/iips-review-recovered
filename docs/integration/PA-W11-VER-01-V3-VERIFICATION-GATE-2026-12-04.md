@@ -337,7 +337,7 @@ Authorised for publication by the `W11-DE` work order, `2026-12-04`. Publication
 
 ## Amendment — 2026-12-12 (`W11-EV`): digest scope narrowed; `E-06` entered
 
-**Superseding specification digest:** `bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4`
+**Superseding specification digest:** `1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`
 **Archived predecessor (unchanged, still reproducible):** `ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908`
 
 ### What changed, and what did not
@@ -365,7 +365,7 @@ reproduces `ee15b76e…`, so every historical gate run and audit digest remains 
 ### `E-06` entered
 
 `sector.hospitality` is now **ENTERED** under the **Revision-2 waiver**
-(`14b30c14276d5674d1c8c939f151148e6923d639ae1c368ec3e9daf5abf7f538`):
+(`f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec`):
 
 - 12 distinct `(issuer, periodEnd)` observations, frozen at
   `datasetDigest 1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1`

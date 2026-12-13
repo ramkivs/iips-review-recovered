@@ -28715,7 +28715,7 @@ Every check **makes the gate harder to pass**; none relaxes a threshold. The flo
 
 **`W11-EV` reissue (2026-12-12).** The gate specification digest narrowed from
 `ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908` to
-`bf5a8300b9bcd349158cc58eb8a3998a74b98d53e8854bd3dccdb138be652fc4`, because the digest scope now covers
+`1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`, because the digest scope now covers
 the specification only and excludes the eight live-evaluation fields computed from
 `verification-state.json`. All sixteen specification fields are canonically identical; no criterion,
 floor or threshold moved. The predecessor is archived at
@@ -28724,3 +28724,54 @@ floor or threshold moved. The predecessor is archived at
 `datasetDigest 1171d372900acbcbf2b6c79f910bb7c6c79f2888cbd3e790eafade21fd947ea1` and **entered** under
 Revision-2 waiver `14b30c14…`; `sector.consumer` and `sector.healthcare` remain unentered, and nothing
 is certified, registered, qualified or released.
+
+**`W11-EV` enforcement remediation + GRA reconciliation (2026-12-12).** Three defects were corrected.
+
+**(1) GRA aggregates disagreed with their own rows.** The `W10` reconciliation published `67 / 37 / 12` in
+its summary and in the per-engine Total row, but the thirteen engine rows above it summed to `64 / 37 / 15`,
+and §1.1 still listed four inputs (`CM-001`, utilities `peRatio`, `MM-004`, `MM-008`) that had turned GREEN
+across `W11-DS`..`W11-EU`, while §1.3 omitted six green inputs and the whole Materials line. The checker
+reported PASS throughout, because it compared each section **heading** to a summary table built from the same
+stale aggregate — two copies of one error agreeing with each other. Corrected: the three stale sector rows
+(capital-markets `3/1/1`→`4/1/0`, utilities `7/1/0`→`7/1/0` blocked `1`→`0`, materials `0/6/4`→`2/6/2`), the
+two matching section headings, the §1.1 and §1.3 rosters, and §3.2/§3.3 (the closure table stopped at
+`W11-DB` at `95/21`; nine further rows released since, and §3.3's claim that *"no blocked row is blocked for
+want of a method"* contradicted its own Batch-6 line). `w10-reconciliation-check` gained two assertions —
+the sector-totals table must sum to its own Total row, and each roster must match the CSV — and **both were
+verified to fail on a reintroduced defect** before being accepted. Verified: **116 registry · 104 authorised ·
+12 blocked (6 UNMAPPED + 6 CONFLICT) · G 67 / A 37 / R 12**, rows, CSV, registry, headings and rosters all
+agreeing.
+
+**(2) Sector-specific E-06 rules were declared and never evaluated.** `sectorSpecific` was prose and the gate
+regexed it; the two guards matched hospitality's two rules only. Consumer's segment-coverage and
+`MARGIN_RESILIENCE_INDEX` rules and healthcare's clinical-standings and `HC-007`/`HC-012` path rules were
+**never executed**, so either engine could have entered with three of its eight criteria testing nothing. Each
+rule now carries an `id` naming one of six executors, and `assertSectorSpecificRulesImplemented()` throws at
+load on any unimplemented id. Absent supporting evidence fails closed. **No floor moved** — every observation,
+fiscal-year and band-family floor is byte-identical to the archived Revision-1 artifact.
+
+**(3) `blocksEntry` was typed `true` on all six residuals and read by nothing.** `E-07` tested only for a
+computed bound, so the declaration blocked nothing. Replaced by `entryTreatment` (`bound-only` |
+`closed-only`), consumed by `E-07` and validated in `stateViolations`. All six remain `bound-only`, which is
+the **W11-DM** ruling (the bound is the sole test) and is **not reopened**; hospitality's entry on
+`HM-R2` OPEN at bound 12.5 therefore remains valid.
+
+**A reproducibility defect was found, not sought.** At `343473a7` the published gate could not reproduce its
+own digest (`bf5a8300…` recorded, `bf715ee0…` recomputed) because the builder privately excluded
+`specificationDigestScope` without listing it in the exported exclusion set — no external verifier could
+reproduce it. Corrected; both gate and waiver now reproduce from their own bytes.
+
+**Re-signed digests** (specification content genuinely changed, so the chain moved): gate `bf5a8300…` →
+**`1c4d3be5…`**; Revision-2 waiver `14b30c14…` → **`f3e9c9cc…`**; E-06 `datasetDigest` `1171d372…` →
+**`9c8d3610…`** (binds the waiver). **No observation changed:** 12 issuer-periods, 7/8 families, 2 genuine
+NAs, `gopMargin` `MISSING` 12/12, audit 4/12 at 100 %.
+
+**Status authority recorded.** `main` @ `f130e407` reads `GATE NOT ENTERED` with 0 observations; the branch
+@ `343473a7` reads `ENTERED` with 12, 24 commits ahead, **and no pull request exists**. Both are accurate
+about their own ref. E-06 is **entered on the branch and unentered in the programme**; the branch must be
+preserved and must not be described as merged. See
+`docs/integration/W11-EV-AUTHORITATIVE-STATUS-2026-12-12.md`.
+
+**Verification.** `w10-reconciliation-check` PASS · `w11-de-check` **105/105** · `w11-dc-check` **96** ·
+`w11-de-verification-gate` **53/53** · `tsc` 0. Nothing certified, registered, routable or released;
+consumer and healthcare unentered, no evidence acquired. **Next free tracker line: §16.534.**
