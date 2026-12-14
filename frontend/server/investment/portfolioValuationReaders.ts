@@ -61,7 +61,9 @@ export interface ValuationReaderCall {
   readonly quoteOutcome: QuoteConsumptionEntry['outcome'] | 'NOT_REQUESTED';
   /** The boundary's failure code, e.g. `RATE_LIMITED`. */
   readonly failureCode: string | null;
-  /** True when the boundary stopped before dispatching this identity. */
+  /** Whether this identity was actually dispatched to the local IPD boundary. */
+  readonly dispatched: boolean;
+  /** True when the read-wide rate-limit stop prevented this identity from being dispatched. */
   readonly notAttempted: boolean;
   /** Whether the freshness read was issued. Cache-peek only; consumes no vendor token. */
   readonly freshnessRead: boolean;
@@ -74,7 +76,7 @@ export interface ValuationReaderDiagnostics {
    * proves the read is not paying twice for one security.
    */
   readonly calls: readonly ValuationReaderCall[];
-  /** How many quote dispatches were issued. Equal to `calls.length` by construction. */
+  /** Number of unique identities actually dispatched; unstarted/refused identities are excluded. */
   readonly quoteDispatches: number;
   /** Whether any identity was refused by the vendor. */
   readonly rateLimited: boolean;
@@ -175,6 +177,8 @@ export function quoteOutcomeFromEntry(entry: QuoteConsumptionEntry | null): Revi
       code: 'INVALID_REQUEST',
       message: 'the quote boundary produced no entry for this identity',
       identityFailure: false,
+      dispatched: false,
+      notAttempted: true,
     };
   }
 
@@ -206,6 +210,8 @@ export function quoteOutcomeFromEntry(entry: QuoteConsumptionEntry | null): Revi
         code: entry.unmapped?.code ?? 'IDENTITY_UNMAPPED',
         message: entry.unmapped?.message ?? 'the identity could not be mapped',
         identityFailure: true,
+        dispatched: true,
+        notAttempted: false,
       };
     case 'MALFORMED_IDENTITY':
       return {
@@ -213,6 +219,8 @@ export function quoteOutcomeFromEntry(entry: QuoteConsumptionEntry | null): Revi
         code: entry.malformedIdentity?.code ?? 'MALFORMED_REQUEST',
         message: entry.malformedIdentity?.reason ?? 'the identity is malformed',
         identityFailure: true,
+        dispatched: false,
+        notAttempted: false,
       };
     case 'UNAVAILABLE':
       return {
@@ -220,6 +228,8 @@ export function quoteOutcomeFromEntry(entry: QuoteConsumptionEntry | null): Revi
         code: entry.unavailable?.code ?? 'UNAVAILABLE',
         message: entry.unavailable?.message ?? 'the quote is unavailable',
         identityFailure: false,
+        dispatched: entry.unavailable?.connectionAttempted ?? false,
+        notAttempted: entry.unavailable?.notAttempted ?? false,
       };
     default: {
       const unreachable: never = entry.outcome;
@@ -228,6 +238,8 @@ export function quoteOutcomeFromEntry(entry: QuoteConsumptionEntry | null): Revi
         code: 'UNRECOGNISED_OUTCOME',
         message: `unrecognised boundary outcome: ${String(unreachable)}`,
         identityFailure: false,
+        dispatched: false,
+        notAttempted: true,
       };
     }
   }
@@ -313,6 +325,30 @@ export function createInProcessValuationReaders(options: ValuationReadersOptions
           code: 'IDENTITY_UNRESOLVED',
           message: 'no exchange segment is available for this identity',
           identityFailure: true,
+          dispatched: false,
+          notAttempted: false,
+        };
+      }
+
+      if (rateLimited) {
+        const message = 'The read-wide quote cycle stopped after the local IPD boundary reported RATE_LIMITED; this identity was not dispatched.';
+        calls.push({
+          companyId: scope.companyId,
+          securityId: scope.securityId,
+          exchangeSegment: scope.exchangeSegment,
+          quoteOutcome: 'UNAVAILABLE',
+          failureCode: 'RATE_LIMITED',
+          dispatched: false,
+          notAttempted: true,
+          freshnessRead: false,
+        });
+        return {
+          ok: false,
+          code: 'RATE_LIMITED',
+          message,
+          identityFailure: false,
+          dispatched: false,
+          notAttempted: true,
         };
       }
 
@@ -344,6 +380,9 @@ export function createInProcessValuationReaders(options: ValuationReadersOptions
         exchangeSegment: scope.exchangeSegment,
         quoteOutcome: entry.outcome,
         failureCode: entry.unavailable?.code ?? entry.unmapped?.code ?? entry.malformedIdentity?.code ?? null,
+        dispatched: entry.unavailable === null
+          ? entry.malformedIdentity === null
+          : entry.unavailable.connectionAttempted,
         notAttempted: entry.unavailable?.notAttempted === true,
         // Filled in by readFreshness for the same identity; the engine always calls both.
         freshnessRead: false,
@@ -420,7 +459,7 @@ export function createInProcessValuationReaders(options: ValuationReadersOptions
     entriesByIdentity: () => new Map(entryByIdentity),
     diagnostics: () => ({
       calls: calls.map((call) => ({ ...call })),
-      quoteDispatches: calls.length,
+      quoteDispatches: calls.filter((call) => call.dispatched).length,
       rateLimited,
       transportConfigured,
       transportFailureCode,

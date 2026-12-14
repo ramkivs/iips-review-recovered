@@ -34,6 +34,32 @@ export interface W30PortfolioValuationDeps {
   readonly now?: () => Date;
 }
 
+/** Read-cycle accounting; local-IPD dispatch is not proof of a Dhan/provider request. */
+export interface W30RequestAccounting {
+  readonly positionsConsidered: number;
+  readonly activePositionsConsidered: number;
+  readonly uniqueResolvedIdentitiesConsidered: number;
+  readonly duplicateActivePositions: number;
+  readonly requestsSubmittedToW29Boundary: number;
+  readonly ipdQuoteRequestAttempts: number;
+  readonly rateLimitedResponses: number;
+  readonly notAttemptedAfterRateLimit: number;
+  readonly otherUnavailableOutcomes: number;
+  readonly quoteObservationsReturned: number;
+  readonly w13EligibleUniqueObservations: number;
+  readonly valuedPositions: number;
+  readonly unvaluedActivePositions: number;
+  readonly transportConfigured: boolean;
+  readonly transportFailureCode: string | null;
+  readonly vendorRequestCount: 'UNKNOWN';
+  readonly rateLimitDisclosure: string | null;
+}
+
+interface W30ReaderBundle {
+  readonly readers: RevisionCoverageReaders;
+  readonly requestAccounting: Omit<W30RequestAccounting, 'w13EligibleUniqueObservations' | 'valuedPositions' | 'unvaluedActivePositions'>;
+}
+
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
 }
@@ -99,7 +125,7 @@ function asQuoteView(entry: QuoteConsumptionEntry): DhanQuoteView {
 export async function createW30W13Readers(
   holdings: G2PortfolioView['holdings'],
   deps: W30PortfolioValuationDeps = {},
-): Promise<RevisionCoverageReaders> {
+): Promise<W30ReaderBundle> {
   const requestScopes = new Map<string, { companyId: string; securityId: string; exchangeSegment: 'NSE_EQ' | 'BSE_EQ' }>();
   for (const holding of holdings) {
     if (!holding.active || !storedIdentityIsCoherent(holding)) continue;
@@ -146,11 +172,22 @@ export async function createW30W13Readers(
   const readQuote: RevisionCoverageReaders['readQuote'] = async (scope): Promise<RevisionQuoteReadOutcome> => {
     const entry = lookup(scope);
     if (entry === null || entry.request.companyId !== scope.companyId || entry.request.securityId !== scope.securityId || entry.request.exchangeSegment !== scope.exchangeSegment) {
-      return { ok: false, code: 'QUOTE_IDENTITY_ECHO_MISMATCH', message: 'No unambiguous quote result matched the full requested identity.', identityFailure: false };
+      return { ok: false, code: 'QUOTE_IDENTITY_ECHO_MISMATCH', message: 'No unambiguous quote result matched the full requested identity.', identityFailure: false, dispatched: false };
     }
     if (entry.value === null || (entry.outcome !== 'CURRENT' && entry.outcome !== 'STALE')) {
       const identityFailure = entry.outcome === 'UNMAPPED' || entry.outcome === 'MALFORMED_IDENTITY';
-      return { ok: false, code: entry.unmapped?.code ?? entry.unavailable?.code ?? entry.outcome, message: entry.unmapped?.message ?? entry.unavailable?.message ?? 'No quote observation was returned.', identityFailure };
+      const unavailable = entry.unavailable;
+      const dispatched = unavailable === null
+        ? entry.malformedIdentity === null
+        : unavailable.connectionAttempted;
+      return {
+        ok: false,
+        code: entry.unmapped?.code ?? unavailable?.code ?? entry.malformedIdentity?.code ?? entry.outcome,
+        message: entry.unmapped?.message ?? unavailable?.message ?? entry.malformedIdentity?.reason ?? 'No quote observation was returned.',
+        identityFailure,
+        dispatched,
+        ...(unavailable?.notAttempted ? { notAttempted: true } : {}),
+      };
     }
     return { ok: true, view: asQuoteView(entry) };
   };
@@ -171,7 +208,43 @@ export async function createW30W13Readers(
     return { ok: true, status: status as unknown as IpdFreshnessStatus };
   };
 
-  return { readQuote, readFreshness, ...(deps.now ? { now: deps.now } : {}) };
+  const batchEntries = batch?.entries ?? [];
+  const rateLimitedResponses = batchEntries.filter((entry) =>
+    entry.unavailable?.code === 'RATE_LIMITED' && entry.unavailable.connectionAttempted,
+  ).length;
+  const notAttemptedAfterRateLimit = batchEntries.filter((entry) =>
+    entry.unavailable?.code === 'RATE_LIMITED' && entry.unavailable.notAttempted,
+  ).length;
+  const requestsAttempted = batchEntries.filter((entry) => entry.unavailable === null
+    ? entry.malformedIdentity === null
+    : entry.unavailable.connectionAttempted).length;
+  const otherUnavailableOutcomes = batchEntries.filter((entry) =>
+    entry.outcome !== 'CURRENT' && entry.outcome !== 'STALE' &&
+    entry.unavailable?.code !== 'RATE_LIMITED' && !entry.unavailable?.notAttempted,
+  ).length;
+  const eligibleActivePositions = holdings.filter((holding) => holding.active && storedIdentityIsCoherent(holding)).length;
+  const readers: RevisionCoverageReaders = { readQuote, readFreshness, ...(deps.now ? { now: deps.now } : {}) };
+  return {
+    readers,
+    requestAccounting: {
+      positionsConsidered: holdings.length,
+      activePositionsConsidered: holdings.filter((holding) => holding.active).length,
+      uniqueResolvedIdentitiesConsidered: scopes.length,
+      duplicateActivePositions: Math.max(0, eligibleActivePositions - scopes.length),
+      requestsSubmittedToW29Boundary: scopes.length,
+      ipdQuoteRequestAttempts: requestsAttempted,
+      rateLimitedResponses,
+      notAttemptedAfterRateLimit,
+      otherUnavailableOutcomes,
+      quoteObservationsReturned: batchEntries.filter((entry) => entry.value !== null).length,
+      transportConfigured: batch?.transportConfigured ?? false,
+      transportFailureCode: batch?.transportFailureCode ?? null,
+      vendorRequestCount: 'UNKNOWN' as const,
+      rateLimitDisclosure: rateLimitedResponses > 0
+        ? 'The local IPD boundary returned RATE_LIMITED; IRR cannot infer whether Dhan was contacted or identify which component enforced the limit.'
+        : null,
+    },
+  };
 }
 
 /** Read-only W30 composition over the exact G2 revision; never edits stored values. */
@@ -213,6 +286,25 @@ export async function measureW30PortfolioValuation(
   if (positions.some((position) => typeof position.rowId !== 'string' || position.rowId === '' || typeof position.active !== 'boolean' || !isFiniteNumber(position.quantity) || !isFiniteNumber(position.storedCurrentPrice) || !isFiniteNumber(position.storedMarketValue) || !isFiniteNumber(position.storedWeightPercentage))) {
     return { ok: false as const, code: 'INVALID_STORED_POSITION', message: 'A persisted holding contains non-finite revision facts.' };
   }
-  const readers = await createW30W13Readers(portfolio.holdings, deps);
-  return measurePositionValuation(capture, positions, readers);
+  const bundle = await createW30W13Readers(portfolio.holdings, deps);
+  const measured = await measurePositionValuation(capture, positions, bundle.readers);
+  if (!measured.ok) return measured;
+
+  const eligibleUniqueIdentities = new Set<string>();
+  measured.report.positions.forEach((entry, index) => {
+    const holding = portfolio.holdings[index];
+    if (entry.status !== 'VALUED' || holding === undefined || !storedIdentityIsCoherent(holding)) return;
+    eligibleUniqueIdentities.add(formatCanonicalDhanIdentityKey({
+      companyId: holding.companyId,
+      securityId: holding.securityIdentity!.securityId,
+      exchangeSegment: segmentForHolding(holding.exchange)!,
+    }));
+  });
+  const requestAccounting: W30RequestAccounting = {
+    ...bundle.requestAccounting,
+    w13EligibleUniqueObservations: eligibleUniqueIdentities.size,
+    valuedPositions: measured.report.totals.valued,
+    unvaluedActivePositions: measured.report.totals.unvaluedActive,
+  };
+  return { ...measured, report: { ...measured.report, requestAccounting } };
 }

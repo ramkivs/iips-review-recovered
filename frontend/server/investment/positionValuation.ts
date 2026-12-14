@@ -120,7 +120,13 @@ export interface UnvaluedPosition {
   readonly storedCurrentPrice: number;
   readonly storedMarketValue: number;
   readonly storedWeightPercentage: number;
-  readonly readError: { readonly code: string; readonly message: string } | null;
+  readonly readError: {
+    readonly code: string;
+    readonly message: string;
+    /** Boundary dispatch facts, when an observation request was refused or deliberately skipped. */
+    readonly dispatched?: boolean;
+    readonly notAttempted?: boolean;
+  } | null;
   /** Always null: an unvalued row has no observed share. Declared so both row types agree. */
   readonly observedShareOfValuedPct: null;
   readonly observedShareSuppressionReason: 'NOT_VALUED';
@@ -236,7 +242,9 @@ export async function measurePositionValuation(
   const entries: PositionValuationEntry[] = [];
   type ObservationReadResult =
     | QualifiedObservation
-    | { readonly error: { readonly code: string; readonly message: string } }
+    | { readonly error: { readonly code: string; readonly message: string; readonly dispatched?: boolean; readonly notAttempted?: boolean } }
+    | { readonly rateLimited: { readonly code: string; readonly message: string; readonly dispatched: true; readonly notAttempted: false } }
+    | { readonly notAttempted: { readonly code: string; readonly message: string; readonly dispatched: false; readonly notAttempted: true } }
     | { readonly missing: { readonly code: string; readonly message: string } }
     | 'MISSING'
     | { readonly status: string | null; readonly unreadable: boolean; readonly error: { readonly code: string; readonly message: string } | null };
@@ -253,18 +261,33 @@ export async function measurePositionValuation(
     const cached = observationByIdentity.get(identityKey);
     if (cached !== undefined) return cached;
     const quote = await readers.readQuote({ companyId, securityId, exchangeSegment });
-    const freshnessRead = await readers.readFreshness({
-      domain: 'D01_QUOTES',
-      companyId,
-      exchangeSegment,
-      securityId,
-    });
+    // A read-wide stop means there is no quote observation to join; do not issue a separate
+    // freshness read for this identity either. Preserve the rate-limit reason as the row result.
+    const freshnessRead = !quote.ok && quote.notAttempted
+      ? { ok: false as const, code: quote.code, message: quote.message }
+      : await readers.readFreshness({
+        domain: 'D01_QUOTES',
+        companyId,
+        exchangeSegment,
+        securityId,
+      });
 
     let result: ObservationReadResult;
     if (!quote.ok && quote.code === 'MISSING_QUOTE_DATA') {
       result = { missing: { code: quote.code, message: quote.message } };
+    } else if (!quote.ok && quote.notAttempted && quote.code === 'RATE_LIMITED') {
+      result = { notAttempted: { code: quote.code, message: quote.message, dispatched: false, notAttempted: true } };
+    } else if (!quote.ok && quote.code === 'RATE_LIMITED') {
+      result = { rateLimited: { code: quote.code, message: quote.message, dispatched: true, notAttempted: false } };
     } else if (!quote.ok) {
-      result = { error: { code: quote.code, message: quote.message } };
+      result = {
+        error: {
+          code: quote.code,
+          message: quote.message,
+          ...(quote.dispatched !== undefined ? { dispatched: quote.dispatched } : {}),
+          ...(quote.notAttempted !== undefined ? { notAttempted: quote.notAttempted } : {}),
+        },
+      };
     } else if (quote.view.quote === null || quote.view.quote === undefined) {
       result = 'MISSING';
     } else if (!freshnessRead.ok) {
@@ -356,6 +379,14 @@ export async function measurePositionValuation(
     }
     if (typeof observed === 'object' && 'missing' in observed) {
       entries.push({ ...base, securityId, status: 'OBSERVATION_MISSING', observedMarketValue: null, currency: null, observation: null, readError: observed.missing });
+      continue;
+    }
+    if (typeof observed === 'object' && 'notAttempted' in observed) {
+      entries.push({ ...base, securityId, status: 'OBSERVATION_UNREADABLE', observedMarketValue: null, currency: null, observation: null, readError: observed.notAttempted });
+      continue;
+    }
+    if (typeof observed === 'object' && 'rateLimited' in observed) {
+      entries.push({ ...base, securityId, status: 'OBSERVATION_UNREADABLE', observedMarketValue: null, currency: null, observation: null, readError: observed.rateLimited });
       continue;
     }
     if (typeof observed === 'object' && 'status' in observed && 'unreadable' in observed) {

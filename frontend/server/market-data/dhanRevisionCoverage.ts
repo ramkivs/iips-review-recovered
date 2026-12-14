@@ -134,6 +134,10 @@ export type RevisionQuoteReadOutcome =
       readonly message: string;
       /** True when the failure means the identity could not be mapped, not that data was absent. */
       readonly identityFailure: boolean;
+      /** Boundary-level dispatch accounting; this is not proof of a Dhan/vendor HTTP request. */
+      readonly dispatched?: boolean;
+      /** True only when this identity was deliberately not dispatched after a read-wide stop. */
+      readonly notAttempted?: boolean;
     };
 
 /** Outcome of a per-identity freshness read (DHAN-P5 read, unprojected IPD status). */

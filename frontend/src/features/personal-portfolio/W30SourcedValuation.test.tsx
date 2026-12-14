@@ -18,6 +18,14 @@ import { W30SourcedValuation } from './W30SourcedValuation';
 
 const REPORT = {
   schema: 'iips.w13.position-valuation/v1',
+  requestAccounting: {
+    positionsConsidered: 1, activePositionsConsidered: 1, uniqueResolvedIdentitiesConsidered: 1,
+    duplicateActivePositions: 0, requestsSubmittedToW29Boundary: 1, ipdQuoteRequestAttempts: 1,
+    rateLimitedResponses: 0, notAttemptedAfterRateLimit: 0, otherUnavailableOutcomes: 0,
+    quoteObservationsReturned: 1, w13EligibleUniqueObservations: 1, valuedPositions: 1,
+    unvaluedActivePositions: 0, transportConfigured: true, transportFailureCode: null,
+    vendorRequestCount: 'UNKNOWN', rateLimitDisclosure: null,
+  },
   capture: { portfolioId: 'P-1', revision: 4, provenanceDigest: 'a'.repeat(64), capturedAt: '2026-12-10T00:00:00.000Z' },
   evaluatedAt: '2026-12-11T00:00:00.000Z',
   positions: [{ rowId: 'opaque-row', securityId: 'ISIN:INE002A01018:EQ', status: 'VALUED', quantity: 2, observedMarketValue: 201.2, currency: 'INR', storedCurrentPrice: 50, storedMarketValue: 100, observation: { ltp: 100.6, quoteCurrency: 'INR', asOf: '2026-11-06T10:15:00.000Z', receivedAt: '2026-11-06T10:15:00.100Z', evaluatedAt: '2026-11-06T10:15:00.121Z', freshnessVerdict: 'GOOD', sourceClassification: 'FIXTURE_SOURCE_CLASS', providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED' } }],
@@ -127,7 +135,7 @@ describe('W-30 sourced valuation — rendering unchanged', () => {
     await userEvent.click(screen.getByTestId('w30-request-valuation'));
 
     await waitFor(() => expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('201.2'));
-    expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('W13 eligible · GOOD');
+    expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('W13 eligible observation · GOOD');
     expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('FIXTURE_SOURCE_CLASS');
     expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('2026-11-06T10:15:00.000Z');
     expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('2026-11-06T10:15:00.100Z');

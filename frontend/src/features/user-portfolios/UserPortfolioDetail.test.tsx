@@ -8,7 +8,7 @@
  * read-only guarantee (no mutation controls).
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { UserPortfolioDetail } from './UserPortfolioDetail';
@@ -304,6 +304,19 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
     expect(screen.queryByTestId('valuation-result')).toBeNull();
     expect(screen.queryByTestId('valuation-identity-mismatch')).toBeNull();
     expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
+  });
+
+  it('mounts the inert close reference on stored detail without requesting close data', async () => {
+    renderDetail();
+    await screen.findByRole('heading', { name: 'Primary Portfolio' });
+
+    expect(screen.getByTestId('after-hours-close-reference')).toBeInTheDocument();
+    expect(screen.getByText(/No qualified close source is enabled/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Source choices and evidence still required'));
+    expect(screen.getByText(/Dhan daily history: not enabled here/i)).toBeInTheDocument();
+
+    const calls = (globalThis.fetch as unknown as { mock: { calls: unknown[][] } }).mock.calls;
+    expect(calls.some(([url]) => /close|daily|history|quotes/i.test(String(url)))).toBe(false);
   });
 
   it('is read-only: exposes no mutation control of any kind', async () => {

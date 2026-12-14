@@ -33,6 +33,7 @@ import { DataTable, type Column } from '../../components/data/DataComponents';
 import type { UserPortfolioHolding, UserPortfolioContribution } from '../../api/userPortfolios';
 import { UserPortfolioErrorState, formatInr, formatPct, shortDigest } from './UserPortfolioStates';
 import { PortfolioStatusSummary } from './PortfolioStatusSummary';
+import { AfterHoursCloseReference } from '../personal-portfolio/AfterHoursCloseReference';
 import {
   PortfolioValuationPanel,
   type StoredFactsReadStatus,
@@ -388,6 +389,11 @@ export function UserPortfolioDetail() {
         }
         readGeneration={reloadToken}
       />
+
+      <section aria-label="After-hours close reference" style={{ marginTop: 16 }}>
+        <h3>Completed daily close reference</h3>
+        <AfterHoursCloseReference />
+      </section>
 
       <h3 style={{ marginTop: 16, fontSize: 14 }}>Holdings</h3>
       <DataTable

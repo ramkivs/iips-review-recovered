@@ -83,6 +83,7 @@ import {
 import { formatInr, formatPct, shortDigest } from '../user-portfolios/UserPortfolioStates';
 import { isPersonalPortfolioId, newPersonalPortfolioId } from './personalPortfolioIds';
 import { W30SourcedValuation } from './W30SourcedValuation';
+import { AfterHoursCloseReference } from './AfterHoursCloseReference';
 import './PersonalPortfolio.css';
 
 const PERSONAL_PORTFOLIO_NAME_MAX = 100;
@@ -916,6 +917,11 @@ export function PersonalPortfolio() {
                   {view !== null ? (
                     <BrokerPanel eyebrow="W-30" title="Sourced valuation" hint="Read-only observations are revision-bound; stored/manual prices remain unchanged." secondary tight>
                       <W30SourcedValuation portfolioId={view.portfolioId} revision={view.revision} provenanceDigest={view.provenanceDigest} />
+                    </BrokerPanel>
+                  ) : null}
+                  {view !== null ? (
+                    <BrokerPanel eyebrow="After-hours reference" title="Completed daily close" hint="A separate reference view; no source is qualified or enabled." secondary tight>
+                      <AfterHoursCloseReference />
                     </BrokerPanel>
                   ) : null}
                 </>

@@ -51,7 +51,7 @@ function holding(overrides: Partial<ValuationHoldingInput> = {}): ValuationHoldi
 
 /** A reader pair that never touches the network and records whether it was used. */
 function fakeReaders(behaviour: 'GOOD' | 'RATE_LIMITED' | 'UNAVAILABLE' = 'GOOD'): ValuationReaders & { calls: number } {
-  const state = { calls: 0 };
+  const state: { calls: number; records: ReturnType<ValuationReaders['diagnostics']>['calls'][number][] } = { calls: 0, records: [] };
   const readers: ValuationReaders = {
     readId: 'test-read',
     beginRead: () => {},
@@ -87,6 +87,13 @@ function fakeReaders(behaviour: 'GOOD' | 'RATE_LIMITED' | 'UNAVAILABLE' = 'GOOD'
       now: () => new Date('2026-11-23T10:00:00Z'),
       readQuote: async (scope): Promise<RevisionQuoteReadOutcome> => {
         state.calls += 1;
+        state.records.push({
+          companyId: scope.companyId, securityId: scope.securityId,
+          exchangeSegment: scope.exchangeSegment as 'NSE_EQ' | 'BSE_EQ',
+          quoteOutcome: behaviour === 'GOOD' ? 'CURRENT' : 'UNAVAILABLE',
+          failureCode: behaviour === 'GOOD' ? null : behaviour === 'RATE_LIMITED' ? 'RATE_LIMITED' : 'TRANSPORT_ERROR',
+          dispatched: true, notAttempted: false, freshnessRead: false,
+        });
         if (behaviour === 'RATE_LIMITED') {
           return { ok: false, code: 'RATE_LIMITED', message: 'synthetic budget exhausted', identityFailure: false };
         }
@@ -126,7 +133,7 @@ function fakeReaders(behaviour: 'GOOD' | 'RATE_LIMITED' | 'UNAVAILABLE' = 'GOOD'
       }),
     },
     diagnostics: () => ({
-      calls: [], quoteDispatches: state.calls, rateLimited: behaviour === 'RATE_LIMITED',
+      calls: state.records.map((call) => ({ ...call })), quoteDispatches: state.records.filter((call) => call.dispatched).length, rateLimited: behaviour === 'RATE_LIMITED',
       transportConfigured: true, transportFailureCode: null,
     }),
   };
@@ -340,6 +347,100 @@ describe('portfolio valuation route — the served envelope', () => {
     }
     // The counters are separate fields: there is no single "calls" number to mistake for all of them.
     expect(body.read).not.toHaveProperty('calls');
+  });
+
+  it('projects an attempted rate limit and a later unattempted identity as separate outcomes and counts', async () => {
+    const calls: Array<ReturnType<ValuationReaders['diagnostics']>['calls'][number]> = [];
+    let quoteRead = 0;
+    let freshnessRead = 0;
+    const readers: ValuationReaders = {
+      readId: 'read-wide-stop-route',
+      beginRead: () => {},
+      entriesByIdentity: () => new Map(),
+      readers: {
+        now: () => new Date('2026-11-23T10:00:00Z'),
+        readQuote: async (scope): Promise<RevisionQuoteReadOutcome> => {
+          quoteRead += 1;
+          const notAttempted = quoteRead > 1;
+          calls.push({
+            companyId: scope.companyId,
+            securityId: scope.securityId,
+            exchangeSegment: scope.exchangeSegment as 'NSE_EQ' | 'BSE_EQ',
+            quoteOutcome: 'UNAVAILABLE',
+            failureCode: 'RATE_LIMITED',
+            dispatched: !notAttempted,
+            notAttempted,
+            freshnessRead: false,
+          });
+          return {
+            ok: false,
+            code: 'RATE_LIMITED',
+            message: notAttempted ? 'not dispatched after read-wide stop' : 'synthetic limit response',
+            identityFailure: false,
+            dispatched: !notAttempted,
+            notAttempted,
+          };
+        },
+        readFreshness: async () => {
+          freshnessRead += 1;
+          return { ok: false, code: 'FRESHNESS_UNAVAILABLE', message: 'synthetic' };
+        },
+      },
+      diagnostics: () => ({
+        calls: calls.map((call) => ({ ...call })),
+        quoteDispatches: calls.filter((call) => call.dispatched).length,
+        rateLimited: true,
+        transportConfigured: true,
+        transportFailureCode: null,
+      }),
+    };
+    const result = await callWith('POST', { portfolioId: 'PF-1' }, deps({
+      createReaders: () => readers,
+      readPortfolio: async () => ({
+        revision: 5,
+        provenanceDigest: '17b2b2833268222310c21f7b685d0ca5e595ebd6a62bda7f118a9c0c6b84781f',
+        capturedAt: '2026-11-22T10:16:40Z',
+        holdings: [holding(), holding({
+          rowId: 'row-2', symbol: 'SYN-B', companyId: 'ISIN:INE009A01021',
+          securityId: 'ISIN:INE009A01021:EQ',
+        })],
+      }),
+    }));
+    expect(result.status).toBe(200);
+    const body = result.json() as {
+      read: Record<string, unknown>;
+      view: { rows: readonly { quote: { failureCode: string | null; notAttempted: boolean }; execution: { status: string } }[] };
+    };
+    expect(quoteRead).toBe(2);
+    expect(freshnessRead).toBe(1); // freshness is still peeked for the refused identity, but not for the undispatched one
+    expect(body.read).toMatchObject({
+      identitiesAttempted: 1, identitiesServed: 0, identitiesRefused: 1,
+      identitiesOtherUnavailable: 0, identitiesNotAttempted: 1, quoteDispatches: 1,
+      providerRequestCount: 'UNKNOWN',
+    });
+    expect(body.view.rows.map((row) => [row.quote.failureCode, row.quote.notAttempted, row.execution.status])).toEqual([
+      ['RATE_LIMITED', false, 'ATTEMPTED_AND_REFUSED'],
+      ['RATE_LIMITED', true, 'NOT_ATTEMPTED'],
+    ]);
+  });
+
+  it('keeps an attempted transport error distinct from both a refusal and a missing dispatch', async () => {
+    const result = await callWith('POST', {}, deps({ createReaders: () => fakeReaders('UNAVAILABLE') }));
+    expect(result.status).toBe(200);
+    const body = result.json() as {
+      read: Record<string, unknown>;
+      view: { rows: readonly { quote: { failureCode: string | null; notAttempted: boolean }; execution: { status: string } }[] };
+    };
+    expect(body.read).toMatchObject({
+      identitiesAttempted: 1, identitiesServed: 0, identitiesRefused: 0,
+      identitiesOtherUnavailable: 1, identitiesNotAttempted: 0, quoteDispatches: 1,
+      providerRequestCount: 'UNKNOWN',
+    });
+    expect(body.view.rows[0]).toMatchObject({
+      quote: { outcome: 'UNAVAILABLE', failureCode: 'TRANSPORT_ERROR', notAttempted: false },
+      execution: { status: 'ATTEMPTED_AND_ERROR' },
+      valuation: { status: 'OBSERVATION_UNREADABLE', observedMarketValue: null },
+    });
   });
 
   it('reports a rate-limited read as a refusal, not as zero', async () => {

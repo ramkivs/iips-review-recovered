@@ -54,15 +54,20 @@ export type ValuationExchangeSource = 'GOVERNED_LISTING' | 'STORED_HOLDING_ROW' 
 
 export type ValuationStatus =
   | 'VALUED'
+  | 'IDENTITY_UNRESOLVED'
+  | 'OBSERVATION_UNREADABLE'
+  | 'OBSERVATION_MISSING'
   | 'NOT_VALUED_STALE'
   | 'NOT_VALUED_UNAVAILABLE'
   | 'NOT_VALUED_UNKNOWN'
-  | 'IDENTITY_UNRESOLVED';
+  | 'NOT_VALUED_STATUS_UNREADABLE'
+  | 'POSITION_INACTIVE';
 
 export type ValuationExecutionStatus =
   | 'NOT_REQUIRED'
   | 'ATTEMPTED_AND_SERVED'
   | 'ATTEMPTED_AND_REFUSED'
+  | 'ATTEMPTED_AND_ERROR'
   | 'NOT_ATTEMPTED';
 
 /**
@@ -139,7 +144,12 @@ export interface ValuationRow {
       readonly includedInObservedTotals: false;
     } | null;
     readonly storedDivergence: number | null;
-    readonly readError: { readonly code: string; readonly message: string } | null;
+    readonly readError: {
+      readonly code: string;
+      readonly message: string;
+      readonly dispatched?: boolean;
+      readonly notAttempted?: boolean;
+    } | null;
   };
   readonly quote: {
     readonly outcome: 'CURRENT' | 'STALE' | 'UNAVAILABLE' | 'UNMAPPED' | 'MALFORMED_IDENTITY' | null;
@@ -214,8 +224,10 @@ export interface ValuationReadCounters {
   readonly identitiesAttempted: number;
   readonly identitiesServed: number;
   readonly identitiesRefused: number;
+  readonly identitiesOtherUnavailable: number;
   readonly identitiesNotAttempted: number;
   readonly quoteDispatches: number;
+  readonly providerRequestCount: 'UNKNOWN';
 }
 
 export interface ValuationResponse {

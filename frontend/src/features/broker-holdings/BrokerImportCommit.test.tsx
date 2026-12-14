@@ -78,6 +78,14 @@ const PORTFOLIO_SUMMARY: Record<string, unknown> = {
 
 const W13_VALUATION = {
   schema: 'iips.w13.position-valuation/v1',
+  requestAccounting: {
+    positionsConsidered: 1, activePositionsConsidered: 1, uniqueResolvedIdentitiesConsidered: 1,
+    duplicateActivePositions: 0, requestsSubmittedToW29Boundary: 1, ipdQuoteRequestAttempts: 1,
+    rateLimitedResponses: 0, notAttemptedAfterRateLimit: 0, otherUnavailableOutcomes: 0,
+    quoteObservationsReturned: 1, w13EligibleUniqueObservations: 1, valuedPositions: 1,
+    unvaluedActivePositions: 0, transportConfigured: true, transportFailureCode: null,
+    vendorRequestCount: 'UNKNOWN', rateLimitDisclosure: null,
+  },
   capture: { portfolioId: 'E2E_SYNTHETIC', revision: 1, provenanceDigest: DIGEST, capturedAt: '2026-11-08T09:15:00.000Z' },
   evaluatedAt: '2026-11-08T09:16:00.000Z',
   positions: [{ rowId: 'opaque-row', securityId: 'ISIN:INE009A01021:EQ', status: 'VALUED', quantity: 5,

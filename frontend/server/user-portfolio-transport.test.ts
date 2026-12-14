@@ -4,6 +4,9 @@ import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { G2Error } from './user-portfolio/userPortfolioContract.js';
 import type { UserPortfolioPort } from './user-portfolio/userPortfolioPort.js';
+import type { G2PortfolioView } from './user-portfolio/userPortfolioContract.js';
+import { syntheticFreshnessStatus, syntheticQuoteEnvelope, SYNTHETIC_AS_OF } from './market-data/dhanSyntheticFixtures';
+import type { W30PortfolioValuationDeps } from './user-portfolio/w30PortfolioValuation.js';
 import { handleUserPortfolioRequest, isUserPortfolioPath } from './user-portfolio-transport.js';
 
 const BOUND = { IIPS_G3_IPC_BINDING_PROVISIONED: 'true' } as NodeJS.ProcessEnv;
@@ -40,12 +43,14 @@ async function request(
     readonly env?: NodeJS.ProcessEnv;
     readonly authorization?: string;
     readonly body?: string;
+    readonly valuationDeps?: W30PortfolioValuationDeps;
   } = {},
 ): Promise<{ status: number; body: Record<string, unknown>; allow?: string | null }> {
   const server = http.createServer((req, res) => {
     void handleUserPortfolioRequest(req, res, {
       ...(options.port ? { portFactory: () => options.port! } : {}),
       ...(options.env ? { env: options.env } : {}),
+      ...(options.valuationDeps ? { valuationDeps: options.valuationDeps } : {}),
     });
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -109,6 +114,75 @@ describe('Direct P1 user-portfolio HTTP composition', () => {
     expect(head.status).toBe(405);
     expect(port.getPortfolio).toHaveBeenCalledTimes(1);
     expect(isUserPortfolioPath('/api/user-portfolios/pf-1/valuation')).toBe(true);
+  });
+
+  it('carries a read-wide synthetic rate limit through W-30, W13, and response accounting', async () => {
+    const identity = { securityId: 'ISIN:INE002A01018:EQ', isin: 'INE002A01018', series: 'EQ', isinAuthority: 'NON_AUTHORITATIVE' as const };
+    const baseHolding = {
+      isin: identity.isin, exchange: 'NSE' as const, securityIdentity: identity,
+      quantity: 1, averageBuyPrice: 20, currentPrice: 50, marketValue: 50, weightPercentage: 100,
+      active: true, sourceBroker: 'fictional-fixture', identityStatus: 'RESOLVED' as const,
+      resolutionDisposition: 'CANONICAL_P04' as const,
+    };
+    const holdings = [
+      { ...baseHolding, symbol: 'SYN-A', companyId: 'SYNTH:A', lineageDigest: 'a'.repeat(64) },
+      { ...baseHolding, symbol: 'SYN-A-DUP', companyId: 'SYNTH:A', lineageDigest: 'b'.repeat(64) },
+      { ...baseHolding, symbol: 'SYN-B', companyId: 'SYNTH:B', lineageDigest: 'c'.repeat(64) },
+      { ...baseHolding, symbol: 'SYN-C', companyId: 'SYNTH:C', lineageDigest: 'd'.repeat(64) },
+    ];
+    const portfolio = {
+      ...VIEW, portfolioId: 'pf-1', revision: 4, provenanceDigest: 'e'.repeat(64), isSaved: true,
+      holdings, totalMarketValue: 200, totalHoldingsCount: 4, weightSumPercentage: 400,
+    } as G2PortfolioView;
+    const port = { ...recordingPort(), getPortfolio: vi.fn(async () => portfolio) } as unknown as UserPortfolioPort & Record<string, ReturnType<typeof vi.fn>>;
+    const quoteCompanies: string[] = [];
+    const fetchImpl: typeof fetch = async (input, init) => {
+      const url = new URL(String(input));
+      if (url.pathname === '/v1/quotes') {
+        const body = JSON.parse(String(init?.body ?? '{}')) as { companyId: string };
+        quoteCompanies.push(body.companyId);
+        if (body.companyId === 'SYNTH:B') {
+          return new Response(JSON.stringify({ error: { code: 'RATE_LIMITED', message: 'synthetic rate limit' } }), { status: 429 });
+        }
+        return new Response(JSON.stringify({
+          ok: true,
+          envelope: syntheticQuoteEnvelope({ companyId: body.companyId, asOf: SYNTHETIC_AS_OF }),
+          freshness: 'CURRENT',
+        }), { status: 200 });
+      }
+      if (url.pathname === '/v1/freshness') {
+        return new Response(JSON.stringify(syntheticFreshnessStatus({
+          asOf: SYNTHETIC_AS_OF, receivedAt: SYNTHETIC_AS_OF, evaluatedAt: SYNTHETIC_AS_OF,
+          ageSeconds: 0, cacheState: 'CURRENT', verdict: 'GOOD', eligibleForUse: true,
+          staleConcessionActive: false, suppressExecution: false,
+        })), { status: 200 });
+      }
+      throw new Error(`unexpected synthetic route ${url.pathname}`);
+    };
+    const result = await request('/api/user-portfolios/pf-1/valuation', 'GET', {
+      port,
+      env: BOUND,
+      valuationDeps: {
+        quoteDeps: {
+          transport: { ok: true as const, config: { baseUrl: 'http://127.0.0.1:8791', token: 'fictional-token', timeoutMs: 1000, configured: true as const } },
+          fetchImpl,
+          concurrency: 1,
+        },
+      },
+    });
+    expect(result.status).toBe(200);
+    expect(port.getPortfolio).toHaveBeenCalledWith({ scope: {}, portfolioId: 'pf-1' });
+    expect(quoteCompanies).toEqual(['SYNTH:A', 'SYNTH:B']);
+    const valuation = result.body.valuation as { positions: readonly { status: string; readError?: { code: string } | null }[]; totals: { valued: number; unvaluedActive: number; observedTotalIsPartial: boolean }; requestAccounting: Record<string, unknown> };
+    expect(valuation.positions.map((entry) => entry.status)).toEqual(['VALUED', 'VALUED', 'OBSERVATION_UNREADABLE', 'OBSERVATION_UNREADABLE']);
+    expect(valuation.positions[2]?.readError).toMatchObject({ code: 'RATE_LIMITED', dispatched: true, notAttempted: false });
+    expect(valuation.positions[3]?.readError).toMatchObject({ code: 'RATE_LIMITED', dispatched: false, notAttempted: true });
+    expect(valuation.totals).toMatchObject({ valued: 2, unvaluedActive: 2, observedTotalIsPartial: true });
+    expect(valuation.requestAccounting).toMatchObject({
+      positionsConsidered: 4, uniqueResolvedIdentitiesConsidered: 3, duplicateActivePositions: 1,
+      requestsSubmittedToW29Boundary: 3, ipdQuoteRequestAttempts: 2,
+      rateLimitedResponses: 1, notAttemptedAfterRateLimit: 1, vendorRequestCount: 'UNKNOWN',
+    });
   });
 
   it('serves list, detail and revisions through the port with an empty, non-authoritative scope', async () => {

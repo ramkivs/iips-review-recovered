@@ -34,6 +34,7 @@ import {
 } from './portfolioValuationView';
 import {
   createInProcessValuationReaders,
+  identityKeyOf,
   type ValuationReaders,
 } from './portfolioValuationReaders';
 import { measurePositionValuation, type PositionValuationInput } from './positionValuation';
@@ -140,8 +141,11 @@ export interface PortfolioValuationResponse {
     readonly identitiesAttempted: number;
     readonly identitiesServed: number;
     readonly identitiesRefused: number;
+    readonly identitiesOtherUnavailable: number;
     readonly identitiesNotAttempted: number;
     readonly quoteDispatches: number;
+    /** Local-boundary dispatch does not establish whether a vendor/provider request occurred. */
+    readonly providerRequestCount: 'UNKNOWN';
   };
 }
 
@@ -315,11 +319,29 @@ export async function handlePortfolioValuationRequest(
     return;
   }
 
-  // --- attach the engine entries to the view inputs, in order, then project.
-  const wired: PortfolioValuationViewRowInput[] = viewInputSkeleton.map((input, index) => ({
-    ...input,
-    valuation: measured.report.positions[index]!,
-  }));
+  // --- attach engine entries and the reader's truthful per-identity outcome, in order.
+  // The engine status is the valuation dimension; the boundary call supplies quote outcome and
+  // execution status separately. This keeps RATE_LIMITED and NOT_ATTEMPTED out of valuation labels.
+  const diagnostics = readers.diagnostics();
+  const callsByIdentity = new Map(diagnostics.calls.map((call) => [identityKeyOf(call), call]));
+  const wired: PortfolioValuationViewRowInput[] = viewInputSkeleton.map((input, index) => {
+    const exchangeSegment = input.exchange.governedSegment ?? input.exchange.storedRowSegment ?? '';
+    const call = input.companyId && input.securityId && exchangeSegment
+      ? callsByIdentity.get(identityKeyOf({ companyId: input.companyId, securityId: input.securityId, exchangeSegment }))
+      : undefined;
+    return {
+      ...input,
+      valuation: measured.report.positions[index]!,
+      ...(call ? {
+        boundaryEntry: {
+          outcome: call.quoteOutcome === 'NOT_REQUESTED' ? 'UNAVAILABLE' : call.quoteOutcome,
+          failureCode: call.failureCode,
+          dispatched: call.dispatched,
+          notAttempted: call.notAttempted,
+        },
+      } : {}),
+    };
+  });
 
   const built = buildPortfolioValuationView(measured.report, wired);
   if (!built.ok) {
@@ -327,17 +349,13 @@ export async function handlePortfolioValuationRequest(
     return;
   }
 
-  // --- A16's four counters, computed from the boundary's own account, not from the view.
-  const diagnostics = readers.diagnostics();
-  const entries = readers.entriesByIdentity();
-  let served = 0;
-  let refused = 0;
-  let notAttempted = 0;
-  for (const entry of entries.values()) {
-    if (entry.outcome === 'CURRENT' || entry.outcome === 'STALE') served += 1;
-    else if (entry.unavailable?.notAttempted === true) notAttempted += 1;
-    else if (entry.unavailable?.code === 'RATE_LIMITED') refused += 1;
-  }
+  // --- A16's four counters are calculated from reader call records, not inference from W13 statuses.
+  const served = diagnostics.calls.filter((call) => call.quoteOutcome === 'CURRENT' || call.quoteOutcome === 'STALE').length;
+  const refused = diagnostics.calls.filter((call) => call.dispatched && call.failureCode === 'RATE_LIMITED').length;
+  const otherUnavailable = diagnostics.calls.filter((call) =>
+    call.dispatched && call.quoteOutcome !== 'CURRENT' && call.quoteOutcome !== 'STALE' && call.failureCode !== 'RATE_LIMITED',
+  ).length;
+  const notAttempted = diagnostics.calls.filter((call) => call.notAttempted).length;
 
   const body: PortfolioValuationResponse = {
     ok: true,
@@ -354,8 +372,10 @@ export async function handlePortfolioValuationRequest(
       identitiesAttempted: diagnostics.quoteDispatches,
       identitiesServed: served,
       identitiesRefused: refused,
+      identitiesOtherUnavailable: otherUnavailable,
       identitiesNotAttempted: notAttempted,
       quoteDispatches: diagnostics.quoteDispatches,
+      providerRequestCount: 'UNKNOWN',
     },
   };
 
