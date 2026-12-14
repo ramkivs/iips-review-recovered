@@ -97,13 +97,21 @@ Write-Host ''
 Write-Host '3. D1 - denominator is the full eligible population'
 Write-Host ("   denominator basis: eligible = all rows minus inactive = {0}" -f $eligible.Count)
 Write-Host ("   narrowed by missing data: {0}  -> {1}" -f $denominatorNarrowed, $(if ($denominatorNarrowed) { 'VIOLATED' } else { 'HONOURED' }))
-Write-Host '   NOTE: D1 also requires missing/stale rows to remain IN the population with a null'
-Write-Host '         exposure rather than being excluded. They are still present in positions[].'
+# D1's second clause: missing/stale rows stay IN the population with a NULL exposure, rather
+# than being dropped or carrying a stale number. This is checkable, so it is checked.
+$nullExposureViolations = @($unvalued | Where-Object { $null -ne $_.observedMarketValue })
+$d1Clause2 = ($nullExposureViolations.Count -eq 0)
+Write-Host ("   unvalued rows still present: {0} | carrying a non-null exposure: {1}  -> {2}" -f `
+  $unvalued.Count, $nullExposureViolations.Count, $(if ($d1Clause2) { 'HONOURED' } else { 'VIOLATED' }))
+if (-not $d1Clause2) {
+  foreach ($v in $nullExposureViolations) {
+    Write-Host ("      VIOLATION {0}: observedMarketValue = {1}" -f $v.rowId, $v.observedMarketValue)
+  }
+}
 
 # --- D3: the distribution that a weighting threshold would be derived from ----------------
 $priced = @($valued | Where-Object { $null -ne $_.observedMarketValue })
 $values = @($priced | ForEach-Object { [double]$_.observedMarketValue } | Sort-Object)
-$quant  = @($priced | ForEach-Object { [double]$_.quantity })
 
 function Get-Percentile {
   param([double[]]$Sorted, [double]$P)
@@ -136,7 +144,6 @@ $dist = [pscustomobject]@{
   top5SharePctOfTotal       = & $topN 5
   top10SharePctOfTotal      = & $topN 10
   top20SharePctOfTotal      = & $topN 20
-  rowsBelowMedianPctOfTotal = $null
 }
 
 Write-Host ''
@@ -148,21 +155,65 @@ Write-Host ("   concentration: top5 {0}%  top10 {1}%  top20 {2}% of observed tot
   $dist.top5SharePctOfTotal, $dist.top10SharePctOfTotal, $dist.top20SharePctOfTotal)
 
 # Candidate thresholds: the points at which the two weightings would order rows DIFFERENTLY.
-# Rank rows by value and by count; the divergence between the orders is what a threshold is for.
-$byValue = @($priced | Sort-Object { [double]$_.observedMarketValue } -Descending)
-$byCount = @($priced | Sort-Object { [double]$_.quantity } -Descending)
-$rankValue = @{}; $rankCount = @{}
-for ($i = 0; $i -lt $byValue.Count; $i++) { $rankValue[$byValue[$i].rowId] = $i + 1 }
-for ($i = 0; $i -lt $byCount.Count; $i++) { $rankCount[$byCount[$i].rowId] = $i + 1 }
+#
+# TIES MUST BE HANDLED, AND THE FIRST VERSION OF THIS DID NOT.
+# Quantity is heavily tied - 12 of the 63 priced rows share quantity 10, 26 distinct quantities
+# cover all 63 rows. Ranking a tie group 1, 2, 3... assigns an order the data does not support,
+# so a "rank divergence" measured that way is mostly an artefact of how the sort happened to
+# break the tie. The same row scored delta 45 and delta 47 depending on enumeration order.
+# Observed value, by contrast, has ZERO ties here (63 distinct values for 63 rows).
+#
+# So both rankings use TIE-AWARE AVERAGE RANKS: every member of a tie group gets the mean of
+# the positions that group occupies. A row's divergence then reflects a real disagreement
+# between value and count, not alphabetical luck within a tie.
+# The ranking takes pre-built records with a single numeric field `k`, rather than a scriptblock
+# key. A scriptblock with `param($p)` does NOT receive the pipeline item when passed as
+# `Sort-Object -Property @{Expression=$sb}` - it binds `$_`, leaving $p null - and that failure is
+# silent: the sort would appear to work while ordering on nothing. Explicit records cannot fail
+# that way, and this is untestable in the authoring environment (no pwsh), so it is written to be
+# obviously correct rather than clever.
+function Get-AverageRanks {
+  param([object[]]$Records)
+  $ranks = @{}
+  if ($null -eq $Records -or $Records.Count -eq 0) { return $ranks }
+  $sorted = @($Records | Sort-Object -Property k -Descending)
+  $i = 0
+  while ($i -lt $sorted.Count) {
+    $j = $i
+    # Compare against the FIRST member of the group, not the neighbour: with three or more
+    # equal values, neighbour comparison would be fine, but comparing to the group leader is
+    # immune to any float drift within the group.
+    while ((($j + 1) -lt $sorted.Count) -and ([double]$sorted[$j + 1].k -eq [double]$sorted[$i].k)) { $j++ }
+    $avg = (($i + 1) + ($j + 1)) / 2.0
+    for ($k = $i; $k -le $j; $k++) { $ranks[$sorted[$k].rowId] = $avg }
+    $i = $j + 1
+  }
+  return $ranks
+}
+
+$valueRecords = @($priced | ForEach-Object { [pscustomobject]@{ rowId = $_.rowId; k = [double]$_.observedMarketValue } })
+$countRecords = @($priced | ForEach-Object { [pscustomobject]@{ rowId = $_.rowId; k = [double]$_.quantity } })
+$rankValue = Get-AverageRanks -Records $valueRecords
+$rankCount = Get-AverageRanks -Records $countRecords
+
+# How coarse is the count scale? If a quantity level covers many rows, count-weighting cannot
+# distinguish between them AT ALL, which is itself the finding a threshold has to be built around.
+$quantityLevels = @($priced | ForEach-Object { [double]$_.quantity } | Sort-Object -Unique)
+$largestTieGroup = 0
+foreach ($qv in $quantityLevels) {
+  $n = @($priced | Where-Object { [double]$_.quantity -eq $qv }).Count
+  if ($n -gt $largestTieGroup) { $largestTieGroup = $n }
+}
+$valueLevels = @($priced | ForEach-Object { [double]$_.observedMarketValue } | Sort-Object -Unique)
 
 $divergence = @()
 foreach ($p in $priced) {
-  $d = [Math]::Abs($rankValue[$p.rowId] - $rankCount[$p.rowId])
+  $rv = $rankValue[$p.rowId]; $rc = $rankCount[$p.rowId]
   $divergence += [pscustomobject]@{
     rowId = $p.rowId
-    rankByValue = $rankValue[$p.rowId]
-    rankByCount = $rankCount[$p.rowId]
-    rankDelta = $d
+    rankByValue = $rv
+    rankByCount = $rc
+    rankDelta = [Math]::Abs($rv - $rc)
     observedValue = [Math]::Round([double]$p.observedMarketValue, 2)
     quantity = [double]$p.quantity
   }
@@ -170,9 +221,18 @@ foreach ($p in $priced) {
 $worst = @($divergence | Sort-Object rankDelta -Descending | Select-Object -First 10)
 
 Write-Host ''
-Write-Host '   Largest value-vs-count rank divergence (the rows a threshold would have to order):'
+Write-Host '   Tie structure (why ranks must be tie-aware):'
+Write-Host ("     quantity levels      : {0} distinct over {1} priced rows (largest tie group {2} rows)" -f `
+  $quantityLevels.Count, $priced.Count, $largestTieGroup)
+Write-Host ("     observed value levels: {0} distinct over {1} priced rows" -f $valueLevels.Count, $priced.Count)
+if ($largestTieGroup -gt 1) {
+  Write-Host '     => count-weighting cannot separate rows within a tie group at all;'
+  Write-Host '        any divergence figure is computed on AVERAGE ranks, not sort position.'
+}
+Write-Host ''
+Write-Host '   Largest value-vs-count rank divergence (tie-aware; the rows a threshold must order):'
 foreach ($w in $worst) {
-  Write-Host ("     {0,-8} value-rank {1,3}  count-rank {2,3}  delta {3,3}  value {4,14}  qty {5}" -f `
+  Write-Host ("     {0,-8} value-rank {1,5:N1}  count-rank {2,5:N1}  delta {3,5:N1}  value {4,12:N2}  qty {5}" -f `
     $w.rowId, $w.rankByValue, $w.rankByCount, $w.rankDelta, $w.observedValue, $w.quantity)
 }
 
@@ -191,9 +251,22 @@ $result = [pscustomobject]@{
     observedTotalIsPartial = $t.observedTotalIsPartial
   }
   decisionChecks   = [pscustomobject]@{
-    D1_denominator_full_population = [pscustomobject]@{ honoured = (-not $denominatorNarrowed); eligibleCount = $eligible.Count }
+    D1_denominator_full_population = [pscustomobject]@{
+      honoured = (-not $denominatorNarrowed); eligibleCount = $eligible.Count
+      clause2_unvaluedRetainedWithNullExposure = [pscustomobject]@{
+        honoured = $d1Clause2; unvaluedRows = $unvalued.Count
+        nonNullExposure = $nullExposureViolations.Count
+      }
+    }
     D2_no_stale_concession         = [pscustomobject]@{ honoured = $d2Ok; stalePriced = $stalePriced.Count; verdicts = $verdicts }
     D3_distribution                = $dist
+    D3_tieStructure                = [pscustomobject]@{
+      quantityLevels = $quantityLevels.Count
+      largestQuantityTieGroup = $largestTieGroup
+      observedValueLevels = $valueLevels.Count
+      pricedRows = $priced.Count
+      method = 'average ranks within ties'
+    }
     D3_topDivergences              = $worst
   }
   NOT_DECIDED      = 'No threshold is selected here. A12 is an owner methodology decision; this file supplies the distribution it must be made against. Deriving a number from one capture would be a selection, not a derivation.'
@@ -229,7 +302,7 @@ Write-Host ''
 Write-Host '====================================================================='
 Write-Host ' A12 DERIVATION COMPLETE'
 Write-Host ("   {0}" -f $jsonPath)
-Write-Host ("   {1}" -f $txtPath)
+Write-Host ("   {0}" -f $txtPath)
 Write-Host ' NO THRESHOLD WAS SELECTED. A12 remains an owner decision.'
 Write-Host '====================================================================='
 exit 0
