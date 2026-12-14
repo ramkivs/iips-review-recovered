@@ -70,6 +70,51 @@ param(
 $ErrorActionPreference = 'Stop'
 $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
 
+# ---------------------------------------------------------------------------------------------
+# Merge-integrity check: TRACKED changes only.
+#
+# `git status --porcelain` ALSO reports untracked files (`?? ...`). Those cannot make the code
+# differ from merged main: an untracked file is not part of the build, is not in the bundle, and
+# is not what the engine imports. Treating them as "dirty" blocks a run for a reason unrelated to
+# what is being measured, which at market open is a false stop.
+#
+# What DOES matter is a modified, staged, deleted or renamed TRACKED file, because then the
+# measured code is not the merged code. `--untracked-files=no` checks exactly that.
+#
+# Untracked files are not silently ignored: they are counted and NAMED, so a stray copy of a
+# module cannot hide. If one of them ever needs to be part of a run, commit it - do not relax this.
+# ---------------------------------------------------------------------------------------------
+function Get-TrackedDirty {
+  param([Parameter(Mandatory)][string]$RepoRoot)
+  Push-Location $RepoRoot
+  try {
+    # Kept as ARRAYS of lines, never an Out-String blob. On Windows, git emits CRLF; string
+    # replacement on "`n" leaves the CR behind and mangles the rendered detail. Joining arrays
+    # cannot do that.
+    $dirty = @(& git status --porcelain --untracked-files=no 2>$null |
+               Where-Object { -not [string]::IsNullOrWhiteSpace($_) } |
+               ForEach-Object { $_ -replace "`r", '' })
+    $untracked = @(& git status --porcelain --untracked-files=all 2>$null |
+                   Where-Object { $_ -match '^\?\? ' } |
+                   ForEach-Object { ($_ -replace "`r", '').Substring(3).Trim() })
+  }
+  finally { Pop-Location }
+  return [pscustomobject]@{ Dirty = $dirty; Untracked = $untracked }
+}
+
+function Format-DirtyNote {
+  param([string[]]$Lines)
+  if (@($Lines).Count -eq 0) { return '' }
+  return (@($Lines) -join '; ')
+}
+
+function Format-UntrackedNote {
+  param([string[]]$Untracked)
+  $n = @($Untracked).Count
+  if ($n -eq 0) { return 'no untracked files' }
+  return ("{0} untracked file(s) ignored (not part of the build): {1}" -f $n, (@($Untracked) -join ', '))
+}
+
 Write-Host ''
 Write-Host '====================================================================='
 Write-Host ' MARKET-OPEN 2026-12-13 - MULTI-ROUND WARMING READ'
@@ -82,15 +127,16 @@ Write-Host '====================================================================
 Push-Location $IrrRoot
 try {
   $branch = (& git rev-parse --abbrev-ref HEAD 2>$null | Out-String).Trim()
-  $porcelain = (& git status --porcelain 2>$null | Out-String).Trim()
+  $tree = Get-TrackedDirty -RepoRoot $IrrRoot
   $head = (& git rev-parse HEAD 2>$null | Out-String).Trim()
 }
 finally { Pop-Location }
 
 if ($branch -ne 'main') { Write-Host "REFUSING: branch '$branch', not main. Nothing spent."; exit 1 }
-if (-not [string]::IsNullOrEmpty($porcelain)) {
-  Write-Host 'REFUSING: dirty tree. Nothing spent.'; Write-Host $porcelain; exit 1
+if (-not (@($tree.Dirty).Count -eq 0)) {
+  Write-Host 'REFUSING: TRACKED files modified. Nothing spent.'; Write-Host $tree.Dirty; exit 1
 }
+Write-Host (" Untracked: {0}" -f (Format-UntrackedNote $tree.Untracked))
 Write-Host " Tree: main @ $head (clean)"
 
 $frontend = Join-Path $IrrRoot 'frontend'
