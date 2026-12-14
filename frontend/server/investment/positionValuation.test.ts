@@ -323,6 +323,94 @@ describe('W13 — aggregation never fabricates a zero or a mixed-currency total'
     expect(totals.observedTotalIsPartial).toBe(true);
   });
 
+  it('D3/DUV-6: publishes the observed share BESIDE the stored percentage on every row', async () => {
+    // The pair W12/D3 requires. Before this, the report carried only the stored weighting, so
+    // "both weightings published side by side" could not be confirmed from the report at all.
+    const r = readers({
+      readQuote: async (scope): Promise<RevisionQuoteReadOutcome> => ({
+        ok: true,
+        view: { ...quote(scope.securityId === SECURITY ? 250.5 : 100), securityId: scope.securityId },
+      }),
+    });
+    const positions = [
+      position({ rowId: 'a', storedWeightPercentage: 30 }), // observed 2505
+      position({ rowId: 'b', securityId: OTHER_SECURITY, storedMarketValue: 1600, storedWeightPercentage: 50 }), // observed 1000
+      position({ rowId: 'c', securityId: null, storedMarketValue: 800, storedWeightPercentage: 20 }),
+    ];
+    const outcome = await measurePositionValuation(CAPTURE, positions, r);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+
+    const byId = new Map(outcome.report.positions.map((p) => [p.rowId, p]));
+    // Subtotal is the sum over VALUED rows only: 2505 + 1000 = 3505.
+    expect(outcome.report.totals.observedValuedSubtotal).toBe(3505);
+    expect(byId.get('a')!.observedShareOfValuedPct).toBeCloseTo((2505 / 3505) * 100, 2);
+    expect(byId.get('b')!.observedShareOfValuedPct).toBeCloseTo((1000 / 3505) * 100, 2);
+
+    // Both weightings readable on the same row, neither replacing the other (DUV-6).
+    expect(byId.get('a')!.storedWeightPercentage).toBe(30);
+    expect(byId.get('a')!.observedShareOfValuedPct).not.toBeNull();
+
+    // An unvalued row has no observed share, and says why - never zero, never absent.
+    expect(byId.get('c')!.observedShareOfValuedPct).toBeNull();
+    expect(byId.get('c')!.observedShareSuppressionReason).toBe('NOT_VALUED');
+  });
+
+  it('D3/DUV-6: suppresses the observed share for EVERY row when currencies are mixed', async () => {
+    const r = readers({
+      readQuote: async (scope): Promise<RevisionQuoteReadOutcome> => ({
+        ok: true,
+        // Currency is a parameter of the quote helper, not a field to patch on afterwards -
+        // patching a non-existent key silently left both rows in INR and the mixed-currency
+        // case never occurred.
+        view: {
+          ...quote(100, scope.securityId === SECURITY ? 'INR' : 'USD'),
+          securityId: scope.securityId,
+        },
+      }),
+    });
+    const positions = [
+      position({ rowId: 'a' }),
+      position({ rowId: 'b', securityId: OTHER_SECURITY }),
+    ];
+    const outcome = await measurePositionValuation(CAPTURE, positions, r);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    expect(outcome.report.totals.mixedCurrencies).toBe(true);
+    expect(outcome.report.totals.observedValuedSubtotal).toBeNull();
+    for (const p of outcome.report.positions) {
+      expect(p.observedShareOfValuedPct).toBeNull();
+      if (p.status === 'VALUED') {
+        expect(p.observedShareSuppressionReason).toBe('MIXED_CURRENCIES');
+      }
+    }
+  });
+
+  it('D2/DUV-13: published shares are 2 dp and are NOT adjusted to force 100%', async () => {
+    // Three equal holdings give 33.33 each: 99.99, not 100. The residual stays visible at
+    // displayed precision rather than being absorbed into a row.
+    const r = readers({
+      readQuote: async (scope): Promise<RevisionQuoteReadOutcome> => ({
+        ok: true,
+        view: { ...quote(100), securityId: scope.securityId },
+      }),
+    });
+    const positions = [
+      position({ rowId: 'a', quantity: 1 }),
+      position({ rowId: 'b', securityId: OTHER_SECURITY, quantity: 1 }),
+      position({ rowId: 'c', securityId: 'ISIN:INE999Z01010:EQ', quantity: 1 }),
+    ];
+    const outcome = await measurePositionValuation(CAPTURE, positions, r);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+    const shares = outcome.report.positions.map((p) => p.observedShareOfValuedPct);
+    for (const share of shares) expect(share).toBe(33.33);
+    const sum = shares.reduce<number>((acc, v) => acc + (v ?? 0), 0);
+    expect(sum).toBeCloseTo(99.99, 2);
+    // Explicitly NOT 100: no artificial adjustment.
+    expect(Math.abs(sum - 100)).toBeGreaterThan(0);
+  });
+
   it('reports null (unknown) totals — never zero — when nothing is valued', async () => {
     const r = readers({ readFreshness: async () => ({ ok: true, status: freshness('UNKNOWN', false) }) });
     const outcome = await measurePositionValuation(CAPTURE, [position()], r);
