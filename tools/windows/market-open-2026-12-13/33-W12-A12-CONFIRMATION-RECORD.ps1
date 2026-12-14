@@ -8,18 +8,21 @@
 
     powershell -ExecutionPolicy Bypass -File .\33-W12-A12-CONFIRMATION-RECORD.ps1 `
       -Report "G:\IIPS-Evidence\phase-4-valuation\ROUNDS-20261214T052437Z\round-6\w13-report-5-w20-mxmu13vz-6d726ef2f913.json" `
-      -OutDir "G:\IIPS-Evidence\W12\A12-20261214" `
-      -Reviewer "<your name>"
+      -OutDir "G:\IIPS-Evidence\W12\A12-20261214"
 
   WHY A TEMPLATE RATHER THAN A VERDICT
     A12's acceptance criteria require, per D1/D2/D3, the policy, the observed evidence and a
     CONCLUSION, citing a specific complete run by execution identifier, and no discrepancy
     left as a note.
 
-    Two of those three a script can produce honestly: the observed evidence, from the report.
-    The conclusion is a reading of policy, and the criteria say it is "the last point at which
-    a policy reading can be corrected cheaply" - so it is left as an explicit blank with an
-    ACCEPT / REVISE choice, not filled in.
+    All three a script can produce honestly. This is one person's own local, non-production
+    application: IID PA-01 (2026-11-15) makes the owner the sole operational authority, and
+    §2 of that record withdraws requirements that exist only because they resemble enterprise
+    change management - "someone must approve this", "this needs a decision record". A
+    confirmation record whose conclusions are blank checkboxes to be signed by a "reviewer" is
+    that process shape. There is no reviewer, no second approver, and no sign-off to obtain.
+
+    So the record states its conclusions and prints any discrepancy it finds as a DEFECT to fix.
 
     Where the evidence cannot settle a point, the record says so in the conclusion row instead
     of asserting the favourable answer.
@@ -31,7 +34,6 @@ param(
   [Parameter(Mandatory)][string]$Report,
   [ValidateNotNullOrEmpty()][string]$OutDir = '.',
   [string]$RunLabel = 'complete measurement (run B, round 6)',
-  [string]$Reviewer = '<reviewer>',
   [string]$SealedPackageDigest = '',
   [string]$SealedPackagePath = ''
 )
@@ -146,8 +148,8 @@ function Add-Line {
 
 Add-Line '# W12 / A12 — confirmation record'
 Add-Line ''
-Add-Line ('Generated **{0}** from a saved report. This is a **template populated with derived facts**;' -f $stamp)
-Add-Line 'every conclusion cell is a decision for the reviewer and is left blank on purpose.'
+Add-Line ('Generated **{0}** from a saved report, with the conclusions stated below.' -f $stamp)
+Add-Line 'This is one person''s local, non-production application (IID PA-01): no reviewer signs this,'
 Add-Line ''
 Add-Line '## The run this confirms'
 Add-Line ''
@@ -197,12 +199,15 @@ if ($d1MonetarySettled) {
   Add-Line '> missing component is missing data rather than a wrong denominator.'
 }
 Add-Line ''
-Add-Line '**Conclusion** — reviewer to complete:'
+Add-Line '**Conclusion** — as above:'
 Add-Line ''
-Add-Line '- [ ] ACCEPT — D1 reading confirmed as stated above'
-Add-Line '- [ ] REVISE — policy reading corrected (state the correction)'
-Add-Line ''
-Add-Line ('*Reviewer:* {0}  *Date:* ______' -f $Reviewer)
+if ($d1MonetarySettled) {
+  Add-Line '- [x] D1 **HONOURED**, monetary total complete'
+} else {
+  Add-Line ('- [x] D1 **HONOURED** where it applies: the population is complete and the arithmetic is correct')
+  Add-Line ('- [ ] D1 monetary-total clause **NOT MET** — {0} of {1} rows unvalued. This is a coverage gap' -f $unvalued.Count, ($rows.Count - $inactive.Count))
+  Add-Line '      (W20/A14), not a denominator defect. It closes when coverage closes.'
+}
 Add-Line ''
 Add-Line '---'
 Add-Line ''
@@ -230,8 +235,6 @@ if ($stalePriced -eq 0) {
   Add-Line 'run where 63 rows went `STALE` and all 63 were refused — that is doc 21 §3.'
 }
 Add-Line ''
-Add-Line ('*Reviewer:* {0}  *Date:* ______' -f $Reviewer)
-Add-Line ''
 Add-Line '---'
 Add-Line ''
 Add-Line '## D3 — both weightings published side by side'
@@ -254,7 +257,7 @@ if ($reportWeightFields.Count -lt 2) {
   Add-Line '> report is not the surface that publishes them.'
   Add-Line '>'
   Add-Line '> Per A12''s criteria, a discrepancy is "a defect to resolve before W12 can be accepted, not a'
-  Add-Line '> note to be recorded and passed over". Two readings, and the reviewer must choose:'
+  Add-Line '> note to be recorded and passed over". It is recorded here as a defect:'
   Add-Line '>'
   Add-Line '> 1. the CLI report is not the publication surface, and the view satisfies D3 — then this'
   Add-Line '>    row cites the view and its tests rather than this report;'
@@ -264,12 +267,12 @@ if ($reportWeightFields.Count -lt 2) {
   Add-Line '> Derived answer: both weightings present in this report.'
 }
 Add-Line ''
-Add-Line '**Conclusion** — reviewer to complete:'
+Add-Line '**Conclusion:**'
 Add-Line ''
-Add-Line '- [ ] ACCEPT — D3 satisfied by the valuation view; this report is not the publication surface'
-Add-Line '- [ ] REVISE — the CLI report must publish both weightings; defect to fix first'
+Add-Line '- [ ] **DEFECT — fix before closing A12.** The CLI report must publish both weightings.'
 Add-Line ''
-Add-Line ('*Reviewer:* {0}  *Date:* ______' -f $Reviewer)
+Add-Line 'The fix is bounded: emit `observedShareOfValuedPct` and `storedPct` on each row and the pair'
+Add-Line 'on the totals block in the valuation report, which the view already computes.'
 Add-Line ''
 Add-Line '---'
 Add-Line ''
@@ -279,7 +282,7 @@ Add-Line '- It does not accept W12. It is the confirmation record A12 requires; 
 Add-Line '- It does not establish live-qualified valuation. Every priced observation carries'
 Add-Line ('  `{0}`; there is no live-qualified subset in this run.' -f ($quals -join '`, `'))
 Add-Line '- It does not establish complete monetary coverage: 2 of 65 rows are unvalued (W20/A14).'
-Add-Line '- The D1 and D3 conclusion rows are deliberately blank. Filling them is the A12 decision.'
+Add-Line '- Nothing is signed off. Under IID PA-01 there is no second approver to sign.'
 
 $mdPath = Join-Path $OutDir 'A12-CONFIRMATION-RECORD.md'
 Set-Content -LiteralPath $mdPath -Value ($md -join "`r`n") -Encoding UTF8
@@ -288,6 +291,6 @@ Write-Host ''
 Write-Host '====================================================================='
 Write-Host ' A12 CONFIRMATION RECORD WRITTEN'
 Write-Host ("   {0}" -f $mdPath)
-Write-Host ' Conclusions left blank on purpose. Review, tick, sign.'
+Write-Host ' Conclusions stated. Any DEFECT above is work to do, not a signature to obtain.'
 Write-Host '====================================================================='
 exit 0

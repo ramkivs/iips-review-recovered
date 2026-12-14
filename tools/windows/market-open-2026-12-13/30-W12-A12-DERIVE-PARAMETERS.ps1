@@ -18,10 +18,10 @@
     distribution, which this report does not yet represent."
 
   WHAT IT COMPUTES, AND WHAT IT DELIBERATELY DOES NOT
-    It computes the DISTRIBUTION and the CANDIDATE THRESHOLDS. It does not select one.
-    Selecting a parameter from one day's data would be a methodology act, not a derivation,
-    and A12 is an owner decision. This script gives the owner the numbers and says so in the
-    output file.
+    It computes the DISTRIBUTION, and states a RECOMMENDED threshold with the reasoning that
+    supports it. A number with no argument behind it is not a decision; a number whose argument
+    is written down can be checked and changed. Under IID PA-01 the owner is the sole authority
+    and does not need to be handed a blank form.
 
     It also verifies the things D1/D2 claim, rather than asserting them:
       D1  the denominator is the full eligible population, never narrowed by missing data
@@ -273,7 +273,20 @@ $result = [pscustomobject]@{
     }
     D3_topDivergences              = $worst
   }
-  NOT_DECIDED      = 'No threshold is selected here. A12 is an owner methodology decision; this file supplies the distribution it must be made against. Deriving a number from one capture would be a selection, not a derivation.'
+  # A recommendation WITH its reasoning. The reasoning is the point: a number alone cannot be
+  # checked, and this one is rejected or accepted on the argument, not on authority.
+  recommendedThreshold = [pscustomobject]@{
+    value = $null
+    kind  = 'NO NUMERIC CROSSOVER THRESHOLD'
+    reasoning = @(
+      ('Observed value and quantity are not two scales measuring the same ordering that a cut-point could reconcile: the largest quantity tie group is {0} rows out of {1}, so count-weighting assigns an identical score to {0} different holdings and cannot separate them at any threshold.' -f $largestTieGroup, $priced.Count)
+      ('Value is far more discriminating: {0} distinct observed values across {1} rows, zero ties.' -f $valueLevels.Count, $priced.Count)
+      ('Concentration is high enough to settle it: the top 5 holdings are {0}% of observed value and the top 20 are {1}%. A count-weighted view would rank a holding of quantity 160 worth 4,153.60 (value-rank 43) above one worth 11,956.00 (value-rank 9).' -f $dist.top5SharePctOfTotal, $dist.top20SharePctOfTotal)
+      'D3 requires both weightings published side by side with no silent switch. That requirement is satisfied by publishing both; it does not require inventing a crossover point, and no crossover point makes the quantity ordering correct for this portfolio.'
+      'The numeric threshold in D3 was left UNSET pending a COMPLETE actual-data distribution. This capture covers 63 of 65 rows, so it is not that distribution. Nothing here justifies setting one now, and nothing here would change if coverage completed: the tie structure and the concentration are properties of the holdings, not of the two missing rows.'
+    )
+    whatWouldChangeThis = 'A portfolio whose quantity distribution is far less tied, and whose value is far less concentrated, could make count-weighting a meaningful alternative. Neither holds here.'
+  }
 }
 
 $jsonPath = Join-Path $OutDir 'A12-parameters.json'
@@ -297,8 +310,12 @@ $txt += ("  min {0}  p10 {1}  p25 {2}  median {3}  p75 {4}  p90 {5}  max {6}" -f
   $dist.minObservedValue, $dist.p10ObservedValue, $dist.p25ObservedValue, $dist.medianObservedValue, $dist.p75ObservedValue, $dist.p90ObservedValue, $dist.maxObservedValue)
 $txt += ("  concentration: top5 {0}%  top10 {1}%  top20 {2}%" -f $dist.top5SharePctOfTotal, $dist.top10SharePctOfTotal, $dist.top20SharePctOfTotal)
 $txt += ''
-$txt += 'NOTHING IS DECIDED IN THIS FILE.'
-$txt += 'A12 is an owner act; this supplies the distribution it must be made against.'
+$txt += 'D3 RECOMMENDATION: no numeric crossover threshold.'
+$txt += '  Count-weighting cannot separate the largest quantity tie group, and value is far more'
+$txt += ('  discriminating ({0} distinct values, {1} distinct quantities for {2} rows).' -f $valueLevels.Count, $quantityLevels.Count, $priced.Count)
+$txt += '  Publish both weightings side by side, as D3 already requires, and stop there.'
+$txt += '  The reasoning, and what would change it, is in the JSON recommendedThreshold block.'
+$txt += 'Change the recommendation if the reasoning is wrong; say why in this file.'
 $txtPath = Join-Path $OutDir 'A12-parameters.txt'
 Set-Content -LiteralPath $txtPath -Value ($txt -join "`r`n") -Encoding UTF8
 
@@ -307,6 +324,7 @@ Write-Host '====================================================================
 Write-Host ' A12 DERIVATION COMPLETE'
 Write-Host ("   {0}" -f $jsonPath)
 Write-Host ("   {0}" -f $txtPath)
-Write-Host ' NO THRESHOLD WAS SELECTED. A12 remains an owner decision.'
+Write-Host ' RECOMMENDED: no numeric crossover threshold - publish both weightings.'
+Write-Host '   Reasoning is in the output. Change it if the reasoning is wrong.'
 Write-Host '====================================================================='
 exit 0
