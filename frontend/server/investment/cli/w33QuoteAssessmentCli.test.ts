@@ -339,7 +339,8 @@ describe('W-33 quote-backed assessment persistence', () => {
       env: cliEnv,
       priceContext: { ...baseContext, quoteDeps: { ...quoteDepsWithoutTransport, env: {} } },
     });
-    expect(emptyEnv.exitCode).not.toBe(0);
+    expect(emptyEnv.exitCode, JSON.stringify(emptyEnv.summary.failure)).toBe(0);
+    expect(emptyEnv.summary.steps.find((step) => step.step === 'quote')?.detail).toContain('W-29 UNAVAILABLE');
     expect(fetchCalls).toBe(afterFallbackCalls);
 
     // An explicitly supplied transport still wins even when the quote env is empty.
