@@ -404,7 +404,7 @@ describe('the view offers no decision affordance', () => {
 
     // Open the read-only selector; its two version buttons are the only buttons the timeline adds none of.
     await userEvent.click(screen.getByText('Show stored versions and select a version'));
-    const buttons = screen.getAllByRole('button');
+    const buttons = [...container.querySelectorAll('button')];
     expect(buttons.map((button) => button.textContent)).toEqual(['v1', 'v2']);
     expect(container.querySelectorAll('input, select, textarea, form')).toHaveLength(0);
     const text = (container.textContent ?? '').toLowerCase();

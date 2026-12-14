@@ -316,7 +316,9 @@ describe('the only controls are read selectors', () => {
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     expect(container.querySelectorAll('input, select, textarea, form, [contenteditable="true"]')).toHaveLength(0);
     await userEvent.click(screen.getByText('Show stored versions and select a version'));
-    for (const button of screen.getAllByRole('button')) {
+    const buttons = [...container.querySelectorAll('button')];
+    expect(buttons).toHaveLength(2);
+    for (const button of buttons) {
       expect(button.textContent).toMatch(/^v\d+$/);
     }
   });
