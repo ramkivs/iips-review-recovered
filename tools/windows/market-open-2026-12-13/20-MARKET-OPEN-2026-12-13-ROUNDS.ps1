@@ -321,11 +321,24 @@ for ($round = 1; $round -le $Rounds; $round++) {
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 
   if (-not $summaryFile) {
-    # exit 2 with nothing written = precondition failure (owner binding / IPC). Nothing was spent.
+    # exit 2 with nothing written = a precondition failed. Nothing was spent - but SAY WHY.
+    # The first version of this stopped with a bare exit code, which at market open is the least
+    # useful possible message: it forces a guessing round-trip. The runner writes its reason to
+    # stderr; echo it, and point at the file that holds the full text.
     $stopReason = "round $round produced no measurement (runner exit $runnerExit) - nothing was spent"
     Write-Host ''
     Write-Host " STOP: $stopReason"
     Write-Host ' A precondition failed. This round is NOT evidence and NOT a W20 result.'
+    Write-Host ''
+    Write-Host ' --- runner output (verbatim) ---'
+    if ([string]::IsNullOrWhiteSpace($runnerOut)) {
+      Write-Host ' (the runner produced NO output at all - that itself is the finding)'
+    }
+    else {
+      Write-Host $runnerOut.Trim()
+    }
+    Write-Host ' --- end runner output ---'
+    Write-Host (" Full text: {0}" -f (Join-Path $roundDir 'runner-output.txt'))
     break
   }
 
@@ -438,16 +451,32 @@ if ($best) {
 }
 [void]$note.Add('')
 [void]$note.Add('QUALIFIERS (state these verbatim when filing)')
-[void]$note.Add('- Portfolio state was not mutated; market data WAS consumed.')
+if ($cumulativeDispatches -gt 0) {
+  [void]$note.Add('- Portfolio state was not mutated; market data WAS consumed.')
+}
+else {
+  # A note that says market data was consumed when nothing was dispatched is simply false, and a
+  # false qualifier is worse than a missing one - it misdescribes the spend state to whoever reads
+  # the filed note afterwards.
+  [void]$note.Add('- Portfolio state was not mutated; NO market data was consumed (0 quote dispatches).')
+}
 [void]$note.Add('- A read is NOT acceptance evidence (DUV-9).')
 [void]$note.Add('- theta-M is a policy value; changing it later via replay spends nothing.')
 [void]$note.Add('- If the gate is BLOCKED on coverage, the run did not reach unknownInE === 0.')
 [void]$note.Add('- BLOCKED on coverage never yields a partial ratio - the ratio is 1.0 by construction')
 [void]$note.Add('  when the denominator exists, and absent otherwise.')
 [void]$note.Add('')
-[void]$note.Add('NEXT (free, no spend)')
-[void]$note.Add('  cd ' + $frontend)
-[void]$note.Add('  npx tsx server\investment\cli\w20-gate.ts replay --report "' + (Join-Path $pkgDir 'best-report.json') + '" --thetaM <value>')
+if ($best -and $best.reportPath -ne '' -and (Test-Path (Join-Path $pkgDir 'best-report.json'))) {
+  [void]$note.Add('NEXT (free, no spend)')
+  [void]$note.Add('  cd ' + $frontend)
+  [void]$note.Add('  npx tsx server\investment\cli\w20-gate.ts replay --report "' + (Join-Path $pkgDir 'best-report.json') + '" --thetaM <value>')
+}
+else {
+  # Printing a replay command for a file that does not exist sends the operator to a dead end.
+  [void]$note.Add('NEXT')
+  [void]$note.Add('  No report was produced, so there is nothing to replay. Fix the precondition above and re-run.')
+  [void]$note.Add('  Nothing was spent, so a re-run costs nothing extra.')
+}
 $noteText = $note -join "`r`n"
 Set-Content -Path (Join-Path $pkgDir 'RUN-NOTE.md') -Value $noteText -Encoding UTF8
 
