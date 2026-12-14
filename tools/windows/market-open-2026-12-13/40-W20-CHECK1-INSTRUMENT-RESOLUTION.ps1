@@ -114,39 +114,92 @@ foreach ($t in $targets) {
 
   $status = $null; $raw = ''; $err = $null
   $sw = [System.Diagnostics.Stopwatch]::StartNew()
+  # THE BODY ON A FAILURE IS THE EVIDENCE, AND THE FIRST VERSION THREW IT AWAY.
+  #
+  # It used $_.Exception.Response.GetResponseStream(). That method exists on .NET Framework
+  # (Windows PowerShell 5.1) and does NOT exist on HttpResponseMessage, which is what PowerShell 7
+  # hands back. The call threw, a bare `catch { $raw = '' }` swallowed it, and every 4xx/5xx body
+  # was silently discarded. That is why the operator's run showed code=NO_RESPONSE on a 502 that
+  # certainly had an envelope in it.
+  #
+  # -SkipHttpErrorCheck returns the body on 4xx/5xx as a normal response (PS 7+). The PS 5.1 path
+  # reads $_.ErrorDetails.Message, which carries the body there. Both are tolerated.
+  $psMajor = $PSVersionTable.PSVersion.Major
   try {
-    $resp = Invoke-WebRequest -Uri "$ApiBaseUrl/api/dhan/quotes" -Method Post `
-      -ContentType 'application/json' -Body $body -TimeoutSec $TimeoutSeconds `
-      -ErrorAction Stop -UseBasicParsing
-    $status = [int]$resp.StatusCode
-    $raw = $resp.Content
+    if ($psMajor -ge 7) {
+      $resp = Invoke-WebRequest -Uri "$ApiBaseUrl/api/dhan/quotes" -Method Post `
+        -ContentType 'application/json' -Body $body -TimeoutSec $TimeoutSeconds `
+        -SkipHttpErrorCheck -ErrorAction Stop
+      $status = [int]$resp.StatusCode
+      $raw = [string]$resp.Content
+    } else {
+      $resp = Invoke-WebRequest -Uri "$ApiBaseUrl/api/dhan/quotes" -Method Post `
+        -ContentType 'application/json' -Body $body -TimeoutSec $TimeoutSeconds `
+        -ErrorAction Stop -UseBasicParsing
+      $status = [int]$resp.StatusCode
+      $raw = [string]$resp.Content
+    }
   } catch {
     $err = $_.Exception.Message
     if ($_.Exception.Response) {
-      $status = [int]$_.Exception.Response.StatusCode
+      try { $status = [int]$_.Exception.Response.StatusCode } catch { $status = $null }
+    }
+    # PS 5.1 carries the failure body here; PS 7 usually does not reach this block at all
+    # because of -SkipHttpErrorCheck.
+    try {
+      if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $raw = [string]$_.ErrorDetails.Message }
+    } catch { }
+    if (-not $raw) {
+      # Last attempt for PS 7: response content is readable through Content.ReadAsStringAsync.
       try {
-        $reader = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream())
-        $raw = $reader.ReadToEnd(); $reader.Close()
-      } catch { $raw = '' }
+        if ($_.Exception.Response -and $_.Exception.Response.Content) {
+          $raw = $_.Exception.Response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+        }
+      } catch { }
     }
   }
   $sw.Stop()
 
-  # Pull a code out of the envelope without assuming one shape.
-  $code = $null; $message = $null
+  # Decode the envelope. The code is IPD's, and identityFailure separates "could not map this
+  # company" from "the provider did not serve the data" - a distinction the route documents and
+  # that a bare status code loses.
+  $code = $null; $message = $null; $identityFailure = $null; $connectionAttempted = $null
+  $bodyWasAvailable = [bool]$raw
   if ($raw) {
     try {
       $j = $raw | ConvertFrom-Json
-      if ($j.error) { $code = $j.error.code; $message = $j.error.message }
-      elseif ($j.data) { $code = 'QUOTE_RETURNED' }
+      if ($j.error) {
+        $code = $j.error.code
+        $message = $j.error.message
+        if ($null -ne $j.error.identityFailure) { $identityFailure = [bool]$j.error.identityFailure }
+        if ($null -ne $j.error.connectionAttempted) { $connectionAttempted = [bool]$j.error.connectionAttempted }
+      } elseif ($j.data) { $code = 'QUOTE_RETURNED' }
+      else { $code = 'UNRECOGNISED_ENVELOPE' }
     } catch { $code = 'UNPARSEABLE_RESPONSE' }
+  } else {
+    # No body. Derive from status alone and SAY the code is inferred rather than read.
+    $code = switch ($status) {
+      200 { 'QUOTE_RETURNED' }
+      400 { 'MALFORMED_REQUEST' }
+      401 { 'UNAUTHENTICATED' }
+      403 { 'FORBIDDEN' }
+      404 { 'NOT_FOUND' }
+      429 { 'RATE_LIMITED' }
+      502 { 'GATEWAY_502_BODY_NOT_CAPTURED' }
+      503 { 'TRANSPORT_NOT_CONFIGURED' }
+      504 { 'TIMEOUT' }
+      default { if ($null -eq $status) { 'NO_RESPONSE' } else { "HTTP_$status" } }
+    }
+    $code = "$code (INFERRED FROM STATUS - body not captured)"
   }
-  if (-not $code -and $err) { $code = 'NO_RESPONSE' }
 
   $results += [pscustomobject]@{
     rowId = $t.rowId; symbol = $t.symbol; companyId = $t.companyId
     securityId = $t.securityId; exchangeSegment = $t.exchangeSegment
     httpStatus = $status; code = $code; message = $message
+    identityFailure = $identityFailure; connectionAttempted = $connectionAttempted
+    bodyWasAvailable = $bodyWasAvailable
+    rawBody = $raw
     transportError = $err; elapsedMs = $sw.ElapsedMilliseconds
   }
 
@@ -161,19 +214,37 @@ foreach ($t in $targets) {
 
 # ---- verdict, with the two things this cannot conclude --------------------------------
 $bothServed = @($results | Where-Object { $_.code -eq 'QUOTE_RETURNED' }).Count -eq 2
-$anyMapping = @($results | Where-Object { $_.code -match 'UNRESOLVED_INSTRUMENT|MALFORMED_INSTRUMENT_MAPPING|CONFLICTING' }).Count -gt 0
-$anyRate = @($results | Where-Object { $_.code -eq 'RATE_LIMITED' }).Count -gt 0
-$anyNoQuote = @($results | Where-Object { $_.code -eq 'INSTRUMENT_NOT_IN_RESPONSE' }).Count -gt 0
-$transportDown = @($results | Where-Object { $_.code -eq 'NO_RESPONSE' }).Count -gt 0
+$anyMapping = @($results | Where-Object { $_.identityFailure -eq $true }).Count -gt 0
+$anyRate = @($results | Where-Object { $_.code -match '^RATE_LIMITED' -or $_.httpStatus -eq 429 }).Count -gt 0
+$anyNoQuote = @($results | Where-Object { $_.code -match 'INSTRUMENT_NOT_IN_RESPONSE' }).Count -gt 0
+$gateway502 = @($results | Where-Object { $_.httpStatus -eq 502 }).Count -gt 0
+
+# "NO_RESPONSE" means the HTTP call itself failed - no status at all. A 502 is NOT that: the API
+# answered, the gateway in front of IPD did not. The first version treated any uncaptured code as
+# NO_RESPONSE and told the operator "the API or IPD daemon is not answering" about a service that
+# had just answered with a 502. That is a false statement about the system, and it buried the one
+# code that mattered.
+$noHttpAtAll = @($results | Where-Object { $null -eq $_.httpStatus }).Count -gt 0
+$transportDown = $noHttpAtAll
 
 Write-Host ''
 Write-Host '====================================================================='
 Write-Host ' VERDICT'
 Write-Host '====================================================================='
 if ($transportDown) {
-  Write-Host ' INCONCLUSIVE - a request got no response at all.'
-  Write-Host ' The API or IPD daemon is not answering. This is not a W20 result; fix the'
-  Write-Host ' connection and re-run. Nothing about the instruments was tested.'
+  Write-Host ' INCONCLUSIVE - at least one request failed before any HTTP status was returned.'
+  Write-Host ' The API process did not answer. This is not a W20 result; check that the API is'
+  Write-Host ' listening and re-run. Nothing about the instruments was tested.'
+} elseif ($gateway502) {
+  Write-Host ' INCONCLUSIVE - the API answered 502, which means IPD or the provider failed behind it.'
+  Write-Host ''
+  Write-Host ' 502 is NOT "no connection": the API responded. It is the route''s default mapping'
+  Write-Host ' for an IPD failure that is not one of its named codes (mapIpdFailureToHttpStatus).'
+  Write-Host ' The body carries IPD''s own code and an identityFailure flag; read the per-row code'
+  Write-Host ' above to tell "could not map the company" from "provider did not serve data".'
+  Write-Host ''
+  Write-Host ' If every row is 429 as well, the provider budget is exhausted. Wait for the reset'
+  Write-Host ' and re-run; a 429 tests nothing about these instruments.'
 } elseif ($bothServed) {
   Write-Host ' IPD RESOLVED BOTH AND RETURNED A QUOTE FOR EACH.'
   Write-Host ''
