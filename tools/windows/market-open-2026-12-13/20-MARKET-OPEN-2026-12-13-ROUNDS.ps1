@@ -78,6 +78,9 @@ param(
   # so they must exist in THIS process - a healthy API does not imply they exist in a shell.
   [string]$IpcEndpoint = '\\.\pipe\iips-user-portfolio-v1',
   [switch]$SkipOwnerBindingResolution,
+  # Consecutive zero-gain rounds before stopping. 2 means: one round of no progress is tolerated
+  # (could be a transient refusal mix), two is treated as saturation.
+  [ValidateRange(1, 10)][int]$SaturationRounds = 2,
   [string]$Operator = $env:USERNAME
 )
 
@@ -358,6 +361,7 @@ $best = $null
 $lastDispatches = $null
 $prevValued = $null
 $prevGain = $null
+$zeroGainRounds = 0
 
 for ($round = 1; $round -le $Rounds; $round++) {
 
@@ -477,6 +481,30 @@ for ($round = 1; $round -le $Rounds; $round++) {
   }
   [void]$history.Add($roundRecord)
 
+  # WHICH holdings refuse, and why. Without this the run note says "2 unvalued" and nothing more,
+  # which is not enough to decide whether a retry could ever work. The codes come from the report
+  # the runner already persisted - no extra call.
+  if ($reportFile) {
+    try {
+      $rep = Get-Content $reportFile.FullName -Raw | ConvertFrom-Json
+      $stuck = @($rep.positions | Where-Object {
+        $_.status -ne 'VALUED' -and $_.status -ne 'POSITION_INACTIVE'
+      } | ForEach-Object {
+        $code = ''
+        if ($_.unavailable -and $_.unavailable.code) { $code = $_.unavailable.code }
+        elseif ($_.failureCode) { $code = $_.failureCode }
+        if ([string]::IsNullOrEmpty($code)) { $code = $_.status }
+        $code
+      })
+      if ($stuck.Count -gt 0) {
+        $stuck | Group-Object | ForEach-Object {
+          Write-Host ("  unvalued: {0} x {1}" -f $_.Count, $_.Name)
+        }
+      }
+    }
+    catch { }
+  }
+
   # Keep the round that valued the most holdings; ties go to the earlier (cheaper) round.
   if ($null -eq $best -or $valued -gt $best.valued) { $best = $roundRecord }
 
@@ -508,13 +536,34 @@ for ($round = 1; $round -le $Rounds; $round++) {
   if ($null -ne $prevValued -and $positions -gt 0) {
     $gain = $valued - $prevValued
     Write-Host ("  valued gain this round: {0}{1}" -f $(if ($gain -ge 0) { '+' } else { '' }), $gain)
-    if ($round -ge 3 -and $null -ne $prevGain -and $gain -gt 0 -and $prevGain -gt 0) {
-      if ($gain -lt $prevGain) {
-        Write-Host ("  OBSERVATION: gain is shrinking ({0} then {1}) - each round buys less than the last." -f $prevGain, $gain)
-        Write-Host '  More rounds will converge BELOW full coverage. Keep going only if low-60s is useful.'
+    # SATURATION IS THE STOP SIGNAL, and it was missing.
+    #
+    # The previous version only compared gains when BOTH were positive (`$gain -gt 0`), so a gain
+    # of exactly 0 - the thing that actually happened on rounds 7 and 8 at 63/65 - produced no
+    # observation at all. The run continued to the full round budget, spending 65 dispatches per
+    # round for nothing, which is the opposite of what this diagnostic exists to prevent.
+    #
+    # Zero gain on consecutive rounds means round N+1 attempts the same identities in the same
+    # conditions and gets the same answer. Continuing is pure cost.
+    if ($gain -eq 0) {
+      $zeroGainRounds += 1
+      Write-Host ("  OBSERVATION: no new holdings valued this round ({0} in a row at {1}/{2})." -f $zeroGainRounds, $valued, $positions)
+      if ($zeroGainRounds -ge $SaturationRounds) {
+        $stopReason = ("saturated: {0} consecutive rounds valued nothing new ({1}/{2} holdings); further rounds retry the same identities in the same conditions" -f $zeroGainRounds, $valued, $positions)
+        Write-Host ''
+        Write-Host " STOP: $stopReason"
+        break
       }
-      elseif ($gain -gt $prevGain) {
-        Write-Host ("  OBSERVATION: gain is growing ({0} then {1}) - warming is still paying off; keep going." -f $prevGain, $gain)
+    }
+    else {
+      $zeroGainRounds = 0
+      if ($round -ge 3 -and $null -ne $prevGain -and $prevGain -gt 0) {
+        if ($gain -lt $prevGain) {
+          Write-Host ("  OBSERVATION: gain is shrinking ({0} then {1}) - each round buys less than the last." -f $prevGain, $gain)
+        }
+        elseif ($gain -gt $prevGain) {
+          Write-Host ("  OBSERVATION: gain is growing ({0} then {1}) - warming is still paying off." -f $prevGain, $gain)
+        }
       }
     }
     $prevGain = $gain
