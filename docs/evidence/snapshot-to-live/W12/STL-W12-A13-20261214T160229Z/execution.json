@@ -1,0 +1,9 @@
+{
+  "executionId": "STL-W12-A13-20261214T160229Z",
+  "seq": "A13",
+  "workstream": "W12",
+  "objective": "Publish the W12 evidence package (A13): the accepted 63/65 valuation run with its gate output, the A12 confirmation record, the methodology and current-state records and the synthetic-vector test evidence, sealed and hashed.",
+  "startedAtUtc": "2026-12-14T16:02:51.288Z",
+  "irrCommit": null,
+  "irrDirty": null
+}

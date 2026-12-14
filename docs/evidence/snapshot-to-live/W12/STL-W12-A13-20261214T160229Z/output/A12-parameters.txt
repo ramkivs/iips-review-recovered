@@ -1,0 +1,22 @@
+﻿W12 / A12 - ACTUAL-DATA PARAMETER DERIVATION
+
+Generated (UTC): 20261214T083036Z
+Source report:   G:\IIPS-Evidence\phase-4-valuation\ROUNDS-20261214T052437Z\round-6\w13-report-5-w20-mxmu13vz-6d726ef2f913.json
+Objective:       value-weighting vs count-weighting
+
+DECISION CHECKS
+  D1 denominator = full eligible population : HONOURED
+  D2 no stale concession (0 stale priced)   : HONOURED
+  D3 both weightings published side by side : see report/UI (stored + observed share)
+
+DISTRIBUTION (observed value per priced row)
+  rows 63   total 600098.37
+  min 761.3  p10 2082.72  p25 3335.5  median 6490  p75 9698.7  p90 12235.02  max 152592
+  concentration: top5 40.9939%  top10 51.3188%  top20 67.8569%
+
+D3 RECOMMENDATION: no numeric crossover threshold.
+  Count-weighting cannot separate the largest quantity tie group, and value is far more
+  discriminating (63 distinct values, 26 distinct quantities for 63 rows).
+  Publish both weightings side by side, as D3 already requires, and stop there.
+  The reasoning, and what would change it, is in the JSON recommendedThreshold block.
+Change the recommendation if the reasoning is wrong; say why in this file.

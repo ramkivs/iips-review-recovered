@@ -1,0 +1,157 @@
+﻿{
+    "procedure":  "w12-a12-derive-parameters",
+    "generatedAtUtc":  "20261214T083036Z",
+    "sourceReport":  "G:\\IIPS-Evidence\\phase-4-valuation\\ROUNDS-20261214T052437Z\\round-6\\w13-report-5-w20-mxmu13vz-6d726ef2f913.json",
+    "objective":  "value-weighting vs count-weighting",
+    "spendsNothing":  true,
+    "capture":  {
+                    "portfolioId":  "DHAN_PORTFOLIO",
+                    "revision":  5,
+                    "provenanceDigest":  "b381ad2ac919e4fe737e34da8649f18321397d3b01abc228fd281bc43d2a210c",
+                    "capturedAt":  "2026-12-03T10:53:25.230Z"
+                },
+    "evaluatedAt":  "2026-12-14T05:28:46.429Z",
+    "population":  {
+                       "positions":  65,
+                       "eligible":  65,
+                       "valued":  63,
+                       "unvalued":  2,
+                       "inactive":  0,
+                       "identityUnresolved":  0,
+                       "observedTotalIsPartial":  true
+                   },
+    "decisionChecks":  {
+                           "D1_denominator_full_population":  {
+                                                                  "honoured":  true,
+                                                                  "eligibleCount":  65,
+                                                                  "clause2_unvaluedRetainedWithNullExposure":  {
+                                                                                                                   "honoured":  true,
+                                                                                                                   "unvaluedRows":  2,
+                                                                                                                   "nonNullExposure":  0
+                                                                                                               }
+                                                              },
+                           "D2_no_stale_concession":  {
+                                                          "honoured":  true,
+                                                          "stalePriced":  0,
+                                                          "verdicts":  [
+                                                                           "GOOD"
+                                                                       ]
+                                                      },
+                           "D3_distribution":  {
+                                                   "valuedRows":  63,
+                                                   "observedTotal":  600098.37,
+                                                   "minObservedValue":  761.3,
+                                                   "p10ObservedValue":  2082.72,
+                                                   "p25ObservedValue":  3335.5,
+                                                   "medianObservedValue":  6490,
+                                                   "p75ObservedValue":  9698.7,
+                                                   "p90ObservedValue":  12235.02,
+                                                   "maxObservedValue":  152592,
+                                                   "meanObservedValue":  9525.37,
+                                                   "top5SharePctOfTotal":  40.993899999999996,
+                                                   "top10SharePctOfTotal":  51.3188,
+                                                   "top20SharePctOfTotal":  67.8569
+                                               },
+                           "D3_tieStructure":  {
+                                                   "quantityLevels":  26,
+                                                   "largestQuantityTieGroup":  12,
+                                                   "observedValueLevels":  63,
+                                                   "pricedRows":  63,
+                                                   "method":  "average ranks within ties"
+                                               },
+                           "D3_topDivergences":  [
+                                                     {
+                                                         "rowId":  "g2:30",
+                                                         "rankByValue":  9,
+                                                         "rankByCount":  51.5,
+                                                         "rankDelta":  42.5,
+                                                         "observedValue":  11956,
+                                                         "quantity":  10
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:53",
+                                                         "rankByValue":  10,
+                                                         "rankByCount":  51.5,
+                                                         "rankDelta":  41.5,
+                                                         "observedValue":  11730,
+                                                         "quantity":  10
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:19",
+                                                         "rankByValue":  43,
+                                                         "rankByCount":  3.5,
+                                                         "rankDelta":  39.5,
+                                                         "observedValue":  4153.6,
+                                                         "quantity":  160
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:57",
+                                                         "rankByValue":  55,
+                                                         "rankByCount":  16.5,
+                                                         "rankDelta":  38.5,
+                                                         "observedValue":  2345,
+                                                         "quantity":  70
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:54",
+                                                         "rankByValue":  52,
+                                                         "rankByCount":  16.5,
+                                                         "rankDelta":  35.5,
+                                                         "observedValue":  2855.3,
+                                                         "quantity":  70
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:32",
+                                                         "rankByValue":  59,
+                                                         "rankByCount":  26,
+                                                         "rankDelta":  33,
+                                                         "observedValue":  1879.35,
+                                                         "quantity":  33
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:42",
+                                                         "rankByValue":  56,
+                                                         "rankByCount":  27,
+                                                         "rankDelta":  29,
+                                                         "observedValue":  2185.2,
+                                                         "quantity":  30
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:63",
+                                                         "rankByValue":  5,
+                                                         "rankByCount":  33,
+                                                         "rankDelta":  28,
+                                                         "observedValue":  14451,
+                                                         "quantity":  20
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:17",
+                                                         "rankByValue":  38,
+                                                         "rankByCount":  11,
+                                                         "rankDelta":  27,
+                                                         "observedValue":  4649,
+                                                         "quantity":  100
+                                                     },
+                                                     {
+                                                         "rowId":  "g2:24",
+                                                         "rankByValue":  46,
+                                                         "rankByCount":  20.5,
+                                                         "rankDelta":  25.5,
+                                                         "observedValue":  3676,
+                                                         "quantity":  50
+                                                     }
+                                                 ]
+                       },
+    "recommendedThreshold":  {
+                                 "value":  null,
+                                 "kind":  "NO NUMERIC CROSSOVER THRESHOLD",
+                                 "reasoning":  [
+                                                   "Observed value and quantity are not two scales measuring the same ordering that a cut-point could reconcile: the largest quantity tie group is 12 rows out of 63, so count-weighting assigns an identical score to 12 different holdings and cannot separate them at any threshold.",
+                                                   "Value is far more discriminating: 63 distinct observed values across 63 rows, zero ties.",
+                                                   "Concentration is high enough to settle it: the top 5 holdings are 40.9939% of observed value and the top 20 are 67.8569%. A count-weighted view would rank a holding of quantity 160 worth 4,153.60 (value-rank 43) above one worth 11,956.00 (value-rank 9).",
+                                                   "D3 requires both weightings published side by side with no silent switch. That requirement is satisfied by publishing both; it does not require inventing a crossover point, and no crossover point makes the quantity ordering correct for this portfolio.",
+                                                   "The numeric threshold in D3 was left UNSET pending a COMPLETE actual-data distribution. This capture covers 63 of 65 rows, so it is not that distribution. Nothing here justifies setting one now, and nothing here would change if coverage completed: the tie structure and the concentration are properties of the holdings, not of the two missing rows."
+                                               ],
+                                 "whatWouldChangeThis":  "A portfolio whose quantity distribution is far less tied, and whose value is far less concentrated, could make count-weighting a meaningful alternative. Neither holds here."
+                             }
+}

@@ -1,0 +1,102 @@
+{
+  "executionId": "STL-W12-A13-20261214T160229Z",
+  "workstream": "W12",
+  "objective": "Publish the W12 evidence package (A13): the accepted 63/65 valuation run with its gate output, the A12 confirmation record, the methodology and current-state records and the synthetic-vector test evidence, sealed and hashed.",
+  "result": "NOT_EVALUATED_BY_PUBLISHER",
+  "resultNote": "This publisher grades nothing. A sealed package is not an acceptance, and publication does not itself constitute formal work-item acceptance.",
+  "faceFacts": {
+    "disposition": "LABELLED_PARTIAL",
+    "acceptedRun": "run B, round 6",
+    "positions": 65,
+    "valued": 63,
+    "unvalued": 2,
+    "identityUnresolved": 0,
+    "observedTotalIsPartial": true,
+    "observedMarketValueTotal": 600098.37,
+    "storedActiveMarketValue": 479438.1,
+    "d1Monetary": "NOT_MET",
+    "thetaM": {
+      "status": "ESTABLISHED",
+      "value": 1
+    },
+    "w20Gate": {
+      "result": "BLOCKED",
+      "reasonCodes": [
+        "DENOMINATOR_INDETERMINATE"
+      ]
+    }
+  },
+  "startedAtUtc": "2026-12-14T16:02:51.288Z",
+  "finishedAtUtc": "2026-12-14T16:02:51.288Z",
+  "report": {
+    "file": "w13-report-5-w20-mxmu13vz-6d726ef2f913.json",
+    "sha256": "39ad4390a180ff5dabecd14ff17b414e7171cb08b44bc6a87ee7aba5d1564b4c",
+    "capture": {
+      "portfolioId": "DHAN_PORTFOLIO",
+      "revision": 5,
+      "provenanceDigest": "b381ad2ac919e4fe737e34da8649f18321397d3b01abc228fd281bc43d2a210c",
+      "capturedAt": "2026-12-03T10:53:25.230Z"
+    },
+    "evaluatedAt": "2026-12-14T05:28:46.429Z"
+  },
+  "syntheticVectors": {
+    "suite": "w12ValuationDesignVectors.test.ts",
+    "total": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "report-digest",
+      "ok": true,
+      "detail": "report sha256 equals the operator-supplied digest (39ad4390a180ff5d…)"
+    },
+    {
+      "id": "face-facts-labelled-partial",
+      "ok": true,
+      "detail": "65 positions, 63 valued (all GOOD), 2 unvalued carrying null exposure, identityUnresolved 0, observedTotalIsPartial true"
+    },
+    {
+      "id": "no-dhan-provider-identifier",
+      "ok": true,
+      "detail": "the provider security-id field appears 0 times in the report bytes"
+    },
+    {
+      "id": "gate-is-accepted-run",
+      "ok": true,
+      "detail": "gate capture and valuationInstant equal the report's; result BLOCKED; reasonCodes include DENOMINATOR_INDETERMINATE; thetaM ESTABLISHED 1"
+    },
+    {
+      "id": "gate-fabricates-no-ratio",
+      "ok": true,
+      "detail": "coverageRatioUnrounded and coverageRatioPresentationPct are null — a partial measurement yields no ratio"
+    },
+    {
+      "id": "synthetic-vectors",
+      "ok": true,
+      "detail": "w12ValuationDesignVectors.test.ts 18/18 passed, 0 failed"
+    },
+    {
+      "id": "vector-test-path-normalised",
+      "ok": true,
+      "detail": "absolute suite path normalised to repository-relative; the suite name, counts and statuses are untouched"
+    },
+    {
+      "id": "confirmation-record-present",
+      "ok": true,
+      "detail": "A12 confirmation record carried verbatim; names A12 and cites 63 of 65"
+    },
+    {
+      "id": "local-only-never-read",
+      "ok": true,
+      "detail": "LOCAL-ONLY-DO-NOT-PUBLISH was not read, listed or copied"
+    }
+  ],
+  "failedCheckCount": 0,
+  "caveats": [
+    "A13 publishes a labelled partial: 63 of 65 eligible positions valued. D1 monetary is NOT MET and W20 remains BLOCKED / DENOMINATOR_INDETERMINATE.",
+    "The gate output is a replay over the accepted report (spends nothing); it is not a new measurement.",
+    "The A12 confirmation record and A12 parameters are host files carried verbatim.",
+    "Earlier December evidence is cited by reference in README.md, not copied into this package."
+  ]
+}

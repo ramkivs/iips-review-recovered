@@ -1,0 +1,75 @@
+{
+  "executionId": "STL-W12-A13-20261214T160229Z",
+  "workstream": "W12",
+  "createdAtUtc": "2026-12-14T16:02:51.492Z",
+  "algorithm": "SHA-256",
+  "note": "published W12 A13 evidence package — labelled partial, 63 of 65",
+  "fileCount": 13,
+  "files": [
+    {
+      "path": "checks.json",
+      "bytes": 1496,
+      "sha256": "aa25a68b72e7f182971fd07f8a21cf0bd58749f7db69a089fd8b198132c6760e"
+    },
+    {
+      "path": "docs/34-A12-CLOSED-LABELLED-PARTIAL-2026-12-14.md",
+      "bytes": 6810,
+      "sha256": "50335f3be43ace8959bf096e2be0a43a8ae7e8d4894bee74d9516d308cdb32cb"
+    },
+    {
+      "path": "docs/W12-CURRENT-STATE-2026-12-11.md",
+      "bytes": 18026,
+      "sha256": "94416db32e1ca2fab5c0722c3a138cbc2d0d771970039961ff1ae2c32dcb2ee3"
+    },
+    {
+      "path": "docs/W12-METHODOLOGY-OWNER-DECISION-RECORD-2026-12-08.md",
+      "bytes": 19775,
+      "sha256": "1bcf49043e6262899b6ab9feeaeb1cdacd28c631999a50203c0d3a85e822a93f"
+    },
+    {
+      "path": "execution.json",
+      "bytes": 421,
+      "sha256": "005428bd8d5c11c487aa8765e159aedc6f9892b98f191e2071c916606bf3833b"
+    },
+    {
+      "path": "output/A12-CONFIRMATION-RECORD.md",
+      "bytes": 7018,
+      "sha256": "d776a42351f76b15461dedba1a8bcc301fbec4014db83b1455939e28327f496e"
+    },
+    {
+      "path": "output/A12-parameters.json",
+      "bytes": 12144,
+      "sha256": "7a686d14d2a1f3849bc375b9cb4d14a41ca7b05a90ca15be7963d7c7bd534717"
+    },
+    {
+      "path": "output/A12-parameters.txt",
+      "bytes": 1179,
+      "sha256": "df4b88d883c362f05718e5bb81739468781fd6e250c06ab8441978c6dd003caf"
+    },
+    {
+      "path": "output/w12-synthetic-vectors-vitest.json",
+      "bytes": 8072,
+      "sha256": "01eef32b03a232c24bb7e8ffd61ca72675f8f700aa27c11c67fc231f67f52de4"
+    },
+    {
+      "path": "output/w13-report-5-w20-mxmu13vz-6d726ef2f913.json",
+      "bytes": 58093,
+      "sha256": "39ad4390a180ff5dabecd14ff17b414e7171cb08b44bc6a87ee7aba5d1564b4c"
+    },
+    {
+      "path": "output/w20-gate-replay-mxngodbb.json",
+      "bytes": 54075,
+      "sha256": "1b62f88efc79d69d12ec79b56323dba3e6c323557bac212377c45f1059db1c6a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2641,
+      "sha256": "01faecf9945b69ba21249abc439c0477208e54476161cb02d8e6b0427837f0c7"
+    },
+    {
+      "path": "result.json",
+      "bytes": 3788,
+      "sha256": "7d6aa2b97edc4c7935aa19288cc61721a0805cfc3353ccba1a8375f02d5dc515"
+    }
+  ]
+}

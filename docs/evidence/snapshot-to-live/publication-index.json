@@ -1,6 +1,6 @@
 {
   "publicationType": "STL_EVIDENCE_ONLY",
-  "updatedAtUtc": "2026-12-02T11:34:45.3779599Z",
+  "updatedAtUtc": "2026-12-14T16:02:51.527Z",
   "branch": "evidence/stl-w02-w12-publication",
   "remote": "origin",
   "remoteUrl": "https://github.com/ramkivs/iips-review-recovered.git",
@@ -3952,7 +3952,94 @@
           "sha256": "65774FB09D686EB8EECE52194CA55C9236B212952C3C5323F761B77BB3034A85"
         }
       ]
+    },
+    {
+      "workItem": "W12",
+      "statusAttested": "LABELLED_PARTIAL",
+      "sourceDirectory": "G:\\IIPS-Evidence\\W12\\A13-20261214",
+      "publishedDirectory": "docs\\evidence\\snapshot-to-live\\W12",
+      "fileCount": 15,
+      "excludedDirectoryNames": [
+        "LOCAL-ONLY-DO-NOT-PUBLISH"
+      ],
+      "files": [
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\checks.json",
+          "length": 1496,
+          "sha256": "AA25A68B72E7F182971FD07F8A21CF0BD58749F7DB69A089FD8B198132C6760E"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\docs\\34-A12-CLOSED-LABELLED-PARTIAL-2026-12-14.md",
+          "length": 6810,
+          "sha256": "50335F3BE43ACE8959BF096E2BE0A43A8AE7E8D4894BEE74D9516D308CDB32CB"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\docs\\W12-CURRENT-STATE-2026-12-11.md",
+          "length": 18026,
+          "sha256": "94416DB32E1CA2FAB5C0722C3A138CBC2D0D771970039961FF1AE2C32DCB2EE3"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\docs\\W12-METHODOLOGY-OWNER-DECISION-RECORD-2026-12-08.md",
+          "length": 19775,
+          "sha256": "1BCF49043E6262899B6AB9FEEAEB1CDACD28C631999A50203C0D3A85E822A93F"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\execution.json",
+          "length": 421,
+          "sha256": "005428BD8D5C11C487AA8765E159AEDC6F9892B98F191E2071C916606BF3833B"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\manifest-verify.json",
+          "length": 168,
+          "sha256": "14A326063E3EBD9353ACDF79A56F34BFBA615A5FB7004E3AEFD7F16217892118"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\manifest.json",
+          "length": 2417,
+          "sha256": "986DDE682D07286BF98528E80673B7382C0923057EB54CDD0246EC47618DBECA"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\output\\A12-CONFIRMATION-RECORD.md",
+          "length": 7018,
+          "sha256": "D776A42351F76B15461DEDBA1A8BCC301FBEC4014DB83B1455939E28327F496E"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\output\\A12-parameters.json",
+          "length": 12144,
+          "sha256": "7A686D14D2A1F3849BC375B9CB4D14A41CA7B05A90CA15BE7963D7C7BD534717"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\output\\A12-parameters.txt",
+          "length": 1179,
+          "sha256": "DF4B88D883C362F05718E5BB81739468781FD6E250C06AB8441978C6DD003CAF"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\output\\w12-synthetic-vectors-vitest.json",
+          "length": 8072,
+          "sha256": "01EEF32B03A232C24BB7E8FFD61CA72675F8F700AA27C11C67FC231F67F52DE4"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\output\\w13-report-5-w20-mxmu13vz-6d726ef2f913.json",
+          "length": 58093,
+          "sha256": "39AD4390A180FF5DABECD14FF17B414E7171CB08B44BC6A87EE7ABA5D1564B4C"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\output\\w20-gate-replay-mxngodbb.json",
+          "length": 54075,
+          "sha256": "1B62F88EFC79D69D12EC79B56323DBA3E6C323557BAC212377C45F1059DB1C6A"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\README.md",
+          "length": 2641,
+          "sha256": "01FAECF9945B69BA21249ABC439C0477208E54476161CB02D8E6B0427837F0C7"
+        },
+        {
+          "path": "STL-W12-A13-20261214T160229Z\\result.json",
+          "length": 3788,
+          "sha256": "7D6AA2B97EDC4C7935AA19288CC61721A0805CFC3353CCBA1A8375F02D5DC515"
+        }
+      ]
     }
   ],
-  "note": "Evidence copied without editing. Directories named LOCAL-ONLY-DO-NOT-PUBLISH are deliberately excluded. PASS is an explicit operator attestation; publication does not itself constitute formal work-item acceptance."
+  "note": "Evidence copied without editing. Directories named LOCAL-ONLY-DO-NOT-PUBLISH are deliberately excluded. PASS is an explicit operator attestation; publication does not itself constitute formal work-item acceptance. W12 is attested LABELLED_PARTIAL: 63 of 65 eligible positions valued, D1 monetary NOT MET, W20 BLOCKED / DENOMINATOR_INDETERMINATE."
 }
