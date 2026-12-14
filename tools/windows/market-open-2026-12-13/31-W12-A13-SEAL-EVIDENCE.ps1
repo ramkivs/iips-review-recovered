@@ -59,12 +59,13 @@ param(
   [string[]]$Include = @(),
 
   # Additional patterns for -Include. The defaults cover what A13 actually needs.
+  # Explicit extensions. A '.*' wildcard is what made the first version refuse a valid package.
   [string[]]$IncludePattern = @(
     '*w13-report*.json',
-    'A12-parameters.*',
+    'A12-parameters.json',
+    'A12-parameters.txt',
     '*w20-measurement*.json',
-    '*w20-gate*.json',
-    'MANIFEST.json'
+    '*w20-gate*.json'
   ),
 
   [ValidateNotNullOrEmpty()][string]$Title = 'W12 evidence package',
@@ -104,9 +105,23 @@ if ($Include.Count -gt 0) {
       # than the one the record cites, and the manifest would still verify perfectly. A
       # hash-verified package around the wrong evidence is the worst outcome available here,
       # so more than one hit for a single pattern is a refusal with the candidates named.
-      if ($hits.Count -gt 1) {
-        Write-Host "REFUSING: '$pat' matches $($hits.Count) files in $dir. Which capture is authoritative?"
+      # AMBIGUITY IS ABOUT CAPTURES, NOT FILES.
+      #
+      # The first version refused whenever a pattern matched more than one FILE. That fired on
+      # 'A12-parameters.*' matching A12-parameters.json AND A12-parameters.txt - two
+      # representations of ONE piece of evidence, which is exactly what DUV-13 requires (both
+      # weights published, both labelled). Refusing that was the guard being wrong, not the
+      # evidence being ambiguous.
+      #
+      # What actually matters is whether a pattern can select between DIFFERENT captures, so the
+      # test is on distinct file-name STEMS. w13-report-<a>.json and w13-report-<b>.json are two
+      # runs and must be refused; A12-parameters.json and .txt are one finding in two formats and
+      # are both wanted.
+      $stems = @($hits | ForEach-Object { [System.IO.Path]::GetFileNameWithoutExtension($_.Name) } | Sort-Object -Unique)
+      if ($stems.Count -gt 1) {
+        Write-Host "REFUSING: '$pat' selects $($stems.Count) different captures in $dir. Which is authoritative?"
         foreach ($h in $hits) { Write-Host ("   ? {0}" -f $h.Name) }
+        Write-Host '  These differ in more than file extension, so one of them is not this evidence.'
         Write-Host '  Re-run with -Files and the exact paths you mean, comma-separated:'
         Write-Host ('  -Files "{0}"' -f (($hits | ForEach-Object { $_.FullName }) -join '","'))
         exit 1
