@@ -19,6 +19,7 @@ import {
   DhanInstrumentRegistry,
   DhanMarketDataService,
   DhanRateLimiter,
+  MARKET_DATA_TRANSPORT_TOKEN_ENV,
   createMarketDataHttpServer,
   type DhanHttpRequest,
   type DhanHttpResponse,
@@ -295,6 +296,61 @@ describe('W-33 quote-backed assessment persistence', () => {
     });
     expect(summary.summary.generatedAt).toBe('2026-11-06T10:16:02.000Z');
     expect(summary.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
+  });
+
+  it('forwards the CLI environment only as a quote-env fallback and preserves explicit quote dependencies', async () => {
+    addSyntheticCoverageAttestation();
+    const loaded = loadIdentitySourcesFromDir(env.identityDir);
+    expect(loaded.available).toBe(true);
+    if (!loaded.available) return;
+    const listing = loaded.sources.listingMap.entries.find((entry) => entry.issuerId === M1_ISSUER_ID)!;
+    const cliEnv = {
+      ...syntheticCalendarEnv(),
+      IIPS_MARKET_DATA_BASE_URL: 'http://127.0.0.1:8791',
+      [MARKET_DATA_TRANSPORT_TOKEN_ENV]: 'synthetic-only-cli-env-token',
+    };
+    const args = [
+      '--issuer', M1_ISSUER_ID, '--data-dir', env.datasetV1Dir, '--identity-dir', env.identityDir,
+      '--generated-at', '2026-11-06T09:56:00.000Z', '--dry-run', '--quote-valuation',
+      '--listing-id', listing.listingId, '--exchange', listing.exchange,
+    ];
+    const baseContext = priceContext('2026-11-06T09:55:00.000Z', 1180.65);
+    const quoteDeps = baseContext.quoteDeps!;
+    const originalFetch = quoteDeps.fetchImpl!;
+    let fetchCalls = 0;
+    const fetchImpl: typeof fetch = async (input, init) => {
+      fetchCalls += 1;
+      return originalFetch(input, init);
+    };
+    const quoteDepsWithoutTransport = { fetchImpl };
+
+    // With no quote-specific env or transport, W-29 receives the CLI's selected environment.
+    const fallback = await runCli(args, {
+      env: cliEnv,
+      priceContext: { ...baseContext, quoteDeps: quoteDepsWithoutTransport },
+    });
+    expect(fallback.exitCode, JSON.stringify(fallback.summary.failure)).toBe(0);
+    expect(fallback.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
+    const afterFallbackCalls = fetchCalls;
+    expect(afterFallbackCalls).toBeGreaterThan(0);
+
+    // Nullish fallback preserves an explicitly empty quote env instead of inheriting CLI settings.
+    const emptyEnv = await runCli(args, {
+      env: cliEnv,
+      priceContext: { ...baseContext, quoteDeps: { ...quoteDepsWithoutTransport, env: {} } },
+    });
+    expect(emptyEnv.exitCode, JSON.stringify(emptyEnv.summary.failure)).toBe(0);
+    expect(emptyEnv.summary.steps.find((step) => step.step === 'quote')?.detail).toContain('W-29 UNAVAILABLE');
+    expect(fetchCalls).toBe(afterFallbackCalls);
+
+    // An explicitly supplied transport still wins even when the quote env is empty.
+    const explicitTransport = await runCli(args, {
+      env: cliEnv,
+      priceContext: { ...baseContext, quoteDeps: { ...quoteDeps, env: {}, fetchImpl } },
+    });
+    expect(explicitTransport.exitCode, JSON.stringify(explicitTransport.summary.failure)).toBe(0);
+    expect(explicitTransport.summary.steps.find((step) => step.step === 'quote')?.status).toBe('OK');
+    expect(fetchCalls).toBeGreaterThan(afterFallbackCalls);
   });
 
   it('persists eligible digest-bound quote evidence through the real IPD HTTP/client and assessment path', async () => {
