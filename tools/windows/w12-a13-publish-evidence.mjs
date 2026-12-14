@@ -592,7 +592,14 @@ function main() {
   writeFileSync(path.join(packageDir, 'README.md'), readme);
 
   /* ---------------------------------------------------------------- leak guard */
-  const forbidden = [args.out, args.evidenceTree ?? '', args.parameters, args.docsRoot];
+  // Forbidden literals are this run's TRANSIENT local paths: the temp output dir and the evidence
+  // checkout. Both the DECLARED evidence root (--source-directory, e.g. G:\\IIPS-Evidence) and the
+  // repository root are deliberately allowed, because the earlier
+  // published packages carry exactly those locations (W13's published execution.json records
+  // irrRoot C:\\tmp\\iips-review-recovered; packages cite G:\\IIPS-Evidence paths), and the carried
+  // A12 records cite them by design. DHAN_IDENTIFIER is the provider security-id FIELD NAME in
+  // package text (not the host source directory name, which contains the provider's name).
+  const forbidden = [args.out, args.evidenceTree ?? ''].filter((literal) => literal.length >= 6);
   const leaks = [];
   const walkFiles = (directory) => {
     for (const name of readdirSync(directory)) {
@@ -600,7 +607,7 @@ function main() {
       if (statSync(full).isDirectory()) walkFiles(full);
       else {
         const text = readFileSync(full, 'utf8');
-        for (const literal of forbidden) if (literal.length >= 6 && text.includes(literal)) leaks.push(`${path.relative(packageDir, full)}:PATH`);
+        for (const literal of forbidden) if (text.includes(literal)) leaks.push(`${path.relative(packageDir, full)}:PATH`);
         if (text.includes('dhanSecurityId')) leaks.push(`${path.relative(packageDir, full)}:DHAN_IDENTIFIER`);
       }
     }

@@ -99,6 +99,24 @@ single-revision, the weights residual is coherent at 2 dp, and mixed-currency su
 **Reports** any shortfall in the A16 counter partition instead of asserting it is zero — see
 run sheet §6a for why that matters.
 
+## Publishing the W12 evidence package (A13) — spends nothing
+
+`47-W12-A13-PUBLISH-EVIDENCE.ps1` is the A13 publication command (doc 35 §5). It reads saved files
+only, asks once, and then: clones or fast-forwards `evidence/stl-w02-w12-publication`, runs the
+**free** W20 gate replay at θM = 1 over the accepted 63/65 report, runs the **free** synthetic-vector
+suite (18/18), runs `tools\windows\w12-a13-publish-evidence.mjs` (which verifies the face facts from
+the report bytes, seals the package under `docs\evidence\snapshot-to-live\W12\STL-W12-A13-<utc>\`,
+and appends the `LABELLED_PARTIAL` W12 entry to `publication-index.json`), then commits
+`"Publish STL evidence: W12"` and pushes the evidence branch.
+
+```powershell
+cd C:\tmp\iips-review-recovered
+powershell -ExecutionPolicy Bypass -File .\tools\windows\market-open-2026-12-13\47-W12-A13-PUBLISH-EVIDENCE.ps1
+```
+
+`-ConfirmRun` skips the prompt; `-NoPush` commits without pushing; `-EvidenceTree` reuses an
+existing checkout. Exit `0` published · `1` not run · `2` refused or failed (nothing committed).
+
 ## Hard constraints
 
 - No `U7` execution and no market-data request is made by preparing or inspecting these files.

@@ -153,11 +153,39 @@ attestation; publication does not itself constitute formal work-item acceptance*
 
 ---
 
-## 5. What the operator runs, on the host
+## 5. What the operator runs, on the host — one script
 
-Prerequisites: the accepted report, the A12 confirmation record and A12 parameters are on `G:` (they
-are host-only — the confirmation record and parameters do not exist in the repository or in this
-workspace), and a checkout of the evidence branch.
+Prerequisites: the accepted report, the A12 confirmation record and the A12 parameters are on `G:`
+(they are host-only — the confirmation record and parameters do not exist in the repository), and
+`git`/`node`/`npx` are on PATH. A checkout of the evidence branch is **not** required in advance:
+the script clones it into the work directory if it is not there.
+
+**The command (this is the whole of #1):**
+
+```powershell
+cd C:\tmp\iips-review-recovered
+git pull --ff-only origin main
+powershell -ExecutionPolicy Bypass -File .\tools\windows\market-open-2026-12-13\47-W12-A13-PUBLISH-EVIDENCE.ps1
+```
+
+It asks once (`[y/N]`), then runs the four steps below in order and stops at the first refusal, with
+nothing committed or pushed. Add `-ConfirmRun` to skip the prompt, `-NoPush` to commit on the
+evidence branch without pushing, and `-EvidenceTree <path>` to reuse an existing checkout.
+Spend: **zero** — every step reads saved files only (`replay` and `vitest` make no market-data
+request).
+
+| step | what it does |
+|---|---|
+| 0 | clones `evidence/stl-w02-w12-publication` (or verifies and fast-forwards an existing checkout; refuses if it is on another branch or dirty) |
+| 1 | **free** gate replay at θM = 1 over the accepted report → `G:\IIPS-Evidence\W12\A13-20261214\gate\w20-gate-replay-*.json` |
+| 2 | **free** synthetic-vector suite → `G:\IIPS-Evidence\W12\A13-20261214\w12-synthetic-vectors-vitest.json` (18/18) |
+| 3 | `tools\windows\w12-a13-publish-evidence.mjs` verifies the face facts, seals the package under `W12\STL-W12-A13-<utc>\`, and appends the `LABELLED_PARTIAL` W12 entry to `publication-index.json` |
+| 4 | `git add` the package + index, `git commit -m "Publish STL evidence: W12"`, `git push origin evidence/stl-w02-w12-publication`, then reads back the remote SHA |
+
+Exit codes: `0` published (or staged with `-NoPush`) · `1` not run, nothing done · `2` refused or
+failed.
+
+### If you would rather run the steps by hand
 
 ```powershell
 cd C:\tmp\iips-review-recovered
@@ -168,7 +196,7 @@ cd frontend
 npx tsx server\investment\cli\w20-gate.ts replay `
   --report "G:\IIPS-Evidence\phase-4-valuation\ROUNDS-20261214T052437Z\round-6\w13-report-5-w20-mxmu13vz-6d726ef2f913.json" `
   --thetaM 1 `
-  --out "G:\IIPS-Evidence\W12\A13-20261214"
+  --out "G:\IIPS-Evidence\W12\A13-20261214\gate"
 cd ..
 
 # 2. free: synthetic-vector test evidence
@@ -180,7 +208,7 @@ cd ..
 # 3. assemble + seal + publish (writes package, appends W12 to the index, refuses any mismatch)
 node tools\windows\w12-a13-publish-evidence.mjs `
   --report "G:\IIPS-Evidence\phase-4-valuation\ROUNDS-20261214T052437Z\round-6\w13-report-5-w20-mxmu13vz-6d726ef2f913.json" `
-  --gate "<the w20-gate-replay-*.json written by step 1>" `
+  --gate "G:\IIPS-Evidence\W12\A13-20261214\gate\<the w20-gate-replay-*.json written by step 1>" `
   --confirmation "G:\IIPS-Evidence\W12\A12-20261214\A12-CONFIRMATION-RECORD.md" `
   --parameters "G:\IIPS-Evidence\W12\A12-20261214" `
   --vector-test-json "G:\IIPS-Evidence\W12\A13-20261214\w12-synthetic-vectors-vitest.json" `
@@ -192,9 +220,6 @@ node tools\windows\w12-a13-publish-evidence.mjs `
 #    cd <evidence-tree> ; git add docs/evidence/snapshot-to-live/W12 docs/evidence/snapshot-to-live/publication-index.json
 #    git commit -m "Publish STL evidence: W12" ; git push origin evidence/stl-w02-w12-publication
 ```
-
-Spend: **zero**. Every step reads saved files only (`replay` and `vitest` make no market-data
-request).
 
 ---
 
