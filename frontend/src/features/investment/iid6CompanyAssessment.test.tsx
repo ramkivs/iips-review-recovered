@@ -318,10 +318,8 @@ describe('the only controls are read selectors', () => {
     expect(container.querySelectorAll('input, select, textarea, form, [contenteditable="true"]')).toHaveLength(0);
     await userEvent.click(screen.getByText('Show stored versions and select a version'));
     const buttons = [...container.querySelectorAll('button')];
-    expect(buttons).toHaveLength(2);
-    for (const button of buttons) {
-      expect(button.textContent).toMatch(/^v\d+$/);
-    }
+    expect(buttons).toHaveLength(3);
+    expect(buttons.map((button) => button.textContent)).toEqual(['Resolve issuer and listing identity', 'v1', 'v2']);
   });
 
   it('explains why no disposition is shown when no portfolio context was supplied', async () => {

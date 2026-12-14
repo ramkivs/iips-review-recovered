@@ -347,7 +347,7 @@ describe('P4 — holding context survives the workflow', () => {
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
 
     const nav = screen.getByRole('navigation', { name: 'Investment workflow' });
-    for (const name of ['Fundamentals', 'Valuation', 'Risk', 'Disposition', 'Portfolio impact', 'Historical changes']) {
+    for (const name of ['Financials', 'Valuation', 'Risk', 'Disposition', 'Portfolio impact', 'Historical changes']) {
       const href = within(nav).getByRole('link', { name }).getAttribute('href') ?? '';
       expect(href).toContain(`portfolioId=${PORTFOLIO}`);
       expect(href).toContain(`securityId=${encodeURIComponent(SECURITY)}`);

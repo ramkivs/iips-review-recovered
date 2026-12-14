@@ -81,7 +81,7 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
 
   if (state.kind === 'idle') {
     return (
-      <section aria-label="Company price context" data-testid="company-price-context">
+      <section id="price-observation" aria-label="Company price context" data-testid="company-price-context">
         <h2>Price observation</h2>
         <p>No identity or quote request has been sent. Resolve the governed issuer and listing only when you choose.</p>
         <button type="button" onClick={() => { void resolveIdentity(); }}>Resolve issuer and listing identity</button>
@@ -89,11 +89,11 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
     );
   }
   if (state.kind === 'loading') {
-    return <section aria-label="Company price context"><h2>Price observation</h2><p role="status">Resolving governed issuer and listing identity… no quote requested.</p></section>;
+    return <section id="price-observation" aria-label="Company price context"><h2>Price observation</h2><p role="status">Resolving governed issuer and listing identity… no quote requested.</p></section>;
   }
   if (state.kind === 'ready' && state.value.issuerId !== issuerId) {
     return (
-      <section aria-label="Company price context">
+      <section id="price-observation" aria-label="Company price context">
         <h2>Price observation</h2>
         <p>No identity or quote request has been sent for this issuer yet.</p>
         <button type="button" onClick={() => { void resolveIdentity(); }}>Resolve issuer and listing identity</button>
@@ -102,7 +102,7 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
   }
   if (state.kind === 'error' || state.value.status === 'UNAVAILABLE') {
     return (
-      <section aria-label="Company price context" data-testid="company-price-context">
+      <section id="price-observation" aria-label="Company price context" data-testid="company-price-context">
         <h2>Price observation</h2>
         <p role="status">Price context is unavailable. No alternate source or cached price is substituted.</p>
         <button type="button" onClick={() => { void resolveIdentity(); }}>Retry identity resolution</button>
@@ -143,7 +143,7 @@ export default function CompanyPriceContext({ issuerId }: { readonly issuerId: s
       : stateCopy[context.identityState ?? 'UNRESOLVED'];
 
   return (
-    <section aria-label="Company price context" data-testid="company-price-context">
+    <section id="price-observation" aria-label="Company price context" data-testid="company-price-context">
       <h2>Price observation</h2>
       <p data-testid="company-price-identity-state">{identityCopy}</p>
       {context.identityState === 'UNRESOLVED' || context.identityState === 'WRONG_VENUE' ? (

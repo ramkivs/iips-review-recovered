@@ -302,7 +302,8 @@ describe('the view shows what qualifies an assessment', () => {
     expect(screen.getByText('NOT_REPORTED')).toBeInTheDocument();
     expect(screen.getByText('RESTRICTED_CASH')).toBeInTheDocument();
     expect(screen.getByText('NOT_COMPUTABLE')).toBeInTheDocument();
-    expect(screen.getByText(/withheld: NET_DEBT_TO_EBITDA_UNAVAILABLE/)).toBeInTheDocument();
+    const valuation = container.querySelector('#valuation') as HTMLElement;
+    expect(within(valuation).getByText(/withheld: NET_DEBT_TO_EBITDA_UNAVAILABLE/)).toBeInTheDocument();
     // A missing dividend input is never rendered as a zero.
     expect(screen.getAllByText(/NOT_COMPUTABLE/).length).toBeGreaterThan(0);
     expect(screen.queryByText(/fcf coverage 0\b/)).toBeNull();
@@ -402,10 +403,10 @@ describe('the view offers no decision affordance', () => {
     const { container } = renderPage();
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
 
-    // Open the read-only selector; its two version buttons are the only buttons the timeline adds none of.
+    // The explicit W-32 identity read and version selector are the only buttons; neither writes or requests a quote.
     await userEvent.click(screen.getByText('Show stored versions and select a version'));
     const buttons = [...container.querySelectorAll('button')];
-    expect(buttons.map((button) => button.textContent)).toEqual(['v1', 'v2']);
+    expect(buttons.map((button) => button.textContent)).toEqual(['Resolve issuer and listing identity', 'v1', 'v2']);
     expect(container.querySelectorAll('input, select, textarea, form')).toHaveLength(0);
     const text = (container.textContent ?? '').toLowerCase();
     for (const forbidden of ['buy', 'sell', 'place order', 'trade now', 'recommend', 'add to portfolio']) {
