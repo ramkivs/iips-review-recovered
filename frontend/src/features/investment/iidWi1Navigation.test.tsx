@@ -255,7 +255,7 @@ describe('P4 — the selected assessment version is URL-addressable', () => {
     expect(await screen.findByRole('heading', { name: /Aarav Systems Limited/ })).toBeInTheDocument();
     expect(mock.mock.calls.some(([url]) => String(url).includes('/versions/r-1'))).toBe(true);
     expect(await screen.findByRole('button', { name: 'v1' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Viewing v1/)).toBeInTheDocument();
+    expect(screen.getByText(/Viewing saved version v1/)).toBeInTheDocument();
   });
 
   it('keeps the holding context when the version changes', async () => {
@@ -443,7 +443,7 @@ describe('P4 — historical comparisons open the stored version they compare', (
     await waitFor(() => {
       expect(mock.mock.calls.some(([url]) => String(url).includes('/versions/r-1'))).toBe(true);
     });
-    expect(await screen.findByText(/Viewing v1/)).toBeInTheDocument();
+    expect(await screen.findByText(/Viewing saved version v1/)).toBeInTheDocument();
     const location = screen.getByTestId('location').textContent ?? '';
     expect(location).toContain(`portfolioId=${PORTFOLIO}`);
     expect(location).toContain(`securityId=${encodeURIComponent(SECURITY)}`);

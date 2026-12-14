@@ -272,7 +272,7 @@ describe('the version selector changes which stored version is read', () => {
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/versions/r-1'))).toBe(true);
     // The selector reflects the version actually read, not the one clicked.
     expect(await screen.findByRole('button', { name: 'v1' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Viewing v1/)).toBeInTheDocument();
+    expect(screen.getByText(/Viewing saved version v1/)).toBeInTheDocument();
   });
 });
 

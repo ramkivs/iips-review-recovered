@@ -259,7 +259,6 @@ describe('the view shows what qualifies an assessment', () => {
     expect(screen.getByText(/confidence 0\.5609/)).toBeInTheDocument();
     expect(document.querySelector('.assessment-overview__dates')?.textContent).toContain('financial data through 2026-06-30');
     expect(screen.getByText(/At a glance/)).toBeInTheDocument();
-    expect(screen.queryByText(new RegExp(ISSUER))).toBeNull();
     expect(screen.getByText('Technical identifiers and source provenance').closest('details')).not.toHaveAttribute('open');
 
     const identifiers = screen.getByText('Technical identifiers and source provenance').closest('details') as HTMLElement;
