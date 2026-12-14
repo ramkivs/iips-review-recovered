@@ -191,6 +191,23 @@ function validInstant(value: string): boolean {
   return Number.isFinite(time) && new Date(time).toISOString().slice(0, 19) === value.slice(0, 19);
 }
 
+function venueLocalDate(exchange: CloseReferenceExchange, instant: string): string | null {
+  if (!validInstant(instant)) return null;
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: exchange === 'NSE' || exchange === 'BSE' ? 'Asia/Kolkata' : 'UTC',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+    }).formatToParts(new Date(instant));
+    const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value;
+    const year = part('year');
+    const month = part('month');
+    const day = part('day');
+    return year && month && day ? `${year}-${month}-${day}` : null;
+  } catch {
+    return null;
+  }
+}
+
 function dateRange(from: string, through: string): string[] | null {
   if (!validDate(from) || !validDate(through) || from > through) return null;
   const spanDays = (Date.parse(`${through}T00:00:00.000Z`) - Date.parse(`${from}T00:00:00.000Z`)) / 86_400_000;
@@ -265,25 +282,57 @@ function findCompletedSession(
       calendar.coveredFrom > throughDate || calendar.coveredThrough < throughDate) {
     return { ok: false, status: 'CALENDAR_COVERAGE_MISSING', reason: 'Explicit venue calendar does not cover the requested through-date.' };
   }
-  if (calendar.calendarId.trim() === '' || calendar.version.trim() === '' || !DIGEST_PATTERN.test(calendar.digest) || calendar.source.trim() === '') {
-    return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: 'Calendar identity, version, digest or source provenance is incomplete.' };
+  if (typeof calendar.calendarId !== 'string' || calendar.calendarId.trim() === '' ||
+      typeof calendar.version !== 'string' || calendar.version.trim() === '' ||
+      typeof calendar.digest !== 'string' || !DIGEST_PATTERN.test(calendar.digest) ||
+      typeof calendar.source !== 'string' || calendar.source.trim() === '' || !Array.isArray(calendar.days)) {
+    return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: 'Calendar identity, version, digest, source provenance or day data is incomplete.' };
+  }
+  const evaluatedLocalDate = venueLocalDate(exchange, evaluatedAt);
+  if (evaluatedLocalDate === null || throughDate > evaluatedLocalDate) {
+    return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Requested through-date ${throughDate} is after the ${exchange} local evaluation date.` };
   }
   const dates = dateRange(calendar.coveredFrom, throughDate);
   if (dates === null) return { ok: false, status: 'CALENDAR_COVERAGE_MISSING', reason: 'Calendar date coverage is malformed.' };
-  const forVenue = calendar.days.filter((day) => day.exchange === exchange);
+
   const byDate = new Map<string, CompletedSessionCalendar['days'][number]>();
-  for (const day of forVenue) {
-    if (byDate.has(day.date)) return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Calendar has duplicate ${exchange} entries for ${day.date}.` };
-    byDate.set(day.date, day);
+  for (const candidate of calendar.days as readonly unknown[]) {
+    if (candidate === null || typeof candidate !== 'object') {
+      return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: 'Calendar contains a malformed day entry.' };
+    }
+    const day = candidate as Partial<CompletedSessionCalendar['days'][number]>;
+    if ((day.exchange !== 'NSE' && day.exchange !== 'BSE') || typeof day.date !== 'string' || !validDate(day.date) ||
+        (day.status !== 'OPEN' && day.status !== 'CLOSED' && day.status !== 'UNKNOWN')) {
+      return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: 'Calendar contains an unrecognized venue, date or session status.' };
+    }
+    if (day.date < calendar.coveredFrom || day.date > calendar.coveredThrough) {
+      return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Calendar entry ${day.date} is outside its declared coverage.` };
+    }
+    if (day.status === 'UNKNOWN') {
+      return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Calendar status for ${day.exchange} ${day.date} is UNKNOWN.` };
+    }
+    if (day.status === 'OPEN') {
+      if (typeof day.closesAt !== 'string' || !validInstant(day.closesAt) || venueLocalDate(day.exchange, day.closesAt) !== day.date) {
+        return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Open-session close time for ${day.exchange} ${day.date} is missing, invalid or belongs to another local session date.` };
+      }
+    } else if (day.closesAt !== null) {
+      return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Closed-session ${day.exchange} ${day.date} must not declare a close time.` };
+    }
+    if (day.exchange === exchange) {
+      if (byDate.has(day.date)) return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Calendar has duplicate ${exchange} entries for ${day.date}.` };
+      byDate.set(day.date, day as CompletedSessionCalendar['days'][number]);
+    }
   }
+
   let latest: string | null = null;
   for (const date of dates) {
     const day = byDate.get(date);
     if (day === undefined) return { ok: false, status: 'CALENDAR_COVERAGE_MISSING', reason: `Calendar does not explicitly cover ${exchange} ${date}.` };
-    if (day.status === 'UNKNOWN') return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Calendar status for ${exchange} ${date} is UNKNOWN.` };
     if (day.status === 'CLOSED') continue;
-    if (day.closesAt === null || !validInstant(day.closesAt)) {
-      return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Open-session close time for ${exchange} ${date} is missing or invalid.` };
+    // All non-OPEN statuses were rejected above; this guard also protects runtime values
+    // that bypass the TypeScript declaration.
+    if (day.status !== 'OPEN' || typeof day.closesAt !== 'string') {
+      return { ok: false, status: 'CALENDAR_DATE_UNKNOWN', reason: `Calendar session for ${exchange} ${date} is not recognized.` };
     }
     if (Date.parse(day.closesAt) <= Date.parse(evaluatedAt)) latest = date;
   }

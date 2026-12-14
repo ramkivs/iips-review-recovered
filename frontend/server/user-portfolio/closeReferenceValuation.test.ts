@@ -115,6 +115,17 @@ describe('completed daily-close reference valuation (synthetic, pure projection)
     if (after.ok) expect(after.report.positions[0]).toMatchObject({ status: 'REFERENCE_VALUED', sessionDate: '2026-11-06', closePrice: 100.6, observedReferenceValue: 201.2 });
   });
 
+  it('uses the venue-local evaluation date before the session opens, even across a UTC date boundary', () => {
+    const priorBar = bar({ sessionDate: '2026-11-05', closePrice: 99.5, retrievedAt: '2026-11-05T10:01:00.000Z' });
+    const todayBar = bar({ retrievedAt: '2026-11-06T10:01:00.000Z' });
+    // 20:00Z on Nov 5 is 01:30 on Nov 6 in the NSE/BSE venue timezone.
+    const result = build({ observations: [priorBar, todayBar], through: '2026-11-06', evaluatedAt: '2026-11-05T20:00:00.000Z' });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.report.positions[0]).toMatchObject({
+      status: 'REFERENCE_VALUED', sessionDate: '2026-11-05', closePrice: 99.5,
+    });
+  });
+
   it('withholds an unconfirmed same-day bar and never falls back to an older bar', () => {
     const priorBar = bar({ sessionDate: '2026-11-05', retrievedAt: '2026-11-05T10:01:00.000Z' });
     const unconfirmed = bar({ publication: 'UNCONFIRMED' });
@@ -167,6 +178,29 @@ describe('completed daily-close reference valuation (synthetic, pure projection)
     const unknownResult = build({ through: '2026-11-08', evaluatedAt: '2026-11-08T12:00:00.000Z', calendar: unknown, observations: [bar({ sessionDate: '2026-11-06' })] });
     expect(unknownResult.ok).toBe(true);
     if (unknownResult.ok) expect(unknownResult.report.positions[0]?.status).toBe('CALENDAR_DATE_UNKNOWN');
+  });
+
+  it('fails closed on unrecognized calendar statuses and close timestamps on another local session date', () => {
+    const unknownStatus = calendar({
+      days: calendar().days.map((day) => day.date === '2026-11-06'
+        ? { ...day, status: 'HALF_DAY' as unknown as 'OPEN' } : day),
+    });
+    const unknownResult = build({ calendar: unknownStatus });
+    expect(unknownResult.ok && unknownResult.report.positions[0]?.status).toBe('CALENDAR_DATE_UNKNOWN');
+
+    const wrongLocalDate = calendar({
+      days: calendar().days.map((day) => day.date === '2026-11-06'
+        ? { ...day, closesAt: '2026-11-06T20:00:00.000Z' } : day),
+    });
+    const inconsistentResult = build({ calendar: wrongLocalDate });
+    expect(inconsistentResult.ok && inconsistentResult.report.positions[0]?.status).toBe('CALENDAR_DATE_UNKNOWN');
+
+    const closedWithCloseTime = calendar({
+      days: calendar().days.map((day) => day.date === '2026-11-07'
+        ? { ...day, closesAt: '2026-11-07T10:00:00.000Z' } : day),
+    });
+    const closedResult = build({ calendar: closedWithCloseTime, through: '2026-11-07', evaluatedAt: '2026-11-07T12:00:00.000Z' });
+    expect(closedResult.ok && closedResult.report.positions[0]?.status).toBe('CALENDAR_DATE_UNKNOWN');
   });
 
   it('requires exact governed listing binding and rejects wrong venue or company identity', () => {
