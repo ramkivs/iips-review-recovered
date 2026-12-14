@@ -62,9 +62,16 @@ Write-Host '====================================================================
 
 # --- the sources we look for, and what each is for ----------------------------------------
 $sources = @(
-  @{ path = 'docs/snapshot-to-live-runbooks/05-W06.md';                                   role = 'runbook status line' },
-  @{ path = 'docs/snapshot-to-live-runbooks/05-W06-FINAL-CLOSURE-2026-12-01.md';          role = 'closure record (authoritative per :95)' },
-  @{ path = 'docs/integration/W12-CURRENT-STATE-2026-12-11.md';                           role = 'living status record' }
+  @{ path = 'docs/snapshot-to-live-runbooks/05-W06.md';                                   role = 'runbook status line'; requireW06 = $false },
+  @{ path = 'docs/snapshot-to-live-runbooks/05-W06-FINAL-CLOSURE-2026-12-01.md';          role = 'closure record (authoritative per :95)'; requireW06 = $false },
+  # requireW06: only lines that actually NAME W06 count as W06 claims.
+  #
+  # The first version applied the same broad capture to all three files. In the living W12
+  # document that produced 26 "W06 claims", of which 24 were W12 statements that merely used
+  # the word COMPLETE / supersedes / remains - the document's own status, its own supersession
+  # notices, its own θM/BLOCKED lines. The render was close to useless for its purpose: it
+  # buried the W06 probe lines under W12's record.
+  @{ path = 'docs/integration/W12-CURRENT-STATE-2026-12-11.md';                           role = 'living status record'; requireW06 = $true }
 )
 
 $found = @()
@@ -90,6 +97,8 @@ foreach ($s in $sources) {
   $content = @(Get-Content -LiteralPath $full)
   for ($i = 0; $i -lt $content.Count; $i++) {
     $l = $content[$i]
+    # Skip lines from a shared document that do not name W06 at all.
+    if ($s.requireW06 -and ($l -notmatch 'W06')) { continue }
     if ($l -match 'COMPLETE|ACCEPTED|IN PROGRESS|NOT COMPLETE|NOT ACCEPTED|supersedes|does not|remains') {
       $text = $l.Trim()
       if ($text -notmatch '[.!?]\s*$' -and ($i + 1) -lt $content.Count) {
@@ -107,6 +116,34 @@ function Get-Proposition {
   param([string]$Text)
   # Heuristic, and labelled as such in the output. It only has to be good enough to GROUP the
   # claims for review; it is not an authority on meaning.
+  #
+  # SUPERSESSION IS CHECKED FIRST. "This supersedes §6" is a statement ABOUT a claim, not a
+  # claim of either kind. The first version had no category for it, so supersession notices fell
+  # through to 'unclassified' and made the render look like it had failed to parse the document
+  # when it had simply been asked the wrong question.
+  # A LINE CAN BE BOTH. The most authoritative single line in the corpus -
+  # 05-W06-FINAL-CLOSURE-2026-12-01.md:95, "Authoritative Snapshot-to-Live W06 status:
+  # COMPLETE / ACCEPTED. This final disposition supersedes the earlier ..." - is a disposition
+  # AND a supersession notice. Checking 'supersede' first filed it as pure supersession and hid
+  # the one line that settles A. Dual-labelled when both are true, so it is visible as BOTH.
+  $assignsVerdict = ($Text -match 'W06[^.]{0,80}(COMPLETE|ACCEPTED|IN PROGRESS|NOT COMPLETE)')
+  if (($Text -match 'supersede') -and $assignsVerdict) { return 'A+C: disposition AND supersession' }
+  if ($Text -match 'supersede') { return 'C: supersession / scope statement' }
+
+  # The closure's own declared limitations - provider qualification, calendar metadata,
+  # provenance - are neither A nor B. They are the caveats attached to A, and a reader deciding
+  # the label needs them grouped as such rather than scattered as noise.
+  if ($Text -match 'does not mean|qualification|LEGACY_ELAPSED|NOT_CONFIGURED|provenance boundary|not transaction-level|limitation') {
+    return 'D: qualification / declared limitation'
+  }
+
+  # A DISCLAIMER THAT MENTIONS THE COMPETING PROPOSITION IS STILL NOT THAT PROPOSITION.
+  # "acceptance does not by itself select downstream valuation policy" names acceptance; it is
+  # a scope boundary, not a coverage claim. Scope language wins over keyword coincidence.
+  if ($Text -match 'does not by itself|does not automatically|does not soften|does not reopen|does not broaden|not reopened here|scope') {
+    return 'C: supersession / scope statement'
+  }
+
   if ($Text -match 'bounded|operational measurement|one assessable|1 assessable|runner|no-call|no call') { return 'A: bounded operational measurement' }
   if ($Text -match '65|coverage|population|roster|unmatched') { return 'B: 65-position coverage' }
   if ($Text -match 'COMPLETE|ACCEPTED') { return 'A: bounded operational measurement' }
@@ -129,10 +166,21 @@ Write-Host ''
 Write-Host '2. Claims grouped by proposition'
 $groupA = @($claims | Where-Object { $_.proposition -like 'A:*' })
 $groupB = @($claims | Where-Object { $_.proposition -like 'B:*' })
+$groupC = @($claims | Where-Object { $_.proposition -like 'C:*' -or $_.proposition -like 'A+C:*' })
+$groupD = @($claims | Where-Object { $_.proposition -like 'D:*' })
 $groupU = @($claims | Where-Object { $_.proposition -like 'unclassified' })
-Write-Host ("   A bounded measurement : {0} claim(s)" -f $groupA.Count)
-Write-Host ("   B 65-position coverage: {0} claim(s)" -f $groupB.Count)
-Write-Host ("   unclassified          : {0} claim(s)" -f $groupU.Count)
+Write-Host ("   A bounded measurement    : {0} claim(s)" -f $groupA.Count)
+Write-Host ("   B 65-position coverage   : {0} claim(s)" -f $groupB.Count)
+Write-Host ("   C supersession / scope   : {0} claim(s)" -f $groupC.Count)
+Write-Host ("   D qualification/limits   : {0} claim(s)" -f $groupD.Count)
+Write-Host ("   unclassified             : {0} claim(s)" -f $groupU.Count)
+# An unclassified tail is the one number that says whether this render is reviewable. Say so
+# instead of leaving the operator to wonder whether 17 means something.
+if ($groupU.Count -gt 0) {
+  $share = [Math]::Round(100.0 * $groupU.Count / $claims.Count, 1)
+  Write-Host ("   -> {0}% unclassified. Those lines are listed verbatim in the output; they are" -f $share)
+  Write-Host '      not a parse failure, but they are outside the A/B/C grouping.'
+}
 
 # --- what IS verifiable, checked rather than asserted -------------------------------------
 Write-Host ''
