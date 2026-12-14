@@ -57,10 +57,15 @@ param(
   [ValidateNotNullOrEmpty()][string]$IrrRoot = 'C:\tmp\iips-review-recovered',
   [ValidateNotNullOrEmpty()][string]$EvidenceRoot = 'G:\IIPS-Evidence',
   [string]$PortfolioId = '',
-  [ValidateRange(1, 5)][int]$Rounds = 3,
+  # Bounded by the CEILING, not by an arbitrary constant. The earlier (1,5) was a number I
+  # picked when a run was expected to be 3 rounds; it refused a legitimate 8-round run with a
+  # parameter-validation error before doing anything. Spend is already governed by
+  # -MaxTotalTokens, so the round count needs only a sanity upper bound.
+  [ValidateRange(1, 50)][int]$Rounds = 3,
   [ValidateRange(30, 600)][int]$WaitSeconds = 120,
   # HARD CEILING on the SUM of quote dispatches across all rounds.
-  [ValidateRange(1, 2000)][int]$MaxTotalTokens = 150,
+  # HARD CEILING on ACTUAL dispatches summed across rounds, enforced before AND after each round.
+  [ValidateRange(1, 20000)][int]$MaxTotalTokens = 150,
   # Omit to keep theta-M UNESTABLISHED (honest, and free to change later via replay).
   [string]$ThetaM = '',
   [ValidateRange(60, 600)][int]$RunnerTimeoutSeconds = 300,
