@@ -31,7 +31,7 @@ import CompanyPriceContext from './CompanyPriceContext';
 import DispositionPanel from './DispositionPanel';
 import SectorReferenceDisclosure from './SectorReferenceDisclosure';
 import { AbsentValue, Badge, ReadOnlyDisclosure, SurfaceSection } from './InvestmentStates';
-import { formatCoveragePercent, formatNumber, formatPercent, formatRatio4, notAvailable, observed } from './investmentCopy';
+import { formatCoveragePercent, formatNumber, formatRatio4, notAvailable, observed } from './investmentCopy';
 import './CompanyAssessmentPage.css';
 import {
   changeHistoryHref,
