@@ -7,10 +7,11 @@
  * identity files before it can call W-29. No issuer/security/listing is guessed from a sector,
  * name, or symbol.
  *
- * With multiple active venues the first read returns the candidates and makes NO quote call.
- * The caller must choose one of those exact venues. A selected venue is revalidated against
- * the source files on the server before `consumeQuotes` is reached. Historical data is not
- * included here; W-39 remains a separate, source-selected boundary.
+ * GET resolves identity and listing choices only; it never consumes a quote, even when one
+ * listing is unique or selected. With multiple active venues it returns candidates and makes
+ * NO quote call. Only a deliberate POST carrying one exact listing and venue can request a
+ * quote, and that selection is revalidated against source files before `consumeQuotes` is
+ * reached. Historical data is not included here; W-39 remains a separate boundary.
  */
 import type http from 'node:http';
 import {
@@ -263,12 +264,13 @@ function toBrowserQuote(entry: QuoteConsumptionEntry): BrowserQuoteEntry {
   };
 }
 
-/** Resolve and, only when unique, consume the issuer's exact venue through W-29. */
+/** Resolve the issuer's exact venue; consume through W-29 only when explicitly requested. */
 export async function buildCompanyPriceContext(
   rawIssuerId: string,
   rawExchange: string | null,
   requestedListingId: string | null = null,
   deps: CompanyPriceContextDependencies = {},
+  requestQuote = false,
 ): Promise<CompanyPriceContextView | { readonly status: 'UNAVAILABLE'; readonly reason: 'IDENTITY_SOURCES_UNAVAILABLE' }> {
   let issuerId: string;
   try {
@@ -337,9 +339,34 @@ export async function buildCompanyPriceContext(
   if (venueChoices.length > 1) return emptyView(issuerId, sources, 'AMBIGUOUS', rawExchange === null ? 'VENUE_SELECTION_REQUIRED' : 'MULTIPLE_LISTINGS_AT_VENUE', venueChoices, asOf);
 
   const selectedListing = venueChoices[0]!;
+  if (requestQuote && (requestedListingId === null || rawExchange === null)) {
+    return emptyView(issuerId, sources, 'WRONG_VENUE', 'EXPLICIT_LISTING_REQUIRED_FOR_QUOTE', validChoices, asOf);
+  }
   const ipdIdentity = await resolveIpdIdentity(selectedListing, issuerId, deps);
   if (ipdIdentity === null) {
     return emptyView(issuerId, sources, 'UNRESOLVED', 'IPD_COMPANY_ID_UNRESOLVED_OR_AMBIGUOUS', validChoices, asOf);
+  }
+  if (!requestQuote) {
+    return {
+      status: 'OK',
+      issuerId,
+      identityState: 'RESOLVED',
+      reason: null,
+      selectedListing,
+      listingChoices: validChoices,
+      identityCoverage: {
+        sourceClass: sources.rosterDataClass,
+        rosterVersion: sources.versions.rosterVersion,
+        listingMapVersion: sources.versions.listingMapVersion,
+        identityAsOf: asOf,
+        candidateListings: validChoices.length,
+        quoteRequested: false,
+      },
+      quote: null,
+      quoteCoverage: null,
+      observationIdentityMatch: null,
+      providerQualification: null,
+    };
   }
   const ipdCompanyId = ipdIdentity.companyId;
   const exchangeSegment = selectedListing.exchange === 'NSE' ? 'NSE_EQ' : 'BSE_EQ';
@@ -414,17 +441,26 @@ export async function handleCompanyPriceContextRequest(
 ): Promise<boolean> {
   const route = parseRoute(req.url);
   if (route === null) return false;
-  if ((req.method ?? 'GET').toUpperCase() !== 'GET') {
-    res.writeHead(405, { allow: 'GET', 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
+  const method = (req.method ?? 'GET').toUpperCase();
+  if (method !== 'GET' && method !== 'POST') {
+    res.writeHead(405, { allow: 'GET, POST', 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
     res.end(JSON.stringify({ error: 'method-not-allowed' }));
     return true;
   }
+  // W-29 intentionally does not read ambient settings; bind them at this HTTP composition
+  // boundary while preserving explicit dependencies (including an intentionally empty env).
+  const requestDeps: CompanyPriceContextDependencies = {
+    ...deps,
+    quoteDeps: { ...deps.quoteDeps, env: deps.quoteDeps?.env ?? process.env },
+  };
   if (route.invalidSelection) {
-    const body = await buildCompanyPriceContext(route.issuerId, '__INVALID_VENUE__', null, deps);
+    const body = await buildCompanyPriceContext(route.issuerId, '__INVALID_VENUE__', null, requestDeps);
     sendJson(res, 200, body);
     return true;
   }
-  const body = await buildCompanyPriceContext(route.issuerId, route.exchange, route.listingId, deps);
+  // GET is identity-only. Quote consumption is available only through an explicit POST carrying
+  // one exact, server-revalidated listing and venue.
+  const body = await buildCompanyPriceContext(route.issuerId, route.exchange, route.listingId, requestDeps, method === 'POST');
   const status = body.status === 'UNAVAILABLE' ? 503 : 200;
   sendJson(res, status, body);
   return true;

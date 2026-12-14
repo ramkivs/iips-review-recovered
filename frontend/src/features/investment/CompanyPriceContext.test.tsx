@@ -40,42 +40,86 @@ function context(overrides: Partial<CompanyPriceContextView> = {}): CompanyPrice
   };
 }
 
+function identityContext(overrides: Partial<CompanyPriceContextView> = {}): CompanyPriceContextView {
+  const base = context();
+  return {
+    ...base,
+    ...overrides,
+    identityCoverage: { ...base.identityCoverage!, ...overrides.identityCoverage, quoteRequested: false },
+    quote: null,
+    quoteCoverage: null,
+    observationIdentityMatch: null,
+  };
+}
+
 const fetchContext = vi.mocked(fetchCompanyPriceContext);
 
 beforeEach(() => fetchContext.mockReset());
 
+async function renderAndRequestQuote(value: CompanyPriceContextView): Promise<void> {
+  fetchContext.mockResolvedValueOnce(identityContext()).mockResolvedValueOnce(value);
+  render(<CompanyPriceContext issuerId={issuerId} />);
+  expect(fetchContext).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'Resolve issuer and listing identity' }));
+  await waitFor(() => expect(fetchContext).toHaveBeenCalledTimes(1));
+  fireEvent.click(await screen.findByRole('button', { name: 'Request price observation' }));
+  await screen.findByRole('button', { name: 'Request updated price observation' });
+  expect(fetchContext).toHaveBeenLastCalledWith(issuerId, { listingId: listing.listingId, exchange: 'NSE' }, true);
+}
+
 describe('W-32 Company price context presentation', () => {
-  it('does not display a price for ambiguous identity until an exact listed venue is selected', async () => {
+  it('requires explicit identity resolution and quote action; listing selection makes no request', async () => {
     fetchContext
-      .mockResolvedValueOnce(context({
+      .mockResolvedValueOnce(identityContext({
         identityState: 'AMBIGUOUS', reason: 'VENUE_SELECTION_REQUIRED', selectedListing: null,
         listingChoices: [listing, { ...listing, listingId: 'IN:BSE:500209:EQ:EQUITY', exchange: 'BSE', symbol: '500209' }],
-        quote: null, quoteCoverage: null, observationIdentityMatch: null,
         identityCoverage: { sourceClass: 'OPERATOR_SUPPLIED', rosterVersion: 'r', listingMapVersion: 'l', identityAsOf: '2026-12-11', candidateListings: 2, quoteRequested: false },
       }))
       .mockResolvedValueOnce(context());
 
     render(<CompanyPriceContext issuerId={issuerId} />);
+    expect(fetchContext).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Resolve issuer and listing identity' }));
     expect(await screen.findByText(/select an exact venue/i)).toBeTruthy();
     expect(screen.getByTestId('company-price-unrequested')).toBeTruthy();
     expect(fetchContext).toHaveBeenCalledTimes(1);
-    expect(fetchContext).toHaveBeenLastCalledWith(issuerId, undefined);
+    expect(fetchContext).toHaveBeenLastCalledWith(issuerId);
 
     fireEvent.change(screen.getByLabelText('Listing venue'), { target: { value: listing.listingId } });
+    expect(fetchContext).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole('button', { name: 'Request price observation' })).toBeTruthy();
+    expect(screen.getByTestId('company-price-unrequested')).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Request price observation' }));
     await waitFor(() => expect(fetchContext).toHaveBeenCalledTimes(2));
-    expect(fetchContext).toHaveBeenLastCalledWith(issuerId, { listingId: listing.listingId, exchange: 'NSE' });
+    expect(fetchContext).toHaveBeenLastCalledWith(issuerId, { listingId: listing.listingId, exchange: 'NSE' }, true);
     expect(await screen.findByText(/1450\.25 INR/)).toBeTruthy();
     expect(screen.getByTestId('company-price-value').textContent).toContain('Observation (freshness status supports eligible use)');
   });
 
+  it('makes no identity or quote request on mount, issuer navigation, refresh, or remount', async () => {
+    fetchContext.mockResolvedValue(identityContext());
+    const view = render(<CompanyPriceContext issuerId={issuerId} />);
+    expect(fetchContext).not.toHaveBeenCalled();
+
+    view.rerender(<CompanyPriceContext issuerId={`${issuerId}-next`} />);
+    expect(fetchContext).not.toHaveBeenCalled();
+    view.unmount();
+    render(<CompanyPriceContext issuerId={issuerId} />);
+    expect(fetchContext).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Resolve issuer and listing identity' }));
+    await waitFor(() => expect(fetchContext).toHaveBeenCalledTimes(1));
+    expect(fetchContext).toHaveBeenLastCalledWith(issuerId);
+  });
+
   it('labels a stale observation, its source and asOf separately from provider qualification', async () => {
-    fetchContext.mockResolvedValue(context({
+    await renderAndRequestQuote(context({
       quote: {
         ...context().quote!, outcome: 'STALE', freshness: 'STALE', freshnessVerdict: 'STALE',
         asOf: '2026-12-10T10:00:00.000Z',
       },
     }));
-    render(<CompanyPriceContext issuerId={issuerId} />);
     expect(await screen.findByText(/stale observation: 1450\.25 INR/i)).toBeTruthy();
     expect(screen.getByText('CANONICAL_MARKET_DATA')).toBeTruthy();
     expect(screen.getByText('2026-12-10T10:00:00.000Z')).toBeTruthy();
@@ -83,7 +127,7 @@ describe('W-32 Company price context presentation', () => {
   });
 
   it('labels a retained CURRENT outcome without implying currentness or eligibility when status is UNKNOWN', async () => {
-    fetchContext.mockResolvedValue(context({
+    await renderAndRequestQuote(context({
       quote: {
         ...context().quote!,
         freshness: 'UNAVAILABLE', freshnessVerdict: 'UNKNOWN',
@@ -95,7 +139,6 @@ describe('W-32 Company price context presentation', () => {
         },
       },
     }));
-    render(<CompanyPriceContext issuerId={issuerId} />);
     expect(await screen.findByText(/retained observation \(freshness status does not establish current use\)/i)).toBeTruthy();
     expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('UNKNOWN');
     expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('suppress execution: true');
@@ -103,7 +146,7 @@ describe('W-32 Company price context presentation', () => {
   });
 
   it('does not treat GOOD status for a different asOf as evidence about the displayed quote', async () => {
-    fetchContext.mockResolvedValue(context({
+    await renderAndRequestQuote(context({
       quote: {
         ...context().quote!,
         asOf: '2026-12-11T10:30:00.000Z',
@@ -114,7 +157,6 @@ describe('W-32 Company price context presentation', () => {
         },
       },
     }));
-    render(<CompanyPriceContext issuerId={issuerId} />);
     expect((await screen.findByTestId('company-price-value')).textContent).toContain('Retained observation (freshness status does not establish current use)');
     expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('GOOD');
     expect(screen.getByTestId('company-price-value').textContent).toContain('INFOSYS LIMITED (not the governed listing symbol)');
@@ -122,21 +164,21 @@ describe('W-32 Company price context presentation', () => {
   });
 
   it('labels unreadable freshness status without promoting a CURRENT outcome', async () => {
-    fetchContext.mockResolvedValue(context({
+    await renderAndRequestQuote(context({
       quote: { ...context().quote!, freshnessStatus: null, freshnessStatusFailure: { code: 'STATUS_UNAVAILABLE', message: 'synthetic read failed' } },
     }));
-    render(<CompanyPriceContext issuerId={issuerId} />);
     expect(await screen.findByText(/retained observation \(freshness status does not establish current use\)/i)).toBeTruthy();
     expect(screen.getByTestId('company-price-freshness-status').textContent).toContain('unreadable or unavailable (STATUS_UNAVAILABLE)');
   });
 
   it('keeps unresolved and wrong-venue states valueless and explicit', async () => {
-    fetchContext.mockResolvedValue(context({
+    fetchContext.mockResolvedValue(identityContext({
       identityState: 'WRONG_VENUE', reason: 'VENUE_NOT_LISTED_FOR_ISSUER', selectedListing: null,
-      quote: null, quoteCoverage: null, observationIdentityMatch: null,
     }));
     render(<CompanyPriceContext issuerId={issuerId} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Resolve issuer and listing identity' }));
     expect(await screen.findByText(/that venue is not an active governed listing/i)).toBeTruthy();
     expect(screen.getByTestId('company-price-unrequested').textContent).toContain('No price observation');
+    expect(screen.queryByRole('button', { name: /request .*price observation/i })).toBeNull();
   });
 });
