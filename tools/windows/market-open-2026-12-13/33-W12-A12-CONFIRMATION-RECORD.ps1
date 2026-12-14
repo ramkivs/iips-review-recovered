@@ -43,9 +43,40 @@ param(
   # from "satisfied in the engine, weaker citation labelled" to "unconfirmed", and the record
   # said so only at the bottom of the D3 section, after it had already been written. A script
   # whose purpose is to state conclusions must not leave its strongest evidence uncollected
-  # because a caller did not know to ask. It now defaults to the repository this script lives in.
-  [string]$SourceRoot = (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
+  # because a caller did not know to ask.
+  #
+  # IT WAS THEN SET TO A $PSScriptRoot EXPRESSION IN THIS PARAM BLOCK, WHICH CRASHED:
+  #   Split-Path : Cannot bind argument to parameter 'Path' because it is an empty string.
+  # $PSScriptRoot is NOT populated while param() defaults are being evaluated. It is populated
+  # by the time the script BODY runs. A default that depends on it must therefore be resolved
+  # in the body, not in the signature - see the resolution immediately below.
+  #
+  # Leave this empty in the signature; the body fills it in.
+  [string]$SourceRoot = ''
 )
+
+# Resolve the default HERE, where $PSScriptRoot is defined. Explicit -SourceRoot still wins.
+if ([string]::IsNullOrWhiteSpace($SourceRoot)) {
+  if (-not [string]::IsNullOrWhiteSpace($PSScriptRoot)) {
+    $SourceRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
+  } elseif (-not [string]::IsNullOrWhiteSpace($PSCommandPath)) {
+    # Fallback for a host that sets PSCommandPath but not PSScriptRoot.
+    $SourceRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSCommandPath)))
+  } else {
+    # Last resort: the tree this script ships in is <root>\tools\windows\<bundle>. Walk up from
+    # the current directory until a frontend\server\investment\positionValuation.ts appears.
+    # That file IS what D3 checks, so finding it is exactly the requirement.
+    $probe = (Get-Location).Path
+    $SourceRoot = ''
+    for ($i = 0; $i -lt 8 -and -not [string]::IsNullOrWhiteSpace($probe); $i++) {
+      $cand = Join-Path $probe 'frontend\server\investment\positionValuation.ts'
+      if (Test-Path -LiteralPath $cand -PathType Leaf) { $SourceRoot = $probe; break }
+      $parent = Split-Path -Parent $probe
+      if ($parent -eq $probe) { break }
+      $probe = $parent
+    }
+  }
+}
 
 $ErrorActionPreference = 'Stop'
 # Explicit InvariantCulture. An explicit format string still uses the CURRENT CULTURE's
