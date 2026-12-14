@@ -110,33 +110,57 @@ foreach ($t in $targets) {
   $sw = [System.Diagnostics.Stopwatch]::StartNew()
   # Sequential and deliberate. No parallelism: the whole point is ordering, so the two must not
   # race, and the first must be unambiguous about being first.
+  #
+  # The failure body is the evidence. `GetResponseStream()` is a .NET Framework API that does not
+  # exist on PowerShell 7's HttpResponseMessage, so the previous form silently discarded every
+  # 4xx/5xx envelope. Same defect as 40; fixed the same way.
+  $psMajor = $PSVersionTable.PSVersion.Major
   try {
-    $resp = Invoke-WebRequest -Uri "$ApiBaseUrl/api/dhan/quotes" -Method Post `
-      -ContentType 'application/json' -Body $body -TimeoutSec $TimeoutSeconds `
-      -ErrorAction Stop -UseBasicParsing
+    $iwr = @{
+      Uri = "$ApiBaseUrl/api/dhan/quotes"; Method = 'Post'
+      ContentType = 'application/json'; Body = $body
+      TimeoutSec = $TimeoutSeconds; ErrorAction = 'Stop'
+    }
+    if ($psMajor -ge 7) { $iwr['SkipHttpErrorCheck'] = $true } else { $iwr['UseBasicParsing'] = $true }
+    $resp = Invoke-WebRequest @iwr
     $status = [int]$resp.StatusCode
-    $raw = $resp.Content
+    $raw = [string]$resp.Content
   } catch {
     $err = $_.Exception.Message
-    if ($_.Exception.Response) {
-      $status = [int]$_.Exception.Response.StatusCode
+    if ($_.Exception.Response) { try { $status = [int]$_.Exception.Response.StatusCode } catch { $status = $null } }
+    try { if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $raw = [string]$_.ErrorDetails.Message } } catch { }
+    if (-not $raw) {
       try {
-        $reader = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream())
-        $raw = $reader.ReadToEnd(); $reader.Close()
-      } catch { $raw = '' }
+        if ($_.Exception.Response -and $_.Exception.Response.Content) {
+          $raw = $_.Exception.Response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+        }
+      } catch { }
     }
   }
   $sw.Stop()
 
-  $code = $null; $message = $null
+  $code = $null; $message = $null; $identityFailure = $null
+  $bodyWasAvailable = [bool]$raw
   if ($raw) {
     try {
       $j = $raw | ConvertFrom-Json
-      if ($j.error) { $code = $j.error.code; $message = $j.error.message }
-      elseif ($j.data) { $code = 'QUOTE_RETURNED' }
+      if ($j.error) {
+        $code = $j.error.code; $message = $j.error.message
+        if ($null -ne $j.error.identityFailure) { $identityFailure = [bool]$j.error.identityFailure }
+      } elseif ($j.data) { $code = 'QUOTE_RETURNED' }
+      else { $code = 'UNRECOGNISED_ENVELOPE' }
     } catch { $code = 'UNPARSEABLE_RESPONSE' }
+  } else {
+    $code = switch ($status) {
+      200 { 'QUOTE_RETURNED' }
+      429 { 'RATE_LIMITED' }
+      502 { 'GATEWAY_502_BODY_NOT_CAPTURED' }
+      503 { 'TRANSPORT_NOT_CONFIGURED' }
+      504 { 'TIMEOUT' }
+      default { if ($null -eq $status) { 'NO_RESPONSE' } else { "HTTP_$status" } }
+    }
+    $code = "$code (INFERRED FROM STATUS - body not captured)"
   }
-  if (-not $code -and $err) { $code = 'NO_RESPONSE' }
 
   $results += [pscustomobject]@{
     order = $ordinal
@@ -144,6 +168,8 @@ foreach ($t in $targets) {
     companyId = $t.companyId; securityId = $t.securityId
     atEndOfRun = $t.atEndOfRun
     httpStatus = $status; code = $code; message = $message
+    identityFailure = $identityFailure; bodyWasAvailable = $bodyWasAvailable
+    rawBody = $raw
     transportError = $err; elapsedMs = $sw.ElapsedMilliseconds
   }
 
@@ -158,14 +184,21 @@ foreach ($t in $targets) {
 
 # ---- classify against the pre-committed table -----------------------------------------
 $served  = @($results | Where-Object { $_.code -eq 'QUOTE_RETURNED' })
-$noQuote = @($results | Where-Object { $_.code -eq 'INSTRUMENT_NOT_IN_RESPONSE' })
-$noResp  = @($results | Where-Object { $_.code -eq 'NO_RESPONSE' })
-$rate    = @($results | Where-Object { $_.code -eq 'RATE_LIMITED' })
+$noQuote = @($results | Where-Object { $_.code -match 'INSTRUMENT_NOT_IN_RESPONSE' })
+$noResp  = @($results | Where-Object { $null -eq $_.httpStatus })
+$rate    = @($results | Where-Object { $_.code -match '^RATE_LIMITED' -or $_.httpStatus -eq 429 })
+$gateway = @($results | Where-Object { $_.httpStatus -eq 502 })
+$mapping = @($results | Where-Object { $_.identityFailure -eq $true })
 
 $reading = 'INCONCLUSIVE'
 $reason = ''
 if ($noResp.Count -gt 0) {
-  $reason = 'A request got no response. The API or IPD daemon is not answering; nothing about the instruments was tested.'
+  $reason = 'A request failed before any HTTP status was returned. The API did not answer; nothing about the instruments was tested.'
+} elseif ($mapping.Count -gt 0) {
+  $reading = 'MAPPING'
+  $reason = 'At least one companyId could not be mapped (identityFailure). That is a defect in the identity/instrument source, not a vendor result.'
+} elseif ($gateway.Count -gt 0) {
+  $reason = 'The API answered 502 - IPD or the provider failed behind it. Read the per-row code; a 502 is not "no connection" and not a W20 result.'
 } elseif ($served.Count -eq 2) {
   $reading = 'ORDERING'
   $reason = 'Both were served first in sequence. They are serveable; the failure is positional. This does NOT prove a 65-identity capture reaches 65/65 - the ordering effect is still present in a full run.'
