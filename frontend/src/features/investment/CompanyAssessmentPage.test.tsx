@@ -7,7 +7,7 @@
  * change-intelligence affordance; no server prose on failure).
  */
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 
@@ -262,11 +262,12 @@ describe('the view shows what qualifies an assessment', () => {
     expect(screen.queryByText(new RegExp(ISSUER))).toBeNull();
     expect(screen.getByText('Technical identifiers and source provenance').closest('details')).not.toHaveAttribute('open');
 
+    const identifiers = screen.getByText('Technical identifiers and source provenance').closest('details') as HTMLElement;
     await userEvent.click(screen.getByText('Technical identifiers and source provenance'));
-    expect(screen.getAllByText(new RegExp(ISSUER)).length).toBeGreaterThan(0);
+    expect(within(identifiers).getAllByText(new RegExp(ISSUER)).length).toBeGreaterThan(0);
     expect(screen.getByText(/statement information known as of/)).toBeInTheDocument();
-    expect(screen.getByText(/assessment-engine-1\.0\.0/)).toBeInTheDocument();
-    expect(screen.getByText(/SYNTHETIC_REFERENCE/)).toBeInTheDocument();
+    expect(within(identifiers).getByText(/assessment-engine-1\.0\.0/)).toBeInTheDocument();
+    expect(within(identifiers).getByText(/SYNTHETIC_REFERENCE/)).toBeInTheDocument();
   });
 
   it('keeps the price observation anchor reachable without requesting a quote on page load', async () => {
