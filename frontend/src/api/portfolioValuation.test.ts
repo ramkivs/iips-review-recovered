@@ -80,8 +80,10 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
       identitiesAttempted: 1,
       identitiesServed: 1,
       identitiesRefused: 0,
+      identitiesOtherUnavailable: 0,
       identitiesNotAttempted: 0,
       quoteDispatches: 1,
+      providerRequestCount: 'UNKNOWN',
     },
   };
   return { ...base, ...overrides };

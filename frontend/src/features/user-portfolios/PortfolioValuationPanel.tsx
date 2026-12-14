@@ -237,7 +237,13 @@ const ROW_COLUMNS: readonly Column<ValuationRow>[] = [
     header: 'Execution',
     render: (row) => (
       <span>
-        {row.execution.status}
+        {row.execution.status === 'NOT_ATTEMPTED' && row.quote.failureCode === 'RATE_LIMITED'
+          ? 'Not attempted after the read-wide rate-limit stop'
+          : row.execution.status === 'ATTEMPTED_AND_REFUSED' && row.quote.failureCode === 'RATE_LIMITED'
+            ? 'Attempted; local IPD boundary reported rate limit'
+            : row.execution.status === 'ATTEMPTED_AND_ERROR'
+              ? 'Attempted; quote outcome unavailable or unreadable'
+              : row.execution.status}
         {row.quote.failureCode === null ? null : <div className="muted">{row.quote.failureCode}</div>}
       </span>
     ),
@@ -573,11 +579,13 @@ export function PortfolioValuationPanel({
           ) : null}
 
           <p className="muted" style={{ fontSize: 12 }} data-testid="valuation-counts">
-            Asked about {String(response.read.identitiesAttempted)} holding(s); the boundary served{' '}
-            {String(response.read.identitiesServed)}, refused{' '}
-            {String(response.read.identitiesRefused)} and did not attempt{' '}
+            Local IPD boundary: {String(response.read.identitiesAttempted)} identity dispatch attempt(s), served{' '}
+            {String(response.read.identitiesServed)}, rate-limited{' '}
+            {String(response.read.identitiesRefused)}, other unavailable{' '}
+            {String(response.read.identitiesOtherUnavailable)}, not attempted{' '}
             {String(response.read.identitiesNotAttempted)}.
-            {response.read.rateLimited ? ' The market-data rate limit was reached during this read.' : ''}
+            {response.read.rateLimited ? ' A read-wide stop applied after the rate limit; other undispatched identities were not requested.' : ''}
+            {' '}Provider request count is unknown; local boundary dispatch does not establish provider contact.
           </p>
 
           <DataTable

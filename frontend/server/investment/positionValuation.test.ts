@@ -484,6 +484,8 @@ describe('W13 — B9a: a stored broker price is never promoted to a market obser
         code: 'TRANSPORT_ERROR',
         message: 'synthetic transport failure',
         identityFailure: false,
+        dispatched: true,
+        notAttempted: false,
       }),
     });
     const outcome = await measurePositionValuation(CAPTURE, [position()], r);
@@ -491,6 +493,7 @@ describe('W13 — B9a: a stored broker price is never promoted to a market obser
     if (!outcome.ok) return;
     const entry = outcome.report.positions[0];
     expect(entry.status).toBe('OBSERVATION_UNREADABLE');
+    expect(entry.readError).toMatchObject({ code: 'TRANSPORT_ERROR', dispatched: true, notAttempted: false });
     expect(entry.observedMarketValue).toBeNull();
     expect(entry.observation).toBeNull();
     // The stored figure survives ONLY as the labelled revision fact.

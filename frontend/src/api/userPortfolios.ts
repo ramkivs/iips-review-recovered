@@ -518,6 +518,12 @@ export interface W30ValuationPosition {
   readonly currency: string | null;
   readonly storedCurrentPrice: number;
   readonly storedMarketValue: number;
+  readonly readError?: {
+    readonly code: string;
+    readonly message: string;
+    readonly dispatched?: boolean;
+    readonly notAttempted?: boolean;
+  } | null;
   readonly observation: {
     readonly ltp: number;
     readonly quoteCurrency: string;
@@ -530,8 +536,29 @@ export interface W30ValuationPosition {
   } | null;
 }
 
+export interface W30RequestAccounting {
+  readonly positionsConsidered: number;
+  readonly activePositionsConsidered: number;
+  readonly uniqueResolvedIdentitiesConsidered: number;
+  readonly duplicateActivePositions: number;
+  readonly requestsSubmittedToW29Boundary: number;
+  readonly ipdQuoteRequestAttempts: number;
+  readonly rateLimitedResponses: number;
+  readonly notAttemptedAfterRateLimit: number;
+  readonly otherUnavailableOutcomes: number;
+  readonly quoteObservationsReturned: number;
+  readonly w13EligibleUniqueObservations: number;
+  readonly valuedPositions: number;
+  readonly unvaluedActivePositions: number;
+  readonly transportConfigured: boolean;
+  readonly transportFailureCode: string | null;
+  readonly vendorRequestCount: 'UNKNOWN';
+  readonly rateLimitDisclosure: string | null;
+}
+
 export interface W30PortfolioValuation {
   readonly schema: string;
+  readonly requestAccounting: W30RequestAccounting;
   readonly capture: { readonly portfolioId: string; readonly revision: number; readonly provenanceDigest: string; readonly capturedAt: string };
   readonly evaluatedAt: string;
   readonly positions: readonly W30ValuationPosition[];

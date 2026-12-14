@@ -273,7 +273,8 @@ describe('end-to-end: browser client → server → engine → view', () => {
         },
         selection: { portfolioId: 'PF-1', reason: 'REQUESTED', candidates: 1 },
         read: { transportConfigured: true, rateLimited: false, identitiesAttempted: 0, identitiesServed: 0,
-          identitiesRefused: 0, identitiesNotAttempted: 0, quoteDispatches: 0 },
+          identitiesRefused: 0, identitiesOtherUnavailable: 0, identitiesNotAttempted: 0, quoteDispatches: 0,
+          providerRequestCount: 'UNKNOWN' },
       }));
     });
     await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));

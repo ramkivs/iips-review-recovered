@@ -31,6 +31,14 @@ interface Props {
   readonly report?: W30PortfolioValuation;
 }
 
+function positionStatusText(position: { readonly status: string; readonly readError?: { readonly code: string; readonly dispatched?: boolean; readonly notAttempted?: boolean } | null }): string {
+  if (position.readError?.code === 'RATE_LIMITED' && position.readError.notAttempted === true) return 'Not attempted after the read-wide rate limit';
+  if (position.readError?.code === 'RATE_LIMITED' && position.readError.dispatched === true) return 'Rate limit reported by the local IPD boundary (this request was attempted)';
+  if (position.status === 'OBSERVATION_UNREADABLE') return 'Quote unavailable; request outcome retained below';
+  if (position.status === 'VALUED') return 'W13 eligible observation';
+  return position.status.replaceAll('_', ' ').toLowerCase();
+}
+
 /** Read-only W-30 overlay. Stored/editable fields remain untouched and visibly separate. */
 export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, report: suppliedReport }: Props) {
   const [state, setState] = useState<{ key: string; report: W30PortfolioValuation } | null>(null);
@@ -91,7 +99,7 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
       if (current) setLoadingKey((active) => active === key ? null : active);
     });
     return () => { current = false; };
-  }, [portfolioId, revision, provenanceDigest, key, suppliedReport, requested]);
+  }, [portfolioId, revision, provenanceDigest, key, suppliedReport, requested, readCycle]);
 
   /**
    * One press = one request. A re-press is a second deliberate read (the nonce changes), which is
@@ -122,8 +130,7 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
         a live daily valuation.
       */}
       <p className="muted" style={{ fontSize: 12 }} data-testid="w30-scope">
-        Confirms what this committed revision valued at. For a live valuation of the portfolio at its
-        current revision, use the portfolio valuation on the portfolio page.
+        Confirms what this committed revision valued at. For the separate current-revision read, use the portfolio valuation panel below.
       </p>
       {/*
         The read spends. Say so before it is pressed, and never press it for the operator
@@ -159,13 +166,30 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
             {report.totals.valued} valued · {report.totals.unvaluedActive} active unvalued · {report.totals.inactive} inactive.
             {' '}Observed total{report.totals.observedTotalIsPartial ? ' (partial)' : ''}: {report.totals.observedMarketValueTotal === null ? 'not available' : String(report.totals.observedMarketValueTotal)}
           </p>
+          <dl data-testid="w30-request-accounting">
+            <dt>Positions considered (duplicates included)</dt><dd>{report.requestAccounting.positionsConsidered}</dd>
+            <dt>Active positions considered</dt><dd>{report.requestAccounting.activePositionsConsidered}</dd>
+            <dt>Unique resolved identities</dt><dd>{report.requestAccounting.uniqueResolvedIdentitiesConsidered}</dd>
+            <dt>Duplicate active positions</dt><dd>{report.requestAccounting.duplicateActivePositions}</dd>
+            <dt>Submitted to local W-29 boundary</dt><dd>{report.requestAccounting.requestsSubmittedToW29Boundary}</dd>
+            <dt>IPD quote-request attempts</dt><dd>{report.requestAccounting.ipdQuoteRequestAttempts}</dd>
+            <dt>IPD rate-limit responses</dt><dd>{report.requestAccounting.rateLimitedResponses}</dd>
+            <dt>Not attempted after rate limit</dt><dd>{report.requestAccounting.notAttemptedAfterRateLimit}</dd>
+            <dt>Other unavailable outcomes</dt><dd>{report.requestAccounting.otherUnavailableOutcomes}</dd>
+            <dt>Quote observations returned</dt><dd>{report.requestAccounting.quoteObservationsReturned}</dd>
+            <dt>W13-eligible unique observations</dt><dd>{report.requestAccounting.w13EligibleUniqueObservations}</dd>
+            <dt>Provider request count</dt><dd>Unknown; local-boundary dispatch is not proof of a provider request</dd>
+          </dl>
+          {report.requestAccounting.rateLimitDisclosure !== null && (
+            <p role="status" data-testid="w30-rate-limit-disclosure">{report.requestAccounting.rateLimitDisclosure}</p>
+          )}
           {report.totals.perCurrency.map((total) => (
             <p key={total.currency} data-testid={`w30-currency-${total.currency}`}>
               {total.currency}: {String(total.observedMarketValue)} across {total.valuedPositions} valued position(s)
             </p>
           ))}
           <table>
-            <thead><tr><th>Security</th><th>Observed LTP</th><th>Observed value</th><th>Currency</th><th>Status / freshness</th><th>Source classification</th><th>Observed as of</th><th>Received at</th><th>Observation evaluated</th><th>Provider-level qualification</th><th>Stored revision value</th></tr></thead>
+            <thead><tr><th>Security</th><th>Observed LTP</th><th>Observed value</th><th>Currency</th><th>Status / freshness</th><th>Read failure reason</th><th>Source classification</th><th>Observed as of</th><th>Received at</th><th>Observation evaluated</th><th>Provider-level qualification</th><th>Stored revision value</th></tr></thead>
             <tbody>
               {report.positions.map((position) => (
                 <tr key={position.rowId} data-testid={`w30-position-${position.rowId}`}>
@@ -173,7 +197,8 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
                   <td>{position.observation?.ltp ?? '—'}</td>
                   <td>{position.observedMarketValue ?? '—'}</td>
                   <td>{position.currency ?? '—'}</td>
-                  <td>{position.status === 'VALUED' ? `W13 eligible · ${position.observation?.freshnessVerdict ?? 'unknown'}` : position.status}</td>
+                  <td>{positionStatusText(position)}{position.status === 'VALUED' ? ` · ${position.observation?.freshnessVerdict ?? 'unknown'}` : ''}</td>
+                  <td>{position.readError == null ? '—' : `${position.readError.code}: ${position.readError.message}`}</td>
                   <td>{position.observation?.sourceClassification ?? 'Not reported'}</td>
                   <td>{position.observation?.asOf ?? '—'}</td>
                   <td>{position.observation?.receivedAt ?? '—'}</td>

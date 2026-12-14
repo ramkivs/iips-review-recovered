@@ -292,6 +292,30 @@ describe('valuation readers — in-process composition (G1)', () => {
     expect(diagnostics.calls[0]!.failureCode).toBe('RATE_LIMITED');
   });
 
+  it('stops undispatched identities after the first rate limit within one read cycle', async () => {
+    ipd.behaviours.set(IDENTITIES[1]!.companyId, 'RATE_LIMITED');
+    const readers = createInProcessValuationReaders({ readId: 'read-wide-rate-limit-stop', transport: ipd.transport() });
+    readers.beginRead('screen-cycle-1');
+
+    const outcome = await measurePositionValuation(CAPTURE, positions(), readers.readers);
+    expect(outcome.ok).toBe(true);
+    if (!outcome.ok) return;
+
+    expect(ipd.quoteRequests).toBe(2); // first served, second refused; third was not dispatched
+    expect(outcome.report.positions.map((entry) => entry.status)).toEqual([
+      'VALUED', 'OBSERVATION_UNREADABLE', 'OBSERVATION_UNREADABLE',
+    ]);
+    expect(outcome.report.positions[1]?.readError).toMatchObject({ code: 'RATE_LIMITED', dispatched: true, notAttempted: false });
+    expect(outcome.report.positions[2]?.readError).toMatchObject({ code: 'RATE_LIMITED', dispatched: false, notAttempted: true });
+    expect(readers.diagnostics().calls.map((call) => ({ dispatched: call.dispatched, notAttempted: call.notAttempted }))).toEqual([
+      { dispatched: true, notAttempted: false },
+      { dispatched: true, notAttempted: false },
+      { dispatched: false, notAttempted: true },
+    ]);
+    expect(readers.diagnostics().quoteDispatches).toBe(2);
+    expect(readers.diagnostics().rateLimited).toBe(true);
+  });
+
   it('reports an unconfigured transport as a configuration state, not a transport error', async () => {
     const readers = createInProcessValuationReaders({ readId: 'unconfigured-transport', env: {} });
     const outcome = await measurePositionValuation(CAPTURE, [positions()[0]!], readers.readers);

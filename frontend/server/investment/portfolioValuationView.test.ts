@@ -374,7 +374,7 @@ describe('portfolio valuation view — three dimensions, cross-tabulated (Append
     expect(crossTab).toEqual([
       { status: 'VALUED', outcome: 'CURRENT', execution: 'ATTEMPTED_AND_SERVED' },
       { status: 'NOT_VALUED_STALE', outcome: 'STALE', execution: 'ATTEMPTED_AND_SERVED' },
-      { status: 'NOT_VALUED_UNAVAILABLE', outcome: 'UNAVAILABLE', execution: 'ATTEMPTED_AND_SERVED' },
+      { status: 'NOT_VALUED_UNAVAILABLE', outcome: 'UNAVAILABLE', execution: 'ATTEMPTED_AND_ERROR' },
       { status: 'IDENTITY_UNRESOLVED', outcome: null, execution: 'NOT_REQUIRED' },
     ]);
 

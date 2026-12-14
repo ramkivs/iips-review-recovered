@@ -94,12 +94,14 @@ export type ExecutionStatus =
   | 'NOT_REQUIRED'
   | 'ATTEMPTED_AND_SERVED'
   | 'ATTEMPTED_AND_REFUSED'
+  | 'ATTEMPTED_AND_ERROR'
   | 'NOT_ATTEMPTED';
 
 export const EXECUTION_STATUSES: readonly ExecutionStatus[] = [
   'NOT_REQUIRED',
   'ATTEMPTED_AND_SERVED',
   'ATTEMPTED_AND_REFUSED',
+  'ATTEMPTED_AND_ERROR',
   'NOT_ATTEMPTED',
 ];
 
@@ -175,6 +177,7 @@ export interface PortfolioValuationViewRowInput {
   readonly boundaryEntry?: {
     readonly outcome: string;
     readonly failureCode: string | null;
+    readonly dispatched?: boolean;
     readonly notAttempted: boolean;
   } | null;
   /**
@@ -228,7 +231,12 @@ export interface PortfolioValuationRowView {
     /** P2: a real prior observation, not eligible now. Never merged with `observation`. */
     readonly staleObservation: StaleObservationView | null;
     readonly storedDivergence: number | null;
-    readonly readError: { readonly code: string; readonly message: string } | null;
+    readonly readError: {
+      readonly code: string;
+      readonly message: string;
+      readonly dispatched?: boolean;
+      readonly notAttempted?: boolean;
+    } | null;
   };
   readonly quote: QuoteDimension;
   readonly execution: { readonly status: ExecutionStatus };
@@ -545,29 +553,29 @@ function deriveDimensions(entry: PositionValuationEntry): {
       // Served, but the envelope carried no quote. Never a substituted stored price.
       return {
         quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
-        execution: 'ATTEMPTED_AND_SERVED',
+        execution: 'ATTEMPTED_AND_ERROR',
       };
     case 'NOT_VALUED_UNAVAILABLE':
       return {
         quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
-        execution: refusedOrServed(readErrorCode),
+        execution: executionFromReadError(entry.readError),
       };
     case 'NOT_VALUED_UNKNOWN':
       // No observation exists. If nothing was asked, execution says so — and Appendix C
       // requires NOT_ATTEMPTED to imply NOT_VALUED_UNKNOWN, which holds here.
       return {
         quote: { outcome: null, failureCode: readErrorCode, notAttempted: readErrorCode === null },
-        execution: readErrorCode === null ? 'NOT_ATTEMPTED' : refusedOrServed(readErrorCode),
+        execution: readErrorCode === null ? 'NOT_ATTEMPTED' : executionFromReadError(entry.readError),
       };
     case 'NOT_VALUED_STATUS_UNREADABLE':
       return {
         quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
-        execution: refusedOrServed(readErrorCode),
+        execution: executionFromReadError(entry.readError),
       };
     case 'OBSERVATION_UNREADABLE':
       return {
         quote: { outcome: 'UNAVAILABLE', failureCode: readErrorCode, notAttempted: false },
-        execution: refusedOrServed(readErrorCode),
+        execution: executionFromReadError(entry.readError),
       };
     case 'IDENTITY_UNRESOLVED':
       // Zero data calls. The engine never asked, so the quote dimension is empty.
@@ -610,12 +618,13 @@ function dimensionsFromBoundaryEntry(
   const execution: ExecutionStatus =
     entry.notAttempted
       ? 'NOT_ATTEMPTED'
-      : entry.outcome === 'MALFORMED_IDENTITY'
-        // A malformed identity is refused before any dispatch: nothing was required of the vendor.
+      : entry.dispatched === false || entry.outcome === 'MALFORMED_IDENTITY'
         ? 'NOT_REQUIRED'
         : entry.failureCode === 'RATE_LIMITED'
           ? 'ATTEMPTED_AND_REFUSED'
-          : 'ATTEMPTED_AND_SERVED';
+          : outcome === 'CURRENT' || outcome === 'STALE'
+            ? 'ATTEMPTED_AND_SERVED'
+            : 'ATTEMPTED_AND_ERROR';
 
   return {
     quote: { outcome, failureCode: entry.failureCode, notAttempted: entry.notAttempted },
@@ -624,8 +633,11 @@ function dimensionsFromBoundaryEntry(
 }
 
 /** A refusal is a specific, named failure to dispatch — not a generic read error. */
-function refusedOrServed(failureCode: string | null): ExecutionStatus {
-  return failureCode === 'RATE_LIMITED' ? 'ATTEMPTED_AND_REFUSED' : 'ATTEMPTED_AND_SERVED';
+function executionFromReadError(error: { readonly code: string; readonly dispatched?: boolean; readonly notAttempted?: boolean } | null): ExecutionStatus {
+  if (error?.notAttempted === true) return 'NOT_ATTEMPTED';
+  if (error?.dispatched === false) return 'NOT_REQUIRED';
+  if (error?.code === 'RATE_LIMITED') return 'ATTEMPTED_AND_REFUSED';
+  return 'ATTEMPTED_AND_ERROR';
 }
 
 /* ------------------------------------------------------------------------------------- *

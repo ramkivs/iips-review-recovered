@@ -123,8 +123,10 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
       identitiesAttempted: 1,
       identitiesServed: 1,
       identitiesRefused: 0,
+      identitiesOtherUnavailable: 0,
       identitiesNotAttempted: 0,
       quoteDispatches: 1,
+      providerRequestCount: 'UNKNOWN',
     },
     ...overrides,
   };
@@ -561,7 +563,9 @@ describe('rendering the containment rules', () => {
     await waitFor(() => expect(screen.getByTestId('valuation-counts')).toBeInTheDocument());
     const text = screen.getByTestId('valuation-counts').textContent ?? '';
     expect(text).toMatch(/served 1/);
-    expect(text).toMatch(/refused 0/);
+    expect(text).toMatch(/rate-limited 0/);
+    expect(text).toMatch(/other unavailable 0/);
+    expect(text).toMatch(/provider request count is unknown/i);
     expect(text).not.toMatch(/capacity|headroom/i);
   });
 });
