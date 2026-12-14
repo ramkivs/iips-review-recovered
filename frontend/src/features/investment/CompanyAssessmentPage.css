@@ -1,0 +1,266 @@
+/* Readable, responsive layout for the stored company assessment. Presentation only; facts remain in the payload. */
+.company-assessment {
+  --assessment-border: color-mix(in srgb, currentColor 16%, transparent);
+  --assessment-muted: color-mix(in srgb, currentColor 68%, transparent);
+  max-width: 1120px;
+  min-width: 0;
+  margin-inline: auto;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.company-assessment > header {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--assessment-border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.company-assessment > header h1 {
+  max-width: 26ch;
+  margin-block: 0 .35rem;
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.company-assessment > header > p {
+  margin-block: .65rem;
+}
+
+.company-assessment .assessment-kicker {
+  margin-block: 0 .35rem;
+  color: var(--assessment-muted);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.company-assessment .company-context-line {
+  font-size: 1.08rem;
+}
+
+.company-assessment .assessment-overview {
+  margin-block: 1.1rem;
+  padding: clamp(.8rem, 2vw, 1.2rem);
+  border-inline-start: .25rem solid currentColor;
+  border-radius: .35rem;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.company-assessment .assessment-overview__dates {
+  margin-top: 0;
+  color: var(--assessment-muted);
+}
+
+.company-assessment .assessment-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin-block: .8rem 1rem;
+}
+
+.company-assessment .assessment-overview__limitations > :last-child {
+  margin-bottom: 0;
+}
+
+.company-assessment > header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .9rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--assessment-border);
+}
+
+.company-assessment > header nav a,
+.company-assessment .version-list button {
+  min-height: 2.5rem;
+  align-content: center;
+}
+
+.company-assessment > section {
+  min-width: 0;
+  margin-block: 1rem;
+  padding: clamp(.9rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--assessment-border);
+  border-radius: .85rem;
+  background: color-mix(in srgb, currentColor 1.5%, transparent);
+  scroll-margin-top: 1rem;
+}
+
+.company-assessment h2 {
+  margin-top: 0;
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.company-assessment h3 {
+  margin-top: 1.5rem;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.company-assessment .muted {
+  color: var(--assessment-muted);
+}
+
+.company-assessment table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-block: .8rem 1.2rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+  overscroll-behavior-inline: contain;
+}
+
+.company-assessment th,
+.company-assessment td {
+  min-width: 7rem;
+  padding: .55rem .7rem;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--assessment-border);
+}
+
+.company-assessment th {
+  font-weight: 650;
+}
+
+.company-assessment caption {
+  padding: .5rem 0;
+  text-align: start;
+  font-weight: 650;
+}
+
+.company-assessment .version-list {
+  display: grid;
+  gap: .65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.company-assessment .version-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .75rem;
+  min-width: 0;
+}
+
+.company-assessment .version-list button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.company-assessment details.assessment-disclosure,
+.company-assessment details.assessment-evidence-details,
+.company-assessment details.assessment-version-record {
+  min-width: 0;
+  margin-block: .7rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--assessment-border);
+  border-radius: .5rem;
+  background: color-mix(in srgb, currentColor 2%, transparent);
+}
+
+.company-assessment details > summary {
+  min-height: 2.25rem;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.company-assessment details[open] > summary {
+  margin-bottom: .55rem;
+}
+
+.company-assessment .company-price-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-block: .8rem;
+}
+
+.company-assessment .company-price-actions button,
+.company-assessment select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .45rem .75rem;
+}
+
+.company-assessment a:focus-visible,
+.company-assessment button:focus-visible,
+.company-assessment select:focus-visible,
+.company-assessment summary:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  border-radius: .2rem;
+}
+
+.company-assessment .assessment-evidence-details {
+  margin-block: 1rem;
+  padding: .75rem 1rem;
+  border-inline-start: .2rem solid var(--assessment-border);
+  background: color-mix(in srgb, currentColor 2%, transparent);
+}
+
+.company-assessment .assessment-evidence-details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.company-assessment dl {
+  display: grid;
+  grid-template-columns: minmax(11rem, .8fr) minmax(0, 2fr);
+  gap: .45rem 1rem;
+  margin-block: .8rem 0;
+}
+
+.company-assessment dt {
+  font-weight: 650;
+}
+
+.company-assessment dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.company-assessment .investment-disclosure {
+  padding: .7rem .9rem;
+  border-inline-start: .25rem solid currentColor;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+@media (max-width: 680px) {
+  .company-assessment > header,
+  .company-assessment > section {
+    border-radius: .65rem;
+  }
+
+  .company-assessment > header nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    align-items: stretch;
+  }
+
+  .company-assessment > header nav a {
+    padding: .45rem;
+  }
+
+  .company-assessment dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .15rem;
+  }
+
+  .company-assessment dd + dt {
+    margin-top: .65rem;
+  }
+
+  .company-assessment table {
+    font-size: .92rem;
+  }
+}

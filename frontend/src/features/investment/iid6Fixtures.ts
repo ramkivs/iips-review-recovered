@@ -115,7 +115,7 @@ export const ASSESSMENT_ENVELOPE = {
       },
     },
     completeness: {
-      requiredFieldCoveragePct: 82.5,
+      requiredFieldCoveragePct: 0.825,
       adequacy: 'PARTIAL',
       adequacyBasis: ['cash-flow coverage below the required threshold'],
       missingFields: [{ field: 'CASH_FROM_OPERATIONS', reason: 'NOT_REPORTED', periodEnd: '2026-03-31' }],

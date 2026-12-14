@@ -41,6 +41,16 @@ function jsonOk(body: unknown): Response {
   return new Response(JSON.stringify(body), { status: 200 });
 }
 
+async function expandDetailsWithin(section: HTMLElement): Promise<void> {
+  // DOM order opens parent disclosures before nested ones, using the same native summary interaction as a reader.
+  for (const disclosure of [...section.querySelectorAll('details')]) {
+    if (!disclosure.open) {
+      const summary = disclosure.querySelector('summary');
+      if (summary !== null) await userEvent.click(summary);
+    }
+  }
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
@@ -52,6 +62,7 @@ describe('fundamentals are read from the stored payload, not reconstructed', () 
 
     expect(await screen.findByRole('heading', { name: /Aarav Systems Limited/ })).toBeInTheDocument();
     const section = document.getElementById('fundamentals') as HTMLElement;
+    await expandDetailsWithin(section);
     expect(within(section).getByText(/Period ending 2026-03-31/)).toBeInTheDocument();
     expect(within(section).getByText('REVENUE_FROM_OPERATIONS')).toBeInTheDocument();
     // `formatNumber` uses en-IN grouping; the value itself is exactly the stored one.
@@ -97,7 +108,8 @@ describe('confidence, assumptions and risk are shown with their qualifiers', () 
     stub(() => jsonOk(ASSESSMENT_ENVELOPE));
     renderAt(`/investment/company/${encodeURIComponent(ISSUER)}`);
     expect(await screen.findByTestId('synthetic-assessment-fixture-label')).toHaveTextContent('not a production market observation');
-    expect(screen.getByText(/2,450/)).toBeInTheDocument();
+    const valuation = document.getElementById('valuation') as HTMLElement;
+    expect(within(valuation).getByText(/2,450/)).toBeInTheDocument();
   });
   it('shows the components, every applied cap and the formula in force', async () => {
     stub(() => jsonOk(ASSESSMENT_ENVELOPE));
@@ -105,6 +117,7 @@ describe('confidence, assumptions and risk are shown with their qualifiers', () 
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const section = document.getElementById('confidence') as HTMLElement;
+    await expandDetailsWithin(section);
     expect(within(section).getByText('Data confidence')).toBeInTheDocument();
     expect(within(section).getByText('0.8500')).toBeInTheDocument();
     expect(within(section).getByText('STALE_DATA')).toBeInTheDocument();
@@ -118,6 +131,7 @@ describe('confidence, assumptions and risk are shown with their qualifiers', () 
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const section = document.getElementById('assumptions') as HTMLElement;
+    await expandDetailsWithin(section);
     expect(within(section).getByText('riskFree')).toBeInTheDocument();
     expect(within(section).getByText(/DCF_FCFF assumptions/)).toBeInTheDocument();
     expect(within(section).getByText('valuation-policy/1.0.0')).toBeInTheDocument();
@@ -168,6 +182,7 @@ describe('confidence, assumptions and risk are shown with their qualifiers', () 
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const section = document.getElementById('risk') as HTMLElement;
+    await expandDetailsWithin(section);
     // Completeness and disposition are two separate statements, never one word standing for both.
     expect(within(section).getByText('PARTIAL')).toBeInTheDocument();
     expect(within(section).getByText('INDETERMINATE')).toBeInTheDocument();
@@ -196,6 +211,7 @@ describe('confidence, assumptions and risk are shown with their qualifiers', () 
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const section = document.getElementById('risk') as HTMLElement;
+    await expandDetailsWithin(section);
     expect(within(section).getByText('EARNINGS_QUALITY')).toBeInTheDocument();
     expect(within(section).getByText(/Receivables growth outpaced revenue growth/)).toBeInTheDocument();
     expect(within(section).getByText(/aggregate risk 3.1/)).toBeInTheDocument();
@@ -248,14 +264,15 @@ describe('the version selector changes which stored version is read', () => {
     renderAt(`/investment/company/${encodeURIComponent(ISSUER)}`);
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
-    expect(fetchMock.mock.calls[0]?.[0]).toBe(`/api/investment/company/${encodeURIComponent(ISSUER)}`);
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === `/api/investment/company/${encodeURIComponent(ISSUER)}`)).toBe(true);
+    await userEvent.click(screen.getByText('Show stored versions and select a version'));
     expect(screen.getByRole('button', { name: 'v2' })).toHaveAttribute('aria-pressed', 'true');
 
     await userEvent.click(screen.getByRole('button', { name: 'v1' }));
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/versions/r-1'))).toBe(true);
     // The selector reflects the version actually read, not the one clicked.
     expect(await screen.findByRole('button', { name: 'v1' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Viewing v1/)).toBeInTheDocument();
+    expect(screen.getByText(/Viewing saved version v1/)).toBeInTheDocument();
   });
 });
 
@@ -299,9 +316,10 @@ describe('the only controls are read selectors', () => {
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     expect(container.querySelectorAll('input, select, textarea, form, [contenteditable="true"]')).toHaveLength(0);
-    const buttonLabels = screen.getAllByRole('button').map((button) => button.textContent);
-    expect(buttonLabels.filter((label) => label?.startsWith('v'))).toEqual(['v1', 'v2']);
-    expect(buttonLabels.filter((label) => label === 'Resolve issuer and listing identity')).toEqual(['Resolve issuer and listing identity']);
+    await userEvent.click(screen.getByText('Show stored versions and select a version'));
+    const buttons = [...container.querySelectorAll('button')];
+    expect(buttons).toHaveLength(3);
+    expect(buttons.map((button) => button.textContent)).toEqual(['Resolve issuer and listing identity', 'v1', 'v2']);
   });
 
   it('explains why no disposition is shown when no portfolio context was supplied', async () => {
@@ -323,6 +341,7 @@ describe('L-034/L-036 — the assessment surface shows what the valuation rests 
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const section = document.getElementById('valuation') as HTMLElement;
+    await expandDetailsWithin(section);
     expect(within(section).getByRole('heading', { name: /Enterprise-to-equity bridge/ })).toBeInTheDocument();
     expect(within(section).getByText('POLICY_ZERO_UNAVAILABLE')).toBeInTheDocument();
     expect(within(section).getByText('associates-treatment/1.0.0')).toBeInTheDocument();
@@ -339,6 +358,7 @@ describe('L-034/L-036 — the assessment surface shows what the valuation rests 
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const section = document.getElementById('confidence') as HTMLElement;
+    await expandDetailsWithin(section);
     const declared = within(section).getByRole('heading', { name: /Caps declared but not applied/ });
     expect(declared).toBeInTheDocument();
     expect(within(section).getByText('POLICY_DEFAULT_WACC')).toBeInTheDocument();
@@ -368,6 +388,7 @@ describe('L-034/L-036 — the assessment surface shows what the valuation rests 
     const valuation = document.getElementById('valuation') as HTMLElement;
     expect(within(valuation).getByText(/no enterprise-to-equity disclosure/)).toBeInTheDocument();
     const confidence = document.getElementById('confidence') as HTMLElement;
+    await expandDetailsWithin(confidence);
     expect(within(confidence).getByText(/No unapplied cap is declared on this version/)).toBeInTheDocument();
   });
 });
@@ -378,6 +399,7 @@ describe('valuation wire contract', () => {
     renderAt(`/investment/company/${encodeURIComponent(ISSUER)}`);
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const valuation = document.getElementById('valuation') as HTMLElement;
+    await expandDetailsWithin(valuation);
     expect(within(valuation).getByText(/per share low 2,380 · mid 2,640 · high 2,900/)).toBeInTheDocument();
     expect(within(valuation).getByText('2,790')).toBeInTheDocument();
   });
@@ -394,6 +416,7 @@ describe('valuation wire contract', () => {
     renderAt(`/investment/company/${encodeURIComponent(ISSUER)}`);
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     const valuation = document.getElementById('valuation') as HTMLElement;
+    await expandDetailsWithin(valuation);
     expect(within(valuation).getByText(/mid not available — NOT_REPORTED/)).toBeInTheDocument();
     expect(within(valuation).getByText(/withheld: NOT_REPORTED — bridge unavailable/)).toBeInTheDocument();
     expect(within(valuation).getByText('not available — withheld — NOT_REPORTED')).toBeInTheDocument();

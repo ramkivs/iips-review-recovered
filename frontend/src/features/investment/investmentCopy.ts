@@ -47,6 +47,12 @@ export function formatPercent(value: number): string {
   return `${value.toLocaleString('en-IN', { maximumFractionDigits: 2 })}%`;
 }
 
+/** requiredFieldCoveragePct is a fraction, despite its legacy field name. */
+export function formatCoveragePercent(fraction: number): string {
+  const percent = fraction * 100;
+  return `${percent.toLocaleString('en-IN', { maximumFractionDigits: 1 })}%`;
+}
+
 export function formatRatio4(value: number): string {
   return value.toFixed(4);
 }
