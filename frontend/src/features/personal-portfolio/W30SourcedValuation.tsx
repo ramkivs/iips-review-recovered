@@ -1,13 +1,13 @@
 /**
  * W-30 — read-only sourced valuation of ONE persisted revision.
  *
- * SCOPE (`DUV-14`, decided 2026-12-12): this surface is **post-import confirmation**. It answers
+ * SCOPE (`DUV-14`): this surface is **post-import confirmation**. It answers
  * "what did the revision I just committed actually value at, and from what evidence?" — it is not
  * the daily portfolio view. That remains the Increment 1 screen (`POST /api/investment/valuation`
- * on `/user-portfolios/:portfolioId`). The two are deliberately not merged: they answer different
+ * with the selected portfolio id in its body). The two are deliberately not merged: they answer different
  * questions and have different spend postures.
  *
- * SPEND POSTURE (`DUV-15`, decided 2026-12-12): the W-30 read can dispatch vendor quote requests,
+ * SPEND POSTURE (`DUV-15`): the W-30 read can dispatch vendor quote requests,
  * so it is **never issued on mount**. It is issued only when the operator presses the button below,
  * matching the Increment 1 panel. Previously this component fetched in a mount effect, which meant
  * opening a portfolio spent market-data budget without being asked.
@@ -99,7 +99,7 @@ export function W30SourcedValuation({ portfolioId, revision, provenanceDigest, r
       if (current) setLoadingKey((active) => active === key ? null : active);
     });
     return () => { current = false; };
-  }, [portfolioId, revision, provenanceDigest, key, suppliedReport, requested, readCycle]);
+  }, [portfolioId, revision, provenanceDigest, key, suppliedReport, requested]);
 
   /**
    * One press = one request. A re-press is a second deliberate read (the nonce changes), which is

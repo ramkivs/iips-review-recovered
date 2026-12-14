@@ -412,7 +412,7 @@ describe('portfolio valuation route — the served envelope', () => {
       view: { rows: readonly { quote: { failureCode: string | null; notAttempted: boolean }; execution: { status: string } }[] };
     };
     expect(quoteRead).toBe(2);
-    expect(freshnessRead).toBe(1); // no freshness read for the undispatched identity
+    expect(freshnessRead).toBe(0); // neither the refused quote nor the undispatched identity gets a freshness read
     expect(body.read).toMatchObject({
       identitiesAttempted: 1, identitiesServed: 0, identitiesRefused: 1,
       identitiesOtherUnavailable: 0, identitiesNotAttempted: 1, quoteDispatches: 1,
