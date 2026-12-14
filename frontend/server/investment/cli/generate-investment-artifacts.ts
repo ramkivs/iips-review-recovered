@@ -548,6 +548,9 @@ export async function runCli(
     if (args.quoteValuation) {
       const context = await buildCompanyPriceContext(args.issuer, args.exchange, args.listingId, {
         ...deps.priceContext,
+        // Forward the CLI's server-owned environment as a fallback. An explicitly injected
+        // quote environment (including {}) and transport remain authoritative.
+        quoteDeps: { ...deps.priceContext?.quoteDeps, env: deps.priceContext?.quoteDeps?.env ?? env },
         // Use the exact identity snapshot used by the resolver above; never re-resolve against a different file set.
         loadSources: () => ({ available: true, sources }),
         today: () => asOf,
