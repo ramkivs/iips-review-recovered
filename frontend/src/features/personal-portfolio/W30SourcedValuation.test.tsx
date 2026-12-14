@@ -135,7 +135,7 @@ describe('W-30 sourced valuation — rendering unchanged', () => {
     await userEvent.click(screen.getByTestId('w30-request-valuation'));
 
     await waitFor(() => expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('201.2'));
-    expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('W13 eligible · GOOD');
+    expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('W13 eligible observation · GOOD');
     expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('FIXTURE_SOURCE_CLASS');
     expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('2026-11-06T10:15:00.000Z');
     expect(screen.getByTestId('w30-position-opaque-row')).toHaveTextContent('2026-11-06T10:15:00.100Z');

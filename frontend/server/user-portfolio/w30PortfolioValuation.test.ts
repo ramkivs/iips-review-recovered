@@ -184,7 +184,7 @@ describe('W-30 exact revision and W13 sourced valuation', () => {
 
   it('starts a fresh stop scope for a new explicit read and preserves all-unvalued totals as null', async () => {
     quoteCalls = 0;
-    rateLimitedCompanyId = 'SYNTH:A';
+    rateLimitedCompanyId = 'SYNTH:COMPANY';
     const first = await measureW30PortfolioValuation(portfolio(), deps());
     expect(first.ok).toBe(true);
     if (!first.ok) return;
