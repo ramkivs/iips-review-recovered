@@ -347,6 +347,19 @@ Write-Host (" Ceiling:   {0} quote dispatches TOTAL (not per round)" -f $MaxTota
 Write-Host (" Portfolio: {0}" -f $(if ($PortfolioId -eq '') { '<server default>' } else { $PortfolioId }))
 Write-Host (" theta-M:   {0}" -f $(if ($ThetaM -eq '') { 'UNESTABLISHED (apply later for free via replay)' } else { $ThetaM }))
 Write-Host ''
+# ---------------------------------------------------------------------------------------------
+# VENDOR BUDGET - asked for BY HAND, because nothing in the system can read it.
+#
+# Its absence is why a round that valued 62/65 and then 0/65 could not be explained. With no
+# budget figure, an exhausted quota and an unexplained collapse look identical, and the record
+# has to say "cause unknown". Two keystrokes before the spend removes that ambiguity from the
+# note permanently.
+# ---------------------------------------------------------------------------------------------
+$budgetBefore = Read-Host ' Vendor tokens remaining BEFORE this run (blank = UNKNOWN)'
+$budgetReset  = Read-Host ' Vendor reset time UTC, e.g. 2026-12-15T03:54Z (blank = UNKNOWN)'
+if ([string]::IsNullOrWhiteSpace($budgetBefore)) { $budgetBefore = 'UNKNOWN' }
+if ([string]::IsNullOrWhiteSpace($budgetReset))  { $budgetReset  = 'UNKNOWN' }
+
 $ack = Read-Host ' Type SPEND to acknowledge the cumulative cost, or anything else to abort'
 if ($ack -ne 'SPEND') { Write-Host ' Aborted. Nothing was spent.'; exit 3 }
 
@@ -608,6 +621,8 @@ $note = New-Object System.Collections.ArrayList
 [void]$note.Add("Rounds run:           $roundsRun")
 [void]$note.Add("Stop reason:          $(if ($stopReason -eq '') { 'completed all planned rounds' } else { $stopReason })")
 [void]$note.Add("Cumulative ceiling:   $MaxTotalTokens dispatches")
+[void]$note.Add("Vendor tokens before: $budgetBefore")
+[void]$note.Add("Vendor reset (UTC):   $budgetReset")
 [void]$note.Add("Cumulative ACTUAL:    $cumulativeDispatches dispatches")
 [void]$note.Add('')
 [void]$note.Add('PER ROUND')
@@ -651,6 +666,12 @@ else {
 }
 $noteText = $note -join "`r`n"
 Set-Content -Path (Join-Path $pkgDir 'RUN-NOTE.md') -Value $noteText -Encoding UTF8
+
+if ($budgetBefore -eq 'UNKNOWN') {
+  Write-Host ''
+  Write-Host '  NOTE: the vendor budget was not recorded, so if a round collapsed it cannot be'
+  Write-Host '  distinguished from an exhausted quota. Record it next time - the note will say UNKNOWN.'
+}
 
 Write-Host ''
 Write-Host '====================================================================='
