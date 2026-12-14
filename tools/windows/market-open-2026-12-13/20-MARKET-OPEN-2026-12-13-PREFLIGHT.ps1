@@ -91,10 +91,10 @@ function Get-TrackedDirty {
     # Kept as ARRAYS of lines, never an Out-String blob. On Windows, git emits CRLF; string
     # replacement on "`n" leaves the CR behind and mangles the rendered detail. Joining arrays
     # cannot do that.
-    $dirty = @(& git status --porcelain --untracked-files=no 2>$null |
+    $dirty = @(& git status --porcelain '--untracked-files=no' 2>$null |
                Where-Object { -not [string]::IsNullOrWhiteSpace($_) } |
                ForEach-Object { $_ -replace "`r", '' })
-    $untracked = @(& git status --porcelain --untracked-files=all 2>$null |
+    $untracked = @(& git status --porcelain '--untracked-files=all' 2>$null |
                    Where-Object { $_ -match '^\?\? ' } |
                    ForEach-Object { ($_ -replace "`r", '').Substring(3).Trim() })
   }
@@ -304,7 +304,7 @@ catch {
     }
     elseif ($code -eq 405 -or $code -eq 404) {
       $ownerProbeConclusive = $false
-      $probeDetail = "GET /api/user-portfolios -> $code: route not mounted as expected. Cannot conclude the owner precondition."
+      $probeDetail = "GET /api/user-portfolios -> ${code}: route not mounted as expected. Cannot conclude the owner precondition."
     }
     else {
       $ownerProbeConclusive = $false
