@@ -81,6 +81,8 @@ param(
   # Consecutive zero-gain rounds before stopping. 2 means: one round of no progress is tolerated
   # (could be a transient refusal mix), two is treated as saturation.
   [ValidateRange(1, 10)][int]$SaturationRounds = 2,
+  [string]$VendorTokensBefore = '',
+  [string]$VendorResetUtc = '',
   [string]$Operator = $env:USERNAME
 )
 
@@ -348,18 +350,16 @@ Write-Host (" Portfolio: {0}" -f $(if ($PortfolioId -eq '') { '<server default>'
 Write-Host (" theta-M:   {0}" -f $(if ($ThetaM -eq '') { 'UNESTABLISHED (apply later for free via replay)' } else { $ThetaM }))
 Write-Host ''
 # ---------------------------------------------------------------------------------------------
-# VENDOR BUDGET - asked for BY HAND, because nothing in the system can read it.
+# VENDOR BUDGET - recorded from a PARAMETER, not prompted for.
 #
-# Its absence is why a round that valued 62/65 and then 0/65 could not be explained. With no
-# budget figure, an exhausted quota and an unexplained collapse look identical, and the record
-# has to say "cause unknown". Two keystrokes before the spend removes that ambiguity from the
-# note permanently.
+# An earlier version asked for it interactively. That was wrong twice over: the operator cannot
+# read the vendor budget by hand, and the question it was meant to answer - whether run C's
+# collapse was an exhausted quota - was settled instead by the failure codes (they were
+# freshness rejections, not refusals). Asking for an unobtainable number just blocks the run.
+#
+# Pass -VendorTokensBefore / -VendorResetUtc if you have them; otherwise the note says UNKNOWN,
+# which is honest and costs nothing.
 # ---------------------------------------------------------------------------------------------
-$budgetBefore = Read-Host ' Vendor tokens remaining BEFORE this run (blank = UNKNOWN)'
-$budgetReset  = Read-Host ' Vendor reset time UTC, e.g. 2026-12-15T03:54Z (blank = UNKNOWN)'
-if ([string]::IsNullOrWhiteSpace($budgetBefore)) { $budgetBefore = 'UNKNOWN' }
-if ([string]::IsNullOrWhiteSpace($budgetReset))  { $budgetReset  = 'UNKNOWN' }
-
 $ack = Read-Host ' Type SPEND to acknowledge the cumulative cost, or anything else to abort'
 if ($ack -ne 'SPEND') { Write-Host ' Aborted. Nothing was spent.'; exit 3 }
 
@@ -621,8 +621,8 @@ $note = New-Object System.Collections.ArrayList
 [void]$note.Add("Rounds run:           $roundsRun")
 [void]$note.Add("Stop reason:          $(if ($stopReason -eq '') { 'completed all planned rounds' } else { $stopReason })")
 [void]$note.Add("Cumulative ceiling:   $MaxTotalTokens dispatches")
-[void]$note.Add("Vendor tokens before: $budgetBefore")
-[void]$note.Add("Vendor reset (UTC):   $budgetReset")
+[void]$note.Add("Vendor tokens before: $(if ($VendorTokensBefore -eq '') { 'UNKNOWN (not readable by this system)' } else { $VendorTokensBefore })")
+[void]$note.Add("Vendor reset (UTC):   $(if ($VendorResetUtc -eq '') { 'UNKNOWN' } else { $VendorResetUtc })")
 [void]$note.Add("Cumulative ACTUAL:    $cumulativeDispatches dispatches")
 [void]$note.Add('')
 [void]$note.Add('PER ROUND')
@@ -666,12 +666,6 @@ else {
 }
 $noteText = $note -join "`r`n"
 Set-Content -Path (Join-Path $pkgDir 'RUN-NOTE.md') -Value $noteText -Encoding UTF8
-
-if ($budgetBefore -eq 'UNKNOWN') {
-  Write-Host ''
-  Write-Host '  NOTE: the vendor budget was not recorded, so if a round collapsed it cannot be'
-  Write-Host '  distinguished from an exhausted quota. Record it next time - the note will say UNKNOWN.'
-}
 
 Write-Host ''
 Write-Host '====================================================================='
