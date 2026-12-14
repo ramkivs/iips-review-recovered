@@ -48,7 +48,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
+# Explicit InvariantCulture. An explicit format string still uses the CURRENT CULTURE's
+# calendar, so a host running a Buddhist or Japanese-calendar locale renders a different
+# YEAR for the same instant. A timestamp that changes with the operator's locale is not a
+# timestamp; this is the same defect class as the dd-mm/mm-dd ambiguity fixed in 33.
+$stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ', [System.Globalization.CultureInfo]::InvariantCulture)
 
 if (-not (Test-Path -LiteralPath $RepoRoot)) { Write-Host "REFUSING: RepoRoot not found: $RepoRoot"; exit 2 }
 $root = (Resolve-Path -LiteralPath $RepoRoot).Path
