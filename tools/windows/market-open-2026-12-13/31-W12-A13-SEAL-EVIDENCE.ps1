@@ -7,11 +7,20 @@
   Run from anywhere; it only reads input files and writes a sealed package.
 
     powershell -ExecutionPolicy Bypass -File .\31-W12-A13-SEAL-EVIDENCE.ps1 `
-      -OutDir   "G:\IIPS-Evidence\W12\A13-20261214" `
-      -Files    "G:\IIPS-Evidence\phase-4-valuation\ROUNDS-20261214T052437Z\best-report.json" `
-      -Files    "G:\IIPS-Evidence\phase-4-valuation\W12-A12-20261214\A12-parameters.json" `
-      -Title    "W12 monetary coverage — measured 2026-12-14" `
-      -Decision "A13"
+      -OutDir  "G:\IIPS-Evidence\W12\A13-20261214" `
+      -Files   "G:\IIPS-Evidence\phase-4-valuation\ROUNDS-20261214T052437Z\round-6\w13-report-5-w20-mxmu13vz-6d726ef2f913.json" `
+      -Include "G:\IIPS-Evidence\W12\A12-20261214"
+
+  -Include takes a DIRECTORY and pulls the W12 evidence files it recognises, or can be given
+  explicit file paths separated by commas. It is a distinct name from -Files on purpose.
+
+  WHY -Files NO LONGER EXISTS AS A PARAMETER THE CALLER MUST SPELL OUT TWICE
+    The first version required `-Files a -Files b`. PowerShell rejects that outright:
+      "Cannot bind parameter because parameter 'Files' is specified more than once.
+       To provide multiple values ... use the array syntax."
+    A parameter that cannot be used the way its own help documents it is a defect in the
+    script, not in the caller. Two ways to use it is also one way too many: -Files (explicit
+    list) and -Include (directory scan) now do different jobs, and neither is ambiguous.
 
   WHAT A13 ACTUALLY NEEDS
     "Published W12 evidence package — publication: sealed, hash-verified." The requirement is
@@ -41,7 +50,23 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory)][string]$OutDir,
-  [Parameter(Mandatory)][string[]]$Files,
+
+  # Explicit file paths. Accepts an array; pass commas, not a repeated parameter name.
+  [string[]]$Files = @(),
+
+  # A directory (or several) to scan for the W12 evidence files this script knows how to
+  # identify. Use this instead of listing paths by hand.
+  [string[]]$Include = @(),
+
+  # Additional patterns for -Include. The defaults cover what A13 actually needs.
+  [string[]]$IncludePattern = @(
+    '*w13-report*.json',
+    'A12-parameters.*',
+    '*w20-measurement*.json',
+    '*w20-gate*.json',
+    'MANIFEST.json'
+  ),
+
   [ValidateNotNullOrEmpty()][string]$Title = 'W12 evidence package',
   [ValidateNotNullOrEmpty()][string]$Decision = 'A13',
   [string]$Operator = $env:USERNAME
@@ -56,7 +81,53 @@ Write-Host ' W12 / A13 - SEAL EVIDENCE PACKAGE'
 Write-Host ' Reads files. No market-data request. Nothing spent.'
 Write-Host '====================================================================='
 
-if ($Files.Count -eq 0) { Write-Host 'REFUSING: no files supplied.'; exit 2 }
+# FOLD -Include INTO -Files before anything is validated, so there is ONE list and one
+# refusal path. A directory that matches nothing is refused rather than contributing zero
+# files silently, because a seal over a silently-empty set is the failure mode that matters.
+$Files = @($Files)
+
+if ($Include.Count -gt 0) {
+  Write-Host ''
+  Write-Host '0. Resolving -Include'
+  foreach ($dir in $Include) {
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) {
+      Write-Host "REFUSING: -Include is not a directory: $dir"; exit 2
+    }
+    $matched = @()
+    foreach ($pat in $IncludePattern) {
+      $hits = @(Get-ChildItem -LiteralPath $dir -Filter $pat -File -ErrorAction SilentlyContinue |
+                Sort-Object Name)
+      # AMBIGUITY IS REFUSED, NOT RESOLVED.
+      #
+      # The evidence tree holds one report per round, all matching *w13-report*.json. Picking
+      # one - by newest, by sort order, by anything - would silently seal a DIFFERENT capture
+      # than the one the record cites, and the manifest would still verify perfectly. A
+      # hash-verified package around the wrong evidence is the worst outcome available here,
+      # so more than one hit for a single pattern is a refusal with the candidates named.
+      if ($hits.Count -gt 1) {
+        Write-Host "REFUSING: '$pat' matches $($hits.Count) files in $dir. Which capture is authoritative?"
+        foreach ($h in $hits) { Write-Host ("   ? {0}" -f $h.Name) }
+        Write-Host '  Re-run with -Files and the exact paths you mean, comma-separated:'
+        Write-Host ('  -Files "{0}"' -f (($hits | ForEach-Object { $_.FullName }) -join '","'))
+        exit 1
+      }
+      $matched += $hits
+    }
+    $matched = @($matched | Sort-Object FullName -Unique)
+    if ($matched.Count -eq 0) {
+      Write-Host "REFUSING: $dir matched none of: $($IncludePattern -join ', ')"
+      Write-Host '  Sealing an empty set would produce a package that verifies but contains nothing.'
+      exit 1
+    }
+    foreach ($m in $matched) { Write-Host ("   + {0}" -f $m.Name); $Files += $m.FullName }
+  }
+  Write-Host ("   resolved {0} file(s)" -f $Files.Count)
+}
+
+if ($Files.Count -eq 0) {
+  Write-Host 'REFUSING: no files supplied. Pass -Files <paths> or -Include <directory>.'
+  exit 2
+}
 
 # --- validate EVERY input before writing anything ----------------------------------------
 $missing = @()
