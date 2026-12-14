@@ -36,7 +36,7 @@ function positionStatusText(position: { readonly status: string; readonly readEr
   if (position.readError?.code === 'RATE_LIMITED' && position.readError.dispatched === true) return 'Rate limit reported by the local IPD boundary (this request was attempted)';
   if (position.status === 'OBSERVATION_UNREADABLE') return 'Quote unavailable; request outcome retained below';
   if (position.status === 'VALUED') return 'W13 eligible observation';
-  return position.status.replaceAll('_', ' ').toLowerCase();
+  return position.status.replace(/_/g, ' ').toLowerCase();
 }
 
 /** Read-only W-30 overlay. Stored/editable fields remain untouched and visibly separate. */
