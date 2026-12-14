@@ -94,9 +94,15 @@ export function companyPriceContextPath(
 export async function fetchCompanyPriceContext(
   issuerId: string,
   selection?: Pick<CompanyPriceListingChoice, 'listingId' | 'exchange'>,
+  requestQuote = false,
   baseUrl = '',
 ): Promise<CompanyPriceContextView> {
-  const response = await noAuthFetch(`${baseUrl}${companyPriceContextPath(issuerId, selection)}`);
+  if (requestQuote && selection === undefined) {
+    throw new Error('An exact governed listing is required for an explicit quote request.');
+  }
+  const response = await noAuthFetch(`${baseUrl}${companyPriceContextPath(issuerId, selection)}`, {
+    method: requestQuote ? 'POST' : 'GET',
+  });
   if (!response.ok) throw new Error(`company price context returned ${response.status}`);
   return await response.json() as CompanyPriceContextView;
 }

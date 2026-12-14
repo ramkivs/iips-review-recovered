@@ -374,9 +374,9 @@ describe('the view offers no decision affordance', () => {
     const { container } = renderPage();
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
 
-    // The only buttons are the version selector: the timeline could not be read here, so it adds none.
+    // The one additional control resolves W-32 identity only; it does not request a quote or write assessment data.
     const buttons = screen.getAllByRole('button');
-    expect(buttons.map((button) => button.textContent)).toEqual(['v1', 'v2']);
+    expect(buttons.map((button) => button.textContent)).toEqual(['Resolve issuer and listing identity', 'v1', 'v2']);
     expect(container.querySelectorAll('input, select, textarea, form')).toHaveLength(0);
     const text = (container.textContent ?? '').toLowerCase();
     for (const forbidden of ['buy', 'sell', 'place order', 'trade now', 'recommend', 'add to portfolio']) {

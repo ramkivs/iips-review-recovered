@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { IdentitySources, ListingMapEntry } from '../../../iips-platform/src/investment/identity/types';
 import {
   SYNTHETIC_AS_OF,
@@ -159,6 +159,7 @@ function syntheticIpdResolve(companyId: string, exchange: 'NSE' | 'BSE', securit
 
 const servers: Array<ReturnType<typeof createServer>> = [];
 afterEach(async () => {
+  vi.unstubAllEnvs();
   await Promise.all(servers.splice(0).map((server) => new Promise<void>((resolve) => server.close(() => resolve()))));
 });
 
@@ -167,8 +168,8 @@ async function serve(deps: Parameters<typeof handleCompanyPriceContextRequest>[2
   servers.push(server);
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-  return async (path: string) => {
-    const response = await fetch(`${url}${path}`);
+  return async (path: string, method: 'GET' | 'POST' = 'GET') => {
+    const response = await fetch(`${url}${path}`, { method });
     return { status: response.status, body: await response.json() as Record<string, any> };
   };
 }
@@ -194,6 +195,42 @@ describe('W-32 issuer-scoped company price context', () => {
     expect(observations).toEqual([]);
   });
 
+  it('resolves identity on mount and venue selection without consuming a quote until explicit intent', async () => {
+    const observations: { path: string; body: unknown }[] = [];
+    const call = await serve({
+      loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+      quoteDeps: quoteDeps('CURRENT', observations),
+      qualifyIpd: async (isin, exchange) => syntheticIpdQualify(isin, exchange),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
+      today: () => '2026-12-11',
+    });
+    const path = `/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context`;
+    const mounted = await call(path);
+    expect(mounted.body.identityState).toBe('RESOLVED');
+    expect(mounted.body.selectedListing.listingId).toBe(NSE_LISTING.listingId);
+    expect(mounted.body.identityCoverage.quoteRequested).toBe(false);
+    expect(mounted.body.quote).toBeNull();
+    expect(observations).toEqual([]);
+
+    const selected = await call(`${path}?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`);
+    expect(selected.body.identityState).toBe('RESOLVED');
+    expect(selected.body.identityCoverage.quoteRequested).toBe(false);
+    expect(observations).toEqual([]);
+
+    const ignoredQueryIntent = await call(`${path}?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE&requestQuote=true`);
+    expect(ignoredQueryIntent.body.quote).toBeNull();
+    expect(observations).toEqual([]);
+
+    const missingExactSelection = await call(`${path}`, 'POST');
+    expect(missingExactSelection.body.identityState).toBe('WRONG_VENUE');
+    expect(missingExactSelection.body.reason).toBe('EXPLICIT_LISTING_REQUIRED_FOR_QUOTE');
+    expect(observations).toEqual([]);
+
+    const requested = await call(`${path}?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
+    expect(requested.body.quote.outcome).toBe('CURRENT');
+    expect(observations.filter(({ path: observedPath }) => observedPath.endsWith('/quotes'))).toHaveLength(1);
+  });
+
   it('returns ambiguous NSE/BSE choices without a quote, then accepts only the exact selected listing', async () => {
     const observations: { path: string; body: unknown }[] = [];
     const call = await serve({
@@ -211,7 +248,7 @@ describe('W-32 issuer-scoped company price context', () => {
     expect(ambiguous.body.quote).toBeNull();
     expect(observations).toEqual([]);
 
-    const selected = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(BSE_LISTING.listingId)}&exchange=BSE`);
+    const selected = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(BSE_LISTING.listingId)}&exchange=BSE`, 'POST');
     expect(selected.body.identityState).toBe('RESOLVED');
     expect(selected.body.selectedListing.exchange).toBe('BSE');
     expect(selected.body.observationIdentityMatch).toBe('MATCHED');
@@ -240,7 +277,7 @@ describe('W-32 issuer-scoped company price context', () => {
       },
       today: () => '2026-12-11',
     });
-    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
     expect(result.body.identityState).toBe('RESOLVED');
     expect(qualifyCalls).toEqual([{ isin: 'INE009A01021', exchange: 'NSE' }]);
     expect(resolveCalls).toEqual([{ companyId: 'EQ_INFY_IN', exchange: 'NSE', securityId: 'ISIN:INE009A01021:EQ' }]);
@@ -266,7 +303,7 @@ describe('W-32 issuer-scoped company price context', () => {
         resolveIpdIdentity: async (companyId, exchange, securityId) => ({ ok: true as const, data: syntheticQualifiedIdentity(companyId, exchange) }),
         today: () => '2026-12-11',
       });
-      const unresolved = await blocked(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+      const unresolved = await blocked(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
       expect(unresolved.body.identityState).toBe('UNRESOLVED');
       expect(unresolved.body.reason).toBe('IPD_COMPANY_ID_UNRESOLVED_OR_AMBIGUOUS');
       expect(unresolved.body.identityCoverage.quoteRequested).toBe(false);
@@ -283,7 +320,7 @@ describe('W-32 issuer-scoped company price context', () => {
       resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
-    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
     expect(result.body.observationIdentityMatch).toBe('MISMATCHED');
     expect(result.body.quote.value).toBeNull();
     expect(result.body.quote.unavailable.code).toBe('OBSERVATION_IDENTITY_MISMATCH');
@@ -317,7 +354,7 @@ describe('W-32 issuer-scoped company price context', () => {
       resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
-    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context`);
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
     expect(result.body.identityState).toBe('RESOLVED');
     expect(result.body.quote.provenance.sourceClassification).toBe('CANONICAL_MARKET_DATA');
     expect(result.body.quote.asOf).toBe(SYNTHETIC_AS_OF);
@@ -348,7 +385,7 @@ describe('W-32 issuer-scoped company price context', () => {
       resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
       today: () => '2026-12-11',
     });
-    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context`);
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
     expect(result.body.identityState).toBe('RESOLVED');
     expect(result.body.quote.outcome).toBe(outcome);
     expect(result.body.quote.freshness).toBe(scenario === 'STALE' ? 'STALE' : 'UNAVAILABLE');
@@ -375,7 +412,7 @@ describe('W-32 issuer-scoped company price context', () => {
         resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
         today: () => '2026-12-11',
       });
-      const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?exchange=NSE`);
+      const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
       expect(result.body.quote.outcome).toBe('CURRENT');
       expect(result.body.quote.value.ltp).toBe(100.6);
       if (scenario === 'UNKNOWN_STATUS') {
@@ -388,6 +425,66 @@ describe('W-32 issuer-scoped company price context', () => {
       }
     },
   );
+
+  it('uses server runtime settings only for an explicit quote request and never discloses credentials', async () => {
+    const observations: { path: string; body: unknown }[] = [];
+    vi.stubEnv('IIPS_MARKET_DATA_BASE_URL', 'http://127.0.0.1:8791');
+    vi.stubEnv('IIPS_MARKET_DATA_TRANSPORT_TOKEN', 'synthetic-server-only-token');
+    const fakeTransport = quoteDeps('CURRENT', observations);
+    const call = await serve({
+      loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+      quoteDeps: { fetchImpl: fakeTransport.fetchImpl },
+      qualifyIpd: async (isin, exchange) => syntheticIpdQualify(isin, exchange),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
+      today: () => '2026-12-11',
+    });
+    const path = `/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context`;
+    const identityOnly = await call(path);
+    expect(identityOnly.body.quote).toBeNull();
+    expect(observations).toEqual([]);
+
+    const result = await call(`${path}?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
+    expect(result.body.identityState).toBe('RESOLVED');
+    expect(result.body.quote.outcome).toBe('CURRENT');
+    expect(result.body.quoteCoverage).toMatchObject({ requestedCount: 1, displayedPriceCount: 1 });
+    expect(observations.filter(({ path: observedPath }) => observedPath.endsWith('/quotes'))).toHaveLength(1);
+    expect(observations.filter(({ path: observedPath }) => observedPath.endsWith('/freshness'))).toHaveLength(1);
+    expect(JSON.stringify(result.body)).not.toContain('synthetic-server-only-token');
+  });
+
+  it('preserves an explicitly empty quote environment instead of falling back to server settings', async () => {
+    const observations: { path: string; body: unknown }[] = [];
+    vi.stubEnv('IIPS_MARKET_DATA_TRANSPORT_TOKEN', 'synthetic-ambient-token');
+    const fakeTransport = quoteDeps('CURRENT', observations);
+    const call = await serve({
+      loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+      quoteDeps: { env: {}, fetchImpl: fakeTransport.fetchImpl },
+      qualifyIpd: async (isin, exchange) => syntheticIpdQualify(isin, exchange),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
+      today: () => '2026-12-11',
+    });
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
+    expect(result.body.quote.unavailable).toMatchObject({ code: 'NOT_CONFIGURED', notAttempted: true });
+    expect(observations).toEqual([]);
+    expect(JSON.stringify(result.body)).not.toContain('synthetic-ambient-token');
+  });
+
+  it('does not dispatch when the server quote token is malformed', async () => {
+    const observations: { path: string; body: unknown }[] = [];
+    vi.stubEnv('IIPS_MARKET_DATA_TRANSPORT_TOKEN', 'synthetic invalid token');
+    const fakeTransport = quoteDeps('CURRENT', observations);
+    const call = await serve({
+      loadSources: () => ({ available: true, sources: identitySources([NSE_LISTING]) }),
+      quoteDeps: { fetchImpl: fakeTransport.fetchImpl },
+      qualifyIpd: async (isin, exchange) => syntheticIpdQualify(isin, exchange),
+      resolveIpdIdentity: async (companyId, exchange, securityId) => syntheticIpdResolve(companyId, exchange, securityId),
+      today: () => '2026-12-11',
+    });
+    const result = await call(`/api/investment/company/${encodeURIComponent(ISSUER_ID)}/price-context?listingId=${encodeURIComponent(NSE_LISTING.listingId)}&exchange=NSE`, 'POST');
+    expect(result.body.quote.unavailable).toMatchObject({ code: 'NOT_CONFIGURED', notAttempted: true });
+    expect(observations).toEqual([]);
+    expect(JSON.stringify(result.body)).not.toContain('synthetic invalid token');
+  });
 
   it('uses no direct IPD route or credential-bearing browser code', () => {
     const api = readFileSync(resolve(process.cwd(), 'src/api/companyPriceContext.ts'), 'utf8');

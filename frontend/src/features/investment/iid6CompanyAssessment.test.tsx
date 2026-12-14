@@ -299,9 +299,9 @@ describe('the only controls are read selectors', () => {
 
     await screen.findByRole('heading', { name: /Aarav Systems Limited/ });
     expect(container.querySelectorAll('input, select, textarea, form, [contenteditable="true"]')).toHaveLength(0);
-    for (const button of screen.getAllByRole('button')) {
-      expect(button.textContent).toMatch(/^v\d+$/);
-    }
+    const buttonLabels = screen.getAllByRole('button').map((button) => button.textContent);
+    expect(buttonLabels.filter((label) => label?.startsWith('v'))).toEqual(['v1', 'v2']);
+    expect(buttonLabels.filter((label) => label === 'Resolve issuer and listing identity')).toEqual(['Resolve issuer and listing identity']);
   });
 
   it('explains why no disposition is shown when no portfolio context was supplied', async () => {

@@ -551,7 +551,7 @@ export async function runCli(
         // Use the exact identity snapshot used by the resolver above; never re-resolve against a different file set.
         loadSources: () => ({ available: true, sources }),
         today: () => asOf,
-      });
+      }, true); // W-33 is itself an explicit CLI opt-in to quote-backed assessment creation.
       if (context.status !== 'OK' || context.identityState !== 'RESOLVED' ||
         context.selectedListing?.listingId !== args.listingId || context.selectedListing.exchange !== args.exchange ||
         resolution.securityId === null || context.selectedListing.securityId.split(':')[1] !== resolution.securityId.split(':')[2]) {
