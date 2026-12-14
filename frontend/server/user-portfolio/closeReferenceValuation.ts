@@ -100,7 +100,9 @@ export type CloseReferenceStatus =
   | 'IDENTITY_MISMATCH'
   | 'WRONG_VENUE'
   | 'PUBLICATION_UNCONFIRMED'
+  | 'PUBLICATION_UNKNOWN'
   | 'BAR_CORRECTED'
+  | 'BAR_DUPLICATE_CONFLICT'
   | 'BAR_STALE'
   | 'BAR_FRESHNESS_UNKNOWN'
   | 'INVALID_PRICE'
@@ -229,6 +231,20 @@ function row(
   };
 }
 
+function dailyCloseFingerprint(bar: DailyCloseObservation): string {
+  // Field order is fixed so duplicate resolution never depends on array/object insertion order.
+  return JSON.stringify([
+    bar.source, bar.companyId, bar.securityId, bar.listingId, bar.exchange, bar.sessionDate,
+    bar.closePrice, bar.currency, bar.datasetVersion, bar.contentDigest, bar.retrievedAt,
+    bar.publication, bar.freshness, bar.adjustmentBasis, bar.corporateActionCoverage,
+    bar.corporateActionVersion, bar.limitations,
+  ]);
+}
+
+function hasConflictingDailyCloses(bars: readonly DailyCloseObservation[]): boolean {
+  return new Set(bars.map(dailyCloseFingerprint)).size > 1;
+}
+
 function exactIdentity(position: G2PortfolioView['holdings'][number]): { companyId: string; securityId: string; exchange: CloseReferenceExchange } | null {
   const identity = position.securityIdentity;
   if (position.identityStatus !== 'RESOLVED' || position.resolutionDisposition === 'MANUAL_PERSONAL_ENTRY' ||
@@ -351,15 +367,40 @@ export function buildCloseReferenceValuation(input: BuildCloseReferenceInput):
     const sameSecurity = sourceSnapshot.observations.filter((bar) =>
       bar.source === source && bar.securityId === identity.securityId && bar.sessionDate === session.sessionDate,
     );
-    const exactCompanyBars = sameSecurity.filter((bar) => bar.companyId === identity.companyId);
-    const wrongVenue = exactCompanyBars.some((bar) => bar.exchange !== identity.exchange);
-    if (wrongVenue) return row(position, 'WRONG_VENUE', `A bar for ${session.sessionDate} exists only for another venue; exact ${identity.exchange} identity is required.`, { source, listingId: listing.listingId, sessionDate: session.sessionDate });
-    const wrongCompany = sameSecurity.some((bar) => bar.exchange === identity.exchange && bar.companyId !== identity.companyId);
-    if (wrongCompany) return row(position, 'IDENTITY_MISMATCH', `A bar for ${session.sessionDate} has the same security string but a different company identity.`, { source, listingId: listing.listingId, sessionDate: session.sessionDate });
+    const exactCompanyBars = sameSecurity.filter((candidate) => candidate.companyId === identity.companyId);
     const sameVenueBars = exactCompanyBars.filter((candidate) => candidate.exchange === identity.exchange);
-    const bar = sameVenueBars.find((candidate) => candidate.listingId === listing.listingId);
-    if (bar === undefined && sameVenueBars.length > 0) return row(position, 'LISTING_MISMATCH', `Bars exist for the same company, security and venue but not the selected governed listing.`, { source, listingId: listing.listingId, sessionDate: session.sessionDate });
-    if (bar === undefined) return row(position, 'BAR_UNAVAILABLE', `No ${source} bar is available for the latest completed session ${session.sessionDate}; an older bar is not substituted.`, { source, listingId: listing.listingId, sessionDate: session.sessionDate, datasetVersion: sourceSnapshot.datasetVersion, contentDigest: sourceSnapshot.contentDigest, limitations: sourceSnapshot.limitations });
+    const wrongCompanyAtVenue = sameSecurity.some((candidate) =>
+      candidate.exchange === identity.exchange && candidate.companyId !== identity.companyId,
+    );
+    if (sameVenueBars.length === 0 && wrongCompanyAtVenue) {
+      return row(position, 'IDENTITY_MISMATCH', `A bar for ${session.sessionDate} has the same security string but a different company identity.`, { source, listingId: listing.listingId, sessionDate: session.sessionDate });
+    }
+    // A wrong-venue bar is only a failure when the selected venue has no candidate. If both
+    // venues are present, continue with the exact venue rather than letting array order decide.
+    if (sameVenueBars.length === 0 && exactCompanyBars.length > 0) {
+      return row(position, 'WRONG_VENUE', `A bar for ${session.sessionDate} exists only for another venue; exact ${identity.exchange} identity is required.`, { source, listingId: listing.listingId, sessionDate: session.sessionDate });
+    }
+    if (sameVenueBars.length === 0) {
+      return row(position, 'BAR_UNAVAILABLE', `No ${source} bar is available for the latest completed session ${session.sessionDate}; an older bar is not substituted.`, { source, listingId: listing.listingId, sessionDate: session.sessionDate, datasetVersion: sourceSnapshot.datasetVersion, contentDigest: sourceSnapshot.contentDigest, limitations: sourceSnapshot.limitations });
+    }
+    const sameListingBars = sameVenueBars.filter((candidate) => candidate.listingId === listing.listingId);
+    if (sameListingBars.length === 0) {
+      return row(position, 'LISTING_MISMATCH', 'Bars exist for the same company, security and venue but not the selected governed listing.', { source, listingId: listing.listingId, sessionDate: session.sessionDate });
+    }
+    // CORRECTED is a withholding signal even when a FINAL duplicate is also present. Check the
+    // whole set before choosing any representative so output is independent of array order.
+    if (sameListingBars.some((candidate) => candidate.publication === 'CORRECTED')) {
+      return row(position, 'BAR_CORRECTED', 'Source marks a matching daily bar as corrected; no duplicate or alternate is used to bypass correction policy.', { source, listingId: listing.listingId, sessionDate: session.sessionDate });
+    }
+    const knownPublications: readonly string[] = ['FINAL', 'UNCONFIRMED', 'CORRECTED'];
+    if (sameListingBars.some((candidate) => !knownPublications.includes(candidate.publication))) {
+      return row(position, 'PUBLICATION_UNKNOWN', 'Daily-bar publication value is unrecognized; the reference is withheld.', { source, listingId: listing.listingId, sessionDate: session.sessionDate });
+    }
+    if (hasConflictingDailyCloses(sameListingBars)) {
+      return row(position, 'BAR_DUPLICATE_CONFLICT', 'Conflicting bars share the exact company, security, venue, listing and session; no row is selected by order.', { source, listingId: listing.listingId, sessionDate: session.sessionDate });
+    }
+    // Exact duplicate records have identical evidence, so any representative is equivalent.
+    const bar = sameListingBars[0]!;
     const common = {
       source,
       listingId: listing.listingId,
@@ -388,7 +429,9 @@ export function buildCloseReferenceValuation(input: BuildCloseReferenceInput):
     if (bar.retrievedAt !== null && (!validInstant(bar.retrievedAt) || Date.parse(bar.retrievedAt) > Date.parse(evaluatedAt))) {
       return row(position, 'BAR_AFTER_EVALUATION', 'The bar retrieval timestamp is invalid or later than this evaluation.', common);
     }
-    if (bar.adjustmentBasis === 'UNKNOWN') return row(position, 'ADJUSTMENT_UNKNOWN', 'Adjustment basis is unknown; the bar is withheld.', common);
+    if (bar.adjustmentBasis !== 'RAW_UNADJUSTED' && bar.adjustmentBasis !== 'ADJUSTED_VERIFIED') {
+      return row(position, 'ADJUSTMENT_UNKNOWN', 'Adjustment basis is unknown or unrecognized; the bar is withheld.', common);
+    }
     if (bar.corporateActionCoverage !== 'COMPLETE' || bar.corporateActionVersion === null || bar.corporateActionVersion.trim() === '') {
       return row(position, 'CORPORATE_ACTION_COVERAGE_UNKNOWN', 'Corporate-action coverage or its version is not complete; no adjusted valuation is inferred.', common);
     }

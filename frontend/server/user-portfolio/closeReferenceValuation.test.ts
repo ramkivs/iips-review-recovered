@@ -130,6 +130,19 @@ describe('completed daily-close reference valuation (synthetic, pure projection)
     if (result.ok) expect(result.report.positions[0]).toMatchObject({ status: 'BAR_UNAVAILABLE', sessionDate: '2026-11-06' });
   });
 
+  it('selects the exact venue when the snapshot also contains the same identity on another venue', () => {
+    const nse = bar();
+    const bse = bar({ exchange: 'BSE', listingId: listingIdFor('SYNTH:COMPANY-A', 'BSE'), closePrice: 77 });
+    for (const observations of [[bse, nse], [nse, bse]]) {
+      const result = build({ observations });
+      expect(result.ok).toBe(true);
+      if (result.ok) expect(result.report.positions[0]).toMatchObject({
+        status: 'REFERENCE_VALUED', source: SOURCE, listingId: listingIdFor('SYNTH:COMPANY-A', 'NSE'),
+        closePrice: 100.6, observedReferenceValue: 201.2,
+      });
+    }
+  });
+
   it('selects the previous completed session across a covered weekend or holiday closure', () => {
     const fri = bar({ sessionDate: '2026-11-06', retrievedAt: '2026-11-06T10:01:00.000Z' });
     const result = build({ observations: [fri], through: '2026-11-08', evaluatedAt: '2026-11-08T12:00:00.000Z' });
@@ -188,6 +201,29 @@ describe('completed daily-close reference valuation (synthetic, pure projection)
     expect(futureRetrieval.ok && futureRetrieval.report.positions[0]?.status).toBe('BAR_AFTER_EVALUATION');
     const missingProvenance = build({ observations: [bar({ contentDigest: 'invalid' })] });
     expect(missingProvenance.ok && missingProvenance.report.positions[0]?.status).toBe('PROVENANCE_INCOMPLETE');
+  });
+
+  it('rejects conflicting duplicate bars and corrected duplicates regardless of snapshot order', () => {
+    const first = bar({ closePrice: 100.6 });
+    const conflicting = bar({ closePrice: 101.25, contentDigest: DIGEST_B });
+    for (const observations of [[first, conflicting], [conflicting, first]]) {
+      const result = build({ observations });
+      expect(result.ok && result.report.positions[0]?.status).toBe('BAR_DUPLICATE_CONFLICT');
+    }
+
+    const corrected = bar({ publication: 'CORRECTED' });
+    for (const observations of [[first, corrected], [corrected, first]]) {
+      const result = build({ observations });
+      expect(result.ok && result.report.positions[0]?.status).toBe('BAR_CORRECTED');
+    }
+  });
+
+  it('fails closed on unrecognized publication and adjustment values at runtime', () => {
+    const unknownPublication = build({ observations: [bar({ publication: 'PUBLISHED' as unknown as DailyCloseObservation['publication'] })] });
+    expect(unknownPublication.ok && unknownPublication.report.positions[0]?.status).toBe('PUBLICATION_UNKNOWN');
+
+    const unknownAdjustment = build({ observations: [bar({ adjustmentBasis: 'ADJUSTED_SPLIT_ONLY' as unknown as DailyCloseObservation['adjustmentBasis'] })] });
+    expect(unknownAdjustment.ok && unknownAdjustment.report.positions[0]?.status).toBe('ADJUSTMENT_UNKNOWN');
   });
 
   it('keeps unsupported BSE and unavailable or mismatched sources explicit without fallback', () => {
