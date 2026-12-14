@@ -123,21 +123,43 @@ foreach ($t in $targets) {
   }
   $sw.Stop()
 
+  # THE VERDICT LIVES ONE LEVEL DOWN. The route answers 200 with
+  #   { data: <IPD outcome>, provenance: { authority:'IPD', mode:'SNAPSHOT', ... } }
+  # (dhanIdentityTransport.ts:306). The first version read $j.status at the TOP level, found
+  # nothing there, and reported UNRECOGNISED_ENVELOPE on a completely successful call. The
+  # request was fine; the parser was looking at the wrapper instead of the payload.
+  #
+  # The outcome may also arrive unwrapped from other callers, so both shapes are accepted rather
+  # than assuming one.
   $verdict = $null; $reason = $null; $details = $null; $identity = $null; $apiCode = $null
+  $provenance = $null; $envelopeKeys = $null
   if ($raw) {
     try {
       $j = $raw | ConvertFrom-Json
+      $envelopeKeys = @($j.PSObject.Properties.Name) -join ','
       if ($j.error) { $apiCode = $j.error.code; $reason = $j.error.message }
-      elseif ($j.status) {
-        $verdict = $j.status
-        $reason = $j.reason
-        $details = $j.details
-        if ($j.securityIdentity) {
-          $identity = ('isin={0} series={1} securityId={2}' -f $j.securityIdentity.isin, $j.securityIdentity.series, $j.securityIdentity.securityId)
+
+      # Unwrap: prefer data when present, else use the object itself.
+      $payload = if ($null -ne $j.data) { $j.data } else { $j }
+      if ($null -ne $j.provenance) { $provenance = (@($j.provenance.PSObject.Properties | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ' ') }
+
+      if ($null -ne $payload.status) {
+        $verdict = [string]$payload.status
+        $reason = $payload.reason
+        $details = $payload.details
+        if ($null -ne $payload.securityIdentity) {
+          $identity = ('isin={0} series={1} securityId={2}' -f $payload.securityIdentity.isin, $payload.securityIdentity.series, $payload.securityIdentity.securityId)
         }
-        if ($j.companyId) { $identity = "$identity companyId=$($j.companyId) exchange=$($j.exchange)" }
-      } else { $verdict = 'UNRECOGNISED_ENVELOPE' }
-    } catch { $verdict = 'UNPARSEABLE_RESPONSE' }
+        if ($null -ne $payload.companyId) { $identity = "$identity companyId=$($payload.companyId) exchange=$($payload.exchange)" }
+      } elseif (-not $apiCode) {
+        # 200 with a body we do not recognise. Say what we actually saw rather than guessing.
+        $verdict = 'UNRECOGNISED_ENVELOPE'
+        $details = "envelope keys: $envelopeKeys"
+      }
+    } catch {
+      $verdict = 'UNPARSEABLE_RESPONSE'
+      $details = $_.Exception.Message
+    }
   } else {
     $verdict = switch ($status) {
       200 { 'EMPTY_200' }
@@ -156,6 +178,7 @@ foreach ($t in $targets) {
     corpusRecordCount = $t.corpusRecordCount
     httpStatus = $status; verdict = $verdict; reason = $reason; details = $details
     securityIdentity = $identity; apiCode = $apiCode
+    provenance = $provenance; envelopeKeys = $envelopeKeys
     rawBody = $raw; transportError = $err; elapsedMs = $sw.ElapsedMilliseconds
   }
 
@@ -167,6 +190,8 @@ foreach ($t in $targets) {
   if ($details) { Write-Host ("   details  : {0}" -f $details) }
   if ($identity) { Write-Host ("   identity : {0}" -f $identity) }
   if ($apiCode) { Write-Host ("   api code : {0}" -f $apiCode) }
+  if ($provenance) { Write-Host ("   provenance: {0}" -f $provenance) }
+  if ($verdict -eq 'UNRECOGNISED_ENVELOPE' -and $details) { Write-Host ("   saw      : {0}" -f $details) }
 }
 
 # ---- classify ------------------------------------------------------------------------
