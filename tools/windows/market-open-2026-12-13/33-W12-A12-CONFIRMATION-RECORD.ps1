@@ -36,9 +36,15 @@ param(
   [string]$RunLabel = 'complete measurement (run B, round 6)',
   [string]$SealedPackageDigest = '',
   [string]$SealedPackagePath = '',
-  # Optional repository root. When supplied, D3 is checked against the CURRENT source as well as
-  # the saved report, so a report captured before the fix does not read as an open defect.
-  [string]$SourceRoot = ''
+  # Repository root. D3 is checked against the CURRENT source as well as the saved report, so a
+  # report captured before the fix does not read as an open defect.
+  #
+  # THIS USED TO DEFAULT TO ''. The consequence was that omitting it - the default - degraded D3
+  # from "satisfied in the engine, weaker citation labelled" to "unconfirmed", and the record
+  # said so only at the bottom of the D3 section, after it had already been written. A script
+  # whose purpose is to state conclusions must not leave its strongest evidence uncollected
+  # because a caller did not know to ask. It now defaults to the repository this script lives in.
+  [string]$SourceRoot = (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
 )
 
 $ErrorActionPreference = 'Stop'
@@ -117,7 +123,18 @@ Write-Host ("   capture : {0}" -f $captureId)
 Write-Host ("   evaluatedAt: {0}" -f (Format-UtcIso $r.evaluatedAt))
 
 # ---- D1 -----------------------------------------------------------------------------------
-$d1PopulationOk = (($rows.Count - $inactive.Count) -eq $t.positions -or $true)
+# Did we account for every position the report declares it contains?
+#
+# This was `(... -eq $t.positions -or $true)`, which is ALWAYS TRUE and therefore verified
+# nothing. It was also assigned and never read, so it never affected the record - but a check
+# that cannot fail is a trap for whoever wires it into an output next, and it looked like a
+# check in review. It is now a real comparison and it is surfaced in the record, so a report
+# missing rows is visible rather than silently absorbed.
+#
+# The comparison is REPORT ROWS vs DECLARED POSITIONS, deliberately not
+# (rows - inactive) vs positions: an inactive holding is still a position the report declares,
+# so subtracting inactive here would report a false failure on any portfolio that has one.
+$d1PopulationOk = ($rows.Count -eq $t.positions)
 $d1NullExposure = @($unvalued | Where-Object { $null -ne $_.observedMarketValue }).Count -eq 0
 $d1MonetarySettled = ($null -ne $t.observedCoverageOfStored) -and (-not $t.observedTotalIsPartial)
 
@@ -201,6 +218,8 @@ Add-Line 'the population carrying a **null** exposure rather than being dropped 
 Add-Line ''
 Add-Line '**Evidence examined**'
 Add-Line ''
+Add-Line ('- rows present in the report = **{0}** · positions the report declares = **{1}**  -> {2}' -f `
+  $rows.Count, $t.positions, $(if ($d1PopulationOk) { 'ALL POSITIONS ACCOUNTED FOR' } else { '**ROW COUNT DISAGREES WITH DECLARED POSITIONS**' }))
 Add-Line ('- eligible population = all positions less inactive = **{0}**' -f ($rows.Count - $inactive.Count))
 Add-Line ('- unvalued active rows still present = **{0}**' -f $unvalued.Count)
 Add-Line ('- those rows carrying a non-null observed exposure = **{0}**' -f (@($unvalued | Where-Object { $null -ne $_.observedMarketValue }).Count))
