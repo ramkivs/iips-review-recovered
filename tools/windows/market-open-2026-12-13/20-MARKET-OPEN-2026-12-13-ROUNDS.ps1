@@ -350,10 +350,31 @@ $roundsRun = 0
 $history = New-Object System.Collections.ArrayList
 $stopReason = ''
 $best = $null
+$lastDispatches = $null
+$prevValued = $null
+$prevGain = $null
 
 for ($round = 1; $round -le $Rounds; $round++) {
 
+  # ESTIMATE BEFORE SPENDING.
+  #
+  # The first version only refused when the ceiling was ALREADY spent ($remaining -le 0), so a
+  # round could overshoot by a full round's cost - a 150 ceiling reached 195. That is not a hard
+  # ceiling and the docstring claimed it was.
+  #
+  # Cost is now estimated from the previous round's ACTUAL dispatches. Round 1 has no estimate,
+  # so it is always allowed; from round 2 on, a round that cannot be afforded is refused BEFORE
+  # it spends. An estimate is not a measurement - the post-round check still enforces the real
+  # total - but it prevents the common case of paying for a round the ceiling cannot cover.
+  $estimatedCost = if ($null -ne $lastDispatches) { $lastDispatches } else { 0 }
   $remaining = $MaxTotalTokens - $cumulativeDispatches
+  if ($estimatedCost -gt 0 -and $estimatedCost -gt $remaining) {
+    $stopReason = ("round {0} would cost about {1} dispatches but only {2} remain of the {3} ceiling - refused BEFORE spending" -f $round, $estimatedCost, $remaining, $MaxTotalTokens)
+    Write-Host ''
+    Write-Host " STOP: $stopReason"
+    Write-Host ' Raise -MaxTotalTokens if you want this round to run.'
+    break
+  }
   if ($remaining -le 0) {
     $stopReason = "cumulative ceiling reached before round $round ($cumulativeDispatches/$MaxTotalTokens)"
     Write-Host ''
@@ -424,6 +445,7 @@ for ($round = 1; $round -le $Rounds; $round++) {
 
   $dispatches = [int]$summary.quoteDispatches
   $cumulativeDispatches += $dispatches
+  $lastDispatches = $dispatches
 
   $valued = 0; $unvalued = 0; $positions = 0
   if ($summary.totals) {
@@ -468,11 +490,31 @@ for ($round = 1; $round -le $Rounds; $round++) {
     break
   }
 
-  if ($round -eq 1 -and $positions -gt 0 -and $dispatches -ge $positions) {
-    Write-Host ''
-    Write-Host '  OBSERVATION: round 1 dispatched roughly once per position - no cache saving was visible.'
-    Write-Host '  If round 2 shows the same, warming is NOT reducing cost: stop rather than pay for round 3.'
+  # WHAT ACTUALLY INDICATES PROGRESS.
+  #
+  # An earlier version warned when `dispatches >= positions`. That was wrong: `quoteDispatches`
+  # is `calls.length` - a count of ATTEMPTS, one per eligible identity per capture - so it is
+  # pinned at 65 and can never show a cache saving. It told the operator to stop while warming
+  # was visibly working (27 -> 45 -> 54 across three rounds).
+  #
+  # The signal that moves is how many holdings get VALUED, and the per-round GAIN in that number.
+  # If the gain does not shrink, more rounds are worth buying. If it shrinks toward zero, the
+  # limit is structural and further rounds are a rising cost for a shrinking return.
+  if ($null -ne $prevValued -and $positions -gt 0) {
+    $gain = $valued - $prevValued
+    Write-Host ("  valued gain this round: {0}{1}" -f $(if ($gain -ge 0) { '+' } else { '' }), $gain)
+    if ($round -ge 3 -and $null -ne $prevGain -and $gain -gt 0 -and $prevGain -gt 0) {
+      if ($gain -lt $prevGain) {
+        Write-Host ("  OBSERVATION: gain is shrinking ({0} then {1}) - each round buys less than the last." -f $prevGain, $gain)
+        Write-Host '  More rounds will converge BELOW full coverage. Keep going only if low-60s is useful.'
+      }
+      elseif ($gain -gt $prevGain) {
+        Write-Host ("  OBSERVATION: gain is growing ({0} then {1}) - warming is still paying off; keep going." -f $prevGain, $gain)
+      }
+    }
+    $prevGain = $gain
   }
+  $prevValued = $valued
 
   if ($round -lt $Rounds) {
     Write-Host ("  waiting {0}s before the next round (inside the 900s window)..." -f $WaitSeconds)
