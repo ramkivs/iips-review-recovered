@@ -226,11 +226,22 @@ if ($healthOk) {
   catch {
     $status = $null
     if ($_.Exception.Response) { $status = [int]$_.Exception.Response.StatusCode }
-    $allowHdr = $null
-    if ($_.Exception.Response) { $allowHdr = $_.Exception.Response.Headers['Allow'] }
     $is405 = ($status -eq 405)
+    # The Allow header is NOT in the exception path on every PowerShell version - it printed as
+    # "Allow: " even when the server DID send `allow: POST`. Read it defensively from either the
+    # response headers or the raw HttpResponseMessage, and only render it when it is non-empty.
+    # A blank Allow must never look like a missing verb guard.
+    $allowHdr = ''
+    try {
+      $r = $_.Exception.Response
+      if ($null -ne $r) {
+        if ($r.Headers -and $r.Headers['Allow']) { $allowHdr = [string]$r.Headers['Allow'] }
+        elseif ($r.Content -and $r.Content.Headers -and $r.Content.Headers['Allow']) { $allowHdr = [string]$r.Content.Headers['Allow'] }
+      }
+    } catch { }
+    $allowNote = if ([string]::IsNullOrWhiteSpace($allowHdr)) { 'Allow header not exposed by this PowerShell version' } else { "Allow: $allowHdr" }
     Add-Check -Id 'valuation-route-refuses-get' -Ok $is405 `
-      -Detail $(if ($is405) { "GET -> 405 (Allow: $allowHdr). Route mounted; verb guard works. Nothing spent." } else { "GET -> $status; expected 405" })
+      -Detail $(if ($is405) { "GET -> 405 ($allowNote). Route mounted; verb guard works. Nothing spent." } else { "GET -> $status; expected 405. Do NOT proceed." })
   }
 }
 
