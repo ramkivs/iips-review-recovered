@@ -396,7 +396,7 @@ describe('the view offers no decision affordance', () => {
    * renders a disposition panel and a change timeline — the phase exists to put them together — so banning the
    * substring "dispos" would ban the requirement. What must never appear is a WRITE affordance or an execution
    * instruction: no form control, no button that could persist anything, and no buy/sell/order-ticket language.
-   * this fixture supplies no listing choice or resolved provider identity, so the page cannot render a quote-request affordance.
+   * The W-32 identity resolver is a read action; the fixture makes no quote request.
    */
   it('renders no write control and no execution language, only read selectors', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
@@ -412,7 +412,7 @@ describe('the view offers no decision affordance', () => {
     for (const forbidden of ['buy', 'sell', 'place order', 'trade now', 'recommend', 'add to portfolio']) {
       expect(text).not.toContain(forbidden);
     }
-    expect(text).toContain('no order, quantity or price is published here');
+    expect(text).toContain('no order, quantity, trade instruction or execution is published here');
     expect(screen.queryByRole('link', { name: /generate|create|append|publish|save|record|submit/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /generate|create|append|publish|save|record|submit/i })).toBeNull();
   });
