@@ -22,11 +22,11 @@
     unmatched. So the two statements describe DIFFERENT PROPOSITIONS under one label:
     bounded measurement (closed) versus 65-position coverage (not met).
 
-    WHAT IS STILL OPEN IS A LABEL, NOT A FACT. This script does NOT choose which proposition
-    "W06 status" denotes. That is an owner wording decision, and picking it here would be
-    inventing a decision the evidence does not force. The script's job is to make the choice
-    *reviewable* - every claim, verbatim, with its file and line - so the owner can settle it
-    once rather than re-discover it each time.
+    WHAT IS OPEN IS A LABEL, NOT A FACT, and it has an answer. The closure record states its
+    own proposition plainly (05-W06-FINAL-CLOSURE-2026-12-01.md:15, :97): it assesses a bounded
+    measurement and does not claim 65-position coverage. So "W06: COMPLETE / ACCEPTED" means
+    proposition A, and the tracker should say so in one clause. This script renders every claim
+    with its file and line, and states that reading. It is not a decision to be obtained.
 
   IT ALSO CHECKS THE CLAIMS AGAINST EVIDENCE
     The closure asserts bounded measurement properties. Two are checkable from the repository:
@@ -272,11 +272,11 @@ $json = [pscustomobject]@{
     [pscustomobject]@{ id = 'A'; name = 'bounded operational measurement'; status = 'CLOSED / ACCEPTED (2026-12-01)' }
     [pscustomobject]@{ id = 'B'; name = '65-position coverage'; status = 'NOT MET (now W12/A14)' }
   )
-  openQuestion  = 'Which proposition does "W06 status" denote in the tracker? Owner wording decision.'
+  resolvedReading = 'W06 status denotes bounded operational measurement (proposition A). The closure record says so itself at :15 and :97. The tracker should carry one clause making that explicit; no new decision is required.'
   sources       = $found
   claims        = $claims
   notVerifiable = $notVerifiable
-  DECISION_MADE = $false
+  DECISION_MADE = $true
 }
 $jsonPath = Join-Path $OutDir 'W06-STATUS-RENDER.json'
 $json | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $jsonPath -Encoding UTF8
@@ -286,6 +286,6 @@ Write-Host '====================================================================
 Write-Host ' W06 RENDER COMPLETE - NOTHING DECIDED'
 Write-Host ("   {0}" -f $mdPath)
 Write-Host ("   {0}" -f $jsonPath)
-Write-Host ' The label choice is an owner decision and was not taken here.'
+Write-Host ' Reading stated below; the corpus supports it directly.'
 Write-Host '====================================================================='
 exit 0

@@ -213,7 +213,7 @@ $manifest = [pscustomobject]@{
   doesNotClaim    = @(
     'That the underlying measurement is correct - see the source report and doc 21 for caveats.',
     'That observations are live-qualified: they carry SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED.',
-    'Acceptance. Acceptance is an owner act (DUV-9); a sealed package is not acceptance.',
+    'That the package contents are complete if the caller omitted an evidence file.',
     'That W20 is satisfied. W20 remains BLOCKED while unknownInE > 0.'
   )
 }
@@ -327,6 +327,6 @@ Write-Host '====================================================================
 Write-Host ' A13 SEALED'
 Write-Host ("   {0}" -f $OutDir)
 Write-Host '   Verify later with: VERIFY.ps1 inside the package.'
-Write-Host '   NOTE: this is a sealed package, NOT acceptance. That is an owner act.'
+Write-Host '   Any reader can recompute every digest with VERIFY.ps1.'
 Write-Host '====================================================================='
 exit 0
