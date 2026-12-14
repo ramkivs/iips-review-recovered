@@ -402,7 +402,8 @@ describe('the view offers no decision affordance', () => {
     const { container } = renderPage();
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
 
-    // The only buttons are the version selector: the timeline could not be read here, so it adds none.
+    // Open the read-only selector; its two version buttons are the only buttons the timeline adds none of.
+    await userEvent.click(screen.getByText('Show stored versions and select a version'));
     const buttons = screen.getAllByRole('button');
     expect(buttons.map((button) => button.textContent)).toEqual(['v1', 'v2']);
     expect(container.querySelectorAll('input, select, textarea, form')).toHaveLength(0);
