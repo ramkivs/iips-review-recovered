@@ -18,6 +18,18 @@
     5. commits on the evidence branch with the message "Publish STL evidence: W12" and pushes —
        UNLESS -NoPush was given.
 
+  WHY EVERY EXTERNAL COMMAND GOES THROUGH Invoke-Native
+    Windows PowerShell 5.1 with $ErrorActionPreference = 'Stop' turns a native program's STDERR
+    output into a TERMINATING error when it is redirected with 2>&1. `git clone` writes its normal
+    progress ("Cloning into '...'") to stderr, and npx/npm/tsx write warnings there too — so a
+    plain `& git clone ... 2>&1` aborts the whole script on the very first line of a perfectly
+    successful clone. That is exactly how the first version of this script failed:
+        git.exe : Cloning into '...'...
+        FullyQualifiedErrorId : NativeCommandError
+    Invoke-Native therefore lowers $ErrorActionPreference to 'Continue' only around the native
+    call, splits stdout from stderr, and returns the real exit code. Success is decided by the
+    EXIT CODE, never by whether the program wrote to stderr.
+
   WHY IT ASKS FIRST EVEN THOUGH IT SPENDS NOTHING
     Every step reads saved files. The prompt exists because step 5 pushes to a shared evidence
     branch — the publication is the durable act, and a push is not undone by a re-run. One line,
@@ -51,6 +63,58 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ', [System.Globalization.CultureInfo]::InvariantCulture)
+
+# Windows PowerShell 5.1 + $ErrorActionPreference='Stop' aborts on ANY native program that writes
+# to stderr when 2>&1 is used (git clone progress, npx warnings). Run every native command through
+# this helper: it lowers the preference for the call only, keeps stdout and stderr apart, and
+# returns the exit code that actually decides success.
+function Invoke-Native {
+  param(
+    [Parameter(Mandatory = $true)][string]$Exe,
+    [string[]]$Arguments = @(),
+    [string]$WorkingDirectory = ''
+  )
+  $command = Get-Command -Name $Exe -ErrorAction SilentlyContinue
+  if ($null -eq $command) {
+    return [pscustomobject]@{
+      ExitCode = 127
+      StdOut   = ''
+      StdErr   = ("{0} was not found on PATH" -f $Exe)
+      All      = ("{0} was not found on PATH" -f $Exe)
+    }
+  }
+  $previous = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $pushed = $false
+  $code = 1
+  $raw = @()
+  try {
+    if ($WorkingDirectory -ne '') { Push-Location -LiteralPath $WorkingDirectory; $pushed = $true }
+    $raw = & $Exe @Arguments 2>&1
+    $code = $LASTEXITCODE
+  }
+  finally {
+    if ($pushed) { Pop-Location }
+    $ErrorActionPreference = $previous
+  }
+  $outLines = @()
+  $errLines = @()
+  foreach ($item in @($raw)) {
+    if ($item -is [System.Management.Automation.ErrorRecord]) { $errLines += $item.ToString() }
+    else { $outLines += [string]$item }
+  }
+  $stdout = ($outLines -join "`n").Trim()
+  $stderr = ($errLines -join "`n").Trim()
+  $all = @()
+  if ($stdout -ne '') { $all += $stdout }
+  if ($stderr -ne '') { $all += $stderr }
+  return [pscustomobject]@{
+    ExitCode = $code
+    StdOut   = $stdout
+    StdErr   = $stderr
+    All      = ($all -join "`n")
+  }
+}
 
 $Report    = if ($Report    -ne '') { $Report }    else { Join-Path $EvidenceRoot 'phase-4-valuation\ROUNDS-20261214T052437Z\round-6\w13-report-5-w20-mxmu13vz-6d726ef2f913.json' }
 $A12Dir    = if ($A12Dir    -ne '') { $A12Dir }    else { Join-Path $EvidenceRoot 'W12\A12-20261214' }
@@ -108,55 +172,78 @@ if ($missing.Count -gt 0) {
 if (-not (Test-Path -LiteralPath $WorkDir)) { New-Item -ItemType Directory -Path $WorkDir -Force | Out-Null }
 if (-not (Test-Path -LiteralPath $GateOutDir)) { New-Item -ItemType Directory -Path $GateOutDir -Force | Out-Null }
 
-# ---- evidence checkout checkout -----------------------------------------------------------------
-if (-not (Test-Path -LiteralPath (Join-Path $EvidenceTree '.git'))) {
+# ---- 0. evidence checkout ---------------------------------------------------------------------
+$treeExists = Test-Path -LiteralPath $EvidenceTree
+$gitDir = Join-Path $EvidenceTree '.git'
+if ($treeExists -and -not (Test-Path -LiteralPath $gitDir)) {
+  # A directory exists at the checkout path but is not a git checkout (e.g. a clone interrupted by
+  # the failed first version of this script). Do not guess - refuse and say what to do.
+  $entries = @(Get-ChildItem -LiteralPath $EvidenceTree -Force -ErrorAction SilentlyContinue)
+  if ($entries.Count -eq 0) {
+    Remove-Item -LiteralPath $EvidenceTree -Force -Recurse
+    $treeExists = $false
+  } else {
+    Write-Host ''
+    Write-Host ("REFUSING: {0} exists but is not a git checkout (interrupted clone?)." -f $EvidenceTree)
+    Write-Host ("   Delete that directory (or pass -EvidenceTree <other path>) and re-run. Nothing was published.")
+    exit 2
+  }
+}
+
+if (-not $treeExists) {
   Write-Host ''
   Write-Host ("0. Cloning the evidence branch into {0} (no other branch is touched)" -f $EvidenceTree)
   $parent = Split-Path -Parent $EvidenceTree
   if (-not (Test-Path -LiteralPath $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
   # Derive the remote from $IrrRoot's own origin, so the repository URL is not hard-coded here.
-  $originUrl = (& git -C $IrrRoot remote get-url origin 2>&1 | Out-String).Trim()
-  if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($originUrl)) {
+  $origin = Invoke-Native -Exe 'git' -Arguments @('-C', $IrrRoot, 'remote', 'get-url', 'origin')
+  $originUrl = $origin.StdOut
+  if ($origin.ExitCode -ne 0 -or [string]::IsNullOrWhiteSpace($originUrl)) {
     Write-Host ("REFUSING: cannot read the origin URL of {0}. Pass -EvidenceTree pointing at a checkout of {1}." -f $IrrRoot, $EvidenceBranch)
+    if ($origin.All -ne '') { Write-Host $origin.All }
     exit 2
   }
-  $cloneOut = (& git clone --branch $EvidenceBranch --single-branch --no-tags $originUrl $EvidenceTree 2>&1 | Out-String)
-  if ($LASTEXITCODE -ne 0) {
+  $clone = Invoke-Native -Exe 'git' -Arguments @('clone', '--branch', $EvidenceBranch, '--single-branch', '--no-tags', $originUrl, $EvidenceTree)
+  if ($clone.ExitCode -ne 0) {
     Write-Host 'REFUSING: could not clone the evidence branch:'
-    Write-Host $cloneOut.Trim()
+    if ($clone.All -ne '') { Write-Host $clone.All }
     exit 2
   }
+  if ($clone.StdErr -ne '') { Write-Host ("   {0}" -f ($clone.StdErr -replace "`r?`n", ' ')) }
   Write-Host ("   cloned {0} from {1}" -f $EvidenceBranch, $originUrl)
 } else {
   Write-Host ''
   Write-Host ("0. Refreshing the evidence checkout {0}" -f $EvidenceTree)
-  Push-Location $EvidenceTree
-  try {
-    $check = (& git rev-parse --abbrev-ref HEAD 2>&1 | Out-String).Trim()
-    if ($check -ne $EvidenceBranch) {
-      Write-Host ("REFUSING: the checkout is on '{0}', not '{1}'" -f $check, $EvidenceBranch)
-      exit 2
-    }
-    $dirty = (& git status --porcelain 2>&1 | Out-String)
-    if (-not [string]::IsNullOrWhiteSpace($dirty)) {
-      Write-Host 'REFUSING: the evidence checkout has uncommitted changes:'
-      Write-Host $dirty.Trim()
-      exit 2
-    }
-    $fetchOut = (& git fetch origin $EvidenceBranch 2>&1 | Out-String)
-    if ($LASTEXITCODE -ne 0) {
-      Write-Host 'REFUSING: git fetch of the evidence branch failed:'
-      Write-Host $fetchOut.Trim()
-      exit 2
-    }
-    $mergeOut = (& git merge --ff-only "origin/$EvidenceBranch" 2>&1 | Out-String)
-    if ($LASTEXITCODE -ne 0) {
-      Write-Host 'REFUSING: the evidence checkout cannot fast-forward to origin:'
-      Write-Host $mergeOut.Trim()
-      exit 2
-    }
+  $head = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'rev-parse', '--abbrev-ref', 'HEAD')
+  if ($head.ExitCode -ne 0) {
+    Write-Host ("REFUSING: {0} is not a usable git checkout. Delete it (or pass -EvidenceTree <other path>) and re-run." -f $EvidenceTree)
+    if ($head.All -ne '') { Write-Host $head.All }
+    exit 2
   }
-  finally { Pop-Location }
+  if ($head.StdOut -ne $EvidenceBranch) {
+    Write-Host ("REFUSING: the checkout is on '{0}', not '{1}'" -f $head.StdOut, $EvidenceBranch)
+    exit 2
+  }
+  $dirty = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'status', '--porcelain')
+  if ($dirty.StdOut -ne '') {
+    Write-Host 'REFUSING: the evidence checkout has uncommitted changes:'
+    Write-Host $dirty.StdOut
+    exit 2
+  }
+  $refspec = "+refs/heads/{0}:refs/remotes/origin/{0}" -f $EvidenceBranch
+  $fetch = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'fetch', 'origin', $refspec)
+  if ($fetch.ExitCode -ne 0) {
+    Write-Host 'REFUSING: git fetch of the evidence branch failed:'
+    if ($fetch.All -ne '') { Write-Host $fetch.All }
+    exit 2
+  }
+  $merge = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'merge', '--ff-only', "origin/$EvidenceBranch")
+  if ($merge.ExitCode -ne 0) {
+    Write-Host 'REFUSING: the evidence checkout cannot fast-forward to origin:'
+    if ($merge.All -ne '') { Write-Host $merge.All }
+    exit 2
+  }
+  Write-Host ("   checkout on {0}, up to date" -f $EvidenceBranch)
 }
 $indexPath = Join-Path $EvidenceTree 'docs\evidence\snapshot-to-live\publication-index.json'
 if (-not (Test-Path -LiteralPath $indexPath -PathType Leaf)) {
@@ -169,16 +256,10 @@ Write-Host ''
 Write-Host ("1. W20 gate replay over the accepted report at thetaM {0} (free; reads two saved files)" -f $ThetaM)
 # Clear any replay file from an earlier run, so the file picked below is this run's output.
 Get-ChildItem -LiteralPath $GateOutDir -Filter 'w20-gate-replay-*.json' -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue
-$gateText = ''
-Push-Location $Frontend
-try {
-  $gateText = (& npx tsx server\investment\cli\w20-gate.ts replay --report $Report --thetaM $ThetaM --out $GateOutDir 2>&1 | Out-String)
-  $replayExit = $LASTEXITCODE
-}
-finally { Pop-Location }
-Write-Host $gateText.Trim()
-if ($replayExit -ne 0 -and $replayExit -ne 1) {
-  Write-Host ("REFUSING: the gate replay failed (exit {0}); see the output above. Nothing was sealed." -f $replayExit)
+$replay = Invoke-Native -Exe 'npx' -Arguments @('tsx', 'server\investment\cli\w20-gate.ts', 'replay', '--report', $Report, '--thetaM', $ThetaM, '--out', $GateOutDir) -WorkingDirectory $Frontend
+if ($replay.All -ne '') { Write-Host $replay.All }
+if ($replay.ExitCode -ne 0 -and $replay.ExitCode -ne 1) {
+  Write-Host ("REFUSING: the gate replay failed (exit {0}); see the output above. Nothing was sealed." -f $replay.ExitCode)
   exit 2
 }
 $gateFile = Get-ChildItem -LiteralPath $GateOutDir -Filter 'w20-gate-replay-*.json' -ErrorAction SilentlyContinue |
@@ -192,16 +273,10 @@ Write-Host ("   gate output: {0}" -f $gateFile.FullName)
 # ---- 2. free synthetic-vector evidence -------------------------------------------------------
 Write-Host ''
 Write-Host '2. Synthetic-vector test evidence (free; vitest, no network)'
-$vectorText = ''
-Push-Location $Frontend
-try {
-  $vectorText = (& npx vitest run server/investment/w12ValuationDesignVectors.test.ts --reporter=json "--outputFile=$VectorJson" 2>&1 | Out-String)
-  $vectorExit = $LASTEXITCODE
-}
-finally { Pop-Location }
-Write-Host $vectorText.Trim()
-if ($vectorExit -ne 0 -or -not (Test-Path -LiteralPath $VectorJson -PathType Leaf)) {
-  Write-Host ("REFUSING: the vector suite failed (exit {0}). Nothing was sealed." -f $vectorExit)
+$vectors = Invoke-Native -Exe 'npx' -Arguments @('vitest', 'run', 'server/investment/w12ValuationDesignVectors.test.ts', '--reporter=json', "--outputFile=$VectorJson") -WorkingDirectory $Frontend
+if ($vectors.All -ne '') { Write-Host $vectors.All }
+if ($vectors.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $VectorJson -PathType Leaf)) {
+  Write-Host ("REFUSING: the vector suite failed (exit {0}). Nothing was sealed." -f $vectors.ExitCode)
   exit 2
 }
 
@@ -222,57 +297,53 @@ $pubArgs = @(
   '--source-directory', $WorkDir,
   '--execution-id', $ExecutionId
 )
-$pubOut = (& node @pubArgs 2>&1 | Out-String)
-$pubExit = $LASTEXITCODE
-Write-Host $pubOut.Trim()
-if ($pubExit -ne 0) {
-  Write-Host ("REFUSING: the publisher exited {0}. Nothing was committed or pushed." -f $pubExit)
+$publish = Invoke-Native -Exe 'node' -Arguments $pubArgs -WorkingDirectory $IrrRoot
+if ($publish.All -ne '') { Write-Host $publish.All }
+if ($publish.ExitCode -ne 0) {
+  Write-Host ("REFUSING: the publisher exited {0}. Nothing was committed or pushed." -f $publish.ExitCode)
   exit 2
 }
 
 Write-Host ''
 Write-Host '4. Commit and push on the evidence branch'
-Push-Location $EvidenceTree
-try {
-  $addOut = (& git add "docs/evidence/snapshot-to-live/W12" "docs/evidence/snapshot-to-live/publication-index.json" 2>&1 | Out-String)
-  if ($LASTEXITCODE -ne 0) {
-    Write-Host 'FAILED: git add:'
-    Write-Host $addOut.Trim()
-    exit 2
-  }
-  $statusOut = (& git status --porcelain 2>&1 | Out-String).Trim()
-  if ([string]::IsNullOrWhiteSpace($statusOut)) {
-    Write-Host 'Nothing staged - the package or index did not change. Not committed.'
-    exit 2
-  }
-  $msg = "Publish STL evidence: W12"
-  $commitOut = (& git commit -m $msg 2>&1 | Out-String)
-  if ($LASTEXITCODE -ne 0) {
-    Write-Host 'FAILED: git commit:'
-    Write-Host $commitOut.Trim()
-    exit 2
-  }
-  $commitSha = (& git rev-parse HEAD 2>&1 | Out-String).Trim()
-  Write-Host ("   commit {0}  '{1}'" -f $commitSha, $msg)
-  if ($NoPush) {
-    Write-Host ''
-    Write-Host ' -NoPush: committed locally, NOT pushed. Push when ready:'
-    Write-Host ("   cd {0}; git push origin {1}" -f $EvidenceTree, $EvidenceBranch)
-    exit 0
-  }
-  $pushOut = (& git push origin $EvidenceBranch 2>&1 | Out-String)
-  $pushExit = $LASTEXITCODE
-  Write-Host $pushOut.Trim()
-  if ($pushExit -ne 0) {
-    Write-Host 'FAILED: git push. The commit is local; fix the push and re-run the push only:'
-    Write-Host ("   cd {0}; git push origin {1}" -f $EvidenceTree, $EvidenceBranch)
-    exit 2
-  }
-  $remoteSha = (& git ls-remote origin "refs/heads/$EvidenceBranch" 2>&1 | Out-String).Trim()
-  Write-Host ''
-  Write-Host ("   pushed. origin/{0} is now {1}" -f $EvidenceBranch, ($remoteSha -split '\s+')[0])
+$add = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'add', 'docs/evidence/snapshot-to-live/W12', 'docs/evidence/snapshot-to-live/publication-index.json')
+if ($add.ExitCode -ne 0) {
+  Write-Host 'FAILED: git add:'
+  if ($add.All -ne '') { Write-Host $add.All }
+  exit 2
 }
-finally { Pop-Location }
+$status = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'status', '--porcelain')
+if ($status.StdOut -eq '') {
+  Write-Host 'Nothing staged - the package or index did not change. Not committed.'
+  exit 2
+}
+$message = 'Publish STL evidence: W12'
+$commit = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'commit', '-m', $message)
+if ($commit.ExitCode -ne 0) {
+  Write-Host 'FAILED: git commit:'
+  if ($commit.All -ne '') { Write-Host $commit.All }
+  exit 2
+}
+$commitSha = (Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'rev-parse', 'HEAD')).StdOut
+Write-Host ("   commit {0}  '{1}'" -f $commitSha, $message)
+if ($NoPush) {
+  Write-Host ''
+  Write-Host ' -NoPush: committed locally, NOT pushed. Push when ready:'
+  Write-Host ("   cd {0}; git push origin {1}" -f $EvidenceTree, $EvidenceBranch)
+  exit 0
+}
+$push = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'push', 'origin', $EvidenceBranch)
+if ($push.StdOut -ne '') { Write-Host $push.StdOut }
+if ($push.StdErr -ne '') { Write-Host $push.StdErr }
+if ($push.ExitCode -ne 0) {
+  Write-Host 'FAILED: git push. The commit is local; fix the push and re-run the push only:'
+  Write-Host ("   cd {0}; git push origin {1}" -f $EvidenceTree, $EvidenceBranch)
+  exit 2
+}
+$remote = Invoke-Native -Exe 'git' -Arguments @('-C', $EvidenceTree, 'ls-remote', 'origin', "refs/heads/$EvidenceBranch")
+$remoteSha = ($remote.StdOut -split '\s+')[0]
+Write-Host ''
+Write-Host ("   pushed. origin/{0} is now {1}" -f $EvidenceBranch, $remoteSha)
 
 Write-Host ''
 Write-Host '====================================================================='

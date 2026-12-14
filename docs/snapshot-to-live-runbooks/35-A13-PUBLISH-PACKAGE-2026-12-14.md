@@ -185,6 +185,17 @@ request).
 Exit codes: `0` published (or staged with `-NoPush`) · `1` not run, nothing done · `2` refused or
 failed.
 
+> **Fixed after the first host run aborted at step 0.** On Windows PowerShell 5.1 with
+> `$ErrorActionPreference = 'Stop'`, a native program's **stderr** becomes a terminating error when
+> redirected with `2>&1` — and `git clone` writes its normal `Cloning into '...'` progress to
+> stderr, so the first version aborted on a clone that was succeeding (`NativeCommandError`). Every
+> external command in the script now goes through `Invoke-Native`, which lowers the preference for
+> the call only, keeps stdout and stderr apart, and lets the **exit code** decide success. Re-run
+> the same command; if the interrupted clone left a directory at
+> `G:\IIPS-Evidence\W12\A13-20261214\evidence-checkout` that is **not** a git checkout, the
+> script refuses and names it — delete that directory (or pass `-EvidenceTree <other path>`) and
+> re-run. Nothing was published by the aborted run.
+
 ### If you would rather run the steps by hand
 
 ```powershell
