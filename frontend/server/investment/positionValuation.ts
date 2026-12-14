@@ -98,6 +98,14 @@ export interface ValuedPosition {
   readonly storedWeightPercentage: number;
   /** |observed − stored|, when both exist; reported, never reconciled away. */
   readonly storedDivergence: number | null;
+  /**
+   * `DUV-6` PRIMARY weight: this row's share of the observed valued subtotal, 2 dp.
+   * Null when currencies are mixed (no cross-currency share exists) or the subtotal is 0.
+   * Published BESIDE `storedWeightPercentage`, never in place of it.
+   */
+  readonly observedShareOfValuedPct: number | null;
+  /** Why the observed share is absent. Null when it is present. */
+  readonly observedShareSuppressionReason: 'MIXED_CURRENCIES' | 'NO_VALUED_SUBTOTAL' | null;
 }
 
 export interface UnvaluedPosition {
@@ -113,6 +121,9 @@ export interface UnvaluedPosition {
   readonly storedMarketValue: number;
   readonly storedWeightPercentage: number;
   readonly readError: { readonly code: string; readonly message: string } | null;
+  /** Always null: an unvalued row has no observed share. Declared so both row types agree. */
+  readonly observedShareOfValuedPct: null;
+  readonly observedShareSuppressionReason: 'NOT_VALUED';
 }
 
 export type PositionValuationEntry = ValuedPosition | UnvaluedPosition;
@@ -142,6 +153,19 @@ export interface PortfolioValuationTotals {
   readonly observedCoverageOfStored: number | null;
   /** True whenever any active position is unvalued: the observed total is PARTIAL. */
   readonly observedTotalIsPartial: boolean;
+  /**
+   * `DUV-6` PRIMARY percentage: a valued row's share of the OBSERVED VALUED SUBTOTAL
+   * (the sum of `observedMarketValue` over valued rows only), 2 dp.
+   *
+   * This is the pair D3 requires to be published side by side with `storedWeightPercentage`:
+   * the observed share is what the portfolio is worth now; the stored percentage is the
+   * revision's own weighting. `PositionValuationRow` carries both below.
+   *
+   * Null when nothing is valued, and null for EVERY row when currencies are mixed — the same
+   * suppression `observedMarketValueTotal` uses, because a share of a subtotal that spans
+   * currencies would divide across exchange rates that do not exist here.
+   */
+  readonly observedValuedSubtotal: number | null;
 }
 
 export interface PositionValuationReport {
@@ -296,6 +320,10 @@ export async function measurePositionValuation(
       storedCurrentPrice: position.storedCurrentPrice,
       storedMarketValue: position.storedMarketValue,
       storedWeightPercentage: position.storedWeightPercentage,
+      // An unvalued row has no observed share by definition. Declared here so every row type
+      // carries the field and a consumer never has to test for its presence.
+      observedShareOfValuedPct: null as null,
+      observedShareSuppressionReason: 'NOT_VALUED' as const,
     };
 
     if (!position.active) {
@@ -359,6 +387,9 @@ export async function measurePositionValuation(
       currency: observed.quoteCurrency,
       observation: observed,
       storedDivergence: divergence,
+      // Placeholder; assigned in the aggregation pass, where the subtotal exists.
+      observedShareOfValuedPct: null,
+      observedShareSuppressionReason: null,
     });
   }
 
@@ -381,6 +412,40 @@ export async function measurePositionValuation(
   const observedTotal = mixed || valued.length === 0 ? null : perCurrency[0].observedMarketValue;
   const observedCoverageOfStored = observedTotal !== null && storedActiveMarketValue > 0 ? round2((observedTotal / storedActiveMarketValue) * 100) : null;
 
+  // D3 / DUV-6: the observed share is the PRIMARY weight and must be published BESIDE the
+  // stored percentage, not instead of it.
+  //
+  // Numerator and denominator come from the SAME aggregation pass, so they share one
+  // observation instant by construction. The subtotal is the sum over VALUED rows only -
+  // that is what DUV-6 calls the observed valued subtotal - and it is deliberately NOT the
+  // full eligible population's value, which does not exist while any active row is unvalued.
+  //
+  // Suppression matches `observedMarketValueTotal` exactly: mixed currencies produce no share
+  // for any row, because the denominator would divide a rupee value by a subtotal spanning
+  // currencies with no exchange rate behind it. Suppression is stated, never silent.
+  const observedValuedSubtotal = mixed || valued.length === 0
+    ? null
+    : round2(valued.reduce((sum, entry) => sum + entry.observedMarketValue, 0));
+
+  const shareOf = (entry: ValuedPosition): number | null => {
+    if (observedValuedSubtotal === null || observedValuedSubtotal <= 0) return null;
+    return round2((entry.observedMarketValue / observedValuedSubtotal) * 100);
+  };
+
+  // Build the published rows WITHOUT mutating. The row types are readonly by design, and the
+  // first attempt assigned into them - which the strict replay-server typecheck rejected with
+  // TS2540 while the plain `tsc --noEmit` target passed. A readonly violation caught by only
+  // one of two typecheck targets is still a violation; the fields are derived here instead.
+  //
+  // `entries` order is preserved, so the report stays deterministic.
+  const resolvedEntries: PositionValuationEntry[] = entries.map((entry) => {
+    if (entry.status !== 'VALUED') return entry;
+    const share = shareOf(entry);
+    const reason: ValuedPosition['observedShareSuppressionReason'] =
+      share !== null ? null : mixed ? 'MIXED_CURRENCIES' : 'NO_VALUED_SUBTOTAL';
+    return { ...entry, observedShareOfValuedPct: share, observedShareSuppressionReason: reason };
+  });
+
   const totals: PortfolioValuationTotals = {
     positions: entries.length,
     active: activeEntries.length,
@@ -395,6 +460,7 @@ export async function measurePositionValuation(
     storedActiveWeightPct,
     observedCoverageOfStored,
     observedTotalIsPartial: activeEntries.length > valued.length,
+    observedValuedSubtotal,
   };
 
   return {
@@ -403,7 +469,7 @@ export async function measurePositionValuation(
       schema: POSITION_VALUATION_SCHEMA,
       capture,
       evaluatedAt: now().toISOString(),
-      positions: entries,
+      positions: resolvedEntries,
       totals,
       openMethodologyDecisions: OPEN_W13_METHODOLOGY_DECISIONS,
     },
