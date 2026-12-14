@@ -89,7 +89,7 @@ const ENVELOPE = {
       series: { statementScope: 'CONSOLIDATED', annualPeriods: 5 },
     },
     completeness: {
-      requiredFieldCoveragePct: 82.5,
+      requiredFieldCoveragePct: 0.825,
       adequacy: 'PARTIAL',
       adequacyBasis: ['cash-flow coverage below the required threshold'],
       missingFields: [
@@ -235,25 +235,49 @@ function stubFetch(handler: (url: string) => Response): ReturnType<typeof vi.fn>
   return mock;
 }
 
+async function expandDetailsWithin(section: HTMLElement): Promise<void> {
+  for (const disclosure of [...section.querySelectorAll('details')]) {
+    if (!disclosure.open) {
+      const summary = disclosure.querySelector('summary');
+      if (summary !== null) await userEvent.click(summary);
+    }
+  }
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe('the view shows what qualifies an assessment', () => {
-  it('renders identity, adequacy, provenance and both dataset clocks', async () => {
+  it('puts assessment status and dates first while retaining exact provenance in disclosure', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
     renderPage();
 
     expect(await screen.findByRole('heading', { name: /Chandra Meridian Bank/i })).toBeInTheDocument();
-    expect(screen.getAllByText(new RegExp(ISSUER)).length).toBeGreaterThan(0);
     expect(screen.getByText(/adequacy PARTIAL/)).toBeInTheDocument();
     expect(screen.getByText(/data quality MINOR_CONCERNS/)).toBeInTheDocument();
     expect(screen.getByText(/confidence 0\.5609/)).toBeInTheDocument();
-    // `dataAsOf` appears on the header and in the version line; both are the same stored value.
-    expect(screen.getAllByText(/dataAsOf 2026-06-30/).length).toBeGreaterThan(0);
-    expect(screen.getByText(/knownAsOf 2026-07-23T17:44:46Z/)).toBeInTheDocument();
+    expect(document.querySelector('.assessment-overview__dates')?.textContent).toContain('financial data through 2026-06-30');
+    expect(screen.getByText(/At a glance/)).toBeInTheDocument();
+    expect(screen.queryByText(new RegExp(ISSUER))).toBeNull();
+    expect(screen.getByText('Technical identifiers and source provenance').closest('details')).not.toHaveAttribute('open');
+
+    await userEvent.click(screen.getByText('Technical identifiers and source provenance'));
+    expect(screen.getAllByText(new RegExp(ISSUER)).length).toBeGreaterThan(0);
+    expect(screen.getByText(/statement information known as of/)).toBeInTheDocument();
     expect(screen.getByText(/assessment-engine-1\.0\.0/)).toBeInTheDocument();
     expect(screen.getByText(/SYNTHETIC_REFERENCE/)).toBeInTheDocument();
+  });
+
+  it('keeps the price observation anchor reachable without requesting a quote on page load', async () => {
+    stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
+    renderPage();
+
+    await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
+    const link = screen.getByRole('link', { name: 'Price observation' });
+    expect(link.getAttribute('href')).toMatch(/#price-observation$/);
+    expect(document.getElementById('price-observation')).toHaveAccessibleName('Company price context');
+    expect(screen.queryByRole('button', { name: /Request (another )?quote/i })).toBeNull();
   });
 
   it('labels quote-backed runs as personal, non-production, and separate from saved history', async () => {
@@ -270,9 +294,10 @@ describe('the view shows what qualifies an assessment', () => {
 
   it('shows every missing value with its reason, and every withheld method with its reason', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
-    renderPage();
+    const { container } = renderPage();
 
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
+    await expandDetailsWithin(container.querySelector('.company-assessment') as HTMLElement);
     expect(screen.getByText('CASH_FROM_OPERATIONS')).toBeInTheDocument();
     expect(screen.getByText('NOT_REPORTED')).toBeInTheDocument();
     expect(screen.getByText('RESTRICTED_CASH')).toBeInTheDocument();
@@ -285,11 +310,13 @@ describe('the view shows what qualifies an assessment', () => {
 
   it('shows the valuation, sensitivity, risk, dividend and moat blocks and the evidence list', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
-    renderPage();
+    const { container } = renderPage();
 
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
+    await expandDetailsWithin(container.querySelector('.company-assessment') as HTMLElement);
     expect(screen.getByText(/intrinsic per share \(INR\) low 63\.14/)).toBeInTheDocument();
     expect(screen.getByText(/band FAIR/)).toBeInTheDocument();
+    expect(screen.getByText('required-field coverage 82.5%')).toBeInTheDocument();
     expect(screen.getByTestId('assessment-price-basis')).toHaveTextContent('historical dataset evidence; not a current quote');
     expect(screen.getByText(/JUSTIFIED_PB · base WACC 1200bps/)).toBeInTheDocument();
     expect(screen.getByText(/severity 3/)).toBeInTheDocument();
@@ -316,8 +343,9 @@ describe('the view shows what qualifies an assessment', () => {
     renderPage();
 
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
-    expect(fetchMock.mock.calls[0]?.[0]).toBe(`/api/investment/company/${encodeURIComponent(ISSUER)}`);
+    expect(fetchMock.mock.calls.some(([url]) => String(url) === `/api/investment/company/${encodeURIComponent(ISSUER)}`)).toBe(true);
 
+    await userEvent.click(screen.getByText('Show stored versions and select a version'));
     await userEvent.click(screen.getByRole('button', { name: 'v1' }));
     await waitFor(() => {
       expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/versions/r-1'))).toBe(true);
@@ -367,16 +395,16 @@ describe('the view offers no decision affordance', () => {
    * renders a disposition panel and a change timeline — the phase exists to put them together — so banning the
    * substring "dispos" would ban the requirement. What must never appear is a WRITE affordance or an execution
    * instruction: no form control, no button that could persist anything, and no buy/sell/order-ticket language.
-   * "no order, quantity or price is published here" is a disclosure, not an affordance, and is asserted as present.
+   * this fixture supplies no listing choice or resolved provider identity, so the page cannot render a quote-request affordance.
    */
   it('renders no write control and no execution language, only read selectors', async () => {
     stubFetch(() => new Response(JSON.stringify(ENVELOPE), { status: 200 }));
     const { container } = renderPage();
     await screen.findByRole('heading', { name: /Chandra Meridian Bank/i });
 
-    // The one additional control resolves W-32 identity only; it does not request a quote or write assessment data.
+    // The only buttons are the version selector: the timeline could not be read here, so it adds none.
     const buttons = screen.getAllByRole('button');
-    expect(buttons.map((button) => button.textContent)).toEqual(['Resolve issuer and listing identity', 'v1', 'v2']);
+    expect(buttons.map((button) => button.textContent)).toEqual(['v1', 'v2']);
     expect(container.querySelectorAll('input, select, textarea, form')).toHaveLength(0);
     const text = (container.textContent ?? '').toLowerCase();
     for (const forbidden of ['buy', 'sell', 'place order', 'trade now', 'recommend', 'add to portfolio']) {

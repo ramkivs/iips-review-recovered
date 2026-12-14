@@ -130,10 +130,14 @@ export function SurfaceSection({
  * It is a component so a new page cannot forget it, and it is `role="note"` so a screen-reader user meets it as a
  * note rather than as content they must read as part of the analysis.
  */
-export function ReadOnlyDisclosure(): JSX.Element {
+export function ReadOnlyDisclosure({
+  copy = 'Read-only surface · decision support only · no trade execution · no order, quantity or price is published here.',
+}: {
+  readonly copy?: string;
+} = {}): JSX.Element {
   return (
     <p className="investment-disclosure" role="note">
-      Read-only surface · decision support only · no trade execution · no order, quantity or price is published here.
+      {copy}
     </p>
   );
 }
