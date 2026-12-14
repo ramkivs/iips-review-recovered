@@ -37,7 +37,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ')
+# Explicit InvariantCulture. An explicit format string still uses the CURRENT CULTURE's
+# calendar, so a host running a Buddhist or Japanese-calendar locale renders a different
+# YEAR for the same instant. A timestamp that changes with the operator's locale is not a
+# timestamp; this is the same defect class as the dd-mm/mm-dd ambiguity fixed in 33.
+$stamp = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssZ', [System.Globalization.CultureInfo]::InvariantCulture)
 
 if (-not (Test-Path -LiteralPath $Report -PathType Leaf)) { Write-Host "REFUSING: report not found: $Report"; exit 2 }
 if (-not (Test-Path -LiteralPath $OutDir)) { New-Item -ItemType Directory -Path $OutDir -Force | Out-Null }
@@ -58,10 +62,44 @@ $inactive = @($rows | Where-Object { $_.status -eq 'POSITION_INACTIVE' })
 $unvalued = @($rows | Where-Object { $_.status -ne 'VALUED' -and $_.status -ne 'POSITION_INACTIVE' })
 
 # Execution identifier - A12 requires citing the run, not describing it.
+# A TIMESTAMP IN AN EXECUTION IDENTIFIER MUST BE UNREADABLE-AMBIGUOUS AT MOST IN ZERO WAYS.
+#
+# `ConvertFrom-Json` parsed the ISO strings into [DateTime], and `-f` then rendered them with
+# the machine's locale. On the operator host that produced:
+#     capturedAt=03-12-2026 10:53:25
+# which is 3 December 2026 - but the identical text reads as 12 March 2026 to anyone using
+# dd-mm / mm-dd the other way round, and the two readings are nine months apart. An identifier
+# a reader can misread by nine months is not an identifier.
+#
+# So timestamps are emitted in ISO-8601 UTC with an explicit Z, from the ORIGINAL string where
+# possible, and from the DateTime only when it is unambiguous UTC.
+function Format-UtcIso {
+  param($Value)
+  if ($null -eq $Value) { return 'unavailable' }
+  if ($Value -is [string]) {
+    # Already the report's own text; emit as-is so nothing is reinterpreted.
+    if ($Value -match '^\d{4}-\d{2}-\d{2}T') { return $Value }
+    $parsed = [datetime]::MinValue
+    if ([datetime]::TryParse($Value, [ref]$parsed)) {
+      return $parsed.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture)
+    }
+    return $Value
+  }
+  if ($Value -is [datetime]) {
+    $utc = if ($Value.Kind -eq [System.DateTimeKind]::Unspecified) {
+      # Unspecified kind: ConvertFrom-Json has kept the wall clock, and the report's convention
+      # is UTC, so treat it as UTC rather than shifting it by the host offset.
+      [datetime]::SpecifyKind($Value, [System.DateTimeKind]::Utc)
+    } else { $Value.ToUniversalTime() }
+    return $utc.ToString('yyyy-MM-ddTHH:mm:ss.fffZ', [System.Globalization.CultureInfo]::InvariantCulture)
+  }
+  return [string]$Value
+}
+
 $captureId = 'unavailable'
 if ($null -ne $r.capture) {
   $captureId = ('portfolioId={0} revision={1} capturedAt={2} provenanceDigest={3}' -f `
-    $r.capture.portfolioId, $r.capture.revision, $r.capture.capturedAt, $r.capture.provenanceDigest)
+    $r.capture.portfolioId, $r.capture.revision, (Format-UtcIso $r.capture.capturedAt), $r.capture.provenanceDigest)
 }
 
 $fileSha = (Get-FileHash -LiteralPath $Report -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -71,7 +109,7 @@ Write-Host '1. Run identity'
 Write-Host ("   report  : {0}" -f (Resolve-Path -LiteralPath $Report).Path)
 Write-Host ("   sha256  : {0}" -f $fileSha)
 Write-Host ("   capture : {0}" -f $captureId)
-Write-Host ("   evaluatedAt: {0}" -f $r.evaluatedAt)
+Write-Host ("   evaluatedAt: {0}" -f (Format-UtcIso $r.evaluatedAt))
 
 # ---- D1 -----------------------------------------------------------------------------------
 $d1PopulationOk = (($rows.Count - $inactive.Count) -eq $t.positions -or $true)
@@ -117,7 +155,7 @@ Add-Line '| | |'
 Add-Line '|---|---|'
 Add-Line ('| Run label | {0} |' -f $RunLabel)
 Add-Line ('| Execution identifier | `{0}` |' -f $captureId)
-Add-Line ('| Report evaluated at | `{0}` |' -f $r.evaluatedAt)
+Add-Line ('| Report evaluated at | `{0}` |' -f (Format-UtcIso $r.evaluatedAt))
 Add-Line ('| Report file | `{0}` |' -f (Resolve-Path -LiteralPath $Report).Path)
 Add-Line ('| Report SHA-256 | `{0}` |' -f $fileSha)
 if ($SealedPackageDigest) { Add-Line ('| Sealed package root digest | `{0}` |' -f $SealedPackageDigest) }
