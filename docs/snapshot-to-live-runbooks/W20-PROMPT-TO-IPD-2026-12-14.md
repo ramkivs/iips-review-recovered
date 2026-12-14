@@ -11,7 +11,8 @@
 ## TASK
 
 The W20 diagnostic added in PR #300 is computed and then discarded. Make it travel to the HTTP
-client. It currently dies at **five** places inside this repo; four need changing.
+client. It currently dies at **five** places inside this repo (rows C–G); all five need changing.
+Rows A and B already carry it; rows H and I are closed and stay closed.
 
 ### Where the value is produced (already merged — do not change)
 
