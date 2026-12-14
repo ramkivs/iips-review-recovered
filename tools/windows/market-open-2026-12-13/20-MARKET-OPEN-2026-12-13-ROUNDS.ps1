@@ -64,6 +64,10 @@ param(
   # Omit to keep theta-M UNESTABLISHED (honest, and free to change later via replay).
   [string]$ThetaM = '',
   [ValidateRange(60, 600)][int]$RunnerTimeoutSeconds = 300,
+  # DPAPI-protected transport token. Decrypted into THIS process only when the variable is
+  # absent, because `run` inherits this environment and refuses to measure without it.
+  [string]$TransportTokenSecretPath = 'H:\IIPS\runtime\secrets\market-data-transport-token.dpapi',
+  [switch]$SkipTransportTokenResolution,
   [string]$Operator = $env:USERNAME
 )
 
@@ -121,6 +125,107 @@ Write-Host ' MARKET-OPEN 2026-12-13 - MULTI-ROUND WARMING READ'
 Write-Host (" *** SPENDS: up to {0} quote dispatches IN TOTAL across {1} rounds ***" -f $MaxTotalTokens, $Rounds)
 Write-Host '====================================================================='
 
+# `$frontend` must exist before Gate -1 probes the resolver, which runs in the frontend tree.
+$frontend = Join-Path $IrrRoot 'frontend'
+
+# ---------------------------------------------------------------------------------------------
+# Gate -1: the transport credential, WITHOUT EVER PRINTING IT.
+#
+# `run` calls measurePositionValuation in THIS process, so it inherits THIS environment. If
+# IIPS_MARKET_DATA_TRANSPORT_TOKEN is absent, every identity resolves to NOT_CONFIGURED and the
+# read produces worthless empty coverage. connectionAttempted stays false, so it costs no vendor
+# token - it costs the WINDOW, which at market open is the scarce thing.
+#
+# The server is not a proxy for this: the API loads .env.local and reads the secret itself, so a
+# healthy API says nothing about whether this shell can measure. That divergence is exactly what
+# produced a NOT_CONFIGURED result after a passing preflight.
+#
+# WHY THIS IS A SEPARATE, CAREFUL FUNCTION
+#   An earlier probe printed the whole config object, and MarketDataTransportConfiguration.token
+#   is the plaintext credential by design - so it wrote a live bearer token to the terminal and
+#   into a transcript. This code therefore NEVER stringifies the config. It reports a boolean and
+#   an error code only. There is no path here that can render the secret.
+# ---------------------------------------------------------------------------------------------
+function Test-TransportConfiguration {
+  # Returns $true only when the resolver reports ok. Never returns or prints the credential.
+  Push-Location $frontend
+  try {
+    # Single-quoted PS string; the JS contains no '$' or backtick, so PowerShell performs no
+    # interpolation and the JS receives it verbatim.
+    $js = 'const {resolveIpdMarketDataTransportConfig:r}=require("./server/market-data/dhanMarketDataTransport.ts");const c=r(process.env);console.log("OK="+(c.ok?"true":"false")+" CODE="+(c.ok?"-":c.code));'
+    $out = (& npx tsx -e $js 2>&1 | Out-String)
+    if ($out -match 'OK=true') { return $true }
+    $reason = 'resolver refused'
+    $m = [regex]::Match($out, 'CODE=(\S+)')
+    if ($m.Success) { $reason = $m.Groups[1].Value }
+    Write-Host ("  transport resolver: NOT CONFIGURED ({0})" -f $reason)
+    return $false
+  }
+  catch {
+    Write-Host ("  transport probe failed: {0}" -f $_.Exception.Message)
+    return $false
+  }
+  finally { Pop-Location }
+}
+
+Write-Host ''
+Write-Host '0. Transport credential (no spend, no vendor request)'
+$tokenPresent = -not [string]::IsNullOrWhiteSpace(
+  [Environment]::GetEnvironmentVariable('IIPS_MARKET_DATA_TRANSPORT_TOKEN', 'Process'))
+
+if ($tokenPresent) {
+  Write-Host '  [PASS] IIPS_MARKET_DATA_TRANSPORT_TOKEN already present in this process (value not read or printed)'
+}
+elseif ($SkipTransportTokenResolution) {
+  Write-Host '  [WARN] token absent and -SkipTransportTokenResolution was passed; the read will produce NOT_CONFIGURED'
+}
+elseif (-not (Test-Path -LiteralPath $TransportTokenSecretPath -PathType Leaf)) {
+  Write-Host ("  [FAIL] token absent AND no DPAPI file at {0}" -f $TransportTokenSecretPath)
+  Write-Host '         The read would measure nothing. Nothing spent.'
+  Write-Host '         Start the API from the managed startup script (which provisions this), or pass'
+  Write-Host '         -TransportTokenSecretPath pointing at the encrypted token.'
+  exit 1
+}
+else {
+  # Decrypt into THIS process only. Mirrors the operator's own snippet: BSTR is zeroed and the
+  # SecureString disposed in finally, and the plaintext is never written to a host stream.
+  $secure = $null
+  $pointer = [IntPtr]::Zero
+  $plain = $null
+  try {
+    $encrypted = (Get-Content -LiteralPath $TransportTokenSecretPath -Raw -ErrorAction Stop).Trim()
+    $secure = ConvertTo-SecureString -String $encrypted -ErrorAction Stop
+    $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+    $plain = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+
+    if ([string]::IsNullOrWhiteSpace($plain) -or $plain -match '[^\x21-\x7e]') {
+      throw 'the decrypted transport token is empty or contains invalid characters'
+    }
+    [Environment]::SetEnvironmentVariable('IIPS_MARKET_DATA_TRANSPORT_TOKEN', $plain, 'Process')
+    Write-Host '  [PASS] token decrypted into this process from the DPAPI file (value never printed)'
+  }
+  catch {
+    Write-Host ("  [FAIL] could not obtain the transport token: {0}" -f $_.Exception.Message)
+    Write-Host '         Nothing spent.'
+    exit 1
+  }
+  finally {
+    if ($pointer -ne [IntPtr]::Zero) { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer) }
+    if ($null -ne $secure) { $secure.Dispose() }
+    $plain = $null
+    $encrypted = $null
+  }
+}
+
+# Assert the RESOLVER agrees, not just that a variable exists. A present-but-invalid token (blank,
+# whitespace, wrong charset) still fails closed here rather than after the spend.
+if (-not (Test-TransportConfiguration)) {
+  Write-Host '  [FAIL] the transport is not usable from this process. Nothing spent.'
+  Write-Host '         Do NOT proceed: the read would report NOT_CONFIGURED for every identity.'
+  exit 1
+}
+Write-Host '  [PASS] transport resolver: configured and usable'
+
 # ---------------------------------------------------------------------------------------------
 # Gate 0: merged main, clean
 # ---------------------------------------------------------------------------------------------
@@ -139,7 +244,6 @@ if (-not (@($tree.Dirty).Count -eq 0)) {
 Write-Host (" Untracked: {0}" -f (Format-UntrackedNote $tree.Untracked))
 Write-Host " Tree: main @ $head (clean)"
 
-$frontend = Join-Path $IrrRoot 'frontend'
 $runner = Join-Path $frontend 'server\investment\cli\w20-gate.ts'
 if (-not (Test-Path $runner)) {
   Write-Host " REFUSING: W20 runner not found at $runner. Nothing spent."
