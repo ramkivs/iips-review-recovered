@@ -24,6 +24,7 @@ import { describe, expect, it } from 'vitest';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPOSITORY_ROOT = path.resolve(HERE, '../../..');
 const SCRIPT_PATH = path.join(REPOSITORY_ROOT, 'tools/windows/w12-a13-publish-evidence.mjs');
+const PS1_PATH = path.join(REPOSITORY_ROOT, 'tools/windows/market-open-2026-12-13/47-W12-A13-PUBLISH-EVIDENCE.ps1');
 
 const SCRIPT = readFileSync(SCRIPT_PATH, 'utf8');
 const CODE = SCRIPT.replace(/\/\*[\s\S]*?\*\//g, '')
@@ -191,6 +192,45 @@ function standardArgs(f: ReturnType<typeof fixture>, extra: readonly string[] = 
     ...extra,
   ];
 }
+
+
+describe('W12 A13 publication PowerShell wrapper — source contract', () => {
+  const PS1 = readFileSync(PS1_PATH, 'utf8');
+  // The first version aborted on `git clone` because Windows PowerShell 5.1 under
+  // $ErrorActionPreference='Stop' turns a native command's STDERR output into a terminating error
+  // when redirected with 2>&1 (git writes "Cloning into ..." to stderr). Every external command
+  // must go through Invoke-Native, which relaxes the preference for the call only.
+  const PS1_CODE = PS1.split('\n').filter((line) => !/^\s*(#|\*)/.test(line)).join('\n');
+  // A bare `& git ...`, `& npx ...` or `& node ...` anywhere in executable code is the trap that
+  // aborted the first version; the only native call may be the one inside Invoke-Native itself.
+  const bareNative = PS1_CODE.split('\n').filter((line) => /\s&\s+(git|npx|node)\b/.test(line));
+
+  it('routes every external command through Invoke-Native, never a bare & git/npx/node', () => {
+    expect(PS1).toContain('function Invoke-Native {');
+    expect(bareNative).toHaveLength(0);
+    expect(PS1).toContain('& $Exe @Arguments 2>&1');
+    for (const exe of ['git', 'npx', 'node']) {
+      expect(PS1).toMatch(new RegExp(`Invoke-Native -Exe '${exe}'`));
+    }
+  });
+
+  it('relaxes $ErrorActionPreference around the native call and restores it', () => {
+    expect(PS1).toContain("$ErrorActionPreference = 'Continue'");
+    expect(PS1).toContain('$ErrorActionPreference = $previous');
+  });
+
+  it('asks once and skips the ask with -ConfirmRun; supports -NoPush', () => {
+    expect(PS1).toContain('Read-Host');
+    expect(PS1).toContain('[switch]$ConfirmRun');
+    expect(PS1).toContain('[switch]$NoPush');
+    expect(PS1).toContain("$EvidenceBranch = 'evidence/stl-w02-w12-publication'");
+  });
+
+  it('refuses a directory at the checkout path that is not a git checkout, instead of guessing', () => {
+    expect(PS1).toContain('is not a git checkout');
+    expect(PS1).toContain('git clone');
+  });
+});
 
 describe('W12 A13 publication script — source contract', () => {
   it('pins the only permitted publication root and the evidence branch', () => {
