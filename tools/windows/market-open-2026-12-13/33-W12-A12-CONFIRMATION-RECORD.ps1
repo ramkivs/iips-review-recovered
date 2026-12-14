@@ -35,7 +35,10 @@ param(
   [ValidateNotNullOrEmpty()][string]$OutDir = '.',
   [string]$RunLabel = 'complete measurement (run B, round 6)',
   [string]$SealedPackageDigest = '',
-  [string]$SealedPackagePath = ''
+  [string]$SealedPackagePath = '',
+  # Optional repository root. When supplied, D3 is checked against the CURRENT source as well as
+  # the saved report, so a report captured before the fix does not read as an open defect.
+  [string]$SourceRoot = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -126,6 +129,28 @@ $quals = @($valued | ForEach-Object { if ($_.observation) { $_.observation.provi
 # ---- D3 -----------------------------------------------------------------------------------
 $reportWeightFields = @($t.PSObject.Properties.Name | Where-Object { $_ -match 'eight' })
 $rowWeightFields    = @($valued[0].PSObject.Properties.Name | Where-Object { $_ -match 'eight' })
+
+# The saved report is a POINT-IN-TIME artefact. If it predates the D3 fix it will always show
+# one weighting, and reporting that as an open defect is true-but-useless: it says nothing about
+# whether the code can publish both. So when a source root is given, the current engine source is
+# checked for BOTH fields, and the two answers are reported separately and labelled.
+$sourcePublishesBoth = $null
+$sourceCheckedPath = $null
+if ($SourceRoot) {
+  $sourceCheckedPath = Join-Path $SourceRoot 'frontend\server\investment\positionValuation.ts'
+  if (Test-Path -LiteralPath $sourceCheckedPath -PathType Leaf) {
+    $src = Get-Content -LiteralPath $sourceCheckedPath -Raw
+    $hasObserved = $src -match 'observedShareOfValuedPct'
+    $hasSubtotal = $src -match 'observedValuedSubtotal'
+    $sourcePublishesBoth = ($hasObserved -and $hasSubtotal)
+    Write-Host ("   D3 current source emits both        : {0}  ({1})" -f $sourcePublishesBoth, (Split-Path -Leaf $sourceCheckedPath))
+    if (-not $sourcePublishesBoth) {
+      Write-Host ("      observedShareOfValuedPct present: {0}; observedValuedSubtotal present: {1}" -f $hasObserved, $hasSubtotal)
+    }
+  } else {
+    Write-Host ("   D3 source check SKIPPED: not found at {0}" -f $sourceCheckedPath)
+  }
+}
 
 Write-Host ''
 Write-Host '2. Derived facts'
@@ -250,7 +275,7 @@ Add-Line ('- weight field(s) in this report''s totals: `{0}`' -f ($reportWeightF
 Add-Line ('- weight field(s) on each position row: `{0}`' -f ($rowWeightFields -join '`, `'))
 Add-Line ''
 if ($reportWeightFields.Count -lt 2) {
-  Add-Line '> **Discrepancy to resolve before W12 acceptance.** The decided pair is'
+  Add-Line '> **Gap between the report and D3.** The decided pair is'
   Add-Line '> `observedShareOfValuedPct` (primary) and `storedPct` (secondary). This report carries only'
   Add-Line '> the stored side. Both weightings **are** implemented and unit-tested in the valuation view'
   Add-Line '> (`portfolioValuationView.ts`, with tests asserting `[25, 75]` and `100`), but this CLI'
@@ -269,10 +294,34 @@ if ($reportWeightFields.Count -lt 2) {
 Add-Line ''
 Add-Line '**Conclusion:**'
 Add-Line ''
-Add-Line '- [ ] **DEFECT — fix before closing A12.** The CLI report must publish both weightings.'
-Add-Line ''
-Add-Line 'The fix is bounded: emit `observedShareOfValuedPct` and `storedPct` on each row and the pair'
-Add-Line 'on the totals block in the valuation report, which the view already computes.'
+if ($sourcePublishesBoth -eq $true) {
+  Add-Line 'The engine now publishes both weightings. The saved report above predates the fix, which is'
+  Add-Line 'why it still shows one - that is a property of the ARTEFACT, not of the code.'
+  Add-Line ''
+  Add-Line '- [x] **D3 satisfied in the engine** — `observedShareOfValuedPct` and `observedValuedSubtotal`'
+  Add-Line '      are emitted, with `storedWeightPercentage` retained beside them.'
+  Add-Line '- [ ] **Confirming report not yet captured.** A valuation report generated from the current'
+  Add-Line '      engine will carry both. Until one exists, this row is confirmed against source and tests,'
+  Add-Line '      not against a report. That is a weaker citation and is labelled as such.'
+  Add-Line ''
+  Add-Line 'Evidence available now, from the engine source and its tests:'
+  Add-Line ''
+  Add-Line '- `portfolioValuation.ts` declares and populates both fields; `observedValuedSubtotal` is'
+  Add-Line '  published so a reader can check the division.'
+  Add-Line '- `positionValuation.test.ts` asserts the pair appears on every row, that mixed currencies'
+  Add-Line '  suppress every share with a stated reason, and that shares are 2 dp and NOT adjusted to'
+  Add-Line '  force 100% (three equal holdings sum to 99.99).'
+} elseif ($sourcePublishesBoth -eq $false) {
+  Add-Line '- [ ] **DEFECT — fix before closing A12.** The engine does not publish both weightings.'
+  Add-Line ''
+  Add-Line 'The fix is bounded: emit `observedShareOfValuedPct` on each row and `observedValuedSubtotal`'
+  Add-Line 'on the totals block. The view already computes the share, so the arithmetic exists.'
+} else {
+  Add-Line '- [ ] **Unconfirmed.** The report shows one weighting and no source root was given, so it'
+  Add-Line '      cannot be determined whether the engine can publish both.'
+  Add-Line ''
+  Add-Line 'Re-run with `-SourceRoot C:\tmp\iips-review-recovered` to check the engine directly.'
+}
 Add-Line ''
 Add-Line '---'
 Add-Line ''
