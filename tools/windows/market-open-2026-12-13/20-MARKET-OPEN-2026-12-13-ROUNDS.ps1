@@ -68,6 +68,11 @@ param(
   # absent, because `run` inherits this environment and refuses to measure without it.
   [string]$TransportTokenSecretPath = 'H:\IIPS\runtime\secrets\market-data-transport-token.dpapi',
   [switch]$SkipTransportTokenResolution,
+  # Owner binding. `createPortfolioValuationSources` and the IPC port read these DIRECTLY from
+  # process.env (`readBindingPrecondition(process.env)`, `resolveIpcEndpoint(... process.env)`),
+  # so they must exist in THIS process - a healthy API does not imply they exist in a shell.
+  [string]$IpcEndpoint = '\\.\pipe\iips-user-portfolio-v1',
+  [switch]$SkipOwnerBindingResolution,
   [string]$Operator = $env:USERNAME
 )
 
@@ -225,6 +230,77 @@ if (-not (Test-TransportConfiguration)) {
   exit 1
 }
 Write-Host '  [PASS] transport resolver: configured and usable'
+
+Write-Host ''
+Write-Host '0b. Owner binding (no spend, no IPC read)'
+$bindingName = 'IIPS_G3_IPC_BINDING_PROVISIONED'
+$endpointName = 'IIPS_G2_IPC_ENDPOINT'
+
+if ($SkipOwnerBindingResolution) {
+  Write-Host '  [WARN] -SkipOwnerBindingResolution: the run will likely fail OWNER CONTEXT UNAVAILABLE'
+}
+else {
+  # The binding precondition must be AFFIRMATIVELY set: exactly true/1/yes. A value of 'false' is
+  # not "present" for this purpose, and treating it as present would be the same class of mistake
+  # as reading a file for a value the process does not have.
+  $bindingRaw = [Environment]::GetEnvironmentVariable($bindingName, 'Process')
+  if ([string]::IsNullOrWhiteSpace($bindingRaw)) {
+    [Environment]::SetEnvironmentVariable($bindingName, 'true', 'Process')
+    Write-Host '  [SET ] IIPS_G3_IPC_BINDING_PROVISIONED=true for this process'
+  }
+  elseif (@('true', '1', 'yes') -notcontains $bindingRaw.Trim().ToLowerInvariant()) {
+    Write-Host ("  [FAIL] {0} is present but is not affirmative ('{1}')." -f $bindingName, $bindingRaw)
+    Write-Host '         The route fails closed on anything but true/1/yes. Nothing spent.'
+    Write-Host '         This looks like a deliberately narrowed environment, not a misconfiguration,'
+    Write-Host '         so it is NOT overridden here.'
+    exit 1
+  }
+  else {
+    Write-Host '  [PASS] IIPS_G3_IPC_BINDING_PROVISIONED already affirmative'
+  }
+
+  $endpointRaw = [Environment]::GetEnvironmentVariable($endpointName, 'Process')
+  if ([string]::IsNullOrWhiteSpace($endpointRaw)) {
+    [Environment]::SetEnvironmentVariable($endpointName, $IpcEndpoint, 'Process')
+    $endpointRaw = $IpcEndpoint
+    Write-Host ("  [SET ] IIPS_G2_IPC_ENDPOINT={0}" -f $IpcEndpoint)
+  }
+  else {
+    Write-Host ("  [PASS] IIPS_G2_IPC_ENDPOINT already set ({0})" -f $endpointRaw)
+  }
+
+  # Shape check, not a connection. The IPC client throws ENDPOINT_NOT_CONFIGURED for a URL or a
+  # host:port, so catching that here turns a runtime throw into a readable precondition failure.
+  if ($endpointRaw -match '://' -or $endpointRaw -match '^[^/\\]+:\d+$') {
+    Write-Host ("  [FAIL] IIPS_G2_IPC_ENDPOINT must be a pipe path, not '{0}'" -f $endpointRaw)
+    Write-Host '         Nothing spent.'; exit 1
+  }
+  if (-not $endpointRaw.StartsWith('\\.\pipe\')) {
+    Write-Host ("  [FAIL] IIPS_G2_IPC_ENDPOINT must start with \\.\pipe\ (got '{0}')" -f $endpointRaw)
+    Write-Host '         Nothing spent.'; exit 1
+  }
+  Write-Host '  [PASS] endpoint shape is a named pipe'
+}
+
+# Assert through the SAME function the sources call, so this cannot drift from the real check.
+# It returns only a boolean - no secret is involved or printed.
+Push-Location $frontend
+try {
+  $bjs = 'const {readBindingPrecondition:b}=require("./server/user-portfolio/ownerContextFromBinding.ts");const p=b(process.env);console.log("BINDING="+(p.bindingProvisioned?"true":"false"));'
+  $bout = (& npx tsx -e $bjs 2>&1 | Out-String)
+  if ($bout -notmatch 'BINDING=true') {
+    Write-Host '  [FAIL] readBindingPrecondition(process.env) does not report the binding as provisioned.'
+    Write-Host '         The runner would stop with OWNER CONTEXT UNAVAILABLE. Nothing spent.'
+    Write-Host '         --- probe output ---'
+    Write-Host $bout.Trim()
+    exit 1
+  }
+  Write-Host '  [PASS] readBindingPrecondition(process.env) -> provisioned'
+}
+catch {
+  Write-Host ("  [FAIL] owner-binding probe failed: {0}" -f $_.Exception.Message); exit 1
+}
+finally { Pop-Location }
 
 # ---------------------------------------------------------------------------------------------
 # Gate 0: merged main, clean
