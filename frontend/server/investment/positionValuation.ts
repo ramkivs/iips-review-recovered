@@ -432,15 +432,19 @@ export async function measurePositionValuation(
     return round2((entry.observedMarketValue / observedValuedSubtotal) * 100);
   };
 
-  // Rewrite the valued rows with their shares. `entries` keeps input order, so the report
-  // remains deterministic; only the two derived fields change.
-  for (const entry of entries) {
-    if (entry.status !== 'VALUED') continue;
+  // Build the published rows WITHOUT mutating. The row types are readonly by design, and the
+  // first attempt assigned into them - which the strict replay-server typecheck rejected with
+  // TS2540 while the plain `tsc --noEmit` target passed. A readonly violation caught by only
+  // one of two typecheck targets is still a violation; the fields are derived here instead.
+  //
+  // `entries` order is preserved, so the report stays deterministic.
+  const resolvedEntries: PositionValuationEntry[] = entries.map((entry) => {
+    if (entry.status !== 'VALUED') return entry;
     const share = shareOf(entry);
-    entry.observedShareOfValuedPct = share;
-    entry.observedShareSuppressionReason =
+    const reason: ValuedPosition['observedShareSuppressionReason'] =
       share !== null ? null : mixed ? 'MIXED_CURRENCIES' : 'NO_VALUED_SUBTOTAL';
-  }
+    return { ...entry, observedShareOfValuedPct: share, observedShareSuppressionReason: reason };
+  });
 
   const totals: PortfolioValuationTotals = {
     positions: entries.length,
@@ -465,7 +469,7 @@ export async function measurePositionValuation(
       schema: POSITION_VALUATION_SCHEMA,
       capture,
       evaluatedAt: now().toISOString(),
-      positions: entries,
+      positions: resolvedEntries,
       totals,
       openMethodologyDecisions: OPEN_W13_METHODOLOGY_DECISIONS,
     },
