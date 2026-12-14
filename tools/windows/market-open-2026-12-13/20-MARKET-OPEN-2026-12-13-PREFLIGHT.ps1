@@ -70,6 +70,51 @@ function Add-Check {
   Write-Host ("  [{0}] {1}: {2}" -f $mark, $Id, $Detail)
 }
 
+# ---------------------------------------------------------------------------------------------
+# Merge-integrity check: TRACKED changes only.
+#
+# `git status --porcelain` ALSO reports untracked files (`?? ...`). Those cannot make the code
+# differ from merged main: an untracked file is not part of the build, is not in the bundle, and
+# is not what the engine imports. Treating them as "dirty" blocks a run for a reason unrelated to
+# what is being measured, which at market open is a false stop.
+#
+# What DOES matter is a modified, staged, deleted or renamed TRACKED file, because then the
+# measured code is not the merged code. `--untracked-files=no` checks exactly that.
+#
+# Untracked files are not silently ignored: they are counted and NAMED, so a stray copy of a
+# module cannot hide. If one of them ever needs to be part of a run, commit it - do not relax this.
+# ---------------------------------------------------------------------------------------------
+function Get-TrackedDirty {
+  param([Parameter(Mandatory)][string]$RepoRoot)
+  Push-Location $RepoRoot
+  try {
+    # Kept as ARRAYS of lines, never an Out-String blob. On Windows, git emits CRLF; string
+    # replacement on "`n" leaves the CR behind and mangles the rendered detail. Joining arrays
+    # cannot do that.
+    $dirty = @(& git status --porcelain --untracked-files=no 2>$null |
+               Where-Object { -not [string]::IsNullOrWhiteSpace($_) } |
+               ForEach-Object { $_ -replace "`r", '' })
+    $untracked = @(& git status --porcelain --untracked-files=all 2>$null |
+                   Where-Object { $_ -match '^\?\? ' } |
+                   ForEach-Object { ($_ -replace "`r", '').Substring(3).Trim() })
+  }
+  finally { Pop-Location }
+  return [pscustomobject]@{ Dirty = $dirty; Untracked = $untracked }
+}
+
+function Format-DirtyNote {
+  param([string[]]$Lines)
+  if (@($Lines).Count -eq 0) { return '' }
+  return (@($Lines) -join '; ')
+}
+
+function Format-UntrackedNote {
+  param([string[]]$Untracked)
+  $n = @($Untracked).Count
+  if ($n -eq 0) { return 'no untracked files' }
+  return ("{0} untracked file(s) ignored (not part of the build): {1}" -f $n, (@($Untracked) -join ', '))
+}
+
 Write-Host ''
 Write-Host '====================================================================='
 Write-Host ' MARKET-OPEN 2026-12-13 - PHASE 4 VALUATION READ - PREFLIGHT'
@@ -94,7 +139,7 @@ Push-Location $IrrRoot
 try {
   $head = (& git rev-parse HEAD 2>$null | Out-String).Trim()
   $branch = (& git rev-parse --abbrev-ref HEAD 2>$null | Out-String).Trim()
-  $porcelain = (& git status --porcelain 2>$null | Out-String).Trim()
+  $tree = Get-TrackedDirty -RepoRoot $IrrRoot
 
   # A worktree is rejected on purpose: the whole point is to run the merged checkout.
   $isWorktree = Test-Path (Join-Path $IrrRoot '.git') -PathType Leaf
@@ -104,8 +149,8 @@ try {
   Add-Check -Id 'on-main' -Ok ($branch -eq 'main') `
     -Detail "branch=$branch (must be main; the merged code is what Monday measures)"
 
-  Add-Check -Id 'tree-clean' -Ok ([string]::IsNullOrEmpty($porcelain)) `
-    -Detail $(if ([string]::IsNullOrEmpty($porcelain)) { 'working tree clean' } else { "DIRTY: $($porcelain -replace "`n", '; ')" })
+  Add-Check -Id 'tree-clean' -Ok ((@($tree.Dirty).Count -eq 0)) `
+    -Detail $(if ((@($tree.Dirty).Count -eq 0)) { "no tracked changes: the build is the merged code. " + (Format-UntrackedNote $tree.Untracked) } else { "TRACKED FILES MODIFIED: $(Format-DirtyNote $tree.Dirty) - the measured code would not be the merged code" })
 
   # HEAD must be the written-against commit or a DESCENDANT of it, never an ancestor.
   $ancestorOk = $false
@@ -195,21 +240,91 @@ if ($healthOk) {
 Write-Host ''
 Write-Host '4. Owner binding and IPD services'
 
-# The owner precondition is a NAMED setting; this preflight reads its PRESENCE only.
-$envFile = Join-Path $IrrRoot 'frontend\.env.local'
-if (-not (Test-Path $envFile)) { $envFile = Join-Path $IrrRoot '.env.local' }
-$envNames = @()
-if (Test-Path $envFile) {
-  $envNames = (Get-Content $envFile | Where-Object { $_ -match '^\s*IIPS_[A-Z0-9_]+\s*=' } |
-    ForEach-Object { ($_ -split '=')[0].Trim() })
+# ---------------------------------------------------------------------------------------------
+# Owner precondition - PROBE THE SERVER, do not read a file it never reads.
+#
+# This check used to read `frontend\.env.local` and look for the setting's NAME. That was wrong on
+# two counts, and the first is the serious one:
+#
+#   1. It is a DIFFERENT TEST from the one the route performs. IRR reads the precondition from
+#      `process.env` (ownerContextFromBinding.ts:216). A value can be absent from `.env.local` and
+#      still be correctly set - the server may be launched with the environment already populated
+#      from a managed startup script. A file check then FAILS a run that would have worked.
+#   2. It checked PRESENCE, but the route requires an AFFIRMATIVE value: exactly true/1/yes
+#      (ownerContextFromBinding.ts:211-217). `IIPS_G3_IPC_BINDING_PROVISIONED=false` would have
+#      passed this check and still answered 503.
+#
+# The honest test is to ask the component that decides. `GET /api/user-portfolios` requires the
+# owner context and touches NO market data, NO vendor, and NO portfolio - it returns the very
+# reason the route would refuse. That makes it the exact zero-spend precondition probe:
+#
+#   200      -> owner context established, IPD answered           PASS
+#   503      -> owner context NOT established (reason reported)   FAIL
+#   405/404  -> route not mounted; cannot conclude                WARN
+#   other    -> cannot conclude                                   WARN
+#
+# It does NOT tell us whether `.env.local` contains anything, and it does not need to: what matters
+# is whether the running server has the owner context, which is what the valuation route requires.
+# ---------------------------------------------------------------------------------------------
+$ownerProbeOk = $false
+$ownerProbeConclusive = $false
+try {
+  $probe = Invoke-WebRequest -Uri "$ApiBaseUrl/api/user-portfolios" -Method Get `
+    -TimeoutSec 15 -UseBasicParsing -ErrorAction Stop
+  $ownerProbeOk = ([int]$probe.StatusCode -eq 200)
+  $ownerProbeConclusive = $true
+  $probeDetail = "GET /api/user-portfolios -> 200: owner context established and IPD answered. " +
+                 "No market data, no vendor request, no portfolio read."
 }
-$bindingName = 'IIPS_G3_IPC_BINDING_PROVISIONED'
-Add-Check -Id 'binding-setting-present' -Ok ($envNames -contains $bindingName) `
-  -Detail $(if ($envNames -contains $bindingName) { "$bindingName is present by NAME (value not read or printed)" } else { "$bindingName absent from .env.local - the route will answer 503 OWNER_CONTEXT_UNAVAILABLE" })
+catch {
+  $resp = $_.Exception.Response
+  if ($null -ne $resp) {
+    $code = [int]$resp.StatusCode
+    $body = ''
+    try {
+      $reader = New-Object System.IO.StreamReader($resp.GetResponseStream())
+      $body = $reader.ReadToEnd(); $reader.Close()
+    } catch { }
 
+    if ($code -eq 503) {
+      $ownerProbeConclusive = $true
+      $reason = ''
+      $needs = ''
+      try {
+        $detail = (ConvertFrom-Json $body).detail
+        $reason = $detail.unavailableReason
+        if ($detail.requiredSettings) { $needs = (@($detail.requiredSettings) -join ', ') }
+      } catch { }
+      $probeDetail = "GET /api/user-portfolios -> 503 owner-context-unavailable" +
+                     $(if ($reason) { " ($reason)" } else { '' }) +
+                     $(if ($needs) { "; server requires: $needs" } else { '' }) +
+                     ". The valuation route would refuse identically. " +
+                     "The server names what it needs - satisfy it in the ENVIRONMENT THAT LAUNCHED THE API. " +
+                     "Reading .env.local would not answer this question."
+    }
+    elseif ($code -eq 405 -or $code -eq 404) {
+      $ownerProbeConclusive = $false
+      $probeDetail = "GET /api/user-portfolios -> $code: route not mounted as expected. Cannot conclude the owner precondition."
+    }
+    else {
+      $ownerProbeConclusive = $false
+      $probeDetail = "GET /api/user-portfolios -> HTTP $code. Cannot conclude the owner precondition."
+    }
+  }
+  else {
+    $ownerProbeConclusive = $false
+    $probeDetail = "GET /api/user-portfolios failed before a response: $($_.Exception.Message). Cannot conclude."
+  }
+}
+
+Add-Check -Id 'owner-context-established' -Ok $ownerProbeOk -Mandatory $ownerProbeConclusive -Detail $probeDetail
+
+# Optional integrations: absence from .env.local is informational only, because the server may
+# receive them from the environment. Presence is never inferred from a file.
 foreach ($n in @('IIPS_G2_IPC_ENDPOINT', 'IIPS_MARKET_DATA_TRANSPORT_URL', 'IIPS_MARKET_DATA_TRANSPORT_TOKEN')) {
-  Add-Check -Id "config-$n" -Ok ($envNames -contains $n) -Mandatory $false `
-    -Detail $(if ($envNames -contains $n) { "$n present by name" } else { "$n absent (optional for this step)" })
+  $present = -not [string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($n))
+  Add-Check -Id "config-$n" -Ok $present -Mandatory $false `
+    -Detail $(if ($present) { "$n visible in THIS shell's environment" } else { "$n not visible in this shell (the SERVER may still have it; not treated as a failure)" })
 }
 
 # IPD G3 named pipe - the portfolio source the route reads through.
