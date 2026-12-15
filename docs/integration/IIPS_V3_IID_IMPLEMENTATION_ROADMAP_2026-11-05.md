@@ -1989,3 +1989,9 @@ ledger is authorised (gap assessment D-10 stays open).
 6 **OPEN**; production NOT ADMITTED. Limitations carried: 1 of 65 holdings dispositioned; sector references 2.29 % of
 weight; FY2024 data; `AVOID` is not an instruction. **Next action (owner):** perform the first Friday review
 (2026-11-27) per runbook §15.7, including the L-023 citation check on `58f669f8…`; elect S6-3 when ready.
+
+## C.17 L-031 candidate Windows build path — PUBLISHED (2026-11-20; ported to `main` 2026-12-15)
+
+*Selectively ported from `arena/fe76d26e-iips-review-recovered` commit `4a73d29` (originally numbered `§C.4` on that branch; renumbered to `§C.17` because `main` already recorded Stage 5/6 in `§C.4–§C.16`).*
+
+The register §17.40 candidate `sha256:d2b65bcc…` now has a separate repository-owned Windows PowerShell build/verification path (`IID-L031-WINDOWS-POWERSHELL-LOCAL-BUILD-2026-11-20.md`; wrapper `build-l031-candidate.ts`; driver `IID-L031-CANDIDATE-LOCAL-BUILD.ps1`), independently pinned and leaving the `bdfb2527…` builder intact. Windows host execution is **not** claimed; `D8`/`G-2` remain open pending operator installation and independent host read-back. No readiness status moves (and Stage 6 status in `§C.16` is unchanged).

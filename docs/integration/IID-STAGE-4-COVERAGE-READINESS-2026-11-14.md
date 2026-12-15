@@ -1411,3 +1411,70 @@ applicable rights/admission, then transcribes, validates, publishes, independent
 real criterion with before/after digests. Unsupported schema semantics require a governed decision, not a guessed
 mapping. S4-R8 is the last numbered Stage 4 roadmap row: **no next numbered item is registered**; remaining work is
 the existing residual/event-driven/operator/owner actions, including the outstanding S4-R6 decision.
+
+> **Trunk-port note (2026-12-15):** The six 2026-11-19/20 addenda below were selectively ported from `arena/fe76d26e-iips-review-recovered` (`9920774..bae5202`) with register cross-references renumbered `§17.39–§17.44 → §17.35–§17.40` (per the concordance above register `§17.33`). `L-033` (`mos-policy/1.1.0`) was excluded and remains `OPEN` on `main`.
+
+**Addendum — S4-R3 re-measured at the 2026-11-19 clock (2026-11-19).** The `S4-R3` row above is **not
+closed**. A full census of committed evidence found **no newer authorised filing period** for Infosys,
+Marico or KEC; the O3-admitted candidate `sha256:bdfb2527…` was rebuilt outside the repository and
+re-verified byte-for-byte (16/16 checks, `--verify-only` PASS; not installed). At the 2026-11-19 clock
+under the unchanged 200-day window (last permissible annual period end 2026-05-03) all three annual
+valuation bases remain `STALE` (Infosys 963 d, Marico 233 d, KEC 233 d), KEC's consecutive Q2 FY2027
+quarter (50 d) remains a separate latest-reported observation, and all series have zero sequence gaps.
+Freshness suites 23/23, full IID regression 1668/1668, typecheck PASS. Evidence:
+`evidence/real-issuer/S4-R3-FRESHNESS-EVIDENCE-2026-11-19/`; register §17.35. `S4-R3` stays **OPEN**
+(freshness limb unmet) and `S4-R3-Infosys` stays **OPEN** (no newer supported Infosys filing).
+
+**Addendum — S4-R3-Infosys discharged on data supply; S4-R3 stays OPEN (2026-11-19).** The `S4-R3` row
+above is **not closed**. The operator supplied audited consolidated Infosys FY2025/FY2026 annuals; they
+were ingested as a digest-bound successor input (history/roster byte-preserved, FY2025 before FY2026)
+and O3 successor-admitted (`IID-O3-S4-R3-INFOSYS-SUCCESSOR-ADMISSION-2026-11-19.md`). New candidate
+`sha256:ce341a1254…` (13 annual + 2 quarterly, 0 issues; not installed). Infosys staleness at the
+2026-11-19 clock: **963 → 233 days**, parity with Marico/KEC — still `STALE`, `STALE_STATEMENTS` still
+raised for all three issuers, so `S4-R3` stays **OPEN** on the freshness limb. `S4-R3-Infosys` is
+**RESOLVED** as a data-supply residual (register §17.36). Evidence:
+`evidence/real-issuer/S4-R3-INFOSYS-REFRESH-2026-11-19/`.
+
+**Addendum — Marico quarterly series ingested; S4-R3 stays OPEN (2026-11-19).** The `S4-R3` row above
+is **not closed**. The operator supplied reviewed consolidated Marico Q1/Q2 FY2027 quarters; they were
+ingested as a digest-bound successor input (historical cells preserved, Q1 before Q2, DISCRETE 1→2,
+zero gaps) and O3 successor-admitted (`IID-O3-S4-R3-Marico-QUARTERLY-SUCCESSOR-ADMISSION-2026-11-19.md`).
+New candidate `sha256:3e42d98d…` (13 annual + 4 quarterly, 0 issues; not installed). Q1+Q2 reconciles
+to published H1 FY2027 on all seven totals. Marico's latest reported period is now Q2 FY2027 (50 days),
+but its FY2026 **annual valuation basis remains STALE** (233 days) and no TTM bridge is available
+(2 of 4 discrete quarters; ANNUAL precedence) — `S4-R3` stays **OPEN** on the freshness limb for all
+three issuers. Evidence: `evidence/real-issuer/S4-R3-Marico-QUARTERLY-REFRESH-2026-11-19/`; register §17.37.
+
+**Addendum — S4-R3 closed by conditional governance waiver; S4-R3-Infosys CLOSED (2026-11-20).** The
+`S4-R3` row above is now closed **by waiver, not by freshness satisfaction**: adopting memorandum
+`O3-ADM-2026-Q4`, the operator granted a conditional waiver (through 31 May 2027) of the 200-day rule's
+governance consequence for the three issuers' FY2026 anchor, since no newer annual can legally exist
+until April–May 2027. The engine still measures all three annual bases **STALE** (233 days,
+`STALE_STATEMENTS` raised) under the unchanged policy — that output is not altered or citable as FRESH.
+TTM fallback was **not** authorised (Marico/KEC hold 2 of 4 DISCRETE quarters; Infosys none). Action 1
+of the memorandum was already discharged 2026-11-19 (§§17.36–17.37): `S4-R3-Infosys` is **CLOSED**.
+Waiver conditions and auto-reopening: register §17.38; determination:
+`IID-S4-R3-FRESHNESS-WAIVER-DETERMINATION-2026-11-20.md`. `S4-R3` **CLOSED (conditional waiver)**;
+Stage 4's remaining open items are unchanged.
+
+**Addendum — S4-R8 CLOSED on the first real admitted corporate action; L-031 narrowed (2026-11-20).**
+The `S4-R8` row's closure evidence is now demonstrated: the operator supplied a documented
+event-specific record for Infosys's 1:1 bonus issue (2018), transcribed onto the existing canonical
+contract with factor 0.5 derived from the exact share-count doubling (no schema change), O3
+successor-admitted (`IID-O3-S4-R8-INFOSYS-BONUS-SUCCESSOR-ADMISSION-2026-11-20.md`), and verified in
+candidate `sha256:a7638c6b…` (**corporateActions 0 → 1**, read back byte-faithful). The assessment
+guard fires on the real record (`UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION` naming
+`CA-INFY-BONUS-2018-09-06`; factor-adjusted price accepted; pre-action point restated ×0.5) —
+`s4r8InfosysBonusEvent.test.ts` (9 tests). `S4-R8`/`G-8` **CLOSED**. `L-031` stays **OPEN**, narrowed
+to window coverage (operator-declared Infosys table for 2024-03-31 → present). Evidence:
+`evidence/real-issuer/S4-R8-INFOSYS-BONUS-2018-2026-11-20/`; register §17.39. Stage 4 remains
+PARTIALLY COMPLETE; remaining open items unchanged.
+
+**Addendum — L-031 RESOLVED on operator-declared window coverage (2026-11-20).** The operator supplied
+the declared Infosys corporate-action table for 2024-03-31 → 2026-11-20 that §16.2 requires: explicit
+nil for share-multiplying/structural events, six documented cash dividends (not transcribed — no
+canonical `DIVIDEND` type), and the 2025 tender buyback transcribed as `BUYBACK_TENDER` (factor 1,
+non-restating). Candidate `sha256:d2b65bcc…` (corporateActions 2, read back; not installed). With the
+§17.39 real-action guard/factor demonstration, both L-031 limbs are met: `L-031` **RESOLVED**
+(register §17.40). `S4-R8`/`G-8` remain **CLOSED**. Evidence:
+`evidence/real-issuer/L031-INFOSYS-WINDOW-COVERAGE-2026-11-20/`. Stage 4 remains PARTIALLY COMPLETE.
