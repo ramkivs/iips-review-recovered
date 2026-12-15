@@ -165,6 +165,54 @@ describe('W-30 incident — the page does not blank out on a valued row', () => 
     expect(screen.getByTestId('valuation-error')).toBeInTheDocument();
   });
 
+  it('renders with raw-string fallbacks for prototype-polluting label keys (no blank page)', async () => {
+    // A malformed key like `__proto__` or `constructor` reads as an OBJECT from an ordinary
+    // label dictionary (it resolves through Object.prototype), and React rejects an object
+    // child — the page would blank. The label dictionaries are null-prototype, so every
+    // unknown key reads as undefined and the raw-string / fixed fallback renders instead.
+    const poisoned = row({
+      valuation: { ...(row().valuation as Record<string, unknown>), status: '__proto__' },
+      identity: { ...(row().identity as Record<string, unknown>), exchangeSource: '__proto__' },
+      weights: {
+        storedPct: 100,
+        observedShareOfValuedPct: null,
+        basis: 'OF_VALUED_SUBTOTAL',
+        suppressionReason: '__proto__',
+      },
+    });
+    const inheritedKey = row({
+      ordinal: 1,
+      valuation: { ...(row().valuation as Record<string, unknown>), status: 'constructor' },
+    });
+    fetchMock.mockResolvedValueOnce(
+      jsonOk(
+        envelope({
+          view: {
+            rows: [poisoned, inheritedKey],
+            rowsByExchangeSource: [
+              { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 1, valued: 1 },
+              { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
+              { exchangeSource: 'UNRESOLVED', authoritative: false, rows: 0, valued: 0 },
+              { exchangeSource: '__proto__', authoritative: false, rows: 1, valued: 0 },
+            ],
+          },
+        }),
+      ),
+    );
+    await valueAndWait();
+
+    // The envelope renders — no crash, no error state.
+    expect(screen.getByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.queryByTestId('valuation-error')).toBeNull();
+    // Each poisoned lookup falls back to its raw string (or the fixed suppression text).
+    expect(screen.getByTestId('valuation-status-0')).toHaveTextContent('__proto__');
+    expect(screen.getByTestId('exchange-source-0')).toHaveTextContent('__proto__');
+    expect(screen.getByTestId('ladder-__proto__')).toBeInTheDocument();
+    expect(screen.getByTestId('weight-primary-0')).toHaveTextContent('no current weight');
+    // The other inherited key (`constructor`) behaves the same way.
+    expect(screen.getByTestId('valuation-status-1')).toHaveTextContent('constructor');
+  });
+
   it('renders the unavailable state for a payload whose capture portfolioId is an object', async () => {
     const env = envelope();
     ((env.view as Record<string, unknown>).capture as Record<string, unknown>).portfolioId = { id: 'PF-1' };

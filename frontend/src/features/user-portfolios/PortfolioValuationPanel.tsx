@@ -51,20 +51,33 @@ import { LoadingState } from '../../components/state/StateComponents';
 import { formatInr } from '../user-portfolios/UserPortfolioStates';
 import { notAvailable } from '../investment/investmentCopy';
 
+/**
+ * A label dictionary with a NULL prototype, for lookups keyed by untrusted payload strings.
+ *
+ * An ordinary object inherits `__proto__`, `constructor`, `toString` and the rest of
+ * `Object.prototype`, so `dict[untrustedKey]` on a malformed key like `__proto__` resolves to
+ * an inherited object (or function) rather than `undefined` — and React rejects an object
+ * child, blanking the page. A null-prototype dictionary has no inherited properties: every
+ * unknown key reads as `undefined`, so the `?? fallback` renders the raw string instead.
+ */
+function ownLabels(entries: Readonly<Record<string, string>>): Readonly<Record<string, string>> {
+  return Object.freeze(Object.assign(Object.create(null), entries));
+}
+
 /** Human labels for the three rungs. Rung 2's label carries the non-authoritative marker. */
-const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = {
+const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = ownLabels({
   GOVERNED_LISTING: 'Governed listing',
   STORED_HOLDING_ROW: 'Stored holding row — non-authoritative',
   UNRESOLVED: 'Unresolved',
-};
+});
 
-const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = {
+const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = ownLabels({
   VALUED: 'Valued',
   NOT_VALUED_STALE: 'Stale — not valued',
   NOT_VALUED_UNAVAILABLE: 'Unavailable — not valued',
   NOT_VALUED_UNKNOWN: 'Not attempted — not valued',
   IDENTITY_UNRESOLVED: 'Identity unresolved — not valued',
-};
+});
 
 export interface StoredPortfolioIdentity {
   readonly portfolioId: string;
@@ -121,11 +134,11 @@ function ExchangeSourceCell({ row }: { readonly row: ValuationRow }): JSX.Elemen
  * An absent observed share renders the server's own reason, never `0%`. A missing weight that
  * displayed as zero would read as "this holding is worthless", which is a different and false claim.
  */
-const SUPPRESSION_TEXT: Readonly<Record<string, string>> = {
+const SUPPRESSION_TEXT: Readonly<Record<string, string>> = ownLabels({
   ROW_NOT_VALUED: 'no current weight — this holding was not valued',
   MIXED_CURRENCIES: 'no current weight — mixed currencies',
   NO_VALUED_SUBTOTAL: 'no current weight — nothing in this portfolio was valued',
-};
+});
 
 /**
  * `DUV-13` — every weight is displayed at exactly this many decimal places.

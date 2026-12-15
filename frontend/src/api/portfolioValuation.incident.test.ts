@@ -136,6 +136,18 @@ describe('W-30 incident — parser accepts the legitimate contract', () => {
     expect(result.view.consistencyErrors[0]!.holdingKey).toBe('r5:sha256:abc');
   });
 
+  it('accepts a status outside the label vocabulary (the render layer owns label fallbacks)', () => {
+    // The parser validates structure, not vocabulary: a future legitimate status must not be
+    // refused, and a malformed one (`__proto__`, `constructor`) is render-safe because the
+    // panel's label dictionaries are null-prototype and fall back to the raw string.
+    const env = validEnvelope();
+    const row = (env.view as Record<string, unknown>).rows as Record<string, unknown>[];
+    (row[0]!.valuation as Record<string, unknown>).status = '__proto__';
+    const result = parse(env);
+    expect(result.ok).toBe(true);
+    expect(result.view.rows[0]!.valuation.status).toBe('__proto__');
+  });
+
   it('accepts a not-attempted row whose quote outcome is legitimately null', () => {
     // `quote.outcome` is `null` on the wire when the boundary never produced one (the server's
     // own `QuoteDimension` includes null). Refusing it would blank a perfectly valid payload.
