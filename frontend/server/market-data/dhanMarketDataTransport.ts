@@ -2,7 +2,7 @@
  * IRR server-side IPD market-data transport configuration (DHAN-P3).
  *
  * Authority:
- *   - IPD `ramkivs/iips-production-market-data` @ `b1a3dfb132f18a0239d4e420048e81ec4f3d573a`
+ *   - IPD `ramkivs/iips-production-market-data` @ `ceb2f72d992a02dd9e7553a485640b32f944fa55`
  *     (merge commit for IPD PR #298, W-33 loaded-calendar fingerprint; includes the earlier
  *     freshness-client contract and strict optional-digest validation). The prior IRR pin was
  *     `97c8194b61a4afd27f54fcdc8ada198ca0891e83`, which did not preserve `calendarDigest`.
