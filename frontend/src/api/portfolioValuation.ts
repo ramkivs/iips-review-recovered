@@ -386,12 +386,93 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
     }
   }
 
+  // Totals: every counter and value the surface renders must be the shape it renders FROM.
+  // A string or missing counter would display as garbage (or silently fail a `> 0` check), and
+  // a non-number `observedCoverageOfStoredPct` would reach `.toFixed` and crash the page.
+  const totals = view.totals;
+  const totalsNumberKeys: readonly string[] = [
+    'positions',
+    'active',
+    'inactive',
+    'valued',
+    'unvaluedActive',
+    'identityUnresolved',
+    'staleObservationCount',
+  ];
+  for (const key of totalsNumberKeys) {
+    if (typeof (totals as Record<string, unknown>)[key] !== 'number') {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid totals counter');
+    }
+  }
+  const isNumberOrNull = (value: unknown): boolean => value === null || typeof value === 'number';
+  if (!isNumberOrNull(totals.observedMarketValue)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid observed total');
+  }
+  if (!isNumberOrNull(totals.observedCoverageOfStoredPct)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid observed coverage');
+  }
+  if (typeof totals.observedTotalIsPartial !== 'boolean' || typeof totals.mixedCurrencies !== 'boolean') {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid totals flag');
+  }
+
+  // View-level weights: the panel feeds these straight to `.toFixed` / branch text.
+  // (`weights` is the envelope-stage local, already narrowed to a record by its guard.)
+  const viewWeights = weights;
+  if (!isNumberOrNull(viewWeights.observedValuedSubtotal)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid valued subtotal');
+  }
+  const weightsNumberKeys: readonly string[] = [
+    'publishedShareSumPct',
+    'displayPrecisionPct',
+    'displayedShareSumPct',
+    'roundingResidualPct',
+  ];
+  for (const key of weightsNumberKeys) {
+    if (typeof (viewWeights as Record<string, unknown>)[key] !== 'number') {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid weights number');
+    }
+  }
+  if (typeof viewWeights.mixedCurrencies !== 'boolean') {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid weights flag');
+  }
+  if (viewWeights.currency !== null && typeof viewWeights.currency !== 'string') {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid weights currency');
+  }
+
+  // The exchange-ladder buckets publish counters the surface renders as counts.
+  for (const bucket of view.rowsByExchangeSource) {
+    if (
+      !isRecord(bucket) ||
+      typeof bucket.rows !== 'number' ||
+      typeof bucket.valued !== 'number' ||
+      typeof bucket.exchangeSource !== 'string'
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid ladder bucket');
+    }
+  }
+
   // Each row: structural fields the surface reads, checked before rendering.
   for (const rawRow of view.rows) {
     if (!isRecord(rawRow) || !isRecord(rawRow.valuation)) {
       throw new ValuationApiError(500, 'valuation transport returned an invalid row');
     }
     const valuation = rawRow.valuation;
+
+    // Row identity: `holdingKey` + `ordinal` scope every row-scoped key and testid on the surface.
+    if (typeof rawRow.holdingKey !== 'string' || typeof rawRow.ordinal !== 'number') {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid row identity');
+    }
+
+    // Stored revision facts, rendered as numbers (e.g. `formatInr(row.stored.marketValue)`).
+    const stored = rawRow.stored;
+    if (
+      !isRecord(stored) ||
+      typeof stored.currentPrice !== 'number' ||
+      typeof stored.marketValue !== 'number' ||
+      typeof stored.weightPct !== 'number'
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid stored facts');
+    }
 
     // `readError` is either `null` (the server always makes it explicit) or an object carrying a
     // string `code`. A truthy non-object or a non-string code is malformed and must not reach the
@@ -401,8 +482,24 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
       throw new ValuationApiError(500, 'valuation transport returned an invalid read error');
     }
 
+    // Observed valuation values: `observedMarketValue` and `ltp` are `number | null` on the wire;
+    // a non-number would render as `₹NaN` (a value the reader cannot tell from a real one).
+    if (
+      typeof valuation.status !== 'string' ||
+      !isNumberOrNull(valuation.observedMarketValue) ||
+      !isNumberOrNull(valuation.ltp)
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid valuation');
+    }
+
     // `weights` is a ROW-LEVEL sibling of `valuation` in the wire contract, not a child of it.
-    if (!isRecord(rawRow.weights) || typeof rawRow.weights.basis !== 'string') {
+    // `storedPct` is fed to `toFixed` by the panel's weight cell: a missing or non-number value
+    // is a page crash, so it is refused here (the reviewer's reproduced payload).
+    if (
+      !isRecord(rawRow.weights) ||
+      typeof rawRow.weights.basis !== 'string' ||
+      typeof rawRow.weights.storedPct !== 'number'
+    ) {
       throw new ValuationApiError(500, 'valuation transport returned an invalid weights block');
     }
     const observedShare = rawRow.weights.observedShareOfValuedPct;
@@ -410,9 +507,12 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
       throw new ValuationApiError(500, 'valuation transport returned an invalid observed share');
     }
 
-    // An observation is either a record or absent. Anything else is a malformed payload.
+    // An observation or stale observation is either a record or null. Anything else is malformed.
     if (valuation.observation !== null && !isRecord(valuation.observation)) {
       throw new ValuationApiError(500, 'valuation transport returned an invalid observation');
+    }
+    if (valuation.staleObservation !== null && !isRecord(valuation.staleObservation)) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid stale observation');
     }
 
     if (
@@ -421,6 +521,7 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
       // `outcome` is `null` when the boundary never produced one (e.g. a not-attempted row) —
       // that is a legitimate wire value, not a malformed payload.
       (rawRow.quote.outcome !== null && typeof rawRow.quote.outcome !== 'string') ||
+      (rawRow.quote.failureCode !== null && typeof rawRow.quote.failureCode !== 'string') ||
       !isRecord(rawRow.execution) ||
       typeof rawRow.execution.status !== 'string'
     ) {

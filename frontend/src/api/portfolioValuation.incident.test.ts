@@ -253,4 +253,41 @@ describe('W-30 incident — parser rejects malformed payloads (fail closed)', ()
     (env.read as Record<string, unknown>).providerRequestCount = 3;
     expect(() => parse(env)).toThrow();
   });
+
+  it('rejects a row whose weights block omits storedPct (the panel toFixed crash vector)', () => {
+    // Reproduced by review: a payload missing `weights.storedPct` passed the parser and the
+    // panel's weight cell then called `.toFixed` on undefined — a blank page. Refused here.
+    const env = validEnvelope();
+    const row = (env.view as Record<string, unknown>).rows as Record<string, unknown>[];
+    delete (row[0]!.weights as Record<string, unknown>).storedPct;
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a row whose storedPct is a string rather than a number', () => {
+    const env = validEnvelope();
+    const row = (env.view as Record<string, unknown>).rows as Record<string, unknown>[];
+    (row[0]!.weights as Record<string, unknown>).storedPct = '100';
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a payload whose observedCoverageOfStoredPct is not a number or null', () => {
+    // The panel calls `.toFixed(2)` on this field whenever it is non-null.
+    const env = validEnvelope();
+    ((env.view as Record<string, unknown>).totals as Record<string, unknown>).observedCoverageOfStoredPct = '57.19%';
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a payload whose observedMarketValue is not a number or null', () => {
+    // A formatted string here would render as a value the reader cannot tell from a real one.
+    const env = validEnvelope();
+    ((env.view as Record<string, unknown>).totals as Record<string, unknown>).observedMarketValue = 'INR 1,372.50';
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a row whose stored market value is not a number', () => {
+    const env = validEnvelope();
+    const row = (env.view as Record<string, unknown>).rows as Record<string, unknown>[];
+    (row[0]!.stored as Record<string, unknown>).marketValue = '2400';
+    expect(() => parse(env)).toThrow();
+  });
 });

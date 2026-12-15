@@ -43,6 +43,9 @@ class SyntheticIpd {
   private server: http.Server | null = null;
   public baseUrl = '';
   public quoteRequests = 0;
+  public freshnessRequests = 0;
+  /** The query string of every freshness request, so tests can see WHICH identity was read. */
+  public freshnessUrls: string[] = [];
   public behaviours = new Map<string, Behaviour>();
 
   private collect(req: http.IncomingMessage): Promise<string> {
@@ -91,6 +94,8 @@ class SyntheticIpd {
         return;
       }
       if (path === '/v1/freshness' && req.method === 'GET') {
+        this.freshnessRequests += 1;
+        this.freshnessUrls.push(req.url ?? '');
         res.writeHead(200);
         res.end(JSON.stringify(syntheticFreshnessStatus({ cacheState: 'CURRENT', verdict: 'GOOD', ageSeconds: 10 })));
         return;
@@ -235,6 +240,17 @@ describe('W-30 incident — read-wide rate-limit stop does not dispatch post-sto
     // third was skipped by the read-wide stop and never reached the boundary.
     expect(ipd.quoteRequests).toBe(2);
 
+    // Freshness requests are counted too (they are requests, even cache-peeks). The baseline
+    // issues two freshness reads per ATTEMPTED identity; the skipped third issued NEITHER a
+    // quote nor a freshness request — nothing of any kind leaves IRR after the stop. The
+    // identity-level check below proves it is specifically the skipped identity that is absent.
+    expect(ipd.freshnessRequests).toBe(4);
+    const freshnessRead = (companyId: string): boolean =>
+      ipd.freshnessUrls.some((url) => url.includes(companyId) || url.includes(encodeURIComponent(companyId)));
+    expect(freshnessRead(IDENTITIES[0]!.companyId)).toBe(true);
+    expect(freshnessRead(IDENTITIES[1]!.companyId)).toBe(true);
+    expect(freshnessRead(IDENTITIES[2]!.companyId)).toBe(false);
+
     const view = body.view as Record<string, unknown>;
     const rows = view.rows as { valuation: { status: string }; execution: { status: string }; quote: { outcome: unknown; failureCode: unknown; notAttempted: boolean } }[];
     expect(rows[0]!.valuation.status).toBe('VALUED');
@@ -256,6 +272,10 @@ describe('W-30 incident — read-wide rate-limit stop does not dispatch post-sto
     expect(read.providerRequestCount).toBe('UNKNOWN');
     expect(read.identitiesServed + read.identitiesRefused + read.identitiesOtherUnavailable + read.identitiesNotAttempted).toBe(3);
 
+    // An expected rate-limit stop is not an incoherent envelope: the skipped row's own
+    // readError records the non-attempt, so no consistency disagreement may be surfaced.
+    expect((view.consistencyErrors as unknown[]).length).toBe(0);
+
     // No misleading total: one of three rows is valued, so the observed total is PARTIAL —
     // the sum over valued rows (never a fabricated zero, never presented as complete).
     const totals = view.totals as Record<string, unknown>;
@@ -274,13 +294,23 @@ describe('W-30 incident — read-wide rate-limit stop does not dispatch post-sto
       [IDENTITIES[2].companyId]: 'SERVE',
     });
     expect(result.status).toBe(200);
-    const read = result.json().read as Record<string, unknown>;
-    // One attempt (refused), two skipped — and only ONE request left IRR.
+    const body = result.json();
+    const read = body.read as Record<string, unknown>;
+    // One attempt (refused), two skipped — only ONE quote left IRR, and freshness was read
+    // only for the attempted identity: the two skipped identities issued NOTHING.
     expect(ipd.quoteRequests).toBe(1);
+    expect(ipd.freshnessRequests).toBe(2);
+    const freshnessRead = (companyId: string): boolean =>
+      ipd.freshnessUrls.some((url) => url.includes(companyId) || url.includes(encodeURIComponent(companyId)));
+    expect(freshnessRead(IDENTITIES[0]!.companyId)).toBe(true);
+    expect(freshnessRead(IDENTITIES[1]!.companyId)).toBe(false);
+    expect(freshnessRead(IDENTITIES[2]!.companyId)).toBe(false);
     expect(read.identitiesRefused).toBe(1);
     expect(read.identitiesNotAttempted).toBe(2);
     expect(read.identitiesServed).toBe(0);
     expect(read.identitiesAttempted).toBe(1);
+    // Neither the refusal nor the two expected skips is reported as a disagreement.
+    expect((body.view as Record<string, unknown>).consistencyErrors).toEqual([]);
   });
 });
 

@@ -141,6 +141,18 @@ describe('W-30 incident — the page does not blank out on a valued row', () => 
     // through: a legitimately null error row shows no "read error:" line.
     expect(screen.queryByText(/read error:/)).toBeNull();
   });
+
+  it('renders the unavailable state for a row whose weights block omits storedPct', async () => {
+    // Reviewer's reproduced payload: `weights.storedPct` missing reached the panel's weight
+    // cell, which calls `.toFixed` on it — a blank page. The parser refuses it first, so the
+    // panel shows a visible unavailable state instead.
+    const broken = row();
+    delete (broken.weights as Record<string, unknown>).storedPct;
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [broken] } })));
+    await valueAndWait();
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('valuation-error')).toBeInTheDocument();
+  });
 });
 
 describe('W-30 incident — consistency diagnostics render from detail with unique row-scoped keys', () => {

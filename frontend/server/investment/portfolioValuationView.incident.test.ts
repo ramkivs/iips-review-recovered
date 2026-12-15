@@ -207,15 +207,43 @@ describe('W-30 incident — absent valued-row readError is explicit null', () =>
 
 describe('W-30 incident — rate-limit refusal vs skipped identities stay distinct', () => {
   it('marks an attempted refusal ATTEMPTED_AND_REFUSED and a skipped identity NOT_ATTEMPTED', async () => {
-    // One valued + two unvalued; we override the quote dimension with boundary entries that
-    // model the route path (attempted refusal, then skipped after the read-wide stop).
+    // One valued + one attempted refusal + one skip after the read-wide stop. The readers model
+    // the REAL boundary behaviour for each identity (not a quote-absent read): the refused
+    // identity was dispatched and refused, the skipped identity was never dispatched and its
+    // engine entry itself records `notAttempted` — exactly what the route sees.
+    const boundaryReaders: RevisionCoverageReaders = {
+      now: () => new Date('2026-11-23T10:00:00Z'),
+      readQuote: async (scope): Promise<RevisionQuoteReadOutcome> => {
+        if (scope.securityId === SECURITY) {
+          return { ok: true, view: quote(137.25, scope.securityId) };
+        }
+        if (scope.securityId === OTHER_SECURITY) {
+          return {
+            ok: false,
+            code: 'RATE_LIMITED',
+            message: 'synthetic budget exhausted',
+            identityFailure: false,
+            dispatched: true,
+          };
+        }
+        return {
+          ok: false,
+          code: 'RATE_LIMITED',
+          message: 'synthetic budget exhausted',
+          identityFailure: false,
+          dispatched: false,
+          notAttempted: true,
+        };
+      },
+      readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({ ok: true, status: freshness('GOOD') }),
+    };
     const { view } = await buildView(
       [
         position({ rowId: 'valued', securityId: SECURITY }),
         position({ rowId: 'refused', securityId: OTHER_SECURITY }),
         position({ rowId: 'skipped', securityId: THIRD_SECURITY }),
       ],
-      readersFor((id) => (id === SECURITY ? 'GOOD' : 'NO_QUOTE')),
+      boundaryReaders,
       (_entry, index) => {
         if (index === 1) {
           return {
@@ -249,6 +277,44 @@ describe('W-30 incident — rate-limit refusal vs skipped identities stay distin
 
     // The two remain different executions — collapsing them would lose the budget fact.
     expect(refused.execution.status).not.toBe(skipped.execution.status);
+
+    // An EXPECTED skip is not a fault: neither the attempted refusal nor the deliberate skip
+    // may surface as a consistency disagreement (a normal rate-limit stop must not look like
+    // an incoherent envelope).
+    expect(view.view.consistencyErrors).toEqual([]);
+  });
+
+  it('does NOT report an expected rate-limit skip as a disagreement (engine-driven skip path)', async () => {
+    // The real skip path: the boundary refused to dispatch after the read-wide stop, so the
+    // readers return `notAttempted: true` and the engine labels the row OBSERVATION_UNREADABLE
+    // with a readError that itself records the non-attempt. No boundaryEntry decoration — the
+    // dimensions are derived from the engine entry exactly as the view does for a raw engine row.
+    const skipReaders: RevisionCoverageReaders = {
+      now: () => new Date('2026-11-23T10:00:00Z'),
+      readQuote: async (): Promise<RevisionQuoteReadOutcome> => ({
+        ok: false,
+        code: 'RATE_LIMITED',
+        message: 'synthetic budget exhausted',
+        identityFailure: false,
+        dispatched: false,
+        notAttempted: true,
+      }),
+      readFreshness: async (): Promise<RevisionFreshnessReadOutcome> => ({ ok: true, status: freshness('GOOD') }),
+    };
+    const { view } = await buildView([position({ rowId: 'skipped', securityId: OTHER_SECURITY })], skipReaders);
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    const row = view.view.rows[0]!;
+    // The engine's own account records the non-attempt, and both dimensions stay honest…
+    expect(row.valuation.status).toBe('OBSERVATION_UNREADABLE');
+    expect(row.valuation.readError?.code).toBe('RATE_LIMITED');
+    expect(row.valuation.readError?.notAttempted).toBe(true);
+    expect(row.execution.status).toBe('NOT_ATTEMPTED');
+    expect(row.quote.failureCode).toBe('RATE_LIMITED');
+    expect(row.valuation.observedMarketValue).toBeNull();
+    // …and the envelope carries NO disagreement: both sources say nothing was asked.
+    expect(view.view.consistencyErrors).toEqual([]);
   });
 });
 
