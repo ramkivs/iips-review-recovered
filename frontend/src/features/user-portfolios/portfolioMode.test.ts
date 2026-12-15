@@ -93,4 +93,45 @@ describe('W17 mode selection', () => {
     const c = selectPortfolioMode({ ...base, coverage: { ...fullCoverage, valuedPositions: 1 } });
     expect([a.mode, b.mode, c.mode]).toEqual(['REFERENCE', 'ACTUAL', 'DEGRADED']);
   });
+
+  it('DEGRADED names missing, unreadable, and not-attempted quote observations without calling not-attempted unavailable', () => {
+    const d = selectPortfolioMode({
+      ...base,
+      coverage: {
+        ...fullCoverage,
+        valuedPositions: 0,
+        missingObservations: 1,
+        unreadableObservations: 1,
+        notAttemptedObservations: 1,
+      },
+    });
+    expect(d.mode).toBe('DEGRADED');
+    const text = d.missing.join(' ');
+    expect(text).toContain('1 missing quote observation(s)');
+    expect(text).toContain('1 unreadable quote observation(s)');
+    expect(text).toContain('1 observation(s) not attempted');
+    expect(text).not.toContain('unavailable');
+  });
+
+  it('DEGRADED when consistencyErrors is non-zero, even if every active position looks valued or active is zero', () => {
+    const fullWithError = selectPortfolioMode({
+      ...base,
+      coverage: { ...fullCoverage, consistencyErrors: 1 },
+    });
+    expect(fullWithError.mode).toBe('DEGRADED');
+    expect(fullWithError.missing.join(' ')).toContain('1 read/valuation consistency disagreement(s)');
+
+    const emptyWithError = selectPortfolioMode({
+      ...base,
+      coverage: { ...fullCoverage, activePositions: 0, valuedPositions: 0, consistencyErrors: 2 },
+    });
+    expect(emptyWithError.mode).toBe('DEGRADED');
+    expect(emptyWithError.missing.join(' ')).toContain('2 read/valuation consistency disagreement(s)');
+  });
+
+  it('blank observedAt blocks ACTUAL just like null observedAt', () => {
+    const d = selectPortfolioMode({ ...base, observedAt: '   ', coverage: fullCoverage });
+    expect(d.mode).toBe('DEGRADED');
+    expect(d.missing).toContain('read/source timestamp');
+  });
 });

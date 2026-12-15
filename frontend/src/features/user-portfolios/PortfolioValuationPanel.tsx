@@ -275,6 +275,12 @@ export interface PortfolioValuationPanelProps {
   readonly storedFactsStatus: StoredFactsReadStatus;
   /** Incremented at every detail refresh boundary, even if the stored identity is unchanged. */
   readonly readGeneration: number;
+  /**
+   * Notifies the parent of the currently visible, identity-matched valuation response, or `null`
+   * whenever the panel is idle, loading, errored, identity-mismatched, invalidated by a binding
+   * change, or unmounted.
+   */
+  readonly onValuationChange?: (response: ValuationResponse | null) => void;
 }
 
 export function PortfolioValuationPanel({
@@ -282,6 +288,7 @@ export function PortfolioValuationPanel({
   storedPortfolioIdentity,
   storedFactsStatus,
   readGeneration,
+  onValuationChange,
 }: PortfolioValuationPanelProps): JSX.Element {
   const selectedPortfolioId = portfolioId ?? null;
   const identityMatchesSelection =
@@ -371,6 +378,26 @@ export function PortfolioValuationPanel({
 
   const visibleState = state.kind === 'idle' || state.bindingKey === bindingKey ? state : { kind: 'idle' as const };
   const response = visibleState.kind === 'loaded' ? visibleState.response : null;
+
+  const onValuationChangeRef = useRef(onValuationChange);
+  onValuationChangeRef.current = onValuationChange;
+  const lastReportedResponseRef = useRef<ValuationResponse | null>(null);
+
+  useLayoutEffect(() => {
+    if (lastReportedResponseRef.current === response) return;
+    lastReportedResponseRef.current = response;
+    onValuationChangeRef.current?.(response);
+  }, [response]);
+
+  useLayoutEffect(
+    () => () => {
+      if (lastReportedResponseRef.current !== null) {
+        lastReportedResponseRef.current = null;
+        onValuationChangeRef.current?.(null);
+      }
+    },
+    [],
+  );
 
   const totals = response?.view.totals ?? null;
   // Counts only. Every number is the server envelope's; none is derived here.

@@ -184,6 +184,23 @@ export interface ValuationTotals {
   readonly staleObservationCount: number;
 }
 
+/**
+ * Server-computed W13 status-based coverage breakdown consumed verbatim by W17 mode selection.
+ * The nine buckets after `activePositions` partition all active positions.
+ */
+export interface ValuationCoverage {
+  readonly activePositions: number;
+  readonly valuedPositions: number;
+  readonly unresolvedIdentity: number;
+  readonly staleObservations: number;
+  readonly unavailableObservations: number;
+  readonly unknownObservations: number;
+  readonly unreadableStatus: number;
+  readonly missingObservations: number;
+  readonly unreadableObservations: number;
+  readonly notAttemptedObservations: number;
+}
+
 export interface ValuationRowCountBySource {
   readonly exchangeSource: ValuationExchangeSource;
   readonly authoritative: boolean;
@@ -202,6 +219,7 @@ export interface ValuationView {
   readonly evaluatedAt: string;
   readonly providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED';
   readonly totals: ValuationTotals;
+  readonly coverage: ValuationCoverage;
   readonly rowsByExchangeSource: readonly ValuationRowCountBySource[];
   readonly rows: readonly ValuationRow[];
   /** `DUV-12`, decided 2026-12-12: two bases side by side, never silently switched. */
@@ -425,6 +443,53 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
   }
   if (typeof totals.observedTotalIsPartial !== 'boolean' || typeof totals.mixedCurrencies !== 'boolean') {
     throw new ValuationApiError(500, 'valuation transport returned an invalid totals flag');
+  }
+
+  // Coverage breakdown: server-computed W13 status counts consumed verbatim by W17 mode
+  // selection (the client computes no coverage figures of its own). Fail closed if any counter
+  // is missing, non-integer, negative, or inconsistent with `totals` or the active partition.
+  const coverage = view.coverage;
+  if (!isRecord(coverage)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid coverage block');
+  }
+  const coverageKeys = [
+    'activePositions',
+    'valuedPositions',
+    'unresolvedIdentity',
+    'staleObservations',
+    'unavailableObservations',
+    'unknownObservations',
+    'unreadableStatus',
+    'missingObservations',
+    'unreadableObservations',
+    'notAttemptedObservations',
+  ] as const;
+  for (const key of coverageKeys) {
+    const value = coverage[key];
+    if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid coverage counter');
+    }
+  }
+  const checkedCoverage = coverage as unknown as ValuationCoverage;
+  if (
+    checkedCoverage.activePositions !== totals.active ||
+    checkedCoverage.valuedPositions !== totals.valued ||
+    checkedCoverage.unresolvedIdentity !== totals.identityUnresolved
+  ) {
+    throw new ValuationApiError(500, 'valuation transport returned coverage counts inconsistent with totals');
+  }
+  const coveragePartitionSum =
+    checkedCoverage.valuedPositions +
+    checkedCoverage.unresolvedIdentity +
+    checkedCoverage.staleObservations +
+    checkedCoverage.unavailableObservations +
+    checkedCoverage.unknownObservations +
+    checkedCoverage.unreadableStatus +
+    checkedCoverage.missingObservations +
+    checkedCoverage.unreadableObservations +
+    checkedCoverage.notAttemptedObservations;
+  if (coveragePartitionSum !== checkedCoverage.activePositions) {
+    throw new ValuationApiError(500, 'valuation transport returned coverage counts that do not partition active positions');
   }
 
   // View-level weights: the panel feeds these straight to `.toFixed` / branch text.

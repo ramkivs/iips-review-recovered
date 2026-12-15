@@ -52,6 +52,18 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
         observedCoverageOfStoredPct: 57.19,
         staleObservationCount: 0,
       },
+      coverage: {
+        activePositions: 1,
+        valuedPositions: 1,
+        unresolvedIdentity: 0,
+        staleObservations: 0,
+        unavailableObservations: 0,
+        unknownObservations: 0,
+        unreadableStatus: 0,
+        missingObservations: 0,
+        unreadableObservations: 0,
+        notAttemptedObservations: 0,
+      },
       rowsByExchangeSource: [
         { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 1, valued: 1 },
         { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
@@ -235,5 +247,28 @@ describe('parseValuationResponse — fail closed, never coerce', () => {
   it('refuses a non-object body', () => {
     expect(() => parseValuationResponse(null)).toThrow(/invalid envelope/);
     expect(() => parseValuationResponse([])).toThrow(/invalid envelope/);
+  });
+
+  it('refuses a missing, malformed, or inconsistent coverage block', () => {
+    const missing = envelope();
+    delete (missing.view as Record<string, unknown>).coverage;
+    expect(() => parseValuationResponse(missing)).toThrow(/invalid coverage block/);
+
+    const negative = envelope();
+    ((negative.view as Record<string, unknown>).coverage as Record<string, unknown>).staleObservations = -1;
+    expect(() => parseValuationResponse(negative)).toThrow(/invalid coverage counter/);
+
+    const fractional = envelope();
+    ((fractional.view as Record<string, unknown>).coverage as Record<string, unknown>).valuedPositions = 0.5;
+    expect(() => parseValuationResponse(fractional)).toThrow(/invalid coverage counter/);
+
+    const mismatchTotals = envelope();
+    ((mismatchTotals.view as Record<string, unknown>).coverage as Record<string, unknown>).valuedPositions = 0;
+    ((mismatchTotals.view as Record<string, unknown>).coverage as Record<string, unknown>).staleObservations = 1;
+    expect(() => parseValuationResponse(mismatchTotals)).toThrow(/inconsistent with totals/);
+
+    const badPartition = envelope();
+    ((badPartition.view as Record<string, unknown>).coverage as Record<string, unknown>).staleObservations = 1;
+    expect(() => parseValuationResponse(badPartition)).toThrow(/do not partition active positions/);
   });
 });
