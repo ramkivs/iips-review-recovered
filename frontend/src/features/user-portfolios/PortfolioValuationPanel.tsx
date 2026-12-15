@@ -51,20 +51,33 @@ import { LoadingState } from '../../components/state/StateComponents';
 import { formatInr } from '../user-portfolios/UserPortfolioStates';
 import { notAvailable } from '../investment/investmentCopy';
 
+/**
+ * A label dictionary with a NULL prototype, for lookups keyed by untrusted payload strings.
+ *
+ * An ordinary object inherits `__proto__`, `constructor`, `toString` and the rest of
+ * `Object.prototype`, so `dict[untrustedKey]` on a malformed key like `__proto__` resolves to
+ * an inherited object (or function) rather than `undefined` — and React rejects an object
+ * child, blanking the page. A null-prototype dictionary has no inherited properties: every
+ * unknown key reads as `undefined`, so the `?? fallback` renders the raw string instead.
+ */
+function ownLabels(entries: Readonly<Record<string, string>>): Readonly<Record<string, string>> {
+  return Object.freeze(Object.assign(Object.create(null), entries));
+}
+
 /** Human labels for the three rungs. Rung 2's label carries the non-authoritative marker. */
-const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = {
+const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = ownLabels({
   GOVERNED_LISTING: 'Governed listing',
   STORED_HOLDING_ROW: 'Stored holding row — non-authoritative',
   UNRESOLVED: 'Unresolved',
-};
+});
 
-const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = {
+const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = ownLabels({
   VALUED: 'Valued',
   NOT_VALUED_STALE: 'Stale — not valued',
   NOT_VALUED_UNAVAILABLE: 'Unavailable — not valued',
   NOT_VALUED_UNKNOWN: 'Not attempted — not valued',
   IDENTITY_UNRESOLVED: 'Identity unresolved — not valued',
-};
+});
 
 export interface StoredPortfolioIdentity {
   readonly portfolioId: string;
@@ -121,11 +134,11 @@ function ExchangeSourceCell({ row }: { readonly row: ValuationRow }): JSX.Elemen
  * An absent observed share renders the server's own reason, never `0%`. A missing weight that
  * displayed as zero would read as "this holding is worthless", which is a different and false claim.
  */
-const SUPPRESSION_TEXT: Readonly<Record<string, string>> = {
+const SUPPRESSION_TEXT: Readonly<Record<string, string>> = ownLabels({
   ROW_NOT_VALUED: 'no current weight — this holding was not valued',
   MIXED_CURRENCIES: 'no current weight — mixed currencies',
   NO_VALUED_SUBTOTAL: 'no current weight — nothing in this portfolio was valued',
-};
+});
 
 /**
  * `DUV-13` — every weight is displayed at exactly this many decimal places.
@@ -198,7 +211,10 @@ function ValuationCell({ row }: { readonly row: ValuationRow }): JSX.Element {
           {' — not current, not counted'}
         </div>
       )}
-      {valuation.readError === null ? null : (
+      {/* `== null` covers both `null` and the incident's `undefined` (a valued row whose
+          server field was absent). Guarding here means a malformed row can never crash the
+          panel with `reading 'code'`; it simply shows no read-error line. */}
+      {valuation.readError == null ? null : (
         <div className="muted">read error: {valuation.readError.code}</div>
       )}
     </span>
@@ -568,7 +584,16 @@ export function PortfolioValuationPanel({
             <BrokerNotice tone="warning" title="Disagreement between the read and the valuation">
               <ul data-testid="valuation-consistency-errors">
                 {response.view.consistencyErrors.map((error) => (
-                  <li key={`${error.code}:${error.message}`}>{`${error.code}: ${error.message}`}</li>
+                  // Key is stable, unique and row-scoped: the revision-scoped `holdingKey` plus the
+                  // closed-code vocabulary. (The old key used `message`, which the server never sent,
+                  // so every error collapsed to the same `:undefined` key — the reported duplicate-key
+                  // crash.) `detail` is the server's explanation of the disagreement.
+                  <li
+                    key={`${error.holdingKey}:${error.code}`}
+                    data-testid={`valuation-consistency-error-${String(error.ordinal)}`}
+                  >
+                    {`${error.code}: ${error.detail}`}
+                  </li>
                 ))}
               </ul>
               <p className="muted">

@@ -740,8 +740,27 @@ export function buildPortfolioValuationView(
      * (which would hide the fact that the two sources disagree), the row is served as-is and
      * the disagreement is recorded. The verification below is what makes the invariant an
      * assertion rather than an intention.
+     *
+     * EXPECTED SKIPS ARE NOT A DISAGREEMENT. When the read-wide rate-limit stop (or any other
+     * deliberate non-dispatch) skipped an identity, BOTH sources record the non-attempt: the
+     * boundary reports `notAttempted`, and the engine's own `readError` carries
+     * `notAttempted: true` alongside the reason. The engine's `OBSERVATION_UNREADABLE` label is
+     * then its vocabulary for "unreadable, because we deliberately did not ask" — a claim of
+     * ABSENCE, not of knowledge. Reporting that as `NOT_ATTEMPTED_WITH_KNOWLEDGE` would make
+     * every normal rate-limit skip look like a fault.
+     *
+     * The genuine case stays visible: the boundary says NOT_ATTEMPTED while the engine's
+     * readError does NOT record the non-attempt (it believes a dispatch happened and failed,
+     * e.g. `TRANSPORT_ERROR`), or the engine reached a status that asserts knowledge such as
+     * `VALUED`. Those still surface as a consistency error.
      */
-    if (dimensions.execution === 'NOT_ATTEMPTED' && entry.status !== 'NOT_VALUED_UNKNOWN') {
+    const engineReadError = entry.status === 'VALUED' ? null : entry.readError;
+    const engineRecordedTheSkip = engineReadError?.notAttempted === true;
+    if (
+      dimensions.execution === 'NOT_ATTEMPTED' &&
+      entry.status !== 'NOT_VALUED_UNKNOWN' &&
+      !engineRecordedTheSkip
+    ) {
       consistencyErrors.push({
         code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE',
         holdingKey: holdingKeys[index]!,
@@ -790,7 +809,12 @@ export function buildPortfolioValuationView(
             : null,
         staleObservation: valued ? null : buildStaleObservation(entry, input.staleObservation),
         storedDivergence: valued ? entry.storedDivergence : null,
-        readError: entry.readError,
+        // A valued entry carries no `readError` field (it is the only member of the union
+        // WITHOUT one), so `entry.readError` is `undefined` here. Make the absence explicit as
+        // `null` rather than letting `undefined` reach the wire: a row with `readError:
+        // undefined` is exactly what crashed the panel (`reading 'code'`), and an explicit
+        // `null` is what the panel and every consumer are written to expect.
+        readError: entry.readError ?? null,
       },
       quote: dimensions.quote,
       execution: { status: dimensions.execution },
