@@ -165,9 +165,8 @@ function Test-TransportConfiguration {
   # Returns $true only when the resolver reports ok. Never returns or prints the credential.
   Push-Location $frontend
   try {
-    # Single-quoted PS string; the JS contains no '$' or backtick, so PowerShell performs no
-    # interpolation and the JS receives it verbatim.
-    $js = 'const {resolveIpdMarketDataTransportConfig:r}=require("./server/market-data/dhanMarketDataTransport.ts");const c=r(process.env);console.log("OK="+(c.ok?"true":"false")+" CODE="+(c.ok?"-":c.code));'
+    # Single-quoted JavaScript literals survive Windows PowerShell 5.1 native argument parsing.
+    $js = "const {resolveIpdMarketDataTransportConfig:r}=require('./server/market-data/dhanMarketDataTransport.ts');const c=r(process.env);console.log('OK='+(c.ok?'true':'false')+' CODE='+(c.ok?'-':c.code));"
     $out = (& npx tsx -e $js 2>&1 | Out-String)
     if ($out -match 'OK=true') { return $true }
     $reason = 'resolver refused'
@@ -296,7 +295,7 @@ else {
 # It returns only a boolean - no secret is involved or printed.
 Push-Location $frontend
 try {
-  $bjs = 'const {readBindingPrecondition:b}=require("./server/user-portfolio/ownerContextFromBinding.ts");const p=b(process.env);console.log("BINDING="+(p.bindingProvisioned?"true":"false"));'
+  $bjs = "const {readBindingPrecondition:b}=require('./server/user-portfolio/ownerContextFromBinding.ts');const p=b(process.env);console.log('BINDING='+(p.bindingProvisioned?'true':'false'));"
   $bout = (& npx tsx -e $bjs 2>&1 | Out-String)
   if ($bout -notmatch 'BINDING=true') {
     Write-Host '  [FAIL] readBindingPrecondition(process.env) does not report the binding as provisioned.'
