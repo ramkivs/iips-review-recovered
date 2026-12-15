@@ -198,7 +198,10 @@ function ValuationCell({ row }: { readonly row: ValuationRow }): JSX.Element {
           {' — not current, not counted'}
         </div>
       )}
-      {valuation.readError === null ? null : (
+      {/* `== null` covers both `null` and the incident's `undefined` (a valued row whose
+          server field was absent). Guarding here means a malformed row can never crash the
+          panel with `reading 'code'`; it simply shows no read-error line. */}
+      {valuation.readError == null ? null : (
         <div className="muted">read error: {valuation.readError.code}</div>
       )}
     </span>
@@ -568,7 +571,16 @@ export function PortfolioValuationPanel({
             <BrokerNotice tone="warning" title="Disagreement between the read and the valuation">
               <ul data-testid="valuation-consistency-errors">
                 {response.view.consistencyErrors.map((error) => (
-                  <li key={`${error.code}:${error.message}`}>{`${error.code}: ${error.message}`}</li>
+                  // Key is stable, unique and row-scoped: the revision-scoped `holdingKey` plus the
+                  // closed-code vocabulary. (The old key used `message`, which the server never sent,
+                  // so every error collapsed to the same `:undefined` key — the reported duplicate-key
+                  // crash.) `detail` is the server's explanation of the disagreement.
+                  <li
+                    key={`${error.holdingKey}:${error.code}`}
+                    data-testid={`valuation-consistency-error-${String(error.ordinal)}`}
+                  >
+                    {`${error.code}: ${error.detail}`}
+                  </li>
                 ))}
               </ul>
               <p className="muted">

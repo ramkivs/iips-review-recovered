@@ -790,7 +790,12 @@ export function buildPortfolioValuationView(
             : null,
         staleObservation: valued ? null : buildStaleObservation(entry, input.staleObservation),
         storedDivergence: valued ? entry.storedDivergence : null,
-        readError: entry.readError,
+        // A valued entry carries no `readError` field (it is the only member of the union
+        // WITHOUT one), so `entry.readError` is `undefined` here. Make the absence explicit as
+        // `null` rather than letting `undefined` reach the wire: a row with `readError:
+        // undefined` is exactly what crashed the panel (`reading 'code'`), and an explicit
+        // `null` is what the panel and every consumer are written to expect.
+        readError: entry.readError ?? null,
       },
       quote: dimensions.quote,
       execution: { status: dimensions.execution },

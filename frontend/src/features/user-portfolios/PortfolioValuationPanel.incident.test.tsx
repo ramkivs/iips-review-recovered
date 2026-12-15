@@ -1,0 +1,224 @@
+/**
+ * W-30 incident — rendered panel regression tests (`PortfolioValuationPanel`).
+ *
+ * These pin the two reported symptoms — the blank page (`reading 'code'`) and the duplicate
+ * `:undefined` React keys — at the component layer, using the real `fetchPortfolioValuation`
+ * client against mocked `fetch`. They assert:
+ *
+ *   - A VALUED row (and a VALUED row the PRE-FIX server would have sent with `readError:
+ *     undefined`) renders WITHOUT crashing.
+ *   - Consistency diagnostics render from `detail` with stable, unique, row-scoped keys — never
+ *     `:undefined` — and TWO errors both appear.
+ *   - Duplicate lots render as two rows.
+ *   - An all-unvalued read shows an unavailable total, never a fabricated zero.
+ *   - Multiple coherence disagreements stay visible (the envelope is still served).
+ *
+ * @vitest-environment jsdom
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+
+import { PortfolioValuationPanel, type PortfolioValuationPanelProps } from './PortfolioValuationPanel';
+
+function row(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    holdingKey: 'r5:sha256(abc):lot0',
+    ordinal: 0,
+    symbol: 'AGI',
+    companyId: 'ISIN:INE415A01038',
+    quantity: 10,
+    stored: { currentPrice: 240, marketValue: 2400, weightPct: 100 },
+    identity: {
+      securityId: 'IN:ISIN:INE415A01038:EQ',
+      exchangeSegment: 'NSE_EQ',
+      exchangeSource: 'GOVERNED_LISTING',
+      exchangeSourceAuthoritative: true,
+    },
+    valuation: {
+      status: 'VALUED',
+      observedMarketValue: 1372.5,
+      currency: 'INR',
+      ltp: 137.25,
+      observation: { asOf: '2026-11-23T09:30:00Z', receivedAt: '2026-11-23T09:30:01Z', freshnessVerdict: 'GOOD', sourceClassification: 'EXCHANGE', lineageHash: 'b'.repeat(64) },
+      staleObservation: null,
+      storedDivergence: -1027.5,
+      readError: null,
+    },
+    quote: { outcome: 'CURRENT', failureCode: null, notAttempted: false },
+    execution: { status: 'ATTEMPTED_AND_SERVED' },
+    weights: { storedPct: 100, observedShareOfValuedPct: 100, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null },
+    ...overrides,
+  };
+}
+
+function envelope(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  // `overrides.view` is a PARTIAL view merged into the base; destructure it out first so the
+  // top-level spread cannot replace the merged view with the partial override alone.
+  const { view: viewOverride, ...topLevelOverrides } = overrides;
+  return {
+    ok: true,
+    view: {
+      schema: 'iips.portfolio-valuation-view/v1',
+      capture: { portfolioId: 'PF-1', revision: 5, provenanceDigest: 'a'.repeat(64), capturedAt: '2026-11-22T10:16:40Z' },
+      evaluatedAt: '2026-11-22T10:20:00Z',
+      providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
+      totals: {
+        positions: 1, active: 1, inactive: 0, valued: 1, unvaluedActive: 0, identityUnresolved: 0,
+        observedMarketValue: 1372.5, observedTotalIsPartial: false, partialMarker: null,
+        perCurrency: [{ currency: 'INR', valuedPositions: 1, observedMarketValue: 1372.5 }],
+        mixedCurrencies: false, storedActiveMarketValue: 2400, storedActiveWeightPct: 100,
+        observedCoverageOfStoredPct: 57.19, staleObservationCount: 0,
+      },
+      rowsByExchangeSource: [
+        { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 1, valued: 1 },
+        { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
+        { exchangeSource: 'UNRESOLVED', authoritative: false, rows: 0, valued: 0 },
+      ],
+      rows: [row()],
+      weights: {
+        basis: 'OF_VALUED_SUBTOTAL', observedValuedSubtotal: 1372.5, currency: 'INR', mixedCurrencies: false,
+        asOf: '2026-11-22T10:20:00Z', publishedShareSumPct: 100, displayPrecisionPct: 2, displayedShareSumPct: 100, roundingResidualPct: 0,
+      },
+      exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
+      consistencyErrors: [],
+      openMethodologyDecisions: ['DUV-12'],
+      ...((viewOverride as Record<string, unknown> | undefined) ?? {}),
+    },
+    selection: { portfolioId: 'PF-1', reason: 'REQUESTED', candidates: 2 },
+    read: {
+      transportConfigured: true, rateLimited: false, identitiesAttempted: 1, identitiesServed: 1,
+      identitiesRefused: 0, identitiesOtherUnavailable: 0, identitiesNotAttempted: 0, quoteDispatches: 1,
+      providerRequestCount: 'UNKNOWN',
+    },
+    ...topLevelOverrides,
+  };
+}
+
+function jsonOk(body: unknown): Response {
+  return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
+}
+
+const fetchMock = vi.fn();
+beforeEach(() => {
+  fetchMock.mockReset();
+  globalThis.fetch = fetchMock as unknown as typeof fetch;
+});
+
+const DEFAULT_PROPS: PortfolioValuationPanelProps = {
+  portfolioId: 'PF-1',
+  storedFactsStatus: 'ready',
+  storedPortfolioIdentity: { portfolioId: 'PF-1', revision: 5, provenanceDigest: 'a'.repeat(64) },
+  readGeneration: 0,
+};
+
+async function valueAndWait(overrides: Partial<PortfolioValuationPanelProps> = {}) {
+  const view = render(<PortfolioValuationPanel {...DEFAULT_PROPS} {...overrides} />);
+  await userEvent.click(screen.getByTestId('value-portfolio'));
+  await waitFor(() => expect(screen.queryByTestId('valuation-result') ?? screen.queryByTestId('valuation-error')).toBeInTheDocument());
+  return view;
+}
+
+describe('W-30 incident — the page does not blank out on a valued row', () => {
+  it('renders a valid valued row without crashing', async () => {
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    await valueAndWait();
+    expect(screen.getByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByTestId('valuation-total')).toHaveTextContent('Observed value');
+  });
+
+  it('shows a visible unavailable state (not a blank page) for a malformed row missing readError', async () => {
+    // The pre-fix server sent `readError: undefined` (a missing key) for valued rows. The parser
+    // is the gate: such a payload is untrusted and malformed, so it is refused and the panel
+    // renders a visible unavailable state — never a `reading 'code'` blank-page crash.
+    const valuedUndefined = row();
+    delete (valuedUndefined.valuation as Record<string, unknown>).readError;
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [valuedUndefined] } })));
+    await valueAndWait();
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('valuation-error')).toBeInTheDocument();
+    // The panel's own guard (`readError == null`) still protects against any undefined that slips
+    // through: a legitimately null error row shows no "read error:" line.
+    expect(screen.queryByText(/read error:/)).toBeNull();
+  });
+});
+
+describe('W-30 incident — consistency diagnostics render from detail with unique row-scoped keys', () => {
+  it('renders TWO agreement errors from `detail` (no `:undefined` duplicate keys)', async () => {
+    const errors = [
+      { code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', detail: 'the boundary reported this identity was never attempted, but the engine classified it as VALUED', holdingKey: 'r5:sha256:aaa', ordinal: 0 },
+      { code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', detail: 'a second distinct disagreement on a different row', holdingKey: 'r5:sha256:bbb', ordinal: 1 },
+    ];
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { consistencyErrors: errors } })));
+    await valueAndWait();
+    const list = screen.getByTestId('valuation-consistency-errors');
+    // BOTH errors render — which only happens if their keys are distinct (duplicate `:undefined`
+    // keys would have collapsed them into one).
+    expect(list).toHaveTextContent(errors[0]!.detail);
+    expect(list).toHaveTextContent(errors[1]!.detail);
+    expect(screen.getByTestId('valuation-consistency-error-0')).toBeInTheDocument();
+    expect(screen.getByTestId('valuation-consistency-error-1')).toBeInTheDocument();
+  });
+
+  it('rejects a payload carrying the never-sent `message` field rather than rendering `:undefined`', async () => {
+    // The old shape: server sent `detail`, but code read `message`. The client parser must now
+    // refuse this so the panel never builds a `:undefined`-keyed list.
+    fetchMock.mockResolvedValueOnce(
+      jsonOk(envelope({ view: { consistencyErrors: [{ code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', message: 'boundary did not attempt' }] } })),
+    );
+    await valueAndWait();
+    // The envelope is refused as unavailable; no valuation result and no crash.
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('valuation-error')).toBeInTheDocument();
+  });
+
+  it('keeps a genuine incoherent case visible instead of dropping it', async () => {
+    const errors = [
+      { code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', detail: 'the boundary reported this identity was never attempted, but the engine classified it as VALUED', holdingKey: 'r5:sha256:aaa', ordinal: 0 },
+    ];
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { consistencyErrors: errors } })));
+    await valueAndWait();
+    // The valuation is still served and the disagreement is disclosed.
+    expect(screen.getByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByTestId('valuation-consistency-errors')).toHaveTextContent('NOT_ATTEMPTED_WITH_KNOWLEDGE');
+  });
+});
+
+describe('W-30 incident — duplicate lots and all-unvalued totals', () => {
+  it('renders two lots of one security as two rows', async () => {
+    const lot = (key: string, ordinal: number) =>
+      row({ holdingKey: key, ordinal, symbol: 'AGI', companyId: 'ISIN:INE415A01038', valuation: { ...(row().valuation as Record<string, unknown>), status: 'VALUED', observedMarketValue: 1372.5, currency: 'INR', ltp: 137.25 } });
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [lot('r5:sha256:abc:lot0', 0), lot('r5:sha256:abc:lot1', 1)] } })));
+    await valueAndWait();
+    expect(screen.getByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByTestId('valuation-total')).toBeInTheDocument();
+  });
+
+  it('shows an unavailable total for an all-unvalued read, never a fabricated zero', async () => {
+    const unvalued = row({
+      valuation: {
+        status: 'NOT_VALUED_UNAVAILABLE', observedMarketValue: null, currency: null, ltp: null, observation: null,
+        staleObservation: null, storedDivergence: null, readError: { code: 'OBSERVATION_MISSING', message: 'no quote' },
+      },
+      execution: { status: 'ATTEMPTED_AND_ERROR' },
+      quote: { outcome: 'UNAVAILABLE', failureCode: 'OBSERVATION_MISSING', notAttempted: false },
+      weights: { storedPct: 100, observedShareOfValuedPct: null, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: 'ROW_NOT_VALUED' },
+    });
+    const view = envelope({
+      view: {
+        rows: [unvalued],
+        totals: {
+          positions: 1, active: 1, inactive: 0, valued: 0, unvaluedActive: 1, identityUnresolved: 0,
+          observedMarketValue: null, observedTotalIsPartial: true, partialMarker: 'PARTIAL',
+          perCurrency: [], mixedCurrencies: false, storedActiveMarketValue: 2400, storedActiveWeightPct: 100,
+          observedCoverageOfStoredPct: null, staleObservationCount: 0,
+        },
+      },
+    });
+    fetchMock.mockResolvedValueOnce(jsonOk(view));
+    await valueAndWait();
+    expect(screen.getByTestId('valuation-no-total')).toBeInTheDocument();
+    expect(screen.queryByTestId('valuation-total')).toBeNull();
+    expect(screen.getByTestId('valuation-no-total').textContent).not.toContain('₹0');
+  });
+});

@@ -129,8 +129,12 @@ function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
       identitiesAttempted: 1,
       identitiesServed: 1,
       identitiesRefused: 0,
+      // The wire contract carries the full A16 counter set plus the provider request count;
+      // the envelope parser refuses a success payload that omits them.
+      identitiesOtherUnavailable: 0,
       identitiesNotAttempted: 0,
       quoteDispatches: 1,
+      providerRequestCount: 'UNKNOWN',
     },
   };
 }

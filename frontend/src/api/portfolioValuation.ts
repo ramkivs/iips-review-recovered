@@ -207,7 +207,22 @@ export interface ValuationView {
   /** `DUV-12`, decided 2026-12-12: two bases side by side, never silently switched. */
   readonly weights: ValuationWeights;
   readonly exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED';
-  readonly consistencyErrors: readonly { readonly code: string; readonly message: string }[];
+  /**
+   * Disagreements between the engine's classification and the boundary's own account.
+   *
+   * Mirrors the server's `ConsistencyError` contract exactly: the explanation lives on
+   * `detail` (the server sends NO `message` field), and the row is identified by its
+   * revision-scoped `holdingKey` and `ordinal` so the surface can build a stable, unique,
+   * row-scoped list key. The engine and execution statuses are intentionally NOT surfaced to
+   * the browser: the `detail` text already explains the disagreement and no holding,
+   * trace or portfolio identifier needs to leave the server.
+   */
+  readonly consistencyErrors: readonly {
+    readonly code: string;
+    readonly holdingKey: string;
+    readonly ordinal: number;
+    readonly detail: string;
+  }[];
   readonly openMethodologyDecisions: readonly string[];
 }
 
@@ -344,6 +359,98 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
     // A mixed-currency read must not carry a single-currency denominator.
     throw new ValuationApiError(500, 'valuation transport published a cross-currency weight denominator');
   }
+
+  // --- nested validation. The envelope above is untrusted: it crossed the network and a
+  // malformed success payload is a transport fault, not an empty valuation. Each row's nested
+  // fields are checked here so the surface can render them without defensive `?.` gymnastics and
+  // without crashing on a `undefined.code` (the exact incident crash). A malformed structure is
+  // refused up front and surfaces as an unavailable state, never as a blank page or a fabricated zero.
+
+  // Consistency diagnostics: the server contract carries `detail` (NOT `message`). A list item
+  // missing `code` or `detail` would otherwise render as a `undefined`-keyed, duplicated entry.
+  const consistencyErrors = view.consistencyErrors;
+  if (!Array.isArray(consistencyErrors)) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid consistency block');
+  }
+  for (const item of consistencyErrors) {
+    // `holdingKey` + `ordinal` are what the surface builds its row-scoped list keys from; a
+    // missing one would resurrect the duplicate `:undefined`-keyed list the incident reported.
+    if (
+      !isRecord(item) ||
+      typeof item.code !== 'string' ||
+      typeof item.detail !== 'string' ||
+      typeof item.holdingKey !== 'string' ||
+      typeof item.ordinal !== 'number'
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid consistency error');
+    }
+  }
+
+  // Each row: structural fields the surface reads, checked before rendering.
+  for (const rawRow of view.rows) {
+    if (!isRecord(rawRow) || !isRecord(rawRow.valuation)) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid row');
+    }
+    const valuation = rawRow.valuation;
+
+    // `readError` is either `null` (the server always makes it explicit) or an object carrying a
+    // string `code`. A truthy non-object or a non-string code is malformed and must not reach the
+    // panel's `readError.code` access unguarded.
+    const readError = valuation.readError;
+    if (readError !== null && (!isRecord(readError) || typeof readError.code !== 'string')) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid read error');
+    }
+
+    // `weights` is a ROW-LEVEL sibling of `valuation` in the wire contract, not a child of it.
+    if (!isRecord(rawRow.weights) || typeof rawRow.weights.basis !== 'string') {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid weights block');
+    }
+    const observedShare = rawRow.weights.observedShareOfValuedPct;
+    if (observedShare !== null && typeof observedShare !== 'number') {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid observed share');
+    }
+
+    // An observation is either a record or absent. Anything else is a malformed payload.
+    if (valuation.observation !== null && !isRecord(valuation.observation)) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid observation');
+    }
+
+    if (
+      !isRecord(rawRow.identity) ||
+      !isRecord(rawRow.quote) ||
+      // `outcome` is `null` when the boundary never produced one (e.g. a not-attempted row) —
+      // that is a legitimate wire value, not a malformed payload.
+      (rawRow.quote.outcome !== null && typeof rawRow.quote.outcome !== 'string') ||
+      !isRecord(rawRow.execution) ||
+      typeof rawRow.execution.status !== 'string'
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid row structure');
+    }
+  }
+
+  // The read-receipt counters must be present and shaped so the surface never sums an undefined.
+  // `read` is a TOP-LEVEL sibling of `view` in the wire contract, not a child of it.
+  const readBlock = read;
+  const readCounterKeys: readonly string[] = [
+    'transportConfigured',
+    'rateLimited',
+    'identitiesAttempted',
+    'identitiesServed',
+    'identitiesRefused',
+    'identitiesOtherUnavailable',
+    'identitiesNotAttempted',
+    'quoteDispatches',
+  ];
+  for (const key of readCounterKeys) {
+    const value = (readBlock as Record<string, unknown>)[key];
+    if (typeof value !== 'boolean' && typeof value !== 'number') {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid read counter');
+    }
+  }
+  if ((readBlock as Record<string, unknown>).providerRequestCount !== 'UNKNOWN') {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid read counter');
+  }
+
   return body as unknown as ValuationResponse;
 }
 
