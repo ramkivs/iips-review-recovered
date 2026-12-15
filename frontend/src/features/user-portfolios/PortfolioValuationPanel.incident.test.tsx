@@ -70,6 +70,12 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
         mixedCurrencies: false, storedActiveMarketValue: 2400, storedActiveWeightPct: 100,
         observedCoverageOfStoredPct: 57.19, staleObservationCount: 0,
       },
+      coverage: {
+        activePositions: 1, valuedPositions: 1, unresolvedIdentity: 0,
+        staleObservations: 0, unavailableObservations: 0, unknownObservations: 0,
+        unreadableStatus: 0, missingObservations: 0, unreadableObservations: 0,
+        notAttemptedObservations: 0,
+      },
       rowsByExchangeSource: [
         { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 1, valued: 1 },
         { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
@@ -304,6 +310,12 @@ describe('W-30 incident — duplicate lots and all-unvalued totals', () => {
           observedMarketValue: null, observedTotalIsPartial: true, partialMarker: 'PARTIAL',
           perCurrency: [], mixedCurrencies: false, storedActiveMarketValue: 2400, storedActiveWeightPct: 100,
           observedCoverageOfStoredPct: null, staleObservationCount: 0,
+        },
+        coverage: {
+          activePositions: 1, valuedPositions: 0, unresolvedIdentity: 0,
+          staleObservations: 0, unavailableObservations: 1, unknownObservations: 0,
+          unreadableStatus: 0, missingObservations: 0, unreadableObservations: 0,
+          notAttemptedObservations: 0,
         },
       },
     });

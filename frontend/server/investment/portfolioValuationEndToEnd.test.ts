@@ -258,6 +258,10 @@ describe('end-to-end: browser client → server → engine → view', () => {
             observedMarketValue: null, observedTotalIsPartial: false, partialMarker: null, perCurrency: [],
             mixedCurrencies: false, storedActiveMarketValue: 0, storedActiveWeightPct: 0,
             observedCoverageOfStoredPct: null, staleObservationCount: 0 },
+          coverage: { activePositions: 0, valuedPositions: 0, unresolvedIdentity: 0,
+            staleObservations: 0, unavailableObservations: 0, unknownObservations: 0,
+            unreadableStatus: 0, missingObservations: 0, unreadableObservations: 0,
+            notAttemptedObservations: 0 },
           rowsByExchangeSource: [
             { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 0, valued: 0 },
             { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
@@ -296,6 +300,18 @@ describe('end-to-end: browser client → server → engine → view', () => {
       expect(response.selection.portfolioId).toBe('PF-1');
       expect(response.selection.reason).toBe('ONLY_PORTFOLIO');
       expect(response.view.rows[0]!.valuation.status).toBe('VALUED');
+      expect(response.view.coverage).toEqual({
+        activePositions: 1,
+        valuedPositions: 1,
+        unresolvedIdentity: 0,
+        staleObservations: 0,
+        unavailableObservations: 0,
+        unknownObservations: 0,
+        unreadableStatus: 0,
+        missingObservations: 0,
+        unreadableObservations: 0,
+        notAttemptedObservations: 0,
+      });
     } finally {
       await harness.close();
     }

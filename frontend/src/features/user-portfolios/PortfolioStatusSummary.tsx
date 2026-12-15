@@ -38,7 +38,7 @@ import {
   type PortfolioPersistenceObservation,
 } from './portfolioPersistenceStatus';
 import { PortfolioModeIndicator } from './PortfolioModeIndicator';
-import { selectPortfolioMode } from './portfolioMode';
+import { selectPortfolioMode, type ModeCoverageInput } from './portfolioMode';
 
 interface Props {
   readonly portfolioId: string;
@@ -46,6 +46,12 @@ interface Props {
   readonly read: UserPortfolioRead | null;
   /** Re-issues the parent's detail read. This component re-reads the history itself. */
   readonly onRefresh: () => void;
+  /**
+   * W13 qualified-observation coverage from an explicit, identity-matched valuation pass for
+   * this exact `read` revision and provenance digest, or `null` when none is attached.
+   * This component never triggers a valuation itself.
+   */
+  readonly coverage?: ModeCoverageInput | null;
 }
 
 /**
@@ -62,7 +68,7 @@ function SummaryCard({ label, children, testId }: { readonly label: string; read
   );
 }
 
-export function PortfolioStatusSummary({ portfolioId, read, onRefresh }: Props) {
+export function PortfolioStatusSummary({ portfolioId, read, onRefresh, coverage = null }: Props) {
   const [history, setHistory] = useState<readonly UserPortfolioRevision[] | null>(null);
   const [historyError, setHistoryError] = useState<UserPortfolioApiError | null>(null);
   const [rejectedRevisions, setRejectedRevisions] = useState(0);
@@ -132,6 +138,10 @@ export function PortfolioStatusSummary({ portfolioId, read, onRefresh }: Props) 
   const splitIsComplete = read.rejectedHoldings === 0;
   const rejectionNote = rejectedRevisionsNote(rejectedRevisions);
 
+  // Do not present valuation coverage as current when the detail read and revision history
+  // observed different revisions; the operator is prompted to refresh for a consistent pair.
+  const effectiveCoverage = observation.concurrentRevisionObservation ? null : coverage;
+
   return (
     <section aria-label="Portfolio status summary" data-testid="portfolio-status-summary">
       <h3 style={{ fontSize: 14, margin: '16px 0 8px' }}>Portfolio Status Summary</h3>
@@ -145,14 +155,12 @@ export function PortfolioStatusSummary({ portfolioId, read, onRefresh }: Props) 
           revision: view.revision,
           provenanceDigest: view.provenanceDigest,
           observedAt: view.lastUpdated,
-          // No qualified-observation evidence is attached to this surface yet (W06/W13
-          // actual measurement is B02-blocked), so the mode is REFERENCE — persisted
-          // revision facts, never presented as live.
-          coverage: null,
+          coverage: effectiveCoverage,
         })}
         revision={view.revision}
         provenanceDigest={view.provenanceDigest}
         observedAt={view.lastUpdated}
+        coverage={effectiveCoverage}
       />
 
       <MetricGroup label="Portfolio">

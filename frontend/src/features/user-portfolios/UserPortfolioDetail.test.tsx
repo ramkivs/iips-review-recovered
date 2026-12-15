@@ -71,7 +71,43 @@ function jsonOk(body: unknown): Response {
   return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 }
 
-function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
+function valuationEnvelope(
+  view: UserPortfolioView,
+  overrides: {
+    readonly valued?: number;
+    readonly coverage?: Partial<Record<string, number>>;
+    readonly consistencyErrors?: readonly Record<string, unknown>[];
+  } = {},
+): Record<string, unknown> {
+  const active = view.totalHoldingsCount;
+  const valued = overrides.valued ?? 1;
+  const unvaluedActive = Math.max(0, active - valued);
+  const coverage = overrides.coverage
+    ? {
+        activePositions: active,
+        valuedPositions: valued,
+        unresolvedIdentity: 0,
+        staleObservations: 0,
+        unavailableObservations: 0,
+        unknownObservations: 0,
+        unreadableStatus: 0,
+        missingObservations: 0,
+        unreadableObservations: 0,
+        notAttemptedObservations: 0,
+        ...overrides.coverage,
+      }
+    : {
+        activePositions: active,
+        valuedPositions: valued,
+        unresolvedIdentity: 0,
+        staleObservations: 0,
+        unavailableObservations: unvaluedActive,
+        unknownObservations: 0,
+        unreadableStatus: 0,
+        missingObservations: 0,
+        unreadableObservations: 0,
+        notAttemptedObservations: 0,
+      };
   return {
     ok: true,
     view: {
@@ -86,21 +122,22 @@ function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
       providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
       totals: {
         positions: view.totalHoldingsCount,
-        active: view.totalHoldingsCount,
+        active,
         inactive: 0,
-        valued: 1,
-        unvaluedActive: Math.max(0, view.totalHoldingsCount - 1),
-        identityUnresolved: 0,
-        observedMarketValue: 125,
-        observedTotalIsPartial: view.totalHoldingsCount > 1,
-        partialMarker: view.totalHoldingsCount > 1 ? 'PARTIAL' : null,
-        perCurrency: [{ currency: 'INR', valuedPositions: 1, observedMarketValue: 125 }],
+        valued,
+        unvaluedActive,
+        identityUnresolved: coverage.unresolvedIdentity,
+        observedMarketValue: valued > 0 ? 125 : null,
+        observedTotalIsPartial: active > valued,
+        partialMarker: active > valued ? 'PARTIAL' : null,
+        perCurrency: valued > 0 ? [{ currency: 'INR', valuedPositions: valued, observedMarketValue: 125 }] : [],
         mixedCurrencies: false,
         storedActiveMarketValue: view.totalMarketValue,
         storedActiveWeightPct: 100,
-        observedCoverageOfStoredPct: 1,
+        observedCoverageOfStoredPct: valued > 0 ? 1 : null,
         staleObservationCount: 0,
       },
+      coverage,
       rowsByExchangeSource: [
         { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 0, valued: 0 },
         { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
@@ -109,17 +146,17 @@ function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
       rows: [],
       weights: {
         basis: 'OF_VALUED_SUBTOTAL',
-        observedValuedSubtotal: 125,
-        currency: 'INR',
+        observedValuedSubtotal: valued > 0 ? 125 : null,
+        currency: valued > 0 ? 'INR' : null,
         mixedCurrencies: false,
         asOf: '2026-12-10T10:01:00.000Z',
-        publishedShareSumPct: 100,
+        publishedShareSumPct: valued > 0 ? 100 : 0,
         displayPrecisionPct: 2,
-        displayedShareSumPct: 100,
+        displayedShareSumPct: valued > 0 ? 100 : 0,
         roundingResidualPct: 0,
       },
       exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
-      consistencyErrors: [],
+      consistencyErrors: overrides.consistencyErrors ?? [],
       openMethodologyDecisions: [],
     },
     selection: { portfolioId: view.portfolioId, reason: 'REQUESTED', candidates: 1 },
@@ -360,5 +397,145 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
     mockStatus(500, { error: 'user-portfolio transport error' });
     renderDetail();
     expect(await screen.findByTestId('state-error')).toBeInTheDocument();
+  });
+});
+
+describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
+  it('starts REFERENCE with zero valuation POSTs, reflects ACTUAL/DEGRADED on explicit valuation, and clears on refresh, error, and mismatch', async () => {
+    let nextValuation: () => Promise<Response> | Response = () =>
+      jsonOk(valuationEnvelope(VIEW, { valued: 1, coverage: { staleObservations: 1 } }));
+    const fetchSpy = vi.fn(async (input: string) => {
+      const url = String(input);
+      if (url.includes('/api/investment/valuation')) return nextValuation();
+      if (url.endsWith('/revisions')) return jsonOk({ revisions: [REVISION] });
+      if (url.endsWith('/identities')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, identities: [] });
+      }
+      if (url.endsWith('/dispositions')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, dispositions: [], limitations: [] });
+      }
+      return jsonOk({ portfolio: VIEW });
+    });
+    globalThis.fetch = fetchSpy as never;
+    const valuationCalls = () =>
+      fetchSpy.mock.calls.filter(([url]) => String(url).includes('/api/investment/valuation')).length;
+
+    renderDetail();
+    await waitFor(() => expect(screen.getByTestId('summary-persistence-status')).toHaveTextContent('UPDATED'));
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    expect(valuationCalls()).toBe(0);
+
+    // Partial/stale coverage -> DEGRADED.
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED'));
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 1/2 valued');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 stale observation(s)');
+    expect(valuationCalls()).toBe(1);
+
+    // Rate-limited not-attempted row -> DEGRADED without calling it unavailable.
+    nextValuation = () =>
+      jsonOk(valuationEnvelope(VIEW, { valued: 1, coverage: { notAttemptedObservations: 1 } }));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() =>
+      expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 observation(s) not attempted'),
+    );
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
+    expect(screen.getByTestId('portfolio-mode-details').textContent).not.toContain('unavailable');
+    expect(valuationCalls()).toBe(2);
+
+    // Full coverage with a P2-2 consistency error -> DEGRADED, never ACTUAL.
+    nextValuation = () =>
+      jsonOk(
+        valuationEnvelope(VIEW, {
+          valued: 2,
+          coverage: {},
+          consistencyErrors: [
+            { code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', holdingKey: 'k0', ordinal: 0, detail: 'disagreement' },
+          ],
+        }),
+      );
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() =>
+      expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent(
+        '1 read/valuation consistency disagreement(s)',
+      ),
+    );
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
+    expect(valuationCalls()).toBe(3);
+
+    // Full clean qualified coverage -> ACTUAL.
+    nextValuation = () => jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} }));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL'));
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 2/2 valued');
+    expect(screen.getByTestId('portfolio-mode-details')).not.toHaveTextContent('missing:');
+    expect(valuationCalls()).toBe(4);
+
+    // Refresh clears mode back to REFERENCE even when revision stays identical, with zero extra valuation POSTs.
+    await userEvent.click(screen.getByTestId('summary-refresh'));
+    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE'));
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(valuationCalls()).toBe(4);
+
+    // Identity mismatch (response captured a newer revision) keeps mode at REFERENCE.
+    nextValuation = () =>
+      jsonOk(valuationEnvelope({ ...VIEW, revision: VIEW.revision + 1 }, { valued: 2, coverage: {} }));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-identity-mismatch')).toBeInTheDocument());
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    expect(valuationCalls()).toBe(5);
+
+    // Return to ACTUAL, then a failed re-valuation clears back to REFERENCE (never lingers as ACTUAL).
+    nextValuation = () => jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} }));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL'));
+    nextValuation = () =>
+      new Response(JSON.stringify({ error: { code: 'TRANSPORT_UNAVAILABLE', message: 'down' } }), { status: 503 });
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-error')).toBeInTheDocument());
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    expect(valuationCalls()).toBe(7);
+  });
+
+  it('clears coverage synchronously to REFERENCE when Refresh starts before the refreshed read resolves', async () => {
+    let resolvePendingRead: ((res: Response) => void) | null = null;
+    let detailReadCount = 0;
+    globalThis.fetch = vi.fn((input: string) => {
+      const url = String(input);
+      if (url.includes('/api/investment/valuation')) {
+        return Promise.resolve(jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} })));
+      }
+      if (url.endsWith('/revisions')) return Promise.resolve(jsonOk({ revisions: [REVISION] }));
+      if (url.endsWith('/identities')) {
+        return Promise.resolve(jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, identities: [] }));
+      }
+      if (url.endsWith('/dispositions')) {
+        return Promise.resolve(jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, dispositions: [], limitations: [] }));
+      }
+      detailReadCount += 1;
+      if (detailReadCount === 1) return Promise.resolve(jsonOk({ portfolio: VIEW }));
+      return new Promise<Response>((resolve) => {
+        resolvePendingRead = resolve;
+      });
+    }) as never;
+
+    renderDetail();
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL'));
+
+    fireEvent.click(screen.getByTestId('summary-refresh'));
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+
+    await act(async () => {
+      resolvePendingRead?.(jsonOk({ portfolio: VIEW }));
+    });
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
   });
 });

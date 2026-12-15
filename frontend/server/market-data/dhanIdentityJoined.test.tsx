@@ -1,6 +1,7 @@
 /** Offline: real installed IPD service/HTTP, IRR handler/client and React UI; synthetic provider only. */
 import React from 'react';
 import http from 'node:http';
+import { transferableAbortController } from 'node:util';
 import type { AddressInfo } from 'node:net';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -74,6 +75,10 @@ describe('joined IPD → IRR → quote presentation (synthetic provider only)', 
   let browserResponse: { status: number; data: any } | undefined;
 
   beforeEach(async () => {
+    // IPD is server-side Node code; keep Node AbortController/AbortSignal paired in jsdom.
+    const nodeAbort = transferableAbortController();
+    vi.stubGlobal('AbortController', nodeAbort.constructor);
+    vi.stubGlobal('AbortSignal', nodeAbort.signal.constructor);
     calls = []; status = 200; body = providerBody(1519); failTransport = false; browserResponse = undefined;
     const registry = new DhanInstrumentRegistry();
     registry.register({ companyId: request.companyId, isin: 'INE002A01018', securityId: identity,

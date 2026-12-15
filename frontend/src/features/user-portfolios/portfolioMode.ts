@@ -30,6 +30,14 @@ export interface ModeCoverageInput {
   readonly unavailableObservations: number;
   readonly unknownObservations: number;
   readonly unreadableStatus: number;
+  /** W13 `OBSERVATION_MISSING` rows (quote absent; distinct from freshness `UNKNOWN`/`UNAVAILABLE`). */
+  readonly missingObservations?: number;
+  /** W13 `OBSERVATION_UNREADABLE` rows where a read failed (excluding `notAttempted` skips). */
+  readonly unreadableObservations?: number;
+  /** W13 `OBSERVATION_UNREADABLE` rows skipped without attempt (e.g. after a rate-limit stop). */
+  readonly notAttemptedObservations?: number;
+  /** Count of P2-2 engine-vs-boundary consistency disagreements; blocks ACTUAL when non-zero. */
+  readonly consistencyErrors?: number;
 }
 
 export interface PortfolioModeInput {
@@ -64,12 +72,17 @@ export function selectPortfolioMode(input: PortfolioModeInput): PortfolioModeDec
   if (!input.provenanceDigest || input.provenanceDigest.trim() === '') {
     missing.push('provenance digest');
   }
-  if (!input.observedAt) {
+  if (!input.observedAt || input.observedAt.trim() === '') {
     missing.push('read/source timestamp');
   }
 
   const coverage = input.coverage ?? null;
-  if (coverage !== null && coverage.activePositions === 0) {
+  const missingObservations = coverage?.missingObservations ?? 0;
+  const unreadableObservations = coverage?.unreadableObservations ?? 0;
+  const notAttemptedObservations = coverage?.notAttemptedObservations ?? 0;
+  const consistencyErrors = coverage?.consistencyErrors ?? 0;
+
+  if (coverage !== null && coverage.activePositions === 0 && consistencyErrors === 0) {
     // A read exists but the revision holds no active positions: nothing to observe —
     // persisted reference display, never ACTUAL.
     return {
@@ -97,9 +110,15 @@ export function selectPortfolioMode(input: PortfolioModeInput): PortfolioModeDec
     coverage.unavailableObservations +
     coverage.unknownObservations +
     coverage.unreadableStatus +
+    missingObservations +
+    unreadableObservations +
+    notAttemptedObservations +
+    consistencyErrors +
     Math.max(0, coverage.activePositions - coverage.valuedPositions);
 
-  const identityComplete = Boolean(input.provenanceDigest && input.provenanceDigest.trim() !== '') && input.observedAt !== null;
+  const identityComplete =
+    Boolean(input.provenanceDigest && input.provenanceDigest.trim() !== '') &&
+    Boolean(input.observedAt && input.observedAt.trim() !== '');
   if (
     coverage.activePositions > 0 &&
     coverage.valuedPositions === coverage.activePositions &&
@@ -133,6 +152,10 @@ export function selectPortfolioMode(input: PortfolioModeInput): PortfolioModeDec
   if (coverage.unavailableObservations > 0) parts.push(`${coverage.unavailableObservations} unavailable observation(s)`);
   if (coverage.unknownObservations > 0) parts.push(`${coverage.unknownObservations} observation(s) UNKNOWN (none exists)`);
   if (coverage.unreadableStatus > 0) parts.push(`${coverage.unreadableStatus} unreadable freshness status(es)`);
+  if (missingObservations > 0) parts.push(`${missingObservations} missing quote observation(s)`);
+  if (unreadableObservations > 0) parts.push(`${unreadableObservations} unreadable quote observation(s)`);
+  if (notAttemptedObservations > 0) parts.push(`${notAttemptedObservations} observation(s) not attempted`);
+  if (consistencyErrors > 0) parts.push(`${consistencyErrors} read/valuation consistency disagreement(s)`);
 
   return {
     mode: 'DEGRADED',
