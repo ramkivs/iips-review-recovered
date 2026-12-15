@@ -890,3 +890,91 @@ describe('U4b — rung 2 is available, labelled, and contained (C1-C5)', () => {
     ]);
   });
 });
+
+describe('portfolio valuation view — W13 status coverage breakdown', () => {
+  it('partitions every active PositionValuationStatus, excludes inactive rows, and counts stale without P2 staleObservation', async () => {
+    const ids = {
+      valued: 'ISIN:INE000A00001:EQ',
+      stale: 'ISIN:INE000A00002:EQ',
+      unavailable: 'ISIN:INE000A00003:EQ',
+      unknown: 'ISIN:INE000A00004:EQ',
+      unreadableStatus: 'ISIN:INE000A00005:EQ',
+      missing: 'ISIN:INE000A00006:EQ',
+      unreadable: 'ISIN:INE000A00007:EQ',
+      notAttempted: 'ISIN:INE000A00008:EQ',
+    };
+    const readers: RevisionCoverageReaders = {
+      now: () => new Date('2026-11-23T10:00:00Z'),
+      readQuote: async (scope) => {
+        if (scope.securityId === ids.missing) {
+          return { ok: true, view: { ...quote(0, scope.securityId), quote: null } };
+        }
+        if (scope.securityId === ids.unreadable) {
+          return { ok: false, code: 'RATE_LIMITED', message: 'rate limit', identityFailure: false, dispatched: true, notAttempted: false };
+        }
+        if (scope.securityId === ids.notAttempted) {
+          return { ok: false, code: 'RATE_LIMITED', message: 'skipped', identityFailure: false, dispatched: false, notAttempted: true };
+        }
+        return { ok: true, view: quote(100, scope.securityId) };
+      },
+      readFreshness: async (query) => {
+        if (query.securityId === ids.stale) return { ok: true, status: freshness('STALE', { ageSeconds: 1200, staleConcessionActive: true }) };
+        if (query.securityId === ids.unavailable) return { ok: true, status: freshness('UNAVAILABLE') };
+        if (query.securityId === ids.unknown) return { ok: true, status: freshness('UNKNOWN') };
+        if (query.securityId === ids.unreadableStatus) return { ok: false, code: 'TRANSPORT_ERROR', message: 'freshness failed' };
+        return { ok: true, status: freshness('GOOD') };
+      },
+    };
+    const positions: PositionValuationInput[] = [
+      position({ rowId: 'r-valued', securityId: ids.valued }),
+      position({ rowId: 'r-inactive', securityId: null, active: false }),
+      position({ rowId: 'r-unresolved', securityId: null }),
+      position({ rowId: 'r-stale', securityId: ids.stale }),
+      position({ rowId: 'r-unavail', securityId: ids.unavailable }),
+      position({ rowId: 'r-unknown', securityId: ids.unknown }),
+      position({ rowId: 'r-unread-status', securityId: ids.unreadableStatus }),
+      position({ rowId: 'r-missing', securityId: ids.missing }),
+      position({ rowId: 'r-unread', securityId: ids.unreadable }),
+      position({ rowId: 'r-not-attempted', securityId: ids.notAttempted }),
+    ];
+    const { view } = await buildView(positions, readers);
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    // P2 staleObservation was NOT supplied, yet coverage.staleObservations counts the NOT_VALUED_STALE row.
+    expect(view.view.totals.staleObservationCount).toBe(0);
+    expect(view.view.coverage).toEqual({
+      activePositions: 9,
+      valuedPositions: 1,
+      unresolvedIdentity: 1,
+      staleObservations: 1,
+      unavailableObservations: 1,
+      unknownObservations: 1,
+      unreadableStatus: 1,
+      missingObservations: 1,
+      unreadableObservations: 1,
+      notAttemptedObservations: 1,
+    });
+  });
+
+  it('keeps an OBSERVATION_UNREADABLE row in unreadableObservations when the engine did not record notAttempted (P2-2 disagreement)', async () => {
+    const { view } = await buildView(
+      [position({ rowId: 'r1', securityId: SECURITY })],
+      readersFor(() => 'FAILED'),
+      () => ({
+        boundaryEntry: {
+          outcome: 'UNAVAILABLE',
+          failureCode: 'RATE_LIMITED',
+          dispatched: false,
+          notAttempted: true,
+        },
+      }),
+    );
+    expect(view.ok).toBe(true);
+    if (!view.ok) return;
+
+    expect(view.view.consistencyErrors.length).toBeGreaterThan(0);
+    expect(view.view.coverage.notAttemptedObservations).toBe(0);
+    expect(view.view.coverage.unreadableObservations).toBe(1);
+  });
+});
