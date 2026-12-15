@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * DHAN-P3 — server-side IPD transport configuration tests.
  *

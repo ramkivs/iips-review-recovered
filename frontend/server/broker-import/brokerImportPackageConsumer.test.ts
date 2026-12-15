@@ -112,7 +112,8 @@ const frontendRoot = resolve(here, '..', '..');
  * superseded by `26855625…` for PR #176 numeric quote serialization, then by `02786a77…` for
  * W-26, by `0071980f…` for W-24, and by `97c8194b…` for DEP-8 (no source delta).
  */
-export const EXPECTED_IPD_PIN_SHA = 'cb71d5b5f629aecbe51988bb61e013827e02abea';
+// Review candidate from IPD PR #301; do not merge until the coordinated review completes.
+export const EXPECTED_IPD_PIN_SHA = '5537c96443d4ad766b8d3fcc014984b851574bba';
 
 /**
  * The W-10 verify pin, retained so a silent rollback cannot go unnoticed.
