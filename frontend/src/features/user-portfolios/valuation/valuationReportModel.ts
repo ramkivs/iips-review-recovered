@@ -122,6 +122,27 @@ export function money2(value: number): string {
   return MONEY_FORMAT.format(value);
 }
 
+/**
+ * Indian-grouping, minimum 2 dp (integral prices keep their familiar look) but up to
+ * 8 dp so every decimal the response actually carried is displayed — a returned
+ * 137.256 renders as 137.256, never a silently rounded 137.26. Inputs carrying more
+ * than 8 decimals (or non-finite values) fall back to the number's own string form
+ * rather than being rounded at all.
+ */
+const PRICE_FORMAT = new Intl.NumberFormat('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 8,
+});
+
+/** A price (per-unit or stored) as display text preserving the returned precision. */
+export function priceText(value: number): string {
+  const raw = String(value);
+  const dot = raw.indexOf('.');
+  const decimals = dot === -1 ? 0 : raw.length - dot - 1;
+  if (!Number.isFinite(value) || decimals > 8) return raw;
+  return PRICE_FORMAT.format(value);
+}
+
 /** A percentage as display text (2 dp), no unit sign beyond the label. */
 export function pct2(value: number): string {
   return `${value.toFixed(2)}%`;
@@ -164,7 +185,7 @@ function quoteText(row: ValuationRow): string {
 function priorObservationText(row: ValuationRow): string {
   const stale = row.valuation.staleObservation;
   if (stale === null) return 'none';
-  return `as of ${stale.asOf}, unit ${money2(stale.ltp)}${stale.currency === null ? '' : ` ${stale.currency}`} — prior only, not counted`;
+  return `as of ${stale.asOf}, unit ${priceText(stale.ltp)}${stale.currency === null ? '' : ` ${stale.currency}`} — prior only, not counted`;
 }
 
 function exchangeSourceText(row: ValuationRow): string {
@@ -186,7 +207,7 @@ function observedValueParts(row: ValuationRow): { readonly raw: number | null; r
 function ltpParts(row: ValuationRow): { readonly raw: number | null; readonly text: string } {
   const { ltp, currency } = row.valuation;
   if (ltp === null) return { raw: null, text: UNAVAILABLE };
-  return { raw: ltp, text: `${money2(ltp)}${currency === null ? '' : ` ${currency}`}` };
+  return { raw: ltp, text: `${priceText(ltp)}${currency === null ? '' : ` ${currency}`}` };
 }
 
 function positionFrom(row: ValuationRow): ReportPosition {

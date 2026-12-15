@@ -246,4 +246,35 @@ describe('valuation XLSX export', () => {
     expect(new DataView(tail.buffer, tail.byteOffset, tail.byteLength).getUint32(0, true)).toBe(0x06054b50);
     expect(utf8('x').length).toBe(1);
   });
+
+  it('keeps price cells numeric at full returned precision with a precision-preserving format', () => {
+    const base = valuationRowFixture();
+    const precise = {
+      ...base,
+      valuation: { ...(base.valuation as Record<string, unknown>), ltp: 137.256, observedMarketValue: 1372.56 },
+      stored: { ...(base.stored as Record<string, unknown>), currentPrice: 137.256 },
+    };
+    const parts = readStoredZip(
+      buildValuationXlsx(valuationResponseFixture({ rows: [precise] }), 'Precision'),
+    );
+    const styles = new TextDecoder().decode(parts.get('xl/styles.xml')?.data);
+    // Custom number format: 2 familiar decimals, up to 8 more ONLY when present —
+    // the cell keeps the raw number and its display never rounds 137.256 to 137.26.
+    expect(styles).toContain('numFmtId="164"');
+    expect(styles).toContain('formatCode="#,##0.00########"');
+    expect(styles).toContain('<cellXfs count="5">');
+    expect(styles).toContain('numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"');
+
+    const sheet = sheetXml(parts, 2);
+    const cells = readCells(sheet);
+    const byRef = new Map(cells.map((cell) => [cell.ref, cell]));
+    // Observed unit price (K) and stored unit price (T): numeric, raw value, style 4.
+    expect(byRef.get('K2')).toEqual({ ref: 'K2', type: 'n', value: '137.256' });
+    expect(byRef.get('T2')).toEqual({ ref: 'T2', type: 'n', value: '137.256' });
+    expect(sheet).toMatch(/<c r="K2" s="4"><v>137\.256<\/v><\/c>/);
+    expect(sheet).toMatch(/<c r="T2" s="4"><v>137\.256<\/v><\/c>/);
+    // Exactly the four price/value columns carry the precision style — counts,
+    // quantities, weights and percentages keep their own formatting.
+    expect(sheet.match(/ s="4"/g)?.length ?? 0).toBe(4);
+  });
 });

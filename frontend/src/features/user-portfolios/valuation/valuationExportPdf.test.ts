@@ -31,17 +31,69 @@ function latin1(bytes: Uint8Array): string {
 
 function extractContentText(bytes: Uint8Array): string {
   const raw = latin1(bytes);
+  const maps = fontMapsFrom(bytes);
   const streams = [...raw.matchAll(/stream\n([\s\S]*?)\nendstream/g)].map((match) => match[1] ?? '');
-  // Pull every shown string out of the Tj operators (parentheses already PDF-escaped).
+  // Pull every shown string out of the Tj operators (literal WinAnsi or Identity-H hex).
   const shown: string[] = [];
   for (const stream of streams) {
-    for (const match of stream.matchAll(/\((?:\\.|[^\\()])*\)\s*Tj/g)) {
-      const literal = match[0].replace(/^\(/, '').replace(/\)\s*Tj$/, '');
-      shown.push(decodePdfText(literal));
+    for (const match of stream.matchAll(SHOWN_OP)) {
+      shown.push(
+        match[4] !== undefined
+          ? decodePdfText(match[4])
+          : decodeHexTj(match[1] ?? '', match[5] ?? '', maps),
+      );
     }
   }
   return shown.join('\n');
 }
+
+/**
+ * Maps of embedded-font resource name → (glyph id → character), built from the
+ * PDF's own ToUnicode CMaps — the extraction side of the Unicode-font contract.
+ */
+function fontMapsFrom(bytes: Uint8Array): Map<string, Map<number, string>> {
+  const raw = latin1(bytes);
+  const objects = new Map<number, string>();
+  for (const match of raw.matchAll(/(\d+) 0 obj\n([\s\S]*?)\nendobj/g)) {
+    objects.set(Number(match[1]), match[2] ?? '');
+  }
+  const maps = new Map<string, Map<number, string>>();
+  for (const match of raw.matchAll(/\/(F9\d+) (\d+) 0 R/g)) {
+    const resource = match[1] ?? '';
+    const body = objects.get(Number(match[2]));
+    if (body === undefined) continue;
+    const toUnicodeId = body.match(/\/ToUnicode (\d+) 0 R/)?.[1];
+    if (toUnicodeId === undefined) continue;
+    const stream = objects.get(Number(toUnicodeId))?.match(/stream\n([\s\S]*?)\nendstream/)?.[1];
+    if (stream === undefined) continue;
+    const map = new Map<number, string>();
+    for (const block of stream.matchAll(/beginbfchar\n([\s\S]*?)endbfchar/g)) {
+      for (const pair of (block[1] ?? '').matchAll(/<([0-9A-Fa-f]+)> <([0-9A-Fa-f]+)>/g)) {
+        const gid = parseInt(pair[1] ?? '', 16);
+        const units = pair[2] ?? '';
+        let text = '';
+        for (let i = 0; i + 4 <= units.length; i += 4) {
+          text += String.fromCharCode(parseInt(units.slice(i, i + 4), 16));
+        }
+        map.set(gid, text);
+      }
+    }
+    maps.set(resource, map);
+  }
+  return maps;
+}
+
+function decodeHexTj(resource: string, hex: string, maps: Map<string, Map<number, string>>): string {
+  const map = maps.get(resource);
+  let text = '';
+  for (let i = 0; i + 4 <= hex.length; i += 4) {
+    text += map?.get(parseInt(hex.slice(i, i + 4), 16)) ?? '';
+  }
+  return text;
+}
+
+const SHOWN_OP =
+  /BT \/(F\d+) [\d.]+ Tf ([\d.]+) ([\d.]+) Td (?:\(((?:\\.|[^\\()])*)\)|<([0-9A-Fa-f]*)>) Tj/g;
 
 function pageCount(bytes: Uint8Array): number {
   const raw = latin1(bytes);
@@ -84,12 +136,16 @@ function decodePdfText(literal: string): string {
 /** Extracts every positioned text run (`x y Td (…) Tj`) per page's content stream. */
 function pageTextOps(bytes: Uint8Array): PdfTextOp[][] {
   const raw = latin1(bytes);
+  const maps = fontMapsFrom(bytes);
   const streams = [...raw.matchAll(/stream\n([\s\S]*?)\nendstream/g)].map((match) => match[1] ?? '');
   return streams.map((stream) =>
-    [...stream.matchAll(/([\d.]+) ([\d.]+) Td \(((?:\\.|[^\\()])*)\) Tj/g)].map((match) => ({
-      x: Number(match[1]),
-      y: Number(match[2]),
-      text: decodePdfText(match[3] ?? ''),
+    [...stream.matchAll(SHOWN_OP)].map((match) => ({
+      x: Number(match[2]),
+      y: Number(match[3]),
+      text:
+        match[4] !== undefined
+          ? decodePdfText(match[4])
+          : decodeHexTj(match[1] ?? '', match[5] ?? '', maps),
     })),
   );
 }
@@ -266,11 +322,75 @@ describe('valuation PDF export', () => {
     expect(text).toContain('99.50'); // the prior per-unit price itself
   });
 
-  it('marks — never silently drops — a cell that exceeds the layout guard', () => {
-    const longSymbol = 'L'.repeat(300);
+  it('carries every character of an overlong cell instead of marking a cut', () => {
+    const longSymbol = 'AB '.repeat(400).trim();
     const response = valuationResponseFixture({ rows: [valuationRowFixture({ symbol: longSymbol })] });
-    const text = squash(extractContentText(buildValuationPdf(response, 'Long Symbol')));
-    // The cut is explicit and points at the workbook, which carries the full text.
-    expect(text).toContain(squash('cut here — the Excel export carries the full text'));
+    const bytes = buildValuationPdf(response, 'Long Symbol');
+    const text = squash(extractContentText(bytes));
+    // The old marker-and-cap is gone: no cut marker anywhere, and the cell's
+    // head AND tail are both extractable from the PDF's own text.
+    expect(text).not.toContain('cuthere');
+    const squashed = squash(longSymbol);
+    expect(squashed.length).toBeGreaterThan(700);
+    expect(text).toContain(squashed.slice(0, 80));
+    expect(text).toContain(squashed.slice(-80));
+  });
+
+  it('continues an oversized row across pages with the table header repeated', () => {
+    const longSymbol = 'AB '.repeat(900).trim();
+    const response = valuationResponseFixture({ rows: [valuationRowFixture({ symbol: longSymbol })] });
+    const bytes = buildValuationPdf(response, 'Long Symbol');
+    const pages = pageTextOps(bytes).filter((ops) => ops.length > 0);
+    const text = squash(extractContentText(bytes));
+    // The row is taller than the page body: it spans several pages…
+    expect(pages.length).toBeGreaterThanOrEqual(3);
+    // …and the table header is redrawn on every continuation band.
+    const headerRuns = pages.flat().filter((op) => op.text === 'Symbol').length;
+    expect(headerRuns).toBeGreaterThanOrEqual(3);
+    // Still no marker, and the tail of the cell survived the page breaks.
+    expect(text).not.toContain('cuthere');
+    const squashed = squash(longSymbol);
+    expect(text).toContain(squashed.slice(0, 80));
+    expect(text).toContain(squashed.slice(-80));
+  });
+
+  it('renders a fictional non-Latin portfolio name as itself — never as ?', () => {
+    const names = ['नमस्ते निवेश कोष', 'தமிழ் முதலீட்டு நிதி', 'नमस्ते Fund — कोष'];
+    for (const name of names) {
+      const bytes = buildValuationPdf(valuationResponseFixture(), name);
+      const raw = latin1(bytes);
+      const text = squash(extractContentText(bytes));
+      expect(text, `name ${name}`).toContain(squash(name));
+      expect(text, `name ${name}`).not.toContain('?');
+      // Unicode-capable path: subset-embedded Identity-H font with its own bytes.
+      expect(raw).toContain('/Subtype /Type0');
+      expect(raw).toContain('/Encoding /Identity-H');
+      expect(raw).toContain('/FontFile2');
+      // The Info title carries the real name as UTF-16BE, not a substitution.
+      const title = `${name}_15122026.pdf`;
+      const hex = [...title]
+        .map((ch) => (ch.codePointAt(0) ?? 0).toString(16).padStart(4, '0'))
+        .join('');
+      expect(raw).toContain(`<FEFF${hex}>`);
+    }
+    // Each script is covered by its own named font subset.
+    const devanagari = latin1(buildValuationPdf(valuationResponseFixture(), 'नमस्ते कोष'));
+    expect(devanagari).toContain('/BaseFont /NBSDEV+NotoSansDevanagari-Regular');
+    const tamil = latin1(buildValuationPdf(valuationResponseFixture(), 'தமிழ் நிதி'));
+    expect(tamil).toContain('/BaseFont /NBSTAM+NotoSansTamil-Regular');
+  });
+
+  it('shows returned price precision exactly — observed and stored', () => {
+    const base = valuationRowFixture();
+    const precise = {
+      ...base,
+      valuation: { ...(base.valuation as Record<string, unknown>), ltp: 137.256, observedMarketValue: 1372.56 },
+      stored: { ...(base.stored as Record<string, unknown>), currentPrice: 137.256 },
+    };
+    const response = valuationResponseFixture({ rows: [precise] });
+    const text = squash(extractContentText(buildValuationPdf(response, 'Precision')));
+    expect(text).toContain('137.256');
+    // The historic 2-decimal rounding of the observed unit price must be gone.
+    expect(text).not.toContain('137.26');
   });
 });

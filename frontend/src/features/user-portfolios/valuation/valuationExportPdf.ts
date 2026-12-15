@@ -28,10 +28,11 @@
 import type { ValuationResponse } from '../../../api/portfolioValuation';
 import {
   buildValuationReportModel,
-  money2,
+  priceText,
   type ReportPosition,
   type ValuationReportModel,
 } from './valuationReportModel';
+import { embeddedFonts, type EmbeddedFont } from './pdfFontData';
 
 /* ------------------------------------------------------------------ Helvetica metrics */
 
@@ -108,10 +109,21 @@ function winAnsiBytes(raw: string): number[] {
 }
 
 function textWidth(raw: string, size: number, bold: boolean): number {
-  const bytes = winAnsiBytes(raw);
-  const unit = bytes.reduce((sum, byte) => sum + glyphWidth(byte), 0);
-  // Bold metrics are ~5% wider than regular; pad the measurement so bold never overruns.
-  return (unit * size * (bold ? 1.05 : 1)) / 1000;
+  if (isWinAnsiPure(raw)) {
+    const bytes = winAnsiBytes(raw);
+    const unit = bytes.reduce((sum, byte) => sum + glyphWidth(byte), 0);
+    // Bold metrics are ~5% wider than regular; pad the measurement so bold never overruns.
+    return (unit * size * (bold ? 1.05 : 1)) / 1000;
+  }
+  const fonts = embeddedFonts();
+  let width = 0;
+  for (const segment of segmentText(raw)) {
+    width +=
+      segment.kind === 'win'
+        ? winAnsiTextWidth(segment.text, size, bold)
+        : embeddedTextWidth(fonts[segment.fontIndex], segment.text, size, bold);
+  }
+  return width;
 }
 
 /** Escapes already-encoded byte characters for a PDF literal string. */
@@ -133,6 +145,107 @@ function escapePdfString(byteChars: string): string {
 function encodeLiteral(raw: string): string {
   const bytes = winAnsiBytes(raw);
   return escapePdfString(String.fromCharCode(...bytes));
+}
+
+/**
+ * Can every character of `raw` be written through WinAnsi without being
+ * flattened to `?`? Controls are dropped by `winAnsiBytes` either way, so they
+ * count as representable — matching the historic path exactly.
+ */
+function isWinAnsiPure(raw: string): boolean {
+  for (const ch of raw) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code < 32 || code === 127) continue;
+    if (code <= 0xff) continue;
+    if (TO_WINANSI[code] !== undefined) continue;
+    if (Object.prototype.hasOwnProperty.call(SUBSTITUTIONS, ch)) continue;
+    return false;
+  }
+  return true;
+}
+
+interface TextSegment {
+  readonly kind: 'win' | 'font';
+  /** Registry index of the embedded font for `kind: 'font'`; -1 for WinAnsi. */
+  readonly fontIndex: number;
+  readonly text: string;
+}
+
+/**
+ * Split text into runs the PDF can render losslessly: WinAnsi runs (Helvetica,
+ * byte-identical to the historic single-font path) and — only where a character
+ * is outside WinAnsi — runs of the first embedded font that covers it. Nothing
+ * here flattens a character to `?` unless no font covers it at all.
+ */
+function segmentText(raw: string): TextSegment[] {
+  const runs: { kind: 'win' | 'font'; fontIndex: number; text: string }[] = [];
+  const fonts = embeddedFonts();
+  const append = (kind: 'win' | 'font', fontIndex: number, text: string): void => {
+    if (text.length === 0) return;
+    const last = runs[runs.length - 1];
+    if (last !== undefined && last.kind === kind && last.fontIndex === fontIndex) {
+      last.text += text;
+      return;
+    }
+    runs.push({ kind, fontIndex, text });
+  };
+  for (const ch of raw) {
+    const code = ch.codePointAt(0) ?? 0;
+    if (code < 32 || code === 127) continue;
+    if (code <= 0xff) {
+      append('win', -1, String.fromCharCode(code));
+      continue;
+    }
+    const mapped = TO_WINANSI[code];
+    if (mapped !== undefined) {
+      append('win', -1, String.fromCharCode(mapped));
+      continue;
+    }
+    const substituted = SUBSTITUTIONS[ch];
+    if (substituted !== undefined) {
+      append('win', -1, substituted);
+      continue;
+    }
+    const fontIndex = fonts.findIndex((font) => font.glyphFor(code) !== 0);
+    if (fontIndex >= 0) {
+      append('font', fontIndex, ch);
+      continue;
+    }
+    append('win', -1, '?');
+  }
+  return runs;
+}
+
+/** Width in points of a WinAnsi run (the historic metric, unchanged). */
+function winAnsiTextWidth(raw: string, size: number, bold: boolean): number {
+  let unit = 0;
+  for (const byte of winAnsiBytes(raw)) {
+    unit += glyphWidth(byte);
+  }
+  return (unit * size * (bold ? 1.05 : 1)) / 1000;
+}
+
+/** Width in points of an embedded-font run. */
+function embeddedTextWidth(font: EmbeddedFont, raw: string, size: number, bold: boolean): number {
+  let units = 0;
+  for (const ch of raw) {
+    units += font.advances[font.glyphFor(ch.codePointAt(0) ?? 0)] ?? 0;
+  }
+  return (units * size * (bold ? 1.05 : 1)) / font.unitsPerEm;
+}
+
+/** The `<hex>` literal for an embedded-font run: glyph ids under Identity-H. */
+function embeddedHexLiteral(font: EmbeddedFont, raw: string): string {
+  let hex = '';
+  for (const ch of raw) {
+    hex += font.glyphFor(ch.codePointAt(0) ?? 0).toString(16).padStart(4, '0');
+  }
+  return `<${hex}>`;
+}
+
+/** Resource name for embedded font `fontIndex` (F90, F91, … — never F1/F2). */
+function unicodeFontResName(fontIndex: number): string {
+  return `F9${String(fontIndex)}`;
 }
 
 function wrapText(raw: string, size: number, maxWidth: number, bold: boolean): string[] {
@@ -244,14 +357,65 @@ class PdfLayout {
    * (title at the bottom, later fields above earlier ones).
    */
   text(x: number, baseline: number, raw: string, style: TextStyle): void {
-    const bytes = winAnsiBytes(raw);
-    if (bytes.length === 0) return;
-    const font = style.bold === true ? FONT_BOLD : FONT_REGULAR;
-    const gray = style.gray ?? 0;
-    this.current.push(
-      `${gray === 0 ? '' : `${gray} g `}BT /${font} ${style.size.toFixed(2)} Tf ${x.toFixed(2)} ${baseline.toFixed(2)} Td (${escapePdfString(String.fromCharCode(...bytes))}) Tj ET${gray === 0 ? '' : ' 0 g'}`,
-    );
+    const ops = this.emitText(x, baseline, raw, style);
+    if (ops.length === 0) return;
+    this.current.push(...ops);
   }
+
+  /**
+   * Encode `raw` as `BT … Tj ET` operations, segmenting through
+   * {@link segmentText}: WinAnsi runs stay byte-identical to the historic
+   * single-font emission, non-WinAnsi runs go to subset-embedded fonts whose
+   * glyph usage is recorded for the PDF writer. Empty output means nothing
+   * drawable (the historic `bytes.length === 0` early return).
+   */
+  private emitText(x: number, baseline: number, raw: string, style: TextStyle): string[] {
+    if (isWinAnsiPure(raw)) {
+      const bytes = winAnsiBytes(raw);
+      if (bytes.length === 0) return [];
+      const font = style.bold === true ? FONT_BOLD : FONT_REGULAR;
+      const gray = style.gray ?? 0;
+      return [
+        `${gray === 0 ? '' : `${gray} g `}BT /${font} ${style.size.toFixed(2)} Tf ${x.toFixed(2)} ${baseline.toFixed(2)} Td (${escapePdfString(String.fromCharCode(...bytes))}) Tj ET${gray === 0 ? '' : ' 0 g'}`,
+      ];
+    }
+    const fonts = embeddedFonts();
+    const gray = style.gray ?? 0;
+    const grayOpen = gray === 0 ? '' : `${gray} g `;
+    const grayClose = gray === 0 ? '' : ' 0 g';
+    const ops: string[] = [];
+    let cursor = x;
+    for (const segment of segmentText(raw)) {
+      if (segment.kind === 'win') {
+        const bytes = winAnsiBytes(segment.text);
+        if (bytes.length === 0) continue;
+        ops.push(
+          `${grayOpen}BT /${FONT_REGULAR} ${style.size.toFixed(2)} Tf ${cursor.toFixed(2)} ${baseline.toFixed(2)} Td (${escapePdfString(String.fromCharCode(...bytes))}) Tj ET${grayClose}`,
+        );
+        cursor += winAnsiTextWidth(segment.text, style.size, style.bold === true);
+        continue;
+      }
+      const font = fonts[segment.fontIndex];
+      for (const ch of segment.text) {
+        const code = ch.codePointAt(0) ?? 0;
+        const gid = font.glyphFor(code);
+        let byGid = this.usedFontGlyphs.get(segment.fontIndex);
+        if (byGid === undefined) {
+          byGid = new Map<number, number>();
+          this.usedFontGlyphs.set(segment.fontIndex, byGid);
+        }
+        if (!byGid.has(gid)) byGid.set(gid, code);
+      }
+      ops.push(
+        `${grayOpen}BT /${unicodeFontResName(segment.fontIndex)} ${style.size.toFixed(2)} Tf ${cursor.toFixed(2)} ${baseline.toFixed(2)} Td ${embeddedHexLiteral(font, segment.text)} Tj ET${grayClose}`,
+      );
+      cursor += embeddedTextWidth(font, segment.text, style.size, style.bold === true);
+    }
+    return ops;
+  }
+
+  /** Glyph usage per embedded font: fontIndex → (gid → code point). */
+  readonly usedFontGlyphs: Map<number, Map<number, number>> = new Map();
 
   /** Draws text wrapped to `maxWidth`, advancing the cursor; returns the height used. */
   paragraph(raw: string, style: TextStyle, maxWidth: number, options?: { readonly indent?: number; readonly gapAfter?: number }): number {
@@ -351,6 +515,13 @@ class PdfLayout {
    * The positions table: full header row repeated on every page, rows kept whole
    * (a row that does not fit moves to the next page — no row is ever cut in half).
    */
+  /**
+   * Renders the positions table. Every wrapped line of every cell is drawn — nothing
+   * is capped or redirected to the workbook: the report states unvalued rows are
+   * "listed in full", and both files must carry the available row details. A row
+   * taller than the page body splits across pages, repeating the table header at each
+   * break; a row never loses lines.
+   */
   positionsTable(columns: readonly PositionColumn[], positions: readonly ReportPosition[]): void {
     const size = 7;
     const leading = 8.6;
@@ -364,17 +535,7 @@ class PdfLayout {
       for (const line of value) {
         out.push(...wrapText(line, size, max, false));
       }
-      // Layout guard only: a cell may never grow past one row's worth of lines (12 ×
-      // 8.6pt + pad ≈ 109pt, far below the page body), so a pathological string cannot
-      // loop page breaks. Real cells — including quote + read-error reasons — fit well
-      // inside this bound. The cut is never silent: an explicit marker points at the
-      // workbook, which always carries the full untruncated text.
-      if (out.length > 12) {
-        const kept = out.slice(0, 12);
-        kept.push(...wrapText('… cut here — the Excel export carries the full text', size, max, false));
-        return kept;
-      }
-      return out;
+      return out.length > 0 ? out : [''];
     };
 
     const drawTableHeader = (): void => {
@@ -409,22 +570,46 @@ class PdfLayout {
     for (const position of positions) {
       const cells = columns.map((column) => columnLines(column, column.lines(position)));
       const lineCount = Math.max(...cells.map((set) => set.length), 1);
-      const rowHeight = lineCount * leading + cellPadY * 2;
-      if (this.remaining() < rowHeight) {
-        this.startPage();
-        drawTableHeader(); // repeated table header on the new page
-      }
-      const rowTop = this.y;
-      let x = MARGIN_X;
-      cells.forEach((lines, columnIndex) => {
-        const column = columns[columnIndex];
-        if (column === undefined) return;
-        lines.forEach((line, lineIndex) => {
-          this.text(x + cellPadX, rowTop - cellPadY - size - lineIndex * leading, line, { size });
+
+      let lineIndex = 0;
+      let isFirstBand = true;
+      while (lineIndex < lineCount) {
+        // First band carries the row's top pad; continuation bands start right below
+        // the repeated header on their page.
+        const pad = isFirstBand ? cellPadY : 0;
+        const space = this.remaining() - pad;
+        let band = Math.floor(space / leading);
+        if (band <= 0) {
+          // Not even one line fits here: fresh page, repeated header, try again.
+          // (A fresh page always fits many lines, so this always makes progress.)
+          this.startPage();
+          drawTableHeader();
+          continue;
+        }
+        band = Math.min(band, lineCount - lineIndex);
+        const rowTop = this.y;
+        let x = MARGIN_X;
+        cells.forEach((lines, columnIndex) => {
+          const column = columns[columnIndex];
+          if (column === undefined) return;
+          for (let k = 0; k < band; k += 1) {
+            const line = lines[lineIndex + k];
+            if (line === undefined) continue;
+            this.text(x + cellPadX, rowTop - pad - size - k * leading, line, { size });
+          }
+          x += column.width;
         });
-        x += column.width;
-      });
-      this.y -= rowHeight;
+        this.y -= pad + band * leading;
+        lineIndex += band;
+        if (lineIndex < lineCount) {
+          // The row continues on the next page — header repeats, no lines are lost.
+          this.startPage();
+          drawTableHeader();
+          isFirstBand = false;
+        }
+      }
+      // Row complete: bottom pad + separator at its true end.
+      this.y -= cellPadY;
       const rowBottomY = this.y;
       this.current.push(`0.9 G 0.35 w ${MARGIN_X.toFixed(2)} ${rowBottomY.toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${rowBottomY.toFixed(2)} l S 0 G`);
     }
@@ -447,26 +632,99 @@ class PdfLayout {
   /** Finalises: footers with `Page i of n`, then serialises the whole document. */
   finish(): Uint8Array {
     const total = this.pages.length;
+    const footerStyle: TextStyle = { size: 7, gray: 0.45 };
     this.pages.forEach((ops, index) => {
       const pageNo = index + 1;
       const footerY = FOOTER_Y;
       ops.push(
         `0.85 G 0.5 w ${MARGIN_X.toFixed(2)} ${(footerY + 12).toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${(footerY + 12).toFixed(2)} l S 0 G`,
-        `0.45 g BT /${FONT_REGULAR} 7 Tf ${MARGIN_X.toFixed(2)} ${footerY.toFixed(2)} Td (${encodeLiteral(this.footerLeft)}) Tj ET 0 g`,
-        `0.45 g BT /${FONT_REGULAR} 7 Tf ${((PAGE_WIDTH - MARGIN_X) / 2).toFixed(2)} ${footerY.toFixed(2)} Td (${encodeLiteral(`Page ${String(pageNo)} of ${String(total)}`)}) Tj ET 0 g`,
+      );
+      // emitText keeps the historic literal form for WinAnsi footers (byte-identical)
+      // and switches a Unicode filename stem to the embedded-font path instead of `?`.
+      ops.push(...this.emitText(MARGIN_X, footerY, this.footerLeft, footerStyle));
+      ops.push(
+        ...this.emitText(
+          (PAGE_WIDTH - MARGIN_X) / 2,
+          footerY,
+          `Page ${String(pageNo)} of ${String(total)}`,
+          footerStyle,
+        ),
       );
     });
-    return serialisePdf(this.pages, this.infoTitle, this.creationDate, this.producer);
+    const fonts = embeddedFonts();
+    const usedFonts: UsedEmbeddedFont[] = [...this.usedFontGlyphs.entries()]
+      .sort(([a], [b]) => a - b)
+      .map(([fontIndex, glyphs]) => ({ font: fonts[fontIndex], fontIndex, glyphs }));
+    return serialisePdf(this.pages, this.infoTitle, this.creationDate, this.producer, usedFonts);
   }
 }
 
+interface UsedEmbeddedFont {
+  readonly font: EmbeddedFont;
+  readonly fontIndex: number;
+  /** gid → code point, first use wins (deterministic emission order). */
+  readonly glyphs: ReadonlyMap<number, number>;
+}
+
 /* ------------------------------------------------------------------ PDF serialisation */
+
+/** UTF-16BE hex string content (with BOM) for a PDF text value. */
+function utf16BeHex(raw: string): string {
+  let hex = 'FEFF';
+  for (const ch of raw) {
+    const cp = ch.codePointAt(0) ?? 0;
+    if (cp > 0xffff) {
+      const v = cp - 0x10000;
+      hex += (0xd800 + (v >> 10)).toString(16).padStart(4, '0');
+      hex += (0xdc00 + (v & 0x3ff)).toString(16).padStart(4, '0');
+    } else {
+      hex += cp.toString(16).padStart(4, '0');
+    }
+  }
+  return hex;
+}
+
+/** ToUnicode CMap stream body: gid → Unicode, for text extraction and search. */
+function toUnicodeCMapBody(glyphs: ReadonlyMap<number, number>): string {
+  const entries = [...glyphs].sort(([a], [b]) => a - b);
+  const blocks: string[] = [];
+  for (let i = 0; i < entries.length; i += 100) {
+    const chunk = entries.slice(i, i + 100);
+    blocks.push(
+      `${String(chunk.length)} beginbfchar\n` +
+        chunk
+          .map(
+            ([gid, cp]) =>
+              `<${gid.toString(16).padStart(4, '0')}> <${utf16BeHex(String.fromCodePoint(cp)).slice(4)}>`,
+          )
+          .join('\n') +
+        '\nendbfchar',
+    );
+  }
+  return (
+    '/CIDInit /ProcSet findresource begin\n' +
+    '12 dict begin\n' +
+    'begincmap\n' +
+    '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n' +
+    '/CMapName /Adobe-Identity-UCS def\n' +
+    '/CMapType 2 def\n' +
+    '1 begincodespacerange\n' +
+    '<0000> <FFFF>\n' +
+    'endcodespacerange\n' +
+    (blocks.length > 0 ? blocks.join('\n') + '\n' : '') +
+    'endcmap\n' +
+    'CMapName currentdict /CMap defineresource pop\n' +
+    'end\n' +
+    'end'
+  );
+}
 
 function serialisePdf(
   pages: readonly (readonly string[])[],
   title: string,
   creationDate: string,
   producer: string,
+  usedFonts: readonly UsedEmbeddedFont[],
 ): Uint8Array {
   const objects: string[] = [];
   const addObject = (body: string): number => {
@@ -474,17 +732,66 @@ function serialisePdf(
     return objects.length; // 1-based object id
   };
 
-  // Reserve ids: 1 catalog, 2 pages, 3 F1, 4 F2, 5 info — then page/content pairs.
+  // Reserve ids: 1 catalog, 2 pages, 3 F1, 4 F2, 5 info — then any subset-
+  // embedded Unicode fonts — then page/content pairs.
   const catalogId = 1;
   const pagesId = 2;
   objects.push(''); // 1 placeholder
   objects.push(''); // 2 placeholder
   addObject(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>`);
   addObject(`<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>`);
+  const titleValue = isWinAnsiPure(title)
+    ? `(${encodeLiteral(title)})`
+    : `<${utf16BeHex(title)}>`;
   addObject(
-    `<< /Title (${encodeLiteral(title)}) /Producer (${encodeLiteral(producer)}) ` +
+    `<< /Title ${titleValue} /Producer (${encodeLiteral(producer)}) ` +
       `/CreationDate (${creationDate}) /ModDate (${creationDate}) >>`,
   );
+
+  const fontResources: string[] = [
+    `/${FONT_REGULAR} 3 0 R`,
+    `/${FONT_BOLD} 4 0 R`,
+  ];
+  for (const used of usedFonts) {
+    const { font, fontIndex, glyphs } = used;
+    const baseFontName = `${font.subsetTag}+${font.baseName}`;
+    const hexChunks: string[] = [];
+    for (let i = 0; i < font.bytes.length; i += 1) {
+      hexChunks.push(font.bytes[i].toString(16).padStart(2, '0'));
+    }
+    const fontFileHex = `${hexChunks.join('')}>`;
+    const fontFileId = addObject(
+      `<< /Length ${String(fontFileHex.length)} /Filter /ASCIIHexDecode >>\nstream\n${fontFileHex}\nendstream`,
+    );
+    const descriptorId = addObject(
+      `<< /Type /FontDescriptor /FontName /${baseFontName} /Flags 4 ` +
+        `/FontBBox [${font.bbox.map((v) => String(v)).join(' ')}] /ItalicAngle 0 ` +
+        `/Ascent ${String(font.ascender)} /Descent ${String(font.descender)} ` +
+        `/CapHeight ${String(font.capHeight)} /StemV 80 /FontFile2 ${String(fontFileId)} 0 R >>`,
+    );
+    const wEntries = [...glyphs.keys()]
+      .sort((a, b) => a - b)
+      .map(
+        (gid) =>
+          `${String(gid)} [${String(Math.round((font.advances[gid] * 1000) / font.unitsPerEm))}]`,
+      )
+      .join(' ');
+    const cidFontId = addObject(
+      `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${baseFontName} ` +
+        `/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> ` +
+        `/FontDescriptor ${String(descriptorId)} 0 R /DW 1000 /W [ ${wEntries} ] /CIDToGIDMap /Identity >>`,
+    );
+    const toUnicodeBody = toUnicodeCMapBody(glyphs);
+    const toUnicodeId = addObject(
+      `<< /Length ${String(toUnicodeBody.length)} >>\nstream\n${toUnicodeBody}\nendstream`,
+    );
+    const type0Id = addObject(
+      `<< /Type /Font /Subtype /Type0 /BaseFont /${baseFontName} /Encoding /Identity-H ` +
+        `/DescendantFonts [ ${String(cidFontId)} 0 R ] /ToUnicode ${String(toUnicodeId)} 0 R >>`,
+    );
+    fontResources.push(`/${unicodeFontResName(fontIndex)} ${String(type0Id)} 0 R`);
+  }
+  const fontResourcesLine = fontResources.join(' ');
 
   const pageIds: number[] = [];
   for (const ops of pages) {
@@ -492,7 +799,7 @@ function serialisePdf(
     const contentId = addObject(`<< /Length ${String(content.length)} >>\nstream\n${content}\nendstream`);
     const pageId = addObject(
       `<< /Type /Page /Parent ${String(pagesId)} 0 R /MediaBox [0 0 ${PAGE_WIDTH.toFixed(2)} ${PAGE_HEIGHT.toFixed(2)}] ` +
-        `/Resources << /Font << /${FONT_REGULAR} 3 0 R /${FONT_BOLD} 4 0 R >> >> /Contents ${String(contentId)} 0 R >>`,
+        `/Resources << /Font << ${fontResourcesLine} >> >> /Contents ${String(contentId)} 0 R >>`,
     );
     pageIds.push(pageId);
   }
@@ -606,7 +913,7 @@ function positionColumns(): readonly PositionColumn[] {
     {
       header: 'Stored value / unit (stored)',
       width: 60,
-      lines: (p) => [money2(p.storedValue), `unit ${money2(p.storedUnitPrice)}`],
+      lines: (p) => [priceText(p.storedValue), `unit ${priceText(p.storedUnitPrice)}`],
     },
     {
       header: 'Weight (of valued) · stored',

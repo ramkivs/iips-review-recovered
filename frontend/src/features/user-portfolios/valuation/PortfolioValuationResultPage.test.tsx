@@ -32,6 +32,7 @@ import {
   rateLimitStoppedValuationFixture,
   sixtyFiveRowValuationFixture,
   valuationResponseFixture,
+  valuationRowFixture,
 } from './valuationFixtures';
 
 const fetchMock = vi.fn();
@@ -271,6 +272,26 @@ describe('valuation result page — downloads (exports of the held response only
     expect((blobArg as Blob).type).toBe('application/pdf');
     expect((blobArg as Blob).size).toBeGreaterThan(1000); // real PDF bytes, not an empty stub
     // The page never asked the network for anything, before or after.
+    expect(anyFetchCalls()).toBe(0);
+  });
+});
+
+describe('valuation result page — price precision', () => {
+  it('shows a returned per-unit price exactly as received — never rounded to 2dp', async () => {
+    const base = valuationRowFixture();
+    const precise = {
+      ...base,
+      valuation: { ...(base.valuation as Record<string, unknown>), ltp: 137.256, observedMarketValue: 1372.56 },
+    };
+    publishValuationResult({
+      portfolioId: 'PF-FICTIONAL-1',
+      portfolioName: 'Precision Fund',
+      response: valuationResponseFixture({ rows: [precise] }),
+    });
+    renderAt('PF-FICTIONAL-1');
+    expect(await screen.findByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByTestId('pos-ltp-0').textContent).toBe('137.256 INR');
+    // Still zero requests: precision is a display concern, never a re-fetch.
     expect(anyFetchCalls()).toBe(0);
   });
 });

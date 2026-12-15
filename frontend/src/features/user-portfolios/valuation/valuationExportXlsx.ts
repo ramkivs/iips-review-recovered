@@ -48,6 +48,8 @@ interface SheetSpec {
 const STYLE_DEFAULT = 0;
 const STYLE_BOLD = 1;
 const STYLE_MONEY = 2;
+/** Precision-preserving numeric format for raw returned prices/values (numFmtId 164). */
+const STYLE_PRICE = 4;
 const STYLE_WRAP = 3;
 
 function text(textValue: string, style: number = STYLE_DEFAULT): SheetCell {
@@ -128,6 +130,10 @@ function buildWorksheet(sheet: SheetSpec): string {
 const STYLES_XML =
   '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
   '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+  // Custom price format: two familiar decimals, then up to eight more ONLY when the
+  // returned number carries them — the cell keeps its raw value and its DISPLAY never
+  // silently rounds 137.256 to 137.26.
+  '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00########"/></numFmts>' +
   '<fonts count="2">' +
   '<font><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
   '<font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
@@ -138,11 +144,12 @@ const STYLES_XML =
   '</fills>' +
   '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
   '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-  '<cellXfs count="4">' +
+  '<cellXfs count="5">' +
   '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
   '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
   '<xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
   '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
+  '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>' +
   '</cellXfs>' +
   '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
   '</styleSheet>';
@@ -281,9 +288,9 @@ function positionRow(position: ReportPosition): SheetCell[] {
     text(position.segmentText),
     text(position.exchangeSourceText, STYLE_WRAP),
     text(position.statusText, STYLE_WRAP),
-    numberOrText(position.observedValue, position.observedValueText),
+    numberOrText(position.observedValue, position.observedValueText, STYLE_PRICE),
     text(position.currencyText),
-    numberOrText(position.ltp, position.ltpText),
+    numberOrText(position.ltp, position.ltpText, STYLE_PRICE),
     text(position.observedAsOfText),
     text(position.freshnessText),
     text(position.sourceClassificationText),
@@ -292,8 +299,8 @@ function positionRow(position: ReportPosition): SheetCell[] {
     text(position.executionText, STYLE_WRAP),
     text(position.quoteText, STYLE_WRAP),
     text(position.readErrorText),
-    number(position.storedUnitPrice, STYLE_MONEY),
-    number(position.storedValue, STYLE_MONEY),
+    number(position.storedUnitPrice, STYLE_PRICE),
+    number(position.storedValue, STYLE_PRICE),
     number(position.storedWeightPct),
     numberOrText(position.observedSharePct, position.observedShareText),
     text(position.weightSuppressionText),

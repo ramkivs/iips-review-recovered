@@ -42,7 +42,7 @@ import {
 } from './valuationExportFilename';
 import {
   buildValuationReportModel,
-  money2,
+  priceText,
   type ReportPosition,
   type ValuationReportModel,
 } from './valuationReportModel';
@@ -143,8 +143,8 @@ const POSITION_COLUMNS: readonly Column<ReportPosition>[] = [
     header: 'Stored (at import — revision fact)',
     render: (position) => (
       <span data-testid={`pos-stored-${String(position.ordinal)}`}>
-        <div>value {money2(position.storedValue)}</div>
-        <div className="muted">unit {money2(position.storedUnitPrice)}</div>
+        <div>value {priceText(position.storedValue)}</div>
+        <div className="muted">unit {priceText(position.storedUnitPrice)}</div>
         <div className="muted">weight {position.storedWeightPct.toFixed(2)}%</div>
       </span>
     ),
