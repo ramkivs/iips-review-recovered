@@ -191,7 +191,7 @@ describe('Direct P1 IRR HTTP-to-IPC integration', () => {
     // W-33 loaded-calendar digest and strict client validation).
     // The Direct P1 HTTP-to-IPC behaviour asserted below is unchanged: the advance is
     // additive and IPD's Direct P1 surface is untouched by it.
-    const expected = 'github:ramkivs/iips-production-market-data#5537c96443d4ad766b8d3fcc014984b851574bba';
+    const expected = 'github:ramkivs/iips-production-market-data#b1a3dfb132f18a0239d4e420048e81ec4f3d573a';
     const manifest = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')) as {
       dependencies: Record<string, string>;
     };
@@ -201,7 +201,7 @@ describe('Direct P1 IRR HTTP-to-IPC integration', () => {
     expect(manifest.dependencies['iips-production-market-data']).toBe(expected);
     expect(lock.packages[''].dependencies?.['iips-production-market-data']).toBe(expected);
     expect(lock.packages['node_modules/iips-production-market-data'].resolved)
-      .toContain('#5537c96443d4ad766b8d3fcc014984b851574bba');
+      .toContain('#b1a3dfb132f18a0239d4e420048e81ec4f3d573a');
   });
 
   // Undefined until each resource actually starts: if `startPeer()` throws (e.g. the endpoint

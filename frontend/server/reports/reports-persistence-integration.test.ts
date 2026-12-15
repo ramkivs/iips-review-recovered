@@ -94,7 +94,7 @@ describe('R3-Option B dependency surface', () => {
     // validation). The advance is additive; every subpath this guard's consumers rely on is
     // still published at the new commit.
     expect(manifest.dependencies['iips-production-market-data']).toBe(
-      'github:ramkivs/iips-production-market-data#5537c96443d4ad766b8d3fcc014984b851574bba',
+      'github:ramkivs/iips-production-market-data#b1a3dfb132f18a0239d4e420048e81ec4f3d573a',
     );
     // The broker-import alias is guarded by `broker-import-package-profile.json`, the single source
     // of truth shared with `scripts/materialize-broker-import.mjs` and the CAP-02 B-1R guard.

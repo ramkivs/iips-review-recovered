@@ -113,7 +113,7 @@ const frontendRoot = resolve(here, '..', '..');
  * W-26, by `0071980f…` for W-24, and by `97c8194b…` for DEP-8 (no source delta).
  */
 // Review candidate from IPD PR #301; do not merge until the coordinated review completes.
-export const EXPECTED_IPD_PIN_SHA = '5537c96443d4ad766b8d3fcc014984b851574bba';
+export const EXPECTED_IPD_PIN_SHA = 'b1a3dfb132f18a0239d4e420048e81ec4f3d573a';
 
 /**
  * The W-10 verify pin, retained so a silent rollback cannot go unnoticed.
