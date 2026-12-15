@@ -12,6 +12,8 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { UserPortfolioDetail } from './UserPortfolioDetail';
+import { PortfolioValuationResultPage } from './valuation/PortfolioValuationResultPage';
+import { resetValuationResultHandoff } from './valuation/valuationResultHandoff';
 import type { UserPortfolioView } from '../../api/userPortfolios';
 
 const VIEW: UserPortfolioView = {
@@ -187,6 +189,9 @@ const REVISION = {
 };
 
 beforeEach(() => {
+  // The valuation handoff is take-once module state; isolate every test from any
+  // payload a previous test published (downloads-only retention, no history).
+  resetValuationResultHandoff();
   globalThis.fetch = vi.fn(async (input: string) => {
     const url = String(input);
     if (url.endsWith('/revisions')) return jsonOk({ revisions: [REVISION] });
@@ -208,10 +213,25 @@ function renderDetail(portfolioId = 'pf-alpha') {
   return render(
     <MemoryRouter initialEntries={[`/user-portfolios/${portfolioId}`]}>
       <Routes>
+        {/* The owner's flow: a successful valuation opens the dedicated result page at
+            this route; the harness mounts both so navigation is observable here. */}
+        <Route path="/user-portfolios/:portfolioId/valuation" element={<PortfolioValuationResultPage />} />
         <Route path="/user-portfolios/:portfolioId" element={<UserPortfolioDetail />} />
       </Routes>
     </MemoryRouter>,
   );
+}
+
+/** Opens the dedicated result page via an explicit valuation press (the owner's flow). */
+async function openValuationResult(): Promise<void> {
+  await userEvent.click(screen.getByTestId('value-portfolio'));
+  await screen.findByTestId('valuation-result');
+}
+
+/** Returns from the result page to the detail surface (browser back equivalent). */
+async function backToDetail(): Promise<void> {
+  await userEvent.click(screen.getByText('← Back to portfolio'));
+  await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
 }
 
 describe('User Portfolio detail (G-2 read-only consumer)', () => {
@@ -327,6 +347,14 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
     await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
     expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
 
+    // The result opens on its DEDICATED page (the owner's flow); it rendered the held
+    // response without issuing a second valuation POST. Returning to the detail surface
+    // must not carry the result with it — take-once retention, never shown as current.
+    await userEvent.click(screen.getByText('← Back to portfolio'));
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
+
     latestView = {
       ...oldView,
       revision: 6,
@@ -426,23 +454,24 @@ describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
     expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
     expect(valuationCalls()).toBe(0);
 
-    // Partial/stale coverage -> DEGRADED.
-    await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED'));
+    // Partial/stale coverage -> DEGRADED. The owner's flow opens the dedicated result
+    // page; the same mode indicator computes from the same response there.
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
     expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 1/2 valued');
     expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 stale observation(s)');
     expect(valuationCalls()).toBe(1);
+    await backToDetail();
 
     // Rate-limited not-attempted row -> DEGRADED without calling it unavailable.
     nextValuation = () =>
       jsonOk(valuationEnvelope(VIEW, { valued: 1, coverage: { notAttemptedObservations: 1 } }));
-    await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() =>
-      expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 observation(s) not attempted'),
-    );
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 observation(s) not attempted');
     expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
     expect(screen.getByTestId('portfolio-mode-details').textContent).not.toContain('unavailable');
     expect(valuationCalls()).toBe(2);
+    await backToDetail();
 
     // Full coverage with a P2-2 consistency error -> DEGRADED, never ACTUAL.
     nextValuation = () =>
@@ -455,24 +484,25 @@ describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
           ],
         }),
       );
-    await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() =>
-      expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent(
-        '1 read/valuation consistency disagreement(s)',
-      ),
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent(
+      '1 read/valuation consistency disagreement(s)',
     );
     expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
     expect(valuationCalls()).toBe(3);
+    await backToDetail();
 
     // Full clean qualified coverage -> ACTUAL.
     nextValuation = () => jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} }));
-    await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL'));
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL');
     expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 2/2 valued');
     expect(screen.getByTestId('portfolio-mode-details')).not.toHaveTextContent('missing:');
     expect(valuationCalls()).toBe(4);
+    await backToDetail();
 
-    // Refresh clears mode back to REFERENCE even when revision stays identical, with zero extra valuation POSTs.
+    // Refresh on the detail surface keeps mode at REFERENCE (coverage never lingers as
+    // current once the result page is left), with zero extra valuation POSTs.
     await userEvent.click(screen.getByTestId('summary-refresh'));
     await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE'));
     expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
@@ -489,10 +519,12 @@ describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
     expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
     expect(valuationCalls()).toBe(5);
 
-    // Return to ACTUAL, then a failed re-valuation clears back to REFERENCE (never lingers as ACTUAL).
+    // Return to ACTUAL on the result page, then go back and fail a re-valuation:
+    // the detail surface stays REFERENCE (never lingers as ACTUAL).
     nextValuation = () => jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} }));
-    await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL'));
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL');
+    await backToDetail();
     nextValuation = () =>
       new Response(JSON.stringify({ error: { code: 'TRANSPORT_UNAVAILABLE', message: 'down' } }), { status: 503 });
     await userEvent.click(screen.getByTestId('value-portfolio'));
@@ -502,12 +534,14 @@ describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
     expect(valuationCalls()).toBe(7);
   });
 
-  it('clears coverage synchronously to REFERENCE when Refresh starts before the refreshed read resolves', async () => {
+  it('never carries coverage back from the result page, and a pending refresh stays REFERENCE without another POST', async () => {
     let resolvePendingRead: ((res: Response) => void) | null = null;
-    let detailReadCount = 0;
+    let deferNextDetailRead = false;
+    let valuationPosts = 0;
     globalThis.fetch = vi.fn((input: string) => {
       const url = String(input);
       if (url.includes('/api/investment/valuation')) {
+        valuationPosts += 1;
         return Promise.resolve(jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} })));
       }
       if (url.endsWith('/revisions')) return Promise.resolve(jsonOk({ revisions: [REVISION] }));
@@ -517,18 +551,33 @@ describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
       if (url.endsWith('/dispositions')) {
         return Promise.resolve(jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, dispositions: [], limitations: [] }));
       }
-      detailReadCount += 1;
-      if (detailReadCount === 1) return Promise.resolve(jsonOk({ portfolio: VIEW }));
-      return new Promise<Response>((resolve) => {
-        resolvePendingRead = resolve;
-      });
+      if (deferNextDetailRead) {
+        deferNextDetailRead = false;
+        return new Promise<Response>((resolve) => {
+          resolvePendingRead = resolve;
+        });
+      }
+      return Promise.resolve(jsonOk({ portfolio: VIEW }));
     }) as never;
 
     renderDetail();
     await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
-    await userEvent.click(screen.getByTestId('value-portfolio'));
-    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL'));
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(valuationPosts).toBe(0);
 
+    // The explicit valuation opens the dedicated result page; THIS pass is ACTUAL there.
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL');
+    expect(valuationPosts).toBe(1);
+
+    // Leaving the result never carries coverage back: the detail surface is REFERENCE
+    // again — an old observation is never presented as current.
+    await backToDetail();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+
+    // A refresh that starts before the refreshed read resolves stays REFERENCE.
+    deferNextDetailRead = true;
     fireEvent.click(screen.getByTestId('summary-refresh'));
     expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
     expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
@@ -537,5 +586,7 @@ describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
       resolvePendingRead?.(jsonOk({ portfolio: VIEW }));
     });
     expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    // The whole flow issued exactly one valuation POST — the explicit press.
+    expect(valuationPosts).toBe(1);
   });
 });

@@ -12,7 +12,7 @@
  * adjudicated client-side.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   fetchPortfolioDispositions,
   type PortfolioDispositionEntry,
@@ -41,6 +41,7 @@ import {
   type StoredFactsReadStatus,
   type StoredPortfolioIdentity,
 } from './PortfolioValuationPanel';
+import { publishValuationResult } from './valuation/valuationResultHandoff';
 
 /**
  * IID-6 — one holding's disposition, as the portfolio list reports it.
@@ -204,6 +205,7 @@ export function UserPortfolioDetail() {
   const reload = useCallback(() => {
     setReloadToken((token) => token + 1);
   }, []);
+  const navigate = useNavigate();
   const handleValuationChange = useCallback(
     (response: ValuationResponse | null) => {
       if (response === null) {
@@ -223,8 +225,19 @@ export function UserPortfolioDetail() {
           consistencyErrors: consistencyErrors.length,
         },
       });
+      // The panel only emits an identity-matched response (its own binding checks passed:
+      // selection, stored revision and provenance all agree with this route). The owner's
+      // chosen flow opens the DEDICATED result page for it: publish the one-shot handoff
+      // (downloads-only retention — no storage, no history) and navigate. The page itself
+      // issues no request; it renders exactly this response and exports from it.
+      publishValuationResult({
+        portfolioId: capture.portfolioId,
+        portfolioName: read?.portfolio.portfolioName ?? null,
+        response,
+      });
+      navigate(`/user-portfolios/${encodeURIComponent(capture.portfolioId)}/valuation`);
     },
-    [valuationReadKey],
+    [valuationReadKey, read, navigate],
   );
   // Render-time binding check ensures coverage clears on the exact commit where the route,
   // refresh generation, stored-facts readiness, or stored revision/digest changes — never

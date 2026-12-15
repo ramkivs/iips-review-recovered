@@ -65,13 +65,15 @@ function ownLabels(entries: Readonly<Record<string, string>>): Readonly<Record<s
 }
 
 /** Human labels for the three rungs. Rung 2's label carries the non-authoritative marker. */
-const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = ownLabels({
+/** Shared with the dedicated valuation result page and its exports (identical dictionaries). */
+export const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = ownLabels({
   GOVERNED_LISTING: 'Governed listing',
   STORED_HOLDING_ROW: 'Stored holding row — non-authoritative',
   UNRESOLVED: 'Unresolved',
 });
 
-const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = ownLabels({
+/** Shared with the dedicated valuation result page and its exports (identical dictionaries). */
+export const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = ownLabels({
   VALUED: 'Valued',
   NOT_VALUED_STALE: 'Stale — not valued',
   NOT_VALUED_UNAVAILABLE: 'Unavailable — not valued',
@@ -134,7 +136,8 @@ function ExchangeSourceCell({ row }: { readonly row: ValuationRow }): JSX.Elemen
  * An absent observed share renders the server's own reason, never `0%`. A missing weight that
  * displayed as zero would read as "this holding is worthless", which is a different and false claim.
  */
-const SUPPRESSION_TEXT: Readonly<Record<string, string>> = ownLabels({
+/** Shared with the dedicated valuation result page and its exports (identical dictionaries). */
+export const SUPPRESSION_TEXT: Readonly<Record<string, string>> = ownLabels({
   ROW_NOT_VALUED: 'no current weight — this holding was not valued',
   MIXED_CURRENCIES: 'no current weight — mixed currencies',
   NO_VALUED_SUBTOTAL: 'no current weight — nothing in this portfolio was valued',
@@ -155,7 +158,8 @@ const WEIGHT_DISPLAY_DP = 2;
  * A dedicated formatter (rather than `formatPct`) keeps the precision in ONE place: if `DUV-13`
  * ever changes, the column, the stored comparison and the residual disclosure all move together.
  */
-function formatWeightPct(value: number): string {
+/** Shared with the dedicated valuation result page and its exports. */
+export function formatWeightPct(value: number): string {
   return `${value.toFixed(WEIGHT_DISPLAY_DP)}%`;
 }
 
