@@ -386,6 +386,18 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
     }
   }
 
+  // Capture line: `portfolioId`, `provenanceDigest` and `capturedAt` are rendered directly as
+  // React children — an object there is "Objects are not valid as a React child", i.e. a crash.
+  const capture = view.capture;
+  if (
+    typeof capture.portfolioId !== 'string' ||
+    typeof capture.provenanceDigest !== 'string' ||
+    typeof capture.capturedAt !== 'string' ||
+    typeof capture.revision !== 'number'
+  ) {
+    throw new ValuationApiError(500, 'valuation transport returned an invalid capture');
+  }
+
   // Totals: every counter and value the surface renders must be the shape it renders FROM.
   // A string or missing counter would display as garbage (or silently fail a `> 0` check), and
   // a non-number `observedCoverageOfStoredPct` would reach `.toFixed` and crash the page.
@@ -463,6 +475,15 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
       throw new ValuationApiError(500, 'valuation transport returned an invalid row identity');
     }
 
+    // `symbol` renders directly as a React child (`row.symbol ?? fallback`): an object child
+    // crashes React, so a non-string non-null value must be refused before rendering.
+    if (
+      (rawRow.symbol !== null && typeof rawRow.symbol !== 'string') ||
+      (rawRow.companyId !== null && typeof rawRow.companyId !== 'string')
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid row label');
+    }
+
     // Stored revision facts, rendered as numbers (e.g. `formatInr(row.stored.marketValue)`).
     const stored = rawRow.stored;
     if (
@@ -506,25 +527,74 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
     if (observedShare !== null && typeof observedShare !== 'number') {
       throw new ValuationApiError(500, 'valuation transport returned an invalid observed share');
     }
-
-    // An observation or stale observation is either a record or null. Anything else is malformed.
-    if (valuation.observation !== null && !isRecord(valuation.observation)) {
-      throw new ValuationApiError(500, 'valuation transport returned an invalid observation');
-    }
-    if (valuation.staleObservation !== null && !isRecord(valuation.staleObservation)) {
-      throw new ValuationApiError(500, 'valuation transport returned an invalid stale observation');
-    }
-
     if (
-      !isRecord(rawRow.identity) ||
-      !isRecord(rawRow.quote) ||
-      // `outcome` is `null` when the boundary never produced one (e.g. a not-attempted row) —
-      // that is a legitimate wire value, not a malformed payload.
-      (rawRow.quote.outcome !== null && typeof rawRow.quote.outcome !== 'string') ||
-      (rawRow.quote.failureCode !== null && typeof rawRow.quote.failureCode !== 'string') ||
-      !isRecord(rawRow.execution) ||
-      typeof rawRow.execution.status !== 'string'
+      rawRow.weights.suppressionReason !== null &&
+      typeof rawRow.weights.suppressionReason !== 'string'
     ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid suppression reason');
+    }
+
+    // Observation: record or null, and when present every field the surface may render must be
+    // the shape it renders FROM — `asOf` goes straight into a React child ("as of {…}"), where
+    // an object would be rejected by React and blank the page.
+    const observation = valuation.observation;
+    if (observation !== null) {
+      if (!isRecord(observation)) {
+        throw new ValuationApiError(500, 'valuation transport returned an invalid observation');
+      }
+      if (
+        (observation.asOf !== null && typeof observation.asOf !== 'string') ||
+        (observation.receivedAt !== null && typeof observation.receivedAt !== 'string') ||
+        typeof observation.freshnessVerdict !== 'string' ||
+        (observation.sourceClassification !== null && typeof observation.sourceClassification !== 'string') ||
+        (observation.lineageHash !== null && typeof observation.lineageHash !== 'string')
+      ) {
+        throw new ValuationApiError(500, 'valuation transport returned an invalid observation field');
+      }
+    }
+
+    // Stale observation: when present, `asOf` (a React child) and `ltp` (fed to formatInr) are
+    // guaranteed a string and a number by the projection, so a deviation is malformed.
+    const staleObservation = valuation.staleObservation;
+    if (staleObservation !== null) {
+      if (!isRecord(staleObservation)) {
+        throw new ValuationApiError(500, 'valuation transport returned an invalid stale observation');
+      }
+      if (typeof staleObservation.asOf !== 'string' || typeof staleObservation.ltp !== 'number') {
+        throw new ValuationApiError(500, 'valuation transport returned an invalid stale observation field');
+      }
+    }
+
+    // Identity: `exchangeSource` falls back to being rendered directly when the label lookup
+    // misses, so it must be a string; the authoritative flag gates rendered text.
+    const identity = rawRow.identity;
+    if (!isRecord(identity)) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid row structure');
+    }
+    if (
+      (identity.securityId !== null && typeof identity.securityId !== 'string') ||
+      (identity.exchangeSegment !== null && typeof identity.exchangeSegment !== 'string') ||
+      typeof identity.exchangeSource !== 'string' ||
+      typeof identity.exchangeSourceAuthoritative !== 'boolean'
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid row identity fields');
+    }
+
+    const quote = rawRow.quote;
+    if (!isRecord(quote)) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid row structure');
+    }
+    // `outcome` is `null` when the boundary never produced one (e.g. a not-attempted row) —
+    // that is a legitimate wire value, not a malformed payload.
+    if (
+      (quote.outcome !== null && typeof quote.outcome !== 'string') ||
+      (quote.failureCode !== null && typeof quote.failureCode !== 'string') ||
+      typeof quote.notAttempted !== 'boolean'
+    ) {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid quote dimension');
+    }
+
+    if (!isRecord(rawRow.execution) || typeof rawRow.execution.status !== 'string') {
       throw new ValuationApiError(500, 'valuation transport returned an invalid row structure');
     }
   }
@@ -532,9 +602,11 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
   // The read-receipt counters must be present and shaped so the surface never sums an undefined.
   // `read` is a TOP-LEVEL sibling of `view` in the wire contract, not a child of it.
   const readBlock = read;
-  const readCounterKeys: readonly string[] = [
-    'transportConfigured',
-    'rateLimited',
+  // Per-key types: the two transport flags are booleans, the six counters are numbers. A
+  // boolean where a count belongs would render as "true" beside an honest-counter label, so a
+  // request count must never be accepted in a boolean shape.
+  const booleanCounterKeys: readonly string[] = ['transportConfigured', 'rateLimited'];
+  const numberCounterKeys: readonly string[] = [
     'identitiesAttempted',
     'identitiesServed',
     'identitiesRefused',
@@ -542,9 +614,13 @@ export function parseValuationResponse(body: unknown): ValuationResponse {
     'identitiesNotAttempted',
     'quoteDispatches',
   ];
-  for (const key of readCounterKeys) {
-    const value = (readBlock as Record<string, unknown>)[key];
-    if (typeof value !== 'boolean' && typeof value !== 'number') {
+  for (const key of booleanCounterKeys) {
+    if (typeof (readBlock as Record<string, unknown>)[key] !== 'boolean') {
+      throw new ValuationApiError(500, 'valuation transport returned an invalid read flag');
+    }
+  }
+  for (const key of numberCounterKeys) {
+    if (typeof (readBlock as Record<string, unknown>)[key] !== 'number') {
       throw new ValuationApiError(500, 'valuation transport returned an invalid read counter');
     }
   }

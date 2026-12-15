@@ -290,4 +290,49 @@ describe('W-30 incident — parser rejects malformed payloads (fail closed)', ()
     (row[0]!.stored as Record<string, unknown>).marketValue = '2400';
     expect(() => parse(env)).toThrow();
   });
+
+  it('rejects a row whose symbol is an object (would be an invalid React child)', () => {
+    // The panel renders `row.symbol ?? fallback` directly as a React child; an object is
+    // rejected by React ("Objects are not valid as a React child") and blanks the page.
+    const env = validEnvelope();
+    const row = (env.view as Record<string, unknown>).rows as Record<string, unknown>[];
+    row[0]!.symbol = { ticker: 'AGI' };
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects an observation whose asOf is an object (rendered directly as a React child)', () => {
+    const env = validEnvelope();
+    const row = (env.view as Record<string, unknown>).rows as Record<string, unknown>[];
+    const valuation = row[0]!.valuation as Record<string, unknown>;
+    valuation.observation = { ...(valuation.observation as Record<string, unknown>), asOf: { iso: 'now' } };
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a stale observation whose ltp is not a number', () => {
+    const env = validEnvelope();
+    const row = (env.view as Record<string, unknown>).rows as Record<string, unknown>[];
+    const valuation = row[0]!.valuation as Record<string, unknown>;
+    valuation.staleObservation = { asOf: '2026-11-22T09:30:00Z', ltp: '137.25' };
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a capture block whose portfolioId is an object (rendered directly)', () => {
+    const env = validEnvelope();
+    ((env.view as Record<string, unknown>).capture as Record<string, unknown>).portfolioId = { id: 'PF-1' };
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a boolean where a request count belongs', () => {
+    // `identitiesAttempted` etc. are counts; a boolean would render as "true" beside an
+    // honest-counter label. The two transport flags are the only booleans in the block.
+    const env = validEnvelope();
+    (env.read as Record<string, unknown>).identitiesAttempted = true;
+    expect(() => parse(env)).toThrow();
+  });
+
+  it('rejects a number where a boolean read flag belongs (transportConfigured must be boolean)', () => {
+    const env = validEnvelope();
+    (env.read as Record<string, unknown>).transportConfigured = 1;
+    expect(() => parse(env)).toThrow();
+  });
 });

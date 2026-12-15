@@ -142,6 +142,38 @@ describe('W-30 incident — the page does not blank out on a valued row', () => 
     expect(screen.queryByText(/read error:/)).toBeNull();
   });
 
+  it('renders the unavailable state for a payload whose symbol is an object', async () => {
+    // React rejects object children ("Objects are not valid as a React child"). The parser
+    // must refuse the payload first so the panel shows a visible error, never a crash.
+    const broken = row({ symbol: { ticker: 'AGI' } });
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [broken] } })));
+    await valueAndWait();
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('valuation-error')).toBeInTheDocument();
+  });
+
+  it('renders the unavailable state for a payload whose observation asOf is an object', async () => {
+    const broken = row();
+    const valuation = broken.valuation as Record<string, unknown>;
+    valuation.observation = {
+      ...(valuation.observation as Record<string, unknown>),
+      asOf: { iso: '2026-11-23T09:30:00Z' },
+    };
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [broken] } })));
+    await valueAndWait();
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('valuation-error')).toBeInTheDocument();
+  });
+
+  it('renders the unavailable state for a payload whose capture portfolioId is an object', async () => {
+    const env = envelope();
+    ((env.view as Record<string, unknown>).capture as Record<string, unknown>).portfolioId = { id: 'PF-1' };
+    fetchMock.mockResolvedValueOnce(jsonOk(env));
+    await valueAndWait();
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('valuation-error')).toBeInTheDocument();
+  });
+
   it('renders the unavailable state for a row whose weights block omits storedPct', async () => {
     // Reviewer's reproduced payload: `weights.storedPct` missing reached the panel's weight
     // cell, which calls `.toFixed` on it — a blank page. The parser refuses it first, so the
