@@ -69,3 +69,7 @@ No defect was established at the reviewed revisions, so the conditional fix foll
 ## 5. Explicit non-actions
 
 No valuation repeat; no quote, provider-history, or raw-capture request; no trading; no holdings modification; no configuration change; no restart; no install; no cache clearing; no stored-value manipulation; no relaxation of freshness/identity rules; no automatic retries enabled; no code changes; no commit, merge, or deployment; no vendor or exchange contact. `RISK_TIME` untouched.
+
+## 6. Later clarification (recorded 2026-12-15)
+
+The stored figure referenced in §1 was **test data**, and the intended resolution was subsequently confirmed. This addendum records that clarification for completeness only: the investigation above is **not reopened**, its `INCONCLUSIVE` classification and its findings stand as written, and no valuation, quote, provider-history, or capture request was made in connection with this clarification. The matter remains **parked**.

@@ -236,14 +236,20 @@ class PdfLayout {
     this.y = value;
   }
 
-  text(x: number, baselineFromTop: number, raw: string, style: TextStyle): void {
+  /**
+   * Draws one text run. `baseline` is in PDF user space (origin bottom-left, y up) —
+   * the SAME space the cursor `this.y` lives in. The cursor starts at the top margin
+   * (`PAGE_HEIGHT - MARGIN_TOP`) and counts down as content flows, so callers pass
+   * `this.y`-relative baselines directly; flipping here again would mirror the page
+   * (title at the bottom, later fields above earlier ones).
+   */
+  text(x: number, baseline: number, raw: string, style: TextStyle): void {
     const bytes = winAnsiBytes(raw);
     if (bytes.length === 0) return;
     const font = style.bold === true ? FONT_BOLD : FONT_REGULAR;
     const gray = style.gray ?? 0;
-    const y = PAGE_HEIGHT - baselineFromTop;
     this.current.push(
-      `${gray === 0 ? '' : `${gray} g `}BT /${font} ${style.size.toFixed(2)} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${escapePdfString(String.fromCharCode(...bytes))}) Tj ET${gray === 0 ? '' : ' 0 g'}`,
+      `${gray === 0 ? '' : `${gray} g `}BT /${font} ${style.size.toFixed(2)} Tf ${x.toFixed(2)} ${baseline.toFixed(2)} Td (${escapePdfString(String.fromCharCode(...bytes))}) Tj ET${gray === 0 ? '' : ' 0 g'}`,
     );
   }
 
@@ -264,7 +270,7 @@ class PdfLayout {
 
   rule(): void {
     this.ensure(6);
-    const y = PAGE_HEIGHT - (this.y - 3);
+    const y = this.y - 3;
     this.current.push(`0.78 G 0.75 w ${MARGIN_X.toFixed(2)} ${y.toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${y.toFixed(2)} l S 0 G`);
     this.y -= 7;
   }
@@ -285,8 +291,8 @@ class PdfLayout {
     const height = lines.length * leading + 12;
     this.ensure(height + 6);
     const top = this.y;
-    const boxTop = PAGE_HEIGHT - top;
-    this.current.push(`0.94 g ${MARGIN_X.toFixed(2)} ${(boxTop - height).toFixed(2)} ${CONTENT_WIDTH.toFixed(2)} ${height.toFixed(2)} re f 0 g`);
+    // Bottom-up box: its lower edge sits `height` below the cursor's top edge.
+    this.current.push(`0.94 g ${MARGIN_X.toFixed(2)} ${(top - height).toFixed(2)} ${CONTENT_WIDTH.toFixed(2)} ${height.toFixed(2)} re f 0 g`);
     let baseline = top - 10;
     for (const line of lines) {
       this.text(MARGIN_X + 8, baseline, line, style);
@@ -307,8 +313,7 @@ class PdfLayout {
     const headerHeight = 20;
 
     const drawHeader = (): void => {
-      const boxTop = PAGE_HEIGHT - this.y;
-      this.current.push(`0.90 g ${MARGIN_X.toFixed(2)} ${(boxTop - 16).toFixed(2)} ${CONTENT_WIDTH.toFixed(2)} 16 re f 0 g`);
+      this.current.push(`0.90 g ${MARGIN_X.toFixed(2)} ${(this.y - 16).toFixed(2)} ${CONTENT_WIDTH.toFixed(2)} 16 re f 0 g`);
       this.text(MARGIN_X + 6, this.y - 11.5, title, { size: 9, bold: true });
       this.y -= 17;
     };
@@ -326,15 +331,17 @@ class PdfLayout {
         this.startPage();
         drawHeader(); // repeated table header after the break
       }
-      let baseline = this.y - 4;
+      // Bottom-up: the first line's baseline sits below the row's top edge and each
+      // wrapped line goes DOWN (smaller y), never up.
+      const firstBaseline = this.y - 4 - size;
       labelLines.forEach((line, index) => {
-        this.text(MARGIN_X + 6, baseline + size - 1 + index * leading, line, { size, bold: true, gray: 0.25 });
+        this.text(MARGIN_X + 6, firstBaseline - index * leading, line, { size, bold: true, gray: 0.25 });
       });
       valueLines.forEach((line, index) => {
-        this.text(MARGIN_X + labelWidth, baseline + size - 1 + index * leading, line, { size });
+        this.text(MARGIN_X + labelWidth, firstBaseline - index * leading, line, { size });
       });
       this.y -= rowHeight;
-      const rowBottom = PAGE_HEIGHT - this.y;
+      const rowBottom = this.y;
       this.current.push(`0.88 G 0.4 w ${MARGIN_X.toFixed(2)} ${rowBottom.toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${rowBottom.toFixed(2)} l S 0 G`);
     }
     this.y -= 8;
@@ -360,8 +367,14 @@ class PdfLayout {
       // Layout guard only: a cell may never grow past one row's worth of lines (12 ×
       // 8.6pt + pad ≈ 109pt, far below the page body), so a pathological string cannot
       // loop page breaks. Real cells — including quote + read-error reasons — fit well
-      // inside this bound; the workbook carries the full untruncated text regardless.
-      return out.slice(0, 12);
+      // inside this bound. The cut is never silent: an explicit marker points at the
+      // workbook, which always carries the full untruncated text.
+      if (out.length > 12) {
+        const kept = out.slice(0, 12);
+        kept.push(...wrapText('… cut here — the Excel export carries the full text', size, max, false));
+        return kept;
+      }
+      return out;
     };
 
     const drawTableHeader = (): void => {
@@ -369,8 +382,7 @@ class PdfLayout {
       const headerLines = Math.max(...headerLineSets.map((set) => set.length), 1);
       const height = headerLines * leading + cellPadY * 2;
       if (this.remaining() < height + 24) this.startPage();
-      const boxTop = PAGE_HEIGHT - this.y;
-      this.current.push(`0.87 g ${MARGIN_X.toFixed(2)} ${(boxTop - height).toFixed(2)} ${CONTENT_WIDTH.toFixed(2)} ${height.toFixed(2)} re f 0 g`);
+      this.current.push(`0.87 g ${MARGIN_X.toFixed(2)} ${(this.y - height).toFixed(2)} ${CONTENT_WIDTH.toFixed(2)} ${height.toFixed(2)} re f 0 g`);
       let x = MARGIN_X;
       headerLineSets.forEach((lines, columnIndex) => {
         const column = columns[columnIndex];
@@ -381,11 +393,11 @@ class PdfLayout {
         x += column.width;
       });
       this.y -= height;
-      // Column separators.
+      // Column separators, spanning the header band just drawn (bottom edge → top edge).
       x = MARGIN_X;
       for (const column of columns) {
         x += column.width;
-        const rowBottom = PAGE_HEIGHT - this.y;
+        const rowBottom = this.y;
         this.current.push(`0.8 G 0.4 w ${x.toFixed(2)} ${rowBottom.toFixed(2)} m ${x.toFixed(2)} ${(rowBottom + height).toFixed(2)} l S 0 G`);
       }
     };
@@ -413,7 +425,7 @@ class PdfLayout {
         x += column.width;
       });
       this.y -= rowHeight;
-      const rowBottomY = PAGE_HEIGHT - this.y;
+      const rowBottomY = this.y;
       this.current.push(`0.9 G 0.35 w ${MARGIN_X.toFixed(2)} ${rowBottomY.toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${rowBottomY.toFixed(2)} l S 0 G`);
     }
     this.y -= 8;
@@ -439,7 +451,7 @@ class PdfLayout {
       const pageNo = index + 1;
       const footerY = FOOTER_Y;
       ops.push(
-        `0.85 G 0.5 w ${MARGIN_X.toFixed(2)} ${(PAGE_HEIGHT - footerY + 12).toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${(PAGE_HEIGHT - footerY + 12).toFixed(2)} l S 0 G`,
+        `0.85 G 0.5 w ${MARGIN_X.toFixed(2)} ${(footerY + 12).toFixed(2)} m ${(PAGE_WIDTH - MARGIN_X).toFixed(2)} ${(footerY + 12).toFixed(2)} l S 0 G`,
         `0.45 g BT /${FONT_REGULAR} 7 Tf ${MARGIN_X.toFixed(2)} ${footerY.toFixed(2)} Td (${encodeLiteral(this.footerLeft)}) Tj ET 0 g`,
         `0.45 g BT /${FONT_REGULAR} 7 Tf ${((PAGE_WIDTH - MARGIN_X) / 2).toFixed(2)} ${footerY.toFixed(2)} Td (${encodeLiteral(`Page ${String(pageNo)} of ${String(total)}`)}) Tj ET 0 g`,
       );
@@ -563,25 +575,29 @@ function pdfCreationDate(isoTimestamp: string): string {
 /* ------------------------------------------------------------------ report document */
 
 function positionColumns(): readonly PositionColumn[] {
+  // Every column the workbook carries for the response rows, at page width: the sum of
+  // these widths must stay ≤ CONTENT_WIDTH (777.89pt) so no column runs off the page.
   return [
-    { header: '#', width: 18, lines: (p) => [String(p.ordinal)] },
-    { header: 'Symbol', width: 62, lines: (p) => [p.symbolText] },
-    { header: 'Qty', width: 32, lines: (p) => [String(p.quantity)] },
+    { header: '#', width: 16, lines: (p) => [String(p.ordinal)] },
+    { header: 'Symbol', width: 54, lines: (p) => [p.symbolText] },
+    { header: 'Qty', width: 27, lines: (p) => [String(p.quantity)] },
+    { header: 'Valuation status', width: 70, lines: (p) => [p.statusText] },
     {
       header: 'Identity / venue',
-      width: 118,
+      width: 92,
       lines: (p) => [p.securityIdText, `${p.companyIdText} · ${p.segmentText}`, p.exchangeSourceText],
     },
-    { header: 'Observed unit price', width: 58, lines: (p) => [p.ltpText] },
+    { header: 'Observed unit price', width: 54, lines: (p) => [p.ltpText] },
     { header: 'Observed value', width: 64, lines: (p) => [p.observedValueText] },
     {
       header: 'Observed as of · freshness · source',
-      width: 98,
+      width: 90,
       lines: (p) => [p.observedAsOfText, `${p.freshnessText} · ${p.sourceClassificationText}`, `received ${p.receivedAtText}`],
     },
+    { header: 'Prior observation (not counted)', width: 84, lines: (p) => [p.priorObservationText] },
     {
       header: 'Execution / quote / reason',
-      width: 104,
+      width: 96,
       lines: (p) => [
         p.executionText,
         p.readErrorText === 'none' ? p.quoteText : `${p.quoteText} · read: ${p.readErrorText}`,
@@ -589,12 +605,12 @@ function positionColumns(): readonly PositionColumn[] {
     },
     {
       header: 'Stored value / unit (stored)',
-      width: 66,
+      width: 60,
       lines: (p) => [money2(p.storedValue), `unit ${money2(p.storedUnitPrice)}`],
     },
     {
       header: 'Weight (of valued) · stored',
-      width: 78,
+      width: 70,
       lines: (p) => [p.observedShareText, `stored ${p.storedWeightPct.toFixed(2)}%`],
     },
   ];

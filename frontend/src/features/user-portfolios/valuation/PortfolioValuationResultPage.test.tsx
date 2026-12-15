@@ -21,7 +21,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { StrictMode } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { PortfolioValuationResultPage, triggerBrowserDownload } from './PortfolioValuationResultPage';
 import {
   publishValuationResult,
@@ -124,6 +124,52 @@ describe('valuation result page — availability', () => {
     expect(screen.getAllByTestId('valuation-result')).toHaveLength(1);
     expect(anyFetchCalls()).toBe(0);
   });
+
+  it('withholds the previous result the moment the SAME mounted page is routed to another portfolio', async () => {
+    holdDefaultResult(); // held for PF-FICTIONAL-1
+
+    // Two controls so the route param changes WITHOUT remounting the result page —
+    // React Router reuses the element for the same route pattern.
+    function RouteSwitch(): JSX.Element {
+      const navigate = useNavigate();
+      return (
+        <>
+          <button data-testid="route-to-other" onClick={() => navigate('/user-portfolios/PF-OTHER/valuation')}>
+            other
+          </button>
+          <button data-testid="route-back" onClick={() => navigate('/user-portfolios/PF-FICTIONAL-1/valuation')}>
+            back
+          </button>
+        </>
+      );
+    }
+    render(
+      <MemoryRouter initialEntries={['/user-portfolios/PF-FICTIONAL-1/valuation']}>
+        <RouteSwitch />
+        <Routes>
+          <Route path="/user-portfolios/:portfolioId/valuation" element={<PortfolioValuationResultPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByTestId('download-pdf')).toBeInTheDocument();
+
+    // Same component instance, new portfolio param: the old payload must be withheld on
+    // the very render that sees the new id — not displayed, not downloadable.
+    await userEvent.click(screen.getByTestId('route-to-other'));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.queryByTestId('download-pdf')).toBeNull();
+    expect(screen.queryByTestId('download-xlsx')).toBeNull();
+    expect(await screen.findByTestId('valuation-result-unavailable')).toBeInTheDocument();
+    expect(anyFetchCalls()).toBe(0);
+
+    // Take-once: navigating back never resurrects the consumed result either.
+    await userEvent.click(screen.getByTestId('route-back'));
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(await screen.findByTestId('valuation-result-unavailable')).toBeInTheDocument();
+    expect(anyFetchCalls()).toBe(0);
+  });
 });
 
 describe('valuation result page — content', () => {
@@ -149,6 +195,11 @@ describe('valuation result page — content', () => {
     expect(screen.getByTestId('pos-symbol-40')).toHaveTextContent('STALEONLY');
     expect(screen.getByTestId('pos-symbol-64')).toHaveTextContent('UNRESOLVED');
     expect(screen.getByTestId('pos-symbol-0')).toHaveTextContent('FICT000');
+    // The valuation status renders for every row (labelled, or the raw code for
+    // statuses outside the panel's label dictionary — never silently dropped).
+    expect(screen.getByTestId('pos-status-0')).toHaveTextContent('Valued');
+    expect(screen.getByTestId('pos-status-40')).toHaveTextContent('Stale — not valued');
+    expect(screen.getByTestId('pos-status-64')).toHaveTextContent('Identity unresolved — not valued');
     // Warnings and limitations are on screen.
     expect(screen.getByTestId('valuation-warnings')).toHaveTextContent('NOT_ATTEMPTED_WITH_KNOWLEDGE');
     expect(screen.getByTestId('valuation-limitations')).toHaveTextContent(/not a live price/i);

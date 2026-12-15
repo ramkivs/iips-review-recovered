@@ -190,6 +190,13 @@ describe('valuation XLSX export', () => {
     expect(positions).toMatch(/<c r="B2" t="inlineStr">/);
   });
 
+  it('carries a pathologically long cell in full — the workbook never cuts text', () => {
+    const longSymbol = 'L'.repeat(300);
+    const response = valuationResponseFixture({ rows: [valuationRowFixture({ symbol: longSymbol })] });
+    const positions = sheetXml(readStoredZip(buildValuationXlsx(response, 'Long Symbol')), 2);
+    expect(positions).toContain(longSymbol);
+  });
+
   it('marks mixed currencies and rate-limit stop rows with their server reasons', () => {
     const mixed = readStoredZip(buildValuationXlsx(mixedCurrencyValuationFixture(), 'Mixed'));
     expect(decodeXml(sheetXml(mixed, 1))).toContain('mixed currencies');

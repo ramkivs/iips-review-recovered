@@ -78,6 +78,13 @@ const POSITION_COLUMNS: readonly Column<ReportPosition>[] = [
   },
   { key: 'quantity', header: 'Quantity', render: (position) => String(position.quantity) },
   {
+    key: 'status',
+    header: 'Valuation status',
+    render: (position) => (
+      <span data-testid={`pos-status-${String(position.ordinal)}`}>{position.statusText}</span>
+    ),
+  },
+  {
     key: 'identity',
     header: 'Identity / venue',
     render: (position) => (
@@ -183,6 +190,16 @@ export function PortfolioValuationResultPage(): JSX.Element {
     setPayload(taken);
     setPhase('ready');
   }, [portfolioId]);
+
+  // Route changed to a DIFFERENT portfolio while this component stayed mounted: withhold
+  // the old result synchronously (render-time adjustment — the very render that sees the
+  // new param already shows unavailable, never the previous portfolio's payload) and drop
+  // it for good. The take-once ref stays set, so the old result can never reappear for
+  // either route — back navigation finds nothing, exactly like a remount.
+  if (payload !== null && (portfolioId === undefined || payload.portfolioId !== portfolioId)) {
+    setPayload(null);
+    setPhase('absent');
+  }
 
   if (phase === 'checking') {
     return <section aria-label="Portfolio valuation result" />;

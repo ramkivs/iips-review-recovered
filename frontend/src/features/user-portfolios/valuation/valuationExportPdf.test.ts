@@ -17,6 +17,7 @@ import {
   rateLimitStoppedValuationFixture,
   sixtyFiveRowValuationFixture,
   valuationResponseFixture,
+  valuationRowFixture,
 } from './valuationFixtures';
 
 function latin1(bytes: Uint8Array): string {
@@ -36,11 +37,7 @@ function extractContentText(bytes: Uint8Array): string {
   for (const stream of streams) {
     for (const match of stream.matchAll(/\((?:\\.|[^\\()])*\)\s*Tj/g)) {
       const literal = match[0].replace(/^\(/, '').replace(/\)\s*Tj$/, '');
-      shown.push(
-        literal
-          .replace(/\\([0-7]{3})/g, (_all, octal: string) => String.fromCharCode(parseInt(octal, 8)))
-          .replace(/\\(.)/g, '$1'),
-      );
+      shown.push(decodePdfText(literal));
     }
   }
   return shown.join('\n');
@@ -58,6 +55,43 @@ function pageCount(bytes: Uint8Array): number {
  */
 function squash(text: string): string {
   return text.replace(/\s+/g, '');
+}
+
+interface PdfTextOp {
+  readonly x: number;
+  readonly y: number;
+  readonly text: string;
+}
+
+/** Windows-1252 high bytes the PDF writer can emit (em dash, ellipsis, bullets, …). */
+const CP1252_HIGH: Readonly<Record<number, string>> = {
+  0x80: '€', 0x82: '‚', 0x83: 'ƒ', 0x84: '„', 0x85: '…',
+  0x86: '†', 0x87: '‡', 0x88: 'ˆ', 0x89: '‰', 0x8a: 'Š',
+  0x8b: '‹', 0x8c: 'Œ', 0x8e: 'Ž', 0x91: '‘', 0x92: '’',
+  0x93: '“', 0x94: '”', 0x95: '•', 0x96: '–', 0x97: '—',
+  0x98: '˜', 0x99: '™', 0x9a: 'š', 0x9b: '›', 0x9c: 'œ',
+  0x9e: 'ž', 0x9f: 'Ÿ',
+}
+
+/** Unescapes a PDF string literal and maps its WinAnsi bytes back to Unicode. */
+function decodePdfText(literal: string): string {
+  return literal
+    .replace(/\\([0-7]{3})/g, (_all, octal: string) => String.fromCharCode(parseInt(octal, 8)))
+    .replace(/\\(.)/g, '$1')
+    .replace(/[\u0080-\u009f]/g, (ch) => CP1252_HIGH[ch.charCodeAt(0)] ?? ch);
+}
+
+/** Extracts every positioned text run (`x y Td (…) Tj`) per page's content stream. */
+function pageTextOps(bytes: Uint8Array): PdfTextOp[][] {
+  const raw = latin1(bytes);
+  const streams = [...raw.matchAll(/stream\n([\s\S]*?)\nendstream/g)].map((match) => match[1] ?? '');
+  return streams.map((stream) =>
+    [...stream.matchAll(/([\d.]+) ([\d.]+) Td \(((?:\\.|[^\\()])*)\) Tj/g)].map((match) => ({
+      x: Number(match[1]),
+      y: Number(match[2]),
+      text: decodePdfText(match[3] ?? ''),
+    })),
+  );
 }
 
 describe('valuation PDF export', () => {
@@ -101,7 +135,9 @@ describe('valuation PDF export', () => {
 
   it('contains every row of the response — no holding is cut off', () => {
     const response = sixtyFiveRowValuationFixture();
-    const text = extractContentText(buildValuationPdf(response, 'Sixty Five Fictional'));
+    // Squashed: long tokens (e.g. an all-caps symbol at the column width) hard-wrap
+    // across two text runs, which is layout, not missing content.
+    const text = squash(extractContentText(buildValuationPdf(response, 'Sixty Five Fictional')));
     for (const row of response.view.rows) {
       expect(text, `missing symbol for ordinal ${String(row.ordinal)}`).toContain(row.symbol ?? '');
     }
@@ -168,5 +204,73 @@ describe('valuation PDF export', () => {
     const a = buildValuationPdf(response, 'Deterministic');
     const b = buildValuationPdf(response, 'Deterministic');
     expect(Array.from(a)).toEqual(Array.from(b));
+  });
+
+  it('renders top-down: title at the top, landmarks in reading order, footer at the bottom', () => {
+    const pages = pageTextOps(buildValuationPdf(valuationResponseFixture(), 'Fictional Portfolio'));
+    expect(pages.length).toBeGreaterThanOrEqual(1);
+    const first = pages[0] ?? [];
+    expect(first.length).toBeGreaterThan(10);
+
+    // The title is the first run and sits at the TOP of the page (high y in PDF space).
+    expect(first[0]?.text).toContain('Portfolio valuation snapshot');
+    expect(first[0]?.y).toBeGreaterThan(500);
+
+    // Every page begins near the top and ends with its own footer near the bottom —
+    // a mirrored layout would put the title low or a footer high.
+    pages.forEach((ops, index) => {
+      expect(ops[0]?.y, `page ${String(index + 1)} starts at top`).toBeGreaterThan(400);
+      const last = ops[ops.length - 1];
+      expect(last?.text, `page ${String(index + 1)} footer text`).toContain(
+        `Page ${String(index + 1)} of ${String(pages.length)}`,
+      );
+      expect(last?.y, `page ${String(index + 1)} footer at bottom`).toBeLessThan(40);
+    });
+
+    // Landmarks descend in reading order: title → name → identity → section → field.
+    const yOf = (needle: string): number | undefined => first.find((op) => op.text.includes(needle))?.y;
+    const title = yOf('Portfolio valuation snapshot');
+    const name = yOf('Fictional Portfolio');
+    const identity = yOf('Portfolio PF-FICTIONAL-1');
+    const section = yOf('Snapshot identity');
+    const field = yOf('Portfolio name');
+    if (
+      title === undefined ||
+      name === undefined ||
+      identity === undefined ||
+      section === undefined ||
+      field === undefined
+    ) {
+      throw new Error('expected layout landmark missing from page 1');
+    }
+    expect(name).toBeLessThan(title);
+    expect(identity).toBeLessThan(name);
+    expect(section).toBeLessThan(identity);
+    expect(field).toBeLessThan(section);
+
+    // All text stays inside the horizontal page margins (columns fit the page width).
+    for (const ops of pages) {
+      for (const op of ops) {
+        expect(op.x).toBeGreaterThanOrEqual(32);
+        expect(op.x).toBeLessThanOrEqual(810);
+      }
+    }
+  });
+
+  it('carries the valuation status and prior-observation detail for every row, like the workbook', () => {
+    const text = squash(extractContentText(buildValuationPdf(sixtyFiveRowValuationFixture(), 'Sixty Five Fictional')));
+    expect(text).toContain(squash('Valuation status')); // column header
+    expect(text).toContain(squash('Identity unresolved — not valued')); // unresolved row's status, as labelled
+    expect(text).toContain(squash('Stale — not valued')); // labelled stale row
+    expect(text).toContain(squash('prior only, not counted')); // stale prior observation, marked not counted
+    expect(text).toContain('99.50'); // the prior per-unit price itself
+  });
+
+  it('marks — never silently drops — a cell that exceeds the layout guard', () => {
+    const longSymbol = 'L'.repeat(300);
+    const response = valuationResponseFixture({ rows: [valuationRowFixture({ symbol: longSymbol })] });
+    const text = squash(extractContentText(buildValuationPdf(response, 'Long Symbol')));
+    // The cut is explicit and points at the workbook, which carries the full text.
+    expect(text).toContain(squash('cut here — the Excel export carries the full text'));
   });
 });
