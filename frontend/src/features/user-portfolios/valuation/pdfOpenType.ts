@@ -274,11 +274,13 @@ function parseLayoutTable(font: OpenTypeFont, tag: 'GSUB' | 'GPOS'): LayoutTable
     const defaultLangSysOff = r.u16(scriptOff);
     const langSysCount = r.u16(scriptOff + 2);
     const parseLangSys = (off: number): LangSys => {
-      const req = r.u16(off);
-      const count = r.u16(off + 2);
+      // LangSys: lookupOrder(2, reserved), requiredFeatureIndex(2),
+      // featureIndexCount(2), featureIndices[featureIndexCount](2 each)
+      const req = r.u16(off + 2);
+      const count = r.u16(off + 4);
       const indices: number[] = [];
       if (req !== 0xffff) indices.push(req);
-      for (let j = 0; j < count; j += 1) indices.push(r.u16(off + 4 + 2 * j));
+      for (let j = 0; j < count; j += 1) indices.push(r.u16(off + 6 + 2 * j));
       return { featureIndices: indices };
     };
     if (defaultLangSysOff !== 0) scripts.set(`${name}::default`, parseLangSys(scriptOff + defaultLangSysOff));

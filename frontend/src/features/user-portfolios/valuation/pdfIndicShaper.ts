@@ -782,6 +782,7 @@ interface ReorderState {
   script: string;
   masks: Record<string, number>;
   rphfWould: (glyphs: number[]) => boolean;
+  prefWould: (glyphs: number[]) => boolean;
   viramaGid: number;
 }
 
@@ -813,9 +814,9 @@ function initialReorderConsonant(glyphs: IndicGlyph[], start: number, end: numbe
       ((st.cfg.rephMode === 'IMPLICIT' && !isJoiner(info[start + 2])) ||
         (st.cfg.rephMode === 'EXPLICIT' && info[start + 2].cat === Cat.ZWJ))
     ) {
-      const g0 = info[start].cp;
-      const g1 = info[start + 1].cp;
-      const g2 = st.cfg.rephMode === 'EXPLICIT' ? info[start + 2].cp : 0;
+      const g0 = info[start].gid;
+      const g1 = info[start + 1].gid;
+      const g2 = st.cfg.rephMode === 'EXPLICIT' ? info[start + 2].gid : 0;
       if (st.rphfWould([g0, g1]) || (st.cfg.rephMode === 'EXPLICIT' && st.rphfWould([g0, g1, g2]))) {
         limit += 2;
         while (limit < end && isJoiner(info[limit])) limit += 1;
@@ -940,6 +941,17 @@ function initialReorderConsonant(glyphs: IndicGlyph[], start: number, end: numbe
     if (base < end) info[base].mask |= 0;
     const postMask = st.masks.blwf | st.masks.abvf | st.masks.pstf;
     for (let i = base + 1; i < end; i += 1) info[i].mask |= postMask;
+  }
+
+  // Find a Halant,Ra sequence and mark it for pre-base-reordering processing.
+  if (st.masks.pref !== 0 && base + 2 < end) {
+    for (let i = base + 1; i + 1 < end; i += 1) {
+      if (st.prefWould([info[i].gid, info[i + 1].gid])) {
+        info[i].mask |= st.masks.pref;
+        info[i + 1].mask |= st.masks.pref;
+        break;
+      }
+    }
   }
 
   // ZWJ/ZWNJ effects: a ZWNJ disables HALF on preceding consonant run.
@@ -1374,11 +1386,14 @@ export function shapeIndicText(font: OpenTypeFont, script: string, text: string)
   for (const tag of [...GSUB_BASIC, 'init']) masks[tag] = featureMask(tag);
   const rphfWould = (sequence: number[]): boolean =>
     wouldSubstitute(font, gsub, cfg.candidates, 'rphf', sequence, false);
+  const prefWould = (sequence: number[]): boolean =>
+    wouldSubstitute(font, gsub, cfg.candidates, 'pref', sequence, true);
   const st: ReorderState & { viramaGid: number } = {
     cfg,
     script,
     masks,
     rphfWould,
+    prefWould,
     viramaGid,
   };
 
