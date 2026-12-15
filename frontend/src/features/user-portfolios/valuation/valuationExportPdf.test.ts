@@ -9,7 +9,7 @@
  * xref/trailer offsets, which are re-verified byte-by-byte.
  */
 import { describe, expect, it } from 'vitest';
-import { buildValuationPdf } from './valuationExportPdf';
+import { buildValuationPdf, pdfTextWidth } from './valuationExportPdf';
 import {
   allUnvaluedValuationFixture,
   formulaLikeStringsValuationFixture,
@@ -378,6 +378,31 @@ describe('valuation PDF export', () => {
     expect(devanagari).toContain('/BaseFont /NBSDEV+NotoSansDevanagari-Regular');
     const tamil = latin1(buildValuationPdf(valuationResponseFixture(), 'தமிழ் நிதி'));
     expect(tamil).toContain('/BaseFont /NBSTAM+NotoSansTamil-Regular');
+  });
+
+  it('wraps a long or wide portfolio name inside the page — title and footer never overflow', () => {
+    // One unbroken run of wide capitals: at 80 characters it cannot fit a single
+    // line, so the title must break it and the one-line footer must ellipsise it.
+    const wideName = 'W'.repeat(80);
+    const bytes = buildValuationPdf(valuationResponseFixture(), wideName);
+    const ops = pageTextOps(bytes)
+      .flat()
+      .filter((op) => op.text.length > 0);
+    // The name itself is broken across at least two title runs, each inside the column.
+    const titleRuns = ops.filter((op) => /^[W ]+$/.test(op.text) && op.y > 500);
+    expect(titleRuns.length).toBeGreaterThanOrEqual(2);
+    for (const run of titleRuns) {
+      expect(run.x + pdfTextWidth(run.text, 11, true)).toBeLessThanOrEqual(841.89 - 32 + 1);
+    }
+    // The footer-left run (x = margin, y = footer) is ellipsised to its column.
+    const footerLeft = ops.find((op) => op.x === 32 && op.y === 22);
+    expect(footerLeft).toBeDefined();
+    expect(footerLeft?.text.endsWith('…')).toBe(true);
+    expect(pdfTextWidth(footerLeft?.text ?? '', 7, false)).toBeLessThanOrEqual(
+      (841.89 - 32) / 2 - 32 - 12 + 0.01,
+    );
+    // The full name is still present in the title runs (nothing dropped).
+    expect(squash(ops.map((op) => op.text).join('\n'))).toContain('W'.repeat(80));
   });
 
   it('shows returned price precision exactly — observed and stored', () => {

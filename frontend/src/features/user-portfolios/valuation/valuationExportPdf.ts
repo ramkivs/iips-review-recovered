@@ -248,6 +248,19 @@ function unicodeFontResName(fontIndex: number): string {
   return `F9${String(fontIndex)}`;
 }
 
+/** Truncate to `maxWidth` with a trailing ellipsis — never wider, never silent. */
+function fitToWidth(raw: string, style: TextStyle, maxWidth: number): string {
+  if (textWidth(raw, style.size, style.bold === true) <= maxWidth) return raw;
+  const ellipsis = '…';
+  let out = '';
+  for (const ch of raw) {
+    const candidate = out + ch;
+    if (textWidth(candidate + ellipsis, style.size, style.bold === true) > maxWidth) break;
+    out = candidate;
+  }
+  return out === '' ? ellipsis : out + ellipsis;
+}
+
 function wrapText(raw: string, size: number, maxWidth: number, bold: boolean): string[] {
   const source = raw.replace(/[\r\n]+/g, ' ').trim();
   if (source === '') return [''];
@@ -290,6 +303,8 @@ const MARGIN_TOP = 34;
 const MARGIN_BOTTOM = 42;
 const CONTENT_WIDTH = PAGE_WIDTH - MARGIN_X * 2;
 const FOOTER_Y = 22;
+/** Widest footer-left text: from the left margin up to the centred page number. */
+const FOOTER_LEFT_MAX = (PAGE_WIDTH - MARGIN_X) / 2 - MARGIN_X - 12;
 
 const FONT_REGULAR = 'F1';
 const FONT_BOLD = 'F2';
@@ -641,7 +656,9 @@ class PdfLayout {
       );
       // emitText keeps the historic literal form for WinAnsi footers (byte-identical)
       // and switches a Unicode filename stem to the embedded-font path instead of `?`.
-      ops.push(...this.emitText(MARGIN_X, footerY, this.footerLeft, footerStyle));
+      // The footer has one line of room: a long filename stem is ellipsised to the
+      // space left of the centre page-number instead of running off the page.
+      ops.push(...this.emitText(MARGIN_X, footerY, fitToWidth(this.footerLeft, footerStyle, FOOTER_LEFT_MAX), footerStyle));
       ops.push(
         ...this.emitText(
           (PAGE_WIDTH - MARGIN_X) / 2,
@@ -927,6 +944,11 @@ function positionColumns(): readonly PositionColumn[] {
  * Builds the complete PDF bytes for one valuation response, from the same report model
  * the page and the workbook use. Deterministic for identical inputs.
  */
+/** Width in points of a rendered run — exported for layout-bound tests. */
+export function pdfTextWidth(raw: string, size: number, bold: boolean): number {
+  return textWidth(raw, size, bold);
+}
+
 export function buildValuationPdf(response: ValuationResponse, portfolioName: string | null): Uint8Array {
   const model: ValuationReportModel = buildValuationReportModel(response, portfolioName);
   const layout = new PdfLayout(
@@ -939,8 +961,13 @@ export function buildValuationPdf(response: ValuationResponse, portfolioName: st
   // Title block.
   layout.text(MARGIN_X, layout.bottom - 14, 'Portfolio valuation snapshot', { size: 16, bold: true });
   layout.bottom -= 22;
-  layout.text(MARGIN_X, layout.bottom - 10, model.portfolioNameText, { size: 11, bold: true, gray: 0.2 });
-  layout.bottom -= 16;
+  // The portfolio name wraps inside the text column — an 80-character name must
+  // never run past the page edge. A single-line name draws exactly as before.
+  const nameLines = wrapText(model.portfolioNameText, 11, CONTENT_WIDTH, true);
+  nameLines.forEach((line, index) => {
+    layout.text(MARGIN_X, layout.bottom - 10 - index * 14, line, { size: 11, bold: true, gray: 0.2 });
+  });
+  layout.bottom -= 16 + (nameLines.length - 1) * 14;
   layout.text(MARGIN_X, layout.bottom - 9, `Portfolio ${model.portfolioId} · evaluated at ${response.view.evaluatedAt}`, { size: 8.5, gray: 0.35 });
   layout.bottom -= 14;
   layout.banner(

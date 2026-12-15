@@ -261,7 +261,7 @@ describe('valuation XLSX export', () => {
     // Custom number format: 2 familiar decimals, up to 8 more ONLY when present —
     // the cell keeps the raw number and its display never rounds 137.256 to 137.26.
     expect(styles).toContain('numFmtId="164"');
-    expect(styles).toContain('formatCode="#,##0.00########"');
+    expect(styles).toContain('formatCode="#,##0.00##############"');
     expect(styles).toContain('<cellXfs count="5">');
     expect(styles).toContain('numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"');
 

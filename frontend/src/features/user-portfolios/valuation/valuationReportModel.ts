@@ -137,9 +137,12 @@ const PRICE_FORMAT = new Intl.NumberFormat('en-IN', {
 /** A price (per-unit or stored) as display text preserving the returned precision. */
 export function priceText(value: number): string {
   const raw = String(value);
+  // Scientific notation has no '.' to count: formatting 1e-9 would show 0.00,
+  // silently erasing the value — print the exact string instead.
+  if (!Number.isFinite(value) || raw.includes('e') || raw.includes('E')) return raw;
   const dot = raw.indexOf('.');
   const decimals = dot === -1 ? 0 : raw.length - dot - 1;
-  if (!Number.isFinite(value) || decimals > 8) return raw;
+  if (decimals > 8) return raw;
   return PRICE_FORMAT.format(value);
 }
 

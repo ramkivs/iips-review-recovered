@@ -23,6 +23,13 @@ describe('priceText — returned price precision', () => {
     expect(priceText(1.123456789123)).toBe('1.123456789123');
   });
 
+  it('never formats scientific notation to 0.00 — the exact string is shown', () => {
+    expect(priceText(1e-9)).toBe('1e-9');
+    expect(priceText(1.5e-7)).toBe('1.5e-7');
+    expect(priceText(-2.5e-10)).toBe('-2.5e-10');
+    expect(priceText(1e21)).toBe('1e+21');
+  });
+
   it('is stable across repeated calls (deterministic exports)', () => {
     expect(priceText(137.256)).toBe(priceText(137.256));
     expect(priceText(1.123456789)).toBe(priceText(1.123456789));

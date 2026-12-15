@@ -133,7 +133,7 @@ const STYLES_XML =
   // Custom price format: two familiar decimals, then up to eight more ONLY when the
   // returned number carries them — the cell keeps its raw value and its DISPLAY never
   // silently rounds 137.256 to 137.26.
-  '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00########"/></numFmts>' +
+  '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.00##############"/></numFmts>' +
   '<fonts count="2">' +
   '<font><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
   '<font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>' +
