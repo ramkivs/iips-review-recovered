@@ -542,7 +542,12 @@ describe('rendering the containment rules', () => {
           view: {
             ...view,
             consistencyErrors: [
-              { code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', message: 'boundary did not attempt an identity the engine classified' },
+              {
+                code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE',
+                detail: 'the boundary reported this identity was never attempted, but the engine classified it as VALUED',
+                holdingKey: 'r5:sha256(abc):lot0',
+                ordinal: 0,
+              },
             ],
           },
         }),
