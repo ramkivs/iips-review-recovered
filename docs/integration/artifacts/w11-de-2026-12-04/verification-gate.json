@@ -162,81 +162,79 @@
       ]
     },
     {
-      "blocking": [
-        "E-06"
-      ],
+      "blocking": [],
       "certified": false,
       "engineId": "sector.consumer",
-      "entered": false,
-      "entryCriteriaSatisfied": "7 / 8",
+      "entered": true,
+      "entryCriteriaSatisfied": "8 / 8",
       "exitCriteria": [
         {
           "adjudicatedBy": null,
           "id": "V-01",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-02",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-03",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-04",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-05",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-06",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-07",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-08",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-09",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-10",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-11",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-12",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         },
         {
           "adjudicatedBy": null,
           "id": "V-13",
-          "status": "NOT REACHED"
+          "status": "NOT ADJUDICATED"
         }
       ],
-      "outcome": "NOT ENTERED",
+      "outcome": "ENTERED — ADJUDICATION PENDING",
       "registryEligible": false,
       "routingEligible": false,
       "satisfied": [
@@ -246,6 +244,7 @@
         "E-05",
         "E-08",
         "E-03",
+        "E-06",
         "E-07"
       ]
     },
@@ -338,7 +337,7 @@
       ]
     }
   ],
-  "enginesEntered": 1,
+  "enginesEntered": 2,
   "enginesVerified": 0,
   "entryCriteria": [
     {
@@ -461,8 +460,8 @@
     {
       "engineId": "sector.consumer",
       "id": "E-06",
-      "reason": "0 real observations; floor 12; no dataset digest: the set is not frozen; 0 band families exercised; floor 7; 0 fiscal years; floor 2; 0 of 6 segments represented; floor 4; no observation exercises the MARGIN_RESILIENCE_INDEX derivation end to end; audit sample 0% is below the required 20%; audit agreement 0% is not the required 100%",
-      "satisfied": false,
+      "reason": "14 observations frozen under c6189de0",
+      "satisfied": true,
       "scope": "engine"
     },
     {

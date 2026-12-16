@@ -1,0 +1,36 @@
+{
+  "schema": "consumer-e06-freeze-prewrite/1",
+  "status": "BLOCKED",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "gateStatus": "NOT_ENTERED",
+  "writeRequested": true,
+  "canFreeze": false,
+  "frozen": false,
+  "determinationId": "CONSUMER-E06-ADM-2026-12-16",
+  "frozenDatasetPath": null,
+  "frozenDatasetSha256": null,
+  "blockers": [
+    {
+      "code": "SOURCE_DISSEMINATION_NOT_VERIFIED",
+      "annualReportsWithoutDatedEmbeddedCover": [
+        "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "sector.consumer:DABUR:2025-03-31",
+        "sector.consumer:DABUR:2026-03-31",
+        "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "sector.consumer:BRITANNIA:2025-03-31",
+        "sector.consumer:BRITANNIA:2026-03-31",
+        "sector.consumer:MARICO:2026-03-31",
+        "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+      ],
+      "detail": "Three exact annual-report PDFs have issuer-dated submission letters embedded; 11 do not yet have verified exact-PDF dissemination in this check. The three letters are not independent exchange receipt timestamps. Availability of supplemental and historical sources must also be established where used; HUL FY25 has a separate price-date boundary."
+    },
+    {
+      "code": "CONSUMER_FREEZE_WRITER_NOT_IMPLEMENTED",
+      "detail": "The existing entry point is a pre-write guard, not a functional freeze/state writer."
+    }
+  ],
+  "detail": "Pre-write guard only: no successful writer path or shared-state update is implemented."
+}

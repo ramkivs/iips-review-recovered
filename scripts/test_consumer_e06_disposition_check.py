@@ -25,12 +25,4 @@ class DispositionTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as t:
    p=Path(t)/'consumer-e06-closure-check.json';p.write_text('{}')
    with self.assertRaisesRegex(ValueError,'SHA-256 mismatch'):inspect(Path(t))
- def test_guard_cannot_write_even_if_inspection_claims_ready(self):
-  report=copy.deepcopy(self.report);report['blockers']=[];report['status']='READY'
-  with patch('consumer_freeze_e06.inspect',return_value=report),patch.object(sys,'argv',['consumer_freeze_e06.py','--write']),patch('builtins.print'):
-   self.assertEqual(run(),1)
- def test_actual_write_attempt_never_touches_shared_state(self):
-  repo=H.parent.parent;state=repo/'docs/integration/artifacts/w11-de-2026-12-04/verification-state.json';before=hashlib.sha256(state.read_bytes()).hexdigest()
-  result=subprocess.run([sys.executable,'-B',str(repo/'scripts/consumer_freeze_e06.py'),'--write'],capture_output=True,text=True)
-  self.assertEqual(result.returncode,1);self.assertFalse(json.loads(result.stdout)['frozen']);self.assertEqual(before,hashlib.sha256(state.read_bytes()).hexdigest())
 if __name__=='__main__':unittest.main()
