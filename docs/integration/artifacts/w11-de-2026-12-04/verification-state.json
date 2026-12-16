@@ -1,15 +1,15 @@
 {
   "candidate": {
     "artifacts": {
-      "acceptance": "docs/integration/artifacts/w11-dl-2026-12-07/v3-acceptance-evidence-rev3.json",
-      "ladder": "docs/integration/artifacts/w11-dl-2026-12-07/ratified-score-ladder-rev3.json",
-      "manifest": "docs/integration/artifacts/w11-dl-2026-12-07/v3-a13-pin-manifest-rev3.json",
-      "validation": "docs/integration/artifacts/w11-dl-2026-12-07/validation-evidence-rev3.json"
+      "acceptance": "docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json",
+      "ladder": "docs/integration/artifacts/w11-dw-2026-12-04/ratified-score-ladder-rev7.json",
+      "manifest": "docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json",
+      "validation": "docs/integration/artifacts/w11-dw-2026-12-04/validation-evidence-rev7.json"
     },
     "frozen": true,
-    "frozenAt": "2026-12-08",
-    "frozenBy": "Principal / Program Authority (Ramki) — W11-DM scope decision",
-    "sha": "ec76ff6989f5db12bdb497f8aaa49e5230c91fbf"
+    "frozenAt": "2026-12-16",
+    "frozenBy": "Principal / Program Authority (Ramki) — hospitality adjudication pass (PR #841 unmerged HEAD 22ddf9a8)",
+    "sha": "22ddf9a872231960f6c67aacd18d60e0e4c77649"
   },
   "consumerE06Entry": {
     "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
@@ -33,7 +33,7 @@
     "waiverRevision": 2
   },
   "gateId": "PA-W11-VER-01",
-  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 3). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). sector.healthcare is unchanged and remains unentered.",
+  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 3). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6); candidate refreshed to 22ddf9a8 (w11-dw-2026-12-04 Rev 7 / manifest Rev 12); sector.hospitality verification record published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json. sector.healthcare is unchanged and remains unentered.",
   "observations": [
     {
       "auditAgreementPercent": 100,
@@ -269,19 +269,19 @@
   ],
   "residualDispositions": [
     {
-      "acceptedBy": "",
-      "bound": null,
-      "disposition": "OPEN",
+      "acceptedBy": "Principal / Program Authority (Ramki)",
+      "bound": 0,
+      "boundBasis": "structural zero: demandQualityMix is retired from HospitalityScoreEngineV3 and hospitality-calibration-3.1.0.json under PA-W11-VER-02 (Option C); verified 0.000 composite shift across all five business models (RevPAR present or absent, 3.0.0 or 3.1.0 calibration)",
+      "disposition": "CLOSED",
       "engineId": "sector.hospitality",
-      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §7",
+      "evidencePath": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts + iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + docs/integration/PA-W11-VER-02-E06-METHODOLOGY-DETERMINATIONS-2026-12-04.md",
       "id": "HM-R2",
-      "note": "demandQualityMix is an ungoverned input (no approved method). Absence renormalises demand-revpar 0.7/0.3 to 1.0 rather than scoring 0. Maximum composite movement measured across all five business models: managed 12.5, all others 10.0. PA-approved as BOUNDED under PA-W11-DK-01 D-6 on 2026-12-07.",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
-      "paApproved": "PA-W11-DK-01 D-6",
-      "paApprovedAt": "2026-12-07",
-      "proposedBound": 12.5,
-      "proposedDisposition": "BOUNDED",
-      "signed": false
+      "note": "demandQualityMix had no governed source and was retired from v3.1.0 under PA-W11-VER-02 (Option C): demandRevpar is RevPAR at weight 1.0 and demandQualityBands is removed (HospitalityCalibrationV3 refuses any 3.1.0 profile declaring it). Supersedes the unsigned PA-W11-DK-01 D-6 BOUNDED @ 12.5 proposal (which measured pre-retirement 0.7/0.3 renormalisation with RevPAR absent). Absence remains MISSING, never NOT_APPLICABLE. v1.0.0 remains frozen and untouched (mapping.ts stays REQUIRED/UNMAPPED; W10 GRA unchanged at 67 G / 37 A / 12 R).",
+      "outstanding": "",
+      "paApproved": "PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)",
+      "paApprovedAt": "2026-12-16",
+      "reproduction": "cd iips-platform && npx tsx -e \"import { loadHospitalityCalibrationV3 } from './src/sector-engines/hospitality/calibration/HospitalityCalibrationV3'; import { HospitalityScoreEngineV3 } from './src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3'; const cal = loadHospitalityCalibrationV3(); const eng = new HospitalityScoreEngineV3(cal); for (const m of Object.keys(cal.businessModels)) { for (const rev of [4000, undefined]) { const b = eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20 } as any).composite; const maxD = Math.max(...[0,39,40,60,80,100].map(dq => Math.abs(eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20, demandQualityMix: dq } as any).composite - b))); console.log(m, 'rev='+rev, 'maxDelta='+maxD.toFixed(3)); } }\"",
+      "signed": true
     },
     {
       "acceptedBy": "Principal / Program Authority (Ramki)",
@@ -392,5 +392,5 @@
   ],
   "stateStatus": "ENTERED — sector.hospitality and sector.consumer (E-06) frozen and returned; sector.healthcare unchanged",
   "updatedAt": "2026-12-16",
-  "updatedBy": "Principal / Program Authority (Ramki) — CONSUMER-E06-ADM-2026-12-16 (PR #840; top-level metadata synced)"
+  "updatedBy": "Principal / Program Authority (Ramki) — hospitality adjudication pass (HM-R2 closed, candidate 22ddf9a8, NOT VERIFIED record)"
 }

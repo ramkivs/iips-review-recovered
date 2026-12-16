@@ -173,23 +173,27 @@ check(
 const _disp: any[] = Array.isArray(state.residualDispositions) ? state.residualDispositions : [];
 const _closed = _disp.filter((d) => d.signed === true);
 const _unsigned = _disp.filter((d) => d.signed !== true);
-/* PA-W11-DW-01 closed a THIRD residual: `CM-R3` is decommissioned, not bounded, so it joins the
- * signed set with a structural-zero bound. The assertion is re-pinned to the new exact posture
- * rather than relaxed — a count of `>= 2` would have accepted a regression back to two. */
-check('exactly three dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by W11-DW-01)',
-  _closed.length === 3 && _closed.every((d) => d.disposition === 'CLOSED') &&
-  _closed.map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2,CM-R3',
+/* PA-W11-DW-01 closed `CM-R3` (`brandLoyalty`) at structural zero, and on 2026-12-16 the PA closed
+ * `HM-R2` (`demandQualityMix`, retired in v3.1.0 under PA-W11-VER-02 Option C, superseding D-6) at
+ * structural zero as well. Re-pin the exact posture rather than relaxing to a count threshold. */
+check('exactly four dispositions are signed (CM-R1/CM-R2 by W11-DK-01 D-3/D-4, CM-R3 by PA-W11-DW-01, HM-R2 by PA-W11-VER-02 closure)',
+  _closed.length === 4 && _closed.every((d) => d.disposition === 'CLOSED') &&
+  _closed.map((d) => d.id).sort().join(',') === 'CM-R1,CM-R2,CM-R3,HM-R2',
   _closed.map((d) => `${d.id}:${d.disposition}`).join(' '));
-check('the decommissioned residual carries a structural-zero bound, not a computed-range bound',
+check('the decommissioned/retired residuals carry structural-zero bounds, not computed-range bounds',
   (() => {
-    const d = _disp.find((candidate) => candidate.id === 'CM-R3');
-    return d !== undefined && d.bound === 0 && d.paApproved === 'PA-W11-DW-01' &&
-      typeof d.boundBasis === 'string' && /structural zero/.test(d.boundBasis);
+    const cm = _disp.find((candidate) => candidate.id === 'CM-R3');
+    const hm = _disp.find((candidate) => candidate.id === 'HM-R2');
+    return cm !== undefined && cm.bound === 0 && cm.paApproved === 'PA-W11-DW-01' &&
+      typeof cm.boundBasis === 'string' && /structural zero/.test(cm.boundBasis) &&
+      hm !== undefined && hm.bound === 0 && hm.paApproved === 'PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)' &&
+      typeof hm.boundBasis === 'string' && /structural zero/.test(hm.boundBasis) &&
+      typeof hm.reproduction === 'string' && hm.reproduction.length > 0;
   })());
 check('every unsigned disposition is OPEN with no committed bound (Gate Owner countersignature outstanding)',
   _unsigned.every((d) => d.disposition === 'OPEN' && (d.bound === null || d.bound === undefined)));
-check('the three BOUNDED proposals are prepared with computed bounds and await countersignature',
-  ['HM-R2', 'HC-R1', 'HC-R2'].every((id) => {
+check('the two remaining BOUNDED proposals are prepared with computed bounds and await countersignature',
+  _unsigned.length === 2 && ['HC-R1', 'HC-R2'].every((id) => {
     const d = _disp.find((candidate) => candidate.id === id);
     return d && d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number' && d.signed === false;
   }));

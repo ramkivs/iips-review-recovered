@@ -228,18 +228,24 @@ test('W11-DE — Hospitality and qualified Consumer are frozen; Healthcare remai
    * exactly the two consumer requirements are CLOSED; the four BOUNDED ones stay unsigned
    * and OPEN pending the Gate Owner countersignature the approving instruction preserved.
    */
-  /* PA-W11-DW-01 closed a THIRD residual: `CM-R3` (`brandLoyalty`) is decommissioned from `v3.0.0`, so it
-   * is CLOSED at a structural-zero bound rather than BOUNDED. The exact posture is re-pinned, not loosened:
-   * a count assertion such as `>= 2` would have accepted a regression back to the D-3/D-4 state. */
+  /* PA-W11-DW-01 closed `CM-R3` (`brandLoyalty`) at structural zero, and on 2026-12-16 the PA closed
+   * `HM-R2` (`demandQualityMix`, retired in v3.1.0 under PA-W11-VER-02 Option C, superseding D-6) at
+   * structural zero. The exact posture is re-pinned, not loosened. */
   const signedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed === true);
-  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2', 'CM-R3']);
+  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2', 'CM-R3', 'HM-R2']);
   assert.ok(signedDispositions.every((d: { disposition: string }) => d.disposition === 'CLOSED'));
   const decommissioned = state.residualDispositions.find((d: { id: string }) => d.id === 'CM-R3');
   assert.equal(decommissioned.bound, 0, 'a decommissioned input cannot move the composite by anything but zero');
   assert.match(String(decommissioned.boundBasis), /structural zero/);
   assert.equal(decommissioned.paApproved, 'PA-W11-DW-01');
+  const retiredHm = state.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2');
+  assert.equal(retiredHm.bound, 0, 'a retired input cannot move the composite by anything but zero');
+  assert.match(String(retiredHm.boundBasis), /structural zero/);
+  assert.equal(retiredHm.paApproved, 'PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)');
+  assert.ok(typeof retiredHm.reproduction === 'string' && retiredHm.reproduction.length > 0);
   const unsignedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed !== true);
-  assert.equal(unsignedDispositions.length, 3);
+  assert.equal(unsignedDispositions.length, 2);
+  assert.deepEqual(unsignedDispositions.map((d: { id: string }) => d.id).sort(), ['HC-R1', 'HC-R2']);
   assert.ok(unsignedDispositions.every((d: { disposition: string; bound: number | null }) => d.disposition === 'OPEN' && d.bound === null));
   assert.ok(unsignedDispositions.every((d: Record<string, unknown>) => d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number'));
   /* W11-DM: exactly one role is filled; the other three are NOT_APPLICABLE, never "awaiting
@@ -294,26 +300,30 @@ test('W11-DE — a VERIFIED verdict with a frozen candidate but no data is still
 
 test('W11-DE — a signed disposition with no bound, or no countersignature, is a violation', () => {
   const doctored = clone(state);
-  const disposition = doctored.residualDispositions[0];
+  const disposition = doctored.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2');
   disposition.signed = true;
   disposition.disposition = 'BOUNDED';
+  disposition.bound = null;
   disposition.acceptedBy = 'someone';
   assert.ok(stateViolations(doctored).some((violation) => /no numeric bound/.test(violation)));
 
   const withBound = clone(doctored);
-  withBound.residualDispositions[0].bound = 3.5;
+  withBound.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2').bound = 3.5;
   // W11-DL: the prepared state already cites an evidence path for every requirement, so the
   // negative control must clear it explicitly to exercise the violation it is testing.
-  withBound.residualDispositions[0].evidencePath = '';
+  withBound.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2').evidencePath = '';
   const violations = stateViolations(withBound);
   assert.ok(violations.some((violation) => /no evidence cited/.test(violation)));
 
   const withEvidence = clone(withBound);
-  withEvidence.residualDispositions[0].evidencePath = 'docs/integration/x.md';
+  withEvidence.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2').evidencePath = 'docs/integration/x.md';
   assert.deepEqual(stateViolations(withEvidence), [], 'a properly signed disposition must pass');
 
   const unsignedButBounded = clone(state);
-  unsignedButBounded.residualDispositions[0].bound = 3.5;
+  const unsignedTarget = unsignedButBounded.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2');
+  unsignedTarget.signed = false;
+  unsignedTarget.disposition = 'OPEN';
+  unsignedTarget.bound = 3.5;
   assert.ok(stateViolations(unsignedButBounded).some((violation) => /unsigned but carries a bound/.test(violation)));
 });
 
@@ -1164,9 +1174,9 @@ test('E-07 — a residual is discharged by the treatment it declares, and entrie
   const hospitality = RESIDUAL_TREATMENTS.filter((t) => t.engineId === 'sector.hospitality');
   assert.ok(hospitality.length > 0, 'hospitality must declare its residual');
 
-  /* The live state discharges hospitality on a BOUND (HM-R2 is still OPEN at 12.5), which is only
-   * correct because every residual is `bound-only`. If one were ever `closed-only` while OPEN, the
-   * engine must stop entering. */
+  /* All residual treatments remain `bound-only` (the W11-DM treatment). HM-R2 was originally entered
+   * OPEN at proposedBound 12.5 and was subsequently CLOSED at structural zero (0) on 2026-12-16
+   * under PA-W11-VER-02 Option C; HC-R1/HC-R2 remain OPEN with proposed bounds. */
   const e07 = buildVerificationGate().entryStatus.find(
     (s: any) => s.id === 'E-07' && s.engineId === 'sector.hospitality',
   ) as any;
