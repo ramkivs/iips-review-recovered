@@ -51,6 +51,14 @@ function FeaturePlaceholder({ surface }: { surface: string }) {
 export function App() {
   return (
     <Routes>
+      {/* The valuation result is a BARE surface (owner requirement): the new window the
+          "Value this portfolio" press opens must contain the valuation result and nothing
+          else — no top bar, no sidebar, no shell. Reached only via the detail surface's
+          explicit valuation action (one-shot in-memory handoff); a direct visit finds no
+          held result and renders its unavailable state — it never runs a valuation to
+          fill itself. The in-window fallback (popup blocked) lands here too, so both
+          paths present the same result-only surface. */}
+      <Route path="/user-portfolios/:portfolioId/valuation" element={<PortfolioValuationResultPage />} />
       <Route element={<AppShell />}>
         <Route index element={<Navigate to="/executive" replace />} />
         <Route path="/executive" element={<ExecutiveDashboard />} />
@@ -62,10 +70,6 @@ export function App() {
             portfolio editor. Distinct from the certified read-only user-portfolios views. */}
         <Route path="/personal-portfolio" element={<PersonalPortfolio />} />
         <Route path="/user-portfolios/import" element={<BrokerImportSurface initialModalOpen={false} />} />
-        {/* Valuation result page: reached only via the detail surface's explicit valuation
-            action (one-shot in-memory handoff). A direct visit finds no held result and
-            renders its unavailable state — it never runs a valuation to fill itself. */}
-        <Route path="/user-portfolios/:portfolioId/valuation" element={<PortfolioValuationResultPage />} />
         <Route path="/user-portfolios/:portfolioId" element={<UserPortfolioDetail />} />
         <Route path="/watchlists" element={<Watchlists />} />
         <Route path={ROUTES.dhanInstrumentSearch} element={<DhanInstrumentSearch />} />

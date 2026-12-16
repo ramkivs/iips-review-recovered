@@ -4,6 +4,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
+import {
+  publishValuationResult,
+  resetValuationResultHandoff,
+} from '../features/user-portfolios/valuation/valuationResultHandoff';
+import { valuationResponseFixture } from '../features/user-portfolios/valuation/valuationFixtures';
 
 const EXECUTIVE_FIXTURE = {
   portfolio: {
@@ -108,6 +113,26 @@ describe('Application Shell', () => {
     renderAt('/executive');
     expect(screen.getByText('IIPS — Enterprise Investment Intelligence')).toBeInTheDocument();
     expect(screen.queryByText(/sign in|sign out|tenant:|role:/i)).not.toBeInTheDocument();
+  });
+
+  it('renders the valuation result as a BARE surface — no top bar, no sidebar (new-window requirement)', () => {
+    // The window opened by "Value this portfolio" must contain the valuation result and
+    // nothing else: this route sits OUTSIDE the AppShell on purpose, and the in-window
+    // fallback (popup blocked) lands on the same result-only surface.
+    resetValuationResultHandoff();
+    publishValuationResult({
+      portfolioId: 'PF-FICTIONAL-1',
+      portfolioName: 'Fictional Fund',
+      response: valuationResponseFixture(),
+    });
+    renderAt('/user-portfolios/PF-FICTIONAL-1/valuation');
+    expect(screen.getByTestId('valuation-result-title')).toBeInTheDocument();
+    // No shell: no top-bar brand, no primary sidebar navigation — and not the detail page.
+    expect(screen.queryByText('IIPS — Enterprise Investment Intelligence')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Primary')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('summary-total-value')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('value-portfolio')).not.toBeInTheDocument();
+    resetValuationResultHandoff();
   });
 
   it('redirects / to /executive and fetches executive data without credentials', async () => {
