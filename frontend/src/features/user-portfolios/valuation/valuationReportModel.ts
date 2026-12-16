@@ -36,6 +36,7 @@ import {
   valuationExportDateToken,
   valuationExportFilenameStem,
 } from './valuationExportFilename';
+import { readErrorDisplayText } from './valuationReadErrorReason';
 
 /** One labelled fact line. */
 export interface ReportField {
@@ -256,7 +257,9 @@ function positionFrom(row: ValuationRow): ReportPosition {
     priorObservationText: priorObservationText(row),
     executionText: executionText(row),
     quoteText: quoteText(row),
-    readErrorText: row.valuation.readError === null ? 'none' : row.valuation.readError.code,
+    // Safe projection only: the code, plus a fixed label for the exact allowlisted IPD
+    // grammar — never the raw message (see valuationReadErrorReason.ts).
+    readErrorText: row.valuation.readError === null ? 'none' : readErrorDisplayText(row.valuation.readError),
     storedUnitPrice: row.stored.currentPrice,
     storedValue: row.stored.marketValue,
     storedWeightPct: row.stored.weightPct,

@@ -224,6 +224,101 @@ describe('W-30 incident — parser accepts the legitimate contract', () => {
     expect(result.ok).toBe(true);
     expect(result.view.rows[0]!.valuation.readError?.code).toBe('OBSERVATION_MISSING');
   });
+
+  // The transport validates only `readError.code`; the message is display-projection
+  // input (see valuationReadErrorReason.ts), so absent or malformed messages must
+  // pass through without a render crash and without being trusted as text.
+  it('accepts a readError whose message is absent entirely', () => {
+    const env = validEnvelope({
+      view: {
+        rows: [
+          {
+            holdingKey: 'r5:sha256:xyz',
+            ordinal: 0,
+            symbol: null,
+            companyId: null,
+            quantity: 5,
+            stored: { currentPrice: 100, marketValue: 500, weightPct: 100 },
+            identity: { securityId: null, exchangeSegment: null, exchangeSource: 'UNRESOLVED', exchangeSourceAuthoritative: false },
+            valuation: {
+              status: 'NOT_VALUED_UNAVAILABLE',
+              observedMarketValue: null,
+              currency: null,
+              ltp: null,
+              observation: null,
+              staleObservation: null,
+              storedDivergence: null,
+              readError: { code: 'OBSERVATION_MISSING' },
+            },
+            quote: { outcome: 'UNAVAILABLE', failureCode: 'OBSERVATION_MISSING', notAttempted: false },
+            execution: { status: 'ATTEMPTED_AND_ERROR' },
+            weights: { storedPct: 100, observedShareOfValuedPct: null, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: 'ROW_NOT_VALUED' },
+          },
+        ],
+        totals: {
+          positions: 1, active: 1, inactive: 0, valued: 0, unvaluedActive: 1, identityUnresolved: 0,
+          observedMarketValue: null, observedTotalIsPartial: true, partialMarker: 'PARTIAL',
+          perCurrency: [], mixedCurrencies: false, storedActiveMarketValue: 500, storedActiveWeightPct: 100,
+          observedCoverageOfStoredPct: null, staleObservationCount: 0,
+        },
+        coverage: {
+          activePositions: 1, valuedPositions: 0, unresolvedIdentity: 0,
+          staleObservations: 0, unavailableObservations: 1, unknownObservations: 0,
+          unreadableStatus: 0, missingObservations: 0, unreadableObservations: 0,
+          notAttemptedObservations: 0,
+        },
+      },
+    });
+    const result = parse(env);
+    expect(result.ok).toBe(true);
+    expect(result.view.rows[0]!.valuation.readError?.code).toBe('OBSERVATION_MISSING');
+  });
+
+  it('accepts a readError whose message is a non-string (never trusted as text)', () => {
+    const env = validEnvelope({
+      view: {
+        rows: [
+          {
+            holdingKey: 'r5:sha256:xyz',
+            ordinal: 0,
+            symbol: null,
+            companyId: null,
+            quantity: 5,
+            stored: { currentPrice: 100, marketValue: 500, weightPct: 100 },
+            identity: { securityId: null, exchangeSegment: null, exchangeSource: 'UNRESOLVED', exchangeSourceAuthoritative: false },
+            valuation: {
+              status: 'NOT_VALUED_UNAVAILABLE',
+              observedMarketValue: null,
+              currency: null,
+              ltp: null,
+              observation: null,
+              staleObservation: null,
+              storedDivergence: null,
+              readError: { code: 'STALE_DATA_SUPPRESSED', message: { nested: 'not a string' } },
+            },
+            quote: { outcome: 'UNAVAILABLE', failureCode: 'STALE_DATA_SUPPRESSED', notAttempted: false },
+            execution: { status: 'ATTEMPTED_AND_ERROR' },
+            weights: { storedPct: 100, observedShareOfValuedPct: null, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: 'ROW_NOT_VALUED' },
+          },
+        ],
+        totals: {
+          positions: 1, active: 1, inactive: 0, valued: 0, unvaluedActive: 1, identityUnresolved: 0,
+          observedMarketValue: null, observedTotalIsPartial: true, partialMarker: 'PARTIAL',
+          perCurrency: [], mixedCurrencies: false, storedActiveMarketValue: 500, storedActiveWeightPct: 100,
+          observedCoverageOfStoredPct: null, staleObservationCount: 0,
+        },
+        coverage: {
+          activePositions: 1, valuedPositions: 0, unresolvedIdentity: 0,
+          staleObservations: 0, unavailableObservations: 1, unknownObservations: 0,
+          unreadableStatus: 0, missingObservations: 0, unreadableObservations: 0,
+          notAttemptedObservations: 0,
+        },
+      },
+    });
+    const result = parse(env);
+    expect(result.ok).toBe(true);
+    expect(result.view.rows[0]!.valuation.readError?.code).toBe('STALE_DATA_SUPPRESSED');
+  });
 });
 
 describe('W-30 incident — parser rejects malformed payloads (fail closed)', () => {

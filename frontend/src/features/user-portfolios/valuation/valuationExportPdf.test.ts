@@ -238,6 +238,58 @@ describe('valuation PDF export', () => {
     expect(text).toContain('@import(1)');
   });
 
+  it('carries only the safe read-error projection — code plus allowlisted label, never raw text', () => {
+    const base = valuationRowFixture();
+    const withReadError = (readError: unknown) => ({
+      ...base,
+      valuation: { ...(base.valuation as Record<string, unknown>), readError },
+    });
+
+    const recognized = squash(
+      extractContentText(
+        buildValuationPdf(
+          valuationResponseFixture({
+            rows: [
+              withReadError({
+                code: 'STALE_DATA_SUPPRESSED',
+                message:
+                  'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed Wait: CLOCK_NO_PROGRESS.',
+              }),
+            ],
+          }),
+          'Read Error',
+        ),
+      ),
+    );
+    expect(recognized).toContain('STALE_DATA_SUPPRESSED');
+    // The positions row for this input deterministically continues across a page break
+    // (byte-deterministic exporter), so the label is asserted on both sides of the
+    // break; the XLSX test asserts the same projection as one contiguous cell.
+    expect(recognized).toContain('STALE_DATA_SUPPRESSED—tradetimewasahead');
+    expect(recognized).toContain('ofthereceiptclock;wait:clockmadenoprogressduringthewait');
+
+    const hostile = squash(
+      extractContentText(
+        buildValuationPdf(
+          valuationResponseFixture({
+            rows: [
+              withReadError({
+                code: 'STALE_DATA_SUPPRESSED',
+                message:
+                  'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed; api_key=sk-live-424242 at /var/secrets/ipd',
+              }),
+            ],
+          }),
+          'Read Error',
+        ),
+      ),
+    );
+    expect(hostile).toContain('STALE_DATA_SUPPRESSED');
+    expect(hostile).not.toContain('sk-live');
+    expect(hostile).not.toContain('api_key');
+    expect(hostile).not.toContain('/var/secrets');
+  });
+
   it('carries the original evaluation timestamp and the disclosed filename basis', () => {
     const text = extractContentText(buildValuationPdf(valuationResponseFixture(), 'Fictional Portfolio'));
     expect(text).toContain('2026-12-15T09:30:05Z');

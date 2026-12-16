@@ -7,7 +7,8 @@
  * round-2 2-decimal contract — only per-unit prices carry full precision.
  */
 import { describe, expect, it } from 'vitest';
-import { priceText } from './valuationReportModel';
+import { buildValuationReportModel, priceText } from './valuationReportModel';
+import { valuationResponseFixture, valuationRowFixture } from './valuationFixtures';
 
 describe('priceText — returned price precision', () => {
   it('keeps every returned fraction digit and pads whole numbers to two decimals', () => {
@@ -43,5 +44,63 @@ describe('priceText — returned price precision', () => {
   it('is stable across repeated calls (deterministic exports)', () => {
     expect(priceText(137.256)).toBe(priceText(137.256));
     expect(priceText(1.123456789)).toBe(priceText(1.123456789));
+  });
+});
+
+describe('readErrorText — safe projection through the report model', () => {
+  const grammarMessage =
+    'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed Wait: CLOCK_NO_PROGRESS.';
+
+  function responseWithReadError(readError: unknown) {
+    const base = valuationRowFixture();
+    const row = {
+      ...base,
+      valuation: { ...(base.valuation as Record<string, unknown>), readError },
+    };
+    return valuationResponseFixture({ rows: [row] });
+  }
+
+  it('projects the exact IPD grammar to code plus the fixed label', () => {
+    const model = buildValuationReportModel(
+      responseWithReadError({ code: 'STALE_DATA_SUPPRESSED', message: grammarMessage }),
+      'Fictional Fund',
+    );
+    expect(model.positions[0]!.readErrorText).toBe(
+      'STALE_DATA_SUPPRESSED — trade time was ahead of the receipt clock; wait: clock made no progress during the wait',
+    );
+  });
+
+  it('keeps unrecognized or hostile message text out of the model entirely', () => {
+    const model = buildValuationReportModel(
+      responseWithReadError({
+        code: 'STALE_DATA_SUPPRESSED',
+        message: 'vendor exploded at /var/secrets/api-key=sk-live-99887766; retry path C:\\Users\\owner',
+      }),
+      'Fictional Fund',
+    );
+    expect(model.positions[0]!.readErrorText).toBe('STALE_DATA_SUPPRESSED');
+    expect(JSON.stringify(model)).not.toContain('sk-live');
+    expect(JSON.stringify(model)).not.toContain('/var/secrets');
+  });
+
+  it('keeps unrelated failure codes on their code-only path', () => {
+    const model = buildValuationReportModel(
+      responseWithReadError({ code: 'RATE_LIMITED', message: 'synthetic: local boundary stop' }),
+      'Fictional Fund',
+    );
+    expect(model.positions[0]!.readErrorText).toBe('RATE_LIMITED');
+  });
+
+  it('tolerates a non-string message without crashing and shows only the code', () => {
+    const model = buildValuationReportModel(
+      responseWithReadError({ code: 'STALE_DATA_SUPPRESSED', message: { nested: 'object' } }),
+      'Fictional Fund',
+    );
+    expect(model.positions[0]!.readErrorText).toBe('STALE_DATA_SUPPRESSED');
+  });
+
+  it('keeps an explicit null readError as the established none', () => {
+    const model = buildValuationReportModel(valuationResponseFixture(), 'Fictional Fund');
+    expect(model.positions[0]!.readErrorText).toBe('none');
   });
 });

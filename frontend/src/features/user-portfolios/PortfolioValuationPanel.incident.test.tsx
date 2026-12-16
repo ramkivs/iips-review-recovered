@@ -148,6 +148,51 @@ describe('W-30 incident — the page does not blank out on a valued row', () => 
     expect(screen.queryByText(/read error:/)).toBeNull();
   });
 
+  it('shows the safe reason label for the exact allowlisted IPD message', async () => {
+    const suppressed = row();
+    (suppressed.valuation as Record<string, unknown>).readError = {
+      code: 'STALE_DATA_SUPPRESSED',
+      message:
+        'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed Wait: CLOCK_NO_PROGRESS.',
+    };
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [suppressed] } })));
+    await valueAndWait();
+    expect(screen.getByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByText(/read error:/)).toHaveTextContent(
+      'read error: STALE_DATA_SUPPRESSED — trade time was ahead of the receipt clock; wait: clock made no progress during the wait',
+    );
+  });
+
+  it('shows only the code for an unrecognized message — never the raw text', async () => {
+    const hostile = row();
+    (hostile.valuation as Record<string, unknown>).readError = {
+      code: 'STALE_DATA_SUPPRESSED',
+      // Grammar-lookalike with extra arbitrary text appended: not the exact message.
+      message:
+        'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed; api_key=sk-live-424242',
+    };
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [hostile] } })));
+    await valueAndWait();
+    expect(screen.getByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByText(/read error:/)).toHaveTextContent('read error: STALE_DATA_SUPPRESSED');
+    expect(document.body.textContent ?? '').not.toContain('sk-live');
+    expect(document.body.textContent ?? '').not.toContain('api_key');
+  });
+
+  it('shows only the code for an unrelated failure code even with a grammar-shaped message', async () => {
+    const limited = row();
+    (limited.valuation as Record<string, unknown>).readError = {
+      code: 'RATE_LIMITED',
+      message:
+        'Dhan quote freshness unavailable: INVALID_OBSERVATION (OUTSIDE_SESSION); execution suppressed',
+    };
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope({ view: { rows: [limited] } })));
+    await valueAndWait();
+    expect(screen.getByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByText(/read error:/)).toHaveTextContent('read error: RATE_LIMITED');
+    expect(document.body.textContent ?? '').not.toContain('outside the trading session');
+  });
+
   it('renders the unavailable state for a payload whose symbol is an object', async () => {
     // React rejects object children ("Objects are not valid as a React child"). The parser
     // must refuse the payload first so the panel shows a visible error, never a crash.

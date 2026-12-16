@@ -235,6 +235,57 @@ describe('valuation result page — content', () => {
     expect(screen.getByTestId('pos-execution-1')).toHaveTextContent('Not attempted after the read-wide rate-limit stop');
     expect(anyFetchCalls()).toBe(0);
   });
+
+  it('shows the safe read-error reason on the page for the exact allowlisted IPD message', async () => {
+    const base = valuationRowFixture();
+    const response = valuationResponseFixture({
+      rows: [
+        {
+          ...base,
+          valuation: {
+            ...(base.valuation as Record<string, unknown>),
+            readError: {
+              code: 'STALE_DATA_SUPPRESSED',
+              message:
+                'Dhan quote freshness unavailable: INVALID_OBSERVATION (CLOSED_SESSION_DAY); execution suppressed',
+            },
+          },
+        },
+      ],
+    });
+    publishValuationResult({ portfolioId: 'PF-FICTIONAL-1', portfolioName: 'Read Error', response });
+    renderAt('PF-FICTIONAL-1');
+    expect(await screen.findByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByText(/read error:/)).toHaveTextContent(
+      'read error: STALE_DATA_SUPPRESSED — market was closed on the observation day',
+    );
+    expect(anyFetchCalls()).toBe(0);
+  });
+
+  it('never renders an unrecognized read-error message — only the code appears', async () => {
+    const base = valuationRowFixture();
+    const response = valuationResponseFixture({
+      rows: [
+        {
+          ...base,
+          valuation: {
+            ...(base.valuation as Record<string, unknown>),
+            readError: {
+              code: 'STALE_DATA_SUPPRESSED',
+              message: 'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed; session_token=abc123notforhumans',
+            },
+          },
+        },
+      ],
+    });
+    publishValuationResult({ portfolioId: 'PF-FICTIONAL-1', portfolioName: 'Read Error', response });
+    renderAt('PF-FICTIONAL-1');
+    expect(await screen.findByTestId('valuation-result')).toBeInTheDocument();
+    expect(screen.getByText(/read error:/)).toHaveTextContent('read error: STALE_DATA_SUPPRESSED');
+    expect(document.body.textContent ?? '').not.toContain('session_token');
+    expect(document.body.textContent ?? '').not.toContain('abc123');
+    expect(anyFetchCalls()).toBe(0);
+  });
 });
 
 describe('valuation result page — downloads (exports of the held response only)', () => {
