@@ -1,0 +1,68 @@
+{
+  "schema": "consumer-jubilant-record-recheck/1",
+  "status": "PARTIAL_CONDITIONAL_NOT_AN_AUDIT",
+  "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+  "sourceExtractSha256": "84cd1ac3a3b913102cc0cff970e858680fd9c454dd9d5724e9a824ac8dabaff2",
+  "pdfRef": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+  "operatorReportedPdfSha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+  "pdfPage": 75,
+  "unit": "INR_MILLIONS",
+  "statementScope": "CONSOLIDATED",
+  "yearEnd": "2025-03-31",
+  "rows": {
+    "revenue": {
+      "description": "Revenue from operations 24",
+      "current": "81417.26",
+      "prior": "56550.86",
+      "y": 144.06
+    },
+    "finance": {
+      "description": "Finance costs 29",
+      "current": "5225.82",
+      "prior": "2877.65",
+      "y": 220.66
+    },
+    "depreciation": {
+      "description": "Depreciation and amortisation expenses 3g",
+      "current": "8065.16",
+      "prior": "5979.55",
+      "y": 230.23
+    },
+    "pbt": {
+      "description": "VII Profit before tax (V+VI)",
+      "current": "3094.46",
+      "prior": "4857.16",
+      "y": 297.14
+    }
+  },
+  "candidateMetric": "ebitdaMargin",
+  "sumPbtFinanceDa": "16385.44",
+  "recomputedMarginPct": "20.12526582201366147669425377",
+  "candidate": 20.125265822013663,
+  "arithmeticMatches": true,
+  "separatelyRecomputedOutputsMatch": true,
+  "scoreChecks": {
+    "pillars": {
+      "quality": true,
+      "growth": true,
+      "risk": true,
+      "profitability": true,
+      "capitalEfficiency": true,
+      "valuation": true
+    },
+    "composite": true,
+    "notApplicable": true
+  },
+  "classificationIndependentlyAudited": false,
+  "zeroEstimateReviewComplete": false,
+  "sourceTimingVerified": false,
+  "genuineNaReviewComplete": false,
+  "independentRecordAuditComplete": false,
+  "gateCounted": false,
+  "limitations": [
+    "FY25 P&L discontinued operations require an explicit perimeter review; subtotal arithmetic alone does not resolve alignment.",
+    "The independent output scorer uses the same candidate inputs and calibration; it does not independently derive financial inputs.",
+    "Jubilant p79 activity locator is unsupported; restaurant classification of the group is not established by that page.",
+    "Operator extracted source text and reported PDF hashes; original PDF bytes were not independently reread in Arena."
+  ]
+}

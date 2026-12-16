@@ -1,0 +1,64 @@
+{
+  "schema": "consumer-hul-restated-resilience-recheck/1",
+  "status": "CORRECTION_CANDIDATE_NOT_ADMITTED",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "extractSha256": "9183090774070b81c3852645a9dc6c1131faf9ecedcfd2c8b138b3bc4f031427",
+  "candidateResilience": "0.974985009540835",
+  "reclassifiedResilience": "0.9749557776230517898527523957",
+  "difference": "-0.0000292319177832101472476043",
+  "periods": [
+    {
+      "periodEnd": "2023-03-31",
+      "sourceRef": "docs/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "pdfPage": 179,
+      "basis": "FY24_RECLASSIFIED_COMPARATIVE",
+      "terms": {
+        "revenue": "60580",
+        "pbt": "13344",
+        "finance": "114",
+        "da": "1137"
+      },
+      "margin": "0.2409210960713106635853416969"
+    },
+    {
+      "periodEnd": "2024-03-31",
+      "sourceRef": "docs/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "pdfPage": 179,
+      "basis": "CURRENT_AS_FILED",
+      "terms": {
+        "revenue": "61896",
+        "pbt": "13926",
+        "finance": "334",
+        "da": "1216"
+      },
+      "margin": "0.2500323122657360734134677524"
+    },
+    {
+      "periodEnd": "2025-03-31",
+      "sourceRef": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "pdfPage": 370,
+      "basis": "CURRENT_AS_FILED",
+      "terms": {
+        "revenue": "63121",
+        "pbt": "14415",
+        "finance": "395",
+        "da": "1355"
+      },
+      "margin": "0.2560954357503841827600956892"
+    }
+  ],
+  "sourceNote": "note: during the quarter, there is no separate major line of business that is required to be reported as a discontinued operation. in order to enhance inter-period comparability of information, the group has reclassified the comparative information for discontinued operation on the same basis.",
+  "sourceNoteCoordinates": "FY24 p179, right-hand panel, word tops 275\u2013315 PDF points",
+  "interpretation": "Use the complete FY23 comparative as printed in the FY24 statement: revenue, PBT, finance and depreciation together. No discontinued component is filled with zero.",
+  "independentRecordAuditComplete": false,
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Derived from operator-extracted pages and reported source hashes, not PDF bytes independently reread here.",
+    "Reclassification note supports a comparable reported presentation; applicability and any precision limitations still require source admission.",
+    "Actual source dissemination/availability, complete eligible history, classification, remaining inputs, independence and no-estimate status are not established.",
+    "Candidate is not replaced; changing a selected value would change the population/sample digest and require a fresh commitment."
+  ]
+}

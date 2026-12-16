@@ -1,0 +1,44 @@
+{
+  "schema": "consumer-v09-preflight/1",
+  "status": "NOT_AN_INDEPENDENT_AUDIT",
+  "samplePopulation": 43,
+  "plannedSampleSize": 9,
+  "checks": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceRefs": [
+        "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+        "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf"
+      ],
+      "revenuePrior": "35494.73",
+      "revenueCurrent": "33905.62",
+      "recomputedPct": "-4.47703081556050715134331209168",
+      "delta": "5.34865668790832E-15",
+      "result": "ARITHMETIC_MATCH_ONLY",
+      "independentPdfReread": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "revenueGrowth",
+      "sourceRefs": [
+        "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+        "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf"
+      ],
+      "revenuePrior": "33905.62",
+      "revenueCurrent": "35583.54",
+      "recomputedPct": "4.94879609928973426824225600358",
+      "delta": "2.26824225600358E-15",
+      "result": "ARITHMETIC_MATCH_ONLY",
+      "independentPdfReread": false
+    }
+  ],
+  "inputsIndependentlyAudited": 0,
+  "auditSamplePercent": 0,
+  "agreementPercent": null,
+  "gateCounted": false,
+  "limitations": [
+    "The trace is the source used to construct corrected local evidence, not an independent reread.",
+    "No new source bytes, accounting interpretation, classification, remaining seven planned input values or full underlying input population have been audited."
+  ]
+}

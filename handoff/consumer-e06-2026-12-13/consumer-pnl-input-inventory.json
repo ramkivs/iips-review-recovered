@@ -1,0 +1,3810 @@
+{
+  "schema": "consumer-pnl-input-inventory/1",
+  "status": "EXPLORATORY_NOT_AUDITED",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "proposalSha256": "339f12e567e0c91b23c6df2853126387d0b914c602c19184082a5a5df3f56456",
+  "occurrences": 148,
+  "selectedOccurrences": 36,
+  "distinctIssuerPeriodFields": 96,
+  "selectedDistinctIssuerPeriodFields": 24,
+  "conflictingDistinctFields": [],
+  "operatorCarryoverOccurrences": 2,
+  "terms": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 60580,
+      "locators": [
+        {
+          "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+          "pdfPage": 141
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 114,
+      "locators": [
+        {
+          "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+          "pdfPage": 141
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 1137,
+      "locators": [
+        {
+          "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+          "pdfPage": 141
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 13345,
+      "locators": [
+        {
+          "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+          "pdfPage": 141
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": true
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 61896,
+      "locators": [
+        {
+          "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+          "pdfPage": 179
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 13926,
+      "locators": [
+        {
+          "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+          "pdfPage": 179
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 334,
+      "locators": [
+        {
+          "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+          "pdfPage": 179
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 1216,
+      "locators": [
+        {
+          "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+          "pdfPage": 179
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 63121,
+      "locators": [
+        {
+          "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+          "pdfPage": 370
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 14415,
+      "locators": [
+        {
+          "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+          "pdfPage": 370
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 395,
+      "locators": [
+        {
+          "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+          "pdfPage": 370
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 1355,
+      "locators": [
+        {
+          "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+          "pdfPage": 370
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2026-03-31",
+      "field": "revenue",
+      "value": 64468,
+      "locators": [
+        {
+          "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+          "pdfPage": 184
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2026-03-31",
+      "field": "finance",
+      "value": 410,
+      "locators": [
+        {
+          "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+          "pdfPage": 184
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2026-03-31",
+      "field": "depreciation",
+      "value": 1333,
+      "locators": [
+        {
+          "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+          "pdfPage": 184
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "periodEnd": "2026-03-31",
+      "field": "pbt",
+      "value": 13812,
+      "locators": [
+        {
+          "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+          "pdfPage": 184
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": true
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 11529.89,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 2218.68,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 78.24,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 310.96,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 12404.01,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 2358.74,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 124.18,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 399.21,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 12563.09,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 2257.89,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 163.5,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 445.6,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 11529.89,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 2218.68,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 78.24,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 310.96,
+      "locators": [
+        {
+          "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 12404.01,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 2358.74,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 124.18,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 399.21,
+      "locators": [
+        {
+          "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 12563.09,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 2257.89,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 163.5,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 445.6,
+      "locators": [
+        {
+          "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2026-03-31",
+      "field": "revenue",
+      "value": 13192.57,
+      "locators": [
+        {
+          "sourceSha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+          "pdfPage": 412
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2026-03-31",
+      "field": "pbt",
+      "value": 2420.43,
+      "locators": [
+        {
+          "sourceSha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+          "pdfPage": 412
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2026-03-31",
+      "field": "finance",
+      "value": 145.4,
+      "locators": [
+        {
+          "sourceSha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+          "pdfPage": 412
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "periodEnd": "2026-03-31",
+      "field": "depreciation",
+      "value": 468.93,
+      "locators": [
+        {
+          "sourceSha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+          "pdfPage": 412
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 34488.59,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 5688.83,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 144.45,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 858.02,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 35494.73,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 7347.77,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 205.17,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 853,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 33905.62,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 5103.07,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 227.02,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 1026.34,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 34488.59,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 5688.83,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 144.45,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 858.02,
+      "locators": [
+        {
+          "sourceSha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 35494.73,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 7347.77,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 205.17,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 853,
+      "locators": [
+        {
+          "sourceSha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 33905.62,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 5103.07,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 227.02,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 1026.34,
+      "locators": [
+        {
+          "sourceSha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2026-03-31",
+      "field": "revenue",
+      "value": 35583.54,
+      "locators": [
+        {
+          "sourceSha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+          "pdfPage": 233
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2026-03-31",
+      "field": "pbt",
+      "value": 6003.44,
+      "locators": [
+        {
+          "sourceSha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+          "pdfPage": 233
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2026-03-31",
+      "field": "finance",
+      "value": 195.41,
+      "locators": [
+        {
+          "sourceSha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+          "pdfPage": 233
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "periodEnd": "2026-03-31",
+      "field": "depreciation",
+      "value": 1228.85,
+      "locators": [
+        {
+          "sourceSha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+          "pdfPage": 233
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 20201.56,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 4316.12,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 136,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 539.92,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 20201.56,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 4316.12,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 136,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 539.92,
+      "locators": [
+        {
+          "sourceSha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+          "pdfPage": 127
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2026-03-31",
+      "field": "revenue",
+      "value": 23154.6,
+      "locators": [
+        {
+          "sourceSha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+          "pdfPage": 119
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2026-03-31",
+      "field": "pbt",
+      "value": 4564.13,
+      "locators": [
+        {
+          "sourceSha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+          "pdfPage": 119
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2026-03-31",
+      "field": "finance",
+      "value": 158.31,
+      "locators": [
+        {
+          "sourceSha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+          "pdfPage": 119
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "periodEnd": "2026-03-31",
+      "field": "depreciation",
+      "value": 699.23,
+      "locators": [
+        {
+          "sourceSha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+          "pdfPage": 119
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 16300.55,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 3032.77,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 169.1,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 225.91,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 16769.27,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 2913.47,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 164,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 300.46,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 17942.67,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 2926.57,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 138.8,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 313.34,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 16300.55,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 3032.77,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 169.1,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 225.91,
+      "locators": [
+        {
+          "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+          "pdfPage": 114
+        },
+        {
+          "sourceSha256": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+          "pdfPage": 7
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 16769.27,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 2913.47,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 164,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 300.46,
+      "locators": [
+        {
+          "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+          "pdfPage": 117
+        },
+        {
+          "sourceSha256": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 17942.67,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 2926.57,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 138.8,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 313.34,
+      "locators": [
+        {
+          "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2026-03-31",
+      "field": "revenue",
+      "value": 19151.59,
+      "locators": [
+        {
+          "sourceSha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2026-03-31",
+      "field": "pbt",
+      "value": 3288.78,
+      "locators": [
+        {
+          "sourceSha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2026-03-31",
+      "field": "finance",
+      "value": 112.76,
+      "locators": [
+        {
+          "sourceSha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "periodEnd": "2026-03-31",
+      "field": "depreciation",
+      "value": 336.83,
+      "locators": [
+        {
+          "sourceSha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+          "pdfPage": 132
+        },
+        {
+          "sourceSha256": "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb",
+          "pdfPage": 3
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 9764,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 1743,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 56,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 155,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 9653,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 1937,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 73,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 158,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 10831,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 2116,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 53,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 178,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "revenue",
+      "value": 9764,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "pbt",
+      "value": 1743,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "finance",
+      "value": 56,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2023-03-31",
+      "field": "depreciation",
+      "value": 155,
+      "locators": [
+        {
+          "sourceSha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+          "pdfPage": 149
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "revenue",
+      "value": 9653,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "pbt",
+      "value": 1937,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "finance",
+      "value": 73,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2024-03-31",
+      "field": "depreciation",
+      "value": 158,
+      "locators": [
+        {
+          "sourceSha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+          "pdfPage": 174
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 10831,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 2116,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 53,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 178,
+      "locators": [
+        {
+          "sourceSha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 171
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2026-03-31",
+      "field": "revenue",
+      "value": 13611,
+      "locators": [
+        {
+          "sourceSha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+          "pdfPage": 190
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2026-03-31",
+      "field": "pbt",
+      "value": 2277,
+      "locators": [
+        {
+          "sourceSha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+          "pdfPage": 190
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2026-03-31",
+      "field": "finance",
+      "value": 53,
+      "locators": [
+        {
+          "sourceSha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+          "pdfPage": 190
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "periodEnd": "2026-03-31",
+      "field": "depreciation",
+      "value": 202,
+      "locators": [
+        {
+          "sourceSha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+          "pdfPage": 190
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "issuer": "AVENUE_SUPERMARTS",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 59358.05,
+      "locators": [
+        {
+          "sourceSha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+          "pdfPage": 196
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "issuer": "AVENUE_SUPERMARTS",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 3672.67,
+      "locators": [
+        {
+          "sourceSha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+          "pdfPage": 196
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "issuer": "AVENUE_SUPERMARTS",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 69.45,
+      "locators": [
+        {
+          "sourceSha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+          "pdfPage": 196
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "issuer": "AVENUE_SUPERMARTS",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 869.52,
+      "locators": [
+        {
+          "sourceSha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+          "pdfPage": 196
+        }
+      ],
+      "selected": true,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "issuer": "JUBILANT_FOODWORKS",
+      "periodEnd": "2025-03-31",
+      "field": "revenue",
+      "value": 8141.726,
+      "locators": [
+        {
+          "sourceSha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+          "pdfPage": 75
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "issuer": "JUBILANT_FOODWORKS",
+      "periodEnd": "2025-03-31",
+      "field": "pbt",
+      "value": 309.446,
+      "locators": [
+        {
+          "sourceSha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+          "pdfPage": 75
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "issuer": "JUBILANT_FOODWORKS",
+      "periodEnd": "2025-03-31",
+      "field": "finance",
+      "value": 522.582,
+      "locators": [
+        {
+          "sourceSha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+          "pdfPage": 75
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "issuer": "JUBILANT_FOODWORKS",
+      "periodEnd": "2025-03-31",
+      "field": "depreciation",
+      "value": 806.516,
+      "locators": [
+        {
+          "sourceSha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+          "pdfPage": 75
+        }
+      ],
+      "selected": false,
+      "operatorCarryover": false
+    }
+  ],
+  "unique": [
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2023-03-31",
+        "revenue"
+      ],
+      "values": [
+        60580
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2023-03-31",
+        "finance"
+      ],
+      "values": [
+        114
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2023-03-31",
+        "depreciation"
+      ],
+      "values": [
+        1137
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2023-03-31",
+        "pbt"
+      ],
+      "values": [
+        13345
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2024-03-31",
+        "revenue"
+      ],
+      "values": [
+        61896
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2024-03-31",
+        "pbt"
+      ],
+      "values": [
+        13926
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2024-03-31",
+        "finance"
+      ],
+      "values": [
+        334
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2024-03-31",
+        "depreciation"
+      ],
+      "values": [
+        1216
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        63121
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        14415
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        395
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        1355
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2026-03-31",
+        "revenue"
+      ],
+      "values": [
+        64468
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2026-03-31",
+        "finance"
+      ],
+      "values": [
+        410
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2026-03-31",
+        "depreciation"
+      ],
+      "values": [
+        1333
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b"
+      ]
+    },
+    {
+      "key": [
+        "HINDUSTAN_UNILEVER",
+        "2026-03-31",
+        "pbt"
+      ],
+      "values": [
+        13812
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2023-03-31",
+        "revenue"
+      ],
+      "values": [
+        11529.89
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2023-03-31",
+        "pbt"
+      ],
+      "values": [
+        2218.68
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2023-03-31",
+        "finance"
+      ],
+      "values": [
+        78.24
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2023-03-31",
+        "depreciation"
+      ],
+      "values": [
+        310.96
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2024-03-31",
+        "revenue"
+      ],
+      "values": [
+        12404.01
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2024-03-31",
+        "pbt"
+      ],
+      "values": [
+        2358.74
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2024-03-31",
+        "finance"
+      ],
+      "values": [
+        124.18
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2024-03-31",
+        "depreciation"
+      ],
+      "values": [
+        399.21
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        12563.09
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        2257.89
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        163.5
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        445.6
+      ],
+      "occurrences": 2,
+      "selected": true,
+      "sources": [
+        "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2026-03-31",
+        "revenue"
+      ],
+      "values": [
+        13192.57
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2026-03-31",
+        "pbt"
+      ],
+      "values": [
+        2420.43
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2026-03-31",
+        "finance"
+      ],
+      "values": [
+        145.4
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3"
+      ]
+    },
+    {
+      "key": [
+        "DABUR",
+        "2026-03-31",
+        "depreciation"
+      ],
+      "values": [
+        468.93
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2023-03-31",
+        "revenue"
+      ],
+      "values": [
+        34488.59
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2023-03-31",
+        "pbt"
+      ],
+      "values": [
+        5688.83
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2023-03-31",
+        "finance"
+      ],
+      "values": [
+        144.45
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2023-03-31",
+        "depreciation"
+      ],
+      "values": [
+        858.02
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2024-03-31",
+        "revenue"
+      ],
+      "values": [
+        35494.73
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2024-03-31",
+        "pbt"
+      ],
+      "values": [
+        7347.77
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2024-03-31",
+        "finance"
+      ],
+      "values": [
+        205.17
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2024-03-31",
+        "depreciation"
+      ],
+      "values": [
+        853
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        33905.62
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        5103.07
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        227.02
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        1026.34
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2026-03-31",
+        "revenue"
+      ],
+      "values": [
+        35583.54
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2026-03-31",
+        "pbt"
+      ],
+      "values": [
+        6003.44
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2026-03-31",
+        "finance"
+      ],
+      "values": [
+        195.41
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359"
+      ]
+    },
+    {
+      "key": [
+        "ASIAN_PAINTS",
+        "2026-03-31",
+        "depreciation"
+      ],
+      "values": [
+        1228.85
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        20201.56
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        4316.12
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        136
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        539.92
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2026-03-31",
+        "revenue"
+      ],
+      "values": [
+        23154.6
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2026-03-31",
+        "pbt"
+      ],
+      "values": [
+        4564.13
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2026-03-31",
+        "finance"
+      ],
+      "values": [
+        158.31
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e"
+      ]
+    },
+    {
+      "key": [
+        "NESTLE_INDIA",
+        "2026-03-31",
+        "depreciation"
+      ],
+      "values": [
+        699.23
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2023-03-31",
+        "revenue"
+      ],
+      "values": [
+        16300.55
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+        "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2023-03-31",
+        "pbt"
+      ],
+      "values": [
+        3032.77
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+        "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2023-03-31",
+        "finance"
+      ],
+      "values": [
+        169.1
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+        "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2023-03-31",
+        "depreciation"
+      ],
+      "values": [
+        225.91
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+        "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2024-03-31",
+        "revenue"
+      ],
+      "values": [
+        16769.27
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+        "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2024-03-31",
+        "pbt"
+      ],
+      "values": [
+        2913.47
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+        "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2024-03-31",
+        "finance"
+      ],
+      "values": [
+        164
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+        "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2024-03-31",
+        "depreciation"
+      ],
+      "values": [
+        300.46
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+        "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        17942.67
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+        "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        2926.57
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+        "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        138.8
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+        "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        313.34
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+        "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2026-03-31",
+        "revenue"
+      ],
+      "values": [
+        19151.59
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+        "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2026-03-31",
+        "pbt"
+      ],
+      "values": [
+        3288.78
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+        "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2026-03-31",
+        "finance"
+      ],
+      "values": [
+        112.76
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+        "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb"
+      ]
+    },
+    {
+      "key": [
+        "BRITANNIA",
+        "2026-03-31",
+        "depreciation"
+      ],
+      "values": [
+        336.83
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+        "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2023-03-31",
+        "revenue"
+      ],
+      "values": [
+        9764
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2023-03-31",
+        "pbt"
+      ],
+      "values": [
+        1743
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2023-03-31",
+        "finance"
+      ],
+      "values": [
+        56
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2023-03-31",
+        "depreciation"
+      ],
+      "values": [
+        155
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2024-03-31",
+        "revenue"
+      ],
+      "values": [
+        9653
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2024-03-31",
+        "pbt"
+      ],
+      "values": [
+        1937
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2024-03-31",
+        "finance"
+      ],
+      "values": [
+        73
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2024-03-31",
+        "depreciation"
+      ],
+      "values": [
+        158
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        10831
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        2116
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        53
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        178
+      ],
+      "occurrences": 2,
+      "selected": false,
+      "sources": [
+        "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2026-03-31",
+        "revenue"
+      ],
+      "values": [
+        13611
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2026-03-31",
+        "pbt"
+      ],
+      "values": [
+        2277
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2026-03-31",
+        "finance"
+      ],
+      "values": [
+        53
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f"
+      ]
+    },
+    {
+      "key": [
+        "MARICO",
+        "2026-03-31",
+        "depreciation"
+      ],
+      "values": [
+        202
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f"
+      ]
+    },
+    {
+      "key": [
+        "AVENUE_SUPERMARTS",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        59358.05
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019"
+      ]
+    },
+    {
+      "key": [
+        "AVENUE_SUPERMARTS",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        3672.67
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019"
+      ]
+    },
+    {
+      "key": [
+        "AVENUE_SUPERMARTS",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        69.45
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019"
+      ]
+    },
+    {
+      "key": [
+        "AVENUE_SUPERMARTS",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        869.52
+      ],
+      "occurrences": 1,
+      "selected": true,
+      "sources": [
+        "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019"
+      ]
+    },
+    {
+      "key": [
+        "JUBILANT_FOODWORKS",
+        "2025-03-31",
+        "revenue"
+      ],
+      "values": [
+        8141.726
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e"
+      ]
+    },
+    {
+      "key": [
+        "JUBILANT_FOODWORKS",
+        "2025-03-31",
+        "pbt"
+      ],
+      "values": [
+        309.446
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e"
+      ]
+    },
+    {
+      "key": [
+        "JUBILANT_FOODWORKS",
+        "2025-03-31",
+        "finance"
+      ],
+      "values": [
+        522.582
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e"
+      ]
+    },
+    {
+      "key": [
+        "JUBILANT_FOODWORKS",
+        "2025-03-31",
+        "depreciation"
+      ],
+      "values": [
+        806.516
+      ],
+      "occurrences": 1,
+      "selected": false,
+      "sources": [
+        "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e"
+      ]
+    }
+  ],
+  "denominatorScope": "Four stored P&L terms for each source period in active base seals only; record-term occurrences and issuer-period-field deduplication shown separately.",
+  "excluded": "Capital and price-contribution supplements, valuation, classification, source eligibility and any unstored raw terms; existing conflicts and alternate restated sources are not resolved.",
+  "selectedDoesNotMeanAudited": true,
+  "independentAuditComplete": false,
+  "gateCounted": false,
+  "frozen": false
+}

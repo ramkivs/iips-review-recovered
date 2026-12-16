@@ -1,0 +1,1215 @@
+{
+  "schema": "consumer-jubilant-overdraft-check/1",
+  "capitalPin": "8fe5077d39865b7639d107c82d11e0b41971a83ed2d6dd1dc6a10571ab0806eb",
+  "detailPin": "f2b795ab802f9cc364d65c0a3389284b186ca1293818c668ee19ea49db620108",
+  "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+  "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+  "status": "LEADS_ONLY",
+  "gateCounted": false,
+  "panels": [
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "panelTags": [
+        "interest",
+        "discontinued",
+        "continuing",
+        "loss",
+        "profitBeforeTax",
+        "tax",
+        "financeCosts",
+        "depreciation",
+        "amortisation",
+        "otherExpense",
+        "total",
+        "consolidated",
+        "2025",
+        "2024",
+        "million",
+        "current"
+      ],
+      "overdraftAnchorRows": [],
+      "rows": [
+        {
+          "row": 16,
+          "y": 228.1,
+          "cells": [
+            [
+              978.8,
+              "29"
+            ],
+            [
+              1065.8,
+              "5,225.82"
+            ],
+            [
+              1145.2,
+              "2,877.65"
+            ]
+          ],
+          "tags": [
+            "financeCosts"
+          ],
+          "adjacentTags": [
+            "financeCosts"
+          ]
+        },
+        {
+          "row": 17,
+          "y": 237.7,
+          "cells": [
+            [
+              1065.8,
+              "8,065.16"
+            ],
+            [
+              1145.2,
+              "5,979.55"
+            ]
+          ],
+          "tags": [
+            "depreciation",
+            "amortisation"
+          ],
+          "adjacentTags": [
+            "financeCosts",
+            "depreciation",
+            "amortisation"
+          ]
+        },
+        {
+          "row": 18,
+          "y": 247.2,
+          "cells": [
+            [
+              979.0,
+              "30"
+            ],
+            [
+              1065.8,
+              "28,912.51"
+            ],
+            [
+              1145.2,
+              "21,107.27"
+            ]
+          ],
+          "tags": [
+            "otherExpense"
+          ],
+          "adjacentTags": [
+            "depreciation",
+            "amortisation",
+            "otherExpense"
+          ]
+        },
+        {
+          "row": 20,
+          "y": 266.6,
+          "cells": [
+            [
+              1065.8,
+              "3,184.94"
+            ],
+            [
+              1145.2,
+              "2,996.42"
+            ]
+          ],
+          "tags": [
+            "loss",
+            "tax"
+          ],
+          "adjacentTags": [
+            "loss",
+            "tax",
+            "total"
+          ]
+        },
+        {
+          "row": 22,
+          "y": 285.7,
+          "cells": [
+            [
+              1065.8,
+              "3,139.43"
+            ],
+            [
+              1145.2,
+              "3,155.51"
+            ]
+          ],
+          "tags": [
+            "tax"
+          ],
+          "adjacentTags": [
+            "loss",
+            "tax"
+          ]
+        },
+        {
+          "row": 24,
+          "y": 304.9,
+          "cells": [
+            [
+              1065.8,
+              "3,094.46"
+            ],
+            [
+              1145.2,
+              "4,857.16"
+            ]
+          ],
+          "tags": [
+            "profitBeforeTax",
+            "tax"
+          ],
+          "adjacentTags": [
+            "profitBeforeTax",
+            "tax"
+          ]
+        },
+        {
+          "row": 25,
+          "y": 314.5,
+          "cells": [],
+          "tags": [
+            "tax"
+          ],
+          "adjacentTags": [
+            "profitBeforeTax",
+            "tax"
+          ]
+        },
+        {
+          "row": 26,
+          "y": 323.8,
+          "cells": [
+            [
+              978.1,
+              "15"
+            ],
+            [
+              1065.8,
+              "1,230.14"
+            ],
+            [
+              1145.2,
+              "899.46"
+            ]
+          ],
+          "tags": [
+            "tax",
+            "current"
+          ],
+          "adjacentTags": [
+            "tax",
+            "current"
+          ]
+        },
+        {
+          "row": 27,
+          "y": 333.4,
+          "cells": [
+            [
+              978.1,
+              "15"
+            ],
+            [
+              1065.8,
+              "(456.43)"
+            ],
+            [
+              1145.2,
+              "(49.82)"
+            ]
+          ],
+          "tags": [
+            "tax"
+          ],
+          "adjacentTags": [
+            "tax",
+            "current"
+          ]
+        },
+        {
+          "row": 28,
+          "y": 343.2,
+          "cells": [
+            [
+              1065.8,
+              "773.71"
+            ],
+            [
+              1145.2,
+              "849.64"
+            ]
+          ],
+          "tags": [
+            "tax",
+            "total"
+          ],
+          "adjacentTags": [
+            "tax",
+            "total"
+          ]
+        },
+        {
+          "row": 30,
+          "y": 362.3,
+          "cells": [
+            [
+              978.0,
+              "41"
+            ],
+            [
+              1065.8,
+              "(149.53)"
+            ],
+            [
+              1145.2,
+              "(6.79)"
+            ]
+          ],
+          "tags": [
+            "discontinued",
+            "loss"
+          ],
+          "adjacentTags": [
+            "discontinued",
+            "loss"
+          ]
+        },
+        {
+          "row": 35,
+          "y": 410.0,
+          "cells": [
+            [
+              978.1,
+              "15"
+            ],
+            [
+              1065.9,
+              "102.46"
+            ],
+            [
+              1145.2,
+              "64.89"
+            ]
+          ],
+          "tags": [
+            "loss",
+            "tax"
+          ],
+          "adjacentTags": [
+            "loss",
+            "tax"
+          ]
+        },
+        {
+          "row": 39,
+          "y": 448.5,
+          "cells": [
+            [
+              1065.9,
+              "531.96"
+            ],
+            [
+              1145.2,
+              "3,225.47"
+            ]
+          ],
+          "tags": [
+            "tax",
+            "total"
+          ],
+          "adjacentTags": [
+            "tax",
+            "total"
+          ]
+        },
+        {
+          "row": 53,
+          "y": 582.4,
+          "cells": [],
+          "tags": [
+            "continuing"
+          ],
+          "adjacentTags": [
+            "continuing"
+          ]
+        },
+        {
+          "row": 56,
+          "y": 611.1,
+          "cells": [],
+          "tags": [
+            "continuing"
+          ],
+          "adjacentTags": [
+            "continuing"
+          ]
+        }
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "panelTags": [
+        "overdraft",
+        "bookOverdraft",
+        "book",
+        "interest",
+        "interestAccrued",
+        "otherFinancialLiabilities",
+        "tradePayables",
+        "lease",
+        "total",
+        "provision",
+        "2025",
+        "2024",
+        "million",
+        "current"
+      ],
+      "overdraftAnchorRows": [
+        34,
+        35
+      ],
+      "rows": [
+        {
+          "row": 30,
+          "y": 503.1,
+          "cells": [
+            [
+              1065.8,
+              "3,275.82"
+            ],
+            [
+              1145.2,
+              "2,970.38"
+            ]
+          ],
+          "tags": [
+            "lease"
+          ],
+          "adjacentTags": [
+            "lease",
+            "2025",
+            "2024"
+          ]
+        },
+        {
+          "row": 31,
+          "y": 515.4,
+          "cells": [],
+          "tags": [
+            "otherFinancialLiabilities"
+          ],
+          "adjacentTags": [
+            "otherFinancialLiabilities",
+            "lease"
+          ]
+        },
+        {
+          "row": 32,
+          "y": 527.1,
+          "cells": [
+            [
+              1065.8,
+              "703.25"
+            ],
+            [
+              1145.2,
+              "873.36"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": [
+            "otherFinancialLiabilities"
+          ]
+        },
+        {
+          "row": 33,
+          "y": 539.0,
+          "cells": [
+            [
+              1065.8,
+              "1,698.06"
+            ],
+            [
+              1145.2,
+              "1,311.77"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": []
+        },
+        {
+          "row": 34,
+          "y": 551.0,
+          "cells": [
+            [
+              1065.8,
+              "38.27"
+            ],
+            [
+              1145.2,
+              "-"
+            ]
+          ],
+          "tags": [
+            "overdraft",
+            "bookOverdraft",
+            "book"
+          ],
+          "adjacentTags": [
+            "overdraft",
+            "bookOverdraft",
+            "book"
+          ]
+        },
+        {
+          "row": 35,
+          "y": 563.0,
+          "cells": [
+            [
+              1065.8,
+              "91.22"
+            ],
+            [
+              1145.2,
+              "101.63"
+            ]
+          ],
+          "tags": [
+            "interest",
+            "interestAccrued"
+          ],
+          "adjacentTags": [
+            "overdraft",
+            "bookOverdraft",
+            "book",
+            "interest",
+            "interestAccrued"
+          ]
+        },
+        {
+          "row": 36,
+          "y": 575.0,
+          "cells": [
+            [
+              1065.8,
+              "1.08"
+            ],
+            [
+              1145.2,
+              "1.02"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": [
+            "interest",
+            "interestAccrued"
+          ]
+        },
+        {
+          "row": 37,
+          "y": 587.0,
+          "cells": [
+            [
+              751.2,
+              "36)"
+            ],
+            [
+              1065.8,
+              "184.17"
+            ],
+            [
+              1145.2,
+              "175.66"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": []
+        },
+        {
+          "row": 38,
+          "y": 599.2,
+          "cells": [
+            [
+              1065.8,
+              "2,716.05"
+            ],
+            [
+              1145.2,
+              "2,463.44"
+            ]
+          ],
+          "tags": [
+            "total"
+          ],
+          "adjacentTags": [
+            "total"
+          ]
+        },
+        {
+          "row": 39,
+          "y": 611.1,
+          "cells": [
+            [
+              1065.8,
+              "5,991.87"
+            ],
+            [
+              1145.2,
+              "5,433.82"
+            ]
+          ],
+          "tags": [
+            "total"
+          ],
+          "adjacentTags": [
+            "total"
+          ]
+        },
+        {
+          "row": 40,
+          "y": 626.2,
+          "cells": [
+            [
+              703.5,
+              "111.25"
+            ],
+            [
+              786.6,
+              "136.46"
+            ]
+          ],
+          "tags": [
+            "million"
+          ],
+          "adjacentTags": [
+            "total",
+            "million"
+          ]
+        }
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "panelTags": [
+        "cashEquivalent",
+        "currentLiabilities",
+        "tradePayables",
+        "otherCurrentLiabilities",
+        "heldForSale",
+        "discontinued",
+        "continuing",
+        "disposal",
+        "loss",
+        "profitBeforeTax",
+        "tax",
+        "total",
+        "provision",
+        "consolidated",
+        "2025",
+        "2024",
+        "million",
+        "nonCurrent",
+        "current"
+      ],
+      "overdraftAnchorRows": [],
+      "rows": [
+        {
+          "row": 2,
+          "y": 91.0,
+          "cells": [],
+          "tags": [
+            "tax"
+          ],
+          "adjacentTags": [
+            "tax",
+            "million"
+          ]
+        },
+        {
+          "row": 3,
+          "y": 111.5,
+          "cells": [],
+          "tags": [
+            "tax"
+          ],
+          "adjacentTags": [
+            "tax"
+          ]
+        },
+        {
+          "row": 6,
+          "y": 164.5,
+          "cells": [
+            [
+              872.6,
+              "2,173.18"
+            ],
+            [
+              994.4,
+              "181.04"
+            ]
+          ],
+          "tags": [
+            "profitBeforeTax",
+            "tax",
+            "million"
+          ],
+          "adjacentTags": [
+            "profitBeforeTax",
+            "tax",
+            "million"
+          ]
+        },
+        {
+          "row": 8,
+          "y": 188.5,
+          "cells": [
+            [
+              912.3,
+              "71,985.51"
+            ]
+          ],
+          "tags": [
+            "continuing",
+            "profitBeforeTax",
+            "tax",
+            "million"
+          ],
+          "adjacentTags": [
+            "continuing",
+            "profitBeforeTax",
+            "tax",
+            "million"
+          ]
+        },
+        {
+          "row": 30,
+          "y": 484.6,
+          "cells": [],
+          "tags": [
+            "heldForSale",
+            "discontinued"
+          ],
+          "adjacentTags": [
+            "heldForSale",
+            "discontinued",
+            "loss"
+          ]
+        },
+        {
+          "row": 32,
+          "y": 511.0,
+          "cells": [],
+          "tags": [
+            "heldForSale"
+          ],
+          "adjacentTags": [
+            "heldForSale",
+            "disposal",
+            "2025"
+          ]
+        },
+        {
+          "row": 33,
+          "y": 523.0,
+          "cells": [],
+          "tags": [
+            "discontinued",
+            "loss",
+            "consolidated"
+          ],
+          "adjacentTags": [
+            "heldForSale",
+            "discontinued",
+            "loss",
+            "consolidated"
+          ]
+        },
+        {
+          "row": 39,
+          "y": 592.7,
+          "cells": [],
+          "tags": [
+            "heldForSale",
+            "disposal"
+          ],
+          "adjacentTags": [
+            "heldForSale",
+            "disposal",
+            "2025"
+          ]
+        },
+        {
+          "row": 43,
+          "y": 640.6,
+          "cells": [],
+          "tags": [
+            "heldForSale",
+            "disposal"
+          ],
+          "adjacentTags": [
+            "heldForSale",
+            "disposal",
+            "total"
+          ]
+        },
+        {
+          "row": 44,
+          "y": 652.3,
+          "cells": [
+            [
+              1145.2,
+              "362.02"
+            ]
+          ],
+          "tags": [
+            "tradePayables"
+          ],
+          "adjacentTags": [
+            "tradePayables",
+            "heldForSale",
+            "disposal"
+          ]
+        },
+        {
+          "row": 45,
+          "y": 664.3,
+          "cells": [
+            [
+              1145.2,
+              "80.14"
+            ]
+          ],
+          "tags": [
+            "provision"
+          ],
+          "adjacentTags": [
+            "tradePayables",
+            "provision"
+          ]
+        },
+        {
+          "row": 46,
+          "y": 676.2,
+          "cells": [
+            [
+              1145.2,
+              "235.75"
+            ]
+          ],
+          "tags": [
+            "currentLiabilities",
+            "otherCurrentLiabilities",
+            "current"
+          ],
+          "adjacentTags": [
+            "currentLiabilities",
+            "otherCurrentLiabilities",
+            "provision",
+            "current"
+          ]
+        },
+        {
+          "row": 48,
+          "y": 713.4,
+          "cells": [],
+          "tags": [
+            "discontinued"
+          ],
+          "adjacentTags": [
+            "discontinued",
+            "total"
+          ]
+        }
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "panelTags": [
+        "discontinued",
+        "loss",
+        "tax",
+        "otherExpense",
+        "total",
+        "provision",
+        "consolidated",
+        "2025",
+        "2024",
+        "million",
+        "current"
+      ],
+      "overdraftAnchorRows": [],
+      "rows": [
+        {
+          "row": 7,
+          "y": 133.8,
+          "cells": [
+            [
+              456.4,
+              "149.53"
+            ],
+            [
+              535.7,
+              "6.79"
+            ]
+          ],
+          "tags": [
+            "otherExpense"
+          ],
+          "adjacentTags": [
+            "otherExpense"
+          ]
+        },
+        {
+          "row": 9,
+          "y": 157.5,
+          "cells": [
+            [
+              456.4,
+              "(149.53)"
+            ],
+            [
+              535.7,
+              "(6.79)"
+            ]
+          ],
+          "tags": [
+            "discontinued",
+            "loss",
+            "tax"
+          ],
+          "adjacentTags": [
+            "discontinued",
+            "loss",
+            "tax",
+            "total"
+          ]
+        },
+        {
+          "row": 10,
+          "y": 169.9,
+          "cells": [],
+          "tags": [
+            "tax"
+          ],
+          "adjacentTags": [
+            "discontinued",
+            "loss",
+            "tax"
+          ]
+        },
+        {
+          "row": 11,
+          "y": 181.6,
+          "cells": [
+            [
+              456.4,
+              "-"
+            ],
+            [
+              535.7,
+              "-"
+            ]
+          ],
+          "tags": [
+            "tax",
+            "current"
+          ],
+          "adjacentTags": [
+            "tax",
+            "current"
+          ]
+        },
+        {
+          "row": 12,
+          "y": 193.4,
+          "cells": [
+            [
+              456.4,
+              "(149.53)"
+            ],
+            [
+              535.7,
+              "(6.79)"
+            ]
+          ],
+          "tags": [
+            "discontinued",
+            "loss",
+            "tax"
+          ],
+          "adjacentTags": [
+            "discontinued",
+            "loss",
+            "tax",
+            "current"
+          ]
+        },
+        {
+          "row": 13,
+          "y": 218.7,
+          "cells": [],
+          "tags": [
+            "discontinued"
+          ],
+          "adjacentTags": [
+            "discontinued",
+            "loss",
+            "tax"
+          ]
+        },
+        {
+          "row": 27,
+          "y": 410.5,
+          "cells": [
+            [
+              167.1,
+              "32.50%"
+            ]
+          ],
+          "tags": [
+            "provision"
+          ],
+          "adjacentTags": [
+            "provision"
+          ]
+        }
+      ]
+    },
+    {
+      "pdfPage": 133,
+      "panel": "right",
+      "panelTags": [
+        "overdraft",
+        "bookOverdraft",
+        "book",
+        "interest",
+        "interestAccrued",
+        "otherFinancialLiabilities",
+        "tradePayables",
+        "lease",
+        "total",
+        "2025",
+        "2024",
+        "million",
+        "current"
+      ],
+      "overdraftAnchorRows": [
+        49,
+        50
+      ],
+      "rows": [
+        {
+          "row": 45,
+          "y": 693.7,
+          "cells": [
+            [
+              1065.8,
+              "19.87"
+            ],
+            [
+              1145.2,
+              "13.54"
+            ]
+          ],
+          "tags": [
+            "interest",
+            "interestAccrued"
+          ],
+          "adjacentTags": [
+            "interest",
+            "interestAccrued",
+            "otherFinancialLiabilities"
+          ]
+        },
+        {
+          "row": 46,
+          "y": 705.7,
+          "cells": [
+            [
+              1065.8,
+              "1,427.94"
+            ],
+            [
+              1145.2,
+              "1,294.63"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": [
+            "interest",
+            "interestAccrued"
+          ]
+        },
+        {
+          "row": 47,
+          "y": 717.7,
+          "cells": [
+            [
+              1065.8,
+              "676.96"
+            ],
+            [
+              1145.2,
+              "846.08"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": []
+        },
+        {
+          "row": 48,
+          "y": 729.6,
+          "cells": [
+            [
+              1065.8,
+              "1.08"
+            ],
+            [
+              1145.2,
+              "1.02"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": []
+        },
+        {
+          "row": 49,
+          "y": 741.6,
+          "cells": [
+            [
+              1065.8,
+              "38.27"
+            ],
+            [
+              1145.2,
+              "-"
+            ]
+          ],
+          "tags": [
+            "overdraft",
+            "bookOverdraft",
+            "book"
+          ],
+          "adjacentTags": [
+            "overdraft",
+            "bookOverdraft",
+            "book"
+          ]
+        },
+        {
+          "row": 50,
+          "y": 753.6,
+          "cells": [
+            [
+              751.2,
+              "36)"
+            ],
+            [
+              1065.8,
+              "120.68"
+            ],
+            [
+              1145.2,
+              "120.09"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": [
+            "overdraft",
+            "bookOverdraft",
+            "book"
+          ]
+        },
+        {
+          "row": 51,
+          "y": 765.8,
+          "cells": [
+            [
+              1065.8,
+              "2,284.80"
+            ],
+            [
+              1145.2,
+              "2,275.36"
+            ]
+          ],
+          "tags": [
+            "total"
+          ],
+          "adjacentTags": [
+            "total"
+          ]
+        },
+        {
+          "row": 52,
+          "y": 777.8,
+          "cells": [
+            [
+              1065.8,
+              "5,010.30"
+            ],
+            [
+              1145.2,
+              "4,823.18"
+            ]
+          ],
+          "tags": [
+            "total"
+          ],
+          "adjacentTags": [
+            "total"
+          ]
+        },
+        {
+          "row": 53,
+          "y": 792.3,
+          "cells": [
+            [
+              703.5,
+              "111.25"
+            ],
+            [
+              786.6,
+              "136.46"
+            ],
+            [
+              935.5,
+              "39)"
+            ]
+          ],
+          "tags": [
+            "million"
+          ],
+          "adjacentTags": [
+            "total",
+            "million"
+          ]
+        },
+        {
+          "row": 54,
+          "y": 824.1,
+          "cells": [
+            [
+              1148.0,
+              "263"
+            ]
+          ],
+          "tags": [],
+          "adjacentTags": [
+            "million"
+          ]
+        }
+      ]
+    }
+  ]
+}

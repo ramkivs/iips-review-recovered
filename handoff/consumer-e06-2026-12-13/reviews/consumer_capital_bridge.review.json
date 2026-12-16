@@ -1,0 +1,1378 @@
+{
+  "schema": "consumer-capital-bridge/1",
+  "status": "REVIEW_ONLY",
+  "issuer": "BRITANNIA",
+  "gateCounted": false,
+  "checks": [
+    "Confirm current note subtotal and residual short-term debt before W07 replay",
+    "Verify closing shares independently of EPS denominator"
+  ],
+  "records": [
+    {
+      "fiscalYear": "FY2024-25",
+      "sealRef": "9f73c8117a9ec74af85c74ee3948ed27b87b21bdd93fa305c73d9dc7568a4560",
+      "source": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "unit": "INR_CRORES",
+      "candidate": {
+        "longTerm": 712.94,
+        "currentIncludingMaturities": 511.83,
+        "identifiedMaturities": 191.91,
+        "residualCurrent": 319.92,
+        "leases": 21.74,
+        "grossDebtCandidate": 1246.51,
+        "equity": 4381.32,
+        "cash": 132.78,
+        "pbt": 2926.57,
+        "taxExpense": 748.71,
+        "ownersProfit": 2178.73,
+        "ebitda": 3378.71,
+        "investedCapital": 5495.05,
+        "debtEbitda": 0.368931,
+        "roic": 41.512826
+      },
+      "evidence": [
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 44,
+          "current": 712.94,
+          "prior": 904.72
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 52,
+          "current": 511.83,
+          "prior": 1136.49
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 45,
+          "current": 19.45,
+          "prior": 20.13
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 53,
+          "current": 2.29,
+          "prior": 3.62
+        },
+        {
+          "pdfPage": 149,
+          "panel": "right",
+          "row": 23,
+          "current": 0.24,
+          "prior": 0.17
+        },
+        {
+          "pdfPage": 149,
+          "panel": "right",
+          "row": 33,
+          "current": 191.67,
+          "prior": 148.33
+        },
+        {
+          "pdfPage": 149,
+          "panel": "right",
+          "row": 18,
+          "current": 712.94,
+          "prior": 904.72
+        },
+        {
+          "pdfPage": 150,
+          "panel": "left",
+          "row": 8,
+          "current": 0.48,
+          "prior": 0.5
+        },
+        {
+          "pdfPage": 150,
+          "panel": "left",
+          "row": 11,
+          "current": 18.97,
+          "prior": 19.63
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 45,
+          "current": 19.45,
+          "prior": 20.13
+        },
+        {
+          "pdfPage": 150,
+          "panel": "left",
+          "row": 16,
+          "current": 0.65,
+          "prior": 2.0
+        },
+        {
+          "pdfPage": 150,
+          "panel": "left",
+          "row": 19,
+          "current": 1.64,
+          "prior": 1.62
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 53,
+          "current": 2.29,
+          "prior": 3.62
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 40,
+          "current": 4381.32,
+          "prior": 3966.02
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 26,
+          "current": 132.78,
+          "prior": 322.8
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 38,
+          "current": 4355.72,
+          "prior": 3941.52
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 39,
+          "current": 25.6,
+          "prior": 24.5
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 62,
+          "current": 4457.23,
+          "prior": 5107.54
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 63,
+          "current": 8838.55,
+          "prior": 9073.56
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 24,
+          "current": 2926.57,
+          "prior": 2913.47
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 26,
+          "current": 741.68,
+          "prior": 765.69
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 27,
+          "current": 7.03,
+          "prior": 13.56
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 39,
+          "current": 2178.73,
+          "prior": 2139.81
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 41,
+          "current": 2177.86,
+          "prior": 2134.22
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 40,
+          "current": -0.87,
+          "prior": -5.59
+        }
+      ],
+      "borrowingsNote": {
+        "pdfPage": 149,
+        "panel": "right",
+        "rows": [
+          {
+            "row": 19,
+            "signals": [
+              "borrowing"
+            ],
+            "cells": [
+              [
+                692.7,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 20,
+            "signals": [
+              "current"
+            ],
+            "cells": []
+          },
+          {
+            "row": 21,
+            "signals": [
+              "secured"
+            ],
+            "cells": []
+          },
+          {
+            "row": 22,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 23,
+            "signals": [
+              "maturity",
+              "current",
+              "bank"
+            ],
+            "cells": [
+              [
+                1067.8,
+                "0.24"
+              ],
+              [
+                1141.5,
+                "0.17"
+              ]
+            ]
+          },
+          {
+            "row": 24,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 25,
+            "signals": [
+              "bank"
+            ],
+            "cells": []
+          },
+          {
+            "row": 26,
+            "signals": [
+              "bank"
+            ],
+            "cells": [
+              [
+                1067.8,
+                "7.54"
+              ],
+              [
+                1141.5,
+                "3.35"
+              ]
+            ]
+          },
+          {
+            "row": 27,
+            "signals": [
+              "secured"
+            ],
+            "cells": []
+          },
+          {
+            "row": 28,
+            "signals": [
+              "debenture"
+            ],
+            "cells": []
+          },
+          {
+            "row": 29,
+            "signals": [],
+            "cells": [
+              [
+                673.9,
+                "(31"
+              ],
+              [
+                800.4,
+                "24,08,68,296)"
+              ],
+              [
+                1067.8,
+                "-"
+              ],
+              [
+                1141.5,
+                "698.52"
+              ]
+            ]
+          },
+          {
+            "row": 30,
+            "signals": [
+              "debenture",
+              "paid"
+            ],
+            "cells": [
+              [
+                773.3,
+                "29"
+              ]
+            ]
+          },
+          {
+            "row": 31,
+            "signals": [
+              "closing"
+            ],
+            "cells": [
+              [
+                780.3,
+                "3"
+              ],
+              [
+                832.6,
+                "2"
+              ],
+              [
+                878.9,
+                "2021,"
+              ]
+            ]
+          },
+          {
+            "row": 32,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 33,
+            "signals": [
+              "maturity",
+              "current",
+              "bank"
+            ],
+            "cells": [
+              [
+                1067.8,
+                "191.67"
+              ],
+              [
+                1141.5,
+                "148.33"
+              ]
+            ]
+          },
+          {
+            "row": 34,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 35,
+            "signals": [
+              "bank"
+            ],
+            "cells": []
+          },
+          {
+            "row": 36,
+            "signals": [
+              "loan"
+            ],
+            "cells": [
+              [
+                1067.8,
+                "312.38"
+              ],
+              [
+                1141.5,
+                "233.75"
+              ]
+            ]
+          },
+          {
+            "row": 37,
+            "signals": [],
+            "cells": [
+              [
+                1067.8,
+                "-"
+              ],
+              [
+                1141.5,
+                "52.37"
+              ]
+            ]
+          },
+          {
+            "row": 38,
+            "signals": [],
+            "cells": [
+              [
+                1067.8,
+                "511.83"
+              ],
+              [
+                1141.5,
+                "1,136.49"
+              ]
+            ]
+          },
+          {
+            "row": 41,
+            "signals": [],
+            "cells": [
+              [
+                903.8,
+                "3"
+              ]
+            ]
+          },
+          {
+            "row": 43,
+            "signals": [
+              "loan",
+              "secured"
+            ],
+            "cells": []
+          },
+          {
+            "row": 45,
+            "signals": [],
+            "cells": [
+              [
+                1145.5,
+                "292"
+              ]
+            ]
+          }
+        ]
+      },
+      "closingSharesLead": {
+        "pdfPage": 147,
+        "panel": "right",
+        "rows": [
+          {
+            "row": 5,
+            "signals": [
+              "closing"
+            ],
+            "cells": [
+              [
+                1014.0,
+                "31"
+              ],
+              [
+                1067.8,
+                "2025"
+              ],
+              [
+                1087.7,
+                "31"
+              ],
+              [
+                1141.5,
+                "2024"
+              ]
+            ]
+          },
+          {
+            "row": 7,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                1067.8,
+                "50.00"
+              ],
+              [
+                1141.5,
+                "50.00"
+              ]
+            ]
+          },
+          {
+            "row": 8,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                852.0,
+                "(31"
+              ],
+              [
+                965.1,
+                "50,00,00,000"
+              ]
+            ]
+          },
+          {
+            "row": 9,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 10,
+            "signals": [
+              "issued",
+              "paid"
+            ],
+            "cells": []
+          },
+          {
+            "row": 11,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                1067.8,
+                "24.09"
+              ],
+              [
+                1141.5,
+                "24.09"
+              ]
+            ]
+          },
+          {
+            "row": 12,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                852.0,
+                "(31"
+              ],
+              [
+                965.1,
+                "24,08,68,296"
+              ]
+            ]
+          },
+          {
+            "row": 13,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 14,
+            "signals": [
+              "shares",
+              "total",
+              "paid"
+            ],
+            "cells": [
+              [
+                899.8,
+                "12,17,32,190"
+              ]
+            ]
+          },
+          {
+            "row": 15,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                699.3,
+                "(31"
+              ],
+              [
+                812.2,
+                "12,17,32,190"
+              ]
+            ]
+          },
+          {
+            "row": 18,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 19,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                666.5,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 20,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 22,
+            "signals": [],
+            "cells": [
+              [
+                666.5,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 25,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                666.5,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 28,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 29,
+            "signals": [
+              "shares",
+              "total"
+            ],
+            "cells": []
+          },
+          {
+            "row": 31,
+            "signals": [
+              "closing",
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 36,
+            "signals": [],
+            "cells": [
+              [
+                1067.8,
+                "24.09"
+              ],
+              [
+                1141.5,
+                "24.09"
+              ]
+            ]
+          },
+          {
+            "row": 37,
+            "signals": [],
+            "cells": [
+              [
+                1145.5,
+                "288"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "sealRef": "c4b7caac32a432248aeaf38933d832888f9ff6fc7b6ceaaa22959731ff5110ca",
+      "source": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "unit": "INR_CRORES",
+      "candidate": {
+        "longTerm": 286.11,
+        "currentIncludingMaturities": 1071.72,
+        "identifiedMaturities": 427.03,
+        "residualCurrent": 644.69,
+        "leases": 22.45,
+        "grossDebtCandidate": 1380.28,
+        "equity": 5135.88,
+        "cash": 220.0,
+        "pbt": 3288.78,
+        "taxExpense": 751.77,
+        "ownersProfit": 2533.49,
+        "ebitda": 3738.37,
+        "investedCapital": 6296.16,
+        "debtEbitda": 0.36922,
+        "roic": 41.676111
+      },
+      "evidence": [
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 43,
+          "current": 286.11,
+          "prior": 712.94
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 51,
+          "current": 1071.72,
+          "prior": 511.83
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 44,
+          "current": 19.31,
+          "prior": 19.45
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 52,
+          "current": 3.14,
+          "prior": 2.29
+        },
+        {
+          "pdfPage": 150,
+          "panel": "right",
+          "row": 17,
+          "current": 0.36,
+          "prior": 0.24
+        },
+        {
+          "pdfPage": 150,
+          "panel": "right",
+          "row": 23,
+          "current": 426.67,
+          "prior": 191.67
+        },
+        {
+          "pdfPage": 150,
+          "panel": "right",
+          "row": 11,
+          "current": 286.11,
+          "prior": 712.94
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "row": 8,
+          "current": 0.36,
+          "prior": 0.48
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "row": 11,
+          "current": 18.95,
+          "prior": 18.97
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 44,
+          "current": 19.31,
+          "prior": 19.45
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "row": 17,
+          "current": 1.26,
+          "prior": 0.65
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "row": 20,
+          "current": 1.88,
+          "prior": 1.64
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 52,
+          "current": 3.14,
+          "prior": 2.29
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 39,
+          "current": 5135.88,
+          "prior": 4381.32
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 26,
+          "current": 220.0,
+          "prior": 132.78
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 37,
+          "current": 5106.56,
+          "prior": 4355.72
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 38,
+          "current": 29.32,
+          "prior": 25.6
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 61,
+          "current": 4596.06,
+          "prior": 4457.23
+        },
+        {
+          "pdfPage": 132,
+          "panel": "left",
+          "row": 62,
+          "current": 9731.94,
+          "prior": 8838.55
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 24,
+          "current": 3288.78,
+          "prior": 2926.57
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 26,
+          "current": 758.37,
+          "prior": 741.68
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 27,
+          "current": -6.6,
+          "prior": 7.03
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 39,
+          "current": 2533.49,
+          "prior": 2178.73
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 41,
+          "current": 2537.01,
+          "prior": 2177.86
+        },
+        {
+          "pdfPage": 132,
+          "panel": "right",
+          "row": 40,
+          "current": 3.52,
+          "prior": -0.87
+        }
+      ],
+      "borrowingsNote": {
+        "pdfPage": 150,
+        "panel": "right",
+        "rows": [
+          {
+            "row": 12,
+            "signals": [
+              "borrowing"
+            ],
+            "cells": [
+              [
+                697.3,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 13,
+            "signals": [
+              "closing"
+            ],
+            "cells": [
+              [
+                1023.9,
+                "31"
+              ],
+              [
+                1067.5,
+                "2026"
+              ],
+              [
+                1097.7,
+                "31"
+              ],
+              [
+                1141.2,
+                "2025"
+              ]
+            ]
+          },
+          {
+            "row": 14,
+            "signals": [
+              "current"
+            ],
+            "cells": []
+          },
+          {
+            "row": 15,
+            "signals": [
+              "secured"
+            ],
+            "cells": []
+          },
+          {
+            "row": 16,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 17,
+            "signals": [
+              "maturity",
+              "current",
+              "bank"
+            ],
+            "cells": [
+              [
+                1066.4,
+                "0.36"
+              ],
+              [
+                1139.8,
+                "0.24"
+              ]
+            ]
+          },
+          {
+            "row": 18,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 19,
+            "signals": [
+              "bank"
+            ],
+            "cells": [
+              [
+                641.5,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 20,
+            "signals": [
+              "bank"
+            ],
+            "cells": [
+              [
+                1066.4,
+                "7.16"
+              ],
+              [
+                1139.8,
+                "7.54"
+              ]
+            ]
+          },
+          {
+            "row": 21,
+            "signals": [
+              "secured"
+            ],
+            "cells": []
+          },
+          {
+            "row": 22,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 23,
+            "signals": [
+              "maturity",
+              "current",
+              "bank"
+            ],
+            "cells": [
+              [
+                1066.4,
+                "426.67"
+              ],
+              [
+                1139.8,
+                "191.67"
+              ]
+            ]
+          },
+          {
+            "row": 24,
+            "signals": [
+              "loan"
+            ],
+            "cells": []
+          },
+          {
+            "row": 25,
+            "signals": [
+              "bank"
+            ],
+            "cells": [
+              [
+                641.5,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 26,
+            "signals": [
+              "loan"
+            ],
+            "cells": [
+              [
+                1066.4,
+                "633.66"
+              ],
+              [
+                1139.8,
+                "312.38"
+              ]
+            ]
+          },
+          {
+            "row": 27,
+            "signals": [],
+            "cells": [
+              [
+                1066.4,
+                "3.87"
+              ],
+              [
+                1139.8,
+                "-"
+              ]
+            ]
+          },
+          {
+            "row": 28,
+            "signals": [],
+            "cells": [
+              [
+                1066.4,
+                "1,071.72"
+              ],
+              [
+                1139.8,
+                "511.83"
+              ]
+            ]
+          },
+          {
+            "row": 30,
+            "signals": [],
+            "cells": [
+              [
+                879.2,
+                "(31"
+              ]
+            ]
+          },
+          {
+            "row": 31,
+            "signals": [],
+            "cells": [
+              [
+                987.3,
+                "2"
+              ]
+            ]
+          },
+          {
+            "row": 33,
+            "signals": [
+              "loan",
+              "secured"
+            ],
+            "cells": []
+          },
+          {
+            "row": 34,
+            "signals": [],
+            "cells": [
+              [
+                1145.8,
+                "297"
+              ]
+            ]
+          }
+        ]
+      },
+      "closingSharesLead": {
+        "pdfPage": 148,
+        "panel": "left",
+        "rows": [
+          {
+            "row": 5,
+            "signals": [
+              "closing"
+            ],
+            "cells": [
+              [
+                432.6,
+                "31"
+              ],
+              [
+                476.2,
+                "2026"
+              ],
+              [
+                503.7,
+                "31"
+              ],
+              [
+                547.2,
+                "2025"
+              ]
+            ]
+          },
+          {
+            "row": 7,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                475.0,
+                "50.00"
+              ],
+              [
+                545.8,
+                "50.00"
+              ]
+            ]
+          },
+          {
+            "row": 8,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                228.7,
+                "(31"
+              ],
+              [
+                329.4,
+                "50,00,00,000"
+              ]
+            ]
+          },
+          {
+            "row": 10,
+            "signals": [
+              "issued",
+              "paid"
+            ],
+            "cells": []
+          },
+          {
+            "row": 11,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                475.0,
+                "24.09"
+              ],
+              [
+                545.8,
+                "24.09"
+              ]
+            ]
+          },
+          {
+            "row": 12,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                228.7,
+                "(31"
+              ],
+              [
+                329.4,
+                "24,08,68,296"
+              ]
+            ]
+          },
+          {
+            "row": 14,
+            "signals": [
+              "shares",
+              "total",
+              "paid"
+            ],
+            "cells": [
+              [
+                265.9,
+                "12,17,32,190"
+              ],
+              [
+                380.5,
+                "(31"
+              ]
+            ]
+          },
+          {
+            "row": 15,
+            "signals": [
+              "shares"
+            ],
+            "cells": [
+              [
+                133.9,
+                "12,17,32,190"
+              ]
+            ]
+          },
+          {
+            "row": 18,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 19,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 20,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 24,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 26,
+            "signals": [
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 28,
+            "signals": [
+              "shares",
+              "total"
+            ],
+            "cells": []
+          },
+          {
+            "row": 30,
+            "signals": [
+              "closing",
+              "shares"
+            ],
+            "cells": []
+          },
+          {
+            "row": 34,
+            "signals": [],
+            "cells": [
+              [
+                475.0,
+                "24.09"
+              ],
+              [
+                545.8,
+                "24.09"
+              ]
+            ]
+          },
+          {
+            "row": 35,
+            "signals": [],
+            "cells": [
+              [
+                56.6,
+                "292"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "schema": "consumer-record-filing-check/1",
+  "status": "PARTIAL_INDEPENDENT_ROW_AND_ARITHMETIC_CHECK",
+  "reviewSha256": "9183090774070b81c3852645a9dc6c1131faf9ecedcfd2c8b138b3bc4f031427",
+  "recordsWithPartialChecks": 5,
+  "metricChecks": 8,
+  "fullyAuditedRecords": 0,
+  "auditAgreementPercent": null,
+  "gateCounted": false,
+  "results": [
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "source": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+      "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+      "pdfPage": 196,
+      "unit": "crore",
+      "rows": {
+        "revenue": {
+          "current": "59358.05",
+          "prior": "50788.83",
+          "line": "Revenue from operations                                                  26             59,358.05           50,788.83"
+        },
+        "finance": {
+          "current": "69.45",
+          "prior": "58.13",
+          "line": "Finance costs                                                        30                 69.45               58.13"
+        },
+        "da": {
+          "current": "869.52",
+          "prior": "730.76",
+          "line": "Depreciation and amortisation expenses                                   31                869.52             730.76"
+        },
+        "pbt": {
+          "current": "3672.67",
+          "prior": "3461.33",
+          "line": "Profit before tax                                                                                 3,672.67            3,461.33"
+        }
+      },
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "independentCalculation": "7.769190531023172088705744208",
+          "candidate": 7.76919053102317,
+          "absoluteDelta": "2.088705744208E-15",
+          "match": true
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "source": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+      "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+      "pdfPage": 412,
+      "unit": "crore",
+      "rows": {
+        "revenue": {
+          "current": "13192.57",
+          "prior": "12563.09",
+          "line": "Revenue from operations                                             34             13,192.57           12,563.09"
+        },
+        "finance": {
+          "current": "145.40",
+          "prior": "163.50",
+          "line": "Finance costs                                                      39                145.40             163.50"
+        },
+        "da": {
+          "current": "468.93",
+          "prior": "445.60",
+          "line": "Depreciation and amortization expense                                  40                468.93             445.60"
+        },
+        "pbt": {
+          "current": "2420.43",
+          "prior": "2257.89",
+          "line": "Profit before tax                                                                            2,420.43            2,257.89"
+        }
+      },
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "independentCalculation": "23.00355427335234908740298517",
+          "candidate": 23.00355427335235,
+          "absoluteDelta": "9.1259701483E-16",
+          "match": true
+        },
+        {
+          "field": "revenueGrowth",
+          "independentCalculation": "5.010550748263365143447989308",
+          "candidate": 5.010550748263354,
+          "absoluteDelta": "1.1143447989308E-14",
+          "match": true
+        },
+        {
+          "field": "marginResilience",
+          "independentCalculation": "0.9900673992697091825191370348",
+          "candidate": 0.9900673992697092,
+          "absoluteDelta": "1.74808629652E-17",
+          "match": true,
+          "history": [
+            {
+              "fiscalYear": "FY2022-23",
+              "source": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+              "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+              "pdfPage": 355,
+              "values": {
+                "revenue": "11529.89",
+                "finance": "78.24",
+                "da": "310.96",
+                "pbt": "2218.68"
+              },
+              "lines": {
+                "revenue": "Revenue from operations                                               34              11,529.89           10,888.68",
+                "finance": "Finance costs                                                         39                  78.24               38.60",
+                "da": "Depreciation and amortisation expense                                    40                310.96              252.89",
+                "pbt": "Profit before tax                                                                               2,218.68             2,268.68"
+              }
+            },
+            {
+              "fiscalYear": "FY2023-24",
+              "source": "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf",
+              "sha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+              "pdfPage": 411,
+              "values": {
+                "revenue": "12404.01",
+                "finance": "124.18",
+                "da": "399.21",
+                "pbt": "2358.74"
+              },
+              "lines": {
+                "revenue": "Revenue from operations                                                         34              12,404.01               11,529.89",
+                "finance": "Finance costs                                                                  39                 124.18                  78.24",
+                "da": "Depreciation and amortisation expense                                            40                 399.21                310.96",
+                "pbt": "Profit before tax                                                                                2,358.74             2,218.68"
+              }
+            },
+            {
+              "fiscalYear": "FY2024-25",
+              "source": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+              "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+              "pdfPage": 346,
+              "values": {
+                "revenue": "12563.09",
+                "finance": "163.50",
+                "da": "445.60",
+                "pbt": "2257.89"
+              },
+              "lines": {
+                "revenue": "Revenue from operations                                                         34              12,563.09              12,404.01",
+                "finance": "Finance costs                                                                  39                 163.50                 124.18",
+                "da": "Depreciation and amortisation expense                                            40               445.60                 399.21",
+                "pbt": "Profit before tax                                                                                 2,257.89            2,358.74"
+              }
+            },
+            {
+              "fiscalYear": "FY2025-26",
+              "source": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+              "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+              "pdfPage": 412,
+              "values": {
+                "revenue": "13192.57",
+                "finance": "145.40",
+                "da": "468.93",
+                "pbt": "2420.43"
+              },
+              "lines": {
+                "revenue": "Revenue from operations                                             34             13,192.57           12,563.09",
+                "finance": "Finance costs                                                      39                145.40             163.50",
+                "da": "Depreciation and amortization expense                                  40                468.93             445.60",
+                "pbt": "Profit before tax                                                                            2,420.43            2,257.89"
+              }
+            }
+          ],
+          "formula": "clamp(1 - populationSD(annual EBITDA margins) / mean(annual EBITDA margins), 0, 1)"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "source": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 370,
+      "unit": "crores",
+      "rows": {
+        "revenue": {
+          "current": "63121",
+          "prior": "61896",
+          "line": "Revenue from operations                                           27            63,121          61,896"
+        },
+        "finance": {
+          "current": "395",
+          "prior": "334",
+          "line": "Finance costs                                                    33              395            334"
+        },
+        "da": {
+          "current": "1355",
+          "prior": "1216",
+          "line": "Depreciation and amortisation expense                             34              1,355            1,216"
+        },
+        "pbt": {
+          "current": "14415",
+          "prior": "13926",
+          "line": "Profit before tax                                                                       14,415          13,926"
+        }
+      },
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "independentCalculation": "25.60954357503841827600956892",
+          "candidate": 25.60954357503842,
+          "absoluteDelta": "1.72399043108E-15",
+          "match": true
+        },
+        {
+          "field": "revenueGrowth",
+          "independentCalculation": "1.979126276334496574899831976",
+          "candidate": 1.9791262763344974,
+          "absoluteDelta": "8.25100168024E-16",
+          "match": true
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "source": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "pdfPage": 184,
+      "unit": "crores",
+      "rows": {
+        "revenue": {
+          "current": "64468",
+          "prior": "61328",
+          "line": "Revenue from operations                                      27              64,468               61,328                          Remeasurements of the net defined benefit plans                   41C                 8                  (22)"
+        },
+        "finance": {
+          "current": "410",
+          "prior": "381",
+          "line": "Finance costs                                               33                   410                 381                             Tax on above                                           9A                        -                      -"
+        },
+        "da": {
+          "current": "1333",
+          "prior": "1253",
+          "line": "Depreciation and amortisation expense                          34                   1,333                 1,253                     OTHER COMPREHENSIVE INCOME FOR THE YEAR (D)                                  202                    (19)"
+        },
+        "pbt": {
+          "current": "13812",
+          "prior": "14428",
+          "line": "Profit before tax from continuing operations                                                    13,812             14,428                        Owners of the Holding Company                                                          15,242               10,630"
+        }
+      },
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "independentCalculation": "24.12824967425699571880622945",
+          "candidate": 24.128249674256995,
+          "absoluteDelta": "7.1880622945E-16",
+          "match": true
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "source": "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestl\u00e9-India-AR-2024-25.pdf",
+      "sha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+      "pdfPage": 127,
+      "unit": "million",
+      "rows": {
+        "revenue": {
+          "current": "202015.6",
+          "prior": "243938.9",
+          "line": "i  Revenue from operations                                               202,015.6            243,938.9"
+        },
+        "finance": {
+          "current": "1360.0",
+          "prior": "1454.9",
+          "line": "v  Finance costs (including interest cost on employee          29                 1,360.0                 1,454.9"
+        },
+        "da": {
+          "current": "5399.2",
+          "prior": "5677.5",
+          "line": "vi  Depreciation and amortisation expense                30                5,399.2                  5,677.5"
+        },
+        "pbt": {
+          "current": "43161.2",
+          "prior": "52888.7",
+          "line": "G PROFIT BEFORE TAX (E-F)                                                43,161.2              52,888.7"
+        }
+      },
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "independentCalculation": "24.71116092024576319848566150",
+          "candidate": 24.71116092024576,
+          "absoluteDelta": "3.19848566150E-15",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Source page extracts and reported hash checks were provided by Windows; original PDFs not available in Arena.",
+    "Label-based row extraction and Decimal arithmetic are independently rerun; verify layout and availability dates separately.",
+    "Not a complete record audit: classification, all source inputs, NA, estimates, filing dates and independent scoring remain unverified.",
+    "HUL FY26 refers to continuing operations; its separate rounded price contribution requires further review.",
+    "Nestl\u00e9 prior period is fifteen months and is not used for annual revenue-growth comparison."
+  ]
+}

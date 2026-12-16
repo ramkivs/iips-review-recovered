@@ -1,0 +1,66 @@
+{
+  "schema": "consumer-minimum-sample-proposal/1",
+  "status": "PROPOSED_NOT_PRECOMMITTED",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "population": 14,
+  "policy": "MINIMUM_HASH_V3",
+  "sample": [
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ],
+      "metricFields": [
+        "ebitdaMargin"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ],
+      "metricFields": [
+        "ebitdaMargin",
+        "marginResilience",
+        "revenueGrowth"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ],
+      "metricFields": [
+        "ebitdaMargin",
+        "marginResilience",
+        "revenueGrowth"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ],
+      "metricFields": [
+        "ebitdaMargin",
+        "priceContribution"
+      ]
+    }
+  ],
+  "recordCount": 4,
+  "recordPercent": 28.571428571428573,
+  "populatedMetricValues": 43,
+  "sampledMetricValues": 9,
+  "metricPercent": 20.930232558139537,
+  "completedIndependentAudits": 0,
+  "independentAgreementPercent": null,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "This is a deterministic prospective proposal over the working pool, not a frozen or admitted dataset.",
+    "Prior exploratory partial reviews took place before this proposal; do not call them a precommitted independent audit.",
+    "This proposal covers at least 20% of records and populated engine metric values, but the applicable underlying-input audit denominator must still be reconciled; V-09 remains separate.",
+    "The exact same selected population and scoring fields must be source-bound before the proposed sample can be used as a commitment.",
+    "No claim of independent source audit, zero estimates, genuine NA, source interpretation or gate readiness."
+  ]
+}

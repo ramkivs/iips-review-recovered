@@ -1,0 +1,60 @@
+{
+  "schema": "consumer-hul-fy26-disclosure-decision/1",
+  "status": "ISSUE_LEVEL_SOURCE_BASIS_SUPPORTED_NOT_RECORD_ADMISSION",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+  "sources": [
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/INVESTOR_PRESENTATION/hul-mq-26-and-fy-26-results-presentation.pdf",
+      "sha256": "1aaa879c7c41d3da690f1010c5f7e650cadadaf4d4ea0332cc5dd381442590c0",
+      "pdfPage": 6,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/RESULTS_RELEASE/HINDUNILVR_30042026102743_OutcomeofBoardMeeting30042026signed.pdf",
+      "sha256": "6dfddecd098fad0cdc5f992c255141601deb5db2b7a5a6053641fbb150e9decd",
+      "pdfPage": 47,
+      "panel": "full"
+    }
+  ],
+  "sourceWording": {
+    "consolidatedHeadline": "FY’26: Consolidated Revenue growth at 5%",
+    "sales": "5% Underlying Sales Growth",
+    "volume": "4 % Underlying Volume Growth",
+    "issuerPairedAnnual": "Turnover of FY’26 at Rs. 63,763 crores grew 5% driven by 4% UVG",
+    "usgDefinition": "Underlying Sales Growth (USG) refers to the increase in turnover for the period, excluding any change in turnover resulting from acquisitions and disposals",
+    "uvgDefinition": "Underlying Volume Growth (UVG) refers to volume growth including the impact of mix of turnover realisation of products sold",
+    "iceCream": "All reported figures exclude Ice Cream results for the full reporting period"
+  },
+  "contract": "CM_PRICE_CONTRIBUTION_PCT: 100 × (revenue growth − volume growth) ÷ revenue growth; both from issuer-disclosed growth basis for the same consolidated period; positive growth; residual described as price-plus-mix.",
+  "determination": "The paired, positive FY26 consolidated underlying rates are an issuer-disclosed growth basis for the contract calculation. The working 20% is the exact arithmetic result using the displayed 5% and 4%, not a separately disclosed or precise underlying price figure.",
+  "printedSalesGrowthPct": "5",
+  "printedVolumeGrowthPct": "4",
+  "computedFromPrintedRatesPct": "20",
+  "qualification": "USG excludes acquisitions/disposals; UVG includes product-realisation mix; ice cream is excluded. Retain these qualifications and do not substitute reported P&L growth.",
+  "precision": "Both rates are displayed as whole percentages; issuer rounding method and unrounded rates are not known. The current contract specifies no minimum disclosure precision, so rounding alone is not treated as an imputed source value. No unreported precision is invented.",
+  "hypotheticalSensitivity": [
+    {
+      "sales": "4.8",
+      "volume": "4.2",
+      "residual": "12.5"
+    },
+    {
+      "sales": "5.4",
+      "volume": "3.6",
+      "residual": "33.33333333333333333333333333"
+    }
+  ],
+  "sensitivityQualification": "These are hypothetical inputs under assumed nearest-whole rounding, not evidence of actual unrounded values; they fall on different sides of the 30% threshold.",
+  "sourceBasisSupported": true,
+  "actualUnroundedResidualKnown": false,
+  "recordAdmitted": false,
+  "recordAuditComplete": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "This is an interpretation of the existing contract, not a policy amendment or a claim the issuer disclosed an unrounded price contribution.",
+    "The full record, source timing, population-wide no-estimate review and independent audit remain separate.",
+    "A source-precision sensitivity remains material for score interpretation even though no stricter precision floor is declared."
+  ]
+}

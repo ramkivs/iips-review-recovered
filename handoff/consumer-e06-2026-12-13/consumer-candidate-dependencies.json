@@ -1,0 +1,156 @@
+{
+  "schema": "consumer-candidate-dependencies/1",
+  "status": "COUNTERFACTUAL_NOT_GATE_EVIDENCE",
+  "sourcePoolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "calibrationSha256": "1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461",
+  "population": 14,
+  "metricValues": 43,
+  "solePopulatedFamilyRecords": {
+    "peRatio": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+    "priceContribution": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31"
+  },
+  "scenarios": {
+    "all_candidate_values": {
+      "withheldMetrics": [],
+      "metricCount": 43,
+      "populatedFamilies": 7,
+      "missingFamilies": [],
+      "selectionSizes": {
+        "12": {
+          "combinations": 91,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 44,
+          "recordsInEveryPassingCombination": [
+            "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+            "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+            "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+            "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+          ]
+        },
+        "13": {
+          "combinations": 14,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 10,
+          "recordsInEveryPassingCombination": [
+            "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+            "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+            "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+            "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+          ]
+        },
+        "14": {
+          "combinations": 1,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 1,
+          "recordsInEveryPassingCombination": [
+            "sector.consumer:ASIAN_PAINTS:2025-03-31",
+            "sector.consumer:ASIAN_PAINTS:2026-03-31",
+            "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+            "sector.consumer:BRITANNIA:2025-03-31",
+            "sector.consumer:BRITANNIA:2026-03-31",
+            "sector.consumer:DABUR:2025-03-31",
+            "sector.consumer:DABUR:2026-03-31",
+            "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+            "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+            "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+            "sector.consumer:MARICO:2025-03-31",
+            "sector.consumer:MARICO:2026-03-31",
+            "sector.consumer:NESTLE_INDIA:2025-03-31",
+            "sector.consumer:NESTLE_INDIA:2026-03-31"
+          ]
+        }
+      }
+    },
+    "withhold_peRatio": {
+      "withheldMetrics": [
+        "peRatio"
+      ],
+      "metricCount": 42,
+      "populatedFamilies": 6,
+      "missingFamilies": [
+        "peRatio"
+      ],
+      "selectionSizes": {
+        "12": {
+          "combinations": 91,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        },
+        "13": {
+          "combinations": 14,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        },
+        "14": {
+          "combinations": 1,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        }
+      }
+    },
+    "withhold_priceContribution": {
+      "withheldMetrics": [
+        "priceContribution"
+      ],
+      "metricCount": 42,
+      "populatedFamilies": 6,
+      "missingFamilies": [
+        "priceContribution"
+      ],
+      "selectionSizes": {
+        "12": {
+          "combinations": 91,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        },
+        "13": {
+          "combinations": 14,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        },
+        "14": {
+          "combinations": 1,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        }
+      }
+    },
+    "withhold_both": {
+      "withheldMetrics": [
+        "peRatio",
+        "priceContribution"
+      ],
+      "metricCount": 41,
+      "populatedFamilies": 5,
+      "missingFamilies": [
+        "peRatio",
+        "priceContribution"
+      ],
+      "selectionSizes": {
+        "12": {
+          "combinations": 91,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        },
+        "13": {
+          "combinations": 14,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        },
+        "14": {
+          "combinations": 1,
+          "provisionallyCoveringFamiliesSegmentsYearsModels": 0,
+          "recordsInEveryPassingCombination": []
+        }
+      }
+    }
+  },
+  "gateCounted": false,
+  "selected": false,
+  "frozen": false,
+  "auditPassed": false,
+  "limitations": [
+    "Scenario withholding is a sensitivity only, not a determination that a value is inadmissible.",
+    "Segment and business-model labels remain provisional; counts do not verify sources, timeliness, genuine NA, zero estimates or independent record audit.",
+    "Counts test only the named provisional family, segment, fiscal-year and business-model floors, not all E-06 requirements.",
+    "V-09 threshold crossing is an additional requirement and is not satisfied by this analysis.",
+    "All 14 observations and their values remain unchanged."
+  ]
+}

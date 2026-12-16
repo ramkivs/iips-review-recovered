@@ -1,0 +1,127 @@
+{
+  "schema": "consumer-dabur-source-resilience-replay/1",
+  "status": "EXTRACT_REPLAY_NOT_GATE_EVIDENCE",
+  "recordId": "sector.consumer:DABUR:2026-03-31",
+  "extractSha256": "9183090774070b81c3852645a9dc6c1131faf9ecedcfd2c8b138b3bc4f031427",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "decimalRecomputed": "0.9900673992697091825191370348",
+  "candidate": 0.9900673992697092,
+  "resolver": {
+    "value": 0.990067,
+    "note": "1 − population deviation (0.227651) ÷ mean EBITDA margin (22.919548%) over 4 consecutive periods ending 2026-03-31, clamped to [0, 1].",
+    "metrics": {
+      "ebitdaMargin": {
+        "value": 23.003554,
+        "note": "100 × EBITDA (3034.7599999999998) ÷ revenue (13192.57) at 2026-03-31."
+      },
+      "revenueGrowth": {
+        "value": 5.010551,
+        "note": "100 × (13192.57 − 12563.09) ÷ 12563.09 across 2025-03-31 → 2026-03-31."
+      },
+      "marginResilience": {
+        "value": 0.990067,
+        "note": "1 − population deviation (0.227651) ÷ mean EBITDA margin (22.919548%) over 4 consecutive periods ending 2026-03-31, clamped to [0, 1]."
+      }
+    },
+    "periods": [
+      {
+        "periodEnd": "2026-03-31",
+        "filingRef": "sha256:e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3#pdfPage=412",
+        "ebitda": 3034.7599999999998,
+        "revenue": 13192.57
+      },
+      {
+        "periodEnd": "2025-03-31",
+        "filingRef": "sha256:3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3#pdfPage=346",
+        "ebitda": 2866.99,
+        "revenue": 12563.09
+      },
+      {
+        "periodEnd": "2024-03-31",
+        "filingRef": "sha256:2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62#pdfPage=411",
+        "ebitda": 2882.1299999999997,
+        "revenue": 12404.01
+      },
+      {
+        "periodEnd": "2023-03-31",
+        "filingRef": "sha256:714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4#pdfPage=355",
+        "ebitda": 2607.8799999999997,
+        "revenue": 11529.89
+      }
+    ]
+  },
+  "recordReplay": {
+    "candidateMetrics": {
+      "ebitdaMargin": 23.00355427335235,
+      "revenueGrowth": 5.010550748263354,
+      "marginResilience": 0.9900673992697092
+    },
+    "rederivedMetrics": {
+      "ebitdaMargin": 23.003554,
+      "revenueGrowth": 5.010551,
+      "marginResilience": 0.990067
+    },
+    "engineOutput": {
+      "pillars": {
+        "quality": 90,
+        "growth": 75,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 82.5,
+      "notApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ]
+    },
+    "calculatedCompositeMatches": true,
+    "segment": "staples",
+    "classificationBasis": "PILOT_ASSUMPTION",
+    "dispositions": {
+      "ebitdaMargin": {
+        "status": "PRESENT_CANDIDATE",
+        "value": 23.00355427335235
+      },
+      "revenueGrowth": {
+        "status": "PRESENT_CANDIDATE",
+        "value": 5.010550748263354
+      },
+      "marginResilience": {
+        "status": "PRESENT_CANDIDATE",
+        "value": 0.9900673992697092
+      },
+      "debtEbitda": {
+        "status": "MISSING_CANDIDATE",
+        "reason": "Unverified debt components"
+      },
+      "roic": {
+        "status": "MISSING_CANDIDATE",
+        "reason": "Unverified capital and tax"
+      },
+      "priceContribution": {
+        "status": "MISSING_CANDIDATE",
+        "reason": "No verified paired consolidated annual volume input"
+      },
+      "peRatio": {
+        "status": "MISSING_CANDIDATE",
+        "reason": "No verified market evidence"
+      }
+    },
+    "statementSignedDate": "2026-05-07",
+    "statementSignedDateIsPublicationEvidence": false
+  },
+  "independentRecordAuditComplete": false,
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Source-page text and reported PDF hashes supplied by Windows; original PDF bytes not re-read.",
+    "2026-09-30 is a hypothetical evaluation clock for the resolver, not proof of publication or availability.",
+    "This replays the four periods supplied, not a determination that the full eligible lookback is complete.",
+    "The four missing-field statuses reproduce the local seal; this is not proof that disclosures do not exist or a genuine NA. Independent source and classification review remains open.",
+    "All three populated inputs replay, but source interpretation, classification, zero estimates and an independent full-record audit remain unverified."
+  ]
+}

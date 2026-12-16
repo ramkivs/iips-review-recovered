@@ -1,0 +1,1998 @@
+{
+  "schema": "consumer-formula-input-inventory/1",
+  "status": "PROVISIONAL_DENOMINATOR_NOT_AUDIT_CERTIFICATE",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "unit": "One filed numeric source term per target record and measurement period, reused across that record\u2019s metrics counted once; same source term used in different target records counted separately.",
+  "inclusion": "Numeric inputs to the 43 populated engine metrics. Split revenue line items and borrowing note components are counted separately; nonnumeric classification, source identity, filing dates, missing reasons, policies and issuer-reported accounting estimates are outside this denominator.",
+  "populationRecords": 14,
+  "populatedEngineMetrics": 43,
+  "rawFormulaInputOccurrences": 248,
+  "sampleRecords": 3,
+  "sampleInputOccurrencesUsedInSourceRederivedMetrics": 75,
+  "sampleInputPercentage": 30.241935,
+  "alternativeIssuerPeriodTermDedup": {
+    "population": 171,
+    "sample": 75,
+    "percent": 43.859649,
+    "note": "Deduplication by issuer, period and named term, not by physical filing row; only a sensitivity to counting basis."
+  },
+  "calculation": "Numerator counts modeled terms used by sampled metrics independently rederived from PDFs. A matching derived metric does not by itself prove each candidate raw term was compared individually.",
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "sampled": false,
+      "metricCount": 4,
+      "inputTermCount": 15,
+      "inputs": [
+        {
+          "key": "2023:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:revenue_from_operations",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:closing_share_price",
+          "usedBy": [
+            "peRatio"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:outstanding_shares",
+          "usedBy": [
+            "peRatio"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:owner_earnings",
+          "usedBy": [
+            "peRatio"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "sampled": true,
+      "metricCount": 2,
+      "inputTermCount": 6,
+      "inputs": [
+        {
+          "key": "2026:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:finance_cost",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:disclosed_sales_growth",
+          "usedBy": [
+            "priceContribution"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:disclosed_volume_growth",
+          "usedBy": [
+            "priceContribution"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "sampled": false,
+      "metricCount": 3,
+      "inputTermCount": 16,
+      "inputs": [
+        {
+          "key": "2022:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:revenue_from_operations",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "sampled": false,
+      "metricCount": 3,
+      "inputTermCount": 20,
+      "inputs": [
+        {
+          "key": "2022:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:finance_cost",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "sampled": true,
+      "metricCount": 5,
+      "inputTermCount": 33,
+      "inputs": [
+        {
+          "key": "2022:product_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:service_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:product_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:service_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:product_sales",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:service_sales",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:other_operating_revenue",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:product_sales",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:service_sales",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:other_operating_revenue",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:current_borrowing_total",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:current_maturities",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:noncurrent_borrowing_total",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:noncurrent_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:current_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:equity_parent",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:equity_noncontrolling",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:cash_and_equivalents",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:tax_expense",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "sampled": false,
+      "metricCount": 5,
+      "inputTermCount": 39,
+      "inputs": [
+        {
+          "key": "2022:product_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:service_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:product_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:service_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:product_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:service_sales",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:product_sales",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:service_sales",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:other_operating_revenue",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:product_sales",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:service_sales",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:other_operating_revenue",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:profit_before_tax",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:finance_cost",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:depreciation_amortisation",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:current_borrowing_total",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:current_maturities",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:noncurrent_borrowing_total",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:noncurrent_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:current_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:equity_parent",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:equity_noncontrolling",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:cash_and_equivalents",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:tax_expense",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "sampled": false,
+      "metricCount": 1,
+      "inputTermCount": 4,
+      "inputs": [
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "sampled": false,
+      "metricCount": 2,
+      "inputTermCount": 5,
+      "inputs": [
+        {
+          "key": "2026:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:finance_cost",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "sampled": false,
+      "metricCount": 5,
+      "inputTermCount": 30,
+      "inputs": [
+        {
+          "key": "2022:sale_of_goods",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:sale_of_goods",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:sale_of_goods",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:other_operating_revenue",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:sale_of_goods",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:other_operating_revenue",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:secured_maturity",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:unsecured_maturity",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:bank_overdraft",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:working_capital_loan",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:noncurrent_borrowing_total",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:noncurrent_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:current_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:total_equity",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:cash_and_equivalents",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:tax_expense",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "sampled": true,
+      "metricCount": 5,
+      "inputTermCount": 36,
+      "inputs": [
+        {
+          "key": "2022:sale_of_goods",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:sale_of_goods",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:sale_of_goods",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:other_operating_revenue",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:sale_of_goods",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:other_operating_revenue",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:sale_of_goods",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:other_operating_revenue",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:profit_before_tax",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:finance_cost",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:depreciation_amortisation",
+          "usedBy": [
+            "debtEbitda",
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:secured_maturity",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:unsecured_maturity",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:bank_overdraft",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:working_capital_loan",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:vendor_invoice_discounting",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:noncurrent_borrowing_total",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:noncurrent_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:current_lease",
+          "usedBy": [
+            "debtEbitda",
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:total_equity",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:cash_and_equivalents",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        },
+        {
+          "key": "2026:tax_expense",
+          "usedBy": [
+            "roic"
+          ],
+          "status": "SOURCE_EXTRACTED_FOR_SAMPLE_METRIC_REDERIVATION_NOT_INDIVIDUALLY_COMPARED"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "sampled": false,
+      "metricCount": 3,
+      "inputTermCount": 16,
+      "inputs": [
+        {
+          "key": "2022:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:revenue_from_operations",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "sampled": false,
+      "metricCount": 3,
+      "inputTermCount": 20,
+      "inputs": [
+        {
+          "key": "2022:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2022:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2023:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:revenue_from_operations",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2024:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience",
+            "revenueGrowth"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:finance_cost",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2026:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin",
+            "marginResilience"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "sampled": false,
+      "metricCount": 1,
+      "inputTermCount": 4,
+      "inputs": [
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "sampled": false,
+      "metricCount": 1,
+      "inputTermCount": 4,
+      "inputs": [
+        {
+          "key": "2025:revenue_from_operations",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:profit_before_tax",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:finance_cost",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        },
+        {
+          "key": "2025:depreciation_amortisation",
+          "usedBy": [
+            "ebitdaMargin"
+          ],
+          "status": "NOT_IN_SAMPLE_REDERIVATION"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Proposed occurrence-based denominator, not a declared universal interpretation of the W-R4 input rule; counts may change if source-term or deduplication policy differs.",
+    "A term occurrence is counted independently for each target record; this is not the number of unique physical source rows across the population.",
+    "The numerator is a term-coverage inventory of independently rederived sample metrics, not evidence of source-timing, full record audit or blind precommitment.",
+    "No population-wide zero-estimate determination is made. HUL source-rate precision and FY25 P/E timing/action coverage retain prior qualifications."
+  ],
+  "recordAuditsCompleted": 0,
+  "estimatedObservationsVerified": null,
+  "gateCounted": false,
+  "frozen": false
+}

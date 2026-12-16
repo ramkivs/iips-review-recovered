@@ -1,0 +1,207 @@
+{
+  "schema": "consumer-corrected-sample-pdf-audit/1",
+  "status": "SOURCE_ROW_CHECKS_INCOMPLETE_NOT_AUDIT_PASS",
+  "candidateDigest": "af1bd0478c880688b18e2ed3eb3bf360db19fea1e9354d850e7ae6b0d9307616",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "sampleRecords": 4,
+  "sampleMetricValues": 13,
+  "pdfArithmeticMatches": 10,
+  "conditionalArithmeticMatches": 3,
+  "outstandingMetricChecks": [],
+  "sourcePages": [
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+      "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+      "pdfPage": 191,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+      "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+      "pdfPage": 210,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 223,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+      "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+      "pdfPage": 149,
+      "panel": "right"
+    },
+    {
+      "ref": "corrections/MARICO/FY2023-24/ANNUAL_REPORT/Marico_Annual_Report_FY24.pdf",
+      "sha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+      "pdfPage": 174,
+      "panel": "right"
+    },
+    {
+      "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+      "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+      "pdfPage": 171,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "sha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+      "pdfPage": 179,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 370,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestl\u00e9-India-AR-2024-25.pdf",
+      "sha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+      "pdfPage": 127,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 222,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 248,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 371,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 398,
+      "panel": "full"
+    }
+  ],
+  "checks": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "18.74742299359221273641360931",
+      "candidateValue": "18.74742299359221",
+      "delta": "2.73641360931E-15",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "-4.477030815560507151343312092",
+      "candidateValue": "-4.4770308155605125",
+      "delta": "5.348656687908E-15",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.8938169949911738649650380963",
+      "candidateValue": "0.8938169949911738",
+      "delta": "6.49650380963E-17",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "debtEbitda",
+      "sourceValue": "0.3603107404628069529594442163",
+      "candidateValue": "0.360310740462807",
+      "delta": "4.70405557837E-17",
+      "result": "CONDITIONAL_SOURCE_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "roic",
+      "sourceValue": "17.68961402037581787253861312",
+      "candidateValue": "17.689614020375817",
+      "delta": "8.7253861312E-16",
+      "result": "CONDITIONAL_SOURCE_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "21.66928261471701597267103684",
+      "candidateValue": "21.669282614717016",
+      "delta": "2.732896316E-17",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "12.20346006422873718015124832",
+      "candidateValue": "12.203460064228743",
+      "delta": "5.81984875168E-15",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.9523071582423218068652302225",
+      "candidateValue": "0.9523071582423218",
+      "delta": "6.8652302225E-18",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "25.60954357503841827600956892",
+      "candidateValue": "25.60954357503842",
+      "delta": "1.72399043108E-15",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "1.979126276334496574899831976",
+      "candidateValue": "1.9791262763344974",
+      "delta": "8.25100168024E-16",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.9749557776230517898527523957",
+      "candidateValue": "0.9749557776230517",
+      "delta": "8.98527523957E-17",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "peRatio",
+      "sourceValue": "51.835968",
+      "candidateValue": "51.835968",
+      "delta": "0.000000",
+      "result": "CONDITIONAL_SOURCE_ARITHMETIC_MATCH"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "24.71116092024576319848566150",
+      "candidateValue": "24.71116092024576",
+      "delta": "3.19848566150E-15",
+      "result": "PDF_ROW_ARITHMETIC_MATCH"
+    }
+  ],
+  "independentRecordsAudited": 0,
+  "auditAgreementPercent": null,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Arithmetic matches do not establish record source timing, classification, lookback completeness, estimate status or independent record audit.",
+    "HUL restated FY23 comparative is used; admissibility and full lookback are not established.",
+    "Asian debt/ROIC ratios match balance-sheet subtotals and maturity note; full W07 debt classification and interpretation require complete review.",
+    "HUL P/E matches price, shares and owner earnings, but independent dissemination timing and complete share-action coverage remain unresolved."
+  ]
+}
