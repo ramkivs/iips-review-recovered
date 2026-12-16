@@ -329,7 +329,7 @@ describe('IID Stage 4 — the writer path is unprotected, so the read side is wh
     };
     walk(root);
     assert.deepEqual(
-      calls.map((call) => call.replace(/:\d+$/, '')),
+      calls.map((call) => call.replace(/\\/g, '/').replace(/:\d+$/, '')),
       ['cli/ingest.ts'],
       'the write-side admission gate is expected to have exactly one call site — that is WHY the read side must report',
     );
