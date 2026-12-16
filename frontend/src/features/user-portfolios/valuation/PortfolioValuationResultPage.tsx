@@ -202,12 +202,13 @@ export function PortfolioValuationResultPage(): JSX.Element {
   }
 
   if (phase === 'checking') {
-    return <section aria-label="Portfolio valuation result" />;
+    // This surface is bare (no AppShell): it owns its own page padding.
+    return <section aria-label="Portfolio valuation result" style={{ padding: 24 }} />;
   }
 
   if (phase === 'absent' || payload === null) {
     return (
-      <section aria-label="Portfolio valuation result">
+      <section aria-label="Portfolio valuation result" style={{ padding: 24 }}>
         <p style={{ fontSize: 13 }}>
           <Link to={portfolioId === undefined ? '/user-portfolios' : `/user-portfolios/${encodeURIComponent(portfolioId)}`}>
             ← Back to portfolio
@@ -264,7 +265,7 @@ export function PortfolioValuationResultPage(): JSX.Element {
   };
 
   return (
-    <section aria-label="Portfolio valuation result">
+    <section aria-label="Portfolio valuation result" style={{ padding: 24 }}>
       <p style={{ fontSize: 13 }}>
         <Link to={`/user-portfolios/${encodeURIComponent(portfolioId ?? view.capture.portfolioId)}`}>
           ← Back to portfolio
