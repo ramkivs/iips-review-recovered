@@ -1,0 +1,1007 @@
+{
+  "schema": "consumer-e06-disposition-check/1",
+  "status": "NOT_READY",
+  "gateStatus": "NOT_ENTERED",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "lockedEvidence": {
+    "populatedMetricMatches": 43,
+    "sampleMetricMatches": 12,
+    "recordSample": "3/14",
+    "individualRawTerms": "53/248",
+    "pdfHashes": 30
+  },
+  "policy": {
+    "historical": "48-month acquisition window and verified dissemination no later than each observation as-of",
+    "live200Day": "separate live valuation freshness policy; unchanged",
+    "approvalRequired": false
+  },
+  "classificationModelDiversity": {
+    "provisionalModels": [
+      "branded",
+      "multi-brand",
+      "restaurant",
+      "retailer"
+    ],
+    "floor": 2,
+    "status": "PROVISIONAL_LABELS_NOT_FULL_RECORD_CLASSIFICATIONS"
+  },
+  "genuineNA": {
+    "verifiedCount": 0,
+    "planRequirement": 1,
+    "consumerExecutor": "does not enforce plan NA/model provisions; do not infer a pass"
+  },
+  "hulAction": {
+    "marketDate": "2025-05-30",
+    "priceINR": "2349.35",
+    "shares": "2349591262",
+    "peRatio": "51.835968",
+    "screenWindowMatches": 0,
+    "screenUniverseCompleteness": "UNKNOWN",
+    "fy26ShareContinuity": "RETROSPECTIVE_ONLY"
+  },
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/hul-fy25-corrected-local/consumer_v3_local_seal.json",
+        "baseDigest": "2ff944899e0b636075a915dd79f285f5cd8eb7a7f341494ae55386dd7e5315f4",
+        "supplement": "handoff/consumer-e06-2026-12-13/hul-fy25-corrected-local/consumer_v3_pe_supplement.json",
+        "supplementDigest": "7e322113c66f39280f5ce8987fc0e1f21a3f537652b775d03d7d46ae7c97944d",
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": "2025-05-30",
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint.",
+        "knownLead": "FY25 report 29 May 2025 dissemination corroborated by issuer/BSE web materials, not archived and byte-bound; the price date is known, not a blanket observation as-of."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 25.60954357503842
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 1.9791262763344974
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9749557776230517
+        },
+        "peRatio": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 51.835968
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Missing non-current borrowings (p. 369); current maturities nil does not resolve this."
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "W07 gross debt blocked by missing long-term borrowings."
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No same-scope consolidated growth pair (pp. 26, 102)."
+        }
+      },
+      "qualifications": [
+        "P/E 51.835968 uses total-owner earnings, not continuing earnings; no independently complete action-universe evidence."
+      ],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "sampled": true,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/HINDUSTAN_UNILEVER_FY2025-26/consumer_v3_local_seal.json",
+        "baseDigest": "589f04ed33cc8b094c5e7c5a8a7cf591040f0fd409cefa02012f8e7d0be0a851",
+        "supplement": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/HINDUSTAN_UNILEVER_FY2025-26/consumer_v3_contribution_supplement.json",
+        "supplementDigest": "ca91774c185be499ce5d4eccf823f1f570babf63cf2b70ce2d8509da82760fe1",
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2026-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_COMPLETE_CLASSIFICATION",
+        "support": {
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+          "candidateSegment": "staples",
+          "candidateBusinessModel": "multi-brand",
+          "issuerDescription": "Portfolio covers home care, personal care and foods.",
+          "sourcePage": {
+            "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+            "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+            "pdfPage": 11,
+            "panel": "full"
+          },
+          "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_INDEPENDENT_TAXONOMY_CERTIFICATION"
+        }
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 24.128249674256995
+        },
+        "priceContribution": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 20
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Restated prior revenue (61328 vs 63121) on PDF p. 184. Original-basis growth rejected."
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No three-period comparable continuing-operations series."
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified W07 debt components for FY2025-26."
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified closing capital and tax inputs for FY2025-26."
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No FY2025-26 R-6 evidence."
+        }
+      },
+      "qualifications": [
+        "Price contribution uses printed 5% USG and 4% UVG; USG excludes acquisition/disposal effects, UVG includes mix, printed precision may affect score band."
+      ],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/DABUR_FY2024-25/base.json",
+        "baseDigest": "a4dcdd77522b003ffb5205dacf032277a1d3339b17ffa7c3d40909ac9234c5e5",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 22.820739165284973
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 1.282488485578459
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9848629091953279
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/DABUR_FY2025-26/base.json",
+        "baseDigest": "7fe8da90cc2bc53f47aadf802ecdbb28e4ed290f6324a7e159b1aff150d56693",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2026-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 23.00355427335235
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 5.010550748263354
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.986435187561667
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "sampled": true,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "baseDigest": "1d400669b0addd3e2cc70770800b535f1397b3393259dad9382474cd789fe13e",
+        "supplement": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2024-25/supplement.json",
+        "supplementDigest": "e0d5834d9d03ae9c0dc0610efc6f802637f345d9bbbc259bed2c1ebc0d3734d6",
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "discretionary",
+        "businessModel": "branded",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_COMPLETE_CLASSIFICATION",
+        "support": {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "candidateSegment": "discretionary",
+          "candidateBusinessModel": "branded",
+          "issuerDescription": "Decorative/home d\u00e9cor is the largest activity; industrial activities also exist.",
+          "sourcePage": {
+            "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+            "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+            "pdfPage": 11,
+            "panel": "full"
+          },
+          "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_INDEPENDENT_TAXONOMY_CERTIFICATION"
+        }
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 18.74742299359221
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": -4.4770308155605125
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.883093197042714
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.360310740462807
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 17.689614020375817
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2025-26/base.json",
+        "baseDigest": "9c326b5552075e4e588df8518aa3fa45c49d928bab222cdbdf066b450bee96ab",
+        "supplement": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2025-26/supplement.json",
+        "supplementDigest": "e0adb53ecff55b3d61102aebf4103126b7f42761d668925bcf3bdbfbf57ae4b9",
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2026-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "discretionary",
+        "businessModel": "branded",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 20.873977125378754
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 4.948796099289732
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.8944732965232541
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.5289564737401887
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 17.95623976474107
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/NESTLE_INDIA_FY2024-25/consumer_v3_local_seal.json",
+        "baseDigest": "0a6fdb27e4061e0e41902eb8c37b3492bcaa8020080e250e1ed64fb1d82cc68a",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 24.71116092024576
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "15-month comparative excluded"
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Fewer than three comparable annual periods"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/NESTLE_INDIA_FY2025-26/consumer_v3_local_seal.json",
+        "baseDigest": "78c9f1ca7fd59d0226eeec9ded87e75fa3e9f9426009d88873e0279e7aee9bff",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2026-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 23.41508814663177
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 14.617880995329058
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Fewer than three comparable annual periods"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2024-25/base.json",
+        "baseDigest": "bab8214ff5c769beb1e1adbc51a1e58127dd4bf2857e2a830dfc84bb61ac7660",
+        "supplement": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2024-25/supplement.json",
+        "supplementDigest": "aef4f3e97103fd1c222aaccf271bd97b7555bffa377d4ba7cceddae7445b56f4",
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 18.830586529206638
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 6.997323079656992
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9240661130564832
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.36893074575799634
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 41.5128257350312
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "sampled": true,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2025-26/base.json",
+        "baseDigest": "2b07cf0e358b71e414478302d6442abfcba43666e6b27146a4a04622e84d3302",
+        "supplement": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2025-26/supplement.json",
+        "supplementDigest": "0ffee0fc3916e2997ca8aa07995069ad7788fee7f57708ebe43621fa0e14125b",
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2026-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint.",
+        "knownLead": "July BSE submission and pinned September-named annual-report file have not been shown byte-identical; no backdating."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_COMPLETE_CLASSIFICATION",
+        "support": {
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "candidateSegment": "staples",
+          "candidateBusinessModel": "multi-brand",
+          "issuerDescription": "Food brands include bread and biscuit products.",
+          "sourcePage": {
+            "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+            "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+            "pdfPage": 4,
+            "panel": "full"
+          },
+          "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_INDEPENDENT_TAXONOMY_CERTIFICATION"
+        }
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 19.519893648516913
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 6.737681738559553
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9320744410103654
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.3692197401541313
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 41.67611068627672
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/MARICO_FY2024-25/base.json",
+        "baseDigest": "3ec6bd9d88147669e1e785605318642d60848a38d8db0eb67eb64c79126fdd47",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 21.669282614717016
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 12.203460064228743
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9296294570531461
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Debt incomplete"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Capital and tax incomplete"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/MARICO_FY2025-26/base.json",
+        "baseDigest": "0d39ab114b75bbb452a744b88b8c15eb23b5b07a1b131edbcef4b64c0a5dd2df",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2026-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "staples",
+        "businessModel": "multi-brand",
+        "basisInArtifact": "PILOT_ASSUMPTION",
+        "status": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+        "support": null
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 18.60260083755786
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 25.667066752839073
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9234779422900268
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Debt incomplete"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Capital and tax incomplete"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/AVENUE_SUPERMARTS_FY2024-25/consumer_v3_local_seal.json",
+        "baseDigest": "a53aba9b7313ca2d81a129b2df499a742896f0f392784326a95816a092513692",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "retailer",
+        "businessModel": "retailer",
+        "basisInArtifact": "PROVISIONAL_PAGE_SIGNALS",
+        "status": "SEGMENT_SUPPORTED_BY_GROUP_DISCLOSURE_MODEL_REQUIRES_DETERMINATION",
+        "support": {
+          "source": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+          "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+          "pdfPages": [
+            201,
+            234
+          ],
+          "determination": "SUPPORTED_BY_GROUP_AND_PARENT_DISCLOSURES"
+        }
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 7.76919053102317
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation"
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No comparable three-year history"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified annual volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No market evidence"
+        }
+      },
+      "qualifications": [],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "sampled": false,
+      "sourceAndSeal": {
+        "base": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/JUBILANT_FOODWORKS_FY2024-25/consumer_v3_local_seal.json",
+        "baseDigest": "73e293bfd6e9d0ccd931f02b725c1e4468bb0eb98c1537b2d88abd7bbe76979e",
+        "supplement": null,
+        "supplementDigest": null,
+        "scoreReplay": "MATCH"
+      },
+      "timing": {
+        "periodEnd": "2025-03-31",
+        "candidateObservationAsOf": "2026-12-04",
+        "candidateAsOfQualification": "Working observation cutoff; filing availability and market-action completeness remain unverified.",
+        "recordSpecificObservationAsOf": null,
+        "marketPriceDate": null,
+        "requiredDisseminationForEachSource": null,
+        "status": "NOT_VERIFIED",
+        "basis": "Candidate supplies a shared working observation cutoff; distinct per-record dates are not required. Source dissemination against that cutoff is not established. The diagnostic 1 September replay is not an observation as-of. HUL P/E additionally has a separate price-date constraint."
+      },
+      "classification": {
+        "segment": "restaurant",
+        "businessModel": "restaurant",
+        "basisInArtifact": "PROVISIONAL_PAGE_SIGNALS",
+        "status": "SEGMENT_SUPPORTED_BY_GROUP_DISCLOSURE_MODEL_REQUIRES_DETERMINATION",
+        "support": {
+          "source": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+          "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+          "pdfPages": [
+            3,
+            78
+          ],
+          "determination": "SUPPORTED_BY_GROUP_FOOD_SERVICE_AND_RESTAURANT_OPERATIONS"
+        }
+      },
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 20.125265822013663
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation"
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No comparable three-year history"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified annual volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No market evidence"
+        }
+      },
+      "qualifications": [
+        "Continuing/discontinued operations perimeter not silently conflated; discontinued finance and depreciation not separately established."
+      ],
+      "fullRecordAudit": "NOT_VERIFIED",
+      "gateCounted": false
+    }
+  ],
+  "blockers": [
+    {
+      "code": "HISTORICAL_AS_OF_AND_DISSEMINATION",
+      "records": [
+        "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "sector.consumer:DABUR:2025-03-31",
+        "sector.consumer:DABUR:2026-03-31",
+        "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "sector.consumer:NESTLE_INDIA:2026-03-31",
+        "sector.consumer:BRITANNIA:2025-03-31",
+        "sector.consumer:BRITANNIA:2026-03-31",
+        "sector.consumer:MARICO:2025-03-31",
+        "sector.consumer:MARICO:2026-03-31",
+        "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+      ],
+      "detail": "The candidate records 2026-12-04 as a qualified shared working observation cutoff; source-specific dissemination no later than the applicable as-of has not been established for the records. A distinct date per record is not required. The HUL price also has a separate 2025-05-30 date constraint."
+    },
+    {
+      "code": "RECORD_AUDIT_AND_CLASSIFICATION",
+      "sampleRecords": [
+        "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "sector.consumer:BRITANNIA:2026-03-31"
+      ],
+      "detail": "All 12 sampled numeric metrics match but the 3 complete record audits are not established; all 14 classifications require record/model disposition, including 2 group-source supported segments."
+    },
+    {
+      "code": "GENUINE_RECORD_NA",
+      "detail": "No evidenced genuine record-level NA is present; 55 missing values and structural engine NAs cannot be recoded as NA."
+    },
+    {
+      "code": "ESTIMATED_OBSERVATIONS_UNKNOWN",
+      "detail": "Locked population ledger reports 42 metric-level no-imputation findings, one HUL action-conditional metric and null verified estimated-observation count."
+    },
+    {
+      "code": "HUL_ACTION_UNIVERSE",
+      "detail": "The staged NSE screen has zero HUL equity ex-date rows in (2025-03-31, 2025-05-30], but query and event completeness are unknown. FY26 share continuity is ex-post evidence, not a complete action history."
+    },
+    {
+      "code": "CONSUMER_FREEZE_WRITER",
+      "detail": "A fully source-verifying writer and shared-state integration are not implemented; a guard that cannot pass cannot be presented as a completed writer."
+    }
+  ],
+  "frozen": false,
+  "gateCounted": false
+}

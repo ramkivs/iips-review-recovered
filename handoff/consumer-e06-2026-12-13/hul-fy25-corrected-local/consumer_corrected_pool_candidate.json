@@ -1,0 +1,260 @@
+{
+  "schema": "consumer-hul-corrected-local-pool/1",
+  "status": "CORRECTED_WORKING_CANDIDATE_NOT_ADMITTED",
+  "originalPoolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "originalHulBaseDigest": "8bca9d80cfa1f31ad4a8ff6f31e440149f061cca3191b07c348e921181e7965e",
+  "originalHulSupplementDigest": "602cef40185ab791b0d855727ccc16106e39240b55babb07efc36ebe05fc217b",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "observationCount": 14,
+  "observations": [
+    {
+      "issuer": "HINDUSTAN_UNILEVER",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "base": "2ff944899e0b636075a915dd79f285f5cd8eb7a7f341494ae55386dd7e5315f4",
+      "supplement": "7e322113c66f39280f5ce8987fc0e1f21a3f537652b775d03d7d46ae7c97944d",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 25.60954357503842,
+        "revenueGrowth": 1.9791262763344974,
+        "marginResilience": 0.9749557776230517,
+        "peRatio": 51.835968
+      },
+      "composite": 76.7
+    },
+    {
+      "issuer": "HINDUSTAN_UNILEVER",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "base": "589f04ed33cc8b094c5e7c5a8a7cf591040f0fd409cefa02012f8e7d0be0a851",
+      "supplement": "ca91774c185be499ce5d4eccf823f1f570babf63cf2b70ce2d8509da82760fe1",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 24.128249674256995,
+        "priceContribution": 20
+      },
+      "composite": 52.7
+    },
+    {
+      "issuer": "DABUR",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "base": "cd91b25c0fd09633c31da37b6be8e566153f12d51e06406b396bf628384678de",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 22.820739165284973,
+        "revenueGrowth": 1.282488485578459,
+        "marginResilience": 0.9887804305125364
+      },
+      "composite": 75
+    },
+    {
+      "issuer": "DABUR",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "base": "ce3f641b3517638c3f6c73572b5249e9222357fd32d4116a6feda1bd39c0054c",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 23.00355427335235,
+        "revenueGrowth": 5.010550748263354,
+        "marginResilience": 0.9900673992697092
+      },
+      "composite": 82.5
+    },
+    {
+      "issuer": "ASIAN_PAINTS",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "base": "548bfabcd56d27faa5fd6e4c57bf8e0660e14c69d77ce9809ddd260da89bf4d1",
+      "supplement": "76a6523854b095927b83018a5cfdc7e0bc3d05264a58a017af29ca95976451a3",
+      "segment": "discretionary",
+      "businessModel": "branded",
+      "metrics": {
+        "ebitdaMargin": 18.74742299359221,
+        "revenueGrowth": -4.4770308155605125,
+        "marginResilience": 0.8938169949911738,
+        "debtEbitda": 0.360310740462807,
+        "roic": 17.689614020375817
+      },
+      "composite": 72.6
+    },
+    {
+      "issuer": "ASIAN_PAINTS",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "base": "4b6c0fc12fa16d6f652a024fcaa16c87c14599d277406108d323a540f97020a9",
+      "supplement": "959d102261ea709c3f41a8ca87e3ebbac58277aced576ac45a2b1ee3d6b58035",
+      "segment": "discretionary",
+      "businessModel": "branded",
+      "metrics": {
+        "ebitdaMargin": 20.873977125378754,
+        "revenueGrowth": 4.948796099289732,
+        "marginResilience": 0.9081698258017046,
+        "debtEbitda": 0.5289564737401887,
+        "roic": 17.95623976474107
+      },
+      "composite": 78.5
+    },
+    {
+      "issuer": "NESTLE_INDIA",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "base": "0a6fdb27e4061e0e41902eb8c37b3492bcaa8020080e250e1ed64fb1d82cc68a",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 24.71116092024576
+      },
+      "composite": 75
+    },
+    {
+      "issuer": "NESTLE_INDIA",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "base": "78c9f1ca7fd59d0226eeec9ded87e75fa3e9f9426009d88873e0279e7aee9bff",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 23.41508814663177,
+        "revenueGrowth": 14.617880995329058
+      },
+      "composite": 81.4
+    },
+    {
+      "issuer": "BRITANNIA",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "base": "9f73c8117a9ec74af85c74ee3948ed27b87b21bdd93fa305c73d9dc7568a4560",
+      "supplement": "b2b9aa3fe662ac931018c8581ac7ea02a253db343e4323d1f8c3ab515ce83e56",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 18.830586529206638,
+        "revenueGrowth": 6.997323079656992,
+        "marginResilience": 0.9548524445757107,
+        "debtEbitda": 0.36893074575799634,
+        "roic": 41.5128257350312
+      },
+      "composite": 84.9
+    },
+    {
+      "issuer": "BRITANNIA",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "base": "c4b7caac32a432248aeaf38933d832888f9ff6fc7b6ceaaa22959731ff5110ca",
+      "supplement": "9700615ffe549dcdf97a7b1e274c04fa4736abec7072c1b579ffd08ae51a2eec",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 19.519893648516913,
+        "revenueGrowth": 6.737681738559553,
+        "marginResilience": 0.9592931548312221,
+        "debtEbitda": 0.3692197401541313,
+        "roic": 41.67611068627672
+      },
+      "composite": 84.9
+    },
+    {
+      "issuer": "MARICO",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "base": "581e6e4fdd2d03b9bb241a4df3f89bb79df40cbf0b38ee0116775664c9684b41",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 21.669282614717016,
+        "revenueGrowth": 12.203460064228743,
+        "marginResilience": 0.9523071582423218
+      },
+      "composite": 85.7
+    },
+    {
+      "issuer": "MARICO",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "base": "9016c1175ce7fc95f75a9c2a987b0d7e8dd395f775011294914361a53b63fcca",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 18.60260083755786,
+        "revenueGrowth": 25.667066752839073,
+        "marginResilience": 0.9278663827674241
+      },
+      "composite": 85.7
+    },
+    {
+      "issuer": "AVENUE_SUPERMARTS",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "base": "a53aba9b7313ca2d81a129b2df499a742896f0f392784326a95816a092513692",
+      "supplement": null,
+      "segment": "retailer",
+      "businessModel": "retailer",
+      "metrics": {
+        "ebitdaMargin": 7.76919053102317
+      },
+      "composite": 40
+    },
+    {
+      "issuer": "JUBILANT_FOODWORKS",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "base": "73e293bfd6e9d0ccd931f02b725c1e4468bb0eb98c1537b2d88abd7bbe76979e",
+      "supplement": null,
+      "segment": "restaurant",
+      "businessModel": "restaurant",
+      "metrics": {
+        "ebitdaMargin": 20.125265822013663
+      },
+      "composite": 75
+    }
+  ],
+  "samplePolicy": "MINIMUM_HASH_V3",
+  "sample": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "reasons": [
+        "sha256-dual-minimum-20pct"
+      ]
+    }
+  ],
+  "admitted": false,
+  "gateCounted": false,
+  "frozen": false,
+  "independentAuditComplete": false,
+  "estimatedObservationsVerified": null,
+  "limitations": [
+    "HUL record is locally reissued and rebound; source timing, eligible lookback, P/E action coverage and all record inputs remain unadmitted.",
+    "The sample is recalculated, not precommitted or audited, and must change with any further candidate change.",
+    "Pool candidate digest is not a source-bound dataset freeze or verification-state entry."
+  ],
+  "candidateDigest": "af1bd0478c880688b18e2ed3eb3bf360db19fea1e9354d850e7ae6b0d9307616"
+}

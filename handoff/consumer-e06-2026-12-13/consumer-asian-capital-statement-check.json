@@ -1,0 +1,106 @@
+{
+  "schema": "consumer-asian-capital-statement-check/1",
+  "status": "ARITHMETIC_AND_STATEMENT_SUBTOTALS_ONLY",
+  "matches": 4,
+  "checks": 4,
+  "results": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "balanceSheetPage": 222,
+      "profitLossPage": 223,
+      "terms": {
+        "currentBorrowings": "604.13",
+        "longTermBorrowings": "259.62",
+        "currentLease": "303.24",
+        "longTermLease": "1123.30",
+        "totalEquity": "20059.05",
+        "cash": "445.28",
+        "pbt": "5103.07",
+        "finance": "227.02",
+        "da": "1026.34",
+        "tax": "1393.36"
+      },
+      "sourceLines": {
+        "currentBorrowings": "Property, Plant and Equipment                                           2A             6,787.62          4,446.20                               Borrowings                                                          15              604.13          1,052.76",
+        "longTermBorrowings": "Borrowings                                                          15              259.62             54.38",
+        "currentLease": "Right-of-Use Assets                                                    2B             1,843.72          1,856.27                               Lease Liabilities                                                       16              303.24           271.95",
+        "longTermLease": "Lease Liabilities                                                       16             1,123.30          1,095.29",
+        "equity": "Equity attributable to owners of the Company                                                   19,399.81         18,728.30",
+        "nci": "Non-Controlling Interests                                                   14              659.24           695.38",
+        "cash": "F.R.N : 117366W/W-100018                          DIN : 00047985                   DIN : 07232566     Cash and Cash Equivalents                                           8A              445.28           829.34",
+        "tax": "Total tax expense                                                                                1,393.36          1,790.08                        Membership No : 046930                           DIN : 00109854"
+      },
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "calculated": "0.3603107404628069529594442163",
+          "candidate": 0.360310740462807,
+          "absoluteDelta": "4.70405557837E-17",
+          "match": true
+        },
+        {
+          "field": "roic",
+          "calculated": "17.68961402037581787253861312",
+          "candidate": 17.689614020375817,
+          "absoluteDelta": "8.7253861312E-16",
+          "match": true
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "balanceSheetPage": 232,
+      "profitLossPage": 233,
+      "terms": {
+        "currentBorrowings": "1046.09",
+        "longTermBorrowings": "1247.17",
+        "currentLease": "328.73",
+        "longTermLease": "1306.94",
+        "totalEquity": "22014.98",
+        "cash": "672.83",
+        "pbt": "6003.44",
+        "finance": "195.41",
+        "da": "1228.85",
+        "tax": "1608.75"
+      },
+      "sourceLines": {
+        "currentBorrowings": "Property, Plant and Equipment                                             2A              7,146.23           6,787.62                          Borrowings                                                                16             1,046.09            604.13",
+        "longTermBorrowings": "Borrowings                                                                16               1,247.17            259.62",
+        "currentLease": "Right-of-Use Assets                                                       2B              2,018.77          1,843.72                          Lease Liabilities                                                             17               328.73           303.24",
+        "longTermLease": "Lease Liabilities                                                             17             1,306.94           1,123.30",
+        "equity": "Equity attributable to owners of the Company                                                      21,371.59        19,399.81",
+        "nci": "Non-Controlling Interests                                                        15              643.39            659.24",
+        "cash": "Cash and Cash Equivalents                                              9A              672.83           445.28                  Rupen K. Bhatt                                        Milind Sarwate               R J Jeyamurugan",
+        "tax": "Total tax expense                                                                                  1,608.75         1,393.36                   Mumbai                                        Mumbai"
+      },
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "calculated": "0.5289564737401887529113992218",
+          "candidate": 0.5289564737401887,
+          "absoluteDelta": "5.29113992218E-17",
+          "match": true
+        },
+        {
+          "field": "roic",
+          "calculated": "17.95623976474107162790195436",
+          "candidate": 17.95623976474107,
+          "absoluteDelta": "1.62790195436E-15",
+          "match": true
+        }
+      ]
+    }
+  ],
+  "fullyAuditedRecords": 0,
+  "gateCounted": false,
+  "limitations": [
+    "This checks statement subtotals, not an independent verification of the W07 maturity decomposition or all notes.",
+    "No dash is converted to zero; source or scope judgment is not replaced by the arithmetic equality.",
+    "Only PDF page extracts, not original PDF bytes, were independently read in Arena.",
+    "Classification, source timing, estimates, all record inputs and outputs remain to be independently audited."
+  ]
+}

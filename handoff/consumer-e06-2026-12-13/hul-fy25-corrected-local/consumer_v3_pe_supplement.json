@@ -1,0 +1,100 @@
+{
+  "schema": "consumer-pe-supplement/1",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+  "engineId": "sector.consumer",
+  "calibrationVersion": "3.0.0",
+  "baseSeal": "2ff944899e0b636075a915dd79f285f5cd8eb7a7f341494ae55386dd7e5315f4",
+  "periodEnd": "2025-03-31",
+  "asOf": "2025-05-30",
+  "publication": {
+    "knownAsOf": "2025-05-29",
+    "basis": "OPERATOR_REPORTED_ISSUER_IR_NOT_EXCHANGE_RECEIPT",
+    "locator": "https://www.hul.co.in/investors/annual-reports-and-performance-highlights/annual-reports/annual-report-archives/"
+  },
+  "actionCoverage": {
+    "basis": "OPERATOR_REPORTED_EFFECTIVE_DATE_COVERAGE",
+    "issuer": "HINDUSTAN_UNILEVER",
+    "securityId": "IN:ISIN:INE030A01027",
+    "after": "2025-03-31",
+    "through": "2025-05-30",
+    "issuerAndSecurityAdjustments": 0,
+    "excludedLaterEvent": {
+      "event": "Ice cream demerger into Kwality Wall’s (India) Limited",
+      "effectiveDate": "2025-12-01",
+      "recordDate": "2025-12-05",
+      "ratio": "1:1"
+    }
+  },
+  "nse": {
+    "sha256": "0f2ff46d3697d4cd2f3e3dc4607d2b7ec0635e85d8506c7ec5315764e5f9bf69",
+    "rows": 339,
+    "onlyHulExDate": "2025-06-23",
+    "basis": "EX_DATE_ONLY"
+  },
+  "bse": {
+    "sha256": "137805182c93cab13501b12fe27156daa733744c794c2179eb1cefa4684b9f99",
+    "line": 249,
+    "price": {
+      "securityId": "IN:ISIN:INE030A01027",
+      "value": 2349.35,
+      "currency": "INR",
+      "asOf": "2025-05-30",
+      "kind": "CLOSE",
+      "source": "DATASET_EOD",
+      "sourceRef": "BSE:BhavCopy_BSE_CM_0_0_0_20250530_F_0000.CSV:2025-05-30:500696:INE030A01027:ClsPric",
+      "adjustment": null
+    }
+  },
+  "r6": "PRESENT",
+  "shares": {
+    "value": 2349591262,
+    "unit": "COUNT",
+    "fiscalYear": "FY2024-25",
+    "pdfPage": 398,
+    "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+    "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+    "status": "CONFIRMED_FROM_PDF",
+    "reportPage": 396,
+    "note": "17",
+    "confirmedBy": "OPERATOR"
+  },
+  "earningsINRCrores": 10649,
+  "earningsPdfPage": 371,
+  "marketCapINRCrores": 552001.22313797,
+  "inputs": {
+    "segment": "staples",
+    "businessModel": "multi-brand",
+    "ebitdaMargin": 25.60954357503842,
+    "revenueGrowth": 1.9791262763344966,
+    "marginResilience": 0.9749557776230517,
+    "peRatio": 51.835968
+  },
+  "outputs": {
+    "pillars": {
+      "quality": 90,
+      "growth": 40,
+      "risk": 0,
+      "profitability": 90,
+      "capitalEfficiency": 0,
+      "valuation": 40
+    },
+    "composite": 76.7,
+    "notApplicable": [
+      "risk",
+      "capital-efficiency"
+    ]
+  },
+  "withheld": {
+    "priceContribution": "No same-scope consolidated growth pair (pp. 26, 102).",
+    "debtEbitda": "Missing non-current borrowings (p. 369); current maturities nil does not resolve this.",
+    "roic": "W07 gross debt blocked by missing long-term borrowings."
+  },
+  "boundary": "LOCAL_CORRECTED_CANDIDATE_NOT_ADMITTED",
+  "independentAudit": "NOT_PERFORMED",
+  "gateCounted": false,
+  "certified": false,
+  "seal": {
+    "type": "LOCAL_SHA256",
+    "recordDigest": "7e322113c66f39280f5ce8987fc0e1f21a3f537652b775d03d7d46ae7c97944d"
+  }
+}

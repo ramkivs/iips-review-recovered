@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import {strict as assert} from 'node:assert';
+import {readFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {auditBinding,verifySeal} from './consumer-lookback-sample-integrity';
+const h=resolve(__dirname,'../../handoff/consumer-e06-2026-12-13');
+const read=(p:string)=>JSON.parse(readFileSync(join(h,p),'utf8'));
+const c=read('lookback-working-candidate/consumer_lookback_candidate.json');
+const o=c.observations.find((r:any)=>r.recordId==='sector.consumer:BRITANNIA:2026-03-31');
+const base=read('lookback-working-candidate/BRITANNIA_FY2025-26/base.json'),supp=read('lookback-working-candidate/BRITANNIA_FY2025-26/supplement.json');
+test('sample artifact binds correctly, including machine precision difference',()=>{const result=auditBinding(o,base,supp);assert.equal(result.artifactDigestBinding,'MATCH')});
+test('tampered artifact and mismatched digest fail',()=>{let bad=structuredClone(base);bad.inputs.marginResilience=0;assert.throws(()=>verifySeal(bad,o.base),/digest mismatch/);assert.throws(()=>verifySeal(base,'0'.repeat(64)),/digest mismatch/)});

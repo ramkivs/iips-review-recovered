@@ -1,0 +1,164 @@
+{
+  "schema": "consumer-britannia-full-pnl-recheck/1",
+  "status": "PARTIAL_NOT_RECORD_AUDIT",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "remainingExtractSha256": "d806df8abca4c5b20d540303a580c81f1f38b8c307bde83de54a90c139f946d9",
+  "layoutExtractSha256": "970bd5c0445a045e3ff3e133f1a777f4dc1014f601a1a9bd3716743b0e4d250a",
+  "sourcePeriods": [
+    {
+      "fiscalYear": "FY2022-23",
+      "sourceSha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+      "pdfPage": 114,
+      "current": {
+        "revenue": "16300.55",
+        "goods": "15984.90",
+        "otherOperating": "315.65",
+        "financeCosts": "169.10",
+        "depreciationAndAmortisation": "225.91",
+        "pbt": "3032.77"
+      },
+      "prior": {
+        "revenue": "14136.26",
+        "goods": "13944.67",
+        "otherOperating": "191.59",
+        "financeCosts": "144.29",
+        "depreciationAndAmortisation": "200.54",
+        "pbt": "2078.33"
+      }
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "sourceSha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+      "pdfPage": 117,
+      "current": {
+        "revenue": "16769.27",
+        "goods": "16546.21",
+        "otherOperating": "223.06",
+        "financeCosts": "164.00",
+        "depreciationAndAmortisation": "300.46",
+        "pbt": "2913.47"
+      },
+      "prior": {
+        "revenue": "16300.55",
+        "goods": "15984.90",
+        "otherOperating": "315.65",
+        "financeCosts": "169.10",
+        "depreciationAndAmortisation": "225.91",
+        "pbt": "3032.77"
+      }
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "sourceSha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "pdfPage": 132,
+      "current": {
+        "revenue": "17942.67",
+        "goods": "17535.02",
+        "otherOperating": "407.65",
+        "financeCosts": "138.80",
+        "depreciationAndAmortisation": "313.34",
+        "pbt": "2926.57"
+      },
+      "prior": {
+        "revenue": "16769.27",
+        "goods": "16546.21",
+        "otherOperating": "223.06",
+        "financeCosts": "164.00",
+        "depreciationAndAmortisation": "300.46",
+        "pbt": "2913.47"
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "sourceSha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "pdfPage": 132,
+      "current": {
+        "revenue": "19151.59",
+        "goods": "18858.21",
+        "otherOperating": "293.38",
+        "financeCosts": "112.76",
+        "depreciationAndAmortisation": "336.83",
+        "pbt": "3288.78"
+      },
+      "prior": {
+        "revenue": "17942.67",
+        "goods": "17535.02",
+        "otherOperating": "407.65",
+        "financeCosts": "138.80",
+        "depreciationAndAmortisation": "313.34",
+        "pbt": "2926.57"
+      }
+    }
+  ],
+  "records": [
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "metrics": [
+        {
+          "field": "ebitdaMargin",
+          "candidate": 18.830586529206638,
+          "rederived": "18.83058652920663424116923512",
+          "absoluteDelta": "3.75883076488E-15",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH"
+        },
+        {
+          "field": "revenueGrowth",
+          "candidate": 6.997323079656992,
+          "rederived": "6.997323079657015481294057523",
+          "absoluteDelta": "2.3481294057523E-14",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH"
+        },
+        {
+          "field": "marginResilience",
+          "candidate": 0.9548524445757107,
+          "rederived": "0.9548524445757107129019348548",
+          "absoluteDelta": "1.29019348548E-17",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH"
+        }
+      ],
+      "fy22ComparativeSensitivity": "0.9240661130564832345970543569",
+      "sensitivityStatus": "HYPOTHETICAL_NOT_ADMITTED",
+      "sensitivityNote": "FY22 is from the FY23 comparative; independent annual-period eligibility and completeness are unverified."
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "metrics": [
+        {
+          "field": "ebitdaMargin",
+          "candidate": 19.519893648516913,
+          "rederived": "19.51989364851691165067756776",
+          "absoluteDelta": "1.34932243224E-15",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH"
+        },
+        {
+          "field": "revenueGrowth",
+          "candidate": 6.737681738559553,
+          "rederived": "6.737681738559534339092230978",
+          "absoluteDelta": "1.8660907769022E-14",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH"
+        },
+        {
+          "field": "marginResilience",
+          "candidate": 0.9592931548312221,
+          "rederived": "0.9592931548312221006790756354",
+          "absoluteDelta": "6.790756354E-19",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH"
+        }
+      ],
+      "fy22ComparativeSensitivity": "0.9320744410103654464033561808",
+      "sensitivityStatus": "HYPOTHETICAL_NOT_ADMITTED",
+      "sensitivityNote": "FY22 is from the FY23 comparative; independent annual-period eligibility and completeness are unverified."
+    }
+  ],
+  "arithmeticComparisons": 6,
+  "independentRecordsAudited": 0,
+  "auditAgreementPercent": null,
+  "sourcePdfBytesRead": false,
+  "frozen": false,
+  "gateCounted": false,
+  "limitations": [
+    "Operator-extracted row labels and coordinates, not independently reread original PDF bytes.",
+    "Source selection, interpretation, publication timing, eligible history, classification, all input dispositions and no-estimate status remain unverified.",
+    "Debt/EBITDA and ROIC are not re-derived in this P&L check; no complete record audit is claimed."
+  ]
+}

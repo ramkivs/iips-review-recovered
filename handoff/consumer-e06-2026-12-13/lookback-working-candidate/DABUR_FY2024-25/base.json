@@ -1,0 +1,244 @@
+{
+  "schema": "consumer-local-evidence/2",
+  "engineId": "sector.consumer",
+  "calibrationVersion": "3.0.0",
+  "pins": {
+    "batch": "2d2c226d6b7b476899ce083de985cd3d62cf048732b1ab80aef33c7ef39256b0",
+    "layout": "9d5dfde7f503939bac60472b1a180402f2c0b0f2d2a20e90e9e73bb287ab1ea7",
+    "calibration": "73fc19d7400bf2ccd9cc9face9064d9f7d27be297485630025aaa13936e51f15"
+  },
+  "issuer": "DABUR",
+  "fiscalYear": "FY2024-25",
+  "recordId": "sector.consumer:DABUR:2025-03-31",
+  "scope": "CONSOLIDATED_AS_FILED",
+  "mapperVersion": "batch-pnl/1",
+  "classificationBasis": "PILOT_ASSUMPTION",
+  "sources": [
+    {
+      "fiscalYear": "FY2022-23",
+      "periodEnd": "2023-03-31",
+      "sourcePdf": "dabur-report-complete.pdf",
+      "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+      "pdfPage": 355,
+      "panel": "full",
+      "rows": [
+        7,
+        25,
+        15,
+        16
+      ],
+      "sourceUnit": "INR_CRORES",
+      "raw": {
+        "REVENUE_FROM_OPERATIONS": 11529.89,
+        "PROFIT_BEFORE_TAX": 2218.68,
+        "FINANCE_COSTS": 78.24,
+        "DEPRECIATION_AND_AMORTISATION": 310.96
+      },
+      "comparative": {
+        "REVENUE_FROM_OPERATIONS": 10888.68,
+        "PROFIT_BEFORE_TAX": 2268.68,
+        "FINANCE_COSTS": 38.6,
+        "DEPRECIATION_AND_AMORTISATION": 252.89
+      },
+      "comparativeUsed": false,
+      "values": {
+        "REVENUE_FROM_OPERATIONS": 11529.89,
+        "PROFIT_BEFORE_TAX": 2218.68,
+        "FINANCE_COSTS": 78.24,
+        "DEPRECIATION_AND_AMORTISATION": 310.96
+      },
+      "unit": "INR_CRORES",
+      "ebitda": 2607.88,
+      "margin": 22.618429143729905
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "sourcePdf": "Annual_20Report_202023-24.pdf",
+      "sha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+      "pdfPage": 411,
+      "panel": "full",
+      "rows": [
+        8,
+        26,
+        16,
+        17
+      ],
+      "sourceUnit": "INR_CRORES",
+      "raw": {
+        "REVENUE_FROM_OPERATIONS": 12404.01,
+        "PROFIT_BEFORE_TAX": 2358.74,
+        "FINANCE_COSTS": 124.18,
+        "DEPRECIATION_AND_AMORTISATION": 399.21
+      },
+      "comparative": {
+        "REVENUE_FROM_OPERATIONS": 11529.89,
+        "PROFIT_BEFORE_TAX": 2218.68,
+        "FINANCE_COSTS": 78.24,
+        "DEPRECIATION_AND_AMORTISATION": 310.96
+      },
+      "comparativeUsed": false,
+      "values": {
+        "REVENUE_FROM_OPERATIONS": 12404.01,
+        "PROFIT_BEFORE_TAX": 2358.74,
+        "FINANCE_COSTS": 124.18,
+        "DEPRECIATION_AND_AMORTISATION": 399.21
+      },
+      "unit": "INR_CRORES",
+      "ebitda": 2882.13,
+      "margin": 23.235469819840517
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "sourcePdf": "dabur-india-annual-report-2024-25.pdf",
+      "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+      "pdfPage": 346,
+      "panel": "full",
+      "rows": [
+        7,
+        25,
+        15,
+        16
+      ],
+      "sourceUnit": "INR_CRORES",
+      "raw": {
+        "REVENUE_FROM_OPERATIONS": 12563.09,
+        "PROFIT_BEFORE_TAX": 2257.89,
+        "FINANCE_COSTS": 163.5,
+        "DEPRECIATION_AND_AMORTISATION": 445.6
+      },
+      "comparative": {
+        "REVENUE_FROM_OPERATIONS": 12404.01,
+        "PROFIT_BEFORE_TAX": 2358.74,
+        "FINANCE_COSTS": 124.18,
+        "DEPRECIATION_AND_AMORTISATION": 399.21
+      },
+      "comparativeUsed": false,
+      "values": {
+        "REVENUE_FROM_OPERATIONS": 12563.09,
+        "PROFIT_BEFORE_TAX": 2257.89,
+        "FINANCE_COSTS": 163.5,
+        "DEPRECIATION_AND_AMORTISATION": 445.6
+      },
+      "unit": "INR_CRORES",
+      "ebitda": 2866.99,
+      "margin": 22.820739165284973
+    }
+  ],
+  "inputs": {
+    "segment": "staples",
+    "businessModel": "multi-brand",
+    "ebitdaMargin": 22.820739165284973,
+    "revenueGrowth": 1.282488485578459,
+    "marginResilience": 0.9848629091953279
+  },
+  "outputs": {
+    "pillars": {
+      "quality": 90,
+      "growth": 40,
+      "risk": 0,
+      "profitability": 75,
+      "capitalEfficiency": 0,
+      "valuation": 0
+    },
+    "composite": 75,
+    "notApplicable": [
+      "risk",
+      "capital-efficiency",
+      "valuation"
+    ]
+  },
+  "withheld": {
+    "debtEbitda": "Unverified debt components",
+    "roic": "Unverified capital and tax",
+    "priceContribution": "No verified paired consolidated annual volume input",
+    "peRatio": "No verified market evidence"
+  },
+  "boundary": "LOOKBACK_WORKING_CANDIDATE_NOT_ADMITTED",
+  "independentAudit": "NOT_PERFORMED",
+  "gateCounted": false,
+  "certified": false,
+  "supersedes": "cd91b25c0fd09633c31da37b6be8e566153f12d51e06406b396bf628384678de",
+  "lookbackBasis": {
+    "observationAsOf": "2026-12-04",
+    "policy": "UP_TO_FIVE_CONSECUTIVE_AVAILABLE_MINIMUM_THREE",
+    "periods": [
+      {
+        "periodEnd": "2022-03-31",
+        "terms": {
+          "revenue": "10888.68",
+          "finance": "38.60",
+          "depreciation": "252.89",
+          "pbt": "2268.68"
+        },
+        "source": {
+          "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+          "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355,
+          "panel": "full"
+        }
+      },
+      {
+        "periodEnd": "2023-03-31",
+        "terms": {
+          "revenue": "11529.89",
+          "finance": "78.24",
+          "depreciation": "310.96",
+          "pbt": "2218.68"
+        },
+        "source": {
+          "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+          "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355,
+          "panel": "full"
+        }
+      },
+      {
+        "periodEnd": "2024-03-31",
+        "terms": {
+          "revenue": "12404.01",
+          "finance": "124.18",
+          "depreciation": "399.21",
+          "pbt": "2358.74"
+        },
+        "source": {
+          "ref": "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf",
+          "sha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411,
+          "panel": "full"
+        }
+      },
+      {
+        "periodEnd": "2025-03-31",
+        "terms": {
+          "revenue": "12563.09",
+          "finance": "163.50",
+          "depreciation": "445.60",
+          "pbt": "2257.89"
+        },
+        "source": {
+          "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+          "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346,
+          "panel": "full"
+        }
+      }
+    ],
+    "directDecimalIndex": "0.9848629091953279785505781937",
+    "resolverValue": 0.984863,
+    "resolverNote": "1 − population deviation (0.34886) ÷ mean EBITDA margin (23.046714%) over 4 consecutive periods ending 2025-03-31, clamped to [0, 1].",
+    "resolverDiagnosticAsOf": "2025-09-01",
+    "cutoffOutcome": "STALE",
+    "cutoffNote": "The latest period end 2025-03-31 is 613 days before 2026-12-04; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end).",
+    "limitations": [
+      "FY21 was not supplied as an annual report in this archive; four periods do not establish five unavailable elsewhere.",
+      "PDF identity and extracted figures do not establish filing publication timing or complete record audit."
+    ]
+  },
+  "seal": {
+    "type": "LOCAL_SHA256",
+    "sealed": true,
+    "recordDigest": "a4dcdd77522b003ffb5205dacf032277a1d3339b17ffa7c3d40909ac9234c5e5"
+  }
+}

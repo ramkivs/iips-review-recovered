@@ -1,0 +1,18 @@
+{
+  "schema": "consumer-asian-fy25-direct-resolver/1",
+  "status": "W07_AND_RESOLVER_MATCH_NOT_RECORD_ADMISSION",
+  "grossDebt": 2290.29,
+  "debtEbitda": 0.360311,
+  "roic": 17.689614,
+  "notes": {
+    "debt": "W07 gross debt 2290.29 ÷ EBITDA 6356.43 at 2025-03-31.",
+    "roic": "100 × NOPAT (EBIT 5330.09 × (1 − effective rate 0.273043)) ÷ invested capital (21904.06) at 2025-03-31; closing balances and no CURRENT_INVESTMENTS deduction are declared deviations."
+  },
+  "assumptions": [
+    "Diagnostic as-of and filing timestamp are used to exercise the resolver and do not establish public availability.",
+    "Closing-balance derivation is explicitly enabled as required by the current policy.",
+    "Issuer-note component reconciliation is issue-level evidence, not a complete record audit."
+  ],
+  "gateCounted": false,
+  "frozen": false
+}

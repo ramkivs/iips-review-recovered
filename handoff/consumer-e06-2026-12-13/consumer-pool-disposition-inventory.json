@@ -1,0 +1,879 @@
+{
+  "schema": "consumer-pool-disposition-inventory/1",
+  "status": "LOCAL_SEAL_RECONCILIATION_NOT_ADMISSION",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "recordsChecked": 14,
+  "populatedMetricValues": 43,
+  "missingMetricValues": 55,
+  "missingWithoutRecordedReason": 0,
+  "fields": [
+    {
+      "field": "ebitdaMargin",
+      "present": 14,
+      "missing": 0
+    },
+    {
+      "field": "revenueGrowth",
+      "present": 10,
+      "missing": 4
+    },
+    {
+      "field": "marginResilience",
+      "present": 9,
+      "missing": 5
+    },
+    {
+      "field": "debtEbitda",
+      "present": 4,
+      "missing": 10
+    },
+    {
+      "field": "roic",
+      "present": 4,
+      "missing": 10
+    },
+    {
+      "field": "priceContribution",
+      "present": 1,
+      "missing": 13
+    },
+    {
+      "field": "peRatio",
+      "present": 1,
+      "missing": 13
+    }
+  ],
+  "classificationBasisCounts": {
+    "PILOT_ASSUMPTION": 12,
+    "PROVISIONAL_PAGE_SIGNALS": 2
+  },
+  "independentRecordsAudited": 0,
+  "genuineNaVerified": 0,
+  "noEstimateStatus": "UNKNOWN",
+  "sourcePdfBytesRead": false,
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "8bca9d80cfa1f31ad4a8ff6f31e440149f061cca3191b07c348e921181e7965e",
+      "supplementArtifact": "consumer_v3_pe_supplement.json",
+      "supplementDigest": "602cef40185ab791b0d855727ccc16106e39240b55babb07efc36ebe05fc217b",
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 25.60954357503842,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 1.9791262763344974,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.974985009540835,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Missing non-current borrowings (p. 369); current maturities nil does not resolve this.",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "W07 gross debt blocked by missing long-term borrowings.",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No same-scope consolidated growth pair (pp. 26, 102).",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "PRESENT_CANDIDATE",
+          "value": 51.835968,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [
+        {
+          "fiscalYear": "FY2022-23",
+          "pdfPage": 141,
+          "fields": [
+            "PROFIT_BEFORE_TAX"
+          ]
+        }
+      ],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "589f04ed33cc8b094c5e7c5a8a7cf591040f0fd409cefa02012f8e7d0be0a851",
+      "supplementArtifact": "consumer_v3_contribution_supplement.json",
+      "supplementDigest": "ca91774c185be499ce5d4eccf823f1f570babf63cf2b70ce2d8509da82760fe1",
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 24.128249674256995,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Restated prior revenue (61328 vs 63121) on PDF p. 184. Original-basis growth rejected.",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No three-period comparable continuing-operations series.",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified W07 debt components for FY2025-26.",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified closing capital and tax inputs for FY2025-26.",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "PRESENT_CANDIDATE",
+          "value": 20,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No FY2025-26 R-6 evidence.",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [
+        {
+          "fiscalYear": "FY2025-26",
+          "pdfPage": 184,
+          "fields": [
+            "PROFIT_BEFORE_TAX"
+          ]
+        }
+      ],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "cd91b25c0fd09633c31da37b6be8e566153f12d51e06406b396bf628384678de",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 22.820739165284973,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 1.282488485578459,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.9887804305125364,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified debt components",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified capital and tax",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified paired consolidated annual volume input",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "ce3f641b3517638c3f6c73572b5249e9222357fd32d4116a6feda1bd39c0054c",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 23.00355427335235,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 5.010550748263354,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.9900673992697092,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified debt components",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified capital and tax",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified paired consolidated annual volume input",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_revenue_revision.json",
+      "baseDigest": "548bfabcd56d27faa5fd6e4c57bf8e0660e14c69d77ce9809ddd260da89bf4d1",
+      "supplementArtifact": "consumer_v3_capital_supplement.json",
+      "supplementDigest": "76a6523854b095927b83018a5cfdc7e0bc3d05264a58a017af29ca95976451a3",
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 18.74742299359221,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": -4.4770308155605125,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.8938169949911738,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.360310740462807,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "PRESENT_CANDIDATE",
+          "value": 17.689614020375817,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified paired consolidated annual volume input",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_revenue_revision.json",
+      "baseDigest": "4b6c0fc12fa16d6f652a024fcaa16c87c14599d277406108d323a540f97020a9",
+      "supplementArtifact": "consumer_v3_capital_supplement.json",
+      "supplementDigest": "959d102261ea709c3f41a8ca87e3ebbac58277aced576ac45a2b1ee3d6b58035",
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 20.873977125378754,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 4.948796099289732,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.9081698258017046,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.5289564737401887,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "PRESENT_CANDIDATE",
+          "value": 17.95623976474107,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified paired consolidated annual volume input",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "0a6fdb27e4061e0e41902eb8c37b3492bcaa8020080e250e1ed64fb1d82cc68a",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 24.71116092024576,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "MISSING_CANDIDATE",
+          "reason": "15-month comparative excluded",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Fewer than three comparable annual periods",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified debt components",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified capital and tax",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified paired consolidated annual volume input",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "78c9f1ca7fd59d0226eeec9ded87e75fa3e9f9426009d88873e0279e7aee9bff",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 23.41508814663177,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 14.617880995329058,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Fewer than three comparable annual periods",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified debt components",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified capital and tax",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified paired consolidated annual volume input",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "9f73c8117a9ec74af85c74ee3948ed27b87b21bdd93fa305c73d9dc7568a4560",
+      "supplementArtifact": "consumer_v3_capital_supplement.json",
+      "supplementDigest": "b2b9aa3fe662ac931018c8581ac7ea02a253db343e4323d1f8c3ab515ce83e56",
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 18.830586529206638,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 6.997323079656992,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.9548524445757107,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.36893074575799634,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "PRESENT_CANDIDATE",
+          "value": 41.5128257350312,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified volume pair",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "c4b7caac32a432248aeaf38933d832888f9ff6fc7b6ceaaa22959731ff5110ca",
+      "supplementArtifact": "consumer_v3_capital_supplement.json",
+      "supplementDigest": "9700615ffe549dcdf97a7b1e274c04fa4736abec7072c1b579ffd08ae51a2eec",
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 19.519893648516913,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 6.737681738559553,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.9592931548312221,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.3692197401541313,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "PRESENT_CANDIDATE",
+          "value": 41.67611068627672,
+          "origin": "SUPPLEMENT",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified volume pair",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "581e6e4fdd2d03b9bb241a4df3f89bb79df40cbf0b38ee0116775664c9684b41",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 21.669282614717016,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 12.203460064228743,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.9523071582423218,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Debt incomplete",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Capital and tax incomplete",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified volume pair",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "9016c1175ce7fc95f75a9c2a987b0d7e8dd395f775011294914361a53b63fcca",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 18.60260083755786,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PRESENT_CANDIDATE",
+          "value": 25.667066752839073,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "PRESENT_CANDIDATE",
+          "value": 0.9278663827674241,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Debt incomplete",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Capital and tax incomplete",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified volume pair",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "classificationBasis": "PROVISIONAL_PAGE_SIGNALS",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "a53aba9b7313ca2d81a129b2df499a742896f0f392784326a95816a092513692",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 7.76919053102317,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No comparable three-year history",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified debt",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified capital",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified annual volume pair",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "classificationBasis": "PROVISIONAL_PAGE_SIGNALS",
+      "baseArtifact": "consumer_v3_local_seal.json",
+      "baseDigest": "73e293bfd6e9d0ccd931f02b725c1e4468bb0eb98c1537b2d88abd7bbe76979e",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "dispositions": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PRESENT_CANDIDATE",
+          "value": 20.125265822013663,
+          "origin": "BASE",
+          "admitted": false
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation",
+          "admitted": false
+        },
+        {
+          "field": "marginResilience",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No comparable three-year history",
+          "admitted": false
+        },
+        {
+          "field": "debtEbitda",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified debt",
+          "admitted": false
+        },
+        {
+          "field": "roic",
+          "status": "MISSING_CANDIDATE",
+          "reason": "Unverified capital",
+          "admitted": false
+        },
+        {
+          "field": "priceContribution",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No verified annual volume pair",
+          "admitted": false
+        },
+        {
+          "field": "peRatio",
+          "status": "MISSING_CANDIDATE",
+          "reason": "No market evidence",
+          "admitted": false
+        }
+      ],
+      "operatorCarryovers": [],
+      "gateCounted": false
+    }
+  ],
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Missing reason is a local pilot claim, not verified source evidence or a genuine NA.",
+    "Seals and supplements are reconstructed and compared; original PDF bytes, interpretation, time eligibility and completeness are not validated.",
+    "Operator carryover identifies a transcription route, not proof of an estimate or an error.",
+    "Reported classification and no-estimate status are not established by value reconciliation."
+  ]
+}

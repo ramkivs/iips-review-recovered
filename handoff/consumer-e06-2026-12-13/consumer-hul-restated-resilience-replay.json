@@ -1,0 +1,23 @@
+{
+  "schema": "consumer-hul-restated-resilience-replay/1",
+  "status": "CORRECTION_CANDIDATE_NOT_ADMITTED",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+  "decimalValue": "0.9749557776230517898527523957",
+  "candidateValue": "0.974985009540835",
+  "resolverValue": 0.974956,
+  "note": "1 − population deviation (0.623642) ÷ mean EBITDA margin (24.901628%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1].",
+  "candidateComposite": 76.7,
+  "proposedComposite": 76.7,
+  "candidateQuality": 90,
+  "proposedQuality": 90,
+  "outputsMatch": true,
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "FY23 prior comparative is modelled as RESTATED from the FY24 statement; this is a source-extract replay, not accepted evidence.",
+    "Hypothetical clock does not establish publication timing or complete eligible history.",
+    "Output agreement does not verify remaining inputs, source interpretation, independence, or no estimates."
+  ]
+}

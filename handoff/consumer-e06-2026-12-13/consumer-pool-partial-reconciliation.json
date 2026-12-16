@@ -1,0 +1,346 @@
+{
+  "schema": "consumer-pool-partial-reconciliation/1",
+  "status": "PARTIAL_NOT_GATE_EVIDENCE",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "RESTATED_COMPARATIVE_DIFFERENCE_REVIEW_REQUIRED",
+          "sourceCheck": "consumer_hul_restated_resilience_recheck.py",
+          "originalStatus": "SCOPE_REVIEW_REQUIRED",
+          "reclassifiedValue": "0.9749557776230517898527523957",
+          "difference": "-0.0000292319177832101472476043"
+        },
+        {
+          "field": "peRatio",
+          "status": "CONDITIONAL_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "priceContribution",
+          "status": "CONDITIONAL_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_dabur_fy25_recheck.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_dabur_fy25_recheck.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_dabur_fy25_recheck.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "roic",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "roic",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_remaining_pool_source_recheck.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_remaining_pool_source_recheck.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_capital_recheck.py"
+        },
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_full_pnl_recheck.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_full_pnl_recheck.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_full_pnl_recheck.py"
+        },
+        {
+          "field": "roic",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_capital_recheck.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_capital_recheck.py"
+        },
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_full_pnl_recheck.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_full_pnl_recheck.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_COORDINATE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_full_pnl_recheck.py"
+        },
+        {
+          "field": "roic",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_britannia_capital_recheck.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "CONDITIONAL_SCOPE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_critical_record_ledger.py"
+        }
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    }
+  ],
+  "population": 14,
+  "populatedMetricValues": 43,
+  "partialNumericalMatches": 42,
+  "scopeReviewRequired": 1,
+  "inputStatusCounts": {
+    "CONDITIONAL_SUBTOTAL_MATCH": 4,
+    "PARTIAL_ROW_AND_ARITHMETIC_MATCH": 23,
+    "RESTATED_COMPARATIVE_DIFFERENCE_REVIEW_REQUIRED": 1,
+    "CONDITIONAL_ARITHMETIC_MATCH": 2,
+    "CONDITIONAL_SCOPE_ARITHMETIC_MATCH": 1,
+    "PARTIAL_COORDINATE_ARITHMETIC_MATCH": 8,
+    "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH": 4
+  },
+  "independentRecordsAudited": 0,
+  "auditAgreementPercent": null,
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Includes conditional calculations and reuses operator-extracted rows; numeric match is not source admission or 100% audit agreement.",
+    "Original PDF bytes were not independently reread here; classification, timing, scope and zero-estimate status remain unverified.",
+    "The population is not a selected or frozen dataset, and prior exploratory work predates the proposed minimum sample."
+  ]
+}

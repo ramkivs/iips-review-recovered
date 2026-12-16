@@ -1,0 +1,486 @@
+{
+  "schema": "consumer-remaining-population-pdf-check/1",
+  "status": "SOURCE_ARITHMETIC_NOT_ADMISSION",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "nonSampleRecords": 11,
+  "metricValues": 31,
+  "matched": 31,
+  "mismatches": [],
+  "checks": [
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "22.820739165284973680838074072541071",
+      "candidateValue": "22.820739165284973",
+      "absoluteDifference": "6.80838074072541071E-16",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "1.2824884855784540644517377847970100",
+      "candidateValue": "1.282488485578459",
+      "absoluteDifference": "4.9355482622152029900E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.98486290919532797855057819378621273",
+      "candidateValue": "0.9848629091953279",
+      "absoluteDifference": "7.855057819378621273E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "23.003554273352349087402985165134617",
+      "candidateValue": "23.00355427335235",
+      "absoluteDifference": "9.12597014834865383E-16",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "5.0105507482633651434479893083628300",
+      "candidateValue": "5.010550748263354",
+      "absoluteDifference": "1.11434479893083628300E-14",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.98643518756166702443332304522228983",
+      "candidateValue": "0.986435187561667",
+      "absoluteDifference": "2.443332304522228983E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "21.669282614717015972671036838703721",
+      "candidateValue": "21.669282614717016",
+      "absoluteDifference": "2.7328963161296279E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "12.203460064228737180151248316585520",
+      "candidateValue": "12.203460064228743",
+      "absoluteDifference": "5.819848751683414480E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.92962945705314618483686902694520759",
+      "candidateValue": "0.9296294570531461",
+      "absoluteDifference": "8.483686902694520759E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "18.602600837557857615164205422085078",
+      "candidateValue": "18.60260083755786",
+      "absoluteDifference": "2.384835794577914922E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "25.667066752839073031114393869448800",
+      "candidateValue": "25.667066752839073",
+      "absoluteDifference": "3.1114393869448800E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.92347794229002678132513814375227511",
+      "candidateValue": "0.9234779422900268",
+      "absoluteDifference": "1.867486185624772489E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "20.873977125378756582397366872435963",
+      "candidateValue": "20.873977125378754",
+      "absoluteDifference": "2.582397366872435963E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "4.9487960992897342682422560035769900",
+      "candidateValue": "4.948796099289732",
+      "absoluteDifference": "2.2682422560035769900E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.89447329652325415986782233416818515",
+      "candidateValue": "0.8944732965232541",
+      "absoluteDifference": "5.986782233416818515E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "debtEbitda",
+      "sourceValue": "0.52895647374018875291139922183179181",
+      "candidateValue": "0.5289564737401887",
+      "absoluteDifference": "5.291139922183179181E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "roic",
+      "sourceValue": "17.956239764741071627901954359215869",
+      "candidateValue": "17.95623976474107",
+      "absoluteDifference": "1.627901954359215869E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "18.830586529206634241169235124984186",
+      "candidateValue": "18.830586529206638",
+      "absoluteDifference": "3.758830764875015814E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "6.9973230796570154812940575230764400",
+      "candidateValue": "6.997323079656992",
+      "absoluteDifference": "2.34812940575230764400E-14",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.92406611305648323459705435694369811",
+      "candidateValue": "0.9240661130564832",
+      "absoluteDifference": "3.459705435694369811E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "debtEbitda",
+      "sourceValue": "0.36893074575799639507385954994657724",
+      "candidateValue": "0.36893074575799634",
+      "absoluteDifference": "5.507385954994657724E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "roic",
+      "sourceValue": "41.512825735031191193065226531403318",
+      "candidateValue": "41.5128257350312",
+      "absoluteDifference": "8.806934773468596682E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "25.609543575038418276009568923179291",
+      "candidateValue": "25.60954357503842",
+      "absoluteDifference": "1.723990431076820709E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "1.9791262763344965748998319762181700",
+      "candidateValue": "1.9791262763344974",
+      "absoluteDifference": "8.251001680237818300E-16",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "marginResilience",
+      "sourceValue": "0.97495577762305178985275239574400994",
+      "candidateValue": "0.9749557776230517",
+      "absoluteDifference": "8.985275239574400994E-17",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "peRatio",
+      "sourceValue": "51.835968",
+      "candidateValue": "51.835968",
+      "absoluteDifference": "0.000000",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "24.711160920245763198485661503369047",
+      "candidateValue": "24.71116092024576",
+      "absoluteDifference": "3.198485661503369047E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "23.415088146631770792844618347974053",
+      "candidateValue": "23.41508814663177",
+      "absoluteDifference": "7.92844618347974053E-16",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "field": "revenueGrowth",
+      "sourceValue": "14.617880995329073596296523634808400",
+      "candidateValue": "14.617880995329058",
+      "absoluteDifference": "1.5596296523634808400E-14",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "7.7691905310231720887057442082413422",
+      "candidateValue": "7.76919053102317",
+      "absoluteDifference": "2.0887057442082413422E-15",
+      "result": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "field": "ebitdaMargin",
+      "sourceValue": "20.125265822013661476694253773708425",
+      "candidateValue": "20.125265822013663",
+      "absoluteDifference": "1.523305746226291575E-15",
+      "result": "MATCH"
+    }
+  ],
+  "sourcePages": [
+    {
+      "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+      "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+      "pdfPage": 355,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf",
+      "sha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+      "pdfPage": 411,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+      "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+      "pdfPage": 346,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+      "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+      "pdfPage": 412,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+      "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+      "pdfPage": 149,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+      "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+      "pdfPage": 149,
+      "panel": "full"
+    },
+    {
+      "ref": "corrections/MARICO/FY2023-24/ANNUAL_REPORT/Marico_Annual_Report_FY24.pdf",
+      "sha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+      "pdfPage": 174,
+      "panel": "right"
+    },
+    {
+      "ref": "corrections/MARICO/FY2023-24/ANNUAL_REPORT/Marico_Annual_Report_FY24.pdf",
+      "sha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+      "pdfPage": 174,
+      "panel": "full"
+    },
+    {
+      "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+      "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+      "pdfPage": 171,
+      "panel": "right"
+    },
+    {
+      "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+      "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+      "pdfPage": 171,
+      "panel": "full"
+    },
+    {
+      "ref": "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf",
+      "sha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+      "pdfPage": 190,
+      "panel": "right"
+    },
+    {
+      "ref": "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf",
+      "sha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+      "pdfPage": 190,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+      "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+      "pdfPage": 191,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+      "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+      "pdfPage": 210,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 223,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "pdfPage": 233,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "pdfPage": 232,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "pdfPage": 258,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "pdfPage": 256,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "pdfPage": 233,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+      "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+      "pdfPage": 114,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2023-24/ANNUAL_REPORT/BRITANNIA_Annual_Report_2023_24_18_07_2024_Final_01_High_1_8d1bc38e58.pdf",
+      "sha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+      "pdfPage": 117,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "pdfPage": 132,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "pdfPage": 132,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "pdfPage": 149,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "pdfPage": 132,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "sha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+      "pdfPage": 179,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 370,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 371,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 398,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestl\u00e9-India-AR-2024-25.pdf",
+      "sha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+      "pdfPage": 127,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2025-26/ANNUAL_REPORT/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf",
+      "sha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+      "pdfPage": 119,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+      "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+      "pdfPage": 196,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+      "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+      "pdfPage": 75,
+      "panel": "right"
+    }
+  ],
+  "qualifications": {
+    "sector.consumer:ASIAN_PAINTS:2026-03-31": [
+      "Current and non-current maturity notes and balance sheet reconcile; full record admission remains separate."
+    ],
+    "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31": [
+      "P/E is total owner earnings, not continuing earnings. Price-date issuer availability is corroborated separately; share action completeness remains unverified."
+    ],
+    "sector.consumer:JUBILANT_FOODWORKS:2025-03-31": [
+      "P&L is continuing operations; discontinued finance/depreciation not separately established."
+    ]
+  },
+  "recordAuditsCompleted": 0,
+  "estimatedObservationsVerified": null,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Source arithmetic does not independently certify classification, source availability, no estimates, complete input provenance or record-level audit.",
+    "HUL P/E is total owner profit; use and action coverage are separate from arithmetic. Jubilant is continuing operations.",
+    "Inputs derive from filed reports using published closing-balance and as-filed/reclassified conventions; they are not live valuations."
+  ]
+}

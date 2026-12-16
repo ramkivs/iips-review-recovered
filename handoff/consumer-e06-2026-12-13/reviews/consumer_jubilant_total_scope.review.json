@@ -1,0 +1,296 @@
+{
+  "schema": "consumer-jubilant-total-scope/1",
+  "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+  "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+  "status": "SCOPE_AND_DEBT_REVIEW_REQUIRED",
+  "gateCounted": false,
+  "certified": false,
+  "sourceUnit": "INR_MILLIONS",
+  "totalPbt": "2944.93",
+  "totalProfit": "2171.22",
+  "totalTaxReconciled": "773.71",
+  "cashFlowFinanceAdjustment": "5225.82",
+  "cashFlowDAAdjustment": "8065.16",
+  "ebitdaProxyFromCashFlow": "16235.91",
+  "scenarioOnly": [
+    {
+      "bookOverdraftIncluded": false,
+      "grossDebtMn": "43718.19",
+      "investedCapitalMn": "64547.34",
+      "debtEbitda": "2.692685",
+      "roicPct": "9.332810"
+    },
+    {
+      "bookOverdraftIncluded": true,
+      "grossDebtMn": "43756.46",
+      "investedCapitalMn": "64585.61",
+      "debtEbitda": "2.695042",
+      "roicPct": "9.327280"
+    }
+  ],
+  "evidence": [
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 24,
+      "y": 304.9,
+      "cells": [
+        [
+          1065.8,
+          "3,094.46"
+        ],
+        [
+          1145.2,
+          "4,857.16"
+        ]
+      ],
+      "labels": [
+        "pbt"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 16,
+      "y": 228.1,
+      "cells": [
+        [
+          978.8,
+          "29"
+        ],
+        [
+          1065.8,
+          "5,225.82"
+        ],
+        [
+          1145.2,
+          "2,877.65"
+        ]
+      ],
+      "labels": [
+        "finance"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 17,
+      "y": 237.7,
+      "cells": [
+        [
+          1065.8,
+          "8,065.16"
+        ],
+        [
+          1145.2,
+          "5,979.55"
+        ]
+      ],
+      "labels": [
+        "da"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 28,
+      "y": 343.2,
+      "cells": [
+        [
+          1065.8,
+          "773.71"
+        ],
+        [
+          1145.2,
+          "849.64"
+        ]
+      ],
+      "labels": [
+        "tax",
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 29,
+      "y": 352.8,
+      "cells": [
+        [
+          771.8,
+          "-"
+        ],
+        [
+          1065.8,
+          "2,320.75"
+        ],
+        [
+          1145.2,
+          "4,007.52"
+        ]
+      ],
+      "labels": []
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 30,
+      "y": 362.3,
+      "cells": [
+        [
+          978.0,
+          "41"
+        ],
+        [
+          1065.8,
+          "(149.53)"
+        ],
+        [
+          1145.2,
+          "(6.79)"
+        ]
+      ],
+      "labels": [
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 31,
+      "y": 371.9,
+      "cells": [
+        [
+          1065.8,
+          "2,171.22"
+        ],
+        [
+          1145.2,
+          "4,000.73"
+        ]
+      ],
+      "labels": [
+        "pat"
+      ]
+    },
+    {
+      "pdfPage": 76,
+      "panel": "left",
+      "row": 9,
+      "y": 183.2,
+      "cells": [
+        [
+          455.8,
+          "2,944.93"
+        ],
+        [
+          535.2,
+          "4,850.37"
+        ]
+      ],
+      "labels": [
+        "pbt",
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 76,
+      "panel": "left",
+      "row": 13,
+      "y": 239.0,
+      "cells": [
+        [
+          455.8,
+          "8,065.16"
+        ],
+        [
+          535.2,
+          "5,979.55"
+        ]
+      ],
+      "labels": [
+        "da"
+      ]
+    },
+    {
+      "pdfPage": 76,
+      "panel": "left",
+      "row": 17,
+      "y": 294.8,
+      "cells": [
+        [
+          455.8,
+          "5,225.82"
+        ],
+        [
+          535.2,
+          "2,877.65"
+        ]
+      ],
+      "labels": [
+        "finance"
+      ]
+    }
+  ],
+  "otherEvidence": [
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 34,
+      "y": 551.0,
+      "cells": [
+        [
+          1065.8,
+          "38.27"
+        ],
+        [
+          1145.2,
+          "-"
+        ]
+      ],
+      "tags": [
+        "overdraft"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 46,
+      "y": 676.2,
+      "cells": [
+        [
+          1145.2,
+          "235.75"
+        ]
+      ],
+      "tags": [
+        "liabilities",
+        "liabilityClass"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 7,
+      "y": 133.8,
+      "cells": [
+        [
+          456.4,
+          "149.53"
+        ],
+        [
+          535.7,
+          "6.79"
+        ]
+      ],
+      "tags": [
+        "otherExpense"
+      ]
+    }
+  ],
+  "caveats": [
+    "Cash-flow finance and depreciation adjustments match P&L; whether they satisfy canonical total EBITDA requires source interpretation.",
+    "Book overdraft treatment is unresolved; held-for-sale other current liabilities are not disaggregated.",
+    "Neither scenario is a scored metric, supplement, independent audit, freeze or gate input."
+  ]
+}

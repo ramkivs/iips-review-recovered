@@ -1,0 +1,496 @@
+{
+  "schema": "consumer-source-sample/1",
+  "poolPin": "c2a1fc34774b773538629e3e5f9734fa7bb4f019f3c811f55e3ea565f9774e40",
+  "poolSize": 14,
+  "sampleSize": 4,
+  "matched": 3,
+  "method": "Fixed FY2024-25 P&L sample, one per provisional segment; independent column extraction and Decimal arithmetic",
+  "scope": "Numeric P&L inputs and metrics only; not an independent review of classification or supplements",
+  "records": [
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "segment": "staples",
+      "history": [
+        {
+          "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+          "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+          "pdfPage": 355,
+          "panel": "full",
+          "current": {
+            "revenue": "11529.89",
+            "finance": "78.24",
+            "da": "310.96",
+            "pbt": "2218.68"
+          },
+          "prior": {
+            "revenue": "10888.68",
+            "finance": "38.60",
+            "da": "252.89",
+            "pbt": "2268.68"
+          },
+          "unit": "INR_CRORES",
+          "numericTrace": [
+            {
+              "y": 166.1,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "11529.89",
+              "prior": "10888.68"
+            },
+            {
+              "y": 247.3,
+              "labels": [
+                "finance"
+              ],
+              "amount": "78.24",
+              "prior": "38.60"
+            },
+            {
+              "y": 257.4,
+              "labels": [
+                "da"
+              ],
+              "amount": "310.96",
+              "prior": "252.89"
+            },
+            {
+              "y": 350.4,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "2218.68",
+              "prior": "2268.68"
+            }
+          ]
+        },
+        {
+          "ref": "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf",
+          "sha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+          "pdfPage": 411,
+          "panel": "full",
+          "current": {
+            "revenue": "12404.01",
+            "finance": "124.18",
+            "da": "399.21",
+            "pbt": "2358.74"
+          },
+          "prior": {
+            "revenue": "11529.89",
+            "finance": "78.24",
+            "da": "310.96",
+            "pbt": "2218.68"
+          },
+          "unit": "INR_CRORES",
+          "numericTrace": [
+            {
+              "y": 147.2,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "12404.01",
+              "prior": "11529.89"
+            },
+            {
+              "y": 227.9,
+              "labels": [
+                "finance"
+              ],
+              "amount": "124.18",
+              "prior": "78.24"
+            },
+            {
+              "y": 238.0,
+              "labels": [
+                "da"
+              ],
+              "amount": "399.21",
+              "prior": "310.96"
+            },
+            {
+              "y": 328.8,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "2358.74",
+              "prior": "2218.68"
+            }
+          ]
+        },
+        {
+          "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+          "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+          "pdfPage": 346,
+          "panel": "full",
+          "current": {
+            "revenue": "12563.09",
+            "finance": "163.50",
+            "da": "445.60",
+            "pbt": "2257.89"
+          },
+          "prior": {
+            "revenue": "12404.01",
+            "finance": "124.18",
+            "da": "399.21",
+            "pbt": "2358.74"
+          },
+          "unit": "INR_CRORES",
+          "numericTrace": [
+            {
+              "y": 147.3,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "12563.09",
+              "prior": "12404.01"
+            },
+            {
+              "y": 228.9,
+              "labels": [
+                "finance"
+              ],
+              "amount": "163.50",
+              "prior": "124.18"
+            },
+            {
+              "y": 239.0,
+              "labels": [
+                "da"
+              ],
+              "amount": "445.60",
+              "prior": "399.21"
+            },
+            {
+              "y": 330.8,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "2257.89",
+              "prior": "2358.74"
+            }
+          ]
+        }
+      ],
+      "status": "MATCH",
+      "recomputed": {
+        "ebitdaMargin": "22.82073916528497368083807407",
+        "revenueGrowth": "1.282488485578454064451737800",
+        "marginResilience": "0.9887804305125363234715497097"
+      }
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "segment": "discretionary",
+      "history": [
+        {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left",
+          "current": {
+            "revenue": "120.76",
+            "finance": "144.45",
+            "da": "858.02",
+            "pbt": "5688.83"
+          },
+          "prior": {
+            "revenue": "177.80",
+            "finance": "95.41",
+            "da": "816.36",
+            "pbt": "4187.72"
+          },
+          "unit": "INR_CRORES",
+          "numericTrace": [
+            {
+              "y": 205.3,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "120.76",
+              "prior": "177.80"
+            },
+            {
+              "y": 369.5,
+              "labels": [
+                "finance"
+              ],
+              "amount": "144.45",
+              "prior": "95.41"
+            },
+            {
+              "y": 383.7,
+              "labels": [
+                "da"
+              ],
+              "amount": "858.02",
+              "prior": "816.36"
+            },
+            {
+              "y": 454.9,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "5688.83",
+              "prior": "4187.72"
+            }
+          ]
+        },
+        {
+          "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+          "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210,
+          "panel": "left",
+          "current": {
+            "revenue": "112.61",
+            "finance": "205.17",
+            "da": "853.00",
+            "pbt": "7347.77"
+          },
+          "prior": {
+            "revenue": "120.76",
+            "finance": "144.45",
+            "da": "858.02",
+            "pbt": "5688.83"
+          },
+          "unit": "INR_CRORES",
+          "numericTrace": [
+            {
+              "y": 189.7,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "112.61",
+              "prior": "120.76"
+            },
+            {
+              "y": 333.3,
+              "labels": [
+                "da"
+              ],
+              "amount": "8272.94",
+              "prior": "6646.32"
+            },
+            {
+              "y": 358.3,
+              "labels": [
+                "finance"
+              ],
+              "amount": "205.17",
+              "prior": "144.45"
+            },
+            {
+              "y": 372.7,
+              "labels": [
+                "da"
+              ],
+              "amount": "853.00",
+              "prior": "858.02"
+            },
+            {
+              "y": 444.6,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "7347.77",
+              "prior": "5688.83"
+            }
+          ]
+        },
+        {
+          "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+          "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223,
+          "panel": "left",
+          "current": {
+            "revenue": "108.26",
+            "finance": "227.02",
+            "da": "1026.34",
+            "pbt": "5103.07"
+          },
+          "prior": {
+            "revenue": "112.61",
+            "finance": "205.17",
+            "da": "853.00",
+            "pbt": "7347.77"
+          },
+          "unit": "INR_CRORES",
+          "numericTrace": [
+            {
+              "y": 182.8,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "108.26",
+              "prior": "112.61"
+            },
+            {
+              "y": 315.0,
+              "labels": [
+                "da"
+              ],
+              "amount": "6578.82",
+              "prior": "8272.94"
+            },
+            {
+              "y": 338.9,
+              "labels": [
+                "finance"
+              ],
+              "amount": "227.02",
+              "prior": "205.17"
+            },
+            {
+              "y": 352.1,
+              "labels": [
+                "da"
+              ],
+              "amount": "1026.34",
+              "prior": "853.00"
+            },
+            {
+              "y": 418.4,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "5103.07",
+              "prior": "7347.77"
+            }
+          ]
+        }
+      ],
+      "status": "MISMATCH",
+      "recomputed": {
+        "ebitdaMargin": "5871.448365047108812118972843",
+        "revenueGrowth": "-3.862889619039161708551638400",
+        "marginResilience": "0.8665306262543838111102070860"
+      }
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "segment": "retailer",
+      "history": [
+        {
+          "ref": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+          "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+          "pdfPage": 196,
+          "panel": "full",
+          "current": {
+            "revenue": "59358.05",
+            "finance": "69.45",
+            "da": "869.52",
+            "pbt": "3672.67"
+          },
+          "prior": {
+            "revenue": "50788.83",
+            "finance": "58.13",
+            "da": "730.76",
+            "pbt": "3461.33"
+          },
+          "unit": "INR_CRORES",
+          "numericTrace": [
+            {
+              "y": 197.3,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "59358.05",
+              "prior": "50788.83"
+            },
+            {
+              "y": 261.1,
+              "labels": [
+                "finance"
+              ],
+              "amount": "69.45",
+              "prior": "58.13"
+            },
+            {
+              "y": 270.2,
+              "labels": [
+                "da"
+              ],
+              "amount": "869.52",
+              "prior": "730.76"
+            },
+            {
+              "y": 297.6,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "3672.67",
+              "prior": "3461.33"
+            }
+          ]
+        }
+      ],
+      "status": "MATCH",
+      "recomputed": {
+        "ebitdaMargin": "7.769190531023172088705744208"
+      }
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "segment": "restaurant",
+      "history": [
+        {
+          "ref": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+          "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+          "pdfPage": 75,
+          "panel": "right",
+          "current": {
+            "revenue": "81417.26",
+            "finance": "5225.82",
+            "da": "8065.16",
+            "pbt": "3094.46"
+          },
+          "prior": {
+            "revenue": "56550.86",
+            "finance": "2877.65",
+            "da": "5979.55",
+            "pbt": "4857.16"
+          },
+          "unit": "INR_MILLIONS",
+          "numericTrace": [
+            {
+              "y": 151.5,
+              "labels": [
+                "revenue"
+              ],
+              "amount": "81417.26",
+              "prior": "56550.86"
+            },
+            {
+              "y": 228.1,
+              "labels": [
+                "finance"
+              ],
+              "amount": "5225.82",
+              "prior": "2877.65"
+            },
+            {
+              "y": 237.7,
+              "labels": [
+                "da"
+              ],
+              "amount": "8065.16",
+              "prior": "5979.55"
+            },
+            {
+              "y": 304.9,
+              "labels": [
+                "pbt"
+              ],
+              "amount": "3094.46",
+              "prior": "4857.16"
+            }
+          ]
+        }
+      ],
+      "status": "MATCH",
+      "recomputed": {
+        "ebitdaMargin": "20.12526582201366147669425377"
+      }
+    }
+  ],
+  "gateCounted": false
+}

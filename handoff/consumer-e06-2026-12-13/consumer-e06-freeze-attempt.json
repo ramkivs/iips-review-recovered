@@ -1,0 +1,59 @@
+{
+  "schema": "consumer-e06-freeze-prewrite/1",
+  "status": "BLOCKED",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "gateStatus": "NOT_ENTERED",
+  "writeRequested": true,
+  "canFreeze": false,
+  "frozen": false,
+  "frozenDatasetPath": null,
+  "frozenDatasetSha256": null,
+  "blockers": [
+    {
+      "code": "HISTORICAL_AS_OF_AND_DISSEMINATION",
+      "records": [
+        "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "sector.consumer:DABUR:2025-03-31",
+        "sector.consumer:DABUR:2026-03-31",
+        "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "sector.consumer:NESTLE_INDIA:2026-03-31",
+        "sector.consumer:BRITANNIA:2025-03-31",
+        "sector.consumer:BRITANNIA:2026-03-31",
+        "sector.consumer:MARICO:2025-03-31",
+        "sector.consumer:MARICO:2026-03-31",
+        "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+      ],
+      "detail": "The candidate records 2026-12-04 as a qualified shared working observation cutoff; source-specific dissemination no later than the applicable as-of has not been established for the records. A distinct date per record is not required. The HUL price also has a separate 2025-05-30 date constraint."
+    },
+    {
+      "code": "RECORD_AUDIT_AND_CLASSIFICATION",
+      "sampleRecords": [
+        "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "sector.consumer:BRITANNIA:2026-03-31"
+      ],
+      "detail": "All 12 sampled numeric metrics match but the 3 complete record audits are not established; all 14 classifications require record/model disposition, including 2 group-source supported segments."
+    },
+    {
+      "code": "GENUINE_RECORD_NA",
+      "detail": "No evidenced genuine record-level NA is present; 55 missing values and structural engine NAs cannot be recoded as NA."
+    },
+    {
+      "code": "ESTIMATED_OBSERVATIONS_UNKNOWN",
+      "detail": "Locked population ledger reports 42 metric-level no-imputation findings, one HUL action-conditional metric and null verified estimated-observation count."
+    },
+    {
+      "code": "HUL_ACTION_UNIVERSE",
+      "detail": "The staged NSE screen has zero HUL equity ex-date rows in (2025-03-31, 2025-05-30], but query and event completeness are unknown. FY26 share continuity is ex-post evidence, not a complete action history."
+    },
+    {
+      "code": "CONSUMER_FREEZE_WRITER",
+      "detail": "A fully source-verifying writer and shared-state integration are not implemented; a guard that cannot pass cannot be presented as a completed writer."
+    }
+  ],
+  "detail": "Pre-write guard only: no successful writer path or shared-state update is implemented."
+}

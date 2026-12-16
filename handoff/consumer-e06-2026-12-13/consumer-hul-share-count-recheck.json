@@ -1,0 +1,26 @@
+{
+  "schema": "consumer-hul-share-count-recheck/1",
+  "status": "COUNT_CONTINUITY_CORROBORATED_EX_POST_NOT_COMPLETE_ACTION_UNIVERSE",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "sources": [
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "pdfPage": 398,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "pdfPage": 200,
+      "panel": "full"
+    }
+  ],
+  "shares": "2349591262",
+  "fy25Statement": "Issued, subscribed and fully paid up 2,34,95,91,262",
+  "fy26Statement": "There is no change in the number of equity shares during the year ended 31st March, 2026 and 31st March, 2025.",
+  "determination": "FY26 consolidated equity note ex-post supports no change in HUL share count during the whole FY26, including 30 May 2025.",
+  "limitation": "FY26 annual report was published after the 30 May 2025 price date; it is used solely as ex-post audit corroboration of an earlier number, not as price-date-available information. Count continuity is not a complete dividend, demerger or other corporate-action event history.",
+  "gateCounted": false,
+  "frozen": false
+}

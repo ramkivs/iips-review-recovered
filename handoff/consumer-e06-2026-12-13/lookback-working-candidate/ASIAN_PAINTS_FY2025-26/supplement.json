@@ -1,0 +1,106 @@
+{
+  "schema": "consumer-asian-capital-supplement/1",
+  "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+  "fiscalYear": "FY2025-26",
+  "baseSeal": "9c326b5552075e4e588df8518aa3fa45c49d928bab222cdbdf066b450bee96ab",
+  "probePin": "8fa0d7e177fab191babd5eccf0d6fb2a1f0b5d3154715faf0a369bfc6319db09",
+  "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+  "source": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+  "sourceUnit": "INR_CRORES",
+  "capital": {
+    "result": {
+      "shortTerm": 1020.78,
+      "maturities": 25.31,
+      "currentBorrowing": 1046.09,
+      "longTerm": 1247.17,
+      "leases": 1635.67,
+      "cash": 672.83,
+      "equity": 22014.98,
+      "pbt": 6003.44,
+      "finance": 195.41,
+      "da": 1228.85,
+      "tax": 1608.75,
+      "debt": 3928.93,
+      "ebitda": 7427.7,
+      "investedCapital": 25271.08,
+      "debtEbitda": 0.5289564737401887,
+      "roic": 17.95623976474107
+    },
+    "locators": {
+      "balanceSheet": 232,
+      "profitLoss": 233,
+      "notes": {
+        "noncurrentChart": 256,
+        "current": 258,
+        "lease": 258
+      },
+      "shortSubtotalRows": [
+        [
+          257,
+          "left",
+          51
+        ],
+        [
+          257,
+          "left",
+          70
+        ],
+        [
+          257,
+          "right",
+          22
+        ],
+        [
+          257,
+          "right",
+          47
+        ],
+        [
+          257,
+          "right",
+          58
+        ],
+        [
+          258,
+          "left",
+          15
+        ]
+      ],
+      "maturityRow": 17
+    }
+  },
+  "inputs": {
+    "segment": "discretionary",
+    "businessModel": "branded",
+    "ebitdaMargin": 20.873977125378754,
+    "revenueGrowth": 4.948796099289732,
+    "marginResilience": 0.8944732965232541,
+    "debtEbitda": 0.5289564737401887,
+    "roic": 17.95623976474107
+  },
+  "outputs": {
+    "pillars": {
+      "quality": 90,
+      "growth": 60,
+      "risk": 90,
+      "profitability": 75,
+      "capitalEfficiency": 0,
+      "valuation": 0
+    },
+    "composite": 78.5,
+    "notApplicable": [
+      "capital-efficiency",
+      "valuation"
+    ]
+  },
+  "boundary": "LOOKBACK_WORKING_CANDIDATE_NOT_ADMITTED",
+  "independentAudit": "NOT_PERFORMED",
+  "gateCounted": false,
+  "certified": false,
+  "supersedes": "959d102261ea709c3f41a8ca87e3ebbac58277aced576ac45a2b1ee3d6b58035",
+  "seal": {
+    "type": "LOCAL_SHA256",
+    "sealed": true,
+    "recordDigest": "e0adb53ecff55b3d61102aebf4103126b7f42761d668925bcf3bdbfbf57ae4b9"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "consumer-hul-contribution-score-sensitivity/1",
+  "status": "COUNTERFACTUAL_NOT_ADMISSIBLE",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+  "candidateReportedPair": {
+    "growth": 5,
+    "volume": 4,
+    "contribution": 20,
+    "score": {
+      "pillars": {
+        "quality": 40,
+        "growth": 0,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 52.7,
+      "notApplicable": [
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ]
+    }
+  },
+  "hypotheticalIfNearestWholeRounding": [
+    {
+      "growth": 4.8,
+      "volume": 4.2,
+      "contribution": 12.499999999999993,
+      "score": {
+        "pillars": {
+          "quality": 40,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 52.7,
+        "notApplicable": [
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      }
+    },
+    {
+      "growth": 5.4,
+      "volume": 3.6,
+      "contribution": 33.333333333333336,
+      "score": {
+        "pillars": {
+          "quality": 60,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 65.5,
+        "notApplicable": [
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      }
+    }
+  ],
+  "withheld": {
+    "score": {
+      "pillars": {
+        "quality": 0,
+        "growth": 0,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 75,
+      "notApplicable": [
+        "quality",
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ]
+    }
+  },
+  "caveats": [
+    "Hypothetical values are not observations and nearest rounding is unproven.",
+    "Engine sensitivities are not approved scores or a reason to modify the candidate or gate.",
+    "Omitted quality output is an engine renormalisation, not a genuine NOT_APPLICABLE determination."
+  ],
+  "gateCounted": false,
+  "frozen": false
+}

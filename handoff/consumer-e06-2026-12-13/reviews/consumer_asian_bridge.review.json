@@ -1,0 +1,1003 @@
+{
+  "schema": "consumer-asian-bridge/1",
+  "poolPin": "c2a1fc34774b773538629e3e5f9734fa7bb4f019f3c811f55e3ea565f9774e40",
+  "unit": "INR_CRORES",
+  "status": "BRIDGED_NOT_SEALED",
+  "history": [
+    {
+      "fiscalYear": "FY2022-23",
+      "pdfPage": 191,
+      "panel": "left",
+      "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+      "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+      "numericTrace": [
+        {
+          "y": 176.9,
+          "labels": [
+            "products"
+          ],
+          "notes": [],
+          "amount": "34253.35",
+          "prior": "28830.02"
+        },
+        {
+          "y": 191.1,
+          "labels": [
+            "services"
+          ],
+          "notes": [],
+          "amount": "114.48",
+          "prior": "93.46"
+        },
+        {
+          "y": 205.3,
+          "labels": [
+            "otherOperating"
+          ],
+          "notes": [],
+          "amount": "120.76",
+          "prior": "177.80"
+        },
+        {
+          "y": 219.5,
+          "labels": [
+            "otherIncome"
+          ],
+          "notes": [
+            "24"
+          ],
+          "amount": "386.48",
+          "prior": "380.01"
+        },
+        {
+          "y": 233.9,
+          "labels": [
+            "totalIncome"
+          ],
+          "notes": [],
+          "amount": "34875.07",
+          "prior": "29481.29"
+        },
+        {
+          "y": 262.1,
+          "labels": [],
+          "notes": [],
+          "amount": "17330.58",
+          "prior": "16254.59"
+        },
+        {
+          "y": 276.3,
+          "labels": [],
+          "notes": [],
+          "amount": "4135.65",
+          "prior": "3371.13"
+        },
+        {
+          "y": 304.7,
+          "labels": [],
+          "notes": [
+            "26"
+          ],
+          "amount": "2028.07",
+          "prior": "1786.67"
+        },
+        {
+          "y": 318.9,
+          "labels": [],
+          "notes": [
+            "27"
+          ],
+          "amount": "5044.18",
+          "prior": "4210.25"
+        },
+        {
+          "y": 333.3,
+          "labels": [],
+          "notes": [],
+          "amount": "28228.75",
+          "prior": "24297.67"
+        },
+        {
+          "y": 347.5,
+          "labels": [
+            "da"
+          ],
+          "notes": [],
+          "amount": "6646.32",
+          "prior": "5183.62"
+        },
+        {
+          "y": 369.5,
+          "labels": [
+            "finance"
+          ],
+          "notes": [
+            "28"
+          ],
+          "amount": "144.45",
+          "prior": "95.41"
+        },
+        {
+          "y": 383.7,
+          "labels": [
+            "da"
+          ],
+          "notes": [
+            "29"
+          ],
+          "amount": "858.02",
+          "prior": "816.36"
+        },
+        {
+          "y": 398.1,
+          "labels": [],
+          "notes": [],
+          "amount": "5643.85",
+          "prior": "4271.85"
+        },
+        {
+          "y": 412.1,
+          "labels": [],
+          "notes": [
+            "38"
+          ],
+          "amount": "93.85",
+          "prior": "31.57"
+        },
+        {
+          "y": 426.5,
+          "labels": [],
+          "notes": [],
+          "amount": "5737.70",
+          "prior": "4303.42"
+        },
+        {
+          "y": 440.5,
+          "labels": [],
+          "notes": [
+            "41"
+          ],
+          "amount": "48.87",
+          "prior": "115.70"
+        },
+        {
+          "y": 454.9,
+          "labels": [
+            "pbt"
+          ],
+          "notes": [],
+          "amount": "5688.83",
+          "prior": "4187.72"
+        },
+        {
+          "y": 483.0,
+          "labels": [],
+          "notes": [],
+          "amount": "1504.14",
+          "prior": "1161.53"
+        },
+        {
+          "y": 497.2,
+          "labels": [],
+          "notes": [],
+          "amount": "6.64",
+          "prior": "2.82"
+        },
+        {
+          "y": 525.9,
+          "labels": [],
+          "notes": [],
+          "amount": "1493.50",
+          "prior": "1102.91"
+        },
+        {
+          "y": 540.1,
+          "labels": [],
+          "notes": [],
+          "amount": "4195.33",
+          "prior": "3084.81"
+        },
+        {
+          "y": 689.8,
+          "labels": [],
+          "notes": [],
+          "amount": "0.63",
+          "prior": "0.39"
+        },
+        {
+          "y": 740.6,
+          "labels": [],
+          "notes": [],
+          "amount": "4208.37",
+          "prior": "2859.15"
+        }
+      ],
+      "current": {
+        "products": "34253.35",
+        "services": "114.48",
+        "otherOperating": "120.76",
+        "otherIncome": "386.48",
+        "totalIncome": "34875.07",
+        "finance": "144.45",
+        "da": "858.02",
+        "pbt": "5688.83",
+        "revenue": "34488.59"
+      },
+      "prior": {
+        "products": "28830.02",
+        "services": "93.46",
+        "otherOperating": "177.80",
+        "otherIncome": "380.01",
+        "totalIncome": "29481.29",
+        "finance": "95.41",
+        "da": "816.36",
+        "pbt": "4187.72",
+        "revenue": "29101.28"
+      }
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "pdfPage": 210,
+      "panel": "left",
+      "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+      "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+      "numericTrace": [
+        {
+          "y": 161.1,
+          "labels": [
+            "products"
+          ],
+          "notes": [],
+          "amount": "35248.88",
+          "prior": "34253.35"
+        },
+        {
+          "y": 175.4,
+          "labels": [
+            "services"
+          ],
+          "notes": [],
+          "amount": "133.24",
+          "prior": "114.48"
+        },
+        {
+          "y": 189.7,
+          "labels": [
+            "otherOperating"
+          ],
+          "notes": [],
+          "amount": "112.61",
+          "prior": "120.76"
+        },
+        {
+          "y": 204.0,
+          "labels": [
+            "otherIncome"
+          ],
+          "notes": [
+            "23"
+          ],
+          "amount": "687.96",
+          "prior": "386.48"
+        },
+        {
+          "y": 218.6,
+          "labels": [
+            "totalIncome"
+          ],
+          "notes": [],
+          "amount": "36182.69",
+          "prior": "34875.07"
+        },
+        {
+          "y": 247.0,
+          "labels": [],
+          "notes": [],
+          "amount": "15868.21",
+          "prior": "17330.58"
+        },
+        {
+          "y": 261.4,
+          "labels": [],
+          "notes": [],
+          "amount": "3858.20",
+          "prior": "4135.65"
+        },
+        {
+          "y": 275.7,
+          "labels": [],
+          "notes": [],
+          "amount": "363.80",
+          "prior": "-309.73"
+        },
+        {
+          "y": 290.0,
+          "labels": [],
+          "notes": [
+            "25"
+          ],
+          "amount": "2326.18",
+          "prior": "2028.07"
+        },
+        {
+          "y": 304.3,
+          "labels": [],
+          "notes": [
+            "26"
+          ],
+          "amount": "5493.36",
+          "prior": "5044.18"
+        },
+        {
+          "y": 318.9,
+          "labels": [],
+          "notes": [],
+          "amount": "27909.75",
+          "prior": "28228.75"
+        },
+        {
+          "y": 333.3,
+          "labels": [
+            "da"
+          ],
+          "notes": [],
+          "amount": "8272.94",
+          "prior": "6646.32"
+        },
+        {
+          "y": 358.3,
+          "labels": [
+            "finance"
+          ],
+          "notes": [
+            "27"
+          ],
+          "amount": "205.17",
+          "prior": "144.45"
+        },
+        {
+          "y": 372.7,
+          "labels": [
+            "da"
+          ],
+          "notes": [
+            "28"
+          ],
+          "amount": "853.00",
+          "prior": "858.02"
+        },
+        {
+          "y": 387.2,
+          "labels": [],
+          "notes": [],
+          "amount": "7214.77",
+          "prior": "5643.85"
+        },
+        {
+          "y": 401.3,
+          "labels": [],
+          "notes": [
+            "36"
+          ],
+          "amount": "133.00",
+          "prior": "93.85"
+        },
+        {
+          "y": 415.9,
+          "labels": [],
+          "notes": [],
+          "amount": "7347.77",
+          "prior": "5737.70"
+        },
+        {
+          "y": 444.6,
+          "labels": [
+            "pbt"
+          ],
+          "notes": [],
+          "amount": "7347.77",
+          "prior": "5688.83"
+        },
+        {
+          "y": 473.0,
+          "labels": [],
+          "notes": [],
+          "amount": "1836.00",
+          "prior": "1504.14"
+        },
+        {
+          "y": 501.6,
+          "labels": [],
+          "notes": [],
+          "amount": "5.43",
+          "prior": "-17.28"
+        },
+        {
+          "y": 516.2,
+          "labels": [],
+          "notes": [],
+          "amount": "1790.08",
+          "prior": "1493.50"
+        },
+        {
+          "y": 530.5,
+          "labels": [],
+          "notes": [],
+          "amount": "5557.69",
+          "prior": "4195.33"
+        },
+        {
+          "y": 573.2,
+          "labels": [],
+          "notes": [
+            "32"
+          ],
+          "amount": "8.60",
+          "prior": "-10.21"
+        },
+        {
+          "y": 601.9,
+          "labels": [],
+          "notes": [],
+          "amount": "7.77",
+          "prior": "90.19"
+        },
+        {
+          "y": 670.2,
+          "labels": [],
+          "notes": [],
+          "amount": "16.20",
+          "prior": "-5.43"
+        },
+        {
+          "y": 709.9,
+          "labels": [],
+          "notes": [],
+          "amount": "5.15",
+          "prior": "-53.41"
+        },
+        {
+          "y": 724.5,
+          "labels": [],
+          "notes": [],
+          "amount": "31.96",
+          "prior": "13.04"
+        },
+        {
+          "y": 738.5,
+          "labels": [],
+          "notes": [],
+          "amount": "5589.65",
+          "prior": "4208.37"
+        }
+      ],
+      "current": {
+        "products": "35248.88",
+        "services": "133.24",
+        "otherOperating": "112.61",
+        "otherIncome": "687.96",
+        "totalIncome": "36182.69",
+        "finance": "205.17",
+        "da": "853.00",
+        "pbt": "7347.77",
+        "revenue": "35494.73"
+      },
+      "prior": {
+        "products": "34253.35",
+        "services": "114.48",
+        "otherOperating": "120.76",
+        "otherIncome": "386.48",
+        "totalIncome": "34875.07",
+        "finance": "144.45",
+        "da": "858.02",
+        "pbt": "5688.83",
+        "revenue": "34488.59"
+      }
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "pdfPage": 223,
+      "panel": "left",
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "numericTrace": [
+        {
+          "y": 156.4,
+          "labels": [
+            "products"
+          ],
+          "notes": [],
+          "amount": "33626.82",
+          "prior": "35248.88"
+        },
+        {
+          "y": 169.6,
+          "labels": [
+            "services"
+          ],
+          "notes": [],
+          "amount": "170.54",
+          "prior": "133.24"
+        },
+        {
+          "y": 182.8,
+          "labels": [
+            "otherOperating"
+          ],
+          "notes": [],
+          "amount": "108.26",
+          "prior": "112.61"
+        },
+        {
+          "y": 196.0,
+          "labels": [
+            "otherIncome"
+          ],
+          "notes": [
+            "23"
+          ],
+          "amount": "572.61",
+          "prior": "687.96"
+        },
+        {
+          "y": 209.4,
+          "labels": [
+            "totalIncome"
+          ],
+          "notes": [],
+          "amount": "34478.23",
+          "prior": "36182.69"
+        },
+        {
+          "y": 235.6,
+          "labels": [],
+          "notes": [],
+          "amount": "15793.92",
+          "prior": "15868.21"
+        },
+        {
+          "y": 248.8,
+          "labels": [],
+          "notes": [],
+          "amount": "3926.86",
+          "prior": "3858.20"
+        },
+        {
+          "y": 275.2,
+          "labels": [],
+          "notes": [
+            "25"
+          ],
+          "amount": "2597.23",
+          "prior": "2326.18"
+        },
+        {
+          "y": 288.3,
+          "labels": [],
+          "notes": [
+            "26"
+          ],
+          "amount": "5786.40",
+          "prior": "5493.36"
+        },
+        {
+          "y": 301.8,
+          "labels": [],
+          "notes": [],
+          "amount": "27899.41",
+          "prior": "27909.75"
+        },
+        {
+          "y": 315.0,
+          "labels": [
+            "da"
+          ],
+          "notes": [],
+          "amount": "6578.82",
+          "prior": "8272.94"
+        },
+        {
+          "y": 338.9,
+          "labels": [
+            "finance"
+          ],
+          "notes": [
+            "27"
+          ],
+          "amount": "227.02",
+          "prior": "205.17"
+        },
+        {
+          "y": 352.1,
+          "labels": [
+            "da"
+          ],
+          "notes": [
+            "28"
+          ],
+          "amount": "1026.34",
+          "prior": "853.00"
+        },
+        {
+          "y": 365.6,
+          "labels": [],
+          "notes": [],
+          "amount": "5325.46",
+          "prior": "7214.77"
+        },
+        {
+          "y": 378.5,
+          "labels": [],
+          "notes": [
+            "36"
+          ],
+          "amount": "140.71",
+          "prior": "133.00"
+        },
+        {
+          "y": 392.0,
+          "labels": [],
+          "notes": [],
+          "amount": "5466.17",
+          "prior": "7347.77"
+        },
+        {
+          "y": 418.4,
+          "labels": [
+            "pbt"
+          ],
+          "notes": [],
+          "amount": "5103.07",
+          "prior": "7347.77"
+        },
+        {
+          "y": 444.5,
+          "labels": [],
+          "notes": [],
+          "amount": "1388.98",
+          "prior": "1836.00"
+        },
+        {
+          "y": 470.9,
+          "labels": [],
+          "notes": [],
+          "amount": "17.77",
+          "prior": "5.43"
+        },
+        {
+          "y": 484.4,
+          "labels": [],
+          "notes": [],
+          "amount": "1393.36",
+          "prior": "1790.08"
+        },
+        {
+          "y": 497.6,
+          "labels": [],
+          "notes": [],
+          "amount": "3709.71",
+          "prior": "5557.69"
+        },
+        {
+          "y": 576.0,
+          "labels": [],
+          "notes": [],
+          "amount": "273.30",
+          "prior": "7.77"
+        },
+        {
+          "y": 650.8,
+          "labels": [],
+          "notes": [],
+          "amount": "3.67",
+          "prior": "16.20"
+        },
+        {
+          "y": 714.9,
+          "labels": [],
+          "notes": [],
+          "amount": "114.56",
+          "prior": "31.96"
+        },
+        {
+          "y": 728.1,
+          "labels": [],
+          "notes": [],
+          "amount": "3824.27",
+          "prior": "5589.65"
+        }
+      ],
+      "current": {
+        "products": "33626.82",
+        "services": "170.54",
+        "otherOperating": "108.26",
+        "otherIncome": "572.61",
+        "totalIncome": "34478.23",
+        "finance": "227.02",
+        "da": "1026.34",
+        "pbt": "5103.07",
+        "revenue": "33905.62"
+      },
+      "prior": {
+        "products": "35248.88",
+        "services": "133.24",
+        "otherOperating": "112.61",
+        "otherIncome": "687.96",
+        "totalIncome": "36182.69",
+        "finance": "205.17",
+        "da": "853.00",
+        "pbt": "7347.77",
+        "revenue": "35494.73"
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "pdfPage": 233,
+      "panel": "left",
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "numericTrace": [
+        {
+          "y": 182.1,
+          "labels": [
+            "products"
+          ],
+          "notes": [],
+          "amount": "35416.25",
+          "prior": "33626.82"
+        },
+        {
+          "y": 194.8,
+          "labels": [
+            "services"
+          ],
+          "notes": [],
+          "amount": "100.12",
+          "prior": "170.54"
+        },
+        {
+          "y": 207.5,
+          "labels": [
+            "otherOperating"
+          ],
+          "notes": [],
+          "amount": "67.17",
+          "prior": "108.26"
+        },
+        {
+          "y": 220.2,
+          "labels": [
+            "otherIncome"
+          ],
+          "notes": [
+            "24"
+          ],
+          "amount": "723.80",
+          "prior": "572.61"
+        },
+        {
+          "y": 233.0,
+          "labels": [
+            "totalIncome"
+          ],
+          "notes": [],
+          "amount": "36307.34",
+          "prior": "34478.23"
+        },
+        {
+          "y": 258.3,
+          "labels": [],
+          "notes": [],
+          "amount": "15384.05",
+          "prior": "15793.92"
+        },
+        {
+          "y": 271.0,
+          "labels": [],
+          "notes": [],
+          "amount": "4014.05",
+          "prior": "3926.86"
+        },
+        {
+          "y": 296.3,
+          "labels": [],
+          "notes": [
+            "26"
+          ],
+          "amount": "2799.59",
+          "prior": "2597.23"
+        },
+        {
+          "y": 309.0,
+          "labels": [],
+          "notes": [
+            "27"
+          ],
+          "amount": "6086.25",
+          "prior": "5786.40"
+        },
+        {
+          "y": 321.8,
+          "labels": [],
+          "notes": [],
+          "amount": "28887.62",
+          "prior": "27899.41"
+        },
+        {
+          "y": 334.5,
+          "labels": [
+            "da"
+          ],
+          "notes": [],
+          "amount": "7419.72",
+          "prior": "6578.82"
+        },
+        {
+          "y": 356.1,
+          "labels": [
+            "finance"
+          ],
+          "notes": [
+            "28"
+          ],
+          "amount": "195.41",
+          "prior": "227.02"
+        },
+        {
+          "y": 368.8,
+          "labels": [
+            "da"
+          ],
+          "notes": [
+            "29"
+          ],
+          "amount": "1228.85",
+          "prior": "1026.34"
+        },
+        {
+          "y": 381.6,
+          "labels": [],
+          "notes": [],
+          "amount": "5995.46",
+          "prior": "5325.46"
+        },
+        {
+          "y": 403.1,
+          "labels": [],
+          "notes": [
+            "37"
+          ],
+          "amount": "165.59",
+          "prior": "140.71"
+        },
+        {
+          "y": 416.0,
+          "labels": [],
+          "notes": [],
+          "amount": "6161.05",
+          "prior": "5466.17"
+        },
+        {
+          "y": 429.4,
+          "labels": [],
+          "notes": [
+            "40"
+          ],
+          "amount": "157.61",
+          "prior": "363.10"
+        },
+        {
+          "y": 442.2,
+          "labels": [
+            "pbt"
+          ],
+          "notes": [],
+          "amount": "6003.44",
+          "prior": "5103.07"
+        },
+        {
+          "y": 467.4,
+          "labels": [],
+          "notes": [],
+          "amount": "1523.02",
+          "prior": "1388.98"
+        },
+        {
+          "y": 492.8,
+          "labels": [],
+          "notes": [],
+          "amount": "58.68",
+          "prior": "17.77"
+        },
+        {
+          "y": 505.6,
+          "labels": [],
+          "notes": [],
+          "amount": "1608.75",
+          "prior": "1393.36"
+        },
+        {
+          "y": 518.3,
+          "labels": [],
+          "notes": [],
+          "amount": "4394.69",
+          "prior": "3709.71"
+        },
+        {
+          "y": 568.9,
+          "labels": [],
+          "notes": [],
+          "amount": "6.17",
+          "prior": "0.16"
+        },
+        {
+          "y": 713.8,
+          "labels": [],
+          "notes": [],
+          "amount": "0.08",
+          "prior": "0.06"
+        },
+        {
+          "y": 739.3,
+          "labels": [],
+          "notes": [],
+          "amount": "4367.33",
+          "prior": "3824.27"
+        }
+      ],
+      "current": {
+        "products": "35416.25",
+        "services": "100.12",
+        "otherOperating": "67.17",
+        "otherIncome": "723.80",
+        "totalIncome": "36307.34",
+        "finance": "195.41",
+        "da": "1228.85",
+        "pbt": "6003.44",
+        "revenue": "35583.54"
+      },
+      "prior": {
+        "products": "33626.82",
+        "services": "170.54",
+        "otherOperating": "108.26",
+        "otherIncome": "572.61",
+        "totalIncome": "34478.23",
+        "finance": "227.02",
+        "da": "1026.34",
+        "pbt": "5103.07",
+        "revenue": "33905.62"
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "originalSeal": "c4282687f0927fa31b78329bf6bfb4335790d9f1f310a572205abbfd602d8c56",
+      "original": {
+        "ebitdaMargin": 18.90285789735693,
+        "revenueGrowth": -4.6017348636325455,
+        "marginResilience": 0.8941732384118759
+      },
+      "recomputed": {
+        "ebitdaMargin": "18.74742299359221273641360931",
+        "revenueGrowth": "-4.477030815560507151343312090",
+        "marginResilience": "0.8938169949911738649650380963"
+      }
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "originalSeal": "c01fc02f86bba8fa84ff8e36bb0f5290ef098d4b0b979ad3b877dbac9fe9eca2",
+      "original": {
+        "ebitdaMargin": 20.97257614795468,
+        "revenueGrowth": 5.321436876873875,
+        "marginResilience": 0.9084782671816705
+      },
+      "recomputed": {
+        "ebitdaMargin": "20.87397712537875658239736687",
+        "revenueGrowth": "4.948796099289734268242256000",
+        "marginResilience": "0.9042225605391497391278918472"
+      }
+    }
+  ],
+  "gateCounted": false
+}

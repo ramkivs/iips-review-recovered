@@ -1,0 +1,149 @@
+{
+  "schema": "consumer-critical-segment-review/1",
+  "status": "PARTIAL_EVIDENCE_NOT_AUDIT",
+  "gateCounted": false,
+  "records": [
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "provisionalSegment": "retailer",
+      "provisionalBusinessModel": "retailer",
+      "sourceRef": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+      "operatorReportedPdfSha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+      "isin": "INE192R01011",
+      "cin": "L51900MH2000PLC126473",
+      "bseIdentity": {
+        "date": "2025-05-30",
+        "securityCode": "540376",
+        "ticker": "DMART",
+        "name": "Avenue Supermarts Limited",
+        "csvLine": 3068,
+        "pdfIsinLeadPages": [
+          81,
+          82
+        ],
+        "pdfCinLeadPages": [
+          85,
+          88,
+          143,
+          201
+        ]
+      },
+      "classificationSourceLead": {
+        "pdfPage": 201,
+        "principalActivityScanHit": true,
+        "categoryScanHit": true,
+        "consolidatedScanHit": true,
+        "nearbyActivityHits": [
+          {
+            "pdfPage": 201,
+            "panel": "full",
+            "blockY": 151.2,
+            "anchor": "activity",
+            "categories": [
+              "retail"
+            ],
+            "brandTerms": [
+              "dmart"
+            ],
+            "legalNameNearby": false,
+            "panelSignals": [
+              "consolidated"
+            ]
+          },
+          {
+            "pdfPage": 201,
+            "panel": "full",
+            "blockY": 151.2,
+            "anchor": "activity",
+            "categories": [
+              "retail"
+            ],
+            "brandTerms": [
+              "dmart"
+            ],
+            "legalNameNearby": false,
+            "panelSignals": [
+              "consolidated"
+            ]
+          }
+        ]
+      },
+      "classificationStatus": "SOURCE_TEXT_AND_GROUP_SCOPE_REVIEW_REQUIRED",
+      "ebitdaMargin": {
+        "pdfPage": 196,
+        "panel": "full",
+        "sourceUnit": "INR_CRORES",
+        "derivedPct": "7.769190531023172088705744208",
+        "candidatePct": 7.76919053102317,
+        "arithmeticMatches": true,
+        "scopeSensitivity": null,
+        "limitations": [
+          "Labels and cells are prior operator-extracted leads, not a new PDF-byte review."
+        ]
+      },
+      "inPriorProposedSample": true,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "provisionalSegment": "restaurant",
+      "provisionalBusinessModel": "restaurant",
+      "sourceRef": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+      "operatorReportedPdfSha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+      "isin": "INE797F01020",
+      "cin": "L74899UP1995PLC043677",
+      "bseIdentity": {
+        "date": "2025-05-30",
+        "securityCode": "533155",
+        "ticker": "JUBLFOOD",
+        "name": "JUBILANT FOODWORKS LTD",
+        "csvLine": 2476,
+        "pdfIsinLeadPages": [
+          46
+        ],
+        "pdfCinLeadPages": [
+          47,
+          48
+        ]
+      },
+      "classificationSourceLead": {
+        "pdfPage": 79,
+        "principalActivityScanHit": true,
+        "categoryScanHit": true,
+        "consolidatedScanHit": true,
+        "nearbyActivityHits": []
+      },
+      "classificationStatus": "SOURCE_TEXT_AND_GROUP_SCOPE_REVIEW_REQUIRED",
+      "ebitdaMargin": {
+        "pdfPage": 75,
+        "panel": "right",
+        "sourceUnit": "INR_MILLIONS",
+        "derivedPct": "20.12526582201366147669425377",
+        "candidatePct": 20.125265822013663,
+        "arithmeticMatches": true,
+        "scopeSensitivity": {
+          "totalPbtPlusCashFlowAdjustments": "16235.91",
+          "sensitivityMarginPct": "19.94160697621118666975528285",
+          "sourceUnit": "INR_MILLIONS",
+          "admissible": false,
+          "note": "Uses cash-flow adjustments and continuing revenue; total-operation perimeter and discontinued components not proven aligned."
+        },
+        "limitations": [
+          "Labels and cells are prior operator-extracted leads, not a new PDF-byte review.",
+          "Continuing versus discontinued components and perimeter require further review."
+        ]
+      },
+      "inPriorProposedSample": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    }
+  ],
+  "limitations": [
+    "The operator-supplied PDFs were not re-opened or byte-hashed in Arena; source scans are page/coordinate leads, not complete contextual text.",
+    "BSE identity is a dated identifier cross-check, not proof of business activity, source availability, or share-action completeness.",
+    "Scan proximity, names or issuer brands do not prove group-level segment classification.",
+    "Arithmetic alone does not resolve scope, record-level independence, estimates, NA or missing inputs.",
+    "Prior proposed sample is provisional and must bind the final selected population; no sample has been approved or frozen."
+  ]
+}

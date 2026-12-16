@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "issuer_key": "HINDUSTAN_UNILEVER",
+  "legal_name": "Hindustan Unilever Limited",
+  "cin": "L15140MH1933PLC002030",
+  "nse_symbol": "HINDUNILVR",
+  "bse_scrip_code": "500696",
+  "isin": "INE030A01027",
+  "fiscal_year": "FY2024-25",
+  "period_start": "2024-04-01",
+  "period_end": "2025-03-31",
+  "statement_scope": "CONSOLIDATED",
+  "document_type": "ANNUAL_REPORT",
+  "publication_date": "2025-05-29",
+  "source_pdf": {
+    "filename": "hul-integrated-annual-report-2024-25.pdf",
+    "byte_length": 30391874,
+    "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+    "total_pdf_pages": 468,
+    "external_ref": "external:HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+    "register_path": "iips-platform/qualification/hospitality-batch-1/external-registers/hindustan_unilever.json",
+    "register_commit": "85b9354c08be0931b49e9ba8c8971aa30005e169",
+    "register_digest": "f7ba93571452cfd9c6db35baf2ce506dc8d17e1246c403c613f8b319dd33b76c"
+  },
+  "primary_statements": {
+    "consolidated_balance_sheet": {
+      "pdf_pages": [
+        368,
+        369
+      ],
+      "report_pages": [
+        366,
+        367
+      ],
+      "currency_unit": "INR_CRORES"
+    },
+    "consolidated_pnl": {
+      "pdf_pages": [
+        370,
+        371
+      ],
+      "report_pages": [
+        368,
+        369
+      ],
+      "currency_unit": "INR_CRORES"
+    },
+    "consolidated_statement_of_changes_in_equity": {
+      "pdf_pages": [
+        372,
+        373
+      ],
+      "report_pages": [
+        370,
+        371
+      ],
+      "currency_unit": "INR_CRORES"
+    },
+    "consolidated_cash_flow": {
+      "pdf_pages": [
+        374,
+        375
+      ],
+      "report_pages": [
+        372,
+        373
+      ],
+      "currency_unit": "INR_CRORES"
+    }
+  },
+  "candidate_pages": {
+    "consolidated_balance_sheet": [
+      {
+        "pdf_page": 358
+      },
+      {
+        "pdf_page": 368
+      },
+      {
+        "pdf_page": 375
+      },
+      {
+        "pdf_page": 380
+      },
+      {
+        "pdf_page": 417
+      },
+      {
+        "pdf_page": 425
+      },
+      {
+        "pdf_page": 426
+      },
+      {
+        "pdf_page": 430
+      },
+      {
+        "pdf_page": 433
+      }
+    ],
+    "consolidated_pnl": [
+      {
+        "pdf_page": 358
+      },
+      {
+        "pdf_page": 370
+      },
+      {
+        "pdf_page": 379
+      },
+      {
+        "pdf_page": 380
+      },
+      {
+        "pdf_page": 382
+      },
+      {
+        "pdf_page": 388
+      },
+      {
+        "pdf_page": 392
+      },
+      {
+        "pdf_page": 395
+      },
+      {
+        "pdf_page": 402
+      },
+      {
+        "pdf_page": 411
+      },
+      {
+        "pdf_page": 412
+      },
+      {
+        "pdf_page": 414
+      },
+      {
+        "pdf_page": 415
+      },
+      {
+        "pdf_page": 416
+      },
+      {
+        "pdf_page": 417
+      },
+      {
+        "pdf_page": 420
+      },
+      {
+        "pdf_page": 423
+      },
+      {
+        "pdf_page": 424
+      },
+      {
+        "pdf_page": 429
+      },
+      {
+        "pdf_page": 433
+      },
+      {
+        "pdf_page": 434
+      },
+      {
+        "pdf_page": 435
+      }
+    ],
+    "consolidated_cash_flow": [
+      {
+        "pdf_page": 374
+      }
+    ]
+  }
+}

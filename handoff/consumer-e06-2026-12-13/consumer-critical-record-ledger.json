@@ -1,0 +1,377 @@
+{
+  "schema": "consumer-critical-record-ledger/1",
+  "status": "PARTIAL_AUDIT_NOT_GATE_EVIDENCE",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "sampleProposalSha256": "ab1111b8d78ea1804a0246dac193fdf1b0600ee260aa6e0a8e58c155d0561177",
+  "samplePopulation": 14,
+  "proposedSampleRecords": 10,
+  "metricValues": 28,
+  "inputStatusCounts": {
+    "CONDITIONAL_SUBTOTAL_MATCH": 4,
+    "PARTIAL_ROW_AND_ARITHMETIC_MATCH": 20,
+    "SCOPE_REVIEW_REQUIRED": 1,
+    "CONDITIONAL_ARITHMETIC_MATCH": 2,
+    "CONDITIONAL_SCOPE_ARITHMETIC_MATCH": 1
+  },
+  "partialNumericMatches": 27,
+  "scopeReviewRequired": 1,
+  "outputRecomputedMatchingRecords": 10,
+  "independentRecordsAudited": 0,
+  "agreementPercent": null,
+  "gateCounted": false,
+  "frozen": false,
+  "records": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "sampleReasons": [
+        "marginResilience@0.4",
+        "marginResilience@0.6",
+        "marginResilience@0.8",
+        "roic@14",
+        "roic@8",
+        "stride-6"
+      ],
+      "inputChecks": [
+        {
+          "field": "debtEbitda",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_asian_capital_statement_check.py",
+          "note": "W07 maturity split, scope and source interpretation not yet independently established."
+        },
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "roic",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_asian_capital_statement_check.py",
+          "note": "W07 maturity split, scope and source interpretation not yet independently established."
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "sampleReasons": [
+        "debtEbitda@1.5",
+        "debtEbitda@2.5",
+        "debtEbitda@3.5",
+        "roic@22"
+      ],
+      "inputChecks": [
+        {
+          "field": "debtEbitda",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_asian_capital_statement_check.py",
+          "note": "W07 maturity split, scope and source interpretation not yet independently established."
+        },
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "roic",
+          "status": "CONDITIONAL_SUBTOTAL_MATCH",
+          "sourceCheck": "consumer_asian_capital_statement_check.py",
+          "note": "W07 maturity split, scope and source interpretation not yet independently established."
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "sampleReasons": [
+        "ebitdaMargin@8",
+        "minimum-composite",
+        "sole-segment:retailer"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "sampleReasons": [
+        "revenueGrowth@5",
+        "stride-6"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "sampleReasons": [
+        "peRatio@12",
+        "peRatio@20",
+        "peRatio@32",
+        "revenueGrowth@2"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        },
+        {
+          "field": "marginResilience",
+          "status": "SCOPE_REVIEW_REQUIRED",
+          "sourceCheck": "consumer_hul_resilience_scope_check.py",
+          "note": "FY23 continuing PBT 13,345 versus FY24 total comparative 13,344; discontinued components are unresolved."
+        },
+        {
+          "field": "peRatio",
+          "status": "CONDITIONAL_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_hul_remaining_checks.py",
+          "note": "FY25 annual report and 24 April exchange-addressed result show owners profit; public availability and complete action coverage remain unverified."
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "sampleReasons": [
+        "priceContribution@30",
+        "priceContribution@50",
+        "priceContribution@70"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        },
+        {
+          "field": "priceContribution",
+          "status": "CONDITIONAL_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_hul_remaining_checks.py",
+          "note": "Whole-percent inputs, underlying versus reported-growth scope and band precision remain unresolved."
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "sampleReasons": [
+        "sole-segment:restaurant"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "CONDITIONAL_SCOPE_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_jubilant_record_recheck.py",
+          "note": "Candidate arithmetic matches labelled consolidated P&L rows; discontinued-operation scope remains open."
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "sampleReasons": [
+        "revenueGrowth@10"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "sampleReasons": [
+        "ebitdaMargin@15",
+        "maximum-composite"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "marginResilience",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        },
+        {
+          "field": "revenueGrowth",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_split_pages.py",
+          "note": ""
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "sampleReasons": [
+        "ebitdaMargin@25",
+        "stride-6"
+      ],
+      "inputChecks": [
+        {
+          "field": "ebitdaMargin",
+          "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "note": ""
+        }
+      ],
+      "outputRecomputedSeparately": true,
+      "classificationIndependentlyAudited": false,
+      "allSourceTermsVerified": false,
+      "sourceTimingVerified": false,
+      "zeroEstimateReviewComplete": false,
+      "genuineNaReviewComplete": false,
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    }
+  ],
+  "limitations": [
+    "Proposed 10-record sample is not precommitted to a selected dataset.",
+    "Matching numbers include conditional scope or precision results, not admissibility determinations or record audit passes.",
+    "All outputs use common candidate inputs/calibration; source data and operator-reported PDF hashes require separate independent review.",
+    "No record meets every classification, timing, no-estimates, missing/NA and independent-source-audit check."
+  ]
+}

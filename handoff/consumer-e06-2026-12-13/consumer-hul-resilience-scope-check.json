@@ -1,0 +1,60 @@
+{
+  "schema": "consumer-hul-resilience-scope-check/1",
+  "status": "SCOPE_REVIEW_REQUIRED",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+  "pdf2023": "docs/HINDUSTAN_UNILEVER/FY2022-23/ANNUAL_REPORT/dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+  "pdfPage2023": 141,
+  "fy23ContinuingPbt": "13345",
+  "fy23DiscontinuedBeforeTaxLine": "Profit/(Loss) from discontinued operations before tax                           37A                    (1)              3                                                                                                                                                                        For B S R & Co. LLP                                        Sanjiv Mehta                        Ritesh Tiwari",
+  "fy23TotalPbtAsNextYearComparative": "13344",
+  "candidateUsesFy23ContinuingPbt": true,
+  "fy23ContinuingRevenue": "60580",
+  "otherYearsPbtBasis": "FY24 and FY25 filed profit-before-tax rows; scope comparability requires review",
+  "candidateResilience": "0.9749850095408350571706572638",
+  "substitutePbtSensitivity": "0.9749557776230517898527523957",
+  "alternativeCaveat": "Only PBT is substituted; not proof that discontinued finance costs, depreciation or revenue are aligned or nil.",
+  "needsReview": [
+    "Continuing versus total-operations EBITDA perimeter, including discontinued components.",
+    "Three-period source timing/basis and auditor comparison, classification, and all remaining record inputs."
+  ],
+  "gateCounted": false,
+  "independentRecordAuditPassed": false,
+  "sourceRows": [
+    {
+      "fy": "FY2022-23",
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2022-23/ANNUAL_REPORT/dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+      "pdfPage": 141,
+      "sha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+      "lines": {
+        "revenue": "Revenue from operations                                                    27             60,580           52,446                             Owners of the Company                                                                    10,120             8,879",
+        "finance": "Finance costs                                                              33              114             106                            Earnings per equity share from Continuing Operations",
+        "da": "Depreciation and amortisation expense                                        34              1,137             1,091                                    Basic (Face value of \u20b91 each)                                          38A             \u20b943.07            \u20b937.77",
+        "pbt": "Profit before tax from Continuing Operations                                                  13,345           11,874                                                                                                                                                                     Basis of preparation, measurement and significant accounting policies              2"
+      }
+    },
+    {
+      "fy": "FY2023-24",
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "pdfPage": 179,
+      "sha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+      "lines": {
+        "revenue": "Revenue from operations                                               27              61,896           60,580                             Owners of the Company                                                                     10,277           10,120",
+        "finance": "Finance costs                                                         33               334             114                                                                                                                                                               Basic (Face value of \u20b91 each)                                            37               \u20b943.74            \u20b943.07",
+        "da": "Depreciation and amortisation expense                                   34               1,216             1,137                                                                                                                                                               Diluted (Face value of \u20b91 each)                                           37               \u20b943.74            \u20b943.07",
+        "pbt": "Profit before tax                                                                             13,926           13,344"
+      }
+    },
+    {
+      "fy": "FY2024-25",
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "pdfPage": 370,
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "lines": {
+        "revenue": "Revenue from operations                                           27            63,121          61,896",
+        "finance": "Finance costs                                                    33              395            334",
+        "da": "Depreciation and amortisation expense                             34              1,355            1,216",
+        "pbt": "Profit before tax                                                                       14,415          13,926"
+      }
+    }
+  ]
+}

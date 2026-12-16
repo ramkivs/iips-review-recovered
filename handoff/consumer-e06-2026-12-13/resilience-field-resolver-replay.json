@@ -1,0 +1,153 @@
+{
+  "boundary": "LOCAL_DIAGNOSTIC_ONLY",
+  "gateCounted": false,
+  "independentSourceAudit": false,
+  "filesRehashed": false,
+  "verifiedPoolRecords": 14,
+  "sourceIdentities": 32,
+  "results": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "margins": [
+        24.093760316936283,
+        25.003231226573607,
+        25.60954357503842
+      ],
+      "value": 0.974985,
+      "note": "1 − population deviation (0.622928) ÷ mean EBITDA margin (24.902178%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "margins": [
+        22.618429143729905,
+        23.235469819840514,
+        22.820739165284973
+      ],
+      "value": 0.98878,
+      "note": "1 − population deviation (0.256833) ÷ mean EBITDA margin (22.891546%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "margins": [
+        22.618429143729905,
+        23.235469819840514,
+        22.820739165284973,
+        23.00355427335235
+      ],
+      "value": 0.990067,
+      "note": "1 − population deviation (0.227651) ÷ mean EBITDA margin (22.919548%) over 4 consecutive periods ending 2026-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "margins": [
+        19.40148901419281,
+        23.68221986756907,
+        18.74742299359221
+      ],
+      "value": 0.893817,
+      "note": "1 − population deviation (2.188472) ÷ mean EBITDA margin (20.610377%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "margins": [
+        19.40148901419281,
+        23.68221986756907,
+        18.74742299359221,
+        20.873977125378754
+      ],
+      "value": 0.90817,
+      "note": "1 − population deviation (1.898706) ÷ mean EBITDA margin (20.676277%) over 4 consecutive periods ending 2026-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "margins": [
+        21.028615598860164,
+        20.14357214118444,
+        18.830586529206638
+      ],
+      "value": 0.954852,
+      "note": "1 − population deviation (0.902993) ÷ mean EBITDA margin (20.000925%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "margins": [
+        21.028615598860164,
+        20.14357214118444,
+        18.830586529206638,
+        19.519893648516913
+      ],
+      "value": 0.959293,
+      "note": "1 − population deviation (0.809279) ÷ mean EBITDA margin (19.880667%) over 4 consecutive periods ending 2026-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "margins": [
+        20.012290045063498,
+        22.45933906557547,
+        21.669282614717016
+      ],
+      "value": 0.952307,
+      "note": "1 − population deviation (1.019687) ÷ mean EBITDA margin (21.380304%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "years": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "margins": [
+        20.012290045063498,
+        22.45933906557547,
+        21.669282614717016,
+        18.60260083755786
+      ],
+      "value": 0.927866,
+      "note": "1 − population deviation (1.492147) ÷ mean EBITDA margin (20.685878%) over 4 consecutive periods ending 2026-03-31, clamped to [0, 1]."
+    }
+  ]
+}

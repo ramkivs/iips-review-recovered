@@ -1,0 +1,49 @@
+{
+  "schema": "consumer-hul-amendment-draft/1",
+  "status": "PROPOSED_NOT_SEALED_OR_ADMITTED",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+  "originalBaseDigest": "8bca9d80cfa1f31ad4a8ff6f31e440149f061cca3191b07c348e921181e7965e",
+  "originalSupplementDigest": "602cef40185ab791b0d855727ccc16106e39240b55babb07efc36ebe05fc217b",
+  "changes": [
+    {
+      "field": "marginResilience",
+      "original": 0.974985009540835,
+      "proposed": 0.9749557776230517,
+      "sourceRef": "docs/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+      "pdfPage": 179,
+      "basis": "FY24_RECLASSIFIED_COMPARATIVE",
+      "reason": "Use complete FY23 comparative as reclassified in FY24 statement; no discontinued component filled with zero."
+    },
+    {
+      "field": "peSupplement.earningsPdfPage",
+      "original": 370,
+      "proposed": 371,
+      "sourceExtractSha256": "84cd1ac3a3b913102cc0cff970e858680fd9c454dd9d5724e9a824ac8dabaff2",
+      "reason": "FY25 owner-attributable profit is on PDF page 371; page 370 is the preceding P&L page."
+    }
+  ],
+  "unchanged": {
+    "peRatio": 51.835968,
+    "composite": 76.7,
+    "quality": 90,
+    "observationCount": 14
+  },
+  "lineage": {
+    "oldSupplementBindsOriginalBase": true,
+    "oldSupplementBindsAmendedBase": false,
+    "reissueRequired": "If amendment is accepted, the base and P/E supplement must be reissued together and rebound; the current supplement cannot be attached to a changed base."
+  },
+  "sample": "NOT_RECOMPUTED_UNTIL_FINAL_BASE_AND_SUPPLEMENT_ARE_SELECTED",
+  "admitted": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "A draft digest is not a sealed record, a selected dataset, an audit, source admission or a gate freeze.",
+    "Original PDF bytes were not reread here; source interpretation, availability, classification, complete history, no estimates and independent audit remain open.",
+    "P/E source timing and full share-action coverage remain unverified; the locator correction does not resolve those issues.",
+    "Sample and candidate digest must be recomputed after any accepted base and supplement change."
+  ],
+  "draftDigest": "a9fe797b18ae1e58d84257f2e1af62fa0750453daf9db1cd76e3a76253931469"
+}

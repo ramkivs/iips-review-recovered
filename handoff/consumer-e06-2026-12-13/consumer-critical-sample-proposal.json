@@ -1,0 +1,107 @@
+{
+  "schema": "consumer-critical-segment-sample-proposal/1",
+  "status": "PROPOSED_NOT_PRECOMMITTED",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "population": 14,
+  "priorSampleCount": 9,
+  "proposedSampleCount": 10,
+  "proposedSamplePercent": 71.42857142857143,
+  "added": [
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "reasons": [
+        "sole-segment:restaurant"
+      ]
+    }
+  ],
+  "sample": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "reasons": [
+        "marginResilience@0.4",
+        "marginResilience@0.6",
+        "marginResilience@0.8",
+        "roic@14",
+        "roic@8",
+        "stride-6"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "reasons": [
+        "debtEbitda@1.5",
+        "debtEbitda@2.5",
+        "debtEbitda@3.5",
+        "roic@22"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "reasons": [
+        "ebitdaMargin@8",
+        "minimum-composite",
+        "sole-segment:retailer"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "reasons": [
+        "revenueGrowth@5",
+        "stride-6"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "reasons": [
+        "peRatio@12",
+        "peRatio@20",
+        "peRatio@32",
+        "revenueGrowth@2"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "reasons": [
+        "priceContribution@30",
+        "priceContribution@50",
+        "priceContribution@70"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "reasons": [
+        "sole-segment:restaurant"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "reasons": [
+        "revenueGrowth@10"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "reasons": [
+        "ebitdaMargin@15",
+        "maximum-composite"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "reasons": [
+        "ebitdaMargin@25",
+        "stride-6"
+      ]
+    }
+  ],
+  "auditedRecords": 0,
+  "agreementPercent": null,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Optional superset proposal; existing snapshot builders and old sample are unchanged.",
+    "Sole-segment rule uses provisional classifications, which are not audited.",
+    "Final sampling method must be chosen and bound to a selected dataset before independent audit.",
+    "No records are selected or audited; no gate or freeze change."
+  ]
+}

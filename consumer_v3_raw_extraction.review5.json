@@ -1,0 +1,2555 @@
+{
+  "schemaVersion": "consumer-v3-raw-extraction-3.0.0",
+  "generatedAtUtc": "2026-12-13T16:24:39.467137+00:00",
+  "issuer": "HINDUSTAN_UNILEVER",
+  "scope": "CONSOLIDATED",
+  "engineVersion": "3.0.0",
+  "failClosedRule": "Never substitute missing values with zero; retain fiscalYear, sourceSha256, pdfPage, and unit on every field.",
+  "consumerV3MetricOutputTemplate": {
+    "segment": "staples",
+    "businessModel": "multi-brand",
+    "revenueGrowth": null,
+    "priceContribution": null,
+    "marginResilience": null,
+    "ebitdaMargin": null,
+    "debtEbitda": null,
+    "peRatio": null,
+    "roic": null
+  },
+  "reconciliationContext": {
+    "pnlEquityAccountedInvesteeNote": "FY2024-25 consolidated P&L reflects 8 crore equity-accounted investee loss between revenue/other-income/expenses and profit before exceptional items & tax (14110) before +305 exceptional items (PBT 14415).",
+    "cashFlowEndingCashNote": "Operator reconciliation: Note 13 cash 6071 less Note 23 demand overdraft 1 equals cash flow ending cash 6070. INR crores.",
+    "grossDebtRule": "Derive GROSS_DEBT through governed capital-structure calculation; market price for peRatio requires separate evidence."
+  },
+  "rawFinancialInputsByFiscalYear": {
+    "FY2022-23": {
+      "REVENUE_FROM_OPERATIONS": {
+        "value": 60580,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": 141,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "PROFIT_BEFORE_TAX": {
+        "value": 13345,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": 141,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "CONFIRMED_FROM_PDF",
+        "reportPages": "276-277",
+        "statementScope": "CONSOLIDATED_CONTINUING_OPERATIONS",
+        "confirmedBy": "OPERATOR"
+      },
+      "FINANCE_COSTS": {
+        "value": 114,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": 141,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "DEPRECIATION_AND_AMORTISATION": {
+        "value": 1137,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": 141,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "TAX_EXPENSE": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      },
+      "TOTAL_EQUITY": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CASH_AND_CASH_EQUIVALENTS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CURRENT_INVESTMENTS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      },
+      "GROSS_DEBT": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      },
+      "SHARES_OUTSTANDING": {
+        "value": null,
+        "unit": "COUNT",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      },
+      "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CM_PRICE_CONTRIBUTION_PCT": {
+        "value": null,
+        "unit": "PERCENT",
+        "fiscalYear": "FY2022-23",
+        "pdfPage": null,
+        "sourcePdf": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+        "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+        "status": "PENDING_EXTRACTION"
+      }
+    },
+    "FY2023-24": {
+      "REVENUE_FROM_OPERATIONS": {
+        "value": 61896,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": 179,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "PROFIT_BEFORE_TAX": {
+        "value": 13926,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": 179,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "FINANCE_COSTS": {
+        "value": 334,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": 179,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "DEPRECIATION_AND_AMORTISATION": {
+        "value": 1216,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": 179,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "TAX_EXPENSE": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      },
+      "TOTAL_EQUITY": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CASH_AND_CASH_EQUIVALENTS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CURRENT_INVESTMENTS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      },
+      "GROSS_DEBT": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      },
+      "SHARES_OUTSTANDING": {
+        "value": null,
+        "unit": "COUNT",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      },
+      "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CM_PRICE_CONTRIBUTION_PCT": {
+        "value": null,
+        "unit": "PERCENT",
+        "fiscalYear": "FY2023-24",
+        "pdfPage": null,
+        "sourcePdf": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+        "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+        "status": "PENDING_EXTRACTION"
+      }
+    },
+    "FY2024-25": {
+      "REVENUE_FROM_OPERATIONS": {
+        "value": 63121,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 370,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "VERIFIED_PILOT_ANCHOR"
+      },
+      "PROFIT_BEFORE_TAX": {
+        "value": 14415,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 370,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "VERIFIED_PILOT_ANCHOR"
+      },
+      "FINANCE_COSTS": {
+        "value": 395,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 370,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "DEPRECIATION_AND_AMORTISATION": {
+        "value": 1355,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 370,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "TAX_EXPENSE": {
+        "value": -3744,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 370,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "VERIFIED_PILOT_ANCHOR"
+      },
+      "TOTAL_EQUITY": {
+        "value": 49609,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 368,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "VERIFIED_PILOT_ANCHOR"
+      },
+      "CASH_AND_CASH_EQUIVALENTS": {
+        "value": 6071,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 368,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "VERIFIED_PILOT_ANCHOR"
+      },
+      "CURRENT_INVESTMENTS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": null,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "PENDING_EXTRACTION"
+      },
+      "GROSS_DEBT": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": null,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "PENDING_EXTRACTION"
+      },
+      "SHARES_OUTSTANDING": {
+        "value": 2349591262,
+        "unit": "COUNT",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 398,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "CONFIRMED_FROM_PDF",
+        "reportPage": 396,
+        "note": "17",
+        "confirmedBy": "OPERATOR"
+      },
+      "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": {
+        "value": 10649,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": 370,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "VERIFIED_PILOT_ANCHOR"
+      },
+      "CM_PRICE_CONTRIBUTION_PCT": {
+        "value": null,
+        "unit": "PERCENT",
+        "fiscalYear": "FY2024-25",
+        "pdfPage": null,
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "status": "PENDING_EXTRACTION"
+      }
+    },
+    "FY2025-26": {
+      "REVENUE_FROM_OPERATIONS": {
+        "value": 64468,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": 184,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "PROFIT_BEFORE_TAX": {
+        "value": 13812,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": 184,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "CONFIRMED_FROM_PDF",
+        "reportPages": "364-365",
+        "statementScope": "CONSOLIDATED_CONTINUING_OPERATIONS",
+        "confirmedBy": "OPERATOR"
+      },
+      "FINANCE_COSTS": {
+        "value": 410,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": 184,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "DEPRECIATION_AND_AMORTISATION": {
+        "value": 1333,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": 184,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "CANDIDATE_REVIEW_REQUIRED"
+      },
+      "TAX_EXPENSE": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      },
+      "TOTAL_EQUITY": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CASH_AND_CASH_EQUIVALENTS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CURRENT_INVESTMENTS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      },
+      "GROSS_DEBT": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      },
+      "SHARES_OUTSTANDING": {
+        "value": null,
+        "unit": "COUNT",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      },
+      "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": {
+        "value": null,
+        "unit": "INR_CRORES",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      },
+      "CM_PRICE_CONTRIBUTION_PCT": {
+        "value": null,
+        "unit": "PERCENT",
+        "fiscalYear": "FY2025-26",
+        "pdfPage": null,
+        "sourcePdf": "annual-report-2025-26.pdf",
+        "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "status": "PENDING_EXTRACTION"
+      }
+    }
+  },
+  "archiveDocuments": [
+    {
+      "fiscalYear": "FY2022-23",
+      "documentKind": "ANNUAL_REPORT",
+      "fileName": "dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2022-23/ANNUAL_REPORT/dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+      "byteLength": 13805560,
+      "expectedByteLength": 13805560,
+      "byteMatch": true,
+      "sha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+      "expectedDigestOrPrefix": "f437de00ba2c7d2f",
+      "digestMatch": true,
+      "pageCount": 191,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          45,
+          103,
+          119,
+          141,
+          157,
+          159,
+          160,
+          172
+        ],
+        "PROFIT_BEFORE_TAX": [
+          45,
+          103,
+          105,
+          141,
+          143,
+          174
+        ],
+        "FINANCE_COSTS": [
+          103,
+          112,
+          118,
+          120,
+          127,
+          134,
+          141,
+          152,
+          158,
+          161,
+          169,
+          174
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          14,
+          103,
+          105,
+          109,
+          110,
+          121,
+          141,
+          143,
+          148,
+          149,
+          150,
+          161,
+          174
+        ],
+        "TAX_EXPENSE": [
+          46,
+          102,
+          103,
+          104,
+          106,
+          112,
+          113,
+          116,
+          134,
+          140,
+          141,
+          142,
+          145,
+          146,
+          152,
+          153,
+          156,
+          162,
+          172,
+          174
+        ],
+        "TOTAL_EQUITY": [
+          14,
+          102,
+          117,
+          140,
+          155,
+          157
+        ],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          102,
+          105,
+          106,
+          115,
+          123,
+          124,
+          125,
+          126,
+          140,
+          143,
+          145,
+          150,
+          154,
+          157,
+          164,
+          165,
+          166,
+          167,
+          172
+        ],
+        "CURRENT_INVESTMENTS": [
+          105,
+          111,
+          112,
+          119,
+          123,
+          131,
+          143,
+          150,
+          151,
+          160,
+          164,
+          172
+        ],
+        "GROSS_DEBT": [
+          94,
+          100,
+          102,
+          105,
+          106,
+          108,
+          109,
+          113,
+          117,
+          119,
+          120,
+          123,
+          125,
+          133,
+          134,
+          140,
+          143,
+          146,
+          147,
+          148,
+          153,
+          158,
+          159,
+          161,
+          164,
+          166,
+          172,
+          175
+        ],
+        "SHARES_OUTSTANDING": [
+          46,
+          81,
+          102,
+          104,
+          111,
+          115,
+          116,
+          117,
+          121,
+          129,
+          140,
+          142,
+          155,
+          157,
+          162,
+          170,
+          178,
+          179
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [
+          141,
+          142,
+          155,
+          162
+        ],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          13,
+          17,
+          40,
+          43,
+          69,
+          88,
+          97,
+          124,
+          126,
+          136,
+          165,
+          167,
+          184
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2022-23",
+      "documentKind": "INVESTOR_PRESENTATION",
+      "fileName": "results-presentation.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2022-23/INVESTOR_PRESENTATION/results-presentation.pdf",
+      "byteLength": 4055534,
+      "expectedByteLength": 4055534,
+      "byteMatch": true,
+      "sha256": "c90c728cec40f38f39e261c2a6aa63b1fc8f29ea89f0c11f1402facd83c33eb4",
+      "expectedDigestOrPrefix": "c90c728cec40f38f",
+      "digestMatch": true,
+      "pageCount": 39,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [],
+        "PROFIT_BEFORE_TAX": [],
+        "FINANCE_COSTS": [],
+        "DEPRECIATION_AND_AMORTISATION": [],
+        "TAX_EXPENSE": [],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [],
+        "CURRENT_INVESTMENTS": [],
+        "GROSS_DEBT": [],
+        "SHARES_OUTSTANDING": [],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          2,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2022-23",
+      "documentKind": "RESULTS_RELEASE",
+      "fileName": "result.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2022-23/RESULTS_RELEASE/result.pdf",
+      "byteLength": 10204583,
+      "expectedByteLength": 10204583,
+      "byteMatch": true,
+      "sha256": "01a3059de64805590ec94eaa67022c488388a6987a55eef1c3f63ea31905a21d",
+      "expectedDigestOrPrefix": "01a3059de6480559",
+      "digestMatch": true,
+      "pageCount": 20,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          6,
+          16
+        ],
+        "PROFIT_BEFORE_TAX": [
+          1,
+          6,
+          7,
+          9,
+          16,
+          17
+        ],
+        "FINANCE_COSTS": [
+          6,
+          7,
+          16,
+          17
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          1,
+          6,
+          9,
+          10,
+          16,
+          19,
+          20
+        ],
+        "TAX_EXPENSE": [
+          1,
+          6,
+          8,
+          16,
+          18
+        ],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          8,
+          9,
+          18,
+          19
+        ],
+        "CURRENT_INVESTMENTS": [
+          7,
+          9,
+          17,
+          19
+        ],
+        "GROSS_DEBT": [
+          8,
+          9,
+          18,
+          19
+        ],
+        "SHARES_OUTSTANDING": [
+          6,
+          8,
+          16,
+          18
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": []
+      }
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "documentKind": "ANNUAL_REPORT",
+      "fileName": "02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "byteLength": 21616344,
+      "expectedByteLength": 21616344,
+      "byteMatch": true,
+      "sha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+      "expectedDigestOrPrefix": "ffb3d9f6bde2d6fa",
+      "digestMatch": true,
+      "pageCount": 229,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          59,
+          98,
+          99,
+          100,
+          140,
+          156,
+          157,
+          179,
+          195,
+          196,
+          198,
+          199
+        ],
+        "PROFIT_BEFORE_TAX": [
+          59,
+          140,
+          142,
+          179,
+          181,
+          213
+        ],
+        "FINANCE_COSTS": [
+          140,
+          150,
+          155,
+          158,
+          166,
+          167,
+          172,
+          179,
+          190,
+          196,
+          199,
+          200,
+          208,
+          213
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          59,
+          140,
+          142,
+          146,
+          147,
+          151,
+          158,
+          179,
+          181,
+          187,
+          191,
+          200,
+          214
+        ],
+        "TAX_EXPENSE": [
+          59,
+          139,
+          140,
+          141,
+          143,
+          147,
+          150,
+          151,
+          154,
+          172,
+          178,
+          179,
+          180,
+          183,
+          184,
+          188,
+          190,
+          191,
+          194,
+          213
+        ],
+        "TOTAL_EQUITY": [
+          16,
+          139,
+          154,
+          178,
+          194,
+          195
+        ],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          139,
+          142,
+          143,
+          152,
+          162,
+          163,
+          164,
+          178,
+          181,
+          183,
+          192,
+          195,
+          196,
+          203,
+          204,
+          205,
+          206
+        ],
+        "CURRENT_INVESTMENTS": [
+          142,
+          149,
+          157,
+          162,
+          170,
+          181,
+          188,
+          189,
+          199,
+          204,
+          211
+        ],
+        "GROSS_DEBT": [
+          59,
+          131,
+          137,
+          139,
+          142,
+          143,
+          145,
+          151,
+          154,
+          155,
+          156,
+          158,
+          161,
+          162,
+          163,
+          172,
+          178,
+          181,
+          184,
+          186,
+          191,
+          196,
+          197,
+          198,
+          200,
+          203,
+          204,
+          205,
+          214
+        ],
+        "SHARES_OUTSTANDING": [
+          59,
+          62,
+          110,
+          139,
+          141,
+          148,
+          153,
+          154,
+          159,
+          178,
+          180,
+          193,
+          195,
+          201,
+          217,
+          218
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [
+          179,
+          180,
+          194,
+          201
+        ],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          15,
+          22,
+          37,
+          50,
+          51,
+          56,
+          93,
+          123,
+          134,
+          162,
+          164,
+          174,
+          203,
+          204,
+          205,
+          221,
+          222
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "documentKind": "INVESTOR_PRESENTATION",
+      "fileName": "mq-24-ir-presentation.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2023-24/INVESTOR_PRESENTATION/mq-24-ir-presentation.pdf",
+      "byteLength": 9264025,
+      "expectedByteLength": 9264025,
+      "byteMatch": true,
+      "sha256": "5e557723ca3efd643e771a685c84ca7482fd1858e78d9d2ea818b98d43e0c558",
+      "expectedDigestOrPrefix": "5e557723ca3efd64",
+      "digestMatch": true,
+      "pageCount": 44,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [],
+        "PROFIT_BEFORE_TAX": [],
+        "FINANCE_COSTS": [],
+        "DEPRECIATION_AND_AMORTISATION": [],
+        "TAX_EXPENSE": [],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [],
+        "CURRENT_INVESTMENTS": [],
+        "GROSS_DEBT": [],
+        "SHARES_OUTSTANDING": [],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          2,
+          5,
+          10,
+          11,
+          12,
+          27,
+          29,
+          31,
+          34,
+          39
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "documentKind": "RESULTS_RELEASE",
+      "fileName": "outcome-of-board-meeting-24-04-2024.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2023-24/RESULTS_RELEASE/outcome-of-board-meeting-24-04-2024.pdf",
+      "byteLength": 5355125,
+      "expectedByteLength": 5355125,
+      "byteMatch": true,
+      "sha256": "ef98f089ae25154eac5ce9248f08618eab4ed649b1f9d1af7264bea274e11517",
+      "expectedDigestOrPrefix": "ef98f089ae25154e",
+      "digestMatch": true,
+      "pageCount": 25,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          9,
+          17
+        ],
+        "PROFIT_BEFORE_TAX": [
+          9,
+          10,
+          12,
+          17,
+          18,
+          20
+        ],
+        "FINANCE_COSTS": [
+          9,
+          10,
+          17,
+          18
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          9,
+          12,
+          17,
+          20
+        ],
+        "TAX_EXPENSE": [
+          9,
+          11,
+          17,
+          19
+        ],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          11,
+          12,
+          19,
+          20
+        ],
+        "CURRENT_INVESTMENTS": [
+          10,
+          12,
+          18,
+          20
+        ],
+        "GROSS_DEBT": [
+          11,
+          12,
+          19,
+          20
+        ],
+        "SHARES_OUTSTANDING": [
+          9,
+          11,
+          17,
+          19
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": []
+      }
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "documentKind": "ANNUAL_REPORT",
+      "fileName": "hul-integrated-annual-report-2024-25.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "byteLength": 30391874,
+      "expectedByteLength": 30391874,
+      "byteMatch": true,
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "expectedDigestOrPrefix": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "digestMatch": true,
+      "pageCount": 468,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          120,
+          203,
+          204,
+          208,
+          288,
+          322,
+          323,
+          370,
+          403,
+          408,
+          409
+        ],
+        "PROFIT_BEFORE_TAX": [
+          120,
+          288,
+          292,
+          370,
+          374,
+          442
+        ],
+        "FINANCE_COSTS": [
+          288,
+          308,
+          319,
+          324,
+          325,
+          343,
+          355,
+          370,
+          392,
+          405,
+          411,
+          412,
+          429,
+          442
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          120,
+          288,
+          292,
+          301,
+          302,
+          310,
+          326,
+          370,
+          374,
+          386,
+          387,
+          394,
+          412,
+          443
+        ],
+        "TAX_EXPENSE": [
+          121,
+          286,
+          287,
+          288,
+          290,
+          291,
+          294,
+          295,
+          302,
+          308,
+          309,
+          310,
+          316,
+          355,
+          368,
+          369,
+          370,
+          372,
+          373,
+          379,
+          381,
+          387,
+          392,
+          393,
+          394,
+          400,
+          442
+        ],
+        "TOTAL_EQUITY": [
+          29,
+          287,
+          317,
+          369,
+          400,
+          402
+        ],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          286,
+          293,
+          294,
+          313,
+          331,
+          332,
+          334,
+          335,
+          336,
+          338,
+          368,
+          375,
+          379,
+          397,
+          403,
+          404,
+          417,
+          419,
+          421,
+          422,
+          424
+        ],
+        "CURRENT_INVESTMENTS": [
+          14,
+          292,
+          306,
+          323,
+          334,
+          350,
+          374,
+          389,
+          410,
+          420,
+          436
+        ],
+        "GROSS_DEBT": [
+          270,
+          282,
+          287,
+          293,
+          295,
+          299,
+          310,
+          318,
+          321,
+          325,
+          331,
+          334,
+          335,
+          336,
+          355,
+          357,
+          369,
+          375,
+          381,
+          384,
+          393,
+          394,
+          404,
+          406,
+          408,
+          412,
+          418,
+          420,
+          421,
+          422,
+          445
+        ],
+        "SHARES_OUTSTANDING": [
+          121,
+          287,
+          290,
+          305,
+          314,
+          315,
+          317,
+          327,
+          328,
+          369,
+          372,
+          376,
+          398,
+          399,
+          402,
+          414,
+          450,
+          452
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [
+          371,
+          372,
+          373,
+          400,
+          414
+        ],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          26,
+          33,
+          34,
+          45,
+          51,
+          83,
+          88,
+          102,
+          114,
+          193,
+          253,
+          276,
+          333,
+          338,
+          360,
+          419,
+          424
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "documentKind": "INVESTOR_PRESENTATION",
+      "fileName": "hul-mq25-results-presentation.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2024-25/INVESTOR_PRESENTATION/hul-mq25-results-presentation.pdf",
+      "byteLength": 3436366,
+      "expectedByteLength": 3436366,
+      "byteMatch": true,
+      "sha256": "0485d58a5c1ea29c976ea0befbe1f71f54121edb5069a624934ba6a466ca077b",
+      "expectedDigestOrPrefix": "0485d58a5c1ea29c",
+      "digestMatch": true,
+      "pageCount": 28,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [],
+        "PROFIT_BEFORE_TAX": [],
+        "FINANCE_COSTS": [],
+        "DEPRECIATION_AND_AMORTISATION": [],
+        "TAX_EXPENSE": [],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [],
+        "CURRENT_INVESTMENTS": [],
+        "GROSS_DEBT": [],
+        "SHARES_OUTSTANDING": [],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          2,
+          5,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "documentKind": "RESULTS_RELEASE",
+      "fileName": "hul-mq25-results.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2024-25/RESULTS_RELEASE/hul-mq25-results.pdf",
+      "byteLength": 11870180,
+      "expectedByteLength": 11870180,
+      "byteMatch": true,
+      "sha256": "b29468bb00a5f373b95c1ea4d1b5ec36c7d52ae2a3a3631bef67f106e2d6bb39",
+      "expectedDigestOrPrefix": "b29468bb00a5f373",
+      "digestMatch": true,
+      "pageCount": 20,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          6,
+          16
+        ],
+        "PROFIT_BEFORE_TAX": [
+          1,
+          6,
+          7,
+          9,
+          16,
+          17,
+          19
+        ],
+        "FINANCE_COSTS": [
+          6,
+          16,
+          17
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          1,
+          6,
+          9,
+          10,
+          16,
+          19,
+          20
+        ],
+        "TAX_EXPENSE": [
+          1,
+          6,
+          8,
+          16,
+          18
+        ],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          8,
+          9,
+          18,
+          19
+        ],
+        "CURRENT_INVESTMENTS": [
+          7,
+          9,
+          17,
+          19
+        ],
+        "GROSS_DEBT": [
+          8,
+          9,
+          18,
+          19
+        ],
+        "SHARES_OUTSTANDING": [
+          6,
+          8,
+          16,
+          18
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": []
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "documentKind": "ANNUAL_REPORT",
+      "fileName": "annual-report-2025-26.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "byteLength": 30641303,
+      "expectedByteLength": 30641303,
+      "byteMatch": true,
+      "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "expectedDigestOrPrefix": "98219f80b28472d4",
+      "digestMatch": true,
+      "pageCount": 244,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          47,
+          93,
+          94,
+          96,
+          139,
+          157,
+          158,
+          184,
+          203,
+          206,
+          207
+        ],
+        "PROFIT_BEFORE_TAX": [
+          47,
+          139,
+          141,
+          184,
+          186,
+          223,
+          227
+        ],
+        "FINANCE_COSTS": [
+          47,
+          139,
+          149,
+          155,
+          159,
+          160,
+          169,
+          175,
+          184,
+          196,
+          204,
+          208,
+          209,
+          219,
+          227
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          47,
+          139,
+          141,
+          146,
+          151,
+          160,
+          184,
+          186,
+          193,
+          194,
+          198,
+          209,
+          228
+        ],
+        "TAX_EXPENSE": [
+          48,
+          138,
+          139,
+          140,
+          142,
+          146,
+          149,
+          150,
+          151,
+          154,
+          175,
+          183,
+          184,
+          185,
+          189,
+          190,
+          194,
+          196,
+          197,
+          198,
+          201,
+          222,
+          227
+        ],
+        "TOTAL_EQUITY": [
+          11,
+          138,
+          155,
+          183,
+          201,
+          202
+        ],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          138,
+          141,
+          142,
+          152,
+          163,
+          164,
+          165,
+          166,
+          183,
+          186,
+          189,
+          199,
+          203,
+          212,
+          213,
+          214,
+          215,
+          216,
+          222,
+          223
+        ],
+        "CURRENT_INVESTMENTS": [
+          7,
+          141,
+          148,
+          158,
+          164,
+          173,
+          186,
+          195,
+          207,
+          214,
+          224
+        ],
+        "GROSS_DEBT": [
+          43,
+          57,
+          136,
+          138,
+          141,
+          142,
+          144,
+          145,
+          150,
+          155,
+          157,
+          160,
+          163,
+          164,
+          165,
+          172,
+          175,
+          176,
+          183,
+          186,
+          190,
+          192,
+          197,
+          198,
+          204,
+          205,
+          206,
+          209,
+          212,
+          214,
+          215,
+          222,
+          224,
+          229
+        ],
+        "SHARES_OUTSTANDING": [
+          138,
+          140,
+          148,
+          153,
+          155,
+          161,
+          183,
+          185,
+          200,
+          202,
+          210,
+          233,
+          234
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          10,
+          12,
+          17,
+          18,
+          33,
+          41,
+          43,
+          50,
+          88,
+          120,
+          132,
+          164,
+          166,
+          178,
+          213,
+          216
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "documentKind": "INVESTOR_PRESENTATION",
+      "fileName": "hul-mq-26-and-fy-26-results-presentation.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2025-26/INVESTOR_PRESENTATION/hul-mq-26-and-fy-26-results-presentation.pdf",
+      "byteLength": 5165722,
+      "expectedByteLength": 5165722,
+      "byteMatch": true,
+      "sha256": "1aaa879c7c41d3da690f1010c5f7e650cadadaf4d4ea0332cc5dd381442590c0",
+      "expectedDigestOrPrefix": "1aaa879c7c41d3da",
+      "digestMatch": true,
+      "pageCount": 26,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [],
+        "PROFIT_BEFORE_TAX": [],
+        "FINANCE_COSTS": [],
+        "DEPRECIATION_AND_AMORTISATION": [],
+        "TAX_EXPENSE": [],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [],
+        "CURRENT_INVESTMENTS": [],
+        "GROSS_DEBT": [],
+        "SHARES_OUTSTANDING": [],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          2,
+          5,
+          6,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          25
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "documentKind": "RESULTS_RELEASE",
+      "fileName": "HINDUNILVR_30042026102743_OutcomeofBoardMeeting30042026signed.pdf",
+      "externalRef": "external:consumer_e04/HINDUSTAN_UNILEVER/FY2025-26/RESULTS_RELEASE/HINDUNILVR_30042026102743_OutcomeofBoardMeeting30042026signed.pdf",
+      "byteLength": 21318750,
+      "expectedByteLength": 21318750,
+      "byteMatch": true,
+      "sha256": "6dfddecd098fad0cdc5f992c255141601deb5db2b7a5a6053641fbb150e9decd",
+      "expectedDigestOrPrefix": "6dfddecd098fad0c",
+      "digestMatch": true,
+      "pageCount": 47,
+      "candidatePdfPages": {
+        "REVENUE_FROM_OPERATIONS": [
+          8,
+          16
+        ],
+        "PROFIT_BEFORE_TAX": [
+          1,
+          8,
+          9,
+          11,
+          16,
+          17,
+          19
+        ],
+        "FINANCE_COSTS": [
+          8,
+          9,
+          16,
+          17
+        ],
+        "DEPRECIATION_AND_AMORTISATION": [
+          1,
+          8,
+          11,
+          12,
+          16,
+          19,
+          20
+        ],
+        "TAX_EXPENSE": [
+          1,
+          8,
+          10,
+          16,
+          18
+        ],
+        "TOTAL_EQUITY": [],
+        "CASH_AND_CASH_EQUIVALENTS": [
+          10,
+          11,
+          18,
+          19
+        ],
+        "CURRENT_INVESTMENTS": [
+          9,
+          11,
+          19
+        ],
+        "GROSS_DEBT": [
+          10,
+          11,
+          18,
+          19
+        ],
+        "SHARES_OUTSTANDING": [
+          8,
+          10,
+          16,
+          18
+        ],
+        "NET_PROFIT_ATTRIBUTABLE_TO_OWNERS": [],
+        "CM_PRICE_CONTRIBUTION_PCT": [
+          22,
+          25,
+          26,
+          32,
+          35,
+          36,
+          37,
+          38,
+          39,
+          41,
+          45,
+          47
+        ]
+      }
+    }
+  ],
+  "registerDigest": "f7ba93571452cfd9c6db35baf2ce506dc8d17e1246c403c613f8b319dd33b76c",
+  "reviewRequired": true,
+  "annualReportReview": {
+    "FY2022-23": {
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2022-23/ANNUAL_REPORT/dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+      "pageCount": 191,
+      "matchingPages": [
+        141
+      ],
+      "conflicts": {},
+      "pending": []
+    },
+    "FY2023-24": {
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "pageCount": 229,
+      "matchingPages": [
+        179
+      ],
+      "conflicts": {},
+      "pending": []
+    },
+    "FY2024-25": {
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "pageCount": 468,
+      "matchingPages": [
+        370
+      ],
+      "conflicts": {},
+      "pending": []
+    },
+    "FY2025-26": {
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "pageCount": 244,
+      "matchingPages": [
+        184
+      ],
+      "conflicts": {},
+      "pending": []
+    }
+  },
+  "capitalReview": {
+    "FY2022-23": {
+      "pageCount": 191,
+      "balanceSheetPages": [
+        137,
+        140,
+        143,
+        145
+      ],
+      "candidates": [
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "value": 2811,
+          "unit": "INR_CRORES",
+          "pdfPage": 140,
+          "panel": "left",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        },
+        {
+          "field": "CASH_AND_CASH_EQUIVALENTS",
+          "value": 714,
+          "unit": "INR_CRORES",
+          "pdfPage": 140,
+          "panel": "left",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        }
+      ],
+      "noteLeads": [
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 143,
+          "panel": "right"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 148,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 158,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 166,
+          "panel": "left"
+        },
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "pdfPage": 151,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 143,
+          "panel": "right"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 153,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 158,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 166,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 172,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 154,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 155,
+          "panel": "left",
+          "possibleCountsAnyColumn": [
+            1114370148,
+            1454412858,
+            2349591262,
+            2850000000
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 156,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 157,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 159,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 173,
+          "panel": "left",
+          "possibleCountsAnyColumn": [
+            104000
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 174,
+          "panel": "left"
+        }
+      ],
+      "periodEnd": "2023-03-31",
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2022-23/ANNUAL_REPORT/dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+      "sourceSha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+      "requiredDebtComponents": [
+        "SHORT_TERM_BORROWINGS",
+        "CURRENT_MATURITIES_OF_LONG_TERM_DEBT",
+        "LONG_TERM_BORROWINGS",
+        "LEASE_LIABILITIES"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    "FY2023-24": {
+      "pageCount": 229,
+      "balanceSheetPages": [
+        175,
+        178,
+        181
+      ],
+      "candidates": [
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "value": 4558,
+          "unit": "INR_CRORES",
+          "pdfPage": 178,
+          "panel": "left",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        },
+        {
+          "field": "CASH_AND_CASH_EQUIVALENTS",
+          "value": 825,
+          "unit": "INR_CRORES",
+          "pdfPage": 178,
+          "panel": "left",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        }
+      ],
+      "noteLeads": [
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 181,
+          "panel": "right"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 196,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 197,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 200,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 203,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 205,
+          "panel": "left"
+        },
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "pdfPage": 189,
+          "panel": "left"
+        },
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "pdfPage": 199,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 181,
+          "panel": "right"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 186,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 191,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 196,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 198,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 200,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 203,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 204,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 205,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 185,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 192,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 193,
+          "panel": "left",
+          "possibleCountsAnyColumn": [
+            2349591262,
+            2850000000
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 194,
+          "panel": "left",
+          "possibleCountsAnyColumn": [
+            263045,
+            184623812
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 197,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 201,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 211,
+          "panel": "left",
+          "possibleCountsAnyColumn": [
+            42055538
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 212,
+          "panel": "left",
+          "possibleCountsAnyColumn": [
+            104000
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 213,
+          "panel": "left"
+        }
+      ],
+      "periodEnd": "2024-03-31",
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf",
+      "sourceSha256": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+      "requiredDebtComponents": [
+        "SHORT_TERM_BORROWINGS",
+        "CURRENT_MATURITIES_OF_LONG_TERM_DEBT",
+        "LONG_TERM_BORROWINGS",
+        "LEASE_LIABILITIES"
+      ],
+      "status": "REVIEW_REQUIRED"
+    },
+    "FY2024-25": {
+      "pageCount": 468,
+      "balanceSheetPages": [
+        358,
+        368,
+        375,
+        417,
+        425,
+        433
+      ],
+      "candidates": [
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "value": 3751,
+          "unit": "INR_CRORES",
+          "pdfPage": 368,
+          "panel": "full",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        },
+        {
+          "field": "CASH_AND_CASH_EQUIVALENTS",
+          "value": 6071,
+          "unit": "INR_CRORES",
+          "pdfPage": 368,
+          "panel": "full",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        },
+        {
+          "field": "CASH_AND_CASH_EQUIVALENTS",
+          "value": 6071,
+          "unit": "INR_CRORES",
+          "pdfPage": 417,
+          "panel": "full",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        }
+      ],
+      "noteLeads": [
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 375,
+          "panel": "full"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 384,
+          "panel": "full"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 404,
+          "panel": "full"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 406,
+          "panel": "full"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 412,
+          "panel": "full"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 418,
+          "panel": "full"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 422,
+          "panel": "full"
+        },
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "pdfPage": 410,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 375,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 384,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 394,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 404,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 408,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 412,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 418,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 420,
+          "panel": "full"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 422,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 376,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 382,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 396,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 398,
+          "panel": "full",
+          "possibleCountsAnyColumn": [
+            340042710,
+            1114370148,
+            2349591262,
+            2850000000
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 402,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 406,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 414,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 433,
+          "panel": "full"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 436,
+          "panel": "full",
+          "possibleCountsAnyColumn": [
+            100000
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 440,
+          "panel": "full"
+        }
+      ],
+      "periodEnd": "2025-03-31",
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "requiredDebtComponents": [
+        "SHORT_TERM_BORROWINGS",
+        "CURRENT_MATURITIES_OF_LONG_TERM_DEBT",
+        "LONG_TERM_BORROWINGS",
+        "LEASE_LIABILITIES"
+      ],
+      "status": "REVIEW_REQUIRED",
+      "operatorReview": {
+        "scope": "CONSOLIDATED",
+        "sourceSha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "sourcePdf": "hul-integrated-annual-report-2024-25.pdf",
+        "periodEnd": "2025-03-31",
+        "confirmedBy": "OPERATOR",
+        "cashReconciliation": {
+          "balanceSheetCash": {
+            "value": 6071,
+            "unit": "INR_CRORES",
+            "pdfPage": 397,
+            "reportPage": 395,
+            "note": "13",
+            "status": "CONFIRMED_FROM_PDF"
+          },
+          "overdraftDeduction": {
+            "value": -1,
+            "unit": "INR_CRORES",
+            "pdfPage": 406,
+            "reportPage": 404,
+            "note": "23",
+            "status": "CONFIRMED_FROM_PDF"
+          },
+          "cashFlowEndingCash": 6070,
+          "cashFlowPdfPages": [
+            374,
+            375
+          ],
+          "difference": 0
+        },
+        "components": {
+          "SHORT_TERM_BORROWINGS": {
+            "value": 1,
+            "unit": "INR_CRORES",
+            "pdfPage": 406,
+            "reportPage": 404,
+            "note": "23",
+            "status": "CONFIRMED_FROM_PDF"
+          },
+          "LONG_TERM_BORROWINGS": {
+            "value": null,
+            "unit": "INR_CRORES",
+            "pdfPage": 369,
+            "reportPage": 367,
+            "note": null,
+            "status": "NOT_DISCLOSED"
+          },
+          "CURRENT_MATURITIES_OF_LONG_TERM_DEBT": {
+            "value": null,
+            "unit": "INR_CRORES",
+            "pdfPage": 406,
+            "reportPage": 404,
+            "note": "23",
+            "status": "NOT_DISCLOSED"
+          },
+          "LEASE_LIABILITIES": {
+            "value": 1647,
+            "unit": "INR_CRORES",
+            "pdfPage": 404,
+            "reportPage": 402,
+            "note": "20",
+            "status": "CONFIRMED_FROM_PDF"
+          }
+        },
+        "leaseSplitINRCrores": {
+          "current": 404,
+          "nonCurrent": 1243
+        },
+        "w07Status": "BLOCKED_MISSING_DEBT_COMPONENTS",
+        "illustrativeOnly": {
+          "notForScoring": true,
+          "assumption": "No additional debt beyond disclosed overdraft and leases; not established by explicit nil disclosures.",
+          "disclosedSubtotalINRCrores": 1648,
+          "ebitdaINRCrores": 16165,
+          "debtEbitda": 0.10194865450046396,
+          "investedCapitalINRCrores": 45186,
+          "roicPercent": 24.262839967790896
+        }
+      }
+    },
+    "FY2025-26": {
+      "pageCount": 244,
+      "balanceSheetPages": [
+        177,
+        183,
+        186,
+        189,
+        221
+      ],
+      "candidates": [
+        {
+          "field": "CURRENT_INVESTMENTS",
+          "value": 4247,
+          "unit": "INR_CRORES",
+          "pdfPage": 183,
+          "panel": "left",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        },
+        {
+          "field": "CASH_AND_CASH_EQUIVALENTS",
+          "value": 2583,
+          "unit": "INR_CRORES",
+          "pdfPage": 183,
+          "panel": "left",
+          "status": "CANDIDATE_REVIEW_REQUIRED"
+        }
+      ],
+      "noteLeads": [
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 186,
+          "panel": "right"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 204,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 205,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 209,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 215,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 216,
+          "panel": "left"
+        },
+        {
+          "field": "BORROWINGS_BREAKDOWN",
+          "pdfPage": 229,
+          "panel": "left"
+        },
+        {
+          "field": "CURRENT_MATURITIES_OF_LONG_TERM_DEBT",
+          "pdfPage": 229,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 186,
+          "panel": "right"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 192,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 204,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 209,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 214,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 215,
+          "panel": "left"
+        },
+        {
+          "field": "LEASE_LIABILITIES",
+          "pdfPage": 224,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 191,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 199,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 200,
+          "panel": "left",
+          "possibleCountsAnyColumn": [
+            2349591262,
+            2850000000
+          ]
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 201,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 205,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 210,
+          "panel": "left"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 221,
+          "panel": "right"
+        },
+        {
+          "field": "SHARES_OUTSTANDING",
+          "pdfPage": 227,
+          "panel": "left"
+        }
+      ],
+      "periodEnd": "2026-03-31",
+      "externalRef": "external:HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "sourceSha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "requiredDebtComponents": [
+        "SHORT_TERM_BORROWINGS",
+        "CURRENT_MATURITIES_OF_LONG_TERM_DEBT",
+        "LONG_TERM_BORROWINGS",
+        "LEASE_LIABILITIES"
+      ],
+      "status": "REVIEW_REQUIRED"
+    }
+  },
+  "capitalReviewInputSha256": "59c37b6be3c3a29bc807935a659da473a4e292b968bfc62c4bfcfcb8396af926",
+  "capitalReviewUtc": "2026-12-13T17:03:41.056406+00:00",
+  "review4InputSha256": "f4058691ef467a187b61ce5ef12e894280d04d3f65a30e6ea0d3f9cb9cd1e7af"
+}

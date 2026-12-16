@@ -1,0 +1,5892 @@
+{
+  "schema": "consumer-identity-crosscheck/1",
+  "poolPin": "ad8bb7faed505a5a7b6192438d2aa2d194227e9468ec0e96b44184fcda2e1cab",
+  "scanPin": "5e0998c37fdaaaf5ba878cd3df20d19dd6bd3cc3b59f511128241480248e4540",
+  "bse": {
+    "ref": "csv/BhavCopy_BSE_CM_0_0_0_20250530_F_0000.CSV",
+    "sha256": "137805182c93cab13501b12fe27156daa733744c794c2179eb1cefa4684b9f99",
+    "date": "2025-05-30",
+    "use": "identity only"
+  },
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "cin": "L15140MH1933PLC002030",
+      "cinPages": [
+        159,
+        267,
+        362,
+        448,
+        468
+      ],
+      "otherNamedCins": {},
+      "isin": "INE030A01027",
+      "isinPages": [
+        254
+      ],
+      "bseCode": "500696",
+      "bseName": "HINDUSTAN UNILEVER LTD.",
+      "bseLine": 249,
+      "activityEvidence": [
+        {
+          "pdfPage": 6,
+          "panel": "full",
+          "blockY": 144.7,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 11,
+          "panel": "full",
+          "blockY": 380.6,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "branded"
+          ],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 13,
+          "panel": "full",
+          "blockY": 440.0,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 17,
+          "panel": "full",
+          "blockY": 267.1,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 18,
+          "panel": "full",
+          "blockY": 442.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 21,
+          "panel": "full",
+          "blockY": 151.1,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 27,
+          "panel": "full",
+          "blockY": 542.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 33,
+          "panel": "full",
+          "blockY": 343.4,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 33,
+          "panel": "full",
+          "blockY": 569.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "surfexcel"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 39,
+          "panel": "full",
+          "blockY": 334.4,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 41,
+          "panel": "full",
+          "blockY": 323.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 45,
+          "panel": "full",
+          "blockY": 128.3,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 45,
+          "panel": "full",
+          "blockY": 337.4,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 48,
+          "panel": "full",
+          "blockY": 427.4,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 51,
+          "panel": "full",
+          "blockY": 337.4,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 52,
+          "panel": "full",
+          "blockY": 389.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 67,
+          "panel": "full",
+          "blockY": 348.7,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 81,
+          "panel": "full",
+          "blockY": 134.6,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 97,
+          "panel": "full",
+          "blockY": 476.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 100,
+          "panel": "full",
+          "blockY": 402.3,
+          "anchor": "turnover",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 100,
+          "panel": "full",
+          "blockY": 402.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 103,
+          "panel": "full",
+          "blockY": 179.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 104,
+          "panel": "full",
+          "blockY": 281.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 104,
+          "panel": "full",
+          "blockY": 551.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 108,
+          "panel": "full",
+          "blockY": 156.1,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 108,
+          "panel": "full",
+          "blockY": 205.6,
+          "anchor": "portfolio",
+          "categories": [
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 109,
+          "panel": "full",
+          "blockY": 103.9,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 112,
+          "panel": "full",
+          "blockY": 350.4,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 114,
+          "panel": "full",
+          "blockY": 674.4,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 117,
+          "panel": "full",
+          "blockY": 410.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 118,
+          "panel": "full",
+          "blockY": 534.7,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 123,
+          "panel": "full",
+          "blockY": 480.6,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [
+            "dove",
+            "lifebuoy",
+            "horlicks"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 129,
+          "panel": "full",
+          "blockY": 139.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 142,
+          "panel": "full",
+          "blockY": 194.6,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 160,
+          "panel": "full",
+          "blockY": 116.8,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 160,
+          "panel": "full",
+          "blockY": 214.3,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 160,
+          "panel": "full",
+          "blockY": 214.3,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 160,
+          "panel": "full",
+          "blockY": 472.4,
+          "anchor": "portfolio",
+          "categories": [
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [
+            "dove",
+            "horlicks"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 160,
+          "panel": "full",
+          "blockY": 563.1,
+          "anchor": "portfolio",
+          "categories": [
+            "retail",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 160,
+          "panel": "full",
+          "blockY": 563.1,
+          "anchor": "portfolio",
+          "categories": [
+            "retail",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 160,
+          "panel": "full",
+          "blockY": 563.1,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 167,
+          "panel": "full",
+          "blockY": 557.2,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 168,
+          "panel": "full",
+          "blockY": 120.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 180,
+          "panel": "full",
+          "blockY": 554.7,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 182,
+          "panel": "full",
+          "blockY": 202.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "surfexcel",
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 303,
+          "panel": "full",
+          "blockY": 106.6,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 305,
+          "panel": "full",
+          "blockY": 255.4,
+          "anchor": "activity",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 305,
+          "panel": "full",
+          "blockY": 608.2,
+          "anchor": "activity",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 347,
+          "panel": "full",
+          "blockY": 659.4,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "horlicks"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 348,
+          "panel": "full",
+          "blockY": 527.4,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 348,
+          "panel": "full",
+          "blockY": 527.4,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 376,
+          "panel": "full",
+          "blockY": 243.4,
+          "anchor": "activity",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 376,
+          "panel": "full",
+          "blockY": 708.1,
+          "anchor": "activity",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 388,
+          "panel": "full",
+          "blockY": 227.6,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 434,
+          "panel": "full",
+          "blockY": 458.6,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 434,
+          "panel": "full",
+          "blockY": 458.6,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 435,
+          "panel": "full",
+          "blockY": 227.6,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "horlicks"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 441,
+          "panel": "full",
+          "blockY": 370.7,
+          "anchor": "segment",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 441,
+          "panel": "full",
+          "blockY": 370.7,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 467,
+          "panel": "full",
+          "blockY": 218.3,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "issuer": "HINDUSTAN_UNILEVER",
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "cin": "L15140MH1933PLC002030",
+      "cinPages": [
+        71,
+        129,
+        231,
+        244
+      ],
+      "otherNamedCins": {
+        "L72400MH2017PLC444072": [
+          129
+        ]
+      },
+      "isin": "INE030A01027",
+      "isinPages": [
+        121
+      ],
+      "bseCode": "500696",
+      "bseName": "HINDUSTAN UNILEVER LTD.",
+      "bseLine": 249,
+      "activityEvidence": [
+        {
+          "pdfPage": 9,
+          "panel": "left",
+          "blockY": 597.4,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 9,
+          "panel": "right",
+          "blockY": 441.1,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 10,
+          "panel": "left",
+          "blockY": 727.0,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 10,
+          "panel": "right",
+          "blockY": 258.3,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 11,
+          "panel": "left",
+          "blockY": 136.8,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 16,
+          "panel": "right",
+          "blockY": 323.1,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 19,
+          "panel": "right",
+          "blockY": 463.5,
+          "anchor": "portfolio",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "horlicks"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 24,
+          "panel": "right",
+          "blockY": 364.0,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 32,
+          "panel": "right",
+          "blockY": 347.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 32,
+          "panel": "right",
+          "blockY": 288.8,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 33,
+          "panel": "left",
+          "blockY": 628.8,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 33,
+          "panel": "right",
+          "blockY": 103.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 42,
+          "panel": "left",
+          "blockY": 100.8,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 42,
+          "panel": "right",
+          "blockY": 543.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 43,
+          "panel": "left",
+          "blockY": 159.7,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 43,
+          "panel": "left",
+          "blockY": 372.3,
+          "anchor": "portfolio",
+          "categories": [
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 49,
+          "panel": "left",
+          "blockY": 260.7,
+          "anchor": "activity",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [
+            "dove",
+            "horlicks"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 49,
+          "panel": "left",
+          "blockY": 369.4,
+          "anchor": "activity",
+          "categories": [
+            "restaurants"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 49,
+          "panel": "right",
+          "blockY": 119.7,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 61,
+          "panel": "right",
+          "blockY": 297.7,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "dove"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 72,
+          "panel": "left",
+          "blockY": 130.0,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 72,
+          "panel": "left",
+          "blockY": 231.0,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 72,
+          "panel": "left",
+          "blockY": 231.0,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 72,
+          "panel": "left",
+          "blockY": 456.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 72,
+          "panel": "right",
+          "blockY": 192.9,
+          "anchor": "portfolio",
+          "categories": [
+            "retail",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 72,
+          "panel": "right",
+          "blockY": 192.9,
+          "anchor": "portfolio",
+          "categories": [
+            "retail",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 72,
+          "panel": "right",
+          "blockY": 192.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 75,
+          "panel": "right",
+          "blockY": 576.0,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 81,
+          "panel": "left",
+          "blockY": 200.2,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 82,
+          "panel": "right",
+          "blockY": 519.5,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 147,
+          "panel": "left",
+          "blockY": 202.2,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 148,
+          "panel": "left",
+          "blockY": 232.2,
+          "anchor": "activity",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 148,
+          "panel": "left",
+          "blockY": 629.8,
+          "anchor": "activity",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 171,
+          "panel": "right",
+          "blockY": 502.4,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 171,
+          "panel": "right",
+          "blockY": 502.4,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 187,
+          "panel": "left",
+          "blockY": 281.8,
+          "anchor": "activity",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 187,
+          "panel": "right",
+          "blockY": 301.2,
+          "anchor": "activity",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 194,
+          "panel": "right",
+          "blockY": 448.4,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 227,
+          "panel": "right",
+          "blockY": 212.8,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "issuer": "DABUR",
+      "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+      "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+      "cin": "L24230DL1975PLC007908",
+      "cinPages": [
+        1,
+        185,
+        453,
+        460
+      ],
+      "otherNamedCins": {},
+      "isin": "INE016A01026",
+      "isinPages": [
+        180
+      ],
+      "bseCode": "500096",
+      "bseName": "DABUR INDIA LTD.",
+      "bseLine": 43,
+      "activityEvidence": [
+        {
+          "pdfPage": 25,
+          "panel": "full",
+          "blockY": 117.1,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "vatika",
+            "hajmola",
+            "odonil",
+            "daburchyawanprash"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "blockY": 214.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 115,
+          "panel": "full",
+          "blockY": 290.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "redpaste"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 135,
+          "panel": "full",
+          "blockY": 177.4,
+          "anchor": "portfolio",
+          "categories": [
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [
+            "daburchyawanprash"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 136,
+          "panel": "full",
+          "blockY": 515.2,
+          "anchor": "portfolio",
+          "categories": [],
+          "brandTerms": [
+            "hajmola"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 136,
+          "panel": "full",
+          "blockY": 553.2,
+          "anchor": "portfolio",
+          "categories": [],
+          "brandTerms": [
+            "hajmola"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 138,
+          "panel": "full",
+          "blockY": 603.3,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 145,
+          "panel": "full",
+          "blockY": 96.6,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 148,
+          "panel": "full",
+          "blockY": 272.2,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 196,
+          "panel": "full",
+          "blockY": 102.4,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 263.2,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "restaurants"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 263.2,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "restaurants"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 418.1,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 418.1,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 457.2,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 457.2,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 457.2,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 624.0,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 211,
+          "panel": "full",
+          "blockY": 624.0,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 212,
+          "panel": "full",
+          "blockY": 384.9,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 213,
+          "panel": "full",
+          "blockY": 528.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 213,
+          "panel": "full",
+          "blockY": 528.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "goods"
+          ],
+          "brandTerms": [
+            "hajmola"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 214,
+          "panel": "full",
+          "blockY": 291.6,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 214,
+          "panel": "full",
+          "blockY": 473.1,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 308,
+          "panel": "full",
+          "blockY": 496.6,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 308,
+          "panel": "full",
+          "blockY": 515.9,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 367,
+          "panel": "full",
+          "blockY": 478.1,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 367,
+          "panel": "full",
+          "blockY": 496.3,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 407,
+          "panel": "full",
+          "blockY": 255.1,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 407,
+          "panel": "full",
+          "blockY": 274.4,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 461,
+          "panel": "full",
+          "blockY": 97.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 461,
+          "panel": "full",
+          "blockY": 97.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 498,
+          "panel": "full",
+          "blockY": 559.8,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "hajmola",
+            "odonil"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 498,
+          "panel": "full",
+          "blockY": 571.8,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "hajmola",
+            "odonil"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "issuer": "DABUR",
+      "ref": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+      "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+      "cin": "L24230DL1975PLC007908",
+      "cinPages": [
+        1,
+        245,
+        516,
+        523
+      ],
+      "otherNamedCins": {},
+      "isin": "INE016A01026",
+      "isinPages": [
+        237
+      ],
+      "bseCode": "500096",
+      "bseName": "DABUR INDIA LTD.",
+      "bseLine": 43,
+      "activityEvidence": [
+        {
+          "pdfPage": 9,
+          "panel": "full",
+          "blockY": 417.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 9,
+          "panel": "full",
+          "blockY": 491.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 14,
+          "panel": "full",
+          "blockY": 666.0,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 15,
+          "panel": "full",
+          "blockY": 52.5,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "odonil",
+            "daburchyawanprash"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 15,
+          "panel": "full",
+          "blockY": 460.2,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [
+            "vatika",
+            "redpaste"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 29,
+          "panel": "full",
+          "blockY": 143.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 79,
+          "panel": "full",
+          "blockY": 202.1,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 92,
+          "panel": "full",
+          "blockY": 688.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 102,
+          "panel": "full",
+          "blockY": 625.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 124,
+          "panel": "full",
+          "blockY": 219.0,
+          "anchor": "turnover",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 130,
+          "panel": "full",
+          "blockY": 625.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 150,
+          "panel": "full",
+          "blockY": 52.5,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 155,
+          "panel": "full",
+          "blockY": 52.5,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "hajmola"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 156,
+          "panel": "full",
+          "blockY": 53.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 176,
+          "panel": "full",
+          "blockY": 696.3,
+          "anchor": "portfolio",
+          "categories": [
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 177,
+          "panel": "full",
+          "blockY": 53.9,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 185,
+          "panel": "full",
+          "blockY": 283.4,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "restaurants"
+          ],
+          "brandTerms": [
+            "redpaste"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 191,
+          "panel": "full",
+          "blockY": 509.2,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 192,
+          "panel": "full",
+          "blockY": 241.5,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "restaurants"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 193,
+          "panel": "full",
+          "blockY": 384.4,
+          "anchor": "portfolio",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "vatika",
+            "realfruit"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 195,
+          "panel": "full",
+          "blockY": 73.5,
+          "anchor": "portfolio",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 196,
+          "panel": "full",
+          "blockY": 650.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 254,
+          "panel": "full",
+          "blockY": 594.3,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "foods",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 254,
+          "panel": "full",
+          "blockY": 619.9,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "foods",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 272,
+          "panel": "full",
+          "blockY": 210.1,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 272,
+          "panel": "full",
+          "blockY": 210.1,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 272,
+          "panel": "full",
+          "blockY": 633.1,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 272,
+          "panel": "full",
+          "blockY": 633.1,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 272,
+          "panel": "full",
+          "blockY": 633.1,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 272,
+          "panel": "full",
+          "blockY": 606.7,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 272,
+          "panel": "full",
+          "blockY": 606.7,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [
+            "vatika"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 273,
+          "panel": "full",
+          "blockY": 110.8,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 273,
+          "panel": "full",
+          "blockY": 110.8,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 274,
+          "panel": "full",
+          "blockY": 285.2,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 276,
+          "panel": "full",
+          "blockY": 161.2,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 276,
+          "panel": "full",
+          "blockY": 362.7,
+          "anchor": "activity",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 377,
+          "panel": "full",
+          "blockY": 681.6,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 377,
+          "panel": "full",
+          "blockY": 703.1,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 436,
+          "panel": "full",
+          "blockY": 612.5,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 436,
+          "panel": "full",
+          "blockY": 636.5,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 465,
+          "panel": "full",
+          "blockY": 662.5,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 465,
+          "panel": "full",
+          "blockY": 684.0,
+          "anchor": "segment",
+          "categories": [
+            "care",
+            "foods",
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 524,
+          "panel": "full",
+          "blockY": 97.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 524,
+          "panel": "full",
+          "blockY": 97.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 563,
+          "panel": "full",
+          "blockY": 492.1,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "vatika",
+            "odonil"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 566,
+          "panel": "full",
+          "blockY": 465.0,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "hajmola",
+            "odonil",
+            "daburchyawanprash"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 566,
+          "panel": "full",
+          "blockY": 479.0,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "hajmola",
+            "odonil",
+            "daburchyawanprash"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "cin": "L24220MH1945PLC004598",
+      "cinPages": [
+        91,
+        140,
+        149,
+        150,
+        177,
+        179,
+        222,
+        223,
+        226,
+        272,
+        282
+      ],
+      "otherNamedCins": {},
+      "isin": "INE021A01026",
+      "isinPages": [
+        140
+      ],
+      "bseCode": "500820",
+      "bseName": "ASIAN PAINTS LTD.",
+      "bseLine": 257,
+      "activityEvidence": [
+        {
+          "pdfPage": 3,
+          "panel": "right",
+          "blockY": 514.3,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 15,
+          "panel": "left",
+          "blockY": 237.3,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 17,
+          "panel": "left",
+          "blockY": 537.3,
+          "anchor": "portfolio",
+          "categories": [
+            "retail",
+            "branded"
+          ],
+          "brandTerms": [
+            "royale",
+            "tractor"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 25,
+          "panel": "right",
+          "blockY": 99.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "tractor"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 74,
+          "panel": "right",
+          "blockY": 423.3,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "blockY": 311.0,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "blockY": 502.1,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "left",
+          "blockY": 114.7,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "left",
+          "blockY": 114.7,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "left",
+          "blockY": 256.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "left",
+          "blockY": 256.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "blockY": 599.7,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "blockY": 137.5,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "blockY": 207.4,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "blockY": 207.4,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 151,
+          "panel": "left",
+          "blockY": 560.7,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 168,
+          "panel": "left",
+          "blockY": 488.2,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 170,
+          "panel": "right",
+          "blockY": 390.4,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 180,
+          "panel": "left",
+          "blockY": 188.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 180,
+          "panel": "left",
+          "blockY": 188.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 216,
+          "panel": "left",
+          "blockY": 116.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 216,
+          "panel": "left",
+          "blockY": 116.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 216,
+          "panel": "left",
+          "blockY": 116.5,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 216,
+          "panel": "left",
+          "blockY": 116.5,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 226,
+          "panel": "right",
+          "blockY": 248.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 226,
+          "panel": "right",
+          "blockY": 248.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 237,
+          "panel": "left",
+          "blockY": 563.2,
+          "anchor": "segment",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 265,
+          "panel": "right",
+          "blockY": 646.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 265,
+          "panel": "right",
+          "blockY": 646.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 265,
+          "panel": "right",
+          "blockY": 646.4,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 265,
+          "panel": "right",
+          "blockY": 646.4,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 269,
+          "panel": "right",
+          "blockY": 665.9,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 269,
+          "panel": "right",
+          "blockY": 665.9,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "issuer": "ASIAN_PAINTS",
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "cin": "L24220MH1945PLC004598",
+      "cinPages": [
+        98,
+        147,
+        156,
+        157,
+        184,
+        186,
+        232,
+        233,
+        236,
+        283,
+        293
+      ],
+      "otherNamedCins": {},
+      "isin": "INE021A01026",
+      "isinPages": [
+        147
+      ],
+      "bseCode": "500820",
+      "bseName": "ASIAN PAINTS LTD.",
+      "bseLine": 257,
+      "activityEvidence": [
+        {
+          "pdfPage": 9,
+          "panel": "right",
+          "blockY": 553.7,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 21,
+          "panel": "right",
+          "blockY": 514.3,
+          "anchor": "activity",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 21,
+          "panel": "right",
+          "blockY": 514.3,
+          "anchor": "activity",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 27,
+          "panel": "left",
+          "blockY": 577.2,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 106,
+          "panel": "right",
+          "blockY": 152.1,
+          "anchor": "activity",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 110,
+          "panel": "left",
+          "blockY": 276.3,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "left",
+          "blockY": 436.9,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "left",
+          "blockY": 601.7,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 242.6,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 242.6,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 360.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 360.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 478.3,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 478.3,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 608.2,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 110,
+          "panel": "right",
+          "blockY": 608.2,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 158,
+          "panel": "left",
+          "blockY": 649.3,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "tractor"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 158,
+          "panel": "left",
+          "blockY": 151.5,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 158,
+          "panel": "left",
+          "blockY": 224.5,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 158,
+          "panel": "left",
+          "blockY": 232.9,
+          "anchor": "turnover",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 172,
+          "panel": "left",
+          "blockY": 576.2,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 178,
+          "panel": "left",
+          "blockY": 394.0,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 187,
+          "panel": "left",
+          "blockY": 204.7,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 187,
+          "panel": "left",
+          "blockY": 204.7,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 196,
+          "panel": "left",
+          "blockY": 507.2,
+          "anchor": "segment",
+          "categories": [],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 226,
+          "panel": "left",
+          "blockY": 386.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 226,
+          "panel": "left",
+          "blockY": 386.4,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 226,
+          "panel": "left",
+          "blockY": 386.4,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 226,
+          "panel": "left",
+          "blockY": 386.4,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 236,
+          "panel": "right",
+          "blockY": 254.2,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 236,
+          "panel": "right",
+          "blockY": 254.2,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 278,
+          "panel": "left",
+          "blockY": 140.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 278,
+          "panel": "left",
+          "blockY": 140.5,
+          "anchor": "activity",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 278,
+          "panel": "left",
+          "blockY": 140.5,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 278,
+          "panel": "left",
+          "blockY": 140.5,
+          "anchor": "segment",
+          "categories": [
+            "coatings"
+          ],
+          "brandTerms": [
+            "asianpaints"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "issuer": "NESTLE_INDIA",
+      "ref": "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestlé-India-AR-2024-25.pdf",
+      "sha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+      "cin": "L15202DL1959PLC003786",
+      "cinPages": [
+        195,
+        196,
+        201,
+        275,
+        277
+      ],
+      "otherNamedCins": {},
+      "isin": "INE239A01024",
+      "isinPages": [
+        188
+      ],
+      "bseCode": "500790",
+      "bseName": "NESTLE INDIA LTD.",
+      "bseLine": 255,
+      "activityEvidence": [
+        {
+          "pdfPage": 6,
+          "panel": "left",
+          "blockY": 54.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 6,
+          "panel": "left",
+          "blockY": 453.8,
+          "anchor": "portfolio",
+          "categories": [],
+          "brandTerms": [
+            "maggi"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 6,
+          "panel": "right",
+          "blockY": 224.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 17,
+          "panel": "right",
+          "blockY": 496.8,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "kitkat"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 18,
+          "panel": "right",
+          "blockY": 435.9,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "nescafe"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 22,
+          "panel": "right",
+          "blockY": 318.6,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 32,
+          "panel": "right",
+          "blockY": 447.5,
+          "anchor": "turnover",
+          "categories": [],
+          "brandTerms": [
+            "nescafe"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 40,
+          "panel": "full",
+          "blockY": 269.9,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 41,
+          "panel": "full",
+          "blockY": 53.8,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "maggi",
+            "nescafe",
+            "munch"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 46,
+          "panel": "full",
+          "blockY": 305.9,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 112,
+          "panel": "full",
+          "blockY": 121.1,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 112,
+          "panel": "full",
+          "blockY": 121.1,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 171,
+          "panel": "full",
+          "blockY": 478.8,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 171,
+          "panel": "full",
+          "blockY": 478.8,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 191,
+          "panel": "full",
+          "blockY": 543.8,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "maggi",
+            "nescafe",
+            "kitkat",
+            "munch"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 201,
+          "panel": "full",
+          "blockY": 668.0,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 202,
+          "panel": "full",
+          "blockY": 75.9,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 202,
+          "panel": "full",
+          "blockY": 75.9,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 261,
+          "panel": "full",
+          "blockY": 331.2,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 280,
+          "panel": "full",
+          "blockY": 234.6,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 281,
+          "panel": "full",
+          "blockY": 197.9,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "issuer": "NESTLE_INDIA",
+      "ref": "docs/NESTLE_INDIA/FY2025-26/ANNUAL_REPORT/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf",
+      "sha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+      "cin": "L15202DL1959PLC003786",
+      "cinPages": [
+        1,
+        190,
+        191,
+        195,
+        274,
+        277,
+        284,
+        296
+      ],
+      "otherNamedCins": {},
+      "isin": "INE239A01024",
+      "isinPages": [
+        183
+      ],
+      "bseCode": "500790",
+      "bseName": "NESTLE INDIA LTD.",
+      "bseLine": 255,
+      "activityEvidence": [
+        {
+          "pdfPage": 5,
+          "panel": "left",
+          "blockY": 416.5,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 7,
+          "panel": "right",
+          "blockY": 187.1,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 7,
+          "panel": "right",
+          "blockY": 530.8,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 8,
+          "panel": "left",
+          "blockY": 535.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 8,
+          "panel": "right",
+          "blockY": 105.5,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 28,
+          "panel": "left",
+          "blockY": 366.0,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 34,
+          "panel": "full",
+          "blockY": 137.8,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 40,
+          "panel": "full",
+          "blockY": 53.8,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 105,
+          "panel": "full",
+          "blockY": 528.6,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 105,
+          "panel": "full",
+          "blockY": 528.6,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 163,
+          "panel": "full",
+          "blockY": 115.4,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 163,
+          "panel": "full",
+          "blockY": 115.4,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 167,
+          "panel": "full",
+          "blockY": 142.8,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 196,
+          "panel": "full",
+          "blockY": 92.7,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 196,
+          "panel": "full",
+          "blockY": 157.1,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 196,
+          "panel": "full",
+          "blockY": 157.1,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 203,
+          "panel": "full",
+          "blockY": 373.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 255,
+          "panel": "full",
+          "blockY": 584.2,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "nescafe"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 258,
+          "panel": "full",
+          "blockY": 496.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "issuer": "BRITANNIA",
+      "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "cin": "L15412WB1918PLC002964",
+      "cinPages": [
+        53,
+        56,
+        57
+      ],
+      "otherNamedCins": {},
+      "isin": "INE216A01030",
+      "isinPages": [
+        52
+      ],
+      "bseCode": "500825",
+      "bseName": "BRITANNIA INDUSTRIES LTD.",
+      "bseLine": 258,
+      "activityEvidence": [
+        {
+          "pdfPage": 19,
+          "panel": "left",
+          "blockY": 383.5,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 19,
+          "panel": "left",
+          "blockY": 383.5,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 20,
+          "panel": "left",
+          "blockY": 229.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 33,
+          "panel": "right",
+          "blockY": 442.0,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 40,
+          "panel": "right",
+          "blockY": 296.8,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 40,
+          "panel": "right",
+          "blockY": 315.7,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 57,
+          "panel": "right",
+          "blockY": 114.9,
+          "anchor": "turnover",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 57,
+          "panel": "right",
+          "blockY": 193.5,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 57,
+          "panel": "right",
+          "blockY": 193.5,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 73,
+          "panel": "left",
+          "blockY": 118.7,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 73,
+          "panel": "left",
+          "blockY": 118.7,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 112,
+          "panel": "right",
+          "blockY": 259.1,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 112,
+          "panel": "right",
+          "blockY": 289.1,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 155,
+          "panel": "right",
+          "blockY": 481.2,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 155,
+          "panel": "right",
+          "blockY": 481.2,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "issuer": "BRITANNIA",
+      "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "cin": "L15412WB1918PLC002964",
+      "cinPages": [
+        55,
+        172
+      ],
+      "otherNamedCins": {},
+      "isin": "INE216A01030",
+      "isinPages": [
+        50
+      ],
+      "bseCode": "500825",
+      "bseName": "BRITANNIA INDUSTRIES LTD.",
+      "bseLine": 258,
+      "activityEvidence": [
+        {
+          "pdfPage": 17,
+          "panel": "left",
+          "blockY": 347.1,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 17,
+          "panel": "left",
+          "blockY": 347.1,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 20,
+          "panel": "right",
+          "blockY": 407.8,
+          "anchor": "portfolio",
+          "categories": [],
+          "brandTerms": [
+            "goodday",
+            "mariegold",
+            "nutrichoice",
+            "tiger",
+            "milkbikis"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 24,
+          "panel": "right",
+          "blockY": 483.7,
+          "anchor": "activity",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 24,
+          "panel": "right",
+          "blockY": 617.0,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 25,
+          "panel": "left",
+          "blockY": 285.2,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 25,
+          "panel": "left",
+          "blockY": 285.2,
+          "anchor": "activity",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 36,
+          "panel": "left",
+          "blockY": 57.2,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 36,
+          "panel": "left",
+          "blockY": 279.2,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 39,
+          "panel": "left",
+          "blockY": 586.2,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 52,
+          "panel": "right",
+          "blockY": 255.2,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 52,
+          "panel": "right",
+          "blockY": 285.2,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 52,
+          "panel": "right",
+          "blockY": 315.2,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 56,
+          "panel": "left",
+          "blockY": 102.0,
+          "anchor": "turnover",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 56,
+          "panel": "left",
+          "blockY": 171.0,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 56,
+          "panel": "left",
+          "blockY": 171.0,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 58,
+          "panel": "right",
+          "blockY": 101.5,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 70,
+          "panel": "right",
+          "blockY": 211.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 70,
+          "panel": "right",
+          "blockY": 235.8,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 112,
+          "panel": "right",
+          "blockY": 112.7,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 156,
+          "panel": "right",
+          "blockY": 125.9,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 156,
+          "panel": "right",
+          "blockY": 125.9,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "issuer": "MARICO",
+      "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+      "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+      "cin": "L15140MH1988PLC049208",
+      "cinPages": [
+        112,
+        161
+      ],
+      "otherNamedCins": {},
+      "isin": "INE196A01026",
+      "isinPages": [
+        157
+      ],
+      "bseCode": "531642",
+      "bseName": "MARICO LTD.",
+      "bseLine": 1930,
+      "activityEvidence": [
+        {
+          "pdfPage": 7,
+          "panel": "left",
+          "blockY": 577.1,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute",
+            "saffola",
+            "livon",
+            "setwet"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 9,
+          "panel": "left",
+          "blockY": 464.5,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 9,
+          "panel": "right",
+          "blockY": 291.1,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 9,
+          "panel": "right",
+          "blockY": 419.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 22,
+          "panel": "right",
+          "blockY": 372.4,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 29,
+          "panel": "right",
+          "blockY": 139.9,
+          "anchor": "portfolio",
+          "categories": [
+            "restaurants"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "left",
+          "blockY": 168.6,
+          "anchor": "portfolio",
+          "categories": [
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 39,
+          "panel": "right",
+          "blockY": 173.6,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute",
+            "livon"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 41,
+          "panel": "left",
+          "blockY": 678.8,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "saffola"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 41,
+          "panel": "left",
+          "blockY": 246.2,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "saffola"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 43,
+          "panel": "left",
+          "blockY": 375.5,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 57,
+          "panel": "right",
+          "blockY": 150.0,
+          "anchor": "portfolio",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 112,
+          "panel": "left",
+          "blockY": 724.7,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 112,
+          "panel": "right",
+          "blockY": 105.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 112,
+          "panel": "right",
+          "blockY": 105.2,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 121,
+          "panel": "right",
+          "blockY": 292.6,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 121,
+          "panel": "right",
+          "blockY": 604.6,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 121,
+          "panel": "right",
+          "blockY": 610.6,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 174,
+          "panel": "left",
+          "blockY": 151.2,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute",
+            "saffola",
+            "livon",
+            "setwet"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 200,
+          "panel": "right",
+          "blockY": 432.8,
+          "anchor": "segment",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 200,
+          "panel": "right",
+          "blockY": 432.8,
+          "anchor": "segment",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 219,
+          "panel": "left",
+          "blockY": 151.2,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute",
+            "saffola",
+            "livon",
+            "setwet"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "standalone"
+          ]
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "issuer": "MARICO",
+      "ref": "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf",
+      "sha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+      "cin": "L15140MH1988PLC049208",
+      "cinPages": [
+        101,
+        127,
+        179
+      ],
+      "otherNamedCins": {},
+      "isin": "INE196A01026",
+      "isinPages": [
+        175
+      ],
+      "bseCode": "531642",
+      "bseName": "MARICO LTD.",
+      "bseLine": 1930,
+      "activityEvidence": [
+        {
+          "pdfPage": 2,
+          "panel": "left",
+          "blockY": 536.2,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 6,
+          "panel": "right",
+          "blockY": 167.0,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods",
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute",
+            "saffola",
+            "livon",
+            "setwet"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 12,
+          "panel": "right",
+          "blockY": 268.4,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 12,
+          "panel": "right",
+          "blockY": 408.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 13,
+          "panel": "left",
+          "blockY": 612.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 14,
+          "panel": "left",
+          "blockY": 358.9,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 14,
+          "panel": "right",
+          "blockY": 182.3,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [
+            "saffola"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 15,
+          "panel": "left",
+          "blockY": 570.9,
+          "anchor": "turnover",
+          "categories": [
+            "care"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 16,
+          "panel": "right",
+          "blockY": 412.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 23,
+          "panel": "left",
+          "blockY": 654.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 31,
+          "panel": "left",
+          "blockY": 83.3,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 38,
+          "panel": "right",
+          "blockY": 269.2,
+          "anchor": "activity",
+          "categories": [
+            "restaurants"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 44,
+          "panel": "right",
+          "blockY": 250.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 63,
+          "panel": "right",
+          "blockY": 142.4,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 127,
+          "panel": "right",
+          "blockY": 143.8,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 127,
+          "panel": "right",
+          "blockY": 213.5,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 127,
+          "panel": "right",
+          "blockY": 213.5,
+          "anchor": "turnover",
+          "categories": [
+            "care",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 136,
+          "panel": "left",
+          "blockY": 371.9,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 136,
+          "panel": "left",
+          "blockY": 377.9,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 181,
+          "panel": "left",
+          "blockY": 82.8,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 193,
+          "panel": "left",
+          "blockY": 142.7,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute",
+            "saffola",
+            "livon",
+            "setwet"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 219,
+          "panel": "left",
+          "blockY": 287.3,
+          "anchor": "segment",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 219,
+          "panel": "left",
+          "blockY": 287.3,
+          "anchor": "segment",
+          "categories": [
+            "goods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 238,
+          "panel": "left",
+          "blockY": 142.7,
+          "anchor": "portfolio",
+          "categories": [
+            "care",
+            "goods",
+            "branded"
+          ],
+          "brandTerms": [
+            "parachute",
+            "saffola",
+            "livon",
+            "setwet"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": [
+            "standalone"
+          ]
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "issuer": "AVENUE_SUPERMARTS",
+      "ref": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+      "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+      "cin": "L51900MH2000PLC126473",
+      "cinPages": [
+        85,
+        88,
+        143,
+        201
+      ],
+      "otherNamedCins": {},
+      "isin": "INE192R01011",
+      "isinPages": [
+        81,
+        82
+      ],
+      "bseCode": "540376",
+      "bseName": "Avenue Supermarts Limited",
+      "bseLine": 3068,
+      "activityEvidence": [
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "blockY": 106.2,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "blockY": 106.2,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "blockY": 476.8,
+          "anchor": "activity",
+          "categories": [
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "blockY": 576.2,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "blockY": 576.2,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 88,
+          "panel": "full",
+          "blockY": 526.8,
+          "anchor": "turnover",
+          "categories": [
+            "goods",
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 120,
+          "panel": "full",
+          "blockY": 266.7,
+          "anchor": "turnover",
+          "categories": [
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 121,
+          "panel": "full",
+          "blockY": 541.7,
+          "anchor": "activity",
+          "categories": [
+            "retail"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 143,
+          "panel": "full",
+          "blockY": 151.2,
+          "anchor": "activity",
+          "categories": [
+            "retail"
+          ],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 143,
+          "panel": "full",
+          "blockY": 151.2,
+          "anchor": "activity",
+          "categories": [
+            "retail"
+          ],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 201,
+          "panel": "full",
+          "blockY": 151.2,
+          "anchor": "activity",
+          "categories": [
+            "retail"
+          ],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 201,
+          "panel": "full",
+          "blockY": 151.2,
+          "anchor": "activity",
+          "categories": [
+            "retail"
+          ],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 253,
+          "panel": "full",
+          "blockY": 236.7,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 261,
+          "panel": "full",
+          "blockY": 396.7,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 261,
+          "panel": "full",
+          "blockY": 396.7,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "dmart"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        }
+      ]
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "issuer": "JUBILANT_FOODWORKS",
+      "ref": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+      "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+      "cin": "L74899UP1995PLC043677",
+      "cinPages": [
+        47,
+        48
+      ],
+      "otherNamedCins": {},
+      "isin": "INE797F01020",
+      "isinPages": [
+        46
+      ],
+      "bseCode": "533155",
+      "bseName": "JUBILANT FOODWORKS LTD",
+      "bseLine": 2476,
+      "activityEvidence": [
+        {
+          "pdfPage": 3,
+          "panel": "right",
+          "blockY": 110.5,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos",
+            "dunkin",
+            "popeyes"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 4,
+          "panel": "right",
+          "blockY": 487.7,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 5,
+          "panel": "right",
+          "blockY": 148.6,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 18,
+          "panel": "left",
+          "blockY": 283.5,
+          "anchor": "activity",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [
+            "dominos",
+            "popeyes"
+          ],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 22,
+          "panel": "right",
+          "blockY": 669.2,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 23,
+          "panel": "left",
+          "blockY": 60.7,
+          "anchor": "portfolio",
+          "categories": [
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 23,
+          "panel": "right",
+          "blockY": 60.7,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos",
+            "dunkin",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 23,
+          "panel": "right",
+          "blockY": 428.9,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 24,
+          "panel": "left",
+          "blockY": 372.3,
+          "anchor": "portfolio",
+          "categories": [
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos",
+            "dunkin",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 24,
+          "panel": "left",
+          "blockY": 372.3,
+          "anchor": "portfolio",
+          "categories": [
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos",
+            "dunkin",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 32,
+          "panel": "left",
+          "blockY": 152.6,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "dominos",
+            "dunkin",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 42,
+          "panel": "left",
+          "blockY": 526.2,
+          "anchor": "activity",
+          "categories": [],
+          "brandTerms": [
+            "dominos",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 48,
+          "panel": "right",
+          "blockY": 728.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods",
+            "restaurants"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 48,
+          "panel": "right",
+          "blockY": 728.3,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated",
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 57,
+          "panel": "right",
+          "blockY": 729.9,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 62,
+          "panel": "left",
+          "blockY": 638.8,
+          "anchor": "turnover",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": true,
+          "panelSignals": []
+        },
+        {
+          "pdfPage": 78,
+          "panel": "right",
+          "blockY": 96.1,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos",
+            "dunkin",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 106,
+          "panel": "left",
+          "blockY": 330.7,
+          "anchor": "portfolio",
+          "categories": [
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "consolidated"
+          ]
+        },
+        {
+          "pdfPage": 121,
+          "panel": "left",
+          "blockY": 96.2,
+          "anchor": "portfolio",
+          "categories": [
+            "foods",
+            "restaurants",
+            "branded"
+          ],
+          "brandTerms": [
+            "dominos",
+            "dunkin",
+            "popeyes"
+          ],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        },
+        {
+          "pdfPage": 143,
+          "panel": "left",
+          "blockY": 318.2,
+          "anchor": "segment",
+          "categories": [
+            "foods"
+          ],
+          "brandTerms": [],
+          "legalNameNearby": false,
+          "panelSignals": [
+            "standalone"
+          ]
+        }
+      ]
+    }
+  ],
+  "gateCounted": false,
+  "classification": "LEADS_ONLY"
+}
