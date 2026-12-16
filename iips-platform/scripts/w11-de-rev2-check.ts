@@ -14,9 +14,9 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import {
+  archivedRevision1Gate,
   e06Revision2,
   e06Shortfalls,
-  GATE_ARTIFACT,
   GATE_REVISION_2_ARTIFACT,
   OBSERVATION_FLOORS,
   REVISION_2_WAIVED_FAMILY,
@@ -43,7 +43,8 @@ const observedFamilies = new Set<string>();
 for (const record of records) {
   for (const entry of record.notApplicableObservations ?? []) notApplicable.push(entry);
   for (const entry of record.missingObservations ?? []) missing.push({ ...entry, record: record.workItem });
-  const model = String(record.perimeter?.businessModel ?? '').split(' ')[0];
+  /* Prefer the explicitly emitted model; fall back to the perimeter prose for older artifacts. */
+  const model = String(record.businessModel ?? String(record.perimeter?.businessModel ?? '').split(' ')[0]);
   if (model) models.add(model);
   const period = record.document?.publishedAt;
   if (typeof period === 'string') years.add(period.slice(0, 4));
@@ -69,8 +70,9 @@ for (const field of observedFamilies) {
 const missingFamilies = HOSPITALITY_BAND_FAMILIES.filter((family) => !populated.has(family));
 
 const floor = OBSERVATION_FLOORS.find((candidate) => candidate.engineId === 'sector.hospitality')!;
-const rev1 = JSON.parse(readFileSync(resolve(REPO, GATE_ARTIFACT), 'utf8')) as any;
+const rev1 = archivedRevision1Gate();
 const rev2 = JSON.parse(readFileSync(resolve(REPO, GATE_REVISION_2_ARTIFACT), 'utf8')) as any;
+const sortedModels = [...models].sort();
 
 const observations = {
   engineId: 'sector.hospitality',
@@ -80,7 +82,7 @@ const observations = {
   fiscalYears: years.size,
   bandFamiliesExercised: populated.size,
   missingBandFamilies: missingFamilies,
-  businessModels: [...models],
+  businessModels: sortedModels,
   notApplicableObservations: notApplicable,
   missingObservations: missing,
   gopMarginObservedCount: 0,
@@ -91,7 +93,7 @@ const observations = {
 
 console.log('=== E-06 dry-run against the sealed set ===');
 console.log('  observations          :', records.length);
-console.log('  business models       :', [...models].join(', '));
+console.log('  business models       :', sortedModels.join(', '));
 console.log('  band families         :', `${populated.size}/8`, '| missing:', missingFamilies.join(', ') || 'none');
 console.log('  genuine NOT_APPLICABLE:', notApplicable.filter((entry) => entry?.genuine === true).length);
 console.log('  gopMargin MISSING     :', missing.filter((entry) => entry.field === 'gopMargin').length, 'of', records.length);
@@ -118,8 +120,21 @@ show('result', rev2Shortfalls);
 console.log('\n=== waiver discipline checks ===');
 const bandOnlyDifference =
   rev1Shortfalls.filter((item) => !/band families exercised; floor/.test(item)).join('|') === rev2Shortfalls.join('|');
-console.log('  Rev-2 differs from Rev-1 ONLY on the band-family criterion:', bandOnlyDifference);
-console.log('  waived family is the declared one                          :', REVISION_2_WAIVED_FAMILY === rev2.scope?.waivedBandFamily);
-console.log('  Revision-2 cites Revision 1 as its parent                  :', rev2.supersedes?.digest === rev1.digest);
-console.log('  dataset digest empty, so the freeze floor still bites      :', rev2Shortfalls.some((item) => /no dataset digest/.test(item)));
+const disciplineChecks: ReadonlyArray<readonly [string, boolean]> = [
+  ['Rev-2 differs from Rev-1 ONLY on the band-family criterion', bandOnlyDifference],
+  ['waiver applied cleanly without problems                   ', waived && waiverProblems.length === 0],
+  ['waived family is the declared one                         ', REVISION_2_WAIVED_FAMILY === rev2.scope?.waivedBandFamily],
+  [
+    'Revision-2 cites Revision 1 as its parent                 ',
+    rev2.supersedes?.digest === rev1.digest && rev2.supersedes?.revision === rev1.revision,
+  ],
+  ['dataset digest empty, so the freeze floor still bites     ', rev2Shortfalls.some((item) => /no dataset digest/.test(item))],
+];
+for (const [label, ok] of disciplineChecks) {
+  console.log(`  ${label}: ${ok}`);
+}
+if (disciplineChecks.some(([, ok]) => !ok)) {
+  console.error('\nFAIL — one or more waiver discipline checks failed.');
+  process.exit(1);
+}
 console.log('\nE-06 remains NOT ENTERED. verification-state.json untouched.');

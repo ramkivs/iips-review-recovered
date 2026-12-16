@@ -27,7 +27,7 @@
     "enteredBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
     "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
     "parentGateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
-    "parentGateRevision": 3,
+    "parentGateRevision": 1,
     "waiverArtifact": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
     "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
     "waiverRevision": 2
@@ -392,5 +392,5 @@
   ],
   "stateStatus": "ENTERED — sector.hospitality and sector.consumer (E-06) frozen and returned; sector.healthcare unchanged",
   "updatedAt": "2026-12-16",
-  "updatedBy": "Principal / Program Authority (Ramki) — hospitality adjudication pass (HM-R2 closed, candidate 22ddf9a8, NOT VERIFIED record)"
+  "updatedBy": "Principal / Program Authority (Ramki) — hospitality adjudication pass (HM-R2 closed, candidate 22ddf9a8, NOT VERIFIED record); Tier A1 parentGateRevision 3 -> 1"
 }
