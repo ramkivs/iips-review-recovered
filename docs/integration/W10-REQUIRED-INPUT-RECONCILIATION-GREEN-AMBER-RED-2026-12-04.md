@@ -121,7 +121,7 @@ The programme distinguishes four different things, and the colours below keep th
 | `sector.materials` | `IES-020` | 10 | 2 | 6 | 2 | 2 |
 | **Total** | | **116** | **67** | **37** | **12** | **12** |
 
-Three engines have no structural blocker: **`sector.banking`** (8/8), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking is all GREEN; healthcare and industrials are GREEN or AMBER.
+Seven engines have no structural blocker: **`sector.banking`** (8/8), **`sector.insurance`** (6/6), **`sector.capital-markets`** (5/5), **`sector.utilities`** (8/8), **`sector.energy`** (10/10), **`sector.healthcare`** (5/5, after `HC-007`/`HC-012`) and **`sector.industrials`** (14/14). Banking and insurance are all GREEN; the other five are GREEN or AMBER.
 
 ---
 
@@ -178,16 +178,6 @@ its closing sentence claimed *"No blocked row is blocked for want of a method."*
 rows listed above had since been released, and **six of the twelve remaining rows are Batch 6 `REJECT`s —
 exactly the methodology question the sentence denied.** The partition above is the corrected one, and the
 sentence that contradicted its own table has been removed rather than restated.
-
-**Correction recorded 2026-12-04 (`W11-DA-B5`).** As first published this table said `9` / `11` and put consumer `roic` under `PA-PH-A-06` while leaving `MM-004` and `MM-008` in the no-method group. `PA-PH-A-06 §12.1(4)` states its own scope: *"this ruling addresses the four Batch 5 `HOLD` inputs — `020`, `023`, `060`, `062`"*, so `060`/`062` are approved-and-unimplemented, and consumer `roic` (`034`) is outside it. The partition above is the corrected one; the colour counts (`58/29/29`) are unaffected.
-
---- | ---: | :--- |
-| **Method approved in Phase A, implementation not granted** (`G-3` territory) | 12 | `IM-007` (A-07), ~~`CM-001` (A-08)~~ **done W11-DS**, `TL-002` (A-12), `TL-006` (A-04), energy `roce`/`evEbitda` (A-06), energy/consumer `fcfYield` (A-03), consumer `peRatio` + utilities `peRatio` (A-05), `MM-004` (A-06), `MM-008` (A-06) |
-| **Batch 4 Part A approved, implementation unauthorised** | 3 | `TL-005` (051), `AU-002` (055), `MM-002` (059) |
-| **Batch 6 `REJECT` — replacement/removal not yet enacted** | 6 | hospitality `demandQualityMix` (016), consumer `brandLoyalty` (030), `usageGrowth` (049), `TL-007` (053), `AU-007` (057), `MM-007` (061) |
-| **Total** | **21** | |
-
-The Batch 5 `HOLD` bucket is empty: `W11-DB` implemented all eight rows. The remaining 21 blocked rows are `12 + 3 + 6`: twelve carry an approved method whose implementation has not been granted (an authority question), three carry a Batch 4 Part A approval that was never implemented, and six carry a Batch 6 `REJECT` whose replacement or removal has not been enacted (a methodology question). No blocked row is blocked for want of a method.
 
 **Correction recorded 2026-12-04 (`W11-DA-B5`).** As first published this table said `9` / `11` and put consumer `roic` under `PA-PH-A-06` while leaving `MM-004` and `MM-008` in the no-method group. `PA-PH-A-06 §12.1(4)` states its own scope: *"this ruling addresses the four Batch 5 `HOLD` inputs — `020`, `023`, `060`, `062`"*, so `060`/`062` are approved-and-unimplemented, and consumer `roic` (`034`) is outside it. The partition above is the corrected one; the colour counts (`58/29/29`) are unaffected.
 
