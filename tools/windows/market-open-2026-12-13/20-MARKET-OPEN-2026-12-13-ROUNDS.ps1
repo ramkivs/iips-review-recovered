@@ -31,8 +31,8 @@
 
   THE CUMULATIVE SPEND GUARD
     The real risk with rounds is silent overrun: each round looks affordable, the total does not.
-    -MaxTotalTokens is a HARD CEILING on the SUM across rounds, not a per-round limit. It is checked
-    after every round against ACTUAL dispatches, and the run stops the moment it is exceeded.
+    -MaxTotalTokens is checked before and after each round, but is NOT an in-flight hard cap.
+    The first round has no cost estimate and can exceed the configured value before it stops.
 
   WHAT IT DOES NOT DO
     - no retry inside a round, no refresh, no batching; the W-29 boundary is untouched;
@@ -45,6 +45,7 @@
         w13-report-<rev>-<readId>.json   THE durable artifact (feed this to replay)
         w20-measurement-<readId>.json    counters + spend accounting
         w20-gate-<readId>.json           the gate evaluation
+        w20-target-diagnostic-<readId>.json   sanitized target summary (best-effort)
       best-report.json                 the report from the most-covered round
       w20-final-<thetaM>.json          gate re-evaluated over best-report (free)
       RUN-NOTE.md                      the note to complete and file
@@ -63,8 +64,7 @@ param(
   # -MaxTotalTokens, so the round count needs only a sanity upper bound.
   [ValidateRange(1, 50)][int]$Rounds = 3,
   [ValidateRange(30, 600)][int]$WaitSeconds = 120,
-  # HARD CEILING on the SUM of quote dispatches across all rounds.
-  # HARD CEILING on ACTUAL dispatches summed across rounds, enforced before AND after each round.
+  # Cumulative dispatch budget checked before and after rounds, NOT an in-flight hard cap.
   [ValidateRange(1, 20000)][int]$MaxTotalTokens = 150,
   # Omit to keep theta-M UNESTABLISHED (honest, and free to change later via replay).
   [string]$ThetaM = '',
@@ -137,7 +137,7 @@ function Format-UntrackedNote {
 Write-Host ''
 Write-Host '====================================================================='
 Write-Host ' MARKET-OPEN 2026-12-13 - MULTI-ROUND WARMING READ'
-Write-Host (" *** SPENDS: up to {0} quote dispatches IN TOTAL across {1} rounds ***" -f $MaxTotalTokens, $Rounds)
+Write-Host (" *** SPENDS: target budget {0} quote dispatches across {1} rounds; can exceed during a round ***" -f $MaxTotalTokens, $Rounds)
 Write-Host '====================================================================='
 
 # `$frontend` must exist before Gate -1 probes the resolver, which runs in the frontend tree.
@@ -344,7 +344,7 @@ if (-not (Test-Path $pkgDir)) { New-Item -ItemType Directory -Path $pkgDir -Forc
 # ---------------------------------------------------------------------------------------------
 Write-Host ''
 Write-Host (" Plan:      {0} rounds, {1}s apart (inside the 900s cache window)" -f $Rounds, $WaitSeconds)
-Write-Host (" Ceiling:   {0} quote dispatches TOTAL (not per round)" -f $MaxTotalTokens)
+Write-Host (" Budget:    {0} quote dispatches total; NOT an in-flight hard cap" -f $MaxTotalTokens)
 Write-Host (" Portfolio: {0}" -f $(if ($PortfolioId -eq '') { '<server default>' } else { $PortfolioId }))
 Write-Host (" theta-M:   {0}" -f $(if ($ThetaM -eq '') { 'UNESTABLISHED (apply later for free via replay)' } else { $ThetaM }))
 Write-Host ''
@@ -409,7 +409,7 @@ for ($round = 1; $round -le $Rounds; $round++) {
   $roundDir = Join-Path $pkgDir "round-$round"
   if (-not (Test-Path $roundDir)) { New-Item -ItemType Directory -Path $roundDir -Force | Out-Null }
 
-  $runArgs = @('tsx', $runner, 'run', '--out', $roundDir)
+  $runArgs = @('tsx', $runner, 'run', '--out', $roundDir, '--round', [string]$round)
   if ($PortfolioId -ne '') { $runArgs += @('--portfolio', $PortfolioId) }
   if ($ThetaM -ne '') { $runArgs += @('--thetaM', $ThetaM) }
 
@@ -619,7 +619,7 @@ $note = New-Object System.Collections.ArrayList
 [void]$note.Add("Rounds planned:       $Rounds")
 [void]$note.Add("Rounds run:           $roundsRun")
 [void]$note.Add("Stop reason:          $(if ($stopReason -eq '') { 'completed all planned rounds' } else { $stopReason })")
-[void]$note.Add("Cumulative ceiling:   $MaxTotalTokens dispatches")
+[void]$note.Add("Cumulative budget:    $MaxTotalTokens dispatches (not an in-flight cap)")
 [void]$note.Add("Vendor tokens before: $(if ($VendorTokensBefore -eq '') { 'UNKNOWN (not readable by this system)' } else { $VendorTokensBefore })")
 [void]$note.Add("Vendor reset (UTC):   $(if ($VendorResetUtc -eq '') { 'UNKNOWN' } else { $VendorResetUtc })")
 [void]$note.Add("Cumulative ACTUAL:    $cumulativeDispatches dispatches")
