@@ -85,6 +85,40 @@ describe('readErrorReasonLabel — exact IPD grammar, allowlisted tokens', () =>
     expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', `${base} Wait: CLOCK_NO_PROGRESS`)).toBeNull();
     expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', `${base} Wait: CLOCK_NO_PROGRESS..`)).toBeNull();
   });
+
+  it('rejects a wait reason on any observation other than FUTURE_OBSERVATION (impossible combination)', () => {
+    // Merged IPD appends `Wait:` only to FUTURE_OBSERVATION messages — the bounded wait
+    // runs exclusively for a future trade time. Any other pair is not the grammar.
+    expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', grammar('OUTSIDE_SESSION', 'WAIT_FAILED'))).toBeNull();
+    expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', grammar('CLOSED_SESSION_DAY', 'CLOCK_NO_PROGRESS'))).toBeNull();
+    expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', grammar('INVALID_DAILY_CLOSE', 'FUTURE_LEAD_EXCEEDS_LIMIT'))).toBeNull();
+    expect(
+      readErrorDisplayText({ code: 'STALE_DATA_SUPPRESSED', message: grammar('OUTSIDE_SESSION', 'WAIT_FAILED') }),
+    ).toBe('STALE_DATA_SUPPRESSED');
+    // The real combination stays recognized.
+    expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', grammar('FUTURE_OBSERVATION', 'WAIT_FAILED'))).toBe(
+      'trade time was ahead of the receipt clock; wait: bounded wait failed',
+    );
+  });
+
+  it('never resolves a label through inherited Object.prototype keys', () => {
+    const proto = Object.prototype as unknown as Record<string, string>;
+    proto.EVIL_OBSERVATION = 'inherited observation label';
+    proto.EVIL_WAIT = 'inherited wait label';
+    try {
+      expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', grammar('EVIL_OBSERVATION'))).toBeNull();
+      expect(readErrorReasonLabel('STALE_DATA_SUPPRESSED', grammar('FUTURE_OBSERVATION', 'EVIL_WAIT'))).toBeNull();
+      expect(
+        readErrorDisplayText({ code: 'STALE_DATA_SUPPRESSED', message: grammar('EVIL_OBSERVATION') }),
+      ).toBe('STALE_DATA_SUPPRESSED');
+      expect(
+        readErrorDisplayText({ code: 'STALE_DATA_SUPPRESSED', message: grammar('FUTURE_OBSERVATION', 'EVIL_WAIT') }),
+      ).toBe('STALE_DATA_SUPPRESSED');
+    } finally {
+      delete proto.EVIL_OBSERVATION;
+      delete proto.EVIL_WAIT;
+    }
+  });
 });
 
 describe('readErrorDisplayText — code only, or code plus the safe label', () => {

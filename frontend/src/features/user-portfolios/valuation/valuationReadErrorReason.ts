@@ -28,28 +28,33 @@
 /** Longest message this projection will even look at (the grammar is ~110 chars). */
 const MAX_MESSAGE_LENGTH = 400;
 
-/** IPD observation reasons for `INVALID_OBSERVATION`, mapped to fixed labels. */
-const OBSERVATION_LABELS: Readonly<Record<string, string>> = {
-  FUTURE_OBSERVATION: 'trade time was ahead of the receipt clock',
-  CLOSED_SESSION_DAY: 'market was closed on the observation day',
-  OUTSIDE_SESSION: 'quote was outside the trading session',
-  INVALID_INSTANT: 'observation instant was invalid',
-  INVALID_CONTEXT: 'observation context was invalid',
-  INVALID_DAILY_CLOSE: 'daily close was not complete',
-};
+/** Null-prototype dictionaries: a key added to `Object.prototype` can never satisfy a
+ *  lookup, so an unlisted token cannot resolve to an inherited "label". */
+const OBSERVATION_LABELS: Readonly<Record<string, string>> = Object.freeze(
+  Object.assign(Object.create(null) as Record<string, string>, {
+    FUTURE_OBSERVATION: 'trade time was ahead of the receipt clock',
+    CLOSED_SESSION_DAY: 'market was closed on the observation day',
+    OUTSIDE_SESSION: 'quote was outside the trading session',
+    INVALID_INSTANT: 'observation instant was invalid',
+    INVALID_CONTEXT: 'observation context was invalid',
+    INVALID_DAILY_CLOSE: 'daily close was not complete',
+  }),
+);
 
-/** IPD bounded-wait failure reasons, mapped to fixed labels. */
-const WAIT_LABELS: Readonly<Record<string, string>> = {
-  FUTURE_LEAD_EXCEEDS_LIMIT: 'future lead exceeded the bounded wait',
-  CLOCK_INVALID: 'clock read was invalid during the wait',
-  CLOCK_REGRESSED: 'clock regressed during the wait',
-  CLOCK_DISAGREEMENT: 'wall and monotonic clocks disagreed',
-  WAIT_LIMIT_EXCEEDED: 'bounded wait limit was exceeded',
-  CLOCK_NO_PROGRESS: 'clock made no progress during the wait',
-  WAIT_ATTEMPT_LIMIT: 'wait attempt limit was reached',
-  WAIT_FAILED: 'bounded wait failed',
-  INVALID_INPUT: 'wait input was invalid',
-};
+/** IPD bounded-wait failure reasons, mapped to fixed labels (null-prototype as above). */
+const WAIT_LABELS: Readonly<Record<string, string>> = Object.freeze(
+  Object.assign(Object.create(null) as Record<string, string>, {
+    FUTURE_LEAD_EXCEEDS_LIMIT: 'future lead exceeded the bounded wait',
+    CLOCK_INVALID: 'clock read was invalid during the wait',
+    CLOCK_REGRESSED: 'clock regressed during the wait',
+    CLOCK_DISAGREEMENT: 'wall and monotonic clocks disagreed',
+    WAIT_LIMIT_EXCEEDED: 'bounded wait limit was exceeded',
+    CLOCK_NO_PROGRESS: 'clock made no progress during the wait',
+    WAIT_ATTEMPT_LIMIT: 'wait attempt limit was reached',
+    WAIT_FAILED: 'bounded wait failed',
+    INVALID_INPUT: 'wait input was invalid',
+  }),
+);
 
 /** The exact IPD grammar; no substring matching on arbitrary vendor text. */
 const IPD_MESSAGE_GRAMMAR =
@@ -78,10 +83,15 @@ export function readErrorReasonLabel(code: string, message: unknown): string | n
   if (observation === undefined) return null;
   const waitToken = match[2];
   if (waitToken === undefined) return observation;
+  // IPD appends a `Wait:` suffix ONLY to FUTURE_OBSERVATION messages (the bounded wait
+  // is attempted exclusively for a future trade time). Any other observation+wait pair
+  // is not the merged grammar — impossible combination, code alone.
+  if (observationToken !== 'FUTURE_OBSERVATION') return null;
   // A wait token was supplied but is not on the allowlist: the message as a whole is
   // unrecognized, so nothing beyond the code may be shown.
   const wait = WAIT_LABELS[waitToken];
-  return wait === undefined ? null : `${observation}; wait: ${wait}`;
+  if (wait === undefined) return null;
+  return `${observation}; wait: ${wait}`;
 }
 
 /**
