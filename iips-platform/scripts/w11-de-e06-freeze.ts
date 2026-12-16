@@ -153,7 +153,7 @@ state.e06Entry = {
   waiverDigest: waiver.digest,
   waiverRevision: waiver.revision,
   parentGateDigest: archivedRev1.digest,
-  parentGateRevision: rev1.revision,
+  parentGateRevision: archivedRev1.revision,
   enteredAt: FROZEN_AT,
   enteredBy: FROZEN_BY,
 };
