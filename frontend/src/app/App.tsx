@@ -9,6 +9,7 @@ import { BrokerHoldingsPreview } from '../features/broker-holdings/BrokerHolding
 import { PersonalPortfolio } from '../features/personal-portfolio/PersonalPortfolio';
 import { UserPortfolioList } from '../features/user-portfolios/UserPortfolioList';
 import { UserPortfolioDetail } from '../features/user-portfolios/UserPortfolioDetail';
+import { PortfolioValuationResultPage } from '../features/user-portfolios/valuation/PortfolioValuationResultPage';
 import { BrokerImportSurface } from '../features/portfolio-import/BrokerImportSurface';
 import { CompanyIntelligence } from '../features/company/CompanyIntelligence';
 import { CrossSectorIntelligence } from '../features/cross-sector/CrossSectorIntelligence';
@@ -61,6 +62,10 @@ export function App() {
             portfolio editor. Distinct from the certified read-only user-portfolios views. */}
         <Route path="/personal-portfolio" element={<PersonalPortfolio />} />
         <Route path="/user-portfolios/import" element={<BrokerImportSurface initialModalOpen={false} />} />
+        {/* Valuation result page: reached only via the detail surface's explicit valuation
+            action (one-shot in-memory handoff). A direct visit finds no held result and
+            renders its unavailable state — it never runs a valuation to fill itself. */}
+        <Route path="/user-portfolios/:portfolioId/valuation" element={<PortfolioValuationResultPage />} />
         <Route path="/user-portfolios/:portfolioId" element={<UserPortfolioDetail />} />
         <Route path="/watchlists" element={<Watchlists />} />
         <Route path={ROUTES.dhanInstrumentSearch} element={<DhanInstrumentSearch />} />
