@@ -11,7 +11,7 @@
  *   - `manifest.inputs` survives VERBATIM — audit metadata that must not be rewritten or dropped;
  *   - unresolved markers REFUSE by default and are resolved only by `recoverInterruptedPublication` on opt-in;
  *   - a failed post-publication verification restores the prior dataset through the same writer;
- *   - the identity directory and the portfolio store are refused by structure and never opened.
+ *   - the identity directory and the configured protected-store directory are refused before any read or write.
  *
  * Every "nothing was written" claim is asserted against an independent fingerprint of the destination tree, not
  * against the command's own report.
@@ -19,7 +19,7 @@
  * PLATFORM. These tests exercise the command's logic and on-disk states on the suite's own platform. They do not
  * execute anything on a Windows host and claim no host result.
  */
-import { test, describe } from 'node:test';
+import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -29,6 +29,7 @@ import { join } from 'node:path';
 import { run as runIngest } from '../../src/investment/cli/ingest';
 import { installVerifiedDataset, run as runInstall, type InstallReport } from '../../src/investment/cli/install-verified-dataset';
 import { run as runVerify } from '../../src/investment/cli/verify-installed-dataset';
+import { PROTECTED_STORE_PATH_ENV } from '../../src/investment/cli/dataset-target-guard';
 import { measureCoverage } from '../../src/investment/coverage/measure';
 import {
   COVERAGE_FILE_NAME,
@@ -50,6 +51,15 @@ const CLOCK = '2026-11-14T00:00:00.000Z';
 
 const STAGE3_DIGEST = 'sha256:3ad82918f1ca22317ef7e34e4b48b9356268b4a18028a0750f94d37676de2d83';
 const S4R3_DIGEST = 'sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b';
+let previousProtectedStorePath: string | undefined;
+beforeEach(() => {
+  previousProtectedStorePath = process.env[PROTECTED_STORE_PATH_ENV];
+  process.env[PROTECTED_STORE_PATH_ENV] = join(tmpdir(), 'iid-install-protected-store', 'user-portfolio.sqlite');
+});
+afterEach(() => {
+  if (previousProtectedStorePath === undefined) delete process.env[PROTECTED_STORE_PATH_ENV];
+  else process.env[PROTECTED_STORE_PATH_ENV] = previousProtectedStorePath;
+});
 
 function tempRoot(): string {
   return mkdtempSync(join(tmpdir(), 'iid-install-verified-'));
@@ -555,17 +565,21 @@ describe('install-verified-dataset — protected paths and machine-readable resu
     }
   });
 
-  test('the portfolio store is refused, whether it is a file or a path in the iips domain', () => {
+  test('the configured protected-store directory is refused without reading or changing its contents', () => {
     const root = tempRoot();
     try {
       const candidate = join(root, 'candidate');
       build(candidate, [INFOSYS, REFRESH_MARICO, REFRESH_KEC]);
-      const store = join(root, 'iips', 'user-portfolio.sqlite');
-      mkdirSync(join(root, 'iips'), { recursive: true });
+      const protectedDir = join(root, 'protected-store');
+      const store = join(protectedDir, 'user-portfolio.sqlite');
+      const inside = join(protectedDir, 'investment', 'dataset');
+      mkdirSync(inside, { recursive: true });
       writeFileSync(store, 'do not open me\n', 'utf8');
-      const before = fingerprint(join(root, 'iips'));
+      writeFileSync(join(inside, 'sentinel.txt'), 'leave unchanged\n', 'utf8');
+      process.env[PROTECTED_STORE_PATH_ENV] = store;
+      const before = fingerprint(root);
 
-      for (const target of [store, join(root, 'iips', 'investment', 'dataset')]) {
+      for (const target of [store, inside]) {
         const report = installVerifiedDataset({
           candidateDir: datasetDirOf(candidate),
           datasetDir: target,
@@ -574,8 +588,58 @@ describe('install-verified-dataset — protected paths and machine-readable resu
         });
         assert.equal(report.result, 'REFUSED-TARGET', target);
         assert.equal(report.published, false);
+        assert.match(report.message, /IIPS_G3_DATABASE_PATH/);
       }
-      assert.equal(fingerprint(join(root, 'iips')), before, 'the portfolio domain is byte-identical');
+      assert.equal(fingerprint(root), before, 'the store, candidate and refused target remain byte-identical');
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('installer fails closed when IIPS_G3_DATABASE_PATH is missing or unusable', () => {
+    const root = tempRoot();
+    try {
+      const candidate = join(root, 'candidate');
+      const live = join(root, 'live');
+      const candidateDir = build(candidate, [INFOSYS, REFRESH_MARICO, REFRESH_KEC]);
+      const candidateBefore = fingerprint(candidateDir);
+      for (const protectedPath of [undefined, '', 'relative/user-portfolio.sqlite']) {
+        if (protectedPath === undefined) delete process.env[PROTECTED_STORE_PATH_ENV];
+        else process.env[PROTECTED_STORE_PATH_ENV] = protectedPath;
+        const report = install(candidate, live, S4R3_DIGEST);
+        assert.equal(report.result, 'REFUSED-TARGET', JSON.stringify(protectedPath));
+        assert.equal(report.published, false);
+        assert.match(report.message, /IIPS_G3_DATABASE_PATH/);
+        assert.equal(fingerprint(candidateDir), candidateBefore, 'the candidate was not read or changed by publication');
+        assert.equal(existsSync(datasetDirOf(live)), false, 'nothing was created at the destination');
+      }
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test('a target under an `iips` segment installs when it is outside the configured protected-store directory', () => {
+    const root = tempRoot();
+    try {
+      const candidate = join(root, 'candidate');
+      const protectedDir = join(root, 'protected-store');
+      const store = join(protectedDir, 'user-portfolio.sqlite');
+      const live = join(root, 'iips', 'runtime-data');
+      build(candidate, [INFOSYS, REFRESH_MARICO, REFRESH_KEC]);
+      mkdirSync(protectedDir, { recursive: true });
+      writeFileSync(store, 'store bytes stay untouched\n', 'utf8');
+      const beforeStore = fingerprint(protectedDir);
+      process.env[PROTECTED_STORE_PATH_ENV] = store;
+
+      const report = installVerifiedDataset({
+        candidateDir: datasetDirOf(candidate),
+        datasetDir: datasetDirOf(live),
+        expectedDigest: S4R3_DIGEST,
+        recover: false,
+      });
+      assert.equal(report.result, 'INSTALLED', report.message);
+      assert.equal(report.installedDigest, S4R3_DIGEST);
+      assert.equal(fingerprint(protectedDir), beforeStore, 'the configured protected store was not touched');
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
