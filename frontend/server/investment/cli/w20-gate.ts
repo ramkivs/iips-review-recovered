@@ -47,6 +47,7 @@ import {
 import { measurePositionValuation, type PositionValuationReport } from '../positionValuation.js';
 import { createInProcessValuationReaders } from '../portfolioValuationReaders.js';
 import { createPortfolioValuationSources } from '../portfolioValuationSources.js';
+import { buildW20TargetDiagnostic } from '../w20TargetDiagnostic.js';
 
 function arg(name: string): string | null {
   const index = process.argv.indexOf(`--${name}`);
@@ -253,6 +254,22 @@ async function run(): Promise<number> {
   };
   writeJson(join(outDir, `w20-measurement-${readId}.json`), summary);
   process.stdout.write(`report saved: ${reportPath}\n`);
+
+  // Additive, best-effort local projection: never re-reads the market or changes the gate.
+  // Do not print error details, which may contain sensitive local paths.
+  try {
+    const roundArg = arg('round');
+    const round = roundArg !== null && /^[1-9][0-9]*$/.test(roundArg) && Number.isSafeInteger(Number(roundArg)) ? Number(roundArg) : null;
+    const diagnostic = buildW20TargetDiagnostic({
+      readId, round, positions, report: measured.report, diagnostics,
+      reportSha256: createHash('sha256').update(readFileSync(reportPath)).digest('hex'),
+    });
+    const diagnosticPath = join(outDir, `w20-target-diagnostic-${readId}.json`);
+    writeJson(diagnosticPath, diagnostic);
+    process.stdout.write(`sanitized target diagnostic saved: ${diagnosticPath}\n`);
+  } catch {
+    process.stderr.write('Warning: sanitized target diagnostic could not be written; report and gate remain unchanged.\n');
+  }
 
   const gate = evaluateMonetaryCoverageGate(measured.report, thetaM === null ? {} : { thetaM });
   writeJson(join(outDir, `w20-gate-${readId}.json`), gate);

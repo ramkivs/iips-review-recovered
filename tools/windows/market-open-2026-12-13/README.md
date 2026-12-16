@@ -124,3 +124,49 @@ existing checkout. Exit `0` published · `1` not run · `2` refused or failed (n
 - **A run is not acceptance.** Acceptance is an owner act (`DUV-9`).
 - **Do not re-run to get a cleaner result.** Inside 900 s it returns the same `asOf` and is not new
   evidence; record the refusal mix instead.
+
+### Bounded target diagnostic for a planned one-round valuation
+
+After a separately authorized preflight and a review of service readiness, the existing planned
+read is unchanged:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File `
+  .\tools\windows\market-open-2026-12-13\20-MARKET-OPEN-2026-12-13-ROUNDS.ps1 `
+  -Rounds 1 -MaxTotalTokens 150 -ThetaM 1
+```
+
+It asks for `SPEND`; it initiates the valuation read, after which W20 evaluates the saved report.
+The budget is checked before/after a round, **not enforced in flight**: the first round can exceed
+150 local IPD dispatches. Provider HTTP attempts/retries are not counted by this counter. Do not
+call this a hard cap; choose whether to proceed with that limitation before typing `SPEND`.
+
+For each successful report, `round-1\w20-target-diagnostic-<readId>.json` is written alongside
+it, using existing in-memory reader diagnostics and report bytes; no extra quote request is made.
+It contains the read ID, round, SHA-256 of the exact saved report, revision/capture time, local
+IPD dispatch count, and exact identity/segment match, local dispatch state, boundary failure and
+valuation status for the two named holdings. It omits free-text
+errors, quote values, secrets, provider bodies and numeric Dhan IDs. Only explicitly allowed
+status and error codes are included; unknown codes are suppressed as null. An ambiguous match is
+reported as such; no call is not a vendor rejection. Share **only this sanitized JSON** after
+reviewing it, not the raw capture, report or transport credentials. Failure to write this
+best-effort diagnostic prints a warning; it does not change the saved report or the gate.
+
+The IRR reader stops further identities in this read after its boundary returns `RATE_LIMITED`;
+already-started work and other callers are not stopped. A local dispatch is not necessarily a
+provider request, and the local dispatch count does not count provider retries. The sanitized
+summary reports provider-side HTTP status, numeric requested IDs, response-key presence and
+provider-start spacing as **unavailable**, not negative or zero: the present IRR path does not
+prove a join between its per-identity actions and IPD's raw-exchange correlation IDs. Merely
+finding a historical master ID or a same-time capture is not attribution.
+
+IPD raw HTTP capture, if separately authorized, is configured in the **daemon process** via
+`IIPS_DHAN_HTTP_CAPTURE_PATH`; setting it in the runner window cannot configure an already
+running daemon. Configuring it requires an authorized daemon restart in the intended startup
+session. Captures contain raw request/response bodies; retain them in a local-only directory,
+never publish them. Capture may fail silently and may not be sufficient for attribution. Do not
+restart or enable capture merely by invoking the rounds script.
+
+A new read cannot establish the IDs sent or the response received on 2026-12-15. It cannot by
+itself close W20/A14 or replace the accepted A12/A13 partial evidence. Two historic master IDs,
+14667 and 21362, are not asserted to be current or to have been sent by a prior run.
