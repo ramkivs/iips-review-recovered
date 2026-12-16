@@ -43,4 +43,12 @@ describe('W20 sanitized target diagnostic', () => {
     expect(result.targets[0]).toMatchObject({ boundaryFailureCode: null, valuationErrorCode: null });
     expect(JSON.stringify(result)).not.toContain('secret');
   });
+  it('suppresses uppercase secret-shaped values in every code field', () => {
+    const secret = 'SECRET_API_TOKEN_ABC123';
+    const result = build([a], [{ ...row(a), status: secret, readError: { code: secret } }],
+      [{ ...call(a), quoteOutcome: secret, failureCode: secret }]);
+    expect(result.targets[0]).toMatchObject({ quoteOutcome: null, boundaryFailureCode: null, valuationStatus: null, valuationErrorCode: null });
+    expect(JSON.stringify(result)).not.toContain(secret);
+  });
+
 });

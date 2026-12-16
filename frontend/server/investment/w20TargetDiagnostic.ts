@@ -7,9 +7,27 @@ const TARGETS = [
   { companyId: 'EQ_SALASAR_IN', securityId: 'ISIN:INE170V01027:EQ', exchangeSegment: 'NSE_EQ' },
 ] as const;
 
-// Never include free-text errors, source files, vendor bodies, credentials or unrecognised codes.
-const safeCode = (value: unknown): string | null =>
-  typeof value === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(value) ? value : null;
+// These are deliberately closed lists, not syntax checks: provider-supplied strings may
+// contain secrets even when they look like codes. New codes require an explicit review.
+const QUOTE_OUTCOMES: ReadonlySet<string> = new Set([
+  'CURRENT', 'STALE', 'UNAVAILABLE', 'UNMAPPED', 'MALFORMED_IDENTITY', 'NOT_REQUESTED',
+]);
+const VALUATION_STATUSES: ReadonlySet<string> = new Set([
+  'VALUED', 'IDENTITY_UNRESOLVED', 'OBSERVATION_UNREADABLE', 'OBSERVATION_MISSING',
+  'NOT_VALUED_STALE', 'NOT_VALUED_UNAVAILABLE', 'NOT_VALUED_UNKNOWN',
+  'NOT_VALUED_STATUS_UNREADABLE', 'POSITION_INACTIVE',
+]);
+const ERROR_CODES: ReadonlySet<string> = new Set([
+  'INSTRUMENT_NOT_IN_RESPONSE', 'RATE_LIMITED', 'REQUEST_TIMEOUT', 'TIMEOUT',
+  'UNAUTHENTICATED', 'TRANSPORT_FAILURE', 'PROVIDER_STATUS_FAILURE', 'STALE_DATA_SUPPRESSED',
+  'MALFORMED_RESPONSE', 'NOT_CONFIGURED', 'TRANSPORT_URL_INVALID', 'MALFORMED_BASE_URL',
+  'NON_LOOPBACK_BASE_URL', 'UNRESOLVED_INSTRUMENT', 'IDENTITY_RESOLUTION_FAILURE',
+  'MALFORMED_INSTRUMENT_MAPPING', 'CONFLICTING_INSTRUMENT_MAPPING', 'NOT_FOUND',
+  'INVALID_REQUEST', 'MISSING_REQUIRED_FIELD', 'MALFORMED_REQUEST', 'IDENTITY_UNMAPPED',
+  'IDENTITY_UNRESOLVED', 'UNAVAILABLE', 'UNRECOGNISED_OUTCOME',
+]);
+const safeCode = (value: unknown, allowed: ReadonlySet<string>): string | null =>
+  typeof value === 'string' && allowed.has(value) ? value : null;
 
 export function buildW20TargetDiagnostic(input: {
   readId: string;
@@ -47,10 +65,10 @@ export function buildW20TargetDiagnostic(input: {
         match: valid ? 'EXACT' : holdings.length === 0 ? 'NOT_FOUND' : 'AMBIGUOUS_OR_REPORT_MISMATCH',
         rowId: valid && /^g[0-9]+:[0-9]+$/.test(holdings[0]!.rowId) ? holdings[0]!.rowId : null,
         localDispatch: call ? (call.notAttempted ? 'NOT_ATTEMPTED' : call.dispatched ? 'DISPATCHED' : 'NOT_DISPATCHED') : 'NO_CALL_RECORDED',
-        quoteOutcome: call ? safeCode(call.quoteOutcome) : null,
-        boundaryFailureCode: call ? safeCode(call.failureCode) : null,
-        valuationStatus: row ? safeCode(row.status) : null,
-        valuationErrorCode: row && 'readError' in row ? safeCode(row.readError?.code) : null,
+        quoteOutcome: call ? safeCode(call.quoteOutcome, QUOTE_OUTCOMES) : null,
+        boundaryFailureCode: call ? safeCode(call.failureCode, ERROR_CODES) : null,
+        valuationStatus: row ? safeCode(row.status, VALUATION_STATUSES) : null,
+        valuationErrorCode: row && 'readError' in row ? safeCode(row.readError?.code, ERROR_CODES) : null,
         upstreamHttpStatus: null,
         requestedNumericId: null,
         requestedIdPresentInNseEqResponse: null,

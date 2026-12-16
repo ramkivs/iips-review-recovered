@@ -146,7 +146,8 @@ it, using existing in-memory reader diagnostics and report bytes; no extra quote
 It contains the read ID, round, SHA-256 of the exact saved report, revision/capture time, local
 IPD dispatch count, and exact identity/segment match, local dispatch state, boundary failure and
 valuation status for the two named holdings. It omits free-text
-errors, quote values, secrets, provider bodies and numeric Dhan IDs. An ambiguous match is
+errors, quote values, secrets, provider bodies and numeric Dhan IDs. Only explicitly allowed
+status and error codes are included; unknown codes are suppressed as null. An ambiguous match is
 reported as such; no call is not a vendor rejection. Share **only this sanitized JSON** after
 reviewing it, not the raw capture, report or transport credentials. Failure to write this
 best-effort diagnostic prints a warning; it does not change the saved report or the gate.
