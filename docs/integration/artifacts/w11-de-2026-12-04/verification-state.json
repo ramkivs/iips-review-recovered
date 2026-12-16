@@ -11,6 +11,15 @@
     "frozenBy": "Principal / Program Authority (Ramki) — W11-DM scope decision",
     "sha": "ec76ff6989f5db12bdb497f8aaa49e5230c91fbf"
   },
+  "consumerE06Entry": {
+    "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+    "determination": "CONSUMER-E06-ADM-2026-12-16",
+    "engineId": "sector.consumer",
+    "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+    "status": "ENTERED",
+    "timingPolicy": "3 issuer letters, 11 accepted signing-date proxies; not proof of dissemination",
+    "timingSupplement": "handoff/consumer-e06-2026-12-13/CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md"
+  },
   "e06Entry": {
     "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
     "engineId": "sector.hospitality",
@@ -224,15 +233,27 @@
       "waiverDigest": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec"
     },
     {
-      "auditAgreementPercent": 0,
-      "auditSamplePercent": 0,
-      "bandFamiliesExercised": 0,
-      "datasetDigest": "",
+      "auditAgreementPercent": 100,
+      "auditSamplePercent": 21.370967741935484,
+      "bandFamiliesExercised": 7,
+      "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+      "derivationsExercised": [
+        "MARGIN_RESILIENCE_INDEX"
+      ],
       "engineId": "sector.consumer",
       "estimatedObservations": 0,
-      "evidencePath": "",
-      "fiscalYears": 0,
-      "realIssuerObservations": 0
+      "estimatedObservationsBasis": "Governance disposition; HUL action conditional, not independent certification",
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+      "fiscalYears": 2,
+      "notApplicableObservations": [],
+      "qualification": "See Consumer determination and frozen dataset; missing values not relabelled NA.",
+      "realIssuerObservations": 14,
+      "segments": [
+        "discretionary",
+        "restaurant",
+        "retailer",
+        "staples"
+      ]
     },
     {
       "auditAgreementPercent": 0,

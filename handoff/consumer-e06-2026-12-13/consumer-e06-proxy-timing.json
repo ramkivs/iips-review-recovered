@@ -1,0 +1,339 @@
+{
+  "schema": "consumer-e06-proxy-timing/1",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "policySupplement": "CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md",
+  "cutoff": "2026-12-04",
+  "count": 14,
+  "tiers": {
+    "PAGE1_EXCHANGE_LETTER": 3,
+    "IN_PDF_BOARD_AUDIT_SIGNING_DATE": 11
+  },
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-04-24",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+        "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+        "pdfPage": 364,
+        "panel": "full"
+      },
+      "patterns": [
+        "Independent Auditor.s Report",
+        "Walker Chandiok",
+        "Date: 24th April, 2025"
+      ],
+      "excerpts": [
+        "aintaining purchase orders is operated by a third-party software service provider. In absence of an independent auditor\u2019s report in relation to controls at the third-party service provider, we are unable to comment if the audit ",
+        "on the servers physically located in India as mentioned in Note 51 to the financial statements. For Walker Chandiok & Co LLP Chartered Accountants Firm\u2019s Registration No.: 001076N/N500013 Aasheesh Arjun Singh Partne",
+        "Registration No.: 001076N/N500013 Aasheesh Arjun Singh Partner Place: Mumbai Membership No.: 210122 Date: 24th April, 2025 UDIN: 25210122BMONAZ4423 Independent Auditor\u2019s Report 362 HINDUSTAN UNILEVER LIMITED"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date",
+      "separateCorroboration": "FY25 annual-report May 29 public submission documented in CONSUMER-HUL-FY25-TIMING-CORROBORATION.md; not a byte-identity assertion."
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "periodEnd": "2026-03-31",
+      "date": "2026-04-30",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+        "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "pdfPage": 181,
+        "panel": "full"
+      },
+      "patterns": [
+        "Walker Chandiok",
+        "Date: 30th April 2026"
+      ],
+      "excerpts": [
+        "g software for journal entries have been maintained on the servers physically located in India. For Walker Chandiok & Co LLP Chartered Accountants Firm\u2019s Registration No.: 001076N/N500013 Aasheesh Arjun Singh Partne",
+        "Registration No.: 001076N/N500013 Aasheesh Arjun Singh Partner Place: Mumbai Membership No.: 210122 Date: 30th April 2026 UDIN: 26210122CTAXUA5161 Annexure 1 List of entities included in the Statement Sr. No. Entity Name "
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-05-07",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+        "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+        "pdfPage": 341,
+        "panel": "full"
+      },
+      "patterns": [
+        "consolidated financial statements",
+        "G Basu",
+        "Date\\s*:\\s*07 May 2025"
+      ],
+      "excerpts": [
+        "ased on the consideration of the Order reports issued till date by us, of companies included in the consolidated financial statements and covered under the Act we report that there are no qualifications or adverse remarks reported in",
+        "ssociate/ Joint Venture 1. Forum 1 Aviation Private Limited U62200DL2004PTC131655 Joint Venture For G Basu & Co Chartered Accountants Firm Registration No: 301174E Subroto Lahiri Partner Place : New Delhi \b",
+        "nts Firm Registration No: 301174E Subroto Lahiri Partner Place : New Delhi \b Membership No.: 051717 Date : 07 May 2025 \b UDIN: 25051717BMOXQE9748"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "periodEnd": "2026-03-31",
+      "date": "2026-05-07",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+        "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+        "pdfPage": 409,
+        "panel": "full"
+      },
+      "patterns": [
+        "G Basu",
+        "Date\\s*:\\s*07 May 2026"
+      ],
+      "excerpts": [
+        "ssociate/ Joint Venture 1. Forum I Aviation Private Limited U62200DL2004PTC131655 Joint Venture For G Basu & Co Chartered Accountants Firm Registration No: 301174E Subroto Lahiri Partner Place : New Delhi \b",
+        "nts Firm Registration No: 301174E Subroto Lahiri Partner Place : New Delhi \b Membership No.: 051717 Date : 07 May 2026 \b UDIN: 26051717LPNFES5158 408 Corporate Overview | Board & Management Reports | Financial Statemen"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-05-08",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+        "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+        "pdfPage": 220,
+        "panel": "full"
+      },
+      "patterns": [
+        "Chartered Accountants",
+        "Date\\s*:\\s*May 8, 2025"
+      ],
+      "excerpts": [
+        " said companies included in the Consolidated Financial Statements. For Deloitte Haskins & Sells LLP Chartered Accountants Firm\u2019s Registration No.: 117366W/W-100018 Rupen K. Bhatt Partner Place: Mumbai Membership No. 04693",
+        "irm\u2019s Registration No.: 117366W/W-100018 Rupen K. Bhatt Partner Place: Mumbai Membership No. 046930 Date: May 8, 2025 UDIN: 25046930BMODQX1387"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "periodEnd": "2026-03-31",
+      "date": "2026-05-29",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+        "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+        "pdfPage": 230,
+        "panel": "full"
+      },
+      "patterns": [
+        "Chartered Accountants",
+        "Date\\s*:\\s*May 29, 2026"
+      ],
+      "excerpts": [
+        " said companies included in the Consolidated Financial Statements. For Deloitte Haskins & Sells LLP Chartered Accountants Firm\u2019s Registration No. : 117366W/W-100018 Rupen K. Bhatt Partner Place : Mumbai Membership No. 046",
+        "m\u2019s Registration No. : 117366W/W-100018 Rupen K. Bhatt Partner Place : Mumbai Membership No. 046930 Date : May 29, 2026 UDIN : 26046930FGARMK6475"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-04-24",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestl\u00e9-India-AR-2024-25.pdf",
+        "sha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+        "pdfPage": 193,
+        "panel": "full"
+      },
+      "patterns": [
+        "On behalf of the Board of Directors",
+        "Date:\\s*24th April 2025"
+      ],
+      "excerpts": [
+        "ctors and members of the Management. All Independent Non-Executive Directors attended the meetings. On behalf of the Board of Directors Date: 24th April 2025 Suresh Narayanan Place: Nanjangud, Karnataka Chairman and Managing Director 2",
+        " All Independent Non-Executive Directors attended the meetings. On behalf of the Board of Directors Date: 24th April 2025 Suresh Narayanan Place: Nanjangud, Karnataka Chairman and Managing Director 224 Nestl\u00e9 India Limite"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "periodEnd": "2026-03-31",
+      "date": "2026-06-05",
+      "tier": "PAGE1_EXCHANGE_LETTER",
+      "source": {
+        "ref": "docs/NESTLE_INDIA/FY2025-26/ANNUAL_REPORT/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf",
+        "sha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+        "pdfPage": 1,
+        "panel": "full"
+      },
+      "patterns": [
+        "5th June 2026",
+        "BSE Limited",
+        "National Stock Exchange",
+        "Please find enclosed the electronic copy of the Annual Report for the financial year ended 31st March 2026",
+        "Date: 2026\\.06\\.05 15:27:14"
+      ],
+      "excerpts": [
+        "egd. Office: 100 / 101, World Trade Centre, Barakhamba Lane, New Delhi \u2013 110 001 PKR:SG: 18:2026-27 5th June 2026 BSE Limited (BSE) Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai - 400 001 BSE Scrip Code: 500790 ",
+        "00 / 101, World Trade Centre, Barakhamba Lane, New Delhi \u2013 110 001 PKR:SG: 18:2026-27 5th June 2026 BSE Limited (BSE) Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai - 400 001 BSE Scrip Code: 500790 National Sto",
+        " BSE Limited (BSE) Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai - 400 001 BSE Scrip Code: 500790 National Stock Exchange of India Limited (NSE) Exchange Plaza, Plot No. C-1, G Block, Bandra Kurla Complex, Bandra (East), ",
+        " on Friday, 3rd July 2026 through Video Conferencing/ Other Audio-Visual Means (VC/ OAVM) facility. Please find enclosed the electronic copy of the Annual Report for the financial year ended 31st March 2026, including the Notice convening the 67th AGM, which is being sent by e-mail to those members whose ",
+        "RETARY AND COMPLIANCE OFFICER Encl.: as above PRAMOD KUMAR RAI Digitally signed by PRAMOD KUMAR RAI Date: 2026.06.05 15:27:14 +05'30'"
+      ],
+      "interpretation": "Dated issuer cover letter, not independently verified exchange receipt"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-05-08",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+        "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+        "pdfPage": 130,
+        "panel": "full"
+      },
+      "patterns": [
+        "Chartered Accountants",
+        "Date\\s*:\\s*8 May 2025"
+      ],
+      "excerpts": [
+        "d Auditors) Rules, 2014 in respect of these three associate companies. For Walker Chandiok & Co LLP Chartered Accountants Firm\u2019s Registration No.: 001076N/N500013 Sd/- Aasheesh Arjun Singh Partner Place : Bengaluru Member",
+        "ion No.: 001076N/N500013 Sd/- Aasheesh Arjun Singh Partner Place : Bengaluru Membership No.: 210122 Date : 8 May 2025 UDIN: 25210122BMONBR9188 ANNEXURE I List of entities consolidated in the consolidated financial sta"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "periodEnd": "2026-03-31",
+      "date": "2026-05-07",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+        "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+        "pdfPage": 130,
+        "panel": "full"
+      },
+      "patterns": [
+        "Consolidated Financial Statements",
+        "Walker Chandiok",
+        "Bengaluru Membership No\\.: 210122 07 May 2026"
+      ],
+      "excerpts": [
+        "ial Statements Statutory Reports Corporate Overview ANNEXURE I LIST OF ENTITIES CONSOLIDATED IN THE CONSOLIDATED FINANCIAL STATEMENTS OF BRITANNIA INDUSTRIES LIMITED FOR THE YEAR ENDED 31 MARCH 2026 Sr. No. Name of the Company Countr",
+        "f the Companies (Audit and Auditors) Rules, 2014 in respect of these three associate companies. For Walker Chandiok & Co LLP Chartered Accountants Firm\u2019s Registration No.: 001076N/N500013 Sd/- Aasheesh Arjun Singh P",
+        "LP Chartered Accountants Firm\u2019s Registration No.: 001076N/N500013 Sd/- Aasheesh Arjun Singh Partner Bengaluru Membership No.: 210122 07 May 2026 UDIN: 26210122YACJES9891"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-07-24",
+      "tier": "PAGE1_EXCHANGE_LETTER",
+      "source": {
+        "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+        "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+        "pdfPage": 1,
+        "panel": "full"
+      },
+      "patterns": [
+        "July 24, 2025",
+        "BSE Limited",
+        "National Stock exchange",
+        "please find enclosed the revised Integrated Annual Report",
+        "Date: 2025\\.07\\.24 19:03:52"
+      ],
+      "excerpts": [
+        "Marico Information classification: Official July 24, 2025 The Secretary, Listing Department, BSE Limited, Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai \u2013 4",
+        "Marico Information classification: Official July 24, 2025 The Secretary, Listing Department, BSE Limited, Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai \u2013 400 001 Scrip Code: 531642 The Manager, Listing ",
+        "ejeebhoy Towers, Dalal Street, Mumbai \u2013 400 001 Scrip Code: 531642 The Manager, Listing Department, National Stock exchange of India Limited, 'Exchange Plaza', C-1, Block G, Bandra Kurla Complex, Bandra (East), Mumbai 400 0",
+        " Integrated Annual Report for the Financial Year 2024-25 Further to our letter dated July 11, 2025, please find enclosed the revised Integrated Annual Report for the financial year 2024-25, incorporating the correction of an inadvertent typesetting oversigh",
+        " M A Company Secretary & Compliance Officer Encl.: As above VINAY M A Digitally signed by VINAY M A Date: 2025.07.24 19:03:52 +05'30'"
+      ],
+      "interpretation": "Dated issuer cover letter, not independently verified exchange receipt"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "periodEnd": "2026-03-31",
+      "date": "2026-05-05",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf",
+        "sha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+        "pdfPage": 188,
+        "panel": "full"
+      },
+      "patterns": [
+        "Chartered Accountants",
+        "Date:\\s*05 May 2026"
+      ],
+      "excerpts": [
+        "under Section 197(16) of the Act which are required to be commented upon by us. For B S R & Co. LLP Chartered Accountants Firm\u2019s Registration No.:101248W/W-100022 Vijay Mathur Partner Place: Mumbai Membership No.: 046476 ",
+        " Firm\u2019s Registration No.:101248W/W-100022 Vijay Mathur Partner Place: Mumbai Membership No.: 046476 Date: 05 May 2026 ICAI UDIN:26046476PXSTCP7157 For B S R & Co. LLP Chartered Accountants Firm\u2019s Registration No.:1012"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-07-19",
+      "tier": "PAGE1_EXCHANGE_LETTER",
+      "source": {
+        "ref": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+        "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+        "pdfPage": 1,
+        "panel": "full"
+      },
+      "patterns": [
+        "19th July, 2025",
+        "BSE Limited",
+        "National Stock Exchange",
+        "please find enclosed herewith Annual Report for the Financial Year 2024-25",
+        "Date: 2025\\.07\\.19 19:42:41"
+      ],
+      "excerpts": [
+        "19th July, 2025 To, BSE Limited Corporate Relationship Department Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai \u2013",
+        "19th July, 2025 To, BSE Limited Corporate Relationship Department Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai \u2013 400 001 Nationa",
+        "Limited Corporate Relationship Department Phiroze Jeejeebhoy Towers, Dalal Street, Mumbai \u2013 400 001 National Stock Exchange of India Ltd. Corporate Communications Department \u201cExchange Plaza\u201d, 5th Floor, Bandra \u2013 Kurla Compl",
+        "s of Regulation 34(1) of the SEBI (Listing Obligations & Disclosure Requirements) Regulations 2015, please find enclosed herewith Annual Report for the Financial Year 2024-25 containing Notice convening 25th Annual General Meeting (AGM) of the Company scheduled to be held o",
+        "pta Company Secretary & Compliance Officer Encl: As above Ashu Gupta Digitally signed by Ashu Gupta Date: 2025.07.19 19:42:41 +05'30'"
+      ],
+      "interpretation": "Dated issuer cover letter, not independently verified exchange receipt"
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "periodEnd": "2025-03-31",
+      "date": "2025-05-14",
+      "tier": "IN_PDF_BOARD_AUDIT_SIGNING_DATE",
+      "source": {
+        "ref": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+        "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+        "pdfPage": 73,
+        "panel": "full"
+      },
+      "patterns": [
+        "Chartered Accountants",
+        "Date:\\s*May 14, 2025"
+      ],
+      "excerpts": [
+        "cation or adverse remark in the CARO report of the Parent Company. For Deloitte Haskins & Sells LLP Chartered Accountants (Firm\u2019s Registration No. 117366W/W-100018) Jyoti Vaish (Partner) Place: Noida (Membership No. 09652",
+        "irm\u2019s Registration No. 117366W/W-100018) Jyoti Vaish (Partner) Place: Noida (Membership No. 096521) Date: May 14, 2025 (UDIN 25096521BMOJKD9117) Jubilant FoodWorks Limited | Integrated Report 2024-25 142 143 Consolidat"
+      ],
+      "interpretation": "Board/auditor signing date; admission proxy, not public dissemination date"
+    }
+  ],
+  "limitations": [
+    "Signing date is not a public release date and does not prove the exact PDF existed in final form on that date.",
+    "This user-authorized admission proxy applies to these annual-report dates; it does not establish actual dissemination of every supplemental/lookback input."
+  ],
+  "frozen": false,
+  "gateCounted": false
+}
