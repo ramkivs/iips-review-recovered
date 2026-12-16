@@ -134,16 +134,33 @@ const PRICE_FORMAT = new Intl.NumberFormat('en-IN', {
   maximumFractionDigits: 8,
 });
 
+/**
+ * Strips IEEE-754 arithmetic noise from display numbers. A quantity × unit-price
+ * product comes back as e.g. 3854.9999999999995 when the computed value is 3855;
+ * printing the artifact describes the file differently from the screen (which
+ * rounds money to 2 dp). When the value at 15 significant digits round-trips
+ * within a few ULPs of the original, that is the number that was computed —
+ * otherwise the input is untouched, so genuine returned precision
+ * (1.123456789123) is preserved exactly.
+ */
+export function cleanFloat(value: number): number {
+  if (!Number.isFinite(value)) return value;
+  const cleaned = Number(value.toPrecision(15));
+  if (cleaned === value) return value;
+  return Math.abs(cleaned - value) <= Number.EPSILON * Math.abs(value) * 8 ? cleaned : value;
+}
+
 /** A price (per-unit or stored) as display text preserving the returned precision. */
 export function priceText(value: number): string {
-  const raw = String(value);
+  const v = cleanFloat(value);
+  const raw = String(v);
   // Scientific notation has no '.' to count: formatting 1e-9 would show 0.00,
   // silently erasing the value — print the exact string instead.
-  if (!Number.isFinite(value) || raw.includes('e') || raw.includes('E')) return raw;
+  if (!Number.isFinite(v) || raw.includes('e') || raw.includes('E')) return raw;
   const dot = raw.indexOf('.');
   const decimals = dot === -1 ? 0 : raw.length - dot - 1;
   if (decimals > 8) return raw;
-  return PRICE_FORMAT.format(value);
+  return PRICE_FORMAT.format(v);
 }
 
 /** A percentage as display text (2 dp), no unit sign beyond the label. */

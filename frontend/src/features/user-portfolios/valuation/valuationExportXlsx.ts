@@ -29,6 +29,7 @@ import type { ValuationResponse } from '../../../api/portfolioValuation';
 import { buildStoredZip, utf8, type ZipEntry } from './zipStore';
 import {
   buildValuationReportModel,
+  cleanFloat,
   type ReportPosition,
   type ValuationReportModel,
 } from './valuationReportModel';
@@ -57,7 +58,9 @@ function text(textValue: string, style: number = STYLE_DEFAULT): SheetCell {
 }
 
 function number(value: number, style: number = STYLE_DEFAULT): SheetCell {
-  return { kind: 'number', value, style };
+  // Arithmetic noise (qty × unit = 3854.9999999999995) must not reach the
+  // sheet: the 8-dp-capable price formats would render the artifact.
+  return { kind: 'number', value: cleanFloat(value), style };
 }
 
 /** Numeric when the value is a finite number, otherwise the supplied label as text. */

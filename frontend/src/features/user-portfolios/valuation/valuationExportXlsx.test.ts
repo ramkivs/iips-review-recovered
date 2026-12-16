@@ -277,4 +277,21 @@ describe('valuation XLSX export', () => {
     // quantities, weights and percentages keep their own formatting.
     expect(sheet.match(/ s="4"/g)?.length ?? 0).toBe(4);
   });
+
+  it('strips quantity × unit arithmetic noise from numeric cells (3855, not 3854.9999999999995)', () => {
+    const base = valuationRowFixture();
+    const noisy = {
+      ...base,
+      stored: { currentPrice: 77.1, marketValue: 3854.9999999999995, weightPct: 100 },
+    };
+    const parts = readStoredZip(
+      buildValuationXlsx(valuationResponseFixture({ rows: [noisy] }), 'Noise'),
+    );
+    const cells = readCells(sheetXml(parts, 2));
+    const byRef = new Map(cells.map((cell) => [cell.ref, cell]));
+    // Stored value (U) and stored unit price (T): the IEEE-754 product artifact
+    // must not reach the sheet — the price formats would render every digit.
+    expect(byRef.get('U2')).toEqual({ ref: 'U2', type: 'n', value: '3855' });
+    expect(byRef.get('T2')).toEqual({ ref: 'T2', type: 'n', value: '77.1' });
+  });
 });
