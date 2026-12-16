@@ -44,19 +44,44 @@ let good = '';
  *
  * So the comparison is relocated instead of the evidence. Each side contributes the checkout root it was
  * actually built from, and only that root's absolute prefix is replaced by a fixed token. Every other
- * byte — `contentDigest`, per-file digests, recorded line and byte counts, issuer order — is still
- * compared exactly, so a manifest differing anywhere else still fails. The assertions make this
- * fail-closed: a manifest that records no checkout prefix, or records one we cannot map, is not silently
- * accepted.
+ * field and value — `contentDigest`, per-file digests, recorded line and byte counts, issuer order — is still
+ * compared exactly, so a manifest differing anywhere else still fails. Parsing the JSON before path
+ * normalisation handles both POSIX and Windows separators without weakening the evidence comparison. The
+ * assertions make this fail-closed: a manifest that records no checkout prefix, or records one we cannot map,
+ * is not silently accepted.
  */
 const normaliseRecordedPaths = (raw: string, ...roots: readonly string[]): string => {
-  const distinct = [...new Set(roots)].sort((a, b) => b.length - a.length);
+  // Validate JSON first, then walk its string tokens so unrelated bytes and formatting stay untouched.
+  JSON.parse(raw);
+  const distinct = [...new Set(roots
+    .map((root) => root.replace(/\\/g, '/').replace(/\/+$/, '')))]
+    .filter((root) => root !== '' && root !== '/')
+    .sort((a, b) => b.length - a.length);
   let seen = 0;
-  let out = raw;
-  for (const root of distinct) {
-    if (root === '' || root === '/') continue;
-    const prefix = `${root}/`;
-    if (out.includes(prefix)) { out = out.split(prefix).join('<repo>/'); seen += 1; }
+  let out = '';
+  for (let index = 0; index < raw.length; index += 1) {
+    if (raw[index] !== '"') { out += raw[index]; continue; }
+    const start = index;
+    index += 1;
+    while (index < raw.length) {
+      if (raw[index] === '\\') { index += 2; continue; }
+      if (raw[index] === '"') break;
+      index += 1;
+    }
+    const token = raw.slice(start, index + 1);
+    const value = JSON.parse(token) as unknown;
+    if (typeof value !== 'string') { out += token; continue; }
+    let normalized = value.replace(/\\/g, '/');
+    let matched = false;
+    for (const root of distinct) {
+      const prefix = `${root}/`;
+      if (normalized.includes(prefix)) {
+        seen += normalized.split(prefix).length - 1;
+        normalized = normalized.split(prefix).join('<repo>/');
+        matched = true;
+      }
+    }
+    out += matched ? JSON.stringify(normalized) : token;
   }
   assert.ok(seen > 0, 'candidate manifest records no checkout-root prefix to normalise');
   assert.ok(out.includes('<repo>/'), 'candidate manifest normalisation produced no recorded path');
@@ -91,6 +116,33 @@ before(() => {
 after(() => { if (temp !== '') rmSync(temp, { recursive: true, force: true }); });
 
 describe('S4-R3 candidate build — exact identity and package metadata', () => {
+  it('normalises POSIX and Windows checkout roots in manifest path values only', () => {
+    const raw = JSON.stringify({
+      inputs: [
+        { inputDir: 'C:\\tmp\\repo\\evidence\\bundle' },
+        { inputDir: 'C:/tmp/repo/evidence/bundle' },
+        { inputDir: '/home/user/iips-review-recovered/evidence/bundle' },
+      ],
+      sourceRights: {
+        basis: 'read from C:\\tmp\\repo\\evidence\\bundle and /home/user/iips-review-recovered/evidence/bundle',
+      },
+      untouched: 'C:\\tmp\\different-checkout',
+    }, null, 2);
+    const expected = JSON.stringify({
+      inputs: [
+        { inputDir: '<repo>/evidence/bundle' },
+        { inputDir: '<repo>/evidence/bundle' },
+        { inputDir: '<repo>/evidence/bundle' },
+      ],
+      sourceRights: { basis: 'read from <repo>/evidence/bundle and <repo>/evidence/bundle' },
+      untouched: 'C:\\tmp\\different-checkout',
+    }, null, 2);
+    assert.equal(
+      normaliseRecordedPaths(raw, 'C:\\tmp\\repo', '/home/user/iips-review-recovered'),
+      expected,
+    );
+  });
+
   it('builds the exact admitted candidate through the authoritative CLI and writes only the new package', () => {
     const dataset = join(good, 'investment', 'dataset');
     const manifest = JSON.parse(readFileSync(join(dataset, 'manifest.json'), 'utf8')) as { contentDigest: string; files: Record<string, string> };
