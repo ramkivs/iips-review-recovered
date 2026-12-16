@@ -6,8 +6,12 @@
  *
  * @vitest-environment jsdom
  */
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  VALUATION_RESULT_PAYLOAD_KEY,
+  abandonValuationWindow,
+  deliverValuationWindow,
+  openValuationWindow,
   publishValuationResult,
   resetValuationResultHandoff,
   takeValuationResult,
@@ -16,6 +20,8 @@ import { valuationResponseFixture } from './valuationFixtures';
 
 afterEach(() => {
   resetValuationResultHandoff();
+  vi.restoreAllMocks();
+  Object.defineProperty(window, 'opener', { configurable: true, value: null });
 });
 
 describe('valuation result handoff (downloads-only, take-once)', () => {
@@ -55,5 +61,73 @@ describe('valuation result handoff (downloads-only, take-once)', () => {
 
   it('takes nothing when nothing was ever published (reload / direct visit)', () => {
     expect(takeValuationResult('PF-1')).toBeNull();
+  });
+});
+
+describe('valuation result handoff — new-window placeholder', () => {
+  const route = '/user-portfolios/PF-1/valuation';
+
+  function fakeChild(): Window & { close: ReturnType<typeof vi.fn> } {
+    return { closed: false, location: { href: '' }, close: vi.fn() } as unknown as Window & {
+      close: ReturnType<typeof vi.fn>;
+    };
+  }
+
+  it('opens the placeholder synchronously at press time and delivers it to the result route', () => {
+    const child = fakeChild();
+    const openSpy = vi.spyOn(window, 'open').mockReturnValue(child);
+    openValuationWindow();
+    expect(openSpy).toHaveBeenCalledWith('about:blank', '_blank');
+    // Absolute URL: the placeholder is about:blank and cannot resolve a relative route.
+    expect(deliverValuationWindow(route)).toBe(true);
+    expect(child.location.href).toBe(new URL(route, window.location.href).href);
+    // The pending window is consumed — nothing left to deliver.
+    expect(deliverValuationWindow(route)).toBe(false);
+  });
+
+  it('closes the placeholder when the valuation fails — no blank window is left behind', () => {
+    const child = fakeChild();
+    vi.spyOn(window, 'open').mockReturnValue(child);
+    openValuationWindow();
+    abandonValuationWindow();
+    expect(child.close).toHaveBeenCalledTimes(1);
+    expect(deliverValuationWindow(route)).toBe(false);
+  });
+
+  it('treats a blocked window.open as unavailable so the caller falls back in-window', () => {
+    vi.spyOn(window, 'open').mockReturnValue(null);
+    openValuationWindow();
+    expect(deliverValuationWindow(route)).toBe(false);
+    expect(deliverValuationWindow(route)).toBe(false);
+  });
+
+  it('carries the payload to the new window through window.opener and clears it there', () => {
+    const response = valuationResponseFixture();
+    const opener = {} as Window;
+    Object.defineProperty(window, 'opener', { configurable: true, value: opener });
+    (opener as unknown as Record<string, unknown>)[VALUATION_RESULT_PAYLOAD_KEY] = {
+      portfolioId: 'PF-1',
+      portfolioName: 'A',
+      response,
+    };
+    const taken = takeValuationResult('PF-1');
+    expect(taken?.response).toBe(response);
+    // Consumed from the producing page — a second visit finds nothing.
+    expect((opener as unknown as Record<string, unknown>)[VALUATION_RESULT_PAYLOAD_KEY]).toBeUndefined();
+    expect(takeValuationResult('PF-1')).toBeNull();
+  });
+
+  it('refuses an opener payload for a different portfolio and leaves it for its own route', () => {
+    const response = valuationResponseFixture();
+    const opener = {} as Window;
+    Object.defineProperty(window, 'opener', { configurable: true, value: opener });
+    (opener as unknown as Record<string, unknown>)[VALUATION_RESULT_PAYLOAD_KEY] = {
+      portfolioId: 'PF-1',
+      portfolioName: null,
+      response,
+    };
+    expect(takeValuationResult('PF-2')).toBeNull();
+    expect((opener as unknown as Record<string, unknown>)[VALUATION_RESULT_PAYLOAD_KEY]).toBeDefined();
+    expect(takeValuationResult('PF-1')?.response).toBe(response);
   });
 });

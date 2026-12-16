@@ -7,7 +7,7 @@
  * 503 owner-context unavailability, empty contributions, identifier encoding, and the
  * read-only guarantee (no mutation controls).
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -205,6 +205,10 @@ beforeEach(() => {
   }) as never;
 });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 function mockStatus(status: number, body: unknown): void {
   globalThis.fetch = vi.fn(async () => new Response(JSON.stringify(body), { status })) as never;
 }
@@ -372,6 +376,39 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
 
     expect(screen.queryByTestId('valuation-result')).toBeNull();
     expect(screen.queryByTestId('valuation-identity-mismatch')).toBeNull();
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
+  });
+
+  it('opens the valuation result in a NEW window and keeps the detail page in place (owner requirement)', async () => {
+    const fetch = vi.fn(async (input: string) => {
+      const url = String(input);
+      if (url.endsWith('/api/investment/valuation')) return jsonOk(valuationEnvelope(VIEW));
+      if (url.endsWith('/revisions')) return jsonOk({ revisions: [REVISION] });
+      if (url.endsWith('/identities')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, identities: [] });
+      }
+      if (url.endsWith('/dispositions')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, dispositions: [], limitations: [] });
+      }
+      return jsonOk({ portfolio: VIEW });
+    });
+    globalThis.fetch = fetch as never;
+    const child = { closed: false, location: { href: '' }, close: vi.fn() };
+    const openSpy = vi.spyOn(window, 'open').mockReturnValue(child as unknown as Window);
+
+    renderDetail();
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+
+    // The placeholder was opened inside the click (user activation) and, on success,
+    // pointed at the dedicated result route — absolutely, since it is about:blank.
+    await waitFor(() =>
+      expect(child.location.href).toBe(new URL('/user-portfolios/pf-alpha/valuation', window.location.href).href),
+    );
+    expect(openSpy).toHaveBeenCalledWith('about:blank', '_blank');
+    // The detail page stays put: no in-window result takeover, same surface still shown.
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('value-portfolio')).toBeInTheDocument();
     expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
   });
 
