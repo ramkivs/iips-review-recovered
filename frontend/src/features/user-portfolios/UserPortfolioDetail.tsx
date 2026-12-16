@@ -41,7 +41,7 @@ import {
   type StoredFactsReadStatus,
   type StoredPortfolioIdentity,
 } from './PortfolioValuationPanel';
-import { publishValuationResult } from './valuation/valuationResultHandoff';
+import { publishValuationResult, deliverValuationWindow } from './valuation/valuationResultHandoff';
 
 /**
  * IID-6 — one holding's disposition, as the portfolio list reports it.
@@ -228,14 +228,19 @@ export function UserPortfolioDetail() {
       // The panel only emits an identity-matched response (its own binding checks passed:
       // selection, stored revision and provenance all agree with this route). The owner's
       // chosen flow opens the DEDICATED result page for it: publish the one-shot handoff
-      // (downloads-only retention — no storage, no history) and navigate. The page itself
-      // issues no request; it renders exactly this response and exports from it.
+      // (downloads-only retention — no storage, no history) and hand the result to the
+      // NEW WINDOW opened at press time. The page itself issues no request; it renders
+      // exactly this response and exports from it. If that window is gone or was blocked,
+      // fall back to the in-window route so the result stays reachable either way.
       publishValuationResult({
         portfolioId: capture.portfolioId,
         portfolioName: read?.portfolio.portfolioName ?? null,
         response,
       });
-      navigate(`/user-portfolios/${encodeURIComponent(capture.portfolioId)}/valuation`);
+      const resultUrl = `/user-portfolios/${encodeURIComponent(capture.portfolioId)}/valuation`;
+      if (!deliverValuationWindow(resultUrl)) {
+        navigate(resultUrl);
+      }
     },
     [valuationReadKey, read, navigate],
   );

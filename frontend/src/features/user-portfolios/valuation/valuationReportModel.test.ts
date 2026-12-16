@@ -23,6 +23,16 @@ describe('priceText — returned price precision', () => {
     expect(priceText(1.123456789123)).toBe('1.123456789123');
   });
 
+  it('strips IEEE-754 arithmetic noise from quantity × unit-price products', () => {
+    expect(priceText(3854.9999999999995)).toBe('3,855.00');
+    expect(priceText(4372.799999999999)).toBe('4,372.80');
+    expect(priceText(7463.499999999999)).toBe('7,463.50');
+    expect(priceText(10127.699999999999)).toBe('10,127.70');
+    expect(priceText(2517.5499999999997)).toBe('2,517.55');
+    expect(priceText(9999.999999999998)).toBe('10,000.00');
+    expect(priceText(-3854.9999999999995)).toBe('-3,855.00');
+  });
+
   it('never formats scientific notation to 0.00 — the exact string is shown', () => {
     expect(priceText(1e-9)).toBe('1e-9');
     expect(priceText(1.5e-7)).toBe('1.5e-7');

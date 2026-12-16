@@ -50,6 +50,7 @@ import { BrokerButton, BrokerNotice, BrokerPanel } from '../../components/broker
 import { LoadingState } from '../../components/state/StateComponents';
 import { formatInr } from '../user-portfolios/UserPortfolioStates';
 import { notAvailable } from '../investment/investmentCopy';
+import { abandonValuationWindow, openValuationWindow } from './valuation/valuationResultHandoff';
 
 /**
  * A label dictionary with a NULL prototype, for lookups keyed by untrusted payload strings.
@@ -333,6 +334,9 @@ export function PortfolioValuationPanel({
   const value = useCallback(async () => {
     const requestBinding = currentBindingRef.current;
     if (!requestBinding.canValue || requestBinding.selectedPortfolioId === null || requestBinding.storedIdentity === null) return;
+    // Open the result window synchronously, inside the click's user activation — browsers
+    // block window.open() raised after the async valuation read. Failure paths close it.
+    openValuationWindow();
     const requestGeneration = ++requestGenerationRef.current;
     const requestedBindingKey = requestBinding.key;
     setState({ kind: 'loading', bindingKey: requestedBindingKey });
@@ -342,7 +346,10 @@ export function PortfolioValuationPanel({
     };
     try {
       const response = await fetchPortfolioValuation({ portfolioId: requestBinding.selectedPortfolioId });
-      if (!isStillCurrent()) return;
+      if (!isStillCurrent()) {
+        abandonValuationWindow();
+        return;
+      }
       const captured = response.view.capture;
       const capturedIdentity = {
         portfolioId: captured.portfolioId,
@@ -364,11 +371,15 @@ export function PortfolioValuationPanel({
             latest: latest.storedIdentity,
           });
         }
+        abandonValuationWindow();
         return;
       }
       setState({ kind: 'loaded', bindingKey: requestedBindingKey, response });
     } catch (error: unknown) {
-      if (!isStillCurrent()) return;
+      if (!isStillCurrent()) {
+        abandonValuationWindow();
+        return;
+      }
       setState({
         kind: 'error',
         bindingKey: requestedBindingKey,
@@ -395,6 +406,7 @@ export function PortfolioValuationPanel({
 
   useLayoutEffect(
     () => () => {
+      abandonValuationWindow();
       if (lastReportedResponseRef.current !== null) {
         lastReportedResponseRef.current = null;
         onValuationChangeRef.current?.(null);
@@ -521,7 +533,13 @@ export function PortfolioValuationPanel({
         </div>
       ) : null}
 
-      {response !== null && totals !== null ? (
+      {/*
+        The inline result block is for STANDALONE panel use. When a consumer owns the
+        response through `onValuationChange` (the detail page), the dedicated result
+        surface — opened in a NEW window at the press — owns the display; rendering the
+        same result here as well would put it on two surfaces at once.
+      */}
+      {response !== null && totals !== null && onValuationChange === undefined ? (
         <div data-testid="valuation-result">
           <MetricGroup label="Valuation totals">
             {cards.map((card) => (
