@@ -487,7 +487,15 @@ describe('W05 — without --authorization-record the CLI writes what it always w
     const { dir } = build(tempRoot('committed'), CANDIDATE_INPUTS);
     const committed = readFileSync(join(BUNDLES, 'S4-R3-FILING-REFRESH-2026-11-14', 'runs', 'candidate-manifest.json'), 'utf8');
     const jsonEscapedRepo = JSON.stringify(REPO).slice(1, -1);
-    assert.equal(manifestTextOf(dir).split(jsonEscapedRepo).join(RECORDED_CHECKOUT), committed);
+    // Only normalize the two audit-path fields. JSON encodes each Win32 path separator as `\\`.
+    const normalizeAuditPath = (value: string): string =>
+      value.split(jsonEscapedRepo).join(RECORDED_CHECKOUT).replace(/\\\\/g, '/');
+    const checkoutNormalized = manifestTextOf(dir)
+      .replace(/("inputDir": ")([^"]*)"/g, (_match: string, prefix: string, value: string) =>
+        `${prefix}${normalizeAuditPath(value)}"`)
+      .replace(/("basis": ")([^"]*)"/g, (_match: string, prefix: string, value: string) =>
+        `${prefix}${normalizeAuditPath(value)}"`);
+    assert.equal(checkoutNormalized, committed);
     assert.equal(createHash('sha256').update(committed).digest('hex'), 'b921741942d4674ed968f2938917b588b07ae9dc6db12f2998cb7361727d90ba');
   });
 
