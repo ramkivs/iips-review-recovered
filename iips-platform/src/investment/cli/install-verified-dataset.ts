@@ -27,10 +27,11 @@
  * `datasetVersion`, so preserving it cannot change identity — and rewriting it would misstate where the data
  * came from.
  *
- * WHAT IT NEVER TOUCHES. The identity directory and the portfolio store are refused by structure, never opened.
+ * WHAT IT NEVER TOUCHES. The configured protected-store directory and the identity directory are refused by
+ * the target guard. The guard uses `IIPS_G3_DATABASE_PATH` lexically and never opens or reads that store.
  * No network access. No repository operation.
  */
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { measureCoverage } from '../coverage/measure';
@@ -46,6 +47,7 @@ import {
   writeDataset,
 } from '../ingestion/writer';
 import { FUNDAMENTALS_BOUNDARY } from '../port/fundamentalsReadPort';
+import { datasetTargetGuard as sharedDatasetTargetGuard, isPathUsableOnCurrentHost } from './dataset-target-guard';
 
 export interface InstallCheck {
   readonly id: string;
@@ -128,35 +130,6 @@ function getFlag(argv: readonly string[], flag: string): string | undefined {
 /** Split on BOTH separators so a Windows path is guarded identically on either platform. */
 function segmentsOf(path: string): string[] {
   return path.split(/[\\/]/).filter((segment) => segment.length > 0);
-}
-
-/**
- * The dataset-directory rule, structural and derived from the product's own boundary constants — the same rule
- * `verify-installed-dataset` applies. A file is refused (that is how the portfolio store presents itself), a
- * similarly named directory is refused by the segment test, and the portfolio domain is refused explicitly.
- */
-function datasetTargetGuard(dir: string): string | null {
-  if (existsSync(dir) && !statSync(dir).isDirectory()) {
-    return `refusing to open a file as a dataset directory: ${dir}`;
-  }
-  const segments = segmentsOf(dir);
-  const leaf = (segments[segments.length - 1] ?? '').toLowerCase();
-  const parent = (segments[segments.length - 2] ?? '').toLowerCase();
-  if (leaf !== FUNDAMENTALS_BOUNDARY.datasetSubdir.toLowerCase()) {
-    return `refusing a target that is not a dataset directory: ${dir}`;
-  }
-  if (parent !== FUNDAMENTALS_BOUNDARY.defaultSubdir.toLowerCase()) {
-    return `refusing a target outside the fundamentals boundary: expected `
-      + `<root>/${FUNDAMENTALS_BOUNDARY.defaultSubdir}/${FUNDAMENTALS_BOUNDARY.datasetSubdir}, found ${dir}`;
-  }
-  const normalised = segments.join('/').toLowerCase();
-  if (normalised.includes('/iips/') || normalised.endsWith('/iips')) {
-    return `refusing a target inside the portfolio store domain: ${dir}`;
-  }
-  if (normalised.includes('/investment/identity/') || normalised.endsWith('/investment/identity')) {
-    return `refusing a target inside the identity directory: ${dir}`;
-  }
-  return null;
 }
 
 /** Resolve `<root>/investment/dataset` using the boundary's own literals, never retyped. */
@@ -242,19 +215,26 @@ export function installVerifiedDataset(options: InstallOptions): InstallReport {
   }
   add('expected-digest-well-formed', true, options.expectedDigest);
 
-  // Both targets are guarded by structure before either is read.
-  const candidateGuard = datasetTargetGuard(candidateDir);
-  const destinationGuard = datasetTargetGuard(datasetDir);
-  if (!add('target-guard', candidateGuard === null && destinationGuard === null,
-    candidateGuard ?? destinationGuard ?? `candidate ${candidateDir}; destination ${datasetDir}`)) {
-    return finish('REFUSED-TARGET', 2, candidateGuard ?? destinationGuard ?? 'target refused');
+  // Both targets are guarded before either is read. The protected-store boundary comes from the configured
+  // IIPS_G3_DATABASE_PATH; no name-based `/iips/` rule or filesystem probe is used.
+  const candidateGuard = sharedDatasetTargetGuard(options.candidateDir, { protectIdentity: true });
+  const destinationGuard = sharedDatasetTargetGuard(options.datasetDir, { protectIdentity: true });
+  const hostPathError = !isPathUsableOnCurrentHost(options.candidateDir)
+    ? `refusing a candidate path that is not usable by this host file system: ${options.candidateDir}`
+    : (!isPathUsableOnCurrentHost(options.datasetDir)
+      ? `refusing a destination path that is not usable by this host file system: ${options.datasetDir}`
+      : null);
+  const targetGuardError = candidateGuard ?? destinationGuard ?? hostPathError;
+  if (!add('target-guard', targetGuardError === null,
+    targetGuardError ?? `candidate ${candidateDir}; destination ${datasetDir}`)) {
+    return finish('REFUSED-TARGET', 2, targetGuardError ?? 'target refused');
   }
   if (!add('distinct-targets', !isWithin(candidateDir, datasetDir) && !isWithin(datasetDir, candidateDir),
     `candidate ${candidateDir}; destination ${datasetDir}; neither contains the other`)) {
     return finish('REFUSED-TARGET', 2, 'the candidate and the destination must not contain one another');
   }
   add('protected-paths', true,
-    'identity directory and portfolio store are refused by the structural target guard and are never opened');
+    'candidate and destination are outside the configured protected-store directory and the identity directory');
 
   // The candidate must verify through the product's own reader BEFORE anything live is touched.
   let candidate: ReturnType<typeof readDataset>;
@@ -530,8 +510,8 @@ export function run(argv: readonly string[]): number {
   }
 
   const report = installVerifiedDataset({
-    candidateDir: join(resolve(candidateRoot), FUNDAMENTALS_BOUNDARY.defaultSubdir, FUNDAMENTALS_BOUNDARY.datasetSubdir),
-    datasetDir: explicitDataset === undefined ? datasetUnder(resolve(dataRoot!)) : resolve(explicitDataset),
+    candidateDir: join(candidateRoot, FUNDAMENTALS_BOUNDARY.defaultSubdir, FUNDAMENTALS_BOUNDARY.datasetSubdir),
+    datasetDir: explicitDataset === undefined ? datasetUnder(dataRoot!) : explicitDataset,
     expectedDigest: expected,
     recover: argv.includes('--recover'),
   });

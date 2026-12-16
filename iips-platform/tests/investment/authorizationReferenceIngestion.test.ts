@@ -13,7 +13,7 @@
  * Nothing is installed anywhere but under the operating system's temporary directory, nothing is downloaded, and
  * no committed file is written.
  */
-import { test, describe } from 'node:test';
+import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -24,6 +24,7 @@ import { join, resolve } from 'node:path';
 import { run as runIngest } from '../../src/investment/cli/ingest';
 import { run as runVerify, type VerifyReport } from '../../src/investment/cli/verify-installed-dataset';
 import { run as runInstall, type InstallReport } from '../../src/investment/cli/install-verified-dataset';
+import { PROTECTED_STORE_PATH_ENV } from '../../src/investment/cli/dataset-target-guard';
 import {
   AUTHORIZATION_RECORDS,
   AuthorizationReferenceError,
@@ -73,6 +74,15 @@ const NOTE = 'operator attestation over the operator’s own input files; not an
 const LICENCE = 'operator-supplied; not redistributable';
 /** The checkout the committed candidate manifest was recorded in; its audit paths name it. */
 const RECORDED_CHECKOUT = '/home/user/iips-review-recovered';
+let previousProtectedStorePath: string | undefined;
+beforeEach(() => {
+  previousProtectedStorePath = process.env[PROTECTED_STORE_PATH_ENV];
+  process.env[PROTECTED_STORE_PATH_ENV] = join(tmpdir(), 'w05-authorization-protected-store', 'user-portfolio.sqlite');
+});
+afterEach(() => {
+  if (previousProtectedStorePath === undefined) delete process.env[PROTECTED_STORE_PATH_ENV];
+  else process.env[PROTECTED_STORE_PATH_ENV] = previousProtectedStorePath;
+});
 
 const roots: string[] = [];
 function tempRoot(tag: string): string {
