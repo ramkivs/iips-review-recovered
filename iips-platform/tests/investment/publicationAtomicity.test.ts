@@ -790,8 +790,8 @@ describe('S3-D2 publication atomicity — compatibility is unchanged by all of t
 
   test('marker paths are siblings of the destination, so the swap never crosses a volume', () => {
     const datasetDir = join('/tmp', 'some', 'data', 'investment', 'dataset');
-    assert.equal(stagingPathOf(datasetDir), `${datasetDir}${STAGING_MARKER_SUFFIX}`);
-    assert.equal(previousPathOf(datasetDir), `${datasetDir}${PREVIOUS_MARKER_SUFFIX}`);
+    assert.equal(stagingPathOf(datasetDir), `${resolve(datasetDir)}${STAGING_MARKER_SUFFIX}`);
+    assert.equal(previousPathOf(datasetDir), `${resolve(datasetDir)}${PREVIOUS_MARKER_SUFFIX}`);
     assert.equal(resolve(stagingPathOf(datasetDir), '..'), resolve(datasetDir, '..'));
     assert.equal(resolve(previousPathOf(datasetDir), '..'), resolve(datasetDir, '..'));
   });

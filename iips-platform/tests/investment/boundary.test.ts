@@ -9,7 +9,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import {
   FUNDAMENTALS_BOUNDARY,
@@ -135,11 +135,11 @@ describe('local snapshot reads', () => {
 
 describe('data location', () => {
   test('an explicit directory wins; a data root composes the standard layout', () => {
-    assert.equal(resolveDatasetDir({ dataDir: '/tmp/explicit' }), '/tmp/explicit');
+    assert.equal(resolveDatasetDir({ dataDir: '/tmp/explicit' }), resolve('/tmp/explicit'));
     assert.equal(
       resolveDatasetDir({ dataRoot: '/tmp/root', cwd: '/tmp/elsewhere' }),
-      join('/tmp/root', FUNDAMENTALS_BOUNDARY.defaultSubdir, FUNDAMENTALS_BOUNDARY.datasetSubdir),
+      resolve('/tmp/root', FUNDAMENTALS_BOUNDARY.defaultSubdir, FUNDAMENTALS_BOUNDARY.datasetSubdir),
     );
-    assert.match(resolveDatasetDir({ cwd: '/tmp/elsewhere' }), /investment\/dataset$/);
+    assert.match(resolveDatasetDir({ cwd: '/tmp/elsewhere' }), /investment[\\/]dataset$/);
   });
 });
