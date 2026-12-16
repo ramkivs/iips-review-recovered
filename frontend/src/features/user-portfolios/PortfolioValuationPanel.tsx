@@ -51,6 +51,7 @@ import { LoadingState } from '../../components/state/StateComponents';
 import { formatInr } from '../user-portfolios/UserPortfolioStates';
 import { notAvailable } from '../investment/investmentCopy';
 import { abandonValuationWindow, openValuationWindow } from './valuation/valuationResultHandoff';
+import { readErrorDisplayText } from './valuation/valuationReadErrorReason';
 
 /**
  * A label dictionary with a NULL prototype, for lookups keyed by untrusted payload strings.
@@ -220,7 +221,7 @@ function ValuationCell({ row }: { readonly row: ValuationRow }): JSX.Element {
           server field was absent). Guarding here means a malformed row can never crash the
           panel with `reading 'code'`; it simply shows no read-error line. */}
       {valuation.readError == null ? null : (
-        <div className="muted">read error: {valuation.readError.code}</div>
+        <div className="muted">read error: {readErrorDisplayText(valuation.readError)}</div>
       )}
     </span>
   );

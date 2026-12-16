@@ -112,8 +112,16 @@ const frontendRoot = resolve(here, '..', '..');
  * superseded by `26855625…` for PR #176 numeric quote serialization, then by `02786a77…` for
  * W-26, by `0071980f…` for W-24, and by `97c8194b…` for DEP-8 (no source delta).
  */
-// IPD PR #301 merge includes the quote-family pacing and deadline transport.
-export const EXPECTED_IPD_PIN_SHA = 'ceb2f72d992a02dd9e7553a485640b32f944fa55';
+// IPD PR #302 merge handles early quote timer wakes: a just-future quote is re-evaluated
+// after the bounded wait instead of being rejected immediately (same public failure code,
+// fixed reason tokens). The prior pin was PR #301 quote-family pacing and deadline transport.
+export const EXPECTED_IPD_PIN_SHA = 'af45c8d09187054f7e5b4046428ec0684319d1f4';
+
+/**
+ * The prior primary pin (IPD PR #301 quote-family pacing), retained so a silent
+ * rollback cannot go unnoticed.
+ */
+export const SUPERSEDED_IPD_PR301_PIN_SHA = 'ceb2f72d992a02dd9e7553a485640b32f944fa55';
 
 /**
  * The W-10 verify pin, retained so a silent rollback cannot go unnoticed.
@@ -470,6 +478,7 @@ describe('CAP-02 B-1R package consumer & pin compatibility guard', () => {
 
     // The advance is real: it is not the superseded pin re-declared.
     expect(EXPECTED_IPD_PIN_SHA).not.toBe(SUPERSEDED_IPD_PIN_SHA);
+    expect(EXPECTED_IPD_PIN_SHA).not.toBe(SUPERSEDED_IPD_PR301_PIN_SHA);
     expect(EXPECTED_IPD_PIN_SHA).not.toBe(SUPERSEDED_IPD_DHAN_SERVER_PIN_SHA);
     expect(EXPECTED_IPD_PIN_SHA).not.toBe(SUPERSEDED_IPD_DHAN_P3_PIN_SHA);
     expect(EXPECTED_IPD_PIN_SHA).not.toBe(SUPERSEDED_IPD_DHAN_P5_PIN_SHA);

@@ -89,12 +89,13 @@ describe('R3-Option B dependency surface', () => {
     // `POST /v1/connection/verify` operation — in coordinated W-10 verify, then to
     // `26855625…` (IPD PR #176 merge commit, numeric quote security-ID serialization), then
     // to `02786a77…` (IPD PR #197 merge commit, W-26 `getFreshness()` contract), then to
-    // `0071980f…` (IPD PR #203 merge commit, W-24 trace contract and bounded ring), and now
+    // `0071980f…` (IPD PR #203 merge commit, W-24 trace contract and bounded ring), then
     // `cb71d5b5…` (IPD PR #298 merge commit, W-33 loaded-calendar digest and strict client
-    // validation). The advance is additive; every subpath this guard's consumers rely on is
-    // still published at the new commit.
+    // validation), then `ceb2f72…` (IPD PR #301 quote-family pacing and deadline transport),
+    // and now `af45c8d…` (IPD PR #302 early quote-timer wake fix). The advance is additive;
+    // every subpath this guard's consumers rely on is still published at the new commit.
     expect(manifest.dependencies['iips-production-market-data']).toBe(
-      'github:ramkivs/iips-production-market-data#ceb2f72d992a02dd9e7553a485640b32f944fa55',
+      'github:ramkivs/iips-production-market-data#af45c8d09187054f7e5b4046428ec0684319d1f4',
     );
     // The broker-import alias is guarded by `broker-import-package-profile.json`, the single source
     // of truth shared with `scripts/materialize-broker-import.mjs` and the CAP-02 B-1R guard.

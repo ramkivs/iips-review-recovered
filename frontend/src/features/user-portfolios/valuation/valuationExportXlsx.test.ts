@@ -156,6 +156,45 @@ describe('valuation XLSX export', () => {
     expect(decodeXml(summary)).toContain('nothing in this portfolio could be valued');
   });
 
+  it('exports only the safe read-error projection — code plus label, never the raw message', () => {
+    const base = valuationRowFixture();
+    const withReadError = (readError: unknown) => ({
+      ...base,
+      valuation: { ...(base.valuation as Record<string, unknown>), readError },
+    });
+    const valuesFor = (readError: unknown): string[] =>
+      readCells(
+        sheetXml(
+          readStoredZip(buildValuationXlsx(valuationResponseFixture({ rows: [withReadError(readError)] }), 'Read Error')),
+          2,
+        ),
+      ).map((cell) => cell.value);
+
+    const recognized = valuesFor({
+      code: 'STALE_DATA_SUPPRESSED',
+      message:
+        'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed Wait: CLOCK_NO_PROGRESS.',
+    });
+    expect(recognized).toContain(
+      'STALE_DATA_SUPPRESSED — trade time was ahead of the receipt clock; wait: clock made no progress during the wait',
+    );
+
+    const hostileValues = valuesFor({
+      code: 'STALE_DATA_SUPPRESSED',
+      message:
+        'Dhan quote freshness unavailable: INVALID_OBSERVATION (FUTURE_OBSERVATION); execution suppressed; api_key=sk-live-424242 at /var/secrets/ipd',
+    });
+    expect(hostileValues).toContain('STALE_DATA_SUPPRESSED');
+    const joined = hostileValues.join('\n');
+    expect(joined).not.toContain('sk-live');
+    expect(joined).not.toContain('api_key');
+    expect(joined).not.toContain('/var/secrets');
+
+    const unrelated = valuesFor({ code: 'RATE_LIMITED', message: 'synthetic: local boundary stop' });
+    expect(unrelated).toContain('RATE_LIMITED');
+    expect(unrelated.join('\n')).not.toContain('local boundary stop');
+  });
+
   it('carries the PARTIAL marker, all 65 rows, and every unvalued row in the workbook', () => {
     const response = sixtyFiveRowValuationFixture();
     const parts = readStoredZip(buildValuationXlsx(response, 'Sixty Five Fictional'));
