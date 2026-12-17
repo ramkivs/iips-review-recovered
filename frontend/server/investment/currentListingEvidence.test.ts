@@ -26,7 +26,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -637,6 +637,20 @@ describe('current listing evidence — durable enablement (the marker)', () => {
     expect(result.state).toBe('UNUSABLE');
     if (result.state !== 'UNUSABLE') throw new Error('unreachable');
     expect(result.issues.some((i) => i.code === 'EVIDENCE_LINK_DANGLING')).toBe(true);
+  });
+
+  it('refuses to write through a symlink occupying the marker path — the target is never clobbered', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, validDoc());
+    const sentinel = join(evidenceDir(root), 'sentinel.txt');
+    writeFileSync(sentinel, 'untouched-payload', 'utf8');
+    symlinkSync(sentinel, resolveCurrentListingEvidenceMarkerPath(root, {}));
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('UNUSABLE');
+    if (result.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(result.issues.some((i) => i.code === 'EVIDENCE_MARKER_WRITE_FAILED')).toBe(true);
+    // No write was attempted through the link: the target still holds its own bytes.
+    expect(readFileSync(sentinel, 'utf8')).toBe('untouched-payload');
   });
 
   it('a marker that CANNOT be written fails the load observably (never best-effort)', () => {

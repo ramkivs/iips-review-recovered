@@ -109,7 +109,9 @@ export const CURRENT_LISTING_EVIDENCE_FILE_NAME = 'current-listing-evidence.json
  * path. Establishment is NOT best-effort: a marker that cannot be written makes the load
  * UNUSABLE with `EVIDENCE_MARKER_WRITE_FAILED` (observable), so a controlled transition is
  * never authorized on an unproven enablement — there is no window in which a transition
- * could later masquerade as never-configured. Presence checks are error-aware (lstat):
+ * could later masquerade as never-configured. A marker path occupied by a symlink or any
+ * other non-regular file is refused WITHOUT writing through it (writeFileSync follows
+ * links; the target must never be clobbered). Presence checks are error-aware (lstat):
  * access errors and dangling links fail closed, and only a genuine ENOENT with no marker
  * is ABSENT. Returning to never-configured requires the owner to delete BOTH files
  * (documented disable); normal rollback is rewriting the evidence back to EQ and leaves
@@ -422,6 +424,16 @@ export function loadCurrentListingEvidence(options: LoadCurrentListingEvidenceOp
   // is observable and fail-closed — a transition is never authorized on an unproven
   // enablement, so a later deletion can never silently revert to the stored identity.
   if (marker !== 'PRESENT') {
+    if (marker === 'NON_FILE') {
+      // Never write through a symlink or into any other non-regular file: writeFileSync
+      // follows links, so an occupied marker path could clobber an arbitrary target (or
+      // block on a FIFO). Refuse safely instead — no write is attempted.
+      return unusableWith(
+        'EVIDENCE_MARKER_WRITE_FAILED',
+        'MARKER',
+        'the enablement marker path is occupied by a non-regular file; nothing was written through it, so this read did not authorize the current-listing control.',
+      );
+    }
     try {
       mkdirSync(resolveCurrentListingEvidenceDir(options.dataRoot, options.env ?? process.env), { recursive: true });
       writeFileSync(
