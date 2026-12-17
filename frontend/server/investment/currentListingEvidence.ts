@@ -67,23 +67,30 @@
  *
  * DISPATCH-TIME ENFORCEMENT (`withEvidenceDispatchPolicy`)
  *   The route decides once per read, but dispatches are sequential and can outlive the
- *   instant the decision was made. The wrapper re-checks EVERY quote request against the
- *   same evidence snapshot with a fresh clock before anything reaches the boundary:
- *   - file expired mid-read → refused `EVIDENCE_EXPIRED`;
- *   - the exchange-local date flipped (window opened/closed) → the selection is re-run
- *     with the new date and any difference refuses `EVIDENCE_CHANGED` (or the fresh
- *     withheld reason);
- *   - a build-time WITHHOLD → refused with its reason;
- *   - ABSENT and identities the file does not govern are never constrained.
- *   A refusal returns a synthetic `notAttempted` failure with a fixed plain phrase, is
- *   recorded in diagnostics like any other non-dispatch, and costs nothing: no boundary
- *   call, no freshness read, no valuation.
+ *   instant the decision was made. The wrapper re-checks the evidence snapshot with a
+ *   fresh clock at THREE points, because the admissibility rule is: evidence must hold
+ *   when the observation is ADMITTED for valuation — not merely when it was requested.
+ *   1. Before every quote dispatch (pre-dispatch): expired / date-flipped / build-time
+ *      WITHHOLD → refused with a fixed plain phrase, `dispatched:false, notAttempted:true`,
+ *      no boundary call, no freshness read, no valuation.
+ *   2. After the quote reader returns (post-quote): a clock that crossed `validUntil` or
+ *      flipped the exchange-local date discards the observation — `dispatched:true,
+ *      notAttempted:false`, and the identity is marked so the engine's freshness read is
+ *      SKIPPED (no pointless local read; the already-dispatched quote is never mislabelled
+ *      as not attempted).
+ *   3. After freshness returns, before valuation (final admission): the same re-check
+ *      discards an observation whose evidence expired during the freshness read — the
+ *      row lands NOT_VALUED with the refusal code and `ATTEMPTED_AND_ERROR` execution
+ *      (the request really happened), and diagnostics record that the freshness read
+ *      really happened (`freshnessRead: true`).
+ *   ABSENT and identities the file does not govern are never constrained at any stage.
+ *   A scope without a dispatch record fails closed at every stage.
  *
  * SCOPE: valuation quote requests only. This module is imported by the valuation route;
  * company-assessment (W-33) and every other surface are untouched by construction.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { lstatSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { isValidIsin, isListingSeriesForExchange } from '../../../iips-platform/src/investment/contracts/ids';
@@ -95,12 +102,20 @@ export const CURRENT_LISTING_EVIDENCE_DATA_DIR_ENV = 'IIPS_DATA_DIR' as const;
 export const CURRENT_LISTING_EVIDENCE_SUBDIR = Object.freeze(['investment', 'identity'] as const);
 export const CURRENT_LISTING_EVIDENCE_FILE_NAME = 'current-listing-evidence.json' as const;
 /**
- * The durable enablement marker, written next to the evidence file the first time a
+ * The durable enablement marker, established next to the evidence file the first time a
  * regular evidence file is seen. Its EXISTENCE — not the evidence file's — says the
- * control has been configured: once it exists, a missing, unreadable or dangling evidence
- * file is UNUSABLE (fail closed), never the never-configured ABSENT path. Returning to
- * never-configured requires the owner to delete BOTH files (documented disable); normal
- * rollback is rewriting the evidence back to EQ and leaves the marker in place.
+ * control has been configured: once it exists, a missing, unreadable, dangling or
+ * inaccessible evidence file is UNUSABLE (fail closed), never the never-configured ABSENT
+ * path. Establishment is NOT best-effort: a marker that cannot be written makes the load
+ * UNUSABLE with `EVIDENCE_MARKER_WRITE_FAILED` (observable), so a controlled transition is
+ * never authorized on an unproven enablement — there is no window in which a transition
+ * could later masquerade as never-configured. Presence checks are error-aware (lstat):
+ * access errors and dangling links fail closed, and only a genuine ENOENT with no marker
+ * is ABSENT. Returning to never-configured requires the owner to delete BOTH files
+ * (documented disable); normal rollback is rewriting the evidence back to EQ and leaves
+ * the marker in place. The marker travels with its data domain — a data-root change must
+ * carry both files (the marker does not attest the chosen root; that is a separate,
+ * owner-controlled domain-selection decision).
  */
 export const CURRENT_LISTING_EVIDENCE_MARKER_NAME = 'current-listing-evidence.enabled' as const;
 
@@ -112,7 +127,10 @@ const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
 /**
  * Validity policy: an attestation may span at most 90 days from retrieval. A window that
  * long cannot be re-checked against fresh exchange material, so a longer `validUntil` is a
- * filing defect (UNUSABLE), not a standing authorization.
+ * filing defect (UNUSABLE), not a standing authorization. The cap is a filing-horizon
+ * POLICY, not proof that the material is current for that long — individual notices may
+ * have shorter relevance, and re-filing against fresher material remains the owner's
+ * procedure (see the evidence contract above).
  */
 const MAX_ATTESTATION_SPAN_MS = 90 * 24 * 60 * 60 * 1000;
 
@@ -147,6 +165,9 @@ export type CurrentListingEvidenceIssueCode =
   | 'VALID_WINDOW_INVERTED'
   | 'VALID_WINDOW_EXCESSIVE'
   | 'EVIDENCE_FILE_MISSING'
+  | 'EVIDENCE_LINK_DANGLING'
+  | 'EVIDENCE_ACCESS_ERROR'
+  | 'EVIDENCE_MARKER_WRITE_FAILED'
   | 'EVIDENCE_STALE'
   | 'ENTRIES_INVALID'
   | 'ENTRY_INVALID'
@@ -291,6 +312,51 @@ function validCalendarDate(value: string): boolean {
   return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === value;
 }
 
+type EvidencePathProbe =
+  | { readonly kind: 'PRESENT' }
+  | { readonly kind: 'NON_FILE' }
+  | { readonly kind: 'ABSENT' }
+  | { readonly kind: 'DANGLING' }
+  | { readonly kind: 'ERROR' };
+
+/**
+ * Error-aware presence probe (lstat, no silent symlink following): ABSENT only for a
+ * genuine ENOENT/ENOTDIR; ERROR for anything that cannot be told apart from absence
+ * (EACCES, EPERM, invalid arguments) so access failures fail closed, never ABSENT.
+ */
+function probeEvidencePath(path: string): EvidencePathProbe {
+  let stats;
+  try {
+    stats = lstatSync(path);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    return code === 'ENOENT' || code === 'ENOTDIR' ? { kind: 'ABSENT' } : { kind: 'ERROR' };
+  }
+  if (stats.isSymbolicLink()) {
+    try {
+      statSync(path); // follow once: a resolvable link is PRESENT, a dead one is DANGLING
+      return { kind: 'PRESENT' };
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      return code === 'ENOENT' ? { kind: 'DANGLING' } : { kind: 'ERROR' };
+    }
+  }
+  return stats.isFile() ? { kind: 'PRESENT' } : { kind: 'NON_FILE' };
+}
+
+type MarkerProbe = 'PRESENT' | 'ABSENT' | 'NON_FILE' | 'ERROR';
+
+/** The marker's presence is the durable enablement state; only a regular file counts. */
+function probeMarker(path: string): MarkerProbe {
+  try {
+    const stats = lstatSync(path);
+    return stats.isFile() ? 'PRESENT' : 'NON_FILE';
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    return code === 'ENOENT' || code === 'ENOTDIR' ? 'ABSENT' : 'ERROR';
+  }
+}
+
 /**
  * Load the evidence-backed current-listing input from its documented path.
  *
@@ -313,57 +379,85 @@ export function loadCurrentListingEvidence(options: LoadCurrentListingEvidenceOp
     });
   }
 
-  const markerPresent = existsSync(markerPath);
-  if (!existsSync(path)) {
-    // Dangling symlinks also land here (existsSync follows links). Once the control has
-    // ever been enabled, absence is a defect to withhold on — never the never-configured
-    // path, which would silently re-dispatch the stored identity.
-    if (markerPresent) {
-      return Object.freeze({
-        state: 'UNUSABLE' as const,
-        path,
-        digest: null,
-        issues: Object.freeze([
-          issue('EVIDENCE_FILE_MISSING', 'FILE', 'the current-listing control is enabled but its evidence file is missing; the identity was withheld rather than dispatched without evidence.'),
-        ]),
-      });
+  // Error-aware probes: "cannot tell" (access errors, dangling links) must never be
+  // collapsed into "not there" — only a genuine ENOENT with no enablement marker may
+  // take the never-configured path.
+  const evidenceProbe = probeEvidencePath(path);
+  const marker = probeMarker(markerPath);
+  const unusableWith = (code: CurrentListingEvidenceIssueCode, subject: string, detail: string): CurrentListingEvidenceLoad =>
+    Object.freeze({ state: 'UNUSABLE' as const, path, digest: null, issues: Object.freeze([issue(code, subject, detail)]) });
+
+  if (evidenceProbe.kind === 'ERROR' || marker === 'ERROR') {
+    return unusableWith(
+      'EVIDENCE_ACCESS_ERROR',
+      evidenceProbe.kind === 'ERROR' ? 'FILE' : 'MARKER',
+      'the control path could not be accessed; access errors are never treated as absence, so the identity was withheld.',
+    );
+  }
+  if (evidenceProbe.kind === 'DANGLING') {
+    return unusableWith(
+      'EVIDENCE_LINK_DANGLING',
+      'FILE',
+      'the evidence path is a symlink whose target does not exist; a configured-looking path is never treated as never-configured.',
+    );
+  }
+  if (evidenceProbe.kind === 'NON_FILE') {
+    return unusableWith('NOT_A_FILE', 'FILE', 'the evidence path exists but is not a regular file.');
+  }
+  if (evidenceProbe.kind === 'ABSENT') {
+    // Once the control has ever been enabled — or anything non-ENOENT sits at the marker
+    // path — a missing evidence file is a defect to withhold on, never ABSENT.
+    if (marker === 'PRESENT' || marker === 'NON_FILE') {
+      return unusableWith(
+        'EVIDENCE_FILE_MISSING',
+        'FILE',
+        'the current-listing control is enabled but its evidence file is missing; the identity was withheld rather than dispatched without evidence.',
+      );
     }
     return Object.freeze({ state: 'ABSENT' as const, path });
   }
 
+  // evidenceProbe.kind === 'PRESENT': the durable enablement state must be successfully
+  // established BEFORE this read may authorize anything. A marker that cannot be written
+  // is observable and fail-closed — a transition is never authorized on an unproven
+  // enablement, so a later deletion can never silently revert to the stored identity.
+  if (marker !== 'PRESENT') {
+    try {
+      mkdirSync(resolveCurrentListingEvidenceDir(options.dataRoot, options.env ?? process.env), { recursive: true });
+      writeFileSync(
+        markerPath,
+        `${JSON.stringify({ schema: 'iips.investment.current-listing-evidence-marker/v1', enabledAt: options.asOf })}\n`,
+        'utf8',
+      );
+    } catch {
+      return unusableWith(
+        'EVIDENCE_MARKER_WRITE_FAILED',
+        'MARKER',
+        'the enablement marker could not be written, so this read did not authorize the current-listing control; check the data directory permissions.',
+      );
+    }
+  }
+
   let text: string;
   try {
-    if (!statSync(path).isFile()) {
-      return Object.freeze({
-        state: 'UNUSABLE' as const,
-        path,
-        digest: null,
-        issues: Object.freeze([issue('NOT_A_FILE', 'FILE', 'the evidence path exists but is not a regular file.')]),
-      });
-    }
-    // A regular evidence file exists: the control is configured. Best-effort marker write
-    // (idempotent) so a later deletion can never masquerade as never-configured.
-    if (!markerPresent) {
-      try {
-        mkdirSync(resolveCurrentListingEvidenceDir(options.dataRoot, options.env ?? process.env), { recursive: true });
-        writeFileSync(
-          markerPath,
-          `${JSON.stringify({ schema: 'iips.investment.current-listing-evidence-marker/v1', enabledAt: options.asOf })}\n`,
-          'utf8',
-        );
-      } catch {
-        // The evidence file itself is present and authoritative for this read; a marker
-        // that cannot be written only matters if the file later disappears.
-      }
-    }
     text = readFileSync(path, 'utf8');
-  } catch {
-    return Object.freeze({
-      state: 'UNUSABLE' as const,
-      path,
-      digest: null,
-      issues: Object.freeze([issue('UNREADABLE', 'FILE', 'the evidence file could not be read.')]),
-    });
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT') {
+      return unusableWith(
+        'EVIDENCE_FILE_MISSING',
+        'FILE',
+        'the current-listing control is enabled but its evidence file is missing; the identity was withheld rather than dispatched without evidence.',
+      );
+    }
+    if (code === 'EACCES' || code === 'EPERM') {
+      return unusableWith(
+        'EVIDENCE_ACCESS_ERROR',
+        'FILE',
+        'the control path could not be accessed; access errors are never treated as absence, so the identity was withheld.',
+      );
+    }
+    return unusableWith('UNREADABLE', 'FILE', 'the evidence file could not be read.');
   }
 
   const digest = createHash('sha256').update(text).digest('hex');
@@ -700,11 +794,15 @@ export function withEvidenceDispatchPolicy(
   interface RefusalRecord {
     readonly scope: { companyId: string; securityId: string; exchangeSegment: 'NSE_EQ' | 'BSE_EQ' };
     readonly code: EvidenceRefusalCode;
-    /** false = never left the process; true = dispatched, then discarded by the post-read recheck. */
+    /** false = never left the process; true = dispatched, then refused at admission. */
     readonly dispatched: boolean;
+    /** Whether a freshness read actually happened for this identity (exact provenance). */
+    readonly freshnessRead: boolean;
   }
   const preRefusals: RefusalRecord[] = [];
   const postRefusals: (RefusalRecord & { readonly key: string })[] = [];
+  /** Quote-stage discards: the engine would still ask for freshness — it must not. */
+  const quoteDiscarded = new Map<string, EvidenceRefusalCode>();
 
   const wrappedReadQuote: ValuationReaders['readers']['readQuote'] = async (scope) => {
     const segment = scope.exchangeSegment as 'NSE_EQ' | 'BSE_EQ';
@@ -714,7 +812,7 @@ export function withEvidenceDispatchPolicy(
     // Fail closed: the route builds a record for every identity the engine can accept, so
     // a scope without one is an invariant breach — never a fall-through to the base reader.
     if (record === undefined) {
-      preRefusals.push({ scope: refusalScope, code: 'EVIDENCE_RECORD_MISSING', dispatched: false });
+      preRefusals.push({ scope: refusalScope, code: 'EVIDENCE_RECORD_MISSING', dispatched: false, freshnessRead: false });
       return {
         ok: false,
         code: 'EVIDENCE_RECORD_MISSING',
@@ -726,7 +824,7 @@ export function withEvidenceDispatchPolicy(
     }
     const verdict = evaluateEvidenceDispatch({ record, nowMs: now().getTime() });
     if (!verdict.allow) {
-      preRefusals.push({ scope: refusalScope, code: verdict.code, dispatched: false });
+      preRefusals.push({ scope: refusalScope, code: verdict.code, dispatched: false, freshnessRead: false });
       return {
         ok: false,
         code: verdict.code,
@@ -739,13 +837,14 @@ export function withEvidenceDispatchPolicy(
 
     const outcome = await readers.readers.readQuote(scope);
     if (outcome.ok) {
-      // The admissibility rule: evidence must still hold when the quote is ACCEPTED, not
-      // only when it was requested. A clock that crossed validUntil (or flipped the
-      // exchange-local date) during the call discards the observation — truthfully
-      // recorded as dispatched, then refused: no freshness read, no valuation.
+      // Stage 1 of the admissibility rule: evidence must still hold when the quote is
+      // ACCEPTED, not only when it was requested. A clock that crossed validUntil (or
+      // flipped the exchange-local date) during the call discards the observation —
+      // truthfully recorded as dispatched, then refused.
       const after = evaluateEvidenceDispatch({ record, nowMs: now().getTime() });
       if (!after.allow) {
-        postRefusals.push({ scope: refusalScope, code: after.code, dispatched: true, key });
+        quoteDiscarded.set(key, after.code);
+        postRefusals.push({ scope: refusalScope, code: after.code, dispatched: true, freshnessRead: false, key });
         return {
           ok: false,
           code: after.code,
@@ -759,11 +858,39 @@ export function withEvidenceDispatchPolicy(
     return outcome;
   };
 
+  const wrappedReadFreshness: ValuationReaders['readers']['readFreshness'] = async (scope) => {
+    const segment = scope.exchangeSegment as 'NSE_EQ' | 'BSE_EQ';
+    const key = identityKeyOf({ companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment });
+    const refusalScope = { companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment };
+    const discardedCode = quoteDiscarded.get(key);
+    if (discardedCode !== undefined) {
+      // No quote can be used for this identity: the freshness read is skipped entirely —
+      // without marking the already-dispatched quote as not attempted.
+      return { ok: false, code: discardedCode, message: EVIDENCE_REFUSAL_TEXT[discardedCode] };
+    }
+    const record = records.get(key);
+    if (record === undefined) {
+      return { ok: false, code: 'EVIDENCE_RECORD_MISSING', message: EVIDENCE_REFUSAL_TEXT.EVIDENCE_RECORD_MISSING };
+    }
+    const outcome = await readers.readers.readFreshness(scope);
+    if (outcome.ok) {
+      // Stage 2 — the FINAL observation-admission point: freshness reads take time, and
+      // the clock can cross validUntil (or flip the exchange-local date) during them.
+      // Evidence must hold when the observation is ADMITTED for valuation.
+      const after = evaluateEvidenceDispatch({ record, nowMs: now().getTime() });
+      if (!after.allow) {
+        postRefusals.push({ scope: refusalScope, code: after.code, dispatched: true, freshnessRead: true, key });
+        return { ok: false, code: after.code, message: EVIDENCE_REFUSAL_TEXT[after.code] };
+      }
+    }
+    return outcome;
+  };
+
   return {
     readId: readers.readId,
     beginRead: (id) => readers.beginRead(id),
     entriesByIdentity: () => readers.entriesByIdentity(),
-    readers: { ...readers.readers, readQuote: wrappedReadQuote },
+    readers: { ...readers.readers, readQuote: wrappedReadQuote, readFreshness: wrappedReadFreshness },
     diagnostics: () => {
       const base = readers.diagnostics();
       const discardedKeys = new Set(postRefusals.map((refusal) => refusal.key));
@@ -791,7 +918,7 @@ export function withEvidenceDispatchPolicy(
           failureCode: refusal.code as string,
           dispatched: true,
           notAttempted: false,
-          freshnessRead: false,
+          freshnessRead: refusal.freshnessRead,
         })),
       ];
       if (synthetic.length === 0 && baseCalls === base.calls) return base;

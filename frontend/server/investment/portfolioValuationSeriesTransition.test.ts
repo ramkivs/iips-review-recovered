@@ -94,8 +94,10 @@ interface RecordedScope {
 function transitionReaders(
   advance?: () => void,
   beUnavailable = false,
-): ValuationReaders & { readonly scopes: RecordedScope[] } {
+  freshnessAdvance?: () => void,
+): ValuationReaders & { readonly scopes: RecordedScope[]; readonly freshnessCalls: RecordedScope[] } {
   const scopes: RecordedScope[] = [];
+  const freshnessCalls: RecordedScope[] = [];
   const readers: ValuationReaders = {
     readId: 'transition-test-read',
     beginRead: () => {},
@@ -133,16 +135,24 @@ function transitionReaders(
           },
         } as never;
       },
-      readFreshness: async () => ({
-        ok: true,
-        status: {
-          domain: 'D01_QUOTES', cacheState: 'HIT', asOf: '2026-12-17T04:15:00Z',
-          timestampEvidence: 'PROVIDER', receivedAt: null, evaluatedAt: '2026-12-17T04:15:02Z',
-          observationEvaluatedAt: null, thresholdSeconds: 900, ageSeconds: 10, verdict: 'GOOD',
-          staleConcessionActive: false, suppressExecution: false, eligibleForUse: true,
-          lastRefresh: { outcome: 'SUCCESS', lastFailure: null },
-        } as never,
-      }),
+      readFreshness: async (query) => {
+        freshnessCalls.push({
+          companyId: query.companyId,
+          securityId: query.securityId,
+          exchangeSegment: query.exchangeSegment as 'NSE_EQ' | 'BSE_EQ',
+        });
+        freshnessAdvance?.();
+        return {
+          ok: true,
+          status: {
+            domain: 'D01_QUOTES', cacheState: 'HIT', asOf: '2026-12-17T04:15:00Z',
+            timestampEvidence: 'PROVIDER', receivedAt: null, evaluatedAt: '2026-12-17T04:15:02Z',
+            observationEvaluatedAt: null, thresholdSeconds: 900, ageSeconds: 10, verdict: 'GOOD',
+            staleConcessionActive: false, suppressExecution: false, eligibleForUse: true,
+            lastRefresh: { outcome: 'SUCCESS', lastFailure: null },
+          } as never,
+        };
+      },
     },
     diagnostics: () => ({
       calls: scopes.map((scope) => ({
@@ -159,7 +169,7 @@ function transitionReaders(
       transportFailureCode: null,
     }),
   };
-  return Object.assign(readers, { scopes });
+  return Object.assign(readers, { scopes, freshnessCalls });
 }
 
 /** A controllable clock shared by the route (asOf) and the dispatch guard. */
@@ -287,7 +297,8 @@ describe('portfolio valuation — request identity selection across the read', (
   });
 
   it('verified BE-only: the request carries the evidence series, the row keeps its stored identity, and the transition is disclosed', async () => {
-    const result = await callWith(depsWith({ loadCurrentListingEvidence: () => evidence({ series: 'BE' }) }));
+    const readers = transitionReaders();
+    const result = await callWith(depsWith({ createReaders: () => readers, loadCurrentListingEvidence: () => evidence({ series: 'BE' }) }));
     expect(result.status).toBe(200);
     const response = result.json();
     const body = response.view;
@@ -313,6 +324,7 @@ describe('portfolio valuation — request identity selection across the read', (
       ],
     });
     expect(JSON.stringify(response.evidence)).not.toContain('/fictional');
+    expect(readers.freshnessCalls).toHaveLength(1); // the normal path still reads freshness
   });
 
   it('current price unavailable for the transitioned identity: the row stays visible and unvalued with the exact reason', async () => {
@@ -333,6 +345,8 @@ describe('portfolio valuation — request identity selection across the read', (
     expect(response.read.identitiesServed).toBe(0);
     expect(response.read.identitiesOtherUnavailable).toBe(1);
     expect(response.evidence.rows[0].decision).toBe('TRANSITIONED');
+    // A base-reader failure is not an evidence discard: freshness still runs.
+    expect(readers.freshnessCalls).toHaveLength(1);
   });
 
   it('an identity the file does not speak for is dispatched exactly as before', async () => {
@@ -503,6 +517,8 @@ describe('portfolio valuation — request identity selection across the read', (
     // Both identities reached the boundary (the second raced expiry inside its own call
     // and was discarded on the way back — never valued, never hidden).
     expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ, OTHER_STORED_EQ]);
+    // The discarded identity never reads freshness; the served one still does.
+    expect(readers.freshnessCalls).toHaveLength(1);
     expect(body.rows[0].valuation.status).toBe('VALUED');
     const refused = body.rows[1];
     expect(refused.valuation.status).toBe('OBSERVATION_UNREADABLE');
@@ -574,6 +590,7 @@ describe('portfolio valuation — request identity selection across the read', (
     // Both dispatched; the second was discarded when the exchange-local date flipped
     // inside its quote call.
     expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ, OTHER_STORED_EQ]);
+    expect(readers.freshnessCalls).toHaveLength(1);
     expect(body.rows[0].valuation.status).toBe('VALUED');
     const refused = body.rows[1];
     expect(refused.valuation.status).toBe('OBSERVATION_UNREADABLE');
@@ -755,6 +772,9 @@ describe('portfolio valuation — request identity selection across the read', (
     const body = response.view;
     // Only the first identity reached the boundary; the planned BE request never left.
     expect(result.scopes.map((scope) => scope.securityId)).toEqual([OTHER_STORED_EQ]);
+    // The planned row never dispatched (engine skips freshness); the discarded first row
+    // skips it too — zero freshness work for identities with no usable quote.
+    expect(readers.freshnessCalls).toHaveLength(0);
     expect(body.rows[1].identity.securityId).toBe(STORED_BE);
     expect(body.rows[1].valuation.status).toBe('OBSERVATION_UNREADABLE');
     expect(body.rows[1].valuation.readError.code).toBe('EVIDENCE_EXPIRED');
@@ -806,6 +826,7 @@ describe('portfolio valuation — request identity selection across the read', (
     const row = response.view.rows[0];
     // The request WAS sent (truthful provenance) but the observation is discarded.
     expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ]);
+    expect(readers.freshnessCalls).toHaveLength(0);
     expect(row.valuation.status).toBe('OBSERVATION_UNREADABLE');
     expect(row.valuation.readError.code).toBe('EVIDENCE_EXPIRED');
     expect(row.valuation.readError.dispatched).toBe(true);
@@ -898,5 +919,161 @@ describe('portfolio valuation — request identity selection across the read', (
       [1, 'WITHHELD'],
     ]);
     expect(rows[0]!.planned).toEqual({ decision: 'TRANSITIONED', reason: 'CURRENT_SERIES_DIFFERS', securityId: STORED_BE });
+  });
+
+  it('evidence expiring DURING the freshness read is discarded before valuation', async () => {
+    const clock = sharedClock(READ_NOW);
+    const readers = transitionReaders(undefined, false, () => clock.advanceTo('2026-12-17T04:20:26.522Z'));
+    const expiring = evidence({
+      isins: [ISIN],
+      retrievedAt: '2026-12-17T04:00:00.000Z',
+      validUntil: '2026-12-17T04:20:21.522Z',
+    });
+    const result = await callWith(
+      depsWith({
+        createReaders: () => readers,
+        loadCurrentListingEvidence: () => expiring,
+        now: clock.now,
+      }),
+    );
+    expect(result.status).toBe(200);
+    const response = result.json();
+    const row = response.view.rows[0];
+    // The quote was admissible; the observation died at the final admission point.
+    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ]);
+    expect(readers.freshnessCalls).toHaveLength(1); // it really happened
+    expect(row.valuation.status).toBe('NOT_VALUED_STATUS_UNREADABLE');
+    expect(row.valuation.readError.code).toBe('EVIDENCE_EXPIRED');
+    expect(row.quote.outcome).toBe('UNAVAILABLE');
+    expect(row.execution.status).toBe('ATTEMPTED_AND_ERROR'); // dispatched is the truth
+    expect(response.read.identitiesAttempted).toBe(1);
+    expect(response.read.identitiesServed).toBe(0);
+    expect(response.read.identitiesNotAttempted).toBe(0);
+    expect(response.read.quoteDispatches).toBe(1);
+    expect(response.evidence.rows).toEqual([
+      {
+        ordinal: 0,
+        decision: 'WITHHELD',
+        reason: 'EVIDENCE_EXPIRED',
+        detail: 'the current-listing evidence expired during this read, so the request was withheld',
+        securityId: STORED_EQ,
+      },
+    ]);
+  });
+
+  it('an exchange-local date flip DURING the freshness read discards with EVIDENCE_CHANGED', async () => {
+    const clock = sharedClock('2026-12-16T12:00:00.000Z'); // 17:30 IST on the 16th
+    const readers = transitionReaders(undefined, false, () => clock.advanceTo('2026-12-17T04:00:00.000Z'));
+    const flipping = evidence({
+      isins: [ISIN],
+      asOfDate: '2026-12-16',
+      retrievedAt: '2026-12-15T10:00:00.000Z',
+      entries: [
+        { isin: ISIN, exchange: 'NSE', series: 'EQ', effectiveFrom: '2026-01-01', effectiveTo: '2026-12-16', evidenceRef: 'r1', evidenceDigest: 'a'.repeat(64) },
+        { isin: ISIN, exchange: 'NSE', series: 'BE', effectiveFrom: '2026-12-17', effectiveTo: null, evidenceRef: 'r2', evidenceDigest: 'b'.repeat(64) },
+      ] as CurrentListingEvidenceEntry[],
+    });
+    const result = await callWith(
+      depsWith({
+        createReaders: () => readers,
+        loadCurrentListingEvidence: () => flipping,
+        now: clock.now,
+      }),
+    );
+    expect(result.status).toBe(200);
+    const response = result.json();
+    const row = response.view.rows[0];
+    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ]);
+    expect(readers.freshnessCalls).toHaveLength(1);
+    expect(row.valuation.status).toBe('NOT_VALUED_STATUS_UNREADABLE');
+    expect(row.valuation.readError.code).toBe('EVIDENCE_CHANGED');
+    expect(row.execution.status).toBe('ATTEMPTED_AND_ERROR');
+    expect(response.evidence.rows[0]).toMatchObject({ ordinal: 0, decision: 'WITHHELD', reason: 'EVIDENCE_CHANGED' });
+  });
+
+  it('duplicate identities read freshness ONCE (memoized) and both rows are discarded together', async () => {
+    const clock = sharedClock(READ_NOW);
+    const readers = transitionReaders(undefined, false, () => clock.advanceTo('2026-12-17T04:20:26.522Z'));
+    const expiring = evidence({
+      isins: [ISIN],
+      retrievedAt: '2026-12-17T04:00:00.000Z',
+      validUntil: '2026-12-17T04:20:21.522Z',
+    });
+    const result = await callWith(
+      depsWith({
+        createReaders: () => readers,
+        loadCurrentListingEvidence: () => expiring,
+        now: clock.now,
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          holdings: [holding({ rowId: 'row-1', storedWeightPercentage: 60 }), holding({ rowId: 'row-2', storedWeightPercentage: 40 })],
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    const response = result.json();
+    expect(result.scopes).toHaveLength(1);
+    expect(readers.freshnessCalls).toHaveLength(1); // one identity, one freshness read
+    expect(response.view.rows.map((row) => row.valuation.status)).toEqual([
+      'NOT_VALUED_STATUS_UNREADABLE',
+      'NOT_VALUED_STATUS_UNREADABLE',
+    ]);
+    expect(response.read.quoteDispatches).toBe(1);
+    expect(response.evidence.rows.map((row) => [row.ordinal, row.reason])).toEqual([
+      [0, 'EVIDENCE_EXPIRED'],
+      [1, 'EVIDENCE_EXPIRED'],
+    ]);
+  });
+
+  it('a marker that cannot be written refuses the transition, and the later absence is still not ABSENT', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'iips-evidence-route-'));
+    tempDirs.push(root);
+    const dir = join(resolve(root), 'investment', 'identity');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, CURRENT_LISTING_EVIDENCE_FILE_NAME),
+      JSON.stringify({
+        schema: CURRENT_LISTING_EVIDENCE_SCHEMA,
+        retrievedAt: '2026-12-16T10:00:00.000Z',
+        validUntil: '2026-12-31T23:59:59.000Z',
+        entries: [
+          {
+            isin: ISIN,
+            exchange: 'NSE',
+            series: 'BE',
+            effectiveFrom: '2026-01-01',
+            effectiveTo: null,
+            evidenceRef: 'exchange-notice/fixture',
+            evidenceDigest: 'a'.repeat(64),
+          },
+        ],
+      }),
+      'utf8',
+    );
+    // Occupy the marker path: durable enablement cannot be established.
+    mkdirSync(resolveCurrentListingEvidenceMarkerPath(root, {}));
+    const env = { IIPS_DATA_DIR: root };
+
+    const firstReaders = transitionReaders();
+    const first = await callWith(depsWith({ env, createReaders: () => firstReaders }));
+    expect(first.status).toBe(200);
+    // No transition is authorized on an unproven enablement — nothing dispatched.
+    expect(first.scopes).toEqual([]);
+    const firstResponse = first.json();
+    expect(firstResponse.evidence.state).toBe('UNUSABLE');
+    expect(firstResponse.evidence.issues.some((issue) => issue.code === 'EVIDENCE_MARKER_WRITE_FAILED')).toBe(true);
+    expect(firstResponse.view.rows[0].valuation.readError.code).toBe('EVIDENCE_UNUSABLE');
+
+    // The evidence file then disappears: still not the never-configured path.
+    rmSync(join(dir, CURRENT_LISTING_EVIDENCE_FILE_NAME));
+    const secondReaders = transitionReaders();
+    const second = await callWith(depsWith({ env, createReaders: () => secondReaders }));
+    expect(second.scopes).toEqual([]);
+    const secondResponse = second.json();
+    expect(secondResponse.evidence.state).toBe('UNUSABLE');
+    expect(secondResponse.evidence.issues.some((issue) => issue.code === 'EVIDENCE_FILE_MISSING')).toBe(true);
+    expect(secondResponse.view.rows[0].valuation.readError.code).toBe('EVIDENCE_UNUSABLE');
   });
 });

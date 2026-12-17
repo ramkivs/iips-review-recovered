@@ -615,7 +615,7 @@ describe('current listing evidence — durable enablement (the marker)', () => {
     expect(later.digest).toBeNull();
   });
 
-  it('a dangling evidence symlink after enablement is UNUSABLE, not ABSENT', () => {
+  it('a dangling evidence symlink is its own fail-closed outcome (EVIDENCE_LINK_DANGLING), never ABSENT', () => {
     const root = tempDataRoot();
     writeEvidence(root, validDoc());
     expect(loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} }).state).toBe('USABLE');
@@ -625,7 +625,54 @@ describe('current listing evidence — durable enablement (the marker)', () => {
     const later = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
     expect(later.state).toBe('UNUSABLE');
     if (later.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(later.issues.some((i) => i.code === 'EVIDENCE_LINK_DANGLING')).toBe(true);
+  });
+
+  it('a dangling symlink with NO marker (never enabled) still fails closed, not ABSENT', () => {
+    const root = tempDataRoot();
+    const filePath = join(evidenceDir(root), CURRENT_LISTING_EVIDENCE_FILE_NAME);
+    mkdirSync(evidenceDir(root), { recursive: true });
+    symlinkSync(join(evidenceDir(root), 'no-such-target.json'), filePath);
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('UNUSABLE');
+    if (result.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(result.issues.some((i) => i.code === 'EVIDENCE_LINK_DANGLING')).toBe(true);
+  });
+
+  it('a marker that CANNOT be written fails the load observably (never best-effort)', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, validDoc());
+    // Occupy the marker path with a directory: writeFileSync cannot replace it.
+    mkdirSync(resolveCurrentListingEvidenceMarkerPath(root, {}));
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('UNUSABLE');
+    if (result.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(result.issues.some((i) => i.code === 'EVIDENCE_MARKER_WRITE_FAILED')).toBe(true);
+  });
+
+  it('missing evidence after a FAILED marker write is still not ABSENT (restart-safe)', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, validDoc());
+    mkdirSync(resolveCurrentListingEvidenceMarkerPath(root, {})); // write would fail
+    expect(
+      loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} }).state,
+    ).toBe('UNUSABLE');
+    rmSync(join(evidenceDir(root), CURRENT_LISTING_EVIDENCE_FILE_NAME));
+    // A later read (fresh call / restarted process): the non-file marker still proves
+    // something was configured here — the never-configured path stays closed.
+    const later = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(later.state).toBe('UNUSABLE');
+    if (later.state !== 'UNUSABLE') throw new Error('unreachable');
     expect(later.issues.some((i) => i.code === 'EVIDENCE_FILE_MISSING')).toBe(true);
+  });
+
+  it('an access error on the control path is UNUSABLE (EVIDENCE_ACCESS_ERROR), never ABSENT', () => {
+    // A path segment with a NUL byte makes lstat throw a non-ENOENT error — the probe
+    // must classify it as "cannot tell", not as "not there".
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: 'bad\u0000root', env: {} });
+    expect(result.state).toBe('UNUSABLE');
+    if (result.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(result.issues.some((i) => i.code === 'EVIDENCE_ACCESS_ERROR')).toBe(true);
   });
 
   it('a genuinely never-enabled environment stays ABSENT and gains no marker', () => {
@@ -658,6 +705,7 @@ describe('current listing evidence — dispatch guard: fail closed and post-read
 
   function stubBase(params: {
     readonly readQuote: ValuationReaders['readers']['readQuote'];
+    readonly readFreshness?: ValuationReaders['readers']['readFreshness'];
     readonly calls?: readonly ValuationReaderCall[];
     readonly quoteDispatches?: number;
   }): ValuationReaders {
@@ -668,7 +716,7 @@ describe('current listing evidence — dispatch guard: fail closed and post-read
       readers: {
         now: () => new Date(T0),
         readQuote: params.readQuote,
-        readFreshness: async () => ({ ok: false, status: null }) as never,
+        readFreshness: params.readFreshness ?? (async () => ({ ok: false, status: null }) as never),
       },
       diagnostics: () => ({
         calls: params.calls ?? [],
@@ -679,6 +727,8 @@ describe('current listing evidence — dispatch guard: fail closed and post-read
       }),
     };
   }
+
+  const FRESHNESS_SCOPE = { domain: 'D01_QUOTES' as const, ...SCOPE, exchangeSegment: SCOPE.exchangeSegment };
 
   const goodReadQuote: ValuationReaders['readers']['readQuote'] = async () =>
     ({ ok: true, view: {} }) as never;
@@ -774,5 +824,126 @@ describe('current listing evidence — dispatch guard: fail closed and post-read
       freshnessRead: false,
     });
     expect(diagnostics.quoteDispatches).toBe(1);
+  });
+
+  it('a quote-stage discard SKIPS the freshness read entirely — the dispatched quote keeps its provenance', async () => {
+    const clock = { tick: T0 };
+    let freshnessCalls = 0;
+    const baseCall: ValuationReaderCall = {
+      ...SCOPE,
+      quoteOutcome: 'CURRENT',
+      failureCode: null,
+      dispatched: true,
+      notAttempted: false,
+      freshnessRead: false,
+    };
+    const base = stubBase({
+      readQuote: async () => {
+        clock.tick = T0 + 10_000;
+        return goodReadQuote(SCOPE as never);
+      },
+      readFreshness: async () => {
+        freshnessCalls += 1;
+        return { ok: true, status: {} } as never;
+      },
+      calls: [baseCall],
+      quoteDispatches: 1,
+    });
+    const shortWindow: CurrentListingEvidenceLoad = {
+      ...usable([entry({ series: 'EQ' })]),
+      validUntil: '2026-12-17T04:20:21.522Z',
+    };
+    const record = recordFor(shortWindow);
+    const wrapped = withEvidenceDispatchPolicy(base, new Map([[SCOPE_KEY, record]]), { now: () => new Date(clock.tick) });
+
+    const quote = await wrapped.readers.readQuote(SCOPE as never);
+    expect(quote).toMatchObject({ ok: false, code: 'EVIDENCE_EXPIRED', dispatched: true, notAttempted: false });
+
+    // The engine would still ask for freshness after a dispatched refusal — the wrapper
+    // answers without touching the base reader (zero local freshness work).
+    const freshness = await wrapped.readers.readFreshness(FRESHNESS_SCOPE as never);
+    expect(freshness).toMatchObject({ ok: false, code: 'EVIDENCE_EXPIRED' });
+    expect(freshnessCalls).toBe(0);
+
+    const diagnostics = wrapped.diagnostics();
+    expect(diagnostics.calls).toHaveLength(1);
+    expect(diagnostics.calls[0]).toMatchObject({
+      failureCode: 'EVIDENCE_EXPIRED',
+      dispatched: true,
+      notAttempted: false,
+      freshnessRead: false, // and this is now TRUE in fact: no freshness read happened
+    });
+    expect(diagnostics.quoteDispatches).toBe(1);
+  });
+
+  it('evidence expiring DURING the freshness read is discarded at the final admission point', async () => {
+    const clock = { tick: T0 };
+    const baseCall: ValuationReaderCall = {
+      ...SCOPE,
+      quoteOutcome: 'CURRENT',
+      failureCode: null,
+      dispatched: true,
+      notAttempted: false,
+      freshnessRead: false,
+    };
+    const base = stubBase({
+      readQuote: goodReadQuote,
+      readFreshness: async () => {
+        clock.tick = T0 + 10_000; // expiry lands while freshness is in flight
+        return { ok: true, status: {} } as never;
+      },
+      calls: [baseCall],
+      quoteDispatches: 1,
+    });
+    const shortWindow: CurrentListingEvidenceLoad = {
+      ...usable([entry({ series: 'EQ' })]),
+      validUntil: '2026-12-17T04:20:21.522Z',
+    };
+    const record = recordFor(shortWindow);
+    const wrapped = withEvidenceDispatchPolicy(base, new Map([[SCOPE_KEY, record]]), { now: () => new Date(clock.tick) });
+
+    const quote = await wrapped.readers.readQuote(SCOPE as never);
+    expect(quote.ok).toBe(true); // the quote itself was admissible
+    const freshness = await wrapped.readers.readFreshness(FRESHNESS_SCOPE as never);
+    expect(freshness).toMatchObject({ ok: false, code: 'EVIDENCE_EXPIRED' });
+
+    const diagnostics = wrapped.diagnostics();
+    expect(diagnostics.calls).toHaveLength(1);
+    expect(diagnostics.calls[0]).toMatchObject({
+      failureCode: 'EVIDENCE_EXPIRED',
+      dispatched: true,
+      notAttempted: false,
+      freshnessRead: true, // the freshness read really happened — the record says so
+    });
+    expect(diagnostics.quoteDispatches).toBe(1);
+  });
+
+  it('an exchange-local date flip DURING the freshness read is discarded with EVIDENCE_CHANGED', async () => {
+    const clock = { tick: Date.parse('2026-12-16T12:00:00.000Z') };
+    const base = stubBase({
+      readQuote: goodReadQuote,
+      readFreshness: async () => {
+        clock.tick = Date.parse('2026-12-17T04:00:00.000Z');
+        return { ok: true, status: {} } as never;
+      },
+    });
+    const succession: CurrentListingEvidenceLoad = {
+      ...usable(
+        [
+          entry({ series: 'EQ', effectiveFrom: '2026-01-01', effectiveTo: '2026-12-16' }),
+          entry({ series: 'BE', effectiveFrom: '2026-12-17', effectiveTo: null }),
+        ],
+        '2026-12-16',
+      ),
+      retrievedAt: '2026-12-15T10:00:00.000Z',
+    };
+    const record = recordFor(succession);
+    const wrapped = withEvidenceDispatchPolicy(base, new Map([[SCOPE_KEY, record]]), { now: () => new Date(clock.tick) });
+
+    const quote = await wrapped.readers.readQuote(SCOPE as never);
+    expect(quote.ok).toBe(true);
+    const freshness = await wrapped.readers.readFreshness(FRESHNESS_SCOPE as never);
+    expect(freshness).toMatchObject({ ok: false, code: 'EVIDENCE_CHANGED' });
+    expect(wrapped.diagnostics().calls[0]).toMatchObject({ failureCode: 'EVIDENCE_CHANGED', freshnessRead: true });
   });
 });
