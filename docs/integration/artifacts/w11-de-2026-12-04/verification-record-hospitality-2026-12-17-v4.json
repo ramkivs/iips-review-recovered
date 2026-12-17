@@ -1,0 +1,180 @@
+{
+  "attestation": {
+    "signedAt": "2026-12-17",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "Examined: PA-W11-VER-01 Rev 6 gate specification (168a741b…), archived Rev 5 gate (e826bf06…), archived Rev 4/3/1/pre-split gates, Revision-2 waiver (f3e9c9cc…), verification-state.json, 14-observation E-06 frozen dataset (9f219e06…), archived 12-observation E-06 v1 (9c8d3610…), prior VRs v1/v2/v3 (712bf9bb…, 864dcd87…, cc199ded…, all preserved untouched), Rev 9 / Manifest Rev 14 artifacts (25/25 pins matched; zero iips-platform/src/ diff vs 6e3b43bd), EngineRegistry.ts (blob 756fb93c…), calibrations 3.0.0 and 3.1.0, merged PR #849 (LTHL FY2020-21) and PR #850 (Sinclairs FY2025-26) PDFs and pages.json sidecars (SHA-256 verified), live GLEIF Golden Copy API 0-match queries for Sinclairs (2026-12-17T00:00:00Z), W11-EV-INDEPENDENT-AUDIT-2026-12-17.md (combined 6/14 = 42.9% at 100% agreement), two-process deterministic replay (fa190efc… / determinismDigest e24f0b4a…), full replay JSON (897b4642…), 72/72 boundary probes, 14/14 exact-rational r1h2e checks, 72/72 populated-cell paired v1/v3 band checks (0 inflated, 15 strictly lower), real-issuer LTHL FY2021 and Sinclairs FY2026 qualifyIssuerToEngines replays, RD-02 per-model bound sweeps (2.5/2.5/7.5/12.5/15.0 pts), HM-R2 sweep (0.000 shift), and full local CI check suite (tsc baseline, unit, integration, investment incl. new STANDALONE FEE_MIX_PCT SCOPE_MISMATCH test, regression, roster lint, W10/W11 scripts, np12-n4-screen-producer.test.ts). Not examined: direct binary-PDF text re-extraction (no Python PDF parser installed locally; raw PDF bytes/SHA-256 and merged pages.json sidecars verified instead), full-history git diffs (shallow clone; verified in GitHub CI with fetch-depth: 0), and sector.healthcare adjudication. Per W11-DM, this is an attributed single-user written instruction with deterministic machine-checkable artifacts; no independent verifier or cryptographic signature is claimed."
+  },
+  "candidate": {
+    "acceptanceDigest": "737ae2a207b153487d401c8c3db09d28feac3bbe263323e15fa18469447c647a",
+    "frozenAt": "2026-12-17",
+    "frozenBy": "Principal / Program Authority (Ramki) — hospitality VR v4 pass (PR #849/#850 merge commit on main 289d7b19; iips-platform/src/ and Manifest Rev 14 byte-identical to 6e3b43bd)",
+    "ladderDigest": "12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e",
+    "manifestDigest": "ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0",
+    "sha": "289d7b19e90895a816a3ece372ae1b127efb0e47"
+  },
+  "digest": "8f98a77751aa7f9b8d0c89f77db5627bf9b4d234a3f537cc1f7c726deac55eb4",
+  "engineId": "sector.hospitality",
+  "entry": [
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json",
+      "id": "E-01",
+      "note": "33/33 pass (0 open, 0 fail); canonical digest 737ae2a207b153487d401c8c3db09d28feac3bbe263323e15fa18469447c647a reproduces unchanged from Rev 5.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json",
+      "id": "E-02",
+      "note": "PA-W11-A13-V3-MANIFEST rev 14: 25/25 pinned paths match disk (zero iips-platform/src/ changes vs 6e3b43bd; HospitalityScoreEngineV3.ts blob 5557e6b7551bb77ac17e28e8b3dcc3c47b581b0f unchanged); digest ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0 reproduces.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ratified-score-ladder-rev9.json",
+      "id": "E-03",
+      "note": "Single instrument PA-W11-SCORE-01; ratified ladder [30, 35, 40, 55, 60, 75, 90] equals calibration-reachable set; digest 12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "id": "E-04",
+      "note": "Candidate SHA 289d7b19e90895a816a3ece372ae1b127efb0e47 (main after PR #849 d01ca54a and PR #850 289d7b19 merges on 2026-12-17; iips-platform/src/ and all 25 A13-pinned v3 files are byte-identical to 6e3b43bd and to this PR). Note: Gate Rev 6, E-06 re-freeze, and VR v4 are authored together in the same Path 1 PR against candidate main@289d7b19 per PA instruction; a post-merge re-pin to the PR merge commit can be issued with zero engine change if required by Gate Owner.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "iips-platform/scripts/lib/w11deGate.ts + iips-platform/src/integration/EngineRegistry.ts",
+      "id": "E-05",
+      "note": "29 version resolutions correct (1.0.0/2.0.0/3.0.0); unrecognised versions throw loudly (D-1).",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
+      "id": "E-06",
+      "note": "14 distinct (issuer, periodEnd) observations across 6 issuers and 4 fiscal years [2021, 2024, 2025, 2026] frozen at datasetDigest 9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8 (superseding archived 12-observation v1 9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da at e06-frozen-dataset-v1-9c8d3610.json). Genuine NOT_APPLICABLE: 3 (Chalet FY25/FY26 + Sinclairs FY26 feeMix). HM-008-gop MISSING 14/14 and waived (8 -> 7) under carried-forward Revision-2 waiver f3e9c9cc… (parented to archived Rev 1 1c4d3be5…). Audit: 6/14 = 42.9% at 100% agreement.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "id": "E-07",
+      "note": "1/1 hospitality residual (HM-R2, demandQualityMix) is CLOSED at bound 0 (structural zero under PA-W11-VER-02 Option C, ratified 2026-12-16) with reproduction verified (0.000 shift across all 5 business models and 14 real observations).",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json + docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json + docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
+      "id": "E-08",
+      "note": "Gate spec rev 6 digest 168a741b38dc10068314eb4c07839889a9e4f61e215a4cb6fd7688767317808a (superseding archived rev 5 gate e826bf06140e4929ae94fc93d55ec1da24da85b234a584be6afafa59f0b08b26 at verification-gate-rev5-e826bf06.json) and template digest 3ff5b3f612f1b71935eacf638b72f083bd7bf74a0f8002100bdb6cb9945dff04 (gateRevision: 6) reproduce identically.",
+      "satisfied": true
+    }
+  ],
+  "exit": [
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json + handoff/hospitality-e06-2026-12-17-v4/VERIFICATION-TRANSCRIPT-2026-12-17-v4.txt + docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json",
+      "finding": "Candidate SHA 289d7b19e90895a816a3ece372ae1b127efb0e47 (PR #849/#850 merges; zero iips-platform/src/ diff vs 6e3b43bd). All 4 Rev 9 / manifest Rev 14 digests reproduce; 25/25 A13 pins match disk (HospitalityScoreEngineV3.ts blob 5557e6b7551bb77ac17e28e8b3dcc3c47b581b0f unchanged). Two independent Node v22.22.3 processes running hospitality-verification-replay.ts --determinism-only produced byte-identical output (sha256 fa190efc6e3ba7d9a915e0a68e4df54fdf23ec873a751b0489bc25d4365e58d8; determinismDigest e24f0b4abf81aeb298e5c9279982639b5947985480e0667bc3d1ebf5cecddaa4); full replay JSON sha256 897b4642c966d250259c6124fdb83ff043b1b5803930b1de99e61d03f04dfe94. All 14/14 real composites and pillars are finite in [0, 100] and match sealed outputs and 3.0.0 calibration.",
+      "id": "V-01",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json",
+      "finding": "All 24 frozen band cuts probed at (cut-eps, cut, cut+eps) = 72/72 probes; all in ratified ladder [30, 35, 40, 55, 60, 75, 90], 0 monotonicity violations. All 8 inclusive middle-band overlaps resolve deterministically to the first-matching 75 row (unchanged vs VR v3).",
+      "id": "V-02",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json",
+      "finding": "Zero monotonicity violations across all 8 band families (72/72 probes). Exact real-data cut hits behave deterministically.",
+      "id": "V-03",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json + handoff/hospitality-e06-2026-12-17-v4/VERIFICATION-TRANSCRIPT-2026-12-17-v4.txt",
+      "finding": "All missing inputs omit the missing pillar/metric and renormalise over remaining weights without silent zero-fill. Tested on all 14 real observations (including LTHL FY2021 4/8 coverage and Sinclairs FY2026 2/8 coverage) and unit/integration/regression test suites.",
+      "id": "V-04",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "iips-platform/src/integration/EngineRegistry.ts + handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json",
+      "finding": "EngineRegistry.ts git blob 756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0 is byte-identical to PR #846/Rev 5 and matches np12-n4-screen-producer.test.ts. All 3 v3 entries remain PENDING_VERIFICATION, liveQualificationAllowed: false, routingEligible: false; isCertifiedV3Engine(\"sector.hospitality\") === false; both calibrations 3.0.0 and 3.1.0 remain PENDING_VERIFICATION / certified: false. No CERTIFIED_ENGINES_V3.ts exists.",
+      "id": "V-05",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json",
+      "finding": "All 5 business-model weight profiles (owned, leased, managed, asset-light, franchised) sum to 1.0 within 1e-12; SM-14 weightSum guard remains active in HospitalityScoreEngineV3.ts. Real cohort covers 3 models: owned (8), managed (4), asset-light (2).",
+      "id": "V-06",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json",
+      "finding": "Dedicated HM-011-ebitda-margin (14/14 populated: 10 equal, 4 strictly lowered, 0 inflated) and HM-012-roic (13/14 populated, 1 refused on PBT <= 0: 2 equal, 11 strictly lowered, 0 inflated) replace v1.0.0 doubled-proxy banding. Note LTHL FY2021 ebitdaMargin 28.13% drops 90 -> 75 (-15) and Sinclairs FY2026 roic 7.51% drops 90 -> 60 (-30).",
+      "id": "V-07",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json + docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2021-2026-12-17/observation.json",
+      "finding": "RD-01 RESOLVED ON REAL DATA (no waiver). Across 72 emitted real-issuer band cells (14 observations), the emitted rung set is [30, 35, 40, 55, 60, 75, 90] — 7/7 exact match to the PA-W11-SCORE-01 ratified ladder, 0 missing rungs, 0 out-of-ladder values. Rung counts: 30 (1, LTHL FY2021 debtEbitda 22.4288x), 35 (1, LTHL FY2021 occupancy 39.8%), 40 (9), 55 (1), 60 (7), 75 (28), 90 (25).",
+      "id": "V-08",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json + docs/integration/W11-EV-INDEPENDENT-AUDIT-2026-12-17.md + docs/integration/W11-EV-INDEPENDENT-AUDIT-2026-12-12.md",
+      "finding": "SATISFIED UNDER PA-W11-VER-01 REV 2/5 (RD-03) AND REV 6 BOUNDED (RD-02) WAIVERS. 14 observations >= 12 floor; 6 distinct issuers (Chalet, EIH, IHCL, Lemon Tree, Royal Orchid, Sinclairs); 4 fiscal years [2021, 2024, 2025, 2026] >= 3; 0 estimated/synthetic observations; 14/14 PDF SHA-256 & byte lengths verified; 0 unverified quotes; audit sample 6/14 = 42.9% >= 20% at 100% agreement (4 prior from 2026-12-12 + 2 new in 2026-12-17 audit). 6/6 unwaived band families are strictly two-sided (HM-005-occupancy [35,60,75], HM-007-revpar [60,75,90], HM-011-ebitda-margin [75,90], HM-009-revpar-growth [60,75], HM-012-roic [40,60,75,90], HM-003-leverage [30,55,75,90]). HM-008-gop (0/14) is waived under Rev 2/Rev 5 (RD-03). HM-010-fee-mix (8/14 populated, all < 15%, range 1.2387%–9.4669%, 3 genuine NOT_APPLICABLE [2 Chalet + 1 Sinclairs], 3 missing) remains scored on strictly CONSOLIDATED inputs under the Rev 6 bounded RD-02 waiver, with the unexercised > 15% consolidated band carried forward as limitation LIM-RD02-HM010 (max full-coverage composite effect 15.0 pts on franchised). LTHL FY2021 (periodEnd 2021-03-31) is admitted under the Rev 6 targeted 72-month historical-stress window (E-06/V-08..V-10 only; DEFAULT_WINDOW PERIOD_OUT_OF_WINDOW preserved in defaultWindowValidation). Sinclairs FY2026 (issuer.lei: null; 0 GLEIF matches on 2026-12-17; strict-LEI validation sole issue LEI_SHAPE_INVALID) is admitted under OBSERVATION_RULES[0] (\"LEI or equivalent\") + Rev 6 via verified CIN L55101WB1971PLC028152 + BSE 523023 / NSE SINCLAIR / CSE 029074. Note: as in VR v3, local sandbox has no Python PDF parser, so audit verifies raw PDF bytes/SHA-256 plus merged pages.json sidecars (SHA-256 matched).",
+      "id": "V-09",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json + docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2021-2026-12-17/observation.json + docs/integration/artifacts/w11-ev-observation-sinclairs-fy2026-2026-12-17/observation.json",
+      "finding": "RD-04 RESOLVED ON REAL DATA (no waiver) + boundary branches verified synthetically. Across 112 real cells (14 x 8): 72 present, 36 missing, 3 genuine NOT_APPLICABLE, 1 structured NIL_BY_DISCLOSURE. Real-issuer refusals & NIL: (1) LTHL FY2021 audited consolidated PBT = (21,874.42) INR lakh <= 0 (p.92) -> sealed as MISSING / NEGATIVE_BASE and live qualifyIssuerToEngines returns ROIC_PCT outcome DERIVATION_BLOCKED / codes [FIELD_NEGATIVE_BASE], value null (no statutory fallback); (2) LTHL FY2021 Standalone Note 20 feeMix (2,042.47 / 7,991.57) -> live qualifyIssuerToEngines returns SCOPE_MISMATCH / codes [FIELD_SCOPE_MISMATCH], value null (while Consolidated Note 24 311.80 / 25,172.04 resolves to 1.238676%); (3) Sinclairs FY2026 borrowings -> structured NIL_BY_DISCLOSURE / DECLARED_NIL_IN_SOURCE backed by 3 verbatim quotes (MD&A p.12, CARO 3(ix)(a)/(c) p.30, Note 36 p.62) plus 3,438.78 lakh Ind AS 116 lease liabilities; live qualifyIssuerToEngines with 3 bound NIL_BY_DISCLOSURE borrowings (BS/BORROWINGS/STANDALONE_COMPANY) resolves debtEbitda = 3,438.78 / 2,215.39 = 1.552223x (borrowings contribute 0, leases flow through as debt); (4) 36 unavailable inputs stay omitted (never silently zeroed). Boundary sub-branches not occurring to the exact rupee in real filings (PBT === 0 -> FIELD_ZERO_DENOMINATOR, effective tax rate outside [0,1] on PBT > 0 -> FIELD_OUT_OF_RANGE, unbound/wrong-class NIL -> FIELD_NIL_NOT_ZERO) are verified via the segregated synthetic machinery replay (14/14 expected outcomes) and liveQualificationGuardCheck (executeMixedLiveError: live-qualification-blocked).",
+      "id": "V-10",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json",
+      "finding": "HM-R2 (demandQualityMix) closed at structural zero (PA-W11-VER-02 Option C): grid max delta = 0.000 across all 5 business models and real sweep max delta = 0.000 across all 14 observations. Rev 6 bounded RD-02 limitation (LIM-RD02-HM010) bound independently recomputed and probe-verified: owned 2.5, leased 2.5, managed 7.5, asset-light 12.5, franchised 15.0 pts (full coverage, 0.30 x (90 - 40)); 50.0 pts degenerate single-pillar; 0.0 pts realized on the 14-record cohort.",
+      "id": "V-11",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json",
+      "finding": "SATISFIED under Gate Rev 5 RD-05 paired populated-cell band check (carried forward unchanged in Rev 6). Across 72 populated non-retired cells (14 observations): 57 equal, 15 strictly lower (11 HM-012-roic, 4 HM-011-ebitda-margin), 0 inflated. Legacy v1.0.0 full-engine throws on 14/14 records due to missing gopMargin/occupancy/revpar (documented). Exact rational round-half-to-even composite check matches 14/14 engine composites.",
+      "id": "V-12",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json + handoff/hospitality-e06-2026-12-17-v4/VERIFICATION-TRANSCRIPT-2026-12-17-v4.txt",
+      "finding": "11/11 canonical digest checks pass (live Gate Rev 6, archived Rev 5/4/3/1/pre-split, Rev 2 waiver, live 14-record E-06 frozen dataset, archived 12-record E-06 v1, template Rev 6, prior VR v3). 14/14 archived PDFs exist locally with exact byte-length and SHA-256 matches, 14 distinct PDFs, 14 distinct recordDigests, 0 unverified quotes, 0 stateViolations, all historical gates/VRs/handoffs/12 prior observations preserved byte-identical. Local lockfile (npm ci) replay passes cleanly.",
+      "id": "V-13",
+      "status": "SATISFIED"
+    }
+  ],
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 6,
+  "instructions": "One record per engine per candidate. Complete every field; an empty field is a FAIL, not a blank. The verifier signs `attestation`; the Gate Owner countersigns `outcome.approvedBy`.",
+  "limitations": [
+    {
+      "acceptedBy": "Principal / Program Authority (Ramki) — PA-W11-VER-01 Revision 6 (Path 1 bounded RD-02 waiver, 2026-12-17)",
+      "bound": 15,
+      "id": "LIM-RD02-HM010",
+      "subject": "HM-010-fee-mix unexercised > 15 % consolidated fee-mix region (15–30 % -> 60, 30–50 % -> 75, > 50 % -> 90; band spread 50 pts above exercised < 15 % -> 40 rung). Across 14 frozen hospitality observations (8 populated, 3 genuine NOT_APPLICABLE, 3 missing), all 8 populated audited consolidated fee-mix ratios lie in [1.2387 %, 9.4669 %] (< 15 %). Under PA-W11-VER-01 Revision 6 (Path 1 bounded RD-02 waiver), HM-010-fee-mix remains scored on strictly CONSOLIDATED inputs (resolve.ts continues to refuse STANDALONE parent-only ratios with SCOPE_MISMATCH / FIELD_SCOPE_MISMATCH, verified by regression test and LTHL FY2021 SA Note 20 replay). Maximum full-coverage composite effect from crossing 40 -> 90 is 15.0 pts on franchised (0.30 x 50); 12.5 asset-light (0.25 x 50); 7.5 managed (0.15 x 50); 2.5 owned/leased (0.05 x 50); 50.0 pts degenerate single-pillar when all other 5 pillars are absent; 0.0 pts realized on the 14-observation cohort. Carry forward until a qualifying audited consolidated filing with feeMix > 15 % is admitted."
+    }
+  ],
+  "observations": {
+    "auditAgreementPercent": 100,
+    "auditSamplePercent": 42.9,
+    "bandFamiliesExercised": 7,
+    "datasetDigest": "9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8",
+    "fiscalYears": 4,
+    "realIssuerObservations": 14,
+    "rejectedObservations": []
+  },
+  "outcome": {
+    "approvedAt": "2026-12-17",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "Superseding adjudication (VR v4) of sector.hospitality (IES-010, engine v3.0.0, calibration v3.1.0) under PA-W11-VER-01 Revision 6 / PA-W11-A13-V3-MANIFEST Revision 14 at candidate main@289d7b19e90895a816a3ece372ae1b127efb0e47 (superseding VR v3 cc199ded…, VR v2 864dcd87…, and VR v1 712bf9bb…, all preserved byte-identical). Entry: 8/8 SATISFIED. Exit: 13/13 SATISFIED (V-01..V-13), resolving RD-01 (V-08: 7/7 ratified rungs on real data via LTHL FY2021 39.8% occ -> 35 and 22.43x debt/EBITDA -> 30) and RD-04 (V-10: real PBT < 0 FIELD_NEGATIVE_BASE on LTHL FY2021 + real bound NIL_BY_DISCLOSURE borrowings on Sinclairs FY2026, with synthetic boundary edge checks), while addressing RD-02 (V-09 HM-010-fee-mix unexercised > 15% consolidated band) via the PA-authorised Gate Rev 6 bounded waiver (LIM-RD02-HM010, bound 15.0 pts full-coverage franchised; RD-03 HM-008-gop remains waived under Rev 2/5; RD-05 paired-cell check 0/72 inflated under Rev 5). Under PA-W11-VER-01 §9.3, VERIFIED WITH LIMITATIONS licenses eligibility for W-R2 registry consideration (registryEligible: true) with LIM-RD02-HM010 carried forward, subject to PR merge and green CI. Per §8, this is NOT a certification, NOT a registry entry, and NOT live routing permission: EngineRegistry.ts and both calibrations remain untouched at PENDING_VERIFICATION / liveQualificationAllowed: false / routingEligible: false / certified: false, and verification-gate.json keeps registryEligible: 0 (SM-11).",
+    "registryEligible": true,
+    "verdict": "VERIFIED WITH LIMITATIONS"
+  },
+  "templateId": "PA-W11-VER-01-VR",
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user local non-production scope per W11-DM; sole operator Principal / Program Authority Ramki)"
+  }
+}

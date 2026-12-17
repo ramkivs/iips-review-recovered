@@ -1,0 +1,4 @@
+239c413af4311677374bab0089e259814f1c9b56dfdaf9469c1101b020d9c4f8  handoff/hospitality-e06-2026-12-17-v4/README.md
+0130d351f4a6c0ea39a43a5d2b8c077342eb424b2b93840a07644d2cc8b3503f  handoff/hospitality-e06-2026-12-17-v4/VERIFICATION-TRANSCRIPT-2026-12-17-v4.txt
+897b4642c966d250259c6124fdb83ff043b1b5803930b1de99e61d03f04dfe94  handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json
+89573d9f22e0d017a570d8d1583c343f5ab62bd4f1b0bbb1d8af704e75b659e3  docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17-v4.json

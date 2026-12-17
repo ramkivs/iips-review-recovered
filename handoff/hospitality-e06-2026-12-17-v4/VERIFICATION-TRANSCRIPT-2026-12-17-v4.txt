@@ -1,0 +1,59 @@
+PA-W11-VER-01 Revision 6 — sector.hospitality VR v4 Verification Transcript (2026-12-17)
+========================================================================================
+Candidate SHA (main) : 289d7b19e90895a816a3ece372ae1b127efb0e47 (PR #849 d01ca54a + PR #850 289d7b19)
+Branch               : arena/171c6b2f-iips-review-recovered
+Node.js              : v22.22.3 (npm ci --prefer-offline --no-audit --no-fund)
+iips-platform/src/   : 0 modified files, 0 untracked files (byte-identical to 6e3b43bd & 289d7b19)
+
+1. Two-process deterministic replay (14 observations)
+   npx tsx scripts/hospitality-verification-replay.ts --determinism-only > /tmp/h-vr4-det1.json
+   npx tsx scripts/hospitality-verification-replay.ts --determinism-only > /tmp/h-vr4-det2.json
+   diff -q /tmp/h-vr4-det1.json /tmp/h-vr4-det2.json -> BYTE-IDENTICAL
+   stdout sha256     : fa190efc6e3ba7d9a915e0a68e4df54fdf23ec873a751b0489bc25d4365e58d8
+   determinismDigest : e24f0b4abf81aeb298e5c9279982639b5947985480e0667bc3d1ebf5cecddaa4
+
+2. Full read-only replay (14 observations)
+   npx tsx scripts/hospitality-verification-replay.ts --out handoff/hospitality-e06-2026-12-17-v4/hospitality-verification-replay-2026-12-17-v4.json
+   bytes / sha256    : 106032 / 897b4642c966d250259c6124fdb83ff043b1b5803930b1de99e61d03f04dfe94
+   canonicalChecks   : 11/11 True (Rev 6, archived Rev 5/4/3/1/pre-split, Rev 2 waiver, E-06 v2 & v1, template Rev 6, VR v3)
+   manifestRev14     : 25/25 pins matched, digestMatchesLiveBuilder=True (ff818db0...)
+   pdfProvenance     : 14/14 exist, bytes/sha256/observationDigest/frozenRow match, 0 unverified quotes
+   v01               : allMatchSealed=True, allMatchCal30=True, allFinite=True
+   v02_v03           : 24 cuts / 72 probes, allInLadder=True, monotoneViolations=0
+   v05               : EngineRegistry blob 756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0 unchanged; 3 v3 PENDING_VERIFICATION / routingEligible:false
+   v06               : 5/5 weight profiles sum to 1.0 (owned 8, managed 4, asset-light 2)
+   v07               : ebitdaMargin 14/14 (10 eq, 4 lower, 0 inflated); roic 13/14 (2 eq, 11 lower, 0 inflated)
+   v08               : 7/7 ratified rungs [30, 35, 40, 55, 60, 75, 90], 0 missing, 0 out-of-ladder (72 emitted cells)
+   v09               : 6 distinct issuers, 14 obs, 4 fiscal years [2021,2024,2025,2026], 6/6 unwaived two-sided, HM-008 waived (Rev 2/5), HM-010 bounded RD-02 waiver (Rev 6, 8/14 pop 1.2387%-9.4669%, 3 genuine NA, 3 missing), audit 6/14 = 42.9% @ 100%
+   v10               : 72 present, 36 missing, 3 genuine NA, 1 NIL_BY_DISCLOSURE, 1 PBT<=0 ROIC refusal;
+                       real replays: LTHL FY21 Cons ROIC -> DERIVATION_BLOCKED [FIELD_NEGATIVE_BASE],
+                                     LTHL FY21 Cons feeMix -> RESOLVED 1.238676,
+                                     LTHL FY21 SA Note 20 feeMix -> SCOPE_MISMATCH [FIELD_SCOPE_MISMATCH],
+                                     Sinclairs FY26 bound NIL borrowings + 3,438.78 leases -> debtEbitda RESOLVED 1.552223;
+                       synthetic boundary checks: 14/14 expected outcomes; liveQualificationGuardCheck blocked
+   v11               : HM-R2 max delta 0.000 (grid & real sweep);
+                       RD-02 HM-010 bound: owned 2.5, leased 2.5, managed 7.5, asset-light 12.5, franchised 15.0 (single-pillar 50.0, cohort-realized 0.0)
+   v12               : 72 populated cells (57 eq, 15 strictly lower, 0 inflated); 14/14 exact-rational r1h2e match; v1 throws 14/14 raw
+
+3. Gate, reconciliation & static checks
+   node .ci/check-iips-tsc-baseline.mjs --print      : PASS (0 diagnostics)
+   npm run lint:rosters                              : PASS (23/23 rosters, 0 failed)
+   npx tsx scripts/w10-reconciliation-check.ts       : PASS (116 REQUIRED: 67 G / 37 A / 12 R)
+   npx tsx scripts/w11-dc-check.ts                   : PASS (96/96)
+   npx tsx scripts/w11-dd-check.ts                   : PASS (185/185)
+   npx tsx scripts/w11-de-check.ts                   : PASS (106/106, PA-W11-VER-01 rev 6)
+   npx tsx scripts/w11-de-rev2-check.ts              : PASS (5/5 waiver discipline checks; 14 obs, 3 genuine NA)
+   npx tsx scripts/w11-ev-na-machinery-check.ts      : PASS (exit 0)
+
+4. Test suites (iips-platform/)
+   npm run test:unit                                 : PASS (40/40)
+   npm run test:integration                          : PASS (37/37)
+   npm run test:iid                                  : PASS (2541/2541, 1 skipped, 0 failed; includes new FEE_MIX_PCT STANDALONE SCOPE_MISMATCH regression test)
+   w11-de-verification-gate.test.ts                  : PASS (54/54)
+   npm run test:regression                           : 897/935 pass, 38 fail locally — ALL 38 strictly shallow-clone errors on missing ancestor commit 5ca181c7564a063a01265efdfdc5996563888d49 (36 in np12-n4-screen-producer.test.ts, 2 in w11-dc-v3-engine-acceptance.test.ts; 0 AssertionErrors). Verified in full-history CI (fetch-depth: 0).
+
+5. Immutability & archival checks
+   43/43 preserved historical gates/VRs/handoffs/prior 12 observations/Rev 5 basis artifacts: OK (byte-identical)
+   verification-gate-rev5-e826bf06.json              : raw sha256 e4b3eeadd394ec2e54f99b6c66083e24b84336b1f50e3ff5427f4ee4390d131d (matches pre-edit Rev 5)
+   e06-frozen-dataset-v1-9c8d3610.json               : raw sha256 a53753a27c64a6cc0c00b63b9cbc6467cdfb3bfbb2fb6752157454b3b2b54e46 (matches pre-edit 12-obs freeze)
+   Note: handoff/hospitality-e06-2026-12-16/SHA256SUMS.txt was left untouched so all prior handoff directories stay byte-identical; its 5th external line references the prior revision of iips-platform/scripts/hospitality-verification-replay.ts, while all 4 files inside handoff/hospitality-e06-2026-12-16/ match verbatim.

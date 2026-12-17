@@ -61,6 +61,7 @@ const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 export const REVISION_1_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`;
 export const REVISION_3_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev3-5d151a22.json`;
 export const REVISION_4_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev4-cc895e26.json`;
+export const REVISION_5_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev5-e826bf06.json`;
 
 /**
  * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
@@ -108,16 +109,33 @@ export function archivedRevision4Gate(): { readonly revision: number; readonly d
   return { revision: 4, digest: archived.digest };
 }
 
+/**
+ * The archived Revision 5 specification (`PA-W11-VER-01` Rev 5, structural RD-03/RD-05 + Rev 9/14),
+ * read from bytes. Revision 6 supersedes Revision 5 directly; Revision 5 remains immutable history
+ * and is never rewritten.
+ */
+export function archivedRevision5Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_5_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 5 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_5_GATE_ARTIFACT} is not a Revision 5 gate artifact`);
+  }
+  return { revision: 5, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
-/* PA-W11-VER-01 Rev 4 (2026-12-17): the gate moves to Revision 4 (superseding archived Revision 3,
- * `verification-gate-rev3-5d151a22.json`). The revision policy requires a new revision whenever any
- * entry/exit criterion or residual treatment changes: this strictly Class B pass reconciles `E-01`–
- * `E-03` evidence pointers (Rev 8 / Manifest Rev 13), `V-05` (`SM-01`, `PA-W11-DK-01` D-2 non-certified
- * registry entries), and `HM-R2` / `V-11` (`SM-09`, `PA-W11-VER-02` Option C retirement & `W11-DM`
- * numeric-bound rule). `V-08`–`V-10` and `V-12` (`RD-01`–`RD-05`) are NOT amended or waived.
- * Revision 2 is the hospitality `HM-008` waiver, still parented to archived Revision 1 (`1c4d3be5…`)
- * and carried forward unchanged and byte-identical. */
-export const GATE_REVISION = 5;
+/* PA-W11-VER-01 Rev 6 (2026-12-17, Path 1): the gate moves to Revision 6 (superseding archived
+ * Revision 5, `verification-gate-rev5-e826bf06.json`). Amends strictly `V-09.passCondition` to add
+ * the PA-authorised bounded `RD-02` waiver for `sector.hospitality` `HM-010-fee-mix` (keeping
+ * `HM-010` scored while carrying the unexercised `> 15%` consolidated fee-mix band as an explicit
+ * bounded limitation on the verification record; `resolve.ts` strictly enforces `CONSOLIDATED`
+ * scope). `V-08` (`RD-01`), `V-10` (`RD-04`), `V-12` (`RD-05`), `basis` (Acceptance Rev 9 /
+ * Manifest Rev 14), `entryCriteria`, `observationFloors`, `observationRules`, and
+ * `residualTreatments` remain byte-identical to Revision 5. Revision 2 is the hospitality `HM-008`
+ * waiver, still parented to archived Revision 1 (`1c4d3be5…`) and carried forward unchanged. */
+export const GATE_REVISION = 6;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -400,7 +418,7 @@ export const EXIT_CRITERIA: readonly ExitCriterion[] = [
     procedure:
       'Independently audit the observation set: issuer identities, periods, source documents with hashes, mapper version, engine version — and re-derive at least 20 % of the inputs from the archived documents.',
     passCondition:
-      'Issuer floor met, fiscal-year span met, every unwaived band family exercised on both sides of at least one threshold (for sector.hospitality, the PA-W11-VER-01 Revision 2 waiver excluding HM-008 gopMargin — which is universally undisclosed in Indian hotel filings — applies equally here; HM-010 feeMix and all other band families remain strictly unwaived, and any other band-family waiver requires an explicit PA instrument), 100 % of re-derived inputs agree, and zero estimated or synthetic observations.',
+      'Issuer floor met, fiscal-year span met, every unwaived band family exercised on both sides of at least one threshold (for sector.hospitality: (a) the PA-W11-VER-01 Revision 2 waiver excluding HM-008 gopMargin — which is universally undisclosed in Indian hotel filings — applies equally here; (b) under the PA-authorised Revision 6 bounded RD-02 waiver, HM-010-fee-mix stays scored using strictly CONSOLIDATED fee-mix inputs while the unexercised > 15 % consolidated fee-mix region (15–30 / 30–50 / > 50 %; max full-coverage composite effect 0.30 × (90 − 40) = 15.0 pts on franchised, 12.5 asset-light, 7.5 managed, 2.5 owned/leased, 50.0 degenerate single-pillar, 0.0 realized on cohorts with all observations < 15 %) is carried forward as an explicit bounded limitation on the verification record and yields VERIFIED WITH LIMITATIONS rather than unconditional VERIFIED until a qualifying audited consolidated filing > 15 % is admitted — resolve.ts continues to enforce CONSOLIDATED scope and refuse STANDALONE parent-only ratios with SCOPE_MISMATCH / FIELD_SCOPE_MISMATCH; and (c) all other band families remain strictly unwaived, and any further band-family waiver requires an explicit PA instrument), 100 % of re-derived inputs agree, and zero estimated or synthetic observations. For the 2026-12-17 sector.hospitality E-06 re-freeze, a targeted historical-stress window (asOf 2026-12-17, windowStart 2020-04-01, maxStalenessMonths 72) governs LTHL FY2020-21 (periodEnd 2021-03-31) strictly for E-06 / V-08–V-10 verification without altering live valuation freshness, and a verified primary-filing CIN plus exchange identifiers satisfies the "LEI or equivalent" rule for an issuer confirmed absent from GLEIF (Sinclairs Hotels Limited, CIN L55101WB1971PLC028152, 0 GLEIF matches on 2026-12-17).',
     evidenceRequired: 'Audit sheet, document hash list, and the re-derivation sample.',
     covers: [],
   },
@@ -1178,11 +1196,15 @@ export function buildFrozenDataset(input: {
   readonly bandFamilies: readonly string[];
   readonly familyOfField: Readonly<Record<string, string>>;
   readonly audit: { readonly sampledRecords: number; readonly sampledPercent: number; readonly agreementPercent: number; readonly auditedAt: string };
+  readonly expectedCount?: number;
+  readonly allowGovernedNonLeiEquivalent?: boolean;
 }): FrozenDataset {
   const { artifacts, waiver, bandFamilies, familyOfField } = input;
+  const expectedCount = input.expectedCount ?? 12;
+  const allowGovernedNonLeiEquivalent = input.allowGovernedNonLeiEquivalent === true;
 
-  if (artifacts.length !== 12) {
-    throw new Error(`freeze expects exactly 12 sealed observations, received ${artifacts.length}`);
+  if (artifacts.length !== expectedCount) {
+    throw new Error(`freeze expects exactly ${expectedCount} sealed observations, received ${artifacts.length}`);
   }
 
   const entries: FrozenObservationEntry[] = [];
@@ -1197,8 +1219,22 @@ export function buildFrozenDataset(input: {
     const seal = artifact.seal ?? {};
     if (seal.sealed !== true) throw new Error(`${String(artifact.workItem)}: not sealed`);
     if ((seal.findings ?? []).length > 0) throw new Error(`${String(artifact.workItem)}: seal findings present`);
-    if (artifact.validation?.admissible !== true) throw new Error(`${String(artifact.workItem)}: not admissible`);
-    if ((artifact.validation?.issues ?? []).length > 0) throw new Error(`${String(artifact.workItem)}: validation issues present`);
+    const issues: readonly { code?: unknown }[] = artifact.validation?.issues ?? [];
+    const isGovernedNonLei =
+      allowGovernedNonLeiEquivalent &&
+      artifact.validation?.admissible === false &&
+      issues.length === 1 &&
+      issues[0]?.code === 'LEI_SHAPE_INVALID' &&
+      artifact.identity?.lei === null &&
+      artifact.identity?.gleifCheck?.totalMatches === 0 &&
+      typeof artifact.identity?.cin === 'string' &&
+      artifact.identity.cin.length > 0;
+    if (artifact.validation?.admissible !== true && !isGovernedNonLei) {
+      throw new Error(`${String(artifact.workItem)}: not admissible`);
+    }
+    if (issues.length > 0 && !isGovernedNonLei) {
+      throw new Error(`${String(artifact.workItem)}: validation issues present`);
+    }
     if (artifact.audit?.passed !== true) throw new Error(`${String(artifact.workItem)}: auditSeal did not pass`);
     if (artifact.audit?.digestsReproduce !== true) throw new Error(`${String(artifact.workItem)}: digests do not reproduce`);
     if (artifact.audit?.rehearsal !== false) throw new Error(`${String(artifact.workItem)}: rehearsal seal cannot be frozen`);
@@ -1216,7 +1252,7 @@ export function buildFrozenDataset(input: {
 
     /* A distinct (issuer, periodEnd) key. The document hash is one filing for one period, so it is the
      * honest discriminator when two fiscal-year labels share an issuer. */
-    const key = `${String(artifact.identity?.lei ?? artifact.workItem)}::${sourceSha}`;
+    const key = `${String(artifact.identity?.lei ?? artifact.identity?.cin ?? artifact.workItem)}::${sourceSha}`;
     if (periods.has(key)) throw new Error(`${String(artifact.workItem)}: duplicate (issuer, periodEnd)`);
     periods.add(key);
 
@@ -1845,13 +1881,13 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    /* Revision 4 supersedes the archived Revision 3 specification. Both fields are read from the
+    /* Revision 6 supersedes the archived Revision 5 specification. Both fields are read from the
      * archived artifact rather than typed, so the chain is checkable rather than asserted. */
     supersedes: {
-      revision: 4,
-      digest: archivedRevision4Gate().digest,
-      artifact: REVISION_4_GATE_ARTIFACT,
-      note: 'Revision 4 (Class B, cc895e26…, archived) superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 5 amends strictly the two structural criteria approved by PA (RD-03: HM-008 gopMargin waiver extended to V-09; RD-05: V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields) and advances the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14). RD-01 (V-08), RD-02 (V-09 HM-010 feeMix) and RD-04 (V-10) remain strictly unwaived. Revision 2 is the hospitality HM-008 waiver, still parented to Revision 1 and carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.',
+      revision: 5,
+      digest: archivedRevision5Gate().digest,
+      artifact: REVISION_5_GATE_ARTIFACT,
+      note: 'Revision 5 (e826bf06…, archived) superseded Revision 4 (cc895e26…, archived), which superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 6 (Path 1, 2026-12-17) amends strictly V-09.passCondition to authorise a bounded RD-02 waiver for sector.hospitality HM-010-fee-mix: HM-010 remains scored on strictly CONSOLIDATED inputs while the unexercised > 15 % consolidated fee-mix band is carried forward as an explicit bounded limitation on the verification record (max full-coverage composite effect 15.0 pts on franchised; resolve.ts continues to refuse STANDALONE parent-only ratios with SCOPE_MISMATCH / FIELD_SCOPE_MISMATCH). Revision 6 also documents the targeted historical-stress window for LTHL FY2020-21 (72 months, E-06 / V-08–V-10 only) and the OBSERVATION_RULES[0] "LEI or equivalent" CIN/exchange binding for Sinclairs Hotels Limited (0 GLEIF matches on 2026-12-17). V-08 (RD-01), V-10 (RD-04), V-12 (RD-05), basis (Acceptance Rev 9 / Manifest Rev 14), entryCriteria, observationFloors, observationRules, and residualTreatments remain byte-identical to Revision 5. Revision 2 is the hospitality HM-008 waiver, still parented to Revision 1 and carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.',
     },
     basis: {
       acceptance: {

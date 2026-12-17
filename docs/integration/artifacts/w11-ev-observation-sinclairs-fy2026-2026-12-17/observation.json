@@ -1,0 +1,301 @@
+{
+  "workItem": "W11-EV-OBSERVATION-SINCLAIRS-FY2026",
+  "date": "2026-12-17",
+  "document": {
+    "docId": "SINCLAIRS-AR-FY2026",
+    "kind": "ANNUAL_REPORT",
+    "title": "Sinclairs Hotels Limited Annual Report 2025-26",
+    "publisher": "Sinclairs Hotels Limited",
+    "publishedAt": "2026-08-11",
+    "retrievedAt": "2026-12-17",
+    "archivePath": "evidence/real-issuer/W11-EV-SINCLAIRS-INTAKE/Sinclairs_Annual_Report_2025-26.pdf",
+    "sha256": "69e703f4fb0154cef48dd2131eee7dbf7bd7831ac19888e4975a8b361ca189c5",
+    "bytes": 5054075,
+    "locator": "Reg 34 cover letter p.1 (2026-08-11); MD&A p.11-12 (report p.8-9); Auditor report p.28 (UDIN 26055757ZURERG3701); CARO 3(ix) p.30 (report p.27); BS p.34 (report p.31); P&L p.35 (report p.32); Notes 19 & 23 p.53; Notes 24 & 27 p.54; Note 36 p.62; Note 39 leases p.64",
+    "sourceUrl": "https://www.bseindia.com/xml-data/corpfiling/Attachhis/fc12db10-90df-4315-b58c-097583b57a83.pdf",
+    "mergeCommit": "289d7b19e90895a816a3ece372ae1b127efb0e47",
+    "pullRequest": 850,
+    "auditReportDate": "2026-05-21",
+    "auditUdin": "26055757ZURERG3701",
+    "publishedAtNote": "Set to 2026-08-11 per PDF p.1 Reg 34 BSE/NSE/CSE cover letter (authoritative filing date). PR #850 commit body listed retrieval date 2026-12-17.",
+    "pagesSidecarProvenance": {
+      "path": "docs/integration/artifacts/w11-ev-observation-sinclairs-fy2026-2026-12-17/pages.json",
+      "bytes": 281759,
+      "sha256": "8f808d8cfbace20244391f3c19ac96328bfce6f7933f037dbc4f4e6a22ae7211",
+      "pageCount": 80,
+      "nonEmptyPages": 80,
+      "rawPypdfSha256": "2b1123a03ccde374019aa1539eef0597e13365920c6b5960332068d91104d518",
+      "rawPypdfBytes": 745531,
+      "decodingNote": "40 pages ([2-5, 34-69]) lacked a ToUnicode CMap in the source PDF; raw pypdf emitted 87 /MT<n> glyph codes (32-151), deterministically decoded via cp1252 in PR #850 (0 leftover /MT tokens or C1 control codes; raw PDF untouched)."
+    }
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0 (cross-checked against 3.1.0)",
+  "identity": {
+    "lei": null,
+    "leiIso17442Valid": false,
+    "cin": "L55101WB1971PLC028152",
+    "filingCinPages": [
+      34,
+      35
+    ],
+    "bseScripCode": "523023",
+    "nseSymbol": "SINCLAIR",
+    "cseScripCode": "029074",
+    "exchangeCodesPage": 1,
+    "isinFromExchangeMetadata": "INE985A01022",
+    "isinNote": "Present in staged exchange/evidence metadata; not printed verbatim inside the 80-page PDF.",
+    "gleifCheck": {
+      "api": "https://api.gleif.org/api/v1/lei-records",
+      "publishDate": "2026-12-17T00:00:00Z",
+      "queries": [
+        "filter[entity.registeredAs]=L55101WB1971PLC028152",
+        "filter[fulltext]=Sinclairs Hotels",
+        "filter[entity.legalAddress.country]=IN&filter[fulltext]=SINCLAIRS"
+      ],
+      "totalMatches": 0
+    },
+    "identityEquivalence": {
+      "basis": "PA-W11-VER-01 OBSERVATION_RULES[0] (\"LEI or equivalent\") + Revision 6",
+      "governedIdentifier": "CIN:L55101WB1971PLC028152",
+      "corroboration": "BSE:523023 / NSE:SINCLAIR / CSE:029074 printed on Reg 34 cover letter p.1; B S R & Co. LLP UDIN 26055757ZURERG3701"
+    }
+  },
+  "perimeter": {
+    "soleEntity": true,
+    "soleEntityBasis": "CARO 2020 clause 3(ix)(e) (PDF p.30): no subsidiaries, associates, or joint ventures; single audited Ind AS financial statements represent the complete reporting entity.",
+    "statementScopeInFiling": "STANDALONE",
+    "businessModel": "owned (matches intake-candidates.json slot 8; operates 10 owned/leased properties including leased Sinclairs Palace Retreat Udaipur opened 2025-08-01; owned and leased carry identical calibration weights)",
+    "borrowingsAndLeases": {
+      "borrowingsStatus": "NIL_BY_DISCLOSURE",
+      "balanceSheetTotalAssetsLakhs": 16749.01,
+      "totalEquityLakhs": 12116.65,
+      "borrowingsLineOnBalanceSheet": false,
+      "note19OtherFinancialLiabilitiesLakhs": 143.99,
+      "note19CurrentMaturitiesOfBorrowings": false,
+      "note27FinanceCostLakhs": 291.05,
+      "note27LeaseInterestSharePct": 100,
+      "leaseLiabilitiesLakhs": {
+        "nonCurrentFy26": 3199.93,
+        "currentFy26": 238.85,
+        "totalFy26": 3438.78,
+        "nonCurrentFy25": 1900.75,
+        "currentFy25": 160.84,
+        "totalFy25": 2061.59,
+        "undiscountedCashFlowsFy26Note33": 4853.8,
+        "totalLeaseCashOutflowsFy26Note39": 855.9,
+        "shortTermLeaseExpenseFy26Note39": 23.66
+      },
+      "cashAndBankLakhs": {
+        "cashAndCashEquivalents": 57.46,
+        "otherBankBalances": 10.88,
+        "currentInvestments": 6370.68,
+        "nonCurrentInvestments": 2369.52
+      },
+      "leaseInclusiveDebtEbitdaCrossCheck": {
+        "grossLeaseOnlyOverEbitdaX": 1.552223,
+        "netOfCashAndBankOverEbitdaX": 1.521375,
+        "note": "Excluded from HOSP-OBS-V1 debtEbitda to keep borrowings-based convention consistent with IHCL/LTHL/Chalet (both cross-checks would score rung 90, < 2x). Under W07 capitalStructure.ts (Ind AS 116 lease-inclusive), grossDebt = 3,438.78 with NIL_BY_DISCLOSURE borrowings contributing 0."
+      }
+    },
+    "roicSensitivity": {
+      "sealedBasisNoFinIncomeNettingPct": 7.5093,
+      "sealedBasisBand": 60,
+      "netInterestIncome7894Pct": 7.1101,
+      "netInterestIncomeBand": 60,
+      "netAllInvestmentIncome31040Pct": 5.9397,
+      "netAllInvestmentIncomeBand": 40,
+      "note": "Sealed basis follows Chalet FY2025/FY2026 precedent (finance income is inside Note 24 Other Income, not on P&L face). Note 24 (p.54) interest lines sum to 78.94 (bank deposits 0.76 + corporate bonds 61.14 + security deposit unwinding 14.21 + others 2.83), plus 123.17 net gain on sale of investments + 108.29 AIF income = 310.40 total investment income."
+    },
+    "ebitdaMargin": "EBITDA 2,215.39 / Total Income 6,241.90 = 35.492238% (over RevOps 5,923.91 would be 37.3974%, also > 35% rung 90)."
+  },
+  "extractions": [
+    {
+      "extractionId": "SINC26-01-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 35.49223794037072,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "SINC26-02-ROIC",
+      "field": "roic",
+      "method": "DERIVED",
+      "value": 7.509340257426364,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "businessModel": "owned",
+  "notApplicableObservations": [
+    {
+      "genuine": true,
+      "field": "feeMix",
+      "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+      "note": "GENUINE NOT_APPLICABLE — owner-operator model with zero management/franchise fee income stream. Note 23 (PDF p.53) prints the complete revenue disaggregation totalling 5,923.91 INR Lakh: Room 3,362.05, Food and Beverages 2,312.89, Car Hire Income 63.35, Other services 185.62. No management or franchise fee revenue line exists; per CARO 3(ix)(e) (PDF p.30) the Company has no subsidiaries, associates, or joint ventures and operates owned/leased properties directly. Matches Chalet FY2025/FY2026 precedent."
+    }
+  ],
+  "missingObservations": [
+    {
+      "field": "occupancy",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "revpar",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "revparGrowth",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "gopMargin",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "demandQualityMix",
+      "reason": "DERIVATION_NOT_SUPPORTED"
+    }
+  ],
+  "nilByDisclosureObservations": [
+    {
+      "field": "debtEbitda",
+      "presence": "NIL_BY_DISCLOSURE",
+      "reason": "DECLARED_NIL_IN_SOURCE",
+      "note": "NIL_BY_DISCLOSURE for borrowings (positive issuer & auditor declarations at 3 locations): (1) MD&A p.12: \"Debt-Equity ratio is not applicable since there are no Borrowings.\"; (2) CARO 2020 Annexure A clause 3(ix)(a)/(c) p.30: \"the Company did not have any loans or borrowings from any lender during the year ... the Company has not obtained any term loans.\"; (3) Note 36 p.62: \"Note: Solvency Ratio i.e. Debt-Equity and Debt Coverage ratio is not applicable since there is no Borrowings\". Balance Sheet p.34 carries no borrowings line; Note 19 (143.99) carries no current maturities; Note 27 finance cost (291.05) is 100% lease liability interest. Ind AS 116 lease liabilities (3,199.93 NC + 238.85 C = 3,438.78 INR Lakh) are disclosed separately and excluded from the borrowings-based HOSP-OBS-V1 ratio (matching IHCL/LTHL/Chalet convention); lease-inclusive W07 capital-structure cross-check (3,438.78 / 2,215.39 = 1.5522x) is recorded in perimeter.borrowingsAndLeases.",
+      "quotes": [
+        {
+          "page": 12,
+          "reportPage": 9,
+          "section": "MD&A — Key Financial Ratios",
+          "quote": "Debt-Equity ratio is not applicable since there are no Borrowings."
+        },
+        {
+          "page": 30,
+          "reportPage": 27,
+          "section": "CARO 2020 Annexure A clause 3(ix)(a)",
+          "quote": "the Company did not have any loans or borrowings from any lender during the year."
+        },
+        {
+          "page": 30,
+          "reportPage": 27,
+          "section": "CARO 2020 Annexure A clause 3(ix)(c)",
+          "quote": "the Company has not obtained any term loans."
+        },
+        {
+          "page": 62,
+          "reportPage": 59,
+          "section": "Note 36 — Ratio Analysis",
+          "quote": "Note: Solvency Ratio i.e. Debt-Equity and Debt Coverage ratio is not applicable since there is no Borrowings"
+        }
+      ]
+    }
+  ],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "SINCLAIRS-FY2026-OBSERVATION-01",
+      "sealedAt": "2026-12-17",
+      "sealedBy": "W11-EV-OBSERVATION-SINCLAIRS-FY2026 — operator extraction, verified against archived PDF (PR #850)",
+      "documentSetDigest": "4e37e0fd6750f56a5ee3e2ae435a1a4fd3315812955729c838f0faa259fe2ccf",
+      "extractionSetDigest": "54301e00efbe035b2bf41db7a31de7ac3bd1724e29684100e7a51606f760e291",
+      "recordDigest": "4608bcb23e20e642dd2720bb2978f4039530caab37c3032635ae91ed617ab2b4",
+      "provenanceDigest": "7b80ea22f836d63924b07113a7ab7bd9e7c7f35564f1fb9aef5946a1d48ea20e",
+      "extractions": 2,
+      "derived": 2,
+      "direct": 0,
+      "quotesVerified": 2,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 0,
+      "demandRevpar": 0,
+      "growth": 0,
+      "profitability": 90,
+      "earningsQuality": 0,
+      "capitalRisk": 60
+    },
+    "composite": 77.1,
+    "notApplicable": [
+      "occupancy",
+      "demand-revpar",
+      "growth",
+      "earnings-quality"
+    ],
+    "verdict": "Buy",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 2,
+      "required": 8,
+      "ratio": 0.25,
+      "missingFields": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "feeMix",
+        "debtEbitda"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      },
+      {
+        "pillar": "capital-risk",
+        "missingInput": "debtEbitda",
+        "basisUsed": [
+          "roic"
+        ],
+        "expectedWeight": 0.7,
+        "reason": "DECLARED_NIL_IN_SOURCE"
+      }
+    ],
+    "inputDigest": "f653ba1404ffc860b64c3e93b2f8897461586b057e016d3b73fc3348d9181ac4"
+  },
+  "dataQuality": [],
+  "validationWindow": {
+    "asOf": "2026-12-04",
+    "windowStart": "2022-04-01",
+    "maxStalenessMonths": 48
+  },
+  "validation": {
+    "admissible": false,
+    "issues": [
+      {
+        "code": "LEI_SHAPE_INVALID",
+        "path": "issuer.lei",
+        "detail": "\"null\" is not a 20-character LEI-shaped identifier"
+      }
+    ],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "admissibility": {
+    "verdict": "ADMISSIBLE_VIA_GOVERNED_NON_LEI_EQUIVALENT",
+    "admissibleStrictLei": false,
+    "admissibleUnderRev6Equivalence": true,
+    "soleStrictLeiIssue": "LEI_SHAPE_INVALID",
+    "cin": "L55101WB1971PLC028152",
+    "reason": "Strict W11-DF validateObservation flags ONLY LEI_SHAPE_INVALID because Sinclairs Hotels Limited has no GLEIF-issued LEI (confirmed 0 matches on 2026-12-17). All 6 other validation checks and auditSeal pass with 0 issues. Admitted under PA-W11-VER-01 OBSERVATION_RULES[0] (\"LEI or equivalent\") and Gate Rev 6 via verified CIN + BSE/NSE/CSE filing binding."
+  },
+  "boundary": "Provenance artifact only. Does not mutate verification-state.json or EngineRegistry.ts; consumed by the PA-W11-VER-01 Rev 6 E-06 re-freeze.",
+  "digest": "de6c3c95069831aaf6da75336cda35ede208c790df0313857454848dcdcb47a4"
+}

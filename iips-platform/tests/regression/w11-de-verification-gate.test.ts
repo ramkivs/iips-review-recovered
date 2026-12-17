@@ -40,6 +40,8 @@ import {
   REVISION_3_GATE_ARTIFACT,
   REVISION_4_GATE_ARTIFACT,
   archivedRevision4Gate,
+  REVISION_5_GATE_ARTIFACT,
+  archivedRevision5Gate,
   GATE_ROLES,
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
@@ -209,10 +211,10 @@ test('W11-DE — Hospitality and qualified Consumer are frozen; Healthcare remai
   assert.equal(state.observations.length, 3);
 
   const hospitality = state.observations.find((observation: any) => observation.engineId === 'sector.hospitality');
-  assert.equal(hospitality.realIssuerObservations, 12);
+  assert.equal(hospitality.realIssuerObservations, 14);
   assert.match(hospitality.datasetDigest, /^[0-9a-f]{64}$/, 'the frozen set must carry a dataset digest');
   assert.equal(hospitality.estimatedObservations, 0, 'no estimate may be frozen');
-  assert.equal(hospitality.genuineNotApplicableObservations, 2);
+  assert.equal(hospitality.genuineNotApplicableObservations, 3);
   assert.equal(hospitality.bandFamiliesExercised, 7);
 
   const consumer = state.observations.find((entry: any) => entry.engineId === 'sector.consumer');
@@ -888,12 +890,24 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   assert.equal(archivedRev4OnDisk.supersedes.revision, 3);
   assert.equal(archivedRev4OnDisk.supersedes.digest, archivedRev3.digest);
 
-  /* The LIVE gate is Revision 5 and supersedes the archived Revision-4 specification.
+  /* Archived Revision-5 specification reproduces its digest and links to Revision 4. */
+  const archivedRev5 = archivedRevision5Gate();
+  assert.equal(archivedRev5.revision, 5);
+  assert.equal(archivedRev5.digest, 'e826bf06140e4929ae94fc93d55ec1da24da85b234a584be6afafa59f0b08b26');
+  const archivedRev5OnDisk = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_5_GATE_ARTIFACT), 'utf8')) as any;
+  const rev5Spec = { ...archivedRev5OnDisk };
+  for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete rev5Spec[key];
+  delete rev5Spec.digest;
+  assert.equal(digestOf(rev5Spec), archivedRev5OnDisk.digest, 'archived Revision-5 gate must reproduce its specification digest');
+  assert.equal(archivedRev5OnDisk.supersedes.revision, 4);
+  assert.equal(archivedRev5OnDisk.supersedes.digest, archivedRev4.digest);
+
+  /* The LIVE gate is Revision 6 and supersedes the archived Revision-5 specification.
    * The Revision-2 waiver stays bound to Revision 1 (asserted above), never re-parented. */
   const live = buildVerificationGate() as any;
-  assert.equal(live.revision, 5);
-  assert.equal(live.supersedes.revision, 4);
-  assert.equal(live.supersedes.digest, archivedRev4.digest);
+  assert.equal(live.revision, 6);
+  assert.equal(live.supersedes.revision, 5);
+  assert.equal(live.supersedes.digest, archivedRev5.digest);
 });
 
 /* ------------------------------------------------------------------ */
@@ -980,7 +994,30 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
       assert.equal(digestOf(newCrit[key]), digestOf(oldCrit[key]), `${id}.${key} changed unexpectedly vs Revision 4`);
     }
   }
-  /* Relative to archived Revision 1, V-05/V-11 (Rev 4) plus V-09/V-12 (Rev 5) differ; all others unchanged. */
+  /* Relative to archived Revision 5, ONLY V-09.passCondition (Path 1 bounded RD-02 waiver + Rev 6 E-06
+   * window/identity governance) may differ; basis, entryCriteria, observationFloors, observationRules,
+   * residualTreatments, V-08 (RD-01), V-10 (RD-04), and V-12 (RD-05) remain byte-identical. */
+  const archivedRev5 = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_5_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  assert.equal(digestOf(live.basis), digestOf(archivedRev5.basis), 'basis must not differ from Revision 5');
+  assert.equal(digestOf(live.entryCriteria), digestOf(archivedRev5.entryCriteria), 'entryCriteria must not differ from Revision 5');
+  assert.equal(digestOf(live.observationFloors), digestOf(archivedRev5.observationFloors), 'observationFloors must not differ from Revision 5');
+  assert.equal(digestOf(live.observationRules), digestOf(archivedRev5.observationRules), 'observationRules must not differ from Revision 5');
+  assert.equal(digestOf(live.residualTreatments), digestOf(archivedRev5.residualTreatments), 'residualTreatments must not differ from Revision 5');
+  const differingExitVsRev5 = live.exitCriteria.filter((criterion: any, index: number) =>
+    digestOf(criterion) !== digestOf(archivedRev5.exitCriteria[index]));
+  assert.deepEqual(differingExitVsRev5.map((criterion: any) => criterion.id), ['V-09'], 'only V-09 may differ from Revision 5');
+  {
+    const oldV09 = archivedRev5.exitCriteria.find((c: any) => c.id === 'V-09');
+    const newV09 = live.exitCriteria.find((c: any) => c.id === 'V-09');
+    for (const key of Object.keys(oldV09)) {
+      if (key === 'passCondition') continue;
+      assert.equal(digestOf(newV09[key]), digestOf(oldV09[key]), `V-09.${key} changed unexpectedly vs Revision 5`);
+    }
+    assert.match(String(newV09.passCondition), /bounded RD-02 waiver/);
+  }
+  /* Relative to archived Revision 1, V-05/V-11 (Rev 4) plus V-09/V-12 (Rev 5/6) differ; all others unchanged. */
   const differingExit = live.exitCriteria.filter((criterion: any, index: number) =>
     digestOf(criterion) !== digestOf(archived.exitCriteria[index]));
   assert.deepEqual(differingExit.map((criterion: any) => criterion.id), ['V-05', 'V-09', 'V-11', 'V-12'], 'only V-05, V-09, V-11 and V-12 may differ from Revision 1');
@@ -1258,7 +1295,7 @@ test('E-07 — a residual is discharged by the treatment it declares, and entrie
   assert.match(e07.reason, /residuals carry computed, reproducible bounds/);
 });
 
-test('PA-W11-VER-01-VR — published verification records (hospitality v1/v2/v3 + consumer v1) reproduce and stay NOT VERIFIED', () => {
+test('PA-W11-VER-01-VR — published verification records reproduce (v1/v2/v3 + consumer v1 NOT VERIFIED; v4 VERIFIED WITH LIMITATIONS)', () => {
   const template = buildVerificationRecordTemplate();
   const templateKeys = Object.keys(template).sort();
   const verifyRecord = (path: string, expectedDigest: string, expectedEngineId: string) => {
@@ -1301,15 +1338,14 @@ test('PA-W11-VER-01-VR — published verification records (hospitality v1/v2/v3 
   assert.equal(v2.candidate.ladderDigest, frozenRev4Ladder.digest);
   assert.equal(v2.entry.every((e: any) => e.satisfied === true), true);
 
-  /* Hospitality v3 (2026-12-17, Rev 5, post-merge PR #846 6e3b43bd) aligns with live state & Rev 9 / Rev 14 artifacts. */
+  /* Hospitality v3 (2026-12-17, Rev 5, post-merge PR #846 6e3b43bd) stays preserved intact as NOT VERIFIED. */
   const state = JSON.parse(read(STATE_ARTIFACT));
   const v3 = verifyRecord(
     'docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17-v3.json',
     'cc199ded464c8bbd2488e7ce929cb13261620a45ed058df96d30c6c05f266aad',
     'sector.hospitality',
   );
-  assert.equal(v3.gateRevision, GATE_REVISION);
-  assert.equal(v3.candidate.sha, state.candidate.sha);
+  assert.equal(v3.gateRevision, 5);
   assert.equal(v3.candidate.sha, '6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d');
   assert.equal(v3.candidate.acceptanceDigest, buildAcceptanceEvidence().digest);
   assert.equal(v3.candidate.manifestDigest, buildPinManifestCurrentV14().digest);
@@ -1328,14 +1364,13 @@ test('PA-W11-VER-01-VR — published verification records (hospitality v1/v2/v3 
     ['V-10'],
   );
 
-  /* Consumer v1 (2026-12-17, Rev 5, post-merge PR #846 6e3b43bd) aligns with live state & Rev 9 / Rev 14 artifacts. */
+  /* Consumer v1 (2026-12-17, Rev 5, post-merge PR #846 6e3b43bd) stays preserved intact as NOT VERIFIED. */
   const cv1 = verifyRecord(
     'docs/integration/artifacts/w11-de-2026-12-04/verification-record-consumer-2026-12-17.json',
     '9163f47953ac7ca1cf26689628f5171144ac2c74c8960091337ce10aa5200d83',
     'sector.consumer',
   );
-  assert.equal(cv1.gateRevision, GATE_REVISION);
-  assert.equal(cv1.candidate.sha, state.candidate.sha);
+  assert.equal(cv1.gateRevision, 5);
   assert.equal(cv1.candidate.sha, '6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d');
   assert.equal(cv1.candidate.acceptanceDigest, buildAcceptanceEvidence().digest);
   assert.equal(cv1.candidate.manifestDigest, buildPinManifestCurrentV14().digest);
@@ -1353,4 +1388,30 @@ test('PA-W11-VER-01-VR — published verification records (hospitality v1/v2/v3 
     cv1.exit.filter((c: any) => c.status === 'INSUFFICIENT_DATA').map((c: any) => c.id),
     ['V-10'],
   );
+
+  /* Hospitality v4 (2026-12-17, Rev 6, Path 1 bounded RD-02 waiver, candidate 289d7b19) — VERIFIED WITH LIMITATIONS. */
+  const v4 = JSON.parse(read('docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17-v4.json'));
+  assert.deepEqual(Object.keys(v4).sort(), templateKeys, 'VR v4 top-level keys must match template');
+  const { digest: v4Digest, ...v4Body } = v4;
+  assert.equal(v4Digest, '8f98a77751aa7f9b8d0c89f77db5627bf9b4d234a3f537cc1f7c726deac55eb4');
+  assert.equal(digestOf(v4Body), v4Digest, 'VR v4 canonical digest must reproduce');
+  assert.equal(v4.gateId, GATE_ID);
+  assert.equal(v4.gateRevision, GATE_REVISION);
+  assert.equal(v4.engineId, 'sector.hospitality');
+  assert.equal(v4.candidate.sha, state.candidate.sha);
+  assert.equal(v4.candidate.sha, '289d7b19e90895a816a3ece372ae1b127efb0e47');
+  assert.equal(v4.candidate.acceptanceDigest, buildAcceptanceEvidence().digest);
+  assert.equal(v4.candidate.manifestDigest, buildPinManifestCurrentV14().digest);
+  assert.equal(v4.candidate.ladderDigest, buildScoreLadder().digest);
+  assert.equal(v4.observations.realIssuerObservations, 14);
+  assert.equal(v4.observations.datasetDigest, '9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8');
+  assert.equal(v4.entry.length, 8);
+  assert.equal(v4.entry.every((e: any) => e.satisfied === true), true);
+  assert.equal(v4.exit.length, 13);
+  assert.equal(v4.exit.every((c: any) => c.status === 'SATISFIED'), true);
+  assert.equal(v4.outcome.verdict, 'VERIFIED WITH LIMITATIONS');
+  assert.equal(v4.outcome.registryEligible, true);
+  assert.equal(v4.limitations.length, 1);
+  assert.equal(v4.limitations[0].id, 'LIM-RD02-HM010');
+  assert.equal(v4.limitations[0].bound, 15);
 });

@@ -1,0 +1,315 @@
+{
+  "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2021",
+  "date": "2026-12-17",
+  "document": {
+    "docId": "LTHL-AR-FY2021",
+    "kind": "ANNUAL_REPORT",
+    "title": "Lemon Tree Hotels Limited Annual Report 2020-21",
+    "publisher": "Lemon Tree Hotels Limited",
+    "publishedAt": "2021-06-15",
+    "retrievedAt": "2026-12-17",
+    "archivePath": "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LTHL_Annual_Report_2020_21.pdf",
+    "sha256": "906698bed8020eb87a653def762a14129539db9ba30770966a124fae439ba2d7",
+    "bytes": 3876423,
+    "locator": "Consolidated BS p.91 (report p.108); Consolidated P&L p.92 (report p.109); Note 22(iii) current maturities p.144; Note 24 revenue p.145 (report p.162); MD&A p.19 (report p.34-35); CMD p.11 (report p.18-19); Auditor report p.88-90 (UDIN 21094468AAAAFC8355)",
+    "sourceUrl": "https://www.lemontreehotels.com/factsheet/Policies/LTHL_Annual_Report_2020_21.pdf",
+    "mergeCommit": "d01ca54adc9159808fa959933ec6c85ce985c661",
+    "pullRequest": 849,
+    "auditReportDate": "2021-06-15",
+    "auditUdinConsolidated": "21094468AAAAFC8355",
+    "publishedAtNote": "Recorded as 2021-06-15 (auditor report & FS signing date printed on p.88-92, matching LTHL FY2024/FY2026 convention). PR #849 intake metadata listed published_at 2021-09-07, which does not appear verbatim in the 249-page PDF.",
+    "pagesSidecar": {
+      "path": "docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2021-2026-12-17/pages.json",
+      "bytes": 788476,
+      "sha256": "eaa37dc3a6cba4cedacd2325addf2955050cbf8cc55d18f8d02298c8108faa2e",
+      "pageCount": 249,
+      "nonEmptyPages": 249
+    }
+  },
+  "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0 (cross-checked against 3.1.0)",
+  "identity": {
+    "lei": "335800QFBWIUBBCRJN72",
+    "leiIso17442Valid": true,
+    "source": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json",
+    "gleifRegisteredAs": "L74899HR1992PLC140546",
+    "filingCin": "L74899DL1992PLC049022",
+    "filingCinPages": [
+      58,
+      65
+    ],
+    "filingCinTypoPage": {
+      "page": 75,
+      "printed": "L74899DL1992PTC049022",
+      "note": "Single-character printer typo (\"PTC\" vs \"PLC\")"
+    },
+    "cinMismatch": true,
+    "cinMismatchExplanation": "Same registered-office transition (Delhi L74899DL1992PLC049022 -> Gurugram L74899HR1992PLC140546) documented on the LTHL FY2023-24 and FY2024-25 sealed records."
+  },
+  "perimeter": {
+    "allRatiosConsolidated": true,
+    "statementScope": "CONSOLIDATED",
+    "ebitdaMargin": "CONSOLIDATED (EBITDA 7,452.83 / Total Income 26,497.92 = 28.126094%; issuer prints 28.1% at p.11 & p.19)",
+    "feeMix": "CONSOLIDATED (Note 24 Management fee 311.80 / Revenue from operations 25,172.04 = 1.238676%)",
+    "feeMixScopeReconciliation": {
+      "note": "STRICTLY NON-ADMISSIBLE COMPARISONS EXCEPT canonicalConsolidated. Under PA 015 and resolve.ts:1681, FEE_MIX_PCT enforces CONSOLIDATED scope and refuses STANDALONE with SCOPE_MISMATCH / FIELD_SCOPE_MISMATCH. None of the non-admissible figures below are entered into extractions or scored.",
+      "canonicalConsolidated": {
+        "admissible": true,
+        "source": "Consolidated Note 24, PDF p.145 (report p.162)",
+        "managementFeeLakhs": 311.8,
+        "revenueFromOperationsLakhs": 25172.04,
+        "ratioPct": 1.2387,
+        "includingCommissionIncome016Pct": 1.2393,
+        "fy2020ComparativePct": 1.1704
+      },
+      "standaloneNote20": {
+        "admissible": false,
+        "refusalReason": "STANDALONE scope (parent-only); 84.73% of management fee eliminates on consolidation against subsidiaries",
+        "source": "Standalone Note 20, PDF p.223 (report p.240) / Standalone P&L PDF p.184",
+        "managementFeeLakhs": 2042.47,
+        "revenueFromOperationsLakhs": 7991.57,
+        "ratioPct": 25.5578,
+        "eliminatedOnConsolidationLakhs": 1730.67,
+        "eliminatedSharePct": 84.73,
+        "fy2020ComparativePct": 20.9942
+      },
+      "standaloneNote33RelatedPartyGrossFees": {
+        "admissible": false,
+        "source": "Standalone Note 33, PDF p.239 (report p.256) — Management Fees Received (Gross)",
+        "subsidiariesLakhs": {
+          "fleurHotels": 961.67,
+          "hyacinthHotels": 202.77,
+          "berggruenHotels": 174.05,
+          "celsiaHotels": 57.63,
+          "others": 90.36,
+          "totalSubsidiaryGross": 1486.48
+        },
+        "trademarkLicenseFeeCarnationInclGstLakhs": 13.25,
+        "caveat": "Disclosed \"(Gross)\" — not strictly additive/net of GST against Standalone Note 20 (in FY2020, Note 33 gross sum 5,829.57 exceeded SA Note 20 net 5,659.53 by 170.04). Residual non-subsidiary checks (6.9572%, 8.5470%, 9.7946% GST-stripped, 11.6274%) all remain strictly below 15%."
+      },
+      "managementCommentaryFigures": {
+        "admissible": false,
+        "cmdLetterP11": {
+          "source": "PDF p.11 (report p.18-19)",
+          "printedText": "Rs. 6.96 crores (= 696 lakhs)",
+          "feesFromManagedHotelsLakhs": 696,
+          "vsFy2020Lakhs": 2050,
+          "actualYoyPct": -66.05,
+          "overConsolidatedRevOpsPct": 2.765
+        },
+        "mdaP19": {
+          "source": "PDF p.19 (report p.34-35)",
+          "totalManagementFeeIncomeLakhs": 768,
+          "vsFy2020Lakhs": 2050,
+          "printedYoyNote": "MD&A prints -66.0% (actual arithmetic (768 - 2050) / 2050 = -62.54%; CMD 696 is -66.05%)",
+          "overConsolidatedRevOpsPct": 3.051
+        }
+      }
+    },
+    "netDebtCrossCheck": {
+      "grossBorrowingsLakhs": 168526.61,
+      "componentsLakhs": {
+        "nonCurrentBorrowings": 151351.15,
+        "currentBorrowings": 5955.98,
+        "currentMaturitiesNote22iii": 11219.48
+      },
+      "otherBankBalancesLakhs": 1368.5,
+      "cashAndCashEquivalentsLakhs": 12745.72,
+      "leaseLiabilitiesExcludedLakhs": 46795.5,
+      "sealedBasisNetDebtLakhs": 167158.11,
+      "sealedBasisRatioX": 22.42881,
+      "cashAndBankNettedRatioX": 20.718625,
+      "grossBorrowingsRatioX": 22.612432,
+      "leaseIncludedRatioX": 28.7077,
+      "allBasesHitRung30": true
+    },
+    "pbtAndRoicRefusal": {
+      "consolidatedPbtLakhs": -21874.42,
+      "consolidatedTaxCreditLakhs": -3220.25,
+      "consolidatedPatLakhs": -18654.17,
+      "page": 92,
+      "quote": "(Loss)/Profit before tax (21,874.42) (217.68)",
+      "resolveTsOutcome": "DERIVATION_BLOCKED",
+      "resolveTsCode": "FIELD_NEGATIVE_BASE"
+    },
+    "sourceCaveats": [
+      "Board's Report p.22 prints EBITDA 8,326.15 lakh, which includes 873.32 lakh finance income (excluded here; audited Cons P&L p.92 EBITDA 7,452.83 lakh used).",
+      "MD&A p.19 narrative prints comprehensive profit (18,827) lakh vs audited Cons P&L p.92 PAT (18,654.17) / total comprehensive loss (18,676.37) lakh.",
+      "PDF p.75 prints CIN L74899DL1992PTC049022 (single-character typo for PLC; p.58/65 print PLC).",
+      "PDF p.112 PPE depreciation contains 939.81 (not the 39.8% occupancy figure, which is on p.11 & p.19).",
+      "Current maturities of long-term borrowings (11,219.48 lakh) sit inside Note 22(iii) Other financial liabilities (p.144), pre-2021 Schedule III reclassification.",
+      "Acquisition window: DEFAULT_WINDOW (PA-WR4-063, 48 months as of 2026-12-04) returns PERIOD_OUT_OF_WINDOW (preserved in defaultWindowValidation). Admitted under PA-W11-VER-01 Rev 6 targeted historical-stress window (asOf 2026-12-17, windowStart 2020-04-01, maxStalenessMonths 72) solely for E-06 / V-08..V-10 verification; grants no live valuation freshness."
+    ]
+  },
+  "businessModelDisagreement": {
+    "recorded": "managed",
+    "recordedSource": "Consistent with LTHL FY2024/FY2025/FY2026 sealed records and intake-candidates.json slot 3",
+    "compositeManaged": 46.4,
+    "compositeOwnedOrLeased": 46.5,
+    "deltaOwnedMinusManaged": 0.1,
+    "note": "Consolidated statements carry owned/leased hotel assets and debt, while the programme ledger classifies LTHL as managed. Both composites are recorded; identical rung distribution across all 4 populated inputs."
+  },
+  "extractions": [
+    {
+      "extractionId": "LTHL21-01-OCCUPANCY",
+      "field": "occupancy",
+      "method": "DIRECT",
+      "value": 39.8,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL21-02-EBITDA-MARGIN",
+      "field": "ebitdaMargin",
+      "method": "DERIVED",
+      "value": 28.126094425524723,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL21-03-FEE-MIX",
+      "field": "feeMix",
+      "method": "DERIVED",
+      "value": 1.238675927735694,
+      "passed": true,
+      "findings": []
+    },
+    {
+      "extractionId": "LTHL21-04-DEBT-EBITDA",
+      "field": "debtEbitda",
+      "method": "DERIVED",
+      "value": 22.428810264020512,
+      "passed": true,
+      "findings": []
+    }
+  ],
+  "businessModel": "managed",
+  "notApplicableObservations": [],
+  "missingObservations": [
+    {
+      "field": "revpar",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "revparGrowth",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "gopMargin",
+      "reason": "NOT_REPORTED"
+    },
+    {
+      "field": "demandQualityMix",
+      "reason": "DERIVATION_NOT_SUPPORTED"
+    },
+    {
+      "field": "roic",
+      "reason": "NEGATIVE_BASE"
+    }
+  ],
+  "nilByDisclosureObservations": [],
+  "seal": {
+    "sealed": true,
+    "findings": [],
+    "sealBlock": {
+      "schema": "HOSP-OBS-SEAL-V1",
+      "recordId": "LEMON-TREE-FY2021-OBSERVATION-04",
+      "sealedAt": "2026-12-17",
+      "sealedBy": "W11-EV-OBSERVATION-LEMON-TREE-FY2021 — operator extraction, verified against archived PDF (PR #849)",
+      "documentSetDigest": "ba10fe8d66aa2be052a062621549488446b0a2b34a4dbbfaa90ce55ce83febb3",
+      "extractionSetDigest": "d0447607153b9d58640763807cf43910255f839c625de38687516df4e18fd7b7",
+      "recordDigest": "700a787923704df93a7e24412f3409f751d52d42e934718f2061ce491761c475",
+      "provenanceDigest": "0a93a689a12c126c5791f0eb0a88dae34d3d359a0acea1e4ab93205478d9ef9f",
+      "extractions": 4,
+      "derived": 3,
+      "direct": 1,
+      "quotesVerified": 4,
+      "quotesUnverified": 0
+    }
+  },
+  "outputs": {
+    "pillars": {
+      "occupancy": 35,
+      "demandRevpar": 0,
+      "growth": 0,
+      "profitability": 75,
+      "earningsQuality": 40,
+      "capitalRisk": 30
+    },
+    "composite": 46.4,
+    "notApplicable": [
+      "demand-revpar",
+      "growth"
+    ],
+    "verdict": "Watch",
+    "qualifiedVerdict": "PARTIAL",
+    "coverage": {
+      "present": 4,
+      "required": 8,
+      "ratio": 0.5,
+      "missingFields": [
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "roic"
+      ]
+    },
+    "absences": [
+      {
+        "pillar": "profitability",
+        "missingInput": "gopMargin",
+        "basisUsed": [
+          "ebitdaMargin"
+        ],
+        "expectedWeight": 0.6,
+        "reason": "NOT_REPORTED"
+      }
+    ],
+    "inputDigest": "2b717433e966ca2f5d16bac71f206545f3ade365b8cc1e3258a49992ebce1c19"
+  },
+  "dataQuality": [],
+  "validationWindow": {
+    "asOf": "2026-12-17",
+    "windowStart": "2020-04-01",
+    "maxStalenessMonths": 72,
+    "authority": "PA-W11-VER-01 Revision 6 targeted historical-stress extension to PA-WR4-063 (E-06 / V-08..V-10 only)"
+  },
+  "defaultWindowValidation": {
+    "admissible": false,
+    "issues": [
+      {
+        "code": "PERIOD_OUT_OF_WINDOW",
+        "path": "period.periodEnd",
+        "detail": "2021-03-31 is before windowStart 2022-04-01"
+      },
+      {
+        "code": "PERIOD_OUT_OF_WINDOW",
+        "path": "period.periodEnd",
+        "detail": "69 months stale against a 48-month limit"
+      }
+    ],
+    "synthetic": false
+  },
+  "validation": {
+    "admissible": true,
+    "issues": [],
+    "synthetic": false
+  },
+  "audit": {
+    "passed": true,
+    "agreementPercent": 100,
+    "findings": [],
+    "digestsReproduce": true,
+    "engineAgrees": true,
+    "rehearsal": false
+  },
+  "admissibility": {
+    "verdict": "ADMISSIBLE_UNDER_REV6_STRESS_WINDOW",
+    "admissible": true,
+    "defaultWindowAdmissible": false,
+    "lei": "335800QFBWIUBBCRJN72",
+    "cin": "L74899DL1992PLC049022",
+    "reason": "All extractions, verbatim quotes, SHA-256 hash, engine reproduction, and auditSeal pass with 0 findings. Admissible under the PA-W11-VER-01 Rev 6 72-month historical-stress window; outside the default 48-month PA-WR4-063 window (see defaultWindowValidation)."
+  },
+  "boundary": "Provenance artifact only. Does not mutate verification-state.json or EngineRegistry.ts; consumed by the PA-W11-VER-01 Rev 6 E-06 re-freeze.",
+  "digest": "33d9cc01ad4d14164b05628ebf13d753b42ce0778e1d742f9569adbc56a7d2f3"
+}
