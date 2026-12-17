@@ -1,0 +1,1831 @@
+{
+  "canonicalChecks": {
+    "consumerCandidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+    "consumerDeterminationDigestRecorded": "f9067c2ff0afd1f1df43262296dfd18e02ff3d3fe497acff91a6e047f454150f",
+    "consumerFrozenDatasetRaw": {
+      "bytes": 74809,
+      "exists": true,
+      "sha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703"
+    },
+    "verificationGateRev1Archived": {
+      "match": true,
+      "recomputed": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+      "recorded": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322"
+    },
+    "verificationGateRev3Archived": {
+      "match": true,
+      "recomputed": "5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a",
+      "recorded": "5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a"
+    },
+    "verificationGateRev4Archived": {
+      "match": true,
+      "recomputed": "cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed",
+      "recorded": "cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed"
+    },
+    "verificationGateRev5": {
+      "match": true,
+      "recomputed": "e826bf06140e4929ae94fc93d55ec1da24da85b234a584be6afafa59f0b08b26",
+      "recorded": "e826bf06140e4929ae94fc93d55ec1da24da85b234a584be6afafa59f0b08b26"
+    },
+    "verificationRecordTemplate": {
+      "match": true,
+      "recomputed": "b94996f34587ea82e79bb735d70d1ed9654d9697d898dec19482bd66b78e12fe",
+      "recorded": "b94996f34587ea82e79bb735d70d1ed9654d9697d898dec19482bd66b78e12fe"
+    }
+  },
+  "head": "6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d",
+  "manifestRev14": {
+    "consumerPins": [
+      {
+        "actualSha256": "b5d5cb170ee9101e97015df668006f0074bc57ec10b3d604c9c01960cf3b6b07",
+        "expectedSha256": "b5d5cb170ee9101e97015df668006f0074bc57ec10b3d604c9c01960cf3b6b07",
+        "match": true,
+        "path": "iips-platform/src/sector-engines/consumer/calibration/ConsumerCalibrationV3.ts"
+      },
+      {
+        "actualSha256": "1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461",
+        "expectedSha256": "1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461",
+        "match": true,
+        "path": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json"
+      },
+      {
+        "actualSha256": "dcf330e1aad1f4d66296c4609df5cde85fcf80e7c4e5f22d69c92ee56b7da273",
+        "expectedSha256": "dcf330e1aad1f4d66296c4609df5cde85fcf80e7c4e5f22d69c92ee56b7da273",
+        "match": true,
+        "path": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts"
+      }
+    ],
+    "digestMatchesLiveBuilder": true,
+    "digestRecorded": "ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0",
+    "pinsMatched": 25,
+    "pinsTotal": 25,
+    "revision": 14
+  },
+  "nodeVersion": "v22.22.3",
+  "protectedFiles": [
+    {
+      "bytes": 74809,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+      "sha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703"
+    },
+    {
+      "bytes": 9150,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
+      "sha256": "a53753a27c64a6cc0c00b63b9cbc6467cdfb3bfbb2fb6752157454b3b2b54e46"
+    },
+    {
+      "bytes": 20712,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "sha256": "5821accabb94f84562af96c372f0110dd12455b4b4775ed7e60cac221e6c9e75"
+    },
+    {
+      "bytes": 39566,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json",
+      "sha256": "630af201fbd50d0178debb8d4b03025f0ebda0dab6c54592dc11a60ef164c153"
+    },
+    {
+      "bytes": 36211,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-1c4d3be5.json",
+      "sha256": "a82f992a04674f48f26e599265eba290f99b14ab72de9af74c63bc545f18dc63"
+    },
+    {
+      "bytes": 3971,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
+      "sha256": "5e79dd6d2c0bbaec78ce98b42596f759d7bfe3860d0c87069d084a52ff0b1b23"
+    },
+    {
+      "bytes": 36861,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev3-5d151a22.json",
+      "sha256": "ec72aeb8cb2b235eb3cc516b7df40bb67afb6ddda7beaca0b9e19318fba2b33c"
+    },
+    {
+      "bytes": 37874,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev4-cc895e26.json",
+      "sha256": "ff89bac8681f67c90ffec0d6eb6078840095efb29bbbba81de7c0ca4cad701bc"
+    },
+    {
+      "bytes": 3465,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json",
+      "sha256": "8c97b1ec9c803e10f0c68a5e1d7edd54ecf899fc03e0aadbd5e2ec71bd8eacb7"
+    },
+    {
+      "bytes": 5820,
+      "exists": true,
+      "path": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json",
+      "sha256": "1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461"
+    },
+    {
+      "bytes": 2345,
+      "exists": true,
+      "path": "iips-platform/src/sector-engines/consumer/consumer-calibration-1.0.0.json",
+      "sha256": "2c25fa39cb85f4202eafb0f57c08996aa4c6cd0619c7f462f3a8ca118833b0c9"
+    },
+    {
+      "bytes": 8204,
+      "exists": true,
+      "path": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts",
+      "sha256": "dcf330e1aad1f4d66296c4609df5cde85fcf80e7c4e5f22d69c92ee56b7da273"
+    },
+    {
+      "bytes": 2907,
+      "exists": true,
+      "path": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngine.ts",
+      "sha256": "c52c6c6e20690604d2914364fd1ead8e53fde7301f23fcc85bacf157b65026f7"
+    }
+  ],
+  "schema": "CONSUMER-VERIFICATION-REPLAY-V1",
+  "statusPosture": {
+    "calibrationVersion": "3.0.0",
+    "datasetStatus": "FROZEN_WITH_QUALIFICATIONS",
+    "engineId": "sector.consumer",
+    "engineVersion": "3.0.0",
+    "gateRevision": 5,
+    "nonClaim": "Read-only replay only. Performs no certification, no waiver, no adjudication override, and no mutation of frozen datasets, gate states, or EngineRegistry.",
+    "stateViolations": []
+  },
+  "v01": {
+    "allFiniteInRange": true,
+    "allMatchExactRational": true,
+    "allMatchReplayRows": true,
+    "allMatchSealed": true,
+    "calibration30FileSha256": "1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461",
+    "determinismDigest": "c315859a2c64efa334205e9ac579c12b09c23f51d03dca717a4bc7051f22ff7d",
+    "realScores": [
+      {
+        "allFiniteInRange": true,
+        "businessModel": "branded",
+        "fiscalYear": "FY2024-25",
+        "issuer": "ASIAN_PAINTS",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 40,
+          "profitability": 75,
+          "quality": 90,
+          "risk": 90,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "sealedComposite": 72.6,
+        "segment": "discretionary",
+        "v3Composite": 72.6,
+        "v3ExactRationalComposite": 72.6
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "branded",
+        "fiscalYear": "FY2025-26",
+        "issuer": "ASIAN_PAINTS",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 60,
+          "profitability": 75,
+          "quality": 90,
+          "risk": 90,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "sealedComposite": 78.5,
+        "segment": "discretionary",
+        "v3Composite": 78.5,
+        "v3ExactRationalComposite": 78.5
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "retailer",
+        "fiscalYear": "FY2024-25",
+        "issuer": "AVENUE_SUPERMARTS",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 0,
+          "profitability": 40,
+          "quality": 0,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "sealedComposite": 40,
+        "segment": "retailer",
+        "v3Composite": 40,
+        "v3ExactRationalComposite": 40
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2024-25",
+        "issuer": "BRITANNIA",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 75,
+          "profitability": 79.5,
+          "quality": 90,
+          "risk": 90,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+        "sealedComposite": 84.9,
+        "segment": "staples",
+        "v3Composite": 84.9,
+        "v3ExactRationalComposite": 84.9
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2025-26",
+        "issuer": "BRITANNIA",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 75,
+          "profitability": 79.5,
+          "quality": 90,
+          "risk": 90,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "sealedComposite": 84.9,
+        "segment": "staples",
+        "v3Composite": 84.9,
+        "v3ExactRationalComposite": 84.9
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2024-25",
+        "issuer": "DABUR",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 40,
+          "profitability": 75,
+          "quality": 90,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:DABUR:2025-03-31",
+        "sealedComposite": 75,
+        "segment": "staples",
+        "v3Composite": 75,
+        "v3ExactRationalComposite": 75
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2025-26",
+        "issuer": "DABUR",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 75,
+          "profitability": 75,
+          "quality": 90,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "sealedComposite": 82.5,
+        "segment": "staples",
+        "v3Composite": 82.5,
+        "v3ExactRationalComposite": 82.5
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2024-25",
+        "issuer": "HINDUSTAN_UNILEVER",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 40,
+          "profitability": 90,
+          "quality": 90,
+          "risk": 0,
+          "valuation": 40
+        },
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "sealedComposite": 76.7,
+        "segment": "staples",
+        "v3Composite": 76.7,
+        "v3ExactRationalComposite": 76.7
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2025-26",
+        "issuer": "HINDUSTAN_UNILEVER",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 0,
+          "profitability": 75,
+          "quality": 40,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "sealedComposite": 52.7,
+        "segment": "staples",
+        "v3Composite": 52.7,
+        "v3ExactRationalComposite": 52.7
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "restaurant",
+        "fiscalYear": "FY2024-25",
+        "issuer": "JUBILANT_FOODWORKS",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 0,
+          "profitability": 75,
+          "quality": 0,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+        "sealedComposite": 75,
+        "segment": "restaurant",
+        "v3Composite": 75,
+        "v3ExactRationalComposite": 75
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2024-25",
+        "issuer": "MARICO",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 90,
+          "profitability": 75,
+          "quality": 90,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:MARICO:2025-03-31",
+        "sealedComposite": 85.7,
+        "segment": "staples",
+        "v3Composite": 85.7,
+        "v3ExactRationalComposite": 85.7
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2025-26",
+        "issuer": "MARICO",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 90,
+          "profitability": 75,
+          "quality": 90,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:MARICO:2026-03-31",
+        "sealedComposite": 85.7,
+        "segment": "staples",
+        "v3Composite": 85.7,
+        "v3ExactRationalComposite": 85.7
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2024-25",
+        "issuer": "NESTLE_INDIA",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 0,
+          "profitability": 75,
+          "quality": 0,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "sealedComposite": 75,
+        "segment": "staples",
+        "v3Composite": 75,
+        "v3ExactRationalComposite": 75
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "multi-brand",
+        "fiscalYear": "FY2025-26",
+        "issuer": "NESTLE_INDIA",
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "matchesSealed": true,
+        "notApplicable": [
+          "quality",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "pillars": {
+          "capitalEfficiency": 0,
+          "growth": 90,
+          "profitability": 75,
+          "quality": 0,
+          "risk": 0,
+          "valuation": 0
+        },
+        "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+        "sealedComposite": 81.4,
+        "segment": "staples",
+        "v3Composite": 81.4,
+        "v3ExactRationalComposite": 81.4
+      }
+    ]
+  },
+  "v02": {
+    "activeFamilyCount": 7,
+    "allScoresMatchLadder": true,
+    "brandLoyaltyRemovedFromBandScores": true,
+    "families": [
+      {
+        "family": "CM-001-ebitda-margin",
+        "ladderScores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "overlappingInclusiveCuts": [
+          15
+        ],
+        "ruleCount": 4,
+        "scores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "scoresMatchLadder": true,
+        "thresholds": [
+          8,
+          15,
+          25
+        ]
+      },
+      {
+        "family": "CM-005-roic",
+        "ladderScores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "overlappingInclusiveCuts": [
+          14
+        ],
+        "ruleCount": 4,
+        "scores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "scoresMatchLadder": true,
+        "thresholds": [
+          8,
+          14,
+          22
+        ]
+      },
+      {
+        "family": "CM-002-revenue-growth",
+        "ladderScores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "overlappingInclusiveCuts": [
+          5
+        ],
+        "ruleCount": 4,
+        "scores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "scoresMatchLadder": true,
+        "thresholds": [
+          2,
+          5,
+          10
+        ]
+      },
+      {
+        "family": "CM-006-pricing-power",
+        "ladderScores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "overlappingInclusiveCuts": [
+          50
+        ],
+        "ruleCount": 4,
+        "scores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "scoresMatchLadder": true,
+        "thresholds": [
+          30,
+          50,
+          70
+        ]
+      },
+      {
+        "family": "CM-008-margin-resilience",
+        "ladderScores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "overlappingInclusiveCuts": [
+          0.6
+        ],
+        "ruleCount": 4,
+        "scores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "scoresMatchLadder": true,
+        "thresholds": [
+          0.4,
+          0.6,
+          0.8
+        ]
+      },
+      {
+        "family": "CM-003-leverage",
+        "ladderScores": [
+          30,
+          55,
+          75,
+          90
+        ],
+        "overlappingInclusiveCuts": [
+          2.5
+        ],
+        "ruleCount": 4,
+        "scores": [
+          30,
+          55,
+          75,
+          90
+        ],
+        "scoresMatchLadder": true,
+        "thresholds": [
+          1.5,
+          2.5,
+          3.5
+        ]
+      },
+      {
+        "family": "CM-009-valuation",
+        "ladderScores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "overlappingInclusiveCuts": [
+          20
+        ],
+        "ruleCount": 4,
+        "scores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "scoresMatchLadder": true,
+        "thresholds": [
+          12,
+          20,
+          32
+        ]
+      }
+    ],
+    "overlappingInclusiveCutsTotal": 7
+  },
+  "v03": {
+    "allFinite": true,
+    "allInRatifiedLadder": true,
+    "probes": [
+      {
+        "above": 60,
+        "at": 60,
+        "below": 40,
+        "family": "CM-001-ebitda-margin",
+        "threshold": 8
+      },
+      {
+        "above": 75,
+        "at": 75,
+        "below": 60,
+        "family": "CM-001-ebitda-margin",
+        "threshold": 15
+      },
+      {
+        "above": 90,
+        "at": 75,
+        "below": 75,
+        "family": "CM-001-ebitda-margin",
+        "threshold": 25
+      },
+      {
+        "above": 60,
+        "at": 60,
+        "below": 40,
+        "family": "CM-002-revenue-growth",
+        "threshold": 2
+      },
+      {
+        "above": 75,
+        "at": 75,
+        "below": 60,
+        "family": "CM-002-revenue-growth",
+        "threshold": 5
+      },
+      {
+        "above": 90,
+        "at": 75,
+        "below": 75,
+        "family": "CM-002-revenue-growth",
+        "threshold": 10
+      },
+      {
+        "above": 75,
+        "at": 75,
+        "below": 90,
+        "family": "CM-003-leverage",
+        "threshold": 1.5
+      },
+      {
+        "above": 55,
+        "at": 75,
+        "below": 75,
+        "family": "CM-003-leverage",
+        "threshold": 2.5
+      },
+      {
+        "above": 30,
+        "at": 55,
+        "below": 55,
+        "family": "CM-003-leverage",
+        "threshold": 3.5
+      },
+      {
+        "above": 60,
+        "at": 60,
+        "below": 40,
+        "family": "CM-005-roic",
+        "threshold": 8
+      },
+      {
+        "above": 75,
+        "at": 75,
+        "below": 60,
+        "family": "CM-005-roic",
+        "threshold": 14
+      },
+      {
+        "above": 90,
+        "at": 75,
+        "below": 75,
+        "family": "CM-005-roic",
+        "threshold": 22
+      },
+      {
+        "above": 60,
+        "at": 60,
+        "below": 40,
+        "family": "CM-006-pricing-power",
+        "threshold": 30
+      },
+      {
+        "above": 75,
+        "at": 75,
+        "below": 60,
+        "family": "CM-006-pricing-power",
+        "threshold": 50
+      },
+      {
+        "above": 90,
+        "at": 75,
+        "below": 75,
+        "family": "CM-006-pricing-power",
+        "threshold": 70
+      },
+      {
+        "above": 60,
+        "at": 60,
+        "below": 40,
+        "family": "CM-008-margin-resilience",
+        "threshold": 0.4
+      },
+      {
+        "above": 75,
+        "at": 75,
+        "below": 60,
+        "family": "CM-008-margin-resilience",
+        "threshold": 0.6
+      },
+      {
+        "above": 90,
+        "at": 75,
+        "below": 75,
+        "family": "CM-008-margin-resilience",
+        "threshold": 0.8
+      },
+      {
+        "above": 75,
+        "at": 75,
+        "below": 90,
+        "family": "CM-009-valuation",
+        "threshold": 12
+      },
+      {
+        "above": 60,
+        "at": 75,
+        "below": 75,
+        "family": "CM-009-valuation",
+        "threshold": 20
+      },
+      {
+        "above": 40,
+        "at": 60,
+        "below": 60,
+        "family": "CM-009-valuation",
+        "threshold": 32
+      }
+    ],
+    "probesTotal": 21
+  },
+  "v04": {
+    "allCapitalEfficiencyNa": true,
+    "allMatchExactRational": true,
+    "allMatchReplayRow": true,
+    "genuineRecordLevelNa": 0,
+    "genuineRecordLevelNaWaiver": "WAIVED_ZERO_NO_MISSING_FIELD_RELABELED",
+    "missingCells": 55,
+    "populatedCells": 43,
+    "rows": [
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 2,
+        "notApplicablePillars": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 5,
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 2,
+        "notApplicablePillars": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 5,
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 6,
+        "notApplicablePillars": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 1,
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 2,
+        "notApplicablePillars": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 5,
+        "recordId": "sector.consumer:BRITANNIA:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 2,
+        "notApplicablePillars": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 5,
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 4,
+        "notApplicablePillars": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 3,
+        "recordId": "sector.consumer:DABUR:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 4,
+        "notApplicablePillars": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 3,
+        "recordId": "sector.consumer:DABUR:2026-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 3,
+        "notApplicablePillars": [
+          "risk",
+          "capital-efficiency"
+        ],
+        "populatedCount": 4,
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 5,
+        "notApplicablePillars": [
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 2,
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 6,
+        "notApplicablePillars": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 1,
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 4,
+        "notApplicablePillars": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 3,
+        "recordId": "sector.consumer:MARICO:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 4,
+        "notApplicablePillars": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 3,
+        "recordId": "sector.consumer:MARICO:2026-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 6,
+        "notApplicablePillars": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 1,
+        "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31"
+      },
+      {
+        "capitalEfficiencyIsNa": true,
+        "matchesExactRational": true,
+        "matchesReplayRow": true,
+        "missingCount": 5,
+        "notApplicablePillars": [
+          "quality",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "populatedCount": 2,
+        "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31"
+      }
+    ],
+    "totalCells": 98,
+    "totalObservations": 14
+  },
+  "v05": {
+    "acceptanceRev9ConsumerHeader": {
+      "calibrationFile": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json",
+      "calibrationFileMatches": true,
+      "calibrationVersion": "3.0.0",
+      "engineFile": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts"
+    },
+    "calibration30Governance": {
+      "certified": false,
+      "liveQualificationAllowed": false,
+      "status": "PENDING_VERIFICATION",
+      "version": "3.0.0"
+    },
+    "engineRegistryGitBlob": "756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0",
+    "engineRegistryMatchesNp12ApprovedBlob": true,
+    "isCertifiedV3Consumer": false,
+    "registryConsumerEntry": {
+      "calibrationProfile": "consumer-calibration-3.0.0",
+      "calibrationVersion": "3.0.0",
+      "capabilities": [
+        "metrics",
+        "scoring",
+        "calibration"
+      ],
+      "contractVersion": "IES-013 v3.0 (PA-W11-DW-01 / PA-W11-A13-V3-MANIFEST Rev 14)",
+      "engineId": "sector.consumer",
+      "engineVersion": "3.0.0",
+      "freezeManifest": "PA-W11-A13-V3-MANIFEST Revision 14 — PENDING PA-W11-VER-01",
+      "frozenBaseline": "PENDING PA-W11-VER-01",
+      "ies": "IES-013",
+      "iesTitle": "Consumer Sector Engine",
+      "liveQualificationAllowed": false,
+      "ontologyDimensions": 8,
+      "readinessCertificate": "PENDING PA-W11-VER-01 — ENTERED, ADJUDICATION PENDING (Rev 5; see consumer-e06-frozen-dataset.json)",
+      "routingEligible": false,
+      "secVersion": "1.0",
+      "sectorFamily": "Consumer",
+      "semcVersion": "1.0",
+      "verificationGate": "PA-W11-VER-01",
+      "verificationStatus": "PENDING_VERIFICATION"
+    },
+    "registryV3Count": 3
+  },
+  "v06": {
+    "allIeee754WeightsEqualOne": true,
+    "allRationalWeightsEqualOne": true,
+    "minimumSegmentsFloor": 4,
+    "missingSegments": [
+      "dtc",
+      "luxury"
+    ],
+    "observedSegmentCount": 4,
+    "observedSegments": [
+      "discretionary",
+      "restaurant",
+      "retailer",
+      "staples"
+    ],
+    "segmentCount": 6,
+    "segmentFloorMet": true,
+    "segmentWeights": [
+      {
+        "ieee754ExactOne": true,
+        "ieee754Sum": 1,
+        "leverageAlert": 3.5,
+        "rationalEqualsOne": true,
+        "rationalSum": "1/1",
+        "segment": "staples"
+      },
+      {
+        "ieee754ExactOne": true,
+        "ieee754Sum": 1,
+        "leverageAlert": 3,
+        "rationalEqualsOne": true,
+        "rationalSum": "1/1",
+        "segment": "discretionary"
+      },
+      {
+        "ieee754ExactOne": true,
+        "ieee754Sum": 1,
+        "leverageAlert": 3,
+        "rationalEqualsOne": true,
+        "rationalSum": "1/1",
+        "segment": "luxury"
+      },
+      {
+        "ieee754ExactOne": true,
+        "ieee754Sum": 1,
+        "leverageAlert": 3,
+        "rationalEqualsOne": true,
+        "rationalSum": "1/1",
+        "segment": "retailer"
+      },
+      {
+        "ieee754ExactOne": true,
+        "ieee754Sum": 1,
+        "leverageAlert": 3.5,
+        "rationalEqualsOne": true,
+        "rationalSum": "1/1",
+        "segment": "restaurant"
+      },
+      {
+        "ieee754ExactOne": true,
+        "ieee754Sum": 1,
+        "leverageAlert": 3.5,
+        "rationalEqualsOne": true,
+        "rationalSum": "1/1",
+        "segment": "dtc"
+      }
+    ]
+  },
+  "v07": {
+    "marginResilience": {
+      "populatedCount": 9,
+      "rows": [
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.883093197042714
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.8944732965232541
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.9240661130564832
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.9320744410103654
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:DABUR:2025-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.9848629091953279
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:DABUR:2026-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.986435187561667
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.9749557776230517
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:MARICO:2025-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.9296294570531461
+        },
+        {
+          "delta": 0,
+          "field": "marginResilience",
+          "recordId": "sector.consumer:MARICO:2026-03-31",
+          "retainedFamily": true,
+          "v1Family": "CM-008-margin-resilience",
+          "v1Score": 90,
+          "v3Family": "CM-008-margin-resilience",
+          "v3Score": 90,
+          "value": 0.9234779422900268
+        }
+      ]
+    },
+    "peRatioDefectClosure": {
+      "familyChange": "CM-003-leverage -> CM-009-valuation (PA-W11-DK-01 D-4 / CM-R2)",
+      "populated": [
+        {
+          "delta": 10,
+          "field": "peRatio",
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-003-leverage",
+          "v1Score": 30,
+          "v3Family": "CM-009-valuation",
+          "v3Score": 40,
+          "value": 51.835968
+        }
+      ]
+    },
+    "roicDefectClosure": {
+      "familyChange": "CM-002-revenue-growth -> CM-005-roic (PA 034 / CM-R4)",
+      "populated": [
+        {
+          "delta": -15,
+          "field": "roic",
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 75,
+          "value": 17.689614020375817
+        },
+        {
+          "delta": -15,
+          "field": "roic",
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 75,
+          "value": 17.95623976474107
+        },
+        {
+          "delta": 0,
+          "field": "roic",
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 90,
+          "value": 41.5128257350312
+        },
+        {
+          "delta": 0,
+          "field": "roic",
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 90,
+          "value": 41.67611068627672
+        }
+      ]
+    }
+  },
+  "v08": {
+    "emittedCount": 4,
+    "emittedUnique": [
+      40,
+      60,
+      75,
+      90
+    ],
+    "missingRungs": [
+      30,
+      55
+    ],
+    "outOfLadderCount": 0,
+    "populatedCells": 43,
+    "ratifiedLadder": [
+      30,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "rungCounts": {
+      "40": 6,
+      "60": 1,
+      "75": 17,
+      "90": 19
+    },
+    "totalCells": 98
+  },
+  "v09": {
+    "activeFamiliesPopulated": 7,
+    "auditSummary": {
+      "agreementPercent": 100,
+      "individualRawTerms": 248,
+      "individualRawTermsMatched": 53,
+      "individualSamplePercent": 21.370967741935484,
+      "matchedMetrics": 43,
+      "pdfHashesVerified": 30,
+      "sampleNumericMetrics": 12,
+      "sampleRecords": 3,
+      "totalMetrics": 43
+    },
+    "distinctAnnualReportPdfSha256InDetermination": 14,
+    "distinctIssuerCount": 8,
+    "distinctIssuers": [
+      "ASIAN_PAINTS",
+      "AVENUE_SUPERMARTS",
+      "BRITANNIA",
+      "DABUR",
+      "HINDUSTAN_UNILEVER",
+      "JUBILANT_FOODWORKS",
+      "MARICO",
+      "NESTLE_INDIA"
+    ],
+    "evidenceBranch": "origin/evidence/consumer-e06-2026-12-13",
+    "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+    "familyCoverage": [
+      {
+        "family": "CM-001-ebitda-margin",
+        "field": "ebitdaMargin",
+        "max": 25.60954357503842,
+        "min": 7.76919053102317,
+        "multiBand": true,
+        "populatedCount": 14,
+        "uniqueScores": [
+          40,
+          75,
+          90
+        ]
+      },
+      {
+        "family": "CM-005-roic",
+        "field": "roic",
+        "max": 41.67611068627672,
+        "min": 17.689614020375817,
+        "multiBand": true,
+        "populatedCount": 4,
+        "uniqueScores": [
+          75,
+          90
+        ]
+      },
+      {
+        "family": "CM-002-revenue-growth",
+        "field": "revenueGrowth",
+        "max": 25.667066752839073,
+        "min": -4.4770308155605125,
+        "multiBand": true,
+        "populatedCount": 10,
+        "uniqueScores": [
+          40,
+          60,
+          75,
+          90
+        ]
+      },
+      {
+        "family": "CM-006-pricing-power",
+        "field": "priceContribution",
+        "max": 20,
+        "min": 20,
+        "multiBand": false,
+        "populatedCount": 1,
+        "uniqueScores": [
+          40
+        ]
+      },
+      {
+        "family": "CM-008-margin-resilience",
+        "field": "marginResilience",
+        "max": 0.986435187561667,
+        "min": 0.883093197042714,
+        "multiBand": false,
+        "populatedCount": 9,
+        "uniqueScores": [
+          90
+        ]
+      },
+      {
+        "family": "CM-003-leverage",
+        "field": "debtEbitda",
+        "max": 0.5289564737401887,
+        "min": 0.360310740462807,
+        "multiBand": false,
+        "populatedCount": 4,
+        "uniqueScores": [
+          90
+        ]
+      },
+      {
+        "family": "CM-009-valuation",
+        "field": "peRatio",
+        "max": 51.835968,
+        "min": 51.835968,
+        "multiBand": false,
+        "populatedCount": 1,
+        "uniqueScores": [
+          40
+        ]
+      }
+    ],
+    "fiscalYearCount": 2,
+    "fiscalYears": [
+      "FY2024-25",
+      "FY2025-26"
+    ],
+    "limitations": [
+      "Signing dates are user-authorized timing proxies, not evidence of public dissemination of exact PDF bytes.",
+      "Submission letters are issuer-dated and do not independently establish exchange receipt.",
+      "Additional lookback/supplemental source dissemination is not independently established.",
+      "Three sampled records have 12 numeric metric matches, not complete independent record audits.",
+      "Zero synthetic pipeline imputation is a governance disposition; 42 metric checks and one HUL action-conditional metric do not independently certify all estimates.",
+      "HUL action screen completeness is unknown; FY26 share-count continuity is retrospective.",
+      "FY26 HUL price contribution uses rounded and scope-qualified USG and UVG.",
+      "Live 200-day valuation freshness is separate; eight annual series were STALE at the actual cutoff.",
+      "Genuine NA floor waived; missing values remain missing. Classifications admitted with qualifications.",
+      "Marico India and consolidated scopes are not assumed interchangeable; Asian segments fail closed where scope is unestablished.",
+      "Jubilant discontinued components and held-for-sale liabilities and Dabur current maturities remain undisclosed or unidentified."
+    ],
+    "limitationsCount": 11,
+    "localPdfArchivePresentInMainCheckout": false,
+    "minimumFiscalYearsFloor": 2,
+    "minimumObservationFloor": 12,
+    "multiBandCount": 3,
+    "multiBandFamilies": [
+      "CM-001-ebitda-margin",
+      "CM-005-roic",
+      "CM-002-revenue-growth"
+    ],
+    "observationCount": 14,
+    "recordQualifications": [
+      {
+        "qualifications": [
+          "P/E 51.835968 uses total-owner earnings, not continuing earnings; no independently complete action-universe evidence."
+        ],
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31"
+      },
+      {
+        "qualifications": [
+          "Price contribution uses printed 5% USG and 4% UVG; USG excludes acquisition/disposal effects, UVG includes mix, printed precision may affect score band."
+        ],
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31"
+      },
+      {
+        "qualifications": [
+          "Continuing/discontinued operations perimeter not silently conflated; discontinued finance and depreciation not separately established."
+        ],
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+      }
+    ],
+    "singleSidedFamilies": [
+      "CM-006-pricing-power",
+      "CM-008-margin-resilience",
+      "CM-003-leverage",
+      "CM-009-valuation"
+    ],
+    "timingCounts": {
+      "DATED_ISSUER_SUBMISSION_LETTER_EMBEDDED": 3,
+      "NOT_VERIFIED": 11
+    }
+  },
+  "v10": {
+    "note": "No real-issuer consumer observation in the 14-record frozen cohort triggers ROIC_PCT PBT <= 0 (3 distinct refusal codes) or a NIL period; all 55 missing cells remain missing and are never scored as zero.",
+    "realMissingCells": 55,
+    "realNilPeriodObservations": 0,
+    "realPbtNonPositiveObservations": 0
+  },
+  "v11": {
+    "cmR1FcfYield": {
+      "allCapitalEfficiencyNa": true,
+      "dispositionInState": "CLOSED",
+      "probeMaxCompositeDelta": 0,
+      "verifiedStructuralZero": true
+    },
+    "cmR2PeRatio": {
+      "dispositionInState": "CLOSED",
+      "recordedOldBindingBound": 3,
+      "usesCm009Valuation": true
+    },
+    "cmR3BrandLoyalty": {
+      "dispositionInState": "CLOSED",
+      "probeMaxCompositeDelta": 0,
+      "removedFromBandScores": true,
+      "verifiedStructuralZero": true
+    }
+  },
+  "v12": {
+    "goldenReferenceExists": true,
+    "laddersEqualAsSets": true,
+    "nonZeroPopulatedCells": [
+      {
+        "delta": -15,
+        "field": "roic",
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "retainedFamily": false,
+        "v1Family": "CM-002-revenue-growth",
+        "v1Score": 90,
+        "v3Family": "CM-005-roic",
+        "v3Score": 75,
+        "value": 17.689614020375817
+      },
+      {
+        "delta": -15,
+        "field": "roic",
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "retainedFamily": false,
+        "v1Family": "CM-002-revenue-growth",
+        "v1Score": 90,
+        "v3Family": "CM-005-roic",
+        "v3Score": 75,
+        "value": 17.95623976474107
+      },
+      {
+        "delta": 10,
+        "field": "peRatio",
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "retainedFamily": false,
+        "v1Family": "CM-003-leverage",
+        "v1Score": 30,
+        "v3Family": "CM-009-valuation",
+        "v3Score": 40,
+        "value": 51.835968
+      }
+    ],
+    "populatedCellSummaryAll": {
+      "equal": 40,
+      "strictlyHigher": 1,
+      "strictlyLower": 2,
+      "totalCells": 43
+    },
+    "populatedCellSummaryReplacedFamilies": {
+      "equal": 2,
+      "rows": [
+        {
+          "delta": -15,
+          "field": "roic",
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 75,
+          "value": 17.689614020375817
+        },
+        {
+          "delta": -15,
+          "field": "roic",
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 75,
+          "value": 17.95623976474107
+        },
+        {
+          "delta": 0,
+          "field": "roic",
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 90,
+          "value": 41.5128257350312
+        },
+        {
+          "delta": 0,
+          "field": "roic",
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-002-revenue-growth",
+          "v1Score": 90,
+          "v3Family": "CM-005-roic",
+          "v3Score": 90,
+          "value": 41.67611068627672
+        },
+        {
+          "delta": 10,
+          "field": "peRatio",
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+          "retainedFamily": false,
+          "v1Family": "CM-003-leverage",
+          "v1Score": 30,
+          "v3Family": "CM-009-valuation",
+          "v3Score": 40,
+          "value": 51.835968
+        }
+      ],
+      "strictlyHigher": 1,
+      "strictlyLower": 2,
+      "totalCells": 5
+    },
+    "populatedCellSummaryRetainedFamilies": {
+      "equal": 38,
+      "strictlyHigher": 0,
+      "strictlyLower": 0,
+      "totalCells": 38
+    },
+    "ratifiedLadder": [
+      30,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "rawRealPaired": [
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-002-revenue-growth value undefined",
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:DABUR:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-002-revenue-growth value undefined",
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-002-revenue-growth value undefined",
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:MARICO:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:MARICO:2026-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-002-revenue-growth value undefined",
+        "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "threw": true,
+        "v1Composite": null
+      },
+      {
+        "error": "no band for CM-006-pricing-power value undefined",
+        "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+        "threw": true,
+        "v1Composite": null
+      }
+    ],
+    "rawRealPairedThrows": 14,
+    "rawRealPairedTotal": 14,
+    "realExactRationalAllMatch": true,
+    "v1PublishedScoreSet": [
+      30,
+      40,
+      55,
+      60,
+      75,
+      90
+    ]
+  },
+  "v13": {
+    "consumerAdmDoc": {
+      "bytes": 2703,
+      "exists": true,
+      "path": "handoff/consumer-e06-2026-12-13/CONSUMER-E06-ADM-2026-12-16.md",
+      "sha256": "f9067c2ff0afd1f1df43262296dfd18e02ff3d3fe497acff91a6e047f454150f"
+    },
+    "consumerTimingDoc": {
+      "bytes": 842,
+      "exists": true,
+      "path": "handoff/consumer-e06-2026-12-13/CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md",
+      "sha256": "c5081a640ff3b3a42bc010e9f7a5dd6b73cc30f887e8c280ac79736606fa1f89"
+    },
+    "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+    "frozenDataset": {
+      "bytes": 74809,
+      "exists": true,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+      "sha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703"
+    },
+    "note": "30 consumer source PDFs are archived on remote branch origin/evidence/consumer-e06-2026-12-13 (not checked out in main); PDF byte identity cannot be re-hashed locally without fetching that branch."
+  }
+}
