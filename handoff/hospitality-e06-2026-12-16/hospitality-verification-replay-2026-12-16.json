@@ -1,0 +1,2940 @@
+{
+  "canonicalChecks": {
+    "e06FrozenDataset": {
+      "match": true,
+      "recomputed": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
+      "recorded": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da"
+    },
+    "verificationGateRev1Archived": {
+      "match": true,
+      "recomputed": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+      "recorded": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322"
+    },
+    "verificationGateRev1PreSplit": {
+      "match": true,
+      "recomputed": "ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908",
+      "recorded": "ee15b76ee5fe23a5556ce60e9c8e005552032476df79cf0c347036d26a287908"
+    },
+    "verificationGateRev2Waiver": {
+      "match": true,
+      "recomputed": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec",
+      "recorded": "f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec"
+    },
+    "verificationGateRev3": {
+      "match": true,
+      "recomputed": "5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a",
+      "recorded": "5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a"
+    },
+    "verificationRecordHospitality": {
+      "match": true,
+      "recomputed": "712bf9bb8e00b503fb3c3156ade0d858fa28cc1f70aea6478c6d7e052f5ff62e",
+      "recorded": "712bf9bb8e00b503fb3c3156ade0d858fa28cc1f70aea6478c6d7e052f5ff62e"
+    },
+    "verificationRecordTemplate": {
+      "match": true,
+      "recomputed": "78d58f0cb5565a3dce50b75bef597bec93b3241d5052c76fd4f0e0479b88ac4e",
+      "recorded": "78d58f0cb5565a3dce50b75bef597bec93b3241d5052c76fd4f0e0479b88ac4e"
+    }
+  },
+  "head": "d0c9b4ed4fe151684fc3777572a3fb67a7267883",
+  "identityFiles": [
+    {
+      "bytes": 15886,
+      "path": "docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json",
+      "sha256": "0884a37888c4efae1409f6f153dfe2390a144ab3b6c14a8feb90a0a825b7255c"
+    },
+    {
+      "bytes": 3124,
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json",
+      "sha256": "d91a6df0d4b95fd39397e0ae810590340cc616e088c9de725dcc307351258462"
+    },
+    {
+      "bytes": 3522,
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/EIH-3358004YVEN5OJGKKS69.json",
+      "sha256": "992d885dafe1ec8d34b44b691c8061f7917fb231083c16f3ee7b16c375c9de7f"
+    },
+    {
+      "bytes": 3533,
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json",
+      "sha256": "3fbd41d85ee2fa9ae69a4b9ebc8e54658d283e20cae660ced770f2582a80cb08"
+    },
+    {
+      "bytes": 3084,
+      "path": "evidence/real-issuer/W11-HOSP-GLEIF-LEI/ROYAL_ORCHID-9845007AOB4D99CUB667.json",
+      "sha256": "02120c94798368dd14868c3ad49faefc76631964244fa630a3922381b4c91e48"
+    }
+  ],
+  "manifestRev12": {
+    "digestMatchesLiveBuilder": true,
+    "digestRecorded": "daf9528f1003e8f4c2d9467fd213c0157abcd9c5bc01814ab6213d09c9c2e2d7",
+    "hospitalityPins": [
+      {
+        "actualSha256": "91355c1f026ede8421f385a76024550ba3f7eef882d986bc4ea82f45197c3106",
+        "expectedSha256": "91355c1f026ede8421f385a76024550ba3f7eef882d986bc4ea82f45197c3106",
+        "match": true,
+        "path": "iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts"
+      },
+      {
+        "actualSha256": "7b8b8ad5d34b836e0fafee39c7d12dc64406b357f3b8916db0d7d4dd9b8849c8",
+        "expectedSha256": "7b8b8ad5d34b836e0fafee39c7d12dc64406b357f3b8916db0d7d4dd9b8849c8",
+        "match": true,
+        "path": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json"
+      },
+      {
+        "actualSha256": "23a4ed6ac9407a02a684d6e278271a7e7f72e2ab61ab0bdd49c2a2fdd0e09ab2",
+        "expectedSha256": "23a4ed6ac9407a02a684d6e278271a7e7f72e2ab61ab0bdd49c2a2fdd0e09ab2",
+        "match": true,
+        "path": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json"
+      },
+      {
+        "actualSha256": "f31dbf73de359b414b154761e7c84ee4479a4717a580b0595dcfd7ec9652650d",
+        "expectedSha256": "f31dbf73de359b414b154761e7c84ee4479a4717a580b0595dcfd7ec9652650d",
+        "match": true,
+        "path": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts"
+      }
+    ],
+    "pinsMatched": 25,
+    "pinsTotal": 25,
+    "revision": 12
+  },
+  "nodeVersion": "v22.22.3",
+  "pdfProvenance": [
+    {
+      "actualBytes": 23850867,
+      "actualSha256": "6bb3dcb1adfe63428cbd5009d0df80a8677736e86795b737b948bb0ccdcb6f8d",
+      "archivePath": "evidence/real-issuer/W11-EV-CHALET-INTAKE/Chalet-Hotels-Annual-Report-FY2024-25.pdf",
+      "bytesMatch": true,
+      "docId": "CHALET-IAR-FY2025",
+      "exists": true,
+      "expectedBytes": 23850867,
+      "expectedSha256": "6bb3dcb1adfe63428cbd5009d0df80a8677736e86795b737b948bb0ccdcb6f8d",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "5e6ca3c18d1bf82e20addd09a0ef9ad634bdcef9781abcd5af01194628464684",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-chalet-fy2024-2026-12-12/observation.json",
+      "observationRawSha256": "7c4c50179a9e9a7d3ee16d812b2985cf27e4faa5cd16e2785da1b4b11166c42b",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 6,
+      "recordDigest": "7757cc1a4cfd38e58e39d7a4cfde9c71ad3ab8f4d4cdf43f1006855d7cc2caa7",
+      "recordId": "CHALET-FY2025-OBSERVATION-02",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-CHALET-FY2025"
+    },
+    {
+      "actualBytes": 9882998,
+      "actualSha256": "aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c",
+      "archivePath": "evidence/real-issuer/W11-EV-CHALET-INTAKE/ChaletHotelsLimitedAnnualReportFY2026.pdf",
+      "bytesMatch": true,
+      "docId": "CHALET-IAR-FY2026",
+      "exists": true,
+      "expectedBytes": 9882998,
+      "expectedSha256": "aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "69f56bad95bd78af58b5ce242c72d6841ee3ca6b31d3857b7422752a0f4de2cc",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-chalet-fy2025-2026-12-12/observation.json",
+      "observationRawSha256": "05243782457e4df85cd2fcda6c9827186698a1f9a77f41f5e26915ae02e046af",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 6,
+      "recordDigest": "7ffd3b5929ef16a4a82a449cbdbb35133aa74fc5dab5f389bc88d21ebee6e9fb",
+      "recordId": "CHALET-FY2026-OBSERVATION-01",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-CHALET-FY2025"
+    },
+    {
+      "actualBytes": 17935384,
+      "actualSha256": "eb1072691ae536a00ea71881773abe44b4ef935f6b5b4ee80811ceb009b6fd34",
+      "archivePath": "evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2023-24_ANNUAL_REPORT.pdf",
+      "bytesMatch": true,
+      "docId": "EIH-IAR-FY2024",
+      "exists": true,
+      "expectedBytes": 17935384,
+      "expectedSha256": "eb1072691ae536a00ea71881773abe44b4ef935f6b5b4ee80811ceb009b6fd34",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "b9d8f0271857a10518e6b6365f15397a4bc02b8fe2cbd28ccbfefffa95947e48",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-eih-fy2023-2026-12-12/observation.json",
+      "observationRawSha256": "6109e2c899b84adf3d4b8ef84aa0f0173dc5cd48443b0ac9cc9ee6f90e21fa58",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 3,
+      "recordDigest": "a4b1b657da63903dbac3ecb0548aad2364486356b4d26153c1dbe655cb74bcfd",
+      "recordId": "EIH-FY2024-OBSERVATION-03",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-EIH-FY2024"
+    },
+    {
+      "actualBytes": 11703391,
+      "actualSha256": "70330417502a4b33620091e4fe48ccf11561056e4dff8b28d52bc27d41abc3ff",
+      "archivePath": "evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2024-25_ANNUAL_REPORT.pdf",
+      "bytesMatch": true,
+      "docId": "EIH-IAR-FY2025",
+      "exists": true,
+      "expectedBytes": 11703391,
+      "expectedSha256": "70330417502a4b33620091e4fe48ccf11561056e4dff8b28d52bc27d41abc3ff",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "c10b1a6a7fd5be2f70ad60729544faa6cce787bbc02e507e6a47d9d17558936e",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-eih-fy2024-2026-12-12/observation.json",
+      "observationRawSha256": "14b423bd5fe383a9d56b662d008ac5734158a3a636ccef887ec975c644cf7fbf",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 3,
+      "recordDigest": "5a82e194427f563eaa58da5782010f0769b2ff2cd813986eb539f5d9499b99c8",
+      "recordId": "EIH-FY2025-OBSERVATION-02",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-EIH-FY2024"
+    },
+    {
+      "actualBytes": 12445675,
+      "actualSha256": "92584e2c8001c65e4abdda6b047862b733502599f201ad204254c2d59082d06c",
+      "archivePath": "evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2025-26_ANNUAL_REPORT.pdf",
+      "bytesMatch": true,
+      "docId": "EIH-IAR-FY2026",
+      "exists": true,
+      "expectedBytes": 12445675,
+      "expectedSha256": "92584e2c8001c65e4abdda6b047862b733502599f201ad204254c2d59082d06c",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "753f506d0424cdf505317f8723561090c6cf41fdc0386f00b99f93b7b321767b",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-eih-fy2025-2026-12-12/observation.json",
+      "observationRawSha256": "f70a0e5b7e618a9040ef4ea444ca80fd33956f9cc80de0a63865fb0976580b9e",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 5,
+      "recordDigest": "f8e3dda09d0776436198a1287b57da3f6494b47afc8b987651a997a261d067e8",
+      "recordId": "EIH-FY2026-OBSERVATION-01",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-EIH-FY2025"
+    },
+    {
+      "actualBytes": 43663104,
+      "actualSha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "archivePath": "evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf",
+      "bytesMatch": true,
+      "docId": "IHCL-IAR-FY2025",
+      "exists": true,
+      "expectedBytes": 43663104,
+      "expectedSha256": "478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "472cfcb04329ff30e48bfe18e9027dbc40cca0aefa0feb29431b4cf8ecc151a6",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-ihcl-fy2025-2026-12-12/observation.json",
+      "observationRawSha256": "42232ae9060c0f27ef0757a1948042be76ac14738eac30fa819ce61cf5cebe8e",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 7,
+      "recordDigest": "33bc75567ced230b849d78bc4753b0b5799692c560243b5b0b3c4baccf34e0e7",
+      "recordId": "IHCL-FY2025-OBSERVATION-01",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-IHCL-FY2025"
+    },
+    {
+      "actualBytes": 29439451,
+      "actualSha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "archivePath": "evidence/real-issuer/IHCL-FY2026/IHCL-Annual-Report-2025-26.pdf",
+      "bytesMatch": true,
+      "docId": "IHCL-IAR-FY2026",
+      "exists": true,
+      "expectedBytes": 29439451,
+      "expectedSha256": "6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "3584a0b4419036449f72b3550fc462d8f416182c19fd46dd0dd9d17b5daf1757",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-ihcl-fy2026-2026-12-12/observation.json",
+      "observationRawSha256": "375a2d7eb808ca369c3521e361973dcea31e63bb08db5f7bdbb8ec3426a33ea5",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 7,
+      "recordDigest": "e6ac00027fc5c3c974a1914dea66557c3dcb0f93f2c55f4f79f2f1b989fe6baa",
+      "recordId": "IHCL-FY2026-OBSERVATION-01",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-IHCL-FY2026"
+    },
+    {
+      "actualBytes": 20063440,
+      "actualSha256": "377c4a44e45181828e107199f9bbf47682da6edf7f5f4dd1961a1a76ece1f711",
+      "archivePath": "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LTHL_Integrated_Annual_Report-2023-24.pdf",
+      "bytesMatch": true,
+      "docId": "LTHL-IAR-FY2024",
+      "exists": true,
+      "expectedBytes": 20063440,
+      "expectedSha256": "377c4a44e45181828e107199f9bbf47682da6edf7f5f4dd1961a1a76ece1f711",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "64ac9ae06e6d7476e1bd974025095144c76d70186964cf3a268992f788af1de5",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2023-2026-12-12/observation.json",
+      "observationRawSha256": "ea2cde05c4c50e36927b4afc32a5d94a3355016d28778a1430fa7b6178009926",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 7,
+      "recordDigest": "6770456830dcf4ebb78b424c8e50f0d3bf8ed664a1b89c3dda45e31bc220cf82",
+      "recordId": "LEMON-TREE-FY2024-OBSERVATION-03",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2024"
+    },
+    {
+      "actualBytes": 14010413,
+      "actualSha256": "0e9c3d65d4dcc11fa97e47f4e2d24efd7a8a0ddbe4c8c5a3d18e1aa9a3019a64",
+      "archivePath": "evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LEMONTREE_03092025192920_Notice_Annual_Report.pdf",
+      "bytesMatch": true,
+      "docId": "LTHL-IAR-FY2025",
+      "exists": true,
+      "expectedBytes": 14010413,
+      "expectedSha256": "0e9c3d65d4dcc11fa97e47f4e2d24efd7a8a0ddbe4c8c5a3d18e1aa9a3019a64",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "ad511fa3ac96a6947dda1964ae90082d0513ed57843112571d8e344e53157d72",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2024-2026-12-12/observation.json",
+      "observationRawSha256": "5cecca46296782d72687aa98436e3baab081eb62a32877a78ff8a59e9bdaa4a3",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 7,
+      "recordDigest": "5f85b62015a8aaead0f9d04a010c391ddd08a88b8464f9e19591deb09a3b3035",
+      "recordId": "LEMON-TREE-FY2025-OBSERVATION-02",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2024"
+    },
+    {
+      "actualBytes": 44084933,
+      "actualSha256": "15de1286654755806391bab1b3395f5dbfbd064be0a3e113e1ac8ac95743d78b",
+      "archivePath": "evidence/real-issuer/W11-EV-LEMON-TREE-INTAKE/LTHL-Integrated-Report-2025-26.pdf",
+      "bytesMatch": true,
+      "docId": "LTHL-IAR-FY2026",
+      "exists": true,
+      "expectedBytes": 44084933,
+      "expectedSha256": "15de1286654755806391bab1b3395f5dbfbd064be0a3e113e1ac8ac95743d78b",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "1b359744964d1f158706a699ee235d19317a2ed6894c426d36dfd798195eec43",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2025-2026-12-12/observation.json",
+      "observationRawSha256": "154ea631ef6eb04bea836848158b0b2407cba3dfb6561e4b1d37fcaa985875ae",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 7,
+      "recordDigest": "6c56c262324cf868821a799f7282b3fbaf8b409e4b3fff8b2738185e4bf27ab1",
+      "recordId": "LEMON-TREE-FY2026-OBSERVATION-01",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2025"
+    },
+    {
+      "actualBytes": 18826904,
+      "actualSha256": "62315bbf63af5bf6810048be41a36bf6e2a7f5ba4d1c6d05d836f134d68c7df0",
+      "archivePath": "evidence/real-issuer/W11-EV-ROYAL_ORCHID-INTAKE/ROYAL_ORCHID_FY2024-25_ANNUAL_REPORT.pdf",
+      "bytesMatch": true,
+      "docId": "ROHL-IAR-FY2025",
+      "exists": true,
+      "expectedBytes": 18826904,
+      "expectedSha256": "62315bbf63af5bf6810048be41a36bf6e2a7f5ba4d1c6d05d836f134d68c7df0",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "487ad83f88ae9d888b634b3694541269e7951792ba1fb5692d5fbce3f28664bf",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-royal-orchid-fy2024-2026-12-12/observation.json",
+      "observationRawSha256": "79a4988db6c7537a4c21d06bdc8a0e00fc7cc5b0d978f77bb6080a9fc58e4f3a",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 4,
+      "recordDigest": "9fbfe6850c36254b3ece484a09b3fc211cb080aac7eb2ef673a7a56a0647b211",
+      "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2025"
+    },
+    {
+      "actualBytes": 11272994,
+      "actualSha256": "56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a",
+      "archivePath": "evidence/real-issuer/W11-EV-ROYAL_ORCHID-INTAKE/ROYAL_ORCHID_FY2025-26_ANNUAL_REPORT.pdf",
+      "bytesMatch": true,
+      "docId": "ROHL-IAR-FY2026",
+      "exists": true,
+      "expectedBytes": 11272994,
+      "expectedSha256": "56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a",
+      "matchesFrozenDatasetRow": true,
+      "observationDigestMatch": true,
+      "observationDigestRecorded": "4bf099a32bf7e3f1fb5fc32d7b09f3fdeea15c4e20a4992c17ce58bd0ee59e1e",
+      "observationPath": "docs/integration/artifacts/w11-ev-observation-royal-orchid-fy2025-2026-12-12/observation.json",
+      "observationRawSha256": "871d3c0def8ec54231c05b2b34e6468e5f012c59c22d2018b85b21e219e0c8b4",
+      "protocol": "unmodified W11-DI (HOSP-EXT-V1 / HOSP-OBS-SEAL-V1), calibration 3.0.0, engine 3.0.0",
+      "quotesUnverified": 0,
+      "quotesVerified": 4,
+      "recordDigest": "6f015c421dec76153b31e357efb04a57ede618f4541ebe61a7256cd588c585ac",
+      "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+      "sha256Match": true,
+      "workItem": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2026"
+    }
+  ],
+  "pdfProvenanceSummary": {
+    "allBytesMatch": true,
+    "allExist": true,
+    "allMatchFrozenDatasetRows": true,
+    "allObservationDigestsMatch": true,
+    "allSha256Match": true,
+    "distinctPdfSha256": 12,
+    "distinctRecordDigests": 12,
+    "total": 12,
+    "totalQuotesUnverified": 0
+  },
+  "protectedFiles": [
+    {
+      "bytes": 9150,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
+      "sha256": "a53753a27c64a6cc0c00b63b9cbc6467cdfb3bfbb2fb6752157454b3b2b54e46"
+    },
+    {
+      "bytes": 74809,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+      "sha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703"
+    },
+    {
+      "bytes": 19360,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "sha256": "9ac6b8bc4dc3e5d7487cbe54b451139f09bbff30454d69cdb2171ac6ad219e60"
+    },
+    {
+      "bytes": 36861,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json",
+      "sha256": "ec72aeb8cb2b235eb3cc516b7df40bb67afb6ddda7beaca0b9e19318fba2b33c"
+    },
+    {
+      "bytes": 36211,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-1c4d3be5.json",
+      "sha256": "a82f992a04674f48f26e599265eba290f99b14ab72de9af74c63bc545f18dc63"
+    },
+    {
+      "bytes": 35346,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-ee15b76e.json",
+      "sha256": "8752be1abde73063a12c92885a1ecf7401cdf69d780fdaadb22d03c7a4866c6a"
+    },
+    {
+      "bytes": 3971,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
+      "sha256": "5e79dd6d2c0bbaec78ce98b42596f759d7bfe3860d0c87069d084a52ff0b1b23"
+    },
+    {
+      "bytes": 3465,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json",
+      "sha256": "57a34915915de64846cc2270d60ac077ade652ad263ab6a05d476d508822799a"
+    },
+    {
+      "bytes": 17375,
+      "path": "docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json",
+      "sha256": "6d40d6c1fd519b14be8fc61f0473e4943bf1165387b6e918e353ebcc37f05b57"
+    },
+    {
+      "bytes": 57917,
+      "path": "docs/integration/artifacts/w10-reconciliation-2026-12-04/field-reconciliation.csv",
+      "sha256": "1cce6e08f2dc75a083f73110f190381f9e53cd58d00262244e5e24e5bbdc43e9"
+    },
+    {
+      "bytes": 27569,
+      "path": "iips-platform/src/integration/EngineRegistry.ts",
+      "sha256": "7b3b8eafdfb34c224190d74f9d9ef771183a8cc3c2d61ad69d1aa98a3139403f"
+    },
+    {
+      "bytes": 103590,
+      "path": "iips-platform/scripts/lib/w11deGate.ts",
+      "sha256": "1c8866ed239d88fb57b2742c2555c3a3b3d5d76fbf352bb634292b39b7247d20"
+    },
+    {
+      "bytes": 182679,
+      "path": "iips-platform/src/investment/qualification/mapping.ts",
+      "sha256": "6738a6f60e444b185d68cec758ddac3cc9013c846771a18ac4d9382da960c6a6"
+    }
+  ],
+  "schema": "HOSPITALITY-VERIFICATION-REPLAY-V1",
+  "statusPosture": {
+    "approvedAt": "2026-12-16",
+    "gateRevision": 3,
+    "nonClaim": "Read-only replay only. Performs no certification, no waiver, no adjudication override, and no mutation of frozen datasets, gate states, or EngineRegistry.",
+    "registryEligible": false,
+    "stateViolations": [],
+    "verdict": "NOT VERIFIED"
+  },
+  "v01": {
+    "allFiniteInRange": true,
+    "allMatchCal30Outputs": true,
+    "allMatchSealedOutputs": true,
+    "calibration30FileSha256": "7b8b8ad5d34b836e0fafee39c7d12dc64406b357f3b8916db0d7d4dd9b8849c8",
+    "calibration31FileSha256": "23a4ed6ac9407a02a684d6e278271a7e7f72e2ab61ab0bdd49c2a2fdd0e09ab2",
+    "determinismDigest": "3423b264c01c196b0f6b683814c4562c3652150900faf9cf57d7f3f1e9b555a7",
+    "realScores": [
+      {
+        "allFiniteInRange": true,
+        "businessModel": "owned",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "CHALET-FY2025-OBSERVATION-02",
+        "sealedComposite": 79.7,
+        "v31": {
+          "composite": 79.7,
+          "notApplicable": [
+            "earnings-quality"
+          ],
+          "pillars": {
+            "capitalRisk": 64.5,
+            "demandRevpar": 90,
+            "earningsQuality": 0,
+            "growth": 75,
+            "occupancy": 75,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "owned",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "CHALET-FY2026-OBSERVATION-01",
+        "sealedComposite": 76.7,
+        "v31": {
+          "composite": 76.7,
+          "notApplicable": [
+            "earnings-quality"
+          ],
+          "pillars": {
+            "capitalRisk": 85.5,
+            "demandRevpar": 90,
+            "earningsQuality": 0,
+            "growth": 60,
+            "occupancy": 60,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "owned",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "EIH-FY2024-OBSERVATION-03",
+        "sealedComposite": 90,
+        "v31": {
+          "composite": 90,
+          "notApplicable": [
+            "occupancy",
+            "demand-revpar",
+            "growth",
+            "earnings-quality"
+          ],
+          "pillars": {
+            "capitalRisk": 90,
+            "demandRevpar": 0,
+            "earningsQuality": 0,
+            "growth": 0,
+            "occupancy": 0,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "owned",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "EIH-FY2025-OBSERVATION-02",
+        "sealedComposite": 90,
+        "v31": {
+          "composite": 90,
+          "notApplicable": [
+            "occupancy",
+            "demand-revpar",
+            "growth",
+            "earnings-quality"
+          ],
+          "pillars": {
+            "capitalRisk": 90,
+            "demandRevpar": 0,
+            "earningsQuality": 0,
+            "growth": 0,
+            "occupancy": 0,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "owned",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "EIH-FY2026-OBSERVATION-01",
+        "sealedComposite": 84.5,
+        "v31": {
+          "composite": 84.5,
+          "notApplicable": [
+            "growth",
+            "earnings-quality"
+          ],
+          "pillars": {
+            "capitalRisk": 85.5,
+            "demandRevpar": 90,
+            "earningsQuality": 0,
+            "growth": 0,
+            "occupancy": 75,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "owned",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "IHCL-FY2025-OBSERVATION-01",
+        "sealedComposite": 80.8,
+        "v31": {
+          "composite": 80.8,
+          "notApplicable": [],
+          "pillars": {
+            "capitalRisk": 85.5,
+            "demandRevpar": 90,
+            "earningsQuality": 40,
+            "growth": 75,
+            "occupancy": 75,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "owned",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "IHCL-FY2026-OBSERVATION-01",
+        "sealedComposite": 77.8,
+        "v31": {
+          "composite": 77.8,
+          "notApplicable": [],
+          "pillars": {
+            "capitalRisk": 85.5,
+            "demandRevpar": 90,
+            "earningsQuality": 40,
+            "growth": 75,
+            "occupancy": 75,
+            "profitability": 75
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "managed",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "LEMON-TREE-FY2024-OBSERVATION-03",
+        "sealedComposite": 66.4,
+        "v31": {
+          "composite": 66.4,
+          "notApplicable": [],
+          "pillars": {
+            "capitalRisk": 56.5,
+            "demandRevpar": 60,
+            "earningsQuality": 40,
+            "growth": 75,
+            "occupancy": 75,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "managed",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "LEMON-TREE-FY2025-OBSERVATION-02",
+        "sealedComposite": 68.2,
+        "v31": {
+          "composite": 68.2,
+          "notApplicable": [],
+          "pillars": {
+            "capitalRisk": 75,
+            "demandRevpar": 60,
+            "earningsQuality": 40,
+            "growth": 75,
+            "occupancy": 75,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "managed",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "LEMON-TREE-FY2026-OBSERVATION-01",
+        "sealedComposite": 72,
+        "v31": {
+          "composite": 72,
+          "notApplicable": [],
+          "pillars": {
+            "capitalRisk": 75,
+            "demandRevpar": 75,
+            "earningsQuality": 40,
+            "growth": 75,
+            "occupancy": 75,
+            "profitability": 90
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "asset-light",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01",
+        "sealedComposite": 59.6,
+        "v31": {
+          "composite": 59.6,
+          "notApplicable": [
+            "occupancy",
+            "demand-revpar",
+            "growth"
+          ],
+          "pillars": {
+            "capitalRisk": 85.5,
+            "demandRevpar": 0,
+            "earningsQuality": 40,
+            "growth": 0,
+            "occupancy": 0,
+            "profitability": 75
+          }
+        }
+      },
+      {
+        "allFiniteInRange": true,
+        "businessModel": "asset-light",
+        "matchesCal30": true,
+        "matchesSealed": true,
+        "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+        "sealedComposite": 58.7,
+        "v31": {
+          "composite": 58.7,
+          "notApplicable": [
+            "occupancy",
+            "demand-revpar",
+            "growth"
+          ],
+          "pillars": {
+            "capitalRisk": 81,
+            "demandRevpar": 0,
+            "earningsQuality": 40,
+            "growth": 0,
+            "occupancy": 0,
+            "profitability": 75
+          }
+        }
+      }
+    ]
+  },
+  "v02_v03": {
+    "cutsTotal": 24,
+    "inclusiveOverlaps": [
+      {
+        "cut": 70,
+        "family": "HM-005-occupancy",
+        "matchingRows": 2,
+        "winnerScore": 75
+      },
+      {
+        "cut": 5000,
+        "family": "HM-007-revpar",
+        "matchingRows": 2,
+        "winnerScore": 75
+      },
+      {
+        "cut": 25,
+        "family": "HM-008-gop",
+        "matchingRows": 2,
+        "winnerScore": 75
+      },
+      {
+        "cut": 25,
+        "family": "HM-011-ebitda-margin",
+        "matchingRows": 2,
+        "winnerScore": 75
+      },
+      {
+        "cut": 8,
+        "family": "HM-009-revpar-growth",
+        "matchingRows": 2,
+        "winnerScore": 75
+      },
+      {
+        "cut": 10,
+        "family": "HM-012-roic",
+        "matchingRows": 2,
+        "winnerScore": 75
+      },
+      {
+        "cut": 30,
+        "family": "HM-010-fee-mix",
+        "matchingRows": 2,
+        "winnerScore": 75
+      },
+      {
+        "cut": 3.5,
+        "family": "HM-003-leverage",
+        "matchingRows": 2,
+        "winnerScore": 75
+      }
+    ],
+    "probesAllInLadder": true,
+    "probesMonotoneViolations": 0,
+    "probesTotal": 72,
+    "realExactCutHits": [
+      {
+        "family": "HM-009-revpar-growth",
+        "field": "revparGrowth",
+        "recordId": "IHCL-FY2026-OBSERVATION-01",
+        "score": 75,
+        "value": 8
+      },
+      {
+        "family": "HM-005-occupancy",
+        "field": "occupancy",
+        "recordId": "LEMON-TREE-FY2024-OBSERVATION-03",
+        "score": 75,
+        "value": 70
+      }
+    ]
+  },
+  "v05": {
+    "acceptanceRev7HospitalityHeader": {
+      "calibrationFile": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json",
+      "calibrationFileMismatch": true,
+      "calibrationVersion": "3.1.0",
+      "engineFile": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts"
+    },
+    "calibration30Governance": {
+      "certified": false,
+      "liveQualificationAllowed": false,
+      "status": "PENDING_VERIFICATION",
+      "version": "3.0.0"
+    },
+    "calibration31Governance": {
+      "certified": false,
+      "liveQualificationAllowed": false,
+      "status": "PENDING_VERIFICATION",
+      "version": "3.1.0"
+    },
+    "engineRegistryGitBlob": "469576677a4a9ecf514f7f24ad6ee4dea9718734",
+    "engineRegistryMatchesNp12ApprovedBlob": true,
+    "isCertifiedV3Hospitality": false,
+    "registryHospitalityEntry": {
+      "calibrationProfile": "hospitality-calibration-3.0.0",
+      "calibrationVersion": "3.0.0",
+      "capabilities": [
+        "metrics",
+        "scoring",
+        "calibration"
+      ],
+      "contractVersion": "IES-010 v3.0 (W11-DB / PA-W11-A13-V3-MANIFEST Rev 3)",
+      "engineId": "sector.hospitality",
+      "engineVersion": "3.0.0",
+      "freezeManifest": "PA-W11-A13-V3-MANIFEST Revision 3 — PENDING PA-W11-VER-01",
+      "frozenBaseline": "PENDING PA-W11-VER-01",
+      "ies": "IES-010",
+      "iesTitle": "Hospitality Sector Engine",
+      "liveQualificationAllowed": false,
+      "ontologyDimensions": 8,
+      "readinessCertificate": "PENDING PA-W11-VER-01 — gate NOT ENTERED",
+      "routingEligible": false,
+      "secVersion": "1.0",
+      "sectorFamily": "Hospitality",
+      "semcVersion": "1.0",
+      "verificationGate": "PA-W11-VER-01",
+      "verificationStatus": "PENDING_VERIFICATION"
+    },
+    "registryV3Count": 3
+  },
+  "v06": {
+    "allSumToOne": true,
+    "realModelCounts": {
+      "asset-light": 2,
+      "managed": 3,
+      "owned": 7
+    },
+    "weightSums": [
+      {
+        "exactOne": true,
+        "model": "owned",
+        "sum": 1
+      },
+      {
+        "exactOne": true,
+        "model": "leased",
+        "sum": 1
+      },
+      {
+        "exactOne": true,
+        "model": "managed",
+        "sum": 1
+      },
+      {
+        "exactOne": true,
+        "model": "franchised",
+        "sum": 1
+      },
+      {
+        "exactOne": true,
+        "model": "asset-light",
+        "sum": 1
+      }
+    ]
+  },
+  "v07": {
+    "baseObservationSynthetic": {
+      "ebitdaBandV1": 90,
+      "ebitdaBandV3": 60,
+      "ebitdaMargin": 20,
+      "note": "SYNTHETIC BASE OBSERVATION (w11dcEvidence.ts) — NOT real-issuer evidence",
+      "roic": 9,
+      "roicBandV1": 90,
+      "roicBandV3": 60,
+      "v1CapitalRisk": 79.5,
+      "v1Composite": 74.6,
+      "v1Profitability": 81,
+      "v3CapitalRisk": 70.5,
+      "v3Composite": 70.9,
+      "v3Profitability": 69
+    },
+    "realObservations": [
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 44.02139645931127,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "CHALET-FY2025-OBSERVATION-02",
+        "roic": 3.676382827153156,
+        "roicDelta": -20,
+        "roicV1DoubledOnRevparGrowth": 60,
+        "roicV3UndoubledOnHm012": 40
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 43.73720188093905,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "CHALET-FY2026-OBSERVATION-01",
+        "roic": 11.05380863694661,
+        "roicDelta": -15,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 75
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 39.66592967028615,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "EIH-FY2024-OBSERVATION-03",
+        "roic": 15.625117336111888,
+        "roicDelta": 0,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 90
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 40.055169185269975,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "EIH-FY2025-OBSERVATION-02",
+        "roic": 15.401592233037908,
+        "roicDelta": 0,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 90
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 38.3117984971712,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "EIH-FY2026-OBSERVATION-01",
+        "roic": 13.016494929089218,
+        "roicDelta": -15,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 75
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 35.02381786339755,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "IHCL-FY2025-OBSERVATION-01",
+        "roic": 12.620670742367832,
+        "roicDelta": -15,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 75
+      },
+      {
+        "ebitdaDelta": -15,
+        "ebitdaMargin": 34.868218500255225,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 75,
+        "recordId": "IHCL-FY2026-OBSERVATION-01",
+        "roic": 12.644912310582432,
+        "roicDelta": -15,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 75
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 49.117725179751886,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "LEMON-TREE-FY2024-OBSERVATION-03",
+        "roic": 9.703431687480824,
+        "roicDelta": -30,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 60
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 49.39856952545289,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "LEMON-TREE-FY2025-OBSERVATION-02",
+        "roic": 10.858056803325754,
+        "roicDelta": -15,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 75
+      },
+      {
+        "ebitdaDelta": 0,
+        "ebitdaMargin": 48.141145442851595,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 90,
+        "recordId": "LEMON-TREE-FY2026-OBSERVATION-01",
+        "roic": 10.058472137343378,
+        "roicDelta": -15,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 75
+      },
+      {
+        "ebitdaDelta": -15,
+        "ebitdaMargin": 28.200645206597525,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 75,
+        "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01",
+        "roic": 12.580740985794586,
+        "roicDelta": -15,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 75
+      },
+      {
+        "ebitdaDelta": -15,
+        "ebitdaMargin": 27.21898906999626,
+        "ebitdaV1DoubledOnGop": 90,
+        "ebitdaV3UndoubledOnHm011": 75,
+        "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+        "roic": 7.896208972195895,
+        "roicDelta": -30,
+        "roicV1DoubledOnRevparGrowth": 90,
+        "roicV3UndoubledOnHm012": 60
+      }
+    ],
+    "summary": {
+      "ebitdaEqual": 9,
+      "ebitdaInflated": 0,
+      "ebitdaPopulated": 12,
+      "ebitdaStrictlyLowered": 3,
+      "roicEqual": 2,
+      "roicInflated": 0,
+      "roicPopulated": 12,
+      "roicStrictlyLowered": 10
+    }
+  },
+  "v08": {
+    "calibrationReachableRungs": [
+      30,
+      35,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "emittedCount": 5,
+    "emittedUnique": [
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "missingRungTriggers": {
+      "30": "HM-003-leverage: debtEbitda > 5 (max observed in frozen set: see v09.families)",
+      "35": "HM-005-occupancy: occupancy < 60 (min observed in frozen set: see v09.families)"
+    },
+    "missingRungs": [
+      30,
+      35
+    ],
+    "outOfLadderCount": 0,
+    "ratifiedLadder": [
+      30,
+      35,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "rungCounts": {
+      "30": 0,
+      "35": 0,
+      "40": 8,
+      "55": 1,
+      "60": 6,
+      "75": 27,
+      "90": 24
+    },
+    "scoreMatrix": [
+      {
+        "businessModel": "owned",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 3.0667181221177717
+          },
+          "HM-005-occupancy": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 73
+          },
+          "HM-007-revpar": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 8781
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 12.924382716049386
+          },
+          "HM-010-fee-mix": {
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE"
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 44.02139645931127
+          },
+          "HM-012-roic": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 3.676382827153156
+          }
+        },
+        "composite": 79.7,
+        "recordId": "CHALET-FY2025-OBSERVATION-02"
+      },
+      {
+        "businessModel": "owned",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 1.6384719318155951
+          },
+          "HM-005-occupancy": {
+            "score": 60,
+            "state": "PRESENT",
+            "value": 67.2
+          },
+          "HM-007-revpar": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 9226
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "score": 60,
+            "state": "PRESENT",
+            "value": 5.103668261562988
+          },
+          "HM-010-fee-mix": {
+            "reason": "SECTOR_METHOD_NOT_APPLICABLE",
+            "state": "NOT_APPLICABLE"
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 43.73720188093905
+          },
+          "HM-012-roic": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 11.05380863694661
+          }
+        },
+        "composite": 76.7,
+        "recordId": "CHALET-FY2026-OBSERVATION-01"
+      },
+      {
+        "businessModel": "owned",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": -0.6149822823552227
+          },
+          "HM-005-occupancy": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-007-revpar": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-010-fee-mix": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 39.66592967028615
+          },
+          "HM-012-roic": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 15.625117336111888
+          }
+        },
+        "composite": 90,
+        "recordId": "EIH-FY2024-OBSERVATION-03"
+      },
+      {
+        "businessModel": "owned",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": -0.7908254876273527
+          },
+          "HM-005-occupancy": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-007-revpar": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-010-fee-mix": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 40.055169185269975
+          },
+          "HM-012-roic": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 15.401592233037908
+          }
+        },
+        "composite": 90,
+        "recordId": "EIH-FY2025-OBSERVATION-02"
+      },
+      {
+        "businessModel": "owned",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": -0.7849270422047525
+          },
+          "HM-005-occupancy": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 76.8
+          },
+          "HM-007-revpar": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 17390
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-010-fee-mix": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 38.3117984971712
+          },
+          "HM-012-roic": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 13.016494929089218
+          }
+        },
+        "composite": 84.5,
+        "recordId": "EIH-FY2026-OBSERVATION-01"
+      },
+      {
+        "businessModel": "owned",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": -0.6523323299297618
+          },
+          "HM-005-occupancy": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 78
+          },
+          "HM-007-revpar": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 13448
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 12
+          },
+          "HM-010-fee-mix": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 6.747702932615356
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 35.02381786339755
+          },
+          "HM-012-roic": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 12.620670742367832
+          }
+        },
+        "composite": 80.8,
+        "recordId": "IHCL-FY2025-OBSERVATION-01"
+      },
+      {
+        "businessModel": "owned",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": -0.5119303049303107
+          },
+          "HM-005-occupancy": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 78
+          },
+          "HM-007-revpar": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 14390
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 8
+          },
+          "HM-010-fee-mix": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 7.072499127896776
+          },
+          "HM-011-ebitda-margin": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 34.868218500255225
+          },
+          "HM-012-roic": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 12.644912310582432
+          }
+        },
+        "composite": 77.8,
+        "recordId": "IHCL-FY2026-OBSERVATION-01"
+      },
+      {
+        "businessModel": "managed",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 55,
+            "state": "PRESENT",
+            "value": 3.533907816692224
+          },
+          "HM-005-occupancy": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 70
+          },
+          "HM-007-revpar": {
+            "score": 60,
+            "state": "PRESENT",
+            "value": 4103
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 12.84378437843785
+          },
+          "HM-010-fee-mix": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 4.675009749114691
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 49.117725179751886
+          },
+          "HM-012-roic": {
+            "score": 60,
+            "state": "PRESENT",
+            "value": 9.703431687480824
+          }
+        },
+        "composite": 66.4,
+        "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
+      },
+      {
+        "businessModel": "managed",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 2.629231767304274
+          },
+          "HM-005-occupancy": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 71.7
+          },
+          "HM-007-revpar": {
+            "score": 60,
+            "state": "PRESENT",
+            "value": 4573
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 11.455032902754091
+          },
+          "HM-010-fee-mix": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 4.685859960094168
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 49.39856952545289
+          },
+          "HM-012-roic": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 10.858056803325754
+          }
+        },
+        "composite": 68.2,
+        "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
+      },
+      {
+        "businessModel": "managed",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 2.0884889696582487
+          },
+          "HM-005-occupancy": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 73.5
+          },
+          "HM-007-revpar": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 5055
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 11
+          },
+          "HM-010-fee-mix": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 6.821666658705454
+          },
+          "HM-011-ebitda-margin": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 48.141145442851595
+          },
+          "HM-012-roic": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 10.058472137343378
+          }
+        },
+        "composite": 72,
+        "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
+      },
+      {
+        "businessModel": "asset-light",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 0.446548340998635
+          },
+          "HM-005-occupancy": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-007-revpar": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-010-fee-mix": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 3.0150229974501537
+          },
+          "HM-011-ebitda-margin": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 28.200645206597525
+          },
+          "HM-012-roic": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 12.580740985794586
+          }
+        },
+        "composite": 59.6,
+        "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+      },
+      {
+        "businessModel": "asset-light",
+        "cells": {
+          "HM-003-leverage": {
+            "score": 90,
+            "state": "PRESENT",
+            "value": 0.5224548164727109
+          },
+          "HM-005-occupancy": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-007-revpar": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-008-gop": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-009-revpar-growth": {
+            "reason": "NOT_REPORTED",
+            "state": "MISSING"
+          },
+          "HM-010-fee-mix": {
+            "score": 40,
+            "state": "PRESENT",
+            "value": 9.466914659749238
+          },
+          "HM-011-ebitda-margin": {
+            "score": 75,
+            "state": "PRESENT",
+            "value": 27.21898906999626
+          },
+          "HM-012-roic": {
+            "score": 60,
+            "state": "PRESENT",
+            "value": 7.896208972195895
+          }
+        },
+        "composite": 58.7,
+        "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+      }
+    ],
+    "totalCells": 96,
+    "totalEmittedCells": 66
+  },
+  "v09": {
+    "distinctIssuers": 5,
+    "duplicateWorkItems": [
+      {
+        "recordIds": [
+          "CHALET-FY2025-OBSERVATION-02",
+          "CHALET-FY2026-OBSERVATION-01"
+        ],
+        "workItem": "W11-EV-OBSERVATION-CHALET-FY2025"
+      },
+      {
+        "recordIds": [
+          "EIH-FY2024-OBSERVATION-03",
+          "EIH-FY2025-OBSERVATION-02"
+        ],
+        "workItem": "W11-EV-OBSERVATION-EIH-FY2024"
+      },
+      {
+        "recordIds": [
+          "LEMON-TREE-FY2024-OBSERVATION-03",
+          "LEMON-TREE-FY2025-OBSERVATION-02"
+        ],
+        "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2024"
+      }
+    ],
+    "eihFy2025Note31AuditArithmetic": {
+      "averageInvestedCapitalInrMillion": 55550.635,
+      "bandNote31": 75,
+      "bandSealed": 75,
+      "bandUnchanged": true,
+      "deltaRoicPctPts": 0.0468319978,
+      "ebitNote31": 9935.85,
+      "ebitSealed": 9900.23,
+      "effectiveTaxRate": 0.2696386258,
+      "financeIncomeDeltaInrMillion": 35.62,
+      "financeIncomeLocatorSum": 1138.57,
+      "financeIncomeNote31Sum": 1102.95,
+      "nopatNote31": 7256.76106,
+      "nopatSealed": 7230.745588,
+      "note": "Recomputed from published printed figures in W11-EV-INDEPENDENT-AUDIT-2026-12-12.md §7.2 & §7.4(a); NOT a fresh PDF extraction (pypdf absent locally). Note: audit §7.4(a) erroneously estimated ~0.06 pt; exact arithmetic is deltaRoicPctPts below.",
+      "roicNote31Recomputed": 13.0633269269,
+      "roicSealedInArtifact": 13.016494929089218,
+      "roicSealedRecomputed": 13.0164949291
+    },
+    "emptyIssuerLeiInFrozenDataset": [
+      "IHCL-FY2025-OBSERVATION-01",
+      "IHCL-FY2026-OBSERVATION-01"
+    ],
+    "familiesMultiBandEmitted": 6,
+    "familiesPopulated": 7,
+    "familiesSingleSidedPopulated": [
+      "HM-010-fee-mix"
+    ],
+    "familiesTwoSidedStrict": 6,
+    "familiesUnpopulated": [
+      "HM-008-gop"
+    ],
+    "familyCoverage": [
+      {
+        "cutChecks": [
+          {
+            "cut": 60,
+            "eq": 0,
+            "gt": 8,
+            "lt": 0,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 70,
+            "eq": 1,
+            "gt": 6,
+            "lt": 1,
+            "strictlyBothSides": true
+          },
+          {
+            "cut": 80,
+            "eq": 0,
+            "gt": 0,
+            "lt": 8,
+            "strictlyBothSides": false
+          }
+        ],
+        "cuts": [
+          60,
+          70,
+          80
+        ],
+        "distinctScores": [
+          60,
+          75
+        ],
+        "family": "HM-005-occupancy",
+        "field": "occupancy",
+        "genuineNotApplicable": 0,
+        "max": 78,
+        "min": 67.2,
+        "missing": 4,
+        "multiBandEmitted": true,
+        "populated": 8,
+        "twoSidedStrict": true
+      },
+      {
+        "cutChecks": [
+          {
+            "cut": 3000,
+            "eq": 0,
+            "gt": 8,
+            "lt": 0,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 5000,
+            "eq": 0,
+            "gt": 6,
+            "lt": 2,
+            "strictlyBothSides": true
+          },
+          {
+            "cut": 8000,
+            "eq": 0,
+            "gt": 5,
+            "lt": 3,
+            "strictlyBothSides": true
+          }
+        ],
+        "cuts": [
+          3000,
+          5000,
+          8000
+        ],
+        "distinctScores": [
+          60,
+          75,
+          90
+        ],
+        "family": "HM-007-revpar",
+        "field": "revpar",
+        "genuineNotApplicable": 0,
+        "max": 17390,
+        "min": 4103,
+        "missing": 4,
+        "multiBandEmitted": true,
+        "populated": 8,
+        "twoSidedStrict": true
+      },
+      {
+        "cutChecks": [
+          {
+            "cut": 15,
+            "eq": 0,
+            "gt": 0,
+            "lt": 0,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 25,
+            "eq": 0,
+            "gt": 0,
+            "lt": 0,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 35,
+            "eq": 0,
+            "gt": 0,
+            "lt": 0,
+            "strictlyBothSides": false
+          }
+        ],
+        "cuts": [
+          15,
+          25,
+          35
+        ],
+        "distinctScores": [],
+        "family": "HM-008-gop",
+        "field": "gopMargin",
+        "genuineNotApplicable": 0,
+        "max": null,
+        "min": null,
+        "missing": 12,
+        "multiBandEmitted": false,
+        "populated": 0,
+        "twoSidedStrict": false
+      },
+      {
+        "cutChecks": [
+          {
+            "cut": 15,
+            "eq": 0,
+            "gt": 12,
+            "lt": 0,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 25,
+            "eq": 0,
+            "gt": 12,
+            "lt": 0,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 35,
+            "eq": 0,
+            "gt": 9,
+            "lt": 3,
+            "strictlyBothSides": true
+          }
+        ],
+        "cuts": [
+          15,
+          25,
+          35
+        ],
+        "distinctScores": [
+          75,
+          90
+        ],
+        "family": "HM-011-ebitda-margin",
+        "field": "ebitdaMargin",
+        "genuineNotApplicable": 0,
+        "max": 49.39856952545289,
+        "min": 27.21898906999626,
+        "missing": 0,
+        "multiBandEmitted": true,
+        "populated": 12,
+        "twoSidedStrict": true
+      },
+      {
+        "cutChecks": [
+          {
+            "cut": 3,
+            "eq": 0,
+            "gt": 7,
+            "lt": 0,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 8,
+            "eq": 1,
+            "gt": 5,
+            "lt": 1,
+            "strictlyBothSides": true
+          },
+          {
+            "cut": 15,
+            "eq": 0,
+            "gt": 0,
+            "lt": 7,
+            "strictlyBothSides": false
+          }
+        ],
+        "cuts": [
+          3,
+          8,
+          15
+        ],
+        "distinctScores": [
+          60,
+          75
+        ],
+        "family": "HM-009-revpar-growth",
+        "field": "revparGrowth",
+        "genuineNotApplicable": 0,
+        "max": 12.924382716049386,
+        "min": 5.103668261562988,
+        "missing": 5,
+        "multiBandEmitted": true,
+        "populated": 7,
+        "twoSidedStrict": true
+      },
+      {
+        "cutChecks": [
+          {
+            "cut": 6,
+            "eq": 0,
+            "gt": 11,
+            "lt": 1,
+            "strictlyBothSides": true
+          },
+          {
+            "cut": 10,
+            "eq": 0,
+            "gt": 9,
+            "lt": 3,
+            "strictlyBothSides": true
+          },
+          {
+            "cut": 15,
+            "eq": 0,
+            "gt": 2,
+            "lt": 10,
+            "strictlyBothSides": true
+          }
+        ],
+        "cuts": [
+          6,
+          10,
+          15
+        ],
+        "distinctScores": [
+          40,
+          60,
+          75,
+          90
+        ],
+        "family": "HM-012-roic",
+        "field": "roic",
+        "genuineNotApplicable": 0,
+        "max": 15.625117336111888,
+        "min": 3.676382827153156,
+        "missing": 0,
+        "multiBandEmitted": true,
+        "populated": 12,
+        "twoSidedStrict": true
+      },
+      {
+        "cutChecks": [
+          {
+            "cut": 15,
+            "eq": 0,
+            "gt": 0,
+            "lt": 7,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 30,
+            "eq": 0,
+            "gt": 0,
+            "lt": 7,
+            "strictlyBothSides": false
+          },
+          {
+            "cut": 50,
+            "eq": 0,
+            "gt": 0,
+            "lt": 7,
+            "strictlyBothSides": false
+          }
+        ],
+        "cuts": [
+          15,
+          30,
+          50
+        ],
+        "distinctScores": [
+          40
+        ],
+        "family": "HM-010-fee-mix",
+        "field": "feeMix",
+        "genuineNotApplicable": 2,
+        "max": 9.466914659749238,
+        "min": 3.0150229974501537,
+        "missing": 3,
+        "multiBandEmitted": false,
+        "populated": 7,
+        "twoSidedStrict": false
+      },
+      {
+        "cutChecks": [
+          {
+            "cut": 2,
+            "eq": 0,
+            "gt": 4,
+            "lt": 8,
+            "strictlyBothSides": true
+          },
+          {
+            "cut": 3.5,
+            "eq": 0,
+            "gt": 1,
+            "lt": 11,
+            "strictlyBothSides": true
+          },
+          {
+            "cut": 5,
+            "eq": 0,
+            "gt": 0,
+            "lt": 12,
+            "strictlyBothSides": false
+          }
+        ],
+        "cuts": [
+          2,
+          3.5,
+          5
+        ],
+        "distinctScores": [
+          55,
+          75,
+          90
+        ],
+        "family": "HM-003-leverage",
+        "field": "debtEbitda",
+        "genuineNotApplicable": 0,
+        "max": 3.533907816692224,
+        "min": -0.7908254876273527,
+        "missing": 0,
+        "multiBandEmitted": true,
+        "populated": 12,
+        "twoSidedStrict": true
+      }
+    ],
+    "ihclAuthoritativeIdentityCrossRef": {
+      "artifact": "docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json",
+      "claimedIdentity": {
+        "cin": "L74999MH1902PLC000183",
+        "isin": "INE053A01029",
+        "legalName": "The Indian Hotels Company Limited",
+        "lei": "33580076CH5SBY5HWA22"
+      },
+      "digest": "b6743aee695b701b8dd886d09fe025ab84c410fb2e56993d65f56bf7e16fd7cd"
+    },
+    "ihclFy2025StalePerimeterNote": {
+      "contradictionPresent": true,
+      "ihclFy2025Note": "Both ratios share the consolidated perimeter, unlike the FY2026 record whose feeMix is standalone. Consolidated Note 33 was available, so no scope difference is carried.",
+      "ihclFy2026ActualFeeMixPerimeter": "CONSOLIDATED (Management & Operating fees 685.27 / revenue from operations 9,689.22)"
+    },
+    "observations": 12
+  },
+  "v10": {
+    "liveQualificationGuardCheck": {
+      "executeMixedLiveError": "live-qualification-blocked: BATCH4_V2_MIXED dispatch is restricted to TEST_HARNESS_VERIFICATION while PA-B4-VER-01/PA-B4-QUAL-01 remain unpassed",
+      "isCertifiedV3Hospitality": false
+    },
+    "realDataCounts": {
+      "genuineNotApplicable": 2,
+      "missing": 28,
+      "present": 66,
+      "roicMax": 15.625117336111888,
+      "roicMin": 3.676382827153156,
+      "roicNonPositivePbtCount": 0,
+      "roicPopulatedCount": 12,
+      "structuredNilByDisclosureInputs": 0
+    },
+    "syntheticRefusals": {
+      "feeMixBoundNilV6": {
+        "codes": [],
+        "field": "feeMix",
+        "note": "100 × MANAGEMENT_AND_FRANCHISE_FEE_REVENUE (bound NIL_BY_DISCLOSURE (PNL/INCOME -> 0)) ÷ REVENUE_FROM_OPERATIONS (3000) at 2026-03-31.",
+        "outcome": "RESOLVED",
+        "value": 0
+      },
+      "feeMixMissing": {
+        "codes": [
+          "FIELD_DERIVATION_INPUT_MISSING"
+        ],
+        "field": "feeMix",
+        "note": "FEE_MIX_PCT cannot run: MANAGEMENT_AND_FRANCHISE_FEE_REVENUE is not present as a number in 2026-03-31; a missing fee disclosure is not zero.",
+        "outcome": "DERIVATION_BLOCKED",
+        "value": null
+      },
+      "feeMixUnboundNilV6": {
+        "codes": [
+          "FIELD_NIL_NOT_ZERO"
+        ],
+        "field": "feeMix",
+        "note": "MANAGEMENT_AND_FRANCHISE_FEE_REVENUE carries an unbound NIL_BY_DISCLOSURE; only an explicitly filed 0 or a verified V3/V4 bound NIL_BY_DISCLOSURE resolves fee mix to 0%.",
+        "outcome": "NIL_NOT_ZERO",
+        "value": null
+      },
+      "feeMixWrongClassNilV6": {
+        "codes": [
+          "FIELD_NIL_NOT_ZERO"
+        ],
+        "field": "feeMix",
+        "note": "MANAGEMENT_AND_FRANCHISE_FEE_REVENUE nilBinding (BS/BORROWINGS) does not bind PNL/INCOME.",
+        "outcome": "NIL_NOT_ZERO",
+        "value": null
+      },
+      "note": "SYNTHETIC MACHINERY REPLAY ONLY — NOT real-issuer evidence; verifies resolve.ts refusal codes for V-10",
+      "roicEffectiveTaxAboveOne": {
+        "codes": [
+          "FIELD_OUT_OF_RANGE"
+        ],
+        "field": "roic",
+        "note": "the effective tax rate (1.5) implied by TAX_EXPENSE ÷ PROFIT_BEFORE_TAX at 2026-03-31 is outside [0, 1]; the ruling authorises no statutory fallback.",
+        "outcome": "INVALID",
+        "value": null
+      },
+      "roicEffectiveTaxNegative": {
+        "codes": [
+          "FIELD_OUT_OF_RANGE"
+        ],
+        "field": "roic",
+        "note": "the effective tax rate (-0.1) implied by TAX_EXPENSE ÷ PROFIT_BEFORE_TAX at 2026-03-31 is outside [0, 1]; the ruling authorises no statutory fallback.",
+        "outcome": "INVALID",
+        "value": null
+      },
+      "roicImputedPbt": {
+        "codes": [
+          "FIELD_DERIVATION_INPUT_MISSING"
+        ],
+        "field": "roic",
+        "note": "ROIC_PCT cannot run: profit before tax is not present as a number in 2026-03-31.",
+        "outcome": "DERIVATION_BLOCKED",
+        "value": null
+      },
+      "roicInvestedCapitalNegative": {
+        "codes": [
+          "FIELD_NEGATIVE_BASE"
+        ],
+        "field": "roic",
+        "note": "ROIC_PCT divides by invested capital (TOTAL_EQUITY 0 + GROSS_DEBT 400 − CASH 600 = -200), which is negative.",
+        "outcome": "DERIVATION_BLOCKED",
+        "value": null
+      },
+      "roicInvestedCapitalZero": {
+        "codes": [
+          "FIELD_ZERO_DENOMINATOR"
+        ],
+        "field": "roic",
+        "note": "ROIC_PCT divides by invested capital (TOTAL_EQUITY 0 + GROSS_DEBT 400 − CASH 400 = 0), which is zero.",
+        "outcome": "DERIVATION_BLOCKED",
+        "value": null
+      },
+      "roicMissingTax": {
+        "codes": [
+          "FIELD_DERIVATION_INPUT_MISSING"
+        ],
+        "field": "roic",
+        "note": "ROIC_PCT cannot run: tax expense is not present as a number in 2026-03-31; a missing charge is never zero.",
+        "outcome": "DERIVATION_BLOCKED",
+        "value": null
+      },
+      "roicPbtNegative": {
+        "codes": [
+          "FIELD_NEGATIVE_BASE"
+        ],
+        "field": "roic",
+        "note": "ROIC_PCT refuses a negative profit-before-tax base (-500): NOPAT measured on a loss is not a return on capital, and no statutory-rate fallback is authorised.",
+        "outcome": "DERIVATION_BLOCKED",
+        "value": null
+      },
+      "roicPbtZero": {
+        "codes": [
+          "FIELD_ZERO_DENOMINATOR"
+        ],
+        "field": "roic",
+        "note": "ROIC_PCT divides by profit before tax to read the effective rate, and that base is zero.",
+        "outcome": "DERIVATION_BLOCKED",
+        "value": null
+      },
+      "roicPolicyGateClosed": {
+        "codes": [
+          "FIELD_DERIVATION_NOT_PERMITTED"
+        ],
+        "field": "roic",
+        "note": "ROIC_PCT is a closing-balance ratio and the qualification policy does not permit that declared deviation (closing invested capital that excludes CURRENT_INVESTMENTS and deducts cash; the effective tax rate is taken from the same period and refused outside [0, 1], with no statutory fallback. Both choices are declared because the contract carries no opening capital-employed balance and W07 refuses a missing CURRENT_INVESTMENTS.).",
+        "outcome": "DERIVATION_NOT_PERMITTED",
+        "value": null
+      },
+      "roicPositiveBaseline": {
+        "codes": [],
+        "field": "roic",
+        "note": "100 × NOPAT (EBIT 1000 × (1 − effective rate 0.25)) ÷ invested capital (2200) at 2026-03-31; closing balances and no CURRENT_INVESTMENTS deduction are declared deviations.",
+        "outcome": "RESOLVED",
+        "value": 34.090909
+      }
+    }
+  },
+  "v11": {
+    "gateRev3HmR2Treatment": {
+      "acceptableDisposition": "CLOSED (governed source admitted) or BOUNDED (input optional, NA path proven on real data, bound computed, Gate Owner accepts).",
+      "engineId": "sector.hospitality",
+      "entryTreatment": "bound-only",
+      "id": "HM-R2",
+      "kind": "UNGOVERNED_INPUT",
+      "subject": "`demandQualityMix` — no governed source (RED)",
+      "verificationTreatment": "Verify both legal paths on real data: a caller that supplies the input, and a caller that does not (pillar NA, weights renormalised). Recompute the maximum movement the metric can cause."
+    },
+    "grid": [
+      {
+        "baselineComposite": 71.2,
+        "businessModel": "owned",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 74.1,
+        "businessModel": "owned",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 71.2,
+        "businessModel": "leased",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 74.1,
+        "businessModel": "leased",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 69,
+        "businessModel": "managed",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 72,
+        "businessModel": "managed",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 67.5,
+        "businessModel": "franchised",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 69.4,
+        "businessModel": "franchised",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 68.2,
+        "businessModel": "asset-light",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 70.3,
+        "businessModel": "asset-light",
+        "calibration": "3.1.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 71.2,
+        "businessModel": "owned",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 74.1,
+        "businessModel": "owned",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 71.2,
+        "businessModel": "leased",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 74.1,
+        "businessModel": "leased",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 69,
+        "businessModel": "managed",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 72,
+        "businessModel": "managed",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 67.5,
+        "businessModel": "franchised",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 69.4,
+        "businessModel": "franchised",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": null
+      },
+      {
+        "baselineComposite": 68.2,
+        "businessModel": "asset-light",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": 4000
+      },
+      {
+        "baselineComposite": 70.3,
+        "businessModel": "asset-light",
+        "calibration": "3.0.0",
+        "maxDelta": 0,
+        "revpar": null
+      }
+    ],
+    "gridMaxDeltaOverall": 0,
+    "realSweep": [
+      {
+        "baselineComposite": 79.7,
+        "maxDelta": 0,
+        "recordId": "CHALET-FY2025-OBSERVATION-02"
+      },
+      {
+        "baselineComposite": 76.7,
+        "maxDelta": 0,
+        "recordId": "CHALET-FY2026-OBSERVATION-01"
+      },
+      {
+        "baselineComposite": 90,
+        "maxDelta": 0,
+        "recordId": "EIH-FY2024-OBSERVATION-03"
+      },
+      {
+        "baselineComposite": 90,
+        "maxDelta": 0,
+        "recordId": "EIH-FY2025-OBSERVATION-02"
+      },
+      {
+        "baselineComposite": 84.5,
+        "maxDelta": 0,
+        "recordId": "EIH-FY2026-OBSERVATION-01"
+      },
+      {
+        "baselineComposite": 80.8,
+        "maxDelta": 0,
+        "recordId": "IHCL-FY2025-OBSERVATION-01"
+      },
+      {
+        "baselineComposite": 77.8,
+        "maxDelta": 0,
+        "recordId": "IHCL-FY2026-OBSERVATION-01"
+      },
+      {
+        "baselineComposite": 66.4,
+        "maxDelta": 0,
+        "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
+      },
+      {
+        "baselineComposite": 68.2,
+        "maxDelta": 0,
+        "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
+      },
+      {
+        "baselineComposite": 72,
+        "maxDelta": 0,
+        "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
+      },
+      {
+        "baselineComposite": 59.6,
+        "maxDelta": 0,
+        "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+      },
+      {
+        "baselineComposite": 58.7,
+        "maxDelta": 0,
+        "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+      }
+    ],
+    "realSweepMaxDeltaOverall": 0,
+    "stateHmR2": {
+      "acceptedBy": "Principal / Program Authority (Ramki)",
+      "bound": 0,
+      "boundBasis": "structural zero: demandQualityMix is retired from HospitalityScoreEngineV3 and hospitality-calibration-3.1.0.json under PA-W11-VER-02 (Option C); verified 0.000 composite shift across all five business models (RevPAR present or absent, 3.0.0 or 3.1.0 calibration)",
+      "disposition": "CLOSED",
+      "engineId": "sector.hospitality",
+      "evidencePath": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts + iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + docs/integration/PA-W11-VER-02-E06-METHODOLOGY-DETERMINATIONS-2026-12-04.md",
+      "id": "HM-R2",
+      "note": "demandQualityMix had no governed source and was retired from v3.1.0 under PA-W11-VER-02 (Option C): demandRevpar is RevPAR at weight 1.0 and demandQualityBands is removed (HospitalityCalibrationV3 refuses any 3.1.0 profile declaring it). Supersedes the unsigned PA-W11-DK-01 D-6 BOUNDED @ 12.5 proposal (which measured pre-retirement 0.7/0.3 renormalisation with RevPAR absent). Absence remains MISSING, never NOT_APPLICABLE. v1.0.0 remains frozen and untouched (mapping.ts stays REQUIRED/UNMAPPED; W10 GRA unchanged at 67 G / 37 A / 12 R).",
+      "outstanding": "",
+      "paApproved": "PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)",
+      "paApprovedAt": "2026-12-16",
+      "reproduction": "cd iips-platform && npx tsx -e \"import { loadHospitalityCalibrationV3 } from './src/sector-engines/hospitality/calibration/HospitalityCalibrationV3'; import { HospitalityScoreEngineV3 } from './src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3'; const cal = loadHospitalityCalibrationV3(); const eng = new HospitalityScoreEngineV3(cal); for (const m of Object.keys(cal.businessModels)) { for (const rev of [4000, undefined]) { const b = eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20 } as any).composite; const maxD = Math.max(...[0,39,40,60,80,100].map(dq => Math.abs(eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20, demandQualityMix: dq } as any).composite - b))); console.log(m, 'rev='+rev, 'maxDelta='+maxD.toFixed(3)); } }\"",
+      "signed": true
+    },
+    "v1MappingRow": {
+      "engineId": "sector.hospitality",
+      "field": "demandQualityMix",
+      "requirement": "REQUIRED",
+      "status": "UNMAPPED"
+    }
+  },
+  "v12": {
+    "goldenReferenceDiagnostic": {
+      "anyInflatedExcludingDqRetirement": true,
+      "anyRawInflated": true,
+      "note": "SYNTHETIC GOLDEN FIXTURES (hospitality-golden-reference-1.0.0.json) — DIAGNOSTIC ONLY, NOT real-issuer evidence. Shows both raw v3.1.0 - v1.0.0 (which includes PA-W11-VER-02 Option C retirement of demandQualityMix 0.3 drag/lift, e.g. HP-003 +0.5) and v3.1.0 - v1.0.0 with demandQualityMix aligned to RevPAR band (isolating PA 014 / PA 017 plus IEEE-754 weightSum tie-break on HP-008 +0.1: franchised weights sum to 0.9999999999999999 in IEEE-754, making 73.05 / weightSum = 73.050000000000011369 -> 73.1 instead of exact half-to-even 73.0).",
+      "rows": [
+        {
+          "businessModel": "owned",
+          "deltaV31MinusV1": -1,
+          "deltaV31MinusV1NoDqDrag": -1.9,
+          "demandQualityMix": 70,
+          "id": "HP-001",
+          "name": "Luxury Recovery",
+          "revpar": 9360,
+          "v1Composite": 79,
+          "v1DemandRevpar": 85.5,
+          "v1NoDqDragComposite": 79.9,
+          "v30Composite": 78,
+          "v31Composite": 78,
+          "v31DemandRevpar": 90,
+          "v31ExactRationalComposite": 78
+        },
+        {
+          "businessModel": "managed",
+          "deltaV31MinusV1": -1,
+          "deltaV31MinusV1NoDqDrag": -1,
+          "demandQualityMix": 75,
+          "id": "HP-002",
+          "name": "Business Travel Managed",
+          "revpar": 6480,
+          "v1Composite": 76.4,
+          "v1DemandRevpar": 75,
+          "v1NoDqDragComposite": 76.4,
+          "v30Composite": 75.4,
+          "v31Composite": 75.4,
+          "v31DemandRevpar": 75,
+          "v31ExactRationalComposite": 75.4
+        },
+        {
+          "businessModel": "owned",
+          "deltaV31MinusV1": 0.5,
+          "deltaV31MinusV1NoDqDrag": -1.3,
+          "demandQualityMix": 55,
+          "id": "HP-003",
+          "name": "Resort Seasonal",
+          "revpar": 10500,
+          "v1Composite": 76,
+          "v1DemandRevpar": 81,
+          "v1NoDqDragComposite": 77.8,
+          "v30Composite": 76.5,
+          "v31Composite": 76.5,
+          "v31DemandRevpar": 90,
+          "v31ExactRationalComposite": 76.5
+        },
+        {
+          "businessModel": "franchised",
+          "deltaV31MinusV1": -0.9,
+          "deltaV31MinusV1NoDqDrag": 0,
+          "demandQualityMix": 65,
+          "id": "HP-004",
+          "name": "Franchise Expansion",
+          "revpar": 4550,
+          "v1Composite": 77.9,
+          "v1DemandRevpar": 64.5,
+          "v1NoDqDragComposite": 77,
+          "v30Composite": 77,
+          "v31Composite": 77,
+          "v31DemandRevpar": 60,
+          "v31ExactRationalComposite": 77
+        },
+        {
+          "businessModel": "owned",
+          "deltaV31MinusV1": -3.1,
+          "deltaV31MinusV1NoDqDrag": -3.1,
+          "demandQualityMix": 60,
+          "id": "HP-005",
+          "name": "Deleveraged Owned",
+          "revpar": 6375,
+          "v1Composite": 72.9,
+          "v1DemandRevpar": 75,
+          "v1NoDqDragComposite": 72.9,
+          "v30Composite": 69.8,
+          "v31Composite": 69.8,
+          "v31DemandRevpar": 75,
+          "v31ExactRationalComposite": 69.8
+        },
+        {
+          "businessModel": "asset-light",
+          "deltaV31MinusV1": -1.4,
+          "deltaV31MinusV1NoDqDrag": -1.4,
+          "demandQualityMix": 68,
+          "id": "HP-006",
+          "name": "Asset-light Mixed",
+          "revpar": 5440,
+          "v1Composite": 78.6,
+          "v1DemandRevpar": 75,
+          "v1NoDqDragComposite": 78.6,
+          "v30Composite": 77.2,
+          "v31Composite": 77.2,
+          "v31DemandRevpar": 75,
+          "v31ExactRationalComposite": 77.2
+        },
+        {
+          "businessModel": "asset-light",
+          "deltaV31MinusV1": -3.5,
+          "deltaV31MinusV1NoDqDrag": -2.3,
+          "demandQualityMix": 50,
+          "id": "HP-007",
+          "name": "Demand Shock",
+          "revpar": 2700,
+          "v1Composite": 54.2,
+          "v1DemandRevpar": 46,
+          "v1NoDqDragComposite": 53,
+          "v30Composite": 50.7,
+          "v31Composite": 50.7,
+          "v31DemandRevpar": 40,
+          "v31ExactRationalComposite": 50.7
+        },
+        {
+          "businessModel": "franchised",
+          "deltaV31MinusV1": 0.1,
+          "deltaV31MinusV1NoDqDrag": 0.1,
+          "demandQualityMix": 55,
+          "id": "HP-008",
+          "name": "Brand Deterioration",
+          "revpar": 4030,
+          "v1Composite": 73,
+          "v1DemandRevpar": 60,
+          "v1NoDqDragComposite": 73,
+          "v30Composite": 73.1,
+          "v31Composite": 73.1,
+          "v31DemandRevpar": 60,
+          "v31ExactRationalComposite": 73
+        },
+        {
+          "businessModel": "owned",
+          "deltaV31MinusV1": -1.2,
+          "deltaV31MinusV1NoDqDrag": 0,
+          "demandQualityMix": 45,
+          "id": "HP-009",
+          "name": "Occupancy Collapse",
+          "revpar": 1750,
+          "v1Composite": 38.9,
+          "v1DemandRevpar": 46,
+          "v1NoDqDragComposite": 37.7,
+          "v30Composite": 37.7,
+          "v31Composite": 37.7,
+          "v31DemandRevpar": 40,
+          "v31ExactRationalComposite": 37.7
+        }
+      ]
+    },
+    "laddersEqualAsSets": true,
+    "populatedCellDrops": [
+      {
+        "delta": -20,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "CHALET-FY2025-OBSERVATION-02",
+        "v1BandScore": 60,
+        "v3BandScore": 40,
+        "value": 3.676382827153156
+      },
+      {
+        "delta": -15,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "CHALET-FY2026-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 11.05380863694661
+      },
+      {
+        "delta": -15,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "EIH-FY2026-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 13.016494929089218
+      },
+      {
+        "delta": -15,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "IHCL-FY2025-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 12.620670742367832
+      },
+      {
+        "delta": -15,
+        "family": "HM-011-ebitda-margin",
+        "field": "ebitdaMargin",
+        "recordId": "IHCL-FY2026-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 34.868218500255225
+      },
+      {
+        "delta": -15,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "IHCL-FY2026-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 12.644912310582432
+      },
+      {
+        "delta": -30,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "LEMON-TREE-FY2024-OBSERVATION-03",
+        "v1BandScore": 90,
+        "v3BandScore": 60,
+        "value": 9.703431687480824
+      },
+      {
+        "delta": -15,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "LEMON-TREE-FY2025-OBSERVATION-02",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 10.858056803325754
+      },
+      {
+        "delta": -15,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "LEMON-TREE-FY2026-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 10.058472137343378
+      },
+      {
+        "delta": -15,
+        "family": "HM-011-ebitda-margin",
+        "field": "ebitdaMargin",
+        "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 28.200645206597525
+      },
+      {
+        "delta": -15,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 12.580740985794586
+      },
+      {
+        "delta": -15,
+        "family": "HM-011-ebitda-margin",
+        "field": "ebitdaMargin",
+        "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 75,
+        "value": 27.21898906999626
+      },
+      {
+        "delta": -30,
+        "family": "HM-012-roic",
+        "field": "roic",
+        "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+        "v1BandScore": 90,
+        "v3BandScore": 60,
+        "value": 7.896208972195895
+      }
+    ],
+    "populatedCellPairedSummary": {
+      "equal": 53,
+      "inflated": 0,
+      "strictlyLower": 13,
+      "totalCells": 66
+    },
+    "ratifiedLadder": [
+      30,
+      35,
+      40,
+      55,
+      60,
+      75,
+      90
+    ],
+    "rawRealPaired": [
+      {
+        "missingScoredBandFields": [
+          "gopMargin",
+          "feeMix"
+        ],
+        "recordId": "CHALET-FY2025-OBSERVATION-02",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 79.7
+      },
+      {
+        "missingScoredBandFields": [
+          "gopMargin",
+          "feeMix"
+        ],
+        "recordId": "CHALET-FY2026-OBSERVATION-01",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 76.7
+      },
+      {
+        "missingScoredBandFields": [
+          "occupancy",
+          "revpar",
+          "gopMargin",
+          "revparGrowth",
+          "feeMix"
+        ],
+        "recordId": "EIH-FY2024-OBSERVATION-03",
+        "v1Composite": null,
+        "v1Error": "no band for HM-005-occupancy value undefined",
+        "v3Composite": 90
+      },
+      {
+        "missingScoredBandFields": [
+          "occupancy",
+          "revpar",
+          "gopMargin",
+          "revparGrowth",
+          "feeMix"
+        ],
+        "recordId": "EIH-FY2025-OBSERVATION-02",
+        "v1Composite": null,
+        "v1Error": "no band for HM-005-occupancy value undefined",
+        "v3Composite": 90
+      },
+      {
+        "missingScoredBandFields": [
+          "gopMargin",
+          "revparGrowth",
+          "feeMix"
+        ],
+        "recordId": "EIH-FY2026-OBSERVATION-01",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 84.5
+      },
+      {
+        "missingScoredBandFields": [
+          "gopMargin"
+        ],
+        "recordId": "IHCL-FY2025-OBSERVATION-01",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 80.8
+      },
+      {
+        "missingScoredBandFields": [
+          "gopMargin"
+        ],
+        "recordId": "IHCL-FY2026-OBSERVATION-01",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 77.8
+      },
+      {
+        "missingScoredBandFields": [
+          "gopMargin"
+        ],
+        "recordId": "LEMON-TREE-FY2024-OBSERVATION-03",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 66.4
+      },
+      {
+        "missingScoredBandFields": [
+          "gopMargin"
+        ],
+        "recordId": "LEMON-TREE-FY2025-OBSERVATION-02",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 68.2
+      },
+      {
+        "missingScoredBandFields": [
+          "gopMargin"
+        ],
+        "recordId": "LEMON-TREE-FY2026-OBSERVATION-01",
+        "v1Composite": null,
+        "v1Error": "no band for HM-008-gop value undefined",
+        "v3Composite": 72
+      },
+      {
+        "missingScoredBandFields": [
+          "occupancy",
+          "revpar",
+          "gopMargin",
+          "revparGrowth"
+        ],
+        "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01",
+        "v1Composite": null,
+        "v1Error": "no band for HM-005-occupancy value undefined",
+        "v3Composite": 59.6
+      },
+      {
+        "missingScoredBandFields": [
+          "occupancy",
+          "revpar",
+          "gopMargin",
+          "revparGrowth"
+        ],
+        "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
+        "v1Composite": null,
+        "v1Error": "no band for HM-005-occupancy value undefined",
+        "v3Composite": 58.7
+      }
+    ],
+    "rawRealPairedThrows": 12,
+    "rawRealPairedTotal": 12,
+    "realExactRationalR1h2eCheck": {
+      "allMatch": true,
+      "rows": [
+        {
+          "engineComposite": 79.7,
+          "exactRationalComposite": 79.7,
+          "match": true,
+          "recordId": "CHALET-FY2025-OBSERVATION-02"
+        },
+        {
+          "engineComposite": 76.7,
+          "exactRationalComposite": 76.7,
+          "match": true,
+          "recordId": "CHALET-FY2026-OBSERVATION-01"
+        },
+        {
+          "engineComposite": 90,
+          "exactRationalComposite": 90,
+          "match": true,
+          "recordId": "EIH-FY2024-OBSERVATION-03"
+        },
+        {
+          "engineComposite": 90,
+          "exactRationalComposite": 90,
+          "match": true,
+          "recordId": "EIH-FY2025-OBSERVATION-02"
+        },
+        {
+          "engineComposite": 84.5,
+          "exactRationalComposite": 84.5,
+          "match": true,
+          "recordId": "EIH-FY2026-OBSERVATION-01"
+        },
+        {
+          "engineComposite": 80.8,
+          "exactRationalComposite": 80.8,
+          "match": true,
+          "recordId": "IHCL-FY2025-OBSERVATION-01"
+        },
+        {
+          "engineComposite": 77.8,
+          "exactRationalComposite": 77.8,
+          "match": true,
+          "recordId": "IHCL-FY2026-OBSERVATION-01"
+        },
+        {
+          "engineComposite": 66.4,
+          "exactRationalComposite": 66.4,
+          "match": true,
+          "recordId": "LEMON-TREE-FY2024-OBSERVATION-03"
+        },
+        {
+          "engineComposite": 68.2,
+          "exactRationalComposite": 68.2,
+          "match": true,
+          "recordId": "LEMON-TREE-FY2025-OBSERVATION-02"
+        },
+        {
+          "engineComposite": 72,
+          "exactRationalComposite": 72,
+          "match": true,
+          "recordId": "LEMON-TREE-FY2026-OBSERVATION-01"
+        },
+        {
+          "engineComposite": 59.6,
+          "exactRationalComposite": 59.6,
+          "match": true,
+          "recordId": "ROYAL-ORCHID-FY2025-OBSERVATION-01"
+        },
+        {
+          "engineComposite": 58.7,
+          "exactRationalComposite": 58.7,
+          "match": true,
+          "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01"
+        }
+      ]
+    },
+    "v1PublishedScoreSet": [
+      30,
+      35,
+      40,
+      55,
+      60,
+      75,
+      90
+    ]
+  },
+  "v13TierAConfirmation": {
+    "a1FreezeScriptUsesArchivedRev1": true,
+    "a1StateParentGateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
+    "a1StateParentGateRevision": 1,
+    "a2NaScriptFixedRelativePaths": true,
+    "a3Rev2ScriptUsesArchivedRev1AndExitsNonZero": true
+  }
+}

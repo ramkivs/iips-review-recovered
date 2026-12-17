@@ -18,7 +18,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildAcceptanceEvidence, buildPinManifestCurrentV12, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
+import { buildAcceptanceEvidence, buildPinManifestCurrentV13, SCORE_INSTRUMENT, stableStringify } from './lib/w11dcEvidence';
 import {
   buildVerificationGate,
   buildVerificationRecordTemplate,
@@ -120,7 +120,7 @@ check(
 /* 3. The gate rests on the live evidence -------------------------------------- */
 check('acceptance basis digest is current', gate.basis.acceptance.digest === acceptance.digest, gate.basis.acceptance.digest);
 check('acceptance basis reports 33 / 33 / 0 / 0', gate.basis.acceptance.criteria === 33 && gate.basis.acceptance.pass === 33 && gate.basis.acceptance.open === 0 && gate.basis.acceptance.fail === 0);
-const manifest = buildPinManifestCurrentV12();  // PR #699: live basis is Revision 10
+const manifest = buildPinManifestCurrentV13();
 check('manifest basis digest is current', gate.basis.manifest.digest === manifest.digest, gate.basis.manifest.digest);
 check('ratification basis is the single instrument', gate.basis.ratification.instrument === SCORE_INSTRUMENT && gate.basis.ratification.laddersMatchEmitted === true);
 
@@ -326,13 +326,13 @@ check('the tracker carries §16.446', /^## 16\.446 /m.test(tracker));
 /* The gate digest is cited by the LIVE entry, not only by the entry that first published the gate.
  * W11-EQ moved the digest and re-pointed this check at §16.474; PA-W11-VER-02 moves it again and points
  * at §16.531. Reading the live section means a reissue that forgets the tracker fails here. */
-const liveEntry = tracker.slice(tracker.indexOf('## 16.531 '));
+const liveEntry = tracker.slice(tracker.indexOf('## 16.536 '));
 check('the live tracker entry names the gate', liveEntry.includes(GATE_ID));
 check('the live tracker entry cites the gate digest', liveEntry.includes(gate.digest));
 check('the live tracker entry records the not-entered outcome', /NOT ENTERED/.test(liveEntry));
 check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('Next free line:'))));
-check('the tracker next free line advanced past §16.531', /Next free line: §16\.(53[2-9]|5[4-9]\d|[6-9]\d\d)\d?\./.test(tracker));
-check('the tracker §16.446 and §16.530 are preserved', /^## 16\.446 /m.test(tracker) && /^## 16\.530 /m.test(tracker));
+check('the tracker next free line advanced past §16.536', /Next free line: §16\.(53[7-9]|5[4-9]\d|[6-9]\d\d)\d?\./.test(tracker));
+check('the tracker §16.446, §16.530 and §16.531 are preserved', /^## 16\.446 /m.test(tracker) && /^## 16\.530 /m.test(tracker) && /^## 16\.531 /m.test(tracker));
 
 /* ----------------------------------------------------------------------------- */
 const total = passes.length + failures.length;

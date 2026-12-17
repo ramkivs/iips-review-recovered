@@ -1171,7 +1171,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
   {
     path: 'iips-platform/src/integration/EngineRegistry.ts',
     referenceBlob: 'd3202055a78791d7907f3950cbb423fc404990cf',
-    approvedBlob: '469576677a4a9ecf514f7f24ad6ee4dea9718734',
+    // PA-W11-VER-01 Rev 4 / Manifest Rev 13 (SM-02): hospitality v3 metadata aligned to 3.1.0, Rev 13, ENTERED/NOT VERIFIED (was 469576677a4a9ecf514f7f24ad6ee4dea9718734).
+    approvedBlob: '8bdf67b712834f3c17c203546d68d3447ca8fff1',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
