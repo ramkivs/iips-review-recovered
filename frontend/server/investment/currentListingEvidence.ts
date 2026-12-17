@@ -1,6 +1,7 @@
 /**
- * NSE series transition — the evidence-backed current-listing input, and the fail-closed
- * request-identity decision it drives (IRR engineering handoff: NSE series transition).
+ * NSE series transition — the evidence-backed current-listing input, the fail-closed
+ * request-identity decision it drives, and the dispatch-time enforcement that keeps the
+ * decision true for the whole read (IRR engineering handoff; hardened per PR #848 review).
  *
  * WHY THIS EXISTS
  *   The P04 identity export treats NSE universe records as EQ by construction and withholds
@@ -10,63 +11,109 @@
  *   ISIN's current NSE listing moves (for example EQ → BE), neither existing input can speak
  *   for it — and a stored `ISIN:<isin>:EQ` identity then requests an instrument the provider
  *   no longer answers with (`INSTRUMENT_NOT_IN_RESPONSE`). This module is the missing input:
- *   an owner-filed, evidence-backed statement of the current listing, and the rule that turns
- *   it into the EXACT identity the quote request carries.
+ *   an owner-filed, evidence-backed statement of the current listing, and the rules that turn
+ *   it into the EXACT identity the quote request carries — or withhold the request entirely.
  *
  * FILE (owner-local data domain; never committed, never echoed to a screen):
  *   <dataRoot>/investment/identity/current-listing-evidence.json
  *   dataRoot precedence: explicit > IIPS_DATA_DIR > <cwd>/.iips-data — the same convention
  *   as the identity directory and the limits policy. The file name is fixed.
  *
- * OUTCOMES — three, never a fourth:
- *   ABSENT     no file → no transition. Every stored identity is requested exactly as
- *              before; an optional input must not change reads that never mention it.
+ * EVIDENCE CONTRACT (owner-local and auditable)
+ *   Every claim carries, in addition to the (ISIN, exchange, series, effective window):
+ *     - `evidenceRef`   — the owner's reference to the RETAINED authoritative exchange
+ *                         material the claim is read from (kept private; never leaves the
+ *                         file, never appears in a response, issue or export), and
+ *     - `evidenceDigest`— the sha256 of that retained material, so the owner can tie the
+ *                         claim to the exact bytes they retained and re-check it.
+ *   `retrievedAt`/`validUntil` bound the filing's freshness; the response discloses the
+ *   sha256 of the FILE bytes (`digest`) so a decision is bound to a specific version of
+ *   the control. The Dhan master, a P7 row or a declared series alone is NEVER exchange
+ *   confirmation and is never a substitute for the retained material. To update: retrieve
+ *   fresh exchange material, retain it, recompute the digest, rewrite the claim and its
+ *   window, and re-file before `validUntil` lapses.
+ *
+ * OUTCOMES — four, and they are not interchangeable:
+ *   ABSENT     no file → the optional feature has never been configured: no transition, no
+ *              withholding, every stored identity requested exactly as before.
  *   USABLE     the file parses, is in force at `asOf`, and every entry is structurally
- *              valid → per-holding decisions may transition.
- *   UNUSABLE   a file exists and is malformed, empty, future-retrieved, stale (asOf past
- *              `validUntil`) or otherwise defective → fail closed: NO transition comes out
- *              of it. The read continues, the stored identity is never replaced by a
- *              guess, and the defect is reported to the caller only — never displayed.
+ *              valid → per-holding decisions may transition or withhold.
+ *   STALE      the file parses but `asOf` is past `validUntil`: the entries are still known,
+ *              so every IDENTITY THE FILE COVERES is WITHHELD (the old side must not be
+ *              dispatched again behind an expired control); identities the file never
+ *              spoke for continue unchanged.
+ *   UNUSABLE   a structural defect (malformed, empty, unreadable, bad entry) makes the
+ *              covered scope unidentifiable → EXPLICIT POLICY: every identity with a
+ *              resolved segment is WITHHELD for this read. A defective control never
+ *              degrades into no control. The read still serves; rows stay visible and
+ *              unvalued with a safe reason in the response's `evidence` disclosure.
  *
  * SELECTION RULE (`selectQuoteSecurityId`) — a transition fires ONLY on affirmative,
- * in-force evidence for the holding's own identity:
- *   - The stored D114 identity (`ISIN:<12 alnum>:<series>`) and the resolved segment are
- *     parsed exactly; nothing is defaulted. Evidence is consulted for the holding's own
- *     (ISIN, exchange) only — never by symbol, never across venues, never by same-ISIN
- *     alias, never by series inference.
- *   - Entries whose effective window covers the UTC calendar date of `asOf` are "in
- *     force". Zero in force → unchanged. Two or more DISTINCT series in force → ambiguous
- *     → unchanged: every side of a conflict is withheld and no side is chosen.
- *   - Exactly one series in force: equal to the stored series → unchanged; different →
- *     TRANSITIONED, and the request carries `ISIN:<isin>:<evidence series>` verbatim.
+ * in-force evidence for the holding's own (ISIN, exchange); a WITHHOLD fires whenever the
+ * file governs that identity but cannot attest a single current series:
+ *   - Zero entries for the identity → unchanged (`governed: false`, no constraint).
+ *   - No window in force at the read date → WITHHELD `NO_ENTRY_IN_FORCE`.
+ *   - Two or more distinct series in force → WITHHELD `AMBIGUOUS_CURRENT_ENTRIES`
+ *     (every side of a conflict is withheld; no side is chosen).
+ *   - Exactly one series in force: equal to the stored series → unchanged (governed);
+ *     different → TRANSITIONED to `ISIN:<isin>:<evidence series>` (governed).
  *   - The transition changes only the REQUEST identity. The stored holding, its stored
  *     facts, its identity fields and every old observation remain exactly what the
  *     revision holds: nothing is rewritten, substituted or silently modified, and no
  *     venue is ever swapped for another.
+ *   - Effective windows are exchange-local calendar dates: NSE and BSE both publish in
+ *     Asia/Kolkata (UTC+05:30, no DST), so the read instant is converted to that date
+ *     before any window is compared.
+ *
+ * DISPATCH-TIME ENFORCEMENT (`withEvidenceDispatchPolicy`)
+ *   The route decides once per read, but dispatches are sequential and can outlive the
+ *   instant the decision was made. The wrapper re-checks EVERY quote request against the
+ *   same evidence snapshot with a fresh clock before anything reaches the boundary:
+ *   - file expired mid-read → refused `EVIDENCE_EXPIRED`;
+ *   - the exchange-local date flipped (window opened/closed) → the selection is re-run
+ *     with the new date and any difference refuses `EVIDENCE_CHANGED` (or the fresh
+ *     withheld reason);
+ *   - a build-time WITHHOLD → refused with its reason;
+ *   - ABSENT and identities the file does not govern are never constrained.
+ *   A refusal returns a synthetic `notAttempted` failure with a fixed plain phrase, is
+ *   recorded in diagnostics like any other non-dispatch, and costs nothing: no boundary
+ *   call, no freshness read, no valuation.
  *
  * SCOPE: valuation quote requests only. This module is imported by the valuation route;
  * company-assessment (W-33) and every other surface are untouched by construction.
  */
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { isValidIsin, isListingSeriesForExchange } from '../../../iips-platform/src/investment/contracts/ids';
 import { D114_SECURITY_ID_PATTERN } from '../market-data/dhanCanonicalIdentity';
+import { identityKeyOf, type ValuationReaders } from './portfolioValuationReaders';
 
 export const CURRENT_LISTING_EVIDENCE_SCHEMA = 'iips.investment.current-listing-evidence/v1' as const;
 export const CURRENT_LISTING_EVIDENCE_DATA_DIR_ENV = 'IIPS_DATA_DIR' as const;
 export const CURRENT_LISTING_EVIDENCE_SUBDIR = Object.freeze(['investment', 'identity'] as const);
 export const CURRENT_LISTING_EVIDENCE_FILE_NAME = 'current-listing-evidence.json' as const;
 
-/** One evidence-backed current-listing claim. Dates are calendar dates (UTC), never instants. */
+/** NSE and BSE both publish listing dates in Asia/Kolkata (UTC+05:30, no DST). */
+const EXCHANGE_LOCAL_OFFSET_MS = 5.5 * 60 * 60 * 1000;
+const EVIDENCE_DIGEST_PATTERN = /^[0-9a-f]{64}$/i;
+const MAX_EVIDENCE_REF_LENGTH = 240;
+const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
+
+/** One evidence-backed current-listing claim, bound to the retained exchange material. */
 export interface CurrentListingEvidenceEntry {
   readonly isin: string;
   readonly exchange: 'NSE' | 'BSE';
   readonly series: string;
-  /** First calendar date (YYYY-MM-DD, UTC) the listing is in force. Required. */
+  /** First exchange-local calendar date (YYYY-MM-DD) the listing is in force. Required. */
   readonly effectiveFrom: string;
-  /** Last calendar date in force, or null for an open-ended claim. */
+  /** Last exchange-local calendar date in force, or null for an open-ended claim. */
   readonly effectiveTo: string | null;
+  /** Owner reference to the retained authoritative material. Private to the file. */
+  readonly evidenceRef: string;
+  /** sha256 of that retained material (64 hex chars, lowercase). */
+  readonly evidenceDigest: string;
 }
 
 export type CurrentListingEvidenceIssueCode =
@@ -92,6 +139,8 @@ export type CurrentListingEvidenceIssueCode =
   | 'ENTRY_EFFECTIVE_FROM_INVALID'
   | 'ENTRY_EFFECTIVE_TO_INVALID'
   | 'ENTRY_WINDOW_INVERTED'
+  | 'ENTRY_EVIDENCE_REF_INVALID'
+  | 'ENTRY_EVIDENCE_DIGEST_INVALID'
   | 'DUPLICATE_ENTRY';
 
 export interface CurrentListingEvidenceIssue {
@@ -102,36 +151,44 @@ export interface CurrentListingEvidenceIssue {
   readonly detail: string;
 }
 
+interface EvidenceFileFields {
+  readonly path: string;
+  /** sha256 of the file bytes — binds any decision to one version of the control. */
+  readonly digest: string;
+  readonly retrievedAt: string;
+  readonly validUntil: string;
+  readonly asOfDate: string;
+}
+
 export type CurrentListingEvidenceLoad =
   | { readonly state: 'ABSENT'; readonly path: string }
-  | { readonly state: 'UNUSABLE'; readonly path: string; readonly issues: readonly CurrentListingEvidenceIssue[] }
-  | {
-      readonly state: 'USABLE';
-      readonly path: string;
-      readonly retrievedAt: string;
-      readonly validUntil: string;
-      /** The UTC calendar date of `asOf` that effectiveness is decided against. */
-      readonly asOfDate: string;
+  | ({ readonly state: 'USABLE'; readonly entries: readonly CurrentListingEvidenceEntry[] } & EvidenceFileFields)
+  | ({
+      readonly state: 'STALE';
       readonly entries: readonly CurrentListingEvidenceEntry[];
+      readonly issues: readonly CurrentListingEvidenceIssue[];
+    } & EvidenceFileFields)
+  | {
+      readonly state: 'UNUSABLE';
+      readonly path: string;
+      readonly digest: string | null;
+      readonly issues: readonly CurrentListingEvidenceIssue[];
     };
 
 export type QuoteSecurityIdUnchangedReason =
   | 'EVIDENCE_ABSENT'
-  | 'EVIDENCE_UNUSABLE'
-  | 'SEGMENT_UNRESOLVED'
-  | 'STORED_IDENTITY_UNPARSEABLE'
   | 'NO_EVIDENCE_ENTRY'
-  | 'NO_ENTRY_IN_FORCE'
+  | 'CURRENT_SERIES_MATCHES_STORED'
+  | 'SEGMENT_UNRESOLVED'
+  | 'STORED_IDENTITY_UNPARSEABLE';
+
+export type QuoteSecurityIdWithheldReason =
+  | 'EVIDENCE_UNUSABLE'
+  | 'EVIDENCE_STALE'
   | 'AMBIGUOUS_CURRENT_ENTRIES'
-  | 'CURRENT_SERIES_MATCHES_STORED';
+  | 'NO_ENTRY_IN_FORCE';
 
 export type QuoteSecurityIdDecision =
-  | {
-      readonly kind: 'UNCHANGED';
-      readonly reason: QuoteSecurityIdUnchangedReason;
-      /** The stored D114 identity verbatim (string | null exactly as supplied). */
-      readonly securityId: string | null;
-    }
   | {
       readonly kind: 'TRANSITIONED';
       readonly reason: 'CURRENT_SERIES_DIFFERS';
@@ -139,6 +196,22 @@ export type QuoteSecurityIdDecision =
       readonly securityId: string;
       readonly storedSeries: string;
       readonly currentSeries: string;
+      /** True when the evidence file governs this (ISIN, exchange) — dispatch is constrained. */
+      readonly governed: true;
+    }
+  | {
+      readonly kind: 'UNCHANGED';
+      readonly reason: QuoteSecurityIdUnchangedReason;
+      /** The stored D114 identity verbatim (string | null exactly as supplied). */
+      readonly securityId: string | null;
+      readonly governed: boolean;
+    }
+  | {
+      readonly kind: 'WITHHELD';
+      readonly reason: QuoteSecurityIdWithheldReason;
+      /** The stored identity, for display only — no request carries it. */
+      readonly securityId: string | null;
+      readonly governed: true;
     };
 
 export interface LoadCurrentListingEvidenceOptions {
@@ -182,26 +255,26 @@ function instantMs(value: unknown): number | null {
   return Number.isFinite(ms) ? ms : null;
 }
 
-function calendarDateOf(instantMsValue: number): string {
-  return new Date(instantMsValue).toISOString().slice(0, 10);
+/** The exchange-local (Asia/Kolkata) calendar date of an instant — NSE and BSE listing dates. */
+export function exchangeLocalDate(ms: number): string {
+  return new Date(ms + EXCHANGE_LOCAL_OFFSET_MS).toISOString().slice(0, 10);
 }
 
 function validCalendarDate(value: string): boolean {
   if (!ISO_CALENDAR_DATE_PATTERN.test(value)) return false;
   const ms = Date.parse(`${value}T00:00:00.000Z`);
-  return Number.isFinite(ms) && calendarDateOf(ms) === value;
+  return Number.isFinite(ms) && new Date(ms).toISOString().slice(0, 10) === value;
 }
 
 /**
  * Load the evidence-backed current-listing input from its documented path.
  *
- * ABSENT and USABLE are returned; every defect in an existing file yields UNUSABLE with
- * the defect's codes. The defaults are never substituted for a defective file: a bad
- * evidence document must not become a different identity decision.
+ * ABSENT, USABLE and STALE are returned with the entries they know; every structural
+ * defect in an existing file yields UNUSABLE with the defect's codes. The defaults are
+ * never substituted for a defective file: a bad evidence document must not become a
+ * different identity decision.
  */
-export function loadCurrentListingEvidence(
-  options: LoadCurrentListingEvidenceOptions,
-): CurrentListingEvidenceLoad {
+export function loadCurrentListingEvidence(options: LoadCurrentListingEvidenceOptions): CurrentListingEvidenceLoad {
   const path = resolveCurrentListingEvidencePath(options.dataRoot, options.env ?? process.env);
 
   const asOfMs = instantMs(options.asOf);
@@ -209,6 +282,7 @@ export function loadCurrentListingEvidence(
     return Object.freeze({
       state: 'UNUSABLE' as const,
       path,
+      digest: null,
       issues: Object.freeze([issue('AS_OF_INVALID', 'FILE', 'asOf is not a parseable ISO 8601 instant.')]),
     });
   }
@@ -217,63 +291,71 @@ export function loadCurrentListingEvidence(
     return Object.freeze({ state: 'ABSENT' as const, path });
   }
 
-  const fatal: CurrentListingEvidenceIssue[] = [];
-  const fail = (code: CurrentListingEvidenceIssueCode, subject: string, detail: string): CurrentListingEvidenceLoad => {
-    fatal.push(issue(code, subject, detail));
-    return Object.freeze({ state: 'UNUSABLE' as const, path, issues: Object.freeze([...fatal]) });
-  };
-
   let text: string;
   try {
     if (!statSync(path).isFile()) {
-      return fail('NOT_A_FILE', 'FILE', 'the evidence path exists but is not a regular file.');
+      return Object.freeze({
+        state: 'UNUSABLE' as const,
+        path,
+        digest: null,
+        issues: Object.freeze([issue('NOT_A_FILE', 'FILE', 'the evidence path exists but is not a regular file.')]),
+      });
     }
     text = readFileSync(path, 'utf8');
   } catch {
-    return fail('UNREADABLE', 'FILE', 'the evidence file could not be read.');
+    return Object.freeze({
+      state: 'UNUSABLE' as const,
+      path,
+      digest: null,
+      issues: Object.freeze([issue('UNREADABLE', 'FILE', 'the evidence file could not be read.')]),
+    });
   }
+
+  const digest = createHash('sha256').update(text).digest('hex');
+  const unusable = (first: CurrentListingEvidenceIssue): CurrentListingEvidenceLoad =>
+    Object.freeze({ state: 'UNUSABLE' as const, path, digest, issues: Object.freeze([first]) });
+
   if (text.trim().length === 0) {
-    return fail('EMPTY', 'FILE', 'the evidence file is empty; an empty document is not evidence.');
+    return unusable(issue('EMPTY', 'FILE', 'the evidence file is empty; an empty document is not evidence.'));
   }
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(text);
   } catch {
-    return fail('NOT_JSON', 'FILE', 'the evidence file is not valid JSON.');
+    return unusable(issue('NOT_JSON', 'FILE', 'the evidence file is not valid JSON.'));
   }
   if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
-    return fail('NOT_AN_OBJECT', 'FILE', 'the evidence file must be a JSON object.');
+    return unusable(issue('NOT_AN_OBJECT', 'FILE', 'the evidence file must be a JSON object.'));
   }
   const doc = parsed as Record<string, unknown>;
 
   if (doc.schema !== CURRENT_LISTING_EVIDENCE_SCHEMA) {
-    return fail('SCHEMA_UNSUPPORTED', 'FILE', `schema must be ${CURRENT_LISTING_EVIDENCE_SCHEMA}.`);
+    return unusable(issue('SCHEMA_UNSUPPORTED', 'FILE', `schema must be ${CURRENT_LISTING_EVIDENCE_SCHEMA}.`));
   }
 
   const retrievedAtMs = instantMs(doc.retrievedAt);
   if (retrievedAtMs === null) {
     const code = doc.retrievedAt === undefined ? 'RETRIEVED_AT_MISSING' : 'RETRIEVED_AT_INVALID';
-    return fail(code, 'FILE', 'retrievedAt is required and must be a parseable ISO 8601 instant.');
+    return unusable(issue(code, 'FILE', 'retrievedAt is required and must be a parseable ISO 8601 instant.'));
   }
   if (retrievedAtMs > asOfMs) {
-    return fail('RETRIEVED_AT_IN_FUTURE', 'FILE', 'retrievedAt is later than the read instant; the retrieval cannot be attested.');
+    return unusable(
+      issue('RETRIEVED_AT_IN_FUTURE', 'FILE', 'retrievedAt is later than the read instant; the retrieval cannot be attested.'),
+    );
   }
 
   const validUntilMs = instantMs(doc.validUntil);
   if (validUntilMs === null) {
     const code = doc.validUntil === undefined ? 'VALID_UNTIL_MISSING' : 'VALID_UNTIL_INVALID';
-    return fail(code, 'FILE', 'validUntil is required and must be a parseable ISO 8601 instant.');
+    return unusable(issue(code, 'FILE', 'validUntil is required and must be a parseable ISO 8601 instant.'));
   }
   if (validUntilMs <= retrievedAtMs) {
-    return fail('VALID_WINDOW_INVERTED', 'FILE', 'validUntil must be later than retrievedAt.');
-  }
-  if (asOfMs > validUntilMs) {
-    return fail('EVIDENCE_STALE', 'FILE', 'the read instant is past validUntil; the evidence is no longer attested as current.');
+    return unusable(issue('VALID_WINDOW_INVERTED', 'FILE', 'validUntil must be later than retrievedAt.'));
   }
 
   if (!Array.isArray(doc.entries)) {
-    return fail('ENTRIES_INVALID', 'FILE', 'entries must be an array.');
+    return unusable(issue('ENTRIES_INVALID', 'FILE', 'entries must be an array.'));
   }
 
   const entries: CurrentListingEvidenceEntry[] = [];
@@ -282,25 +364,25 @@ export function loadCurrentListingEvidence(
     const subject = `entry:${index}`;
     const raw = doc.entries[index];
     if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
-      return fail('ENTRY_INVALID', subject, 'each entry must be a JSON object.');
+      return unusable(issue('ENTRY_INVALID', subject, 'each entry must be a JSON object.'));
     }
     const entry = raw as Record<string, unknown>;
 
     const isin = entry.isin;
     if (typeof isin !== 'string' || !isValidIsin(isin)) {
-      return fail('ENTRY_ISIN_INVALID', subject, 'isin must be a valid 12-character Indian ISIN.');
+      return unusable(issue('ENTRY_ISIN_INVALID', subject, 'isin must be a valid 12-character Indian ISIN.'));
     }
     const exchange = entry.exchange;
     if (typeof exchange !== 'string' || !(ISO_EXCHANGE_VALUES as readonly string[]).includes(exchange)) {
-      return fail('ENTRY_EXCHANGE_INVALID', subject, 'exchange must be NSE or BSE.');
+      return unusable(issue('ENTRY_EXCHANGE_INVALID', subject, 'exchange must be NSE or BSE.'));
     }
     const series = entry.series;
     if (typeof series !== 'string' || !isListingSeriesForExchange(exchange, series)) {
-      return fail('ENTRY_SERIES_INVALID', subject, 'series is not a listing series published for this exchange.');
+      return unusable(issue('ENTRY_SERIES_INVALID', subject, 'series is not a listing series published for this exchange.'));
     }
     const effectiveFrom = entry.effectiveFrom;
     if (typeof effectiveFrom !== 'string' || !validCalendarDate(effectiveFrom)) {
-      return fail('ENTRY_EFFECTIVE_FROM_INVALID', subject, 'effectiveFrom must be a valid YYYY-MM-DD calendar date.');
+      return unusable(issue('ENTRY_EFFECTIVE_FROM_INVALID', subject, 'effectiveFrom must be a valid YYYY-MM-DD calendar date.'));
     }
     const effectiveToRaw = entry.effectiveTo;
     let effectiveTo: string | null;
@@ -309,29 +391,68 @@ export function loadCurrentListingEvidence(
     } else if (typeof effectiveToRaw === 'string' && validCalendarDate(effectiveToRaw)) {
       effectiveTo = effectiveToRaw;
     } else {
-      return fail('ENTRY_EFFECTIVE_TO_INVALID', subject, 'effectiveTo must be a YYYY-MM-DD calendar date or null.');
+      return unusable(issue('ENTRY_EFFECTIVE_TO_INVALID', subject, 'effectiveTo must be a YYYY-MM-DD calendar date or null.'));
     }
     if (effectiveTo !== null && effectiveTo < effectiveFrom) {
-      return fail('ENTRY_WINDOW_INVERTED', subject, 'effectiveTo must not be earlier than effectiveFrom.');
+      return unusable(issue('ENTRY_WINDOW_INVERTED', subject, 'effectiveTo must not be earlier than effectiveFrom.'));
+    }
+
+    const evidenceRef = entry.evidenceRef;
+    if (
+      typeof evidenceRef !== 'string' ||
+      evidenceRef.trim().length === 0 ||
+      evidenceRef.length > MAX_EVIDENCE_REF_LENGTH ||
+      CONTROL_CHARACTERS.test(evidenceRef)
+    ) {
+      return unusable(
+        issue('ENTRY_EVIDENCE_REF_INVALID', subject, 'evidenceRef must be a non-empty reference of at most 240 characters without control characters.'),
+      );
+    }
+    const evidenceDigest = entry.evidenceDigest;
+    if (typeof evidenceDigest !== 'string' || !EVIDENCE_DIGEST_PATTERN.test(evidenceDigest)) {
+      return unusable(issue('ENTRY_EVIDENCE_DIGEST_INVALID', subject, 'evidenceDigest must be the 64-character sha256 hex digest of the retained material.'));
     }
 
     const fingerprint = `${isin}|${exchange}|${series}|${effectiveFrom}|${effectiveTo ?? ''}`;
     if (seen.has(fingerprint)) {
-      return fail('DUPLICATE_ENTRY', subject, 'an identical entry already exists; duplicates are a file defect, not two claims.');
+      return unusable(issue('DUPLICATE_ENTRY', subject, 'an identical entry already exists; duplicates are a file defect, not two claims.'));
     }
     seen.add(fingerprint);
 
-    entries.push(Object.freeze({ isin: isin.toUpperCase(), exchange: exchange as 'NSE' | 'BSE', series, effectiveFrom, effectiveTo }));
+    entries.push(
+      Object.freeze({
+        isin: isin.toUpperCase(),
+        exchange: exchange as 'NSE' | 'BSE',
+        series,
+        effectiveFrom,
+        effectiveTo,
+        evidenceRef,
+        evidenceDigest: evidenceDigest.toLowerCase(),
+      }),
+    );
   }
 
-  return Object.freeze({
-    state: 'USABLE' as const,
+  const fileFields = Object.freeze({
     path,
+    digest,
     retrievedAt: typeof doc.retrievedAt === 'string' ? doc.retrievedAt : '',
     validUntil: typeof doc.validUntil === 'string' ? doc.validUntil : '',
-    asOfDate: calendarDateOf(asOfMs),
-    entries: Object.freeze(entries),
+    asOfDate: exchangeLocalDate(asOfMs),
   });
+
+  if (asOfMs > validUntilMs) {
+    // STALE, but the entries are known: every identity this file covers is withheld.
+    return Object.freeze({
+      state: 'STALE' as const,
+      ...fileFields,
+      entries: Object.freeze(entries),
+      issues: Object.freeze([
+        issue('EVIDENCE_STALE', 'FILE', 'the read instant is past validUntil; the evidence is no longer attested as current.'),
+      ]),
+    });
+  }
+
+  return Object.freeze({ state: 'USABLE' as const, ...fileFields, entries: Object.freeze(entries) });
 }
 
 export interface SelectQuoteSecurityIdParams {
@@ -342,53 +463,73 @@ export interface SelectQuoteSecurityIdParams {
   readonly evidence: CurrentListingEvidenceLoad;
 }
 
-function unchanged(reason: QuoteSecurityIdUnchangedReason, securityId: string | null): QuoteSecurityIdDecision {
-  return Object.freeze({ kind: 'UNCHANGED' as const, reason, securityId });
+function unchanged(reason: QuoteSecurityIdUnchangedReason, securityId: string | null, governed: boolean): QuoteSecurityIdDecision {
+  return Object.freeze({ kind: 'UNCHANGED' as const, reason, securityId, governed });
 }
 
 /**
- * Decide the exact D114 identity the quote request carries for one holding.
+ * The canonical D114 identity the engine will dispatch for a stored value (ISIN uppercased,
+ * series verbatim), or null when the value cannot parse. The dispatch records are keyed on
+ * this so a guard lookup can never miss a stored id whose case differs from the engine's
+ * validated form.
+ */
+export function canonicalQuoteSecurityId(storedSecurityId: string | null): string | null {
+  if (typeof storedSecurityId !== 'string') return null;
+  const match = D114_SECURITY_ID_PATTERN.exec(storedSecurityId);
+  if (match === null) return null;
+  return `ISIN:${match[1]!.toUpperCase()}:${match[2]!}`;
+}
+
+function withheld(reason: QuoteSecurityIdWithheldReason, securityId: string | null): QuoteSecurityIdDecision {
+  return Object.freeze({ kind: 'WITHHELD' as const, reason, securityId, governed: true as const });
+}
+
+/**
+ * Decide what the quote request for one holding may carry.
  *
- * A transition fires only when the evidence is USABLE and names exactly one in-force
- * series for this holding's own (ISIN, exchange) that differs from the stored series.
- * Every other state — absent, unusable, unresolved segment, unparseable stored identity,
- * no entry, nothing in force, ambiguity — returns the stored identity untouched.
+ * TRANSITIONED → the evidence series, verbatim. WITHHELD → nothing may be dispatched for
+ * a governed identity that cannot attest a single current series. UNCHANGED → the stored
+ * identity, constrained by dispatch-time enforcement only when `governed` is true.
  */
 export function selectQuoteSecurityId(params: SelectQuoteSecurityIdParams): QuoteSecurityIdDecision {
   const stored = typeof params.storedSecurityId === 'string' ? params.storedSecurityId : null;
-
-  if (params.evidence.state === 'ABSENT') return unchanged('EVIDENCE_ABSENT', stored);
-  if (params.evidence.state === 'UNUSABLE') return unchanged('EVIDENCE_UNUSABLE', stored);
-
-  // Bound after the narrowing so the USABLE shape survives inside the closures below
-  // (a property path would revert to the full union inside a callback).
   const evidence = params.evidence;
 
+  if (evidence.state === 'ABSENT') return unchanged('EVIDENCE_ABSENT', stored, false);
+
   const segment = params.exchangeSegment;
-  if (segment !== 'NSE_EQ' && segment !== 'BSE_EQ') return unchanged('SEGMENT_UNRESOLVED', stored);
-  if (stored === null) return unchanged('STORED_IDENTITY_UNPARSEABLE', stored);
+  if (segment !== 'NSE_EQ' && segment !== 'BSE_EQ') return unchanged('SEGMENT_UNRESOLVED', stored, false);
+  if (stored === null) return unchanged('STORED_IDENTITY_UNPARSEABLE', stored, false);
 
   const match = D114_SECURITY_ID_PATTERN.exec(stored);
-  if (match === null) return unchanged('STORED_IDENTITY_UNPARSEABLE', stored);
+  if (match === null) return unchanged('STORED_IDENTITY_UNPARSEABLE', stored, false);
   const storedIsin = match[1]!.toUpperCase();
   const storedSeries = match[2]!;
   const exchange = segment === 'NSE_EQ' ? 'NSE' : 'BSE';
 
-  const forHolding = evidence.entries.filter(
-    (entry) => entry.isin === storedIsin && entry.exchange === exchange,
-  );
-  if (forHolding.length === 0) return unchanged('NO_EVIDENCE_ENTRY', stored);
+  if (evidence.state === 'UNUSABLE') {
+    // Structural defect: the covered scope is unidentifiable, so the explicit policy is
+    // to withhold every otherwise-dispatchable identity rather than degrade to no control.
+    return withheld('EVIDENCE_UNUSABLE', stored);
+  }
 
+  const forHolding = evidence.entries.filter((entry) => entry.isin === storedIsin && entry.exchange === exchange);
+  if (forHolding.length === 0) return unchanged('NO_EVIDENCE_ENTRY', stored, false);
+  if (evidence.state === 'STALE') return withheld('EVIDENCE_STALE', stored);
+
+  // USABLE and governed from here on: bound before the closures below (a property path
+  // would revert to the full union inside a callback).
+  const asOfDate = evidence.asOfDate;
   const inForce = forHolding.filter(
-    (entry) => entry.effectiveFrom <= evidence.asOfDate && (entry.effectiveTo === null || evidence.asOfDate <= entry.effectiveTo),
+    (entry) => entry.effectiveFrom <= asOfDate && (entry.effectiveTo === null || asOfDate <= entry.effectiveTo),
   );
-  if (inForce.length === 0) return unchanged('NO_ENTRY_IN_FORCE', stored);
+  if (inForce.length === 0) return withheld('NO_ENTRY_IN_FORCE', stored);
 
   const distinctSeries = [...new Set(inForce.map((entry) => entry.series))];
-  if (distinctSeries.length > 1) return unchanged('AMBIGUOUS_CURRENT_ENTRIES', stored);
+  if (distinctSeries.length > 1) return withheld('AMBIGUOUS_CURRENT_ENTRIES', stored);
 
   const currentSeries = distinctSeries[0]!;
-  if (currentSeries === storedSeries) return unchanged('CURRENT_SERIES_MATCHES_STORED', stored);
+  if (currentSeries === storedSeries) return unchanged('CURRENT_SERIES_MATCHES_STORED', stored, true);
 
   return Object.freeze({
     kind: 'TRANSITIONED' as const,
@@ -396,5 +537,225 @@ export function selectQuoteSecurityId(params: SelectQuoteSecurityIdParams): Quot
     securityId: `ISIN:${storedIsin}:${currentSeries}`,
     storedSeries,
     currentSeries,
+    governed: true as const,
   });
+}
+
+/* ------------------------------------------------------------------ dispatch-time enforcement */
+
+/** Everything the guard needs to re-decide one identity at dispatch time. */
+export interface EvidenceDispatchRecord {
+  readonly decision: QuoteSecurityIdDecision;
+  readonly evidence: CurrentListingEvidenceLoad;
+  readonly storedSecurityId: string | null;
+  readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
+  /** The row ordinal this identity belongs to, so a dispatch refusal can be disclosed. */
+  readonly ordinal: number;
+}
+
+export type EvidenceRefusalCode =
+  | 'EVIDENCE_UNUSABLE'
+  | 'EVIDENCE_STALE'
+  | 'EVIDENCE_AMBIGUOUS'
+  | 'EVIDENCE_NOT_IN_FORCE'
+  | 'EVIDENCE_EXPIRED'
+  | 'EVIDENCE_CHANGED';
+
+/** Fixed plain phrases — the only text a refusal ever carries. */
+export const EVIDENCE_REFUSAL_TEXT: Readonly<Record<EvidenceRefusalCode, string>> = Object.freeze(
+  Object.assign(Object.create(null), {
+    EVIDENCE_UNUSABLE: 'The current-listing evidence is defective; the identity was withheld rather than guessed.',
+    EVIDENCE_STALE: 'The current-listing evidence is past its attested validity; the identity was withheld.',
+    EVIDENCE_AMBIGUOUS: 'Conflicting current-listing evidence covers this identity; both sides were withheld.',
+    EVIDENCE_NOT_IN_FORCE: 'The current-listing evidence has no claim in force for this identity; the request was withheld.',
+    EVIDENCE_EXPIRED: 'The current-listing evidence expired during this read; the request was withheld.',
+    EVIDENCE_CHANGED: 'The current-listing decision changed during this read; the request was withheld.',
+  }) as Record<EvidenceRefusalCode, string>,
+);
+
+function refusalCodeFor(reason: QuoteSecurityIdWithheldReason): EvidenceRefusalCode {
+  switch (reason) {
+    case 'EVIDENCE_UNUSABLE':
+      return 'EVIDENCE_UNUSABLE';
+    case 'EVIDENCE_STALE':
+      return 'EVIDENCE_STALE';
+    case 'AMBIGUOUS_CURRENT_ENTRIES':
+      return 'EVIDENCE_AMBIGUOUS';
+    case 'NO_ENTRY_IN_FORCE':
+      return 'EVIDENCE_NOT_IN_FORCE';
+  }
+}
+
+/**
+ * Re-decide one identity against a fresh clock, at the moment it would be dispatched.
+ *
+ * `allow: true` means the build-time decision still holds for this instant; otherwise the
+ * refusal code names why nothing may be sent. ABSENT evidence and identities the file does
+ * not govern are never constrained (backward compatibility for an unconfigured feature).
+ */
+export function evaluateEvidenceDispatch(params: {
+  readonly record: EvidenceDispatchRecord;
+  readonly nowMs: number;
+}): { readonly allow: true } | { readonly allow: false; readonly code: EvidenceRefusalCode } {
+  const { record, nowMs } = params;
+  const evidence = record.evidence;
+
+  if (evidence.state === 'ABSENT') return { allow: true };
+  if (evidence.state === 'UNUSABLE') return { allow: false, code: 'EVIDENCE_UNUSABLE' };
+  if (record.decision.kind === 'WITHHELD') return { allow: false, code: refusalCodeFor(record.decision.reason) };
+  if (!record.decision.governed) return { allow: true };
+
+  // Governed and currently allowed: the decision must survive until this very dispatch.
+  const validUntilMs = instantMs(evidence.validUntil);
+  if (validUntilMs !== null && nowMs > validUntilMs) return { allow: false, code: 'EVIDENCE_EXPIRED' };
+
+  const freshDate = exchangeLocalDate(nowMs);
+  if (freshDate !== evidence.asOfDate) {
+    const fresh = selectQuoteSecurityId({
+      storedSecurityId: record.storedSecurityId,
+      exchangeSegment: record.exchangeSegment,
+      evidence: { ...evidence, asOfDate: freshDate },
+    });
+    if (fresh.kind === 'WITHHELD') return { allow: false, code: refusalCodeFor(fresh.reason) };
+    if (fresh.securityId !== record.decision.securityId) return { allow: false, code: 'EVIDENCE_CHANGED' };
+  }
+
+  return { allow: true };
+}
+
+/**
+ * Wrap the readers so NO quote request reaches the boundary without passing
+ * `evaluateEvidenceDispatch` at that instant. Refusals are synthetic `notAttempted`
+ * failures: no boundary call, no freshness read, recorded in diagnostics like any other
+ * deliberate non-dispatch so the read counters and the row's boundary account stay true.
+ */
+export function withEvidenceDispatchPolicy(
+  readers: ValuationReaders,
+  records: ReadonlyMap<string, EvidenceDispatchRecord>,
+  options: { readonly now?: () => Date } = {},
+): ValuationReaders {
+  const now = options.now ?? readers.readers.now ?? (() => new Date());
+  const refusals: { readonly scope: { companyId: string; securityId: string; exchangeSegment: 'NSE_EQ' | 'BSE_EQ' }; readonly code: EvidenceRefusalCode }[] = [];
+
+  const wrappedReadQuote: ValuationReaders['readers']['readQuote'] = async (scope) => {
+    const segment = scope.exchangeSegment as 'NSE_EQ' | 'BSE_EQ';
+    const record = records.get(identityKeyOf({ companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment }));
+    if (record !== undefined) {
+      const verdict = evaluateEvidenceDispatch({ record, nowMs: now().getTime() });
+      if (!verdict.allow) {
+        refusals.push({ scope: { companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment }, code: verdict.code });
+        return {
+          ok: false,
+          code: verdict.code,
+          message: EVIDENCE_REFUSAL_TEXT[verdict.code],
+          identityFailure: false,
+          dispatched: false,
+          notAttempted: true,
+        };
+      }
+    }
+    return readers.readers.readQuote(scope);
+  };
+
+  return {
+    readId: readers.readId,
+    beginRead: (id) => readers.beginRead(id),
+    entriesByIdentity: () => readers.entriesByIdentity(),
+    readers: { ...readers.readers, readQuote: wrappedReadQuote },
+    diagnostics: () => {
+      const base = readers.diagnostics();
+      if (refusals.length === 0) return base;
+      return {
+        ...base,
+        calls: [
+          ...base.calls,
+          ...refusals.map((refusal) => ({
+            ...refusal.scope,
+            quoteOutcome: 'UNAVAILABLE' as const,
+            failureCode: refusal.code as string,
+            dispatched: false,
+            notAttempted: true,
+            freshnessRead: false,
+          })),
+        ],
+        quoteDispatches: base.quoteDispatches,
+      };
+    },
+  };
+}
+
+/* ------------------------------------------------------------------ response disclosure */
+
+export interface EvidenceDisclosureIssue {
+  readonly code: string;
+  readonly subject: string;
+  readonly detail: string;
+}
+
+export interface EvidenceDisclosureRow {
+  readonly ordinal: number;
+  readonly decision: 'TRANSITIONED' | 'WITHHELD';
+  readonly reason: string;
+  readonly detail: string;
+  /** The identity the request carried (transitioned) or the stored identity that was withheld. */
+  readonly securityId: string | null;
+}
+
+/** The safe, owner-appropriate control disclosure carried by the valuation response. */
+export interface EvidenceDisclosure {
+  readonly state: 'ABSENT' | 'USABLE' | 'STALE' | 'UNUSABLE';
+  /** sha256 of the evidence file bytes; null only when ABSENT. Binds the decision to one version. */
+  readonly digest: string | null;
+  /** The read instant the decisions were made on. */
+  readonly decidedAt: string;
+  /** Codes and fixed phrases only — never a path, never file content, never a reference. */
+  readonly issues: readonly EvidenceDisclosureIssue[];
+  /** Only the rows that transitioned or were withheld; everything else is the default path. */
+  readonly rows: readonly EvidenceDisclosureRow[];
+}
+
+/** Plain-language phrases for the disclosure. Fixed text only. */
+const DISCLOSURE_REASON_TEXT: Readonly<Record<string, string>> = Object.freeze(
+  Object.assign(Object.create(null), {
+    CURRENT_SERIES_DIFFERS: 'in-force evidence names a different current series, so the request used the evidence series',
+    EVIDENCE_UNUSABLE: 'the current-listing evidence file is defective, so the identity was withheld',
+    EVIDENCE_STALE: 'the current-listing evidence is past its attested validity, so the identity was withheld',
+    AMBIGUOUS_CURRENT_ENTRIES: 'conflicting current-listing evidence covers this identity, so both sides were withheld',
+    NO_ENTRY_IN_FORCE: 'the current-listing evidence has no claim in force for this identity, so the request was withheld',
+    EVIDENCE_AMBIGUOUS: 'conflicting current-listing evidence covers this identity, so both sides were withheld',
+    EVIDENCE_NOT_IN_FORCE: 'the current-listing evidence has no claim in force for this identity, so the request was withheld',
+    EVIDENCE_EXPIRED: 'the current-listing evidence expired during this read, so the request was withheld',
+    EVIDENCE_CHANGED: 'the current-listing decision changed during this read, so the request was withheld',
+  }),
+);
+
+/**
+ * Build the response disclosure. Deliberately copies NO path and NO evidence reference:
+ * only state, file digest, decision time, issue codes and per-row decisions leave here.
+ */
+export function buildEvidenceDisclosure(params: {
+  readonly evidence: CurrentListingEvidenceLoad;
+  readonly decidedAt: string;
+  readonly rows: readonly EvidenceDisclosureRow[];
+}): EvidenceDisclosure {
+  const { evidence, decidedAt, rows } = params;
+  if (evidence.state === 'ABSENT') {
+    return Object.freeze({ state: 'ABSENT', digest: null, decidedAt, issues: Object.freeze([]), rows: Object.freeze([...rows]) });
+  }
+  const issues: EvidenceDisclosureIssue[] =
+    evidence.state === 'USABLE'
+      ? []
+      : evidence.issues.map((item) => Object.freeze({ code: item.code, subject: item.subject, detail: item.detail }));
+  return Object.freeze({
+    state: evidence.state,
+    digest: evidence.digest,
+    decidedAt,
+    issues: Object.freeze(issues),
+    rows: Object.freeze([...rows]),
+  });
+}
+
+/** The disclosure phrase for one row decision; a fixed fallback if a reason is ever added. */
+export function evidenceDisclosureReasonText(reason: string): string {
+  return DISCLOSURE_REASON_TEXT[reason] ?? 'the current-listing decision withheld this request';
 }

@@ -4,20 +4,28 @@
  * WHAT THESE TESTS ESTABLISH
  *   1. The documented path is the only path: dataRoot > IIPS_DATA_DIR > <cwd>/.iips-data,
  *      fixed file name, never configurable to an arbitrary file.
- *   2. Three outcomes, never a fourth: ABSENT (no file), USABLE (parses, in force, every
- *      entry structurally valid), UNUSABLE (any defect — malformed, empty, future-retrieved,
- *      stale, inverted, bad entry). Defaults are never substituted for a defective file.
- *   3. Selection transitions ONLY on affirmative, in-force evidence for the holding's own
- *      (ISIN, exchange): EQ-only, verified BE-only, coexistence/ambiguity, wrong ISIN,
- *      wrong venue, outdated windows, rollback to EQ, null/unparseable stored identity and
- *      an unresolved segment all resolve exactly as the handoff demands — fail closed,
- *      stored identity returned verbatim, never an alias, never a venue swap.
+ *   2. Four outcomes, never a third blurred into another: ABSENT (never configured → no
+ *      effect at all), USABLE, STALE (entries still known → covered identities withheld),
+ *      UNUSABLE (structural defect → the explicit withhold-all-resolved-identities policy).
+ *      Defaults are never substituted for a defective file, and a defect never degrades
+ *      into "no control".
+ *   3. The evidence contract: every claim carries an evidenceRef and an evidenceDigest
+ *      tying it to retained authoritative exchange material; both are validated, the
+ *      digest is normalized, and the file's own sha256 is carried for the response.
+ *   4. Selection transitions ONLY on affirmative, in-force evidence for the holding's own
+ *      (ISIN, exchange) — and WITHHOLDS (never silently allows the old side) when the file
+ *      governs the identity but cannot attest one current series. Effective windows are
+ *      exchange-local (Asia/Kolkata) dates.
+ *   5. Dispatch-time enforcement: expiry, exchange-local date flips and build-time
+ *      withholds refuse at the instant of dispatch; ABSENT and ungoverned identities are
+ *      never constrained.
  *
  * Fictional fixtures only. No holding identity from any real portfolio appears here.
  *
  * @vitest-environment node
  */
 import { afterEach, describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -25,11 +33,16 @@ import { join, resolve } from 'node:path';
 import {
   CURRENT_LISTING_EVIDENCE_FILE_NAME,
   CURRENT_LISTING_EVIDENCE_SCHEMA,
+  buildEvidenceDisclosure,
+  canonicalQuoteSecurityId,
+  evaluateEvidenceDispatch,
+  exchangeLocalDate,
   loadCurrentListingEvidence,
   resolveCurrentListingEvidencePath,
   selectQuoteSecurityId,
   type CurrentListingEvidenceEntry,
   type CurrentListingEvidenceLoad,
+  type EvidenceDispatchRecord,
 } from './currentListingEvidence';
 
 const AS_OF = '2026-12-17T04:20:16.522Z';
@@ -42,6 +55,9 @@ const OTHER_ISIN = 'INE000000005';
 
 const STORED_EQ = `ISIN:${ISIN}:EQ`;
 const STORED_BE = `ISIN:${ISIN}:BE`;
+
+const EVIDENCE_REF = 'exchange-circular-2026-12-16/segment-notice-42';
+const EVIDENCE_DIGEST = 'a'.repeat(64);
 
 const tempDirs: string[] = [];
 afterEach(() => {
@@ -67,6 +83,8 @@ function entry(overrides: Partial<CurrentListingEvidenceEntry> = {}): CurrentLis
     series: 'BE',
     effectiveFrom: '2026-12-01',
     effectiveTo: null,
+    evidenceRef: EVIDENCE_REF,
+    evidenceDigest: EVIDENCE_DIGEST,
     ...overrides,
   };
 }
@@ -75,10 +93,45 @@ function usable(entries: readonly CurrentListingEvidenceEntry[], asOfDate = AS_O
   return {
     state: 'USABLE',
     path: '/unused/in/current-listing-evidence.json',
+    digest: 'd'.repeat(64),
     retrievedAt: '2026-12-16T10:00:00.000Z',
     validUntil: '2026-12-31T23:59:59.000Z',
     asOfDate,
     entries,
+  };
+}
+
+function stale(entries: readonly CurrentListingEvidenceEntry[], asOfDate = AS_OF_DATE): CurrentListingEvidenceLoad {
+  return {
+    state: 'STALE',
+    path: '/unused/in/current-listing-evidence.json',
+    digest: 'e'.repeat(64),
+    retrievedAt: '2026-12-15T10:00:00.000Z',
+    validUntil: '2026-12-16T12:00:00.000Z',
+    asOfDate,
+    entries,
+    issues: [
+      { code: 'EVIDENCE_STALE', subject: 'FILE', detail: 'the read instant is past validUntil; the evidence is no longer attested as current.' },
+    ],
+  };
+}
+
+function unusable(): CurrentListingEvidenceLoad {
+  return { state: 'UNUSABLE', path: '/unused/in/current-listing-evidence.json', digest: 'f'.repeat(64), issues: [] };
+}
+
+function recordFor(
+  evidence: CurrentListingEvidenceLoad,
+  options: { readonly stored?: string; readonly segment?: 'NSE_EQ' | 'BSE_EQ' | null; readonly ordinal?: number } = {},
+): EvidenceDispatchRecord {
+  const stored = options.stored ?? STORED_EQ;
+  const segment = options.segment ?? 'NSE_EQ';
+  return {
+    decision: selectQuoteSecurityId({ storedSecurityId: stored, exchangeSegment: segment, evidence }),
+    evidence,
+    storedSecurityId: stored,
+    exchangeSegment: segment,
+    ordinal: options.ordinal ?? 0,
   };
 }
 
@@ -115,9 +168,10 @@ describe('current listing evidence — load outcomes', () => {
     expect(result.path.endsWith(CURRENT_LISTING_EVIDENCE_FILE_NAME)).toBe(true);
   });
 
-  it('loads a valid document as USABLE and normalizes entry ISINs to uppercase', () => {
+  it('loads a valid document as USABLE with provenance intact and the file digest', () => {
     const root = tempDataRoot();
-    writeEvidence(root, validDoc([entry({ isin: ISIN.toLowerCase() })]));
+    const doc = validDoc([entry({ isin: ISIN.toLowerCase() })]);
+    writeEvidence(root, doc);
     const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
     expect(result.state).toBe('USABLE');
     if (result.state !== 'USABLE') throw new Error('unreachable');
@@ -125,17 +179,40 @@ describe('current listing evidence — load outcomes', () => {
     expect(result.entries).toHaveLength(1);
     expect(result.entries[0]!.isin).toBe(ISIN);
     expect(result.entries[0]!.series).toBe('BE');
+    expect(result.entries[0]!.evidenceRef).toBe(EVIDENCE_REF);
+    expect(result.entries[0]!.evidenceDigest).toBe(EVIDENCE_DIGEST);
+    // The disclosed digest is the sha256 of the exact file bytes.
+    expect(result.digest).toBe(createHash('sha256').update(JSON.stringify(doc)).digest('hex'));
   });
 
-  const fatalCases: readonly { readonly name: string; readonly mutate: (doc: Record<string, unknown>) => void; readonly code: string }[] = [
-    { name: 'not JSON', mutate: () => {}, code: 'NOT_JSON' },
-    { name: 'not an object', mutate: () => {}, code: 'NOT_AN_OBJECT' },
+  it('normalizes an uppercase evidenceDigest to lowercase', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, validDoc([entry({ evidenceDigest: EVIDENCE_DIGEST.toUpperCase() })]));
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('USABLE');
+    if (result.state !== 'USABLE') throw new Error('unreachable');
+    expect(result.entries[0]!.evidenceDigest).toBe(EVIDENCE_DIGEST);
+  });
+
+  it('is STALE (not UNUSABLE) when only the validity window has lapsed — entries stay known', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, { ...validDoc(), validUntil: '2026-12-16T12:00:00.000Z' });
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('STALE');
+    if (result.state !== 'STALE') throw new Error('unreachable');
+    expect(result.entries).toHaveLength(1);
+    expect(result.issues.some((i) => i.code === 'EVIDENCE_STALE')).toBe(true);
+    expect(result.digest).toMatch(/^[0-9a-f]{64}$/);
+  });
+
+  const fatalCases: readonly { readonly name: string; readonly mutate?: (doc: Record<string, unknown>) => void; readonly raw?: string; readonly code: string }[] = [
+    { name: 'not JSON', raw: '{not json', code: 'NOT_JSON' },
+    { name: 'not an object', raw: '[]', code: 'NOT_AN_OBJECT' },
     { name: 'wrong schema', mutate: (d) => { d.schema = 'other/v1'; }, code: 'SCHEMA_UNSUPPORTED' },
     { name: 'missing retrievedAt', mutate: (d) => { delete d.retrievedAt; }, code: 'RETRIEVED_AT_MISSING' },
     { name: 'retrievedAt in the future', mutate: (d) => { d.retrievedAt = '2026-12-18T00:00:00.000Z'; }, code: 'RETRIEVED_AT_IN_FUTURE' },
     { name: 'missing validUntil', mutate: (d) => { delete d.validUntil; }, code: 'VALID_UNTIL_MISSING' },
     { name: 'inverted valid window', mutate: (d) => { d.validUntil = '2026-12-01T00:00:00.000Z'; }, code: 'VALID_WINDOW_INVERTED' },
-    { name: 'stale at the read instant', mutate: (d) => { d.validUntil = '2026-12-16T12:00:00.000Z'; }, code: 'EVIDENCE_STALE' },
     { name: 'entries not an array', mutate: (d) => { d.entries = 'nope'; }, code: 'ENTRIES_INVALID' },
     { name: 'entry is not an object', mutate: (d) => { d.entries = ['nope']; }, code: 'ENTRY_INVALID' },
     { name: 'entry ISIN invalid', mutate: (d) => { d.entries = [entry({ isin: 'INE123456789' })]; }, code: 'ENTRY_ISIN_INVALID' },
@@ -143,19 +220,21 @@ describe('current listing evidence — load outcomes', () => {
     { name: 'entry series not published for the exchange', mutate: (d) => { d.entries = [entry({ exchange: 'BSE', series: 'BE' })]; }, code: 'ENTRY_SERIES_INVALID' },
     { name: 'entry effectiveFrom malformed', mutate: (d) => { d.entries = [entry({ effectiveFrom: '01-12-2026' })]; }, code: 'ENTRY_EFFECTIVE_FROM_INVALID' },
     { name: 'entry window inverted', mutate: (d) => { d.entries = [entry({ effectiveFrom: '2026-12-10', effectiveTo: '2026-12-01' })]; }, code: 'ENTRY_WINDOW_INVERTED' },
+    { name: 'entry has no evidenceRef', mutate: (d) => { const e = entry() as Record<string, unknown>; delete e.evidenceRef; d.entries = [e]; }, code: 'ENTRY_EVIDENCE_REF_INVALID' },
+    { name: 'entry evidenceRef carries a control character', mutate: (d) => { d.entries = [entry({ evidenceRef: 'ref\u0007with-control' })]; }, code: 'ENTRY_EVIDENCE_REF_INVALID' },
+    { name: 'entry evidenceDigest is not a sha256 hex digest', mutate: (d) => { d.entries = [entry({ evidenceDigest: 'not-a-digest' })]; }, code: 'ENTRY_EVIDENCE_DIGEST_INVALID' },
+    { name: 'entry evidenceDigest is missing', mutate: (d) => { const e = entry() as Record<string, unknown>; delete e.evidenceDigest; d.entries = [e]; }, code: 'ENTRY_EVIDENCE_DIGEST_INVALID' },
     { name: 'duplicate entry', mutate: (d) => { d.entries = [entry(), entry()]; }, code: 'DUPLICATE_ENTRY' },
   ];
 
-  for (const { name, mutate, code } of fatalCases) {
+  for (const { name, mutate, raw, code } of fatalCases) {
     it(`is UNUSABLE (${code}) when the document is ${name}`, () => {
       const root = tempDataRoot();
-      if (name === 'not JSON') {
-        writeEvidence(root, '{not json');
-      } else if (name === 'not an object') {
-        writeEvidence(root, [entry()]);
+      if (raw !== undefined) {
+        writeEvidence(root, raw);
       } else {
         const doc = validDoc();
-        mutate(doc);
+        mutate?.(doc);
         writeEvidence(root, doc);
       }
       const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
@@ -164,6 +243,8 @@ describe('current listing evidence — load outcomes', () => {
       expect(result.issues.some((i) => i.code === code)).toBe(true);
       // Raw file content is never echoed into an issue.
       for (const i of result.issues) expect(i.detail).not.toContain('{');
+      // A defective file still yields its byte digest, bound to this version of the control.
+      if (result.digest !== null) expect(result.digest).toMatch(/^[0-9a-f]{64}$/);
     });
   }
 
@@ -175,23 +256,43 @@ describe('current listing evidence — load outcomes', () => {
   });
 });
 
+describe('current listing evidence — exchange-local effective dates (Asia/Kolkata)', () => {
+  it('converts an instant to the NSE/BSE listing date, not the UTC date', () => {
+    // 19:30Z is already next-day 01:30 IST; 18:29Z is 23:59 IST the same day.
+    expect(exchangeLocalDate(Date.parse('2026-12-16T19:30:00Z'))).toBe('2026-12-17');
+    expect(exchangeLocalDate(Date.parse('2026-12-16T18:29:00Z'))).toBe('2026-12-16');
+  });
+
+  it('decides the read date on the exchange-local calendar, so a window opening at IST midnight is in force', () => {
+    const root = tempDataRoot();
+    // Read instant: 2026-12-16T19:30Z — UTC date 12-16, exchange-local date 12-17.
+    writeEvidence(root, validDoc([entry({ series: 'BE', effectiveFrom: '2026-12-17', effectiveTo: null })]));
+    const result = loadCurrentListingEvidence({ asOf: '2026-12-16T19:30:00.000Z', dataRoot: root, env: {} });
+    expect(result.state).toBe('USABLE');
+    if (result.state !== 'USABLE') throw new Error('unreachable');
+    expect(result.asOfDate).toBe('2026-12-17');
+    const decision = selectQuoteSecurityId({ storedSecurityId: STORED_EQ, exchangeSegment: 'NSE_EQ', evidence: result });
+    expect(decision.kind).toBe('TRANSITIONED');
+  });
+});
+
 describe('current listing evidence — request-identity selection', () => {
-  it('returns the stored identity verbatim when the evidence file is ABSENT', () => {
+  it('returns the stored identity verbatim, ungoverned, when the evidence file is ABSENT', () => {
     const decision = selectQuoteSecurityId({
       storedSecurityId: STORED_EQ,
       exchangeSegment: 'NSE_EQ',
       evidence: { state: 'ABSENT', path: '/unused' },
     });
-    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'EVIDENCE_ABSENT', securityId: STORED_EQ });
+    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'EVIDENCE_ABSENT', securityId: STORED_EQ, governed: false });
   });
 
-  it('returns the stored identity verbatim when the evidence file is UNUSABLE (fail closed)', () => {
+  it('WITHHOLDS every resolvable identity when the file is structurally UNUSABLE (explicit policy)', () => {
     const decision = selectQuoteSecurityId({
       storedSecurityId: STORED_EQ,
       exchangeSegment: 'NSE_EQ',
-      evidence: { state: 'UNUSABLE', path: '/unused', issues: [] },
+      evidence: unusable(),
     });
-    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'EVIDENCE_UNUSABLE', securityId: STORED_EQ });
+    expect(decision).toEqual({ kind: 'WITHHELD', reason: 'EVIDENCE_UNUSABLE', securityId: STORED_EQ, governed: true });
   });
 
   it('never guesses when the segment is unresolved', () => {
@@ -200,32 +301,37 @@ describe('current listing evidence — request-identity selection', () => {
       exchangeSegment: null,
       evidence: usable([entry()]),
     });
-    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'SEGMENT_UNRESOLVED', securityId: STORED_EQ });
+    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'SEGMENT_UNRESOLVED', securityId: STORED_EQ, governed: false });
   });
 
   it('leaves a null or unparseable stored identity exactly as the revision holds it', () => {
     const nullDecision = selectQuoteSecurityId({
       storedSecurityId: null,
       exchangeSegment: 'NSE_EQ',
-      evidence: usable([entry()]),
+      evidence: unusable(),
     });
-    expect(nullDecision).toEqual({ kind: 'UNCHANGED', reason: 'STORED_IDENTITY_UNPARSEABLE', securityId: null });
+    expect(nullDecision).toEqual({ kind: 'UNCHANGED', reason: 'STORED_IDENTITY_UNPARSEABLE', securityId: null, governed: false });
 
     const junk = selectQuoteSecurityId({
       storedSecurityId: 'NOT-A-D114-IDENTITY',
       exchangeSegment: 'NSE_EQ',
       evidence: usable([entry()]),
     });
-    expect(junk).toEqual({ kind: 'UNCHANGED', reason: 'STORED_IDENTITY_UNPARSEABLE', securityId: 'NOT-A-D114-IDENTITY' });
+    expect(junk).toEqual({ kind: 'UNCHANGED', reason: 'STORED_IDENTITY_UNPARSEABLE', securityId: 'NOT-A-D114-IDENTITY', governed: false });
   });
 
-  it('EQ-only: an in-force EQ entry leaves the stored EQ identity unchanged', () => {
+  it('EQ-only: an in-force EQ entry leaves the stored EQ identity unchanged but governed', () => {
     const decision = selectQuoteSecurityId({
       storedSecurityId: STORED_EQ,
       exchangeSegment: 'NSE_EQ',
       evidence: usable([entry({ series: 'EQ' })]),
     });
-    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'CURRENT_SERIES_MATCHES_STORED', securityId: STORED_EQ });
+    expect(decision).toEqual({
+      kind: 'UNCHANGED',
+      reason: 'CURRENT_SERIES_MATCHES_STORED',
+      securityId: STORED_EQ,
+      governed: true,
+    });
   });
 
   it('verified BE-only: in-force BE evidence retires the stored EQ identity for the request', () => {
@@ -240,6 +346,7 @@ describe('current listing evidence — request-identity selection', () => {
       securityId: `ISIN:${ISIN}:BE`,
       storedSeries: 'EQ',
       currentSeries: 'BE',
+      governed: true,
     });
   });
 
@@ -255,25 +362,63 @@ describe('current listing evidence — request-identity selection', () => {
       securityId: `ISIN:${ISIN}:EQ`,
       storedSeries: 'BE',
       currentSeries: 'EQ',
+      governed: true,
     });
   });
 
-  it('coexistence/ambiguity: two distinct series in force at the read date are both withheld', () => {
+  it('coexistence/ambiguity: two distinct series in force are both WITHHELD, never chosen between', () => {
     const decision = selectQuoteSecurityId({
       storedSecurityId: STORED_EQ,
       exchangeSegment: 'NSE_EQ',
       evidence: usable([entry({ series: 'EQ' }), entry({ series: 'BE' })]),
     });
-    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'AMBIGUOUS_CURRENT_ENTRIES', securityId: STORED_EQ });
+    expect(decision).toEqual({
+      kind: 'WITHHELD',
+      reason: 'AMBIGUOUS_CURRENT_ENTRIES',
+      securityId: STORED_EQ,
+      governed: true,
+    });
   });
 
-  it('wrong ISIN: evidence for another ISIN never speaks for this holding', () => {
+  it('expired evidence: a covered identity is WITHHELD, an uncovered one is untouched', () => {
+    const covered = selectQuoteSecurityId({
+      storedSecurityId: STORED_EQ,
+      exchangeSegment: 'NSE_EQ',
+      evidence: stale([entry({ series: 'EQ' })]),
+    });
+    expect(covered).toEqual({ kind: 'WITHHELD', reason: 'EVIDENCE_STALE', securityId: STORED_EQ, governed: true });
+
+    const uncovered = selectQuoteSecurityId({
+      storedSecurityId: STORED_EQ,
+      exchangeSegment: 'NSE_EQ',
+      evidence: stale([entry({ isin: OTHER_ISIN })]),
+    });
+    expect(uncovered).toEqual({ kind: 'UNCHANGED', reason: 'NO_EVIDENCE_ENTRY', securityId: STORED_EQ, governed: false });
+  });
+
+  it('a window that closed before the read date leaves the governed identity WITHHELD', () => {
+    const closed = selectQuoteSecurityId({
+      storedSecurityId: STORED_EQ,
+      exchangeSegment: 'NSE_EQ',
+      evidence: usable([entry({ series: 'BE', effectiveFrom: '2026-11-01', effectiveTo: '2026-12-16' })]),
+    });
+    expect(closed).toEqual({ kind: 'WITHHELD', reason: 'NO_ENTRY_IN_FORCE', securityId: STORED_EQ, governed: true });
+
+    const notYet = selectQuoteSecurityId({
+      storedSecurityId: STORED_EQ,
+      exchangeSegment: 'NSE_EQ',
+      evidence: usable([entry({ series: 'BE', effectiveFrom: '2026-12-18', effectiveTo: null })]),
+    });
+    expect(notYet).toEqual({ kind: 'WITHHELD', reason: 'NO_ENTRY_IN_FORCE', securityId: STORED_EQ, governed: true });
+  });
+
+  it('wrong ISIN: evidence for another ISIN never speaks for this holding (ungoverned)', () => {
     const decision = selectQuoteSecurityId({
       storedSecurityId: STORED_EQ,
       exchangeSegment: 'NSE_EQ',
       evidence: usable([entry({ isin: OTHER_ISIN })]),
     });
-    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'NO_EVIDENCE_ENTRY', securityId: STORED_EQ });
+    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'NO_EVIDENCE_ENTRY', securityId: STORED_EQ, governed: false });
   });
 
   it('wrong venue: an NSE segment consults only NSE entries (and vice versa)', () => {
@@ -282,33 +427,17 @@ describe('current listing evidence — request-identity selection', () => {
       exchangeSegment: 'NSE_EQ',
       evidence: usable([entry({ exchange: 'BSE', series: 'A' })]),
     });
-    expect(nseHolding).toEqual({ kind: 'UNCHANGED', reason: 'NO_EVIDENCE_ENTRY', securityId: STORED_EQ });
+    expect(nseHolding).toEqual({ kind: 'UNCHANGED', reason: 'NO_EVIDENCE_ENTRY', securityId: STORED_EQ, governed: false });
 
     const bseHolding = selectQuoteSecurityId({
       storedSecurityId: `ISIN:${ISIN}:A`,
       exchangeSegment: 'BSE_EQ',
       evidence: usable([entry({ exchange: 'NSE', series: 'BE' })]),
     });
-    expect(bseHolding).toEqual({ kind: 'UNCHANGED', reason: 'NO_EVIDENCE_ENTRY', securityId: `ISIN:${ISIN}:A` });
+    expect(bseHolding).toEqual({ kind: 'UNCHANGED', reason: 'NO_EVIDENCE_ENTRY', securityId: `ISIN:${ISIN}:A`, governed: false });
   });
 
-  it('outdated evidence: a window that closed before the read date is not in force', () => {
-    const closed = selectQuoteSecurityId({
-      storedSecurityId: STORED_EQ,
-      exchangeSegment: 'NSE_EQ',
-      evidence: usable([entry({ series: 'BE', effectiveFrom: '2026-11-01', effectiveTo: '2026-12-16' })]),
-    });
-    expect(closed).toEqual({ kind: 'UNCHANGED', reason: 'NO_ENTRY_IN_FORCE', securityId: STORED_EQ });
-
-    const notYet = selectQuoteSecurityId({
-      storedSecurityId: STORED_EQ,
-      exchangeSegment: 'NSE_EQ',
-      evidence: usable([entry({ series: 'BE', effectiveFrom: '2026-12-18', effectiveTo: null })]),
-    });
-    expect(notYet).toEqual({ kind: 'UNCHANGED', reason: 'NO_ENTRY_IN_FORCE', securityId: STORED_EQ });
-  });
-
-  it('a dated succession resolves exactly: the window covering the read date decides', () => {
+  it('a dated succession resolves exactly: the window covering the exchange-local read date decides', () => {
     const decision = selectQuoteSecurityId({
       storedSecurityId: STORED_EQ,
       exchangeSegment: 'NSE_EQ',
@@ -331,6 +460,131 @@ describe('current listing evidence — request-identity selection', () => {
         entry({ series: 'EQ', effectiveFrom: '2026-12-10', effectiveTo: null }),
       ]),
     });
-    expect(decision).toEqual({ kind: 'UNCHANGED', reason: 'CURRENT_SERIES_MATCHES_STORED', securityId: STORED_EQ });
+    expect(decision).toEqual({
+      kind: 'UNCHANGED',
+      reason: 'CURRENT_SERIES_MATCHES_STORED',
+      securityId: STORED_EQ,
+      governed: true,
+    });
+  });
+
+  it('canonicalizes the stored identity for guard lookups without changing the decision', () => {
+    expect(canonicalQuoteSecurityId('ISIN:ine415a01038:eq')).toBe('ISIN:INE415A01038:eq');
+    expect(canonicalQuoteSecurityId(null)).toBeNull();
+    expect(canonicalQuoteSecurityId('junk')).toBeNull();
+  });
+});
+
+describe('current listing evidence — dispatch-time enforcement', () => {
+  const T0 = Date.parse(AS_OF);
+
+  it('allows everything when the feature was never configured (ABSENT)', () => {
+    const verdict = evaluateEvidenceDispatch({
+      record: recordFor({ state: 'ABSENT', path: '/unused' }),
+      nowMs: T0 + 30 * 24 * 60 * 60 * 1000,
+    });
+    expect(verdict).toEqual({ allow: true });
+  });
+
+  it('refuses a structurally UNUSABLE control at dispatch', () => {
+    const verdict = evaluateEvidenceDispatch({ record: recordFor(unusable()), nowMs: T0 });
+    expect(verdict).toEqual({ allow: false, code: 'EVIDENCE_UNUSABLE' });
+  });
+
+  it('refuses a build-time WITHHOLD with its own reason', () => {
+    const ambiguous = recordFor(usable([entry({ series: 'EQ' }), entry({ series: 'BE' })]));
+    expect(evaluateEvidenceDispatch({ record: ambiguous, nowMs: T0 })).toEqual({ allow: false, code: 'EVIDENCE_AMBIGUOUS' });
+
+    const staleRecord = recordFor(stale([entry({ series: 'EQ' })]));
+    expect(evaluateEvidenceDispatch({ record: staleRecord, nowMs: T0 })).toEqual({ allow: false, code: 'EVIDENCE_STALE' });
+  });
+
+  it('never constrains an identity the file does not govern, even past validUntil', () => {
+    const evidence = usable([entry({ isin: OTHER_ISIN })]);
+    const record = recordFor(evidence);
+    expect(record.decision.kind).toBe('UNCHANGED');
+    expect(evaluateEvidenceDispatch({ record, nowMs: T0 + 365 * 24 * 60 * 60 * 1000 })).toEqual({ allow: true });
+  });
+
+  it('allows a governed identity while the evidence is still in force at the dispatch instant', () => {
+    const record = recordFor(usable([entry({ series: 'EQ' })]));
+    expect(evaluateEvidenceDispatch({ record, nowMs: T0 + 1000 })).toEqual({ allow: true });
+  });
+
+  it('refuses EVIDENCE_EXPIRED when the read outlives validUntil before a later dispatch', () => {
+    const record = recordFor(usable([entry({ series: 'EQ' })])); // validUntil 2026-12-31
+    const afterExpiry = Date.parse('2027-01-01T00:00:00.000Z');
+    expect(evaluateEvidenceDispatch({ record, nowMs: afterExpiry })).toEqual({ allow: false, code: 'EVIDENCE_EXPIRED' });
+  });
+
+  it('refuses EVIDENCE_CHANGED when an exchange-local date flip retires the selected identity', () => {
+    // Build on 12-16 (IST): EQ window still in force → dispatch EQ. At 12-17 (IST) the EQ
+    // window has closed and BE has opened, so the old identity may no longer be sent.
+    const evidence = usable(
+      [
+        entry({ series: 'EQ', effectiveFrom: '2026-01-01', effectiveTo: '2026-12-16' }),
+        entry({ series: 'BE', effectiveFrom: '2026-12-17', effectiveTo: null }),
+      ],
+      '2026-12-16',
+    );
+    const record = recordFor(evidence);
+    expect(record.decision.kind).toBe('UNCHANGED');
+    // Build instant on the exchange-local date 12-16 (12:00Z = 17:30 IST).
+    const buildIst = Date.parse('2026-12-16T12:00:00.000Z');
+    expect(evaluateEvidenceDispatch({ record, nowMs: buildIst })).toEqual({ allow: true });
+    const nextDayIst = Date.parse('2026-12-17T04:00:00.000Z');
+    expect(evaluateEvidenceDispatch({ record, nowMs: nextDayIst })).toEqual({ allow: false, code: 'EVIDENCE_CHANGED' });
+  });
+
+  it('refuses with the fresh withheld reason when the date flip empties the in-force set', () => {
+    const evidence = usable([entry({ series: 'EQ', effectiveFrom: '2026-01-01', effectiveTo: '2026-12-16' })], '2026-12-16');
+    const record = recordFor(evidence);
+    const buildIst = Date.parse('2026-12-16T12:00:00.000Z');
+    expect(evaluateEvidenceDispatch({ record, nowMs: buildIst })).toEqual({ allow: true });
+    const nextDayIst = Date.parse('2026-12-17T04:00:00.000Z');
+    expect(evaluateEvidenceDispatch({ record, nowMs: nextDayIst })).toEqual({ allow: false, code: 'EVIDENCE_NOT_IN_FORCE' });
+  });
+
+  it('keeps allowing a transitioned identity across a date flip when the window stays open', () => {
+    const record = recordFor(usable([entry({ series: 'BE', effectiveFrom: '2026-12-01', effectiveTo: null })]));
+    expect(record.decision.kind).toBe('TRANSITIONED');
+    expect(evaluateEvidenceDispatch({ record, nowMs: T0 })).toEqual({ allow: true });
+    // A genuine exchange-local date flip (12-17 → 12-18): the window is open-ended, so the
+    // re-selection returns the same identity and the dispatch still stands.
+    const flipIst = Date.parse('2026-12-18T04:00:00.000Z');
+    expect(exchangeLocalDate(flipIst)).toBe('2026-12-18');
+    expect(evaluateEvidenceDispatch({ record, nowMs: flipIst })).toEqual({ allow: true });
+  });
+});
+
+describe('current listing evidence — response disclosure', () => {
+  it('carries state, file digest, decision time and issues — and never a path or reference', () => {
+    const disclosure = buildEvidenceDisclosure({
+      evidence: unusable(),
+      decidedAt: AS_OF,
+      rows: [],
+    });
+    expect(disclosure.state).toBe('UNUSABLE');
+    expect(disclosure.digest).toBe('f'.repeat(64));
+    expect(disclosure.decidedAt).toBe(AS_OF);
+    expect(Object.keys(disclosure)).not.toContain('path');
+    expect(JSON.stringify(disclosure)).not.toContain('/unused');
+    expect(JSON.stringify(disclosure)).not.toContain(EVIDENCE_REF);
+  });
+
+  it('is a minimal ABSENT block with a null digest', () => {
+    const disclosure = buildEvidenceDisclosure({ evidence: { state: 'ABSENT', path: '/unused' }, decidedAt: AS_OF, rows: [] });
+    expect(disclosure).toEqual({ state: 'ABSENT', digest: null, decidedAt: AS_OF, issues: [], rows: [] });
+  });
+
+  it('copies only the row decisions it is given', () => {
+    const disclosure = buildEvidenceDisclosure({
+      evidence: usable([entry()]),
+      decidedAt: AS_OF,
+      rows: [{ ordinal: 3, decision: 'WITHHELD', reason: 'AMBIGUOUS_CURRENT_ENTRIES', detail: 'fixed', securityId: STORED_EQ }],
+    });
+    expect(disclosure.rows).toHaveLength(1);
+    expect(disclosure.rows[0]!.ordinal).toBe(3);
+    expect(disclosure.issues).toEqual([]);
   });
 });

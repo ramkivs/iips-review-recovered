@@ -26,9 +26,16 @@
  * THE EVIDENCE-BACKED CURRENT-LISTING INPUT (NSE series transition)
  *   Before the engine is handed each holding, `selectQuoteSecurityId` may replace the REQUEST
  *   identity with the owner-filed current series (for example `ISIN:<isin>:BE`) — and only
- *   on affirmative, in-force evidence for that holding's own (ISIN, exchange). The stored
- *   holding, its stored facts and the row key are never rewritten; an absent or defective
- *   evidence file leaves every request exactly as before. See `currentListingEvidence.ts`.
+ *   on affirmative, in-force evidence for that holding's own (ISIN, exchange). When the file
+ *   governs an identity but cannot attest a single current series (stale, ambiguous, no window
+ *   in force, structurally defective), the request is WITHHELD: the stored identity still
+ *   reaches the engine so the row keeps its identity, but the dispatch guard refuses to send
+ *   anything for it. Every dispatch re-passes the decision against a fresh clock, so expiry
+ *   or an exchange-local date flip mid-read refuses instead of spending. The response's
+ *   `evidence` block discloses the control state, the file digest, the decision instant and
+ *   the per-row transitions/withholds — never a path, reference or file content. The stored
+ *   holding, its stored facts and the row key are never rewritten; an ABSENT (never
+ *   configured) file leaves every request exactly as before. See `currentListingEvidence.ts`.
  */
 
 import type http from 'node:http';
@@ -47,9 +54,16 @@ import {
 import { measurePositionValuation, type PositionValuationInput } from './positionValuation';
 import { resolveRequestedPortfolio, type SelectablePortfolio } from './portfolioValuationSelection';
 import {
+  buildEvidenceDisclosure,
+  canonicalQuoteSecurityId,
+  evidenceDisclosureReasonText,
   loadCurrentListingEvidence,
   selectQuoteSecurityId,
+  withEvidenceDispatchPolicy,
   type CurrentListingEvidenceLoad,
+  type EvidenceDisclosure,
+  type EvidenceDisclosureRow,
+  type EvidenceDispatchRecord,
 } from './currentListingEvidence';
 
 /** The route path. One route, one verb. */
@@ -169,6 +183,13 @@ export interface PortfolioValuationResponse {
     /** Local-boundary dispatch does not establish whether a vendor/provider request occurred. */
     readonly providerRequestCount: 'UNKNOWN';
   };
+  /**
+   * The current-listing control disclosure: state (ABSENT / USABLE / STALE / UNUSABLE),
+   * the evidence file's sha256 (binds every decision on this read to one version of the
+   * control), the decision instant, issue codes, and the rows that transitioned or were
+   * withheld. Carries no path, no evidence reference and no file content — ever.
+   */
+  readonly evidence: EvidenceDisclosure;
 }
 
 export async function handlePortfolioValuationRequest(
@@ -294,14 +315,22 @@ export async function handlePortfolioValuationRequest(
   const viewInputSkeleton: Omit<PortfolioValuationViewRowInput, 'valuation'>[] = [];
 
   // --- the evidence-backed current-listing input (NSE series transition). Loaded once for
-  // this read and dated by this read's clock. ABSENT or UNUSABLE leaves every stored
-  // identity untouched; only affirmative, in-force evidence for the holding's own
-  // (ISIN, exchange) can change the identity the request carries. The stored holding,
-  // its stored facts and the row key are never rewritten.
+  // this read and dated by this read's clock. ABSENT (never configured) leaves every stored
+  // identity exactly as before; a file that governs an identity but cannot attest a single
+  // current series (stale, ambiguous, no window in force, structurally defective) WITHHOLDS
+  // it — the stored identity still reaches the engine so the row keeps its identity, but
+  // the dispatch guard below refuses to send it. Only affirmative, in-force evidence for
+  // the holding's own (ISIN, exchange) changes the identity the request carries. The stored
+  // holding, its stored facts and the row key are never rewritten.
   const asOf = (deps.now ?? (() => new Date()))().toISOString();
   const evidence = deps.loadCurrentListingEvidence
     ? deps.loadCurrentListingEvidence({ asOf })
     : loadCurrentListingEvidence({ asOf, ...(deps.env !== undefined ? { env: deps.env } : {}) });
+
+  /** Per-request-identity dispatch records, re-checked with a fresh clock at every dispatch. */
+  const evidenceRecords = new Map<string, EvidenceDispatchRecord>();
+  /** The rows that transitioned or were withheld — the response's evidence disclosure. */
+  const evidenceDisclosureRows: EvidenceDisclosureRow[] = [];
 
   for (const holding of portfolio.holdings) {
     const segment = holding.governedSegment ?? storedRowSegmentFor(holding.storedRowExchange) ?? undefined;
@@ -310,6 +339,29 @@ export async function handlePortfolioValuationRequest(
       exchangeSegment: segment ?? null,
       evidence,
     });
+    if (requestIdentity.kind === 'TRANSITIONED' || requestIdentity.kind === 'WITHHELD') {
+      evidenceDisclosureRows.push({
+        ordinal: positions.length,
+        decision: requestIdentity.kind,
+        reason: requestIdentity.reason,
+        detail: evidenceDisclosureReasonText(requestIdentity.reason),
+        securityId: requestIdentity.securityId,
+      });
+    }
+    evidenceRecords.set(
+      identityKeyOf({
+        companyId: holding.companyId ?? '',
+        securityId: canonicalQuoteSecurityId(requestIdentity.securityId) ?? requestIdentity.securityId ?? '',
+        exchangeSegment: segment ?? '',
+      }),
+      {
+        decision: requestIdentity,
+        evidence,
+        storedSecurityId: holding.securityId ?? null,
+        exchangeSegment: segment ?? null,
+        ordinal: positions.length,
+      },
+    );
     positions.push({
       rowId: holding.rowId,
       companyId: holding.companyId ?? '',
@@ -339,11 +391,16 @@ export async function handlePortfolioValuationRequest(
   }
 
   // --- market data. A FRESH reader for this read only, and it is bound to this read cycle
-  // (the lifecycle contract U5 depends on).
-  const readers =
+  // (the lifecycle contract U5 depends on). The evidence dispatch guard wraps it: no quote
+  // request reaches the boundary without re-passing the evidence decision at that instant
+  // (expiry, exchange-local date flip, build-time withhold all refuse before any spend).
+  const baseReaders =
     deps.createReaders?.({ readId }) ??
     createInProcessValuationReaders({ readId, ...(deps.env !== undefined ? { env: deps.env } : {}) });
-  readers.beginRead(readId);
+  baseReaders.beginRead(readId);
+  const readers = withEvidenceDispatchPolicy(baseReaders, evidenceRecords, {
+    ...(deps.now !== undefined ? { now: deps.now } : {}),
+  });
 
   const capture = {
     portfolioId: selection.portfolioId,
@@ -362,6 +419,26 @@ export async function handlePortfolioValuationRequest(
   // The engine status is the valuation dimension; the boundary call supplies quote outcome and
   // execution status separately. This keeps RATE_LIMITED and NOT_ATTEMPTED out of valuation labels.
   const diagnostics = readers.diagnostics();
+
+  // Dispatch-time refusals (expiry, exchange-local date flip) that never became a
+  // build-time disclosure row: disclose them against the same row ordinal. Build-time
+  // rows win where both exist; the row's own readError shows the refusal either way.
+  const disclosedOrdinals = new Set(evidenceDisclosureRows.map((row) => row.ordinal));
+  for (const call of diagnostics.calls) {
+    if (call.dispatched || !call.notAttempted) continue;
+    if (typeof call.failureCode !== 'string' || !call.failureCode.startsWith('EVIDENCE_')) continue;
+    const record = evidenceRecords.get(identityKeyOf(call));
+    if (record === undefined || disclosedOrdinals.has(record.ordinal)) continue;
+    disclosedOrdinals.add(record.ordinal);
+    evidenceDisclosureRows.push({
+      ordinal: record.ordinal,
+      decision: 'WITHHELD',
+      reason: call.failureCode,
+      detail: evidenceDisclosureReasonText(call.failureCode),
+      securityId: call.securityId,
+    });
+  }
+
   const callsByIdentity = new Map(diagnostics.calls.map((call) => [identityKeyOf(call), call]));
   const wired: PortfolioValuationViewRowInput[] = viewInputSkeleton.map((input, index) => {
     const exchangeSegment = input.exchange.governedSegment ?? input.exchange.storedRowSegment ?? '';
@@ -426,6 +503,7 @@ export async function handlePortfolioValuationRequest(
       quoteDispatches: diagnostics.quoteDispatches,
       providerRequestCount: 'UNKNOWN',
     },
+    evidence: buildEvidenceDisclosure({ evidence, decidedAt: asOf, rows: evidenceDisclosureRows }),
   };
 
   sendJson(res, 200, body);
