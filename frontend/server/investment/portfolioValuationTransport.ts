@@ -22,6 +22,20 @@
  *   Owner context first, then portfolio selection, then the portfolio read, then market data.
  *   A request that cannot establish whose portfolio it is must fail BEFORE any vendor budget
  *   is touched — which is why the owner check precedes everything and answers 503.
+ *
+ * THE EVIDENCE-BACKED CURRENT-LISTING INPUT (NSE series transition)
+ *   Before the engine is handed each holding, `selectQuoteSecurityId` may replace the REQUEST
+ *   identity with the owner-filed current series (for example `ISIN:<isin>:BE`) — and only
+ *   on affirmative, in-force evidence for that holding's own (ISIN, exchange). When the file
+ *   governs an identity but cannot attest a single current series (stale, ambiguous, no window
+ *   in force, structurally defective), the request is WITHHELD: the stored identity still
+ *   reaches the engine so the row keeps its identity, but the dispatch guard refuses to send
+ *   anything for it. Every dispatch re-passes the decision against a fresh clock, so expiry
+ *   or an exchange-local date flip mid-read refuses instead of spending. The response's
+ *   `evidence` block discloses the control state, the file digest, the decision instant and
+ *   the per-row transitions/withholds — never a path, reference or file content. The stored
+ *   holding, its stored facts and the row key are never rewritten; an ABSENT (never
+ *   configured) file leaves every request exactly as before. See `currentListingEvidence.ts`.
  */
 
 import type http from 'node:http';
@@ -39,6 +53,18 @@ import {
 } from './portfolioValuationReaders';
 import { measurePositionValuation, type PositionValuationInput } from './positionValuation';
 import { resolveRequestedPortfolio, type SelectablePortfolio } from './portfolioValuationSelection';
+import { validateCanonicalDhanIdentity } from '../market-data/dhanCanonicalIdentity';
+import {
+  buildEvidenceDisclosure,
+  evidenceDisclosureReasonText,
+  loadCurrentListingEvidence,
+  selectQuoteSecurityId,
+  withEvidenceDispatchPolicy,
+  type CurrentListingEvidenceLoad,
+  type EvidenceDisclosure,
+  type EvidenceDisclosureRow,
+  type EvidenceDispatchRecord,
+} from './currentListingEvidence';
 
 /** The route path. One route, one verb. */
 export const PORTFOLIO_VALUATION_PATH = '/api/investment/valuation';
@@ -88,6 +114,16 @@ export interface PortfolioValuationRouteDeps {
   }>;
   /** Builds the market-data readers for ONE read. */
   readonly createReaders?: (params: { readId: string }) => ValuationReaders;
+  /**
+   * The evidence-backed current-listing input behind the NSE series transition. Defaults to
+   * the documented data-domain file (`currentListingEvidence.ts`); injected so tests are
+   * deterministic. The load result is used verbatim: ABSENT or UNUSABLE leaves every stored
+   * identity untouched, and only affirmative, in-force evidence for a holding's own
+   * (ISIN, exchange) changes the identity the request carries.
+   */
+  readonly loadCurrentListingEvidence?: (options: { readonly asOf: string }) => CurrentListingEvidenceLoad;
+  /** The read clock. Also dates the evidence decision, so one read has one instant. */
+  readonly now?: () => Date;
 }
 
 function sendJson(res: http.ServerResponse, status: number, body: unknown): void {
@@ -147,6 +183,13 @@ export interface PortfolioValuationResponse {
     /** Local-boundary dispatch does not establish whether a vendor/provider request occurred. */
     readonly providerRequestCount: 'UNKNOWN';
   };
+  /**
+   * The current-listing control disclosure: state (ABSENT / USABLE / STALE / UNUSABLE),
+   * the evidence file's sha256 (binds every decision on this read to one version of the
+   * control), the decision instant, issue codes, and the rows that transitioned or were
+   * withheld. Carries no path, no evidence reference and no file content — ever.
+   */
+  readonly evidence: EvidenceDisclosure;
 }
 
 export async function handlePortfolioValuationRequest(
@@ -271,14 +314,98 @@ export async function handlePortfolioValuationRequest(
   /** Everything a view row needs EXCEPT the engine entry, which only exists after the read. */
   const viewInputSkeleton: Omit<PortfolioValuationViewRowInput, 'valuation'>[] = [];
 
+  // --- the evidence-backed current-listing input (NSE series transition). Loaded once for
+  // this read and dated by this read's clock. ABSENT (never configured) leaves every stored
+  // identity exactly as before; a file that governs an identity but cannot attest a single
+  // current series (stale, ambiguous, no window in force, structurally defective) WITHHOLDS
+  // it — the stored identity still reaches the engine so the row keeps its identity, but
+  // the dispatch guard below refuses to send it. Only affirmative, in-force evidence for
+  // the holding's own (ISIN, exchange) changes the identity the request carries. The stored
+  // holding, its stored facts and the row key are never rewritten.
+  const asOf = (deps.now ?? (() => new Date()))().toISOString();
+  const evidence = deps.loadCurrentListingEvidence
+    ? deps.loadCurrentListingEvidence({ asOf })
+    : loadCurrentListingEvidence({ asOf, ...(deps.env !== undefined ? { env: deps.env } : {}) });
+
+  /** Per-request-identity dispatch records, re-checked with a fresh clock at every dispatch. */
+  const evidenceRecords = new Map<string, EvidenceDispatchRecord>();
+  /** The rows that transitioned or were withheld — the response's evidence disclosure. */
+  const evidenceDisclosureRows: EvidenceDisclosureRow[] = [];
+
   for (const holding of portfolio.holdings) {
     const segment = holding.governedSegment ?? storedRowSegmentFor(holding.storedRowExchange) ?? undefined;
+    // ONE shared validated representation: the stored identity is normalized exactly as
+    // the engine will (trim; securityId keeps the ISIN's letter case) BEFORE selection and
+    // before the dispatch record is keyed, so the guard lookup cannot miss a scope the
+    // engine accepts — whitespace or letter case in company/security ids included.
+    const storedValidation = validateCanonicalDhanIdentity(
+      {
+        companyId: holding.companyId ?? '',
+        securityId: holding.securityId ?? '',
+        ...(segment === undefined ? {} : { exchangeSegment: segment }),
+      },
+      'quote',
+    );
+    const storedForSelection = storedValidation.ok ? storedValidation.securityId : (holding.securityId ?? null);
+    const requestIdentity = selectQuoteSecurityId({
+      storedSecurityId: storedForSelection,
+      exchangeSegment: segment ?? null,
+      evidence,
+    });
+    if (requestIdentity.kind === 'TRANSITIONED' || requestIdentity.kind === 'WITHHELD') {
+      evidenceDisclosureRows.push({
+        ordinal: positions.length,
+        decision: requestIdentity.kind,
+        reason: requestIdentity.reason,
+        detail: evidenceDisclosureReasonText(requestIdentity.reason),
+        securityId: requestIdentity.securityId,
+      });
+    }
+    // Key the record on the FINAL validated dispatch identity — the exact representation
+    // the engine hands the guard. Duplicate rows resolving to one identity share the
+    // record; rows that disagree about the decision mark it conflicted (both refused).
+    const finalValidation = validateCanonicalDhanIdentity(
+      {
+        companyId: holding.companyId ?? '',
+        securityId: requestIdentity.securityId ?? '',
+        ...(segment === undefined ? {} : { exchangeSegment: segment }),
+      },
+      'quote',
+    );
+    if (finalValidation.ok) {
+      const key = identityKeyOf({
+        companyId: finalValidation.companyId,
+        securityId: finalValidation.securityId,
+        exchangeSegment: finalValidation.exchangeSegment,
+      });
+      const ordinal = positions.length;
+      const existing = evidenceRecords.get(key);
+      if (existing === undefined) {
+        evidenceRecords.set(key, {
+          decision: requestIdentity,
+          evidence,
+          storedSecurityId: storedForSelection,
+          exchangeSegment: segment ?? null,
+          ordinals: [ordinal],
+        });
+      } else if (
+        existing.decision.kind !== requestIdentity.kind ||
+        existing.decision.reason !== requestIdentity.reason ||
+        existing.decision.securityId !== requestIdentity.securityId
+      ) {
+        evidenceRecords.set(key, { ...existing, conflict: true, ordinals: [...existing.ordinals, ordinal] });
+      } else {
+        evidenceRecords.set(key, { ...existing, ordinals: [...existing.ordinals, ordinal] });
+      }
+    }
     positions.push({
       rowId: holding.rowId,
       companyId: holding.companyId ?? '',
       // The engine refuses a missing segment as IDENTITY_UNRESOLVED; it is never defaulted.
       ...(segment === undefined ? {} : { exchangeSegment: segment }),
-      securityId: holding.securityId,
+      // The REQUEST identity: the stored D114 value, unless in-force current-listing
+      // evidence retires it for this read (e.g. ISIN:<isin>:BE). Never a guess, never an alias.
+      securityId: requestIdentity.securityId,
       quantity: holding.quantity,
       storedCurrentPrice: holding.storedCurrentPrice,
       storedMarketValue: holding.storedMarketValue,
@@ -300,11 +427,16 @@ export async function handlePortfolioValuationRequest(
   }
 
   // --- market data. A FRESH reader for this read only, and it is bound to this read cycle
-  // (the lifecycle contract U5 depends on).
-  const readers =
+  // (the lifecycle contract U5 depends on). The evidence dispatch guard wraps it: no quote
+  // request reaches the boundary without re-passing the evidence decision at that instant
+  // (expiry, exchange-local date flip, build-time withhold all refuse before any spend).
+  const baseReaders =
     deps.createReaders?.({ readId }) ??
     createInProcessValuationReaders({ readId, ...(deps.env !== undefined ? { env: deps.env } : {}) });
-  readers.beginRead(readId);
+  baseReaders.beginRead(readId);
+  const readers = withEvidenceDispatchPolicy(baseReaders, evidenceRecords, {
+    ...(deps.now !== undefined ? { now: deps.now } : {}),
+  });
 
   const capture = {
     portfolioId: selection.portfolioId,
@@ -323,11 +455,66 @@ export async function handlePortfolioValuationRequest(
   // The engine status is the valuation dimension; the boundary call supplies quote outcome and
   // execution status separately. This keeps RATE_LIMITED and NOT_ATTEMPTED out of valuation labels.
   const diagnostics = readers.diagnostics();
+
+  // Every evidence refusal — pre-dispatch OR post-read discard — must be disclosed
+  // truthfully against EACH row sharing the identity. The FINAL result governs: a row
+  // planned as TRANSITIONED that was withheld is rewritten to WITHHELD with the discarded
+  // plan preserved under `planned`, so the disclosure never claims a request was used
+  // when it was not. Duplicate holdings each get their own truthful row.
+  const rowsByOrdinal = new Map(evidenceDisclosureRows.map((row) => [row.ordinal, row]));
+  for (const call of diagnostics.calls) {
+    if (typeof call.failureCode !== 'string' || !call.failureCode.startsWith('EVIDENCE_')) continue;
+    const record = evidenceRecords.get(identityKeyOf(call));
+    // EVIDENCE_RECORD_MISSING has no record and therefore no ordinal; that row's own
+    // readError carries the reason.
+    if (record === undefined) continue;
+    for (const ordinal of record.ordinals) {
+      const existing = rowsByOrdinal.get(ordinal);
+      if (existing === undefined) {
+        const row: EvidenceDisclosureRow = {
+          ordinal,
+          decision: 'WITHHELD',
+          reason: call.failureCode,
+          detail: evidenceDisclosureReasonText(call.failureCode),
+          securityId: call.securityId,
+        };
+        rowsByOrdinal.set(ordinal, row);
+        evidenceDisclosureRows.push(row);
+      } else if (existing.decision === 'TRANSITIONED') {
+        const replacement: EvidenceDisclosureRow = {
+          ordinal,
+          decision: 'WITHHELD',
+          reason: call.failureCode,
+          detail: evidenceDisclosureReasonText(call.failureCode),
+          securityId: existing.securityId,
+          planned: {
+            decision: 'TRANSITIONED',
+            reason: existing.reason,
+            securityId: existing.securityId ?? '',
+          },
+        };
+        evidenceDisclosureRows[evidenceDisclosureRows.indexOf(existing)] = replacement;
+        rowsByOrdinal.set(ordinal, replacement);
+      }
+      // An existing WITHHELD row already states the final result — keep it.
+    }
+  }
+
   const callsByIdentity = new Map(diagnostics.calls.map((call) => [identityKeyOf(call), call]));
   const wired: PortfolioValuationViewRowInput[] = viewInputSkeleton.map((input, index) => {
     const exchangeSegment = input.exchange.governedSegment ?? input.exchange.storedRowSegment ?? '';
-    const call = input.companyId && input.securityId && exchangeSegment
-      ? callsByIdentity.get(identityKeyOf({ companyId: input.companyId, securityId: input.securityId, exchangeSegment }))
+    // The call was made under the IDENTITY THE ENGINE VALIDATED — which the series
+    // transition may have changed (an evidence-backed BE request) while the skeleton keeps
+    // the stored identity for the row key. Join on the engine entry's securityId so a
+    // transitioned row still finds its own truthful boundary account; when the engine
+    // refused the identity there is no call under any key, exactly as before.
+    const engineEntry = measured.report.positions[index]!;
+    const requestedSecurityId =
+      typeof engineEntry.securityId === 'string' && engineEntry.securityId !== ''
+        ? engineEntry.securityId
+        : input.securityId;
+    const call = input.companyId && requestedSecurityId && exchangeSegment
+      ? callsByIdentity.get(identityKeyOf({ companyId: input.companyId, securityId: requestedSecurityId, exchangeSegment }))
       : undefined;
     return {
       ...input,
@@ -377,6 +564,7 @@ export async function handlePortfolioValuationRequest(
       quoteDispatches: diagnostics.quoteDispatches,
       providerRequestCount: 'UNKNOWN',
     },
+    evidence: buildEvidenceDisclosure({ evidence, decidedAt: asOf, rows: evidenceDisclosureRows }),
   };
 
   sendJson(res, 200, body);

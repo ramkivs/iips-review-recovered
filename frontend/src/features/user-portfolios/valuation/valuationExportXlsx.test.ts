@@ -156,6 +156,38 @@ describe('valuation XLSX export', () => {
     expect(decodeXml(summary)).toContain('nothing in this portfolio could be valued');
   });
 
+  it('carries the transitioned request identity (BE) verbatim with the same cell treatment as an EQ row', () => {
+    // NSE series transition: the view row reports the IDENTITY THAT WAS REQUESTED. The
+    // export must carry it verbatim — same cell type, same column, same structure as an
+    // EQ row (visual parity), and never the retired EQ identity for that row.
+    const base = valuationRowFixture();
+    const eqResponse = valuationResponseFixture();
+    const beResponse = valuationResponseFixture({
+      rows: [
+        valuationRowFixture({
+          identity: { ...(base.identity as Record<string, unknown>), securityId: 'IN:ISIN:INE000A00001:BE' },
+        }),
+      ],
+    });
+
+    const eqCells = readCells(sheetXml(readStoredZip(buildValuationXlsx(eqResponse, 'EQ read')), 2));
+    const beCells = readCells(sheetXml(readStoredZip(buildValuationXlsx(beResponse, 'BE read')), 2));
+
+    const eqIdentity = eqCells.find((cell) => cell.value.includes('INE000A00001:EQ'));
+    const beIdentity = beCells.find((cell) => cell.value.includes('INE000A00001:BE'));
+    expect(eqIdentity).toBeDefined();
+    expect(beIdentity).toBeDefined();
+    // Same cell treatment and position — a series change never restyles the export.
+    expect(eqIdentity!.type).toBe('inlineStr');
+    expect(beIdentity!.type).toBe('inlineStr');
+    expect(beIdentity!.ref).toBe(eqIdentity!.ref);
+    expect(beCells.length).toBe(eqCells.length);
+    // The workbook states BE; the retired EQ identity for this row appears nowhere.
+    expect(beCells.some((cell) => cell.value.includes('INE000A00001:EQ'))).toBe(false);
+    // No formula path anywhere, as everywhere else in this writer.
+    expect(sheetXml(readStoredZip(buildValuationXlsx(beResponse, 'BE read')), 2)).not.toMatch(/<f[ >]/);
+  });
+
   it('exports only the safe read-error projection — code plus label, never the raw message', () => {
     const base = valuationRowFixture();
     const withReadError = (readError: unknown) => ({
