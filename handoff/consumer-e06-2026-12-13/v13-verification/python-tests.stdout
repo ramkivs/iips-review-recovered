@@ -1,0 +1,28 @@
+OK: docs/fixture.pdf
+UNAVAILABLE: docs/missing.pdf - FileNotFoundError
+FY2024-25 BS pages: [1] | 7 candidates
+  p1 CURRENT_INVESTMENTS: 3200
+  p1 CASH_AND_CASH_EQUIVALENTS: 6071
+  p1 LONG_TERM_BORROWINGS: 100
+  p1 NON_CURRENT_LEASE_LIABILITIES: 900
+  p1 CURRENT_BORROWINGS_TOTAL: 80
+  p1 CURRENT_LEASE_LIABILITIES: 45
+  p2 SHARES_OUTSTANDING: 2345678
+  SHARES_OUTSTANDING review pages: [2]
+  CURRENT_MATURITIES_OF_LONG_TERM_DEBT review pages: [1]
+  BORROWINGS_BREAKDOWN review pages: [1]
+  LEASE_LIABILITIES review pages: [1]
+Review only: consumer_v3_raw_extraction.review4.json - no values promoted or debt calculated.
+ANNUAL_REPORT volume: [1] debt/nil leads: [1] no text: [2]
+INVESTOR_PRESENTATION volume: [1] debt/nil leads: [1] no text: [2]
+ANNUAL_REPORT volume: [1] debt/nil leads: [1] no text: [2]
+INVESTOR_PRESENTATION volume: [1] debt/nil leads: [1] no text: [2]
+RESULTS_RELEASE volume: [1] debt/nil leads: [1] no text: [2]
+Valuation: PENDING_R6_PRICE | Written: consumer_v3_evidence.review6.json
+HINDUSTAN_UNILEVER FY2024-25: page 1, 4 new, 0 pending, 0 conflicts
+Review only: /tmp/tmp4ee2nrci/pilot/HINDUSTAN_UNILEVER_FY2024-25/consumer_v3_raw_extraction.review.json
+HINDUSTAN_UNILEVER FY2024-25: page 1, 0 new, 0 pending, 1 conflicts
+Review only: /tmp/tmp4ee2nrci/pilot/HINDUSTAN_UNILEVER_FY2024-25/consumer_v3_raw_extraction.review.json
+HINDUSTAN_UNILEVER FY2024-25: page 1, 0 new, 0 pending, 1 conflicts
+MARICO FY2024-25: 1 archive matches, 1 candidate metrics, 0 conflicts. Review: /tmp/tmp6pbs40ul/pilot/MARICO_FY2024-25/consumer_v3_pipeline.review.json
+MARICO FY2024-25: 1 archive matches, 1 candidate metrics, 0 conflicts. Review: /tmp/tmp6pbs40ul/pilot/MARICO_FY2024-25/consumer_v3_pipeline.review.json

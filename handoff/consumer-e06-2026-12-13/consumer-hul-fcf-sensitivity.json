@@ -1,0 +1,37 @@
+{
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+  "status": "ILLUSTRATIVE_NOT_QUALIFIED",
+  "currency": "INR",
+  "cashFlowUnits": "crore",
+  "operatingCashFlow": "11886",
+  "ppePurchase": "1254",
+  "intangiblePurchase": "21",
+  "assumedCapex": "1275",
+  "capexAssumption": "Cash purchases PPE plus intangibles, excludes sales proceeds and business acquisitions; this scope is an explicit proposal, not independently adjudicated universal capex policy.",
+  "freeCashFlow": "10611",
+  "priceDate": "2025-05-30",
+  "closingPriceINR": "2349.35",
+  "closingShares": "2349591262",
+  "marketCapCrore": "552001.22313797",
+  "yieldPercent": "1.922278349254279199583199291",
+  "pdfSource": {
+    "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+    "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+    "pdfPage": 374,
+    "panel": "full"
+  },
+  "shareSource": {
+    "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+    "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+    "pdfPage": 398,
+    "panel": "full"
+  },
+  "priceFileSha256": "137805182c93cab13501b12fe27156daa733744c794c2179eb1cefa4684b9f99",
+  "limitations": [
+    "No full qualification replay or independent audit of this new metric.",
+    "Pre-price report availability uses the accepted HUL timing rule and external corroboration; exact PDF byte identity with that release is not established.",
+    "Action-screen completeness unknown; subsequent share-count continuity is retrospective, not a complete corporate-action history.",
+    "Cash flows are consolidated as filed, not reclassified continuing-only.",
+    "30 May price is a historical diagnostic, not necessarily an admissible live price at the shared 4 December 2026 cutoff."
+  ]
+}

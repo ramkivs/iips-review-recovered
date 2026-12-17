@@ -1,0 +1,533 @@
+{
+  "schema": "consumer-v3-band-partition/1",
+  "engineSha256": "dcf330e1aad1f4d66296c4609df5cde85fcf80e7c4e5f22d69c92ee56b7da273",
+  "families": [
+    {
+      "family": "CM-001-ebitda-margin",
+      "cuts": [
+        8,
+        15,
+        25
+      ],
+      "partitions": [
+        {
+          "x": -92,
+          "expected": 40,
+          "actual": 40
+        },
+        {
+          "x": 8,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 11.5,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 15,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 20,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 25,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 125,
+          "expected": 90,
+          "actual": 90
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 8,
+          "observed": 8,
+          "error": 0
+        },
+        {
+          "threshold": 15,
+          "observed": 15,
+          "error": 0
+        },
+        {
+          "threshold": 25,
+          "observed": 25,
+          "error": 0
+        }
+      ],
+      "declared": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "reached": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "passed": true
+    },
+    {
+      "family": "CM-005-roic",
+      "cuts": [
+        8,
+        14,
+        22
+      ],
+      "partitions": [
+        {
+          "x": -92,
+          "expected": 40,
+          "actual": 40
+        },
+        {
+          "x": 8,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 11,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 14,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 18,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 22,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 122,
+          "expected": 90,
+          "actual": 90
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 8,
+          "observed": 8,
+          "error": 0
+        },
+        {
+          "threshold": 14,
+          "observed": 14,
+          "error": 0
+        },
+        {
+          "threshold": 22,
+          "observed": 22,
+          "error": 0
+        }
+      ],
+      "declared": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "reached": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "passed": true
+    },
+    {
+      "family": "CM-002-revenue-growth",
+      "cuts": [
+        2,
+        5,
+        10
+      ],
+      "partitions": [
+        {
+          "x": -98,
+          "expected": 40,
+          "actual": 40
+        },
+        {
+          "x": 2,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 3.5,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 5,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 7.5,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 10,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 110,
+          "expected": 90,
+          "actual": 90
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 2,
+          "observed": 2,
+          "error": 0
+        },
+        {
+          "threshold": 5,
+          "observed": 5,
+          "error": 0
+        },
+        {
+          "threshold": 10,
+          "observed": 10,
+          "error": 0
+        }
+      ],
+      "declared": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "reached": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "passed": true
+    },
+    {
+      "family": "CM-006-pricing-power",
+      "cuts": [
+        30,
+        50,
+        70
+      ],
+      "partitions": [
+        {
+          "x": -70,
+          "expected": 40,
+          "actual": 40
+        },
+        {
+          "x": 30,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 40,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 50,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 60,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 70,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 170,
+          "expected": 90,
+          "actual": 90
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 30,
+          "observed": 30,
+          "error": 0
+        },
+        {
+          "threshold": 50,
+          "observed": 50,
+          "error": 0
+        },
+        {
+          "threshold": 70,
+          "observed": 70,
+          "error": 0
+        }
+      ],
+      "declared": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "reached": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "passed": true
+    },
+    {
+      "family": "CM-008-margin-resilience",
+      "cuts": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "partitions": [
+        {
+          "x": -99.6,
+          "expected": 40,
+          "actual": 40
+        },
+        {
+          "x": 0.4,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 0.5,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 0.6,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 0.7,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 0.8,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 100.8,
+          "expected": 90,
+          "actual": 90
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 0.4,
+          "observed": 0.4,
+          "error": 0
+        },
+        {
+          "threshold": 0.6,
+          "observed": 0.5999999999999999,
+          "error": 1.1102230246251565e-16
+        },
+        {
+          "threshold": 0.8,
+          "observed": 0.8,
+          "error": 0
+        }
+      ],
+      "declared": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "reached": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "passed": true
+    },
+    {
+      "family": "CM-003-leverage",
+      "cuts": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "partitions": [
+        {
+          "x": -98.5,
+          "expected": 90,
+          "actual": 90
+        },
+        {
+          "x": 1.5,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 2,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 2.5,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 3,
+          "expected": 55,
+          "actual": 55
+        },
+        {
+          "x": 3.5,
+          "expected": 55,
+          "actual": 55
+        },
+        {
+          "x": 103.5,
+          "expected": 30,
+          "actual": 30
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 1.5,
+          "observed": 1.5,
+          "error": 0
+        },
+        {
+          "threshold": 2.5,
+          "observed": 2.5,
+          "error": 0
+        },
+        {
+          "threshold": 3.5,
+          "observed": 3.5,
+          "error": 0
+        }
+      ],
+      "declared": [
+        30,
+        55,
+        75,
+        90
+      ],
+      "reached": [
+        30,
+        55,
+        75,
+        90
+      ],
+      "passed": true
+    },
+    {
+      "family": "CM-009-valuation",
+      "cuts": [
+        12,
+        20,
+        32
+      ],
+      "partitions": [
+        {
+          "x": -88,
+          "expected": 90,
+          "actual": 90
+        },
+        {
+          "x": 12,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 16,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 20,
+          "expected": 75,
+          "actual": 75
+        },
+        {
+          "x": 26,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 32,
+          "expected": 60,
+          "actual": 60
+        },
+        {
+          "x": 132,
+          "expected": 40,
+          "actual": 40
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 12,
+          "observed": 12,
+          "error": 0
+        },
+        {
+          "threshold": 20,
+          "observed": 20,
+          "error": 0
+        },
+        {
+          "threshold": 32,
+          "observed": 32,
+          "error": 0
+        }
+      ],
+      "declared": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "reached": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "passed": true
+    }
+  ],
+  "allPassed": true,
+  "proofScope": "finite numeric band input; source inspection establishes band() uses only calibrated gt/lt/range comparison endpoints; does not assert upstream resolver/source validity"
+}

@@ -1,0 +1,813 @@
+{
+  "schema": "consumer-v12-shared-components/1",
+  "datasetSha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+  "v1CalibrationSha256": "2c25fa39cb85f4202eafb0f57c08996aa4c6cd0619c7f462f3a8ca118833b0c9",
+  "v3CalibrationSha256": "1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461",
+  "summary": [
+    {
+      "field": "ebitdaMargin",
+      "count": 14,
+      "equal": 14,
+      "higher": 0,
+      "lower": 0
+    },
+    {
+      "field": "revenueGrowth",
+      "count": 10,
+      "equal": 10,
+      "higher": 0,
+      "lower": 0
+    },
+    {
+      "field": "priceContribution",
+      "count": 1,
+      "equal": 1,
+      "higher": 0,
+      "lower": 0
+    },
+    {
+      "field": "marginResilience",
+      "count": 9,
+      "equal": 9,
+      "higher": 0,
+      "lower": 0
+    },
+    {
+      "field": "debtEbitda",
+      "count": 4,
+      "equal": 4,
+      "higher": 0,
+      "lower": 0
+    },
+    {
+      "field": "roic",
+      "count": 4,
+      "equal": 2,
+      "higher": 0,
+      "lower": 2
+    },
+    {
+      "field": "peRatio",
+      "count": 1,
+      "equal": 0,
+      "higher": 1,
+      "lower": 0
+    }
+  ],
+  "rows": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 25.60954357503842,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 1.9791262763344974,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 40,
+          "v3": 40,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.9749557776230517,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "peRatio",
+          "input": 51.835968,
+          "v1Family": "CM-003-leverage",
+          "v3Family": "CM-009-valuation",
+          "v1": 30,
+          "v3": 40,
+          "delta": 10
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 40,
+          "risk": 0,
+          "profitability": 90,
+          "capitalEfficiency": 0,
+          "valuation": 40
+        },
+        "notApplicable": [
+          "risk",
+          "capital-efficiency"
+        ],
+        "v1Growth": 40,
+        "v1Risk": null,
+        "v1Valuation": 30,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 24.128249674256995,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "priceContribution",
+          "input": 20,
+          "v1Family": "CM-006-pricing-power",
+          "v3Family": "CM-006-pricing-power",
+          "v1": 40,
+          "v3": 40,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 40,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": null,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 22.820739165284973,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 1.282488485578459,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 40,
+          "v3": 40,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.9848629091953279,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 40,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 40,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 23.00355427335235,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 5.010550748263354,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.986435187561667,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 75,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 75,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "segment": "discretionary",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 18.74742299359221,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": -4.4770308155605125,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 40,
+          "v3": 40,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.883093197042714,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "debtEbitda",
+          "input": 0.360310740462807,
+          "v1Family": "CM-003-leverage",
+          "v3Family": "CM-003-leverage",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "roic",
+          "input": 17.689614020375817,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-005-roic",
+          "v1": 90,
+          "v3": 75,
+          "delta": -15
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 40,
+          "risk": 90,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 40,
+        "v1Risk": 90,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": 79.5
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "segment": "discretionary",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 20.873977125378754,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 4.948796099289732,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 60,
+          "v3": 60,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.8944732965232541,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "debtEbitda",
+          "input": 0.5289564737401887,
+          "v1Family": "CM-003-leverage",
+          "v3Family": "CM-003-leverage",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "roic",
+          "input": 17.95623976474107,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-005-roic",
+          "v1": 90,
+          "v3": 75,
+          "delta": -15
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 60,
+          "risk": 90,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 60,
+        "v1Risk": 90,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": 79.5
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 24.71116092024576,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 0,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": null,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 23.41508814663177,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 14.617880995329058,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 0,
+          "growth": 90,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "quality",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 90,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 18.830586529206638,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 6.997323079656992,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.9240661130564832,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "debtEbitda",
+          "input": 0.36893074575799634,
+          "v1Family": "CM-003-leverage",
+          "v3Family": "CM-003-leverage",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "roic",
+          "input": 41.5128257350312,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-005-roic",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 75,
+          "risk": 90,
+          "profitability": 79.5,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 75,
+        "v1Risk": 90,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": 79.5
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 19.519893648516913,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 6.737681738559553,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.9320744410103654,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "debtEbitda",
+          "input": 0.3692197401541313,
+          "v1Family": "CM-003-leverage",
+          "v3Family": "CM-003-leverage",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "roic",
+          "input": 41.67611068627672,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-005-roic",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 75,
+          "risk": 90,
+          "profitability": 79.5,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 75,
+        "v1Risk": 90,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": 79.5
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 21.669282614717016,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 12.203460064228743,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.9296294570531461,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 90,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 90,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "segment": "staples",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 18.60260083755786,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        },
+        {
+          "field": "revenueGrowth",
+          "input": 25.667066752839073,
+          "v1Family": "CM-002-revenue-growth",
+          "v3Family": "CM-002-revenue-growth",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        },
+        {
+          "field": "marginResilience",
+          "input": 0.9234779422900268,
+          "v1Family": "CM-008-margin-resilience",
+          "v3Family": "CM-008-margin-resilience",
+          "v1": 90,
+          "v3": 90,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 90,
+          "growth": 90,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": 90,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "segment": "retailer",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 7.76919053102317,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 40,
+          "v3": 40,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 0,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 40,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": null,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "segment": "restaurant",
+      "components": [
+        {
+          "field": "ebitdaMargin",
+          "input": 20.125265822013663,
+          "v1Family": "CM-001-ebitda-margin",
+          "v3Family": "CM-001-ebitda-margin",
+          "v1": 75,
+          "v3": 75,
+          "delta": 0
+        }
+      ],
+      "pillars": {
+        "v3": {
+          "quality": 0,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ],
+        "v1Growth": null,
+        "v1Risk": null,
+        "v1Valuation": null,
+        "v1ProfitabilityComparable": null
+      },
+      "limitations": "No v1 quality or composite computed; v3 zero placeholders identified by notApplicable."
+    }
+  ]
+}

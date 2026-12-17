@@ -1,0 +1,22 @@
+// Provisional resolver execution using prior text extraction, NOT reverified PDF bytes.
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {qualifyIssuerToEngines} from '../src/investment/qualification';
+import {dataset,filed,issuer,period} from '../tests/investment/w10Fixtures';
+import type {SourceRef} from '../src/investment/contracts/observation';
+const root=resolve(__dirname,'../..');const path='handoff/consumer-e06-2026-12-13/reviews/consumer_staged_focused_pages.review.json';
+const bytes=readFileSync(resolve(root,path));const sha=createHash('sha256').update(bytes).digest('hex');
+const doc=JSON.parse(bytes.toString()).documents.find((x:any)=>x.ref.includes('GODREJ_CONSUMER')&&x.kind==='ANNUAL_REPORT');
+if(!doc||doc.sha256!=='bdc4c329bf37ad248654f03f318cb3b41e4227e5e1a9fa3f8cd4b69bfd279553')throw Error('Prior extract mismatch');
+const p469=doc.extractedPages.find((x:any)=>x.pdfPage===469)?.text as string;
+const p470=doc.extractedPages.find((x:any)=>x.pdfPage===470)?.text as string;
+for(const [p,s] of [[p469,'402.78'],[p469,'12,598.57'],[p470,'198.23'],[p470,'296.37'],[p470,'758.78']] as const)if(!p?.includes(s))throw Error('Missing extracted figure '+s);
+const ref:SourceRef={kind:'FILING',ref:'PROVISIONAL:prior-page-extract-not-reverified-primary/'+path,sha256:sha};
+const end='2024-03-31',id='IN:EQISIN:INE102D01028';
+const crore={PROFIT_BEFORE_TAX:198.23,FINANCE_COSTS:296.37,TAX_EXPENSE:758.78,TOTAL_EQUITY:12598.57,CASH_AND_CASH_EQUIVALENTS:402.78};
+const values=Object.fromEntries(Object.entries(crore).map(([k,v])=>[k,filed(v*10000000,end,ref)]));
+const content=dataset({issuers:[issuer({issuerId:id,legalName:'Godrej Consumer Products Limited',sector:'Consumer',subSegment:'staples'})],periods:[period({issuerId:id,fiscal:{periodStart:'2023-04-01',periodEnd:end,fiscalYear:2024},values,ref,filedAt:'2024-08-01'})]});
+const report=qualifyIssuerToEngines({content,issuerId:id,asOf:'2024-08-02',engineIds:['sector.consumer'],policy:{allowClosingBalanceRatioDerivations:true}});
+const field=report.engines.find(x=>x.engineId==='sector.consumer')?.fields.find(x=>x.field==='roic');if(!field)throw Error('ROIC field missing');
+console.log(JSON.stringify({status:'PROVISIONAL_EXTRACT_BASED_NOT_REVERIFIED_SOURCE',sourceExtract:path,sourceExtractSha256:sha,previouslyRecordedPdfSha256:doc.sha256,primaryPdfRehashed:false,simulatedFilingDate:'2024-08-01',simulatedAsOf:'2024-08-02',currencyUnit:'INR_CRORE (converted to INR)',inputs:crore,resolverField:field},null,2));

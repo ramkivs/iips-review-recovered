@@ -1,0 +1,1678 @@
+{
+  "schema": "consumer-v3-adjudication-probe/1",
+  "datasetSha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "calibrationSha256": "1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461",
+  "posture": {
+    "governance": {
+      "status": "PENDING_VERIFICATION",
+      "liveQualificationAllowed": false,
+      "certified": false,
+      "authority": "W11-DB Batch 5 methodology implementation — PA 034 (consumer ROIC), PA 031 (margin resilience), PA 029 (price contribution); owner-approved 2026-12-04",
+      "supersedes": "nothing: v1.0.0 remains the live frozen calibration and is not modified",
+      "deviations": [
+        "CM-005-roic replaces the v1.0.0 roic read against CM-002-revenue-growth: a return measure is no longer banded with a growth table",
+        "CM-008-margin-resilience keeps its 0.4 / 0.6 / 0.8 thresholds; only the derivation that feeds it is new"
+      ],
+      "bandScoreBasis": "The 40/60/75/90 ladder is the sector convention already published in v1.0.0; only the threshold structure is new. Ratified under PA-W11-SCORE-01 (W11-DD / CM-R4); certification still requires the W11 verification gate and an owner pin."
+    },
+    "registryEntry": {
+      "engineId": "sector.consumer",
+      "ies": "IES-013",
+      "iesTitle": "Consumer Sector Engine",
+      "sectorFamily": "Consumer",
+      "engineVersion": "3.0.0",
+      "secVersion": "1.0",
+      "semcVersion": "1.0",
+      "calibrationProfile": "consumer-calibration-3.0.0",
+      "calibrationVersion": "3.0.0",
+      "contractVersion": "IES-013 v3.0 (W11-DB / PA-W11-A13-V3-MANIFEST Rev 3)",
+      "capabilities": [
+        "metrics",
+        "scoring",
+        "calibration"
+      ],
+      "ontologyDimensions": 8,
+      "freezeManifest": "PA-W11-A13-V3-MANIFEST Revision 3 — PENDING PA-W11-VER-01",
+      "readinessCertificate": "PENDING PA-W11-VER-01 — gate NOT ENTERED",
+      "verificationStatus": "PENDING_VERIFICATION",
+      "verificationGate": "PA-W11-VER-01",
+      "frozenBaseline": "PENDING PA-W11-VER-01",
+      "liveQualificationAllowed": false,
+      "routingEligible": false
+    }
+  },
+  "rows": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 25.60954357503842,
+        "marginResilience": 0.9749557776230517,
+        "peRatio": 51.835968,
+        "revenueGrowth": 1.9791262763344974
+      },
+      "recorded": 76.7,
+      "pillars": {
+        "quality": 90,
+        "growth": 40,
+        "risk": 0,
+        "profitability": 90,
+        "capitalEfficiency": 0,
+        "valuation": 40
+      },
+      "composite": 76.7,
+      "notApplicable": [
+        "risk",
+        "capital-efficiency"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 24.128249674256995,
+        "priceContribution": 20
+      },
+      "recorded": 52.7,
+      "pillars": {
+        "quality": 40,
+        "growth": 0,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 52.7,
+      "notApplicable": [
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 22.820739165284973,
+        "marginResilience": 0.9848629091953279,
+        "revenueGrowth": 1.282488485578459
+      },
+      "recorded": 75,
+      "pillars": {
+        "quality": 90,
+        "growth": 40,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 75,
+      "notApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 23.00355427335235,
+        "marginResilience": 0.986435187561667,
+        "revenueGrowth": 5.010550748263354
+      },
+      "recorded": 82.5,
+      "pillars": {
+        "quality": 90,
+        "growth": 75,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 82.5,
+      "notApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "segment": "discretionary",
+      "metrics": {
+        "debtEbitda": 0.360310740462807,
+        "ebitdaMargin": 18.74742299359221,
+        "marginResilience": 0.883093197042714,
+        "revenueGrowth": -4.4770308155605125,
+        "roic": 17.689614020375817
+      },
+      "recorded": 72.6,
+      "pillars": {
+        "quality": 90,
+        "growth": 40,
+        "risk": 90,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 72.6,
+      "notApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "segment": "discretionary",
+      "metrics": {
+        "debtEbitda": 0.5289564737401887,
+        "ebitdaMargin": 20.873977125378754,
+        "marginResilience": 0.8944732965232541,
+        "revenueGrowth": 4.948796099289732,
+        "roic": 17.95623976474107
+      },
+      "recorded": 78.5,
+      "pillars": {
+        "quality": 90,
+        "growth": 60,
+        "risk": 90,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 78.5,
+      "notApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 24.71116092024576
+      },
+      "recorded": 75,
+      "pillars": {
+        "quality": 0,
+        "growth": 0,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 75,
+      "notApplicable": [
+        "quality",
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 23.41508814663177,
+        "revenueGrowth": 14.617880995329058
+      },
+      "recorded": 81.4,
+      "pillars": {
+        "quality": 0,
+        "growth": 90,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 81.4,
+      "notApplicable": [
+        "quality",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "segment": "staples",
+      "metrics": {
+        "debtEbitda": 0.36893074575799634,
+        "ebitdaMargin": 18.830586529206638,
+        "marginResilience": 0.9240661130564832,
+        "revenueGrowth": 6.997323079656992,
+        "roic": 41.5128257350312
+      },
+      "recorded": 84.9,
+      "pillars": {
+        "quality": 90,
+        "growth": 75,
+        "risk": 90,
+        "profitability": 79.5,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 84.9,
+      "notApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "segment": "staples",
+      "metrics": {
+        "debtEbitda": 0.3692197401541313,
+        "ebitdaMargin": 19.519893648516913,
+        "marginResilience": 0.9320744410103654,
+        "revenueGrowth": 6.737681738559553,
+        "roic": 41.67611068627672
+      },
+      "recorded": 84.9,
+      "pillars": {
+        "quality": 90,
+        "growth": 75,
+        "risk": 90,
+        "profitability": 79.5,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 84.9,
+      "notApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 21.669282614717016,
+        "marginResilience": 0.9296294570531461,
+        "revenueGrowth": 12.203460064228743
+      },
+      "recorded": 85.7,
+      "pillars": {
+        "quality": 90,
+        "growth": 90,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 85.7,
+      "notApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "segment": "staples",
+      "metrics": {
+        "ebitdaMargin": 18.60260083755786,
+        "marginResilience": 0.9234779422900268,
+        "revenueGrowth": 25.667066752839073
+      },
+      "recorded": 85.7,
+      "pillars": {
+        "quality": 90,
+        "growth": 90,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 85.7,
+      "notApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "segment": "retailer",
+      "metrics": {
+        "ebitdaMargin": 7.76919053102317
+      },
+      "recorded": 40,
+      "pillars": {
+        "quality": 0,
+        "growth": 0,
+        "risk": 0,
+        "profitability": 40,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 40,
+      "notApplicable": [
+        "quality",
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "segment": "restaurant",
+      "metrics": {
+        "ebitdaMargin": 20.125265822013663
+      },
+      "recorded": 75,
+      "pillars": {
+        "quality": 0,
+        "growth": 0,
+        "risk": 0,
+        "profitability": 75,
+        "capitalEfficiency": 0,
+        "valuation": 0
+      },
+      "composite": 75,
+      "notApplicable": [
+        "quality",
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "baselineMatch": true
+    }
+  ],
+  "coverage": [
+    {
+      "family": "CM-001-ebitda-margin",
+      "field": "ebitdaMargin",
+      "possibleRungs": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "observedRungs": [
+        40,
+        75,
+        90
+      ],
+      "observations": [
+        {
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+          "value": 25.60954357503842,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+          "value": 24.128249674256995,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:DABUR:2025-03-31",
+          "value": 22.820739165284973,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:DABUR:2026-03-31",
+          "value": 23.00355427335235,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "value": 18.74742299359221,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "value": 20.873977125378754,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+          "value": 24.71116092024576,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+          "value": 23.41508814663177,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "value": 18.830586529206638,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "value": 19.519893648516913,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:MARICO:2025-03-31",
+          "value": 21.669282614717016,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:MARICO:2026-03-31",
+          "value": 18.60260083755786,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+          "value": 7.76919053102317,
+          "band": 40
+        },
+        {
+          "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+          "value": 20.125265822013663,
+          "band": 75
+        }
+      ],
+      "boundaries": [
+        {
+          "threshold": 8,
+          "tested": [
+            {
+              "input": 7.999999,
+              "expected": 40,
+              "actual": 40
+            },
+            {
+              "input": 8,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 8.000001,
+              "expected": 60,
+              "actual": 60
+            }
+          ],
+          "match": true,
+          "crossing": true
+        },
+        {
+          "threshold": 15,
+          "tested": [
+            {
+              "input": 14.999999,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 15,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 15.000001,
+              "expected": 75,
+              "actual": 75
+            }
+          ],
+          "match": true,
+          "crossing": true
+        },
+        {
+          "threshold": 25,
+          "tested": [
+            {
+              "input": 24.999999,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 25,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 25.000001,
+              "expected": 90,
+              "actual": 90
+            }
+          ],
+          "match": true,
+          "crossing": true
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 8,
+          "left": 40,
+          "right": 60,
+          "transition": 8,
+          "within1e6": true
+        },
+        {
+          "threshold": 15,
+          "left": 60,
+          "right": 75,
+          "transition": 15,
+          "within1e6": true
+        },
+        {
+          "threshold": 25,
+          "left": 75,
+          "right": 90,
+          "transition": 25,
+          "within1e6": true
+        }
+      ],
+      "crossed": [
+        8,
+        15,
+        25
+      ]
+    },
+    {
+      "family": "CM-002-revenue-growth",
+      "field": "revenueGrowth",
+      "possibleRungs": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "observedRungs": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "observations": [
+        {
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+          "value": 1.9791262763344974,
+          "band": 40
+        },
+        {
+          "recordId": "sector.consumer:DABUR:2025-03-31",
+          "value": 1.282488485578459,
+          "band": 40
+        },
+        {
+          "recordId": "sector.consumer:DABUR:2026-03-31",
+          "value": 5.010550748263354,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "value": -4.4770308155605125,
+          "band": 40
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "value": 4.948796099289732,
+          "band": 60
+        },
+        {
+          "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+          "value": 14.617880995329058,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "value": 6.997323079656992,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "value": 6.737681738559553,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:MARICO:2025-03-31",
+          "value": 12.203460064228743,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:MARICO:2026-03-31",
+          "value": 25.667066752839073,
+          "band": 90
+        }
+      ],
+      "boundaries": [
+        {
+          "threshold": 2,
+          "tested": [
+            {
+              "input": 1.999999,
+              "expected": 40,
+              "actual": 40
+            },
+            {
+              "input": 2,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 2.000001,
+              "expected": 60,
+              "actual": 60
+            }
+          ],
+          "match": true,
+          "crossing": true
+        },
+        {
+          "threshold": 5,
+          "tested": [
+            {
+              "input": 4.999999,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 5,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 5.000001,
+              "expected": 75,
+              "actual": 75
+            }
+          ],
+          "match": true,
+          "crossing": true
+        },
+        {
+          "threshold": 10,
+          "tested": [
+            {
+              "input": 9.999999,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 10,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 10.000001,
+              "expected": 90,
+              "actual": 90
+            }
+          ],
+          "match": true,
+          "crossing": true
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 2,
+          "left": 40,
+          "right": 60,
+          "transition": 2,
+          "within1e6": true
+        },
+        {
+          "threshold": 5,
+          "left": 60,
+          "right": 75,
+          "transition": 5,
+          "within1e6": true
+        },
+        {
+          "threshold": 10,
+          "left": 75,
+          "right": 90,
+          "transition": 10,
+          "within1e6": true
+        }
+      ],
+      "crossed": [
+        2,
+        5,
+        10
+      ]
+    },
+    {
+      "family": "CM-003-leverage",
+      "field": "debtEbitda",
+      "possibleRungs": [
+        30,
+        55,
+        75,
+        90
+      ],
+      "observedRungs": [
+        90
+      ],
+      "observations": [
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "value": 0.360310740462807,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "value": 0.5289564737401887,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "value": 0.36893074575799634,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "value": 0.3692197401541313,
+          "band": 90
+        }
+      ],
+      "boundaries": [
+        {
+          "threshold": 1.5,
+          "tested": [
+            {
+              "input": 1.499999,
+              "expected": 90,
+              "actual": 90
+            },
+            {
+              "input": 1.5,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 1.500001,
+              "expected": 75,
+              "actual": 75
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 2.5,
+          "tested": [
+            {
+              "input": 2.499999,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 2.5,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 2.500001,
+              "expected": 55,
+              "actual": 55
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 3.5,
+          "tested": [
+            {
+              "input": 3.499999,
+              "expected": 55,
+              "actual": 55
+            },
+            {
+              "input": 3.5,
+              "expected": 55,
+              "actual": 55
+            },
+            {
+              "input": 3.500001,
+              "expected": 30,
+              "actual": 30
+            }
+          ],
+          "match": true,
+          "crossing": false
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 1.5,
+          "left": 90,
+          "right": 75,
+          "transition": 1.5,
+          "within1e6": true
+        },
+        {
+          "threshold": 2.5,
+          "left": 75,
+          "right": 55,
+          "transition": 2.5,
+          "within1e6": true
+        },
+        {
+          "threshold": 3.5,
+          "left": 55,
+          "right": 30,
+          "transition": 3.5,
+          "within1e6": true
+        }
+      ],
+      "crossed": []
+    },
+    {
+      "family": "CM-005-roic",
+      "field": "roic",
+      "possibleRungs": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "observedRungs": [
+        75,
+        90
+      ],
+      "observations": [
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "value": 17.689614020375817,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "value": 17.95623976474107,
+          "band": 75
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "value": 41.5128257350312,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "value": 41.67611068627672,
+          "band": 90
+        }
+      ],
+      "boundaries": [
+        {
+          "threshold": 8,
+          "tested": [
+            {
+              "input": 7.999999,
+              "expected": 40,
+              "actual": 40
+            },
+            {
+              "input": 8,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 8.000001,
+              "expected": 60,
+              "actual": 60
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 14,
+          "tested": [
+            {
+              "input": 13.999999,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 14,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 14.000001,
+              "expected": 75,
+              "actual": 75
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 22,
+          "tested": [
+            {
+              "input": 21.999999,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 22,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 22.000001,
+              "expected": 90,
+              "actual": 90
+            }
+          ],
+          "match": true,
+          "crossing": true
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 8,
+          "left": 40,
+          "right": 60,
+          "transition": 8,
+          "within1e6": true
+        },
+        {
+          "threshold": 14,
+          "left": 60,
+          "right": 75,
+          "transition": 14,
+          "within1e6": true
+        },
+        {
+          "threshold": 22,
+          "left": 75,
+          "right": 90,
+          "transition": 22,
+          "within1e6": true
+        }
+      ],
+      "crossed": [
+        22
+      ]
+    },
+    {
+      "family": "CM-006-pricing-power",
+      "field": "priceContribution",
+      "possibleRungs": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "observedRungs": [
+        40
+      ],
+      "observations": [
+        {
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+          "value": 20,
+          "band": 40
+        }
+      ],
+      "boundaries": [
+        {
+          "threshold": 30,
+          "tested": [
+            {
+              "input": 29.999999,
+              "expected": 40,
+              "actual": 40
+            },
+            {
+              "input": 30,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 30.000001,
+              "expected": 60,
+              "actual": 60
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 50,
+          "tested": [
+            {
+              "input": 49.999999,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 50,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 50.000001,
+              "expected": 75,
+              "actual": 75
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 70,
+          "tested": [
+            {
+              "input": 69.999999,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 70,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 70.000001,
+              "expected": 90,
+              "actual": 90
+            }
+          ],
+          "match": true,
+          "crossing": false
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 30,
+          "left": 40,
+          "right": 60,
+          "transition": 30,
+          "within1e6": true
+        },
+        {
+          "threshold": 50,
+          "left": 60,
+          "right": 75,
+          "transition": 50,
+          "within1e6": true
+        },
+        {
+          "threshold": 70,
+          "left": 75,
+          "right": 90,
+          "transition": 70,
+          "within1e6": true
+        }
+      ],
+      "crossed": []
+    },
+    {
+      "family": "CM-008-margin-resilience",
+      "field": "marginResilience",
+      "possibleRungs": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "observedRungs": [
+        90
+      ],
+      "observations": [
+        {
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+          "value": 0.9749557776230517,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:DABUR:2025-03-31",
+          "value": 0.9848629091953279,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:DABUR:2026-03-31",
+          "value": 0.986435187561667,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+          "value": 0.883093197042714,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+          "value": 0.8944732965232541,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+          "value": 0.9240661130564832,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+          "value": 0.9320744410103654,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:MARICO:2025-03-31",
+          "value": 0.9296294570531461,
+          "band": 90
+        },
+        {
+          "recordId": "sector.consumer:MARICO:2026-03-31",
+          "value": 0.9234779422900268,
+          "band": 90
+        }
+      ],
+      "boundaries": [
+        {
+          "threshold": 0.4,
+          "tested": [
+            {
+              "input": 0.39999900000000005,
+              "expected": 40,
+              "actual": 40
+            },
+            {
+              "input": 0.4,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 0.400001,
+              "expected": 60,
+              "actual": 60
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 0.6,
+          "tested": [
+            {
+              "input": 0.599999,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 0.6,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 0.600001,
+              "expected": 75,
+              "actual": 75
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 0.8,
+          "tested": [
+            {
+              "input": 0.799999,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 0.8,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 0.8000010000000001,
+              "expected": 90,
+              "actual": 90
+            }
+          ],
+          "match": true,
+          "crossing": false
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 0.4,
+          "left": 40,
+          "right": 60,
+          "transition": 0.4,
+          "within1e6": true
+        },
+        {
+          "threshold": 0.6,
+          "left": 60,
+          "right": 75,
+          "transition": 0.5999999999999999,
+          "within1e6": true
+        },
+        {
+          "threshold": 0.8,
+          "left": 75,
+          "right": 90,
+          "transition": 0.8,
+          "within1e6": true
+        }
+      ],
+      "crossed": []
+    },
+    {
+      "family": "CM-009-valuation",
+      "field": "peRatio",
+      "possibleRungs": [
+        40,
+        60,
+        75,
+        90
+      ],
+      "observedRungs": [
+        40
+      ],
+      "observations": [
+        {
+          "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+          "value": 51.835968,
+          "band": 40
+        }
+      ],
+      "boundaries": [
+        {
+          "threshold": 12,
+          "tested": [
+            {
+              "input": 11.999999,
+              "expected": 90,
+              "actual": 90
+            },
+            {
+              "input": 12,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 12.000001,
+              "expected": 75,
+              "actual": 75
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 20,
+          "tested": [
+            {
+              "input": 19.999999,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 20,
+              "expected": 75,
+              "actual": 75
+            },
+            {
+              "input": 20.000001,
+              "expected": 60,
+              "actual": 60
+            }
+          ],
+          "match": true,
+          "crossing": false
+        },
+        {
+          "threshold": 32,
+          "tested": [
+            {
+              "input": 31.999999,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 32,
+              "expected": 60,
+              "actual": 60
+            },
+            {
+              "input": 32.000001,
+              "expected": 40,
+              "actual": 40
+            }
+          ],
+          "match": true,
+          "crossing": false
+        }
+      ],
+      "bisections": [
+        {
+          "threshold": 12,
+          "left": 90,
+          "right": 75,
+          "transition": 12,
+          "within1e6": true
+        },
+        {
+          "threshold": 20,
+          "left": 75,
+          "right": 60,
+          "transition": 20,
+          "within1e6": true
+        },
+        {
+          "threshold": 32,
+          "left": 60,
+          "right": 40,
+          "transition": 32,
+          "within1e6": true
+        }
+      ],
+      "crossed": []
+    }
+  ],
+  "segments": [
+    {
+      "segment": "staples",
+      "weightSum": 1,
+      "weights": {
+        "quality": 0.35,
+        "growth": 0.15,
+        "risk": 0.15,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      }
+    },
+    {
+      "segment": "discretionary",
+      "weightSum": 1,
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.25,
+        "risk": 0.2,
+        "profitability": 0.15,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      }
+    },
+    {
+      "segment": "luxury",
+      "weightSum": 1,
+      "weights": {
+        "quality": 0.35,
+        "growth": 0.15,
+        "risk": 0.15,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      }
+    },
+    {
+      "segment": "retailer",
+      "weightSum": 1,
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.2,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      }
+    },
+    {
+      "segment": "restaurant",
+      "weightSum": 1,
+      "weights": {
+        "quality": 0.25,
+        "growth": 0.2,
+        "risk": 0.2,
+        "profitability": 0.2,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      }
+    },
+    {
+      "segment": "dtc",
+      "weightSum": 1,
+      "weights": {
+        "quality": 0.3,
+        "growth": 0.25,
+        "risk": 0.15,
+        "profitability": 0.15,
+        "capitalEfficiency": 0.1,
+        "valuation": 0.05
+      }
+    }
+  ],
+  "selectorMatrix": [
+    {
+      "segment": "staples",
+      "businessModel": "branded",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "staples",
+      "businessModel": "retailer",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "staples",
+      "businessModel": "restaurant",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "staples",
+      "businessModel": "dtc",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "discretionary",
+      "businessModel": "branded",
+      "composite": 75.6,
+      "finite": true
+    },
+    {
+      "segment": "discretionary",
+      "businessModel": "retailer",
+      "composite": 75.6,
+      "finite": true
+    },
+    {
+      "segment": "discretionary",
+      "businessModel": "restaurant",
+      "composite": 75.6,
+      "finite": true
+    },
+    {
+      "segment": "discretionary",
+      "businessModel": "dtc",
+      "composite": 75.6,
+      "finite": true
+    },
+    {
+      "segment": "discretionary",
+      "businessModel": "multi-brand",
+      "composite": 75.6,
+      "finite": true
+    },
+    {
+      "segment": "luxury",
+      "businessModel": "branded",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "luxury",
+      "businessModel": "retailer",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "luxury",
+      "businessModel": "restaurant",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "luxury",
+      "businessModel": "dtc",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "luxury",
+      "businessModel": "multi-brand",
+      "composite": 74.6,
+      "finite": true
+    },
+    {
+      "segment": "retailer",
+      "businessModel": "branded",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "retailer",
+      "businessModel": "retailer",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "retailer",
+      "businessModel": "restaurant",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "retailer",
+      "businessModel": "dtc",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "retailer",
+      "businessModel": "multi-brand",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "restaurant",
+      "businessModel": "branded",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "restaurant",
+      "businessModel": "retailer",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "restaurant",
+      "businessModel": "restaurant",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "restaurant",
+      "businessModel": "dtc",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "restaurant",
+      "businessModel": "multi-brand",
+      "composite": 75.4,
+      "finite": true
+    },
+    {
+      "segment": "dtc",
+      "businessModel": "branded",
+      "composite": 74.8,
+      "finite": true
+    },
+    {
+      "segment": "dtc",
+      "businessModel": "retailer",
+      "composite": 74.8,
+      "finite": true
+    },
+    {
+      "segment": "dtc",
+      "businessModel": "restaurant",
+      "composite": 74.8,
+      "finite": true
+    },
+    {
+      "segment": "dtc",
+      "businessModel": "dtc",
+      "composite": 74.8,
+      "finite": true
+    },
+    {
+      "segment": "dtc",
+      "businessModel": "multi-brand",
+      "composite": 74.8,
+      "finite": true
+    }
+  ],
+  "hulRenormalisation": {
+    "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+    "notApplicable": [
+      "risk",
+      "capital-efficiency"
+    ],
+    "contributions": [
+      {
+        "name": "quality",
+        "weight": 0.35,
+        "score": 90
+      },
+      {
+        "name": "growth",
+        "weight": 0.15,
+        "score": 40
+      },
+      {
+        "name": "profitability",
+        "weight": 0.2,
+        "score": 90
+      },
+      {
+        "name": "valuation",
+        "weight": 0.05,
+        "score": 40
+      }
+    ],
+    "weightSum": 0.75,
+    "weightedSum": 57.5,
+    "unroundedComposite": 76.66666666666667,
+    "reportedComposite": 76.7
+  },
+  "limitations": [
+    "Read-only observations, not gate adjudication or proof of full independence.",
+    "Bisections and boundary probes are local tests, not exhaustive proof of no undeclared switch points.",
+    "Engine reports structural or missing-input pillar NA; this does not imply genuine record-level NOT_APPLICABLE.",
+    "V-08 and V-09 evaluate real-data rung/threshold coverage separately from E-06 populated-family count."
+  ]
+}
