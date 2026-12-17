@@ -1,15 +1,15 @@
 {
   "candidate": {
     "artifacts": {
-      "acceptance": "docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json",
-      "ladder": "docs/integration/artifacts/w11-dw-2026-12-04/ratified-score-ladder-rev7.json",
-      "manifest": "docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json",
-      "validation": "docs/integration/artifacts/w11-dw-2026-12-04/validation-evidence-rev7.json"
+      "acceptance": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-acceptance-evidence-rev8.json",
+      "ladder": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/ratified-score-ladder-rev8.json",
+      "manifest": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-a13-pin-manifest-rev13.json",
+      "validation": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/validation-evidence-rev8.json"
     },
     "frozen": true,
-    "frozenAt": "2026-12-16",
-    "frozenBy": "Principal / Program Authority (Ramki) — hospitality adjudication pass (PR #841 unmerged HEAD 22ddf9a8)",
-    "sha": "22ddf9a872231960f6c67aacd18d60e0e4c77649"
+    "frozenAt": "2026-12-17",
+    "frozenBy": "Principal / Program Authority (Ramki) — hospitality VR v2 pass (PR #844 merge commit on main ad6310dd)",
+    "sha": "ad6310dd76083edc9cb29c1104cbf971b4a5abee"
   },
   "consumerE06Entry": {
     "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
@@ -33,7 +33,7 @@
     "waiverRevision": 2
   },
   "gateId": "PA-W11-VER-01",
-  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6); candidate remains pinned to 22ddf9a8 (w11-dw-2026-12-04 Rev 7 / manifest Rev 12) pending post-merge VR v2; sector.hospitality verification record remains published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json. On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers); V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare is unchanged and remains unentered.",
+  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare is unchanged and remains unentered.",
   "observations": [
     {
       "auditAgreementPercent": 100,
@@ -392,5 +392,5 @@
   ],
   "stateStatus": "ENTERED — sector.hospitality and sector.consumer (E-06) frozen and returned; sector.healthcare unchanged",
   "updatedAt": "2026-12-17",
-  "updatedBy": "Principal / Program Authority (Ramki) — PA-W11-VER-01 Gate Rev 4 / Manifest Rev 13 Class B pass (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile); V-08..V-12 unwaived"
+  "updatedBy": "Principal / Program Authority (Ramki) — hospitality VR v2 (SM-10) post-merge on main ad6310dd (PR #844), Rev 4 / Acceptance Rev 8 / Manifest Rev 13; V-08..V-10 and V-12 (RD-01..RD-05) unwaived"
 }
