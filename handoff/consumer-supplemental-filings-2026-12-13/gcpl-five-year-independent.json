@@ -1,0 +1,59 @@
+{
+  "status": "NON_ADMITTED_SOURCE_PROVENANCE_AND_ASOF_PENDING",
+  "units": "INR crore",
+  "rows": [
+    {
+      "year": "2021",
+      "revenue": "11028.62",
+      "pbt": "2080.36",
+      "finance": "126.63",
+      "depreciationAmortisation": "203.85",
+      "ebitda": "2410.84",
+      "marginPct": "21.85985191256929697459881653370956656409"
+    },
+    {
+      "year": "2022",
+      "revenue": "12276.50",
+      "pbt": "2155.26",
+      "finance": "110.16",
+      "depreciationAmortisation": "209.93",
+      "ebitda": "2475.35",
+      "marginPct": "20.16332016454201115953244002769518999715"
+    },
+    {
+      "year": "2023",
+      "revenue": "13315.97",
+      "pbt": "2132.73",
+      "finance": "175.74",
+      "depreciationAmortisation": "236.29",
+      "ebitda": "2544.76",
+      "marginPct": "19.11058676161030702231981598036042436263"
+    },
+    {
+      "year": "2024",
+      "revenue": "14096.11",
+      "pbt": "198.23",
+      "finance": "296.37",
+      "depreciationAmortisation": "240.96",
+      "ebitda": "735.56",
+      "marginPct": "5.218177213429804392843131899509864778297"
+    },
+    {
+      "year": "2025",
+      "revenue": "14364.29",
+      "pbt": "2671.89",
+      "finance": "350.11",
+      "depreciationAmortisation": "234.00",
+      "ebitda": "3256.00",
+      "marginPct": "22.66732292372264831745947763516331123919"
+    }
+  ],
+  "meanPct": "17.80385179517481357335073641528767138827",
+  "populationDeviationPct": "6.415268354584308373284485920397749379018",
+  "rawIndex": "0.6396696384361630361913070095947364426358",
+  "resolverRounded": 0.63967,
+  "warnings": [
+    "User-provided original FY22 size and SHA-256 match the reconstructed bytes; this does not independently verify the original source or public dissemination.",
+    "Source origin, cutoff dissemination, simulated as-of, five-year comparability and supplemental audit remain open."
+  ]
+}

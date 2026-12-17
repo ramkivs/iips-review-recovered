@@ -1,0 +1,77 @@
+  Consolidated Balance Sheet As at March 31, 2024
+                                                                                                                        ` Crore
+                                                                     Note             As at            As at
+                                                                         No.     March 31, 2024    March 31, 2023
+         I.  ASSETS
+          1.  Non-current assets
+                   (a)   Property, Plant and Equipment                                   3             1,281.25            1,437.40
+                 (b)   Capital work-in-progress                                        4                78.15              41.61
+                   (c)   Investment property                                     3A               10.58                              -
+                 (d)   Right-of-use assets                                            5               165.12              96.67
+                  (e)   Goodwill                                                    6             5,026.39            5,822.25
+                      (f)   Other Intangible assets                                         6             3,956.90            2,577.34
+                 (g)   Intangible assets under development                         6A                 5.21                3.81
+                  (h)   Financial Assets
+                                  (i)   Other Investments                                        7             1,787.48             839.33
+                                   (ii)   Loans                                                  8                 0.01                0.03
+                                    (iii)  Others                                                  9                24.93              21.61
+                         (i)   Deferred tax assets (net)                                   10D             384.17             702.75
+                         (j)   Non-Current Tax Assets (net)                                10C             121.59             101.32
+                   (k)   Other non-current assets                                       11               92.88              48.68
+               Total Non Current Assets                                                          12,934.66         11,692.80
+          2.  Current assets
+                   (a)   Inventories                                                  12             1,270.92            1,537.15
+                 (b)   Financial Assets
+                                  (i)   Investments                                             13             1,716.19            2,189.65
+                                   (ii)   Trade receivables                                         14             1,535.37            1,245.28
+                                    (iii)  Cash and cash equivalents                              15A             402.78             357.62
+                            (iv)  Bank balances other than (iii) above                        15B             144.16              33.10
+                          (v)   Loans                                                  16                 0.01                0.05
+                            (vi)  Others                                                 17               83.49              42.31
+                   (c)   Other current assets                                          18              400.57             400.81
+               Total Current Assets                                                                 5,553.49           5,805.97
+                 (d)  Non Current Assets held for sale                             18A                  7.74                              -
+          TOTAL ASSETS                                                                   18,495.89         17,498.77
+         II.  EQUITY AND LIABILITIES
+          1.  EQUITY
+                   (a)   Equity Share capital                                           19              102.28             102.27
+                 (b)  Other equity                                                 20            12,496.29           13,691.96
+               Total Equity                                                                      12,598.57         13,794.23
+          2.  LIABILITIES
+             Non-current liabilities
+                   (a)   Financial liabilities
+                                  (i)   Borrowings                                             21                                    -             189.12
+                                   (ii)   Lease liabilities                                           5                35.83              57.61
+                                    (iii)  Other ﬁnancial liabilities
+                 (b)   Provisions                                                   22              166.63             103.42
+                   (c)   Deferred tax liabilities (net)                                   10E             103.81              61.51
+                 (d)  Other non-current liabilities                                     23                 0.71                1.57
+                    Total Non Current liabilities                                                     306.98            413.23
+             Current liabilities
+                   (a)   Financial liabilities
+                                  (i)   Borrowings                                             24             3,154.64             844.84
+                                   (ii)   Lease liabilities                                           5                31.73              38.01
+                                    (iii)  Trade payables
+                                (a)   Total outstanding dues of Micro and Small Enterprises      25               51.48              46.40
+                              (b)   Total outstanding dues of creditors other than Micro and                                                                           25             1,624.00            1,776.77                             Small Enterprises
+                            (iv)  Other ﬁnancial liabilities                                   26              344.02             266.39
+                 (b)  Other current liabilities                                        27              235.04             229.03
+                   (c)   Provisions                                                   28               90.97              75.16
+                 (d)   Current tax liabilities (Net)                                  10C               58.46              14.71
+               Total Current Liabilities                                                              5,590.34           3,291.31
+          TOTAL EQUITY AND LIABILITIES                                                   18,495.89         17,498.77
+    The accompanying notes 1 to 61 are an integral part of the Consolidated Financial Statements.
+    As per our report of even date attached                  For and on behalf of the Board of Directors
+    For B S R & Co. LLP
+    Chartered Accountants
+    Firm Regn No. 101248W/W-100022
+                                                       Nisaba Godrej                     Sudhir Sitapati
+                                                             Executive Chairperson            Managing Director and CEO
+                                                         DIN: 00591503                 DIN : 09197063
+     Vijay Mathur                                             Aasif Malbari                     Rahul Botadara
+     Partner                                                   Chief Financial Ofﬁcer           Company Secretary and
+    M.No. 046476                                                                       Compliance Ofﬁcer
+    Mumbai, May 06, 2024
+
+
+466

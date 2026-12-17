@@ -1,0 +1,71 @@
+        Financial Statements | Consolidated
+
+
+Consolidated Statement of Proﬁt and Loss for the year ended March 31, 2024
+                                                                                                                    ` Crore
+                                                                  Note         Year ended        Year ended        Particulars                                                                     No.     March 31, 2024    March 31, 2023
+      Revenue
+  I.     Revenue from Operations                                             29           14,096.11           13,315.97
+  II.    Other income                                                       30             268.95             168.41
+ III.    Total Income (I + II)                                                                 14,365.06         13,484.38
+ IV.   Expenses
+       Cost of Materials Consumed                                           31            5,677.89            6,184.67
+       Purchases of Stock-in-Trade                                                            655.54             305.18
+      Changes in Inventories of Finished Goods, Stock-in-Trade and Work-in-                                                                        32               (13.13)             212.94       Progress
+      Employee Beneﬁts Expense                                           33            1,249.34            1,111.48
+       Finance costs                                                       34             296.37             175.74
+       Depreciation and Amortization Expenses                                 35             240.96             236.29
+       Other Expenses                                                     36            3,583.00            3,071.24
+        Total Expenses                                                                     11,689.97         11,297.54
+ V.    Proﬁt before Exceptional Items and Tax (III-IV)                                           2,675.09           2,186.84
+ VI.    Exceptional Items (Net)                                               37            (2,476.86)               (54.11)
+ VII.   Proﬁt before Tax (V+VI)                                                              198.23           2,132.73
+ VIII.  Tax expense:
+         (1)   Current Tax                                               10A             394.63             396.25
+         (2)   Deferred Tax                                              10A             364.15              34.02
+        Total Tax Expense                                                                   758.78            430.27
+ IX.   Proﬁt / (Loss) for the Year (IX-X)                                                            (560.55)           1,702.46
+ X.    Proﬁt/(Loss) for the year                                                                   (560.55)           1,702.46
+ XI.   Other Comprehensive Income / (Loss)
+     A       (i)    Items that will not be reclassiﬁed to proﬁt or loss
+                Remeasurements of deﬁned beneﬁt plans                                           0.49                7.14
+                       (ii)   Income tax related to items that will not be reclassifed to proﬁt or                                                                  10A                0.15                 (1.74)                    loss
+                                                                                                0.64               5.40
+      B       (i)    Items that will be reclassiﬁed to proﬁt or loss
+                      a)   Exchange differences in translating ﬁnancial statements of                                                                                                  (144.49)             547.30                        foreign operations
+                   b)    Effective portion of gains and loss on hedging instruments                                                                                            12.42                0.42                            in a cash ﬂow hedge
+                       c)   Debt instruments measured at fair value through other                                                                                                0.66                              -                     comprehensive income
+                       (ii)   Income tax related to items that will be reclassifed to proﬁt or                                                                  10A                    loss
+                        (a)   The effective portion of gains on hedging instruments in a                                                                                                             (3.49)                 (0.07)                      cash ﬂow hedge
+                      (b)  Debt instruments measured at fair value through other                                                                                                             (0.08)                              -                     comprehensive income
+                                                                                                  (134.98)            547.65
+      Other Comprehensive Income / (Loss) (net of income tax) (A+B)                             (134.34)            553.05
+ XII.   Total Comprehensive Income/ (Loss) for the Year (X+XI)                                     (694.89)           2,255.51
+       Proﬁt / (Loss) attributable to:
+      Owners of the Company                                                                    (560.55)           1,702.46
+       Non-controlling interests                                                                                                                            -                              -
+      Other Comprehensive Income / (Loss) attributable to:
+      Owners of the Company                                                                    (134.34)            553.05
+       Non-controlling interests                                                                                                                            -                                -
+        Total comprehensive income /(Loss) attributable to:
+      Owners of the Company                                                                    (694.89)           2,255.51
+       Non-controlling interests                                                                                                                            -                                -
+ XIII.  Earnings per equity share (`)
+        1.    Basic                                                         38                 (5.48)             16.65
+        2.    Diluted                                                                                        (5.48)             16.65
+The accompanying notes 1 to 59 are an integral part of the Consolidated Financial Statements.
+As per our report of even date attached                  For and on behalf of the Board of Directors
+For B S R & Co. LLP
+Chartered Accountants
+Firm Regn No. 101248W/W-100022
+                                                   Nisaba Godrej                     Sudhir Sitapati
+                                                        Executive Chairperson            Managing Director and CEO
+                                                     DIN: 00591503                 DIN : 09197063
+Vijay Mathur                                             Aasif Malbari                     Rahul Botadara
+Partner                                                   Chief Financial Ofﬁcer           Company Secretary and
+M.No. 046476                                                                       Compliance Ofﬁcer
+Mumbai, May 06, 2024
+
+
+
+                                                                                                          467

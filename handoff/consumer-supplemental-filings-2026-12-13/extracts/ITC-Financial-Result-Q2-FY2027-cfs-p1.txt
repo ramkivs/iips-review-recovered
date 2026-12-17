@@ -1,0 +1,95 @@
+                                                                            ITC Limited
+
+Statement of Unaudited Consolidated Financial Results for the Quarter and Six Months ended 30th September, 2026
+                                                                                                                                                                             (₹ in Crores)
+                                                                            Corresponding       Preceding
+Particulars                                                      3 Months        3 Months        3 Months        6 Months        6 Months   Twelve Months
+                                                                ended          ended          ended          ended          ended          ended
+                                                                      30.09.2026       30.09.2025       30.06.2026       30.09.2026       30.09.2025       31.03.2026
+
+                                                                          (Unaudited)       (Unaudited)       (Unaudited)       (Unaudited)       (Unaudited)          (Audited)
+Gross Revenue from sale of products and services                         (i)         30431.01         21047.45         29409.82         59840.83         44054.94         89258.21
+Other operating revenue                                                                     (ii)           147.39           208.41           113.48           260.87           330.27           655.12
+REVENUE FROM OPERATIONS [(i)+(ii)]                     1         30578.40         21255.86         29523.30         60101.70         44385.21         89913.33
+OTHER INCOME                                         2           507.36           584.40           655.71          1163.07          1266.61          2425.80
+TOTAL INCOME (1+2)                                    3         31085.76         21840.26         30179.01         61264.77         45651.82         92339.13
+
+
+EXPENSES
+
+a)   Cost of materials consumed                                         7729.01          6577.45          6982.15         14711.16         12815.75         26272.33
+
+b)   Purchases of Stock-in-Trade and Biological Assets                     1666.59          1565.71          2865.95          4532.54          5459.90          8826.01
+
+c)   Changes in inventories of finished goods, Stock-in-Trade,
+      work-in-progress, intermediates and Biological Assets                     (180.69)              (1.74)           (957.34)         (1138.03)            96.25          (2550.46)
+
+d)    Excise duty                                                      10309.77          1754.23         10408.93         20718.70          3388.79         11044.93
+
+e)   Employee benefits expense                                         1886.52          1654.49          1877.01          3763.53          3330.34          6781.50
+
+f)    Finance costs                                                         38.27            20.05            39.78            78.05            36.52            85.17
+
+g)    Depreciation and amortization expense                                 490.60           434.80           427.73           918.33           857.76          1710.53
+
+h)    Other expenses                                                   3522.37          3011.03          3165.74          6688.11          5783.02         12221.11
+
+TOTAL EXPENSES                                     4          25462.44         15016.02         24809.95         50272.39         31768.33         64391.12
+
+
+SHARE OF PROFIT / (LOSS) OF ASSOCIATES AND JOINT     5              96.96            66.36            85.91           182.87           135.12           377.08
+VENTURES
+
+PROFIT BEFORE EXCEPTIONAL ITEMS AND TAX (3-4+5)     6           5720.28          6890.60          5454.97         11175.25         14018.61         28325.09
+EXCEPTIONAL ITEMS (Refer Note 6)                       7              (25.66)            88.08           405.88           380.22            88.08           (291.70)
+PROFIT BEFORE TAX (6+7)                              8           5694.62          6978.68          5860.85         11555.47         14106.69         28033.39
+TAX EXPENSE                                         9           1465.29          1792.13          1352.06          2817.35          3576.73          7015.24
+a)    Current Tax                                                       1410.12          1769.40          1358.35          2768.47          3507.99          6412.97
+
+b)    Deferred Tax                                                          55.17            22.73               (6.29)            48.88            68.74           602.27
+
+PROFIT FOR THE PERIOD (8-9)                          10           4229.33          5186.55          4508.79          8738.12         10529.96         21018.15
+
+OTHER COMPREHENSIVE INCOME                       11            (133.09)           (135.37)          365.71           232.62            78.68           (643.29)
+A  (i) Items that will not be reclassified to profit or loss                           (170.81)           (104.69)          466.92           296.11            82.32           (835.27)
+
+    (ii) Income tax relating to items that will not be reclassified to                   21.38            14.25             (64.34)            (42.96)            (12.94)          111.65
+       profit or loss
+
+B  (i) Items that will be reclassified to profit or loss                              10.96             (80.30)            (19.43)              (8.47)            (17.80)            44.92
+
+    (ii) Income tax relating to items that will be reclassified to profit                   5.38            35.37             (17.44)            (12.06)            27.10            35.41
+      or loss
+
+TOTAL COMPREHENSIVE INCOME (10+11)                12           4096.24          5051.18          4874.50          8970.74         10608.64         20374.86
+
+
+PROFIT FOR THE PERIOD ATTRIBUTABLE TO :
+
+ OWNERS OF THE PARENT                                            4168.40          5126.11          4394.13          8562.53         10370.31         20689.47
+
+ NON-CONTROLLING INTERESTS                                          60.93            60.44           114.66           175.59           159.65           328.68
+
+OTHER COMPREHENSIVE INCOME FOR THE PERIOD
+ATTRIBUTABLE TO :
+
+ OWNERS OF THE PARENT                                                 (132.67)           (134.06)          365.71           233.04            79.99           (642.20)
+
+ NON-CONTROLLING INTERESTS                                                 (0.42)              (1.31)                     -                 (0.42)              (1.31)              (1.09)
+
+TOTAL COMPREHENSIVE INCOME FOR THE PERIOD
+ATTRIBUTABLE TO :
+
+ OWNERS OF THE PARENT                                            4035.73          4992.05          4759.84          8795.57         10450.30         20047.27
+
+ NON-CONTROLLING INTERESTS                                          60.51            59.13           114.66           175.17           158.34           327.59
+
+
+PAID UP EQUITY SHARE CAPITAL (Ordinary Shares of ₹ 1/-                 1253.05          1252.71          1252.95          1253.05          1252.71          1252.95
+each)                                                 13
+
+RESERVES EXCLUDING REVALUATION RESERVES        14                                                                                             71254.35
+EARNINGS PER SHARE (of ₹ 1/- each) (not annualised):       15
+ (a)  Basic (₹)                                                                3.32              4.09              3.51              6.83              8.28            16.52
+
+ (b)  Diluted (₹)                                                              3.32              4.09              3.51              6.83              8.27            16.51

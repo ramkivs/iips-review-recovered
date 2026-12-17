@@ -1,0 +1,79 @@
+{
+  "status": "DIAGNOSTIC_WITHHELD_UNRESOLVED_SOURCE_TERMS_NOT_ADMITTED",
+  "source": {
+    "kind": "FILING",
+    "ref": "handoff/consumer-supplemental-filings-2026-12-13/pdfs/GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+    "sha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674"
+  },
+  "units": "INR crore",
+  "sourcePages": [
+    468,
+    469,
+    514,
+    515
+  ],
+  "availableInput": {
+    "REVENUE_FROM_OPERATIONS": 14096.11,
+    "PROFIT_BEFORE_TAX": 198.23,
+    "FINANCE_COSTS": 296.37,
+    "DEPRECIATION_AND_AMORTISATION": 240.96,
+    "LEASE_LIABILITIES": 67.56
+  },
+  "withheld": [
+    "SHORT_TERM_BORROWINGS: reported total 3154.64 versus sum of displayed subtotals 3154.65; current-maturity dash unresolved",
+    "CURRENT_MATURITIES_OF_LONG_TERM_DEBT: dash is not a numeric value or bound NIL",
+    "LONG_TERM_BORROWINGS: dash is not a numeric value or bound NIL"
+  ],
+  "simulatedFilingDate": "2024-08-01",
+  "simulatedAsOf": "2024-08-02",
+  "field": {
+    "engineId": "sector.consumer",
+    "field": "debtEbitda",
+    "label": "Debt / EBITDA",
+    "requirement": "REQUIRED",
+    "status": "DERIVED",
+    "transformation": "GROSS_DEBT ÷ EBITDA, where GROSS_DEBT is the W07 `capital-structure/1.0.0` aggregate (short-term borrowings + current maturities of long-term debt + long-term borrowings + lease liabilities at one instant)",
+    "outcome": "DERIVATION_BLOCKED",
+    "value": null,
+    "unit": null,
+    "codes": [
+      "FIELD_DERIVATION_INPUT_MISSING"
+    ],
+    "evidence": {
+      "periodEnd": "2024-03-31",
+      "periodStart": null,
+      "statementScope": "CONSOLIDATED",
+      "basis": "DERIVED",
+      "presence": "MISSING",
+      "reason": "NOT_REPORTED",
+      "source": null,
+      "filingRef": null,
+      "filedAt": null,
+      "sourceClass": null,
+      "sourceValue": null,
+      "components": [
+        {
+          "name": "EBITDA",
+          "presence": "PRESENT",
+          "reason": null,
+          "value": 7355600000,
+          "periodEnd": "2024-03-31",
+          "basis": "DERIVED",
+          "sourceRef": "DATASET:derived:EBITDA@in-fin/1.0.0",
+          "filingRef": null
+        },
+        {
+          "name": "GROSS_DEBT",
+          "presence": "MISSING",
+          "reason": "NOT_REPORTED",
+          "value": null,
+          "periodEnd": null,
+          "basis": null,
+          "sourceRef": null,
+          "filingRef": null
+        }
+      ]
+    },
+    "note": "The W07 gross-debt aggregate is MISSING (NOT_REPORTED); absence is never zero, and net debt is not substituted."
+  }
+}

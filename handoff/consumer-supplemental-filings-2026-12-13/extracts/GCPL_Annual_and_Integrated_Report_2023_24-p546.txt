@@ -1,0 +1,51 @@
+    Each unit or group of units to which the goodwill is allocated -
+
+     a.   represents the lowest level within the entity at which the goodwill is monitored for internal management purpose
+       and
+
+    b.    is not larger than an operating segment as deﬁned in Ind AS 108 Operating Segments, before aggregation.
+
+       The recoverable amount of a CGU is based on highest of its fair value less cost of disposal and value in use. The
+         value in use is estimated using discounted cash ﬂows over a period of 5 years.
+        Considering GCPL’s strategic realignment, management considers taking a ﬁve year projection period for Africa
+      CGU also,instead of 10 year period considered in previous year.
+       The measurement using discounted cash ﬂow is level 3 fair value based on inputs to the valuation technique
+         used. Cash ﬂows beyond 5 years (10 years in case of Africa CGU for FY 23) is estimated by capitalising the future
+         maintainable cash ﬂows by an appropriate capitalisation rate and then discounted using pre tax discount rate.
+
+        For India, the recoverable amount of Park Avenue and Kamasutra CGU to which this goodwill is allocated is
+        determined at fair value less cost to disposal since acquisition happened in the current ﬁnancial year. The fair
+         value less cost of disposal is estimated using market approach which takes into account revenue multiple and
+        margins multiple.
+
+         Following key assumptions were considered while performing Impairment testing of Park Avenue and Kamasutra
+      CGU comprising of goodwill and brands:
+
+                                                                                                     As at      Particulars                                                                                                March 31, 2024
+     Revenue Multiple                                                                                        8
+     Margin Multiple                                                                                        27
+
+    Indeﬁnite life brands have been allocated to the Group’s CGU as follows:
+                                                                                                                        ` Crore
+                                                                                     As at            As at      Particulars                                                                               March 31, 2024    March 31, 2023
+      India                                                                                      2,990.94             791.25
+      Africa (including SON)                                                                     905.90            1,536.62
+      Chile                                                                                          1.26                1.54
+      Total                                                                                      3,898.10           2,329.42
+
+    The recoverable amount of the brands are based on higher of fair value less cost of disposal and its value in use. The value
+     in use is estimated using discounted cash ﬂows over a period of 5 years. The measurement using discounted cash ﬂow is
+     level 3 fair value based on inputs to the valuation technique used. Cash ﬂows beyond 5 years is estimated by capitalising the
+    future maintainable cash ﬂows by an appropriate capitalisation rate and then discounted using pre tax discount rate.
+
+    During the quarter ended March 31, 2024, the group refreshed its long term strategy for Africa (Including Strength
+    of Nature), enhancing focus on ‘proﬁtable’ growth which resulted in various reorganisation actions during the
+     year. Further, on account of indications from external and internal sources such as currency devaluation, increased
+    competitive action etc. resulting in revisions to future cash ﬂow projections, an impairment of ` 570.11 Crores in
+    Africa CGU and ` 820.64 Crores in African Brands has been recognised under exceptional items (Refer note 37) in the
+    consolidated ﬁnancial statements.
+
+
+
+
+544
