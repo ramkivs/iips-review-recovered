@@ -7,11 +7,13 @@
  * 503 owner-context unavailability, empty contributions, identifier encoding, and the
  * read-only guarantee (no mutation controls).
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { UserPortfolioDetail } from './UserPortfolioDetail';
+import { PortfolioValuationResultPage } from './valuation/PortfolioValuationResultPage';
+import { resetValuationResultHandoff } from './valuation/valuationResultHandoff';
 import type { UserPortfolioView } from '../../api/userPortfolios';
 
 const VIEW: UserPortfolioView = {
@@ -71,7 +73,43 @@ function jsonOk(body: unknown): Response {
   return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } });
 }
 
-function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
+function valuationEnvelope(
+  view: UserPortfolioView,
+  overrides: {
+    readonly valued?: number;
+    readonly coverage?: Partial<Record<string, number>>;
+    readonly consistencyErrors?: readonly Record<string, unknown>[];
+  } = {},
+): Record<string, unknown> {
+  const active = view.totalHoldingsCount;
+  const valued = overrides.valued ?? 1;
+  const unvaluedActive = Math.max(0, active - valued);
+  const coverage = overrides.coverage
+    ? {
+        activePositions: active,
+        valuedPositions: valued,
+        unresolvedIdentity: 0,
+        staleObservations: 0,
+        unavailableObservations: 0,
+        unknownObservations: 0,
+        unreadableStatus: 0,
+        missingObservations: 0,
+        unreadableObservations: 0,
+        notAttemptedObservations: 0,
+        ...overrides.coverage,
+      }
+    : {
+        activePositions: active,
+        valuedPositions: valued,
+        unresolvedIdentity: 0,
+        staleObservations: 0,
+        unavailableObservations: unvaluedActive,
+        unknownObservations: 0,
+        unreadableStatus: 0,
+        missingObservations: 0,
+        unreadableObservations: 0,
+        notAttemptedObservations: 0,
+      };
   return {
     ok: true,
     view: {
@@ -86,21 +124,22 @@ function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
       providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
       totals: {
         positions: view.totalHoldingsCount,
-        active: view.totalHoldingsCount,
+        active,
         inactive: 0,
-        valued: 1,
-        unvaluedActive: Math.max(0, view.totalHoldingsCount - 1),
-        identityUnresolved: 0,
-        observedMarketValue: 125,
-        observedTotalIsPartial: view.totalHoldingsCount > 1,
-        partialMarker: view.totalHoldingsCount > 1 ? 'PARTIAL' : null,
-        perCurrency: [{ currency: 'INR', valuedPositions: 1, observedMarketValue: 125 }],
+        valued,
+        unvaluedActive,
+        identityUnresolved: coverage.unresolvedIdentity,
+        observedMarketValue: valued > 0 ? 125 : null,
+        observedTotalIsPartial: active > valued,
+        partialMarker: active > valued ? 'PARTIAL' : null,
+        perCurrency: valued > 0 ? [{ currency: 'INR', valuedPositions: valued, observedMarketValue: 125 }] : [],
         mixedCurrencies: false,
         storedActiveMarketValue: view.totalMarketValue,
         storedActiveWeightPct: 100,
-        observedCoverageOfStoredPct: 1,
+        observedCoverageOfStoredPct: valued > 0 ? 1 : null,
         staleObservationCount: 0,
       },
+      coverage,
       rowsByExchangeSource: [
         { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 0, valued: 0 },
         { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
@@ -109,17 +148,17 @@ function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
       rows: [],
       weights: {
         basis: 'OF_VALUED_SUBTOTAL',
-        observedValuedSubtotal: 125,
-        currency: 'INR',
+        observedValuedSubtotal: valued > 0 ? 125 : null,
+        currency: valued > 0 ? 'INR' : null,
         mixedCurrencies: false,
         asOf: '2026-12-10T10:01:00.000Z',
-        publishedShareSumPct: 100,
+        publishedShareSumPct: valued > 0 ? 100 : 0,
         displayPrecisionPct: 2,
-        displayedShareSumPct: 100,
+        displayedShareSumPct: valued > 0 ? 100 : 0,
         roundingResidualPct: 0,
       },
       exchangeLadder: 'GOVERNED_THEN_STORED_HOLDING_ROW_THEN_UNRESOLVED',
-      consistencyErrors: [],
+      consistencyErrors: overrides.consistencyErrors ?? [],
       openMethodologyDecisions: [],
     },
     selection: { portfolioId: view.portfolioId, reason: 'REQUESTED', candidates: 1 },
@@ -129,8 +168,12 @@ function valuationEnvelope(view: UserPortfolioView): Record<string, unknown> {
       identitiesAttempted: 1,
       identitiesServed: 1,
       identitiesRefused: 0,
+      // The wire contract carries the full A16 counter set plus the provider request count;
+      // the envelope parser refuses a success payload that omits them.
+      identitiesOtherUnavailable: 0,
       identitiesNotAttempted: 0,
       quoteDispatches: 1,
+      providerRequestCount: 'UNKNOWN',
     },
   };
 }
@@ -146,6 +189,9 @@ const REVISION = {
 };
 
 beforeEach(() => {
+  // The valuation handoff is take-once module state; isolate every test from any
+  // payload a previous test published (downloads-only retention, no history).
+  resetValuationResultHandoff();
   globalThis.fetch = vi.fn(async (input: string) => {
     const url = String(input);
     if (url.endsWith('/revisions')) return jsonOk({ revisions: [REVISION] });
@@ -159,6 +205,10 @@ beforeEach(() => {
   }) as never;
 });
 
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
 function mockStatus(status: number, body: unknown): void {
   globalThis.fetch = vi.fn(async () => new Response(JSON.stringify(body), { status })) as never;
 }
@@ -167,10 +217,25 @@ function renderDetail(portfolioId = 'pf-alpha') {
   return render(
     <MemoryRouter initialEntries={[`/user-portfolios/${portfolioId}`]}>
       <Routes>
+        {/* The owner's flow: a successful valuation opens the dedicated result page at
+            this route; the harness mounts both so navigation is observable here. */}
+        <Route path="/user-portfolios/:portfolioId/valuation" element={<PortfolioValuationResultPage />} />
         <Route path="/user-portfolios/:portfolioId" element={<UserPortfolioDetail />} />
       </Routes>
     </MemoryRouter>,
   );
+}
+
+/** Opens the dedicated result page via an explicit valuation press (the owner's flow). */
+async function openValuationResult(): Promise<void> {
+  await userEvent.click(screen.getByTestId('value-portfolio'));
+  await screen.findByTestId('valuation-result');
+}
+
+/** Returns from the result page to the detail surface (browser back equivalent). */
+async function backToDetail(): Promise<void> {
+  await userEvent.click(screen.getByText('← Back to portfolio'));
+  await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
 }
 
 describe('User Portfolio detail (G-2 read-only consumer)', () => {
@@ -286,6 +351,14 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
     await waitFor(() => expect(screen.getByTestId('valuation-result')).toBeInTheDocument());
     expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
 
+    // The result opens on its DEDICATED page (the owner's flow); it rendered the held
+    // response without issuing a second valuation POST. Returning to the detail surface
+    // must not carry the result with it — take-once retention, never shown as current.
+    await userEvent.click(screen.getByText('← Back to portfolio'));
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
+
     latestView = {
       ...oldView,
       revision: 6,
@@ -303,6 +376,39 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
 
     expect(screen.queryByTestId('valuation-result')).toBeNull();
     expect(screen.queryByTestId('valuation-identity-mismatch')).toBeNull();
+    expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
+  });
+
+  it('opens the valuation result in a NEW window and keeps the detail page in place (owner requirement)', async () => {
+    const fetch = vi.fn(async (input: string) => {
+      const url = String(input);
+      if (url.endsWith('/api/investment/valuation')) return jsonOk(valuationEnvelope(VIEW));
+      if (url.endsWith('/revisions')) return jsonOk({ revisions: [REVISION] });
+      if (url.endsWith('/identities')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, identities: [] });
+      }
+      if (url.endsWith('/dispositions')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, dispositions: [], limitations: [] });
+      }
+      return jsonOk({ portfolio: VIEW });
+    });
+    globalThis.fetch = fetch as never;
+    const child = { closed: false, location: { href: '' }, close: vi.fn() };
+    const openSpy = vi.spyOn(window, 'open').mockReturnValue(child as unknown as Window);
+
+    renderDetail();
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+
+    // The placeholder was opened inside the click (user activation) and, on success,
+    // pointed at the dedicated result route — absolutely, since it is about:blank.
+    await waitFor(() =>
+      expect(child.location.href).toBe(new URL('/user-portfolios/pf-alpha/valuation', window.location.href).href),
+    );
+    expect(openSpy).toHaveBeenCalledWith('about:blank', '_blank');
+    // The detail page stays put: no in-window result takeover, same surface still shown.
+    expect(screen.queryByTestId('valuation-result')).toBeNull();
+    expect(screen.getByTestId('value-portfolio')).toBeInTheDocument();
     expect(fetch.mock.calls.filter(([url]) => String(url).endsWith('/api/investment/valuation'))).toHaveLength(1);
   });
 
@@ -356,5 +462,168 @@ describe('User Portfolio detail (G-2 read-only consumer)', () => {
     mockStatus(500, { error: 'user-portfolio transport error' });
     renderDetail();
     expect(await screen.findByTestId('state-error')).toBeInTheDocument();
+  });
+});
+
+describe('User Portfolio detail — W17 real-coverage mode wiring', () => {
+  it('starts REFERENCE with zero valuation POSTs, reflects ACTUAL/DEGRADED on explicit valuation, and clears on refresh, error, and mismatch', async () => {
+    let nextValuation: () => Promise<Response> | Response = () =>
+      jsonOk(valuationEnvelope(VIEW, { valued: 1, coverage: { staleObservations: 1 } }));
+    const fetchSpy = vi.fn(async (input: string) => {
+      const url = String(input);
+      if (url.includes('/api/investment/valuation')) return nextValuation();
+      if (url.endsWith('/revisions')) return jsonOk({ revisions: [REVISION] });
+      if (url.endsWith('/identities')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, identities: [] });
+      }
+      if (url.endsWith('/dispositions')) {
+        return jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, dispositions: [], limitations: [] });
+      }
+      return jsonOk({ portfolio: VIEW });
+    });
+    globalThis.fetch = fetchSpy as never;
+    const valuationCalls = () =>
+      fetchSpy.mock.calls.filter(([url]) => String(url).includes('/api/investment/valuation')).length;
+
+    renderDetail();
+    await waitFor(() => expect(screen.getByTestId('summary-persistence-status')).toHaveTextContent('UPDATED'));
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    expect(valuationCalls()).toBe(0);
+
+    // Partial/stale coverage -> DEGRADED. The owner's flow opens the dedicated result
+    // page; the same mode indicator computes from the same response there.
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 1/2 valued');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 stale observation(s)');
+    expect(valuationCalls()).toBe(1);
+    await backToDetail();
+
+    // Rate-limited not-attempted row -> DEGRADED without calling it unavailable.
+    nextValuation = () =>
+      jsonOk(valuationEnvelope(VIEW, { valued: 1, coverage: { notAttemptedObservations: 1 } }));
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 observation(s) not attempted');
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
+    expect(screen.getByTestId('portfolio-mode-details').textContent).not.toContain('unavailable');
+    expect(valuationCalls()).toBe(2);
+    await backToDetail();
+
+    // Full coverage with a P2-2 consistency error -> DEGRADED, never ACTUAL.
+    nextValuation = () =>
+      jsonOk(
+        valuationEnvelope(VIEW, {
+          valued: 2,
+          coverage: {},
+          consistencyErrors: [
+            { code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', holdingKey: 'k0', ordinal: 0, detail: 'disagreement' },
+          ],
+        }),
+      );
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent(
+      '1 read/valuation consistency disagreement(s)',
+    );
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
+    expect(valuationCalls()).toBe(3);
+    await backToDetail();
+
+    // Full clean qualified coverage -> ACTUAL.
+    nextValuation = () => jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} }));
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 2/2 valued');
+    expect(screen.getByTestId('portfolio-mode-details')).not.toHaveTextContent('missing:');
+    expect(valuationCalls()).toBe(4);
+    await backToDetail();
+
+    // Refresh on the detail surface keeps mode at REFERENCE (coverage never lingers as
+    // current once the result page is left), with zero extra valuation POSTs.
+    await userEvent.click(screen.getByTestId('summary-refresh'));
+    await waitFor(() => expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE'));
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(valuationCalls()).toBe(4);
+
+    // Identity mismatch (response captured a newer revision) keeps mode at REFERENCE.
+    nextValuation = () =>
+      jsonOk(valuationEnvelope({ ...VIEW, revision: VIEW.revision + 1 }, { valued: 2, coverage: {} }));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-identity-mismatch')).toBeInTheDocument());
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    expect(valuationCalls()).toBe(5);
+
+    // Return to ACTUAL on the result page, then go back and fail a re-valuation:
+    // the detail surface stays REFERENCE (never lingers as ACTUAL).
+    nextValuation = () => jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} }));
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL');
+    await backToDetail();
+    nextValuation = () =>
+      new Response(JSON.stringify({ error: { code: 'TRANSPORT_UNAVAILABLE', message: 'down' } }), { status: 503 });
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-error')).toBeInTheDocument());
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+    expect(valuationCalls()).toBe(7);
+  });
+
+  it('never carries coverage back from the result page, and a pending refresh stays REFERENCE without another POST', async () => {
+    let resolvePendingRead: ((res: Response) => void) | null = null;
+    let deferNextDetailRead = false;
+    let valuationPosts = 0;
+    globalThis.fetch = vi.fn((input: string) => {
+      const url = String(input);
+      if (url.includes('/api/investment/valuation')) {
+        valuationPosts += 1;
+        return Promise.resolve(jsonOk(valuationEnvelope(VIEW, { valued: 2, coverage: {} })));
+      }
+      if (url.endsWith('/revisions')) return Promise.resolve(jsonOk({ revisions: [REVISION] }));
+      if (url.endsWith('/identities')) {
+        return Promise.resolve(jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, identities: [] }));
+      }
+      if (url.endsWith('/dispositions')) {
+        return Promise.resolve(jsonOk({ status: 'OK', portfolioId: VIEW.portfolioId, count: 0, dispositions: [], limitations: [] }));
+      }
+      if (deferNextDetailRead) {
+        deferNextDetailRead = false;
+        return new Promise<Response>((resolve) => {
+          resolvePendingRead = resolve;
+        });
+      }
+      return Promise.resolve(jsonOk({ portfolio: VIEW }));
+    }) as never;
+
+    renderDetail();
+    await waitFor(() => expect(screen.getByTestId('value-portfolio')).toBeEnabled());
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(valuationPosts).toBe(0);
+
+    // The explicit valuation opens the dedicated result page; THIS pass is ACTUAL there.
+    await openValuationResult();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL');
+    expect(valuationPosts).toBe(1);
+
+    // Leaving the result never carries coverage back: the detail surface is REFERENCE
+    // again — an old observation is never presented as current.
+    await backToDetail();
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+
+    // A refresh that starts before the refreshed read resolves stays REFERENCE.
+    deferNextDetailRead = true;
+    fireEvent.click(screen.getByTestId('summary-refresh'));
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+
+    await act(async () => {
+      resolvePendingRead?.(jsonOk({ portfolio: VIEW }));
+    });
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    // The whole flow issued exactly one valuation POST — the explicit press.
+    expect(valuationPosts).toBe(1);
   });
 });

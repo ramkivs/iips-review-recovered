@@ -9,6 +9,7 @@ import { BrokerHoldingsPreview } from '../features/broker-holdings/BrokerHolding
 import { PersonalPortfolio } from '../features/personal-portfolio/PersonalPortfolio';
 import { UserPortfolioList } from '../features/user-portfolios/UserPortfolioList';
 import { UserPortfolioDetail } from '../features/user-portfolios/UserPortfolioDetail';
+import { PortfolioValuationResultPage } from '../features/user-portfolios/valuation/PortfolioValuationResultPage';
 import { BrokerImportSurface } from '../features/portfolio-import/BrokerImportSurface';
 import { CompanyIntelligence } from '../features/company/CompanyIntelligence';
 import { CrossSectorIntelligence } from '../features/cross-sector/CrossSectorIntelligence';
@@ -50,6 +51,14 @@ function FeaturePlaceholder({ surface }: { surface: string }) {
 export function App() {
   return (
     <Routes>
+      {/* The valuation result is a BARE surface (owner requirement): the new window the
+          "Value this portfolio" press opens must contain the valuation result and nothing
+          else — no top bar, no sidebar, no shell. Reached only via the detail surface's
+          explicit valuation action (one-shot in-memory handoff); a direct visit finds no
+          held result and renders its unavailable state — it never runs a valuation to
+          fill itself. The in-window fallback (popup blocked) lands here too, so both
+          paths present the same result-only surface. */}
+      <Route path="/user-portfolios/:portfolioId/valuation" element={<PortfolioValuationResultPage />} />
       <Route element={<AppShell />}>
         <Route index element={<Navigate to="/executive" replace />} />
         <Route path="/executive" element={<ExecutiveDashboard />} />

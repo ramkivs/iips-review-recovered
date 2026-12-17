@@ -12,7 +12,7 @@
  * adjudicated client-side.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   fetchPortfolioDispositions,
   type PortfolioDispositionEntry,
@@ -28,17 +28,20 @@ import {
   UserPortfolioApiError,
   type UserPortfolioRead,
 } from '../../api/userPortfolios';
+import type { ValuationResponse } from '../../api/portfolioValuation';
 import { LoadingState, EmptyState } from '../../components/state/StateComponents';
 import { DataTable, type Column } from '../../components/data/DataComponents';
 import type { UserPortfolioHolding, UserPortfolioContribution } from '../../api/userPortfolios';
 import { UserPortfolioErrorState, formatInr, formatPct, shortDigest } from './UserPortfolioStates';
 import { PortfolioStatusSummary } from './PortfolioStatusSummary';
+import type { ModeCoverageInput } from './portfolioMode';
 import { AfterHoursCloseReference } from '../personal-portfolio/AfterHoursCloseReference';
 import {
   PortfolioValuationPanel,
   type StoredFactsReadStatus,
   type StoredPortfolioIdentity,
 } from './PortfolioValuationPanel';
+import { publishValuationResult, deliverValuationWindow } from './valuation/valuationResultHandoff';
 
 /**
  * IID-6 — one holding's disposition, as the portfolio list reports it.
@@ -177,6 +180,12 @@ type ValuationFactsReadState = {
   readonly identity: StoredPortfolioIdentity | null;
 };
 
+type BoundValuationCoverage = {
+  readonly readKey: string;
+  readonly identity: StoredPortfolioIdentity;
+  readonly coverage: ModeCoverageInput;
+};
+
 export function UserPortfolioDetail() {
   const { portfolioId } = useParams<{ portfolioId: string }>();
   // IID WI-2A (Correction B): the read carries admissible records plus their ORIGINAL upstream indices,
@@ -192,12 +201,72 @@ export function UserPortfolioDetail() {
   const valuationReadKey = JSON.stringify([portfolioId ?? null, reloadToken]);
   const [valuationFactsRead, setValuationFactsRead] = useState<ValuationFactsReadState | null>(null);
   const currentValuationFactsRead = valuationFactsRead?.key === valuationReadKey ? valuationFactsRead : null;
+  const [valuationCoverage, setValuationCoverage] = useState<BoundValuationCoverage | null>(null);
   const reload = useCallback(() => {
     setReloadToken((token) => token + 1);
   }, []);
+  const navigate = useNavigate();
+  const handleValuationChange = useCallback(
+    (response: ValuationResponse | null) => {
+      if (response === null) {
+        setValuationCoverage(null);
+        return;
+      }
+      const { capture, coverage, consistencyErrors } = response.view;
+      setValuationCoverage({
+        readKey: valuationReadKey,
+        identity: {
+          portfolioId: capture.portfolioId,
+          revision: capture.revision,
+          provenanceDigest: capture.provenanceDigest,
+        },
+        coverage: {
+          ...coverage,
+          consistencyErrors: consistencyErrors.length,
+        },
+      });
+      // The panel only emits an identity-matched response (its own binding checks passed:
+      // selection, stored revision and provenance all agree with this route). The owner's
+      // chosen flow opens the DEDICATED result page for it: publish the one-shot handoff
+      // (downloads-only retention — no storage, no history) and hand the result to the
+      // NEW WINDOW opened at press time. The page itself issues no request; it renders
+      // exactly this response and exports from it. If that window is gone or was blocked,
+      // fall back to the in-window route so the result stays reachable either way.
+      publishValuationResult({
+        portfolioId: capture.portfolioId,
+        portfolioName: read?.portfolio.portfolioName ?? null,
+        response,
+      });
+      const resultUrl = `/user-portfolios/${encodeURIComponent(capture.portfolioId)}/valuation`;
+      if (!deliverValuationWindow(resultUrl)) {
+        navigate(resultUrl);
+      }
+    },
+    [valuationReadKey, read, navigate],
+  );
+  // Render-time binding check ensures coverage clears on the exact commit where the route,
+  // refresh generation, stored-facts readiness, or stored revision/digest changes — never
+  // waiting for a child effect or carrying a prior read's coverage into a new generation.
+  const activeCoverage: ModeCoverageInput | null =
+    portfolioId !== undefined &&
+    read !== null &&
+    currentValuationFactsRead?.status === 'ready' &&
+    currentValuationFactsRead.identity !== null &&
+    valuationCoverage !== null &&
+    valuationCoverage.readKey === valuationReadKey &&
+    valuationCoverage.identity.portfolioId === portfolioId &&
+    valuationCoverage.identity.portfolioId === read.portfolio.portfolioId &&
+    valuationCoverage.identity.portfolioId === currentValuationFactsRead.identity.portfolioId &&
+    valuationCoverage.identity.revision === read.portfolio.revision &&
+    valuationCoverage.identity.revision === currentValuationFactsRead.identity.revision &&
+    valuationCoverage.identity.provenanceDigest === read.portfolio.provenanceDigest &&
+    valuationCoverage.identity.provenanceDigest === currentValuationFactsRead.identity.provenanceDigest
+      ? valuationCoverage.coverage
+      : null;
 
   useEffect(() => {
     let cancelled = false;
+    setValuationCoverage(null);
     setValuationFactsRead({ key: valuationReadKey, status: 'loading', identity: null });
     if (portfolioId === undefined) {
       setValuationFactsRead({ key: valuationReadKey, status: 'unavailable', identity: null });
@@ -354,7 +423,12 @@ export function UserPortfolioDetail() {
         holdings reports isSaved=false. The summary derives the state from the stored
         operation and the revision's holdings count instead.
       */}
-      <PortfolioStatusSummary portfolioId={portfolioId ?? ''} read={read} onRefresh={reload} />
+      <PortfolioStatusSummary
+        portfolioId={portfolioId ?? ''}
+        read={read}
+        onRefresh={reload}
+        coverage={activeCoverage}
+      />
 
       {/* IID WI-2A (Correction B): a malformed record is disclosed, never rendered as a holding and never
           silently dropped. Upstream totals are shown verbatim and are not recomputed from the subset. */}
@@ -388,6 +462,7 @@ export function UserPortfolioDetail() {
           currentValuationFactsRead?.status === 'ready' ? currentValuationFactsRead.identity : null
         }
         readGeneration={reloadToken}
+        onValuationChange={handleValuationChange}
       />
 
       <section aria-label="After-hours close reference" style={{ marginTop: 16 }}>

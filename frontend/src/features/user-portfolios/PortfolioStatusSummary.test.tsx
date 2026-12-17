@@ -12,6 +12,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { UserPortfolioRead, UserPortfolioRevision, UserPortfolioView } from '../../api/userPortfolios';
 import { PortfolioStatusSummary } from './PortfolioStatusSummary';
+import type { ModeCoverageInput } from './portfolioMode';
 
 const DIGEST = 'e'.repeat(64);
 
@@ -386,5 +387,58 @@ describe('Portfolio Status Summary — scope', () => {
     await screen.findByTestId('summary-persistence-status');
     expect(screen.getByTestId('portfolio-status-summary')).toHaveTextContent('not a live market valuation');
     expect(screen.getByTestId('summary-valuation-basis')).toHaveTextContent('Persisted valuation at commit time');
+  });
+
+  it('20. reflects attached coverage in the W17 mode badge and suppresses it during concurrent-revision disagreement', async () => {
+    const fullCoverage: ModeCoverageInput = {
+      activePositions: 2,
+      valuedPositions: 2,
+      unresolvedIdentity: 0,
+      staleObservations: 0,
+      unavailableObservations: 0,
+      unknownObservations: 0,
+      unreadableStatus: 0,
+    };
+    const partialCoverage: ModeCoverageInput = {
+      ...fullCoverage,
+      valuedPositions: 1,
+      staleObservations: 1,
+    };
+    const currentRead = readOf(view({ revision: 2, totalHoldingsCount: 2, provenanceDigest: DIGEST }));
+    const h = harness({ history: [revision({ revision: 2, operation: 'MERGE', holdingsCount: 2 })] });
+
+    const { rerender } = render(
+      <PortfolioStatusSummary portfolioId="pf-alpha" read={currentRead} onRefresh={vi.fn()} />,
+    );
+    await screen.findByTestId('summary-persistence-status');
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
+
+    rerender(
+      <PortfolioStatusSummary portfolioId="pf-alpha" read={currentRead} onRefresh={vi.fn()} coverage={fullCoverage} />,
+    );
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('ACTUAL');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 2/2 valued');
+    expect(screen.getByTestId('portfolio-mode-details')).not.toHaveTextContent('missing:');
+
+    rerender(
+      <PortfolioStatusSummary portfolioId="pf-alpha" read={currentRead} onRefresh={vi.fn()} coverage={partialCoverage} />,
+    );
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('DEGRADED');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage 1/2 valued');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('1 stale observation(s)');
+
+    // When history advances ahead of the detail read, coverage is withheld rather than claimed ACTUAL.
+    rerender(
+      <PortfolioStatusSummary portfolioId="pf-alpha" read={currentRead} onRefresh={vi.fn()} coverage={fullCoverage} />,
+    );
+    h.setHistory([
+      revision({ revision: 2, operation: 'MERGE', holdingsCount: 2 }),
+      revision({ revision: 3, operation: 'MERGE', holdingsCount: 3 }),
+    ]);
+    fireEvent.click(screen.getByTestId('summary-refresh'));
+    await screen.findByTestId('summary-concurrent-observation');
+    expect(screen.getByTestId('portfolio-mode')).toHaveTextContent('REFERENCE');
+    expect(screen.getByTestId('portfolio-mode-details')).toHaveTextContent('coverage unavailable');
   });
 });

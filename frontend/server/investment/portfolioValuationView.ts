@@ -274,6 +274,30 @@ export interface PortfolioValuationViewTotals {
 }
 
 /**
+ * W13 status-based coverage breakdown consumed by W17 mode selection (`selectPortfolioMode`).
+ *
+ * Every active position falls into exactly one bucket below, so the nine counts after
+ * `activePositions` sum to `activePositions`. `staleObservations` counts ALL rows whose engine
+ * status is `NOT_VALUED_STALE` (unlike `totals.staleObservationCount`, which counts only rows that
+ * also carry a non-null P2 `staleObservation` block). `notAttemptedObservations` isolates
+ * `OBSERVATION_UNREADABLE` rows that both the boundary and engine recorded as skipped
+ * (`notAttempted: true`, e.g. after a read-wide rate-limit stop), so they are never labelled
+ * unavailable.
+ */
+export interface PortfolioValuationCoverage {
+  readonly activePositions: number;
+  readonly valuedPositions: number;
+  readonly unresolvedIdentity: number;
+  readonly staleObservations: number;
+  readonly unavailableObservations: number;
+  readonly unknownObservations: number;
+  readonly unreadableStatus: number;
+  readonly missingObservations: number;
+  readonly unreadableObservations: number;
+  readonly notAttemptedObservations: number;
+}
+
+/**
  * Why a row carries no observed share. A closed vocabulary, so a consumer cannot invent one.
  */
 export type WeightSuppressionReason =
@@ -361,6 +385,7 @@ export interface PortfolioValuationView {
   readonly evaluatedAt: string;
   readonly providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED';
   readonly totals: PortfolioValuationViewTotals;
+  readonly coverage: PortfolioValuationCoverage;
   readonly rowsByExchangeSource: readonly RowsByExchangeSource[];
   readonly rows: readonly PortfolioValuationRowView[];
   /**
@@ -740,8 +765,27 @@ export function buildPortfolioValuationView(
      * (which would hide the fact that the two sources disagree), the row is served as-is and
      * the disagreement is recorded. The verification below is what makes the invariant an
      * assertion rather than an intention.
+     *
+     * EXPECTED SKIPS ARE NOT A DISAGREEMENT. When the read-wide rate-limit stop (or any other
+     * deliberate non-dispatch) skipped an identity, BOTH sources record the non-attempt: the
+     * boundary reports `notAttempted`, and the engine's own `readError` carries
+     * `notAttempted: true` alongside the reason. The engine's `OBSERVATION_UNREADABLE` label is
+     * then its vocabulary for "unreadable, because we deliberately did not ask" — a claim of
+     * ABSENCE, not of knowledge. Reporting that as `NOT_ATTEMPTED_WITH_KNOWLEDGE` would make
+     * every normal rate-limit skip look like a fault.
+     *
+     * The genuine case stays visible: the boundary says NOT_ATTEMPTED while the engine's
+     * readError does NOT record the non-attempt (it believes a dispatch happened and failed,
+     * e.g. `TRANSPORT_ERROR`), or the engine reached a status that asserts knowledge such as
+     * `VALUED`. Those still surface as a consistency error.
      */
-    if (dimensions.execution === 'NOT_ATTEMPTED' && entry.status !== 'NOT_VALUED_UNKNOWN') {
+    const engineReadError = entry.status === 'VALUED' ? null : entry.readError;
+    const engineRecordedTheSkip = engineReadError?.notAttempted === true;
+    if (
+      dimensions.execution === 'NOT_ATTEMPTED' &&
+      entry.status !== 'NOT_VALUED_UNKNOWN' &&
+      !engineRecordedTheSkip
+    ) {
       consistencyErrors.push({
         code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE',
         holdingKey: holdingKeys[index]!,
@@ -790,7 +834,12 @@ export function buildPortfolioValuationView(
             : null,
         staleObservation: valued ? null : buildStaleObservation(entry, input.staleObservation),
         storedDivergence: valued ? entry.storedDivergence : null,
-        readError: entry.readError,
+        // A valued entry carries no `readError` field (it is the only member of the union
+        // WITHOUT one), so `entry.readError` is `undefined` here. Make the absence explicit as
+        // `null` rather than letting `undefined` reach the wire: a row with `readError:
+        // undefined` is exactly what crashed the panel (`reading 'code'`), and an explicit
+        // `null` is what the panel and every consumer are written to expect.
+        readError: entry.readError ?? null,
       },
       quote: dimensions.quote,
       execution: { status: dimensions.execution },
@@ -807,6 +856,7 @@ export function buildPortfolioValuationView(
   }));
 
   const totals = composeTotals(report, rowsWithWeights);
+  const coverage = composeCoverage(totals, rowsWithWeights);
   const rowsByExchangeSource = countByExchangeSource(rowsWithWeights);
 
   return {
@@ -817,6 +867,7 @@ export function buildPortfolioValuationView(
       evaluatedAt: report.evaluatedAt,
       providerQualification: 'SYNTHETIC_ONLY_NOT_LIVE_QUALIFIED',
       totals,
+      coverage,
       rowsByExchangeSource,
       rows: rowsWithWeights,
       weights: weights.block,
@@ -984,6 +1035,67 @@ function composeTotals(
     observedCoverageOfStoredPct: engine.observedCoverageOfStored,
     // A COUNT, never a monetary total: P2 values are never summed.
     staleObservationCount: rows.filter((row) => row.valuation.staleObservation !== null).length,
+  };
+}
+
+function composeCoverage(
+  totals: PortfolioValuationViewTotals,
+  rows: readonly PortfolioValuationRowView[],
+): PortfolioValuationCoverage {
+  let staleObservations = 0;
+  let unavailableObservations = 0;
+  let unknownObservations = 0;
+  let unreadableStatus = 0;
+  let missingObservations = 0;
+  let unreadableObservations = 0;
+  let notAttemptedObservations = 0;
+
+  for (const row of rows) {
+    switch (row.valuation.status) {
+      case 'VALUED':
+      case 'POSITION_INACTIVE':
+      case 'IDENTITY_UNRESOLVED':
+        break;
+      case 'NOT_VALUED_STALE':
+        staleObservations += 1;
+        break;
+      case 'NOT_VALUED_UNAVAILABLE':
+        unavailableObservations += 1;
+        break;
+      case 'NOT_VALUED_UNKNOWN':
+        unknownObservations += 1;
+        break;
+      case 'NOT_VALUED_STATUS_UNREADABLE':
+        unreadableStatus += 1;
+        break;
+      case 'OBSERVATION_MISSING':
+        missingObservations += 1;
+        break;
+      case 'OBSERVATION_UNREADABLE':
+        if (row.execution.status === 'NOT_ATTEMPTED' && row.valuation.readError?.notAttempted === true) {
+          notAttemptedObservations += 1;
+        } else {
+          unreadableObservations += 1;
+        }
+        break;
+      default: {
+        const unreachable: never = row.valuation.status;
+        throw new Error(`unhandled valuation status: ${String(unreachable)}`);
+      }
+    }
+  }
+
+  return {
+    activePositions: totals.active,
+    valuedPositions: totals.valued,
+    unresolvedIdentity: totals.identityUnresolved,
+    staleObservations,
+    unavailableObservations,
+    unknownObservations,
+    unreadableStatus,
+    missingObservations,
+    unreadableObservations,
+    notAttemptedObservations,
   };
 }
 

@@ -94,6 +94,18 @@ function envelope(overrides: Record<string, unknown> = {}): Record<string, unkno
         observedCoverageOfStoredPct: 57.19,
         staleObservationCount: 0,
       },
+      coverage: {
+        activePositions: 1,
+        valuedPositions: 1,
+        unresolvedIdentity: 0,
+        staleObservations: 0,
+        unavailableObservations: 0,
+        unknownObservations: 0,
+        unreadableStatus: 0,
+        missingObservations: 0,
+        unreadableObservations: 0,
+        notAttemptedObservations: 0,
+      },
       rowsByExchangeSource: [
         { exchangeSource: 'GOVERNED_LISTING', authoritative: true, rows: 1, valued: 1 },
         { exchangeSource: 'STORED_HOLDING_ROW', authoritative: false, rows: 0, valued: 0 },
@@ -283,6 +295,7 @@ describe('rendering the containment rules', () => {
           view: {
             ...view,
             totals: { ...(view.totals as Record<string, unknown>), observedMarketValue: null, valued: 0 },
+            coverage: { ...(view.coverage as Record<string, unknown>), valuedPositions: 0, unavailableObservations: 1 },
             rows: [],
           },
         }),
@@ -464,6 +477,12 @@ describe('rendering the containment rules', () => {
               observedTotalIsPartial: true,
               partialMarker: 'PARTIAL',
             },
+            coverage: {
+              ...(view.coverage as Record<string, unknown>),
+              activePositions: 2,
+              valuedPositions: 1,
+              unavailableObservations: 1,
+            },
             rows: [
               row({ weights: { storedPct: 40, observedShareOfValuedPct: 100, basis: 'OF_VALUED_SUBTOTAL', suppressionReason: null } }),
               row({
@@ -514,6 +533,11 @@ describe('rendering the containment rules', () => {
           observedTotalIsPartial: true,
           partialMarker: 'PARTIAL',
         },
+        coverage: {
+          ...(view.coverage as Record<string, unknown>),
+          valuedPositions: 0,
+          unavailableObservations: 1,
+        },
         weights: {
           ...(view.weights as Record<string, unknown>),
           observedValuedSubtotal: null,
@@ -542,7 +566,12 @@ describe('rendering the containment rules', () => {
           view: {
             ...view,
             consistencyErrors: [
-              { code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE', message: 'boundary did not attempt an identity the engine classified' },
+              {
+                code: 'NOT_ATTEMPTED_WITH_KNOWLEDGE',
+                detail: 'the boundary reported this identity was never attempted, but the engine classified it as VALUED',
+                holdingKey: 'r5:sha256(abc):lot0',
+                ordinal: 0,
+              },
             ],
           },
         }),
@@ -731,5 +760,58 @@ describe('error states', () => {
     // Exactly one request: the failure did not trigger a retry, and the warning says so.
     expect(valuationCalls()).toBe(1);
     expect(screen.getByTestId('valuation-error')).toHaveTextContent('Retrying spends again');
+  });
+});
+
+describe('onValuationChange callback', () => {
+  it('emits only an identity-matched response and clears to null on refresh, error, mismatch, and unmount', async () => {
+    const onValuationChange = vi.fn();
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    const { rerender, unmount } = renderPanel({ onValuationChange });
+    expect(onValuationChange).not.toHaveBeenCalled();
+
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(onValuationChange).toHaveBeenCalledTimes(1));
+    expect(onValuationChange.mock.calls[0]?.[0]?.view.capture.revision).toBe(5);
+
+    // Refresh clears immediately to null without issuing another valuation request.
+    rerender(panelElement({ onValuationChange, readGeneration: 1 }));
+    expect(onValuationChange).toHaveBeenCalledTimes(2);
+    expect(onValuationChange.mock.calls[1]?.[0]).toBeNull();
+    expect(valuationCalls()).toBe(1);
+
+    // Mismatched revision does not emit a response.
+    const view = envelope().view as Record<string, unknown>;
+    fetchMock.mockResolvedValueOnce(
+      jsonOk(
+        envelope({
+          view: {
+            ...view,
+            capture: { ...(view.capture as Record<string, unknown>), revision: 6 },
+          },
+        }),
+      ),
+    );
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-identity-mismatch')).toBeInTheDocument());
+    expect(onValuationChange).toHaveBeenCalledTimes(2);
+
+    // Succeed again, then fail a retry: clears to null.
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(onValuationChange).toHaveBeenCalledTimes(3));
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: { code: 'ERR', message: 'fail' } }), { status: 503 }));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(screen.getByTestId('valuation-error')).toBeInTheDocument());
+    expect(onValuationChange).toHaveBeenCalledTimes(4);
+    expect(onValuationChange.mock.calls[3]?.[0]).toBeNull();
+
+    // Unmount while loaded emits null.
+    fetchMock.mockResolvedValueOnce(jsonOk(envelope()));
+    await userEvent.click(screen.getByTestId('value-portfolio'));
+    await waitFor(() => expect(onValuationChange).toHaveBeenCalledTimes(5));
+    unmount();
+    expect(onValuationChange).toHaveBeenCalledTimes(6);
+    expect(onValuationChange.mock.calls[5]?.[0]).toBeNull();
   });
 });

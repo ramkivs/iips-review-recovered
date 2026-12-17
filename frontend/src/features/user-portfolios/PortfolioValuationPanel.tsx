@@ -50,21 +50,38 @@ import { BrokerButton, BrokerNotice, BrokerPanel } from '../../components/broker
 import { LoadingState } from '../../components/state/StateComponents';
 import { formatInr } from '../user-portfolios/UserPortfolioStates';
 import { notAvailable } from '../investment/investmentCopy';
+import { abandonValuationWindow, openValuationWindow } from './valuation/valuationResultHandoff';
+import { readErrorDisplayText } from './valuation/valuationReadErrorReason';
+
+/**
+ * A label dictionary with a NULL prototype, for lookups keyed by untrusted payload strings.
+ *
+ * An ordinary object inherits `__proto__`, `constructor`, `toString` and the rest of
+ * `Object.prototype`, so `dict[untrustedKey]` on a malformed key like `__proto__` resolves to
+ * an inherited object (or function) rather than `undefined` — and React rejects an object
+ * child, blanking the page. A null-prototype dictionary has no inherited properties: every
+ * unknown key reads as `undefined`, so the `?? fallback` renders the raw string instead.
+ */
+function ownLabels(entries: Readonly<Record<string, string>>): Readonly<Record<string, string>> {
+  return Object.freeze(Object.assign(Object.create(null), entries));
+}
 
 /** Human labels for the three rungs. Rung 2's label carries the non-authoritative marker. */
-const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = {
+/** Shared with the dedicated valuation result page and its exports (identical dictionaries). */
+export const EXCHANGE_SOURCE_LABEL: Readonly<Record<string, string>> = ownLabels({
   GOVERNED_LISTING: 'Governed listing',
   STORED_HOLDING_ROW: 'Stored holding row — non-authoritative',
   UNRESOLVED: 'Unresolved',
-};
+});
 
-const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = {
+/** Shared with the dedicated valuation result page and its exports (identical dictionaries). */
+export const VALUATION_STATUS_LABEL: Readonly<Record<string, string>> = ownLabels({
   VALUED: 'Valued',
   NOT_VALUED_STALE: 'Stale — not valued',
   NOT_VALUED_UNAVAILABLE: 'Unavailable — not valued',
   NOT_VALUED_UNKNOWN: 'Not attempted — not valued',
   IDENTITY_UNRESOLVED: 'Identity unresolved — not valued',
-};
+});
 
 export interface StoredPortfolioIdentity {
   readonly portfolioId: string;
@@ -121,11 +138,12 @@ function ExchangeSourceCell({ row }: { readonly row: ValuationRow }): JSX.Elemen
  * An absent observed share renders the server's own reason, never `0%`. A missing weight that
  * displayed as zero would read as "this holding is worthless", which is a different and false claim.
  */
-const SUPPRESSION_TEXT: Readonly<Record<string, string>> = {
+/** Shared with the dedicated valuation result page and its exports (identical dictionaries). */
+export const SUPPRESSION_TEXT: Readonly<Record<string, string>> = ownLabels({
   ROW_NOT_VALUED: 'no current weight — this holding was not valued',
   MIXED_CURRENCIES: 'no current weight — mixed currencies',
   NO_VALUED_SUBTOTAL: 'no current weight — nothing in this portfolio was valued',
-};
+});
 
 /**
  * `DUV-13` — every weight is displayed at exactly this many decimal places.
@@ -142,7 +160,8 @@ const WEIGHT_DISPLAY_DP = 2;
  * A dedicated formatter (rather than `formatPct`) keeps the precision in ONE place: if `DUV-13`
  * ever changes, the column, the stored comparison and the residual disclosure all move together.
  */
-function formatWeightPct(value: number): string {
+/** Shared with the dedicated valuation result page and its exports. */
+export function formatWeightPct(value: number): string {
   return `${value.toFixed(WEIGHT_DISPLAY_DP)}%`;
 }
 
@@ -198,8 +217,11 @@ function ValuationCell({ row }: { readonly row: ValuationRow }): JSX.Element {
           {' — not current, not counted'}
         </div>
       )}
-      {valuation.readError === null ? null : (
-        <div className="muted">read error: {valuation.readError.code}</div>
+      {/* `== null` covers both `null` and the incident's `undefined` (a valued row whose
+          server field was absent). Guarding here means a malformed row can never crash the
+          panel with `reading 'code'`; it simply shows no read-error line. */}
+      {valuation.readError == null ? null : (
+        <div className="muted">read error: {readErrorDisplayText(valuation.readError)}</div>
       )}
     </span>
   );
@@ -259,6 +281,12 @@ export interface PortfolioValuationPanelProps {
   readonly storedFactsStatus: StoredFactsReadStatus;
   /** Incremented at every detail refresh boundary, even if the stored identity is unchanged. */
   readonly readGeneration: number;
+  /**
+   * Notifies the parent of the currently visible, identity-matched valuation response, or `null`
+   * whenever the panel is idle, loading, errored, identity-mismatched, invalidated by a binding
+   * change, or unmounted.
+   */
+  readonly onValuationChange?: (response: ValuationResponse | null) => void;
 }
 
 export function PortfolioValuationPanel({
@@ -266,6 +294,7 @@ export function PortfolioValuationPanel({
   storedPortfolioIdentity,
   storedFactsStatus,
   readGeneration,
+  onValuationChange,
 }: PortfolioValuationPanelProps): JSX.Element {
   const selectedPortfolioId = portfolioId ?? null;
   const identityMatchesSelection =
@@ -306,6 +335,9 @@ export function PortfolioValuationPanel({
   const value = useCallback(async () => {
     const requestBinding = currentBindingRef.current;
     if (!requestBinding.canValue || requestBinding.selectedPortfolioId === null || requestBinding.storedIdentity === null) return;
+    // Open the result window synchronously, inside the click's user activation — browsers
+    // block window.open() raised after the async valuation read. Failure paths close it.
+    openValuationWindow();
     const requestGeneration = ++requestGenerationRef.current;
     const requestedBindingKey = requestBinding.key;
     setState({ kind: 'loading', bindingKey: requestedBindingKey });
@@ -315,7 +347,10 @@ export function PortfolioValuationPanel({
     };
     try {
       const response = await fetchPortfolioValuation({ portfolioId: requestBinding.selectedPortfolioId });
-      if (!isStillCurrent()) return;
+      if (!isStillCurrent()) {
+        abandonValuationWindow();
+        return;
+      }
       const captured = response.view.capture;
       const capturedIdentity = {
         portfolioId: captured.portfolioId,
@@ -337,11 +372,15 @@ export function PortfolioValuationPanel({
             latest: latest.storedIdentity,
           });
         }
+        abandonValuationWindow();
         return;
       }
       setState({ kind: 'loaded', bindingKey: requestedBindingKey, response });
     } catch (error: unknown) {
-      if (!isStillCurrent()) return;
+      if (!isStillCurrent()) {
+        abandonValuationWindow();
+        return;
+      }
       setState({
         kind: 'error',
         bindingKey: requestedBindingKey,
@@ -355,6 +394,27 @@ export function PortfolioValuationPanel({
 
   const visibleState = state.kind === 'idle' || state.bindingKey === bindingKey ? state : { kind: 'idle' as const };
   const response = visibleState.kind === 'loaded' ? visibleState.response : null;
+
+  const onValuationChangeRef = useRef(onValuationChange);
+  onValuationChangeRef.current = onValuationChange;
+  const lastReportedResponseRef = useRef<ValuationResponse | null>(null);
+
+  useLayoutEffect(() => {
+    if (lastReportedResponseRef.current === response) return;
+    lastReportedResponseRef.current = response;
+    onValuationChangeRef.current?.(response);
+  }, [response]);
+
+  useLayoutEffect(
+    () => () => {
+      abandonValuationWindow();
+      if (lastReportedResponseRef.current !== null) {
+        lastReportedResponseRef.current = null;
+        onValuationChangeRef.current?.(null);
+      }
+    },
+    [],
+  );
 
   const totals = response?.view.totals ?? null;
   // Counts only. Every number is the server envelope's; none is derived here.
@@ -474,7 +534,13 @@ export function PortfolioValuationPanel({
         </div>
       ) : null}
 
-      {response !== null && totals !== null ? (
+      {/*
+        The inline result block is for STANDALONE panel use. When a consumer owns the
+        response through `onValuationChange` (the detail page), the dedicated result
+        surface — opened in a NEW window at the press — owns the display; rendering the
+        same result here as well would put it on two surfaces at once.
+      */}
+      {response !== null && totals !== null && onValuationChange === undefined ? (
         <div data-testid="valuation-result">
           <MetricGroup label="Valuation totals">
             {cards.map((card) => (
@@ -568,7 +634,16 @@ export function PortfolioValuationPanel({
             <BrokerNotice tone="warning" title="Disagreement between the read and the valuation">
               <ul data-testid="valuation-consistency-errors">
                 {response.view.consistencyErrors.map((error) => (
-                  <li key={`${error.code}:${error.message}`}>{`${error.code}: ${error.message}`}</li>
+                  // Key is stable, unique and row-scoped: the revision-scoped `holdingKey` plus the
+                  // closed-code vocabulary. (The old key used `message`, which the server never sent,
+                  // so every error collapsed to the same `:undefined` key — the reported duplicate-key
+                  // crash.) `detail` is the server's explanation of the disagreement.
+                  <li
+                    key={`${error.holdingKey}:${error.code}`}
+                    data-testid={`valuation-consistency-error-${String(error.ordinal)}`}
+                  >
+                    {`${error.code}: ${error.detail}`}
+                  </li>
                 ))}
               </ul>
               <p className="muted">
