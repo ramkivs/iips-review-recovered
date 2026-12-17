@@ -286,6 +286,17 @@ describe('W11-DB — ROIC_PCT (PA 017 / PA 034, one definition)', () => {
     assert.ok(field.codes.includes('FIELD_OUT_OF_RANGE'));
   });
 
+  test('SM-13: an imputed ROIC_PCT input emits INVALID / FIELD_IMPUTED_NOT_PERMITTED rather than MISSING', () => {
+    const imputedPbt = { ...filed(1000, FY26.periodEnd), presence: 'IMPUTED' as const, basis: 'IMPUTED' as const };
+    const f1 = fieldOf(roicContent({ PROFIT_BEFORE_TAX: imputedPbt }), HOSP, 'sector.hospitality', 'roic', CLOSING);
+    assert.equal(f1.outcome, 'INVALID');
+    assert.ok(f1.codes.includes('FIELD_IMPUTED_NOT_PERMITTED'), `got ${f1.codes.join(',')}`);
+    const imputedFin = { ...filed(10, FY26.periodEnd), presence: 'IMPUTED' as const, basis: 'IMPUTED' as const };
+    const f2 = fieldOf(roicContent({ FINANCE_COSTS: imputedFin }), HOSP, 'sector.hospitality', 'roic', CLOSING);
+    assert.equal(f2.outcome, 'INVALID');
+    assert.ok(f2.codes.includes('FIELD_IMPUTED_NOT_PERMITTED'), `got ${f2.codes.join(',')}`);
+  });
+
   test('a missing tax charge blocks the derivation: a missing charge is never zero', () => {
     const { values, derived } = valuesOf(3000, 900, FY26.periodEnd);
     values.PROFIT_BEFORE_TAX = filed(1000, FY26.periodEnd);

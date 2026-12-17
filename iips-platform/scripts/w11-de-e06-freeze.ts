@@ -131,6 +131,16 @@ if (!evaluation.waived) {
 
 /* --- 6. Update the state of record --------------------------------------------------------------- */
 const state = JSON.parse(readFileSync(resolve(REPO, STATE_ARTIFACT), 'utf8')) as any;
+const hasConsumerEntry = state.consumerE06Entry !== undefined;
+const hasClosedHmR2 = Array.isArray(state.residualDispositions) &&
+  state.residualDispositions.some((d: any) => d.id === 'HM-R2' && d.disposition === 'CLOSED');
+if ((hasConsumerEntry || hasClosedHmR2) && !process.argv.includes('--force-overwrite-state')) {
+  throw new Error(
+    'refusing to overwrite verification-state.json: it already records downstream state ' +
+      '(consumerE06Entry and/or CLOSED HM-R2) that this initial hospitality freeze script would reset. ' +
+      'Pass --force-overwrite-state only for a deliberate full state rewrite.',
+  );
+}
 const index = state.observations.findIndex((entry: any) => entry.engineId === 'sector.hospitality');
 if (index < 0) throw new Error('state has no sector.hospitality observation block');
 state.observations[index] = { ...state.observations[index], ...observationBlock };
