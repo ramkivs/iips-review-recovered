@@ -26,7 +26,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -34,16 +34,18 @@ import {
   CURRENT_LISTING_EVIDENCE_FILE_NAME,
   CURRENT_LISTING_EVIDENCE_SCHEMA,
   buildEvidenceDisclosure,
-  canonicalQuoteSecurityId,
   evaluateEvidenceDispatch,
   exchangeLocalDate,
   loadCurrentListingEvidence,
+  resolveCurrentListingEvidenceMarkerPath,
   resolveCurrentListingEvidencePath,
   selectQuoteSecurityId,
+  withEvidenceDispatchPolicy,
   type CurrentListingEvidenceEntry,
   type CurrentListingEvidenceLoad,
   type EvidenceDispatchRecord,
 } from './currentListingEvidence';
+import { identityKeyOf, type ValuationReaderCall, type ValuationReaders } from './portfolioValuationReaders';
 
 const AS_OF = '2026-12-17T04:20:16.522Z';
 const AS_OF_DATE = '2026-12-17';
@@ -131,7 +133,7 @@ function recordFor(
     evidence,
     storedSecurityId: stored,
     exchangeSegment: segment,
-    ordinal: options.ordinal ?? 0,
+    ordinals: [options.ordinal ?? 0],
   };
 }
 
@@ -468,11 +470,6 @@ describe('current listing evidence — request-identity selection', () => {
     });
   });
 
-  it('canonicalizes the stored identity for guard lookups without changing the decision', () => {
-    expect(canonicalQuoteSecurityId('ISIN:ine415a01038:eq')).toBe('ISIN:INE415A01038:eq');
-    expect(canonicalQuoteSecurityId(null)).toBeNull();
-    expect(canonicalQuoteSecurityId('junk')).toBeNull();
-  });
 });
 
 describe('current listing evidence — dispatch-time enforcement', () => {
@@ -586,5 +583,196 @@ describe('current listing evidence — response disclosure', () => {
     expect(disclosure.rows).toHaveLength(1);
     expect(disclosure.rows[0]!.ordinal).toBe(3);
     expect(disclosure.issues).toEqual([]);
+  });
+});
+
+describe('current listing evidence — durable enablement (the marker)', () => {
+  function evidenceDir(root: string): string {
+    return join(resolve(root), 'investment', 'identity');
+  }
+
+  it('writes the enablement marker when a regular evidence file is first seen', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, validDoc());
+    const markerPath = resolveCurrentListingEvidenceMarkerPath(root, {});
+    expect(existsSync(markerPath)).toBe(false);
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('USABLE');
+    expect(existsSync(markerPath)).toBe(true);
+  });
+
+  it('a deleted evidence file after enablement is UNUSABLE (fail closed), never ABSENT', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, validDoc());
+    expect(loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} }).state).toBe('USABLE');
+    rmSync(join(evidenceDir(root), CURRENT_LISTING_EVIDENCE_FILE_NAME));
+    // A later read (fresh call, as after a process restart) must not fall back to the
+    // never-configured path — that would silently re-dispatch the stored identity.
+    const later = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(later.state).toBe('UNUSABLE');
+    if (later.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(later.issues.some((i) => i.code === 'EVIDENCE_FILE_MISSING')).toBe(true);
+    expect(later.digest).toBeNull();
+  });
+
+  it('a dangling evidence symlink after enablement is UNUSABLE, not ABSENT', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, validDoc());
+    expect(loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} }).state).toBe('USABLE');
+    const filePath = join(evidenceDir(root), CURRENT_LISTING_EVIDENCE_FILE_NAME);
+    rmSync(filePath);
+    symlinkSync(join(evidenceDir(root), 'no-such-target.json'), filePath);
+    const later = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(later.state).toBe('UNUSABLE');
+    if (later.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(later.issues.some((i) => i.code === 'EVIDENCE_FILE_MISSING')).toBe(true);
+  });
+
+  it('a genuinely never-enabled environment stays ABSENT and gains no marker', () => {
+    const root = tempDataRoot();
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('ABSENT');
+    expect(existsSync(resolveCurrentListingEvidenceMarkerPath(root, {}))).toBe(false);
+  });
+});
+
+describe('current listing evidence — validity policy', () => {
+  it('rejects an attestation window longer than 90 days after retrieval (UNUSABLE)', () => {
+    const root = tempDataRoot();
+    writeEvidence(root, {
+      ...validDoc(),
+      retrievedAt: '2026-01-01T00:00:00.000Z',
+      validUntil: '2026-05-01T00:00:00.000Z',
+    });
+    const result = loadCurrentListingEvidence({ asOf: AS_OF, dataRoot: root, env: {} });
+    expect(result.state).toBe('UNUSABLE');
+    if (result.state !== 'UNUSABLE') throw new Error('unreachable');
+    expect(result.issues.some((i) => i.code === 'VALID_WINDOW_EXCESSIVE')).toBe(true);
+  });
+});
+
+describe('current listing evidence — dispatch guard: fail closed and post-read admissibility', () => {
+  const T0 = Date.parse(AS_OF);
+  const SCOPE = { companyId: `ISIN:${ISIN}`, securityId: STORED_EQ, exchangeSegment: 'NSE_EQ' as const };
+  const SCOPE_KEY = identityKeyOf(SCOPE);
+
+  function stubBase(params: {
+    readonly readQuote: ValuationReaders['readers']['readQuote'];
+    readonly calls?: readonly ValuationReaderCall[];
+    readonly quoteDispatches?: number;
+  }): ValuationReaders {
+    return {
+      readId: 'guard-stub-read',
+      beginRead: () => {},
+      entriesByIdentity: () => new Map(),
+      readers: {
+        now: () => new Date(T0),
+        readQuote: params.readQuote,
+        readFreshness: async () => ({ ok: false, status: null }) as never,
+      },
+      diagnostics: () => ({
+        calls: params.calls ?? [],
+        quoteDispatches: params.quoteDispatches ?? 0,
+        rateLimited: false,
+        transportConfigured: true,
+        transportFailureCode: null,
+      }),
+    };
+  }
+
+  const goodReadQuote: ValuationReaders['readers']['readQuote'] = async () =>
+    ({ ok: true, view: {} }) as never;
+
+  it('a dispatch with NO guard record fails closed instead of falling through to the base reader', async () => {
+    let baseCalls = 0;
+    const base = stubBase({
+      readQuote: async () => {
+        baseCalls += 1;
+        return goodReadQuote(SCOPE as never);
+      },
+    });
+    const wrapped = withEvidenceDispatchPolicy(base, new Map(), { now: () => new Date(T0) });
+    const outcome = await wrapped.readers.readQuote(SCOPE as never);
+    expect(outcome).toMatchObject({ ok: false, code: 'EVIDENCE_RECORD_MISSING', dispatched: false, notAttempted: true });
+    expect(baseCalls).toBe(0);
+    const diagnostics = wrapped.diagnostics();
+    expect(diagnostics.calls).toHaveLength(1);
+    expect(diagnostics.calls[0]).toMatchObject({
+      securityId: STORED_EQ,
+      failureCode: 'EVIDENCE_RECORD_MISSING',
+      dispatched: false,
+      notAttempted: true,
+    });
+  });
+
+  it('duplicate rows that disagree about the decision are refused conservatively', async () => {
+    let baseCalls = 0;
+    const base = stubBase({
+      readQuote: async () => {
+        baseCalls += 1;
+        return goodReadQuote(SCOPE as never);
+      },
+    });
+    const conflicted: EvidenceDispatchRecord = { ...recordFor(unusable()), conflict: true, ordinals: [0, 1] };
+    const wrapped = withEvidenceDispatchPolicy(base, new Map([[SCOPE_KEY, conflicted]]), { now: () => new Date(T0) });
+    const outcome = await wrapped.readers.readQuote(SCOPE as never);
+    expect(outcome).toMatchObject({ ok: false, code: 'EVIDENCE_RECORD_CONFLICT', dispatched: false, notAttempted: true });
+    expect(baseCalls).toBe(0);
+  });
+
+  it('an allowed identity passes through untouched and its diagnostics are unchanged', async () => {
+    const call: ValuationReaderCall = {
+      ...SCOPE,
+      quoteOutcome: 'CURRENT',
+      failureCode: null,
+      dispatched: true,
+      notAttempted: false,
+      freshnessRead: true,
+    };
+    const base = stubBase({ readQuote: goodReadQuote, calls: [call], quoteDispatches: 1 });
+    const record = recordFor(usable([entry({ series: 'EQ' })]));
+    const wrapped = withEvidenceDispatchPolicy(base, new Map([[SCOPE_KEY, record]]), { now: () => new Date(T0) });
+    const outcome = await wrapped.readers.readQuote(SCOPE as never);
+    expect(outcome.ok).toBe(true);
+    expect(wrapped.diagnostics()).toEqual(base.diagnostics());
+  });
+
+  it('a clock crossing validUntil DURING the quote discards the observation: dispatched, then refused', async () => {
+    const clock = { tick: T0 };
+    const baseCall: ValuationReaderCall = {
+      ...SCOPE,
+      quoteOutcome: 'CURRENT',
+      failureCode: null,
+      dispatched: true,
+      notAttempted: false,
+      freshnessRead: true,
+    };
+    const base = stubBase({
+      readQuote: async () => {
+        clock.tick = T0 + 10_000; // the read outlives validUntil (T0 + 5s) mid-call
+        return goodReadQuote(SCOPE as never);
+      },
+      calls: [baseCall],
+      quoteDispatches: 1,
+    });
+    const evidenceWithShortWindow: CurrentListingEvidenceLoad = {
+      ...usable([entry({ series: 'EQ' })]),
+      validUntil: '2026-12-17T04:20:21.522Z',
+    };
+    const record = recordFor(evidenceWithShortWindow);
+    const wrapped = withEvidenceDispatchPolicy(base, new Map([[SCOPE_KEY, record]]), { now: () => new Date(clock.tick) });
+    const outcome = await wrapped.readers.readQuote(SCOPE as never);
+    expect(outcome).toMatchObject({ ok: false, code: 'EVIDENCE_EXPIRED', dispatched: true, notAttempted: false });
+    const diagnostics = wrapped.diagnostics();
+    // The base reader's CURRENT record must NOT survive as a served quote: it is replaced
+    // by the truthful refusal, while quoteDispatches still proves the request was sent.
+    expect(diagnostics.calls).toHaveLength(1);
+    expect(diagnostics.calls[0]).toMatchObject({
+      failureCode: 'EVIDENCE_EXPIRED',
+      dispatched: true,
+      notAttempted: false,
+      freshnessRead: false,
+    });
+    expect(diagnostics.quoteDispatches).toBe(1);
   });
 });

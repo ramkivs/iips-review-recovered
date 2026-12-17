@@ -83,7 +83,7 @@
  * company-assessment (W-33) and every other surface are untouched by construction.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import { isValidIsin, isListingSeriesForExchange } from '../../../iips-platform/src/investment/contracts/ids';
@@ -94,12 +94,27 @@ export const CURRENT_LISTING_EVIDENCE_SCHEMA = 'iips.investment.current-listing-
 export const CURRENT_LISTING_EVIDENCE_DATA_DIR_ENV = 'IIPS_DATA_DIR' as const;
 export const CURRENT_LISTING_EVIDENCE_SUBDIR = Object.freeze(['investment', 'identity'] as const);
 export const CURRENT_LISTING_EVIDENCE_FILE_NAME = 'current-listing-evidence.json' as const;
+/**
+ * The durable enablement marker, written next to the evidence file the first time a
+ * regular evidence file is seen. Its EXISTENCE — not the evidence file's — says the
+ * control has been configured: once it exists, a missing, unreadable or dangling evidence
+ * file is UNUSABLE (fail closed), never the never-configured ABSENT path. Returning to
+ * never-configured requires the owner to delete BOTH files (documented disable); normal
+ * rollback is rewriting the evidence back to EQ and leaves the marker in place.
+ */
+export const CURRENT_LISTING_EVIDENCE_MARKER_NAME = 'current-listing-evidence.enabled' as const;
 
 /** NSE and BSE both publish listing dates in Asia/Kolkata (UTC+05:30, no DST). */
 const EXCHANGE_LOCAL_OFFSET_MS = 5.5 * 60 * 60 * 1000;
 const EVIDENCE_DIGEST_PATTERN = /^[0-9a-f]{64}$/i;
 const MAX_EVIDENCE_REF_LENGTH = 240;
 const CONTROL_CHARACTERS = /[\u0000-\u001f\u007f]/;
+/**
+ * Validity policy: an attestation may span at most 90 days from retrieval. A window that
+ * long cannot be re-checked against fresh exchange material, so a longer `validUntil` is a
+ * filing defect (UNUSABLE), not a standing authorization.
+ */
+const MAX_ATTESTATION_SPAN_MS = 90 * 24 * 60 * 60 * 1000;
 
 /** One evidence-backed current-listing claim, bound to the retained exchange material. */
 export interface CurrentListingEvidenceEntry {
@@ -130,6 +145,8 @@ export type CurrentListingEvidenceIssueCode =
   | 'VALID_UNTIL_MISSING'
   | 'VALID_UNTIL_INVALID'
   | 'VALID_WINDOW_INVERTED'
+  | 'VALID_WINDOW_EXCESSIVE'
+  | 'EVIDENCE_FILE_MISSING'
   | 'EVIDENCE_STALE'
   | 'ENTRIES_INVALID'
   | 'ENTRY_INVALID'
@@ -245,6 +262,14 @@ export function resolveCurrentListingEvidencePath(
   return join(resolveCurrentListingEvidenceDir(dataRoot, env), CURRENT_LISTING_EVIDENCE_FILE_NAME);
 }
 
+/** The durable enablement marker's path — same fixed directory, fixed name, never configurable. */
+export function resolveCurrentListingEvidenceMarkerPath(
+  dataRoot?: string,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): string {
+  return join(resolveCurrentListingEvidenceDir(dataRoot, env), CURRENT_LISTING_EVIDENCE_MARKER_NAME);
+}
+
 function issue(code: CurrentListingEvidenceIssueCode, subject: string, detail: string): CurrentListingEvidenceIssue {
   return Object.freeze({ code, subject, detail });
 }
@@ -276,6 +301,7 @@ function validCalendarDate(value: string): boolean {
  */
 export function loadCurrentListingEvidence(options: LoadCurrentListingEvidenceOptions): CurrentListingEvidenceLoad {
   const path = resolveCurrentListingEvidencePath(options.dataRoot, options.env ?? process.env);
+  const markerPath = resolveCurrentListingEvidenceMarkerPath(options.dataRoot, options.env ?? process.env);
 
   const asOfMs = instantMs(options.asOf);
   if (asOfMs === null) {
@@ -287,7 +313,21 @@ export function loadCurrentListingEvidence(options: LoadCurrentListingEvidenceOp
     });
   }
 
+  const markerPresent = existsSync(markerPath);
   if (!existsSync(path)) {
+    // Dangling symlinks also land here (existsSync follows links). Once the control has
+    // ever been enabled, absence is a defect to withhold on — never the never-configured
+    // path, which would silently re-dispatch the stored identity.
+    if (markerPresent) {
+      return Object.freeze({
+        state: 'UNUSABLE' as const,
+        path,
+        digest: null,
+        issues: Object.freeze([
+          issue('EVIDENCE_FILE_MISSING', 'FILE', 'the current-listing control is enabled but its evidence file is missing; the identity was withheld rather than dispatched without evidence.'),
+        ]),
+      });
+    }
     return Object.freeze({ state: 'ABSENT' as const, path });
   }
 
@@ -300,6 +340,21 @@ export function loadCurrentListingEvidence(options: LoadCurrentListingEvidenceOp
         digest: null,
         issues: Object.freeze([issue('NOT_A_FILE', 'FILE', 'the evidence path exists but is not a regular file.')]),
       });
+    }
+    // A regular evidence file exists: the control is configured. Best-effort marker write
+    // (idempotent) so a later deletion can never masquerade as never-configured.
+    if (!markerPresent) {
+      try {
+        mkdirSync(resolveCurrentListingEvidenceDir(options.dataRoot, options.env ?? process.env), { recursive: true });
+        writeFileSync(
+          markerPath,
+          `${JSON.stringify({ schema: 'iips.investment.current-listing-evidence-marker/v1', enabledAt: options.asOf })}\n`,
+          'utf8',
+        );
+      } catch {
+        // The evidence file itself is present and authoritative for this read; a marker
+        // that cannot be written only matters if the file later disappears.
+      }
     }
     text = readFileSync(path, 'utf8');
   } catch {
@@ -352,6 +407,11 @@ export function loadCurrentListingEvidence(options: LoadCurrentListingEvidenceOp
   }
   if (validUntilMs <= retrievedAtMs) {
     return unusable(issue('VALID_WINDOW_INVERTED', 'FILE', 'validUntil must be later than retrievedAt.'));
+  }
+  if (validUntilMs - retrievedAtMs > MAX_ATTESTATION_SPAN_MS) {
+    return unusable(
+      issue('VALID_WINDOW_EXCESSIVE', 'FILE', 'validUntil spans more than 90 days after retrievedAt; re-file against fresher exchange material.'),
+    );
   }
 
   if (!Array.isArray(doc.entries)) {
@@ -467,18 +527,6 @@ function unchanged(reason: QuoteSecurityIdUnchangedReason, securityId: string | 
   return Object.freeze({ kind: 'UNCHANGED' as const, reason, securityId, governed });
 }
 
-/**
- * The canonical D114 identity the engine will dispatch for a stored value (ISIN uppercased,
- * series verbatim), or null when the value cannot parse. The dispatch records are keyed on
- * this so a guard lookup can never miss a stored id whose case differs from the engine's
- * validated form.
- */
-export function canonicalQuoteSecurityId(storedSecurityId: string | null): string | null {
-  if (typeof storedSecurityId !== 'string') return null;
-  const match = D114_SECURITY_ID_PATTERN.exec(storedSecurityId);
-  if (match === null) return null;
-  return `ISIN:${match[1]!.toUpperCase()}:${match[2]!}`;
-}
 
 function withheld(reason: QuoteSecurityIdWithheldReason, securityId: string | null): QuoteSecurityIdDecision {
   return Object.freeze({ kind: 'WITHHELD' as const, reason, securityId, governed: true as const });
@@ -549,8 +597,16 @@ export interface EvidenceDispatchRecord {
   readonly evidence: CurrentListingEvidenceLoad;
   readonly storedSecurityId: string | null;
   readonly exchangeSegment: 'NSE_EQ' | 'BSE_EQ' | null;
-  /** The row ordinal this identity belongs to, so a dispatch refusal can be disclosed. */
-  readonly ordinal: number;
+  /**
+   * Every row ordinal that resolves to this exact dispatch identity (duplicate holdings
+   * share one record), so a refusal is disclosed truthfully against each of them.
+   */
+  readonly ordinals: readonly number[];
+  /**
+   * Two rows reached this record with DIFFERENT decisions (they would dispatch the same
+   * identity but disagree about why). Conservative handling: refuse both.
+   */
+  readonly conflict?: true;
 }
 
 export type EvidenceRefusalCode =
@@ -559,7 +615,9 @@ export type EvidenceRefusalCode =
   | 'EVIDENCE_AMBIGUOUS'
   | 'EVIDENCE_NOT_IN_FORCE'
   | 'EVIDENCE_EXPIRED'
-  | 'EVIDENCE_CHANGED';
+  | 'EVIDENCE_CHANGED'
+  | 'EVIDENCE_RECORD_MISSING'
+  | 'EVIDENCE_RECORD_CONFLICT';
 
 /** Fixed plain phrases — the only text a refusal ever carries. */
 export const EVIDENCE_REFUSAL_TEXT: Readonly<Record<EvidenceRefusalCode, string>> = Object.freeze(
@@ -570,6 +628,8 @@ export const EVIDENCE_REFUSAL_TEXT: Readonly<Record<EvidenceRefusalCode, string>
     EVIDENCE_NOT_IN_FORCE: 'The current-listing evidence has no claim in force for this identity; the request was withheld.',
     EVIDENCE_EXPIRED: 'The current-listing evidence expired during this read; the request was withheld.',
     EVIDENCE_CHANGED: 'The current-listing decision changed during this read; the request was withheld.',
+    EVIDENCE_RECORD_MISSING: 'The current-listing dispatch record is missing; the request was withheld.',
+    EVIDENCE_RECORD_CONFLICT: 'Duplicate holdings disagree about the current-listing decision; the request was withheld.',
   }) as Record<EvidenceRefusalCode, string>,
 );
 
@@ -601,6 +661,8 @@ export function evaluateEvidenceDispatch(params: {
   const evidence = record.evidence;
 
   if (evidence.state === 'ABSENT') return { allow: true };
+  // Duplicate rows that disagree about the decision for one identity: refuse both, always.
+  if (record.conflict === true) return { allow: false, code: 'EVIDENCE_RECORD_CONFLICT' };
   if (evidence.state === 'UNUSABLE') return { allow: false, code: 'EVIDENCE_UNUSABLE' };
   if (record.decision.kind === 'WITHHELD') return { allow: false, code: refusalCodeFor(record.decision.reason) };
   if (!record.decision.governed) return { allow: true };
@@ -635,26 +697,66 @@ export function withEvidenceDispatchPolicy(
   options: { readonly now?: () => Date } = {},
 ): ValuationReaders {
   const now = options.now ?? readers.readers.now ?? (() => new Date());
-  const refusals: { readonly scope: { companyId: string; securityId: string; exchangeSegment: 'NSE_EQ' | 'BSE_EQ' }; readonly code: EvidenceRefusalCode }[] = [];
+  interface RefusalRecord {
+    readonly scope: { companyId: string; securityId: string; exchangeSegment: 'NSE_EQ' | 'BSE_EQ' };
+    readonly code: EvidenceRefusalCode;
+    /** false = never left the process; true = dispatched, then discarded by the post-read recheck. */
+    readonly dispatched: boolean;
+  }
+  const preRefusals: RefusalRecord[] = [];
+  const postRefusals: (RefusalRecord & { readonly key: string })[] = [];
 
   const wrappedReadQuote: ValuationReaders['readers']['readQuote'] = async (scope) => {
     const segment = scope.exchangeSegment as 'NSE_EQ' | 'BSE_EQ';
-    const record = records.get(identityKeyOf({ companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment }));
-    if (record !== undefined) {
-      const verdict = evaluateEvidenceDispatch({ record, nowMs: now().getTime() });
-      if (!verdict.allow) {
-        refusals.push({ scope: { companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment }, code: verdict.code });
+    const key = identityKeyOf({ companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment });
+    const refusalScope = { companyId: scope.companyId, securityId: scope.securityId, exchangeSegment: segment };
+    const record = records.get(key);
+    // Fail closed: the route builds a record for every identity the engine can accept, so
+    // a scope without one is an invariant breach — never a fall-through to the base reader.
+    if (record === undefined) {
+      preRefusals.push({ scope: refusalScope, code: 'EVIDENCE_RECORD_MISSING', dispatched: false });
+      return {
+        ok: false,
+        code: 'EVIDENCE_RECORD_MISSING',
+        message: EVIDENCE_REFUSAL_TEXT.EVIDENCE_RECORD_MISSING,
+        identityFailure: false,
+        dispatched: false,
+        notAttempted: true,
+      };
+    }
+    const verdict = evaluateEvidenceDispatch({ record, nowMs: now().getTime() });
+    if (!verdict.allow) {
+      preRefusals.push({ scope: refusalScope, code: verdict.code, dispatched: false });
+      return {
+        ok: false,
+        code: verdict.code,
+        message: EVIDENCE_REFUSAL_TEXT[verdict.code],
+        identityFailure: false,
+        dispatched: false,
+        notAttempted: true,
+      };
+    }
+
+    const outcome = await readers.readers.readQuote(scope);
+    if (outcome.ok) {
+      // The admissibility rule: evidence must still hold when the quote is ACCEPTED, not
+      // only when it was requested. A clock that crossed validUntil (or flipped the
+      // exchange-local date) during the call discards the observation — truthfully
+      // recorded as dispatched, then refused: no freshness read, no valuation.
+      const after = evaluateEvidenceDispatch({ record, nowMs: now().getTime() });
+      if (!after.allow) {
+        postRefusals.push({ scope: refusalScope, code: after.code, dispatched: true, key });
         return {
           ok: false,
-          code: verdict.code,
-          message: EVIDENCE_REFUSAL_TEXT[verdict.code],
+          code: after.code,
+          message: EVIDENCE_REFUSAL_TEXT[after.code],
           identityFailure: false,
-          dispatched: false,
-          notAttempted: true,
+          dispatched: true,
+          notAttempted: false,
         };
       }
     }
-    return readers.readers.readQuote(scope);
+    return outcome;
   };
 
   return {
@@ -664,20 +766,38 @@ export function withEvidenceDispatchPolicy(
     readers: { ...readers.readers, readQuote: wrappedReadQuote },
     diagnostics: () => {
       const base = readers.diagnostics();
-      if (refusals.length === 0) return base;
+      const discardedKeys = new Set(postRefusals.map((refusal) => refusal.key));
+      const baseCalls =
+        discardedKeys.size === 0
+          ? base.calls
+          : base.calls.filter(
+              (call) =>
+                !discardedKeys.has(
+                  identityKeyOf({ companyId: call.companyId, securityId: call.securityId, exchangeSegment: call.exchangeSegment }),
+                ),
+            );
+      const synthetic = [
+        ...preRefusals.map((refusal) => ({
+          ...refusal.scope,
+          quoteOutcome: 'UNAVAILABLE' as const,
+          failureCode: refusal.code as string,
+          dispatched: false,
+          notAttempted: true,
+          freshnessRead: false,
+        })),
+        ...postRefusals.map((refusal) => ({
+          ...refusal.scope,
+          quoteOutcome: 'UNAVAILABLE' as const,
+          failureCode: refusal.code as string,
+          dispatched: true,
+          notAttempted: false,
+          freshnessRead: false,
+        })),
+      ];
+      if (synthetic.length === 0 && baseCalls === base.calls) return base;
       return {
         ...base,
-        calls: [
-          ...base.calls,
-          ...refusals.map((refusal) => ({
-            ...refusal.scope,
-            quoteOutcome: 'UNAVAILABLE' as const,
-            failureCode: refusal.code as string,
-            dispatched: false,
-            notAttempted: true,
-            freshnessRead: false,
-          })),
-        ],
+        calls: [...baseCalls, ...synthetic],
         quoteDispatches: base.quoteDispatches,
       };
     },
@@ -694,11 +814,22 @@ export interface EvidenceDisclosureIssue {
 
 export interface EvidenceDisclosureRow {
   readonly ordinal: number;
+  /** The FINAL result: what actually happened to this row's request. */
   readonly decision: 'TRANSITIONED' | 'WITHHELD';
   readonly reason: string;
   readonly detail: string;
-  /** The identity the request carried (transitioned) or the stored identity that was withheld. */
+  /** The identity the request carried (transitioned) or the identity that was withheld. */
   readonly securityId: string | null;
+  /**
+   * Present ONLY when the build-time plan and the final result differ (a planned
+   * transition was withheld at dispatch): the plan that was discarded, so the disclosure
+   * never claims a request was used when it was not.
+   */
+  readonly planned?: {
+    readonly decision: 'TRANSITIONED';
+    readonly reason: string;
+    readonly securityId: string;
+  };
 }
 
 /** The safe, owner-appropriate control disclosure carried by the valuation response. */
@@ -726,6 +857,8 @@ const DISCLOSURE_REASON_TEXT: Readonly<Record<string, string>> = Object.freeze(
     EVIDENCE_NOT_IN_FORCE: 'the current-listing evidence has no claim in force for this identity, so the request was withheld',
     EVIDENCE_EXPIRED: 'the current-listing evidence expired during this read, so the request was withheld',
     EVIDENCE_CHANGED: 'the current-listing decision changed during this read, so the request was withheld',
+    EVIDENCE_RECORD_MISSING: 'the current-listing dispatch record is missing, so the request was withheld',
+    EVIDENCE_RECORD_CONFLICT: 'duplicate holdings disagree about the current-listing decision, so the request was withheld',
   }),
 );
 
@@ -739,8 +872,11 @@ export function buildEvidenceDisclosure(params: {
   readonly rows: readonly EvidenceDisclosureRow[];
 }): EvidenceDisclosure {
   const { evidence, decidedAt, rows } = params;
+  // Sorted by row ordinal so the disclosure reads in table order regardless of when a
+  // dispatch-time refusal replaced or appended the row.
+  const sorted = [...rows].sort((a, b) => a.ordinal - b.ordinal);
   if (evidence.state === 'ABSENT') {
-    return Object.freeze({ state: 'ABSENT', digest: null, decidedAt, issues: Object.freeze([]), rows: Object.freeze([...rows]) });
+    return Object.freeze({ state: 'ABSENT', digest: null, decidedAt, issues: Object.freeze([]), rows: Object.freeze(sorted) });
   }
   const issues: EvidenceDisclosureIssue[] =
     evidence.state === 'USABLE'
@@ -751,7 +887,7 @@ export function buildEvidenceDisclosure(params: {
     digest: evidence.digest,
     decidedAt,
     issues: Object.freeze(issues),
-    rows: Object.freeze([...rows]),
+    rows: Object.freeze(sorted),
   });
 }
 

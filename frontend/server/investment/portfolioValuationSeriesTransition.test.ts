@@ -27,8 +27,11 @@
  *
  * @vitest-environment node
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import type httpTypes from 'node:http';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 import {
   PORTFOLIO_VALUATION_PATH,
@@ -38,7 +41,18 @@ import {
 } from './portfolioValuationTransport';
 import type { ValuationReaders } from './portfolioValuationReaders';
 import type { RevisionQuoteReadOutcome } from '../market-data/dhanRevisionCoverage';
-import type { CurrentListingEvidenceEntry, CurrentListingEvidenceLoad } from './currentListingEvidence';
+import {
+  CURRENT_LISTING_EVIDENCE_FILE_NAME,
+  CURRENT_LISTING_EVIDENCE_SCHEMA,
+  resolveCurrentListingEvidenceMarkerPath,
+  type CurrentListingEvidenceEntry,
+  type CurrentListingEvidenceLoad,
+} from './currentListingEvidence';
+
+const tempDirs: string[] = [];
+afterEach(() => {
+  while (tempDirs.length > 0) rmSync(tempDirs.pop()!, { recursive: true, force: true });
+});
 
 const ISIN = 'INE415A01038';
 const OTHER_ISIN = 'INE000000005';
@@ -189,6 +203,15 @@ function evidence(overrides: EvidenceOverrides = {}): CurrentListingEvidenceLoad
     validUntil: overrides.validUntil ?? '2026-12-31T23:59:59.000Z',
     asOfDate: overrides.asOfDate ?? READ_NOW.slice(0, 10),
     entries,
+  };
+}
+
+function unusableEvidence(): CurrentListingEvidenceLoad {
+  return {
+    state: 'UNUSABLE',
+    path: '/fictional/current-listing-evidence.json',
+    digest: 'f'.repeat(64),
+    issues: [{ code: 'NOT_JSON', subject: 'FILE', detail: 'the evidence file is not valid JSON.' }],
   };
 }
 
@@ -437,9 +460,15 @@ describe('portfolio valuation — request identity selection across the read', (
     expect(beReaders.scopes.map((scope) => scope.securityId)).toEqual([STORED_BE]);
   });
 
-  it('a read that outlives validUntil refuses the LATER identity mid-read: zero spend, disclosed against the row', async () => {
+  it('a clock crossing validUntil DURING the later quote discards it: dispatched, then refused', async () => {
     const clock = sharedClock(READ_NOW);
-    const readers = transitionReaders(() => clock.advanceTo('2026-12-17T04:20:26.522Z'));
+    // The clock advances only once the SECOND identity is inside its quote call — the
+    // first quote completes under a valid control, the second outlives it mid-read.
+    let baseCalls = 0;
+    const readers = transitionReaders(() => {
+      baseCalls += 1;
+      if (baseCalls >= 2) clock.advanceTo('2026-12-17T04:20:26.522Z');
+    });
     const expiring = evidence({
       isins: [ISIN, OTHER_ISIN],
       retrievedAt: '2026-12-17T04:00:00.000Z',
@@ -471,16 +500,20 @@ describe('portfolio valuation — request identity selection across the read', (
     expect(result.status).toBe(200);
     const response = result.json();
     const body = response.view;
-    // Only the first identity reached the boundary; the second was refused at dispatch time.
-    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ]);
+    // Both identities reached the boundary (the second raced expiry inside its own call
+    // and was discarded on the way back — never valued, never hidden).
+    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ, OTHER_STORED_EQ]);
     expect(body.rows[0].valuation.status).toBe('VALUED');
     const refused = body.rows[1];
     expect(refused.valuation.status).toBe('OBSERVATION_UNREADABLE');
     expect(refused.valuation.readError.code).toBe('EVIDENCE_EXPIRED');
-    expect(response.read.identitiesAttempted).toBe(1);
+    expect(refused.valuation.readError.dispatched).toBe(true);
+    expect(refused.valuation.readError.notAttempted).toBe(false);
+    expect(response.read.identitiesAttempted).toBe(2);
     expect(response.read.identitiesServed).toBe(1);
-    expect(response.read.identitiesNotAttempted).toBe(1);
-    expect(response.read.quoteDispatches).toBe(1);
+    expect(response.read.identitiesNotAttempted).toBe(0);
+    expect(response.read.identitiesOtherUnavailable).toBe(1);
+    expect(response.read.quoteDispatches).toBe(2);
     // The refusal is disclosed against the row ordinal that never built a disclosure row.
     expect(response.evidence.state).toBe('USABLE');
     expect(response.evidence.rows).toEqual([
@@ -494,9 +527,14 @@ describe('portfolio valuation — request identity selection across the read', (
     ]);
   });
 
-  it('an exchange-local date flip between dispatches refuses the later identity with EVIDENCE_CHANGED', async () => {
+  it('an exchange-local date flip inside the later quote discards it with EVIDENCE_CHANGED', async () => {
     const clock = sharedClock('2026-12-16T12:00:00.000Z'); // 17:30 IST on the 16th
-    const readers = transitionReaders(() => clock.advanceTo('2026-12-17T04:00:00.000Z'));
+    // Flip the exchange-local date only once the SECOND identity is inside its quote.
+    let baseCalls = 0;
+    const readers = transitionReaders(() => {
+      baseCalls += 1;
+      if (baseCalls >= 2) clock.advanceTo('2026-12-17T04:00:00.000Z');
+    });
     // EQ was in force through the 16th (IST); BE opens on the 17th (IST).
     const flipping = evidence({
       isins: [ISIN, OTHER_ISIN],
@@ -533,12 +571,18 @@ describe('portfolio valuation — request identity selection across the read', (
     expect(result.status).toBe(200);
     const response = result.json();
     const body = response.view;
-    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ]);
+    // Both dispatched; the second was discarded when the exchange-local date flipped
+    // inside its quote call.
+    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ, OTHER_STORED_EQ]);
     expect(body.rows[0].valuation.status).toBe('VALUED');
     const refused = body.rows[1];
     expect(refused.valuation.status).toBe('OBSERVATION_UNREADABLE');
     expect(refused.valuation.readError.code).toBe('EVIDENCE_CHANGED');
-    expect(response.read.identitiesNotAttempted).toBe(1);
+    expect(refused.valuation.readError.dispatched).toBe(true);
+    expect(response.read.identitiesAttempted).toBe(2);
+    expect(response.read.identitiesServed).toBe(1);
+    expect(response.read.identitiesNotAttempted).toBe(0);
+    expect(response.read.quoteDispatches).toBe(2);
     expect(response.evidence.rows).toEqual([
       {
         ordinal: 1,
@@ -548,5 +592,311 @@ describe('portfolio valuation — request identity selection across the read', (
         securityId: OTHER_STORED_EQ,
       },
     ]);
+  });
+
+  it('guard lookup survives WHITESPACE IN THE COMPANY ID: corrupt evidence still withholds', async () => {
+    const result = await callWith(
+      depsWith({
+        loadCurrentListingEvidence: () => unusableEvidence(),
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          holdings: [holding({ companyId: `  ISIN:${ISIN}  ` })],
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    // The engine accepts a trimmed company id — and so must the guard: zero dispatch.
+    expect(result.scopes).toEqual([]);
+    const response = result.json();
+    expect(response.view.rows[0].valuation.readError.code).toBe('EVIDENCE_UNUSABLE');
+    expect(response.read.identitiesAttempted).toBe(0);
+    expect(response.evidence.rows[0]).toMatchObject({ ordinal: 0, decision: 'WITHHELD', reason: 'EVIDENCE_UNUSABLE' });
+  });
+
+  it('guard lookup survives WHITESPACE IN THE SECURITY ID: corrupt evidence still withholds', async () => {
+    const result = await callWith(
+      depsWith({
+        loadCurrentListingEvidence: () => unusableEvidence(),
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          holdings: [holding({ securityId: `   ${STORED_EQ}   ` })],
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    expect(result.scopes).toEqual([]);
+    const row = result.json().view.rows[0];
+    expect(row.valuation.readError.code).toBe('EVIDENCE_UNUSABLE');
+    // The row reports the trimmed identity the engine validated, not the raw padding.
+    expect(row.identity.securityId).toBe(STORED_EQ);
+  });
+
+  it('guard lookup survives a LOWERCASE ISIN: corrupt evidence still withholds', async () => {
+    const lowerStored = `ISIN:${ISIN.toLowerCase()}:EQ`;
+    const result = await callWith(
+      depsWith({
+        loadCurrentListingEvidence: () => unusableEvidence(),
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          holdings: [holding({ securityId: lowerStored })],
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    expect(result.scopes).toEqual([]);
+    const row = result.json().view.rows[0];
+    expect(row.valuation.readError.code).toBe('EVIDENCE_UNUSABLE');
+    expect(row.identity.securityId).toBe(lowerStored); // the engine preserves the letter case
+  });
+
+  it('once configured, a MISSING evidence file withholds instead of reverting to the stored EQ identity', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'iips-evidence-route-'));
+    tempDirs.push(root);
+    const dir = join(resolve(root), 'investment', 'identity');
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(
+      join(dir, CURRENT_LISTING_EVIDENCE_FILE_NAME),
+      JSON.stringify({
+        schema: CURRENT_LISTING_EVIDENCE_SCHEMA,
+        retrievedAt: '2026-12-16T10:00:00.000Z',
+        validUntil: '2026-12-31T23:59:59.000Z',
+        entries: [
+          {
+            isin: ISIN,
+            exchange: 'NSE',
+            series: 'BE',
+            effectiveFrom: '2026-01-01',
+            effectiveTo: null,
+            evidenceRef: 'exchange-notice/fixture',
+            evidenceDigest: 'a'.repeat(64),
+          },
+        ],
+      }),
+      'utf8',
+    );
+    const env = { IIPS_DATA_DIR: root };
+
+    // Read 1 through the REAL loader: the BE transition applies and the marker is written.
+    const firstReaders = transitionReaders();
+    const first = await callWith(depsWith({ env, createReaders: () => firstReaders }));
+    expect(first.status).toBe(200);
+    expect(first.scopes.map((scope) => scope.securityId)).toEqual([STORED_BE]);
+    expect(first.json().evidence.state).toBe('USABLE');
+    expect(existsSync(resolveCurrentListingEvidenceMarkerPath(root, {}))).toBe(true);
+
+    // The evidence file disappears (deleted or mislaid) before the next read.
+    rmSync(join(dir, CURRENT_LISTING_EVIDENCE_FILE_NAME));
+
+    const secondReaders = transitionReaders();
+    const second = await callWith(depsWith({ env, createReaders: () => secondReaders }));
+    expect(second.status).toBe(200);
+    // NOT the never-configured path: nothing at all is dispatched for the stored identity.
+    expect(second.scopes).toEqual([]);
+    const response = second.json();
+    const row = response.view.rows[0];
+    expect(row.valuation.status).toBe('OBSERVATION_UNREADABLE');
+    expect(row.valuation.readError.code).toBe('EVIDENCE_UNUSABLE');
+    expect(row.identity.securityId).toBe(STORED_EQ);
+    expect(response.evidence.state).toBe('UNUSABLE');
+    expect(response.evidence.issues.some((issue) => issue.code === 'EVIDENCE_FILE_MISSING')).toBe(true);
+    expect(response.evidence.rows).toEqual([
+      {
+        ordinal: 0,
+        decision: 'WITHHELD',
+        reason: 'EVIDENCE_UNUSABLE',
+        detail: 'the current-listing evidence file is defective, so the identity was withheld',
+        securityId: STORED_EQ,
+      },
+    ]);
+  });
+
+  it('a planned TRANSITION withheld at dispatch discloses the FINAL result with the plan preserved', async () => {
+    const clock = sharedClock(READ_NOW);
+    // Expire the control during the FIRST quote, so the second (planned BE) identity is
+    // refused at dispatch — never sent, and never described as if it had been.
+    let baseCalls = 0;
+    const readers = transitionReaders(() => {
+      baseCalls += 1;
+      if (baseCalls >= 1) clock.advanceTo('2026-12-17T04:20:26.522Z');
+    });
+    const expiring = evidence({
+      retrievedAt: '2026-12-17T04:00:00.000Z',
+      validUntil: '2026-12-17T04:20:21.522Z',
+      entries: [
+        { isin: OTHER_ISIN, exchange: 'NSE', series: 'EQ', effectiveFrom: '2026-01-01', effectiveTo: null, evidenceRef: 'r1', evidenceDigest: 'a'.repeat(64) },
+        { isin: ISIN, exchange: 'NSE', series: 'BE', effectiveFrom: '2026-01-01', effectiveTo: null, evidenceRef: 'r2', evidenceDigest: 'b'.repeat(64) },
+      ] as CurrentListingEvidenceEntry[],
+    });
+    const matches = holding({ rowId: 'row-1', companyId: `ISIN:${OTHER_ISIN}`, securityId: OTHER_STORED_EQ, storedWeightPercentage: 60 });
+    const planned = holding({ rowId: 'row-2', storedWeightPercentage: 40 });
+
+    const result = await callWith(
+      depsWith({
+        createReaders: () => readers,
+        loadCurrentListingEvidence: () => expiring,
+        now: clock.now,
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          holdings: [matches, planned],
+        }),
+      }),
+    );
+
+    expect(result.status).toBe(200);
+    const response = result.json();
+    const body = response.view;
+    // Only the first identity reached the boundary; the planned BE request never left.
+    expect(result.scopes.map((scope) => scope.securityId)).toEqual([OTHER_STORED_EQ]);
+    expect(body.rows[1].identity.securityId).toBe(STORED_BE);
+    expect(body.rows[1].valuation.status).toBe('OBSERVATION_UNREADABLE');
+    expect(body.rows[1].valuation.readError.code).toBe('EVIDENCE_EXPIRED');
+    expect(body.rows[1].valuation.readError.notAttempted).toBe(true);
+    expect(response.read.identitiesAttempted).toBe(1);
+    expect(response.read.identitiesNotAttempted).toBe(1);
+    expect(response.read.quoteDispatches).toBe(1);
+    // The disclosure states the FINAL result for the planned row, with the discarded plan.
+    expect(response.evidence.rows).toEqual([
+      {
+        ordinal: 0,
+        decision: 'WITHHELD',
+        reason: 'EVIDENCE_EXPIRED',
+        detail: 'the current-listing evidence expired during this read, so the request was withheld',
+        securityId: OTHER_STORED_EQ,
+      },
+      {
+        ordinal: 1,
+        decision: 'WITHHELD',
+        reason: 'EVIDENCE_EXPIRED',
+        detail: 'the current-listing evidence expired during this read, so the request was withheld',
+        securityId: STORED_BE,
+        planned: {
+          decision: 'TRANSITIONED',
+          reason: 'CURRENT_SERIES_DIFFERS',
+          securityId: STORED_BE,
+        },
+      },
+    ]);
+  });
+
+  it('a clock crossing validUntil inside the ONLY quote discloses the discard instead of a valuation', async () => {
+    const clock = sharedClock(READ_NOW);
+    const readers = transitionReaders(() => clock.advanceTo('2026-12-17T04:20:26.522Z'));
+    const expiring = evidence({
+      isins: [ISIN],
+      retrievedAt: '2026-12-17T04:00:00.000Z',
+      validUntil: '2026-12-17T04:20:21.522Z',
+    });
+    const result = await callWith(
+      depsWith({
+        createReaders: () => readers,
+        loadCurrentListingEvidence: () => expiring,
+        now: clock.now,
+      }),
+    );
+    expect(result.status).toBe(200);
+    const response = result.json();
+    const row = response.view.rows[0];
+    // The request WAS sent (truthful provenance) but the observation is discarded.
+    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_EQ]);
+    expect(row.valuation.status).toBe('OBSERVATION_UNREADABLE');
+    expect(row.valuation.readError.code).toBe('EVIDENCE_EXPIRED');
+    expect(row.valuation.readError.dispatched).toBe(true);
+    expect(response.read.identitiesAttempted).toBe(1);
+    expect(response.read.identitiesServed).toBe(0);
+    expect(response.read.identitiesNotAttempted).toBe(0);
+    expect(response.read.identitiesOtherUnavailable).toBe(1);
+    expect(response.read.quoteDispatches).toBe(1);
+    expect(response.evidence.rows).toEqual([
+      {
+        ordinal: 0,
+        decision: 'WITHHELD',
+        reason: 'EVIDENCE_EXPIRED',
+        detail: 'the current-listing evidence expired during this read, so the request was withheld',
+        securityId: STORED_EQ,
+      },
+    ]);
+  });
+
+  it('duplicate holdings sharing one identity: ONE dispatch serves both rows, both disclosed', async () => {
+    const result = await callWith(
+      depsWith({
+        loadCurrentListingEvidence: () => evidence({ series: 'BE' }),
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          holdings: [holding({ rowId: 'row-1', storedWeightPercentage: 60 }), holding({ rowId: 'row-2', storedWeightPercentage: 40 })],
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    const response = result.json();
+    expect(result.scopes.map((scope) => scope.securityId)).toEqual([STORED_BE]);
+    expect(response.view.rows.map((row) => row.valuation.status)).toEqual(['VALUED', 'VALUED']);
+    expect(response.read.quoteDispatches).toBe(1);
+    expect(response.evidence.rows.map((row) => [row.ordinal, row.decision])).toEqual([
+      [0, 'TRANSITIONED'],
+      [1, 'TRANSITIONED'],
+    ]);
+  });
+
+  it('duplicate holdings under corrupt evidence: ONE refusal covers both rows, both disclosed', async () => {
+    const result = await callWith(
+      depsWith({
+        loadCurrentListingEvidence: () => unusableEvidence(),
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          holdings: [holding({ rowId: 'row-1', storedWeightPercentage: 60 }), holding({ rowId: 'row-2', storedWeightPercentage: 40 })],
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    const response = result.json();
+    expect(result.scopes).toEqual([]);
+    expect(response.view.rows.map((row) => row.valuation.readError.code)).toEqual(['EVIDENCE_UNUSABLE', 'EVIDENCE_UNUSABLE']);
+    expect(response.read.identitiesAttempted).toBe(0);
+    expect(response.evidence.rows.map((row) => [row.ordinal, row.decision])).toEqual([
+      [0, 'WITHHELD'],
+      [1, 'WITHHELD'],
+    ]);
+  });
+
+  it('rows reaching ONE identity with DIFFERENT decisions are refused conservatively (conflict)', async () => {
+    const result = await callWith(
+      depsWith({
+        loadCurrentListingEvidence: () => evidence({ series: 'BE' }),
+        readPortfolio: async () => ({
+          revision: 5,
+          provenanceDigest: PORTFOLIO_DIGEST,
+          capturedAt: '2026-11-22T10:16:40Z',
+          // row-1 stores EQ (would transition to BE); row-2 already stores BE (matches).
+          // Both resolve to the same dispatch identity but disagree about the decision.
+          holdings: [holding({ rowId: 'row-1', storedWeightPercentage: 60 }), holding({ rowId: 'row-2', securityId: STORED_BE, storedWeightPercentage: 40 })],
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    const response = result.json();
+    expect(result.scopes).toEqual([]);
+    expect(response.view.rows.map((row) => row.valuation.readError.code)).toEqual([
+      'EVIDENCE_RECORD_CONFLICT',
+      'EVIDENCE_RECORD_CONFLICT',
+    ]);
+    const rows = response.evidence.rows;
+    expect(rows.map((row) => [row.ordinal, row.decision])).toEqual([
+      [0, 'WITHHELD'],
+      [1, 'WITHHELD'],
+    ]);
+    expect(rows[0]!.planned).toEqual({ decision: 'TRANSITIONED', reason: 'CURRENT_SERIES_DIFFERS', securityId: STORED_BE });
   });
 });
