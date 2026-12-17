@@ -1,0 +1,42 @@
+# Hospitality PA-W11-VER-01 Rev 5 — Verification Record v3 Transcript (2026-12-17)
+# Candidate SHA : 6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d (PR #846 merge commit on main, 2026-12-17T05:57:19Z)
+# Post-merge CI : iips-platform 49987835041 (job 154084048363, PASS 2m51s, fetch-depth: 0)
+#                 CAP-03 Revision 7 IRR-only static checks 49987835112 (job 154084048660, PASS 53s)
+# Runtime       : Node v22.22.3, npm 10.9.8, Python 3.11.2, Git 2.39.5
+# Working tree  : CLEAN (unmodified 6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d during all replay commands)
+
+[1] Two-process determinism replay (hospitality-verification-replay.ts --determinism-only)
+  run 1 & run 2 cmp         : BYTE-IDENTICAL
+  raw sha256                : f77657a1fa8f3f06f1d6568f8514b14ce5e824d6e7f5666a884d5f3127dd8244
+  determinismDigest         : a0c0c300a1cd9c427b76fa54905a0aa7e6dce03a4835b03fd9e9b1da2d84f867
+
+[2] Full replay JSON (hospitality-verification-replay.ts --out ...)
+  file                      : handoff/hospitality-e06-2026-12-17-v3/hospitality-verification-replay-2026-12-17-v3.json
+  bytes                     : 93872
+  sha256                    : c6d27cd88aad934ebc953f0ce19ea5a531b7e0a9a3e1ada0c220f69b2be05a64
+  canonicalChecks           : 9/9 match (Rev 1 archived, Rev 1 pre-split, Rev 2 waiver, Rev 3 archived, Rev 4 archived, Rev 5 live, e06FrozenDataset, template, VR v2)
+  manifestRev14 pins        : 25/25 match (1 blob moved vs Rev 13: HospitalityScoreEngineV3.ts f25a38b0 -> 5557e6b7)
+  EngineRegistry.ts blob    : 756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0 (matches np12-n4 approvedBlob)
+  real composites           : 12/12 match sealed, 12/12 match cal 3.0.0, 12/12 match exact rational r1h2e (0/12 change from SM-14)
+  HM-R2 structural zero     : gridMaxDeltaOverall = 0, realSweepMaxDeltaOverall = 0
+  V-12 raw v1.0.0 throws    : 12/12
+  V-12 populated cells      : 66 total, 53 equal, 13 strictly lower (3 ebitdaMargin, 10 roic), 0 inflated
+  V-12 synthetic HP-008     : v1=73, v31=73 (delta=0; SM-14 fixed 73.05 -> 73.0); anyInflatedExcludingDqRetirement=false
+  PDF provenance            : 12/12 exist, bytes & SHA-256 match, 12 distinct PDFs & recordDigests
+
+[3] Programme gate & checksum checks (captured live below)
+PASS — 96 checks: the W11-C snapshot is frozen (30 criteria, 7 pinned paths, digests a6d3a307/efac5e83), 9 reconciled questions, live checks in w11-dd-check.ts.
+PASS — 185 checks: five decisions ratified (33 criteria, 25 pinned paths, one instrument, three ladders, identity 24192 cases), nothing certified.
+PASS — registry, CSV and document agree on every count the reconciliation publishes.
+rosters checked: 23; failed: 0
+No roster was modified by this lint.
+RESULT: PASS
+handoff/hospitality-e06-2026-12-16/README.md: OK
+handoff/hospitality-e06-2026-12-16/HOSPITALITY-SPEC-METADATA-AND-V08-V12-DISPOSITIONS-2026-12-16.md: OK
+handoff/hospitality-e06-2026-12-16/VERIFICATION-TRANSCRIPT-2026-12-16.txt: OK
+handoff/hospitality-e06-2026-12-16/hospitality-verification-replay-2026-12-16.json: OK
+iips-platform/scripts/hospitality-verification-replay.ts: OK
+handoff/hospitality-e06-2026-12-17/README.md: OK
+handoff/hospitality-e06-2026-12-17/VERIFICATION-TRANSCRIPT-2026-12-17.txt: OK
+handoff/hospitality-e06-2026-12-17/hospitality-verification-replay-2026-12-17.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json: OK

@@ -1,0 +1,4 @@
+5bb121118e8a35267c66a27b19144b9fa16052fcf21fe697ebaad7f843bac864  handoff/consumer-e06-2026-12-17/README.md
+90e27109825f1ba2be2758bd0ca9e882422a535e5b697b7ee58c3454b7fd5458  handoff/consumer-e06-2026-12-17/VERIFICATION-TRANSCRIPT-2026-12-17.txt
+efae83e195f02f1597fa21430545c7dcbbb298e9857510bd19b02a7b86e611bb  handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json
+a1178fefc605572a26fe0664707fa93d75e50df6e5fa76262ff112013b2f9206  docs/integration/artifacts/w11-de-2026-12-04/verification-record-consumer-2026-12-17.json
