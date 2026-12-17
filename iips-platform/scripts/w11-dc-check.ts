@@ -17,7 +17,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildPinManifestCurrentV13, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV14, SUPERSEDED_EVIDENCE, SUPERSEDED_PIN_MANIFEST } from './lib/w11dcEvidence';
 
 const ROOT = resolve(__dirname, '../..');
 
@@ -72,8 +72,8 @@ if (a13Match) for (const entry of a13Match[1].matchAll(/'([^']+)':\s*'([0-9a-f]{
  * cannot leave a stale count behind here. */
 check('the guard now pins twenty-five files (Revision 11)', Object.keys(a13Pins).length === 25, String(Object.keys(a13Pins).length));
 check('the guard pin count equals the live manifest membership',
-  Object.keys(a13Pins).length === buildPinManifestCurrentV13().entries.length,
-  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV13().entries.length}`);
+  Object.keys(a13Pins).length === buildPinManifestCurrentV14().entries.length,
+  `${Object.keys(a13Pins).length} vs ${buildPinManifestCurrentV14().entries.length}`);
 check(
   'the Stage-1 path set is a subset of the ratified manifest',
   pins.entries.every((entry: any) => Object.prototype.hasOwnProperty.call(a13Pins, entry.path)),

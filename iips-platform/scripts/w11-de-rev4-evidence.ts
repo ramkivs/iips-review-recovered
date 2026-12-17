@@ -34,7 +34,7 @@ import { resolve } from 'node:path';
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV13,
+  buildPinManifestCurrentV14,
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
@@ -46,7 +46,7 @@ const REPO = resolve(__dirname, '../..');
 const OUT_REV8 = resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17');
 
 const evidence = buildAcceptanceEvidence();
-const manifest = buildPinManifestCurrentV13();
+  const manifest = buildPinManifestCurrentV14();
 const ladder = buildScoreLadder();
 const validation = buildValidationEvidence(3);
 

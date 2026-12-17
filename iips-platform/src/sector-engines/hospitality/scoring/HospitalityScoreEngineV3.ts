@@ -125,10 +125,14 @@ export class HospitalityScoreEngineV3 {
       return !notApplicable.includes(name);
     });
     const weightSum = applicable.reduce((sum, [, w]) => sum + w, 0);
+    const weightedSum = applicable.reduce((sum, [score, w]) => sum + score * w, 0);
+    /* SM-14: when applicable weights already sum to 1 within IEEE-754 rounding (e.g. franchised sums
+     * to 0.9999999999999999), skip dividing by weightSum so exact .x5 ties (such as HP-008 73.05 -> 73.0)
+     * are not perturbed past 0.5 before round-half-to-even. 0/12 change on real-issuer observations. */
     const composite =
       weightSum === 0
         ? 0
-        : r1h2e(applicable.reduce((sum, [score, w]) => sum + score * w, 0) / weightSum);
+        : r1h2e(Math.abs(weightSum - 1) <= 1e-12 ? weightedSum : weightedSum / weightSum);
 
     return { pillars, composite, notApplicable };
   }

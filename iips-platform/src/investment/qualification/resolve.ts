@@ -2719,6 +2719,17 @@ export class FieldResolver {
       snapshotOf('TAX_EXPENSE', tax);
       snapshotOf('TOTAL_EQUITY', equity);
       snapshotOf('CASH_AND_CASH_EQUIVALENTS', cash);
+      for (const [item, obs] of [
+        ['PROFIT_BEFORE_TAX', pbt],
+        ['FINANCE_COSTS', finance],
+        ['TAX_EXPENSE', tax],
+        ['TOTAL_EQUITY', equity],
+        ['CASH_AND_CASH_EQUIVALENTS', cash],
+      ] as const) {
+        if (observationRefusal(obs, this.context.policy) === 'FIELD_IMPUTED_NOT_PERMITTED') {
+          return refuse('INVALID', 'FIELD_IMPUTED_NOT_PERMITTED', `${item} is imputed; the qualification policy refuses imputed observations.`);
+        }
+      }
       if (!usable(pbt, 'PROFIT_BEFORE_TAX')) return blocked(`profit before tax is not present as a number in ${view.periodEnd}.`);
       if (!usable(finance, 'FINANCE_COSTS')) return blocked(`finance costs are not present as a number in ${view.periodEnd}; a missing charge is never zero.`);
       if (!usable(tax, 'TAX_EXPENSE')) return blocked(`tax expense is not present as a number in ${view.periodEnd}; a missing charge is never zero.`);

@@ -53,14 +53,16 @@ import {
   period,
   tradingPeriodValues,
 } from '../tests/investment/w10Fixtures';
-import { buildPinManifestCurrentV13, livePinManifestArtifact, stableStringify } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV14, livePinManifestArtifact, stableStringify } from './lib/w11dcEvidence';
 import {
   GATE_ARTIFACT,
   REVISION_3_GATE_ARTIFACT,
+  REVISION_4_GATE_ARTIFACT,
   STATE_ARTIFACT,
   TEMPLATE_ARTIFACT,
   archivedRevision1Gate,
   archivedRevision3Gate,
+  archivedRevision4Gate,
   digestOf,
   stateViolations,
 } from './lib/w11deGate';
@@ -319,7 +321,7 @@ function main(): void {
   const state = readJson<Record<string, unknown>>(STATE_ARTIFACT);
   const frozen = readJson<Record<string, unknown>>(`${D}/e06-frozen-dataset.json`);
   const waiver = readJson<Record<string, unknown>>(`${D}/verification-gate-rev2-waiver.json`);
-  const vr = readJson<Record<string, unknown>>(`${D}/verification-record-hospitality-2026-12-16.json`);
+  const vr = readJson<Record<string, unknown>>(`${D}/verification-record-hospitality-2026-12-17.json`);
   const rev1ArchivedMeta = archivedRevision1Gate();
   const rev1ArchivedFull = readJson<Record<string, unknown>>(`${D}/verification-gate-rev1-1c4d3be5.json`);
   const rev1ArchivedOmit = [...((rev1ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
@@ -327,14 +329,24 @@ function main(): void {
   const rev3ArchivedMeta = archivedRevision3Gate();
   const rev3ArchivedFull = readJson<Record<string, unknown>>(REVISION_3_GATE_ARTIFACT);
   const rev3ArchivedOmit = [...((rev3ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
+  const rev4ArchivedMeta = archivedRevision4Gate();
+  const rev4ArchivedFull = readJson<Record<string, unknown>>(REVISION_4_GATE_ARTIFACT);
+  const rev4ArchivedOmit = [...((rev4ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
   const template = readJson<Record<string, unknown>>(TEMPLATE_ARTIFACT);
 
   const gateOmit = [...((gate.specificationDigestScope as string[]) ?? []), 'digest'];
   const canonicalChecks = {
-    verificationGateRev4: {
+    verificationGateRev5: {
       recorded: gate.digest,
       recomputed: canonicalWithoutKeys(gate, gateOmit),
       match: gate.digest === canonicalWithoutKeys(gate, gateOmit),
+    },
+    verificationGateRev4Archived: {
+      recorded: rev4ArchivedMeta.digest,
+      recomputed: canonicalWithoutKeys(rev4ArchivedFull, rev4ArchivedOmit),
+      match:
+        rev4ArchivedMeta.digest === canonicalWithoutKeys(rev4ArchivedFull, rev4ArchivedOmit) &&
+        rev4ArchivedFull.digest === rev4ArchivedMeta.digest,
     },
     verificationGateRev3Archived: {
       recorded: rev3ArchivedMeta.digest,
@@ -380,7 +392,7 @@ function main(): void {
   const manifestRev13 = readJson<{ digest: string; revision: number; entries: ReadonlyArray<{ path: string; sha256: string }> }>(
     livePinManifestArtifact().path,
   );
-  const manifestLive = buildPinManifestCurrentV13();
+  const manifestLive = buildPinManifestCurrentV14();
   const manifestPinChecks = manifestRev13.entries.map((entry) => {
     const actual = sha256File(entry.path);
     return {
@@ -516,7 +528,7 @@ function main(): void {
 
   // --- V-05: posture & metadata drift ---
   const acceptanceRev8 = readJson<{ engines: ReadonlyArray<Record<string, unknown>>; digest: string }>(
-    'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-acceptance-evidence-rev8.json',
+    'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json',
   );
   const accHosp = acceptanceRev8.engines.find((e) => e.engineId === 'sector.hospitality') ?? {};
   const regEntry = getEngineEntryV3('sector.hospitality');
@@ -538,7 +550,7 @@ function main(): void {
     registryHospitalityEntry: regEntry,
     isCertifiedV3Hospitality: isCertifiedV3Engine('sector.hospitality'),
     engineRegistryGitBlob: regBlob,
-    engineRegistryMatchesNp12ApprovedBlob: regBlob === '8bdf67b712834f3c17c203546d68d3447ca8fff1',
+    engineRegistryMatchesNp12ApprovedBlob: regBlob === '756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0',
     acceptanceRev8HospitalityHeader: {
       engineFile: accHosp.engineFile,
       calibrationFile: accHosp.calibrationFile,
@@ -1244,7 +1256,7 @@ function main(): void {
       rows: realExactRationalChecks,
     },
     goldenReferenceDiagnostic: {
-      note: 'SYNTHETIC GOLDEN FIXTURES (hospitality-golden-reference-1.0.0.json) — DIAGNOSTIC ONLY, NOT real-issuer evidence. Shows both raw v3.1.0 - v1.0.0 (which includes PA-W11-VER-02 Option C retirement of demandQualityMix 0.3 drag/lift, e.g. HP-003 +0.5) and v3.1.0 - v1.0.0 with demandQualityMix aligned to RevPAR band (isolating PA 014 / PA 017 plus IEEE-754 weightSum tie-break on HP-008 +0.1: franchised weights sum to 0.9999999999999999 in IEEE-754, making 73.05 / weightSum = 73.050000000000011369 -> 73.1 instead of exact half-to-even 73.0).',
+      note: 'SYNTHETIC GOLDEN FIXTURES (hospitality-golden-reference-1.0.0.json) — DIAGNOSTIC ONLY, NOT real-issuer evidence. Shows both raw v3.1.0 - v1.0.0 (which includes PA-W11-VER-02 Option C retirement of demandQualityMix 0.3 drag/lift, e.g. HP-003 +0.5) and v3.1.0 - v1.0.0 with demandQualityMix aligned to RevPAR band (isolating PA 014 / PA 017 SM-14 resolved the IEEE-754 weightSum tie-break on HP-008 by skipping division when |weightSum - 1| <= 1e-12, so HP-008 now rounds 73.05 -> 73.0 exact half-to-even with 0/12 change on real-issuer observations).',
       rows: v12GoldenDiagnostic.map((row) => {
         const p = golden.providers.find((x) => x.id === row.id)!;
         const s3 = eng31.score(p);

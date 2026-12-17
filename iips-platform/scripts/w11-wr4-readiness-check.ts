@@ -84,4 +84,4 @@ if (failures.length > 0) {
   for (const failure of failures) console.error(`  x ${failure}`);
   process.exit(1);
 }
-console.log(`PASS — ${checks} checks: W-R4 floors read from the gate, 0 of 32 observations accepted, E-06 NOT SATISFIED.`);
+console.log(`PASS — ${checks} checks: historical 2026-12-10 W-R4 snapshot reproduced (W-R4 floors read from the gate; 0 of 32 accepted in that pre-W11-EV snapshot).`);

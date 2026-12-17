@@ -3,10 +3,10 @@
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { loadHospitalityCalibrationV3 } from '../src/sector-engines/hospitality/calibration/HospitalityCalibrationV3';
+import { loadHospitalityCalibrationV3, type HospitalityCalibrationProfileV3 } from '../src/sector-engines/hospitality/calibration/HospitalityCalibrationV3';
 import { validateObservation } from '../src/qualification/observations/validation';
 import { computeOutputs } from '../src/qualification/observations/engineMapping';
-import { digestOfObservationRecord, type HospitalityObservationRecord, type HospitalityCalibrationProfileV3 } from '../src/qualification/observations/hospitalityObservation';
+import { digestOfObservationRecord, type HospitalityObservationRecord } from '../src/qualification/observations/hospitalityObservation';
 
 const REPO = resolve(__dirname, '../..');
 const calibration = loadHospitalityCalibrationV3() as unknown as HospitalityCalibrationProfileV3;

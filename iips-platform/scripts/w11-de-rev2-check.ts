@@ -4,7 +4,7 @@
  *
  * This is a dry-run evaluator. It reads the 12 observation artifacts, assembles the shape the gate consumes,
  * and reports what Revision 1 and Revision 2 each conclude. It writes nothing and enters nothing:
- * `verification-state.json` is untouched and `E-06` remains `NOT ENTERED`.
+ * `verification-state.json` is untouched (regardless of live gate entry status).
  *
  * The point of the script is the pair of columns. Revision 1 must still FAIL on band families — the artifact
  * is immutable, so its verdict cannot change — and Revision 2 must PASS that one criterion while every other
@@ -137,4 +137,4 @@ if (disciplineChecks.some(([, ok]) => !ok)) {
   console.error('\nFAIL — one or more waiver discipline checks failed.');
   process.exit(1);
 }
-console.log('\nE-06 remains NOT ENTERED. verification-state.json untouched.');
+console.log('\nDry-run complete: verification-state.json untouched (see verification-state.json for live E-06 status).');
