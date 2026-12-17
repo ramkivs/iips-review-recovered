@@ -22,6 +22,13 @@
  *   Owner context first, then portfolio selection, then the portfolio read, then market data.
  *   A request that cannot establish whose portfolio it is must fail BEFORE any vendor budget
  *   is touched — which is why the owner check precedes everything and answers 503.
+ *
+ * THE EVIDENCE-BACKED CURRENT-LISTING INPUT (NSE series transition)
+ *   Before the engine is handed each holding, `selectQuoteSecurityId` may replace the REQUEST
+ *   identity with the owner-filed current series (for example `ISIN:<isin>:BE`) — and only
+ *   on affirmative, in-force evidence for that holding's own (ISIN, exchange). The stored
+ *   holding, its stored facts and the row key are never rewritten; an absent or defective
+ *   evidence file leaves every request exactly as before. See `currentListingEvidence.ts`.
  */
 
 import type http from 'node:http';
@@ -39,6 +46,11 @@ import {
 } from './portfolioValuationReaders';
 import { measurePositionValuation, type PositionValuationInput } from './positionValuation';
 import { resolveRequestedPortfolio, type SelectablePortfolio } from './portfolioValuationSelection';
+import {
+  loadCurrentListingEvidence,
+  selectQuoteSecurityId,
+  type CurrentListingEvidenceLoad,
+} from './currentListingEvidence';
 
 /** The route path. One route, one verb. */
 export const PORTFOLIO_VALUATION_PATH = '/api/investment/valuation';
@@ -88,6 +100,16 @@ export interface PortfolioValuationRouteDeps {
   }>;
   /** Builds the market-data readers for ONE read. */
   readonly createReaders?: (params: { readId: string }) => ValuationReaders;
+  /**
+   * The evidence-backed current-listing input behind the NSE series transition. Defaults to
+   * the documented data-domain file (`currentListingEvidence.ts`); injected so tests are
+   * deterministic. The load result is used verbatim: ABSENT or UNUSABLE leaves every stored
+   * identity untouched, and only affirmative, in-force evidence for a holding's own
+   * (ISIN, exchange) changes the identity the request carries.
+   */
+  readonly loadCurrentListingEvidence?: (options: { readonly asOf: string }) => CurrentListingEvidenceLoad;
+  /** The read clock. Also dates the evidence decision, so one read has one instant. */
+  readonly now?: () => Date;
 }
 
 function sendJson(res: http.ServerResponse, status: number, body: unknown): void {
@@ -271,14 +293,31 @@ export async function handlePortfolioValuationRequest(
   /** Everything a view row needs EXCEPT the engine entry, which only exists after the read. */
   const viewInputSkeleton: Omit<PortfolioValuationViewRowInput, 'valuation'>[] = [];
 
+  // --- the evidence-backed current-listing input (NSE series transition). Loaded once for
+  // this read and dated by this read's clock. ABSENT or UNUSABLE leaves every stored
+  // identity untouched; only affirmative, in-force evidence for the holding's own
+  // (ISIN, exchange) can change the identity the request carries. The stored holding,
+  // its stored facts and the row key are never rewritten.
+  const asOf = (deps.now ?? (() => new Date()))().toISOString();
+  const evidence = deps.loadCurrentListingEvidence
+    ? deps.loadCurrentListingEvidence({ asOf })
+    : loadCurrentListingEvidence({ asOf, ...(deps.env !== undefined ? { env: deps.env } : {}) });
+
   for (const holding of portfolio.holdings) {
     const segment = holding.governedSegment ?? storedRowSegmentFor(holding.storedRowExchange) ?? undefined;
+    const requestIdentity = selectQuoteSecurityId({
+      storedSecurityId: holding.securityId ?? null,
+      exchangeSegment: segment ?? null,
+      evidence,
+    });
     positions.push({
       rowId: holding.rowId,
       companyId: holding.companyId ?? '',
       // The engine refuses a missing segment as IDENTITY_UNRESOLVED; it is never defaulted.
       ...(segment === undefined ? {} : { exchangeSegment: segment }),
-      securityId: holding.securityId,
+      // The REQUEST identity: the stored D114 value, unless in-force current-listing
+      // evidence retires it for this read (e.g. ISIN:<isin>:BE). Never a guess, never an alias.
+      securityId: requestIdentity.securityId,
       quantity: holding.quantity,
       storedCurrentPrice: holding.storedCurrentPrice,
       storedMarketValue: holding.storedMarketValue,
@@ -326,8 +365,18 @@ export async function handlePortfolioValuationRequest(
   const callsByIdentity = new Map(diagnostics.calls.map((call) => [identityKeyOf(call), call]));
   const wired: PortfolioValuationViewRowInput[] = viewInputSkeleton.map((input, index) => {
     const exchangeSegment = input.exchange.governedSegment ?? input.exchange.storedRowSegment ?? '';
-    const call = input.companyId && input.securityId && exchangeSegment
-      ? callsByIdentity.get(identityKeyOf({ companyId: input.companyId, securityId: input.securityId, exchangeSegment }))
+    // The call was made under the IDENTITY THE ENGINE VALIDATED — which the series
+    // transition may have changed (an evidence-backed BE request) while the skeleton keeps
+    // the stored identity for the row key. Join on the engine entry's securityId so a
+    // transitioned row still finds its own truthful boundary account; when the engine
+    // refused the identity there is no call under any key, exactly as before.
+    const engineEntry = measured.report.positions[index]!;
+    const requestedSecurityId =
+      typeof engineEntry.securityId === 'string' && engineEntry.securityId !== ''
+        ? engineEntry.securityId
+        : input.securityId;
+    const call = input.companyId && requestedSecurityId && exchangeSegment
+      ? callsByIdentity.get(identityKeyOf({ companyId: input.companyId, securityId: requestedSecurityId, exchangeSegment }))
       : undefined;
     return {
       ...input,
