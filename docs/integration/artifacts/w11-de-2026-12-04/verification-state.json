@@ -8,7 +8,7 @@
     },
     "frozen": true,
     "frozenAt": "2026-12-17",
-    "frozenBy": "Principal / Program Authority (Ramki) — hospitality VR v2 pass (PR #844 merge commit on main ad6310dd)",
+    "frozenBy": "Principal / Program Authority (Ramki) \u2014 hospitality VR v2 pass (PR #844 merge commit on main ad6310dd)",
     "sha": "ad6310dd76083edc9cb29c1104cbf971b4a5abee"
   },
   "consumerE06Entry": {
@@ -24,7 +24,7 @@
     "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
     "engineId": "sector.hospitality",
     "enteredAt": "2026-12-12",
-    "enteredBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
+    "enteredBy": "Principal / Program Authority (Ramki) \u2014 W11-EV E-06 dataset freeze, under Revision-2 waiver",
     "frozenDatasetArtifact": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json",
     "parentGateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
     "parentGateRevision": 1,
@@ -33,7 +33,7 @@
     "waiverRevision": 2
   },
   "gateId": "PA-W11-VER-01",
-  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare is unchanged and remains unentered.",
+  "note": "E-06 (sector.hospitality) dataset frozen under PA-W11-VER-01 Revision 2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec (parent Revision-1 gate 1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322; live gate Revision 4, superseding archived Revision 3 gate 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a). 12 distinct (issuer, periodEnd) observations, genuine NOT_APPLICABLE 2 (Chalet feeMix), HM-008 gopMargin MISSING on all 12 and waived from the 8/8 band-family floor under Revision 2. Revision-1 gate artifact remains immutable and byte-identical. E-06 (sector.consumer) dataset frozen with qualifications under CONSUMER-E06-ADM-2026-12-16 and CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16 (digest c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703): 14 observations, 7/7 band families, 3 issuer letters and 11 accepted signing-date proxies (not proof of dissemination). HM-R2 (demandQualityMix) closed on 2026-12-16 at structural-zero bound 0 under PA-W11-VER-02 Option C (superseding PA-W11-DK-01 D-6). On 2026-12-17 PA-W11-VER-01 moved to Revision 4 (Acceptance Rev 8 / PA-W11-A13-V3-MANIFEST Rev 13, PR #844 merged at main ad6310dd76083edc9cb29c1104cbf971b4a5abee) for strictly Class B reconciliation (SM-01 V-05, SM-02 EngineRegistry.ts, SM-09 HM-R2/V-11, SM-15 calibrationFile, E-01..E-03 pointers). Post-merge Verification Record v2 (SM-10) is published as NOT VERIFIED at docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json (canonical digest 864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f), pinning candidate to ad6310dd (w11-de-pa-w11-ver-01-rev4-2026-12-17 Rev 8 / manifest Rev 13) and superseding docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json (712bf9bb..., preserved byte-identical as history). V-08..V-10 and V-12 (RD-01..RD-05) remain open and unwaived, and SM-14 (HospitalityScoreEngineV3.ts) is untouched. sector.healthcare is unchanged and remains unentered. Gate Revision 5 (e826bf06\u2026, 2026-12-17) supersedes Revision 4 (cc895e26\u2026, archived) with structural-only amendments RD-03 (HM-008 gopMargin waiver extended to V-09) and RD-05 (V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields), advancing the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14 HospitalityScoreEngineV3.ts weightSum guard); RD-01/RD-02/RD-04 remain strictly unwaived.",
   "observations": [
     {
       "auditAgreementPercent": 100,
@@ -318,7 +318,7 @@
       "engineId": "sector.consumer",
       "evidencePath": "iips-platform/src/sector-engines/consumer/scoring/ConsumerScoreEngineV3.ts + iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json + docs/integration/W11-DW-CM007-BRAND-LOYALTY-DECOMMISSION-2026-12-04.md",
       "id": "CM-R3",
-      "note": "brandLoyalty had no governed, comparable source: no Companies Act / Ind AS / SEBI LODR disclosure, and CR-3 bars the syndicated survey houses. PA 030 refused the metric and forbade procuring proprietary consumer research, so the engine could only be fed an ungoverned value (barred) or have the family unpopulated, which capped Consumer at 7 of 8 band families and made the E-06 floor unreachable by any lawful route. Under PA-W11-DW-01 the metric is DECOMMISSIONED, not bounded: the band call and the CM-007-brand-loyalty bandScores entry were removed in the same act, so the metric is not reachable in code and cannot move the composite. The quality pillar now renormalises over CM-006 (0.4) and CM-008 (0.3) — effective 4/7 and 3/7 — which is numerically identical to the lawful v3.0.0 behaviour when brandLoyalty was omitted, so no scored output moved for any lawful input set. The E-06 band-family floor moved 8 -> 7 in the same act. v1.0.0 is frozen and untouched. This supersedes the PA-approved but unsigned D-5 BOUNDED path (5.2 points), which is no longer available because the metric is no longer scored.",
+      "note": "brandLoyalty had no governed, comparable source: no Companies Act / Ind AS / SEBI LODR disclosure, and CR-3 bars the syndicated survey houses. PA 030 refused the metric and forbade procuring proprietary consumer research, so the engine could only be fed an ungoverned value (barred) or have the family unpopulated, which capped Consumer at 7 of 8 band families and made the E-06 floor unreachable by any lawful route. Under PA-W11-DW-01 the metric is DECOMMISSIONED, not bounded: the band call and the CM-007-brand-loyalty bandScores entry were removed in the same act, so the metric is not reachable in code and cannot move the composite. The quality pillar now renormalises over CM-006 (0.4) and CM-008 (0.3) \u2014 effective 4/7 and 3/7 \u2014 which is numerically identical to the lawful v3.0.0 behaviour when brandLoyalty was omitted, so no scored output moved for any lawful input set. The E-06 band-family floor moved 8 -> 7 in the same act. v1.0.0 is frozen and untouched. This supersedes the PA-approved but unsigned D-5 BOUNDED path (5.2 points), which is no longer available because the metric is no longer scored.",
       "outstanding": "",
       "paApproved": "PA-W11-DW-01",
       "paApprovedAt": "2026-12-04",
@@ -329,10 +329,10 @@
       "bound": null,
       "disposition": "OPEN",
       "engineId": "sector.healthcare",
-      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §8",
+      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md \u00a78",
       "id": "HC-R1",
       "note": "Clinical standing is tri-state. Measured on the running engine: PASS composite 72.0, FAIL 54.0, null 67.5 (pillar dropped and renormalised, never scored 0 into the composite). Absence never becomes a pass. Caller implementation deferred: no platform caller of HealthcareScoreEngineV3 exists and HealthcareEngine.ts is byte-identical to baseline 5ca181c7. PA-approved as BOUNDED under PA-W11-DK-01 D-7 on 2026-12-07.",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "outstanding": "Gate Owner countersignature (R-GATE) \u2014 PA approval recorded, bound computed, evidence path set",
       "paApproved": "PA-W11-DK-01 D-7",
       "paApprovedAt": "2026-12-07",
       "proposedBound": 5.5,
@@ -344,10 +344,10 @@
       "bound": null,
       "disposition": "OPEN",
       "engineId": "sector.healthcare",
-      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md §9",
+      "evidencePath": "docs/integration/W11-DK-CONSOLIDATED-W11-GOVERNANCE-CLOSURE-DECISION-RECORD-2026-12-07.md \u00a79",
       "id": "HC-R2",
       "note": "Efficiency pillar requires a CLOSING receivables balance (RECEIVABLE_DAYS, policy gate CLOSING_BALANCE_DENOMINATOR). Measured: with HC-007 absent the engine drops efficiency and renormalises, composite 78.5 vs 72.0 present (movement 6.5). Usable set capped at qualification. PA-approved as BOUNDED under PA-W11-DK-01 D-8 on 2026-12-07.",
-      "outstanding": "Gate Owner countersignature (R-GATE) — PA approval recorded, bound computed, evidence path set",
+      "outstanding": "Gate Owner countersignature (R-GATE) \u2014 PA approval recorded, bound computed, evidence path set",
       "paApproved": "PA-W11-DK-01 D-8",
       "paApprovedAt": "2026-12-07",
       "proposedBound": 6.5,
@@ -355,7 +355,7 @@
       "signed": false
     }
   ],
-  "revision": 4,
+  "revision": 5,
   "roles": [
     {
       "applicability": "FILLED",
@@ -390,7 +390,7 @@
       "title": "Sector Reviewer"
     }
   ],
-  "stateStatus": "ENTERED — sector.hospitality and sector.consumer (E-06) frozen and returned; sector.healthcare unchanged",
+  "stateStatus": "ENTERED \u2014 sector.hospitality and sector.consumer (E-06) frozen and returned; sector.healthcare unchanged",
   "updatedAt": "2026-12-17",
-  "updatedBy": "Principal / Program Authority (Ramki) — hospitality VR v2 (SM-10) post-merge on main ad6310dd (PR #844), Rev 4 / Acceptance Rev 8 / Manifest Rev 13; V-08..V-10 and V-12 (RD-01..RD-05) unwaived"
+  "updatedBy": "Principal / Program Authority (Ramki) \u2014 hospitality VR v2 (SM-10) post-merge on main ad6310dd (PR #844), Rev 4 / Acceptance Rev 8 / Manifest Rev 13; V-08..V-10 and V-12 (RD-01..RD-05) unwaived"
 }

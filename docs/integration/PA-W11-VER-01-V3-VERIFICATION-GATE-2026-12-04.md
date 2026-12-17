@@ -319,7 +319,7 @@ It does not supply observations. `operatingMetricRecords` is 0; `W-R4` is not cl
 | Checker | `scripts/w11-de-check.ts` |
 | Regression suite | `tests/regression/w11-de-verification-gate.test.ts` |
 | Revision policy | A new revision is required if any entry or exit criterion, role, floor or residual treatment changes; a ratified band change requires a new revision **and** a Revision 3 manifest; the gate never revises silently |
-| Current revision | **Revision 4** (`cc895e26…`), superseding Revision 3 (`5d151a22…`, archived). Revision 1 (`1c4d3be5…`, archived) remains the parent of Revision 2 (`f3e9c9cc…`), the hospitality `HM-008` band-family waiver, carried forward unchanged |
+| Current revision | **Revision 5** (`e826bf06…`), superseding Revision 4 (`cc895e26…`, archived) and Revision 3 (`5d151a22…`, archived). Revision 1 (`1c4d3be5…`, archived) remains the parent of Revision 2 (`f3e9c9cc…`), the hospitality `HM-008` band-family waiver, carried forward unchanged |
 
 ### Sign-off
 
@@ -497,3 +497,30 @@ Following merge of PR `#844` onto `main` at **`ad6310dd76083edc9cb29c1104cbf971b
 - **Supersedes:** `verification-record-hospitality-2026-12-16.json` (`712bf9bb8e00b503fb3c3156ade0d858fa28cc1f70aea6478c6d7e052f5ff62e`), which remains preserved byte-identical as history.
 - **Companion transcript & replay:** `handoff/hospitality-e06-2026-12-17/` (`VERIFICATION-TRANSCRIPT-2026-12-17.txt`, `hospitality-verification-replay-2026-12-17.json`, `SHA256SUMS.txt`); two-process `--determinism-only` replay on unmodified `ad6310dd` matched byte-for-byte (`5b24d28a…`, `determinismDigest` `61fac188…`).
 - **Outcome:** **`NOT VERIFIED`** (`registryEligible: false`). Exit criteria: **`9` `SATISFIED`** (`V-01, V-02, V-03, V-04, V-05, V-06, V-07, V-11, V-13`; `+4` from v1), **`3` `PARTIAL / BLOCKED`** (`V-08, V-09, V-12`), **`1` `INSUFFICIENT_DATA`** (`V-10`). All Class C gaps (`RD-01`–`RD-05`) remain unwaived. Gate specification digest remains unchanged (`cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed`).
+
+---
+
+## Revision 5 — 2026-12-17 (Structural-Only Amendments `RD-03` & `RD-05`, `SM-14`, Manifest Rev 14)
+
+> **PA-directed structural revision.** Supersedes archived Revision 4 (`cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed`, preserved byte-for-byte at `verification-gate-rev4-cc895e26.json`). Amends **only** the two structurally impossible exit-criterion rules (`RD-03` on `V-09` and `RD-05` on `V-12`) and advances the live basis to Acceptance Revision 9 / Manifest Revision 14 following the PA-approved `SM-14` `weightSum` guard in `HospitalityScoreEngineV3.ts`. **Non-structural real-data/cohort gaps (`RD-01` `V-08`, `RD-02` `V-09` `HM-010-fee-mix`, `RD-04` `V-10`) remain strictly unwaived.** Revision 2 (`f3e9c9cc…`) remains parented to archived Revision 1 (`1c4d3be5…`) and unchanged.
+
+- **Superseding specification digest:** `e826bf06140e4929ae94fc93d55ec1da24da85b234a584be6afafa59f0b08b26`
+- **Superseded Revision-4 specification (archived, byte-for-byte):** `cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed` — `verification-gate-rev4-cc895e26.json` (raw SHA-256 `ff89bac8681f67c90ffec0d6eb6078840095efb29bbbba81de7c0ca4cad701bc`)
+- **Record template digest (`gateRevision: 5`):** `b94996f34587ea82e79bb735d70d1ed9654d9697d898dec19482bd66b78e12fe`
+- **Live acceptance evidence (Revision 9):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json` — digest `737ae2a207b153487d401c8c3db09d28feac3bbe263323e15fa18469447c647a` (`33/33 PASS`, byte-identical to Rev 8)
+- **Live pin manifest (Revision 14):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json` — digest `ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0` (`25` entries, `0` barrels; exactly **1** blob moved: `HospitalityScoreEngineV3.ts` `f25a38b0` → `5557e6b7`, SHA-256 `cb54e57798167f544b9d0cd7422c63a616e0b025377057989281e442f93d90ea`; supersedes frozen Rev 13 `4e34de0a…`)
+- **Live score ladder (Revision 9):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ratified-score-ladder-rev9.json` — digest `12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e`
+- **Live validation evidence (Revision 9):** `docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/validation-evidence-rev9.json` — digest `06ea4cf81c2ff747734eaacadeac195f775263294249dfc0068c6e800f3521eb`
+
+### Summary of Revision 5 changes (vs Revision 4)
+
+| ID | Item | Change |
+| :-: | :--- | :--- |
+| `RD-03` | `V-09` `passCondition` | Extends the `PA-W11-VER-01` Revision-2 hospitality waiver excluding `HM-008 gopMargin` (universally undisclosed in Indian hotel filings) to `V-09`. `HM-010 feeMix` (`RD-02`) and all other band families remain strictly unwaived. |
+| `RD-05` | `V-12` `procedure`, `passCondition`, `evidenceRequired` | Where legacy `v1.0.0` throws on missing or retired inputs (applies to Hospitality and Consumer), evaluates every populated, non-retired metric cell through its paired `v1.0.0` vs active `v3` band scorer on the identical input (`0` inflated cells), recording full-engine throws and the exact rational round-half-to-even composite check. |
+| `SM-14` | `HospitalityScoreEngineV3.ts` | Skips dividing by `weightSum` when `|weightSum - 1| <= 1e-12` (franchised weights sum to `0.9999999999999999` in IEEE-754), fixing synthetic `HP-008` `73.05 → 73.0` half-to-even tie-break with `0/12` change on real-issuer observations. Re-pinned in Manifest Rev 14 and `np12-n4-screen-producer.test.ts` (`5557e6b7…`). |
+| — | `EngineRegistry.ts` | Updated v3 metadata for `sector.hospitality` (Rev 14 / Rev 5 / VR v2 ref), `sector.consumer` (Rev 14 / Rev 5 / `ENTERED, ADJUDICATION PENDING`), and `sector.healthcare` (Rev 14 / `gate NOT ENTERED`). Re-pinned at `756fb93c…`. All three remain `PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `routingEligible: false`. |
+| — | `E-01` / `E-02` / `E-03` `evidenceRequired` | Advanced from `w11-de-pa-w11-ver-01-rev4-2026-12-17/*` to `w11-de-pa-w11-ver-01-rev5-2026-12-17/*` (Rev 9 / Manifest Rev 14). |
+| — | `residualTreatments` | Byte-identical to Revision 4. |
+
+- **Posture:** `sector.hospitality` remains `ENTERED` (`8/8`, `NOT VERIFIED`, VR v2 pinned to `ad6310dd` / Rev 4; VR v3 follows merge); `sector.consumer` remains `ENTERED` (`8/8`, `ADJUDICATION PENDING`; VR v1 follows merge); `sector.healthcare` remains **`NOT ENTERED`** (`7/8`, blocking `E-06`). Nothing is certified, registered, qualified or routable (`0` `CERTIFIED`, `0` `routingEligible`).
