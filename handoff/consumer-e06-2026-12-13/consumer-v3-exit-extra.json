@@ -1,0 +1,608 @@
+{
+  "schema": "consumer-v3-exit-extra/1",
+  "datasetSha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+  "partitionAnalysis": [
+    {
+      "family": "CM-001-ebitda-margin",
+      "cuts": [
+        8,
+        15,
+        25
+      ],
+      "checks": [
+        {
+          "x": -92,
+          "independent": 40,
+          "actual": 40
+        },
+        {
+          "x": 8,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 11.5,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 15,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 20,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 25,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 125,
+          "independent": 90,
+          "actual": 90
+        }
+      ],
+      "allMatch": true,
+      "rungs": [
+        40,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "family": "CM-005-roic",
+      "cuts": [
+        8,
+        14,
+        22
+      ],
+      "checks": [
+        {
+          "x": -92,
+          "independent": 40,
+          "actual": 40
+        },
+        {
+          "x": 8,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 11,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 14,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 18,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 22,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 122,
+          "independent": 90,
+          "actual": 90
+        }
+      ],
+      "allMatch": true,
+      "rungs": [
+        40,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "family": "CM-002-revenue-growth",
+      "cuts": [
+        2,
+        5,
+        10
+      ],
+      "checks": [
+        {
+          "x": -98,
+          "independent": 40,
+          "actual": 40
+        },
+        {
+          "x": 2,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 3.5,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 5,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 7.5,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 10,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 110,
+          "independent": 90,
+          "actual": 90
+        }
+      ],
+      "allMatch": true,
+      "rungs": [
+        40,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "family": "CM-006-pricing-power",
+      "cuts": [
+        30,
+        50,
+        70
+      ],
+      "checks": [
+        {
+          "x": -70,
+          "independent": 40,
+          "actual": 40
+        },
+        {
+          "x": 30,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 40,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 50,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 60,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 70,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 170,
+          "independent": 90,
+          "actual": 90
+        }
+      ],
+      "allMatch": true,
+      "rungs": [
+        40,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "family": "CM-008-margin-resilience",
+      "cuts": [
+        0.4,
+        0.6,
+        0.8
+      ],
+      "checks": [
+        {
+          "x": -99.6,
+          "independent": 40,
+          "actual": 40
+        },
+        {
+          "x": 0.4,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 0.5,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 0.6,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 0.7,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 0.8,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 100.8,
+          "independent": 90,
+          "actual": 90
+        }
+      ],
+      "allMatch": true,
+      "rungs": [
+        40,
+        60,
+        75,
+        90
+      ]
+    },
+    {
+      "family": "CM-003-leverage",
+      "cuts": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "checks": [
+        {
+          "x": -98.5,
+          "independent": 90,
+          "actual": 90
+        },
+        {
+          "x": 1.5,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 2,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 2.5,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 3,
+          "independent": 55,
+          "actual": 55
+        },
+        {
+          "x": 3.5,
+          "independent": 55,
+          "actual": 55
+        },
+        {
+          "x": 103.5,
+          "independent": 30,
+          "actual": 30
+        }
+      ],
+      "allMatch": true,
+      "rungs": [
+        30,
+        55,
+        75,
+        90
+      ]
+    },
+    {
+      "family": "CM-009-valuation",
+      "cuts": [
+        12,
+        20,
+        32
+      ],
+      "checks": [
+        {
+          "x": -88,
+          "independent": 90,
+          "actual": 90
+        },
+        {
+          "x": 12,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 16,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 20,
+          "independent": 75,
+          "actual": 75
+        },
+        {
+          "x": 26,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 32,
+          "independent": 60,
+          "actual": 60
+        },
+        {
+          "x": 132,
+          "independent": 40,
+          "actual": 40
+        }
+      ],
+      "allMatch": true,
+      "rungs": [
+        40,
+        60,
+        75,
+        90
+      ]
+    }
+  ],
+  "roicScenario": [
+    {
+      "roic": 12,
+      "newRung": 60,
+      "oldGrowthRung": 90,
+      "newProfitability": 70.5
+    },
+    {
+      "roic": 45,
+      "newRung": 90,
+      "oldGrowthRung": 90,
+      "newProfitability": 79.5
+    }
+  ],
+  "realAsianPaints": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "ebitdaMargin": 18.74742299359221,
+      "roic": 17.689614020375817,
+      "oldRung": 90,
+      "newRung": 75,
+      "newProfitability": 75,
+      "oldCounterfactualProfitability": 79.5,
+      "sourceMatch": "43/43 locked source arithmetic; not full record audit"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "ebitdaMargin": 20.873977125378754,
+      "roic": 17.95623976474107,
+      "oldRung": 90,
+      "newRung": 75,
+      "newProfitability": 75,
+      "oldCounterfactualProfitability": 79.5,
+      "sourceMatch": "43/43 locked source arithmetic; not full record audit"
+    }
+  ],
+  "residualBound": {
+    "scope": "Synthetic historical-binding simulation using current v3 renormalisation; NOT an archived historical run and not proof original 3.0 figure used identical eligibility.",
+    "oldLeverageBandsAtPe1And40": {
+      "fullPillars": [
+        77.3,
+        74
+      ],
+      "fullDifference": 3.299999999999997,
+      "valuationOnly": [
+        90,
+        30
+      ],
+      "valuationOnlyDifference": 60
+    },
+    "noEffect": [
+      {
+        "field": "fcfYield",
+        "unchanged": true,
+        "scores": [
+          74.6,
+          74.6
+        ]
+      },
+      {
+        "field": "brandLoyalty",
+        "unchanged": true,
+        "scores": [
+          74.6,
+          74.6
+        ]
+      }
+    ]
+  },
+  "v1Availability": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "debtEbitda",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "missingV1Fields": [
+        "revenueGrowth",
+        "brandLoyalty",
+        "marginResilience",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-002-revenue-growth value undefined"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "peRatio"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "peRatio"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "missingV1Fields": [
+        "revenueGrowth",
+        "priceContribution",
+        "brandLoyalty",
+        "marginResilience",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-002-revenue-growth value undefined"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "marginResilience",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "peRatio"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "peRatio"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "missingV1Fields": [
+        "priceContribution",
+        "brandLoyalty",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-006-pricing-power value undefined"
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "missingV1Fields": [
+        "revenueGrowth",
+        "priceContribution",
+        "brandLoyalty",
+        "marginResilience",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-002-revenue-growth value undefined"
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "missingV1Fields": [
+        "revenueGrowth",
+        "priceContribution",
+        "brandLoyalty",
+        "marginResilience",
+        "fcfYield",
+        "debtEbitda",
+        "peRatio",
+        "roic"
+      ],
+      "outcome": "REFUSED: no band for CM-002-revenue-growth value undefined"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schema": "consumer-cm-r2-historical-replay/1",
+  "commit": "2ad0ed3ac4ae540992274842515393515b224db4",
+  "base": "candidate parent w11dcEvidence.ts CONSUMER_BASE; actual old scorer and calibration",
+  "rows": [
+    {
+      "segment": "staples",
+      "at1": 75.6,
+      "at40": 72.6,
+      "difference": 3,
+      "valuationPillars": [
+        90,
+        30
+      ],
+      "naAt1": [],
+      "naAt40": []
+    },
+    {
+      "segment": "discretionary",
+      "at1": 76.6,
+      "at40": 73.6,
+      "difference": 3,
+      "valuationPillars": [
+        90,
+        30
+      ],
+      "naAt1": [],
+      "naAt40": []
+    },
+    {
+      "segment": "luxury",
+      "at1": 75.6,
+      "at40": 72.6,
+      "difference": 3,
+      "valuationPillars": [
+        90,
+        30
+      ],
+      "naAt1": [],
+      "naAt40": []
+    },
+    {
+      "segment": "retailer",
+      "at1": 76.4,
+      "at40": 73.4,
+      "difference": 3,
+      "valuationPillars": [
+        90,
+        30
+      ],
+      "naAt1": [],
+      "naAt40": []
+    },
+    {
+      "segment": "restaurant",
+      "at1": 76.4,
+      "at40": 73.4,
+      "difference": 3,
+      "valuationPillars": [
+        90,
+        30
+      ],
+      "naAt1": [],
+      "naAt40": []
+    },
+    {
+      "segment": "dtc",
+      "at1": 75.8,
+      "at40": 72.8,
+      "difference": 3,
+      "valuationPillars": [
+        90,
+        30
+      ],
+      "naAt1": [],
+      "naAt40": []
+    }
+  ],
+  "sparseSynthetic": {
+    "at1": 90,
+    "at40": 30,
+    "difference": 60,
+    "notApplicable": [
+      "quality",
+      "profitability",
+      "growth",
+      "risk",
+      "capital-efficiency"
+    ]
+  },
+  "limitation": "Both cases synthetic, not real issuer observations; full-base 3.0 is not a universal maximum under missing-input patterns."
+}

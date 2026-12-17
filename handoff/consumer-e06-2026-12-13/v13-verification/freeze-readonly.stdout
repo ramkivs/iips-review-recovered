@@ -1,0 +1,28 @@
+{
+  "status": "READY_NOT_WRITTEN",
+  "frozen": false,
+  "datasetSha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+  "projection": {
+    "engineId": "sector.consumer",
+    "realIssuerObservations": 14,
+    "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+    "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json",
+    "bandFamiliesExercised": 7,
+    "fiscalYears": 2,
+    "estimatedObservations": 0,
+    "estimatedObservationsBasis": "Governance disposition; HUL action conditional, not independent certification",
+    "auditSamplePercent": 21.370967741935484,
+    "auditAgreementPercent": 100,
+    "segments": [
+      "discretionary",
+      "restaurant",
+      "retailer",
+      "staples"
+    ],
+    "derivationsExercised": [
+      "MARGIN_RESILIENCE_INDEX"
+    ],
+    "notApplicableObservations": [],
+    "qualification": "See Consumer determination and frozen dataset; missing values not relabelled NA."
+  }
+}

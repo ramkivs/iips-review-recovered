@@ -1,0 +1,696 @@
+{
+  "schema": "consumer-lookback-sample-independent-row-check/1",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "status": "INDEPENDENT_NUMERIC_CHECK_NOT_COMPLETE_RECORD_AUDIT",
+  "sampleRecords": 3,
+  "sampleMetricValues": 12,
+  "matchedMetricValues": 12,
+  "mismatches": [],
+  "checks": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "ebitdaMargin",
+      "independentValue": "18.747422993592212736413609307247589",
+      "candidateValue": "18.74742299359221",
+      "absoluteDifference": "2.736413609307247589E-15",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "revenueGrowth",
+      "independentValue": "-4.4770308155605071513433120916823430",
+      "candidateValue": "-4.4770308155605125",
+      "absoluteDifference": "5.3486566879083176570E-15",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "marginResilience",
+      "independentValue": "0.88309319704271402679804280639517708",
+      "candidateValue": "0.883093197042714",
+      "absoluteDifference": "2.679804280639517708E-17",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "debtEbitda",
+      "independentValue": "0.36031074046280695295944421632897711",
+      "candidateValue": "0.360310740462807",
+      "absoluteDifference": "4.704055578367102289E-17",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "roic",
+      "independentValue": "17.689614020375817872538613125656381",
+      "candidateValue": "17.689614020375817",
+      "absoluteDifference": "8.72538613125656381E-16",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "ebitdaMargin",
+      "independentValue": "19.519893648516911650677567763303204",
+      "candidateValue": "19.519893648516913",
+      "absoluteDifference": "1.349322432236696796E-15",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "revenueGrowth",
+      "independentValue": "6.7376817385595343390922309778867900",
+      "candidateValue": "6.737681738559553",
+      "absoluteDifference": "1.86609077690221132100E-14",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "marginResilience",
+      "independentValue": "0.93207444101036544640335618087595552",
+      "candidateValue": "0.9320744410103654",
+      "absoluteDifference": "4.640335618087595552E-17",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "debtEbitda",
+      "independentValue": "0.36921974015413134601443944820871128",
+      "candidateValue": "0.3692197401541313",
+      "absoluteDifference": "4.601443944820871128E-17",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "roic",
+      "independentValue": "41.676110686276717581966130698818866",
+      "candidateValue": "41.67611068627672",
+      "absoluteDifference": "2.418033869301181134E-15",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "field": "ebitdaMargin",
+      "independentValue": "24.128249674256995718806229447167587",
+      "candidateValue": "24.128249674256995",
+      "absoluteDifference": "7.18806229447167587E-16",
+      "arithmeticStatus": "MATCH",
+      "qualification": null
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "field": "priceContribution",
+      "independentValue": "20",
+      "candidateValue": "20",
+      "absoluteDifference": "0",
+      "arithmeticStatus": "MATCH",
+      "qualification": "Printed whole-percent rates; underlying sales/volume scope and score sensitivity apply"
+    }
+  ],
+  "normalizedSourceTermComparisons": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2022-03-31:revenue",
+      "sourceValue": "29101.28",
+      "candidateValue": "29101.28",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2022-03-31:pbt",
+      "sourceValue": "4187.72",
+      "candidateValue": "4187.72",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2022-03-31:finance",
+      "sourceValue": "95.41",
+      "candidateValue": "95.41",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2022-03-31:depreciation",
+      "sourceValue": "816.36",
+      "candidateValue": "816.36",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2023-03-31:revenue",
+      "sourceValue": "34488.59",
+      "candidateValue": "34488.59",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2023-03-31:pbt",
+      "sourceValue": "5688.83",
+      "candidateValue": "5688.83",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2023-03-31:finance",
+      "sourceValue": "144.45",
+      "candidateValue": "144.45",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2023-03-31:depreciation",
+      "sourceValue": "858.02",
+      "candidateValue": "858.02",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2024-03-31:revenue",
+      "sourceValue": "35494.73",
+      "candidateValue": "35494.73",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2024-03-31:pbt",
+      "sourceValue": "7347.77",
+      "candidateValue": "7347.77",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2024-03-31:finance",
+      "sourceValue": "205.17",
+      "candidateValue": "205.17",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2024-03-31:depreciation",
+      "sourceValue": "853.00",
+      "candidateValue": "853.00",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2025-03-31:revenue",
+      "sourceValue": "33905.62",
+      "candidateValue": "33905.62",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2025-03-31:pbt",
+      "sourceValue": "5103.07",
+      "candidateValue": "5103.07",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2025-03-31:finance",
+      "sourceValue": "227.02",
+      "candidateValue": "227.02",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "2025-03-31:depreciation",
+      "sourceValue": "1026.34",
+      "candidateValue": "1026.34",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2022-03-31:revenue",
+      "sourceValue": "14136.26",
+      "candidateValue": "14136.26",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2022-03-31:pbt",
+      "sourceValue": "2078.33",
+      "candidateValue": "2078.33",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2022-03-31:finance",
+      "sourceValue": "144.29",
+      "candidateValue": "144.29",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2022-03-31:depreciation",
+      "sourceValue": "200.54",
+      "candidateValue": "200.54",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2023-03-31:revenue",
+      "sourceValue": "16300.55",
+      "candidateValue": "16300.55",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2023-03-31:pbt",
+      "sourceValue": "3032.77",
+      "candidateValue": "3032.77",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2023-03-31:finance",
+      "sourceValue": "169.10",
+      "candidateValue": "169.10",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2023-03-31:depreciation",
+      "sourceValue": "225.91",
+      "candidateValue": "225.91",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2024-03-31:revenue",
+      "sourceValue": "16769.27",
+      "candidateValue": "16769.27",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2024-03-31:pbt",
+      "sourceValue": "2913.47",
+      "candidateValue": "2913.47",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2024-03-31:finance",
+      "sourceValue": "164.00",
+      "candidateValue": "164.00",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2024-03-31:depreciation",
+      "sourceValue": "300.46",
+      "candidateValue": "300.46",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2025-03-31:revenue",
+      "sourceValue": "17942.67",
+      "candidateValue": "17942.67",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2025-03-31:pbt",
+      "sourceValue": "2926.57",
+      "candidateValue": "2926.57",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2025-03-31:finance",
+      "sourceValue": "138.80",
+      "candidateValue": "138.80",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2025-03-31:depreciation",
+      "sourceValue": "313.34",
+      "candidateValue": "313.34",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2026-03-31:revenue",
+      "sourceValue": "19151.59",
+      "candidateValue": "19151.59",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2026-03-31:pbt",
+      "sourceValue": "3288.78",
+      "candidateValue": "3288.78",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2026-03-31:finance",
+      "sourceValue": "112.76",
+      "candidateValue": "112.76",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "2026-03-31:depreciation",
+      "sourceValue": "336.83",
+      "candidateValue": "336.83",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "capital:currentBorrowing",
+      "sourceValue": "604.13",
+      "candidateValue": "604.13",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "capital:maturities",
+      "sourceValue": "15.90",
+      "candidateValue": "15.9",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "capital:longTerm",
+      "sourceValue": "259.62",
+      "candidateValue": "259.62",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "capital:leases",
+      "sourceValue": "1426.54",
+      "candidateValue": "1426.54",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "capital:cash",
+      "sourceValue": "445.28",
+      "candidateValue": "445.28",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "capital:equity",
+      "sourceValue": "20059.05",
+      "candidateValue": "20059.05",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "term": "capital:tax",
+      "sourceValue": "1393.36",
+      "candidateValue": "1393.36",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:currentMaturities",
+      "sourceValue": "427.03",
+      "candidateValue": "427.03",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:shortTerm",
+      "sourceValue": "644.69",
+      "candidateValue": "644.69",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:currentBorrowing",
+      "sourceValue": "1071.72",
+      "candidateValue": "1071.72",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:longTerm",
+      "sourceValue": "286.11",
+      "candidateValue": "286.11",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:leases",
+      "sourceValue": "22.45",
+      "candidateValue": "22.45",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:equity",
+      "sourceValue": "5135.88",
+      "candidateValue": "5135.88",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:cash",
+      "sourceValue": "220.00",
+      "candidateValue": "220",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "term": "capital:tax",
+      "sourceValue": "751.77",
+      "candidateValue": "751.77",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "term": "2026:revenue",
+      "sourceValue": "64468",
+      "candidateValue": "64468",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "term": "2026:pbt",
+      "sourceValue": "13812",
+      "candidateValue": "13812",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "term": "2026:finance",
+      "sourceValue": "410",
+      "candidateValue": "410",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "term": "2026:depreciation",
+      "sourceValue": "1333",
+      "candidateValue": "1333",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "term": "2026:disclosed_sales_growth",
+      "sourceValue": "5",
+      "candidateValue": "5",
+      "status": "MATCH"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "term": "2026:disclosed_volume_growth",
+      "sourceValue": "4",
+      "candidateValue": "4",
+      "status": "MATCH"
+    }
+  ],
+  "normalizedTermCount": 57,
+  "normalizedTermMatches": 57,
+  "normalizedTermMismatches": [],
+  "classificationSourceChecks": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "candidateSegment": "discretionary",
+      "candidateBusinessModel": "branded",
+      "issuerDescription": "Decorative/home d\u00e9cor is the largest activity; industrial activities also exist.",
+      "sourcePage": {
+        "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+        "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+        "pdfPage": 11,
+        "panel": "full"
+      },
+      "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_INDEPENDENT_TAXONOMY_CERTIFICATION"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "candidateSegment": "staples",
+      "candidateBusinessModel": "multi-brand",
+      "issuerDescription": "Food brands include bread and biscuit products.",
+      "sourcePage": {
+        "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+        "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+        "pdfPage": 4,
+        "panel": "full"
+      },
+      "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_INDEPENDENT_TAXONOMY_CERTIFICATION"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "candidateSegment": "staples",
+      "candidateBusinessModel": "multi-brand",
+      "issuerDescription": "Portfolio covers home care, personal care and foods.",
+      "sourcePage": {
+        "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+        "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+        "pdfPage": 11,
+        "panel": "full"
+      },
+      "status": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_INDEPENDENT_TAXONOMY_CERTIFICATION"
+    }
+  ],
+  "sourcePages": [
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+      "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+      "pdfPage": 191,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+      "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+      "pdfPage": 210,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 223,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 222,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 246,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 248,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 223,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+      "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+      "pdfPage": 114,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2023-24/ANNUAL_REPORT/BRITANNIA_Annual_Report_2023_24_18_07_2024_Final_01_High_1_8d1bc38e58.pdf",
+      "sha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+      "pdfPage": 117,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "pdfPage": 132,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "pdfPage": 132,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "pdfPage": 132,
+      "panel": "left"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "pdfPage": 150,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "pdfPage": 132,
+      "panel": "right"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "pdfPage": 184,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/INVESTOR_PRESENTATION/hul-mq-26-and-fy-26-results-presentation.pdf",
+      "sha256": "1aaa879c7c41d3da690f1010c5f7e650cadadaf4d4ea0332cc5dd381442590c0",
+      "pdfPage": 6,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/RESULTS_RELEASE/HINDUNILVR_30042026102743_OutcomeofBoardMeeting30042026signed.pdf",
+      "sha256": "6dfddecd098fad0cdc5f992c255141601deb5db2b7a5a6053641fbb150e9decd",
+      "pdfPage": 47,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 11,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "pdfPage": 4,
+      "panel": "full"
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "pdfPage": 11,
+      "panel": "full"
+    }
+  ],
+  "recordAuditCompleted": 0,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Independent Decimal extraction/calculation is separate from resolver and scorer, but reuses the same archived evidence and is not blinded.",
+    "12 derived metrics are not a validated denominator of raw filing inputs. Source availability by as-of, record classifications, withheld fields and zero estimates are not fully audited.",
+    "HUL underlying USG and UVG are whole-percent printed inputs; displayed-rate result is not an unrounded or pure-price value, and hypothetical rounding can cross a score band.",
+    "The 2026-12-04 runtime resolver returns STALE; a diagnostic arithmetic replay is not a historical-dataset freshness policy decision."
+  ]
+}

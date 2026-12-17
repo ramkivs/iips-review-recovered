@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import {strict as assert} from 'node:assert';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+const root=resolve(__dirname,'../..');
+const run=()=>execFileSync(resolve(root,'iips-platform/node_modules/.bin/tsx'),[resolve(__dirname,'consumer-v3-adjudication-probe.ts')],{cwd:root,encoding:'utf8'});
+const a=run(),b=run();const x=JSON.parse(a);
+test('two independent current-code processes match and bind to frozen dataset',()=>{assert.equal(a,b);assert.equal(x.datasetSha256,'c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703');assert.equal(x.rows.length,14);assert.ok(x.rows.every((r:any)=>r.baselineMatch));});
+test('ordered calibrated boundaries and bisections reproduce in every family',()=>{assert.equal(x.coverage.length,7);for(const c of x.coverage){assert.ok(c.boundaries.every((b:any)=>b.match));assert.ok(c.bisections.every((b:any)=>b.within1e6));}});
+test('V-09 identifies actual threshold gaps rather than family count',()=>{const gaps=x.coverage.filter((c:any)=>c.crossed.length===0).map((c:any)=>c.field);assert.deepEqual(gaps,['debtEbitda','priceContribution','marginResilience','peRatio']);});
+test('missing and structural pillars are identified and excluded from HUL weight',()=>{assert.ok(x.hulRenormalisation.notApplicable.includes('risk'));assert.ok(x.hulRenormalisation.notApplicable.includes('capital-efficiency'));assert.equal(x.hulRenormalisation.weightSum,0.75);assert.equal(x.hulRenormalisation.reportedComposite,76.7);});
