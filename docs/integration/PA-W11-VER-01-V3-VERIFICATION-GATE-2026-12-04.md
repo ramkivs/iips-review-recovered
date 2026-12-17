@@ -478,7 +478,7 @@ released, and exit criteria remain `NOT ADJUDICATED`.
 
 ### Documentary clarifications (`SM-11`, `SM-12`)
 
-- **Live-gate default vs verification record (`SM-11`):** `buildVerificationGate()` deliberately emits `status: entered ? 'NOT ADJUDICATED' : 'NOT REACHED'` for every engine's `exitCriteria` (enforced by `w11-de-check.ts` and `w11-de-verification-gate.test.ts`). Per-engine exit adjudications live exclusively in the published `verification-record-*.json` artifact (currently `verification-record-hospitality-2026-12-16.json`, `NOT VERIFIED`).
+- **Live-gate default vs verification record (`SM-11`):** `buildVerificationGate()` deliberately emits `status: entered ? 'NOT ADJUDICATED' : 'NOT REACHED'` for every engine's `exitCriteria` (enforced by `w11-de-check.ts` and `w11-de-verification-gate.test.ts`). Per-engine exit adjudications live exclusively in the published `verification-record-*.json` artifact (currently `verification-record-hospitality-2026-12-17.json`, `NOT VERIFIED`, superseding `verification-record-hospitality-2026-12-16.json`).
 - **Overlapping inclusive middle cuts (`SM-12`):** In `hospitality-calibration-3.1.0.json` `bandScores`, the eight middle threshold values appear at the inclusive boundary of two adjacent `range` rules. `HospitalityScoreEngineV3` evaluates rules deterministically **first-match-wins** (producing `75` at those cuts, verified in the `72/72` boundary replay); no cut is altered by this revision.
 
 ### What did not change (explicitly unwaived & frozen)
@@ -486,5 +486,14 @@ released, and exit criteria remain `NOT ADJUDICATED`.
 - **`V-08`, `V-09`, `V-10`, and `V-12` (`RD-01`–`RD-05`):** Byte-identical to Revision 1 and **strictly unwaived** (`V-08` missing rungs `30`/`35`; `V-09` `HM-010-fee-mix` single-sided `7/12 < 15%` and `HM-008-gop` `0/12`; `V-10` `0/12` real `PBT ≤ 0` and `NIL_BY_DISCLOSURE`; `V-12` `12/12` raw `v1.0.0` composites throw on missing/retired fields).
 - **25 A13-pinned v3 files (`SM-14`):** Byte-identical to Revision 12 (`0` moved blobs). `HospitalityScoreEngineV3.ts` (including line 132) was **not** modified.
 - **Frozen datasets, records & generations:** `e06-frozen-dataset.json` (`9c8d3610…`), `consumer-e06-frozen-dataset.json` (`c6189de0…`), `verification-gate-rev1-1c4d3be5.json`, `verification-gate-rev1-ee15b76e.json`, `verification-gate-rev2-waiver.json` (`f3e9c9cc…`), `w11-dw-2026-12-04/` (Rev 7 / Manifest Rev 12), `verification-record-hospitality-2026-12-16.json`, `EngineApiAdapter.ts`, `mapping.ts`, and `resolve.ts` are untouched.
-- **Verification Record v2 (`SM-10`) & frozen record metadata (`SM-04`–`SM-08`):** Deferred to separate post-merge / re-freeze acts; `verification-state.json` keeps `candidate.sha` at `22ddf9a8` until VR v2 pins the merged `main` SHA.
+- **Verification Record v2 (`SM-10`) & frozen record metadata (`SM-04`–`SM-08`):** Frozen record metadata (`SM-04`–`SM-08`) remains deferred to a future re-freeze act; `SM-10` (Verification Record v2) was issued post-merge on 2026-12-17 (see below).
 - **Posture:** `sector.hospitality` remains **`NOT VERIFIED`** (`ENTERED`, `8/8`); `sector.consumer` remains `ENTERED` (`8/8`); `sector.healthcare` remains **`NOT ENTERED`** (`7/8`, blocking `E-06`). Nothing is certified, registered, qualified or routable (`0` `CERTIFIED`, `0` `routingEligible`).
+
+### Verification Record v2 (2026-12-17 — `SM-10`)
+
+Following merge of PR `#844` onto `main` at **`ad6310dd76083edc9cb29c1104cbf971b4a5abee`** (green post-merge CI runs `49978707688` [`iips-platform`, `fetch-depth: 0`] and `49978707585` [`cap03-revision7-irr-static`]), the superseding hospitality verification record was published at:
+
+- **`docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json`** — `gateRevision: 4`, candidate `ad6310dd76083edc9cb29c1104cbf971b4a5abee`, Acceptance Rev 8 / Manifest Rev 13 / Ladder Rev 8 digests, canonical digest **`864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f`**.
+- **Supersedes:** `verification-record-hospitality-2026-12-16.json` (`712bf9bb8e00b503fb3c3156ade0d858fa28cc1f70aea6478c6d7e052f5ff62e`), which remains preserved byte-identical as history.
+- **Companion transcript & replay:** `handoff/hospitality-e06-2026-12-17/` (`VERIFICATION-TRANSCRIPT-2026-12-17.txt`, `hospitality-verification-replay-2026-12-17.json`, `SHA256SUMS.txt`); two-process `--determinism-only` replay on unmodified `ad6310dd` matched byte-for-byte (`5b24d28a…`, `determinismDigest` `61fac188…`).
+- **Outcome:** **`NOT VERIFIED`** (`registryEligible: false`). Exit criteria: **`9` `SATISFIED`** (`V-01, V-02, V-03, V-04, V-05, V-06, V-07, V-11, V-13`; `+4` from v1), **`3` `PARTIAL / BLOCKED`** (`V-08, V-09, V-12`), **`1` `INSUFFICIENT_DATA`** (`V-10`). All Class C gaps (`RD-01`–`RD-05`) remain unwaived. Gate specification digest remains unchanged (`cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed`).

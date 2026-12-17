@@ -1232,3 +1232,56 @@ test('E-07 — a residual is discharged by the treatment it declares, and entrie
   );
   assert.match(e07.reason, /residuals carry computed, reproducible bounds/);
 });
+
+test('PA-W11-VER-01-VR — published hospitality verification records (v1 history + v2 live) reproduce and stay NOT VERIFIED', () => {
+  const template = buildVerificationRecordTemplate();
+  const templateKeys = Object.keys(template).sort();
+  const verifyRecord = (path: string, expectedDigest: string) => {
+    const rec = JSON.parse(read(path));
+    assert.deepEqual(Object.keys(rec).sort(), templateKeys, `${path}: top-level keys must match template`);
+    const { digest, ...rest } = rec;
+    assert.equal(digest, expectedDigest, `${path}: recorded digest must match pinned digest`);
+    assert.equal(digestOf(rest), digest, `${path}: canonical digest must reproduce`);
+    assert.equal(rec.gateId, GATE_ID);
+    assert.equal(rec.engineId, 'sector.hospitality');
+    assert.equal(rec.entry.length, 8);
+    assert.equal(rec.exit.length, 13);
+    assert.equal(rec.outcome.registryEligible, false);
+    assert.equal(rec.outcome.verdict, 'NOT VERIFIED');
+    return rec;
+  };
+
+  /* v1 (2026-12-16, Rev 3, candidate 22ddf9a8) remains preserved intact as historical record. */
+  const v1 = verifyRecord(
+    'docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json',
+    '712bf9bb8e00b503fb3c3156ade0d858fa28cc1f70aea6478c6d7e052f5ff62e',
+  );
+  assert.equal(v1.gateRevision, 3);
+  assert.equal(v1.candidate.sha, '22ddf9a872231960f6c67aacd18d60e0e4c77649');
+
+  /* v2 (2026-12-17, Rev 4, SM-10, post-merge PR #844 ad6310dd) aligns with state & live Rev 8 / Rev 13 artifacts. */
+  const v2 = verifyRecord(
+    'docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json',
+    '864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f',
+  );
+  const state = JSON.parse(read(STATE_ARTIFACT));
+  assert.equal(v2.gateRevision, GATE_REVISION);
+  assert.equal(v2.candidate.sha, state.candidate.sha);
+  assert.equal(v2.candidate.sha, 'ad6310dd76083edc9cb29c1104cbf971b4a5abee');
+  assert.equal(v2.candidate.acceptanceDigest, buildAcceptanceEvidence().digest);
+  assert.equal(v2.candidate.manifestDigest, buildPinManifestCurrentV13().digest);
+  assert.equal(v2.candidate.ladderDigest, buildScoreLadder().digest);
+  assert.equal(v2.entry.every((e: any) => e.satisfied === true), true);
+  assert.deepEqual(
+    v2.exit.filter((c: any) => c.status === 'SATISFIED').map((c: any) => c.id),
+    ['V-01', 'V-02', 'V-03', 'V-04', 'V-05', 'V-06', 'V-07', 'V-11', 'V-13'],
+  );
+  assert.deepEqual(
+    v2.exit.filter((c: any) => c.status === 'PARTIAL / BLOCKED').map((c: any) => c.id),
+    ['V-08', 'V-09', 'V-12'],
+  );
+  assert.deepEqual(
+    v2.exit.filter((c: any) => c.status === 'INSUFFICIENT_DATA').map((c: any) => c.id),
+    ['V-10'],
+  );
+});
