@@ -1,0 +1,186 @@
+{
+  "schema": "consumer-dabur-fy25-recheck/1",
+  "status": "PARTIAL_NOT_AN_AUDIT",
+  "recordId": "sector.consumer:DABUR:2025-03-31",
+  "reviewSha256": "9183090774070b81c3852645a9dc6c1131faf9ecedcfd2c8b138b3bc4f031427",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "checks": [
+    {
+      "field": "ebitdaMargin",
+      "candidate": 22.820739165284973,
+      "rederived": "22.82073916528497368083807407",
+      "absoluteDelta": "6.8083807407E-16",
+      "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH"
+    },
+    {
+      "field": "revenueGrowth",
+      "candidate": 1.282488485578459,
+      "rederived": "1.282488485578454064451737785",
+      "absoluteDelta": "4.935548262215E-15",
+      "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH"
+    },
+    {
+      "field": "marginResilience",
+      "candidate": 0.9887804305125364,
+      "rederived": "0.9887804305125363234715497097",
+      "absoluteDelta": "7.65284502903E-17",
+      "status": "PARTIAL_ROW_AND_ARITHMETIC_MATCH"
+    }
+  ],
+  "perimeter": {
+    "ebitda": "2866.99",
+    "operatingRevenue": "12563.09",
+    "totalIncome": "13113.19",
+    "totalIncomeMarginSensitivity": "21.86340623448604039139217841",
+    "additionalPriorYearScenario": {
+      "fy2022Source": "FY2022-23 comparative column only",
+      "hypotheticalFourPeriodResilience": "0.9848629091953279785505781937",
+      "status": "SENSITIVITY_NOT_ADMITTED",
+      "note": "Do not substitute; FY22 duration, scope, eligibility and whether it belongs in the selected annual series remain unverified."
+    },
+    "note": "Sensitivity only; historical plan wording differs from implemented resolver; no contract change."
+  },
+  "sourceHistory": [
+    {
+      "fiscalYear": "FY2022-23",
+      "source": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+      "sourceSha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+      "pdfPage": 355,
+      "rows": {
+        "revenue": {
+          "current": "11529.89",
+          "prior": "10888.68",
+          "line": "Revenue from operations                                               34              11,529.89           10,888.68"
+        },
+        "totalIncome": {
+          "current": "11975.28",
+          "prior": "11281.84",
+          "line": "Total income                                                                                 11,975.28           11,281.84"
+        },
+        "finance": {
+          "current": "78.24",
+          "prior": "38.60",
+          "line": "Finance costs                                                         39                  78.24               38.60"
+        },
+        "da": {
+          "current": "310.96",
+          "prior": "252.89",
+          "line": "Depreciation and amortisation expense                                    40                310.96              252.89"
+        },
+        "pbt": {
+          "current": "2218.68",
+          "prior": "2268.68",
+          "line": "Profit before tax                                                                               2,218.68             2,268.68"
+        }
+      }
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "source": "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf",
+      "sourceSha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+      "pdfPage": 411,
+      "rows": {
+        "revenue": {
+          "current": "12404.01",
+          "prior": "11529.89",
+          "line": "Revenue from operations                                                         34              12,404.01               11,529.89"
+        },
+        "totalIncome": {
+          "current": "12886.42",
+          "prior": "11975.28",
+          "line": "Total income                                                                                 12,886.42            11,975.28"
+        },
+        "finance": {
+          "current": "124.18",
+          "prior": "78.24",
+          "line": "Finance costs                                                                  39                 124.18                  78.24"
+        },
+        "da": {
+          "current": "399.21",
+          "prior": "310.96",
+          "line": "Depreciation and amortisation expense                                            40                 399.21                310.96"
+        },
+        "pbt": {
+          "current": "2358.74",
+          "prior": "2218.68",
+          "line": "Profit before tax                                                                                2,358.74             2,218.68"
+        }
+      }
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "source": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+      "sourceSha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+      "pdfPage": 346,
+      "rows": {
+        "revenue": {
+          "current": "12563.09",
+          "prior": "12404.01",
+          "line": "Revenue from operations                                                         34              12,563.09              12,404.01"
+        },
+        "totalIncome": {
+          "current": "13113.19",
+          "prior": "12886.42",
+          "line": "Total income                                                                                           13,113.19           12,886.42"
+        },
+        "finance": {
+          "current": "163.50",
+          "prior": "124.18",
+          "line": "Finance costs                                                                  39                 163.50                 124.18"
+        },
+        "da": {
+          "current": "445.60",
+          "prior": "399.21",
+          "line": "Depreciation and amortisation expense                                            40               445.60                 399.21"
+        },
+        "pbt": {
+          "current": "2257.89",
+          "prior": "2358.74",
+          "line": "Profit before tax                                                                                 2,257.89            2,358.74"
+        }
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "source": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+      "sourceSha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+      "pdfPage": 412,
+      "rows": {
+        "revenue": {
+          "current": "13192.57",
+          "prior": "12563.09",
+          "line": "Revenue from operations                                             34             13,192.57           12,563.09"
+        },
+        "totalIncome": {
+          "current": "13792.34",
+          "prior": "13113.19",
+          "line": "Total income                                                                             13,792.34           13,113.19"
+        },
+        "finance": {
+          "current": "145.40",
+          "prior": "163.50",
+          "line": "Finance costs                                                      39                145.40             163.50"
+        },
+        "da": {
+          "current": "468.93",
+          "prior": "445.60",
+          "line": "Depreciation and amortization expense                                  40                468.93             445.60"
+        },
+        "pbt": {
+          "current": "2420.43",
+          "prior": "2257.89",
+          "line": "Profit before tax                                                                            2,420.43            2,257.89"
+        }
+      }
+    }
+  ],
+  "independentRecordAuditComplete": false,
+  "agreementPercent": null,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Windows operator supplied extracted text and reported source hashes; original PDFs were not re-read here.",
+    "Reuses source pages previously used for FY26; no independent determination of filing eligibility, full record inputs, classification, estimates or NA.",
+    "The FY26 comparative checks FY25 line consistency but must not be used to establish FY25 information availability."
+  ]
+}

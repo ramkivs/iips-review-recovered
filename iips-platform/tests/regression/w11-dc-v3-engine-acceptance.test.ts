@@ -30,7 +30,7 @@ import { resolve } from 'node:path';
 import { digestOf, livePinManifest, livePinManifestArtifact, livePinManifestRevision, readPinManifestRevision } from '../../scripts/lib/w11dcEvidence';
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV12,
+  buildPinManifestCurrentV14,
   buildPinManifestRev5,
   buildScoreLadder,
   buildValidationEvidence,
@@ -55,16 +55,21 @@ const LADDER_PATH = `${ARTIFACT_DIR}/ratified-score-ladder-rev5.json`;
 const VALIDATION_PATH = `${ARTIFACT_DIR}/validation-evidence-rev5.json`;
 /* The LIVE generation the gate binds to. Kept beside the Revision 5 paths above so the migration from
  * "Revision 5 is live" to "Revision 5 is frozen, Revision 10 is live" is visible in one place. */
-const LIVE_PINS_PATH = 'docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json';
+const LIVE_PINS_PATH = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json';
 /* PA-W11-VER-02 (2026-12-04) re-ratified the live acceptance generation at Revision 6 on the hospitality
  * 3.1.0 basis. The Revision 5 artifacts above stay frozen with their digests of record and are never
  * rewritten: a supersession is a new artifact, not an overwrite. */
 const REV6_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10';
-/* PA-W11-DW-01 (2026-12-04) issues the live generation at Revision 7 after decommissioning
- * `CM-007-brand-loyalty`. Revision 6 stays frozen in `REV6_DIR` with its digests of record. */
+/* PA-W11-DW-01 (2026-12-04) issued Revision 7 after decommissioning `CM-007-brand-loyalty`.
+ * Revision 7 stays frozen in `REV7_DIR` with its digests of record. */
 const REV7_DIR = 'docs/integration/artifacts/w11-dw-2026-12-04';
-const LIVE_EVIDENCE_PATH = `${REV7_DIR}/v3-acceptance-evidence-rev7.json`;
-const LIVE_LADDER_PATH = `${REV7_DIR}/ratified-score-ladder-rev7.json`;
+const REV7_EVIDENCE_DIGEST = '67200263dd87598ac63b7ac61b1bc38447cd803e14908e1bfd4250fcdfeebaf7';
+const REV7_PINS_DIGEST = 'daf9528f1003e8f4c2d9467fd213c0157abcd9c5bc01814ab6213d09c9c2e2d7';
+/* PA-W11-VER-01 Rev 4 (2026-12-17) issues the live generation at Revision 8 (manifest Revision 13)
+ * to fix SM-15 (`calibrationFile: hospitality-calibration-3.1.0.json`) alongside SM-02/SM-01/SM-09. */
+const REV9_DIR = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17';
+const LIVE_EVIDENCE_PATH = `${REV9_DIR}/v3-acceptance-evidence-rev9.json`;
+const LIVE_LADDER_PATH = `${REV9_DIR}/ratified-score-ladder-rev9.json`;
 /** Digest of record for the frozen Revision 5 pin manifest (written by W11-DS, superseded by W11-ED). */
 const REV5_PINS_DIGEST = '48e70f91ddfb8f89fe987deaad04ebf276462e4e96201be0f7c646cf3f44aa9c';
 /** Digest of record for the frozen Revision 5 validation evidence (written by W11-DD). */
@@ -139,7 +144,7 @@ const fresh = buildAcceptanceEvidence();
  * reproduction nor the live manifest, and six assertions it fed could not hold. That name is now RETIRED.
  * Revision 5 has its own historical builder, `buildPinManifestRev5()`, whose membership is frozen; the
  * first test in the `W11-DS` block below asserts that it reproduces the ratified artifact exactly. */
-const freshPinsLive = buildPinManifestCurrentV12();     // the live generation the gate binds to
+const freshPinsLive = buildPinManifestCurrentV14();     // the live generation the gate binds to
 const freshLadder = buildScoreLadder();
 /** The frozen Revision 5 pin manifest, as ratified and written to disk by W11-DS. */
 const frozenPinsV5: {
@@ -349,10 +354,12 @@ describe('W11-DD — the healthcare engine is data-driven and behaviourally iden
      * The Revision 5 artifact stays FROZEN and is asserted by digest of record only — it is never
      * rebuilt, because this instrument legitimately moved when the acceptance basis moved. */
     assert.equal(frozenValidationV5.digest, REV5_VALIDATION_DIGEST, 'the Revision 5 validation evidence must not be rewritten');
-    /* PA-W11-DW-01 issues the live validation evidence at Revision 7; Revision 6 stays frozen on disk. */
-    const committedLive = JSON.parse(readFileSync(resolve(REPO, `${REV7_DIR}/validation-evidence-rev7.json`), 'utf8'));
+    /* PA-W11-VER-01 Rev 4 issues the live validation evidence at Revision 8; Revision 7 stays frozen on disk. */
+    assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV7_DIR}/v3-acceptance-evidence-rev7.json`), 'utf8')).digest, REV7_EVIDENCE_DIGEST, 'the Revision 7 acceptance evidence must not be rewritten');
+    assert.equal(JSON.parse(readFileSync(resolve(REPO, `${REV7_DIR}/v3-a13-pin-manifest-rev12.json`), 'utf8')).digest, REV7_PINS_DIGEST, 'the Revision 12 pin manifest must not be rewritten');
+    const committedLive = JSON.parse(readFileSync(resolve(REPO, `${REV9_DIR}/validation-evidence-rev9.json`), 'utf8'));
     const rebuilt = buildValidationEvidence(3);
-    assert.equal(committedLive.digest, rebuilt.digest, 'the Revision 7 validation evidence is stale');
+    assert.equal(committedLive.digest, rebuilt.digest, 'the Revision 8 validation evidence is stale');
     assert.equal(stableStringify(committedLive), stableStringify(rebuilt), 'the validation instrument must reproduce the live artifact byte for byte');
     assert.equal(rebuilt.manifest.revision, 5, 'the instrument records the Revision 5 membership it read from the frozen artifact');
     assert.equal(rebuilt.manifest.paths, 15, 'the instrument records the Revision 5 membership, not the live one');
@@ -435,6 +442,7 @@ describe('W11-DD — what the evidence refuses to bless', () => {
     const healthcare = flags.find((flag) => flag.calibration === 'declared')!;
     assert.match(healthcare.status, /CLOSED by W11-DD \/ HC-R3/);
     assert.equal(engine('sector.healthcare').calibrationFile, 'iips-platform/src/sector-engines/healthcare/healthcare-calibration-3.0.0.json');
+    assert.equal(engine('sector.hospitality').calibrationFile, 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json');
   });
 
   test('the technology Q9 gap is still a refusal that is correct', () => {
@@ -457,7 +465,7 @@ describe('W11-DS — the A13 manifest, Revision 5', () => {
     assert.equal(frozenPinsV5.entries.some((entry) => entry.path.endsWith('indexV3.ts')), false);
     /* The frozen artifact must still be reproducible from the live files it pins: those 15 files have
      * not changed, so a mismatch would mean a pinned file was edited after ratification. */
-    const livePinned = new Set((buildPinManifestCurrentV12().entries ?? []).map((entry) => entry.path));
+    const livePinned = new Set((buildPinManifestCurrentV14().entries ?? []).map((entry) => entry.path));
     const superseded: string[] = [];
     for (const entry of frozenPinsV5.entries) {
       if (entry.sha256 === sha256(entry.path)) continue;
@@ -759,11 +767,11 @@ describe('W11 — reissue guard: live bindings track the live revision', () => {
      * with a revision below the live one is neither. */
     const library = readFileSync(resolve(PLATFORM, 'scripts/lib/w11dcEvidence.ts'), 'utf8')
       .replace(/\/\*[\s\S]*?\*\//g, '');
-    for (const retired of ['buildPinManifest', 'buildPinManifestCurrentV6', 'buildPinManifestCurrentV7', 'buildPinManifestCurrentV8', 'buildPinManifestCurrentV9']) {
+    for (const retired of ['buildPinManifest', 'buildPinManifestCurrentV6', 'buildPinManifestCurrentV7', 'buildPinManifestCurrentV8', 'buildPinManifestCurrentV9', 'buildPinManifestCurrentV12', 'buildPinManifestCurrentV13']) {
       assert.equal(new RegExp(`\\b${retired}\\b\\s*[(<]`).test(library), false, `${retired} must stay retired`);
     }
     /* The live builder is the highest current generation, and the historical one is explicitly named. */
-    assert.match(library, /export function buildPinManifestCurrentV12\(\)/);
+    assert.match(library, /export function buildPinManifestCurrentV14\(\)/);
     assert.match(library, /export function buildPinManifestRev5\(\)/);
     /* No consumer may name a retired builder either — an import is how a deletion silently stops being one. */
     const consumers = ['scripts/w11-dd-check.ts', 'scripts/w11-dd-evidence.ts', 'scripts/lib/w11deGate.ts', 'scripts/w11-de-check.ts'];

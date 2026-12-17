@@ -1,0 +1,72 @@
+{
+  "schema": "consumer-hul-remaining-checks/1",
+  "status": "PARTIAL_CROSSCHECK_ONLY",
+  "gateCounted": false,
+  "fullyAuditedRecords": 0,
+  "pe": {
+    "sourceClose": "2349.35",
+    "asOf": "2025-05-30",
+    "isin": "INE030A01027",
+    "sourceShares": "2349591262",
+    "sharesSource": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf#page=398",
+    "ownerProfitINRCrore": "10649",
+    "ownerProfitSourceLaterComparative": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf#page=184",
+    "fy25Page371Lead": {
+      "source": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "pdfPage": 371,
+      "row": {
+        "row": 7,
+        "labels": [
+          "ownersProfit"
+        ],
+        "signals": [],
+        "cells": [
+          [
+            469.2,
+            "10,649"
+          ],
+          [
+            540.2,
+            "10,277"
+          ]
+        ]
+      }
+    },
+    "computedUnrounded": "51.83596799117006291670579397",
+    "candidate": 51.835968,
+    "arithmeticMatch": true,
+    "limitations": [
+      "Owner-profit current-period FY25 evidence is a prior text-scan lead; this pass did not independently read p371.",
+      "The actual FY26 comparative was released after the 2025 price date and cannot by itself establish time eligibility.",
+      "The FY25 annual report publication date and complete share-changing action coverage remain user-reported, not independently established."
+    ]
+  },
+  "priceContribution": {
+    "sourcePrintedSalesGrowthPct": 5,
+    "sourcePrintedVolumeGrowthPct": 4,
+    "sourceReportedRateCalculation": "20",
+    "candidate": 20,
+    "arithmeticMatch": true,
+    "source": "Financial Year 2025-26\n  Turnover of FY’26 at Rs. 63,763 crores grew 5% driven by 4% UVG. EBITDA margin at 23.6% was at the higher end of our guidance. PAT\n   (bei) and Reported PAT was at Rs. 10,324 crores and Rs. 10,652 crores respectively. The Board of Directors have proposed a final dividend\n   ",
+    "hypotheticalRoundingSensitivity": [
+      {
+        "hypotheticalGrowth": "4.8",
+        "hypotheticalVolume": "4.2",
+        "result": "12.5",
+        "band": "below 30"
+      },
+      {
+        "hypotheticalGrowth": "5.4",
+        "hypotheticalVolume": "3.6",
+        "result": "33.33333333333333333333333333",
+        "band": "30 or above"
+      }
+    ],
+    "limitations": [
+      "Both inputs were reported as whole percentages; their rounding method is not established.",
+      "Sensitivity scenarios are hypothetical, not observed or admissible inputs.",
+      "USG excludes acquisitions/disposals and UVG includes product-realisation mix; applicability and precision require explicit technical review."
+    ]
+  },
+  "independentRecordAuditPassed": false
+}

@@ -1171,7 +1171,8 @@ const A13_B4_INTEGRATION_UPDATES: readonly A13ModifiedPin[] = Object.freeze([
   {
     path: 'iips-platform/src/integration/EngineRegistry.ts',
     referenceBlob: 'd3202055a78791d7907f3950cbb423fc404990cf',
-    approvedBlob: '469576677a4a9ecf514f7f24ad6ee4dea9718734',
+    // PA-W11-VER-01 Rev 5 / Manifest Rev 14: hospitality (Rev 14 / VR v2 ref), consumer (ENTERED, Rev 14), healthcare (Rev 14) v3 metadata updated (was 8bdf67b712834f3c17c203546d68d3447ca8fff1).
+    approvedBlob: '756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0',
   },
   {
     path: 'iips-platform/src/integration/EngineApiAdapter.ts',
@@ -1284,7 +1285,8 @@ const A13_W11_A13_V3_MANIFEST_PINS: Readonly<Record<string, string>> = Object.fr
   // the 40/60/75/90 ladder and every cut are byte-identical in behaviour.
   // hospitality-calibration-3.0.0.json is deliberately NOT re-pinned: it is frozen history and was
   // not modified.
-  'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': 'f25a38b0ae04fad45f29e7cb4f3b6a4fa036fdac',
+  // PA-W11-VER-01 Rev 5 / Manifest Rev 14 (SM-14): IEEE-754 weightSum === 1 epsilon guard fixes HP-008 73.05 -> 73.0 tie-break; 0/12 change on real-issuer observations (was f25a38b0ae04fad45f29e7cb4f3b6a4fa036fdac).
+  'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts': '5557e6b7551bb77ac17e28e8b3dcc3c47b581b0f',
   'iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts': 'e1e725a306248cef1a51f7a2b60b063f881c0adc',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json': 'f7f2a5081da7790d6b300efa9bbdf43035312d74',
   'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json': '1f4fd36a230587f7403a68675af81e49dd55364d',

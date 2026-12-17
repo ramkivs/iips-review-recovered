@@ -12,13 +12,16 @@
  * Exit codes:
  *   0  every check passed;
  *   1  at least one check failed, and each failure is printed with what was expected and what was found;
- *   2  the dataset could not be read at all (absent, unreadable, integrity failure) or the arguments were unusable.
+ *   2  the dataset could not be read at all (absent, unreadable, integrity failure), the arguments were unusable,
+ *      or the configured protected-store boundary could not be established.
  *
  * WHAT THIS COMMAND DOES NOT DO. It writes nothing, creates nothing, renames nothing, deletes nothing, and
  * performs no network access. It opens no database — in particular it never opens the portfolio store, and it
- * refuses a `--dataset-dir` that names anything other than a dataset directory. It does not recover an
- * interrupted publication: recovery belongs to the authoritative writer, which runs it at the start of an
- * ingestion, and a marker found here is REPORTED, never resolved.
+ * refuses a `--dataset-dir` that names anything other than a dataset directory. Before reading, it requires a
+ * usable absolute `IIPS_G3_DATABASE_PATH` and refuses targets overlapping that configured store's containing
+ * directory. This is a lexical path check; no filesystem alias is probed. It does not recover an interrupted
+ * publication: recovery belongs to the authoritative writer, which runs it at the start of an ingestion, and a
+ * marker found here is REPORTED, never resolved.
  *
  * WHY IT EXISTS SEPARATELY FROM `iid-readiness`. The readiness diagnostic's `fundamentals-dataset` finding is
  * an existence check: a bare empty directory satisfies it. Stage 3 acceptance needs the stronger statement —
@@ -31,7 +34,7 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { basename, dirname, join, resolve, sep } from 'node:path';
+import { basename, dirname, join, resolve, sep, win32 } from 'node:path';
 
 import { DatasetIntegrityError, DatasetMissingError } from '../fundamentals/errors';
 import { sourceRightsOf, type DatasetInputProvenance, type DatasetManifest } from '../fundamentals/manifest';
@@ -41,6 +44,7 @@ import { computeInputDigest } from '../ingestion/multiInput';
 import { COVERAGE_FILE_NAME, MANIFEST_FILE_NAME, previousPathOf, readDataset, stagingPathOf } from '../ingestion/writer';
 import type { InvestmentCoverageReport } from '../coverage/investmentCoverage';
 import { FUNDAMENTALS_BOUNDARY } from '../port/fundamentalsReadPort';
+import { datasetTargetGuard, isPathUsableOnCurrentHost } from './dataset-target-guard';
 import type { DatasetContent } from '../fundamentals/types';
 
 export const VERIFY_SCHEMA_VERSION = 1;
@@ -149,7 +153,22 @@ function resolveTargets(args: Args): { dataRoot: string; datasetDir: string } {
   const root = args.dataRoot ?? process.env.IIPS_DATA_DIR ?? resolve(process.cwd(), '.iips-data');
   const resolvedRoot = resolve(root);
   if (args.datasetDir !== null) return { dataRoot: resolvedRoot, datasetDir: resolve(args.datasetDir) };
-  return { dataRoot: resolvedRoot, datasetDir: resolve(resolvedRoot, 'investment', 'dataset') };
+  return {
+    dataRoot: resolvedRoot,
+    datasetDir: resolve(resolvedRoot, FUNDAMENTALS_BOUNDARY.defaultSubdir, FUNDAMENTALS_BOUNDARY.datasetSubdir),
+  };
+}
+
+/** Preserve a Windows root when tests or diagnostics supply it on a non-Windows host. */
+function guardTargetPath(args: Args): string {
+  if (args.datasetDir !== null) return args.datasetDir;
+  const root = args.dataRoot ?? process.env.IIPS_DATA_DIR ?? resolve(process.cwd(), '.iips-data');
+  const isWindowsAbsolute = /^[A-Za-z]:[\\/]/.test(root)
+    || /^\\\\[^\\]+\\[^\\]+/.test(root)
+    || /^\/\/[^/]+\/[^/]+/.test(root);
+  return isWindowsAbsolute
+    ? win32.join(root, FUNDAMENTALS_BOUNDARY.defaultSubdir, FUNDAMENTALS_BOUNDARY.datasetSubdir)
+    : join(root, FUNDAMENTALS_BOUNDARY.defaultSubdir, FUNDAMENTALS_BOUNDARY.datasetSubdir);
 }
 
 /**
@@ -197,51 +216,6 @@ function snapshotDiff(before: Record<string, string>, after: Record<string, stri
     if (before[key] === undefined) moved.push(`created ${key}`);
   }
   return moved;
-}
-
-/**
- * Refuse a target that cannot be the dataset directory of the fundamentals boundary.
- *
- * The rule is STRUCTURAL and derived from the product's own `FUNDAMENTALS_BOUNDARY` constants: the dataset
- * lives at `<dataRoot>/<defaultSubdir>/<datasetSubdir>`, so a target must be a DIRECTORY whose last two path
- * segments are exactly those two names. One structural rule refuses everything this guard exists to refuse,
- * with no blacklist of names or extensions:
- *
- *   - any FILE at the path — which is how the owner-managed portfolio store presents itself — is refused by
- *     the directory test, whatever its extension;
- *   - a similarly named directory (`dataset-old`, `dataset-backup`) is refused by the segment test;
- *   - a path inside the portfolio store domain is refused because its parent segment is not `investment`, and
- *     is refused again explicitly by the domain test below.
- *
- * A blacklist of extensions would be both weaker and out of bounds here: the IID module boundary forbids this
- * tree from even naming a persistence technology. Refusing by structure needs no such vocabulary.
- */
-function targetGuard(datasetDir: string): string | null {
-  if (existsSync(datasetDir) && !statSync(datasetDir).isDirectory()) {
-    return `refusing to open a file as a dataset directory: ${datasetDir}`;
-  }
-  /*
-   * Split on BOTH separators, not on `sep`. `ingest.ts` normalises `sep` to `/` so that one bundle's input
-   * digest is identical on Windows and on Linux; the same reasoning applies to this guard. Splitting on `sep`
-   * alone would make a Windows path a single opaque segment on Linux, so the guard would refuse the real host
-   * path `C:\iips-data\investment\dataset` with a misleading reason — and would do so only on the platform
-   * where nobody runs it. Normalising here makes the refusal identical on both.
-   */
-  const segments = datasetDir.split(/[\\/]/).filter((segment) => segment.length > 0);
-  const leaf = (segments[segments.length - 1] ?? '').toLowerCase();
-  const parent = (segments[segments.length - 2] ?? '').toLowerCase();
-  if (leaf !== FUNDAMENTALS_BOUNDARY.datasetSubdir.toLowerCase()) {
-    return `refusing a target that is not a dataset directory: ${datasetDir}`;
-  }
-  if (parent !== FUNDAMENTALS_BOUNDARY.defaultSubdir.toLowerCase()) {
-    return `refusing a target outside the fundamentals boundary: expected `
-      + `<dataRoot>/${FUNDAMENTALS_BOUNDARY.defaultSubdir}/${FUNDAMENTALS_BOUNDARY.datasetSubdir}, found ${datasetDir}`;
-  }
-  const normalised = datasetDir.split(/[\\/]/).join('/').toLowerCase();
-  if (normalised.includes('/iips/') || normalised.endsWith('/iips')) {
-    return `refusing a target inside the portfolio store domain: ${datasetDir}`;
-  }
-  return null;
 }
 
 function annualCount(content: DatasetContent): number {
@@ -414,12 +388,17 @@ function coverageChecks(
 
 export function run(argv: readonly string[]): number {
   const args = parseVerifyArgs(argv);
-  const targets = resolveTargets(args);
-  const guard = targetGuard(targets.datasetDir);
+  const guardPath = guardTargetPath(args);
+  const guard = datasetTargetGuard(guardPath);
   if (guard !== null) {
     process.stderr.write(`${guard}\n${USAGE}\n`);
     return 2;
   }
+  if (!isPathUsableOnCurrentHost(guardPath)) {
+    process.stderr.write(`refusing a target path that is not usable by this host file system: ${guardPath}\n${USAGE}\n`);
+    return 2;
+  }
+  const targets = resolveTargets(args);
 
   const checks: VerifyCheck[] = [];
   const before = snapshot(dirname(targets.datasetDir), 3);

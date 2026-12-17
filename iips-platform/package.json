@@ -8,12 +8,18 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/**/*.test.ts tests/regression/*.test.ts",
+    "test:unit": "tsx --test \"src/**/*.test.ts\"",
+    "test:integration": "tsx --test tests/integration/*.test.ts",
+    "test:regression": "tsx --test tests/regression/*.test.ts",
     "test:iid": "tsx --test tests/investment/*.test.ts",
     "lint:rosters": "tsx scripts/lint-roster-sectors.ts"
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
-    "typescript": "^5.4.0",
-    "tsx": "^4.7.0"
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1"
   }
 }

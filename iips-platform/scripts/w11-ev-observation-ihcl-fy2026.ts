@@ -29,7 +29,7 @@
  * for an owned-hotel model, it is simply not disclosed. `demandQualityMix` is `MISSING` /
  * `DERIVATION_NOT_SUPPORTED` (the registered-gap field, PA-W11-VER-02).
  *
- * Run from `iips-platform/`:  npx tsx scripts/w11-ev-observation-ihcl-fy2025.ts
+ * Run from `iips-platform/`:  npx tsx scripts/w11-ev-observation-ihcl-fy2026.ts
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

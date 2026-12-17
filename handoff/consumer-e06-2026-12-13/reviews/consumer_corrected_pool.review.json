@@ -1,0 +1,348 @@
+{
+  "schema": "consumer-corrected-pool/1",
+  "boundary": "LOCAL_REPLAY_ONLY",
+  "gateCounted": false,
+  "sourceInterpretationAudited": false,
+  "records": 14,
+  "supplements": 4,
+  "issuers": [
+    "HINDUSTAN_UNILEVER",
+    "DABUR",
+    "ASIAN_PAINTS",
+    "NESTLE_INDIA",
+    "BRITANNIA",
+    "MARICO",
+    "AVENUE_SUPERMARTS",
+    "JUBILANT_FOODWORKS"
+  ],
+  "years": [
+    "FY2024-25",
+    "FY2025-26"
+  ],
+  "provisionalSegments": [
+    "staples",
+    "discretionary",
+    "retailer",
+    "restaurant"
+  ],
+  "provisionalModels": [
+    "multi-brand",
+    "branded",
+    "retailer",
+    "restaurant"
+  ],
+  "counts": {
+    "ebitdaMargin": 14,
+    "revenueGrowth": 10,
+    "debtEbitda": 2,
+    "roic": 2,
+    "priceContribution": 1,
+    "marginResilience": 9,
+    "peRatio": 1
+  },
+  "values": 39,
+  "observations": [
+    {
+      "issuer": "HINDUSTAN_UNILEVER",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "base": "8bca9d80cfa1f31ad4a8ff6f31e440149f061cca3191b07c348e921181e7965e",
+      "supplement": "602cef40185ab791b0d855727ccc16106e39240b55babb07efc36ebe05fc217b",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 25.60954357503842,
+        "revenueGrowth": 1.9791262763344974,
+        "marginResilience": 0.974985009540835,
+        "peRatio": 51.835968
+      },
+      "composite": 76.7
+    },
+    {
+      "issuer": "HINDUSTAN_UNILEVER",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "base": "589f04ed33cc8b094c5e7c5a8a7cf591040f0fd409cefa02012f8e7d0be0a851",
+      "supplement": "ca91774c185be499ce5d4eccf823f1f570babf63cf2b70ce2d8509da82760fe1",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 24.128249674256995,
+        "priceContribution": 20
+      },
+      "composite": 52.7
+    },
+    {
+      "issuer": "DABUR",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "base": "cd91b25c0fd09633c31da37b6be8e566153f12d51e06406b396bf628384678de",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 22.820739165284973,
+        "revenueGrowth": 1.282488485578459,
+        "marginResilience": 0.9887804305125364
+      },
+      "composite": 75
+    },
+    {
+      "issuer": "DABUR",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "base": "ce3f641b3517638c3f6c73572b5249e9222357fd32d4116a6feda1bd39c0054c",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 23.00355427335235,
+        "revenueGrowth": 5.010550748263354,
+        "marginResilience": 0.9900673992697092
+      },
+      "composite": 82.5
+    },
+    {
+      "issuer": "ASIAN_PAINTS",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "base": "548bfabcd56d27faa5fd6e4c57bf8e0660e14c69d77ce9809ddd260da89bf4d1",
+      "supplement": null,
+      "segment": "discretionary",
+      "businessModel": "branded",
+      "metrics": {
+        "ebitdaMargin": 18.74742299359221,
+        "revenueGrowth": -4.4770308155605125,
+        "marginResilience": 0.8938169949911738
+      },
+      "composite": 67.3
+    },
+    {
+      "issuer": "ASIAN_PAINTS",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "base": "4b6c0fc12fa16d6f652a024fcaa16c87c14599d277406108d323a540f97020a9",
+      "supplement": null,
+      "segment": "discretionary",
+      "businessModel": "branded",
+      "metrics": {
+        "ebitdaMargin": 20.873977125378754,
+        "revenueGrowth": 4.948796099289732,
+        "marginResilience": 0.9081698258017046
+      },
+      "composite": 75
+    },
+    {
+      "issuer": "NESTLE_INDIA",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "base": "0a6fdb27e4061e0e41902eb8c37b3492bcaa8020080e250e1ed64fb1d82cc68a",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 24.71116092024576
+      },
+      "composite": 75
+    },
+    {
+      "issuer": "NESTLE_INDIA",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "base": "78c9f1ca7fd59d0226eeec9ded87e75fa3e9f9426009d88873e0279e7aee9bff",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 23.41508814663177,
+        "revenueGrowth": 14.617880995329058
+      },
+      "composite": 81.4
+    },
+    {
+      "issuer": "BRITANNIA",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "base": "9f73c8117a9ec74af85c74ee3948ed27b87b21bdd93fa305c73d9dc7568a4560",
+      "supplement": "b2b9aa3fe662ac931018c8581ac7ea02a253db343e4323d1f8c3ab515ce83e56",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 18.830586529206638,
+        "revenueGrowth": 6.997323079656992,
+        "marginResilience": 0.9548524445757107,
+        "debtEbitda": 0.36893074575799634,
+        "roic": 41.5128257350312
+      },
+      "composite": 84.9
+    },
+    {
+      "issuer": "BRITANNIA",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "base": "c4b7caac32a432248aeaf38933d832888f9ff6fc7b6ceaaa22959731ff5110ca",
+      "supplement": "9700615ffe549dcdf97a7b1e274c04fa4736abec7072c1b579ffd08ae51a2eec",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 19.519893648516913,
+        "revenueGrowth": 6.737681738559553,
+        "marginResilience": 0.9592931548312221,
+        "debtEbitda": 0.3692197401541313,
+        "roic": 41.67611068627672
+      },
+      "composite": 84.9
+    },
+    {
+      "issuer": "MARICO",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "base": "581e6e4fdd2d03b9bb241a4df3f89bb79df40cbf0b38ee0116775664c9684b41",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 21.669282614717016,
+        "revenueGrowth": 12.203460064228743,
+        "marginResilience": 0.9523071582423218
+      },
+      "composite": 85.7
+    },
+    {
+      "issuer": "MARICO",
+      "fiscalYear": "FY2025-26",
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "base": "9016c1175ce7fc95f75a9c2a987b0d7e8dd395f775011294914361a53b63fcca",
+      "supplement": null,
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "metrics": {
+        "ebitdaMargin": 18.60260083755786,
+        "revenueGrowth": 25.667066752839073,
+        "marginResilience": 0.9278663827674241
+      },
+      "composite": 85.7
+    },
+    {
+      "issuer": "AVENUE_SUPERMARTS",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "base": "a53aba9b7313ca2d81a129b2df499a742896f0f392784326a95816a092513692",
+      "supplement": null,
+      "segment": "retailer",
+      "businessModel": "retailer",
+      "metrics": {
+        "ebitdaMargin": 7.76919053102317
+      },
+      "composite": 40
+    },
+    {
+      "issuer": "JUBILANT_FOODWORKS",
+      "fiscalYear": "FY2024-25",
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "base": "73e293bfd6e9d0ccd931f02b725c1e4468bb0eb98c1537b2d88abd7bbe76979e",
+      "supplement": null,
+      "segment": "restaurant",
+      "businessModel": "restaurant",
+      "metrics": {
+        "ebitdaMargin": 20.125265822013663
+      },
+      "composite": 75
+    }
+  ],
+  "pins": {
+    "pool": "c2a1fc34774b773538629e3e5f9734fa7bb4f019f3c811f55e3ea565f9774e40",
+    "bridge": "5e36c280906f6d511adb080c97455cb9325671ee63646071fa86d7fec9f39184",
+    "sample": "ff1eb2077256d004bb8984e8e93e772307b27a1b9294dd5f22328fe74c532f89"
+  },
+  "sourcePins": {
+    "docs/HINDUSTAN_UNILEVER/FY2022-23/ANNUAL_REPORT/dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+    "docs/HINDUSTAN_UNILEVER/FY2023-24/ANNUAL_REPORT/02d8d87d-90ce-4191-8b3f-4167267aee8a.pdf": "ffb3d9f6bde2d6fa5882011ad4d394f1d6ddbdfcd3d6080617d652a90fa10595",
+    "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+    "csv/BhavCopy_BSE_CM_0_0_0_20250530_F_0000.CSV": "137805182c93cab13501b12fe27156daa733744c794c2179eb1cefa4684b9f99",
+    "csv/nse_actions.csv": "0f2ff46d3697d4cd2f3e3dc4607d2b7ec0635e85d8506c7ec5315764e5f9bf69",
+    "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+    "docs/HINDUSTAN_UNILEVER/FY2025-26/INVESTOR_PRESENTATION/hul-mq-26-and-fy-26-results-presentation.pdf": "1aaa879c7c41d3da690f1010c5f7e650cadadaf4d4ea0332cc5dd381442590c0",
+    "docs/HINDUSTAN_UNILEVER/FY2025-26/RESULTS_RELEASE/HINDUNILVR_30042026102743_OutcomeofBoardMeeting30042026signed.pdf": "6dfddecd098fad0cdc5f992c255141601deb5db2b7a5a6053641fbb150e9decd",
+    "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+    "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+    "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+    "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+    "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+    "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+    "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+    "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+    "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestlé-India-AR-2024-25.pdf": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+    "docs/NESTLE_INDIA/FY2025-26/ANNUAL_REPORT/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+    "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+    "docs/BRITANNIA/FY2022-23/RESULTS_RELEASE/b5ffaa45-8800-4261-9d4d-d09c55154283.pdf": "50e6e16cd6d649a216af90a5e52f3a9fd5f532fa04a08b97fe04abdbca382db3",
+    "docs/BRITANNIA/FY2023-24/ANNUAL_REPORT/BRITANNIA_Annual_Report_2023_24_18_07_2024_Final_01_High_1_8d1bc38e58.pdf": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+    "docs/BRITANNIA/FY2023-24/RESULTS_RELEASE/Outcome_Signed_03052024202342.pdf": "d6da274f3b52cd51766055b86bd0fd069112f36ea273b866df846f08865839fe",
+    "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+    "docs/BRITANNIA/FY2024-25/RESULTS_RELEASE/Intimation_of_Final_Dividend_pdf_43b8412ff2.pdf": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+    "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+    "docs/BRITANNIA/FY2025-26/RESULTS_RELEASE/BRITANNIA1_07052026204613_Outcome.pdf": "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb",
+    "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+    "corrections/MARICO/FY2023-24/ANNUAL_REPORT/Marico_Annual_Report_FY24.pdf": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+    "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+    "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+    "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+    "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e"
+  },
+  "numericSample": {
+    "method": "Replay of fixed FY25 sample traces, not a fresh PDF audit",
+    "checks": [
+      {
+        "recordId": "sector.consumer:DABUR:2025-03-31",
+        "originalStatus": "MATCH",
+        "metrics": {
+          "ebitdaMargin": 22.820739165284973,
+          "revenueGrowth": 1.282488485578459,
+          "marginResilience": 0.9887804305125364
+        },
+        "status": "MATCH"
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "originalStatus": "REVIEW_REQUIRED",
+        "metrics": {
+          "ebitdaMargin": 18.74742299359221,
+          "revenueGrowth": -4.4770308155605125,
+          "marginResilience": 0.8938169949911738
+        },
+        "status": "MATCH"
+      },
+      {
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "originalStatus": "MATCH",
+        "metrics": {
+          "ebitdaMargin": 7.76919053102317
+        },
+        "status": "MATCH"
+      },
+      {
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+        "originalStatus": "MATCH",
+        "metrics": {
+          "ebitdaMargin": 20.12526582201366
+        },
+        "status": "MATCH"
+      }
+    ]
+  },
+  "revisions": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "supersedes": "c4282687f0927fa31b78329bf6bfb4335790d9f1f310a572205abbfd602d8c56",
+      "digest": "548bfabcd56d27faa5fd6e4c57bf8e0660e14c69d77ce9809ddd260da89bf4d1",
+      "resilienceYears": 3
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "supersedes": "c01fc02f86bba8fa84ff8e36bb0f5290ef098d4b0b979ad3b877dbac9fe9eca2",
+      "digest": "4b6c0fc12fa16d6f652a024fcaa16c87c14599d277406108d323a540f97020a9",
+      "resilienceYears": 4
+    }
+  ],
+  "sourceHashesVerified": 32
+}

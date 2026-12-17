@@ -1,0 +1,46 @@
+{
+  "schema": "consumer-hul-valuation-action-review/1",
+  "status": "COVERAGE_NOT_INDEPENDENTLY_ESTABLISHED",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+  "csvPin": "0f2ff46d3697d4cd2f3e3dc4607d2b7ec0635e85d8506c7ec5315764e5f9bf69",
+  "screenRows": 339,
+  "earliestRowExDate": "2025-03-04",
+  "latestRowExDate": "2025-06-30",
+  "screenUniverseCompleteness": "UNKNOWN",
+  "issuerRows": [
+    {
+      "exDate": "2025-06-23",
+      "purpose": "Dividend - Rs 24 Per Share",
+      "series": "EQ"
+    }
+  ],
+  "screenMatchesInWindow": 0,
+  "window": {
+    "after": "2025-03-31",
+    "through": "2025-05-30"
+  },
+  "screenInterpretation": "Only a screen of ex-dated rows; no issuer-and-security effective-action completeness evidence. June dividend is outside the valuation window.",
+  "filingShareReconciliation": "FY25 report says no change during FY24 and FY25; this ends at 2025-03-31 and does not cover the subsequent price window.",
+  "issuerResultEvidence": "24 April exchange-addressed letter with consolidated results and owners profit; exchange receipt/public availability time not independently established.",
+  "pe": {
+    "close": "2349.35",
+    "closingShares": "2349591262",
+    "ownerProfitINRCrore": "10649",
+    "unrounded": "51.83596799117006291670579397",
+    "candidate": 51.835968,
+    "v09ThresholdSensitivity": {
+      "threshold": 32,
+      "hypotheticalBreakEvenShares": "1450477791.729627343733373061",
+      "hypotheticalShareReductionPct": "38.26680345691431398703537309",
+      "assumptions": "price and earnings held fixed; scenario does not establish action history or actual shares"
+    }
+  },
+  "independentRecordAuditPassed": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "CSV date range does not establish query universe, completeness or effective-date/allotment coverage.",
+    "Share-change sensitivity is purely mathematical; it cannot substitute for action verification.",
+    "The original PDF bytes were operator-verified, not re-read in Arena."
+  ]
+}

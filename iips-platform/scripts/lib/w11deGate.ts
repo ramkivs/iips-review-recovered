@@ -31,7 +31,7 @@ import { CERTIFIED_ENGINES, CERTIFIED_ENGINES_V3, getEngineEntryByVersion } from
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV12,
+  buildPinManifestCurrentV14,
   buildScoreLadder,
   livePinManifestArtifact,
   SCORE_INSTRUMENT,
@@ -50,18 +50,22 @@ const ARTIFACTS_W11DD = 'docs/integration/artifacts/w11-dd-2026-12-04';
 /* PA-W11-VER-02 (2026-12-04) re-ratified the acceptance evidence on the hospitality 3.1.0 basis at
  * Revision 6, in its own directory. Revision 5 (`w11-ds-2026-12-08/`) remains frozen on disk and is
  * never rewritten: a supersession is a new artifact, not an overwrite. */
-const ARTIFACTS_W11DS = 'docs/integration/artifacts/w11-ds-2026-12-08';
-/* PA-W11-DW-01: the live basis moved 6 -> 7. Revision 6 stays frozen on disk and is asserted by
- * digest, never repointed. */
-const ARTIFACTS_W11DW = 'docs/integration/artifacts/w11-dw-2026-12-04';
+/* PA-W11-DW-01 moved the live basis 6 -> 7 (`w11-dw-2026-12-04/`). Revision 7 stays frozen on disk
+ * and is asserted by digest, never repointed. */
+/* PA-W11-VER-01 Rev 4 (2026-12-17): the live basis moved 7 -> 8 (manifest Revision 12 -> 13) to
+ * resolve SM-15 (`calibrationFile: hospitality-calibration-3.1.0.json`) alongside SM-02/SM-01/SM-09. */
+export const ARTIFACTS_W11DE_REV4 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17';
+export const ARTIFACTS_W11DE_REV5 = 'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17';
 const ARTIFACTS_W11DE = 'docs/integration/artifacts/w11-de-2026-12-04';
 
 export const REVISION_1_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`;
+export const REVISION_3_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev3-5d151a22.json`;
+export const REVISION_4_GATE_ARTIFACT = `${ARTIFACTS_W11DE}/verification-gate-rev4-cc895e26.json`;
 
 /**
  * The archived Revision 1 specification, read from bytes. A hand-entered digest is a claim; reading the
  * archived artifact makes the supersession chain checkable. Revision 1 is immutable history and is never
- * rewritten — Revision 3 supersedes it, it does not replace it.
+ * rewritten — it remains the parent of record for the Revision 2 hospitality `HM-008` waiver.
  */
 export function archivedRevision1Gate(): { readonly revision: number; readonly digest: string } {
   const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_1_GATE_ARTIFACT), 'utf8')) as {
@@ -74,14 +78,46 @@ export function archivedRevision1Gate(): { readonly revision: number; readonly d
   return { revision: 1, digest: archived.digest };
 }
 
+/**
+ * The archived Revision 3 specification (`PA-W11-DW-01`), read from bytes. Revision 4 supersedes
+ * Revision 3 directly; Revision 3 remains immutable history and is never rewritten.
+ */
+export function archivedRevision3Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_3_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 3 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_3_GATE_ARTIFACT} is not a Revision 3 gate artifact`);
+  }
+  return { revision: 3, digest: archived.digest };
+}
+
+/**
+ * The archived Revision 4 specification (`PA-W11-VER-01` Rev 4, Class B), read from bytes.
+ * Revision 5 supersedes Revision 4 directly; Revision 4 remains immutable history and is never rewritten.
+ */
+export function archivedRevision4Gate(): { readonly revision: number; readonly digest: string } {
+  const archived = JSON.parse(readFileSync(resolve(REPO, REVISION_4_GATE_ARTIFACT), 'utf8')) as {
+    revision?: unknown;
+    digest?: unknown;
+  };
+  if (archived.revision !== 4 || typeof archived.digest !== 'string') {
+    throw new Error(`${REVISION_4_GATE_ARTIFACT} is not a Revision 4 gate artifact`);
+  }
+  return { revision: 4, digest: archived.digest };
+}
+
 export const GATE_ID = 'PA-W11-VER-01';
-/* PA-W11-DW-01 (2026-12-04): the gate moves to Revision 3. The revision policy below requires a new
- * revision whenever an entry/exit criterion, role, floor or residual treatment changes; this change
- * moves a floor (Consumer band families 8 -> 7) and a residual treatment (CM-R3), so a new revision is
- * mandatory rather than optional. Revision 1 is archived byte-for-byte at
- * `verification-gate-rev1-1c4d3be5.json`; Revision 2 is not a gate but the hospitality `HM-008` waiver,
- * which this revision carries forward unchanged and byte-identical. */
-export const GATE_REVISION = 3;
+/* PA-W11-VER-01 Rev 4 (2026-12-17): the gate moves to Revision 4 (superseding archived Revision 3,
+ * `verification-gate-rev3-5d151a22.json`). The revision policy requires a new revision whenever any
+ * entry/exit criterion or residual treatment changes: this strictly Class B pass reconciles `E-01`–
+ * `E-03` evidence pointers (Rev 8 / Manifest Rev 13), `V-05` (`SM-01`, `PA-W11-DK-01` D-2 non-certified
+ * registry entries), and `HM-R2` / `V-11` (`SM-09`, `PA-W11-VER-02` Option C retirement & `W11-DM`
+ * numeric-bound rule). `V-08`–`V-10` and `V-12` (`RD-01`–`RD-05`) are NOT amended or waived.
+ * Revision 2 is the hospitality `HM-008` waiver, still parented to archived Revision 1 (`1c4d3be5…`)
+ * and carried forward unchanged and byte-identical. */
+export const GATE_REVISION = 5;
 
 /**
  * Fields excluded from the specification digest because they are the gate's verdict on the live state of
@@ -210,7 +246,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'Acceptance evidence reproduces and is clean',
     requirement:
       'The committed acceptance evidence rebuilds to its published digest from the candidate and reports 33 criteria with 0 OPEN and 0 FAIL. Basis: Revision 3 generation (W11-DL); the Revision 2 generation remains frozen as history.',
-    evidenceRequired: `${ARTIFACTS_W11DS}/v3-acceptance-evidence-rev5.json plus a rebuild log.`,
+    evidenceRequired: `${ARTIFACTS_W11DE_REV5}/v3-acceptance-evidence-rev9.json plus a rebuild log.`,
   },
   {
     id: 'E-02',
@@ -218,7 +254,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'A13 manifest reproduces and the pins hold',
     requirement:
       'The pin manifest rebuilds to its digest, carries 9 entries with 0 barrels, and every entry\'s content hash and blob still match the working tree, the git index and the A13 guard. Basis: Revision 3 (PA-W11-A13-V3-MANIFEST Rev 3).',
-    evidenceRequired: `${ARTIFACTS_W11DW}/v3-a13-pin-manifest-rev12.json plus the guard run.`,
+    evidenceRequired: `${ARTIFACTS_W11DE_REV5}/v3-a13-pin-manifest-rev14.json plus the guard run.`,
   },
   {
     id: 'E-03',
@@ -226,7 +262,7 @@ export const ENTRY_CRITERIA: readonly EntryCriterion[] = [
     title: 'The engine\'s scores are ratified under one instrument',
     requirement:
       `The engine's calibration records ${SCORE_INSTRUMENT} with the recorded ratifier and date, and its ratified ladder is exactly the set the engine can emit.`,
-    evidenceRequired: `${ARTIFACTS_W11DS}/ratified-score-ladder-rev5.json, per-engine section.`,
+    evidenceRequired: `${ARTIFACTS_W11DE_REV5}/ratified-score-ladder-rev9.json, per-engine section.`,
   },
   {
     id: 'E-04',
@@ -329,7 +365,7 @@ export const EXIT_CRITERIA: readonly ExitCriterion[] = [
     procedure:
       'Read the engine\'s calibration and registry state on the frozen candidate and confirm the non-certifying posture still holds.',
     passCondition:
-      '`PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `certified: false`, no `EngineRegistryEntryV3` and no `CERTIFIED_ENGINES_V3` entry.',
+      '`PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `certified: false`, `routingEligible: false`; any `EngineRegistryEntryV3` in `CERTIFIED_ENGINES_V3` authorised under `PA-W11-DK-01` D-2 remains `PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `routingEligible: false`, on `PA-W11-VER-01`, with `calibrationProfile`/`calibrationVersion` matching the engine\'s active calibration (zero `CERTIFIED` entries).',
     evidenceRequired: 'Calibration excerpt, registry excerpt, and the checker output for that engine.',
     covers: ['AC-08'],
   },
@@ -364,7 +400,7 @@ export const EXIT_CRITERIA: readonly ExitCriterion[] = [
     procedure:
       'Independently audit the observation set: issuer identities, periods, source documents with hashes, mapper version, engine version — and re-derive at least 20 % of the inputs from the archived documents.',
     passCondition:
-      'Issuer floor met, fiscal-year span met, every band family exercised on both sides of at least one threshold, 100 % of re-derived inputs agree, and zero estimated or synthetic observations.',
+      'Issuer floor met, fiscal-year span met, every unwaived band family exercised on both sides of at least one threshold (for sector.hospitality, the PA-W11-VER-01 Revision 2 waiver excluding HM-008 gopMargin — which is universally undisclosed in Indian hotel filings — applies equally here; HM-010 feeMix and all other band families remain strictly unwaived, and any other band-family waiver requires an explicit PA instrument), 100 % of re-derived inputs agree, and zero estimated or synthetic observations.',
     evidenceRequired: 'Audit sheet, document hash list, and the re-derivation sample.',
     covers: [],
   },
@@ -383,18 +419,19 @@ export const EXIT_CRITERIA: readonly ExitCriterion[] = [
     procedure:
       'For every residual requirement the engine carries, verify that its disposition matches what the code does, and recompute the maximum score effect the limitation can cause.',
     passCondition:
-      'Each disposition is either "closed" and demonstrably so, or "bounded" with a recomputed maximum effect that matches the Gate Owner\'s written acceptance.',
-    evidenceRequired: 'Disposition table, recomputed bounds, and the Gate Owner\'s countersignature.',
+      'Each disposition is either "closed" and demonstrably so (including structural-zero closure of a retired or decommissioned metric, provably out of the scored path), or "bounded" with a recomputed, reproducible maximum effect (W11-DM retired the separate Gate Owner countersignature requirement in favour of a reproducible numeric bound).',
+    evidenceRequired: 'Disposition table, recomputed bounds, and reproduction commands or transcripts (plus the PA closure or bounded-limitation authority reference).',
     covers: ['AC-05', 'AC-10'],
   },
   {
     id: 'V-12',
     title: 'No score inflation against v1.0.0',
     procedure:
-      'Score the observation set through the v1.0.0 engine and the v3.0.0 engine, holding the inputs constant.',
+      'Score the observation set through the v1.0.0 engine and the active v3 engine, holding the inputs constant. Where the legacy v1.0.0 engine refuses an observation by throwing on a missing or retired input (such as hospitality v3.1.0 retired demandQualityMix or absent gopMargin, or consumer v3.0.0 absent optional metrics / retired brandLoyalty), evaluate every populated, non-retired metric cell through its paired v1.0.0 vs active v3 band scorer on the identical input and record both the full-engine throws and the exact rational round-half-to-even composite check.',
     passCondition:
-      'The ratified ladder is identical to the v1.0.0 value set, and no observation scores higher under v3.0.0 than under v1.0.0.',
-    evidenceRequired: 'Paired scoring table with the delta column.',
+      'The ratified ladder is identical to the v1.0.0 value set on every retained family (subject only to explicitly ratified PA changes), and no observation scores higher under active v3 than under v1.0.0 — or, where v1.0.0 throws on missing or retired inputs, zero populated non-retired metric cells emit a higher band score under active v3 than under v1.0.0 (and every v1.0.0 throw is documented with its exact error and paired cell-level delta).',
+    evidenceRequired:
+      'Paired scoring table with the delta column; when v1.0.0 throws on missing or retired inputs, the full throw list plus the populated-cell paired band-score table and delta column.',
     covers: ['AC-05'],
   },
   {
@@ -569,12 +606,12 @@ export const RESIDUAL_TREATMENTS: readonly ResidualTreatment[] = [
   {
     id: 'HM-R2',
     engineId: 'sector.hospitality',
-    subject: '`demandQualityMix` — no governed source (RED)',
+    subject: '`demandQualityMix` — no governed source (RED); retired from `v3.1.0` (`PA-W11-VER-02` Option C)',
     kind: 'UNGOVERNED_INPUT',
     verificationTreatment:
-      'Verify both legal paths on real data: a caller that supplies the input, and a caller that does not (pillar NA, weights renormalised). Recompute the maximum movement the metric can cause.',
+      'Verify the metric never enters the scored path in v3.1.0 (`demandRevpar` is re-based to `RevPAR` at weight 1.0) and that varying `demandQualityMix` across the legal input range produces max delta 0. The former BOUNDED path (supplied vs absent proven on real data) is superseded: the metric is retired, so there is no lawful supplied path left to prove.',
     acceptableDisposition:
-      'CLOSED (governed source admitted) or BOUNDED (input optional, NA path proven on real data, bound computed, Gate Owner accepts).',
+      'CLOSED (retired from `v3.1.0` under `PA-W11-VER-02` Option C; closure ratified 2026-12-16 at structural zero, superseding `PA-W11-DK-01` D-6) — the BOUNDED path is no longer available because the metric is no longer scored.',
     entryTreatment: 'bound-only',
   },
   {
@@ -678,7 +715,7 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   try {
     /* Derived from the live basis directory, not typed: a re-ratification that moves the generation
      * must not leave a stale path behind — the defect PR #699 found in the A13 guard. */
-    const committed = JSON.parse(read(`${ARTIFACTS_W11DW}/v3-acceptance-evidence-rev7.json`));
+    const committed = JSON.parse(read(`${ARTIFACTS_W11DE_REV5}/v3-acceptance-evidence-rev9.json`));
     const fresh = buildAcceptanceEvidence();
     const clean = fresh.counts.criteria === 33 && fresh.counts.open === 0 && fresh.counts.fail === 0;
     e01 = committed.digest === fresh.digest && clean;
@@ -701,11 +738,11 @@ function evaluateEntryCriteria(engines: readonly string[]): EntryStatus[] {
   let e02 = false;
   let e02Reason = 'pin manifest missing';
   try {
-    /* PA-W11-DW-01: the live generation is Revision 12, resolved from disk rather than typed.
-     * Revisions 9, 10 and 11 stay frozen in their own directories. */
+    /* PA-W11-VER-01 Rev 4: the live generation is Revision 13, resolved from disk rather than typed.
+     * Revisions 9 through 12 stay frozen in their own directories. */
     const live = livePinManifestArtifact();
     const committed = JSON.parse(JSON.stringify(live.artifact));
-    const fresh = buildPinManifestCurrentV12();
+    const fresh = buildPinManifestCurrentV14();
     const hashesHold = fresh.entries.every((entry) => sha256(entry.path) === entry.sha256);
     e02 = committed.digest === fresh.digest && fresh.entries.length === a13PinCount && fresh.barrels === 0 && hashesHold;
     e02Reason = e02
@@ -1760,7 +1797,7 @@ export function buildVerificationGate() {
   /* W11-EQ: the gate binds to the live pin-manifest generation, now Revision 9 (24 paths). The manifest's
    * digest and path count are part of the gate's own digest, so a supersession necessarily reissues it — and
    * here, unlike Revisions 7 and 8, three paths are genuinely added (21 -> 24), so the count moves too. */
-  const manifest = buildPinManifestCurrentV12();
+  const manifest = buildPinManifestCurrentV14();
   const ladder = buildScoreLadder();
   const engines = acceptance.engines.map((engine) => engine.engineId);
 
@@ -1808,17 +1845,17 @@ export function buildVerificationGate() {
     classification:
       'VERIFICATION GATE — SPECIFICATION ONLY. The gate is authored and published; it has not been entered. Nothing is certified, registered, qualified or released.',
     document: GATE_FILE,
-    /* Revision 3 supersedes the archived Revision 1 specification. Both fields are read from the
+    /* Revision 4 supersedes the archived Revision 3 specification. Both fields are read from the
      * archived artifact rather than typed, so the chain is checkable rather than asserted. */
     supersedes: {
-      revision: 1,
-      digest: archivedRevision1Gate().digest,
-      artifact: `${ARTIFACTS_W11DE}/verification-gate-rev1-1c4d3be5.json`,
-      note: 'Revision 2 is the hospitality HM-008 waiver, carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.',
+      revision: 4,
+      digest: archivedRevision4Gate().digest,
+      artifact: REVISION_4_GATE_ARTIFACT,
+      note: 'Revision 4 (Class B, cc895e26…, archived) superseded Revision 3 (5d151a22…, archived), which superseded Revision 1 (1c4d3be5…, archived). Revision 5 amends strictly the two structural criteria approved by PA (RD-03: HM-008 gopMargin waiver extended to V-09; RD-05: V-12 populated-cell paired bands when v1.0.0 throws on missing/retired fields) and advances the live basis to Acceptance Rev 9 / Manifest Rev 14 (SM-14). RD-01 (V-08), RD-02 (V-09 HM-010 feeMix) and RD-04 (V-10) remain strictly unwaived. Revision 2 is the hospitality HM-008 waiver, still parented to Revision 1 and carried forward unchanged and byte-identical; it is not a gate revision and is not superseded.',
     },
     basis: {
       acceptance: {
-        artifact: `${ARTIFACTS_W11DW}/v3-acceptance-evidence-rev7.json`,
+        artifact: `${ARTIFACTS_W11DE_REV5}/v3-acceptance-evidence-rev9.json`,
         digest: acceptance.digest,
         criteria: acceptance.counts.criteria,
         pass: acceptance.counts.pass,

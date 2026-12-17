@@ -1,0 +1,174 @@
+name: iips-platform
+
+# CI for `iips-platform/**` (refreshed from PR #727 against `main` @ `cbbdd8d9`).
+# No other workflow covers this tree: `ci.yml` is the frontend package and the remaining four are
+# per-programme evidence/windows jobs.
+#
+# WHAT IS ASSERTED:
+#   * TypeScript: fails on diagnostics NOT in `.ci/check-iips-tsc-baseline.mjs` (0 baseline errors).
+#     A baseline diagnostic being fixed later does NOT fail the run.
+#   * Unit (`src/**/*.test.ts`), integration (`tests/integration/*.test.ts`), investment (`test:iid`),
+#     and regression (`test:regression`) suites: checked against measured test/pass floors via
+#     `.ci/check-iips-test-summary.mjs` with 0 known failures (`s4R3CandidateBuild` was fixed in
+#     `a44e260`). Any unlisted failure, cancelled test, or unexpected non-zero exit fails the run.
+#   * Rosters: `npm run lint:rosters` must pass.
+#   * W10 / W11 programme gates: `w10-reconciliation-check.ts`, `w11-dc-check.ts`,
+#     `w11-dd-check.ts`, and `w11-de-check.ts` must pass.
+#   * A13: verified by the existing authoritative self-pinning assertions inside
+#     `tests/regression/np12-n4-screen-producer.test.ts` (baseline `5ca181c`, adapter blob
+#     `2bb7864f`, release-note blob `23594e05`, Batch 4 2M+65A, and live `PA-W11-A13-V3-MANIFEST`).
+#     This workflow adds no digest of its own and replaces none.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'iips-platform/**'
+      - '.github/workflows/iips-platform.yml'
+      - '.ci/check-iips-tsc-baseline.mjs'
+      - '.ci/check-iips-test-summary.mjs'
+  pull_request:
+    paths:
+      - 'iips-platform/**'
+      - '.github/workflows/iips-platform.yml'
+      - '.ci/check-iips-tsc-baseline.mjs'
+      - '.ci/check-iips-test-summary.mjs'
+  workflow_dispatch:
+
+# Deny by default; the only permission any step needs is reading the repository. A13's checks shell
+# out to `git diff`/`git hash-object`, which require no write scope.
+permissions:
+  contents: read
+
+# One run per ref: a superseded push must not race a newer one on the same branch.
+concurrency:
+  group: iips-platform-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: '22'
+  # Floors measured on main @ cbbdd8d9c4b7a0f6ae5b143c476b5b2118ad60c1, not assumed.
+  # Raised only when tests are added; a dropped count is caught by check-iips-test-summary.mjs.
+  FLOOR_UNIT_TESTS: '40'
+  FLOOR_UNIT_PASS: '40'
+  FLOOR_INTEGRATION_TESTS: '37'
+  FLOOR_INTEGRATION_PASS: '37'
+  # One test in `listingSeriesExchangeContract.test.ts` skips only when `pwsh`/`powershell` is
+  # absent (2499 pass + 1 skip = 2500); on runners with `pwsh`, all 2500 execute (>= 2499).
+  FLOOR_INVESTMENT_TESTS: '2500'
+  FLOOR_INVESTMENT_PASS: '2499'
+  FLOOR_REGRESSION_TESTS: '934'
+  FLOOR_REGRESSION_PASS: '934'
+
+jobs:
+  platform:
+    name: platform (node 22)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: iips-platform
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # A13 and W11-DC/DD verify protected surfaces against commit `5ca181c` via `git`. A
+          # shallow clone cannot resolve that baseline, so full history is required.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: iips-platform/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: TypeScript — new diagnostics fail, fixed baseline does not
+        working-directory: ${{ github.workspace }}
+        run: node .ci/check-iips-tsc-baseline.mjs --print
+
+      - name: Unit suite
+        run: |
+          set +e
+          npm run test:unit > "$RUNNER_TEMP/unit.tap" 2>&1
+          status=$?
+          set -e
+          tail -n 30 "$RUNNER_TEMP/unit.tap"
+          node ../.ci/check-iips-test-summary.mjs "$RUNNER_TEMP/unit.tap" \
+            --suite unit \
+            --floor-tests "$FLOOR_UNIT_TESTS" --floor-pass "$FLOOR_UNIT_PASS" \
+            --exit-code "$status"
+
+      - name: Integration suite
+        run: |
+          set +e
+          npm run test:integration > "$RUNNER_TEMP/integration.tap" 2>&1
+          status=$?
+          set -e
+          tail -n 30 "$RUNNER_TEMP/integration.tap"
+          node ../.ci/check-iips-test-summary.mjs "$RUNNER_TEMP/integration.tap" \
+            --suite integration \
+            --floor-tests "$FLOOR_INTEGRATION_TESTS" --floor-pass "$FLOOR_INTEGRATION_PASS" \
+            --exit-code "$status"
+
+      - name: Investment suite
+        run: |
+          set +e
+          npm run test:iid > "$RUNNER_TEMP/investment.tap" 2>&1
+          status=$?
+          set -e
+          tail -n 40 "$RUNNER_TEMP/investment.tap"
+          node ../.ci/check-iips-test-summary.mjs "$RUNNER_TEMP/investment.tap" \
+            --suite investment \
+            --floor-tests "$FLOOR_INVESTMENT_TESTS" --floor-pass "$FLOOR_INVESTMENT_PASS" \
+            --exit-code "$status"
+
+      - name: Regression suite
+        run: |
+          set +e
+          npm run test:regression > "$RUNNER_TEMP/regression.tap" 2>&1
+          status=$?
+          set -e
+          tail -n 40 "$RUNNER_TEMP/regression.tap"
+          node ../.ci/check-iips-test-summary.mjs "$RUNNER_TEMP/regression.tap" \
+            --suite regression \
+            --floor-tests "$FLOOR_REGRESSION_TESTS" --floor-pass "$FLOOR_REGRESSION_PASS" \
+            --exit-code "$status"
+
+      - name: Roster lint
+        run: npm run lint:rosters
+
+      - name: W10 / W11 programme gates
+        run: |
+          npx tsx scripts/w10-reconciliation-check.ts
+          npx tsx scripts/w11-dc-check.ts
+          npx tsx scripts/w11-dd-check.ts
+          npx tsx scripts/w11-de-check.ts
+
+      - name: A13 pin — existing authoritative verification
+        # The adapter/release-note blob pins, Batch 4 2M+65A pins, and live PA-W11-A13-V3-MANIFEST
+        # assertions live inside this suite. No digest is duplicated or introduced here.
+        run: npx tsx --test tests/regression/np12-n4-screen-producer.test.ts
+
+      - name: Evidence manifest
+        if: always()
+        run: |
+          {
+            echo "### iips-platform CI"
+            echo ""
+            echo "| item | value |"
+            echo "| :-- | :-- |"
+            echo "| commit | \`$GITHUB_SHA\` |"
+            echo "| node | \`$(node --version)\` |"
+            echo "| tsc diagnostics | see *TypeScript* step (baseline: 0) |"
+            echo "| known failures | none (\`s4R3CandidateBuild\` fixed in \`a44e260\`) |"
+            echo "| floors | unit 40/40 · integration 37/37 · investment 2500/2499 · regression 934/934 |"
+            echo "| W10/W11 gates | \`w10-reconciliation-check\`, \`w11-dc-check\`, \`w11-dd-check\`, \`w11-de-check\` |"
+            echo "| A13 pin | \`5ca181c\` baseline + adapter \`2bb7864f\` + release-note \`23594e05\` + live \`PA-W11-A13-V3-MANIFEST\`, asserted in-suite |"
+          } >> "$GITHUB_STEP_SUMMARY"

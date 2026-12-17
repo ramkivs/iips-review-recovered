@@ -1,0 +1,37 @@
+# Consumer PA-W11-VER-01 Rev 5 — Verification Record v1 Transcript (2026-12-17)
+# Candidate SHA : 6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d (PR #846 merge commit on main, 2026-12-17T05:57:19Z)
+# Post-merge CI : iips-platform 49987835041 (job 154084048363, PASS 2m51s, fetch-depth: 0)
+#                 CAP-03 Revision 7 IRR-only static checks 49987835112 (job 154084048660, PASS 53s)
+# Runtime       : Node v22.22.3, npm 10.9.8, Python 3.11.2, Git 2.39.5
+# Working tree  : CLEAN (unmodified 6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d during all replay commands)
+
+[1] Two-process determinism replay (consumer-verification-replay.ts --determinism-only)
+  run 1 & run 2 cmp         : BYTE-IDENTICAL
+  raw sha256                : 63c9d3da40625d85c4d5481ea2bedaab455d0243077c8027c8704c63ca675d2a
+  determinismDigest         : c315859a2c64efa334205e9ac579c12b09c23f51d03dca717a4bc7051f22ff7d
+
+[2] Full replay JSON (consumer-verification-replay.ts --out ...)
+  file                      : handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json
+  bytes                     : 52041
+  sha256                    : efae83e195f02f1597fa21430545c7dcbbb298e9857510bd19b02a7b86e611bb
+  canonicalChecks           : 5/5 match (Rev 1 archived, Rev 3 archived, Rev 4 archived, Rev 5 live, template)
+  frozenDataset sha256      : c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703
+  candidateDigest           : 1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf
+  determination sha256      : f9067c2ff0afd1f1df43262296dfd18e02ff3d3fe497acff91a6e047f454150f
+  manifestRev14 pins        : 25/25 match (3/3 consumer pins match)
+  EngineRegistry.ts blob    : 756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0 (matches np12-n4 approvedBlob)
+  real composites           : 14/14 match sealed, 14/14 match scoreReplay, 14/14 match exact rational r1h2e
+  segment weights           : 6/6 sum to 1.0 (rational & IEEE-754); 4/6 observed (discretionary, restaurant, retailer, staples)
+  V-04 missing/NA           : 43/98 populated, 55 missing, 0 genuine record-level NA (waived); 14/14 capital-efficiency NA
+  V-08 rungs                : 4/6 emitted ([40, 60, 75, 90]; counts 40:6, 60:1, 75:17, 90:19; missing 30, 55; 0 out-of-ladder)
+  V-09 family coverage      : 3/7 multi-band (CM-001, CM-002, CM-005); 4/7 single-sided (CM-003, CM-006, CM-008, CM-009)
+  V-09 audit & timing       : 53/248 (21.37%) leaf audit, 100% agreement; 3 issuer letters + 11 signing-date proxies
+  V-11 structural-zero      : CM-R1 fcfYield maxDelta=0; CM-R3 brandLoyalty maxDelta=0 (CM-007 absent); CM-R2 peRatio CLOSED via CM-009
+  V-12 raw v1.0.0 throws    : 14/14 (10 CM-006-pricing-power undefined, 4 CM-002-revenue-growth undefined)
+  V-12 populated cells      : 43 total — 38/38 retained equal; 4 roic (2 equal, 2 -15 Asian Paints FY25/FY26); 1 peRatio (+10 HUL FY25 30->40, PA-W11-DK-01 D-4 / CM-R2)
+  V-13 external PDFs        : 30 PDFs on origin/evidence/consumer-e06-2026-12-13 @ b7359b0b09c171a611e42b9604bf33d41b7528a3 (not checked out locally)
+
+[3] Cross-check against PR #843 (af04e2c) artifacts
+  consumer-v12-shared-check.ts stdout sha256 : fa64b4576b9ef5c9e66d0ab32356f68f7d8d8726104112ad8743c37cbd297721 (matches handoff/consumer-e06-2026-12-13/consumer-v12-shared-components.json)
+  consumer-{v12-shared-check,v3-adjudication-probe,v3-exit-extra}.test.ts : 10/10 PASS
+  handoff/consumer-e06-2026-12-13/v13-verification/SHA256SUMS             : referenced (4cb9d8db740fbcff201184a9cf93e39288fa49294bfe96223ada025d79814411)

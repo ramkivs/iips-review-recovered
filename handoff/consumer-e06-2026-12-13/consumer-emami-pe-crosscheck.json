@@ -1,0 +1,35 @@
+{
+  "schema": "consumer-emami-pe-crosscheck/1",
+  "status": "PROVISIONAL_NOT_ADMITTED",
+  "source": {
+    "ref": "docs/EMAMI/FY2024-25/RESULTS_RELEASE/emami-fr-q4-2024-25.pdf",
+    "sourcePdfSha256": "1deb2a63fbf0b0ee8b9c36791a27f585be0d6a71b5c3b65c0c6897a70e571641",
+    "coverPdfPage": 1,
+    "statementPdfPage": 13,
+    "printedProfitRow": "Profit attributable to :\n        a) Equityholders of the parent                                                                                   16,217           27,899           14,890           80,646           72,353",
+    "printedCapitalRow": "Paid - up Equity Share Capital (Face Value - Re 1/- per Share)                                                      4,365            4,365            4,365            4,365            4,365"
+  },
+  "emami": {
+    "periodEnd": "2025-03-31",
+    "documentDate": "2025-05-16",
+    "priceDate": "2025-05-30",
+    "priceINR": "584.15",
+    "closingShares": "436500000",
+    "ownersEarningsINRLakh": "80646",
+    "peDecimal": "31.6173740793095751804181236515",
+    "peToSixDecimals": "31.617374"
+  },
+  "hulFY25CandidatePe": 51.835968,
+  "threshold": 32,
+  "candidateBothSides": true,
+  "admittedCrossing": false,
+  "gateCounted": false,
+  "independentRecordAuditComplete": false,
+  "limitations": [
+    "Emami is not a selected or admitted member of the 14-record pool.",
+    "Reported PDF hashes and extracts were supplied by the Windows operator; original PDFs were not re-read here.",
+    "An issuer document date is not independently verified exchange dissemination; share action coverage, Consumer classification and full record source audit remain open.",
+    "The timely release reports whole lakhs; later annual-report precision is not backdated. Issuer-disclosed rounding is not automatically an estimate; actual interpretation must be recorded.",
+    "A V-09 crossing cannot count until both records and both values are admitted and the selected dataset and audit are bound."
+  ]
+}

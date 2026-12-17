@@ -186,6 +186,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
         entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)],
       );
     const calibrationFiles = walk(sectorEngines).filter((path) => /calibration-\d+\.\d+\.\d+\.json$/.test(path));
+    const relativeCalibrationPath = (path: string): string => relative(sectorEngines, path).replace(/\\/g, '/');
     assert.ok(calibrationFiles.length > 0, 'calibration files must exist for this test to mean anything');
     // W11-DB (owner grant, 2026-12-04) authorised two v3.0.0 calibrations for the Batch 5 corrections; W11-DD
     // (HC-R3) declared the third, so healthcare's bands stop being inlined constants. W11-DO (G-3.Materials,
@@ -199,7 +200,7 @@ describe('G-2a — the three band-free rows now consume their approved source', 
     // remains ungranted and may not appear.
     const v3Calibrations = calibrationFiles.filter((path) => path.endsWith('-3.0.0.json'));
     assert.deepEqual(
-      v3Calibrations.map((path) => relative(sectorEngines, path).split('\\').join('/')).sort(),
+      v3Calibrations.map(relativeCalibrationPath).sort(),
       [
         'capital-markets/capital-markets-calibration-3.0.0.json',
         'consumer/consumer-calibration-3.0.0.json',
@@ -213,18 +214,19 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       'only the eight authorised v3.0.0 calibrations may exist',
     );
     for (const path of v3Calibrations) {
+      const relativePath = relativeCalibrationPath(path);
       // Telecom remains G-3 territory and is ungranted. Energy was ungranted until W11-EL; it is now granted
       // for `roce` and `evEbitda` ONLY, so it is carved out below on the same footing as Utilities.
-      assert.equal(/telecom/.test(relative(sectorEngines, path)), false, `${path} is G-3 territory, which is ungranted`);
+      assert.equal(/telecom/.test(relativePath), false, `${path} is G-3 territory, which is ungranted`);
       // Utilities is granted for `peRatio` ONLY: the one utilities calibration is the authorised generation.
-      if (/utilities/.test(relative(sectorEngines, path))) {
-        assert.equal(relative(sectorEngines, path).split('\\').join('/'), 'utilities/utilities-calibration-3.0.0.json');
+      if (relativePath.startsWith('utilities/')) {
+        assert.equal(relativePath, 'utilities/utilities-calibration-3.0.0.json');
       }
       // Energy is granted for `roce` and `evEbitda` ONLY (PHASEA-IMPL-G3-ENERGY-V3), so exactly one energy v3
       // calibration may exist, and it must be the authorised generation. `EM-FCF-YIELD` was excluded from the
       // grant and must not appear in it — asserted in `g3-energy-roce-evebitda.test.ts`.
-      if (/energy/.test(relative(sectorEngines, path))) {
-        assert.equal(relative(sectorEngines, path).split('\\').join('/'), 'energy/energy-calibration-3.0.0.json');
+      if (relativePath.startsWith('energy/')) {
+        assert.equal(relativePath, 'energy/energy-calibration-3.0.0.json');
       }
       const json = JSON.parse(readFileSync(path, 'utf8')) as { governance?: { status?: string; liveQualificationAllowed?: boolean; certified?: boolean } };
       assert.equal(json.governance?.status, 'PENDING_VERIFICATION', `${path} must ship PENDING_VERIFICATION`);
@@ -234,14 +236,14 @@ describe('G-2a — the three band-free rows now consume their approved source', 
       // generation is authorised separately by G-3.Materials / PA-PH-A-06 §12.1; it must carry that authority in
       // governance.authority and must NOT claim the W11-DD instrument, which did not cover it.
       const ratification = (json as { ratification?: { instrument?: string; ratifiedScores?: number[] } }).ratification;
-      if (relative(sectorEngines, path).startsWith('materials/') ||
-          relative(sectorEngines, path).startsWith('capital-markets/') ||
-          relative(sectorEngines, path).startsWith('energy/') ||
-          relative(sectorEngines, path).startsWith('utilities/') ||
-          relative(sectorEngines, path).startsWith('insurance/')) {
+      if (relativePath.startsWith('materials/') ||
+          relativePath.startsWith('capital-markets/') ||
+          relativePath.startsWith('energy/') ||
+          relativePath.startsWith('utilities/') ||
+          relativePath.startsWith('insurance/')) {
         assert.equal(ratification, undefined, `${path} must not claim a ratification instrument that did not cover it`);
         const authority = (json as unknown as { governance?: { authority?: string } }).governance?.authority ?? '';
-        if (relative(sectorEngines, path).startsWith('energy/')) {
+        if (relativePath.startsWith('energy/')) {
           // G-3.Energy is two rows. The bindings are PA-PH-A-06 §12.1(1)-(2), which enumerates no Energy band
           // value; the eight scores are the separate decision PA-W11-SCORE-05. Neither may be credited with
           // the other's contribution, and the grant names itself.
@@ -253,12 +255,12 @@ describe('G-2a — the three band-free rows now consume their approved source', 
           // PA-W11-SCORE decision, which does not exist for this family.
           assert.match(authority, /PHASEA-IMPL-G3-ENERGY-FCFYIELD-V3/, `${path} must cite the fcfYield grant`);
           assert.match(authority, /PA-PH-A-03/, `${path} must cite the fcfYield ruling`);
-        } else if (relative(sectorEngines, path).startsWith('utilities/')) {
+        } else if (relativePath.startsWith('utilities/')) {
           // G-3.Utilities is narrower still: one row. The authority must name the grant, and the scores must
           // be attributed to the separate score decision — never to PA-PH-A-05, which withheld them.
           assert.match(authority, /PHASEA-IMPL-G3-UTILITIES-PERATIO-V3/, `${path} must cite its own grant authority`);
           assert.match(authority, /PA-W11-SCORE-04/, `${path} must cite the separate score decision`);
-        } else if (relative(sectorEngines, path).startsWith('insurance/')) {
+        } else if (relativePath.startsWith('insurance/')) {
           // G-3.Insurance is the fourth instrument shape, and the only one where the binding authority
           // enumerated NEITHER boundaries NOR scores: PA-PH-A-07 §13.1(3) approves the formula and the IRDAI
           // Total EoM basis, and its Numeric Scope Limit forbids inferring the numbers. All seven integers come

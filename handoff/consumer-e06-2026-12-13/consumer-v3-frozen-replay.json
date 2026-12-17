@@ -1,0 +1,326 @@
+{
+  "schema": "consumer-frozen-scorer-replay/1",
+  "candidateCommit": "ec76ff6989f5db12bdb497f8aaa49e5230c91fbf",
+  "datasetSha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+  "calibrationSha256": "f232d9d05c93d33127fc1ad69df66e742c459fb1de5cb85a5a0706fe5f2411f9",
+  "manifestPin": "f232d9d05c93d33127fc1ad69df66e742c459fb1de5cb85a5a0706fe5f2411f9",
+  "outputs": [
+    {
+      "id": "PUBLISHED_CONSUMER_BASE",
+      "recorded": null,
+      "result": {
+        "pillars": {
+          "quality": 75,
+          "growth": 75,
+          "risk": 90,
+          "profitability": 70.5,
+          "capitalEfficiency": 0,
+          "valuation": 40
+        },
+        "composite": 74.6,
+        "notApplicable": [
+          "capital-efficiency"
+        ]
+      },
+      "match": null
+    },
+    {
+      "id": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "recorded": 76.7,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 40,
+          "risk": 0,
+          "profitability": 90,
+          "capitalEfficiency": 0,
+          "valuation": 40
+        },
+        "composite": 76.7,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "recorded": 52.7,
+      "result": {
+        "pillars": {
+          "quality": 40,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 52.7,
+        "notApplicable": [
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:DABUR:2025-03-31",
+      "recorded": 75,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 40,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 75,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:DABUR:2026-03-31",
+      "recorded": 82.5,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 75,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 82.5,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "recorded": 72.6,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 40,
+          "risk": 90,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 72.6,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "recorded": 78.5,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 60,
+          "risk": 90,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 78.5,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "recorded": 75,
+      "result": {
+        "pillars": {
+          "quality": 0,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 75,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "recorded": 81.4,
+      "result": {
+        "pillars": {
+          "quality": 0,
+          "growth": 90,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 81.4,
+        "notApplicable": [
+          "quality",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:BRITANNIA:2025-03-31",
+      "recorded": 84.9,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 75,
+          "risk": 90,
+          "profitability": 79.5,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 84.9,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:BRITANNIA:2026-03-31",
+      "recorded": 84.9,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 75,
+          "risk": 90,
+          "profitability": 79.5,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 84.9,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:MARICO:2025-03-31",
+      "recorded": 85.7,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 90,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 85.7,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:MARICO:2026-03-31",
+      "recorded": 85.7,
+      "result": {
+        "pillars": {
+          "quality": 90,
+          "growth": 90,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 85.7,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "recorded": 40,
+      "result": {
+        "pillars": {
+          "quality": 0,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 40,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 40,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "recorded": 75,
+      "result": {
+        "pillars": {
+          "quality": 0,
+          "growth": 0,
+          "risk": 0,
+          "profitability": 75,
+          "capitalEfficiency": 0,
+          "valuation": 0
+        },
+        "composite": 75,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      "match": true
+    }
+  ],
+  "scope": "clean git archive of scorer dependencies, not full checkout or integration environment"
+}

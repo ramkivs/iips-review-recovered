@@ -1,0 +1,173 @@
+{
+  "attestation": {
+    "signedAt": "2026-12-16",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "Examined: PA-W11-VER-01 Rev 3 gate specification, Revision-2 waiver (f3e9c9cc...), verification-state.json, e06-frozen-dataset.json (rebuilt byte-identically from all 12 observation.json files), SHA-256 verification of all 12 archived source PDFs, HospitalityScoreEngineV3.ts, HospitalityScoreEngine.ts, hospitality-calibration-3.0.0.json and 3.1.0.json, EngineRegistry.ts, w11-dw-2026-12-04 Rev 7 / manifest Rev 12 artifacts (25/25 pins), W11-EV audit report, HM-R2 sensitivity sweep (0.000 shift), 72/72 boundary probes, and W10/W11 gate scripts and targeted tests. Not examined in this pass: raw PDF figure re-extraction of the 8/12 non-sampled filings (pymupdf absent locally; relies on W11-EV 4/12 = 33.3% audit), full local git-baseline diff against 5ca181c7564a063a01265efdfdc5996563888d49 (shallow clone; covered by CI run 49839494879), and consumer/healthcare adjudication. Per W11-DM, this is an attributed single-user written instruction recorded with deterministic machine-checkable artifacts; no independent verifier or cryptographic signature is claimed."
+  },
+  "candidate": {
+    "acceptanceDigest": "67200263dd87598ac63b7ac61b1bc38447cd803e14908e1bfd4250fcdfeebaf7",
+    "frozenAt": "2026-12-16",
+    "frozenBy": "Principal / Program Authority (Ramki) — hospitality adjudication pass (PR #841 unmerged HEAD 22ddf9a8)",
+    "ladderDigest": "12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e",
+    "manifestDigest": "daf9528f1003e8f4c2d9467fd213c0157abcd9c5bc01814ab6213d09c9c2e2d7",
+    "sha": "22ddf9a872231960f6c67aacd18d60e0e4c77649"
+  },
+  "digest": "712bf9bb8e00b503fb3c3156ade0d858fa28cc1f70aea6478c6d7e052f5ff62e",
+  "engineId": "sector.hospitality",
+  "entry": [
+    {
+      "evidencePath": "docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json",
+      "id": "E-01",
+      "note": "33/33 pass (0 open, 0 fail); canonical digest 67200263dd87598ac63b7ac61b1bc38447cd803e14908e1bfd4250fcdfeebaf7 reproduces from source.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json",
+      "id": "E-02",
+      "note": "PA-W11-A13-V3-MANIFEST rev 12: 25 pinned paths match disk (0 mismatches); digest daf9528f1003e8f4c2d9467fd213c0157abcd9c5bc01814ab6213d09c9c2e2d7 reproduces from source.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-dw-2026-12-04/ratified-score-ladder-rev7.json",
+      "id": "E-03",
+      "note": "Single instrument PA-W11-SCORE-01; ratified ladder [30, 35, 40, 55, 60, 75, 90] equals calibration-reachable set; digest 12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "id": "E-04",
+      "note": "Candidate SHA 22ddf9a872231960f6c67aacd18d60e0e4c77649 (PR #841 unmerged HEAD; origin/main f6f55cd8932713cda533ec943333679c5c3f6511) recorded with all four w11-dw-2026-12-04 Rev 7 / manifest Rev 12 digests reproducing (validation digest 06ea4cf81c2ff747734eaacadeac195f775263294249dfc0068c6e800f3521eb).",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "iips-platform/scripts/lib/w11deGate.ts + iips-platform/src/integration/EngineRegistry.ts",
+      "id": "E-05",
+      "note": "Version union resolves known versions (1.0.0/2.0.0/3.0.0) without fall-through; unrecognised version (4.0.0 / 9.9.9) throws.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
+      "id": "E-06",
+      "note": "12 observations frozen at datasetDigest 9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da (byte-identical rebuild from 12 observation.json files); HM-008-gop MISSING 12/12 and waived for E-06 entry (8 -> 7) under ratified Revision-2 waiver f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "id": "E-07",
+      "note": "1/1 hospitality residual (HM-R2) is now CLOSED at bound 0 (structural zero under PA-W11-VER-02 Option C, ratified 2026-12-16) with reproduction command attached.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json + docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json",
+      "id": "E-08",
+      "note": "Gate spec rev 3 digest 5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a and template digest 78d58f0cb5565a3dce50b75bef597bec93b3241d5052c76fd4f0e0479b88ac4e reproduce identically.",
+      "satisfied": true
+    }
+  ],
+  "exit": [
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json + docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json",
+      "finding": "Candidate SHA refreshed to 22ddf9a872231960f6c67aacd18d60e0e4c77649 (PR #841 unmerged HEAD; origin/main f6f55cd8932713cda533ec943333679c5c3f6511) and candidate.artifacts updated to w11-dw-2026-12-04 Rev 7 / manifest Rev 12; all 4 digests reproduce from source (validation digest 06ea4cf81c2ff747734eaacadeac195f775263294249dfc0068c6e800f3521eb); 25/25 A13 pins match disk (hospitality-calibration-3.1.0.json sha256 23a4ed6ac9407a02a684d6e278271a7e7f72e2ab61ab0bdd49c2a2fdd0e09ab2); two separate Node processes hashed identically (e8b7f44ae4a4622e25786541995baf395adb18a26461f13e685716a57fe01bfb); 12/12 real observations match HospitalityScoreEngineV3 (diff 0). Remaining gap: no committed standalone two-run transcript file, and 22ddf9a8 is the unmerged PR #841 HEAD prior to this state/record commit.",
+      "id": "V-01",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts + iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json",
+      "finding": "Independent sweep of all 24 cuts across the 8 bandScores families (3.1.0) passed 72/72 probes (-1e-6, exact, +1e-6; 0 failures). All 7 rungs [30, 35, 40, 55, 60, 75, 90] are reachable; AC-02 and AC-03 pass in Rev 7. Archiving the standalone harness transcript is tracked under V-13.",
+      "id": "V-02",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts + iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json",
+      "finding": "72/72 boundary probes passed; 0 off-by-one rungs, 0 out-of-ladder rungs, 0 plateaus. The middle cut of all 8 families (e.g. HM-005@70, HM-009@8) matches two adjacent inclusive range rules and resolves deterministically by first-match-wins to 75 (exercised on real data by LEMON-TREE-FY2024-OBSERVATION-03 occupancy=70 and IHCL-FY2026-OBSERVATION-01 revparGrowth=8).",
+      "id": "V-03",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts",
+      "finding": "Hand recomputation (with r1h2e 1-decimal rounding) matches HospitalityScoreEngineV3 across all 12 real observations (maxRenormErr = 0). CHALET-FY2025-OBSERVATION-02 (79.7) and CHALET-FY2026-OBSERVATION-01 (76.7) explicitly emit notApplicable: [\"earnings-quality\"] with zero substitution into the composite. Note: excluded pillar slots emit 0 in the pillars object alongside notApplicable[] while excluded from composite weights.",
+      "id": "V-04",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "iips-platform/src/integration/EngineRegistry.ts + iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + iips-platform/scripts/w11-de-check.ts",
+      "finding": "Runtime safety posture holds (PENDING_VERIFICATION, liveQualificationAllowed: false, certified: false, routingEligible: false on 3.0.0, 3.1.0, and EngineRegistry.ts:523-541). Gaps: (1) literal Rev 3 passCondition requires no EngineRegistryEntryV3 and no CERTIFIED_ENGINES_V3 entry, whereas EngineRegistry.ts defines 3 non-certified CERTIFIED_ENGINES_V3 entries added under PA-W11-DK-01 D-2; (2) EngineRegistry.ts:530-536 hospitality entry still lists calibrationProfile/calibrationVersion 3.0.0, freezeManifest Revision 3, and readinessCertificate gate NOT ENTERED (A13-pinned blob; deferred to a manifest Rev 13 pass).",
+      "id": "V-05",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json + docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json",
+      "finding": "All 5 declared business-model weight profiles (owned, leased, managed, franchised, asset-light) sum to 1.0 within 2.22e-16 and are selectable; AC-09 passes in Rev 7. Caveat: leased and franchised have 0 observations in the 12-record frozen set (3/5 models appear on real data: owned 7, managed 3, asset-light 2, meeting E-06 >= 2).",
+      "id": "V-06",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts + iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngine.ts",
+      "finding": "On the 12 real observations, PA 014 (ebitdaMargin x 2) drops 3/12 records from v1=90 to v3=75 (IHCL-FY2026 34.87%, ROYAL-ORCHID-FY2025 28.20%, ROYAL-ORCHID-FY2026 27.22%), and PA 017 (roic x 2) drops 10/12 (CHALET-FY2025 60->40, LEMON-TREE-FY2024 90->60, ROYAL-ORCHID-FY2026 90->60, 7 others 90->75); 0/12 inflated. AC-10 passes in Rev 7.",
+      "id": "V-07",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + docs/integration/artifacts/w11-dw-2026-12-04/ratified-score-ladder-rev7.json",
+      "finding": "NOT WAIVED. Zero emitted scores lie outside [30, 35, 40, 55, 60, 75, 90], and calibration-wide reachability is 7/7 (AC-11 passes in Rev 7). However, the 12 real observations emit only 5/7 rungs ([40, 55, 60, 75, 90]), missing score rungs 30 (debtEbitda > 5; max observed 3.5339) and 35 (occupancy < 60; min observed 67.2), so the real-data emitted set is not equal to the ratified ladder as a set.",
+      "id": "V-08",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + docs/integration/W11-EV-INDEPENDENT-AUDIT-2026-12-12.md + docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json",
+      "finding": "NOT WAIVED. E-06 floor checks pass (12 observations >= 12, 3 FYs >= 2 per PA-WR4-063, 3 models >= 2, 2 genuine NA >= 1, 0 estimated/synthetic, 12/12 archived PDFs verified on disk matching SHA-256, audit sample 4/12 = 33.3% with 23/23 = 100% post-repair agreement). Open gaps: (1) HM-010-fee-mix is single-sided on real data (7/12, 3.02%-9.47%, all < 15%, all score 40, not waived); (2) HM-008-gop is 0/12 (Revision-2 waiver covers E-06 entry only, not explicitly V-09); (3) unrepaired eih-fy2025 (EIH-FY2026-OBSERVATION-01) Note 31 finance-income locator breakdown delta (1,138.57 vs printed 1,102.95, diff 35.62m INR, ~0.06 pt ROIC, no band change, logged in audit §7.4(a)); (4) IHCL-FY2025-OBSERVATION-01 and IHCL-FY2026-OBSERVATION-01 store empty issuerLei in e06-frozen-dataset.json (GLEIF LEI 33580076CH5SBY5HWA22 is in w11-dj-identity-02-2026-12-04/identity-verification.json); (5) 3 duplicate workItem labels across consecutive FYs (Chalet, EIH, Lemon Tree).",
+      "id": "V-09",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + iips-platform/src/integration/EngineApiAdapter.ts",
+      "finding": "NOT WAIVED. Unit/regression tests and EngineApiAdapter.ts:855 (LIVE_QUALIFICATION guard) cover synthetic refusals, and MISSING/NOT_APPLICABLE are exercised on real data. However, 0/12 real hospitality observations trigger NIL_BY_DISCLOSURE or a PBT <= 0 / ROIC refusal (all 12 roic values are positive, 3.68%-15.63%). No committed real-data refusal transcripts exist, and iips-platform/scripts/w11-ev-na-machinery-check.ts currently fails (exit 1, wrong relative import paths; Tier A2 held off).",
+      "id": "V-10",
+      "status": "INSUFFICIENT_DATA"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json + docs/integration/PA-W11-VER-02-E06-METHODOLOGY-DETERMINATIONS-2026-12-04.md + docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json",
+      "finding": "NOT WAIVED. HM-R2 (demandQualityMix) was closed on 2026-12-16 as CLOSED at bound 0 (structural zero under PA-W11-VER-02 Option C, superseding PA-W11-DK-01 D-6 12.5) with a verified reproduction command in verification-state.json (0.000 composite shift across all 5 business models; v1.0.0 mapping.ts unchanged at REQUIRED/UNMAPPED). Remaining spec gap: verification-gate.json (Rev 3) residualTreatments[HM-R2] and V-11 prose still require verifying the pre-retirement supplied-input two-path check and Gate Owner countersignature wording (deferred; updating gate spec requires archiving Rev 3 and issuing Rev 4).",
+      "id": "V-11",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json + iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngine.ts + iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts",
+      "finding": "NOT WAIVED. Ratified ladder equals the v1.0.0 value set, and v3 <= v1 holds on 12/12 ebitdaMargin and 12/12 roic individual band comparisons. However, 0/12 real records can execute a paired v1.0.0 composite run because gopMargin and demandQualityMix are absent on 12/12 (and occupancy on 4/12), causing HospitalityScoreEngine (v1.0.0) to throw (no band for HM-008-gop value undefined or HM-005-occupancy value undefined); a raw paired composite table cannot be produced without synthetic substitution.",
+      "id": "V-12",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json + docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json",
+      "finding": "This PA-W11-VER-01-VR record is published with a reproducible canonical digest. Remaining gaps: (1) Tier A mechanical fixes are held off pending confirmation (e06Entry.parentGateRevision: 3 vs Rev-1 digest 1c4d3be5... in verification-state.json and w11-de-e06-freeze.ts:154; w11-ev-na-machinery-check.ts exits 1; w11-de-rev2-check.ts prints parent check false and omits managed while exiting 0); (2) buildVerificationGate() (w11deGate.ts:1784-1789) hardcodes exitCriteria as NOT ADJUDICATED; (3) standalone V-01/V-02/V-03/V-10 transcripts are not yet archived; (4) w11-dc-v3-engine-acceptance.test.ts (56/58 locally) and np12-n4-screen-producer.test.ts require baseline commit 5ca181c7564a063a01265efdfdc5996563888d49 (passed in CI fetch-depth: 0 run 49839494879, 13/13 PASS).",
+      "id": "V-13",
+      "status": "PARTIAL / BLOCKED"
+    }
+  ],
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 3,
+  "instructions": "One record per engine per candidate. Complete every field; an empty field is a FAIL, not a blank. The verifier signs `attestation`; the Gate Owner countersigns `outcome.approvedBy`.",
+  "limitations": [],
+  "observations": {
+    "auditAgreementPercent": 100,
+    "auditSamplePercent": 33.3,
+    "bandFamiliesExercised": 7,
+    "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
+    "fiscalYears": 3,
+    "realIssuerObservations": 12,
+    "rejectedObservations": []
+  },
+  "outcome": {
+    "approvedAt": "2026-12-16",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "Adjudication of sector.hospitality (IES-010) at candidate 22ddf9a872231960f6c67aacd18d60e0e4c77649 yields 5 SATISFIED (V-02, V-03, V-04, V-06, V-07), 7 PARTIAL / BLOCKED (V-01, V-05, V-08, V-09, V-11, V-12, V-13), and 1 INSUFFICIENT_DATA (V-10). HM-R2 is closed at structural-zero bound 0 under PA-W11-VER-02 Option C (zero active BOUNDED limitations); no data or coverage gaps in V-08 through V-12 are waived. Engine remains NOT certified, NOT registry-eligible, and NOT routable; W10 GRA counts remain unchanged at 67 G / 37 A / 12 R.",
+    "registryEligible": false,
+    "verdict": "NOT VERIFIED"
+  },
+  "templateId": "PA-W11-VER-01-VR",
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user local non-production scope per W11-DM; sole operator Principal / Program Authority Ramki)"
+  }
+}

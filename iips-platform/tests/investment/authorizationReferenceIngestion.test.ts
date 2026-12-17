@@ -13,7 +13,7 @@
  * Nothing is installed anywhere but under the operating system's temporary directory, nothing is downloaded, and
  * no committed file is written.
  */
-import { test, describe } from 'node:test';
+import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -24,6 +24,7 @@ import { join, resolve } from 'node:path';
 import { run as runIngest } from '../../src/investment/cli/ingest';
 import { run as runVerify, type VerifyReport } from '../../src/investment/cli/verify-installed-dataset';
 import { run as runInstall, type InstallReport } from '../../src/investment/cli/install-verified-dataset';
+import { PROTECTED_STORE_PATH_ENV } from '../../src/investment/cli/dataset-target-guard';
 import {
   AUTHORIZATION_RECORDS,
   AuthorizationReferenceError,
@@ -73,6 +74,15 @@ const NOTE = 'operator attestation over the operator’s own input files; not an
 const LICENCE = 'operator-supplied; not redistributable';
 /** The checkout the committed candidate manifest was recorded in; its audit paths name it. */
 const RECORDED_CHECKOUT = '/home/user/iips-review-recovered';
+let previousProtectedStorePath: string | undefined;
+beforeEach(() => {
+  previousProtectedStorePath = process.env[PROTECTED_STORE_PATH_ENV];
+  process.env[PROTECTED_STORE_PATH_ENV] = join(tmpdir(), 'w05-authorization-protected-store', 'user-portfolio.sqlite');
+});
+afterEach(() => {
+  if (previousProtectedStorePath === undefined) delete process.env[PROTECTED_STORE_PATH_ENV];
+  else process.env[PROTECTED_STORE_PATH_ENV] = previousProtectedStorePath;
+});
 
 const roots: string[] = [];
 function tempRoot(tag: string): string {
@@ -337,7 +347,10 @@ describe('W05 — an admitted bundle set can name the record that admits it', ()
     const plain = build(tempRoot('out-plain'), CANDIDATE_INPUTS).stdout;
     assert.equal(/authorization|record\(s\) cited|admits/.test(plain), false);
     // Apart from the scratch directory, the cited output is the ordinary output plus the authorization block.
-    const strip = (text: string): string => text.replace(/\/[^\s]*w05-authref-out-[a-z]+-[A-Za-z0-9]+/g, '<root>');
+    const strip = (text: string): string =>
+      text
+        .replace(/\\/g, '/')
+        .replace(/\/[^\s]*w05-authref-out-[a-z]+-[A-Za-z0-9]+/g, '<root>');
     const block = strip(cited).slice(strip(cited).indexOf('\nauthorization  '), strip(cited).indexOf('\ndatasetSchema  '));
     assert.equal(strip(cited).replace(block, ''), strip(plain));
   });
@@ -473,7 +486,16 @@ describe('W05 — without --authorization-record the CLI writes what it always w
   test('the candidate manifest is the committed one, byte for byte, apart from the checkout its audit paths name', () => {
     const { dir } = build(tempRoot('committed'), CANDIDATE_INPUTS);
     const committed = readFileSync(join(BUNDLES, 'S4-R3-FILING-REFRESH-2026-11-14', 'runs', 'candidate-manifest.json'), 'utf8');
-    assert.equal(manifestTextOf(dir).split(REPO).join(RECORDED_CHECKOUT), committed);
+    const jsonEscapedRepo = JSON.stringify(REPO).slice(1, -1);
+    // Only normalize the two audit-path fields. JSON encodes each Win32 path separator as `\\`.
+    const normalizeAuditPath = (value: string): string =>
+      value.split(jsonEscapedRepo).join(RECORDED_CHECKOUT).replace(/\\\\/g, '/');
+    const checkoutNormalized = manifestTextOf(dir)
+      .replace(/("inputDir": ")([^"]*)"/g, (_match: string, prefix: string, value: string) =>
+        `${prefix}${normalizeAuditPath(value)}"`)
+      .replace(/("basis": ")([^"]*)"/g, (_match: string, prefix: string, value: string) =>
+        `${prefix}${normalizeAuditPath(value)}"`);
+    assert.equal(checkoutNormalized, committed);
     assert.equal(createHash('sha256').update(committed).digest('hex'), 'b921741942d4674ed968f2938917b588b07ae9dc6db12f2998cb7361727d90ba');
   });
 

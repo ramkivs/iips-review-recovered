@@ -1,0 +1,876 @@
+{
+  "schema": "consumer-e06-closure-check/1",
+  "status": "NOT_READY",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "gateStatus": "NOT_ENTERED",
+  "frozen": false,
+  "policy": {
+    "historicalAsOf": "48-month acquisition window and verified source dissemination no later than each observation as-of; not the live 200-day freshness test. Does not authorize backdating.",
+    "liveFreshness": "200-day live valuation rule remains unchanged.",
+    "auditUnit": "one per-record modeled source-term occurrence; one-to-one distinct raw comparison required",
+    "genuineNA": "not an unprovided field or structural pillar NA",
+    "humanApprovalRequired": false
+  },
+  "population": {
+    "records": 14,
+    "fields": 43,
+    "fieldArithmeticMatches": 43,
+    "sampleRecords": 3,
+    "sampleMetricsMatching": 12
+  },
+  "rawAudit": {
+    "rawComparisons": 57,
+    "rawComparisonsMatching": 57,
+    "modeledInputOccurrences": 248,
+    "previousOneToOneMappedOccurrences": 41,
+    "additionalLeafChecks": 12,
+    "additionalLeafChecksMatching": 12,
+    "oneToOneMappedOccurrences": 53,
+    "oneToOnePercentage": 21.370967741935484,
+    "unmappedComparisons": 16,
+    "individualChecks": [
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2022-03-31:revenue",
+        "sourceValue": "29101.28",
+        "candidateValue": "29101.28",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2022-03-31:pbt",
+        "sourceValue": "4187.72",
+        "candidateValue": "4187.72",
+        "status": "MATCH",
+        "inventoryKey": "2022:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2022-03-31:finance",
+        "sourceValue": "95.41",
+        "candidateValue": "95.41",
+        "status": "MATCH",
+        "inventoryKey": "2022:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2022-03-31:depreciation",
+        "sourceValue": "816.36",
+        "candidateValue": "816.36",
+        "status": "MATCH",
+        "inventoryKey": "2022:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2023-03-31:revenue",
+        "sourceValue": "34488.59",
+        "candidateValue": "34488.59",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2023-03-31:pbt",
+        "sourceValue": "5688.83",
+        "candidateValue": "5688.83",
+        "status": "MATCH",
+        "inventoryKey": "2023:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2023-03-31:finance",
+        "sourceValue": "144.45",
+        "candidateValue": "144.45",
+        "status": "MATCH",
+        "inventoryKey": "2023:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2023-03-31:depreciation",
+        "sourceValue": "858.02",
+        "candidateValue": "858.02",
+        "status": "MATCH",
+        "inventoryKey": "2023:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2024-03-31:revenue",
+        "sourceValue": "35494.73",
+        "candidateValue": "35494.73",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2024-03-31:pbt",
+        "sourceValue": "7347.77",
+        "candidateValue": "7347.77",
+        "status": "MATCH",
+        "inventoryKey": "2024:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2024-03-31:finance",
+        "sourceValue": "205.17",
+        "candidateValue": "205.17",
+        "status": "MATCH",
+        "inventoryKey": "2024:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2024-03-31:depreciation",
+        "sourceValue": "853.00",
+        "candidateValue": "853.00",
+        "status": "MATCH",
+        "inventoryKey": "2024:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2025-03-31:revenue",
+        "sourceValue": "33905.62",
+        "candidateValue": "33905.62",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2025-03-31:pbt",
+        "sourceValue": "5103.07",
+        "candidateValue": "5103.07",
+        "status": "MATCH",
+        "inventoryKey": "2025:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2025-03-31:finance",
+        "sourceValue": "227.02",
+        "candidateValue": "227.02",
+        "status": "MATCH",
+        "inventoryKey": "2025:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "2025-03-31:depreciation",
+        "sourceValue": "1026.34",
+        "candidateValue": "1026.34",
+        "status": "MATCH",
+        "inventoryKey": "2025:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2022-03-31:revenue",
+        "sourceValue": "14136.26",
+        "candidateValue": "14136.26",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2022-03-31:pbt",
+        "sourceValue": "2078.33",
+        "candidateValue": "2078.33",
+        "status": "MATCH",
+        "inventoryKey": "2022:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2022-03-31:finance",
+        "sourceValue": "144.29",
+        "candidateValue": "144.29",
+        "status": "MATCH",
+        "inventoryKey": "2022:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2022-03-31:depreciation",
+        "sourceValue": "200.54",
+        "candidateValue": "200.54",
+        "status": "MATCH",
+        "inventoryKey": "2022:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2023-03-31:revenue",
+        "sourceValue": "16300.55",
+        "candidateValue": "16300.55",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2023-03-31:pbt",
+        "sourceValue": "3032.77",
+        "candidateValue": "3032.77",
+        "status": "MATCH",
+        "inventoryKey": "2023:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2023-03-31:finance",
+        "sourceValue": "169.10",
+        "candidateValue": "169.10",
+        "status": "MATCH",
+        "inventoryKey": "2023:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2023-03-31:depreciation",
+        "sourceValue": "225.91",
+        "candidateValue": "225.91",
+        "status": "MATCH",
+        "inventoryKey": "2023:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2024-03-31:revenue",
+        "sourceValue": "16769.27",
+        "candidateValue": "16769.27",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2024-03-31:pbt",
+        "sourceValue": "2913.47",
+        "candidateValue": "2913.47",
+        "status": "MATCH",
+        "inventoryKey": "2024:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2024-03-31:finance",
+        "sourceValue": "164.00",
+        "candidateValue": "164.00",
+        "status": "MATCH",
+        "inventoryKey": "2024:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2024-03-31:depreciation",
+        "sourceValue": "300.46",
+        "candidateValue": "300.46",
+        "status": "MATCH",
+        "inventoryKey": "2024:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2025-03-31:revenue",
+        "sourceValue": "17942.67",
+        "candidateValue": "17942.67",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2025-03-31:pbt",
+        "sourceValue": "2926.57",
+        "candidateValue": "2926.57",
+        "status": "MATCH",
+        "inventoryKey": "2025:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2025-03-31:finance",
+        "sourceValue": "138.80",
+        "candidateValue": "138.80",
+        "status": "MATCH",
+        "inventoryKey": "2025:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2025-03-31:depreciation",
+        "sourceValue": "313.34",
+        "candidateValue": "313.34",
+        "status": "MATCH",
+        "inventoryKey": "2025:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2026-03-31:revenue",
+        "sourceValue": "19151.59",
+        "candidateValue": "19151.59",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2026-03-31:pbt",
+        "sourceValue": "3288.78",
+        "candidateValue": "3288.78",
+        "status": "MATCH",
+        "inventoryKey": "2026:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2026-03-31:finance",
+        "sourceValue": "112.76",
+        "candidateValue": "112.76",
+        "status": "MATCH",
+        "inventoryKey": "2026:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "2026-03-31:depreciation",
+        "sourceValue": "336.83",
+        "candidateValue": "336.83",
+        "status": "MATCH",
+        "inventoryKey": "2026:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "capital:currentBorrowing",
+        "sourceValue": "604.13",
+        "candidateValue": "604.13",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Excluded overlapping parent total: it includes separately counted current maturities."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "capital:maturities",
+        "sourceValue": "15.90",
+        "candidateValue": "15.9",
+        "status": "MATCH",
+        "inventoryKey": "2025:current_maturities",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "capital:longTerm",
+        "sourceValue": "259.62",
+        "candidateValue": "259.62",
+        "status": "MATCH",
+        "inventoryKey": "2025:noncurrent_borrowing_total",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "capital:leases",
+        "sourceValue": "1426.54",
+        "candidateValue": "1426.54",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "capital:cash",
+        "sourceValue": "445.28",
+        "candidateValue": "445.28",
+        "status": "MATCH",
+        "inventoryKey": "2025:cash_and_equivalents",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "capital:equity",
+        "sourceValue": "20059.05",
+        "candidateValue": "20059.05",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "term": "capital:tax",
+        "sourceValue": "1393.36",
+        "candidateValue": "1393.36",
+        "status": "MATCH",
+        "inventoryKey": "2025:tax_expense",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:currentMaturities",
+        "sourceValue": "427.03",
+        "candidateValue": "427.03",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:shortTerm",
+        "sourceValue": "644.69",
+        "candidateValue": "644.69",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:currentBorrowing",
+        "sourceValue": "1071.72",
+        "candidateValue": "1071.72",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:longTerm",
+        "sourceValue": "286.11",
+        "candidateValue": "286.11",
+        "status": "MATCH",
+        "inventoryKey": "2026:noncurrent_borrowing_total",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:leases",
+        "sourceValue": "22.45",
+        "candidateValue": "22.45",
+        "status": "MATCH",
+        "inventoryKey": null,
+        "countedAsIndividualModeledOccurrence": false,
+        "mappingExplanation": "Subtotal or component group: no one-to-one inventory term."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:equity",
+        "sourceValue": "5135.88",
+        "candidateValue": "5135.88",
+        "status": "MATCH",
+        "inventoryKey": "2026:total_equity",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:cash",
+        "sourceValue": "220.00",
+        "candidateValue": "220",
+        "status": "MATCH",
+        "inventoryKey": "2026:cash_and_equivalents",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "term": "capital:tax",
+        "sourceValue": "751.77",
+        "candidateValue": "751.77",
+        "status": "MATCH",
+        "inventoryKey": "2026:tax_expense",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "term": "2026:revenue",
+        "sourceValue": "64468",
+        "candidateValue": "64468",
+        "status": "MATCH",
+        "inventoryKey": "2026:revenue_from_operations",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "term": "2026:pbt",
+        "sourceValue": "13812",
+        "candidateValue": "13812",
+        "status": "MATCH",
+        "inventoryKey": "2026:profit_before_tax",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "term": "2026:finance",
+        "sourceValue": "410",
+        "candidateValue": "410",
+        "status": "MATCH",
+        "inventoryKey": "2026:finance_cost",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "term": "2026:depreciation",
+        "sourceValue": "1333",
+        "candidateValue": "1333",
+        "status": "MATCH",
+        "inventoryKey": "2026:depreciation_amortisation",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "term": "2026:disclosed_sales_growth",
+        "sourceValue": "5",
+        "candidateValue": "5",
+        "status": "MATCH",
+        "inventoryKey": "2026:disclosed_sales_growth",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "term": "2026:disclosed_volume_growth",
+        "sourceValue": "4",
+        "candidateValue": "4",
+        "status": "MATCH",
+        "inventoryKey": "2026:disclosed_volume_growth",
+        "countedAsIndividualModeledOccurrence": true,
+        "mappingExplanation": "One-to-one normalized comparison to modeled occurrence."
+      }
+    ],
+    "individualLeafChecks": [
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2022:product_sales",
+        "candidateRawValue": "28830.02",
+        "sourceRawValue": "28830.02",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2022-23].bridge.prior.products",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left",
+          "note": "23A",
+          "row": "Revenue from Sale of Products",
+          "column": "comparative FY22"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2022:service_sales",
+        "candidateRawValue": "93.46",
+        "sourceRawValue": "93.46",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2022-23].bridge.prior.services",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left",
+          "note": "23A",
+          "row": "Revenue from Sale of Services",
+          "column": "comparative FY22"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2022:other_operating_revenue",
+        "candidateRawValue": "177.80",
+        "sourceRawValue": "177.80",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2022-23].bridge.prior.otherOperating",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left",
+          "note": "23A",
+          "row": "Other Operating Revenue",
+          "column": "comparative FY22"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2023:product_sales",
+        "candidateRawValue": "34253.35",
+        "sourceRawValue": "34253.35",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2022-23].bridge.current.products",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left",
+          "note": "23A",
+          "row": "Revenue from Sale of Products",
+          "column": "current FY23"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2023:service_sales",
+        "candidateRawValue": "114.48",
+        "sourceRawValue": "114.48",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2022-23].bridge.current.services",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left",
+          "note": "23A",
+          "row": "Revenue from Sale of Services",
+          "column": "current FY23"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2023:other_operating_revenue",
+        "candidateRawValue": "120.76",
+        "sourceRawValue": "120.76",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2022-23].bridge.current.otherOperating",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left",
+          "note": "23A",
+          "row": "Other Operating Revenue",
+          "column": "current FY23"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2024:product_sales",
+        "candidateRawValue": "35248.88",
+        "sourceRawValue": "35248.88",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2023-24].bridge.current.products",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+          "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210,
+          "panel": "left",
+          "note": "22A",
+          "row": "Revenue from Sale of Products",
+          "column": "current FY24"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2024:service_sales",
+        "candidateRawValue": "133.24",
+        "sourceRawValue": "133.24",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2023-24].bridge.current.services",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+          "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210,
+          "panel": "left",
+          "note": "22A",
+          "row": "Revenue from Sale of Services",
+          "column": "current FY24"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2024:other_operating_revenue",
+        "candidateRawValue": "112.61",
+        "sourceRawValue": "112.61",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2023-24].bridge.current.otherOperating",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+          "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210,
+          "panel": "left",
+          "note": "22A",
+          "row": "Other Operating Revenue",
+          "column": "current FY24"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2025:product_sales",
+        "candidateRawValue": "33626.82",
+        "sourceRawValue": "33626.82",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2024-25].bridge.current.products",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+          "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223,
+          "panel": "left",
+          "note": "22A",
+          "row": "Revenue from Sale of Products",
+          "column": "current FY25"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2025:service_sales",
+        "candidateRawValue": "170.54",
+        "sourceRawValue": "170.54",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2024-25].bridge.current.services",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+          "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223,
+          "panel": "left",
+          "note": "22A",
+          "row": "Revenue from Sale of Services",
+          "column": "current FY25"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "inventoryKey": "2025:other_operating_revenue",
+        "candidateRawValue": "108.26",
+        "sourceRawValue": "108.26",
+        "difference": "0.00",
+        "status": "MATCH",
+        "unit": "INR_CRORES",
+        "candidateArtifact": "lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+        "candidateJsonPath": "sources[FY2024-25].bridge.current.otherOperating",
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+          "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223,
+          "panel": "left",
+          "note": "22A",
+          "row": "Other Operating Revenue",
+          "column": "current FY25"
+        },
+        "countedAsIndividualModeledOccurrence": true
+      }
+    ],
+    "note": "The original 57 comparisons include subtotals or overlapping groups. Asian current borrowing total is also excluded because it contains separately counted maturities. Individually checked source leaves are counted separately, once per modeled occurrence."
+  },
+  "hul": {
+    "marketDate": "2025-05-30",
+    "priceINR": "2349.35",
+    "shares": "2349591262",
+    "pe": 51.835968,
+    "screenInWindow": 0,
+    "screenUniverseCompleteness": "UNKNOWN",
+    "fy26NoShareChange": "ex-post corroboration only"
+  },
+  "blockers": [
+    "Historical observation-specific as-of and pre-observation dissemination are not established for each of the 14 records and their supporting sources.",
+    "Sample record audits and 14 source-supported classification determinations are incomplete; 12 metric matches do not establish complete record agreement.",
+    "A genuine record-level NOT_APPLICABLE has not been established; absent evidence and structural pillar NAs are not genuine record NAs.",
+    "HUL exchange screen has zero in-window rows but unknown action-universe completeness; share-count continuity is retrospective and does not establish every action.",
+    "Zero estimated observations has not been established for the full population.",
+    "A Consumer-specific verified freeze/state writer is not implemented; this read-only diagnostic cannot enter E-06."
+  ]
+}

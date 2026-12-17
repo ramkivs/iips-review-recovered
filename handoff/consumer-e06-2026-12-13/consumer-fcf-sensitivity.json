@@ -1,0 +1,205 @@
+{
+  "schema": "consumer-fcf-yield-sensitivity/1",
+  "status": "HYPOTHETICAL_NOT_ADMITTED",
+  "frozenDatasetSha256": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "asOf": "2026-12-04",
+  "proposal": {
+    "bands": [
+      {
+        "condition": "yield < 0",
+        "score": 40
+      },
+      {
+        "condition": "0 <= yield < 3",
+        "score": 60
+      },
+      {
+        "condition": "3 <= yield <= 6",
+        "score": 75
+      },
+      {
+        "condition": "yield > 6",
+        "score": 90
+      }
+    ],
+    "capitalEfficiencyWeight": 0.1,
+    "source": "Energy ladder used as an illustrative Consumer proposal, not an approved Consumer calibration",
+    "missing": "No FCF pillar when required inputs unavailable"
+  },
+  "limitations": [
+    "Columns are hypothetical band-score scenarios, not observed issuer yields or predictions.",
+    "All existing metrics and pillar eligibility are held fixed; applicability renormalisation follows current v3 engine.",
+    "Baseline historical admission qualifications, live freshness and corporate-action constraints remain in force."
+  ],
+  "rows": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "segment": "staples",
+      "baseline": 76.7,
+      "applicableWeight": 0.75,
+      "scenarioComposite": {
+        "40": 72.4,
+        "60": 74.7,
+        "75": 76.5,
+        "90": 78.2
+      }
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "segment": "staples",
+      "baseline": 52.7,
+      "applicableWeight": 0.55,
+      "scenarioComposite": {
+        "40": 50.8,
+        "60": 53.8,
+        "75": 56.2,
+        "90": 58.5
+      }
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "segment": "staples",
+      "baseline": 75,
+      "applicableWeight": 0.7,
+      "scenarioComposite": {
+        "40": 70.6,
+        "60": 73.1,
+        "75": 75,
+        "90": 76.9
+      }
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "segment": "staples",
+      "baseline": 82.5,
+      "applicableWeight": 0.7,
+      "scenarioComposite": {
+        "40": 77.2,
+        "60": 79.7,
+        "75": 81.6,
+        "90": 83.4
+      }
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "segment": "discretionary",
+      "baseline": 72.6,
+      "applicableWeight": 0.85,
+      "scenarioComposite": {
+        "40": 69.2,
+        "60": 71.3,
+        "75": 72.9,
+        "90": 74.5
+      }
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "segment": "discretionary",
+      "baseline": 78.5,
+      "applicableWeight": 0.85,
+      "scenarioComposite": {
+        "40": 74.5,
+        "60": 76.6,
+        "75": 78.2,
+        "90": 79.7
+      }
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "segment": "staples",
+      "baseline": 75,
+      "applicableWeight": 0.2,
+      "scenarioComposite": {
+        "40": 63.3,
+        "60": 70,
+        "75": 75,
+        "90": 80
+      }
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "segment": "staples",
+      "baseline": 81.4,
+      "applicableWeight": 0.35,
+      "scenarioComposite": {
+        "40": 72.2,
+        "60": 76.7,
+        "75": 80,
+        "90": 83.3
+      }
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "segment": "staples",
+      "baseline": 84.9,
+      "applicableWeight": 0.8500000000000001,
+      "scenarioComposite": {
+        "40": 80.2,
+        "60": 82.3,
+        "75": 83.8,
+        "90": 85.4
+      }
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "segment": "staples",
+      "baseline": 84.9,
+      "applicableWeight": 0.8500000000000001,
+      "scenarioComposite": {
+        "40": 80.2,
+        "60": 82.3,
+        "75": 83.8,
+        "90": 85.4
+      }
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "segment": "staples",
+      "baseline": 85.7,
+      "applicableWeight": 0.7,
+      "scenarioComposite": {
+        "40": 80,
+        "60": 82.5,
+        "75": 84.4,
+        "90": 86.3
+      }
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "segment": "staples",
+      "baseline": 85.7,
+      "applicableWeight": 0.7,
+      "scenarioComposite": {
+        "40": 80,
+        "60": 82.5,
+        "75": 84.4,
+        "90": 86.3
+      }
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "segment": "retailer",
+      "baseline": 40,
+      "applicableWeight": 0.2,
+      "scenarioComposite": {
+        "40": 40,
+        "60": 46.7,
+        "75": 51.7,
+        "90": 56.7
+      }
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "segment": "restaurant",
+      "baseline": 75,
+      "applicableWeight": 0.2,
+      "scenarioComposite": {
+        "40": 63.3,
+        "60": 70,
+        "75": 75,
+        "90": 80
+      }
+    }
+  ]
+}

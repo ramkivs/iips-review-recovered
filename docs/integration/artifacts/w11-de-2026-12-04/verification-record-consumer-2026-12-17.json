@@ -1,0 +1,185 @@
+{
+  "attestation": {
+    "signedAt": "2026-12-17",
+    "signedBy": "Principal / Program Authority (Ramki)",
+    "statement": "Examined: PA-W11-VER-01 Rev 5 gate specification (e826bf06...), archived Rev 4/3/1 gates, verification-state.json, consumer-e06-frozen-dataset.json (raw sha256 c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703, candidateDigest 1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf), CONSUMER-E06-ADM-2026-12-16.md (f9067c2f...), CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md (c5081a64...), docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17 Rev 9 / manifest Rev 14 artifacts (25/25 pins; 3/3 consumer pins match), EngineRegistry.ts (blob 756fb93c...), ConsumerScoreEngineV3.ts, ConsumerScoreEngine.ts, consumer-calibration-3.0.0.json (1c74ec38...) and 1.0.0.json (2c25fa39...), two-process deterministic replay on unmodified main@6e3b43bd (63c9d3da... / determinismDigest c315859a...), full replay JSON (efae83e1...), PR #843 (af04e2c) adjudication docs in handoff/consumer-e06-2026-12-13/ including byte-identical reproduction of consumer-v12-shared-check.ts (fa64b457...) and 10/10 passing consumer script tests, and green post-merge CI runs 49987835041 (iips-platform, fetch-depth: 0) and 49987835112 (cap03-revision7-irr-static) on main@6e3b43bd. Not examined in this pass: direct local rehashing of the 30 archived consumer source PDFs (stored on remote branch origin/evidence/consumer-e06-2026-12-13 @ b7359b0b09c171a611e42b9604bf33d41b7528a3, not checked out in main; previously verified in PR #843 freeze-readonly and v13-verification/SHA256SUMS 4cb9d8db...), raw PDF re-extraction, fresh primary-source check of the provisional Godrej FY24 extract, or clean candidate-era lockfile installation (ec76ff69...). Per W11-DM, this is an attributed single-user written instruction recorded with deterministic machine-checkable artifacts; no independent verifier or cryptographic signature is claimed."
+  },
+  "candidate": {
+    "acceptanceDigest": "737ae2a207b153487d401c8c3db09d28feac3bbe263323e15fa18469447c647a",
+    "frozenAt": "2026-12-17",
+    "frozenBy": "Principal / Program Authority (Ramki) — consumer VR v1 pass (PR #846 merge commit on main 6e3b43bd)",
+    "ladderDigest": "12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e",
+    "manifestDigest": "ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0",
+    "sha": "6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d"
+  },
+  "digest": "9163f47953ac7ca1cf26689628f5171144ac2c74c8960091337ce10aa5200d83",
+  "engineId": "sector.consumer",
+  "entry": [
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json",
+      "id": "E-01",
+      "note": "33/33 pass (0 open, 0 fail); consumer header matches consumer-calibration-3.0.0.json and version 3.0.0; canonical digest 737ae2a207b153487d401c8c3db09d28feac3bbe263323e15fa18469447c647a.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-a13-pin-manifest-rev14.json",
+      "id": "E-02",
+      "note": "PA-W11-A13-V3-MANIFEST rev 14: 25/25 pinned paths match disk (all 3 consumer pins match: ConsumerCalibrationV3.ts b5d5cb17..., consumer-calibration-3.0.0.json 1c74ec38..., ConsumerScoreEngineV3.ts dcf330e1...); digest ff818db094bc62291ac3b9f888cc3ea4a725156c3120d5aa19c98b9e155252f0.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ratified-score-ladder-rev9.json",
+      "id": "E-03",
+      "note": "Single instrument PA-W11-SCORE-01 (CM-R4); ratified ladder [30, 40, 55, 60, 75, 90] equals calibration-reachable set; digest 12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "id": "E-04",
+      "note": "Candidate SHA 6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d (PR #846 merge commit on main, merged 2026-12-17T05:57:19Z; green post-merge CI runs 49987835041 and 49987835112) recorded with all four docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17 Rev 9 / manifest Rev 14 digests reproducing (validation digest 06ea4cf81c2ff747734eaacadeac195f775263294249dfc0068c6e800f3521eb).",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "iips-platform/scripts/lib/w11deGate.ts + iips-platform/src/integration/EngineRegistry.ts",
+      "id": "E-05",
+      "note": "Version union resolves known versions (1.0.0/2.0.0/3.0.0) without fall-through; unrecognised versions throw loudly (D-1).",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json + handoff/consumer-e06-2026-12-13/CONSUMER-E06-ADM-2026-12-16.md + handoff/consumer-e06-2026-12-13/CONSUMER-E06-TIMING-SUPPLEMENT-2026-12-16.md",
+      "id": "E-06",
+      "note": "FROZEN_WITH_QUALIFICATIONS under PA determination CONSUMER-E06-ADM-2026-12-16 (sha256 f9067c2f...): 14 observations (>= 12), 8 distinct issuers, 2 fiscal years (>= 2), 7/7 active band families populated (post-PA-W11-DW-01 floor 7), 4/6 segments (>= 4), MARGIN_RESILIENCE_INDEX exercised (9 rows), genuine record-level NA floor waived (0 relabelled from missing), 3 issuer letters + 11 signing-date proxies. Raw dataset SHA-256 c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703; candidateDigest 1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf.",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json",
+      "id": "E-07",
+      "note": "All 3 consumer residuals are CLOSED and signed in verification-state.json: CM-R1 (fcfYield, bound 0, PA-W11-DK-01 D-3), CM-R2 (peRatio, recorded historical bound 3, PA-W11-DK-01 D-4), CM-R3 (brandLoyalty, bound 0, PA-W11-DW-01).",
+      "satisfied": true
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json + docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json + docs/integration/PA-W11-VER-01-V3-VERIFICATION-GATE-2026-12-04.md",
+      "id": "E-08",
+      "note": "Gate spec rev 5 digest e826bf06140e4929ae94fc93d55ec1da24da85b234a584be6afafa59f0b08b26 and template digest b94996f34587ea82e79bb735d70d1ed9654d9697d898dec19482bd66b78e12fe (gateRevision: 5) reproduce identically.",
+      "satisfied": true
+    }
+  ],
+  "exit": [
+    {
+      "evidencePath": "iips-platform/scripts/consumer-verification-replay.ts + handoff/consumer-e06-2026-12-17/VERIFICATION-TRANSCRIPT-2026-12-17.txt + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json",
+      "finding": "Candidate SHA pinned to clean post-merge main commit 6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d (PR #846 merge commit). All four Rev 9 / manifest Rev 14 digests reproduce; 3/3 consumer A13 pins match disk (consumer-calibration-3.0.0.json 1c74ec38f3f47bb53c1e9f879cc0117be2e0b664624695082e07c6b7c56c6461; note historical candidate ec76ff69... used pre-PA-W11-DW-01 calibration f232d9d0... per PR #843). Two independent Node v22.22.3 processes running consumer-verification-replay.ts --determinism-only on unmodified 6e3b43bd produced byte-identical output (sha256 63c9d3da40625d85c4d5481ea2bedaab455d0243077c8027c8704c63ca675d2a; determinismDigest c315859a2c64efa334205e9ac579c12b09c23f51d03dca717a4bc7051f22ff7d); full replay JSON sha256 efae83e195f02f1597fa21430545c7dcbbb298e9857510bd19b02a7b86e611bb. All 14/14 real composites and pillars are finite in [0, 100] and match sealed observations and scoreReplay rows (0 diff).",
+      "id": "V-01",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "iips-platform/scripts/consumer-verification-replay.ts + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json + docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ratified-score-ladder-rev9.json",
+      "finding": "All 7 active bandScores families (CM-001, CM-002, CM-003, CM-005, CM-006, CM-008, CM-009) match ratified-score-ladder-rev9.json; decommissioned CM-007-brand-loyalty is absent. All 6 rungs [30, 40, 55, 60, 75, 90] are reachable calibration-wide; AC-02 and AC-03 pass in Rev 9.",
+      "id": "V-02",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "iips-platform/scripts/consumer-verification-replay.ts + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json",
+      "finding": "All 21 thresholds across the 7 active families swept at (-1e-6, exact, +1e-6) — 63 evaluated points, all finite and inside the ratified ladder. Like Hospitality (SM-12), each of the 7 families has 1 overlapping inclusive middle cut (15, 14, 5, 50, 0.6, 2.5, 20) that resolves deterministically via first-match-wins.",
+      "id": "V-03",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json + handoff/consumer-e06-2026-12-13/CONSUMER-V3-V04-V13-ADJUDICATION-DISPOSITION.md",
+      "finding": "Exact rational r1h2e recomputation matches ConsumerScoreEngineV3 on 14/14 real observations (0 diff). All 14/14 records explicitly include capital-efficiency in notApplicable[] (matching scoreReplay[] 14/14). Across 98 total metric cells (14 x 7), 43 are populated and 55 remain missing (never coerced to zero or relabelled as genuine record-level NA; genuine record-level NA is 0, waived for E-06 under CONSUMER-E06-ADM-2026-12-16). Note per PR #843 disposition: numeric 0 entries inside pillars for excluded pillars are interface placeholders accompanying notApplicable[] and are excluded from composite weight renormalisation.",
+      "id": "V-04",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "iips-platform/src/integration/EngineRegistry.ts + iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json + docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/v3-acceptance-evidence-rev9.json",
+      "finding": "All 3 CERTIFIED_ENGINES_V3 entries remain PENDING_VERIFICATION, liveQualificationAllowed: false, routingEligible: false, on PA-W11-VER-01, with zero CERTIFIED entries. EngineRegistry.ts (Git blob 756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0, matching np12-n4 approvedBlob, verified in full-history CI run 49987835041) records sector.consumer calibration 3.0.0 and freezeManifest Revision 14. Rev 9 acceptance header matches consumer-calibration-3.0.0.json and version 3.0.0. Non-blocking note: EngineRegistry.ts readinessCertificate still reads \"PENDING PA-W11-VER-01 — ENTERED, ADJUDICATION PENDING (Rev 5; see consumer-e06-frozen-dataset.json)\"; intentionally left untouched in this PR so iips-platform/src stays byte-identical to candidate 6e3b43bd.",
+      "id": "V-05",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json + handoff/consumer-e06-2026-12-13/CONSUMER-V3-V04-V13-ADJUDICATION-DISPOSITION.md",
+      "finding": "All 6 segment weight profiles (staples, discretionary, luxury, retailer, restaurant, dtc) sum to 1.0 both rationally and in IEEE-754 floating point (6/6 exact; no IEEE-754 tie-break discrepancy like hospitality SM-14). 4/6 segments are observed in the frozen set (discretionary, restaurant, retailer, staples; meeting E-06 floor >= 4; dtc and luxury have 0 observations). Note per PR #843 disposition: ConsumerScoreEngineV3 selects weights strictly by segment; businessModel is accepted as input metadata rather than an independent score selector.",
+      "id": "V-06",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json + handoff/consumer-e06-2026-12-13/CONSUMER-V3-V10-V12-VERIFICATION-TRANSCRIPT.md",
+      "finding": "Consumer-specific defect closures verified on real observations (the W11-DA hospitality EBITDA x2 defect does not apply to Consumer): (1) PA 034 / CM-R4 (ROIC CM-002-revenue-growth -> CM-005-roic): 4 populated rows — Asian Paints FY25 (17.6896%) and FY26 (17.9562%) drop from 90 to 75 (-15 each; profitability 79.5 -> 75.0), Britannia FY25/FY26 remain 90 (0 delta); (2) PA-W11-DK-01 D-4 / CM-R2 (peRatio CM-003-leverage -> CM-009-valuation): 1 populated row (HUL FY25 51.835968x, 30 -> 40, removing the wrong-family leverage binding); (3) MARGIN_RESILIENCE_INDEX exercised on 9 populated rows. AC-10 passes in Rev 9.",
+      "id": "V-07",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json + docs/integration/artifacts/w11-de-pa-w11-ver-01-rev5-2026-12-17/ratified-score-ladder-rev9.json + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json",
+      "finding": "NOT WAIVED (cohort gap). Zero emitted scores lie outside [30, 40, 55, 60, 75, 90], and calibration-wide reachability is 6/6. However, across the 43 populated cells on the 14 real observations, only 4/6 rungs are emitted ([40, 60, 75, 90]; counts 40:6, 60:1, 75:17, 90:19), missing score rungs 30 (CM-003-leverage debtEbitda > 3.5x) and 55 (2.5x < debtEbitda <= 3.5x).",
+      "id": "V-08",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json + handoff/consumer-e06-2026-12-13/CONSUMER-E06-ADM-2026-12-16.md + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json",
+      "finding": "NOT WAIVED (cohort & audit/timing gaps). E-06 floors pass (14 observations >= 12, 8 issuers, 2 FYs >= 2, 7/7 families populated, 4/6 segments >= 4, leaf audit 53/248 = 21.37% with 100% agreement on selected leaves, 0 synthetic pipeline imputations by governance disposition). Open gaps: (1) only 3/7 active families cross a threshold (CM-001, CM-002, CM-005); 4/7 are single-sided and unwaived: CM-003-leverage (n=4, [90]), CM-006-pricing-power (n=1, [40]), CM-008-margin-resilience (n=9, [90]), CM-009-valuation (n=1, [40]); (2) timing relies on 3 issuer-dated submission letters + 11 signing-date proxies (not proof of public dissemination or exchange receipt); (3) 11 explicit dataset qualifications/limitations apply (including HUL FY25 51.835968x P/E action-screen/total-owner-earnings scope, HUL FY26 rounded USG/UVG, and 3 sampled records not constituting full-record independent audits).",
+      "id": "V-09",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json + handoff/consumer-e06-2026-12-13/CONSUMER-V3-V10-V12-VERIFICATION-TRANSCRIPT.md + iips-platform/src/investment/qualification/resolve.ts",
+      "finding": "NOT WAIVED. 0/14 real frozen consumer observations trigger ROIC_PCT PBT <= 0 or a NIL period; all 55 missing cells remain missing and are never scored as zero. Note: PR #846 (6e3b43bd) closed SM-13 (resolve.ts ROIC_PCT emits INVALID / FIELD_IMPUTED_NOT_PERMITTED on imputed inputs). Per PR #843, a provisional Godrej Consumer FY24 extract replay (consumer-v10-godrej-extract-probe.ts, output c74e6c56...) yields INVALID / FIELD_OUT_OF_RANGE on positive PBT (effective tax rate 3.827776) using simulated harness dates and an un-rehashed prior PDF extract — it is NOT a verified primary-source refusal transcript; also, PBT <= 0 has two sign-specific branches (FIELD_ZERO_DENOMINATOR, FIELD_NEGATIVE_BASE) rather than three (FIELD_OUT_OF_RANGE is positive-PBT tax rate).",
+      "id": "V-10",
+      "status": "INSUFFICIENT_DATA"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-state.json + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json + handoff/consumer-e06-2026-12-13/CONSUMER-V3-V04-V13-ADJUDICATION-DISPOSITION.md",
+      "finding": "All 3 consumer residuals are CLOSED and signed in verification-state.json: (1) CM-R1 (fcfYield, PA-W11-DK-01 D-3): verified structural zero (probeMaxCompositeDelta = 0 across 14/14 records for probes [-999, 0, 50, 999]; capital-efficiency NA 14/14); (2) CM-R3 (brandLoyalty, PA-W11-DW-01): verified structural zero (CM-007-brand-loyalty absent from bandScores; probeMaxCompositeDelta = 0 across 14/14 records); (3) CM-R2 (peRatio, PA-W11-DK-01 D-4): CLOSED via dedicated CM-009-valuation family. Preserving PR #843 scope note: the recorded historical 3.0-point distortion figure is the fully populated synthetic baseline (not a universal sparse-input maximum; sparse valuation-only old-scorer moves 60 points, and the historical narrative 67.5 vs 62.7 subtracts to 4.8).",
+      "id": "V-11",
+      "status": "SATISFIED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json + handoff/consumer-e06-2026-12-17/consumer-verification-replay-2026-12-17.json + handoff/consumer-e06-2026-12-13/consumer-v12-shared-components.json + handoff/consumer-e06-2026-12-13/CONSUMER-V3-V10-V12-VERIFICATION-TRANSCRIPT.md",
+      "finding": "Held conservatively PARTIAL / BLOCKED pending explicit PA sign-off on the single +10 peRatio cell. Under Gate Rev 5 (RD-05), ratified ladder [30, 40, 55, 60, 75, 90] equals v1.0.0 published set, and all 14/14 legacy ConsumerScoreEngine (v1.0.0) full runs throw on first missing field (10 CM-006-pricing-power undefined, 4 CM-002-revenue-growth undefined; prohibited/retired brandLoyalty and fcfYield are also absent and never substituted). Across all 43 populated cells (independently corroborated byte-for-byte against PR #843 consumer-v12-shared-check.ts, sha256 fa64b4576b9ef5c9e66d0ab32356f68f7d8d8726104112ad8743c37cbd297721): 38/38 retained-family cells equal (0 delta); 4 roic cells (CM-002 -> CM-005, PA 034/CM-R4) yield 2 equal and 2 strictly lower (-15, Asian Paints FY25/FY26); 1 peRatio cell (HINDUSTAN_UNILEVER:2025-03-31, 51.835968x) yields +10 (30 -> 40), strictly caused by the PA-ratified PA-W11-DK-01 D-4 / CM-R2 replacement of wrong-family CM-003-leverage (bottom rung 30) with CM-009-valuation (bottom rung 40). Exact rational r1h2e composite check matches 14/14. Per PR #843, full-composite v1/v3 parity remains structurally infeasible without prohibited v1-only fields.",
+      "id": "V-12",
+      "status": "PARTIAL / BLOCKED"
+    },
+    {
+      "evidencePath": "docs/integration/artifacts/w11-de-2026-12-04/verification-record-consumer-2026-12-17.json + handoff/consumer-e06-2026-12-17/VERIFICATION-TRANSCRIPT-2026-12-17.txt + handoff/consumer-e06-2026-12-17/SHA256SUMS.txt + handoff/consumer-e06-2026-12-13/CONSUMER-V3-V13-VERIFICATION-LOG.md",
+      "finding": "Held conservatively PARTIAL / BLOCKED (matching PR #843 CONSUMER-V3-V13-VERIFICATION-LOG.md). All local/CI checks reproduced: 5/5 canonical gate/template checks, 25/25 Rev 14 pins, 2-process determinism (63c9d3da...), PR #843 consumer-v12-shared-check.ts (fa64b457...) and 10/10 consumer script tests, plus green full-history post-merge CI on main@6e3b43bd (runs 49987835041 and 49987835112). Open boundaries preventing SATISFIED: (1) the 30 archived consumer source PDFs reside on remote branch origin/evidence/consumer-e06-2026-12-13 (b7359b0b09c171a611e42b9604bf33d41b7528a3), not checked out in main and not locally re-hashed in this pass (previously verified in PR #843 freeze-readonly and v13-verification/SHA256SUMS 4cb9d8db...); (2) PR #843 notes clean-environment reproduction of the historical candidate commit ec76ff69... with its candidate-era lockfile remains partial (and open V-08/V-09/V-10 real-source evidence is not yet resolved).",
+      "id": "V-13",
+      "status": "PARTIAL / BLOCKED"
+    }
+  ],
+  "gateId": "PA-W11-VER-01",
+  "gateRevision": 5,
+  "instructions": "One record per engine per candidate. Complete every field; an empty field is a FAIL, not a blank. The verifier signs `attestation`; the Gate Owner countersigns `outcome.approvedBy`.",
+  "limitations": [
+    "Signing dates are user-authorized timing proxies, not evidence of public dissemination of exact PDF bytes.",
+    "Submission letters are issuer-dated and do not independently establish exchange receipt.",
+    "Additional lookback/supplemental source dissemination is not independently established.",
+    "Three sampled records have 12 numeric metric matches, not complete independent record audits.",
+    "Zero synthetic pipeline imputation is a governance disposition; 42 metric checks and one HUL action-conditional metric do not independently certify all estimates.",
+    "HUL action screen completeness is unknown; FY26 share-count continuity is retrospective.",
+    "FY26 HUL price contribution uses rounded and scope-qualified USG and UVG.",
+    "Live 200-day valuation freshness is separate; eight annual series were STALE at the actual cutoff.",
+    "Genuine NA floor waived; missing values remain missing. Classifications admitted with qualifications.",
+    "Marico India and consolidated scopes are not assumed interchangeable; Asian segments fail closed where scope is unestablished.",
+    "Jubilant discontinued components and held-for-sale liabilities and Dabur current maturities remain undisclosed or unidentified."
+  ],
+  "observations": {
+    "auditAgreementPercent": 100,
+    "auditSamplePercent": 21.370967741935484,
+    "bandFamiliesExercised": 7,
+    "datasetDigest": "c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703",
+    "fiscalYears": 2,
+    "realIssuerObservations": 14,
+    "rejectedObservations": []
+  },
+  "outcome": {
+    "approvedAt": "2026-12-17",
+    "approvedBy": "Principal / Program Authority (Ramki)",
+    "rationale": "Initial formal verification record (VR v1) of sector.consumer (IES-013, v3.0.0) under PA-W11-VER-01 Revision 5 / PA-W11-A13-V3-MANIFEST Revision 14 at clean post-merge main candidate 6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d, cross-referencing PR #843 (af04e2c) adjudication artifacts in handoff/consumer-e06-2026-12-13/. Yields 8 SATISFIED (V-01, V-02, V-03, V-04, V-05, V-06, V-07, V-11), 4 PARTIAL / BLOCKED (V-08 missing rungs 30/55; V-09 4/7 single-sided families + timing proxies/qualifications; V-12 conservatively held on the single +10 HUL FY25 peRatio cell 30->40 from PA-W11-DK-01 D-4 replacement of CM-003-leverage with CM-009-valuation, with 38/38 retained cells equal; V-13 conservatively held because the 30 source PDFs sit on external branch origin/evidence/consumer-e06-2026-12-13 and clean candidate-era lockfile replay remains partial per PR #843), and 1 INSUFFICIENT_DATA (V-10 0/14 real PBT <= 0 / NIL). Carries all 11 frozen dataset qualifications/limitations. Engine remains NOT certified, NOT registry-eligible, and NOT routable.",
+    "registryEligible": false,
+    "verdict": "NOT VERIFIED"
+  },
+  "templateId": "PA-W11-VER-01-VR",
+  "verifier": {
+    "authoredNothingUnderTest": false,
+    "independenceAttested": false,
+    "name": "NOT_APPLICABLE (single-user local non-production scope per W11-DM; sole operator Principal / Program Authority Ramki)"
+  }
+}

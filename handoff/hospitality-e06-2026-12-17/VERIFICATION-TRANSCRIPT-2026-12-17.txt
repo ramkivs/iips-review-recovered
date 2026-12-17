@@ -1,0 +1,87 @@
+PA-W11-VER-01 Revision 4 — sector.hospitality VR v2 (SM-10) Verification Transcript
+Date: 2026-12-17
+Candidate HEAD (merged PR #844 on main): ad6310dd76083edc9cb29c1104cbf971b4a5abee
+Node: v22.22.3 | npm: 10.9.8
+Post-merge CI on main@ad6310dd76083edc9cb29c1104cbf971b4a5abee:
+  - iips-platform (fetch-depth: 0): run 49978707688 / job 154054327387 — PASS (2m42s)
+  - CAP-03 Revision 7 IRR-only static checks: run 49978707585 / job 154054326613 — PASS (50s)
+
+=== 1. Two-process determinism replay (ad6310dd) ===
+proc1: 5b24d28a9db9637c7bfd6152e3cb661b9187d3f31de872a512092bd51709d01b  (--determinism-only run 1)
+proc2: 5b24d28a9db9637c7bfd6152e3cb661b9187d3f31de872a512092bd51709d01b  (--determinism-only run 2)
+cmp: BYTE-IDENTICAL
+determinismDigest: 61fac188843bc5a7b43073a1e6770476ab1299930bda9cf16f3742de8fe9184f
+full replay json: eae5bf9924d9826b076d00ff8ce7c1ba60390ff8e9be602bf96aa6740d63bb04
+
+=== 2. Replay summary (V-01..V-13, canonical checks, pins, registry) ===
+head: ad6310dd76083edc9cb29c1104cbf971b4a5abee
+canonicalChecks: {"e06FrozenDataset":true,"verificationGateRev1Archived":true,"verificationGateRev1PreSplit":true,"verificationGateRev2Waiver":true,"verificationGateRev3Archived":true,"verificationGateRev4":true,"verificationRecordHospitality":true,"verificationRecordTemplate":true}
+manifestRev13: {"revision":13,"digestRecorded":"4e34de0a55a8b9b1e6f05d261904322f51c77a9b12d4d8e72803320c43b153af","digestMatchesLiveBuilder":true,"pinsMatched":25,"pinsTotal":25}
+v01: {"allFiniteInRange":true,"allMatchSealedOutputs":true,"allMatchCal30Outputs":true,"calibration31FileSha256":"23a4ed6ac9407a02a684d6e278271a7e7f72e2ab61ab0bdd49c2a2fdd0e09ab2","calibration30FileSha256":"7b8b8ad5d34b836e0fafee39c7d12dc64406b357f3b8916db0d7d4dd9b8849c8","determinismDigest":"61fac188843bc5a7b43073a1e6770476ab1299930bda9cf16f3742de8fe9184f"}
+v02_v03: {"cutsTotal":24,"probesTotal":72,"probesAllInLadder":true,"probesMonotoneViolations":0,"inclusiveOverlaps":8}
+v05: {"engineRegistryGitBlob":"8bdf67b712834f3c17c203546d68d3447ca8fff1","engineRegistryMatchesNp12ApprovedBlob":true,"isCertifiedV3Hospitality":false,"calibrationFileMismatch":false,"calibrationFile":"iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json","calibrationVersion":"3.1.0","verificationStatus":"PENDING_VERIFICATION","routingEligible":false,"liveQualificationAllowed":false}
+v06: {"allSumToOne":true,"realModelCounts":{"asset-light":2,"managed":3,"owned":7}}
+v07: {"ebitdaDrops":3,"roicDrops":10,"inflated":0}
+v08: {"emittedUnique":[40,55,60,75,90],"missingRungs":[30,35],"outOfLadderCount":0,"rungCounts":{"30":0,"35":0,"40":8,"55":1,"60":6,"75":27,"90":24}}
+v09: {"familiesPopulated":7,"familiesTwoSidedStrict":6,"familiesSingleSidedPopulated":["HM-010-fee-mix"],"familiesUnpopulated":["HM-008-gop"]}
+v10: {"realDataCounts":{"genuineNotApplicable":2,"missing":28,"present":66,"roicMax":15.625117336111888,"roicMin":3.676382827153156,"roicNonPositivePbtCount":0,"roicPopulatedCount":12,"structuredNilByDisclosureInputs":0},"syntheticCases":14,"isCertifiedV3Hospitality":false}
+v11: {"gridRows":20,"gridMaxDeltaOverall":0,"realSweepRows":12,"realSweepMaxDeltaOverall":0,"disposition":"CLOSED","bound":0}
+v12: {"laddersEqualAsSets":true,"populatedCellPairedSummary":{"equal":53,"inflated":0,"strictlyLower":13,"totalCells":66},"rawRealPairedTotal":12,"rawRealPairedThrows":12,"realExactRationalR1h2eCheck":{"allMatch":true,"rows":[{"engineComposite":79.7,"exactRationalComposite":79.7,"match":true,"recordId":"CHALET-FY2025-OBSERVATION-02"},{"engineComposite":76.7,"exactRationalComposite":76.7,"match":true,"recordId":"CHALET-FY2026-OBSERVATION-01"},{"engineComposite":90,"exactRationalComposite":90,"match":true,"recordId":"EIH-FY2024-OBSERVATION-03"},{"engineComposite":90,"exactRationalComposite":90,"match":true,"recordId":"EIH-FY2025-OBSERVATION-02"},{"engineComposite":84.5,"exactRationalComposite":84.5,"match":true,"recordId":"EIH-FY2026-OBSERVATION-01"},{"engineComposite":80.8,"exactRationalComposite":80.8,"match":true,"recordId":"IHCL-FY2025-OBSERVATION-01"},{"engineComposite":77.8,"exactRationalComposite":77.8,"match":true,"recordId":"IHCL-FY2026-OBSERVATION-01"},{"engineComposite":66.4,"exactRationalComposite":66.4,"match":true,"recordId":"LEMON-TREE-FY2024-OBSERVATION-03"},{"engineComposite":68.2,"exactRationalComposite":68.2,"match":true,"recordId":"LEMON-TREE-FY2025-OBSERVATION-02"},{"engineComposite":72,"exactRationalComposite":72,"match":true,"recordId":"LEMON-TREE-FY2026-OBSERVATION-01"},{"engineComposite":59.6,"exactRationalComposite":59.6,"match":true,"recordId":"ROYAL-ORCHID-FY2025-OBSERVATION-01"},{"engineComposite":58.7,"exactRationalComposite":58.7,"match":true,"recordId":"ROYAL-ORCHID-FY2026-OBSERVATION-01"}]}}
+v13TierAConfirmation: {"a1FreezeScriptUsesArchivedRev1":true,"a1StateParentGateDigest":"1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322","a1StateParentGateRevision":1,"a2NaScriptFixedRelativePaths":true,"a3Rev2ScriptUsesArchivedRev1AndExitsNonZero":true}
+pdfProvenanceSummary: {"allBytesMatch":true,"allExist":true,"allMatchFrozenDatasetRows":true,"allObservationDigestsMatch":true,"allSha256Match":true,"distinctPdfSha256":12,"distinctRecordDigests":12,"total":12,"totalQuotesUnverified":0}
+stateViolations: []
+
+=== 3. HM-R2 reproduction command (from verification-state.json) ===
+owned rev=4000 maxDelta=0.000
+owned rev=undefined maxDelta=0.000
+leased rev=4000 maxDelta=0.000
+leased rev=undefined maxDelta=0.000
+managed rev=4000 maxDelta=0.000
+managed rev=undefined maxDelta=0.000
+franchised rev=4000 maxDelta=0.000
+franchised rev=undefined maxDelta=0.000
+asset-light rev=4000 maxDelta=0.000
+asset-light rev=undefined maxDelta=0.000
+
+=== 4. W10 / W11 programme gates & TypeScript baseline ===
+  clean engines: sector.banking, sector.capital-markets, sector.energy, sector.healthcare, sector.industrials, sector.insurance, sector.utilities
+  csv:      116 rows · G 67 / A 37 / R 12
+  document: 116 table rows · G 67 / A 37 / R 12
+
+PASS — registry, CSV and document agree on every count the reconciliation publishes.
+PASS — 96 checks: the W11-C snapshot is frozen (30 criteria, 7 pinned paths, digests a6d3a307/efac5e83), 9 reconciled questions, live checks in w11-dd-check.ts.
+PASS — 182 checks: five decisions ratified (33 criteria, 25 pinned paths, one instrument, three ladders, identity 24192 cases), nothing certified.
+PASS — 106 checks: PA-W11-VER-01 rev 4 reproduced, 13 exit criteria covering 11/11 acceptance criteria per engine, 8 entry criteria, 2 of 3 engines entered (E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16), nothing certified.
+      admissible=false  codes=[OUTPUT_MISMATCH,DECISION_CODE_UNKNOWN,DECISION_CODE_UNKNOWN]
+      notApplicable=[capital-risk]  qualifiedVerdict=PARTIAL
+  4. presence flipped NOT_APPLICABLE -> MISSING (same absence to the engine, different record)
+      admissible=false  codes=[OUTPUT_MISMATCH]
+      notApplicable=[capital-risk]  qualifiedVerdict=PARTIAL
+  waiver applied cleanly without problems                   : true
+  waived family is the declared one                         : true
+  Revision-2 cites Revision 1 as its parent                 : true
+  dataset digest empty, so the freeze floor still bites     : true
+
+E-06 remains NOT ENTERED. verification-state.json untouched.
+PASS — 18 checks: W-R4 floors read from the gate, 0 of 32 observations accepted, E-06 NOT SATISFIED.
+iips-platform — TypeScript diagnostic baseline
+  base commit under test : (local)
+  diagnostics reported   : 0
+  baseline entries       : 0
+  matched baseline       : 0
+  NEW diagnostics        : 0
+  baseline now resolved  : 0
+
+PASS — no TypeScript diagnostic outside the known baseline.
+rosters checked: 23; failed: 0
+No roster was modified by this lint.
+RESULT: PASS
+
+=== 5. EngineRegistry.ts Git blob ===
+8bdf67b712834f3c17c203546d68d3447ca8fff1
+=== 6. Historical 2026-12-16 handoff SHA256SUMS.txt ===
+handoff/hospitality-e06-2026-12-16/README.md: OK
+handoff/hospitality-e06-2026-12-16/HOSPITALITY-SPEC-METADATA-AND-V08-V12-DISPOSITIONS-2026-12-16.md: OK
+handoff/hospitality-e06-2026-12-16/VERIFICATION-TRANSCRIPT-2026-12-16.txt: OK
+handoff/hospitality-e06-2026-12-16/hospitality-verification-replay-2026-12-16.json: OK
+iips-platform/scripts/hospitality-verification-replay.ts: OK

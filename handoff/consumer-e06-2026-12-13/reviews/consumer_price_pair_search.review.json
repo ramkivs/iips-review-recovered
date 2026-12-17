@@ -1,0 +1,6556 @@
+{
+  "schema": "consumer-price-pair-search/1",
+  "leadsPin": "b65416e3ad63f2abc48e4768ed268155f2afdfd2122e94ea33f34706a4d44294",
+  "status": "LEADS_ONLY",
+  "gateCounted": false,
+  "documents": [
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "hits": []
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/INVESTOR_PRESENTATION/InvestorPPTQ4FY25-ver2.pdf",
+      "sha256": "dab4dc2634f9eba4c51036bc98dd7e6116c2f9fbc73a2dca1c4be82cfa685964",
+      "hits": []
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2024-25/RESULTS_RELEASE/SEINTIMATIONFE08052025.pdf",
+      "sha256": "723f65a63b61a49759e97385c83c5863bdd7a2e40c56b98ca758f650d6162c8b",
+      "hits": [
+        {
+          "pdfPage": 22,
+          "panel": "full",
+          "bbox": [
+            75.1,
+            159.8,
+            352.7,
+            229.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "(2480%)",
+            "1.8%",
+            "5.2%"
+          ]
+        },
+        {
+          "pdfPage": 22,
+          "panel": "full",
+          "bbox": [
+            77.7,
+            229.6,
+            526.1,
+            243.8
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "1.8%",
+            "5.2%"
+          ]
+        },
+        {
+          "pdfPage": 22,
+          "panel": "full",
+          "bbox": [
+            77.7,
+            229.6,
+            526.1,
+            243.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "1.8%",
+            "5.2%"
+          ]
+        },
+        {
+          "pdfPage": 22,
+          "panel": "full",
+          "bbox": [
+            77.7,
+            493.9,
+            525.8,
+            508.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "priceMix",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "18.5%",
+            "17.2%",
+            "1.8%",
+            "5%",
+            "6.1%"
+          ]
+        },
+        {
+          "pdfPage": 22,
+          "panel": "full",
+          "bbox": [
+            75.1,
+            510.6,
+            535.3,
+            658.1
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "standalone",
+            "annual",
+            "quarter",
+            "priceMix",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "17.2%",
+            "1.8%",
+            "5%",
+            "6.1%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "hits": [
+        {
+          "pdfPage": 15,
+          "panel": "left",
+          "bbox": [
+            216.0,
+            130.3,
+            378.7,
+            236.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "annual",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "9.0%",
+            "5.3%"
+          ]
+        },
+        {
+          "pdfPage": 15,
+          "panel": "left",
+          "bbox": [
+            216.0,
+            244.3,
+            380.0,
+            398.6
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "annual",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "9.0%",
+            "5.3%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/INVESTOR_PRESENTATION/SEIntimation-Investor-Presentation.pdf",
+      "sha256": "9b8383b756a9e9d009e6314a209dc31dd16981575283601f1431f3582d0903ef",
+      "hits": [
+        {
+          "pdfPage": 18,
+          "panel": "left",
+          "bbox": [
+            180.2,
+            18.4,
+            779.4,
+            41.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "priceMix"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "priceMix",
+            "category"
+          ],
+          "percentages": [
+            "14.5%",
+            "6.4%"
+          ]
+        },
+        {
+          "pdfPage": 18,
+          "panel": "left",
+          "bbox": [
+            7.8,
+            76.1,
+            941.4,
+            96.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "priceMix"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "priceMix",
+            "category"
+          ],
+          "percentages": [
+            "14.5%",
+            "6.4%"
+          ]
+        },
+        {
+          "pdfPage": 26,
+          "panel": "right",
+          "bbox": [
+            527.1,
+            74.9,
+            910.7,
+            107.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "yoy",
+            "priceMix"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "standalone",
+            "yoy",
+            "priceMix"
+          ],
+          "percentages": [
+            "14.8%",
+            "40.3%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/ASIAN_PAINTS/FY2025-26/RESULTS_RELEASE/ASIANPAINT_29052026141542_SEIntimationoutcomeFY26.pdf",
+      "sha256": "47903e3295d551b0189f7b0534a58795292b60be0c1720ed47dc3e6eaf56a837",
+      "hits": [
+        {
+          "pdfPage": 21,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            353.5,
+            532.1,
+            378.6
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "12.4%",
+            "10.2%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            378.1,
+            536.3,
+            415.2
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "12.7%",
+            "11.0%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "full",
+          "bbox": [
+            42.5,
+            414.8,
+            555.4,
+            744.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "11.0%",
+            "(8.2%",
+            "12.4%",
+            "10.2%",
+            "11%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+      "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+      "hits": []
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/INVESTOR_PRESENTATION/Analyst_Presentation_Q4_2024_2025_1_18ab935b1c.pdf",
+      "sha256": "57beeb1ab1c55f2934f34da2cc76b862ef7a657c41b04a1a04485001e97d0626",
+      "hits": []
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2024-25/RESULTS_RELEASE/Intimation_of_Final_Dividend_pdf_43b8412ff2.pdf",
+      "sha256": "9219805bcdda850fc308d74051b311144f4ade3f05100e08f51bf7377066a9c3",
+      "hits": []
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+      "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+      "hits": []
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/INVESTOR_PRESENTATION/21e6984b-318e-4f78-bc7f-31476fb60d9f.pdf",
+      "sha256": "6482ddb45000183727a6ea966907b5682fbe0cf91b132193bea52292cfb8a016",
+      "hits": []
+    },
+    {
+      "ref": "docs/BRITANNIA/FY2025-26/RESULTS_RELEASE/BRITANNIA1_07052026204613_Outcome.pdf",
+      "sha256": "09fac77f22888c966d3b92a6e19d3b51e07082d69b7c536b54dac91084cde8bb",
+      "hits": []
+    },
+    {
+      "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+      "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+      "hits": []
+    },
+    {
+      "ref": "docs/DABUR/FY2024-25/INVESTOR_PRESENTATION/3e9ddd06-c1f0-4744-9109-070398d0c551.pdf",
+      "sha256": "39bd0985306e407273a128df342638ff3408ad5d77c034f2a92f01ed65800ce7",
+      "hits": []
+    },
+    {
+      "ref": "docs/DABUR/FY2024-25/RESULTS_RELEASE/Financial_20Results.pdf",
+      "sha256": "30d70f05eb6ce7d80ba588a62ec075a2d80a9620ea2935f878a50622bbfc13d5",
+      "hits": []
+    },
+    {
+      "ref": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+      "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+      "hits": [
+        {
+          "pdfPage": 185,
+          "panel": "full",
+          "bbox": [
+            85.7,
+            283.4,
+            519.4,
+            408.6
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "51%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 195,
+          "panel": "full",
+          "bbox": [
+            56.7,
+            533.0,
+            282.6,
+            588.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "adjusted",
+            "category"
+          ],
+          "percentages": [
+            "10%",
+            "34.6%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/DABUR/FY2025-26/INVESTOR_PRESENTATION/Investor_20Communication.pdf",
+      "sha256": "05f40b93742e2ec92fac8f7530c94dbcae3a7cb436c2a20abfe8b7ccf424ce0e",
+      "hits": []
+    },
+    {
+      "ref": "docs/DABUR/FY2025-26/RESULTS_RELEASE/Results.pdf",
+      "sha256": "e38e3c13cfce797d08c556afc0050afceba5ba992d6041f20da189fa51b518ed",
+      "hits": []
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+      "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8",
+      "hits": [
+        {
+          "pdfPage": 26,
+          "panel": "full",
+          "bbox": [
+            302.3,
+            263.4,
+            486.4,
+            296.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category"
+          ],
+          "percentages": [
+            "2%",
+            "2%",
+            "5%",
+            "23.5%",
+            "5%"
+          ]
+        },
+        {
+          "pdfPage": 26,
+          "panel": "full",
+          "bbox": [
+            302.3,
+            300.6,
+            536.1,
+            432.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category"
+          ],
+          "percentages": [
+            "2%",
+            "2%",
+            "5%",
+            "23.5%",
+            "5%"
+          ]
+        },
+        {
+          "pdfPage": 26,
+          "panel": "full",
+          "bbox": [
+            302.3,
+            300.6,
+            536.1,
+            432.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category"
+          ],
+          "percentages": [
+            "2%",
+            "2%",
+            "5%",
+            "23.5%",
+            "5%"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "full",
+          "bbox": [
+            51.0,
+            161.6,
+            288.6,
+            304.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "2%",
+            "2%",
+            "50.3%",
+            "23.5%",
+            "5%",
+            "5%"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "full",
+          "bbox": [
+            51.0,
+            317.6,
+            288.3,
+            412.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "2%",
+            "2%",
+            "50.3%",
+            "23.5%",
+            "5%",
+            "5%"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "full",
+          "bbox": [
+            51.0,
+            317.6,
+            288.3,
+            412.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "2%",
+            "2%",
+            "50.3%",
+            "23.5%",
+            "5%",
+            "5%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/INVESTOR_PRESENTATION/hul-mq25-results-presentation.pdf",
+      "sha256": "0485d58a5c1ea29c976ea0befbe1f71f54121edb5069a624934ba6a466ca077b",
+      "hits": [
+        {
+          "pdfPage": 5,
+          "panel": "left",
+          "bbox": [
+            236.1,
+            173.5,
+            382.6,
+            223.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category"
+          ],
+          "percentages": [
+            "2%",
+            "2%"
+          ]
+        },
+        {
+          "pdfPage": 18,
+          "panel": "left",
+          "bbox": [
+            19.1,
+            93.4,
+            273.8,
+            115.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "priceMix",
+            "category"
+          ],
+          "percentages": [
+            "18%",
+            "3%"
+          ]
+        },
+        {
+          "pdfPage": 19,
+          "panel": "left",
+          "bbox": [
+            24.4,
+            92.9,
+            279.0,
+            115.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "percentages": [
+            "33%",
+            "3%"
+          ]
+        },
+        {
+          "pdfPage": 20,
+          "panel": "left",
+          "bbox": [
+            23.5,
+            92.9,
+            278.1,
+            115.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "priceMix",
+            "category"
+          ],
+          "percentages": [
+            "18%",
+            "3%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "left",
+          "bbox": [
+            24.4,
+            97.3,
+            279.4,
+            119.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "quarter",
+            "priceMix",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "16%",
+            "-1%"
+          ]
+        },
+        {
+          "pdfPage": 25,
+          "panel": "left",
+          "bbox": [
+            134.7,
+            138.6,
+            229.9,
+            160.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "percentages": [
+            "5%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 25,
+          "panel": "left",
+          "bbox": [
+            66.3,
+            177.2,
+            298.2,
+            247.1
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "percentages": [
+            "5%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 25,
+          "panel": "right",
+          "bbox": [
+            694.9,
+            339.1,
+            825.2,
+            361.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "percentages": [
+            "-3%",
+            "18%"
+          ]
+        },
+        {
+          "pdfPage": 25,
+          "panel": "right",
+          "bbox": [
+            644.0,
+            377.7,
+            872.3,
+            447.6
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "percentages": [
+            "-3%",
+            "18%"
+          ]
+        },
+        {
+          "pdfPage": 25,
+          "panel": "right",
+          "bbox": [
+            672.8,
+            138.6,
+            845.0,
+            160.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "percentages": [
+            "2%",
+            "32%"
+          ]
+        },
+        {
+          "pdfPage": 25,
+          "panel": "right",
+          "bbox": [
+            642.9,
+            177.2,
+            870.1,
+            247.1
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "category"
+          ],
+          "percentages": [
+            "2%",
+            "32%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/RESULTS_RELEASE/hul-mq25-results.pdf",
+      "sha256": "b29468bb00a5f373b95c1ea4d1b5ec36c7d52ae2a3a3631bef67f106e2d6bb39",
+      "hits": []
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+      "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b",
+      "hits": [
+        {
+          "pdfPage": 10,
+          "panel": "left",
+          "bbox": [
+            304.0,
+            139.0,
+            539.6,
+            242.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "5%",
+            "4%",
+            "3%",
+            "5%",
+            "7%"
+          ]
+        },
+        {
+          "pdfPage": 10,
+          "panel": "left",
+          "bbox": [
+            304.0,
+            249.6,
+            537.9,
+            341.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "5%",
+            "4%",
+            "3%",
+            "5%",
+            "7%"
+          ]
+        },
+        {
+          "pdfPage": 10,
+          "panel": "left",
+          "bbox": [
+            304.0,
+            249.6,
+            537.9,
+            341.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "5%",
+            "4%",
+            "3%",
+            "5%",
+            "7%",
+            "23.6%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "left",
+          "bbox": [
+            51.0,
+            630.7,
+            289.7,
+            714.8
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "5%",
+            "4%",
+            "23.6%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/INVESTOR_PRESENTATION/hul-mq-26-and-fy-26-results-presentation.pdf",
+      "sha256": "1aaa879c7c41d3da690f1010c5f7e650cadadaf4d4ea0332cc5dd381442590c0",
+      "hits": [
+        {
+          "pdfPage": 5,
+          "panel": "left",
+          "bbox": [
+            284.5,
+            186.1,
+            405.0,
+            230.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category"
+          ],
+          "percentages": [
+            "7%",
+            "6%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "left",
+          "bbox": [
+            154.9,
+            343.9,
+            201.4,
+            359.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "5%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "left",
+          "bbox": [
+            66.3,
+            379.8,
+            266.7,
+            446.4
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "5%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "left",
+          "bbox": [
+            135.7,
+            143.4,
+            216.8,
+            159.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "left",
+          "bbox": [
+            66.3,
+            179.3,
+            272.1,
+            245.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "right",
+          "bbox": [
+            695.9,
+            344.7,
+            804.9,
+            360.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "right",
+          "bbox": [
+            644.0,
+            380.6,
+            848.0,
+            447.2
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "right",
+          "bbox": [
+            675.2,
+            143.4,
+            824.1,
+            159.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "6%",
+            "28%"
+          ]
+        },
+        {
+          "pdfPage": 21,
+          "panel": "right",
+          "bbox": [
+            642.9,
+            179.3,
+            846.8,
+            245.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "6%",
+            "28%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/RESULTS_RELEASE/HINDUNILVR_30042026102743_OutcomeofBoardMeeting30042026signed.pdf",
+      "sha256": "6dfddecd098fad0cdc5f992c255141601deb5db2b7a5a6053641fbb150e9decd",
+      "hits": [
+        {
+          "pdfPage": 25,
+          "panel": "left",
+          "bbox": [
+            284.5,
+            186.1,
+            405.0,
+            230.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category"
+          ],
+          "percentages": [
+            "7%",
+            "6%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "left",
+          "bbox": [
+            154.9,
+            343.9,
+            201.4,
+            359.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "5%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "left",
+          "bbox": [
+            66.3,
+            379.8,
+            266.7,
+            446.4
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "5%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "left",
+          "bbox": [
+            135.7,
+            143.4,
+            216.8,
+            159.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "left",
+          "bbox": [
+            66.3,
+            179.3,
+            272.1,
+            245.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "right",
+          "bbox": [
+            695.9,
+            344.7,
+            804.9,
+            360.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "right",
+          "bbox": [
+            644.0,
+            380.6,
+            848.0,
+            447.2
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "4%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "right",
+          "bbox": [
+            675.2,
+            143.4,
+            824.1,
+            159.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "6%",
+            "28%"
+          ]
+        },
+        {
+          "pdfPage": 41,
+          "panel": "right",
+          "bbox": [
+            642.9,
+            179.3,
+            846.8,
+            245.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category"
+          ],
+          "percentages": [
+            "6%",
+            "28%"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "bbox": [
+            30.6,
+            112.8,
+            574.1,
+            206.7
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "quarter",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "7%",
+            "6%",
+            "23.7%",
+            "6%",
+            "4%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "bbox": [
+            30.6,
+            286.6,
+            574.0,
+            380.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "8%"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "bbox": [
+            30.6,
+            380.3,
+            574.1,
+            459.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "5%",
+            "5%",
+            "5%",
+            "5%"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "bbox": [
+            30.6,
+            460.6,
+            574.1,
+            562.3
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "5%",
+            "5%"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "bbox": [
+            30.6,
+            555.7,
+            574.1,
+            620.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "5%",
+            "4%",
+            "23.6%"
+          ]
+        },
+        {
+          "pdfPage": 47,
+          "panel": "full",
+          "bbox": [
+            120.7,
+            73.1,
+            483.2,
+            87.0
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "discontinued",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "6%",
+            "6%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+      "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+      "hits": [
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            275.2,
+            1017.7,
+            288.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%",
+            "6%",
+            "19.7%",
+            "8%",
+            "10%"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            294.6,
+            1111.9,
+            413.6
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%",
+            "6%",
+            "19.7%",
+            "8%",
+            "10%"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            294.6,
+            1111.9,
+            413.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%",
+            "6%",
+            "19.7%",
+            "8%",
+            "10%",
+            "(75%"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            419.6,
+            1101.5,
+            431.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "consolidated",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "(75%",
+            "14%",
+            "5%",
+            "20.2%",
+            "22.4%"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            438.0,
+            1112.0,
+            556.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "14%",
+            "5%",
+            "20.2%",
+            "22.4%"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            438.0,
+            1112.0,
+            556.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "14%",
+            "5%",
+            "20.2%",
+            "22.4%",
+            "38%"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            562.9,
+            1070.9,
+            574.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "38%",
+            "2%",
+            "13%",
+            "63%"
+          ]
+        },
+        {
+          "pdfPage": 101,
+          "panel": "right",
+          "bbox": [
+            879.6,
+            581.3,
+            1112.0,
+            748.3
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "2%",
+            "13%",
+            "63%"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "left",
+          "bbox": [
+            42.5,
+            243.8,
+            265.9,
+            255.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "19%",
+            "13%"
+          ]
+        },
+        {
+          "pdfPage": 102,
+          "panel": "left",
+          "bbox": [
+            42.5,
+            261.9,
+            274.9,
+            345.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "13%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 136,
+          "panel": "left",
+          "bbox": [
+            42.5,
+            301.4,
+            516.3,
+            465.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%",
+            "6%",
+            "19.7%",
+            "8%"
+          ]
+        },
+        {
+          "pdfPage": 136,
+          "panel": "left",
+          "bbox": [
+            297.2,
+            480.2,
+            521.9,
+            587.2
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%",
+            "6%",
+            "19.7%",
+            "8%"
+          ]
+        },
+        {
+          "pdfPage": 136,
+          "panel": "left",
+          "bbox": [
+            297.2,
+            480.2,
+            521.9,
+            587.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%",
+            "6%",
+            "19.7%",
+            "8%",
+            "14%",
+            "5%",
+            "20.2%",
+            "22.4%"
+          ]
+        },
+        {
+          "pdfPage": 136,
+          "panel": "left",
+          "bbox": [
+            297.2,
+            596.8,
+            521.9,
+            715.7
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "14%",
+            "5%",
+            "20.2%",
+            "22.4%"
+          ]
+        },
+        {
+          "pdfPage": 136,
+          "panel": "left",
+          "bbox": [
+            297.2,
+            596.8,
+            521.9,
+            715.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "14%",
+            "5%",
+            "20.2%",
+            "22.4%",
+            "8%",
+            "14%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/MARICO/FY2024-25/INVESTOR_PRESENTATION/Information_Update_Q4FY25.pdf",
+      "sha256": "5ad3fc3ea19d7fb978b26a140d28d994e9664f43aaf7b1f59ebd719671a569c3",
+      "hits": [
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            53.6,
+            248.5,
+            464.8,
+            257.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "quarter",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "16%",
+            "14%",
+            "20%",
+            "7%",
+            "16%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            262.6,
+            528.6,
+            306.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "quarter",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "20%",
+            "7%",
+            "16%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            262.6,
+            528.6,
+            306.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "20%",
+            "7%",
+            "16%",
+            "12%",
+            "5%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            309.6,
+            528.2,
+            340.6
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "yoy",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            309.6,
+            528.2,
+            340.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            343.3,
+            528.7,
+            374.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "95%",
+            "80%",
+            "23%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            376.9,
+            528.7,
+            461.3
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "95%",
+            "80%",
+            "23%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            376.9,
+            528.7,
+            461.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "95%",
+            "80%",
+            "23%",
+            "2%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            598.1,
+            528.7,
+            629.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "quarter",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "1%",
+            "22%",
+            "2%",
+            "13%",
+            "1%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            631.8,
+            528.7,
+            783.2
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "quarter",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "1%",
+            "22%",
+            "2%",
+            "13%",
+            "1%"
+          ]
+        },
+        {
+          "pdfPage": 2,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            115.7,
+            528.7,
+            448.2
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "26%",
+            "13%",
+            "44%",
+            "22%",
+            "14%",
+            "48%",
+            "25%",
+            "11%",
+            "47%",
+            "13%",
+            "16%"
+          ]
+        },
+        {
+          "pdfPage": 2,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            115.7,
+            528.7,
+            448.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "26%",
+            "13%",
+            "44%",
+            "22%",
+            "14%",
+            "48%",
+            "25%",
+            "11%",
+            "47%",
+            "13%",
+            "16%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/MARICO/FY2024-25/RESULTS_RELEASE/Media-Release-Q4FY25.pdf",
+      "sha256": "5636c062569606ec225817ce324042a5530430316e84eb2974e644f01972e4f3",
+      "hits": [
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            70.5,
+            328.4,
+            141.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "10%",
+            "20%",
+            "7%",
+            "16%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            149.8,
+            484.4,
+            171.8
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "20%",
+            "7%",
+            "16%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            149.8,
+            484.4,
+            171.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "yoy",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "20%",
+            "7%",
+            "16%",
+            "12%",
+            "5%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            179.8,
+            477.5,
+            201.8
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "yoy",
+            "adjusted",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            179.8,
+            477.5,
+            201.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "12%",
+            "5%",
+            "14%",
+            "95%",
+            "80%",
+            "23%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            209.8,
+            486.0,
+            255.8
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "95%",
+            "80%",
+            "23%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            209.8,
+            486.0,
+            255.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "95%",
+            "80%",
+            "23%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            361.2,
+            486.0,
+            383.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "1%",
+            "22%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            392.0,
+            486.0,
+            462.0
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "1%",
+            "22%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            392.0,
+            486.0,
+            462.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "1%",
+            "22%",
+            "1%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            470.0,
+            486.0,
+            504.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "priceMix",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "1%",
+            "26%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            512.0,
+            486.0,
+            534.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "yoy",
+            "priceMix",
+            "category",
+            "2025"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025"
+          ],
+          "percentages": [
+            "26%",
+            "44%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf",
+      "sha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+      "hits": [
+        {
+          "pdfPage": 38,
+          "panel": "right",
+          "bbox": [
+            632.7,
+            344.3,
+            781.1,
+            475.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "priceMix",
+            "acquisition",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "23%"
+          ]
+        },
+        {
+          "pdfPage": 38,
+          "panel": "right",
+          "bbox": [
+            796.3,
+            155.5,
+            1111.5,
+            238.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "consolidated",
+            "annual",
+            "acquisition",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "11%",
+            "49.1%"
+          ]
+        },
+        {
+          "pdfPage": 38,
+          "panel": "right",
+          "bbox": [
+            796.3,
+            155.5,
+            1111.5,
+            238.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "consolidated",
+            "group",
+            "annual",
+            "acquisition",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "11%",
+            "49.1%"
+          ]
+        },
+        {
+          "pdfPage": 117,
+          "panel": "left",
+          "bbox": [
+            289.4,
+            528.7,
+            427.5,
+            541.8
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%",
+            "9%",
+            "17.1%",
+            "11%",
+            "8%"
+          ]
+        },
+        {
+          "pdfPage": 117,
+          "panel": "left",
+          "bbox": [
+            289.4,
+            546.7,
+            521.8,
+            701.7
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%",
+            "9%",
+            "17.1%",
+            "11%",
+            "8%"
+          ]
+        },
+        {
+          "pdfPage": 117,
+          "panel": "right",
+          "bbox": [
+            632.7,
+            82.5,
+            854.6,
+            94.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "consolidated",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "(76%",
+            "28%",
+            "8%",
+            "17.1%"
+          ]
+        },
+        {
+          "pdfPage": 117,
+          "panel": "right",
+          "bbox": [
+            632.7,
+            99.4,
+            865.1,
+            206.4
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "28%",
+            "8%",
+            "17.1%"
+          ]
+        },
+        {
+          "pdfPage": 117,
+          "panel": "right",
+          "bbox": [
+            632.7,
+            99.4,
+            865.1,
+            206.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "28%",
+            "8%",
+            "17.1%"
+          ]
+        },
+        {
+          "pdfPage": 117,
+          "panel": "right",
+          "bbox": [
+            632.7,
+            232.2,
+            865.1,
+            339.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "quarter",
+            "priceMix",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "2%",
+            "57%"
+          ]
+        },
+        {
+          "pdfPage": 117,
+          "panel": "right",
+          "bbox": [
+            632.7,
+            598.7,
+            865.1,
+            669.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "20%",
+            "29%"
+          ]
+        },
+        {
+          "pdfPage": 152,
+          "panel": "left",
+          "bbox": [
+            289.4,
+            492.4,
+            521.8,
+            599.4
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%",
+            "9%",
+            "17.1%",
+            "11%"
+          ]
+        },
+        {
+          "pdfPage": 152,
+          "panel": "left",
+          "bbox": [
+            289.4,
+            492.4,
+            521.8,
+            599.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%",
+            "9%",
+            "17.1%",
+            "11%",
+            "28%",
+            "8%",
+            "17.1%",
+            "20.2%"
+          ]
+        },
+        {
+          "pdfPage": 152,
+          "panel": "left",
+          "bbox": [
+            289.4,
+            609.0,
+            521.8,
+            727.9
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "28%",
+            "8%",
+            "17.1%",
+            "20.2%"
+          ]
+        },
+        {
+          "pdfPage": 152,
+          "panel": "left",
+          "bbox": [
+            289.4,
+            609.0,
+            521.8,
+            727.9
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "28%",
+            "8%",
+            "17.1%",
+            "20.2%",
+            "20%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/MARICO/FY2025-26/INVESTOR_PRESENTATION/Information_Update_Q4FY26.pdf",
+      "sha256": "619140b1666a1526ddabffc12b40eefef47549d715bcfe639f91efb2e849a607",
+      "hits": [
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            53.6,
+            231.1,
+            439.9,
+            241.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "19%",
+            "20%",
+            "26%",
+            "8%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            245.7,
+            528.6,
+            288.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            245.7,
+            528.6,
+            288.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "yoy",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%",
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            291.3,
+            528.7,
+            323.4
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            291.3,
+            528.7,
+            323.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "quarter",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            326.2,
+            528.6,
+            371.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            373.8,
+            528.7,
+            457.0
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            373.8,
+            528.7,
+            457.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%",
+            "19%",
+            "5%",
+            "14%",
+            "15.6%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            459.9,
+            528.7,
+            600.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "19%",
+            "5%",
+            "14%",
+            "15.6%",
+            "14%",
+            "1%",
+            "29%",
+            "35%",
+            "26%"
+          ]
+        },
+        {
+          "pdfPage": 1,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            602.8,
+            528.7,
+            782.8
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "1%",
+            "29%",
+            "35%",
+            "26%"
+          ]
+        },
+        {
+          "pdfPage": 2,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            113.5,
+            528.7,
+            407.7
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "acquisition",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "16%",
+            "35%",
+            "35%",
+            "18%",
+            "7%",
+            "8%",
+            "46%"
+          ]
+        },
+        {
+          "pdfPage": 2,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            113.5,
+            528.7,
+            407.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "16%",
+            "35%",
+            "35%",
+            "18%",
+            "7%",
+            "8%",
+            "46%"
+          ]
+        },
+        {
+          "pdfPage": 2,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            511.0,
+            528.7,
+            594.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "25%",
+            "35%"
+          ]
+        },
+        {
+          "pdfPage": 3,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            191.7,
+            528.7,
+            437.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "23%",
+            "27%",
+            "25%)",
+            "33%",
+            "50%",
+            "45%",
+            "35%",
+            "20%",
+            "30%",
+            "40%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/MARICO/FY2025-26/RESULTS_RELEASE/Information__Update__May__5_2026.pdf",
+      "sha256": "503425c8afaa861c62a5d738a31e075239bd164f8ee7d96934605d0445aa6eda",
+      "hits": [
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            53.6,
+            231.1,
+            439.9,
+            241.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "19%",
+            "20%",
+            "26%",
+            "8%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            245.7,
+            528.6,
+            288.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            245.7,
+            528.6,
+            288.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "yoy",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%",
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            291.3,
+            528.7,
+            323.4
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            291.3,
+            528.7,
+            323.4
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "quarter",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            326.2,
+            528.6,
+            371.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            373.8,
+            528.7,
+            457.0
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            373.8,
+            528.7,
+            457.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%",
+            "19%",
+            "5%",
+            "14%",
+            "15.6%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            459.9,
+            528.7,
+            600.0
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "19%",
+            "5%",
+            "14%",
+            "15.6%",
+            "14%",
+            "1%",
+            "29%",
+            "35%",
+            "26%"
+          ]
+        },
+        {
+          "pdfPage": 32,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            602.8,
+            528.7,
+            782.8
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "1%",
+            "29%",
+            "35%",
+            "26%"
+          ]
+        },
+        {
+          "pdfPage": 33,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            113.5,
+            528.7,
+            407.7
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "acquisition",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "16%",
+            "35%",
+            "35%",
+            "18%",
+            "7%",
+            "8%",
+            "46%"
+          ]
+        },
+        {
+          "pdfPage": 33,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            113.5,
+            528.7,
+            407.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "16%",
+            "35%",
+            "35%",
+            "18%",
+            "7%",
+            "8%",
+            "46%"
+          ]
+        },
+        {
+          "pdfPage": 33,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            511.0,
+            528.7,
+            594.2
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "25%",
+            "35%"
+          ]
+        },
+        {
+          "pdfPage": 34,
+          "panel": "full",
+          "bbox": [
+            42.6,
+            191.7,
+            528.7,
+            437.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "23%",
+            "27%",
+            "25%)",
+            "33%",
+            "50%",
+            "45%",
+            "35%",
+            "20%",
+            "30%",
+            "40%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            49.7,
+            475.3,
+            123.2
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "19%",
+            "14%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            133.7,
+            486.0,
+            167.7
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            133.7,
+            486.0,
+            167.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "annual",
+            "yoy",
+            "adjusted",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%",
+            "20%",
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            180.5,
+            486.0,
+            202.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "22%",
+            "9%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            180.5,
+            486.0,
+            202.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "22%",
+            "9%",
+            "19%",
+            "9%",
+            "21%",
+            "95%",
+            "90%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            215.3,
+            486.0,
+            285.3
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            215.3,
+            486.0,
+            285.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "quarter",
+            "yoy",
+            "adjusted"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "9%",
+            "21%",
+            "95%",
+            "90%",
+            "19%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            403.7,
+            486.0,
+            425.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "1%",
+            "29%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            438.5,
+            486.0,
+            496.5
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "1%",
+            "29%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            438.5,
+            486.0,
+            496.5
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "quarter",
+            "priceMix",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "1%",
+            "29%",
+            "26%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            509.4,
+            486.0,
+            543.3
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "26%",
+            "8%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            556.2,
+            486.0,
+            578.1
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "acquisition",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "yoy",
+            "priceMix",
+            "adjusted",
+            "acquisition",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "8%",
+            "16%"
+          ]
+        },
+        {
+          "pdfPage": 37,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            114.7,
+            486.0,
+            184.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "quarter",
+            "adjusted",
+            "category"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "35%",
+            "18%",
+            "7%",
+            "8%",
+            "46%"
+          ]
+        },
+        {
+          "pdfPage": 37,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            192.7,
+            486.0,
+            274.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "23%",
+            "27%",
+            "25%)",
+            "33%"
+          ]
+        },
+        {
+          "pdfPage": 37,
+          "panel": "full",
+          "bbox": [
+            44.4,
+            384.7,
+            486.0,
+            478.7
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "international",
+            "consolidated",
+            "annual",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "international",
+            "consolidated",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "50%",
+            "45%",
+            "35%",
+            "20%",
+            "30%",
+            "40%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestlé-India-AR-2024-25.pdf",
+      "sha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4",
+      "hits": []
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2024-25/INVESTOR_PRESENTATION/BSENSE_PPT_ANALYSTMEET_04022025.pdf",
+      "sha256": "f286e10e13be1f28d80a02b22a1ae9c0b1f6fafd53c1860f69f362dc72519e02",
+      "hits": []
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2024-25/RESULTS_RELEASE/Final-NSEBSEOutcomew.pdf",
+      "sha256": "799fcc91d2eb3d0060fa161a418fdacd31434916a1bbbeb5400cf60ffacd1f90",
+      "hits": []
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2025-26/ANNUAL_REPORT/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf",
+      "sha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+      "hits": [
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            42.5,
+            231.8,
+            117.4,
+            244.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "3.2%",
+            "3.1%",
+            "3.3%",
+            "3.2%",
+            "(72%",
+            "51%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            42.5,
+            249.4,
+            265.9,
+            572.6
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "3.2%",
+            "3.1%",
+            "3.3%",
+            "3.2%",
+            "(72%",
+            "51%"
+          ]
+        },
+        {
+          "pdfPage": 36,
+          "panel": "full",
+          "bbox": [
+            42.5,
+            249.4,
+            265.9,
+            572.6
+          ],
+          "join": "adjacent",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "annual",
+            "priceMix",
+            "category",
+            "2025",
+            "2026"
+          ],
+          "percentages": [
+            "3.2%",
+            "3.1%",
+            "3.3%",
+            "3.2%",
+            "(72%",
+            "51%"
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2025-26/INVESTOR_PRESENTATION/FY2025-26 investor-presentation.pdf",
+      "sha256": "f9b930706e65b093f00356d982c25204577959537ba18ec45508d33f84214daf",
+      "hits": []
+    },
+    {
+      "ref": "docs/NESTLE_INDIA/FY2025-26/RESULTS_RELEASE/NESTLEIND1_21042026142731_AFRs31032026signed.pdf",
+      "sha256": "69e16981e51740c1a380b081415d131f8496ebe098cfaec92388116329e1303f",
+      "hits": [
+        {
+          "pdfPage": 19,
+          "panel": "full",
+          "bbox": [
+            54.0,
+            214.1,
+            546.5,
+            768.1
+          ],
+          "join": "single",
+          "tags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "pageTags": [
+            "volume",
+            "sales",
+            "growth",
+            "domestic",
+            "consolidated",
+            "standalone",
+            "group",
+            "annual",
+            "quarter",
+            "adjusted",
+            "category",
+            "2026"
+          ],
+          "percentages": [
+            "50%",
+            "26.3%",
+            "23.4%",
+            "23.1%"
+          ]
+        }
+      ]
+    }
+  ]
+}

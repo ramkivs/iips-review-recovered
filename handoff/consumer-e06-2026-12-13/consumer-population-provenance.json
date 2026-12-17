@@ -1,0 +1,536 @@
+{
+  "schema": "consumer-population-provenance/1",
+  "status": "MECHANICAL_RECONCILIATION_NOT_ADMISSION",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "population": 14,
+  "populatedMetricValues": 43,
+  "missingMetricValues": 55,
+  "missingWithoutReason": [],
+  "allArtifactHashesAndScoresReproduce": true,
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/hul-fy25-corrected-local/consumer_v3_local_seal.json",
+      "baseDigest": "2ff944899e0b636075a915dd79f285f5cd8eb7a7f341494ae55386dd7e5315f4",
+      "supplementArtifact": "handoff/consumer-e06-2026-12-13/hul-fy25-corrected-local/consumer_v3_pe_supplement.json",
+      "supplementDigest": "7e322113c66f39280f5ce8987fc0e1f21a3f537652b775d03d7d46ae7c97944d",
+      "mapperVersion": "hul-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 3,
+      "hasSupplementVersionMetadata": true,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience",
+        "peRatio"
+      ],
+      "missing": [
+        {
+          "field": "debtEbitda",
+          "reason": "Missing non-current borrowings (p. 369); current maturities nil does not resolve this."
+        },
+        {
+          "field": "roic",
+          "reason": "W07 gross debt blocked by missing long-term borrowings."
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No same-scope consolidated growth pair (pp. 26, 102)."
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/HINDUSTAN_UNILEVER_FY2025-26/consumer_v3_local_seal.json",
+      "baseDigest": "589f04ed33cc8b094c5e7c5a8a7cf591040f0fd409cefa02012f8e7d0be0a851",
+      "supplementArtifact": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/HINDUSTAN_UNILEVER_FY2025-26/consumer_v3_contribution_supplement.json",
+      "supplementDigest": "ca91774c185be499ce5d4eccf823f1f570babf63cf2b70ce2d8509da82760fe1",
+      "mapperVersion": "hul-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 1,
+      "hasSupplementVersionMetadata": true,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "priceContribution"
+      ],
+      "missing": [
+        {
+          "field": "revenueGrowth",
+          "reason": "Restated prior revenue (61328 vs 63121) on PDF p. 184. Original-basis growth rejected."
+        },
+        {
+          "field": "marginResilience",
+          "reason": "No three-period comparable continuing-operations series."
+        },
+        {
+          "field": "debtEbitda",
+          "reason": "No verified W07 debt components for FY2025-26."
+        },
+        {
+          "field": "roic",
+          "reason": "No verified closing capital and tax inputs for FY2025-26."
+        },
+        {
+          "field": "peRatio",
+          "reason": "No FY2025-26 R-6 evidence."
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/DABUR_FY2024-25/base.json",
+      "baseDigest": "a4dcdd77522b003ffb5205dacf032277a1d3339b17ffa7c3d40909ac9234c5e5",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "batch-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 3,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missing": [
+        {
+          "field": "debtEbitda",
+          "reason": "Unverified debt components"
+        },
+        {
+          "field": "roic",
+          "reason": "Unverified capital and tax"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/DABUR_FY2025-26/base.json",
+      "baseDigest": "7fe8da90cc2bc53f47aadf802ecdbb28e4ed290f6324a7e159b1aff150d56693",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "batch-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 4,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missing": [
+        {
+          "field": "debtEbitda",
+          "reason": "Unverified debt components"
+        },
+        {
+          "field": "roic",
+          "reason": "Unverified capital and tax"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2024-25/base.json",
+      "baseDigest": "1d400669b0addd3e2cc70770800b535f1397b3393259dad9382474cd789fe13e",
+      "supplementArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2024-25/supplement.json",
+      "supplementDigest": "e0d5834d9d03ae9c0dc0610efc6f802637f345d9bbbc259bed2c1ebc0d3734d6",
+      "mapperVersion": "asian-operating-revenue/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 3,
+      "hasSupplementVersionMetadata": false,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda",
+        "roic"
+      ],
+      "missing": [
+        {
+          "field": "priceContribution",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2025-26/base.json",
+      "baseDigest": "9c326b5552075e4e588df8518aa3fa45c49d928bab222cdbdf066b450bee96ab",
+      "supplementArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/ASIAN_PAINTS_FY2025-26/supplement.json",
+      "supplementDigest": "e0adb53ecff55b3d61102aebf4103126b7f42761d668925bcf3bdbfbf57ae4b9",
+      "mapperVersion": "asian-operating-revenue/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 4,
+      "hasSupplementVersionMetadata": false,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda",
+        "roic"
+      ],
+      "missing": [
+        {
+          "field": "priceContribution",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/NESTLE_INDIA_FY2024-25/consumer_v3_local_seal.json",
+      "baseDigest": "0a6fdb27e4061e0e41902eb8c37b3492bcaa8020080e250e1ed64fb1d82cc68a",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "batch-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 1,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin"
+      ],
+      "missing": [
+        {
+          "field": "revenueGrowth",
+          "reason": "15-month comparative excluded"
+        },
+        {
+          "field": "marginResilience",
+          "reason": "Fewer than three comparable annual periods"
+        },
+        {
+          "field": "debtEbitda",
+          "reason": "Unverified debt components"
+        },
+        {
+          "field": "roic",
+          "reason": "Unverified capital and tax"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/NESTLE_INDIA_FY2025-26/consumer_v3_local_seal.json",
+      "baseDigest": "78c9f1ca7fd59d0226eeec9ded87e75fa3e9f9426009d88873e0279e7aee9bff",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "batch-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 2,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth"
+      ],
+      "missing": [
+        {
+          "field": "marginResilience",
+          "reason": "Fewer than three comparable annual periods"
+        },
+        {
+          "field": "debtEbitda",
+          "reason": "Unverified debt components"
+        },
+        {
+          "field": "roic",
+          "reason": "Unverified capital and tax"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2024-25/base.json",
+      "baseDigest": "bab8214ff5c769beb1e1adbc51a1e58127dd4bf2857e2a830dfc84bb61ac7660",
+      "supplementArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2024-25/supplement.json",
+      "supplementDigest": "aef4f3e97103fd1c222aaccf271bd97b7555bffa377d4ba7cceddae7445b56f4",
+      "mapperVersion": "britannia-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 3,
+      "hasSupplementVersionMetadata": true,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda",
+        "roic"
+      ],
+      "missing": [
+        {
+          "field": "priceContribution",
+          "reason": "No verified volume pair"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2025-26/base.json",
+      "baseDigest": "2b07cf0e358b71e414478302d6442abfcba43666e6b27146a4a04622e84d3302",
+      "supplementArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/BRITANNIA_FY2025-26/supplement.json",
+      "supplementDigest": "0ffee0fc3916e2997ca8aa07995069ad7788fee7f57708ebe43621fa0e14125b",
+      "mapperVersion": "britannia-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 4,
+      "hasSupplementVersionMetadata": true,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda",
+        "roic"
+      ],
+      "missing": [
+        {
+          "field": "priceContribution",
+          "reason": "No verified volume pair"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/MARICO_FY2024-25/base.json",
+      "baseDigest": "3ec6bd9d88147669e1e785605318642d60848a38d8db0eb67eb64c79126fdd47",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "marico-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 3,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missing": [
+        {
+          "field": "debtEbitda",
+          "reason": "Debt incomplete"
+        },
+        {
+          "field": "roic",
+          "reason": "Capital and tax incomplete"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified volume pair"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/lookback-working-candidate/MARICO_FY2025-26/base.json",
+      "baseDigest": "0d39ab114b75bbb452a744b88b8c15eb23b5b07a1b131edbcef4b64c0a5dd2df",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "marico-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 4,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PILOT_ASSUMPTION",
+      "metricFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missing": [
+        {
+          "field": "debtEbitda",
+          "reason": "Debt incomplete"
+        },
+        {
+          "field": "roic",
+          "reason": "Capital and tax incomplete"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified volume pair"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No verified market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/AVENUE_SUPERMARTS_FY2024-25/consumer_v3_local_seal.json",
+      "baseDigest": "a53aba9b7313ca2d81a129b2df499a742896f0f392784326a95816a092513692",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "segment-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 1,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PROVISIONAL_PAGE_SIGNALS",
+      "metricFields": [
+        "ebitdaMargin"
+      ],
+      "missing": [
+        {
+          "field": "revenueGrowth",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation"
+        },
+        {
+          "field": "marginResilience",
+          "reason": "No comparable three-year history"
+        },
+        {
+          "field": "debtEbitda",
+          "reason": "Unverified debt"
+        },
+        {
+          "field": "roic",
+          "reason": "Unverified capital"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified annual volume pair"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "baseArtifact": "handoff/consumer-e06-2026-12-13/reconstructed-pilot/JUBILANT_FOODWORKS_FY2024-25/consumer_v3_local_seal.json",
+      "baseDigest": "73e293bfd6e9d0ccd931f02b725c1e4468bb0eb98c1537b2d88abd7bbe76979e",
+      "supplementArtifact": null,
+      "supplementDigest": null,
+      "mapperVersion": "segment-pnl/1",
+      "calibrationVersion": "3.0.0",
+      "sourceEntries": 1,
+      "hasSupplementVersionMetadata": null,
+      "classificationBasis": "PROVISIONAL_PAGE_SIGNALS",
+      "metricFields": [
+        "ebitdaMargin"
+      ],
+      "missing": [
+        {
+          "field": "revenueGrowth",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation"
+        },
+        {
+          "field": "marginResilience",
+          "reason": "No comparable three-year history"
+        },
+        {
+          "field": "debtEbitda",
+          "reason": "Unverified debt"
+        },
+        {
+          "field": "roic",
+          "reason": "Unverified capital"
+        },
+        {
+          "field": "priceContribution",
+          "reason": "No verified annual volume pair"
+        },
+        {
+          "field": "peRatio",
+          "reason": "No market evidence"
+        }
+      ],
+      "scoreReplay": "MATCH",
+      "estimationStatus": "NOT_PROVEN_BY_ARTIFACT_BINDING"
+    }
+  ],
+  "estimatedObservationsVerified": null,
+  "recordAuditCompleted": 0,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Seals and a missing-field explanation do not prove input source timing, completeness, classification or absence of estimates.",
+    "Supplements without explicit engine metadata inherit no unrecorded claims; base binding is reported only.",
+    "Reasons are carried from the active supplement or base and may require consistency review; they are not certified NAs."
+  ]
+}

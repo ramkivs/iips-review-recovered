@@ -1,0 +1,75 @@
+{
+  "schema": "consumer-britannia-capital-recheck/1",
+  "status": "CONDITIONAL_NOT_RECORD_AUDIT",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "records": [
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "notePage": 149,
+      "maturity": "191.91",
+      "shortTerm": "319.92",
+      "currentBorrowing": "511.83",
+      "grossDebt": "1246.51",
+      "capital": "5495.05",
+      "ebitda": "3378.71",
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "candidate": 0.36893074575799634,
+          "rederived": "0.3689307457579963950738595499",
+          "absoluteDelta": "5.50738595499E-17",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH"
+        },
+        {
+          "field": "roic",
+          "candidate": 41.5128257350312,
+          "rederived": "41.51282573503119119306522654",
+          "absoluteDelta": "8.80693477346E-15",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH"
+        }
+      ],
+      "limitations": [
+        "Note cells and classifications are operator-extracted supplement data, not re-read PDF text.",
+        "Current-maturity categories and source completeness remain conditional, including the FY26 unlabeled row; note arithmetic alone is not W07 validation.",
+        "Long-term borrowings, leases, equity, cash, tax scope and time eligibility are not independently source-admitted."
+      ]
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "notePage": 150,
+      "maturity": "427.03",
+      "shortTerm": "644.69",
+      "currentBorrowing": "1071.72",
+      "grossDebt": "1380.28",
+      "capital": "6296.16",
+      "ebitda": "3738.37",
+      "checks": [
+        {
+          "field": "debtEbitda",
+          "candidate": 0.3692197401541313,
+          "rederived": "0.3692197401541313460144394482",
+          "absoluteDelta": "4.60144394482E-17",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH"
+        },
+        {
+          "field": "roic",
+          "candidate": 41.67611068627672,
+          "rederived": "41.67611068627671758196613071",
+          "absoluteDelta": "2.41803386929E-15",
+          "status": "CONDITIONAL_SUPPLEMENT_ARITHMETIC_MATCH"
+        }
+      ],
+      "limitations": [
+        "Note cells and classifications are operator-extracted supplement data, not re-read PDF text.",
+        "Current-maturity categories and source completeness remain conditional, including the FY26 unlabeled row; note arithmetic alone is not W07 validation.",
+        "Long-term borrowings, leases, equity, cash, tax scope and time eligibility are not independently source-admitted."
+      ]
+    }
+  ],
+  "metricComparisons": 4,
+  "independentRecordsAudited": 0,
+  "auditAgreementPercent": null,
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false
+}

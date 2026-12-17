@@ -1,0 +1,64 @@
+{
+  "schema": "consumer-hul-contribution-contract-review/1",
+  "status": "REVIEW_REQUIRED_NOT_ADMITTED",
+  "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+  "sourceExtractPin": "9183090774070b81c3852645a9dc6c1131faf9ecedcfd2c8b138b3bc4f031427",
+  "poolPin": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "issuerDisclosure": {
+    "annualConsolidatedHeadline": "5% underlying sales growth, 4% underlying volume growth",
+    "definitions": [
+      "USG excludes changes from acquisitions and disposals",
+      "UVG includes mix of turnover realisation",
+      "reported figures exclude Ice Cream for the full period"
+    ],
+    "sources": [
+      "FY26 investor presentation PDF p6",
+      "FY26 results release PDF p47"
+    ],
+    "pairPrecision": "whole percentage points; rounding method not established"
+  },
+  "contract": {
+    "metric": "CM_PRICE_CONTRIBUTION_PCT",
+    "formula": "100*(g_rev-g_vol)/g_rev",
+    "required": "same consolidated period and scope; positive revenue-growth basis and disclosed volume growth",
+    "limitation": "The disclosed underlying basis adjusts acquisitions/disposals, and volume already includes mix; applicability to the governed residual is not established solely by the consolidated headline."
+  },
+  "reportedPairArithmetic": "20",
+  "candidate": 20,
+  "continuingStatementRevenueINRCrore": {
+    "fy2026": "64468",
+    "fy2025Restated": "61328",
+    "growthPct": "5.120010435690060005217845030",
+    "note": "Not substituted into the USG/UVG pair: differing underlying basis and 4% disclosure precision make this an invalid cross-basis derivation."
+  },
+  "conditionalNearestWholeRoundingSensitivity": {
+    "assumption": "Hypothetical nearest whole percentage; no issuer rounding method has been established.",
+    "gRange": "[4.5, 5.5)",
+    "vRange": "[3.5, 4.5)",
+    "infimumContributionPct": "0",
+    "supremumContributionPct": "36.36363636363636363636363636",
+    "boundsAttained": false,
+    "examples": [
+      {
+        "g": "4.8",
+        "v": "4.2",
+        "contributionPct": "12.5"
+      },
+      {
+        "g": "5.4",
+        "v": "3.6",
+        "contributionPct": "33.33333333333333333333333333"
+      }
+    ],
+    "interpretation": "Both sides of the 30% score threshold are possible under this hypothetical assumption, not evidence of actual unrounded rates."
+  },
+  "scopeAndPrecisionDetermination": "REVIEW_REQUIRED",
+  "independentRecordAuditPassed": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Neither hypothetical rates nor P&L-derived growth are substituted into the candidate.",
+    "Zero-estimate/source-admission treatment is not decided by this numerical sensitivity.",
+    "Operator-supplied extracted text and reported PDF hashes do not replace PDF byte verification or a complete source audit."
+  ]
+}

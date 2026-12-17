@@ -1,0 +1,753 @@
+{
+  "schema": "consumer-local-evidence/2",
+  "engineId": "sector.consumer",
+  "calibrationVersion": "3.0.0",
+  "pins": {
+    "batch": "2d2c226d6b7b476899ce083de985cd3d62cf048732b1ab80aef33c7ef39256b0",
+    "layout": "9d5dfde7f503939bac60472b1a180402f2c0b0f2d2a20e90e9e73bb287ab1ea7",
+    "calibration": "73fc19d7400bf2ccd9cc9face9064d9f7d27be297485630025aaa13936e51f15"
+  },
+  "issuer": "ASIAN_PAINTS",
+  "fiscalYear": "FY2025-26",
+  "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+  "scope": "CONSOLIDATED_AS_FILED",
+  "mapperVersion": "asian-operating-revenue/1",
+  "classificationBasis": "PILOT_ASSUMPTION",
+  "sources": [
+    {
+      "fiscalYear": "FY2022-23",
+      "periodEnd": "2023-03-31",
+      "sourcePdf": "Asian-Paints-rev-ar-22-23.pdf",
+      "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+      "pdfPage": 191,
+      "panel": "left",
+      "sourceUnit": "INR_CRORES",
+      "raw": {
+        "REVENUE_FROM_OPERATIONS": 34488.59,
+        "PROFIT_BEFORE_TAX": 5688.83,
+        "FINANCE_COSTS": 144.45,
+        "DEPRECIATION_AND_AMORTISATION": 858.02
+      },
+      "comparative": {
+        "REVENUE_FROM_OPERATIONS": 29101.28,
+        "PROFIT_BEFORE_TAX": 4187.72,
+        "FINANCE_COSTS": 95.41,
+        "DEPRECIATION_AND_AMORTISATION": 816.36
+      },
+      "comparativeUsed": false,
+      "values": {
+        "REVENUE_FROM_OPERATIONS": 34488.59,
+        "PROFIT_BEFORE_TAX": 5688.83,
+        "FINANCE_COSTS": 144.45,
+        "DEPRECIATION_AND_AMORTISATION": 858.02
+      },
+      "unit": "INR_CRORES",
+      "ebitda": 6691.3,
+      "margin": 19.401489014192812,
+      "originalRows": [
+        9,
+        29,
+        23,
+        24
+      ],
+      "revenueBasis": "products + services + otherOperating = totalIncome - otherIncome",
+      "bridge": {
+        "current": {
+          "products": "34253.35",
+          "services": "114.48",
+          "otherOperating": "120.76",
+          "otherIncome": "386.48",
+          "totalIncome": "34875.07",
+          "finance": "144.45",
+          "da": "858.02",
+          "pbt": "5688.83",
+          "revenue": "34488.59"
+        },
+        "prior": {
+          "products": "28830.02",
+          "services": "93.46",
+          "otherOperating": "177.80",
+          "otherIncome": "380.01",
+          "totalIncome": "29481.29",
+          "finance": "95.41",
+          "da": "816.36",
+          "pbt": "4187.72",
+          "revenue": "29101.28"
+        },
+        "trace": [
+          {
+            "y": 176.9,
+            "labels": [
+              "products"
+            ],
+            "notes": [],
+            "amount": "34253.35",
+            "prior": "28830.02"
+          },
+          {
+            "y": 191.1,
+            "labels": [
+              "services"
+            ],
+            "notes": [],
+            "amount": "114.48",
+            "prior": "93.46"
+          },
+          {
+            "y": 205.3,
+            "labels": [
+              "otherOperating"
+            ],
+            "notes": [],
+            "amount": "120.76",
+            "prior": "177.80"
+          },
+          {
+            "y": 219.5,
+            "labels": [
+              "otherIncome"
+            ],
+            "notes": [
+              "24"
+            ],
+            "amount": "386.48",
+            "prior": "380.01"
+          },
+          {
+            "y": 233.9,
+            "labels": [
+              "totalIncome"
+            ],
+            "notes": [],
+            "amount": "34875.07",
+            "prior": "29481.29"
+          },
+          {
+            "y": 347.5,
+            "labels": [
+              "da"
+            ],
+            "notes": [],
+            "amount": "6646.32",
+            "prior": "5183.62"
+          },
+          {
+            "y": 369.5,
+            "labels": [
+              "finance"
+            ],
+            "notes": [
+              "28"
+            ],
+            "amount": "144.45",
+            "prior": "95.41"
+          },
+          {
+            "y": 383.7,
+            "labels": [
+              "da"
+            ],
+            "notes": [
+              "29"
+            ],
+            "amount": "858.02",
+            "prior": "816.36"
+          },
+          {
+            "y": 454.9,
+            "labels": [
+              "pbt"
+            ],
+            "notes": [],
+            "amount": "5688.83",
+            "prior": "4187.72"
+          }
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2023-24",
+      "periodEnd": "2024-03-31",
+      "sourcePdf": "AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+      "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+      "pdfPage": 210,
+      "panel": "left",
+      "sourceUnit": "INR_CRORES",
+      "raw": {
+        "REVENUE_FROM_OPERATIONS": 35494.73,
+        "PROFIT_BEFORE_TAX": 7347.77,
+        "FINANCE_COSTS": 205.17,
+        "DEPRECIATION_AND_AMORTISATION": 853
+      },
+      "comparative": {
+        "REVENUE_FROM_OPERATIONS": 34488.59,
+        "PROFIT_BEFORE_TAX": 5688.83,
+        "FINANCE_COSTS": 144.45,
+        "DEPRECIATION_AND_AMORTISATION": 858.02
+      },
+      "comparativeUsed": false,
+      "values": {
+        "REVENUE_FROM_OPERATIONS": 35494.73,
+        "PROFIT_BEFORE_TAX": 7347.77,
+        "FINANCE_COSTS": 205.17,
+        "DEPRECIATION_AND_AMORTISATION": 853
+      },
+      "unit": "INR_CRORES",
+      "ebitda": 8405.94,
+      "margin": 23.68221986756907,
+      "originalRows": [
+        8,
+        28,
+        22,
+        23
+      ],
+      "revenueBasis": "products + services + otherOperating = totalIncome - otherIncome",
+      "bridge": {
+        "current": {
+          "products": "35248.88",
+          "services": "133.24",
+          "otherOperating": "112.61",
+          "otherIncome": "687.96",
+          "totalIncome": "36182.69",
+          "finance": "205.17",
+          "da": "853.00",
+          "pbt": "7347.77",
+          "revenue": "35494.73"
+        },
+        "prior": {
+          "products": "34253.35",
+          "services": "114.48",
+          "otherOperating": "120.76",
+          "otherIncome": "386.48",
+          "totalIncome": "34875.07",
+          "finance": "144.45",
+          "da": "858.02",
+          "pbt": "5688.83",
+          "revenue": "34488.59"
+        },
+        "trace": [
+          {
+            "y": 161.1,
+            "labels": [
+              "products"
+            ],
+            "notes": [],
+            "amount": "35248.88",
+            "prior": "34253.35"
+          },
+          {
+            "y": 175.4,
+            "labels": [
+              "services"
+            ],
+            "notes": [],
+            "amount": "133.24",
+            "prior": "114.48"
+          },
+          {
+            "y": 189.7,
+            "labels": [
+              "otherOperating"
+            ],
+            "notes": [],
+            "amount": "112.61",
+            "prior": "120.76"
+          },
+          {
+            "y": 204,
+            "labels": [
+              "otherIncome"
+            ],
+            "notes": [
+              "23"
+            ],
+            "amount": "687.96",
+            "prior": "386.48"
+          },
+          {
+            "y": 218.6,
+            "labels": [
+              "totalIncome"
+            ],
+            "notes": [],
+            "amount": "36182.69",
+            "prior": "34875.07"
+          },
+          {
+            "y": 333.3,
+            "labels": [
+              "da"
+            ],
+            "notes": [],
+            "amount": "8272.94",
+            "prior": "6646.32"
+          },
+          {
+            "y": 358.3,
+            "labels": [
+              "finance"
+            ],
+            "notes": [
+              "27"
+            ],
+            "amount": "205.17",
+            "prior": "144.45"
+          },
+          {
+            "y": 372.7,
+            "labels": [
+              "da"
+            ],
+            "notes": [
+              "28"
+            ],
+            "amount": "853.00",
+            "prior": "858.02"
+          },
+          {
+            "y": 444.6,
+            "labels": [
+              "pbt"
+            ],
+            "notes": [],
+            "amount": "7347.77",
+            "prior": "5688.83"
+          }
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2024-25",
+      "periodEnd": "2025-03-31",
+      "sourcePdf": "Asian_Paints_IR_2024-25.pdf",
+      "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+      "pdfPage": 223,
+      "panel": "left",
+      "sourceUnit": "INR_CRORES",
+      "raw": {
+        "REVENUE_FROM_OPERATIONS": 33905.62,
+        "PROFIT_BEFORE_TAX": 5103.07,
+        "FINANCE_COSTS": 227.02,
+        "DEPRECIATION_AND_AMORTISATION": 1026.34
+      },
+      "comparative": {
+        "REVENUE_FROM_OPERATIONS": 35494.73,
+        "PROFIT_BEFORE_TAX": 7347.77,
+        "FINANCE_COSTS": 205.17,
+        "DEPRECIATION_AND_AMORTISATION": 853
+      },
+      "comparativeUsed": false,
+      "values": {
+        "REVENUE_FROM_OPERATIONS": 33905.62,
+        "PROFIT_BEFORE_TAX": 5103.07,
+        "FINANCE_COSTS": 227.02,
+        "DEPRECIATION_AND_AMORTISATION": 1026.34
+      },
+      "unit": "INR_CRORES",
+      "ebitda": 6356.43,
+      "margin": 18.74742299359221,
+      "originalRows": [
+        8,
+        28,
+        22,
+        23
+      ],
+      "revenueBasis": "products + services + otherOperating = totalIncome - otherIncome",
+      "bridge": {
+        "current": {
+          "products": "33626.82",
+          "services": "170.54",
+          "otherOperating": "108.26",
+          "otherIncome": "572.61",
+          "totalIncome": "34478.23",
+          "finance": "227.02",
+          "da": "1026.34",
+          "pbt": "5103.07",
+          "revenue": "33905.62"
+        },
+        "prior": {
+          "products": "35248.88",
+          "services": "133.24",
+          "otherOperating": "112.61",
+          "otherIncome": "687.96",
+          "totalIncome": "36182.69",
+          "finance": "205.17",
+          "da": "853.00",
+          "pbt": "7347.77",
+          "revenue": "35494.73"
+        },
+        "trace": [
+          {
+            "y": 156.4,
+            "labels": [
+              "products"
+            ],
+            "notes": [],
+            "amount": "33626.82",
+            "prior": "35248.88"
+          },
+          {
+            "y": 169.6,
+            "labels": [
+              "services"
+            ],
+            "notes": [],
+            "amount": "170.54",
+            "prior": "133.24"
+          },
+          {
+            "y": 182.8,
+            "labels": [
+              "otherOperating"
+            ],
+            "notes": [],
+            "amount": "108.26",
+            "prior": "112.61"
+          },
+          {
+            "y": 196,
+            "labels": [
+              "otherIncome"
+            ],
+            "notes": [
+              "23"
+            ],
+            "amount": "572.61",
+            "prior": "687.96"
+          },
+          {
+            "y": 209.4,
+            "labels": [
+              "totalIncome"
+            ],
+            "notes": [],
+            "amount": "34478.23",
+            "prior": "36182.69"
+          },
+          {
+            "y": 315,
+            "labels": [
+              "da"
+            ],
+            "notes": [],
+            "amount": "6578.82",
+            "prior": "8272.94"
+          },
+          {
+            "y": 338.9,
+            "labels": [
+              "finance"
+            ],
+            "notes": [
+              "27"
+            ],
+            "amount": "227.02",
+            "prior": "205.17"
+          },
+          {
+            "y": 352.1,
+            "labels": [
+              "da"
+            ],
+            "notes": [
+              "28"
+            ],
+            "amount": "1026.34",
+            "prior": "853.00"
+          },
+          {
+            "y": 418.4,
+            "labels": [
+              "pbt"
+            ],
+            "notes": [],
+            "amount": "5103.07",
+            "prior": "7347.77"
+          }
+        ]
+      }
+    },
+    {
+      "fiscalYear": "FY2025-26",
+      "periodEnd": "2026-03-31",
+      "sourcePdf": "Asian-Paints-rev-ar-25-26.pdf",
+      "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+      "pdfPage": 233,
+      "panel": "left",
+      "sourceUnit": "INR_CRORES",
+      "raw": {
+        "REVENUE_FROM_OPERATIONS": 35583.54,
+        "PROFIT_BEFORE_TAX": 6003.44,
+        "FINANCE_COSTS": 195.41,
+        "DEPRECIATION_AND_AMORTISATION": 1228.85
+      },
+      "comparative": {
+        "REVENUE_FROM_OPERATIONS": 33905.62,
+        "PROFIT_BEFORE_TAX": 5103.07,
+        "FINANCE_COSTS": 227.02,
+        "DEPRECIATION_AND_AMORTISATION": 1026.34
+      },
+      "comparativeUsed": false,
+      "values": {
+        "REVENUE_FROM_OPERATIONS": 35583.54,
+        "PROFIT_BEFORE_TAX": 6003.44,
+        "FINANCE_COSTS": 195.41,
+        "DEPRECIATION_AND_AMORTISATION": 1228.85
+      },
+      "unit": "INR_CRORES",
+      "ebitda": 7427.7,
+      "margin": 20.873977125378754,
+      "originalRows": [
+        8,
+        29,
+        22,
+        23
+      ],
+      "revenueBasis": "products + services + otherOperating = totalIncome - otherIncome",
+      "bridge": {
+        "current": {
+          "products": "35416.25",
+          "services": "100.12",
+          "otherOperating": "67.17",
+          "otherIncome": "723.80",
+          "totalIncome": "36307.34",
+          "finance": "195.41",
+          "da": "1228.85",
+          "pbt": "6003.44",
+          "revenue": "35583.54"
+        },
+        "prior": {
+          "products": "33626.82",
+          "services": "170.54",
+          "otherOperating": "108.26",
+          "otherIncome": "572.61",
+          "totalIncome": "34478.23",
+          "finance": "227.02",
+          "da": "1026.34",
+          "pbt": "5103.07",
+          "revenue": "33905.62"
+        },
+        "trace": [
+          {
+            "y": 182.1,
+            "labels": [
+              "products"
+            ],
+            "notes": [],
+            "amount": "35416.25",
+            "prior": "33626.82"
+          },
+          {
+            "y": 194.8,
+            "labels": [
+              "services"
+            ],
+            "notes": [],
+            "amount": "100.12",
+            "prior": "170.54"
+          },
+          {
+            "y": 207.5,
+            "labels": [
+              "otherOperating"
+            ],
+            "notes": [],
+            "amount": "67.17",
+            "prior": "108.26"
+          },
+          {
+            "y": 220.2,
+            "labels": [
+              "otherIncome"
+            ],
+            "notes": [
+              "24"
+            ],
+            "amount": "723.80",
+            "prior": "572.61"
+          },
+          {
+            "y": 233,
+            "labels": [
+              "totalIncome"
+            ],
+            "notes": [],
+            "amount": "36307.34",
+            "prior": "34478.23"
+          },
+          {
+            "y": 334.5,
+            "labels": [
+              "da"
+            ],
+            "notes": [],
+            "amount": "7419.72",
+            "prior": "6578.82"
+          },
+          {
+            "y": 356.1,
+            "labels": [
+              "finance"
+            ],
+            "notes": [
+              "28"
+            ],
+            "amount": "195.41",
+            "prior": "227.02"
+          },
+          {
+            "y": 368.8,
+            "labels": [
+              "da"
+            ],
+            "notes": [
+              "29"
+            ],
+            "amount": "1228.85",
+            "prior": "1026.34"
+          },
+          {
+            "y": 442.2,
+            "labels": [
+              "pbt"
+            ],
+            "notes": [],
+            "amount": "6003.44",
+            "prior": "5103.07"
+          }
+        ]
+      }
+    }
+  ],
+  "inputs": {
+    "segment": "discretionary",
+    "businessModel": "branded",
+    "ebitdaMargin": 20.873977125378754,
+    "revenueGrowth": 4.948796099289732,
+    "marginResilience": 0.8944732965232541
+  },
+  "outputs": {
+    "pillars": {
+      "quality": 90,
+      "growth": 60,
+      "risk": 0,
+      "profitability": 75,
+      "capitalEfficiency": 0,
+      "valuation": 0
+    },
+    "composite": 75,
+    "notApplicable": [
+      "risk",
+      "capital-efficiency",
+      "valuation"
+    ]
+  },
+  "withheld": {
+    "debtEbitda": "Unverified debt components",
+    "roic": "Unverified capital and tax",
+    "priceContribution": "No verified paired consolidated annual volume input",
+    "peRatio": "No verified market evidence"
+  },
+  "boundary": "LOOKBACK_WORKING_CANDIDATE_NOT_ADMITTED",
+  "independentAudit": "NOT_PERFORMED",
+  "gateCounted": false,
+  "certified": false,
+  "supersedes": "4b6c0fc12fa16d6f652a024fcaa16c87c14599d277406108d323a540f97020a9",
+  "bridgePin": "5e36c280906f6d511adb080c97455cb9325671ee63646071fa86d7fec9f39184",
+  "lookbackBasis": {
+    "observationAsOf": "2026-12-04",
+    "policy": "UP_TO_FIVE_CONSECUTIVE_AVAILABLE_MINIMUM_THREE",
+    "periods": [
+      {
+        "periodEnd": "2022-03-31",
+        "terms": {
+          "revenue": "29101.28",
+          "pbt": "4187.72",
+          "finance": "95.41",
+          "depreciation": "816.36"
+        },
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left"
+        }
+      },
+      {
+        "periodEnd": "2023-03-31",
+        "terms": {
+          "revenue": "34488.59",
+          "pbt": "5688.83",
+          "finance": "144.45",
+          "depreciation": "858.02"
+        },
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+          "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+          "pdfPage": 191,
+          "panel": "left"
+        }
+      },
+      {
+        "periodEnd": "2024-03-31",
+        "terms": {
+          "revenue": "35494.73",
+          "pbt": "7347.77",
+          "finance": "205.17",
+          "depreciation": "853.00"
+        },
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+          "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+          "pdfPage": 210,
+          "panel": "left"
+        }
+      },
+      {
+        "periodEnd": "2025-03-31",
+        "terms": {
+          "revenue": "33905.62",
+          "pbt": "5103.07",
+          "finance": "227.02",
+          "depreciation": "1026.34"
+        },
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+          "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+          "pdfPage": 223,
+          "panel": "left"
+        }
+      },
+      {
+        "periodEnd": "2026-03-31",
+        "terms": {
+          "revenue": "35583.54",
+          "pbt": "6003.44",
+          "finance": "195.41",
+          "depreciation": "1228.85"
+        },
+        "source": {
+          "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+          "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+          "pdfPage": 233,
+          "panel": "left"
+        }
+      }
+    ],
+    "directDecimalIndex": "0.8944732965232541598678223342",
+    "resolverValue": 0.894473,
+    "resolverNote": "1 − population deviation (2.115354) ÷ mean EBITDA margin (20.045672%) over 5 consecutive periods ending 2026-03-31, clamped to [0, 1].",
+    "resolverDiagnosticAsOf": "2026-09-01",
+    "cutoffOutcome": "STALE",
+    "cutoffNote": "The latest period end 2026-03-31 is 248 days before 2026-12-04; the P&L window is 200 days (freshness-policy/1.0.0: P&L value no older than 200 days after period end).",
+    "limitations": [
+      "FY21 was not supplied as an annual report in this archive; four periods do not establish five unavailable elsewhere.",
+      "PDF identity and extracted figures do not establish filing publication timing or complete record audit."
+    ]
+  },
+  "seal": {
+    "type": "LOCAL_SHA256",
+    "sealed": true,
+    "recordDigest": "9c326b5552075e4e588df8518aa3fa45c49d928bab222cdbdf066b450bee96ab"
+  }
+}

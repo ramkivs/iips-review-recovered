@@ -1,0 +1,40 @@
+{
+  "schema": "consumer-ebitda-perimeter-check/1",
+  "status": "PLAN_CONTRACT_WORDING_CONFLICT",
+  "gateCounted": false,
+  "observationPlan": "W11-DW Consumer evidence plan table says EBITDA / total income.",
+  "resolverContract": "EBITDA_MARGIN_PCT uses EBITDA / REVENUE_FROM_OPERATIONS; source mapping and resolver agree.",
+  "results": [
+    {
+      "issuer": "AVENUE_SUPERMARTS",
+      "ebitda": 4611.639999999999,
+      "revenueFromOperations": 59358.05,
+      "totalIncome": 59482.36,
+      "resolverPct": 7.769191,
+      "totalIncomeSensitivityPct": 7.752953985013371,
+      "note": "100 × EBITDA (4611.639999999999) ÷ revenue (59358.05) at 2025-03-31."
+    },
+    {
+      "issuer": "HINDUSTAN_UNILEVER",
+      "ebitda": 16165,
+      "revenueFromOperations": 63121,
+      "totalIncome": 64138,
+      "resolverPct": 25.609544,
+      "totalIncomeSensitivityPct": 25.2034675231532,
+      "note": "100 × EBITDA (16165) ÷ revenue (63121) at 2025-03-31."
+    },
+    {
+      "issuer": "ASIAN_PAINTS",
+      "ebitda": 6356.43,
+      "revenueFromOperations": 33905.62,
+      "totalIncome": 34478.23,
+      "resolverPct": 18.747423,
+      "totalIncomeSensitivityPct": 18.436068208837867,
+      "note": "100 × EBITDA (6356.43) ÷ revenue (33905.62) at 2025-03-31."
+    }
+  ],
+  "limitations": [
+    "Diagnostic uses locally extracted terms; synthetic filing timestamp is for resolver execution only.",
+    "Does not establish source admissibility, classification, audit or gate status."
+  ]
+}

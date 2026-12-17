@@ -1,0 +1,502 @@
+TAP version 13
+# Subtest: frozen shared-component replay reports changed P/E and ROIC without v1-only inputs
+ok 1 - frozen shared-component replay reports changed P/E and ROIC without v1-only inputs
+  ---
+  duration_ms: 397.613393
+  type: 'test'
+  ...
+# Subtest: provisional source-extract ROIC run refuses positive-PBT out-of-range tax
+ok 2 - provisional source-extract ROIC run refuses positive-PBT out-of-range tax
+  ---
+  duration_ms: 1149.331636
+  type: 'test'
+  ...
+# Subtest: two independent current-code processes match and bind to frozen dataset
+ok 3 - two independent current-code processes match and bind to frozen dataset
+  ---
+  duration_ms: 0.786916
+  type: 'test'
+  ...
+# Subtest: ordered calibrated boundaries and bisections reproduce in every family
+ok 4 - ordered calibrated boundaries and bisections reproduce in every family
+  ---
+  duration_ms: 0.187568
+  type: 'test'
+  ...
+# Subtest: V-09 identifies actual threshold gaps rather than family count
+ok 5 - V-09 identifies actual threshold gaps rather than family count
+  ---
+  duration_ms: 20.873899
+  type: 'test'
+  ...
+# Subtest: missing and structural pillars are identified and excluded from HUL weight
+ok 6 - missing and structural pillars are identified and excluded from HUL weight
+  ---
+  duration_ms: 0.226145
+  type: 'test'
+  ...
+# Subtest: band partition covers all intervals, cut points and declared rungs
+ok 7 - band partition covers all intervals, cut points and declared rungs
+  ---
+  duration_ms: 0.611276
+  type: 'test'
+  ...
+# Subtest: reproduce Consumer ROIC scenario and two frozen real metrics without changing inputs
+ok 8 - reproduce Consumer ROIC scenario and two frozen real metrics without changing inputs
+  ---
+  duration_ms: 0.537665
+  type: 'test'
+  ...
+# Subtest: v1 paired replay refuses missing frozen inputs, not synthetic defaults
+ok 9 - v1 paired replay refuses missing frozen inputs, not synthetic defaults
+  ---
+  duration_ms: 0.101665
+  type: 'test'
+  ...
+# Subtest: residual sensitivity explicitly separates historical record from current synthetic scopes
+ok 10 - residual sensitivity explicitly separates historical record from current synthetic scopes
+  ---
+  duration_ms: 0.144952
+  type: 'test'
+  ...
+# Subtest: W11-DE — the published gate reproduces from the code that describes it
+ok 11 - W11-DE — the published gate reproduces from the code that describes it
+  ---
+  duration_ms: 6434.503659
+  type: 'test'
+  ...
+# Subtest: W11-DE — the record template reproduces
+ok 12 - W11-DE — the record template reproduces
+  ---
+  duration_ms: 0.601721
+  type: 'test'
+  ...
+# Subtest: W11-DE — the gate consumes all 33 acceptance criteria
+ok 13 - W11-DE — the gate consumes all 33 acceptance criteria
+  ---
+  duration_ms: 1306.80528
+  type: 'test'
+  ...
+# Subtest: W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript
+ok 14 - W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript
+  ---
+  duration_ms: 815.738218
+  type: 'test'
+  ...
+# Subtest: W11-DE — every entry and exit criterion carries a verifiable obligation
+ok 15 - W11-DE — every entry and exit criterion carries a verifiable obligation
+  ---
+  duration_ms: 8.617666
+  type: 'test'
+  ...
+# Subtest: W11-DE — the observation floors rise with the sector and never fall below a usable set
+ok 16 - W11-DE — the observation floors rise with the sector and never fall below a usable set
+  ---
+  duration_ms: 0.186426
+  type: 'test'
+  ...
+# Subtest: W11-DE — Hospitality and Consumer entered; Healthcare stays blocked and nothing is certified
+ok 17 - W11-DE — Hospitality and Consumer entered; Healthcare stays blocked and nothing is certified
+  ---
+  duration_ms: 0.378252
+  type: 'test'
+  ...
+# Subtest: W11-DE — Hospitality and qualified Consumer are frozen; Healthcare remains untouched
+ok 18 - W11-DE — Hospitality and qualified Consumer are frozen; Healthcare remains untouched
+  ---
+  duration_ms: 0.726706
+  type: 'test'
+  ...
+# Subtest: W11-DE — the gate owner is the score ratifier, so authority does not fork
+ok 19 - W11-DE — the gate owner is the score ratifier, so authority does not fork
+  ---
+  duration_ms: 0.740384
+  type: 'test'
+  ...
+# Subtest: W11-DE — a VERIFIED verdict with no observations is a violation
+ok 20 - W11-DE — a VERIFIED verdict with no observations is a violation
+  ---
+  duration_ms: 15.815032
+  type: 'test'
+  ...
+# Subtest: W11-DE — a VERIFIED verdict with a frozen candidate but no data is still a violation
+ok 21 - W11-DE — a VERIFIED verdict with a frozen candidate but no data is still a violation
+  ---
+  duration_ms: 9.81677
+  type: 'test'
+  ...
+# Subtest: W11-DE — a signed disposition with no bound, or no countersignature, is a violation
+ok 22 - W11-DE — a signed disposition with no bound, or no countersignature, is a violation
+  ---
+  duration_ms: 0.583377
+  type: 'test'
+  ...
+# Subtest: W11-DE — a not-applicable role cannot be filled, named, or silently reclassified
+ok 23 - W11-DE — a not-applicable role cannot be filled, named, or silently reclassified
+  ---
+  duration_ms: 0.587005
+  type: 'test'
+  ...
+# Subtest: W11-DE — observations that are counted but not archived, or that are estimated, are violations
+ok 24 - W11-DE — observations that are counted but not archived, or that are estimated, are violations
+  ---
+  duration_ms: 0.453273
+  type: 'test'
+  ...
+# Subtest: W11-DE — a disposition filed under the wrong engine is a violation
+ok 25 - W11-DE — a disposition filed under the wrong engine is a violation
+  ---
+  duration_ms: 0.203251
+  type: 'test'
+  ...
+# Subtest: W11-DE — the document records the gate, its criteria, its roles and its limits
+ok 26 - W11-DE — the document records the gate, its criteria, its roles and its limits
+  ---
+  duration_ms: 0.574014
+  type: 'test'
+  ...
+# Subtest: W11-DE — the gate is downstream of registry eligibility and upstream of routing
+ok 27 - W11-DE — the gate is downstream of registry eligibility and upstream of routing
+  ---
+  duration_ms: 0.163588
+  type: 'test'
+  ...
+# Subtest: W11-DE — authoring the gate moved no posture
+ok 28 - W11-DE — authoring the gate moved no posture
+  ---
+  duration_ms: 0.634023
+  type: 'test'
+  ...
+# Subtest: E-06 — a fully satisfying hospitality set reports no shortfall
+ok 29 - E-06 — a fully satisfying hospitality set reports no shortfall
+  ---
+  duration_ms: 0.394539
+  type: 'test'
+  ...
+# Subtest: E-06 — the observation floor is enforced, and is a count of observations not of issuers
+ok 30 - E-06 — the observation floor is enforced, and is a count of observations not of issuers
+  ---
+  duration_ms: 0.137968
+  type: 'test'
+  ...
+# Subtest: E-06 — band-family coverage is enforced and cannot be over-claimed
+ok 31 - E-06 — band-family coverage is enforced and cannot be over-claimed
+  ---
+  duration_ms: 0.195718
+  type: 'test'
+  ...
+# Subtest: E-06 — fiscal-year coverage is enforced
+ok 32 - E-06 — fiscal-year coverage is enforced
+  ---
+  duration_ms: 0.08776
+  type: 'test'
+  ...
+# Subtest: E-06 — business-model diversity is enforced
+ok 33 - E-06 — business-model diversity is enforced
+  ---
+  duration_ms: 0.074693
+  type: 'test'
+  ...
+# Subtest: E-06 — a missing-evidence record does NOT satisfy the genuine-NA requirement
+ok 34 - E-06 — a missing-evidence record does NOT satisfy the genuine-NA requirement
+  ---
+  duration_ms: 0.11865
+  type: 'test'
+  ...
+# Subtest: E-06 — one estimated observation voids the whole set
+ok 35 - E-06 — one estimated observation voids the whole set
+  ---
+  duration_ms: 0.084421
+  type: 'test'
+  ...
+# Subtest: E-06 — the audit sample and 100% agreement are both enforced
+ok 36 - E-06 — the audit sample and 100% agreement are both enforced
+  ---
+  duration_ms: 0.093786
+  type: 'test'
+  ...
+# Subtest: E-06 — a set with no dataset digest is not a frozen set
+ok 37 - E-06 — a set with no dataset digest is not a frozen set
+  ---
+  duration_ms: 0.062348
+  type: 'test'
+  ...
+# Subtest: E-06 — the pre-PA-W11-VER-02 shape would now fail: 12 records, one family, estimates, no audit
+ok 38 - E-06 — the pre-PA-W11-VER-02 shape would now fail: 12 records, one family, estimates, no audit
+  ---
+  duration_ms: 0.204181
+  type: 'test'
+  ...
+# Subtest: E-06 — the live gate reports E-06 as the sole blocker on every engine that has not entered
+ok 39 - E-06 — the live gate reports E-06 as the sole blocker on every engine that has not entered
+  ---
+  duration_ms: 0.140267
+  type: 'test'
+  ...
+# Subtest: E-06 — no distinct-issuer minimum is imposed by the gate
+ok 40 - E-06 — no distinct-issuer minimum is imposed by the gate
+  ---
+  duration_ms: 0.07315
+  type: 'test'
+  ...
+# Subtest: E-06 — the gate exposes no issuer-count field to enforce even if one were wanted
+ok 41 - E-06 — the gate exposes no issuer-count field to enforce even if one were wanted
+  ---
+  duration_ms: 0.220453
+  type: 'test'
+  ...
+# Subtest: E-06 — the specification states no issuer count, and says so where it could be misread
+ok 42 - E-06 — the specification states no issuer count, and says so where it could be misread
+  ---
+  duration_ms: 0.206768
+  type: 'test'
+  ...
+# Subtest: E-06 — the rules state the absence explicitly, so it is documented and not merely untested
+ok 43 - E-06 — the rules state the absence explicitly, so it is documented and not merely untested
+  ---
+  duration_ms: 0.144944
+  type: 'test'
+  ...
+# Subtest: E-06 — the emitter promotes only an explicit NOT_APPLICABLE, never a MISSING
+ok 44 - E-06 — the emitter promotes only an explicit NOT_APPLICABLE, never a MISSING
+  ---
+  duration_ms: 0.23059
+  type: 'test'
+  ...
+# Subtest: E-06 — an emitted NOT_APPLICABLE satisfies the genuine-NA rule end to end
+ok 45 - E-06 — an emitted NOT_APPLICABLE satisfies the genuine-NA rule end to end
+  ---
+  duration_ms: 0.182595
+  type: 'test'
+  ...
+# Subtest: E-06 — a NOT_APPLICABLE with no recorded basis is emitted as NOT genuine
+ok 46 - E-06 — a NOT_APPLICABLE with no recorded basis is emitted as NOT genuine
+  ---
+  duration_ms: 0.116099
+  type: 'test'
+  ...
+# Subtest: E-06 — every MISSING decision stays MISSING and is never promoted to NA
+ok 47 - E-06 — every MISSING decision stays MISSING and is never promoted to NA
+  ---
+  duration_ms: 0.075466
+  type: 'test'
+  ...
+# Subtest: Revision 2 — Revision 1 still fails 7/8, so the waiver has a subject
+ok 48 - Revision 2 — Revision 1 still fails 7/8, so the waiver has a subject
+  ---
+  duration_ms: 0.108508
+  type: 'test'
+  ...
+# Subtest: Revision 2 — waives ONLY the band-family criterion when HM-008 is the sole gap
+ok 49 - Revision 2 — waives ONLY the band-family criterion when HM-008 is the sole gap
+  ---
+  duration_ms: 0.094843
+  type: 'test'
+  ...
+# Subtest: Revision 2 — does not waive a second missing family
+ok 50 - Revision 2 — does not waive a second missing family
+  ---
+  duration_ms: 0.092733
+  type: 'test'
+  ...
+# Subtest: Revision 2 — refuses to apply if the missing family is not HM-008
+ok 51 - Revision 2 — refuses to apply if the missing family is not HM-008
+  ---
+  duration_ms: 0.150437
+  type: 'test'
+  ...
+# Subtest: Revision 2 — never coexists with a populated gopMargin
+ok 52 - Revision 2 — never coexists with a populated gopMargin
+  ---
+  duration_ms: 0.093747
+  type: 'test'
+  ...
+# Subtest: Revision 2 — refuses without a valid Revision-1 parent digest
+ok 53 - Revision 2 — refuses without a valid Revision-1 parent digest
+  ---
+  duration_ms: 0.077645
+  type: 'test'
+  ...
+# Subtest: Revision 2 — every other floor is still decided by Revision 1
+ok 54 - Revision 2 — every other floor is still decided by Revision 1
+  ---
+  duration_ms: 24.52702
+  type: 'test'
+  ...
+# Subtest: Revision 2 — the waiver artifact cites Revision 1 and is itself digest-pinned
+ok 55 - Revision 2 — the waiver artifact cites Revision 1 and is itself digest-pinned
+  ---
+  duration_ms: 1939.068961
+  type: 'test'
+  ...
+# Subtest: Revision 2 — the waiver reproduces from source and is bound to its Archived Revision-1 parent
+ok 56 - Revision 2 — the waiver reproduces from source and is bound to its Archived Revision-1 parent
+  ---
+  duration_ms: 1636.881975
+  type: 'test'
+  ...
+# Subtest: W11-DE — the specification digest does not depend on the state of record
+ok 57 - W11-DE — the specification digest does not depend on the state of record
+  ---
+  duration_ms: 938.710206
+  type: 'test'
+  ...
+# Subtest: W11-DE — the archived Revision-1 specification still reproduces ee15b76e...
+ok 58 - W11-DE — the archived Revision-1 specification still reproduces ee15b76e...
+  ---
+  duration_ms: 1124.060904
+  type: 'test'
+  ...
+# Subtest: W11-EV — the Revision-2 waiver is wired into the live gate for hospitality only
+ok 59 - W11-EV — the Revision-2 waiver is wired into the live gate for hospitality only
+  ---
+  duration_ms: 879.959042
+  type: 'test'
+  ...
+# Subtest: E-06 — every declared sector-specific rule has an executor, or the module refuses to load
+ok 60 - E-06 — every declared sector-specific rule has an executor, or the module refuses to load
+  ---
+  duration_ms: 0.429455
+  type: 'test'
+  ...
+# Subtest: E-06 — consumer sector-specific rules are enforced, not merely declared
+ok 61 - E-06 — consumer sector-specific rules are enforced, not merely declared
+  ---
+  duration_ms: 28.344445
+  type: 'test'
+  ...
+# Subtest: E-06 — healthcare sector-specific rules are enforced, not merely declared
+ok 62 - E-06 — healthcare sector-specific rules are enforced, not merely declared
+  ---
+  duration_ms: 0.269296
+  type: 'test'
+  ...
+# Subtest: E-07 — a residual is discharged by the treatment it declares, and entries carry a legal treatment
+ok 63 - E-07 — a residual is discharged by the treatment it declares, and entries carry a legal treatment
+  ---
+  duration_ms: 1181.093681
+  type: 'test'
+  ...
+# Subtest: W11-DG — the reachability probe records twelve targets across three classes
+ok 64 - W11-DG — the reachability probe records twelve targets across three classes
+  ---
+  duration_ms: 0.848868
+  type: 'test'
+  ...
+# Subtest: W11-DG — the verdict follows the statuses instead of being asserted
+ok 65 - W11-DG — the verdict follows the statuses instead of being asserted
+  ---
+  duration_ms: 3.978812
+  type: 'test'
+  ...
+# Subtest: W11-DG — every blocked non-control source becomes a named access prerequisite
+ok 66 - W11-DG — every blocked non-control source becomes a named access prerequisite
+  ---
+  duration_ms: 0.21652
+  type: 'test'
+  ...
+# Subtest: W11-DG — the control hosts answer, so the conclusion is about egress policy and not about a dead network
+ok 67 - W11-DG — the control hosts answer, so the conclusion is about egress policy and not about a dead network
+  ---
+  duration_ms: 0.085923
+  type: 'test'
+  ...
+# Subtest: W11-DG — the toolchain distinction is recorded, and no mirror is claimed to exist
+ok 68 - W11-DG — the toolchain distinction is recorded, and no mirror is claimed to exist
+  ---
+  duration_ms: 0.093805
+  type: 'test'
+  ...
+# Subtest: W11-DG — the pilot bundle on disk is empty and the result says so
+ok 69 - W11-DG — the pilot bundle on disk is empty and the result says so
+  ---
+  duration_ms: 0.710234
+  type: 'test'
+  ...
+# Subtest: W11-DG — the pilot result names access as the blocker and cites no fixture
+ok 70 - W11-DG — the pilot result names access as the blocker and cites no fixture
+  ---
+  duration_ms: 0.225115
+  type: 'test'
+  ...
+# Subtest: W11-DG — the pilot result cites the same access evidence the probe produced
+ok 71 - W11-DG — the pilot result cites the same access evidence the probe produced
+  ---
+  duration_ms: 0.16902
+  type: 'test'
+  ...
+# Subtest: W11-DG — blocked access with nothing held is BLOCKED_ACCESS, not NOT_STARTED
+ok 72 - W11-DG — blocked access with nothing held is BLOCKED_ACCESS, not NOT_STARTED
+  ---
+  duration_ms: 0.457816
+  type: 'test'
+  ...
+# Subtest: W11-DG — without access having failed, an empty bundle is merely NOT_STARTED
+ok 73 - W11-DG — without access having failed, an empty bundle is merely NOT_STARTED
+  ---
+  duration_ms: 0.336395
+  type: 'test'
+  ...
+# Subtest: W11-DG — identity without documents is INCOMPLETE, and identity citing an absent document is unresolved
+ok 74 - W11-DG — identity without documents is INCOMPLETE, and identity citing an absent document is unresolved
+  ---
+  duration_ms: 0.456818
+  type: 'test'
+  ...
+# Subtest: W11-DG — an unrecorded LEI, or one with no source, blocks the pilot
+ok 75 - W11-DG — an unrecorded LEI, or one with no source, blocks the pilot
+  ---
+  duration_ms: 0.267628
+  type: 'test'
+  ...
+# Subtest: W11-DG — an unattested third-party mirror is refused; an attested one is not
+ok 76 - W11-DG — an unattested third-party mirror is refused; an attested one is not
+  ---
+  duration_ms: 0.371871
+  type: 'test'
+  ...
+# Subtest: W11-DG — a document whose bytes do not match its recorded hash is refused
+ok 77 - W11-DG — a document whose bytes do not match its recorded hash is refused
+  ---
+  duration_ms: 0.23928
+  type: 'test'
+  ...
+# Subtest: W11-DG — a missing fiscal year is refused, because one year is not a window
+ok 78 - W11-DG — a missing fiscal year is refused, because one year is not a window
+  ---
+  duration_ms: 0.246616
+  type: 'test'
+  ...
+# Subtest: W11-DG — authenticated material without an observation is INCOMPLETE, not admissible
+ok 79 - W11-DG — authenticated material without an observation is INCOMPLETE, not admissible
+  ---
+  duration_ms: 0.196922
+  type: 'test'
+  ...
+# Subtest: W11-DG — a synthetic fixture offered as the observation is INADMISSIBLE
+ok 80 - W11-DG — a synthetic fixture offered as the observation is INADMISSIBLE
+  ---
+  duration_ms: 2.616723
+  type: 'test'
+  ...
+# Subtest: W11-DG — the happy path is reachable, and reaching it here required fabricated provenance
+ok 81 - W11-DG — the happy path is reachable, and reaching it here required fabricated provenance
+  ---
+  duration_ms: 29.941033
+  type: 'test'
+  ...
+# Subtest: W11-DG — Hospitality and qualified Consumer entered, without certification
+ok 82 - W11-DG — Hospitality and qualified Consumer entered, without certification
+  ---
+  duration_ms: 3.128625
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25625.284224

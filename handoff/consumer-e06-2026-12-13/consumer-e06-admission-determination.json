@@ -1,0 +1,822 @@
+{
+  "schema": "consumer-e06-admission-determination/1",
+  "determinationId": "CONSUMER-E06-ADM-2026-12-16",
+  "determinationPath": "CONSUMER-E06-ADM-2026-12-16.md",
+  "determinationSha256": "f9067c2ff0afd1f1df43262296dfd18e02ff3d3fe497acff91a6e047f454150f",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "status": "CONDITIONAL_ADMISSION_NOT_FROZEN",
+  "decisions": {
+    "historicalPolicy": "APPROVED_48_MONTH_WINDOW_SOURCE_DISSEMINATED_BY_2026_12_04",
+    "live200Day": "NOT_APPLIED_TO_HISTORICAL_ADMISSION",
+    "sampleAndClassifications": "ADMITTED_AS_QUALIFIED_UNDER_DETERMINATION",
+    "genuineRecordNa": "WAIVED_ZERO_NO_MISSING_FIELD_RELABELED",
+    "syntheticEstimates": "ZERO_SYNTHETIC_PIPELINE_IMPUTATIONS_DISPOSITION_WITH_HUL_PE_QUALIFICATION",
+    "hulAction": "ADMITTED_WITH_EXPLICIT_SCREEN_AND_RETROSPECTIVE_SHARE_COUNT_LIMITATIONS"
+  },
+  "evidenceBoundaries": {
+    "arithmetic": "43/43 population and 12/12 sample derived metric matches",
+    "rawTerms": "53/248 distinct raw-term occurrences independently compared exactly",
+    "sampleAudit": "Determination closes sample for admission on numeric evidence; this does not assert every source, date and disposition was independently audited.",
+    "zeroEstimates": "Determination resolves the admission disposition as zero; prior evidence ledger separately records 42 metric-level no-imputation findings and one HUL action-conditional metric, not an independent population zero-estimate certification.",
+    "asOf": "The determination requires dissemination by cutoff; the locked evidence has not established per-source dissemination against that cutoff for these records. HUL FY25 also has a separate 30 May 2025 price-date boundary.",
+    "hul": "The NSE screen has unknown completeness; FY26 share-count continuity is retrospective. P/E uses total owner earnings.",
+    "britannia": "The July submission and September-named pinned annual report are not proven byte-identical."
+  },
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/HINDUSTAN_UNILEVER/FY2024-25/ANNUAL_REPORT/hul-integrated-annual-report-2024-25.pdf",
+          "sha256": "2f8288b1afc9dcd8771e7d0b7f3a4418992ccf2ac2a38898f3a3d44ce56b82a8"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check.",
+        "otherEvidence": "May 29 2025 issuer/BSE annual-report dissemination corroboration and determination; source byte identity not verified against the pinned PDF. Separate May 30 price date."
+      },
+      "qualifications": [
+        "P/E 51.835968 uses total-owner earnings, not continuing earnings; no independently complete action-universe evidence."
+      ],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 25.60954357503842
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 1.9791262763344974
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9749557776230517
+        },
+        "peRatio": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 51.835968
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Missing non-current borrowings (p. 369); current maturities nil does not resolve this."
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "W07 gross debt blocked by missing long-term borrowings."
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No same-scope consolidated growth pair (pp. 26, 102)."
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_COMPLETE_CLASSIFICATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "periodEnd": "2026-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/HINDUSTAN_UNILEVER/FY2025-26/ANNUAL_REPORT/annual-report-2025-26.pdf",
+          "sha256": "98219f80b28472d4d11c893274e0537b5098c98f34dcc30c7f905db3cb7a929b"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [
+        "Price contribution uses printed 5% USG and 4% UVG; USG excludes acquisition/disposal effects, UVG includes mix, printed precision may affect score band."
+      ],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 24.128249674256995
+        },
+        "priceContribution": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 20
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Restated prior revenue (61328 vs 63121) on PDF p. 184. Original-basis growth rejected."
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No three-period comparable continuing-operations series."
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified W07 debt components for FY2025-26."
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified closing capital and tax inputs for FY2025-26."
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No FY2025-26 R-6 evidence."
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:DABUR:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+          "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 22.820739165284973
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 1.282488485578459
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9848629091953279
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "periodEnd": "2026-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+          "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 23.00355427335235
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 5.010550748263354
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.986435187561667
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "segment": "discretionary",
+      "businessModel": "branded",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_COMPLETE_CLASSIFICATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+          "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 18.74742299359221
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": -4.4770308155605125
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.883093197042714
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.360310740462807
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 17.689614020375817
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "segment": "discretionary",
+      "businessModel": "branded",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "periodEnd": "2026-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+          "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 20.873977125378754
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 4.948796099289732
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.8944732965232541
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.5289564737401887
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 17.95623976474107
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/NESTLE_INDIA/FY2024-25/ANNUAL_REPORT/Nestl\u00e9-India-AR-2024-25.pdf",
+          "sha256": "b49092b9f95b3814fad4fc25c90615c80cca4827649ab3e994da22db1373afd4"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 24.71116092024576
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "15-month comparative excluded"
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Fewer than three comparable annual periods"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+        "periodEnd": "2026-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/NESTLE_INDIA/FY2025-26/ANNUAL_REPORT/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf",
+          "sha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e"
+        },
+        "disseminationDate": "2026-06-05",
+        "status": "DATED_ISSUER_SUBMISSION_LETTER_EMBEDDED",
+        "citation": {
+          "ref": "docs/NESTLE_INDIA/FY2025-26/ANNUAL_REPORT/65cd4ca1-41a5-4526-b920-66b4133a4e5a.pdf",
+          "sha256": "07b4c191fe120dde26d0561f7d82fc47382871a1163dea4bc4d0bb1e14bc6b1e",
+          "pdfPage": 1,
+          "patterns": [
+            "5th June 2026",
+            "BSE Limited",
+            "National Stock Exchange",
+            "Please find enclosed the electronic copy of the Annual Report for the financial year ended 31st March 2026",
+            "Date: 2026\\.06\\.05 15:27:14"
+          ]
+        },
+        "note": "Dated issuer letter addressed to BSE/NSE, enclosing electronic annual report and describing distribution/upload; signature time corroborates letter date. Exchange receipt is not independently established."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 23.41508814663177
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 14.617880995329058
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Fewer than three comparable annual periods"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt components"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital and tax"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified paired consolidated annual volume input"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+          "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 18.830586529206638
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 6.997323079656992
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9240661130564832
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.36893074575799634
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 41.5128257350312
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "ISSUER_ACTIVITY_SUPPORTS_REVIEW_NOT_COMPLETE_CLASSIFICATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "periodEnd": "2026-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+          "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check.",
+        "otherEvidence": "July 16 annual-report submission is corroborated externally, but equivalence to the pinned September-named PDF is not established."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 19.519893648516913
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 6.737681738559553
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9320744410103654
+        },
+        "debtEbitda": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.3692197401541313
+        },
+        "roic": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 41.67611068627672
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:MARICO:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+          "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb"
+        },
+        "disseminationDate": "2025-07-24",
+        "status": "DATED_ISSUER_SUBMISSION_LETTER_EMBEDDED",
+        "citation": {
+          "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+          "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+          "pdfPage": 1,
+          "patterns": [
+            "July 24, 2025",
+            "BSE Limited",
+            "National Stock exchange",
+            "please find enclosed the revised Integrated Annual Report",
+            "Date: 2025\\.07\\.24 19:03:52"
+          ]
+        },
+        "note": "Dated issuer letter addressed to BSE/NSE, enclosing revised FY25 report, digitally signed. Do not backdate revised PDF to the earlier July 11 letter; exchange receipt is not independently established."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 21.669282614717016
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 12.203460064228743
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9296294570531461
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Debt incomplete"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Capital and tax incomplete"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "segment": "staples",
+      "businessModel": "multi-brand",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "PROVISIONAL_NO_RECORD_CLASSIFICATION_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:MARICO:2026-03-31",
+        "periodEnd": "2026-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf",
+          "sha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 18.60260083755786
+        },
+        "revenueGrowth": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 25.667066752839073
+        },
+        "marginResilience": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 0.9234779422900268
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Debt incomplete"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Capital and tax incomplete"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "segment": "retailer",
+      "businessModel": "retailer",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "SEGMENT_SUPPORTED_BY_GROUP_DISCLOSURE_MODEL_REQUIRES_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+          "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019"
+        },
+        "disseminationDate": "2025-07-19",
+        "status": "DATED_ISSUER_SUBMISSION_LETTER_EMBEDDED",
+        "citation": {
+          "ref": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+          "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+          "pdfPage": 1,
+          "patterns": [
+            "19th July, 2025",
+            "BSE Limited",
+            "National Stock Exchange",
+            "please find enclosed herewith Annual Report for the Financial Year 2024-25",
+            "Date: 2025\\.07\\.19 19:42:41"
+          ]
+        },
+        "note": "Dated issuer letter addressed to BSE/NSE enclosing the FY25 annual report and describing its availability; signature time corroborates letter date. Exchange receipt is not independently established."
+      },
+      "qualifications": [],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 7.76919053102317
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation"
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No comparable three-year history"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified annual volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No market evidence"
+        }
+      }
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "segment": "restaurant",
+      "businessModel": "restaurant",
+      "classificationDisposition": "ADMITTED_WITH_QUALIFICATIONS_BY_DETERMINATION",
+      "classificationEvidenceStatus": "SEGMENT_SUPPORTED_BY_GROUP_DISCLOSURE_MODEL_REQUIRES_DETERMINATION",
+      "sourceAsOfEvidenceStatus": "NOT_VERIFIED",
+      "annualReportTiming": {
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+        "periodEnd": "2025-03-31",
+        "cutoff": "2026-12-04",
+        "annualReport": {
+          "ref": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+          "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e"
+        },
+        "disseminationDate": null,
+        "status": "NOT_VERIFIED",
+        "citation": null,
+        "note": "No verified dissemination proof for the exact annual-report PDF has been established by this check."
+      },
+      "qualifications": [
+        "Continuing/discontinued operations perimeter not silently conflated; discontinued finance and depreciation not separately established."
+      ],
+      "metrics": {
+        "ebitdaMargin": {
+          "status": "PRESENT_ARITHMETIC_MATCH_NOT_FULL_RECORD_AUDIT",
+          "value": 20.125265822013663
+        },
+        "revenueGrowth": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No separate prior-year as-filed report; comparative used only for reconciliation"
+        },
+        "marginResilience": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No comparable three-year history"
+        },
+        "debtEbitda": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified debt"
+        },
+        "roic": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "Unverified capital"
+        },
+        "priceContribution": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No verified annual volume pair"
+        },
+        "peRatio": {
+          "status": "MISSING_NOT_GENUINE_NA",
+          "reason": "No market evidence"
+        }
+      }
+    }
+  ],
+  "remainingChecks": [
+    {
+      "code": "SOURCE_DISSEMINATION_NOT_VERIFIED",
+      "annualReportsWithoutDatedEmbeddedCover": [
+        "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "sector.consumer:DABUR:2025-03-31",
+        "sector.consumer:DABUR:2026-03-31",
+        "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "sector.consumer:BRITANNIA:2025-03-31",
+        "sector.consumer:BRITANNIA:2026-03-31",
+        "sector.consumer:MARICO:2026-03-31",
+        "sector.consumer:JUBILANT_FOODWORKS:2025-03-31"
+      ],
+      "detail": "Three exact annual-report PDFs have issuer-dated submission letters embedded; 11 do not yet have verified exact-PDF dissemination in this check. The three letters are not independent exchange receipt timestamps. Availability of supplemental and historical sources must also be established where used; HUL FY25 has a separate price-date boundary."
+    },
+    {
+      "code": "CONSUMER_FREEZE_WRITER_NOT_IMPLEMENTED",
+      "detail": "The existing entry point is a pre-write guard, not a functional freeze/state writer."
+    }
+  ],
+  "gateStatus": "NOT_ENTERED",
+  "frozen": false,
+  "gateCounted": false
+}

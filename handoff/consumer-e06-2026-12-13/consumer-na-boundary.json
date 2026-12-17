@@ -1,0 +1,324 @@
+{
+  "schema": "consumer-na-boundary/1",
+  "status": "REVIEW_ONLY",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "population": 14,
+  "structuralPillarNaCount": 14,
+  "missingFieldCounts": {
+    "ebitdaMargin": 0,
+    "roic": 10,
+    "revenueGrowth": 4,
+    "priceContribution": 13,
+    "marginResilience": 5,
+    "debtEbitda": 10,
+    "peRatio": 13
+  },
+  "records": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience",
+        "peRatio"
+      ],
+      "missingFields": [
+        "roic",
+        "priceContribution",
+        "debtEbitda"
+      ],
+      "enginePillarNotApplicable": [
+        "risk",
+        "capital-efficiency"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "priceContribution"
+      ],
+      "missingFields": [
+        "roic",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missingFields": [
+        "roic",
+        "priceContribution",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missingFields": [
+        "roic",
+        "priceContribution",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "roic",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda"
+      ],
+      "missingFields": [
+        "priceContribution",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "roic",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda"
+      ],
+      "missingFields": [
+        "priceContribution",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin"
+      ],
+      "missingFields": [
+        "roic",
+        "revenueGrowth",
+        "priceContribution",
+        "marginResilience",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "quality",
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "revenueGrowth"
+      ],
+      "missingFields": [
+        "roic",
+        "priceContribution",
+        "marginResilience",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "quality",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "roic",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda"
+      ],
+      "missingFields": [
+        "priceContribution",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "roic",
+        "revenueGrowth",
+        "marginResilience",
+        "debtEbitda"
+      ],
+      "missingFields": [
+        "priceContribution",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missingFields": [
+        "roic",
+        "priceContribution",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "presentFields": [
+        "ebitdaMargin",
+        "revenueGrowth",
+        "marginResilience"
+      ],
+      "missingFields": [
+        "roic",
+        "priceContribution",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin"
+      ],
+      "missingFields": [
+        "roic",
+        "revenueGrowth",
+        "priceContribution",
+        "marginResilience",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "quality",
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "presentFields": [
+        "ebitdaMargin"
+      ],
+      "missingFields": [
+        "roic",
+        "revenueGrowth",
+        "priceContribution",
+        "marginResilience",
+        "debtEbitda",
+        "peRatio"
+      ],
+      "enginePillarNotApplicable": [
+        "quality",
+        "growth",
+        "risk",
+        "capital-efficiency",
+        "valuation"
+      ],
+      "structuralCapitalEfficiency": true,
+      "genuineRecordNaDecision": null
+    }
+  ],
+  "genuineRecordNaVerified": null,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "A pillar NA from the engine is not a sealed input-level genuine NA decision.",
+    "Missing from candidate metrics means absent, not proved genuinely not applicable.",
+    "The plan mentions a real-observation genuine NA but also notes the structural capital-efficiency pillar is not a family; whether that pillar satisfies the requirement is not decided here.",
+    "No PDF bytes, source applicability, or independence were verified."
+  ]
+}

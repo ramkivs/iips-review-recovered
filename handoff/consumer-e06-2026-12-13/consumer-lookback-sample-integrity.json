@@ -1,0 +1,55 @@
+{
+  "schema": "consumer-lookback-sample-integrity/1",
+  "status": "LOCAL_BINDINGS_MATCH_NOT_RECORD_ADMISSION",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "sample": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "base": "1d400669b0addd3e2cc70770800b535f1397b3393259dad9382474cd789fe13e",
+      "supplement": "e0d5834d9d03ae9c0dc0610efc6f802637f345d9bbbc259bed2c1ebc0d3734d6",
+      "mapperVersion": "asian-operating-revenue/1",
+      "engineId": "sector.consumer",
+      "calibrationVersion": "3.0.0",
+      "supplementVersionMetadata": "ABSENT_BOUND_BASE_ONLY",
+      "identityPeriodBinding": "MATCH",
+      "artifactDigestBinding": "MATCH",
+      "inputScoreReplay": "MATCH_WITH_1E-10_METRIC_TOLERANCE",
+      "classificationStatus": "PROVISIONAL_PILOT_NOT_CERTIFIED",
+      "recordAuditComplete": false
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "base": "2b07cf0e358b71e414478302d6442abfcba43666e6b27146a4a04622e84d3302",
+      "supplement": "0ffee0fc3916e2997ca8aa07995069ad7788fee7f57708ebe43621fa0e14125b",
+      "mapperVersion": "britannia-pnl/1",
+      "engineId": "sector.consumer",
+      "calibrationVersion": "3.0.0",
+      "supplementVersionMetadata": "PRESENT_MATCH",
+      "identityPeriodBinding": "MATCH",
+      "artifactDigestBinding": "MATCH",
+      "inputScoreReplay": "MATCH_WITH_1E-10_METRIC_TOLERANCE",
+      "classificationStatus": "PROVISIONAL_PILOT_NOT_CERTIFIED",
+      "recordAuditComplete": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "base": "589f04ed33cc8b094c5e7c5a8a7cf591040f0fd409cefa02012f8e7d0be0a851",
+      "supplement": "ca91774c185be499ce5d4eccf823f1f570babf63cf2b70ce2d8509da82760fe1",
+      "mapperVersion": "hul-pnl/1",
+      "engineId": "sector.consumer",
+      "calibrationVersion": "3.0.0",
+      "supplementVersionMetadata": "PRESENT_MATCH",
+      "identityPeriodBinding": "RECORD_ID_MATCH_BASE_FIELDS_ABSENT",
+      "artifactDigestBinding": "MATCH",
+      "inputScoreReplay": "MATCH_WITH_1E-10_METRIC_TOLERANCE",
+      "classificationStatus": "PROVISIONAL_PILOT_NOT_CERTIFIED",
+      "recordAuditComplete": false
+    }
+  ],
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Hashes verify content and linkage, not issuer-source meaning, public availability or zero estimates.",
+    "Classification evidence requires judgment and annual freshness at the observation cutoff is not resolved."
+  ]
+}

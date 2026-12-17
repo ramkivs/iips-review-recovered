@@ -1,0 +1,145 @@
+{
+  "schema": "consumer-minimum-sample-recheck/1",
+  "status": "PARTIAL_NOT_AUDIT",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "proposalSha256": "339f12e567e0c91b23c6df2853126387d0b914c602c19184082a5a5df3f56456",
+  "proposalStatus": "NOT_PRECOMMITTED",
+  "population": 14,
+  "sampleRecords": 4,
+  "sampleMetricValues": 9,
+  "populationMetricValues": 43,
+  "arithmeticMatches": 9,
+  "conditionalScopeOrPrecisionMatches": 1,
+  "independentRecordsAudited": 0,
+  "agreementPercent": null,
+  "frozen": false,
+  "gateCounted": false,
+  "records": [
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "rederived": "7.769190531023172088705744208",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "7.76919053102317",
+          "absoluteDelta": "2.088705744208E-15"
+        }
+      ],
+      "limitations": [
+        "Source PDF bytes not reread independently; operator supplied page extracts and hashes.",
+        "Classification, source eligibility, complete dispositions and no-estimates status are not established.",
+        "Parent retail activity is supported; consolidated group classification needs review."
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "rederived": "22.82073916528497368083807407",
+          "sourceCheck": "consumer_dabur_fy25_recheck.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "22.820739165284973",
+          "absoluteDelta": "6.8083807407E-16"
+        },
+        {
+          "field": "marginResilience",
+          "rederived": "0.9887804305125363234715497097",
+          "sourceCheck": "consumer_dabur_fy25_recheck.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "0.9887804305125364",
+          "absoluteDelta": "7.65284502903E-17"
+        },
+        {
+          "field": "revenueGrowth",
+          "rederived": "1.282488485578454064451737785",
+          "sourceCheck": "consumer_dabur_fy25_recheck.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "1.282488485578459",
+          "absoluteDelta": "4.935548262215E-15"
+        }
+      ],
+      "limitations": [
+        "Source PDF bytes not reread independently; operator supplied page extracts and hashes.",
+        "Classification, source eligibility, complete dispositions and no-estimates status are not established.",
+        "Full eligible resilience lookback and period/scope require review; FY22 comparative creates a sensitivity."
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "rederived": "23.00355427335234908740298517",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "23.00355427335235",
+          "absoluteDelta": "9.1259701483E-16"
+        },
+        {
+          "field": "marginResilience",
+          "rederived": "0.9900673992697091825191370348",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "0.9900673992697092",
+          "absoluteDelta": "1.74808629652E-17"
+        },
+        {
+          "field": "revenueGrowth",
+          "rederived": "5.010550748263365143447989308",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "5.010550748263354",
+          "absoluteDelta": "1.1143447989308E-14"
+        }
+      ],
+      "limitations": [
+        "Source PDF bytes not reread independently; operator supplied page extracts and hashes.",
+        "Classification, source eligibility, complete dispositions and no-estimates status are not established.",
+        "Full eligible resilience lookback and period/scope require review; FY22 comparative creates a sensitivity."
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "checks": [
+        {
+          "field": "ebitdaMargin",
+          "rederived": "24.12824967425699571880622945",
+          "sourceCheck": "consumer_record_audit_filing_check.py",
+          "status": "PARTIAL_ROW_ARITHMETIC_MATCH",
+          "candidate": "24.128249674256995",
+          "absoluteDelta": "7.1880622945E-16"
+        },
+        {
+          "field": "priceContribution",
+          "rederived": "20",
+          "sourceCheck": "consumer_hul_remaining_checks.py",
+          "status": "CONDITIONAL_SCOPE_AND_PRECISION",
+          "detail": "5% underlying sales growth and 4% underlying volume growth produce 20%; basis and whole-percent precision remain unresolved.",
+          "candidate": "20",
+          "absoluteDelta": "0"
+        }
+      ],
+      "limitations": [
+        "Source PDF bytes not reread independently; operator supplied page extracts and hashes.",
+        "Classification, source eligibility, complete dispositions and no-estimates status are not established.",
+        "Underlying price-contribution scope and precision are unresolved and may change the scoring band."
+      ],
+      "independentRecordAuditComplete": false,
+      "gateCounted": false
+    }
+  ],
+  "limitations": [
+    "Re-runs existing methods after prior exploratory reviews; not a precommitted or completed audit.",
+    "Nine metric values are not established as 20% of distinct raw filing inputs; the denominator remains unresolved.",
+    "Arithmetic agreement does not establish accuracy of source interpretation, eligibility or absence of estimates."
+  ]
+}

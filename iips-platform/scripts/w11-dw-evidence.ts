@@ -27,7 +27,7 @@ import { resolve } from 'node:path';
 
 import {
   buildAcceptanceEvidence,
-  buildPinManifestCurrentV12,
+  buildPinManifestCurrentV14,
   buildScoreLadder,
   buildValidationEvidence,
   stableStringify,
@@ -39,7 +39,7 @@ const REPO = resolve(__dirname, '../..');
 const OUT_REV7 = resolve(REPO, 'docs/integration/artifacts/w11-dw-2026-12-04');
 
 const evidence = buildAcceptanceEvidence();
-const manifest = buildPinManifestCurrentV12();
+const manifest = buildPinManifestCurrentV14();
 const ladder = buildScoreLadder();
 /* The validation instrument reads its manifest block from the FROZEN Revision 5 artifact, so it cannot
  * drift with the live generation. It rebuilds from live measurements, which moved with the seven-family

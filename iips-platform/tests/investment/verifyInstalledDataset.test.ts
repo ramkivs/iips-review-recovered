@@ -17,14 +17,14 @@
  *   - a bundle directory that is no longer readable is disclosed as NOT VERIFIED rather than silently
  *     passed or failed — pinning that decision, because either extreme would misreport;
  *   - publication markers are REPORTED and never resolved: recovery is the authoritative writer's act;
- *   - the target guard refuses anything that is not a dataset directory, including the portfolio store;
+ *   - the target guard preserves the dataset-directory boundary and refuses the directory containing the configured portfolio store;
  *   - the run is read-only, attested both by the command itself and by an independent tree fingerprint here.
  *
  * PLATFORM. These tests run on the platform the suite runs on. They exercise the verifier's logic and the
  * on-disk states it accepts or refuses; they do NOT and cannot execute the PowerShell scripts that drive it
  * on Windows. See `tools/windows/IID-STAGE3-WINDOWS-VERIFY.ps1` and its test evidence record.
  */
-import { test, describe } from 'node:test';
+import { test, describe, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
@@ -34,6 +34,7 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  rmSync,
   statSync,
   writeFileSync,
 } from 'node:fs';
@@ -42,8 +43,18 @@ import { join, resolve } from 'node:path';
 
 import { run as runIngest } from '../../src/investment/cli/ingest';
 import { run as runVerify, type VerifyReport } from '../../src/investment/cli/verify-installed-dataset';
+import { PROTECTED_STORE_PATH_ENV } from '../../src/investment/cli/dataset-target-guard';
 
 const ROOT = resolve(process.cwd(), '..');
+let previousProtectedStorePath: string | undefined;
+beforeEach(() => {
+  previousProtectedStorePath = process.env[PROTECTED_STORE_PATH_ENV];
+  process.env[PROTECTED_STORE_PATH_ENV] = join(tmpdir(), 'iid0-verify-protected-store', 'user-portfolio.sqlite');
+});
+afterEach(() => {
+  if (previousProtectedStorePath === undefined) delete process.env[PROTECTED_STORE_PATH_ENV];
+  else process.env[PROTECTED_STORE_PATH_ENV] = previousProtectedStorePath;
+});
 const EVIDENCE = join(ROOT, 'evidence', 'real-issuer');
 const NOW = '2026-11-13T12:00:00.000Z';
 
@@ -434,61 +445,65 @@ describe('verify-installed-dataset — target guard, markers and read-only behav
   });
 
   /**
-   * The guard refuses by STRUCTURE, not by a blacklist of extensions, because the IID module boundary forbids
-   * this tree from even naming a persistence technology. These cases show the structural rule catching what a
-   * blacklist would have caught — and more: any file, any wrongly placed directory, and the store domain.
+   * The protected boundary is the directory containing the configured IIPS_G3_DATABASE_PATH. A directory name
+   * such as `iips` is not itself protected, and all refusals happen before the verifier reads the target.
    */
-  test('a FILE at the target is refused whatever its extension — this is how the portfolio store would appear', () => {
+  test('a FILE target is refused by dataset-directory structure without opening it', () => {
     const { root } = scratchRoot('guardfile');
     const store = join(root, 'iips', 'user-portfolio.sqlite');
     mkdirSync(join(root, 'iips'), { recursive: true });
     writeFileSync(store, 'not a dataset');
     const captured = runCli(runVerify, ['--dataset-dir', store, '--json']);
     assert.equal(captured.code, 2);
-    assert.ok(captured.stderr.includes('refusing to open a file as a dataset directory'), captured.stderr);
+    assert.ok(captured.stderr.includes('refusing a target that is not a dataset directory'), captured.stderr);
     assert.equal(captured.stdout.trim(), '', 'no report is produced for a refused target');
-
-    // The same rule catches a differently named file, which an extension blacklist would have missed.
-    const other = join(root, 'investment', 'dataset.store');
-    mkdirSync(join(root, 'investment'), { recursive: true });
-    writeFileSync(other, 'not a dataset either');
-    const second = runCli(runVerify, ['--dataset-dir', other, '--json']);
-    assert.equal(second.code, 2);
-    assert.ok(second.stderr.includes('refusing to open a file as a dataset directory'), second.stderr);
   });
 
-  test('a target inside the portfolio store domain is refused before anything is read', () => {
+  test('a target inside the configured protected-store directory is refused before anything is read', () => {
     const { root } = scratchRoot('guarddb');
-    // Parent segment is not `investment`: refused by the boundary rule.
-    mkdirSync(join(root, 'iips', 'dataset'), { recursive: true });
-    const first = runCli(runVerify, ['--dataset-dir', join(root, 'iips', 'dataset'), '--json']);
-    assert.equal(first.code, 2);
-    assert.ok(first.stderr.includes('refusing a target outside the fundamentals boundary'), first.stderr);
+    const protectedDir = join(root, 'protected-store');
+    const store = join(protectedDir, 'user-portfolio.sqlite');
+    const target = join(protectedDir, 'investment', 'dataset');
+    mkdirSync(target, { recursive: true });
+    writeFileSync(store, 'do not open me\n', 'utf8');
+    writeFileSync(join(target, 'sentinel.txt'), 'leave unchanged\n', 'utf8');
+    const before = fingerprint(protectedDir);
+    process.env[PROTECTED_STORE_PATH_ENV] = store;
 
-    // Correctly shaped segments but still inside the store domain: refused by the explicit domain rule.
-    mkdirSync(join(root, 'iips', 'investment', 'dataset'), { recursive: true });
-    const second = runCli(runVerify, ['--dataset-dir', join(root, 'iips', 'investment', 'dataset'), '--json']);
-    assert.equal(second.code, 2);
-    assert.ok(second.stderr.includes('refusing a target inside the portfolio store domain'), second.stderr);
-    assert.equal(second.stdout.trim(), '');
+    const captured = runCli(runVerify, ['--dataset-dir', target, '--json']);
+    assert.equal(captured.code, 2);
+    assert.ok(captured.stderr.includes('refusing a target inside the portfolio store domain'), captured.stderr);
+    assert.equal(captured.stdout.trim(), '');
+    assert.equal(fingerprint(protectedDir), before, 'the configured store directory and refused target are unchanged');
   });
 
-  test('the conventional Windows layout is accepted: C:\\iips-data\\investment\\dataset', () => {
-    // The path the Windows scripts pass. Nothing is read here beyond the guard's own path arithmetic, so this
-    // asserts the guard does not mistake a backslash-separated Windows path for a non-dataset target.
-    const captured = runCli(runVerify, ['--dataset-dir', 'C:\\iips-data\\investment\\dataset', '--json']);
-    /*
-     * A guard refusal and an absent dataset are BOTH exit 2 — the first is an unusable argument, the second an
-     * unreadable dataset — and they are told apart by what comes back: a refusal writes the reason to stderr
-     * and produces no report, while an absent dataset produces a full report that says so. Assert both halves,
-     * because "exit 2" alone would not distinguish a wrongly refused host path from an honest finding.
-     */
-    assert.equal(captured.stderr.includes('refusing'), false, `the guard must not refuse the real host path: ${captured.stderr}`);
-    assert.notEqual(captured.stdout.trim(), '', 'a report IS produced, so the target was accepted');
-    const report = JSON.parse(captured.stdout) as VerifyReport;
-    assert.equal(captured.code, 2, 'an absent dataset is still exit 2, never a pass');
-    assert.equal(checkOf(report, 'dataset-present').ok, false, 'and it reports honestly that nothing is installed here');
-    assert.ok(checkOf(report, 'reader-verifies').detail.includes('DatasetMissingError'), 'the reason is the absence, not the path');
+  test('a valid target with an `iips` path segment is accepted when outside the configured store boundary', () => {
+    const temp = mkdtempSync(join(tmpdir(), 'iid0-verify-iips-segment-'));
+    try {
+      const root = join(temp, 'iips', 'runtime-data');
+      assert.equal(ingest(join(root, 'investment', 'dataset'), ADMITTED), 0);
+      const { captured, report } = verify(root, STAGE3_EXPECTATIONS);
+      assert.equal(captured.code, 0, captured.stderr);
+      assert.notEqual(report, null);
+      assert.equal(report!.result, 'PASS');
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
+  test('the verifier fails closed when IIPS_G3_DATABASE_PATH is unknown or unusable', () => {
+    const { root } = installedThreeBundle('missing-protected-store');
+    const before = fingerprint(root);
+    const values: Array<string | undefined> = [undefined, '', '   ', 'relative/store.sqlite', 'C:store.sqlite', '/'];
+    for (const value of values) {
+      if (value === undefined) delete process.env[PROTECTED_STORE_PATH_ENV];
+      else process.env[PROTECTED_STORE_PATH_ENV] = value;
+      const captured = runCli(runVerify, ['--data-dir', root, '--json', ...STAGE3_EXPECTATIONS]);
+      assert.equal(captured.code, 2, JSON.stringify(value));
+      assert.equal(captured.stdout.trim(), '', 'a refusal produces no dataset report');
+      assert.ok(captured.stderr.includes('IIPS_G3_DATABASE_PATH'), captured.stderr);
+      assert.equal(fingerprint(root), before, 'the valid dataset remains unchanged');
+    }
   });
 
   test('publication markers are REPORTED and never resolved by the verifier', () => {

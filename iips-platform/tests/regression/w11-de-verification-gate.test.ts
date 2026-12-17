@@ -15,7 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPinManifestCurrentV12 } from '../../scripts/lib/w11dcEvidence';
+import { buildPinManifestCurrentV14 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -34,8 +34,12 @@ import {
   GATE_FILE,
   GATE_ID,
   archivedRevision1Gate,
+  archivedRevision3Gate,
   GATE_REVISION,
   REVISION_1_GATE_ARTIFACT,
+  REVISION_3_GATE_ARTIFACT,
+  REVISION_4_GATE_ARTIFACT,
+  archivedRevision4Gate,
   GATE_ROLES,
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
@@ -103,10 +107,10 @@ test('W11-DE — the gate consumes all 33 acceptance criteria', () => {
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  /* LIVE basis: the gate binds `buildPinManifestCurrentV12()`, so the test asks the same question the gate
+  /* LIVE basis: the gate binds `buildPinManifestCurrentV14()`, so the test asks the same question the gate
    * does. The unversioned `buildPinManifestCurrent()` this comment used to describe is retired — it reported
    * Revision 5 metadata over the live 24-entry pin table and matched neither basis. */
-  const manifest = buildPinManifestCurrentV12();
+  const manifest = buildPinManifestCurrentV14();
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
   assert.equal(gate.basis.acceptance.criteria, 33);
@@ -145,14 +149,14 @@ test('W11-DE — the observation floors rise with the sector and never fall belo
 /* 2. The state of record, as it stands                                */
 /* ------------------------------------------------------------------ */
 
-test('W11-DE — exactly one engine has entered, nothing is certified, and the other two stay blocked by evidence', () => {
+test('W11-DE — Hospitality and Consumer entered; Healthcare stays blocked and nothing is certified', () => {
   /*
    * W11-EV: this assertion used to pin "no engine can enter". sector.hospitality (E-06) has since been
    * frozen and entered under the Revision-2 waiver, so the blanket claim can no longer hold. Rewritten
    * to pin the EXACT post-entry posture, which is the stronger claim — it asserts not merely that the
    * gate is still open, but precisely which engine crossed and on what basis.
    */
-  assert.equal(gate.enginesEntered, 1);
+  assert.equal(gate.enginesEntered, 2);
   assert.equal(gate.enginesVerified, 0, 'entry is not verification');
   assert.equal(gate.registryEligible, 0);
   assert.equal(gate.routingEligible, 0);
@@ -160,7 +164,7 @@ test('W11-DE — exactly one engine has entered, nothing is certified, and the o
   assert.match(gate.gateOutcome, /IN PROGRESS/);
 
   const entered = gate.engines.filter((engine: any) => engine.entered === true);
-  assert.deepEqual(entered.map((engine: any) => engine.engineId), ['sector.hospitality']);
+  assert.deepEqual(entered.map((engine: any) => engine.engineId), ['sector.hospitality', 'sector.consumer']);
 
   const hospitality = gate.engines.find((engine: any) => engine.engineId === 'sector.hospitality')! as any;
   assert.equal(hospitality.entryCriteriaSatisfied, '8 / 8');
@@ -191,7 +195,7 @@ test('W11-DE — exactly one engine has entered, nothing is certified, and the o
   }
 });
 
-test('W11-DE — exactly one engine is frozen into the state of record, and the other two are untouched', () => {
+test('W11-DE — Hospitality and qualified Consumer are frozen; Healthcare remains untouched', () => {
   /*
    * W11-EV: sector.hospitality has been frozen. The blanket "every observation block is empty"
    * assertion can no longer hold. The replacement pins the exact split: hospitality carries twelve
@@ -211,7 +215,11 @@ test('W11-DE — exactly one engine is frozen into the state of record, and the 
   assert.equal(hospitality.genuineNotApplicableObservations, 2);
   assert.equal(hospitality.bandFamiliesExercised, 7);
 
-  for (const observation of state.observations.filter((entry: any) => entry.engineId !== 'sector.hospitality')) {
+  const consumer = state.observations.find((entry: any) => entry.engineId === 'sector.consumer');
+  assert.equal(consumer.realIssuerObservations, 14);
+  assert.match(consumer.datasetDigest, /^[0-9a-f]{64}$/);
+  assert.equal(consumer.datasetDigest, state.consumerE06Entry.datasetDigest);
+  for (const observation of state.observations.filter((entry: any) => entry.engineId === 'sector.healthcare')) {
     assert.equal(observation.realIssuerObservations, 0, `${observation.engineId} must remain unentered`);
     assert.equal(observation.datasetDigest, '');
     assert.equal(observation.estimatedObservations, 0);
@@ -224,18 +232,24 @@ test('W11-DE — exactly one engine is frozen into the state of record, and the 
    * exactly the two consumer requirements are CLOSED; the four BOUNDED ones stay unsigned
    * and OPEN pending the Gate Owner countersignature the approving instruction preserved.
    */
-  /* PA-W11-DW-01 closed a THIRD residual: `CM-R3` (`brandLoyalty`) is decommissioned from `v3.0.0`, so it
-   * is CLOSED at a structural-zero bound rather than BOUNDED. The exact posture is re-pinned, not loosened:
-   * a count assertion such as `>= 2` would have accepted a regression back to the D-3/D-4 state. */
+  /* PA-W11-DW-01 closed `CM-R3` (`brandLoyalty`) at structural zero, and on 2026-12-16 the PA closed
+   * `HM-R2` (`demandQualityMix`, retired in v3.1.0 under PA-W11-VER-02 Option C, superseding D-6) at
+   * structural zero. The exact posture is re-pinned, not loosened. */
   const signedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed === true);
-  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2', 'CM-R3']);
+  assert.deepEqual(signedDispositions.map((d: { id: string }) => d.id).sort(), ['CM-R1', 'CM-R2', 'CM-R3', 'HM-R2']);
   assert.ok(signedDispositions.every((d: { disposition: string }) => d.disposition === 'CLOSED'));
   const decommissioned = state.residualDispositions.find((d: { id: string }) => d.id === 'CM-R3');
   assert.equal(decommissioned.bound, 0, 'a decommissioned input cannot move the composite by anything but zero');
   assert.match(String(decommissioned.boundBasis), /structural zero/);
   assert.equal(decommissioned.paApproved, 'PA-W11-DW-01');
+  const retiredHm = state.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2');
+  assert.equal(retiredHm.bound, 0, 'a retired input cannot move the composite by anything but zero');
+  assert.match(String(retiredHm.boundBasis), /structural zero/);
+  assert.equal(retiredHm.paApproved, 'PA-W11-VER-02 (HM-R2 closure ratified 2026-12-16)');
+  assert.ok(typeof retiredHm.reproduction === 'string' && retiredHm.reproduction.length > 0);
   const unsignedDispositions = state.residualDispositions.filter((d: { signed: boolean }) => d.signed !== true);
-  assert.equal(unsignedDispositions.length, 3);
+  assert.equal(unsignedDispositions.length, 2);
+  assert.deepEqual(unsignedDispositions.map((d: { id: string }) => d.id).sort(), ['HC-R1', 'HC-R2']);
   assert.ok(unsignedDispositions.every((d: { disposition: string; bound: number | null }) => d.disposition === 'OPEN' && d.bound === null));
   assert.ok(unsignedDispositions.every((d: Record<string, unknown>) => d.proposedDisposition === 'BOUNDED' && typeof d.proposedBound === 'number'));
   /* W11-DM: exactly one role is filled; the other three are NOT_APPLICABLE, never "awaiting
@@ -290,26 +304,30 @@ test('W11-DE — a VERIFIED verdict with a frozen candidate but no data is still
 
 test('W11-DE — a signed disposition with no bound, or no countersignature, is a violation', () => {
   const doctored = clone(state);
-  const disposition = doctored.residualDispositions[0];
+  const disposition = doctored.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2');
   disposition.signed = true;
   disposition.disposition = 'BOUNDED';
+  disposition.bound = null;
   disposition.acceptedBy = 'someone';
   assert.ok(stateViolations(doctored).some((violation) => /no numeric bound/.test(violation)));
 
   const withBound = clone(doctored);
-  withBound.residualDispositions[0].bound = 3.5;
+  withBound.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2').bound = 3.5;
   // W11-DL: the prepared state already cites an evidence path for every requirement, so the
   // negative control must clear it explicitly to exercise the violation it is testing.
-  withBound.residualDispositions[0].evidencePath = '';
+  withBound.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2').evidencePath = '';
   const violations = stateViolations(withBound);
   assert.ok(violations.some((violation) => /no evidence cited/.test(violation)));
 
   const withEvidence = clone(withBound);
-  withEvidence.residualDispositions[0].evidencePath = 'docs/integration/x.md';
+  withEvidence.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2').evidencePath = 'docs/integration/x.md';
   assert.deepEqual(stateViolations(withEvidence), [], 'a properly signed disposition must pass');
 
   const unsignedButBounded = clone(state);
-  unsignedButBounded.residualDispositions[0].bound = 3.5;
+  const unsignedTarget = unsignedButBounded.residualDispositions.find((d: { id: string }) => d.id === 'HM-R2');
+  unsignedTarget.signed = false;
+  unsignedTarget.disposition = 'OPEN';
+  unsignedTarget.bound = 3.5;
   assert.ok(stateViolations(unsignedButBounded).some((violation) => /unsigned but carries a bound/.test(violation)));
 });
 
@@ -579,11 +597,11 @@ test('E-06 — the live gate reports E-06 as the sole blocker on every engine th
    * Revision-2 waiver, so `enginesEntered` is 1 rather than 0. The invariant this test exists to
    * protect is unchanged: entry is gated by EVIDENCE ACQUISITION (E-06) alone, never by paperwork.
    */
-  assert.equal(gate.enginesEntered, 1);
+  assert.equal(gate.enginesEntered, 2);
   assert.equal(gate.certified, 0, 'entry is not certification');
 
   const unentered = gate.engines.filter((engine: any) => engine.entered === false);
-  assert.equal(unentered.length, 2);
+  assert.equal(unentered.length, 1);
   for (const engine of unentered) {
     assert.deepEqual(engine.blocking, ['E-06'], `${engine.engineId} blocked by ${engine.blocking.join(', ')}`);
   }
@@ -840,11 +858,42 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   assert.equal(archivedOnDisk.digest, archivedRev1.digest);
   assert.equal(archivedOnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
 
-  /* The LIVE gate is Revision 3 and supersedes the archive. */
+  /* The archived Revision-3 artifact still reproduces its own specification digest and supersedes Rev 1. */
+  const archivedRev3 = archivedRevision3Gate();
+  const archivedRev3OnDisk = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_3_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  assert.equal(archivedRev3OnDisk.revision, 3);
+  assert.equal(archivedRev3OnDisk.digest, '5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a');
+  assert.equal(archivedRev3OnDisk.digest, archivedRev3.digest);
+  const rev3Spec: Record<string, unknown> = { ...archivedRev3OnDisk };
+  for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete rev3Spec[key];
+  delete rev3Spec.digest;
+  assert.equal(digestOf(rev3Spec), archivedRev3OnDisk.digest, 'archived Revision-3 gate must reproduce its specification digest');
+  assert.equal(archivedRev3OnDisk.supersedes.revision, 1);
+  assert.equal(archivedRev3OnDisk.supersedes.digest, archivedRev1.digest);
+
+  /* The archived Revision-4 artifact still reproduces its own specification digest and supersedes Rev 3. */
+  const archivedRev4 = archivedRevision4Gate();
+  const archivedRev4OnDisk = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_4_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  assert.equal(archivedRev4OnDisk.revision, 4);
+  assert.equal(archivedRev4OnDisk.digest, 'cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed');
+  assert.equal(archivedRev4OnDisk.digest, archivedRev4.digest);
+  const rev4Spec: Record<string, unknown> = { ...archivedRev4OnDisk };
+  for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete rev4Spec[key];
+  delete rev4Spec.digest;
+  assert.equal(digestOf(rev4Spec), archivedRev4OnDisk.digest, 'archived Revision-4 gate must reproduce its specification digest');
+  assert.equal(archivedRev4OnDisk.supersedes.revision, 3);
+  assert.equal(archivedRev4OnDisk.supersedes.digest, archivedRev3.digest);
+
+  /* The LIVE gate is Revision 5 and supersedes the archived Revision-4 specification.
+   * The Revision-2 waiver stays bound to Revision 1 (asserted above), never re-parented. */
   const live = buildVerificationGate() as any;
-  assert.equal(live.revision, 3);
-  assert.equal(live.supersedes.revision, 1);
-  assert.equal(live.supersedes.digest, archivedRev1.digest);
+  assert.equal(live.revision, 5);
+  assert.equal(live.supersedes.revision, 4);
+  assert.equal(live.supersedes.digest, archivedRev4.digest);
 });
 
 /* ------------------------------------------------------------------ */
@@ -895,11 +944,11 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
    * are now pinned to the specific difference instead of being waved through.
    */
   const live = buildVerificationGate() as any;
-  /* `basis` moved under PA-W11-DW-01 (acceptance basis rev6 -> rev7, manifest Revision 11 -> 12); it is
-   * asserted separately below rather than waved through, so an unexplained basis move still fails. */
-  /* `revision` and `supersedes` move with every numbered revision (PA-W11-DW-01: 1 -> 3), so they are
-   * asserted below instead of being listed as unchanged. */
-  const unchanged = ['gateId', 'date', 'workItem', 'classification', 'document', 'roles', 'exitCriteria', 'downstream'];
+  /* `basis` moved under PA-W11-VER-01 Rev 4 (acceptance basis rev7 -> rev8, manifest Revision 12 -> 13);
+   * it is asserted separately below rather than waved through, so an unexplained basis move still fails. */
+  /* `revision` and `supersedes` move with every numbered revision (PA-W11-VER-01 Rev 4: 3 -> 4), and
+   * `exitCriteria` moved strictly on `V-05` (SM-01) and `V-11` (SM-09); both are asserted below. */
+  const unchanged = ['gateId', 'date', 'workItem', 'classification', 'document', 'roles', 'downstream'];
   for (const field of unchanged) {
     assert.equal(digestOf(live[field]), digestOf(archived[field]), `specification field ${field} changed; it was not part of the enforcement remediation`);
   }
@@ -907,23 +956,57 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
   /* The fields that DID change, pinned to the exact reason. */
   assert.notEqual(digestOf(live.observationFloors), digestOf(archived.observationFloors));
   assert.notEqual(digestOf(live.residualTreatments), digestOf(archived.residualTreatments));
-  /* PA-W11-DW-01 advanced the live basis. Name the generations so a further move is deliberate. */
+  /* Relative to archived Revision 3, only `HM-R2` changed in `residualTreatments` (SM-09). */
+  const archivedRev3 = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_3_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  const differingResiduals = live.residualTreatments.filter((t: any, index: number) =>
+    digestOf(t) !== digestOf(archivedRev3.residualTreatments[index]));
+  assert.deepEqual(differingResiduals.map((t: any) => t.id), ['HM-R2'], 'only HM-R2 may differ from Revision 3');
+  /* Relative to archived Revision 4, residualTreatments are byte-identical, and ONLY V-09 (RD-03) and
+   * V-12 (RD-05) differ in exitCriteria; V-08 (RD-01) and V-10 (RD-04) remain strictly untouched. */
+  const archivedRev4 = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_4_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  assert.equal(digestOf(live.residualTreatments), digestOf(archivedRev4.residualTreatments), 'residualTreatments must not differ from Revision 4');
+  const differingExitVsRev4 = live.exitCriteria.filter((criterion: any, index: number) =>
+    digestOf(criterion) !== digestOf(archivedRev4.exitCriteria[index]));
+  assert.deepEqual(differingExitVsRev4.map((criterion: any) => criterion.id), ['V-09', 'V-12'], 'only V-09 and V-12 may differ from Revision 4');
+  for (const [id, allowedKeys] of [['V-09', ['passCondition']], ['V-12', ['procedure', 'passCondition', 'evidenceRequired']]] as const) {
+    const oldCrit = archivedRev4.exitCriteria.find((c: any) => c.id === id);
+    const newCrit = live.exitCriteria.find((c: any) => c.id === id);
+    for (const key of Object.keys(oldCrit)) {
+      if ((allowedKeys as readonly string[]).includes(key)) continue;
+      assert.equal(digestOf(newCrit[key]), digestOf(oldCrit[key]), `${id}.${key} changed unexpectedly vs Revision 4`);
+    }
+  }
+  /* Relative to archived Revision 1, V-05/V-11 (Rev 4) plus V-09/V-12 (Rev 5) differ; all others unchanged. */
+  const differingExit = live.exitCriteria.filter((criterion: any, index: number) =>
+    digestOf(criterion) !== digestOf(archived.exitCriteria[index]));
+  assert.deepEqual(differingExit.map((criterion: any) => criterion.id), ['V-05', 'V-09', 'V-11', 'V-12'], 'only V-05, V-09, V-11 and V-12 may differ from Revision 1');
+  /* PA-W11-VER-01 Rev 5 advanced the live basis to Acceptance Rev 9 / Manifest Rev 14. */
   assert.notEqual(digestOf(live.basis), digestOf(archived.basis));
-  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev7\.json$/);
-  assert.equal(live.basis.manifest.revision, 12);
-  /* `entryCriteria` changed in exactly one field: E-02's evidence pointer follows the live manifest
-   * revision. Every other criterion must be byte-identical, so a criterion rewrite cannot hide here. */
+  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev9\.json$/);
+  assert.equal(live.basis.manifest.revision, 14);
+  /* `entryCriteria` changed strictly in `evidenceRequired` on E-01, E-02 and E-03 (pointing to the live
+   * Rev 9 / Manifest Rev 14 artifacts). Every other field and criterion must be byte-identical. */
   assert.notEqual(digestOf(live.entryCriteria), digestOf(archived.entryCriteria));
   const differingCriteria = live.entryCriteria.filter((criterion: any, index: number) =>
     digestOf(criterion) !== digestOf(archived.entryCriteria[index]));
-  assert.deepEqual(differingCriteria.map((criterion: any) => criterion.id), ['E-02'], 'only E-02 may differ');
-  const e02Archived = archived.entryCriteria.find((criterion: any) => criterion.id === 'E-02');
-  const e02Live = live.entryCriteria.find((criterion: any) => criterion.id === 'E-02');
-  for (const key of Object.keys(e02Archived)) {
-    if (key === 'evidenceRequired') continue;
-    assert.equal(digestOf(e02Live[key]), digestOf(e02Archived[key]), `E-02.${key} changed, not only its evidence pointer`);
+  assert.deepEqual(differingCriteria.map((criterion: any) => criterion.id), ['E-01', 'E-02', 'E-03'], 'only E-01, E-02 and E-03 may differ');
+  for (const [id, pattern] of [
+    ['E-01', /v3-acceptance-evidence-rev9\.json/],
+    ['E-02', /v3-a13-pin-manifest-rev14\.json/],
+    ['E-03', /ratified-score-ladder-rev9\.json/],
+  ] as const) {
+    const oldEntry = archived.entryCriteria.find((criterion: any) => criterion.id === id);
+    const newEntry = live.entryCriteria.find((criterion: any) => criterion.id === id);
+    for (const key of Object.keys(oldEntry)) {
+      if (key === 'evidenceRequired') continue;
+      assert.equal(digestOf(newEntry[key]), digestOf(oldEntry[key]), `${id}.${key} changed, not only its evidence pointer`);
+    }
+    assert.match(String(newEntry.evidenceRequired), pattern);
   }
-  assert.match(String(e02Live.evidenceRequired), /v3-a13-pin-manifest-rev12\.json/);
   /* `observationRules` changed in exactly one sentence: the band-family definition, whose consumer
    * count moved 8 -> 7 (and the total 20 -> 19). Every other rule sentence must be byte-identical. */
   assert.notEqual(digestOf(live.observationRules), digestOf(archived.observationRules));
@@ -977,9 +1060,10 @@ test('W11-EV — the Revision-2 waiver is wired into the live gate for hospitali
   /* The waiver must not leak to another engine. */
   const stateDoc = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../../docs/integration/artifacts/w11-de-2026-12-04/verification-state.json'), 'utf8')) as any;
   const consumer = stateDoc.observations.find((entry: any) => entry.engineId === 'sector.consumer');
-  assert.equal(consumer.realIssuerObservations, 0);
+  assert.equal(consumer.realIssuerObservations, 14);
+  assert.equal(e06Shortfalls('sector.consumer', OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!, consumer).length, 0);
   assert.ok(
-    e06Shortfalls('sector.consumer', OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!, consumer).length > 0,
+    e06Shortfalls('sector.consumer', OBSERVATION_FLOORS.find((f) => f.engineId === 'sector.consumer')!, {...consumer, realIssuerObservations: 0}).length > 0,
     'an unentered engine must still report shortfalls',
   );
 });
@@ -1159,9 +1243,9 @@ test('E-07 — a residual is discharged by the treatment it declares, and entrie
   const hospitality = RESIDUAL_TREATMENTS.filter((t) => t.engineId === 'sector.hospitality');
   assert.ok(hospitality.length > 0, 'hospitality must declare its residual');
 
-  /* The live state discharges hospitality on a BOUND (HM-R2 is still OPEN at 12.5), which is only
-   * correct because every residual is `bound-only`. If one were ever `closed-only` while OPEN, the
-   * engine must stop entering. */
+  /* All residual treatments remain `bound-only` (the W11-DM treatment). HM-R2 was originally entered
+   * OPEN at proposedBound 12.5 and was subsequently CLOSED at structural zero (0) on 2026-12-16
+   * under PA-W11-VER-02 Option C; HC-R1/HC-R2 remain OPEN with proposed bounds. */
   const e07 = buildVerificationGate().entryStatus.find(
     (s: any) => s.id === 'E-07' && s.engineId === 'sector.hospitality',
   ) as any;
@@ -1172,4 +1256,101 @@ test('E-07 — a residual is discharged by the treatment it declares, and entrie
     'if a treatment becomes closed-only, its engine can no longer enter on a bound',
   );
   assert.match(e07.reason, /residuals carry computed, reproducible bounds/);
+});
+
+test('PA-W11-VER-01-VR — published verification records (hospitality v1/v2/v3 + consumer v1) reproduce and stay NOT VERIFIED', () => {
+  const template = buildVerificationRecordTemplate();
+  const templateKeys = Object.keys(template).sort();
+  const verifyRecord = (path: string, expectedDigest: string, expectedEngineId: string) => {
+    const rec = JSON.parse(read(path));
+    assert.deepEqual(Object.keys(rec).sort(), templateKeys, `${path}: top-level keys must match template`);
+    const { digest, ...rest } = rec;
+    assert.equal(digest, expectedDigest, `${path}: recorded digest must match pinned digest`);
+    assert.equal(digestOf(rest), digest, `${path}: canonical digest must reproduce`);
+    assert.equal(rec.gateId, GATE_ID);
+    assert.equal(rec.engineId, expectedEngineId);
+    assert.equal(rec.entry.length, 8);
+    assert.equal(rec.exit.length, 13);
+    assert.equal(rec.outcome.registryEligible, false);
+    assert.equal(rec.outcome.verdict, 'NOT VERIFIED');
+    return rec;
+  };
+
+  /* Hospitality v1 (2026-12-16, Rev 3, candidate 22ddf9a8) remains preserved intact as historical record. */
+  const v1 = verifyRecord(
+    'docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json',
+    '712bf9bb8e00b503fb3c3156ade0d858fa28cc1f70aea6478c6d7e052f5ff62e',
+    'sector.hospitality',
+  );
+  assert.equal(v1.gateRevision, 3);
+  assert.equal(v1.candidate.sha, '22ddf9a872231960f6c67aacd18d60e0e4c77649');
+
+  /* Hospitality v2 (2026-12-17, Rev 4, SM-10, post-merge PR #844 ad6310dd) remains preserved intact as historical record. */
+  const v2 = verifyRecord(
+    'docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17.json',
+    '864dcd871e7bf1f65fe23b2dc771ecffdef38d79fbb47b640aa4474939129b9f',
+    'sector.hospitality',
+  );
+  const frozenRev4Manifest = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-a13-pin-manifest-rev13.json'));
+  const frozenRev4Acceptance = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-acceptance-evidence-rev8.json'));
+  const frozenRev4Ladder = JSON.parse(read('docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/ratified-score-ladder-rev8.json'));
+  assert.equal(v2.gateRevision, 4);
+  assert.equal(v2.candidate.sha, 'ad6310dd76083edc9cb29c1104cbf971b4a5abee');
+  assert.equal(v2.candidate.acceptanceDigest, frozenRev4Acceptance.digest);
+  assert.equal(v2.candidate.manifestDigest, frozenRev4Manifest.digest);
+  assert.equal(v2.candidate.ladderDigest, frozenRev4Ladder.digest);
+  assert.equal(v2.entry.every((e: any) => e.satisfied === true), true);
+
+  /* Hospitality v3 (2026-12-17, Rev 5, post-merge PR #846 6e3b43bd) aligns with live state & Rev 9 / Rev 14 artifacts. */
+  const state = JSON.parse(read(STATE_ARTIFACT));
+  const v3 = verifyRecord(
+    'docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-17-v3.json',
+    'cc199ded464c8bbd2488e7ce929cb13261620a45ed058df96d30c6c05f266aad',
+    'sector.hospitality',
+  );
+  assert.equal(v3.gateRevision, GATE_REVISION);
+  assert.equal(v3.candidate.sha, state.candidate.sha);
+  assert.equal(v3.candidate.sha, '6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d');
+  assert.equal(v3.candidate.acceptanceDigest, buildAcceptanceEvidence().digest);
+  assert.equal(v3.candidate.manifestDigest, buildPinManifestCurrentV14().digest);
+  assert.equal(v3.candidate.ladderDigest, buildScoreLadder().digest);
+  assert.equal(v3.entry.every((e: any) => e.satisfied === true), true);
+  assert.deepEqual(
+    v3.exit.filter((c: any) => c.status === 'SATISFIED').map((c: any) => c.id),
+    ['V-01', 'V-02', 'V-03', 'V-04', 'V-05', 'V-06', 'V-07', 'V-11', 'V-12', 'V-13'],
+  );
+  assert.deepEqual(
+    v3.exit.filter((c: any) => c.status === 'PARTIAL / BLOCKED').map((c: any) => c.id),
+    ['V-08', 'V-09'],
+  );
+  assert.deepEqual(
+    v3.exit.filter((c: any) => c.status === 'INSUFFICIENT_DATA').map((c: any) => c.id),
+    ['V-10'],
+  );
+
+  /* Consumer v1 (2026-12-17, Rev 5, post-merge PR #846 6e3b43bd) aligns with live state & Rev 9 / Rev 14 artifacts. */
+  const cv1 = verifyRecord(
+    'docs/integration/artifacts/w11-de-2026-12-04/verification-record-consumer-2026-12-17.json',
+    '9163f47953ac7ca1cf26689628f5171144ac2c74c8960091337ce10aa5200d83',
+    'sector.consumer',
+  );
+  assert.equal(cv1.gateRevision, GATE_REVISION);
+  assert.equal(cv1.candidate.sha, state.candidate.sha);
+  assert.equal(cv1.candidate.sha, '6e3b43bd9cf51cd9f3ca723662173fbb69e85e9d');
+  assert.equal(cv1.candidate.acceptanceDigest, buildAcceptanceEvidence().digest);
+  assert.equal(cv1.candidate.manifestDigest, buildPinManifestCurrentV14().digest);
+  assert.equal(cv1.candidate.ladderDigest, buildScoreLadder().digest);
+  assert.equal(cv1.entry.every((e: any) => e.satisfied === true), true);
+  assert.deepEqual(
+    cv1.exit.filter((c: any) => c.status === 'SATISFIED').map((c: any) => c.id),
+    ['V-01', 'V-02', 'V-03', 'V-04', 'V-05', 'V-06', 'V-07', 'V-11'],
+  );
+  assert.deepEqual(
+    cv1.exit.filter((c: any) => c.status === 'PARTIAL / BLOCKED').map((c: any) => c.id),
+    ['V-08', 'V-09', 'V-12', 'V-13'],
+  );
+  assert.deepEqual(
+    cv1.exit.filter((c: any) => c.status === 'INSUFFICIENT_DATA').map((c: any) => c.id),
+    ['V-10'],
+  );
 });

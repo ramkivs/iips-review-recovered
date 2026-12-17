@@ -1,0 +1,415 @@
+{
+  "schema": "consumer-population-estimate-ledger/1",
+  "status": "SOURCE_ARITHMETIC_REVIEW_42_CLEAR_ONE_CONDITIONAL_NOT_ZERO_ESTIMATE_CERTIFICATE",
+  "candidateDigest": "1f73fc9f53c7645e1e506ef7310caadcdf7b049524a2eb0f97a6394eb70699cf",
+  "population": 14,
+  "metricValues": 43,
+  "sourceArithmeticMatches": 43,
+  "noImputationFoundInSourceArithmetic": 42,
+  "marketActionConditional": 1,
+  "checks": [
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "field": "peRatio",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_TERMS_PLUS_MARKET_CLOSE_AND_SHARES",
+      "estimateReview": "CONDITIONAL_MARKET_ACTION_COMPLETENESS",
+      "qualifications": [
+        "FY25 annual report public by May 29 is corroborated separately; completeness of actions to May 30 is not independently established."
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "field": "priceContribution",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "ISSUER_PRINTED_GROWTH_RATES",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": [
+        "Computed from printed whole percentages; underlying rates not known and score sensitivity exists."
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "debtEbitda",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "field": "roic",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "debtEbitda",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "field": "roic",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "debtEbitda",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "field": "roic",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "debtEbitda",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "field": "roic",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "field": "revenueGrowth",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "field": "marginResilience",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": []
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "field": "ebitdaMargin",
+      "arithmetic": "MATCH",
+      "independentSourceCheck": "non_sample",
+      "valueOrigin": "FILED_STATEMENT_TERMS_AND_DECLARED_FORMULA",
+      "estimateReview": "NO_IMPUTATION_FOUND_IN_SOURCE_ARITHMETIC",
+      "qualifications": [
+        "Continuing-operations P&L; discontinued finance/depreciation are not established."
+      ]
+    }
+  ],
+  "limitations": [
+    "This is a field-origin review, not a certification of the entire observation including classification, timing, operator adjustments and missing values.",
+    "A filed accounting figure can include issuer accounting estimates: the policy here concerns estimates, interpolations or filled-forward synthetic observations introduced in the evidence pipeline, not ordinary audited accounting judgments.",
+    "The HUL price-date share count/action coverage remains conditional. A rounded disclosed rate is used at its printed precision, not treated as an unrounded number.",
+    "Match does not by itself establish sample-level full record audit or final gate admissibility."
+  ],
+  "estimatedObservationsVerified": null,
+  "recordAuditsCompleted": 0,
+  "gateCounted": false,
+  "frozen": false
+}

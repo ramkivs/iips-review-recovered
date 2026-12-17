@@ -1,0 +1,179 @@
+{
+  "schema": "consumer-e06-current-status/1",
+  "status": "NOT_ENTERED",
+  "workingPoolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "population": 14,
+  "metricValues": 43,
+  "provisionalMetricFamilies": [
+    "debtEbitda",
+    "ebitdaMargin",
+    "marginResilience",
+    "peRatio",
+    "priceContribution",
+    "revenueGrowth",
+    "roic"
+  ],
+  "provisionalSegments": [
+    "staples",
+    "discretionary",
+    "retailer",
+    "restaurant"
+  ],
+  "fiscalYears": [
+    "FY2024-25",
+    "FY2025-26"
+  ],
+  "sourceIdentitiesRecorded": 32,
+  "sample": {
+    "policy": "CRITICAL_SEGMENTS_V2_PROPOSAL",
+    "status": "NOT_PRECOMMITTED",
+    "records": [
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "reasons": [
+          "marginResilience@0.4",
+          "marginResilience@0.6",
+          "marginResilience@0.8",
+          "roic@14",
+          "roic@8",
+          "stride-6"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "reasons": [
+          "debtEbitda@1.5",
+          "debtEbitda@2.5",
+          "debtEbitda@3.5",
+          "roic@22"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "reasons": [
+          "ebitdaMargin@8",
+          "minimum-composite",
+          "sole-segment:retailer"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "reasons": [
+          "revenueGrowth@5",
+          "stride-6"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "reasons": [
+          "peRatio@12",
+          "peRatio@20",
+          "peRatio@32",
+          "revenueGrowth@2"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "reasons": [
+          "priceContribution@30",
+          "priceContribution@50",
+          "priceContribution@70"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+        "reasons": [
+          "sole-segment:restaurant"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:MARICO:2025-03-31",
+        "reasons": [
+          "revenueGrowth@10"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:MARICO:2026-03-31",
+        "reasons": [
+          "ebitdaMargin@15",
+          "maximum-composite"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "reasons": [
+          "ebitdaMargin@25",
+          "stride-6"
+        ]
+      }
+    ],
+    "count": 10,
+    "minimumRecordsIf14Selected": 3,
+    "partialNumericMatches": 27,
+    "totalMetricValues": 28,
+    "completedIndependentAudits": 0,
+    "auditAgreementPercent": null
+  },
+  "alternateSample": {
+    "policy": "MINIMUM_HASH_V3",
+    "status": "PROPOSED_NOT_PRECOMMITTED",
+    "records": [
+      {
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2025-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      }
+    ],
+    "count": 4,
+    "metricValues": 9,
+    "note": "20% of records and populated metric inputs; underlying source-term denominator and final selected population still require reconciliation."
+  },
+  "blockers": [
+    {
+      "code": "NO_SOURCE_BOUND_SELECTED_DATASET",
+      "detail": "14 are a working pool, not a selected source-bound dataset; original archive PDF bytes have not been re-read here."
+    },
+    {
+      "code": "SAMPLE_NOT_BOUND_TO_SELECTED_DATASET",
+      "detail": "The existing ten-record sample is a proposal and earlier partial checks are not independent audit passes."
+    },
+    {
+      "code": "INDEPENDENT_RECORD_AUDIT_MISSING",
+      "detail": "Zero fully independently audited records; agreement is unknown."
+    },
+    {
+      "code": "ADMISSION_AND_ZERO_ESTIMATES_NOT_VERIFIED",
+      "detail": "Source scope, timing and classification remain provisional; no-estimate status is not verified across a selected set."
+    },
+    {
+      "code": "CONSUMER_GATE_FREEZE_NOT_IMPLEMENTED",
+      "detail": "The diagnostic is not a freeze writer; an independent audit/admission verifier and actual artifact writer remain unimplemented."
+    }
+  ],
+  "estimatedObservationsVerified": null,
+  "independentRecordsAudited": 0,
+  "auditAgreementPercent": null,
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false,
+  "canFreeze": false
+}

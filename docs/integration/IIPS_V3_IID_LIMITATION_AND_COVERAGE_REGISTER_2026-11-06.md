@@ -69,7 +69,7 @@ responsible phase · evidence references · last status update.
 | L-028 | IID-5 | Change intelligence covers two report types; cross-model attribution is `UNAVAILABLE` | OPEN | 2026-11-06 |
 | L-029 | IID-5 | Materiality thresholds are published defaults; change reports have no substantive grammar | OPEN | 2026-11-06 |
 | L-030 | WI-2 | Price observation is single-exchange and operator-transcribed; no second feed corroborates it | OPEN | 2026-11-06 |
-| L-031 | WI-2 | Corporate-action table is empty, so "unadjusted price" is a dataset claim, not a verified history | OPEN | 2026-11-06 |
+| L-031 | WI-2 | Corporate-action table is empty, so "unadjusted price" is a dataset claim, not a verified history | RESOLVED (2026-11-20, §17.40) | 2026-11-06 |
 | L-032 | WI-2 | The alignment rule forces a contemporary price; the margin cannot be run against a period-matched historical price | OPEN | 2026-11-06 |
 | L-033 | WI-2 (observed) | `mos-policy` freshness window: design R-6.4 says five trading days, implementation uses seven calendar days | OPEN | 2026-11-06 |
 
@@ -3361,3 +3361,216 @@ still gets the disclosed `SYSTEM_DEFAULT` placeholders; that is the designed fal
 
 **Statuses after §17.32.** **`L-019` is `RESOLVED`.** `L-023` stays `OPEN` (citation resolution not checked on the host
 record). All other statuses unchanged.
+
+> **Trunk-port concordance (2026-12-15):** Entries `§17.33–§17.41` below were selectively ported from
+> `arena/fe76d26e-iips-review-recovered` commits `ece7526..4a73d29` (2026-11-19 – 2026-11-20), where
+> they were originally numbered `§17.37–§17.45` (`−4` offset: `17.37→17.33`, `17.38→17.34`,
+> `17.39→17.35`, `17.40→17.36`, `17.41→17.37`, `17.42→17.38`, `17.43→17.39`, `17.44→17.40`,
+> `17.45→17.41`) because `main` already claimed `§17.32` (`L-019 RESOLVED`, 2026-11-22). The branch's
+> `L-033` entries (`mos-policy/1.1.0`, branch `§17.32–§17.36`) and Stage 4 closure entries (branch
+> `§17.46–§17.47`, superseded by Stage 5 acceptance and Stage 6) were intentionally excluded; `L-033`
+> remains `OPEN` on `main` under `mos-policy/1.0.0`.
+
+## 17.33 G-15 — baseline crosswalk disclosure for `L-002`/`L-009`: historical wording flagged, current count 22, no status change (`2026-11-19`)
+
+**Append-only entry; no earlier text or status cell altered.** Full record:
+`docs/integration/IID-G15-BASELINE-CROSSWALK-DISCLOSURE-2026-11-19.md`, at branch head
+`53be3f15d074a591c2634f88d76096b918a20f0a`. G-15 (baseline §24 G-1…G-15, cited by CPII-01 from the
+unmerged 11-November assessment branch) is disclosed for its two register subjects. **L-002 historical
+wording** ("20 XBRL tags", `OPEN`, 2026-11-06) is retained unedited and flagged — as §17.26 already
+recorded — while the **current count is 22 keys** in `XBRL_TAG_MAP`
+(`iips-platform/src/investment/ingestion/xbrl.ts:61`, verified by module import at this head; the two V2
+associates/JV tags are the documented 20 → 22 step, defect A evidence in
+`evidence/real-issuer/HEAD-REVALIDATION-INFOSYS-2026-11-12/findings/A-STALE-LIMITATION-COUNTS.md`), and
+every reader-facing count is now code-derived or pinned to the code (`identity/coverage.ts`,
+`investmentCoverage.ts:743`, CLI `limitationsForDatasetClass`, pinned `frontend/src/api/investment.ts`;
+platform pins re-run 18/18). **L-009 historical wording** ("No real issuer has been assessed", `OPEN`) is
+retained unedited and flagged; the later real-input evidence is **WI-3 Infosys, WI-7 Marico, WI-8 KEC**,
+all evidence-bundle assessments — WI-7/WI-8 persistence is inside their governed evidence runs, and the
+only operated-environment persistence (Infosys, owner's Windows NP-04 store, 2026-11-15) is
+operator-reported and not independently inspected here, so bundle assessments are not claimed as
+persisted operational assessments. **Disposition: `L-002` and `L-009` remain `OPEN`; no closure,
+downgrade or adjudication; no tag-map expansion, derivation or ingestion change (docs-only).** G-15's own
+§24 text was not inspectable from this branch (unmerged `arena/iid-coverage-readiness-report-2026-11-11`
+@ `31a9b01e`, per CPII-01) and is recorded as a limitation, not inferred. No other limitation changed.
+Next free §17.34.
+
+## 17.34 G-15 — source comparison against the exact §24 baseline: disclosure completed (`2026-11-19`)
+
+**Append-only entry; no earlier text or status cell altered.** The historical baseline was retrieved from
+this repository and verified exactly: `31a9b01e574f2911cc2685e3d63dddcfb1194d62` :
+`docs/integration/IID-IDENTITY-AND-INVESTMENT-COVERAGE-READINESS-ASSESSMENT-2026-11-11.md` → blob
+`e6f756238089c6795c8568b37321f3e55ba60cb2`, SHA-256
+`baac4427e543ff7749694e7fb59a4b147cb415b2f7fe3330544ce22a5d0835b6` (122,093 bytes), matching the CPII-01
+citation; the baseline was not modified or republished. Its §24 G-15 ("Limitation register drift":
+L-002 "20 tags" vs code 22; L-009 vs three post-2026-11-06 real-issuer bundles; documentation class;
+consequence: stale register invites wrong decisions), with §25 items 1–2 (flag, do not rewrite, owner
+decides amendment; state both L-009 readings — bundles ≠ operated product) and G-11 (no operated store),
+was compared requirement by requirement against
+`docs/integration/IID-G15-BASELINE-CROSSWALK-DISCLOSURE-2026-11-19.md` §2.1: every element is covered.
+Two smallest documentation corrections complete it: §3.1 states the verified arithmetic — **22 keys
+resolving to 21 distinct line items** (the two V2 associates/JV component keys share one line item; the
+pre-V2 map was 20 keys / 20 items, so "20 distinct line items" today would be wrong against the code) —
+and §2.2 reconciles the baseline's "none persisted" with the WI-7/WI-8 bundles' governed evidence-run
+persistence and separate-process readbacks (different stores; no issuer is described as persisted in the
+operated product on bundle evidence, and the Infosys NP-04 record remains operator-reported). **G-15 is
+COMPLETE as a scope-completeness disclosure.** `L-002` and `L-009` remain `OPEN` — no closure, downgrade
+or adjudication; no tag-map, derivation or ingestion change (docs-only). Next free §17.35.
+
+### 17.35 2026-11-19 — S4-R3 re-measured at the 2026-11-19 clock; no newer authorised filing supply exists; S4-R3 and S4-R3-Infosys remain OPEN
+
+**Implemented/reported:** Data Supply + Proof re-check of `S4-R3` (periods and freshness) at repository HEAD
+`fe9f3b454e017586ce472447a6e74d5a961048f8`, recorded in
+`evidence/real-issuer/S4-R3-FRESHNESS-EVIDENCE-2026-11-19/` (README + `digests.json` + run records).
+A census of every committed `evidence/**/periods.csv` and the remote HEAD found **no newer authorised
+period for any issuer**: Infosys FY2024 (2024-03-31), Marico FY2026 (2026-03-31), KEC newest quarter
+2026-09-30 / annual 2026-03-31 — identical to the 2026-11-17 position, so no new source-rights/admission
+question arose and no period or value was invented. The O3-admitted candidate was rebuilt into a new
+directory outside the repository and re-verified byte-for-byte (`--build` PASS 16/16, `--verify-only`
+PASS): digest `sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b`, 3 issuers,
+11 annual + 2 quarterly periods, 0 ingestion issues — **candidate verification only; not installed**.
+Freshness was re-measured under the unchanged `freshness-policy/1.0.0` windows (200/250 days; last
+permissible annual period end 2026-05-03): all three annual valuation bases remain **STALE**
+(`VALUATION_BASIS_BEYOND_PNL_WINDOW`) — Infosys 963 days, Marico 233 days, KEC 233 days (each +2 days of
+clock arithmetic over 2026-11-17). KEC's Q2 FY2027 quarter (2026-09-30, filed 2026-11-02, 50 days) is
+consecutive and gap-free as the latest reported observation and does **not** freshen its annual basis;
+zero sequence gaps in all admitted series. Verification: freshness suites **23/23**, full `test:iid`
+**1668/1668**, platform `tsc --noEmit` PASS.
+**Deliberately not claimed:** any newer filing admitted; `S4-R3` complete; `S4-R3-Infosys` complete
+(no newer supported Infosys filing exists — FY2025/FY2026 annuals and later quarters remain
+untranscribed/unadmitted, exact blocker unchanged); any installation, live verification or acceptance.
+No freshness policy, clock basis or period definition changed; no IPD file touched; no PR merged.
+**Disposition:** `L-043` / `S4-R3` remains `OPEN`; `S4-R3-Infosys` remains `OPEN`. Next free §17.36.
+
+### 17.36 2026-11-19 — S4-R3-Infosys data-supply residual discharged: Infosys FY2025/FY2026 ingested and O3 successor-admitted; freshness still STALE; S4-R3 remains OPEN
+
+**Implemented/reported:** Data Supply + Proof for ticket `S4-R3-Infosys` only, recorded in
+`evidence/real-issuer/S4-R3-INFOSYS-REFRESH-2026-11-19/` and the additive O3 successor declaration
+`docs/integration/IID-O3-S4-R3-INFOSYS-SUCCESSOR-ADMISSION-2026-11-19.md`. The operator supplied audited
+consolidated Infosys annuals FY2025 (2025-03-31, filed 2025-04-17) and FY2026 (2026-03-31, filed
+2026-04-23) (payload preserved verbatim, SHA-256 `590a9dec…`; declared `SEBI_LODR_REG33_AUDITED` /
+`PUBLIC_STATUTORY_FILING_VERIFIED`, Deloitte Haskins & Sells LLP, UNMODIFIED). Schema alignment was
+confirmed before writing: FY2024 maps `NET_PROFIT` = total PAT incl. NCI (26,248) with owners' share in
+`NET_PROFIT_ATTRIBUTABLE_TO_OWNERS` (26,233); the identical mapping was applied (payload baseline
+reconciled 14/14 against the admitted FY2024 row). The successor input preserves admitted history and
+roster byte-for-byte, appends FY2025 then FY2026 (annual series 2022–2026 consecutive, zero gaps),
+carries only the 14 supplied line items (19 columns blank/`NOT_REPORTED`, nothing invented; one
+recorded FY2026 `operating_profit_ebit` bridge inconsistency Δ −165 in a non-ingested field), and is
+digest-bound: input `sha256:93d2ddc3…`, new candidate `sha256:ce341a125445de1f30b48d150a925151749b69623250e86bbc12c408a0bd0003`
+(3 issuers, 13 annual + 2 quarterly, 0 issues; Marico/KEC input digests re-verified unchanged). At the
+2026-11-19 clock Infosys staleness moves **963 → 233 days** — parity with Marico/KEC, still **STALE**
+under the unchanged 200-day window; `STALE_STATEMENTS` remains raised for all three issuers.
+**Deliberately not claimed:** Infosys FRESH; `S4-R3` complete; any host installation, live verification
+or acceptance; independent PDF/XBRL-to-transcription verification (`NOT_CLAIMED` — operator-attested
+payload). No policy/clock/period-definition change; no Marico/KEC governance change; no IPD file
+touched; no PR merged.
+**Disposition:** `S4-R3-Infosys` data-supply residual **RESOLVED (2026-11-19, this section)** on data
+ingestion + O3 successor admission; `L-043` / `S4-R3` remains `OPEN` on the freshness limb (requires an
+annual period end ≥ 2026-05-03 at the assessment clock, in practice FY2027). Next free §17.37.
+
+### 17.37 2026-11-19 — Marico Q1+Q2 FY2027 quarters ingested and O3 successor-admitted; TTM not available; annual basis still STALE; S4-R3 remains OPEN
+
+**Implemented/reported:** Data Supply + Proof for the `S4-R3` Marico quarterly series, recorded in
+`evidence/real-issuer/S4-R3-Marico-QUARTERLY-REFRESH-2026-11-19/` and the additive O3 successor
+declaration `docs/integration/IID-O3-S4-R3-Marico-QUARTERLY-SUCCESSOR-ADMISSION-2026-11-19.md`. The
+operator supplied reviewed consolidated Marico quarters Q1 FY2027 (2026-06-30, filed 2026-08-04) and
+Q2 FY2027 (2026-09-30, filed 2026-11-02) (payload preserved verbatim, SHA-256 `3cb61ea8…`; declared
+`SEBI_LODR_REG33_LIMITED_REVIEW` / `PUBLIC_STATUTORY_FILING_VERIFIED`, B S R & Co. LLP, UNMODIFIED).
+Schema alignment confirmed before writing: FY2026 maps `NET_PROFIT` = total PAT incl. NCI (1,813) with
+owners in `NET_PROFIT_ATTRIBUTABLE_TO_OWNERS` (1,762); identical mapping applied (Q1 652/630, Q2
+558/550). Successor input preserves every historical cell (additive `quarter_form`/`quarter_index`
+columns only), appends Q1 then Q2 as DISCRETE quarters, roster byte-identical; digest-bound: input
+`sha256:bf670d6e…`, new candidate `sha256:3e42d98dad57de69ae4dba6f88c588da9114e6e829b21a811d35270b2c2de16a`
+(13 annual + 4 quarterly, 0 issues; Infosys/KEC digests unchanged). Q1+Q2 reconciles to published
+H1 FY2027 on all seven totals (income 7,955; PAT 1,210; owners 1,180; EPS 9.11). **TTM determination:**
+not available and not enabled — TTM requires four DISCRETE quarters (Marico holds two; Q3/Q4 FY2026
+not in evidence, not invented) and basis precedence selects ANNUAL whenever an annual exists; FY2026
+anchor intact, Marico annual basis remains **STALE** at 233 days (2026-11-19 clock), flag documented
+to persist until the FY2027 annual (expected May 2027). Marico's latest *reported* period is now
+Q2 FY2027 (50 days), reported separately from its valuation basis, exactly as for KEC.
+**Deliberately not claimed:** Marico FRESH; `S4-R3` complete; any TTM basis enabled; host installation,
+live verification or acceptance; independent PDF/XBRL verification (`NOT_CLAIMED` — operator-attested
+payload). No policy/TTM/basis-preference change; no Infosys/KEC governance change; `S4-R3-Infosys`
+RESOLVED status (§17.36) unaffected; no IPD file touched; no PR merged.
+**Disposition:** Marico quarterly coverage **ESTABLISHED in candidate** (quarterly-presence limb now
+met for Marico and KEC); `L-043` / `S4-R3` remains `OPEN` on the freshness limb. Next free §17.38.
+
+### 17.38 2026-11-20 — Conditional 200-day freshness waiver adopted (O3-ADM-2026-Q4): S4-R3 closed by governance waiver, S4-R3-Infosys CLOSED; engine staleness unchanged; TTM fallback not authorised
+
+**Implemented/reported:** Governance determination `docs/integration/IID-S4-R3-FRESHNESS-WAIVER-DETERMINATION-2026-11-20.md`
+adopting, as corrected there (§4 claim reconciliation), the operator's waiver memorandum `O3-ADM-2026-Q4`
+of 2026-11-20 against the 2026-11-19 baseline (§17.35–§17.37; candidate `sha256:3e42d98d…`). **Action 1
+ratified as already discharged:** Infosys FY2025/FY2026 and Marico Q1/Q2 FY2027 O3 successor admissions
+were implemented and published 2026-11-19 (commits `0f4268f`, `340afb2`); `S4-R3-Infosys` is **CLOSED**
+(register wording RESOLVED at §17.36), decoupled from Marico/KEC. **Action 2 granted at governance
+level only:** a conditional waiver of the 200-day annual rule's governance consequence for the FY2026
+anchor of Infosys, Marico and KEC **through 31 May 2027**, on the structural ground that no newer
+annual can legally exist until the April–May 2027 results season; conditions: Marico/KEC Q3 FY2027
+quarterly continuity (due Feb 2027), FY2027 annual ingestion in Apr–May 2027, automatic expiry/reopening
+on 31 May 2027. **Corrections recorded:** Infosys has zero admitted quarters (memorandum's Infosys
+quarterly/TTM claims not supported); Marico/KEC are not TTM-ready (2 of 4 DISCRETE quarters each);
+usage rights remain O3-restricted local personal use (not "unrestricted"); source verification remains
+operator-declared, independent verification `NOT_CLAIMED`. **TTM fallback alternative NOT authorised**
+(§3 of the determination): no four-quarter window exists and ANNUAL precedence governs; no engine change.
+**Deliberately not claimed:** any issuer FRESH; the freshness limb satisfied as measured — the engine
+still computes `STALE`/`STALE_STATEMENTS` at 233 days under the unchanged `freshness-policy/1.0.0`;
+any installation, live verification or acceptance; any code/policy/schema change. §§17.35–17.37 and both
+2026-11-19 O3 records preserved unmodified; their OPEN statements are historical as of their dates.
+**Disposition:** `S4-R3` **CLOSED BY CONDITIONAL GOVERNANCE WAIVER (2026-11-20, expires 31 May 2027)**;
+`L-043` **CLOSED BY CONDITIONAL WAIVER** on the same terms (auto-reopens if FY2027 annuals are not
+admitted by expiry); `S4-R3-Infosys` **CLOSED**. Next free §17.39.
+
+### 17.39 2026-11-20 — First real corporate action admitted: Infosys 1:1 bonus (2018); S4-R8/G-8 CLOSED; L-031 remains OPEN (narrowed to window coverage)
+
+**Implemented/reported:** Data Supply + Proof for `S4-R8`/`G-8`/`L-031`, recorded in
+`evidence/real-issuer/S4-R8-INFOSYS-BONUS-2018-2026-11-20/` and the additive O3 successor declaration
+`docs/integration/IID-O3-S4-R8-INFOSYS-BONUS-SUCCESSOR-ADMISSION-2026-11-20.md`. The operator supplied a
+documented event-specific record for Infosys's 1:1 bonus issue (board 2018-07-13; record date
+2018-09-05; effective 2018-09-06; NSE intimation filed 2018-08-24; preserved verbatim, SHA-256
+`ab1e2600…`; PDF retrieval/verification `NOT_CLAIMED`, locators recorded). Identity at the event date is
+the admitted security (ISIN `INE009A01021`, FV ₹5 unchanged by a bonus). Transcribed onto the existing
+contract with **no schema change**: `CA-INFY-BONUS-2018-09-06`, `BONUS`, `perShareComparable: false`,
+**factor 0.5 derived** from the exact doubling of supplied share counts (2,184,127,091 → 4,368,254,182;
+paid-up capital and ₹1,092 Cr capitalization reconcile), successors none. Successor input preserves the
+admitted Infosys financial bytes and adds only `corporate-actions.json` (input `sha256:aa414045…`);
+candidate rebuilt and read back: `sha256:a7638c6b8f23b067ab84f580805b918aea4b902c8e324026c7c7c942c09f5ab5`,
+**corporateActions 0 → 1**, 0 issues (Marico/KEC digests unchanged). Guard demonstrated **on the real
+record** (new test suite `s4r8InfosysBonusEvent.test.ts`, 9 tests): unadjusted demonstration price refused
+`UNADJUSTED_PRICE_ACROSS_CORPORATE_ACTION` naming the real action id; factor-adjusted price accepted;
+pre-action per-share point restated by exactly 0.5; corrupted variants rejected. The 2026-11-17
+investigation (Determination C) is unchanged — none of its 13 candidates was admitted or relabelled.
+**Deliberately not claimed:** `L-031` complete — its window-coverage limb (operator-declared table
+covering Infosys 2024-03-31 → present) is not established by a 2018 event; host installation, live
+verification or acceptance; independent source-PDF verification. No schema/validator/tolerance/policy
+change; no IPD file touched; no PR merged.
+**Disposition:** `S4-R8` and corporate-actions `G-8` **CLOSED (2026-11-20)**; `L-031` remains **OPEN**,
+narrowed to the exact window-coverage requirement above. Next free §17.40.
+
+### 17.40 2026-11-20 — L-031 RESOLVED: operator-declared Infosys window table (2024-03-31 → 2026-11-20) admitted; buyback transcribed; both L-031 limbs demonstrated
+
+**Implemented/reported:** Data Supply + Proof discharging the narrowed `L-031` remainder from §17.39,
+recorded in `evidence/real-issuer/L031-INFOSYS-WINDOW-COVERAGE-2026-11-20/` and the additive O3 successor
+declaration `docs/integration/IID-O3-L031-INFOSYS-WINDOW-SUCCESSOR-ADMISSION-2026-11-20.md`. The operator
+supplied the declared window table §16.2 requires (preserved verbatim): an **explicit nil declaration**
+that no bonus/split/rights/merger/demerger altered per-share nominal value or share counts between
+2024-03-31 and 2026-11-20 (FV ₹5 unchanged), six documented cash dividends, and one tender-offer buyback
+(100,000,000 shares at ₹1,800 = ₹18,000 Cr; bridge 4,154,401,349 − 100,000,000 + 223,060 =
+4,054,624,409, exact). Only the canonically representable event was transcribed — `CA-INFY-BUYBACK-TENDER-2025-12-04`
+(`BUYBACK_TENDER`, `perShareComparable: true`, factor 1, no successors) — appended to the byte-preserved
+2018 BONUS record in a successor input (`sha256:c8dd4666…`); dividends and ESOP/RSU allotments documented,
+not transcribed (no `DIVIDEND` schema extension, per the 2026-11-17 class-5 determination). Candidate
+rebuilt and read back: `sha256:d2b65bccd5d8ff289119068eb1c03f094a232c9ea6a754b060b76f9386f509bd`,
+corporateActions **1 → 2**, 0 issues; buyback neither blocks an unadjusted price nor restates per-share
+points (new suite `l031InfosysWindowCoverage.test.ts`, 7 tests). With §17.39's real-action guard/factor
+demonstration, **both limbs of §16.2's required resolution are demonstrated**: an operator-declared table
+covering the window, and an acceptance test showing the guard fires on a real declared action with the
+factor applied, not guessed. The L-031 summary row is updated to RESOLVED, mirroring the §17.27/§17.32 summary-row convention (note: on `main`, `L-033` remains `OPEN`; see the 2026-12-15 trunk-port concordance above).
+**Deliberately not claimed:** independent verification of the declared table (operator-attested;
+PDF retrieval `NOT_CLAIMED`, locators preserved); coverage beyond 2026-11-20 (later in-window events take
+the same successor pattern); host installation, live verification or acceptance. No schema/policy change;
+no IPD file touched; no PR merged; `S4-R8`/`G-8` CLOSED status and S4-R3 waiver dispositions unchanged.
+**Disposition:** `L-031` **RESOLVED (2026-11-20, this section)**. Next free §17.41.
+
+### 17.41 2026-11-20 — L-031 candidate (`d2b65bcc…`) gains a separate repository-owned Windows PowerShell build/verification path; D8/G-2 remain open
+
+**Implemented/reported:** A new, independently pinned build path for the §17.40 candidate, published in `docs/integration/IID-L031-WINDOWS-POWERSHELL-LOCAL-BUILD-2026-11-20.md`: TS wrapper `iips-platform/src/investment/cli/build-l031-candidate.ts` (SHA-256 `92296780…`, blob `ef9d574d…`) and Windows PowerShell 5.1 driver `tools/windows/IID-L031-CANDIDATE-LOCAL-BUILD.ps1`. It pins the exact candidate digest, all three successor input digests and every consumed file hash (Infosys successor `c8dd4666…` including both admitted corporate actions; Marico `bf670d6e…` and KEC `22ea5018…` unchanged), the eight expected content-file hashes, and the L-031 evidence ledger (`0a3e0664…`); it builds only into a new candidate directory, supports read-only preflight and verify-only operation, fails closed on missing/altered/unexpected inputs, and emits machine-readable verification evidence. The existing `bdfb2527…` builder and its pins are untouched. Suites: `l031CandidateBuild.test.ts` (12 tests: digest enforcement, deterministic reproduction of `d2b65bcc…` on two independent builds, both corporate actions, unchanged Marico/KEC populations, manifest/inventory, rejection of missing/altered/unexpected inputs, read-only verify-only, failure without touching a sentinel active dataset) and `windowsL031CandidateBuildScript.test.ts` (4 static-conformance tests — explicitly **not** PowerShell engine execution; no Windows execution is claimed). **Deliberately not claimed:** Windows host execution, installation, or host read-back of this candidate. **Disposition:** builder PUBLISHED (2026-11-20); `D8` and `G-2` remain **OPEN** — local candidate reproduction and independent installation readback remain outstanding. Next free §17.42.

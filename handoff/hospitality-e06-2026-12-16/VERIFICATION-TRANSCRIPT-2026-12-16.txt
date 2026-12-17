@@ -1,0 +1,412 @@
+================================================================================
+HOSPITALITY (sector.hospitality / IES-010) — REPRODUCIBLE VERIFICATION TRANSCRIPT
+Gate: PA-W11-VER-01 Rev 3 | Posture: NOT VERIFIED (no waiver, no mutation)
+================================================================================
+
+## 1. Environment & Git Provenance
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-16T20:30:34Z
+$ git rev-parse HEAD
+d0c9b4ed4fe151684fc3777572a3fb67a7267883
+$ git rev-parse --abbrev-ref HEAD
+arena/171c6b2f-iips-review-recovered
+$ git rev-parse origin/main
+d0c9b4ed4fe151684fc3777572a3fb67a7267883
+$ node --version && npm --version
+v22.22.3
+10.9.8
+
+## 2. Two-Process Determinism Replay (V-01)
+$ (cd iips-platform && npx tsx scripts/hospitality-verification-replay.ts --determinism-only) > /tmp/hosp_det_p1.json
+$ (cd iips-platform && npx tsx scripts/hospitality-verification-replay.ts --determinism-only) > /tmp/hosp_det_p2.json
+$ sha256sum /tmp/hosp_det_p1.json /tmp/hosp_det_p2.json && cmp /tmp/hosp_det_p1.json /tmp/hosp_det_p2.json && echo BYTE_IDENTICAL
+499351738f8fe897ec66fcd54d64692e6a086b3ef0550b525664acd229574e5e  /tmp/hosp_det_p1.json
+499351738f8fe897ec66fcd54d64692e6a086b3ef0550b525664acd229574e5e  /tmp/hosp_det_p2.json
+BYTE_IDENTICAL=true
+$ (cd iips-platform && npx tsx scripts/hospitality-verification-replay.ts --out ../handoff/hospitality-e06-2026-12-16/hospitality-verification-replay-2026-12-16.json)
+wrote ../handoff/hospitality-e06-2026-12-16/hospitality-verification-replay-2026-12-16.json (93012 bytes, sha256=f696be8a991981affa6ce5f2e78a50f8d6874f9d558322c63d60d43417b7f341)
+$ (cd iips-platform && npx tsx scripts/hospitality-verification-replay.ts) > /tmp/hosp_full_p2.json && cmp handoff/hospitality-e06-2026-12-16/hospitality-verification-replay-2026-12-16.json /tmp/hosp_full_p2.json && echo BYTE_IDENTICAL
+f696be8a991981affa6ce5f2e78a50f8d6874f9d558322c63d60d43417b7f341  handoff/hospitality-e06-2026-12-16/hospitality-verification-replay-2026-12-16.json
+f696be8a991981affa6ce5f2e78a50f8d6874f9d558322c63d60d43417b7f341  /tmp/hosp_full_p2.json
+FULL_BYTE_IDENTICAL=true
+
+## 3. Replay JSON Executive Digest Summary
+verdict: NOT VERIFIED | registryEligible: false | gateRevision: 3 | stateViolations: 0
+canonicalChecks: {"e06FrozenDataset":true,"verificationGateRev1Archived":true,"verificationGateRev1PreSplit":true,"verificationGateRev2Waiver":true,"verificationGateRev3":true,"verificationRecordHospitality":true,"verificationRecordTemplate":true}
+manifestRev12: 25/25 digestMatchesLiveBuilder=true
+pdfProvenanceSummary: {"allBytesMatch":true,"allExist":true,"allMatchFrozenDatasetRows":true,"allObservationDigestsMatch":true,"allSha256Match":true,"distinctPdfSha256":12,"distinctRecordDigests":12,"total":12,"totalQuotesUnverified":0}
+v01.determinismDigest: 3423b264c01c196b0f6b683814c4562c3652150900faf9cf57d7f3f1e9b555a7 allMatchSealed=true allMatchCal30=true
+v02_v03: 72 probes (24 cuts) allInLadder=true monoViolations=0
+v06.allSumToOne: true realModelCounts: {"asset-light":2,"managed":3,"owned":7}
+v07.summary: {"ebitdaEqual":9,"ebitdaInflated":0,"ebitdaPopulated":12,"ebitdaStrictlyLowered":3,"roicEqual":2,"roicInflated":0,"roicPopulated":12,"roicStrictlyLowered":10}
+v08: totalEmitted=66 outOfLadder=0 emittedUnique=[40,55,60,75,90] missingRungs=[30,35] rungCounts={"30":0,"35":0,"40":8,"55":1,"60":6,"75":27,"90":24}
+v09: populated=7/8 twoSidedStrict=6/8 singleSided=["HM-010-fee-mix"] unpopulated=["HM-008-gop"]
+v10.real: {"genuineNotApplicable":2,"missing":28,"present":66,"roicMax":15.625117336111888,"roicMin":3.676382827153156,"roicNonPositivePbtCount":0,"roicPopulatedCount":12,"structuredNilByDisclosureInputs":0}
+v11: gridMaxDelta=0 realMaxDelta=0 v1Mapping={"engineId":"sector.hospitality","field":"demandQualityMix","requirement":"REQUIRED","status":"UNMAPPED"}
+v12: laddersEqualAsSets=true rawRealPairedThrows=12/12 populatedCells={"equal":53,"inflated":0,"strictlyLower":13,"totalCells":66} realExactRationalAllMatch=true
+v13TierAConfirmation: {"a1FreezeScriptUsesArchivedRev1":true,"a1StateParentGateDigest":"1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322","a1StateParentGateRevision":1,"a2NaScriptFixedRelativePaths":true,"a3Rev2ScriptUsesArchivedRev1AndExitsNonZero":true}
+
+## 4. HM-R2 Verbatim Reproduction Command (from verification-state.json)
+$ cd iips-platform && npx tsx -e "import { loadHospitalityCalibrationV3 } from './src/sector-engines/hospitality/calibration/HospitalityCalibrationV3'; import { HospitalityScoreEngineV3 } from './src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3'; const cal = loadHospitalityCalibrationV3(); const eng = new HospitalityScoreEngineV3(cal); for (const m of Object.keys(cal.businessModels)) { for (const rev of [4000, undefined]) { const b = eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20 } as any).composite; const maxD = Math.max(...[0,39,40,60,80,100].map(dq => Math.abs(eng.score({ businessModel: m, occupancy: 75, revpar: rev, revparGrowth: 10, ebitdaMargin: 30, debtEbitda: 2.5, roic: 12, feeMix: 20, demandQualityMix: dq } as any).composite - b))); console.log(m, 'rev='+rev, 'maxDelta='+maxD.toFixed(3)); } }"
+owned rev=4000 maxDelta=0.000
+owned rev=undefined maxDelta=0.000
+leased rev=4000 maxDelta=0.000
+leased rev=undefined maxDelta=0.000
+managed rev=4000 maxDelta=0.000
+managed rev=undefined maxDelta=0.000
+franchised rev=4000 maxDelta=0.000
+franchised rev=undefined maxDelta=0.000
+asset-light rev=4000 maxDelta=0.000
+asset-light rev=undefined maxDelta=0.000
+
+## 5. Genuine NOT_APPLICABLE Machinery Check (V-10, post-PR #842 Tier A2)
+$ (cd iips-platform && npx tsx scripts/w11-ev-na-machinery-check.ts)
+=== genuine NOT_APPLICABLE machinery check (no observation created) ===
+
+  1. fixture AS SEALED (synthetic: true)
+      admissible=false  codes=[SYNTHETIC_RECORD]
+      notApplicable=[capital-risk]  qualifiedVerdict=PARTIAL
+  2. synthetic flag REMOVED -> admissible, N/A paths intact
+      admissible=true  codes=[-]
+      notApplicable=[capital-risk]  qualifiedVerdict=PARTIAL
+  3. input reason REMOVED on a NOT_APPLICABLE input (must be DECISION_CODE_UNKNOWN)
+      admissible=false  codes=[OUTPUT_MISMATCH,DECISION_CODE_UNKNOWN,DECISION_CODE_UNKNOWN]
+      notApplicable=[capital-risk]  qualifiedVerdict=PARTIAL
+  4. presence flipped NOT_APPLICABLE -> MISSING (same absence to the engine, different record)
+      admissible=false  codes=[OUTPUT_MISMATCH]
+      notApplicable=[capital-risk]  qualifiedVerdict=PARTIAL
+
+## 6. Revision-2 Waiver Check (post-PR #842 Tier A3)
+$ (cd iips-platform && npx tsx scripts/w11-de-rev2-check.ts)
+=== E-06 dry-run against the sealed set ===
+  observations          : 12
+  business models       : asset-light, managed, owned
+  band families         : 7/8 | missing: HM-008-gop
+  genuine NOT_APPLICABLE: 2
+  gopMargin MISSING     : 12 of 12
+  Revision-1 digest     : 1c4d3be5082479a2...
+  Revision-2 digest     : f3e9c9ccd4673563...
+  Revision-2 parent     : 1c4d3be5082479a2...
+
+=== Revision 1 (immutable) ===
+
+  result: 2 shortfall(s)
+    - no dataset digest: the set is not frozen
+    - 7 band families exercised; floor 8
+
+=== Revision 2 (waiver) ===
+  waiver applied        : true
+
+  result: 1 shortfall(s)
+    - no dataset digest: the set is not frozen
+
+=== waiver discipline checks ===
+  Rev-2 differs from Rev-1 ONLY on the band-family criterion: true
+  waiver applied cleanly without problems                   : true
+  waived family is the declared one                         : true
+  Revision-2 cites Revision 1 as its parent                 : true
+  dataset digest empty, so the freeze floor still bites     : true
+
+E-06 remains NOT ENTERED. verification-state.json untouched.
+
+## 7. W10 / W11 Programme Gate Scripts
+--- $ (cd iips-platform && npx tsx scripts/w10-reconciliation-check.ts) ---
+W10 required-input reconciliation check
+  registry: 116 REQUIRED · 104 authorised · 12 blocked (6 UNMAPPED + 6 CONFLICT)
+  clean engines: sector.banking, sector.capital-markets, sector.energy, sector.healthcare, sector.industrials, sector.insurance, sector.utilities
+  csv:      116 rows · G 67 / A 37 / R 12
+  document: 116 table rows · G 67 / A 37 / R 12
+
+PASS — registry, CSV and document agree on every count the reconciliation publishes.
+exit=0
+--- $ (cd iips-platform && npx tsx scripts/w11-dc-check.ts) ---
+PASS — 96 checks: the W11-C snapshot is frozen (30 criteria, 7 pinned paths, digests a6d3a307/efac5e83), 9 reconciled questions, live checks in w11-dd-check.ts.
+exit=0
+--- $ (cd iips-platform && npx tsx scripts/w11-dd-check.ts) ---
+PASS — 179 checks: five decisions ratified (33 criteria, 25 pinned paths, one instrument, three ladders, identity 24192 cases), nothing certified.
+exit=0
+--- $ (cd iips-platform && npx tsx scripts/w11-de-check.ts) ---
+PASS — 106 checks: PA-W11-VER-01 rev 3 reproduced, 13 exit criteria covering 11/11 acceptance criteria per engine, 8 entry criteria, 2 of 3 engines entered (E-06 sector.hospitality under Revision-2 waiver, sector.consumer under CONSUMER-E06-ADM-2026-12-16), nothing certified.
+exit=0
+--- $ (cd iips-platform && npx tsx scripts/w11-wr4-readiness-check.ts) ---
+PASS — 18 checks: W-R4 floors read from the gate, 0 of 32 observations accepted, E-06 NOT SATISFIED.
+exit=0
+--- $ (cd iips-platform && npx tsx scripts/consumer-e06-current-status.ts) ---
+{
+  "schema": "consumer-e06-current-status/1",
+  "status": "NOT_ENTERED",
+  "workingPoolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "population": 14,
+  "metricValues": 43,
+  "provisionalMetricFamilies": [
+    "debtEbitda",
+    "ebitdaMargin",
+    "marginResilience",
+    "peRatio",
+    "priceContribution",
+    "revenueGrowth",
+    "roic"
+  ],
+  "provisionalSegments": [
+    "staples",
+    "discretionary",
+    "retailer",
+    "restaurant"
+  ],
+  "fiscalYears": [
+    "FY2024-25",
+    "FY2025-26"
+  ],
+  "sourceIdentitiesRecorded": 32,
+  "sample": {
+    "policy": "CRITICAL_SEGMENTS_V2_PROPOSAL",
+    "status": "NOT_PRECOMMITTED",
+    "records": [
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "reasons": [
+          "marginResilience@0.4",
+          "marginResilience@0.6",
+          "marginResilience@0.8",
+          "roic@14",
+          "roic@8",
+          "stride-6"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "reasons": [
+          "debtEbitda@1.5",
+          "debtEbitda@2.5",
+          "debtEbitda@3.5",
+          "roic@22"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "reasons": [
+          "ebitdaMargin@8",
+          "minimum-composite",
+          "sole-segment:retailer"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "reasons": [
+          "revenueGrowth@5",
+          "stride-6"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "reasons": [
+          "peRatio@12",
+          "peRatio@20",
+          "peRatio@32",
+          "revenueGrowth@2"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "reasons": [
+          "priceContribution@30",
+          "priceContribution@50",
+          "priceContribution@70"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+        "reasons": [
+          "sole-segment:restaurant"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:MARICO:2025-03-31",
+        "reasons": [
+          "revenueGrowth@10"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:MARICO:2026-03-31",
+        "reasons": [
+          "ebitdaMargin@15",
+          "maximum-composite"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "reasons": [
+          "ebitdaMargin@25",
+          "stride-6"
+        ]
+      }
+    ],
+    "count": 10,
+    "minimumRecordsIf14Selected": 3,
+    "partialNumericMatches": 27,
+    "totalMetricValues": 28,
+    "completedIndependentAudits": 0,
+    "auditAgreementPercent": null
+  },
+  "alternateSample": {
+    "policy": "MINIMUM_HASH_V3",
+    "status": "PROPOSED_NOT_PRECOMMITTED",
+    "records": [
+      {
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2025-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "reasons": [
+          "sha256-dual-minimum-20pct"
+        ]
+      }
+    ],
+    "count": 4,
+    "metricValues": 9,
+    "note": "20% of records and populated metric inputs; underlying source-term denominator and final selected population still require reconciliation."
+  },
+  "blockers": [
+    {
+      "code": "NO_SOURCE_BOUND_SELECTED_DATASET",
+      "detail": "14 are a working pool, not a selected source-bound dataset; original archive PDF bytes have not been re-read here."
+    },
+    {
+      "code": "SAMPLE_NOT_BOUND_TO_SELECTED_DATASET",
+      "detail": "The existing ten-record sample is a proposal and earlier partial checks are not independent audit passes."
+    },
+    {
+      "code": "INDEPENDENT_RECORD_AUDIT_MISSING",
+      "detail": "Zero fully independently audited records; agreement is unknown."
+    },
+    {
+      "code": "ADMISSION_AND_ZERO_ESTIMATES_NOT_VERIFIED",
+      "detail": "Source scope, timing and classification remain provisional; no-estimate status is not verified across a selected set."
+    },
+    {
+      "code": "CONSUMER_GATE_FREEZE_NOT_IMPLEMENTED",
+      "detail": "The diagnostic is not a freeze writer; an independent audit/admission verifier and actual artifact writer remain unimplemented."
+    }
+  ],
+  "estimatedObservationsVerified": null,
+  "independentRecordsAudited": 0,
+  "auditAgreementPercent": null,
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false,
+  "canFreeze": false
+}
+
+## 8. TypeScript Baseline & Roster Lint
+$ node .ci/check-iips-tsc-baseline.mjs --print
+iips-platform — TypeScript diagnostic baseline
+  base commit under test : (local)
+  diagnostics reported   : 0
+  baseline entries       : 0
+  matched baseline       : 0
+  NEW diagnostics        : 0
+  baseline now resolved  : 0
+
+PASS — no TypeScript diagnostic outside the known baseline.
+$ (cd iips-platform && npm run lint:rosters)
+
+> @iips/platform@0.1.0 lint:rosters
+> tsx scripts/lint-roster-sectors.ts
+
+S4-R7 — static roster vocabulary lint
+root: /home/user/iips-review-recovered
+  ok    evidence/real-issuer/D2-NIL-BY-DISCLOSURE-2026-11-06/input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/L031-INFOSYS-WINDOW-COVERAGE-2026-11-20/ingest-input/infosys/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/REL-1-INFOSYS-2026-11-06/identity/eligible-roster.json (identity, 1 issuer(s))
+  ok    evidence/real-issuer/REL-1-INFOSYS-2026-11-06/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/S4-R2-INFOSYS-BORROWINGS-2026-11-17/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/S4-R3-FILING-REFRESH-2026-11-14/ingest-input/kec/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/S4-R3-FILING-REFRESH-2026-11-14/ingest-input/marico/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/S4-R3-INFOSYS-REFRESH-2026-11-19/ingest-input/infosys/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/S4-R3-Marico-QUARTERLY-REFRESH-2026-11-19/ingest-input/marico/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/S4-R8-INFOSYS-BONUS-2018-2026-11-20/ingest-input/infosys/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/WI2-PRICE-OBSERVATION-2026-11-06/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/WI3-BORROWINGS-NIL-2026-11-06/identity/eligible-roster.json (identity, 1 issuer(s))
+  ok    evidence/real-issuer/WI3-BORROWINGS-NIL-2026-11-06/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/WI5-PREFERENCE-CAPITAL-2026-11-07/identity/eligible-roster.json (identity, 1 issuer(s))
+  ok    evidence/real-issuer/WI5-PREFERENCE-CAPITAL-2026-11-07/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/WI6A-S2-CONSOLIDATED-PAGE-RECOVERY-2026-11-07/ingest-input/identity/eligible-roster.json (identity, 1 issuer(s))
+  ok    evidence/real-issuer/WI6A-S2-CONSOLIDATED-PAGE-RECOVERY-2026-11-07/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/WI7-CONSUMER-MARICO-2026-11-07/ingest-input/identity/eligible-roster.json (identity, 1 issuer(s))
+  ok    evidence/real-issuer/WI7-CONSUMER-MARICO-2026-11-07/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/WI7-L038-DEBT-COMPLETENESS-2026-11-07/ingest-input/identity/eligible-roster.json (identity, 1 issuer(s))
+  ok    evidence/real-issuer/WI7-L038-DEBT-COMPLETENESS-2026-11-07/ingest-input/roster.json (ingestion, 1 issuer(s))
+  ok    evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/identity/eligible-roster.json (identity, 1 issuer(s))
+  ok    evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/roster.json (ingestion, 1 issuer(s))
+excluded test fixtures: 2 (iips-platform/tests/investment/fixtures/identity/eligible-roster.json, iips-platform/tests/investment/fixtures/roster.json)
+rosters checked: 23; failed: 0
+No roster was modified by this lint.
+RESULT: PASS
+
+## 9. Targeted Hospitality & Platform Regression/Investment Tests
+$ (cd iips-platform && npx tsx --test tests/regression/hospitality-acceptance.test.ts tests/regression/hospitality-framework-integration.test.ts tests/regression/hospitality-reuse-verification.test.ts tests/regression/hospitality-wp4-validation.test.ts tests/regression/w11-de-verification-gate.test.ts tests/regression/w11-df-observation-acquisition.test.ts tests/regression/w11-e06-evidence-window.test.ts tests/regression/w11-ev-external-registration.test.ts tests/regression/w11-ev-input-sources-contract.test.ts tests/investment/w11-db-batch5-implementation.test.ts)
+exit=0
+# tests 163
+# suites 10
+# pass 163
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12247.046261
+
+## 10. Source PDFs, Identity Artifacts & Hospitality A13 Pins (SHA-256)
+$ sha256sum <12 archived source PDFs>
+6bb3dcb1adfe63428cbd5009d0df80a8677736e86795b737b948bb0ccdcb6f8d  evidence/real-issuer/W11-EV-CHALET-INTAKE/Chalet-Hotels-Annual-Report-FY2024-25.pdf  (23850867 bytes, CHALET-FY2025-OBSERVATION-02)
+aa87315d25fd8edde23a75550c4a5d212a69beb5c1f548b4bcebbb4c98b1c49c  evidence/real-issuer/W11-EV-CHALET-INTAKE/ChaletHotelsLimitedAnnualReportFY2026.pdf  (9882998 bytes, CHALET-FY2026-OBSERVATION-01)
+eb1072691ae536a00ea71881773abe44b4ef935f6b5b4ee80811ceb009b6fd34  evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2023-24_ANNUAL_REPORT.pdf  (17935384 bytes, EIH-FY2024-OBSERVATION-03)
+70330417502a4b33620091e4fe48ccf11561056e4dff8b28d52bc27d41abc3ff  evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2024-25_ANNUAL_REPORT.pdf  (11703391 bytes, EIH-FY2025-OBSERVATION-02)
+92584e2c8001c65e4abdda6b047862b733502599f201ad204254c2d59082d06c  evidence/real-issuer/W11-EV-EIH-INTAKE/EIH_FY2025-26_ANNUAL_REPORT.pdf  (12445675 bytes, EIH-FY2026-OBSERVATION-01)
+478a6dc0ff2d502cfd3fb8f1176e6bf5c06765914bb82a3b547bcf3f748b829d  evidence/real-issuer/W11-DJ-IHCL-INTAKE-2026-12-04/documents/IHCL-Annual-Report-FY2025.pdf  (43663104 bytes, IHCL-FY2025-OBSERVATION-01)
+6c6e745bacbde99c8ba221a5336b621c6387fc714325af4fad9a4ea300d4428d  evidence/real-issuer/IHCL-FY2026/IHCL-Annual-Report-2025-26.pdf  (29439451 bytes, IHCL-FY2026-OBSERVATION-01)
+377c4a44e45181828e107199f9bbf47682da6edf7f5f4dd1961a1a76ece1f711  evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LTHL_Integrated_Annual_Report-2023-24.pdf  (20063440 bytes, LEMON-TREE-FY2024-OBSERVATION-03)
+0e9c3d65d4dcc11fa97e47f4e2d24efd7a8a0ddbe4c8c5a3d18e1aa9a3019a64  evidence/real-issuer/W11-EV-LEMON_TREE-INTAKE/LEMONTREE_03092025192920_Notice_Annual_Report.pdf  (14010413 bytes, LEMON-TREE-FY2025-OBSERVATION-02)
+15de1286654755806391bab1b3395f5dbfbd064be0a3e113e1ac8ac95743d78b  evidence/real-issuer/W11-EV-LEMON-TREE-INTAKE/LTHL-Integrated-Report-2025-26.pdf  (44084933 bytes, LEMON-TREE-FY2026-OBSERVATION-01)
+62315bbf63af5bf6810048be41a36bf6e2a7f5ba4d1c6d05d836f134d68c7df0  evidence/real-issuer/W11-EV-ROYAL_ORCHID-INTAKE/ROYAL_ORCHID_FY2024-25_ANNUAL_REPORT.pdf  (18826904 bytes, ROYAL-ORCHID-FY2025-OBSERVATION-01)
+56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a  evidence/real-issuer/W11-EV-ROYAL_ORCHID-INTAKE/ROYAL_ORCHID_FY2025-26_ANNUAL_REPORT.pdf  (11272994 bytes, ROYAL-ORCHID-FY2026-OBSERVATION-01)
+$ sha256sum <5 identity artifacts>
+0884a37888c4efae1409f6f153dfe2390a144ab3b6c14a8feb90a0a825b7255c  docs/integration/artifacts/w11-dj-identity-02-2026-12-04/identity-verification.json
+d91a6df0d4b95fd39397e0ae810590340cc616e088c9de725dcc307351258462  evidence/real-issuer/W11-HOSP-GLEIF-LEI/CHALET-335800Q9XDG5J8BS1M67.json
+992d885dafe1ec8d34b44b691c8061f7917fb231083c16f3ee7b16c375c9de7f  evidence/real-issuer/W11-HOSP-GLEIF-LEI/EIH-3358004YVEN5OJGKKS69.json
+3fbd41d85ee2fa9ae69a4b9ebc8e54658d283e20cae660ced770f2582a80cb08  evidence/real-issuer/W11-HOSP-GLEIF-LEI/LEMON_TREE-335800QFBWIUBBCRJN72.json
+02120c94798368dd14868c3ad49faefc76631964244fa630a3922381b4c91e48  evidence/real-issuer/W11-HOSP-GLEIF-LEI/ROYAL_ORCHID-9845007AOB4D99CUB667.json
+$ sha256sum <4 hospitality A13 manifest Rev 12 pinned files>
+91355c1f026ede8421f385a76024550ba3f7eef882d986bc4ea82f45197c3106  iips-platform/src/sector-engines/hospitality/calibration/HospitalityCalibrationV3.ts
+7b8b8ad5d34b836e0fafee39c7d12dc64406b357f3b8916db0d7d4dd9b8849c8  iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json
+23a4ed6ac9407a02a684d6e278271a7e7f72e2ab61ab0bdd49c2a2fdd0e09ab2  iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json
+f31dbf73de359b414b154761e7c84ee4479a4717a580b0595dcfd7ec9652650d  iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts
+
+## 11. 13 Protected Files — Post-Run SHA-256 Verification vs d0c9b4ed Baseline
+docs/integration/artifacts/w11-de-2026-12-04/e06-frozen-dataset.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/consumer-e06-frozen-dataset.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-state.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-1c4d3be5.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev1-ee15b76e.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json: OK
+docs/integration/artifacts/w11-de-2026-12-04/verification-record-hospitality-2026-12-16.json: OK
+docs/integration/artifacts/w10-reconciliation-2026-12-04/field-reconciliation.csv: OK
+iips-platform/src/integration/EngineRegistry.ts: OK
+iips-platform/scripts/lib/w11deGate.ts: OK
+iips-platform/src/investment/qualification/mapping.ts: OK

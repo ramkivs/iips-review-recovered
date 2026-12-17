@@ -1,0 +1,8 @@
+import {test} from 'node:test';import {strict as assert} from 'node:assert';import {execFileSync} from 'node:child_process';import {resolve} from 'node:path';
+const root=resolve(__dirname,'../..'),tsx=resolve(root,'iips-platform/node_modules/.bin/tsx');
+const run=(p:string)=>JSON.parse(execFileSync(tsx,[resolve(__dirname,p)],{cwd:root,encoding:'utf8'}));
+const x=run('consumer-v3-exit-extra.ts'),partition=run('consumer-v3-band-partition.ts');
+test('band partition covers all intervals, cut points and declared rungs',()=>{assert.equal(partition.families.length,7);assert.equal(partition.allPassed,true);assert.ok(partition.families.every((f:any)=>JSON.stringify(f.declared)===JSON.stringify(f.reached)));});
+test('reproduce Consumer ROIC scenario and two frozen real metrics without changing inputs',()=>{assert.deepEqual(x.roicScenario.map((r:any)=>r.newProfitability),[70.5,79.5]);assert.equal(x.realAsianPaints.length,2);assert.ok(x.realAsianPaints.every((r:any)=>r.newRung===75&&r.oldRung===90&&r.newProfitability===75&&r.oldCounterfactualProfitability===79.5));});
+test('v1 paired replay refuses missing frozen inputs, not synthetic defaults',()=>{assert.equal(x.v1Availability.length,14);assert.ok(x.v1Availability.every((r:any)=>r.outcome.startsWith('REFUSED:')&&r.missingV1Fields.includes('fcfYield')&&r.missingV1Fields.includes('brandLoyalty')));});
+test('residual sensitivity explicitly separates historical record from current synthetic scopes',()=>{let z=x.residualBound;assert.ok(z.noEffect.every((r:any)=>r.unchanged));assert.ok(Math.abs(z.oldLeverageBandsAtPe1And40.fullDifference-3.3)<1e-9);assert.equal(z.oldLeverageBandsAtPe1And40.valuationOnlyDifference,60);assert.match(z.scope,/NOT an archived historical run/);});

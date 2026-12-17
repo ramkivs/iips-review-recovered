@@ -1,0 +1,863 @@
+{
+  "schema": "consumer-five-year-basis-recheck/1",
+  "status": "DIRECT_COMPARATIVES_CHECKED_NOT_FINAL_DATASET_BASIS",
+  "evidenceCommit": "b7359b0b09c171a611e42b9604bf33d41b7528a3",
+  "proposedObservationAsOf": "2026-12-04",
+  "asOfBasis": "Existing PA-WR4-063 acquisition window; P/E retains its separate 2025-05-30 price date.",
+  "currentCandidateDigest": "af1bd0478c880688b18e2ed3eb3bf360db19fea1e9354d850e7ae6b0d9307616",
+  "resilienceRecordCount": 9,
+  "directPdfComparatives": [
+    {
+      "issuer": "ASIAN_PAINTS",
+      "fy22Comparative": {
+        "revenue": "29101.28",
+        "pbt": "4187.72",
+        "finance": "95.41",
+        "depreciation": "816.36"
+      },
+      "source": {
+        "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+        "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+        "pdfPage": 191,
+        "panel": "left"
+      }
+    },
+    {
+      "issuer": "BRITANNIA",
+      "fy22Comparative": {
+        "revenue": "14136.26",
+        "pbt": "2078.33",
+        "finance": "144.29",
+        "depreciation": "200.54"
+      },
+      "source": {
+        "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+        "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+        "pdfPage": 114,
+        "panel": "right"
+      }
+    },
+    {
+      "issuer": "DABUR",
+      "fy22Comparative": {
+        "revenue": "10888.68",
+        "finance": "38.60",
+        "depreciation": "252.89",
+        "pbt": "2268.68"
+      },
+      "source": {
+        "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+        "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+        "pdfPage": 355,
+        "panel": "full"
+      }
+    },
+    {
+      "issuer": "MARICO",
+      "fy22Comparative": {
+        "revenue": "9512",
+        "finance": "39",
+        "depreciation": "139",
+        "pbt": "1601"
+      },
+      "source": {
+        "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+        "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+        "pdfPage": 149,
+        "panel": "right"
+      }
+    }
+  ],
+  "records": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025
+      ],
+      "baseline": "0.8938169949911738649650380963",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "fy22Inclusive": "0.8830931970427140267980428064",
+      "delta": "-0.0107237979484598381669952899",
+      "fy22Source": {
+        "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+        "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+        "pdfPage": 191,
+        "panel": "left"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "29101.28",
+            "pbt": "4187.72",
+            "finance": "95.41",
+            "depreciation": "816.36"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+            "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+            "pdfPage": 191,
+            "panel": "left"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "34488.59",
+            "pbt": "5688.83",
+            "finance": "144.45",
+            "depreciation": "858.02"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+            "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+            "pdfPage": 191,
+            "panel": "left"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "35494.73",
+            "pbt": "7347.77",
+            "finance": "205.17",
+            "depreciation": "853.00"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+            "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+            "pdfPage": 210,
+            "panel": "left"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "33905.62",
+            "pbt": "5103.07",
+            "finance": "227.02",
+            "depreciation": "1026.34"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+            "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+            "pdfPage": 223,
+            "panel": "left"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "FY21 source and eligibility needed for five years"
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "baseline": "0.9081698258017045510074253438",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "fy22Inclusive": "0.8944732965232541598678223342",
+      "delta": "-0.0136965292784503911396030096",
+      "fy22Source": {
+        "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+        "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+        "pdfPage": 191,
+        "panel": "left"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "29101.28",
+            "pbt": "4187.72",
+            "finance": "95.41",
+            "depreciation": "816.36"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+            "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+            "pdfPage": 191,
+            "panel": "left"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "34488.59",
+            "pbt": "5688.83",
+            "finance": "144.45",
+            "depreciation": "858.02"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2022-23/ANNUAL_REPORT/Asian-Paints-rev-ar-22-23.pdf",
+            "sha256": "cebefec81e52cdf70faf42af3e3b95ab1bbaed0e6e175569e82d8002c89b0c11",
+            "pdfPage": 191,
+            "panel": "left"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "35494.73",
+            "pbt": "7347.77",
+            "finance": "205.17",
+            "depreciation": "853.00"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2023-24/ANNUAL_REPORT/AR_24066_ASIANPAINT_2023_2024_3105202418521.pdf",
+            "sha256": "9a1375324a65d21104e91597c2a8c974f29da03c6e275c47456eb9ee3f317858",
+            "pdfPage": 210,
+            "panel": "left"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "33905.62",
+            "pbt": "5103.07",
+            "finance": "227.02",
+            "depreciation": "1026.34"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2024-25/ANNUAL_REPORT/Asian_Paints_IR_2024-25.pdf",
+            "sha256": "471b651edb68fdb43fc052a871cac50a05482249ddbc701d4393e637e14c458b",
+            "pdfPage": 223,
+            "panel": "left"
+          }
+        },
+        {
+          "periodEnd": "2026-03-31",
+          "terms": {
+            "revenue": "35583.54",
+            "pbt": "6003.44",
+            "finance": "195.41",
+            "depreciation": "1228.85"
+          },
+          "source": {
+            "ref": "docs/ASIAN_PAINTS/FY2025-26/ANNUAL_REPORT/Asian-Paints-rev-ar-25-26.pdf",
+            "sha256": "7942f47f19840fb48002729b245fc8477a022717fbddc4cd863e5a8eb2586359",
+            "pdfPage": 233,
+            "panel": "left"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "Five source periods available; as-of/series policy still required"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025
+      ],
+      "baseline": "0.9548524445757107129019348548",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "fy22Inclusive": "0.9240661130564832345970543569",
+      "delta": "-0.0307863315192274783048804979",
+      "fy22Source": {
+        "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+        "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+        "pdfPage": 114,
+        "panel": "right"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "14136.26",
+            "pbt": "2078.33",
+            "finance": "144.29",
+            "depreciation": "200.54"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+            "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+            "pdfPage": 114,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "16300.55",
+            "pbt": "3032.77",
+            "finance": "169.10",
+            "depreciation": "225.91"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+            "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+            "pdfPage": 114,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "16769.27",
+            "pbt": "2913.47",
+            "finance": "164.00",
+            "depreciation": "300.46"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2023-24/ANNUAL_REPORT/BRITANNIA_Annual_Report_2023_24_18_07_2024_Final_01_High_1_8d1bc38e58.pdf",
+            "sha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+            "pdfPage": 117,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "17942.67",
+            "pbt": "2926.57",
+            "finance": "138.80",
+            "depreciation": "313.34"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+            "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+            "pdfPage": 132,
+            "panel": "right"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "FY21 source and eligibility needed for five years"
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "baseline": "0.9592931548312221006790756354",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "fy22Inclusive": "0.9320744410103654464033561808",
+      "delta": "-0.0272187138208566542757194546",
+      "fy22Source": {
+        "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+        "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+        "pdfPage": 114,
+        "panel": "right"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "14136.26",
+            "pbt": "2078.33",
+            "finance": "144.29",
+            "depreciation": "200.54"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+            "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+            "pdfPage": 114,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "16300.55",
+            "pbt": "3032.77",
+            "finance": "169.10",
+            "depreciation": "225.91"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2022-23/ANNUAL_REPORT/Annual_Report_2022_23_988ac4516b.pdf",
+            "sha256": "f8a1ed521b658b24eecdcc897ceef7127508b525a73c5875eb673c38c40f2ddc",
+            "pdfPage": 114,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "16769.27",
+            "pbt": "2913.47",
+            "finance": "164.00",
+            "depreciation": "300.46"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2023-24/ANNUAL_REPORT/BRITANNIA_Annual_Report_2023_24_18_07_2024_Final_01_High_1_8d1bc38e58.pdf",
+            "sha256": "2d57301f8f927f01f1ba29b3b91107c9ca21a5e4c518447e660dab2f993b56c8",
+            "pdfPage": 117,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "17942.67",
+            "pbt": "2926.57",
+            "finance": "138.80",
+            "depreciation": "313.34"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2024-25/ANNUAL_REPORT/B_Il_Annual_Report_for_FY_2024_25_b6d95d1717.pdf",
+            "sha256": "7beb4f068f51ee4e4efca4b6146355faa8ad66eef49973a920f2649e387a5f80",
+            "pdfPage": 132,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2026-03-31",
+          "terms": {
+            "revenue": "19151.59",
+            "pbt": "3288.78",
+            "finance": "112.76",
+            "depreciation": "336.83"
+          },
+          "source": {
+            "ref": "docs/BRITANNIA/FY2025-26/ANNUAL_REPORT/AR_32044_BRITANNIA_2025_2026_A_8821120_16092026190351.pdf",
+            "sha256": "5af1b6c1b6519339fc64720a7d7747d2e773263265ba67118270d1d4ada4a461",
+            "pdfPage": 132,
+            "panel": "right"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "Five source periods available; as-of/series policy still required"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025
+      ],
+      "baseline": "0.9887804305125363234715497097",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "fy22Inclusive": "0.9848629091953279785505781937",
+      "delta": "-0.0039175213172083449209715160",
+      "fy22Source": {
+        "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+        "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+        "pdfPage": 355,
+        "panel": "full"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "10888.68",
+            "finance": "38.60",
+            "depreciation": "252.89",
+            "pbt": "2268.68"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+            "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+            "pdfPage": 355,
+            "panel": "full"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "11529.89",
+            "finance": "78.24",
+            "depreciation": "310.96",
+            "pbt": "2218.68"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+            "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+            "pdfPage": 355,
+            "panel": "full"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "12404.01",
+            "finance": "124.18",
+            "depreciation": "399.21",
+            "pbt": "2358.74"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf",
+            "sha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+            "pdfPage": 411,
+            "panel": "full"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "12563.09",
+            "finance": "163.50",
+            "depreciation": "445.60",
+            "pbt": "2257.89"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+            "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+            "pdfPage": 346,
+            "panel": "full"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "FY21 source and eligibility needed for five years"
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "baseline": "0.9900673992697091825191370348",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "fy22Inclusive": "0.9864351875616670244333230452",
+      "delta": "-0.0036322117080421580858139896",
+      "fy22Source": {
+        "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+        "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+        "pdfPage": 355,
+        "panel": "full"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "10888.68",
+            "finance": "38.60",
+            "depreciation": "252.89",
+            "pbt": "2268.68"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+            "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+            "pdfPage": 355,
+            "panel": "full"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "11529.89",
+            "finance": "78.24",
+            "depreciation": "310.96",
+            "pbt": "2218.68"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2022-23/ANNUAL_REPORT/dabur-report-complete.pdf",
+            "sha256": "714d03444081f534146cbfd8b55e1173a4554f405f1127b0526275c4ed85b4b4",
+            "pdfPage": 355,
+            "panel": "full"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "12404.01",
+            "finance": "124.18",
+            "depreciation": "399.21",
+            "pbt": "2358.74"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2023-24/ANNUAL_REPORT/Annual_20Report_202023-24.pdf",
+            "sha256": "2bf69a09dcad74cb68412234e0bf333a4dbd10da8d10939544c8c0b83db48a62",
+            "pdfPage": 411,
+            "panel": "full"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "12563.09",
+            "finance": "163.50",
+            "depreciation": "445.60",
+            "pbt": "2257.89"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2024-25/ANNUAL_REPORT/dabur-india-annual-report-2024-25.pdf",
+            "sha256": "3767d5d09cc94e453543a4f4333187fd317ab03ac40e2122ee937436e4e85ae3",
+            "pdfPage": 346,
+            "panel": "full"
+          }
+        },
+        {
+          "periodEnd": "2026-03-31",
+          "terms": {
+            "revenue": "13192.57",
+            "finance": "145.40",
+            "depreciation": "468.93",
+            "pbt": "2420.43"
+          },
+          "source": {
+            "ref": "docs/DABUR/FY2025-26/ANNUAL_REPORT/dabur-annual-report-2025-26.pdf",
+            "sha256": "e2677edfd9cc5a5035df98140ab2b8b54ab6c463d3456dca12d9c1980c9391b3",
+            "pdfPage": 412,
+            "panel": "full"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "Five source periods available; as-of/series policy still required"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025
+      ],
+      "baseline": "0.9523071582423218068652302225",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "fy22Inclusive": "0.9296294570531461848368690270",
+      "delta": "-0.0226777011891756220283611955",
+      "fy22Source": {
+        "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+        "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+        "pdfPage": 149,
+        "panel": "right"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "9512",
+            "finance": "39",
+            "depreciation": "139",
+            "pbt": "1601"
+          },
+          "source": {
+            "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+            "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+            "pdfPage": 149,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "9764",
+            "finance": "56",
+            "depreciation": "155",
+            "pbt": "1743"
+          },
+          "source": {
+            "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+            "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+            "pdfPage": 149,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "9653",
+            "finance": "73",
+            "depreciation": "158",
+            "pbt": "1937"
+          },
+          "source": {
+            "ref": "corrections/MARICO/FY2023-24/ANNUAL_REPORT/Marico_Annual_Report_FY24.pdf",
+            "sha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+            "pdfPage": 174,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "10831",
+            "finance": "53",
+            "depreciation": "178",
+            "pbt": "2116"
+          },
+          "source": {
+            "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+            "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+            "pdfPage": 171,
+            "panel": "right"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "FY21 source and eligibility needed for five years"
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "baselineYears": [
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "baseline": "0.9278663827674240293417524825",
+      "fy22InclusiveYears": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ],
+      "fy22Inclusive": "0.9234779422900267813251381437",
+      "delta": "-0.0043884404773972480166143388",
+      "fy22Source": {
+        "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+        "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+        "pdfPage": 149,
+        "panel": "right"
+      },
+      "periods": [
+        {
+          "periodEnd": "2022-03-31",
+          "terms": {
+            "revenue": "9512",
+            "finance": "39",
+            "depreciation": "139",
+            "pbt": "1601"
+          },
+          "source": {
+            "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+            "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+            "pdfPage": 149,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2023-03-31",
+          "terms": {
+            "revenue": "9764",
+            "finance": "56",
+            "depreciation": "155",
+            "pbt": "1743"
+          },
+          "source": {
+            "ref": "docs/MARICO/FY2022-23/ANNUAL_REPORT/Marico_Annual_Report_2024_Final.pdf",
+            "sha256": "27899772b157b52082a23d43c11e559867115b5e26487147321839943a284c95",
+            "pdfPage": 149,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2024-03-31",
+          "terms": {
+            "revenue": "9653",
+            "finance": "73",
+            "depreciation": "158",
+            "pbt": "1937"
+          },
+          "source": {
+            "ref": "corrections/MARICO/FY2023-24/ANNUAL_REPORT/Marico_Annual_Report_FY24.pdf",
+            "sha256": "03cb0db78289cdda4ffcd4b4e9f14f3b444a52a4fd64d6265578180fa9857595",
+            "pdfPage": 174,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2025-03-31",
+          "terms": {
+            "revenue": "10831",
+            "finance": "53",
+            "depreciation": "178",
+            "pbt": "2116"
+          },
+          "source": {
+            "ref": "corrections/MARICO/FY2024-25/ANNUAL_REPORT/AR_27099_MARICO_2024_2025_U_24072025194510.pdf",
+            "sha256": "c2ef1ec3e5e3bdcd165e064bdb31cc7210d35efc310b0f651a19ced87d26a4fb",
+            "pdfPage": 171,
+            "panel": "right"
+          }
+        },
+        {
+          "periodEnd": "2026-03-31",
+          "terms": {
+            "revenue": "13611",
+            "finance": "53",
+            "depreciation": "202",
+            "pbt": "2277"
+          },
+          "source": {
+            "ref": "corrections/MARICO/FY2025-26/ANNUAL_REPORT/Marico_Annual_Report_FY26.pdf",
+            "sha256": "7ea5e097b415f4fa226d32cad95cdc6435a88c58e43c2db10d4de7b31103ec4f",
+            "pdfPage": 190,
+            "panel": "right"
+          }
+        }
+      ],
+      "status": "FY22_INCLUSIVE_CANDIDATE_NOT_ADMITTED",
+      "remaining": "Five source periods available; as-of/series policy still required"
+    }
+  ],
+  "hul": {
+    "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+    "source": {
+      "ref": "docs/HINDUSTAN_UNILEVER/FY2022-23/ANNUAL_REPORT/dbf3868a-97f3-43ed-b5ce-47e83261fdc4.pdf",
+      "sha256": "f437de00ba2c7d2fa16ab86db347e8d941048ede1922cbf30f0651eb08792311",
+      "pdfPage": 141,
+      "panel": "left"
+    },
+    "fy22ComparativeContinuing": {
+      "revenue": "52446",
+      "finance": "106",
+      "depreciation": "1091",
+      "pbtContinuing": "11874"
+    },
+    "fy23AsFiledContinuingPbt": "13345",
+    "fy23ReclassifiedPbt": "13344",
+    "fy22DiscontinuedPbt": "3",
+    "status": "COMPARABILITY_REVIEW_REQUIRED",
+    "reason": "FY22 PBT 11874 is continuing; FY24 reclassified FY23 PBT is 13344. FY22 discontinued PBT is 3 but separate discontinued finance and depreciation components are not established. Do not insert zero or mix a restated full series with continuing-only components."
+  },
+  "fy21SourceStatus": "No FY21 annual report is listed in the 30-PDF archive. The inspected FY23 multi-year summaries did not establish the required consolidated FY21 P&L terms; this is not proof that a report was not filed or that every possible archived disclosure has been exhausted.",
+  "boundary": "48-month observation eligibility is not automatically a limit on historical inputs to multi-period derivations; five periods preferred, three minimum.",
+  "finalBasisEstablished": false,
+  "sampleRecomputedForAlternative": false,
+  "gateCounted": false,
+  "frozen": false
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "consumer-critical-source-review/1",
+  "status": "PARTIAL_SOURCE_REVIEW_NOT_AUDIT",
+  "sourceExtractSha256": "84cd1ac3a3b913102cc0cff970e858680fd9c454dd9d5724e9a824ac8dabaff2",
+  "avenue": {
+    "pdfPage": 201,
+    "holdingCompanyActivity": "The Holding Company is primarily engaged in the business of organised retail and operates supermarkets under the brand name of “D-Mart”",
+    "consolidatedGroupDefinition": "The consolidated financial statements comprises the financial statement of the Holding Company and its subsidiaries",
+    "assessment": "Direct parent-company retail evidence; group-level scope/classification and full audit remain open."
+  },
+  "jubilant": {
+    "pdfPage": 79,
+    "russianOperations": "The operations in Russia have been suspended and accordingly the profit/ loss from Russia operations are disclosed as profit/ loss",
+    "page79RestaurantTokenCount": 1,
+    "page79PrincipalOrActivityWordPresent": false,
+    "assessment": "Prior page-level principal-activity locator is not supported by this extracted page; restaurant token names the Russian subsidiary. Do not classify the group from this page.",
+    "groupActivityP106": "This acquisition has strengthened the Group's position as a leader for Domino’s in emerging economies, and has contributed in growing multiple brands and building & scaling large businesses in emerging economies.",
+    "groupSubsidiaryP106": "wholly owned subsidiary of the Parent Company had acquired further stake in DPEU for an aggregate consideration of INR 7,702.69 million and JFN holds 94.06% in DPEU as on March 31, 2025",
+    "groupEvidenceAssessment": "The consolidated acquisition note describes the Group as a Domino’s leader and links DPEU to a wholly owned parent subsidiary. This strengthens group-level restaurant-business support, but does not by itself establish the primary activity of the entire group or complete a classification audit.",
+    "pnlPbt": "Profit before tax (V+VI) 3,094.46 4,857.16",
+    "discontinuedRevenueP106": "Revenue from operations - -",
+    "discontinuedExpenseComponents": "not established"
+  },
+  "hul": {
+    "annualP371": "Profit attributable to: Owners of the Company 10,649 10,277",
+    "annualTotalComprehensiveP371": "Total Comprehensive income attributable to: Owners of the company 10,630 10,302",
+    "releaseP1Date": "24th April, 2025",
+    "releaseP1Addressees": "BSE Limited, National Stock Exchange of India Ltd",
+    "releaseP2Enclosure": "Please find enclosed herewith a copy of the Audited Standalone and Consolidated Financial Results",
+    "releaseP16Scope": "CONSOLIDATED FINANCIAL RESULTS FOR THE QUARTER AND YEAR ENDED 31ST MARCH, 2025",
+    "releaseP16NetOwnerProfit": "Net Profit attributable to 2,464 2,558 2,984 a) Owners of the Holding Company 10,649 10,277",
+    "profitINRCrore": "10649",
+    "peAsPreviouslyCalculated": "51.83596799117006291670579397",
+    "assessment": "Issuer-signed 24 April exchange-addressed enclosure supports that consolidated owner profit was prepared before the 30 May price date, but no independent exchange receipt or public-availability timestamp was supplied.",
+    "remaining": [
+      "Independent public availability by assessment time and complete post-period share-action coverage.",
+      "FY23 margin-resilience continuing/total perimeter remains unresolved; dynamic note search located only the already reviewed P&L page."
+    ]
+  },
+  "independentRecordAuditPassed": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Operator extracted text and reported PDF hashes; original PDFs were not byte-verified in Arena.",
+    "Filing dates and signatures on extracts are not proof of exchange receipt or public dissemination time.",
+    "Partial checks cannot establish classification of a consolidated group, zero estimates, full sample audit or E-06 entry."
+  ]
+}

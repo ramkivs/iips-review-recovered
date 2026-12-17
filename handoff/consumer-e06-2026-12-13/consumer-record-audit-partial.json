@@ -1,0 +1,29 @@
+{
+  "schema": "consumer-record-audit-partial/1",
+  "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+  "status": "PARTIAL_NUMERIC_REDERIVATION_ONLY",
+  "source": {
+    "ref": "docs/AVENUE_SUPERMARTS/FY2024-25/ANNUAL_REPORT/dmart-annual-report-2024-25.pdf",
+    "sha256": "f5badec3455877b19c1638a043dae08936bc5f479c5537ab3e296f3d64317019",
+    "pdfPage": 196,
+    "unit": "INR_CRORES"
+  },
+  "sourceTraceSha256": "ff1eb2077256d004bb8984e8e93e772307b27a1b9294dd5f22328fe74c532f89",
+  "terms": {
+    "revenue": "59358.05",
+    "finance": "69.45",
+    "da": "869.52",
+    "pbt": "3672.67"
+  },
+  "formula": "100 * (pbt + finance + da) / revenue",
+  "recomputed": "7.76919053102317208870574420824",
+  "candidateValue": 7.76919053102317,
+  "absoluteDelta": "2.08870574420824E-15",
+  "independentRecordAuditPassed": false,
+  "gateCounted": false,
+  "limitations": [
+    "Uses a prior independently extracted numeric trace, not a fresh PDF reread; underlying PDF bytes unavailable in Arena.",
+    "Does not independently establish classification, filing scope or timing, estimates, citation interpretation, completeness, NA decisions or independent composite evaluation.",
+    "One component matching is not a passed record audit."
+  ]
+}

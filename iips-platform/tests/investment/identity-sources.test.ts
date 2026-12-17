@@ -8,7 +8,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 import {
   loadIdentitySources,
@@ -270,7 +270,7 @@ describe('fail-closed loading', () => {
   });
 
   test('the identity directory sits in the existing local data domain', () => {
-    assert.equal(resolveIdentityDir('/tmp/root'), join('/tmp/root', 'investment', 'identity'));
+    assert.equal(resolveIdentityDir('/tmp/root'), join(resolve('/tmp/root'), 'investment', 'identity'));
   });
 });
 
@@ -289,7 +289,10 @@ describe('identity data root resolution', () => {
     const saved = process.env.IIPS_DATA_DIR;
     try {
       process.env.IIPS_DATA_DIR = join(tmpdir(), 'iips-env-root');
-      assert.equal(resolveIdentityDir('/tmp/explicit-root'), '/tmp/explicit-root/investment/identity');
+      assert.equal(
+        resolveIdentityDir('/tmp/explicit-root'),
+        join(resolve('/tmp/explicit-root'), 'investment', 'identity'),
+      );
     } finally {
       if (saved === undefined) delete process.env.IIPS_DATA_DIR;
       else process.env.IIPS_DATA_DIR = saved;
@@ -302,7 +305,10 @@ describe('identity data root resolution', () => {
       process.env.IIPS_DATA_DIR = '/tmp/managed-runtime-root';
       // createCoverageProviders() is invoked with NO options in executive-transport, so dataRoot is
       // undefined at the route and the environment variable is the only thing that selects the set.
-      assert.equal(resolveIdentityDir(), '/tmp/managed-runtime-root/investment/identity');
+      assert.equal(
+        resolveIdentityDir(),
+        join(resolve('/tmp/managed-runtime-root'), 'investment', 'identity'),
+      );
       // the managed value and the D6 install default are DIFFERENT directories — this is the defect
       assert.notEqual(
         resolveIdentityDir(),

@@ -1,0 +1,76 @@
+{
+  "schema": "consumer-dabur-lookback-sensitivity/1",
+  "status": "HYPOTHETICAL_NOT_GATE_EVIDENCE",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "extractSha256": "9183090774070b81c3852645a9dc6c1131faf9ecedcfd2c8b138b3bc4f031427",
+  "records": [
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "candidateIndex": 0.9887804305125364,
+      "candidateWindow": {
+        "periods": [
+          "2025-03-31",
+          "2024-03-31",
+          "2023-03-31"
+        ],
+        "resilience": 0.98878,
+        "composite": 75,
+        "quality": 90,
+        "note": "1 − population deviation (0.256833) ÷ mean EBITDA margin (22.891546%) over 3 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+      },
+      "hypotheticalExtraComparative": {
+        "periods": [
+          "2025-03-31",
+          "2024-03-31",
+          "2023-03-31",
+          "2022-03-31"
+        ],
+        "resilience": 0.984863,
+        "composite": 75,
+        "quality": 90,
+        "note": "1 − population deviation (0.34886) ÷ mean EBITDA margin (23.046714%) over 4 consecutive periods ending 2025-03-31, clamped to [0, 1]."
+      },
+      "status": "SENSITIVITY_ONLY_NOT_ADMITTED",
+      "extraYearEligibilityProven": false
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "candidateIndex": 0.9900673992697092,
+      "candidateWindow": {
+        "periods": [
+          "2026-03-31",
+          "2025-03-31",
+          "2024-03-31",
+          "2023-03-31"
+        ],
+        "resilience": 0.990067,
+        "composite": 82.5,
+        "quality": 90,
+        "note": "1 − population deviation (0.227651) ÷ mean EBITDA margin (22.919548%) over 4 consecutive periods ending 2026-03-31, clamped to [0, 1]."
+      },
+      "hypotheticalExtraComparative": {
+        "periods": [
+          "2026-03-31",
+          "2025-03-31",
+          "2024-03-31",
+          "2023-03-31",
+          "2022-03-31"
+        ],
+        "resilience": 0.986435,
+        "composite": 82.5,
+        "quality": 90,
+        "note": "1 − population deviation (0.312507) ÷ mean EBITDA margin (23.038082%) over 5 consecutive periods ending 2026-03-31, clamped to [0, 1]."
+      },
+      "status": "SENSITIVITY_ONLY_NOT_ADMITTED",
+      "extraYearEligibilityProven": false
+    }
+  ],
+  "sourcePdfBytesRead": false,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "FY22 terms are the FY23 comparative; assumed annual period and as-filed scope are hypothetical, not established.",
+    "Hypothetical clock is not source publication proof. Up to five supplied annual periods are used; completeness and point-in-time eligibility need separate verification.",
+    "The score is a sensitivity, not an independently audited or admitted observation."
+  ]
+}

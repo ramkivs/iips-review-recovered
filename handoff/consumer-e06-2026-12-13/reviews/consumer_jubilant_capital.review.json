@@ -1,0 +1,2204 @@
+{
+  "schema": "consumer-jubilant-capital/1",
+  "probePin": "a96185f97f5f125ca6345e1e827b641971fd684438cacc725d3bcac221ffeb11",
+  "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+  "base": "73e293bfd6e9d0ccd931f02b725c1e4468bb0eb98c1537b2d88abd7bbe76979e",
+  "ref": "docs/JUBILANT_FOODWORKS/FY2024-25/ANNUAL_REPORT/jubilant-foodworks-annual-report-2024-25.pdf",
+  "sha256": "35a92f90cd4c241df7b293dd851ff2d4f83026536533e57dccefab6be79aa82e",
+  "status": "SCOPE_REVIEW_REQUIRED",
+  "gateCounted": false,
+  "unit": "INR_MILLIONS",
+  "longTerm": "12831.70",
+  "shortTermExMaturities": "1732.35",
+  "currentMaturities": "457.58",
+  "currentIncludingMaturities": "2189.93",
+  "leases": "28696.56",
+  "grossDebt": "43718.19",
+  "equity": "21827.94",
+  "cash": "998.79",
+  "pbtContinuing": "3094.46",
+  "taxContinuing": "773.71",
+  "finance": "5225.82",
+  "da": "8065.16",
+  "ebitdaContinuing": "16385.44",
+  "investedCapital": "64547.34",
+  "heldAssets": "2.63",
+  "heldLiabilities": "677.91",
+  "discontinuedLoss": "-149.53",
+  "candidates": {
+    "debtEbitda": "2.668112",
+    "roic": "9.667253"
+  },
+  "evidence": [
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 47,
+      "y": 468.4,
+      "x": 456.4,
+      "printed": "12,831.70"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 55,
+      "y": 535.9,
+      "x": 456.4,
+      "printed": "2,189.93"
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 27,
+      "y": 402.4,
+      "x": 456.4,
+      "printed": "457.58"
+    },
+    {
+      "pdfPage": 93,
+      "panel": "right",
+      "row": 45,
+      "y": 634.1,
+      "x": 1065.8,
+      "printed": "10,334.28"
+    },
+    {
+      "pdfPage": 93,
+      "panel": "right",
+      "row": 46,
+      "y": 646.1,
+      "x": 1065.8,
+      "printed": "2,955.00"
+    },
+    {
+      "pdfPage": 93,
+      "panel": "right",
+      "row": 47,
+      "y": 658.3,
+      "x": 1065.8,
+      "printed": "13,289.28"
+    },
+    {
+      "pdfPage": 93,
+      "panel": "right",
+      "row": 48,
+      "y": 670.0,
+      "x": 1065.8,
+      "printed": "(457.58)"
+    },
+    {
+      "pdfPage": 93,
+      "panel": "right",
+      "row": 49,
+      "y": 682.2,
+      "x": 1065.8,
+      "printed": "12,831.70"
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 25,
+      "y": 378.5,
+      "x": 456.4,
+      "printed": "1,478.87"
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 26,
+      "y": 390.5,
+      "x": 456.4,
+      "printed": "253.48"
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 28,
+      "y": 414.7,
+      "x": 456.4,
+      "printed": "2,189.93"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 48,
+      "y": 476.8,
+      "x": 456.4,
+      "printed": "25,420.74"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 60,
+      "y": 578.1,
+      "x": 456.4,
+      "printed": "3,275.82"
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 16,
+      "y": 249.2,
+      "x": 456.4,
+      "printed": "25,420.74"
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 30,
+      "y": 503.1,
+      "x": 1065.8,
+      "printed": "3,275.82"
+    },
+    {
+      "pdfPage": 110,
+      "panel": "right",
+      "row": 9,
+      "y": 152.9,
+      "x": 1145.2,
+      "printed": "15,021.63"
+    },
+    {
+      "pdfPage": 110,
+      "panel": "right",
+      "row": 13,
+      "y": 200.9,
+      "x": 1145.2,
+      "printed": "28,696.56"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 43,
+      "y": 434.8,
+      "x": 456.4,
+      "printed": "21,827.94"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 30,
+      "y": 324.9,
+      "x": 456.4,
+      "printed": "998.79"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 39,
+      "y": 400.9,
+      "x": 456.4,
+      "printed": "1,319.69"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 40,
+      "y": 409.3,
+      "x": 456.4,
+      "printed": "19,707.79"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 41,
+      "y": 417.6,
+      "x": 456.4,
+      "printed": "21,027.48"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 42,
+      "y": 426.2,
+      "x": 456.4,
+      "printed": "800.46"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 52,
+      "y": 510.8,
+      "x": 456.4,
+      "printed": "42,481.80"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 66,
+      "y": 628.9,
+      "x": 456.4,
+      "printed": "20,966.02"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 67,
+      "y": 637.3,
+      "x": 456.4,
+      "printed": "85,275.76"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 36,
+      "y": 375.8,
+      "x": 456.4,
+      "printed": "85,275.76"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 34,
+      "y": 358.7,
+      "x": 456.4,
+      "printed": "2.63"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 65,
+      "y": 620.2,
+      "x": 456.4,
+      "printed": "677.91"
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 40,
+      "y": 604.4,
+      "x": 1145.2,
+      "printed": "2.20"
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 41,
+      "y": 616.4,
+      "x": 1145.2,
+      "printed": "0.43"
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 42,
+      "y": 628.2,
+      "x": 1145.2,
+      "printed": "2.63"
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 44,
+      "y": 652.3,
+      "x": 1145.2,
+      "printed": "362.02"
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 45,
+      "y": 664.3,
+      "x": 1145.2,
+      "printed": "80.14"
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 46,
+      "y": 676.2,
+      "x": 1145.2,
+      "printed": "235.75"
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 47,
+      "y": 688.5,
+      "x": 1145.2,
+      "printed": "677.91"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 24,
+      "y": 304.9,
+      "x": 1065.8,
+      "printed": "3,094.46"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 28,
+      "y": 343.2,
+      "x": 1065.8,
+      "printed": "773.71"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 16,
+      "y": 228.1,
+      "x": 1065.8,
+      "printed": "5,225.82"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 17,
+      "y": 237.7,
+      "x": 1065.8,
+      "printed": "8,065.16"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 30,
+      "y": 362.3,
+      "x": 1065.8,
+      "printed": "(149.53)"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 26,
+      "y": 323.8,
+      "x": 1065.8,
+      "printed": "1,230.14"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 27,
+      "y": 333.4,
+      "x": 1065.8,
+      "printed": "(456.43)"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 29,
+      "y": 352.8,
+      "x": 1065.8,
+      "printed": "2,320.75"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 31,
+      "y": 371.9,
+      "x": 1065.8,
+      "printed": "2,171.22"
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 9,
+      "y": 157.5,
+      "x": 456.4,
+      "printed": "(149.53)"
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 12,
+      "y": 193.4,
+      "x": 456.4,
+      "printed": "(149.53)"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 41,
+      "y": 467.5,
+      "x": 1065.9,
+      "printed": "2,107.64"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 42,
+      "y": 477.0,
+      "x": 1065.9,
+      "printed": "63.58"
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 43,
+      "y": 486.8,
+      "x": 1065.9,
+      "printed": "2,171.22"
+    }
+  ],
+  "rowDetails": [
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 30,
+      "y": 324.9,
+      "cells": [
+        [
+          368.8,
+          "10"
+        ],
+        [
+          456.4,
+          "998.79"
+        ],
+        [
+          535.8,
+          "1,313.90"
+        ]
+      ],
+      "tags": [
+        "cash"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 31,
+      "y": 333.4,
+      "cells": [
+        [
+          368.8,
+          "10"
+        ],
+        [
+          456.4,
+          "543.50"
+        ],
+        [
+          535.8,
+          "255.62"
+        ]
+      ],
+      "tags": [
+        "bank",
+        "cash",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 32,
+      "y": 341.8,
+      "cells": [
+        [
+          367.9,
+          "11"
+        ],
+        [
+          456.4,
+          "238.88"
+        ],
+        [
+          535.8,
+          "165.75"
+        ]
+      ],
+      "tags": [
+        "asset",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 33,
+      "y": 350.3,
+      "cells": [
+        [
+          368.6,
+          "12"
+        ],
+        [
+          456.4,
+          "1,870.04"
+        ],
+        [
+          535.8,
+          "2,101.21"
+        ]
+      ],
+      "tags": [
+        "current",
+        "asset",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 34,
+      "y": 358.7,
+      "cells": [
+        [
+          368.5,
+          "41"
+        ],
+        [
+          456.4,
+          "2.63"
+        ],
+        [
+          535.8,
+          "-"
+        ]
+      ],
+      "tags": [
+        "asset",
+        "heldForSale"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 35,
+      "y": 367.3,
+      "cells": [
+        [
+          456.4,
+          "11,576.33"
+        ],
+        [
+          535.8,
+          "11,564.55"
+        ]
+      ],
+      "tags": [
+        "current",
+        "asset",
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 36,
+      "y": 375.8,
+      "cells": [
+        [
+          456.4,
+          "85,275.76"
+        ],
+        [
+          535.8,
+          "81,256.98"
+        ]
+      ],
+      "tags": [
+        "asset",
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 39,
+      "y": 400.9,
+      "cells": [
+        [
+          368.7,
+          "13"
+        ],
+        [
+          456.4,
+          "1,319.69"
+        ],
+        [
+          535.8,
+          "1,319.69"
+        ]
+      ],
+      "tags": [
+        "equity"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 40,
+      "y": 409.3,
+      "cells": [
+        [
+          368.6,
+          "14"
+        ],
+        [
+          456.4,
+          "19,707.79"
+        ],
+        [
+          535.8,
+          "20,386.73"
+        ]
+      ],
+      "tags": [
+        "equity",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 41,
+      "y": 417.6,
+      "cells": [
+        [
+          456.4,
+          "21,027.48"
+        ],
+        [
+          535.8,
+          "21,706.42"
+        ]
+      ],
+      "tags": [
+        "equity"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 42,
+      "y": 426.2,
+      "cells": [
+        [
+          456.4,
+          "800.46"
+        ],
+        [
+          535.8,
+          "725.91"
+        ]
+      ],
+      "tags": [
+        "interest"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 43,
+      "y": 434.8,
+      "cells": [
+        [
+          456.4,
+          "21,827.94"
+        ],
+        [
+          535.8,
+          "22,432.33"
+        ]
+      ],
+      "tags": [
+        "total",
+        "equity"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 45,
+      "y": 451.3,
+      "cells": [],
+      "tags": [
+        "noncurrent"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 47,
+      "y": 468.4,
+      "cells": [
+        [
+          368.7,
+          "16"
+        ],
+        [
+          456.4,
+          "12,831.70"
+        ],
+        [
+          535.8,
+          "11,950.73"
+        ]
+      ],
+      "tags": [
+        "debt"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 48,
+      "y": 476.8,
+      "cells": [
+        [
+          368.5,
+          "17"
+        ],
+        [
+          456.4,
+          "25,420.74"
+        ],
+        [
+          535.8,
+          "24,030.08"
+        ]
+      ],
+      "tags": [
+        "lease"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 49,
+      "y": 485.3,
+      "cells": [
+        [
+          368.5,
+          "17"
+        ],
+        [
+          456.4,
+          "1,208.75"
+        ],
+        [
+          535.8,
+          "809.81"
+        ]
+      ],
+      "tags": [
+        "financialLiabilities",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 50,
+      "y": 493.7,
+      "cells": [
+        [
+          368.6,
+          "15"
+        ],
+        [
+          456.4,
+          "2,197.85"
+        ],
+        [
+          535.8,
+          "2,494.12"
+        ]
+      ],
+      "tags": [
+        "tax",
+        "deferred"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 51,
+      "y": 502.1,
+      "cells": [
+        [
+          369.4,
+          "23"
+        ],
+        [
+          456.4,
+          "822.76"
+        ],
+        [
+          535.8,
+          "370.19"
+        ]
+      ],
+      "tags": [
+        "noncurrent",
+        "otherLiabilities",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 52,
+      "y": 510.8,
+      "cells": [
+        [
+          456.4,
+          "42,481.80"
+        ],
+        [
+          535.8,
+          "39,654.93"
+        ]
+      ],
+      "tags": [
+        "noncurrent",
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 53,
+      "y": 518.8,
+      "cells": [],
+      "tags": [
+        "current"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 55,
+      "y": 535.9,
+      "cells": [
+        [
+          368.7,
+          "18"
+        ],
+        [
+          456.4,
+          "2,189.93"
+        ],
+        [
+          535.8,
+          "3,117.36"
+        ]
+      ],
+      "tags": [
+        "debt",
+        "shortTerm"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 56,
+      "y": 544.3,
+      "cells": [
+        [
+          368.7,
+          "19"
+        ]
+      ],
+      "tags": [
+        "tradePayable",
+        "payable"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 57,
+      "y": 552.7,
+      "cells": [
+        [
+          456.4,
+          "403.10"
+        ],
+        [
+          535.8,
+          "351.75"
+        ]
+      ],
+      "tags": [
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 58,
+      "y": 561.2,
+      "cells": [
+        [
+          456.4,
+          "8,605.91"
+        ],
+        [
+          535.8,
+          "7,552.94"
+        ]
+      ],
+      "tags": [
+        "total",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 59,
+      "y": 569.6,
+      "cells": [
+        [
+          369.5,
+          "20"
+        ],
+        [
+          456.4,
+          "199.77"
+        ],
+        [
+          535.8,
+          "157.49"
+        ]
+      ],
+      "tags": [
+        "payable",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 60,
+      "y": 578.1,
+      "cells": [
+        [
+          368.6,
+          "21"
+        ],
+        [
+          456.4,
+          "3,275.82"
+        ],
+        [
+          535.8,
+          "2,970.38"
+        ]
+      ],
+      "tags": [
+        "lease"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 61,
+      "y": 586.5,
+      "cells": [
+        [
+          368.6,
+          "21"
+        ],
+        [
+          456.4,
+          "2,716.05"
+        ],
+        [
+          535.8,
+          "2,463.44"
+        ]
+      ],
+      "tags": [
+        "financialLiabilities",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 62,
+      "y": 594.9,
+      "cells": [
+        [
+          369.3,
+          "22"
+        ],
+        [
+          456.4,
+          "609.17"
+        ],
+        [
+          535.8,
+          "796.38"
+        ]
+      ],
+      "tags": [
+        "shortTerm",
+        "provision"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 63,
+      "y": 603.4,
+      "cells": [
+        [
+          456.4,
+          "135.76"
+        ],
+        [
+          535.8,
+          "2.60"
+        ]
+      ],
+      "tags": [
+        "current",
+        "tax"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 64,
+      "y": 611.8,
+      "cells": [
+        [
+          369.3,
+          "23"
+        ],
+        [
+          456.4,
+          "2,152.60"
+        ],
+        [
+          535.8,
+          "1,757.38"
+        ]
+      ],
+      "tags": [
+        "current",
+        "otherLiabilities",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 65,
+      "y": 620.2,
+      "cells": [
+        [
+          368.6,
+          "41"
+        ],
+        [
+          456.4,
+          "677.91"
+        ],
+        [
+          535.8,
+          "-"
+        ]
+      ],
+      "tags": [
+        "heldForSale"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 66,
+      "y": 628.9,
+      "cells": [
+        [
+          456.4,
+          "20,966.02"
+        ],
+        [
+          535.8,
+          "19,169.72"
+        ]
+      ],
+      "tags": [
+        "current",
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "left",
+      "row": 67,
+      "y": 637.3,
+      "cells": [
+        [
+          456.4,
+          "85,275.76"
+        ],
+        [
+          535.8,
+          "81,256.98"
+        ]
+      ],
+      "tags": [
+        "total",
+        "equity"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 24,
+      "y": 304.9,
+      "cells": [
+        [
+          1065.8,
+          "3,094.46"
+        ],
+        [
+          1145.2,
+          "4,857.16"
+        ]
+      ],
+      "tags": [
+        "tax"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 25,
+      "y": 314.5,
+      "cells": [],
+      "tags": [
+        "expense",
+        "tax"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 26,
+      "y": 323.8,
+      "cells": [
+        [
+          978.1,
+          "15"
+        ],
+        [
+          1065.8,
+          "1,230.14"
+        ],
+        [
+          1145.2,
+          "899.46"
+        ]
+      ],
+      "tags": [
+        "current",
+        "expense",
+        "tax"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 27,
+      "y": 333.4,
+      "cells": [
+        [
+          978.1,
+          "15"
+        ],
+        [
+          1065.8,
+          "(456.43)"
+        ],
+        [
+          1145.2,
+          "(49.82)"
+        ]
+      ],
+      "tags": [
+        "expense",
+        "tax",
+        "deferred"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 28,
+      "y": 343.2,
+      "cells": [
+        [
+          1065.8,
+          "773.71"
+        ],
+        [
+          1145.2,
+          "849.64"
+        ]
+      ],
+      "tags": [
+        "expense",
+        "tax",
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 29,
+      "y": 352.8,
+      "cells": [
+        [
+          771.8,
+          "-"
+        ],
+        [
+          1065.8,
+          "2,320.75"
+        ],
+        [
+          1145.2,
+          "4,007.52"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 30,
+      "y": 362.3,
+      "cells": [
+        [
+          978.0,
+          "41"
+        ],
+        [
+          1065.8,
+          "(149.53)"
+        ],
+        [
+          1145.2,
+          "(6.79)"
+        ]
+      ],
+      "tags": [
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 75,
+      "panel": "right",
+      "row": 31,
+      "y": 371.9,
+      "cells": [
+        [
+          1065.8,
+          "2,171.22"
+        ],
+        [
+          1145.2,
+          "4,000.73"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 20,
+      "y": 323.6,
+      "cells": [
+        [
+          57.2,
+          "18"
+        ]
+      ],
+      "tags": [
+        "debt",
+        "current"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 24,
+      "y": 363.4,
+      "cells": [
+        [
+          436.6,
+          "31,"
+        ],
+        [
+          456.4,
+          "2025"
+        ],
+        [
+          516.0,
+          "31,"
+        ],
+        [
+          535.7,
+          "2024"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 25,
+      "y": 378.5,
+      "cells": [
+        [
+          456.4,
+          "1,478.87"
+        ],
+        [
+          535.8,
+          "3,022.36"
+        ]
+      ],
+      "tags": [
+        "debt",
+        "shortTerm"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 26,
+      "y": 390.5,
+      "cells": [
+        [
+          456.4,
+          "253.48"
+        ],
+        [
+          535.8,
+          "-"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 27,
+      "y": 402.4,
+      "cells": [
+        [
+          456.4,
+          "457.58"
+        ],
+        [
+          535.8,
+          "95.00"
+        ]
+      ],
+      "tags": [
+        "debt",
+        "maturity",
+        "current"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 28,
+      "y": 414.7,
+      "cells": [
+        [
+          456.4,
+          "2,189.93"
+        ],
+        [
+          535.8,
+          "3,117.36"
+        ]
+      ],
+      "tags": [
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 29,
+      "y": 428.7,
+      "cells": [
+        [
+          531.5,
+          "10.50%"
+        ]
+      ],
+      "tags": [
+        "debt",
+        "interest",
+        "shortTerm",
+        "workingCapital",
+        "secured",
+        "unsecured"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 30,
+      "y": 437.7,
+      "cells": [
+        [
+          82.4,
+          "21%"
+        ]
+      ],
+      "tags": [
+        "debt",
+        "interest",
+        "payable"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "left",
+      "row": 31,
+      "y": 449.5,
+      "cells": [
+        [
+          496.7,
+          "45"
+        ]
+      ],
+      "tags": [
+        "bank"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 29,
+      "y": 488.0,
+      "cells": [
+        [
+          1046.1,
+          "31,"
+        ],
+        [
+          1065.8,
+          "2025"
+        ],
+        [
+          1125.4,
+          "31,"
+        ],
+        [
+          1145.2,
+          "2024"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 30,
+      "y": 503.1,
+      "cells": [
+        [
+          1065.8,
+          "3,275.82"
+        ],
+        [
+          1145.2,
+          "2,970.38"
+        ]
+      ],
+      "tags": [
+        "lease"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 32,
+      "y": 527.1,
+      "cells": [
+        [
+          1065.8,
+          "703.25"
+        ],
+        [
+          1145.2,
+          "873.36"
+        ]
+      ],
+      "tags": [
+        "payable"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 33,
+      "y": 539.0,
+      "cells": [
+        [
+          1065.8,
+          "1,698.06"
+        ],
+        [
+          1145.2,
+          "1,311.77"
+        ]
+      ],
+      "tags": [
+        "payable",
+        "compensation"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 34,
+      "y": 551.0,
+      "cells": [
+        [
+          1065.8,
+          "38.27"
+        ],
+        [
+          1145.2,
+          "-"
+        ]
+      ],
+      "tags": [
+        "debt"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 35,
+      "y": 563.0,
+      "cells": [
+        [
+          1065.8,
+          "91.22"
+        ],
+        [
+          1145.2,
+          "101.63"
+        ]
+      ],
+      "tags": [
+        "interest"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 36,
+      "y": 575.0,
+      "cells": [
+        [
+          1065.8,
+          "1.08"
+        ],
+        [
+          1145.2,
+          "1.02"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 37,
+      "y": 587.0,
+      "cells": [
+        [
+          751.2,
+          "36)"
+        ],
+        [
+          1065.8,
+          "184.17"
+        ],
+        [
+          1145.2,
+          "175.66"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 38,
+      "y": 599.2,
+      "cells": [
+        [
+          1065.8,
+          "2,716.05"
+        ],
+        [
+          1145.2,
+          "2,463.44"
+        ]
+      ],
+      "tags": [
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 94,
+      "panel": "right",
+      "row": 39,
+      "y": 611.1,
+      "cells": [
+        [
+          1065.8,
+          "5,991.87"
+        ],
+        [
+          1145.2,
+          "5,433.82"
+        ]
+      ],
+      "tags": [
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 30,
+      "y": 484.6,
+      "cells": [],
+      "tags": [
+        "asset",
+        "heldForSale",
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 31,
+      "y": 499.0,
+      "cells": [
+        [
+          809.8,
+          "31,"
+        ],
+        [
+          831.5,
+          "2025,"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 32,
+      "y": 511.0,
+      "cells": [],
+      "tags": [
+        "asset",
+        "heldForSale"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 33,
+      "y": 523.0,
+      "cells": [],
+      "tags": [
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 38,
+      "y": 577.3,
+      "cells": [
+        [
+          1125.5,
+          "31,"
+        ],
+        [
+          1145.2,
+          "2025"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 39,
+      "y": 592.7,
+      "cells": [],
+      "tags": [
+        "asset",
+        "heldForSale"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 40,
+      "y": 604.4,
+      "cells": [
+        [
+          1145.2,
+          "2.20"
+        ]
+      ],
+      "tags": [
+        "cash"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 41,
+      "y": 616.4,
+      "cells": [
+        [
+          1145.2,
+          "0.43"
+        ]
+      ],
+      "tags": [
+        "noncurrent",
+        "asset",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 42,
+      "y": 628.2,
+      "cells": [
+        [
+          1145.2,
+          "2.63"
+        ]
+      ],
+      "tags": [
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 43,
+      "y": 640.6,
+      "cells": [],
+      "tags": [
+        "heldForSale"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 44,
+      "y": 652.3,
+      "cells": [
+        [
+          1145.2,
+          "362.02"
+        ]
+      ],
+      "tags": [
+        "tradePayable",
+        "payable"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 45,
+      "y": 664.3,
+      "cells": [
+        [
+          1145.2,
+          "80.14"
+        ]
+      ],
+      "tags": [
+        "shortTerm",
+        "provision"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 46,
+      "y": 676.2,
+      "cells": [
+        [
+          1145.2,
+          "235.75"
+        ]
+      ],
+      "tags": [
+        "current",
+        "otherLiabilities",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 47,
+      "y": 688.5,
+      "cells": [
+        [
+          1145.2,
+          "677.91"
+        ]
+      ],
+      "tags": [
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 48,
+      "y": 713.4,
+      "cells": [],
+      "tags": [
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 52,
+      "y": 746.0,
+      "cells": [
+        [
+          1046.1,
+          "31,"
+        ],
+        [
+          1065.8,
+          "2025"
+        ],
+        [
+          1125.4,
+          "31,"
+        ],
+        [
+          1145.2,
+          "2024"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 54,
+      "y": 773.1,
+      "cells": [
+        [
+          1065.8,
+          "-"
+        ],
+        [
+          1145.2,
+          "-"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 106,
+      "panel": "right",
+      "row": 55,
+      "y": 785.4,
+      "cells": [
+        [
+          1065.8,
+          "-"
+        ],
+        [
+          1145.2,
+          "-"
+        ]
+      ],
+      "tags": [
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 5,
+      "y": 106.7,
+      "cells": [
+        [
+          436.6,
+          "31,"
+        ],
+        [
+          456.4,
+          "2025"
+        ],
+        [
+          516.0,
+          "31,"
+        ],
+        [
+          535.7,
+          "2024"
+        ]
+      ],
+      "tags": []
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 7,
+      "y": 133.8,
+      "cells": [
+        [
+          456.4,
+          "149.53"
+        ],
+        [
+          535.7,
+          "6.79"
+        ]
+      ],
+      "tags": [
+        "expense",
+        "otherExpense",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 8,
+      "y": 146.0,
+      "cells": [
+        [
+          456.4,
+          "149.53"
+        ],
+        [
+          535.7,
+          "6.79"
+        ]
+      ],
+      "tags": [
+        "expense",
+        "total"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 9,
+      "y": 157.5,
+      "cells": [
+        [
+          456.4,
+          "(149.53)"
+        ],
+        [
+          535.7,
+          "(6.79)"
+        ]
+      ],
+      "tags": [
+        "tax",
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 10,
+      "y": 169.9,
+      "cells": [],
+      "tags": [
+        "expense",
+        "tax"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 11,
+      "y": 181.6,
+      "cells": [
+        [
+          456.4,
+          "-"
+        ],
+        [
+          535.7,
+          "-"
+        ]
+      ],
+      "tags": [
+        "current",
+        "expense",
+        "tax"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 12,
+      "y": 193.4,
+      "cells": [
+        [
+          456.4,
+          "(149.53)"
+        ],
+        [
+          535.7,
+          "(6.79)"
+        ]
+      ],
+      "tags": [
+        "tax",
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 107,
+      "panel": "left",
+      "row": 13,
+      "y": 218.7,
+      "cells": [],
+      "tags": [
+        "discontinued"
+      ]
+    },
+    {
+      "pdfPage": 110,
+      "panel": "right",
+      "row": 9,
+      "y": 152.9,
+      "cells": [
+        [
+          926.9,
+          "15,068.09"
+        ],
+        [
+          978.0,
+          "(46.46)"
+        ],
+        [
+          1031.8,
+          "-"
+        ],
+        [
+          1085.7,
+          "-"
+        ],
+        [
+          1145.2,
+          "15,021.63"
+        ]
+      ],
+      "tags": [
+        "debt"
+      ]
+    },
+    {
+      "pdfPage": 110,
+      "panel": "right",
+      "row": 10,
+      "y": 164.9,
+      "cells": [],
+      "tags": [
+        "debt",
+        "shortTerm"
+      ]
+    },
+    {
+      "pdfPage": 110,
+      "panel": "right",
+      "row": 11,
+      "y": 176.9,
+      "cells": [
+        [
+          926.9,
+          "101.63"
+        ],
+        [
+          978.0,
+          "(2,183.31)"
+        ],
+        [
+          1031.8,
+          "2,172.89"
+        ],
+        [
+          1085.7,
+          "-"
+        ],
+        [
+          1145.2,
+          "91.22"
+        ]
+      ],
+      "tags": [
+        "debt",
+        "interest"
+      ]
+    },
+    {
+      "pdfPage": 110,
+      "panel": "right",
+      "row": 12,
+      "y": 188.9,
+      "cells": [],
+      "tags": [
+        "debt",
+        "finance",
+        "other"
+      ]
+    },
+    {
+      "pdfPage": 110,
+      "panel": "right",
+      "row": 13,
+      "y": 200.9,
+      "cells": [
+        [
+          926.9,
+          "27,000.46"
+        ],
+        [
+          978.0,
+          "(5,449.50)"
+        ],
+        [
+          1031.8,
+          "3,035.65"
+        ],
+        [
+          1145.2,
+          "28,696.56"
+        ]
+      ],
+      "tags": [
+        "lease"
+      ]
+    }
+  ]
+}

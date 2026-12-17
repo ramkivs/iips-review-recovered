@@ -368,6 +368,7 @@ const pesterSource = readFileSync(PESTER, 'utf8');
 /** Comment-stripped but INDENTATION-PRESERVING: block ranges here are located by indentation. */
 const pesterExecutable = pesterSource
   .replace(/<#[\s\S]*?#>/g, '')
+  .replace(/\r\n?/g, '\n')
   .split('\n')
   .filter((line) => !line.trimStart().startsWith('#'));
 

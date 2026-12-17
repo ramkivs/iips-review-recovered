@@ -1,0 +1,12 @@
+# HUL FY25 — linked amendment draft
+
+**Status: proposed, not resealed, admitted or gate-counted.** The pinned 14-record pool and original HUL base and P/E supplement are unchanged. `consumer-hul-amendment-draft.json` is a reproducible, digest-bound description of the two corrections that would be needed if the evidence is accepted:
+
+1. **Margin resilience:** 0.974985009540835 → **0.9749557776230517**, using the complete FY23 comparative reclassified in the FY24 consolidated statement. The actual resolver returns 0.974956 at six decimals. Composite remains **76.7**.
+2. **P/E earnings locator:** the existing P/E supplement records `earningsPdfPage: 370`, but the already-supplied FY25 annual-report extract locates the **₹10,649 crore owner-attributable profit on PDF page 371**. The draft proposes page 371. This is a citation correction, not a change to the **51.835968×** candidate P/E. The source also prints ₹10,630 crore for total comprehensive income; that is not owners' profit.
+
+The script rechecks both original local seal digests and their link to the 14-record pool, replays the reclassified calculation and checks the prior source-page review. The existing P/E supplement's `baseSeal` binds the **original** base. If an amended base is accepted and resealed, that supplement must be reissued and rebound; simply attaching the old supplement to a new base would break the evidence chain. Its P/E timing and complete share-action coverage remain unresolved. No new seal or modified supplement has been written.
+
+The proposed sample is not recomputed yet: its ranking depends on the eventual final base/supplement digests and metric contents. The draft digest is **not** a record seal, selected dataset, independently completed audit or gate freeze. The source pages are operator-supplied extracts; original PDF bytes were not independently reread in this environment. Source interpretation, timing, classification, eligible lookback, no estimates and independent audit remain open. The direct 24 April exchange-addressed issuer result is helpful evidence of preparation, but not independently verified dissemination time.
+
+`iips-platform/scripts/consumer-hul-amendment-draft.ts` produces the JSON without modifying existing artifacts. Five relevant TypeScript tests, targeted strict compile and platform typecheck passed. E-06 remains **NOT ENTERED**; no gate/state or Hospitality file was changed.

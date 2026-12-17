@@ -1,0 +1,255 @@
+{
+  "schema": "consumer-independent-score-check/1",
+  "status": "OUTPUT_RECOMPUTATION_ONLY",
+  "records": 14,
+  "matching": 14,
+  "results": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "artifact": "reconstructed-pilot/ASIAN_PAINTS_FY2024-25/consumer_v3_capital_supplement.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "artifact": "reconstructed-pilot/ASIAN_PAINTS_FY2025-26/consumer_v3_capital_supplement.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "artifact": "reconstructed-pilot/AVENUE_SUPERMARTS_FY2024-25/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+      "artifact": "reconstructed-pilot/BRITANNIA_FY2024-25/consumer_v3_capital_supplement.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+      "artifact": "reconstructed-pilot/BRITANNIA_FY2025-26/consumer_v3_capital_supplement.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2025-03-31",
+      "artifact": "reconstructed-pilot/DABUR_FY2024-25/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "artifact": "reconstructed-pilot/DABUR_FY2025-26/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "artifact": "reconstructed-pilot/HINDUSTAN_UNILEVER_FY2024-25/consumer_v3_pe_supplement.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "artifact": "reconstructed-pilot/HINDUSTAN_UNILEVER_FY2025-26/consumer_v3_contribution_supplement.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+      "artifact": "reconstructed-pilot/JUBILANT_FOODWORKS_FY2024-25/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "artifact": "reconstructed-pilot/MARICO_FY2024-25/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "artifact": "reconstructed-pilot/MARICO_FY2025-26/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "artifact": "reconstructed-pilot/NESTLE_INDIA_FY2024-25/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+      "artifact": "reconstructed-pilot/NESTLE_INDIA_FY2025-26/consumer_v3_local_seal.json",
+      "checks": {
+        "pillars": {
+          "quality": true,
+          "growth": true,
+          "risk": true,
+          "profitability": true,
+          "capitalEfficiency": true,
+          "valuation": true
+        },
+        "composite": true,
+        "notApplicable": true
+      },
+      "matches": true
+    }
+  ],
+  "fullyAuditedRecords": 0,
+  "gateCounted": false,
+  "limitations": [
+    "Separate evaluator shares the same calibration and candidate inputs; source terms and classification are not independently established.",
+    "This does not establish sample input agreement, scope, no estimates, timing or genuine NA.",
+    "Decimal half-even and JavaScript floating-point may differ at boundary values; any discrepancy requires review, not assumed error.",
+    "Inputs are compared within 1e-12 and both versions must score identically, avoiding tiny cross-serialization differences.",
+    "Input artifact seal references are compared; full reconstruction was performed separately by consumer-record-audit-readiness."
+  ]
+}

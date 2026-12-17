@@ -1,0 +1,294 @@
+{
+  "schema": "consumer-record-audit-readiness/1",
+  "status": "PREPARATION_NOT_INDEPENDENT_SOURCE_AUDIT",
+  "poolSha256": "c1f654fd587a15a4bc2d1c985be4d6f735434a76f14e023673a505a90ae91536",
+  "populationRecords": 14,
+  "minimumRecords": 3,
+  "proposedSampleRecords": 9,
+  "proposedSamplePercent": 64.28571428571429,
+  "sample": [
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+      "reasons": [
+        "marginResilience@0.4",
+        "marginResilience@0.6",
+        "marginResilience@0.8",
+        "roic@14",
+        "roic@8",
+        "stride-6"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+      "reasons": [
+        "debtEbitda@1.5",
+        "debtEbitda@2.5",
+        "debtEbitda@3.5",
+        "roic@22"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+      "reasons": [
+        "ebitdaMargin@8",
+        "minimum-composite"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:DABUR:2026-03-31",
+      "reasons": [
+        "revenueGrowth@5",
+        "stride-6"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+      "reasons": [
+        "peRatio@12",
+        "peRatio@20",
+        "peRatio@32",
+        "revenueGrowth@2"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+      "reasons": [
+        "priceContribution@30",
+        "priceContribution@50",
+        "priceContribution@70"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2025-03-31",
+      "reasons": [
+        "revenueGrowth@10"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:MARICO:2026-03-31",
+      "reasons": [
+        "ebitdaMargin@15",
+        "maximum-composite"
+      ]
+    },
+    {
+      "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+      "reasons": [
+        "ebitdaMargin@25",
+        "stride-6"
+      ]
+    }
+  ],
+  "freezeReadiness": {
+    "status": "NOT_READY",
+    "observations": 14,
+    "families": 7,
+    "segments": [
+      "discretionary",
+      "restaurant",
+      "retailer",
+      "staples"
+    ],
+    "years": [
+      "FY2024-25",
+      "FY2025-26"
+    ],
+    "models": [
+      "branded",
+      "multi-brand",
+      "restaurant",
+      "retailer"
+    ],
+    "structuralProjectionShortfalls": [
+      "no dataset digest: the set is not frozen",
+      "audit sample 0% is below the required 20%",
+      "audit agreement 0% is not the required 100%"
+    ],
+    "additionalUnresolved": [
+      "Candidate labels and inputs not independently admitted; replay is not a source audit.",
+      "Zero estimates not verified; generic e06Shortfalls defaults missing estimate count to zero.",
+      "Consumer-specific independent audit and verifiable freeze builder not yet implemented.",
+      "Genuine NA and business model plan-versus-executor reconciliation remains open."
+    ],
+    "gateCounted": false,
+    "frozen": false,
+    "canFreeze": false
+  },
+  "scoreReplay": {
+    "total": 14,
+    "matching": 14,
+    "results": [
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+        "recorded": 72.6,
+        "recomputed": 72.6,
+        "match": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:ASIAN_PAINTS:2026-03-31",
+        "recorded": 78.5,
+        "recomputed": 78.5,
+        "match": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:AVENUE_SUPERMARTS:2025-03-31",
+        "recorded": 40,
+        "recomputed": 40,
+        "match": true,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2025-03-31",
+        "recorded": 84.9,
+        "recomputed": 84.9,
+        "match": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:BRITANNIA:2026-03-31",
+        "recorded": 84.9,
+        "recomputed": 84.9,
+        "match": true,
+        "notApplicable": [
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2025-03-31",
+        "recorded": 75,
+        "recomputed": 75,
+        "match": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:DABUR:2026-03-31",
+        "recorded": 82.5,
+        "recomputed": 82.5,
+        "match": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2025-03-31",
+        "recorded": 76.7,
+        "recomputed": 76.7,
+        "match": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:HINDUSTAN_UNILEVER:2026-03-31",
+        "recorded": 52.7,
+        "recomputed": 52.7,
+        "match": true,
+        "notApplicable": [
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:JUBILANT_FOODWORKS:2025-03-31",
+        "recorded": 75,
+        "recomputed": 75,
+        "match": true,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:MARICO:2025-03-31",
+        "recorded": 85.7,
+        "recomputed": 85.7,
+        "match": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:MARICO:2026-03-31",
+        "recorded": 85.7,
+        "recomputed": 85.7,
+        "match": true,
+        "notApplicable": [
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:NESTLE_INDIA:2025-03-31",
+        "recorded": 75,
+        "recomputed": 75,
+        "match": true,
+        "notApplicable": [
+          "quality",
+          "growth",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      },
+      {
+        "recordId": "sector.consumer:NESTLE_INDIA:2026-03-31",
+        "recorded": 81.4,
+        "recomputed": 81.4,
+        "match": true,
+        "notApplicable": [
+          "quality",
+          "risk",
+          "capital-efficiency",
+          "valuation"
+        ]
+      }
+    ]
+  },
+  "resilienceReplayBasis": "Prior independent invocation of FieldResolver over the same stored inputs; not independent source audit",
+  "verifiedSourceIdentityReferences": 32,
+  "sourceBytesRead": false,
+  "independentRecordsAudited": 0,
+  "agreementPercent": null,
+  "gateCounted": false,
+  "frozen": false,
+  "limitations": [
+    "Pool and classification are provisional; sample must be regenerated and precommitted for the final selected dataset.",
+    "Sampler is a proposed Consumer-specific record-level rule, not the existing Hospitality audit sampler.",
+    "Composite replay does not independently verify inputs, classification, source bytes, missing values, NA, estimate status, or other output fields.",
+    "Source hash references and reconstructed seals do not substitute for independent source reading.",
+    "No gate, freeze, or live routing change."
+  ]
+}
