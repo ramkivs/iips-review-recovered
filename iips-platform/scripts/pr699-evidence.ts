@@ -14,12 +14,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { buildPinManifestCurrentV12, stableStringify } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV13, stableStringify } from './lib/w11dcEvidence';
 
 const REPO = resolve(__dirname, '../..');
 const OUT = resolve(REPO, 'docs/integration/artifacts/pr-699-2026-12-10');
 
-const manifest = buildPinManifestCurrentV12();
+const manifest = buildPinManifestCurrentV13();
 
 mkdirSync(OUT, { recursive: true });
 writeFileSync(resolve(OUT, 'v3-a13-pin-manifest-rev10.json'), `${stableStringify(manifest)}\n`, 'utf8');

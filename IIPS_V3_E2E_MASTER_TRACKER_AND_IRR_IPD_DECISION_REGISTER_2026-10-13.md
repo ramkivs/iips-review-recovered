@@ -28966,3 +28966,34 @@ was acquired: **0 of 12** observations remain, every candidate is `not assessed`
 derives from the two-period window rather than being a floor.
 
 **Next free tracker line: §16.536.**
+
+---
+
+## 16.536 `PA-W11-VER-01` Revision 4 / `PA-W11-A13-V3-MANIFEST` Revision 13 — Class B Hospitality spec, registry-metadata & pin-manifest reconciliation (2026-12-17)
+
+**Authority & scope.** PA-directed strictly **Class B** reconciliation pass on `PA-W11-VER-01` following `handoff/hospitality-e06-2026-12-16/HOSPITALITY-SPEC-METADATA-AND-V08-V12-DISPOSITIONS-2026-12-16.md` (committed verbatim on the `d0c9b4ed` baseline at `d0f87d2`). **No real-data or cohort gap is waived, no engine or calibration file is modified, and no posture moves.**
+
+**Digests of record.**
+- **Gate specification (Revision 4):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate.json` — canonical digest `cc895e265b433032b2605e95fb81e76462fdb1916a1170c634b36e78eef001ed` (supersedes Revision 3).
+- **Archived Revision 3 gate (byte-for-byte):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev3-5d151a22.json` — canonical digest `5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a` (raw SHA-256 `ec72aeb8cb2b235eb3cc516b7df40bb67afb6ddda7beaca0b9e19318fba2b33c`).
+- **Revision-2 waiver (carried forward unchanged):** `docs/integration/artifacts/w11-de-2026-12-04/verification-gate-rev2-waiver.json` — canonical digest `f3e9c9ccd46735637483f51711d38b967389771634f160a0b53869050ade05ec`, still parented to archived Revision 1 (`1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322`), never re-parented.
+- **Record template (`gateRevision: 4`):** `docs/integration/artifacts/w11-de-2026-12-04/verification-record-template.json` — canonical digest `96b2a42a633dcec302f190a56bef62455dc70c38a660ccf654e363233cfca73e`.
+- **Evidence Revision 8 & Manifest Revision 13 (`docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/`):**
+  - `v3-acceptance-evidence-rev8.json`: `737ae2a207b153487d401c8c3db09d28feac3bbe263323e15fa18469447c647a` (`33/33 PASS`; supersedes frozen Rev 7 `67200263…`).
+  - `v3-a13-pin-manifest-rev13.json`: `4e34de0a55a8b9b1e6f05d261904322f51c77a9b12d4d8e72803320c43b153af` (Revision 13, 25 entries, 0 moved blobs/hashes; supersedes frozen Rev 12 `daf9528f…`).
+  - `ratified-score-ladder-rev8.json`: `12b98fc7141a5d7a1a6c0472a0301bf4e7e859ca595fe7141de15dd70617f21e` (byte-identical to Rev 7).
+  - `validation-evidence-rev8.json`: `06ea4cf81c2ff747734eaacadeac195f775263294249dfc0068c6e800f3521eb` (byte-identical to Rev 7).
+- **`EngineRegistry.ts` Git blob (`SM-02`):** `8bdf67b712834f3c17c203546d68d3447ca8fff1` (was `469576677a4a9ecf514f7f24ad6ee4dea9718734`), re-pinned in `iips-platform/tests/regression/np12-n4-screen-producer.test.ts` (`A13_B4_INTEGRATION_UPDATES`).
+
+**Changes applied (Class B only).**
+1. **`SM-01` (`V-05` `passCondition`):** Aligned with `PA-W11-DK-01` D-2: authorised `EngineRegistryEntryV3` records in `CERTIFIED_ENGINES_V3` may exist provided they remain `PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `routingEligible: false`, on `PA-W11-VER-01`, with `calibrationProfile`/`calibrationVersion` matching the active calibration (zero `CERTIFIED` entries).
+2. **`SM-09` (`HM-R2` & `V-11`):** Aligned `RESIDUAL_TREATMENTS[HM-R2]` with the `CM-R3` (`PA-W11-DW-01`) precedent (`CLOSED` only, retired under `PA-W11-VER-02` Option C, structural-zero closure ratified 2026-12-16, superseding `PA-W11-DK-01` D-6; `entryTreatment` stays `bound-only`), and aligned `V-11` with `W11-DM` (reproducible numeric bound replaces the retired separate countersignature requirement).
+3. **`E-01`–`E-03` evidence pointers & basis:** Pointed `E-01`, `E-02`, and `E-03` `evidenceRequired` (and live basis) to Acceptance Rev 8, Manifest Rev 13, and Ladder Rev 8 (removing stale `w11-ds-2026-12-08/*rev5.json` pointers on `E-01`/`E-03`).
+4. **`SM-15` (`w11dcEvidence.ts` hospitality header):** Corrected `calibrationFile` from `hospitality-calibration-3.0.0.json` to `hospitality-calibration-3.1.0.json` (matching `calibrationVersion: "3.1.0"`).
+5. **`SM-02` (`EngineRegistry.ts` hospitality v3 entry):** Widened `EngineRegistryEntryV3.calibrationVersion` to `'3.0.0' | '3.1.0'` and updated `sector.hospitality` to `hospitality-calibration-3.1.0` / `3.1.0`, Manifest Rev 13, and `PENDING PA-W11-VER-01 — ENTERED, NOT VERIFIED` (keeping `engineVersion: '3.0.0'`, `PENDING_VERIFICATION`, `liveQualificationAllowed: false`, `routingEligible: false`).
+6. **Documentary notes (`SM-11`, `SM-12`):** Recorded in `PA-W11-VER-01` Revision 4 section that `buildVerificationGate()` retains `NOT ADJUDICATED` as the live-gate default (with `verification-record-*.json` as the adjudication record of record) and that overlapping inclusive middle cuts in `hospitality-calibration-3.1.0.json` `bandScores` evaluate deterministically first-match-wins.
+
+**Explicitly untouched & unwaived.**
+- **Class C (`RD-01`–`RD-05`):** `V-08`, `V-09`, `V-10`, and `V-12` remain **byte-identical** to Revision 1 and **strictly unwaived** (`V-08` 5/7 emitted, missing `30` & `35`; `V-09` `HM-010-fee-mix` single-sided 7/12 `< 15%` and `HM-008-gop` 0/12; `V-10` 0/12 real `PBT <= 0` and `NIL_BY_DISCLOSURE`; `V-12` 12/12 raw `v1.0.0` composites throw on missing/retired fields).
+- **Engine & calibration files (`SM-14`):** All 25 A13-pinned v3 files (including `HospitalityScoreEngineV3.ts` at line 132) remain byte-identical (`0` moved blobs).
+- **Frozen artifacts & posture:** `e06-frozen-dataset.json` (`9c8d3610…`), `consumer-e06-frozen-dataset.json` (`c6189de0…`), `w11-dw-2026-12-04/` (Rev 7 / Manifest Rev 12), all earlier manifest/evidence generations, `verification-record-hospitality-2026-12-16.json`, `EngineApiAdapter.ts`, `mapping.ts`, and `resolve.ts` are untouched. `verification-state.json` keeps `candidate.sha` at `22ddf9a8` pending a post-merge Verification Record v2 (`SM-10`). `sector.hospitality` remains **`NOT VERIFIED`**; `sector.consumer` remains `ENTERED`; `sector.healthcare` remains **`NOT ENTERED`** (7/8, blocking `E-06`). 0 certified, 0 registry-eligible, 0 routable. W10 GRA unchanged at **116 REQUIRED (`67 G / 37 A / 12 R`)**. **Next free line: §16.537.**

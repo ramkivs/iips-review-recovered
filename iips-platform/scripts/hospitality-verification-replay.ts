@@ -53,12 +53,14 @@ import {
   period,
   tradingPeriodValues,
 } from '../tests/investment/w10Fixtures';
-import { buildPinManifestCurrentV12, stableStringify } from './lib/w11dcEvidence';
+import { buildPinManifestCurrentV13, livePinManifestArtifact, stableStringify } from './lib/w11dcEvidence';
 import {
   GATE_ARTIFACT,
+  REVISION_3_GATE_ARTIFACT,
   STATE_ARTIFACT,
   TEMPLATE_ARTIFACT,
   archivedRevision1Gate,
+  archivedRevision3Gate,
   digestOf,
   stateViolations,
 } from './lib/w11deGate';
@@ -322,14 +324,24 @@ function main(): void {
   const rev1ArchivedFull = readJson<Record<string, unknown>>(`${D}/verification-gate-rev1-1c4d3be5.json`);
   const rev1ArchivedOmit = [...((rev1ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
   const rev1PreSplit = readJson<Record<string, unknown>>(`${D}/verification-gate-rev1-ee15b76e.json`);
+  const rev3ArchivedMeta = archivedRevision3Gate();
+  const rev3ArchivedFull = readJson<Record<string, unknown>>(REVISION_3_GATE_ARTIFACT);
+  const rev3ArchivedOmit = [...((rev3ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
   const template = readJson<Record<string, unknown>>(TEMPLATE_ARTIFACT);
 
   const gateOmit = [...((gate.specificationDigestScope as string[]) ?? []), 'digest'];
   const canonicalChecks = {
-    verificationGateRev3: {
+    verificationGateRev4: {
       recorded: gate.digest,
       recomputed: canonicalWithoutKeys(gate, gateOmit),
       match: gate.digest === canonicalWithoutKeys(gate, gateOmit),
+    },
+    verificationGateRev3Archived: {
+      recorded: rev3ArchivedMeta.digest,
+      recomputed: canonicalWithoutKeys(rev3ArchivedFull, rev3ArchivedOmit),
+      match:
+        rev3ArchivedMeta.digest === canonicalWithoutKeys(rev3ArchivedFull, rev3ArchivedOmit) &&
+        rev3ArchivedFull.digest === rev3ArchivedMeta.digest,
     },
     verificationGateRev1Archived: {
       recorded: rev1ArchivedMeta.digest,
@@ -365,11 +377,11 @@ function main(): void {
     },
   };
 
-  const manifestRev12 = readJson<{ digest: string; revision: number; entries: ReadonlyArray<{ path: string; sha256: string }> }>(
-    'docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json',
+  const manifestRev13 = readJson<{ digest: string; revision: number; entries: ReadonlyArray<{ path: string; sha256: string }> }>(
+    livePinManifestArtifact().path,
   );
-  const manifestLive = buildPinManifestCurrentV12();
-  const manifestPinChecks = manifestRev12.entries.map((entry) => {
+  const manifestLive = buildPinManifestCurrentV13();
+  const manifestPinChecks = manifestRev13.entries.map((entry) => {
     const actual = sha256File(entry.path);
     return {
       path: entry.path,
@@ -503,10 +515,10 @@ function main(): void {
   }
 
   // --- V-05: posture & metadata drift ---
-  const acceptanceRev7 = readJson<{ engines: ReadonlyArray<Record<string, unknown>>; digest: string }>(
-    'docs/integration/artifacts/w11-dw-2026-12-04/v3-acceptance-evidence-rev7.json',
+  const acceptanceRev8 = readJson<{ engines: ReadonlyArray<Record<string, unknown>>; digest: string }>(
+    'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-acceptance-evidence-rev8.json',
   );
-  const accHosp = acceptanceRev7.engines.find((e) => e.engineId === 'sector.hospitality') ?? {};
+  const accHosp = acceptanceRev8.engines.find((e) => e.engineId === 'sector.hospitality') ?? {};
   const regEntry = getEngineEntryV3('sector.hospitality');
   const regBlob = gitBlob('iips-platform/src/integration/EngineRegistry.ts');
   const v05 = {
@@ -526,14 +538,14 @@ function main(): void {
     registryHospitalityEntry: regEntry,
     isCertifiedV3Hospitality: isCertifiedV3Engine('sector.hospitality'),
     engineRegistryGitBlob: regBlob,
-    engineRegistryMatchesNp12ApprovedBlob: regBlob === '469576677a4a9ecf514f7f24ad6ee4dea9718734',
-    acceptanceRev7HospitalityHeader: {
+    engineRegistryMatchesNp12ApprovedBlob: regBlob === '8bdf67b712834f3c17c203546d68d3447ca8fff1',
+    acceptanceRev8HospitalityHeader: {
       engineFile: accHosp.engineFile,
       calibrationFile: accHosp.calibrationFile,
       calibrationVersion: accHosp.calibrationVersion,
       calibrationFileMismatch:
         accHosp.calibrationVersion === '3.1.0' &&
-        String(accHosp.calibrationFile).endsWith('hospitality-calibration-3.0.0.json'),
+        !String(accHosp.calibrationFile).endsWith('hospitality-calibration-3.1.0.json'),
     },
   };
 
@@ -1266,10 +1278,10 @@ function main(): void {
     protectedFiles: PROTECTED_FILES.map((p) => ({ path: p, ...sha256File(p) })),
     identityFiles: IDENTITY_FILES.map((p) => ({ path: p, ...sha256File(p) })),
     canonicalChecks,
-    manifestRev12: {
-      revision: manifestRev12.revision,
-      digestRecorded: manifestRev12.digest,
-      digestMatchesLiveBuilder: manifestRev12.digest === manifestLive.digest,
+    manifestRev13: {
+      revision: manifestRev13.revision,
+      digestRecorded: manifestRev13.digest,
+      digestMatchesLiveBuilder: manifestRev13.digest === manifestLive.digest,
       pinsTotal: manifestPinChecks.length,
       pinsMatched: manifestPinChecks.filter((p) => p.match).length,
       hospitalityPins: manifestPinChecks.filter((p) => p.path.includes('/hospitality/')),

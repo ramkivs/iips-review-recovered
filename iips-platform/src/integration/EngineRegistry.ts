@@ -509,7 +509,7 @@ export const CERTIFIED_ENGINES_V2: readonly EngineRegistryEntryV2[] = [
  */
 export interface EngineRegistryEntryV3 extends EngineRegistryEntry {
   readonly engineVersion: '3.0.0';
-  readonly calibrationVersion: '3.0.0';
+  readonly calibrationVersion: '3.0.0' | '3.1.0';
   readonly verificationStatus: EngineV2VerificationStatus;
   readonly verificationGate: 'PA-W11-VER-01';
   readonly frozenBaseline: string;
@@ -527,13 +527,13 @@ export const CERTIFIED_ENGINES_V3: readonly EngineRegistryEntryV3[] = [
     engineVersion: '3.0.0',
     secVersion: '1.0',
     semcVersion: '1.0',
-    calibrationProfile: 'hospitality-calibration-3.0.0',
-    calibrationVersion: '3.0.0',
-    contractVersion: 'IES-010 v3.0 (W11-DB / PA-W11-A13-V3-MANIFEST Rev 3)',
+    calibrationProfile: 'hospitality-calibration-3.1.0',
+    calibrationVersion: '3.1.0',
+    contractVersion: 'IES-010 v3.0 (PA-W11-VER-02 / PA-W11-A13-V3-MANIFEST Rev 13)',
     capabilities: ['metrics', 'scoring', 'calibration'],
     ontologyDimensions: 8,
-    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 3 — PENDING PA-W11-VER-01',
-    readinessCertificate: 'PENDING PA-W11-VER-01 — gate NOT ENTERED',
+    freezeManifest: 'PA-W11-A13-V3-MANIFEST Revision 13 — PENDING PA-W11-VER-01',
+    readinessCertificate: 'PENDING PA-W11-VER-01 — ENTERED, NOT VERIFIED (Rev 4; see verification-record-hospitality-2026-12-16.json)',
     verificationStatus: 'PENDING_VERIFICATION',
     verificationGate: 'PA-W11-VER-01',
     frozenBaseline: 'PENDING PA-W11-VER-01',

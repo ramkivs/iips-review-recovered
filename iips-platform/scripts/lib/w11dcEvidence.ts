@@ -651,7 +651,7 @@ function hospitalityEvidence(): EngineEvidence {
     engineId: 'sector.hospitality',
     engineClass: 'HospitalityScoreEngineV3',
     engineFile: 'iips-platform/src/sector-engines/hospitality/scoring/HospitalityScoreEngineV3.ts',
-    calibrationFile: 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
+    calibrationFile: 'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.1.0.json',
     calibrationVersion: calibration.version,
     governance: calibration.governance as unknown as Record<string, unknown>,
     ratification: calibration.ratification as unknown as Record<string, unknown>,
@@ -1643,7 +1643,7 @@ export function buildPinManifestRev5(): PinManifestRev5 {
     readFileSync(resolve(REPO, 'docs/integration/artifacts/w11-ds-2026-12-08/v3-a13-pin-manifest-rev5.json'), 'utf8'),
   ) as { entries: { path: string; bytes: number; sha256: string; role: string }[] };
   const livePinned = new Set(
-    (buildPinManifestCurrentV12().entries ?? []).map((entry: { path: string }) => entry.path),
+    (buildPinManifestCurrentV13().entries ?? []).map((entry: { path: string }) => entry.path),
   );
   const entries = Object.entries(PIN_ROLES_REV5)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -1768,19 +1768,13 @@ export function buildPinManifestRev5(): PinManifestRev5 {
  * remains PENDING_VERIFICATION with liveQualificationAllowed false; the A13 protected surface is
  * unchanged apart from the one corrected blob.
  */
-export function buildPinManifestCurrentV12(): PinManifestRev5 {
-  /* The Revision 10 digest is read from its frozen artifact, never typed. A hand-entered digest is a
-   * claim; reading the file makes it checkable. This is the failure mode W11-DS recorded when a rebuilt
-   * block drifted to `4d929449…` and matched neither the record nor the live generation. */
-  /* Revision 12 supersedes Revision 11. The digest of record is READ from the frozen Revision 11
-   * artifact, never typed — the same rule this builder already applied to Revision 10. `PA-W11-DW-01`
-   * moved two pinned blobs (`ConsumerScoreEngineV3.ts` and `consumer-calibration-3.0.0.json`), so
-   * Revision 11 can no longer reproduce and the membership is re-pinned as Revision 12 while
-   * Revision 11 stays byte-identical on disk as the supersession record. */
-  const REV11_RATIFIED_DIGEST = (
+export function buildPinManifestCurrentV13(): PinManifestRev5 {
+  /* Revision 13 supersedes Revision 12. The digest of record is READ from the frozen Revision 12
+   * artifact, never typed. Revision 12 stays byte-identical on disk as the supersession record. */
+  const REV12_RATIFIED_DIGEST = (
     JSON.parse(
       readFileSync(
-        resolve(REPO, 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev11.json'),
+        resolve(REPO, 'docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json'),
         'utf8',
       ),
     ) as { digest: string }
@@ -1801,14 +1795,14 @@ export function buildPinManifestCurrentV12(): PinManifestRev5 {
 
   const body = {
     manifestId: 'PA-W11-A13-V3-MANIFEST' as const,
-    revision: 12 as const,
-    workItem: 'W11-DW-PA-W11-DW-01' as const,
+    revision: 13 as const,
+    workItem: 'W11-DE-PA-W11-VER-01-REV4' as const,
     date: EVIDENCE_DATE,
-    status: 'MEMBERSHIP — CM-007-BRAND-LOYALTY DECOMMISSIONED' as const,
+    status: 'METADATA — PA-W11-VER-01 REV 4 / ACCEPTANCE REV 8' as const,
     supersedes: {
-      digest: REV11_RATIFIED_DIGEST,
-      path: 'docs/integration/artifacts/w11-de-pa-w11-ver-02-2026-12-10/v3-a13-pin-manifest-rev11.json',
-      workItem: 'W11-DE-PA-W11-VER-02',
+      digest: REV12_RATIFIED_DIGEST,
+      path: 'docs/integration/artifacts/w11-dw-2026-12-04/v3-a13-pin-manifest-rev12.json',
+      workItem: 'W11-DW-PA-W11-DW-01',
     },
     baseline: '5ca181c7564a063a01265efdfdc5996563888d49' as const,
     introducedBy: '627b84f' as const,
@@ -1816,18 +1810,19 @@ export function buildPinManifestCurrentV12(): PinManifestRev5 {
     barrels: 0 as const,
     entries,
     notProposed: [
-      'no indexV3.ts barrel (zero barrels, as in Revisions 1-11 and Batch 4 Choice 2a)',
-      'no change to consumer, healthcare, energy, materials, capital-markets, telecom, insurance, utilities or auto content',
-      'no band threshold, score value or pillar weight change in the hospitality calibration: the eight band families and the 40/60/75/90 ladder are unchanged',
-      'hospitality-calibration-3.0.0.json is NOT modified and keeps its Revision 10 content hash: it is frozen history',
-      'no engine is certified, verified, qualified or routable by this manifest: every v3.0.0 and v3.1.0 entry stays PENDING_VERIFICATION with liveQualificationAllowed false',
+      'no indexV3.ts barrel (zero barrels, as in Revisions 1-12 and Batch 4 Choice 2a)',
+      'no change to any of the 25 A13-pinned v3 engine or calibration files (including HospitalityScoreEngineV3.ts; SM-14 untouched)',
+      'no change to band thresholds, score values, pillar weights, or ratified ladders in any sector calibration',
+      'no waiver or relaxation of V-08, V-09, V-10, or V-12 real-data/cohort gaps (RD-01 through RD-05 remain open and unwaived)',
+      'hospitality-calibration-3.0.0.json is NOT modified and remains frozen history',
+      'no engine is certified, verified, qualified or routable by this manifest: every v3 entry stays PENDING_VERIFICATION with liveQualificationAllowed false and routingEligible false',
     ],
     appliedChanges: [
-      'Revision 11 changes membership from 24 to 25 pinned paths: hospitality-calibration-3.1.0.json is added',
-      'Revision 11 moves exactly two pinned blobs: HospitalityScoreEngineV3.ts and HospitalityCalibrationV3.ts',
-      'the two moves implement PA-W11-VER-02 Determination 1: demandQualityMix retired, demandRevpar re-based to RevPAR weight 1.0',
-      'the retired input carried 0.3 against a metric no issuer discloses, so the engine already renormalised to RevPAR 1.0 on every observation; the change states that outcome rather than computing it',
-      'Revision 10 remains frozen at docs/integration/artifacts/pr-699-2026-12-10/ and is never rewritten',
+      'Revision 13 keeps the exact Revision 12 membership of 25 pinned paths with 0 moved blobs and 0 moved SHA-256 hashes',
+      'issued as the companion manifest to Acceptance Evidence Revision 8 (SM-15: hospitality calibrationFile pointer corrected from hospitality-calibration-3.0.0.json to hospitality-calibration-3.1.0.json)',
+      'accompanies PA-W11-VER-01 Gate Revision 4 (Class B reconciliation: SM-01 V-05, SM-09 HM-R2/V-11, and E-01/E-02/E-03 live evidence pointers; Rev 3 archived byte-for-byte)',
+      'accompanies SM-02 EngineRegistry.ts hospitality v3 metadata update (calibration 3.1.0, Revision 13, ENTERED/NOT VERIFIED), re-pinned separately in np12-n4-screen-producer.test.ts A13_B4_INTEGRATION_UPDATES',
+      'Revision 12 remains frozen at docs/integration/artifacts/w11-dw-2026-12-04/ and is never rewritten',
       'certification remains a separate, ungranted event: no registry entry moves above PENDING_VERIFICATION',
     ],
   };
@@ -1844,7 +1839,7 @@ export function buildPinManifestCurrentV12(): PinManifestRev5 {
 /* content it pinned. A constant that restates a fact the repository   */
 /* already records will drift; the fact is resolved from the artifact  */
 /* instead. This module is the writer of that artifact's generation    */
-/* (see `buildPinManifestCurrentV12` and `scripts/pr699-evidence.ts`),  */
+/* (see `buildPinManifestCurrentV13` and `scripts/w11-de-rev4-evidence.ts`), */
 /* so the direction of dependency is writer -> record. The record never */
 /* reads this module, and no constant here is derived from itself.      */
 /* ------------------------------------------------------------------ */
@@ -1854,7 +1849,7 @@ export function buildPinManifestCurrentV12(): PinManifestRev5 {
  * and changes this one line; nothing else in the repository restates the revision number.
  */
 export const LIVE_PIN_MANIFEST_PATH =
-  'docs/integration/artifacts/pr-699-2026-12-10/v3-a13-pin-manifest-rev10.json';
+  'docs/integration/artifacts/w11-de-pa-w11-ver-01-rev4-2026-12-17/v3-a13-pin-manifest-rev13.json';
 
 /**
  * Find the **artifact of record** for the live generation: the highest-numbered `PA-W11-A13-V3-MANIFEST`

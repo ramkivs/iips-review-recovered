@@ -15,7 +15,7 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildPinManifestCurrentV12 } from '../../scripts/lib/w11dcEvidence';
+import { buildPinManifestCurrentV13 } from '../../scripts/lib/w11dcEvidence';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -34,8 +34,10 @@ import {
   GATE_FILE,
   GATE_ID,
   archivedRevision1Gate,
+  archivedRevision3Gate,
   GATE_REVISION,
   REVISION_1_GATE_ARTIFACT,
+  REVISION_3_GATE_ARTIFACT,
   GATE_ROLES,
   OBSERVATION_FLOORS,
   OBSERVATION_RULES,
@@ -103,10 +105,10 @@ test('W11-DE — the gate consumes all 33 acceptance criteria', () => {
 
 test('W11-DE — the gate rests on the live acceptance evidence and manifest, not on a transcript', () => {
   const acceptance = buildAcceptanceEvidence();
-  /* LIVE basis: the gate binds `buildPinManifestCurrentV12()`, so the test asks the same question the gate
+  /* LIVE basis: the gate binds `buildPinManifestCurrentV13()`, so the test asks the same question the gate
    * does. The unversioned `buildPinManifestCurrent()` this comment used to describe is retired — it reported
    * Revision 5 metadata over the live 24-entry pin table and matched neither basis. */
-  const manifest = buildPinManifestCurrentV12();
+  const manifest = buildPinManifestCurrentV13();
   assert.equal(gate.basis.acceptance.digest, acceptance.digest);
   assert.equal(gate.basis.manifest.digest, manifest.digest);
   assert.equal(gate.basis.acceptance.criteria, 33);
@@ -854,11 +856,27 @@ test('Revision 2 — the waiver reproduces from source and is bound to its Archi
   assert.equal(archivedOnDisk.digest, archivedRev1.digest);
   assert.equal(archivedOnDisk.observationFloors[0].minimumBandFamiliesExercised, 8);
 
-  /* The LIVE gate is Revision 3 and supersedes the archive. */
+  /* The archived Revision-3 artifact still reproduces its own specification digest and supersedes Rev 1. */
+  const archivedRev3 = archivedRevision3Gate();
+  const archivedRev3OnDisk = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_3_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  assert.equal(archivedRev3OnDisk.revision, 3);
+  assert.equal(archivedRev3OnDisk.digest, '5d151a220f39fe1857a642b0d7d6c351a77ce385226fe55b4b4129cdb477b27a');
+  assert.equal(archivedRev3OnDisk.digest, archivedRev3.digest);
+  const rev3Spec: Record<string, unknown> = { ...archivedRev3OnDisk };
+  for (const key of SPECIFICATION_DIGEST_SCOPE_EXCLUDED) delete rev3Spec[key];
+  delete rev3Spec.digest;
+  assert.equal(digestOf(rev3Spec), archivedRev3OnDisk.digest, 'archived Revision-3 gate must reproduce its specification digest');
+  assert.equal(archivedRev3OnDisk.supersedes.revision, 1);
+  assert.equal(archivedRev3OnDisk.supersedes.digest, archivedRev1.digest);
+
+  /* The LIVE gate is Revision 4 and supersedes the archived Revision-3 specification.
+   * The Revision-2 waiver stays bound to Revision 1 (asserted above), never re-parented. */
   const live = buildVerificationGate() as any;
-  assert.equal(live.revision, 3);
-  assert.equal(live.supersedes.revision, 1);
-  assert.equal(live.supersedes.digest, archivedRev1.digest);
+  assert.equal(live.revision, 4);
+  assert.equal(live.supersedes.revision, 3);
+  assert.equal(live.supersedes.digest, archivedRev3.digest);
 });
 
 /* ------------------------------------------------------------------ */
@@ -909,11 +927,11 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
    * are now pinned to the specific difference instead of being waved through.
    */
   const live = buildVerificationGate() as any;
-  /* `basis` moved under PA-W11-DW-01 (acceptance basis rev6 -> rev7, manifest Revision 11 -> 12); it is
-   * asserted separately below rather than waved through, so an unexplained basis move still fails. */
-  /* `revision` and `supersedes` move with every numbered revision (PA-W11-DW-01: 1 -> 3), so they are
-   * asserted below instead of being listed as unchanged. */
-  const unchanged = ['gateId', 'date', 'workItem', 'classification', 'document', 'roles', 'exitCriteria', 'downstream'];
+  /* `basis` moved under PA-W11-VER-01 Rev 4 (acceptance basis rev7 -> rev8, manifest Revision 12 -> 13);
+   * it is asserted separately below rather than waved through, so an unexplained basis move still fails. */
+  /* `revision` and `supersedes` move with every numbered revision (PA-W11-VER-01 Rev 4: 3 -> 4), and
+   * `exitCriteria` moved strictly on `V-05` (SM-01) and `V-11` (SM-09); both are asserted below. */
+  const unchanged = ['gateId', 'date', 'workItem', 'classification', 'document', 'roles', 'downstream'];
   for (const field of unchanged) {
     assert.equal(digestOf(live[field]), digestOf(archived[field]), `specification field ${field} changed; it was not part of the enforcement remediation`);
   }
@@ -921,23 +939,49 @@ test('W11-DE — the archived Revision-1 specification still reproduces ee15b76e
   /* The fields that DID change, pinned to the exact reason. */
   assert.notEqual(digestOf(live.observationFloors), digestOf(archived.observationFloors));
   assert.notEqual(digestOf(live.residualTreatments), digestOf(archived.residualTreatments));
-  /* PA-W11-DW-01 advanced the live basis. Name the generations so a further move is deliberate. */
+  /* Relative to archived Revision 3, only `HM-R2` changed in `residualTreatments` (SM-09). */
+  const archivedRev3 = JSON.parse(
+    readFileSync(resolve(import.meta.dirname, '../../../' + REVISION_3_GATE_ARTIFACT), 'utf8'),
+  ) as any;
+  const differingResiduals = live.residualTreatments.filter((t: any, index: number) =>
+    digestOf(t) !== digestOf(archivedRev3.residualTreatments[index]));
+  assert.deepEqual(differingResiduals.map((t: any) => t.id), ['HM-R2'], 'only HM-R2 may differ from Revision 3');
+  /* PA-W11-VER-01 Rev 4 amended strictly `V-05` (SM-01) and `V-11` (SM-09); every other exit criterion
+   * — including V-08, V-09, V-10 and V-12 (RD-01..RD-05, unwaived) — must remain byte-identical. */
+  const differingExit = live.exitCriteria.filter((criterion: any, index: number) =>
+    digestOf(criterion) !== digestOf(archived.exitCriteria[index]));
+  assert.deepEqual(differingExit.map((criterion: any) => criterion.id), ['V-05', 'V-11'], 'only V-05 and V-11 may differ');
+  for (const [id, allowedKeys] of [['V-05', ['passCondition']], ['V-11', ['passCondition', 'evidenceRequired']]] as const) {
+    const oldCrit = archived.exitCriteria.find((c: any) => c.id === id);
+    const newCrit = live.exitCriteria.find((c: any) => c.id === id);
+    for (const key of Object.keys(oldCrit)) {
+      if ((allowedKeys as readonly string[]).includes(key)) continue;
+      assert.equal(digestOf(newCrit[key]), digestOf(oldCrit[key]), `${id}.${key} changed unexpectedly`);
+    }
+  }
+  /* PA-W11-VER-01 Rev 4 advanced the live basis. Name the generations so a further move is deliberate. */
   assert.notEqual(digestOf(live.basis), digestOf(archived.basis));
-  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev7\.json$/);
-  assert.equal(live.basis.manifest.revision, 12);
-  /* `entryCriteria` changed in exactly one field: E-02's evidence pointer follows the live manifest
-   * revision. Every other criterion must be byte-identical, so a criterion rewrite cannot hide here. */
+  assert.match(String(live.basis.acceptance.artifact), /v3-acceptance-evidence-rev8\.json$/);
+  assert.equal(live.basis.manifest.revision, 13);
+  /* `entryCriteria` changed strictly in `evidenceRequired` on E-01, E-02 and E-03 (pointing to the live
+   * Rev 8 / Manifest Rev 13 artifacts). Every other field and criterion must be byte-identical. */
   assert.notEqual(digestOf(live.entryCriteria), digestOf(archived.entryCriteria));
   const differingCriteria = live.entryCriteria.filter((criterion: any, index: number) =>
     digestOf(criterion) !== digestOf(archived.entryCriteria[index]));
-  assert.deepEqual(differingCriteria.map((criterion: any) => criterion.id), ['E-02'], 'only E-02 may differ');
-  const e02Archived = archived.entryCriteria.find((criterion: any) => criterion.id === 'E-02');
-  const e02Live = live.entryCriteria.find((criterion: any) => criterion.id === 'E-02');
-  for (const key of Object.keys(e02Archived)) {
-    if (key === 'evidenceRequired') continue;
-    assert.equal(digestOf(e02Live[key]), digestOf(e02Archived[key]), `E-02.${key} changed, not only its evidence pointer`);
+  assert.deepEqual(differingCriteria.map((criterion: any) => criterion.id), ['E-01', 'E-02', 'E-03'], 'only E-01, E-02 and E-03 may differ');
+  for (const [id, pattern] of [
+    ['E-01', /v3-acceptance-evidence-rev8\.json/],
+    ['E-02', /v3-a13-pin-manifest-rev13\.json/],
+    ['E-03', /ratified-score-ladder-rev8\.json/],
+  ] as const) {
+    const oldEntry = archived.entryCriteria.find((criterion: any) => criterion.id === id);
+    const newEntry = live.entryCriteria.find((criterion: any) => criterion.id === id);
+    for (const key of Object.keys(oldEntry)) {
+      if (key === 'evidenceRequired') continue;
+      assert.equal(digestOf(newEntry[key]), digestOf(oldEntry[key]), `${id}.${key} changed, not only its evidence pointer`);
+    }
+    assert.match(String(newEntry.evidenceRequired), pattern);
   }
-  assert.match(String(e02Live.evidenceRequired), /v3-a13-pin-manifest-rev12\.json/);
   /* `observationRules` changed in exactly one sentence: the band-family definition, whose consumer
    * count moved 8 -> 7 (and the total 20 -> 19). Every other rule sentence must be byte-identical. */
   assert.notEqual(digestOf(live.observationRules), digestOf(archived.observationRules));
