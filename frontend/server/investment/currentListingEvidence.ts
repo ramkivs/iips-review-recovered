@@ -360,6 +360,10 @@ export function selectQuoteSecurityId(params: SelectQuoteSecurityIdParams): Quot
   if (params.evidence.state === 'ABSENT') return unchanged('EVIDENCE_ABSENT', stored);
   if (params.evidence.state === 'UNUSABLE') return unchanged('EVIDENCE_UNUSABLE', stored);
 
+  // Bound after the narrowing so the USABLE shape survives inside the closures below
+  // (a property path would revert to the full union inside a callback).
+  const evidence = params.evidence;
+
   const segment = params.exchangeSegment;
   if (segment !== 'NSE_EQ' && segment !== 'BSE_EQ') return unchanged('SEGMENT_UNRESOLVED', stored);
   if (stored === null) return unchanged('STORED_IDENTITY_UNPARSEABLE', stored);
@@ -370,13 +374,13 @@ export function selectQuoteSecurityId(params: SelectQuoteSecurityIdParams): Quot
   const storedSeries = match[2]!;
   const exchange = segment === 'NSE_EQ' ? 'NSE' : 'BSE';
 
-  const forHolding = params.evidence.entries.filter(
+  const forHolding = evidence.entries.filter(
     (entry) => entry.isin === storedIsin && entry.exchange === exchange,
   );
   if (forHolding.length === 0) return unchanged('NO_EVIDENCE_ENTRY', stored);
 
   const inForce = forHolding.filter(
-    (entry) => entry.effectiveFrom <= params.evidence.asOfDate && (entry.effectiveTo === null || params.evidence.asOfDate <= entry.effectiveTo),
+    (entry) => entry.effectiveFrom <= evidence.asOfDate && (entry.effectiveTo === null || evidence.asOfDate <= entry.effectiveTo),
   );
   if (inForce.length === 0) return unchanged('NO_ENTRY_IN_FORCE', stored);
 
