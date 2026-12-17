@@ -1,9 +1,9 @@
 {
   "audit": {
     "agreementPercent": 100,
-    "auditedAt": "2026-12-12",
-    "sampledPercent": 33.3,
-    "sampledRecords": 4
+    "auditedAt": "2026-12-17",
+    "sampledPercent": 42.9,
+    "sampledRecords": 6
   },
   "basis": {
     "gateDigest": "1c4d3be5082479a2866397b03ece7a51dfd81b32545f8dea61f49a168b834322",
@@ -18,24 +18,25 @@
       "managed",
       "owned"
     ],
-    "distinctIssuerPeriods": 12,
+    "distinctIssuerPeriods": 14,
     "estimatedObservations": 0,
     "fiscalYears": [
+      "2021",
       "2024",
       "2025",
       "2026"
     ],
-    "genuineNotApplicable": 2,
-    "gopMarginMissing": 12,
+    "genuineNotApplicable": 3,
+    "gopMarginMissing": 14,
     "missingBandFamilies": [
       "HM-008-gop"
     ],
-    "observations": 12
+    "observations": 14
   },
-  "datasetDigest": "9c8d36105ec72d8c121554b6fd9bde082a1f29e9b9a7861568ebbebfcb2679da",
+  "datasetDigest": "9f219e065e45d2ca20945e473a26c074021fca096948c6d57f2a721db47d69c8",
   "engineId": "sector.hospitality",
-  "frozenAt": "2026-12-12",
-  "frozenBy": "Principal / Program Authority (Ramki) — W11-EV E-06 dataset freeze, under Revision-2 waiver",
+  "frozenAt": "2026-12-17",
+  "frozenBy": "Principal / Program Authority (Ramki) — PA-W11-VER-01 Rev 6 E-06 re-freeze (14 observations: +LTHL FY2020-21 PR #849, +Sinclairs FY2025-26 PR #850)",
   "gateId": "PA-W11-VER-01",
   "observations": [
     {
@@ -171,6 +172,25 @@
       "workItem": "W11-EV-OBSERVATION-IHCL-FY2026"
     },
     {
+      "artifactDigest": "33d9cc01ad4d14164b05628ebf13d753b42ce0778e1d742f9569adbc56a7d2f3",
+      "composite": 46.4,
+      "coverage": "4/8",
+      "extractionCount": 4,
+      "genuineNotApplicable": [],
+      "issuerLei": "335800QFBWIUBBCRJN72",
+      "missingFields": [
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "demandQualityMix",
+        "roic"
+      ],
+      "recordDigest": "700a787923704df93a7e24412f3409f751d52d42e934718f2061ce491761c475",
+      "recordId": "LEMON-TREE-FY2021-OBSERVATION-04",
+      "sourceSha256": "906698bed8020eb87a653def762a14129539db9ba30770966a124fae439ba2d7",
+      "workItem": "W11-EV-OBSERVATION-LEMON-TREE-FY2021"
+    },
+    {
       "artifactDigest": "64ac9ae06e6d7476e1bd974025095144c76d70186964cf3a268992f788af1de5",
       "composite": 66.4,
       "coverage": "7/8",
@@ -255,6 +275,30 @@
       "recordId": "ROYAL-ORCHID-FY2026-OBSERVATION-01",
       "sourceSha256": "56c51b4cc02956c8bcf2c851f7cc27bda3e92ba0f1d13cb6025e06404dfc301a",
       "workItem": "W11-EV-OBSERVATION-ROYAL-ORCHID-FY2026"
+    },
+    {
+      "artifactDigest": "de6c3c95069831aaf6da75336cda35ede208c790df0313857454848dcdcb47a4",
+      "composite": 77.1,
+      "coverage": "2/8",
+      "extractionCount": 2,
+      "genuineNotApplicable": [
+        {
+          "field": "feeMix",
+          "reason": "SECTOR_METHOD_NOT_APPLICABLE"
+        }
+      ],
+      "issuerLei": "",
+      "missingFields": [
+        "occupancy",
+        "revpar",
+        "revparGrowth",
+        "gopMargin",
+        "demandQualityMix"
+      ],
+      "recordDigest": "4608bcb23e20e642dd2720bb2978f4039530caab37c3032635ae91ed617ab2b4",
+      "recordId": "SINCLAIRS-FY2026-OBSERVATION-01",
+      "sourceSha256": "69e703f4fb0154cef48dd2131eee7dbf7bd7831ac19888e4975a8b361ca189c5",
+      "workItem": "W11-EV-OBSERVATION-SINCLAIRS-FY2026"
     }
   ],
   "schema": "HOSP-DATASET-FREEZE-V1"

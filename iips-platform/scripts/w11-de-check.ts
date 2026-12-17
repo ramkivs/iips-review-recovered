@@ -135,7 +135,7 @@ const healthcareObs = state.observations.find((entry: any) => entry.engineId ===
 check(
   'the state of record reports E-06 entered for hospitality and consumer, and healthcare unchanged',
   /ENTERED/.test(state.stateStatus) &&
-    hospitalityObs?.realIssuerObservations === 12 &&
+    hospitalityObs?.realIssuerObservations === 14 &&
     hospitalityObs?.datasetDigest === state.e06Entry?.datasetDigest &&
     consumerObs?.realIssuerObservations === 14 &&
     consumerObs?.datasetDigest === state.consumerE06Entry?.datasetDigest &&
@@ -157,9 +157,9 @@ check('no role is attested yet', state.roles.every((role: any) => role.independe
 /* Twelve frozen hospitality observations and fourteen frozen consumer observations; healthcare still
  * empty. Nothing is claimed that has not been frozen, and nothing frozen is claimed for an unentered engine. */
 check(
-  'the observation set holds twelve hospitality and fourteen consumer records, and nothing else',
+  'the observation set holds fourteen hospitality and fourteen consumer records, and nothing else',
   state.observations.filter((observation: any) => observation.realIssuerObservations > 0).length === 2 &&
-    hospitalityObs?.realIssuerObservations === 12 &&
+    hospitalityObs?.realIssuerObservations === 14 &&
     consumerObs?.realIssuerObservations === 14 &&
     healthcareObs?.realIssuerObservations === 0,
 );
@@ -326,12 +326,12 @@ check('the tracker carries §16.446', /^## 16\.446 /m.test(tracker));
 /* The gate digest is cited by the LIVE entry, not only by the entry that first published the gate.
  * W11-EQ moved the digest and re-pointed this check at §16.474; PA-W11-VER-02 moves it again and points
  * at §16.531. Reading the live section means a reissue that forgets the tracker fails here. */
-const liveEntry = tracker.slice(tracker.indexOf('## 16.538 '));
+const liveEntry = tracker.slice(tracker.indexOf('## 16.540 '));
 check('the live tracker entry names the gate', liveEntry.includes(GATE_ID));
 check('the live tracker entry cites the gate digest', liveEntry.includes(gate.digest));
 check('the live tracker entry records the not-entered outcome', /NOT ENTERED/.test(liveEntry));
 check('the tracker entry records the not-entered outcome', /NOT ENTERED/.test(tracker.slice(tracker.indexOf('## 16.446 '), tracker.lastIndexOf('Next free line:'))));
-check('the tracker next free line advanced past §16.538', /Next free line: §16\.(539|5[4-9]\d|[6-9]\d\d)\d?\./.test(tracker));
+check('the tracker next free line advanced past §16.540', /Next free line: §16\.(54[1-9]|5[5-9]\d|[6-9]\d\d)\d?\./.test(tracker));
 check('the tracker §16.446, §16.530 and §16.531 are preserved', /^## 16\.446 /m.test(tracker) && /^## 16\.530 /m.test(tracker) && /^## 16\.531 /m.test(tracker));
 
 /* ----------------------------------------------------------------------------- */

@@ -58,11 +58,13 @@ import {
   GATE_ARTIFACT,
   REVISION_3_GATE_ARTIFACT,
   REVISION_4_GATE_ARTIFACT,
+  REVISION_5_GATE_ARTIFACT,
   STATE_ARTIFACT,
   TEMPLATE_ARTIFACT,
   archivedRevision1Gate,
   archivedRevision3Gate,
   archivedRevision4Gate,
+  archivedRevision5Gate,
   digestOf,
   stateViolations,
 } from './lib/w11deGate';
@@ -94,11 +96,13 @@ const OBSERVATION_DIRS = [
   'docs/integration/artifacts/w11-ev-observation-eih-fy2025-2026-12-12',
   'docs/integration/artifacts/w11-ev-observation-ihcl-fy2025-2026-12-12',
   'docs/integration/artifacts/w11-ev-observation-ihcl-fy2026-2026-12-12',
+  'docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2021-2026-12-17',
   'docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2023-2026-12-12',
   'docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2024-2026-12-12',
   'docs/integration/artifacts/w11-ev-observation-lemon-tree-fy2025-2026-12-12',
   'docs/integration/artifacts/w11-ev-observation-royal-orchid-fy2024-2026-12-12',
   'docs/integration/artifacts/w11-ev-observation-royal-orchid-fy2025-2026-12-12',
+  'docs/integration/artifacts/w11-ev-observation-sinclairs-fy2026-2026-12-17',
 ] as const;
 
 const IDENTITY_FILES = [
@@ -185,7 +189,7 @@ interface RawObservationArtifact {
   date: string;
   protocol?: string;
   perimeter?: Record<string, unknown>;
-  identity?: { lei?: string; filingCin?: string; gleifRegisteredAs?: string };
+  identity?: { lei?: string | null; cin?: string; filingCin?: string; gleifRegisteredAs?: string };
   document: {
     docId: string;
     archivePath: string;
@@ -201,6 +205,7 @@ interface RawObservationArtifact {
     basis?: string;
   }>;
   missingObservations?: ReadonlyArray<{ field: string; reason: string }>;
+  nilByDisclosureObservations?: ReadonlyArray<{ field: string; reason: string; presence?: string }>;
   notApplicableObservations?: ReadonlyArray<{
     field: string;
     genuine?: boolean;
@@ -321,7 +326,9 @@ function main(): void {
   const state = readJson<Record<string, unknown>>(STATE_ARTIFACT);
   const frozen = readJson<Record<string, unknown>>(`${D}/e06-frozen-dataset.json`);
   const waiver = readJson<Record<string, unknown>>(`${D}/verification-gate-rev2-waiver.json`);
-  const vr = readJson<Record<string, unknown>>(`${D}/verification-record-hospitality-2026-12-17.json`);
+  const vrPath = `${D}/verification-record-hospitality-2026-12-17-v3.json`;
+  const vr = readJson<Record<string, unknown>>(vrPath);
+  const frozenV1 = readJson<Record<string, unknown>>(`${D}/e06-frozen-dataset-v1-9c8d3610.json`);
   const rev1ArchivedMeta = archivedRevision1Gate();
   const rev1ArchivedFull = readJson<Record<string, unknown>>(`${D}/verification-gate-rev1-1c4d3be5.json`);
   const rev1ArchivedOmit = [...((rev1ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
@@ -332,14 +339,24 @@ function main(): void {
   const rev4ArchivedMeta = archivedRevision4Gate();
   const rev4ArchivedFull = readJson<Record<string, unknown>>(REVISION_4_GATE_ARTIFACT);
   const rev4ArchivedOmit = [...((rev4ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
+  const rev5ArchivedMeta = archivedRevision5Gate();
+  const rev5ArchivedFull = readJson<Record<string, unknown>>(REVISION_5_GATE_ARTIFACT);
+  const rev5ArchivedOmit = [...((rev5ArchivedFull.specificationDigestScope as string[]) ?? []), 'digest'];
   const template = readJson<Record<string, unknown>>(TEMPLATE_ARTIFACT);
 
   const gateOmit = [...((gate.specificationDigestScope as string[]) ?? []), 'digest'];
   const canonicalChecks = {
-    verificationGateRev5: {
+    verificationGateRev6: {
       recorded: gate.digest,
       recomputed: canonicalWithoutKeys(gate, gateOmit),
       match: gate.digest === canonicalWithoutKeys(gate, gateOmit),
+    },
+    verificationGateRev5Archived: {
+      recorded: rev5ArchivedMeta.digest,
+      recomputed: canonicalWithoutKeys(rev5ArchivedFull, rev5ArchivedOmit),
+      match:
+        rev5ArchivedMeta.digest === canonicalWithoutKeys(rev5ArchivedFull, rev5ArchivedOmit) &&
+        rev5ArchivedFull.digest === rev5ArchivedMeta.digest,
     },
     verificationGateRev4Archived: {
       recorded: rev4ArchivedMeta.digest,
@@ -376,6 +393,11 @@ function main(): void {
       recorded: frozen.datasetDigest,
       recomputed: canonicalWithoutKeys(frozen, ['datasetDigest']),
       match: frozen.datasetDigest === canonicalWithoutKeys(frozen, ['datasetDigest']),
+    },
+    e06FrozenDatasetV1Archived: {
+      recorded: frozenV1.datasetDigest,
+      recomputed: canonicalWithoutKeys(frozenV1, ['datasetDigest']),
+      match: frozenV1.datasetDigest === canonicalWithoutKeys(frozenV1, ['datasetDigest']),
     },
     verificationRecordTemplate: {
       recorded: template.digest,
@@ -698,6 +720,7 @@ function main(): void {
     const values: Array<{ recordId: string; value: number; score: number }> = [];
     let missingCount = 0;
     let genuineNaCount = 0;
+    let nilCount = 0;
     for (const { artifact } of observations) {
       const ex = artifact.extractions.find((e) => e.field === field);
       if (ex) {
@@ -709,6 +732,7 @@ function main(): void {
       } else {
         const na = artifact.notApplicableObservations?.find((n) => n.field === field && n.genuine === true);
         if (na) genuineNaCount++;
+        else if (artifact.nilByDisclosureObservations?.some((n) => n.field === field)) nilCount++;
         else missingCount++;
       }
     }
@@ -728,6 +752,7 @@ function main(): void {
       populated: values.length,
       missing: missingCount,
       genuineNotApplicable: genuineNaCount,
+      nilByDisclosure: nilCount,
       min,
       max,
       cuts,
@@ -784,7 +809,12 @@ function main(): void {
   );
 
   const v09 = {
-    distinctIssuers: 5,
+    distinctIssuers: new Set(
+      observations.map(({ artifact }) => {
+        const id = artifact.identity?.lei ?? artifact.identity?.cin ?? artifact.seal.sealBlock.recordId.split('-FY')[0];
+        return id;
+      }),
+    ).size,
     observations: observations.length,
     familiesPopulated: familyCoverage.filter((f) => f.populated > 0).length,
     familiesTwoSidedStrict: familyCoverage.filter((f) => f.twoSidedStrict).length,
@@ -829,6 +859,8 @@ function main(): void {
   let realPresent = 0;
   let realMissing = 0;
   let realGenuineNa = 0;
+  let realNilByDisclosure = 0;
+  let realRoicNonPositivePbt = 0;
   const realRoicValues: Array<{ recordId: string; roic: number }> = [];
   for (const { artifact } of observations) {
     for (const family of FAMILY_ORDER) {
@@ -839,8 +871,13 @@ function main(): void {
         if (field === 'roic') realRoicValues.push({ recordId: artifact.seal.sealBlock.recordId, roic: ex.value });
       } else if (artifact.notApplicableObservations?.some((n) => n.field === field && n.genuine === true)) {
         realGenuineNa++;
+      } else if (artifact.nilByDisclosureObservations?.some((n) => n.field === field)) {
+        realNilByDisclosure++;
       } else {
         realMissing++;
+        if (field === 'roic' && artifact.missingObservations?.some((m) => m.field === 'roic' && m.reason === 'NEGATIVE_BASE')) {
+          realRoicNonPositivePbt++;
+        }
       }
     }
   }
@@ -982,17 +1019,129 @@ function main(): void {
     executeMixedLiveError = err instanceof Error ? err.message : String(err);
   }
 
+  /* Real-issuer qualification replays using exact audited figures from PR #849 (LTHL FY2021) & PR #850 (Sinclairs FY2026). */
+  const lthlFy21Fiscal = {
+    fiscalYear: 2021,
+    kind: 'ANNUAL' as const,
+    periodStart: '2020-04-01',
+    periodEnd: '2021-03-31',
+    months: 12,
+  };
+  const lthlFiling = { kind: 'FILING' as const, ref: 'LTHL-AR-FY2021' };
+  const lthlIssuer = issuer({ issuerId: 'IN-LEMON-TREE-HOTELS-LIMITED', legalName: 'Lemon Tree Hotels Limited', sector: 'Hospitality', subSegment: 'managed' });
+  const lthlConsBase = period({
+    issuerId: lthlIssuer.issuerId,
+    fiscal: lthlFy21Fiscal,
+    values: {
+      REVENUE_FROM_OPERATIONS: filed(25_172.04, '2021-03-31'),
+      MANAGEMENT_AND_FRANCHISE_FEE_REVENUE: filed(311.80, '2021-03-31'),
+      PROFIT_BEFORE_TAX: filed(-21_874.42, '2021-03-31'),
+      FINANCE_COSTS: filed(19_045.72, '2021-03-31'),
+      TAX_EXPENSE: filed(-3_220.25, '2021-03-31'),
+      TOTAL_EQUITY: filed(153_496.83, '2021-03-31'),
+      CASH_AND_CASH_EQUIVALENTS: filed(12_745.72, '2021-03-31'),
+      SHORT_TERM_BORROWINGS: filed(5_955.98, '2021-03-31'),
+      CURRENT_MATURITIES_OF_LONG_TERM_DEBT: filed(11_219.48, '2021-03-31'),
+      LONG_TERM_BORROWINGS: filed(151_351.15, '2021-03-31'),
+      LEASE_LIABILITIES: filed(46_795.50, '2021-03-31'),
+    },
+  });
+  const lthlConsRep = qualifyIssuerToEngines({
+    content: dataset({ datasetSchema: V6_DATASET_SCHEMA, issuers: [lthlIssuer], periods: [lthlConsBase] }),
+    issuerId: lthlIssuer.issuerId,
+    asOf: '2021-06-15',
+    engineIds: ['sector.hospitality'],
+    policy: CLOSING,
+  });
+  const lthlSaBase = period({
+    issuerId: lthlIssuer.issuerId,
+    fiscal: lthlFy21Fiscal,
+    values: {
+      REVENUE_FROM_OPERATIONS: filed(7_991.57, '2021-03-31'),
+      MANAGEMENT_AND_FRANCHISE_FEE_REVENUE: filed(2_042.47, '2021-03-31'),
+    },
+  });
+  const lthlSaRep = qualifyIssuerToEngines({
+    content: dataset({
+      datasetSchema: V6_DATASET_SCHEMA,
+      issuers: [lthlIssuer],
+      periods: [{ ...lthlSaBase, period: { ...lthlSaBase.period, statementScope: 'STANDALONE' } }],
+    }),
+    issuerId: lthlIssuer.issuerId,
+    asOf: '2021-06-15',
+    engineIds: ['sector.hospitality'],
+    policy: { requiredStatementScope: 'STANDALONE' },
+  });
+  const sincIssuer = issuer({ issuerId: 'IN-SINCLAIRS-HOTELS-LIMITED', legalName: 'Sinclairs Hotels Limited', sector: 'Hospitality', subSegment: 'owned' });
+  const sincFiling = { kind: 'FILING' as const, ref: 'SINCLAIRS-AR-FY2026' };
+  const sincNilBorrow = (stmt: string) =>
+    nilByDisclosure(sincFiling, {
+      periodEnd: '2026-03-31',
+      statement: stmt,
+      filingRef: sincFiling.ref,
+      nilBinding: { section: 'BS', class: 'BORROWINGS', scope: 'STANDALONE_COMPANY' },
+    });
+  const sincBase = period({
+    issuerId: sincIssuer.issuerId,
+    fiscal: FY26,
+    values: {
+      REVENUE_FROM_OPERATIONS: filed(5_923.91, '2026-03-31'),
+      EBITDA: filed(2_215.39, '2026-03-31'),
+      SHORT_TERM_BORROWINGS: sincNilBorrow('No borrowings (Note 36 p.62; CARO 3(ix)(a) p.30)'),
+      CURRENT_MATURITIES_OF_LONG_TERM_DEBT: sincNilBorrow('No borrowings (Note 19 p.53; Note 36 p.62)'),
+      LONG_TERM_BORROWINGS: sincNilBorrow('No borrowings / term loans (CARO 3(ix)(a)/(c) p.30; Note 36 p.62)'),
+      LEASE_LIABILITIES: filed(3_438.78, '2026-03-31'),
+      CASH_AND_CASH_EQUIVALENTS: filed(57.46, '2026-03-31'),
+      TOTAL_EQUITY: filed(12_116.65, '2026-03-31'),
+    },
+  });
+  const sincRep = qualifyIssuerToEngines({
+    content: dataset({
+      datasetSchema: V6_DATASET_SCHEMA,
+      issuers: [sincIssuer],
+      periods: [{ ...sincBase, period: { ...sincBase.period, statementScope: 'STANDALONE' } }],
+    }),
+    issuerId: sincIssuer.issuerId,
+    asOf: '2026-08-11',
+    engineIds: ['sector.hospitality'],
+    policy: { requiredStatementScope: 'STANDALONE' },
+  });
+  const pickField = (rep: ReturnType<typeof qualifyIssuerToEngines>, f: string) => {
+    const found = rep.engines[0]?.fields.find((x) => x.field === f);
+    return found ? { field: f, outcome: found.outcome, codes: found.codes, value: found.value } : null;
+  };
+  const realIssuerQualificationReplays = {
+    lthlFy2021Consolidated: {
+      source: 'LTHL_Annual_Report_2020_21.pdf (PR #849)',
+      asOf: '2021-06-15',
+      roic: pickField(lthlConsRep, 'roic'),
+      feeMix: pickField(lthlConsRep, 'feeMix'),
+    },
+    lthlFy2021StandaloneNote20: {
+      source: 'LTHL_Annual_Report_2020_21.pdf SA Note 20 p.223 (2,042.47 / 7,991.57)',
+      asOf: '2021-06-15',
+      feeMix: pickField(lthlSaRep, 'feeMix'),
+    },
+    sinclairsFy2026StandaloneSoleEntity: {
+      source: 'Sinclairs_Annual_Report_2025-26.pdf (PR #850; 3 bound NIL_BY_DISCLOSURE borrowings + 3,438.78 Ind AS 116 leases)',
+      asOf: '2026-08-11',
+      debtEbitda: pickField(sincRep, 'debtEbitda'),
+    },
+  };
+  void lthlFiling;
+
   const v10 = {
     realDataCounts: {
       present: realPresent,
       missing: realMissing,
       genuineNotApplicable: realGenuineNa,
-      structuredNilByDisclosureInputs: 0,
+      structuredNilByDisclosureInputs: realNilByDisclosure,
       roicPopulatedCount: realRoicValues.length,
       roicMin: Math.min(...realRoicValues.map((r) => r.roic)),
       roicMax: Math.max(...realRoicValues.map((r) => r.roic)),
-      roicNonPositivePbtCount: 0,
+      roicNonPositivePbtCount: realRoicNonPositivePbt,
     },
+    realIssuerQualificationReplays,
     syntheticRefusals,
     liveQualificationGuardCheck: {
       isCertifiedV3Hospitality: isCertifiedV3Engine('sector.hospitality'),
@@ -1059,11 +1208,46 @@ function main(): void {
   const dqMapping = allFieldMappings().find(
     (m) => m.engineId === 'sector.hospitality' && m.field === 'demandQualityMix',
   );
+  /* Programmatic RD-02 bounded-waiver composite spread for HM-010-fee-mix unexercised > 15% band. */
+  const feeModels: readonly HospitalityInput['businessModel'][] = ['owned', 'leased', 'managed', 'asset-light', 'franchised'];
+  const feeBands = cal31.bandScores['HM-010-fee-mix'] as unknown as Array<Array<string | number>>;
+  const feeBandLow = evalBand(feeBands, 5);
+  const feeBandHigh = evalBand(feeBands, 60);
+  const rd02FeeMixBound = {
+    exercisedRung: feeBandLow,
+    unexercisedRungs: Array.from(new Set(feeBands.map((b) => (b[0] === 'range' ? b[3] : b[2]) as number))).filter((s) => s > feeBandLow).sort((a, b) => a - b),
+    bandSpreadPts: feeBandHigh - feeBandLow,
+    perModelFullCoverage: feeModels.map((model) => {
+      const weight = cal31.businessModels[model].weights.earningsQuality;
+      const low = eng31.score({ ...HOSPITALITY_BASE, businessModel: model, feeMix: 5 }).composite;
+      const high = eng31.score({ ...HOSPITALITY_BASE, businessModel: model, feeMix: 60 }).composite;
+      return {
+        model,
+        earningsQualityWeight: weight,
+        exactCompositeBoundPts: Number((weight * (feeBandHigh - feeBandLow)).toFixed(4)),
+        probeLowComposite: low,
+        probeHighComposite: high,
+        probeDeltaPts: Number((high - low).toFixed(4)),
+      };
+    }),
+    maxFullCoverageBoundPts: Math.max(
+      ...feeModels.map((m) =>
+        Number((cal31.businessModels[m].weights.earningsQuality * (feeBandHigh - feeBandLow)).toFixed(4)),
+      ),
+    ),
+    degenerateSinglePillarBoundPts: feeBandHigh - feeBandLow,
+    realizedCohortImpactPts: observations.every(({ artifact }) => {
+      const ex = artifact.extractions.find((e) => e.field === 'feeMix');
+      return ex === undefined || ex.value < 15;
+    }) ? 0 : null,
+  };
+
   const v11 = {
     gridMaxDeltaOverall: Math.max(...hmR2Grid.map((g) => g.maxDelta)),
     realSweepMaxDeltaOverall: Math.max(...hmR2RealSweep.map((r) => r.maxDelta)),
     grid: hmR2Grid,
     realSweep: hmR2RealSweep,
+    rd02FeeMixBound,
     v1MappingRow: dqMapping
       ? {
           engineId: dqMapping.engineId,

@@ -1305,6 +1305,62 @@ describe('W10 Batch 2 — PA reconciliation (001, 002, 007, 012, 013, 015, 019, 
     assert.deepEqual(fieldOf(v3Smuggled, 'sector.hospitality', 'feeMix').codes, ['FIELD_SOURCE_UNSUPPORTED']);
   });
 
+  test('015 (Hospitality): FEE_MIX_PCT strictly enforces CONSOLIDATED scope and refuses STANDALONE with SCOPE_MISMATCH', () => {
+    // Regression anchored to PA-W11-VER-01 Rev 6 / LTHL FY2020-21 (SA Note 20: 2,042.47 / 7,991.57 = 25.56%
+    // parent-only vs Cons Note 24: 311.80 / 25,172.04 = 1.24% after 84.73% intercompany elimination).
+    const makeScoped = (statementScope: 'CONSOLIDATED' | 'STANDALONE', fee: number, revenue: number) => {
+      const base = period({
+        issuerId: HOSP_ISSUER,
+        fiscal: FY26,
+        values: {
+          REVENUE_FROM_OPERATIONS: filed(revenue, FY26.periodEnd),
+          MANAGEMENT_AND_FRANCHISE_FEE_REVENUE: filed(fee, FY26.periodEnd),
+        },
+      });
+      return dataset({
+        datasetSchema: V4,
+        issuers: [issuer({ issuerId: HOSP_ISSUER, legalName: 'Deccan Hotels (synthetic)', sector: 'Hospitality', subSegment: 'managed' })],
+        periods: [{ ...base, period: { ...base.period, statementScope } }],
+      });
+    };
+
+    const standaloneContent = makeScoped('STANDALONE', 2_042.47, 7_991.57);
+
+    // 1. Default policy rejects a STANDALONE-only period before derivation (no consolidated period).
+    const defaultPolicy = qualifyIssuerToEngines({
+      content: standaloneContent,
+      issuerId: HOSP_ISSUER,
+      asOf: AS_OF,
+      engineIds: ['sector.hospitality'],
+    });
+    assert.equal(defaultPolicy.periodEnd, null);
+    assert.equal(fieldOf(defaultPolicy, 'sector.hospitality', 'feeMix').value, null);
+
+    // 2. Even if policy selects STANDALONE, FEE_MIX_PCT itself refuses with SCOPE_MISMATCH / FIELD_SCOPE_MISMATCH.
+    const standalonePolicy = qualifyIssuerToEngines({
+      content: standaloneContent,
+      issuerId: HOSP_ISSUER,
+      asOf: AS_OF,
+      engineIds: ['sector.hospitality'],
+      policy: { requiredStatementScope: 'STANDALONE' },
+    });
+    const standaloneFee = fieldOf(standalonePolicy, 'sector.hospitality', 'feeMix');
+    assert.equal(standaloneFee.outcome, 'SCOPE_MISMATCH');
+    assert.deepEqual(standaloneFee.codes, ['FIELD_SCOPE_MISMATCH']);
+    assert.equal(standaloneFee.value, null);
+
+    // 3. Audited CONSOLIDATED inputs resolve cleanly to the post-elimination ratio.
+    const consolidated = qualifyIssuerToEngines({
+      content: makeScoped('CONSOLIDATED', 311.80, 25_172.04),
+      issuerId: HOSP_ISSUER,
+      asOf: AS_OF,
+      engineIds: ['sector.hospitality'],
+    });
+    const consFee = fieldOf(consolidated, 'sector.hospitality', 'feeMix');
+    assert.equal(consFee.outcome, 'RESOLVED');
+    assert.equal(consFee.value, Number(((311.80 / 25_172.04) * 100).toFixed(6)));
+  });
+
   test('019 (Energy): upstream resolves EM_LIFTING_COST_USD_BOE; INR legacy ignored; non-upstream NOT_APPLICABLE', () => {
     const upstream = dataset({
       datasetSchema: V4,
