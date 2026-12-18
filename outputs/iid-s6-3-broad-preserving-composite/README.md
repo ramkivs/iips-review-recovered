@@ -19,8 +19,8 @@
 - Product publisher replayed all three source triples from this package into an isolated temporary data root (`/tmp/iid-s6-3-bundle-source-replay`), not H:, at `asOf=2026-12-18`. It returned **PASS** and verified the published bytes through the existing loader.
 - Declared-identifier self-probe: **136/136 resolved**, 0 unresolved, no issuer-key conflicts. This checks identifiers declared by the candidate; it does not read holdings or prove external listing evidence.
 - A separate `VERIFY_ONLY --probe` replay passed at `asOf=2026-12-14` and `asOf=2026-12-18` with the same **67/67/69/0** counts and **136/136** resolutions. The packaged baseline source also replays at `asOf=2026-12-18` with **65/65/66/0** and **131/131** resolutions.
-- The Windows wrapper now accepts explicit expected counts and raw-file SHA-256 pins for a multi-issuer composite, so it does not incorrectly assume one issuer per source directory. Source-contract tests passed **38/38**. The wrapper and Pester suite have **not** been run on Windows in this turn.
-- Full validation: `npm test` **961/961**, `npm run test:iid` **2,521 passed, 1 skipped**, and `npm run typecheck` all pass.
+- The Windows wrapper accepts explicit expected counts and raw-file SHA-256 pins for a multi-issuer composite, and now refuses unknown target entries or a partial current-listing sidecar pair. The wrapper source-contract tests passed **39/39**. Its bundled Pester path-guard suite and a Windows execution have **not** been run in this Linux workspace.
+- Latest validation for this preservation update: `npm run test:iid` **2,557 passed, 0 failed, 1 skipped**; `npm run typecheck` passed. The separate full `npm test` result (**961/961**) is from the earlier workspace validation and was not rerun for this update.
 
 ### Candidate output pins
 
@@ -40,7 +40,7 @@ The earlier 70-listing estimate included the separate Infosys BSE listing; this 
 
 ## Evidence/date boundary
 
-`current-listing-evidence.json` was excluded. Its referenced source excerpt was not supplied; the asserted 2026-12-17 series change is later than this candidate's `asOf=2026-12-14`, so it was not applied to the baseline.
+`current-listing-evidence.json` (SHA-256 `172b07a501be99e493d961eadc0be08f1f2ab115ebba9d41e562c77e238aaa0`) is owner-local and remains outside this identity ZIP. The supplied Windows copy is paired with `current-listing-evidence.enabled`; the wrapper accepts only this complete pair, snapshots its raw hashes, and checks both remain unchanged across the three-file identity publication. A 304-byte owner-copied excerpt was supplied; its SHA-256 (`136323b4ab8c947f14e79671b489df5b10b4450c3dc897f4d413e38d9b8a71d3`) matches the excerpt digest recorded in the evidence JSON. The excerpt disclaims a direct exchange download, and its original retrieval time is unknown; the matching digest establishes byte identity, not independent NSE authenticity. The 2026-12-17 series claims remain excluded from the base identity candidate because they are later than its `asOf=2026-12-14`. This preservation path does not extend the evidence record's `validUntil`.
 
 The supplied process-only report at `2026-12-18T08:17:06Z` reports listener PID 19288 on port 8787, serving tree `C:\tmp\iips-review-recovered`, `IIPS_DATA_DIR=H:\IIPS\runtime\iips-data`, and `networkRequests=0`. It resolves the listener root from process context at that capture; it does **not** verify current H: identity/dataset files. The report timestamp is later than the plan's 2026-12-14 as-of date; it is recorded as supplied, not used as a clock-confirmation gate. The earlier combined HTTP diagnostic must not be rerun.
 

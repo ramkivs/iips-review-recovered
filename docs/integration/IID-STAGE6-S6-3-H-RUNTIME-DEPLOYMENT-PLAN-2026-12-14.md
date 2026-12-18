@@ -7,7 +7,7 @@
 - **Runtime data root reported:** `H:\IIPS\runtime\iips-data`
 - **Separate S4-R3 dataset candidate reported:** `C:\iips-candidates\S4-R3-preflight-7ef0f10`
 - **Identity handoff:** `outputs/iid-s6-3-broad-preserving-composite.zip`
-- **ZIP SHA-256:** `37af40728efe25af0deb156b95eeb3683de308856cbe94c8bbc65b1009330b52` (also in `.zip.sha256` sidecar; archive includes the finalized Windows runbook's dependency-network note, target-directory prechecks, exact 4/4 Pester gate with `-PassThru`, and handoff status)
+- **ZIP SHA-256:** `2309d8a7b847d5b310375e78ec61ed91f2bd7c1ab3d538137164cb770094bce4` (18 entries; also in `.zip.sha256`; archive integrity and byte-for-byte workspace contents verified). The package includes the Stage 2 sidecar-preservation guard and synchronized personal Windows wrapper/runbook.
 - **Windows steps:** `outputs/iid-s6-3-broad-preserving-composite/PERSONAL-WINDOWS-APPLY.md`
 
 > This revision supersedes the earlier plan-only draft, which predated the verified composite and included optional live-API steps. Use the pinned 67/67/69/0 candidate and the Windows runbook below; do not use the older combined HTTP diagnostic. This is a personal local workflow, not a production or application-distribution deployment.
@@ -23,8 +23,8 @@ The broad-preserving identity candidate is built and validated offline. It is th
 - Exact output pins and normalized loader pins are in the candidate manifest and handoff README.
 - The product provisioner replayed the three packaged source sets to an isolated `/tmp` data root and returned PASS; a separate verify-only replay also passed. The isolated target was not H:.
 - The baseline source triple also replayed to an isolated `/tmp` root at `asOf=2026-12-18`: **65/65/66/0**, 131/131 resolved, no issuer-key conflicts.
-- The Windows Stage 2 wrapper now supports explicit expected counts and raw SHA-256 pins, so it can validate this multi-issuer composite. Its source-contract tests passed **38/38**. The updated wrapper/Pester test have not been run on Windows in this turn.
-- Validation: `npm test` **961/961**, `npm run test:iid` **2,521 passed, 1 skipped**, and `npm run typecheck` all pass.
+- The Windows Stage 2 wrapper supports explicit expected counts and raw SHA-256 pins, and now blocks unknown target entries or a partial current-listing sidecar pair. Its source-contract tests passed **39/39**. The bundled Pester suite and Windows execution have not been run in this Linux workspace.
+- Latest preservation-update validation: `npm run test:iid` **2,557 passed, 0 failed, 1 skipped** and `npm run typecheck` passed. Earlier `npm test` result **961/961** was not rerun for this update.
 
 The candidate's empty corporate-action table means no source declared an action; it does not mean actions were independently checked.
 
@@ -36,7 +36,7 @@ An earlier Windows report said H: identity was the **65/65/66/0** baseline and `
 
 The user previously reported an older combined service diagnostic that made HTTP GETs to coverage routes. **Do not rerun that combined diagnostic.** The ZIP includes the process-only diagnostic to use after a restart; it makes no network calls and still verifies process context only. The Windows runbook uses product CLIs to verify only the target identity/dataset files; it does not call coverage or holdings routes and does not read the portfolio database.
 
-The supplied `current-listing-evidence.json` was excluded from the candidate because its referenced source excerpt was not supplied and its claimed 2026-12-17 effective date is later than the candidate's 2026-12-14 `asOf`. It is not applied as an identity change.
+The owner-local `current-listing-evidence.json` remains outside the identity candidate. Its referenced 304-byte owner-copied excerpt was supplied and its SHA-256 matches the digest in the evidence JSON, but the excerpt says it is not a direct exchange download and its original retrieval time is unknown; the match establishes byte identity, not independent NSE authenticity. The evidence claims effective 2026-12-17, after the candidate's `asOf=2026-12-14`, so they remain excluded from the candidate. The Windows wrapper and runbook preserve the complete marker/JSON pair byte-for-byte when present, without validating the claim or extending `validUntil`.
 
 ## Next steps on the Windows laptop
 

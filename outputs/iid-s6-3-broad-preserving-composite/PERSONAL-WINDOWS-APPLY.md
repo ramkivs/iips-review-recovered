@@ -99,6 +99,7 @@ $datasetCandidateDir = Join-Path $datasetCandidate 'investment\dataset'
 $tsx = Join-Path $repo 'iips-platform\node_modules\tsx\dist\cli.mjs'
 Set-Location (Join-Path $repo 'iips-platform')
 node $tsx --no-cache src/investment/cli/verify-installed-dataset.ts `
+  --data-dir $datasetCandidate `
   --dataset-dir $datasetCandidateDir `
   --expect-version 'sha256:bdfb2527389d1e9701dd87125f053ee6197e286fa7602bc6a558e4c7fee0504b' `
   --expect-class OPERATOR_SUPPLIED --expect-issuers 3 `
@@ -174,11 +175,34 @@ if ($presentMarkers.Count -gt 0) { throw ('Unresolved publication marker(s): ' +
 
 $identityDir = Join-Path $runtime 'investment\identity'
 $expectedIdentityFiles = @('eligible-roster.json', 'listing-map.json', 'corporate-actions.json')
+$preservedIdentityFiles = @('current-listing-evidence.enabled', 'current-listing-evidence.json')
+$identitySupportHashes = @{}
 if (Test-Path -LiteralPath $identityDir) {
-  $identityEntries = @(Get-ChildItem -LiteralPath $identityDir -Force | ForEach-Object { $_.Name })
-  $unexpectedIdentityEntries = @($identityEntries | Where-Object { $expectedIdentityFiles -notcontains $_ })
-  if ($unexpectedIdentityEntries.Count -gt 0) {
-    throw ('Unexpected entries in the identity target; inspect and back up before proceeding: ' + ($unexpectedIdentityEntries -join ', '))
+  $identityEntryItems = @(Get-ChildItem -LiteralPath $identityDir -Force)
+  $identityEntryNames = @($identityEntryItems | ForEach-Object { $_.Name })
+  $allowedIdentityEntries = @($expectedIdentityFiles + $preservedIdentityFiles)
+  $unexpectedIdentityEntries = @($identityEntryItems | Where-Object { $allowedIdentityEntries -notcontains $_.Name })
+  $identityDirectories = @($identityEntryItems | Where-Object { $_.PSIsContainer })
+  $unsafeIdentityEntries = @($unexpectedIdentityEntries) + @($identityDirectories)
+  $unsafeIdentityNames = @($unsafeIdentityEntries | ForEach-Object { $_.Name })
+  if ($unsafeIdentityEntries.Count -gt 0) {
+    throw ('Unexpected identity entries/directories; inspect and back up before proceeding: ' + ($unsafeIdentityNames -join ', '))
+  }
+  $presentSupportFiles = @($identityEntryNames | Where-Object { $preservedIdentityFiles -contains $_ })
+  if ($presentSupportFiles.Count -ne 0 -and $presentSupportFiles.Count -ne 2) {
+    throw 'current-listing-evidence.enabled and current-listing-evidence.json must be present together; stop and preserve the target.'
+  }
+  foreach ($name in $preservedIdentityFiles) {
+    if ($presentSupportFiles -contains $name) {
+      $livePath = Join-Path $identityDir $name
+      $backupPath = Join-Path (Join-Path $backupRoot 'identity') $name
+      if (-not (Test-Path -LiteralPath $livePath -PathType Leaf)) { throw ('Support entry is not a regular file: ' + $livePath) }
+      if (-not (Test-Path -LiteralPath $backupPath -PathType Leaf)) { throw ('Support file is missing from the verified backup: ' + $backupPath) }
+      $liveHash = (Get-FileHash -LiteralPath $livePath -Algorithm SHA256).Hash.ToLowerInvariant()
+      $backupHash = (Get-FileHash -LiteralPath $backupPath -Algorithm SHA256).Hash.ToLowerInvariant()
+      if ($liveHash -ne $backupHash) { throw ('Support file differs from its backup: ' + $name) }
+      $identitySupportHashes[$name] = $liveHash
+    }
   }
 }
 $datasetEntriesAllowed = @(Get-ChildItem -LiteralPath $datasetCandidateDir -Force | ForEach-Object { $_.Name })
@@ -250,7 +274,15 @@ Verify the exact identity pins again; this reads no source directories:
 if ($global:IIDStage2Identity.Result -ne 'VERIFY-PASS' -or $global:IIDStage2Identity.Failed -ne 0) {
   throw 'Installed H: identity verification failed; keep the app stopped.'
 }
+foreach ($name in $identitySupportHashes.Keys) {
+  $path = Join-Path $identityDir $name
+  if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { throw ('Preserved support file is missing after identity publication: ' + $name) }
+  $afterHash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+  if ($afterHash -ne $identitySupportHashes[$name]) { throw ('Preserved support file changed during identity publication: ' + $name) }
+}
 ```
+
+The optional `current-listing-evidence.enabled` and `current-listing-evidence.json` pair is owner-local and is not in the candidate ZIP. The wrapper and product writer preserve the pair byte-for-byte when both files are already present; the runbook compares each live hash with the backup before writing and with its pre-write hash after verification. This is a preservation check only: it does not independently authenticate the owner-copied NSE excerpt or extend the evidence file's `validUntil`.
 
 Expected loader-normalized identity versions are roster `sha256:3797ca202e670d53f58a81cebe836c93f63fdef7b368b173b3eead1e46635ee0`, listing map `sha256:76e58e5b5540ef1cf635656c8ff37ab2cbaf36d55eb7a3f2fca237ca650738daa`, and corporate actions `sha256:0b1d3cbfe52c62afbfabffe2a8ed66dd4a0812ca712f05e1ed9a58caa4b75819`. The identity self-probe should report 136/136 resolved, no unresolved identifiers, and no issuer-key conflicts. Do not use `-NoProbe`.
 
