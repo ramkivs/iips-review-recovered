@@ -34,7 +34,8 @@ Use the current checkout's `iips-platform` CLI and dependencies. If `iips-platfo
 Run the bundled path-guard Pester test and require **4 passed, 0 failed**:
 
 ```powershell
-$pester = Invoke-Pester -Path $stage2Tests -Output Detailed
+# -PassThru returns the result object whose counts this gate inspects.
+$pester = Invoke-Pester -Path $stage2Tests -Output Detailed -PassThru
 if ($pester.TotalCount -ne 4 -or $pester.PassedCount -ne 4 -or $pester.FailedCount -ne 0) {
   throw ("Expected 4 passed and 0 failed; observed total=$($pester.TotalCount), passed=$($pester.PassedCount), failed=$($pester.FailedCount).")
 }
