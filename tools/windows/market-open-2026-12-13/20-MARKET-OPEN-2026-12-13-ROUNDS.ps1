@@ -57,6 +57,8 @@
 param(
   [ValidateNotNullOrEmpty()][string]$IrrRoot = 'C:\tmp\iips-review-recovered',
   [ValidateNotNullOrEmpty()][string]$EvidenceRoot = 'G:\IIPS-Evidence',
+  # Explicit data domain for the current-listing evidence; inherited by each W20 round.
+  [string]$DataRoot = '',
   [string]$PortfolioId = '',
   # Bounded by the CEILING, not by an arbitrary constant. The earlier (1,5) was a number I
   # picked when a run was expected to be 3 rounds; it refused a legitimate 8-round run with a
@@ -142,6 +144,17 @@ Write-Host '====================================================================
 
 # `$frontend` must exist before Gate -1 probes the resolver, which runs in the frontend tree.
 $frontend = Join-Path $IrrRoot 'frontend'
+
+# This runner is a separate process from the app. Require an explicit data domain rather
+# than falling back to the frontend cwd and silently ignoring the listing control.
+if (-not [string]::IsNullOrWhiteSpace($DataRoot)) {
+  $env:IIPS_DATA_DIR = $DataRoot
+}
+if ([string]::IsNullOrWhiteSpace($env:IIPS_DATA_DIR)) {
+  Write-Host '[FAIL] Supply -DataRoot or set IIPS_DATA_DIR for current-listing evidence. No market data requested.'
+  exit 1
+}
+
 
 # ---------------------------------------------------------------------------------------------
 # Gate -1: the transport credential, WITHOUT EVER PRINTING IT.

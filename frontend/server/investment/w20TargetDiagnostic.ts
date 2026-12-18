@@ -25,6 +25,8 @@ const ERROR_CODES: ReadonlySet<string> = new Set([
   'MALFORMED_INSTRUMENT_MAPPING', 'CONFLICTING_INSTRUMENT_MAPPING', 'NOT_FOUND',
   'INVALID_REQUEST', 'MISSING_REQUIRED_FIELD', 'MALFORMED_REQUEST', 'IDENTITY_UNMAPPED',
   'IDENTITY_UNRESOLVED', 'UNAVAILABLE', 'UNRECOGNISED_OUTCOME',
+  'EVIDENCE_UNUSABLE', 'EVIDENCE_STALE', 'EVIDENCE_AMBIGUOUS', 'EVIDENCE_NOT_IN_FORCE',
+  'EVIDENCE_EXPIRED', 'EVIDENCE_CHANGED', 'EVIDENCE_RECORD_MISSING', 'EVIDENCE_RECORD_CONFLICT',
 ]);
 const safeCode = (value: unknown, allowed: ReadonlySet<string>): string | null =>
   typeof value === 'string' && allowed.has(value) ? value : null;
@@ -34,6 +36,7 @@ export function buildW20TargetDiagnostic(input: {
   round: number | null;
   reportSha256: string;
   positions: readonly PositionValuationInput[];
+  requestPositions?: readonly PositionValuationInput[];
   report: PositionValuationReport;
   diagnostics: ValuationReaderDiagnostics;
 }) {
@@ -55,15 +58,20 @@ export function buildW20TargetDiagnostic(input: {
     ],
     targets: TARGETS.map((target) => {
       const holdings = input.positions.filter((p) => p.companyId === target.companyId && p.securityId === target.securityId && p.exchangeSegment === target.exchangeSegment);
-      const calls = input.diagnostics.calls.filter((c) => c.companyId === target.companyId && c.securityId === target.securityId && c.exchangeSegment === target.exchangeSegment);
-      const rows = input.report.positions.filter((r) => holdings.some((h) => h.rowId === r.rowId) && r.securityId === target.securityId);
-      const valid = holdings.length === 1 && rows.length === 1 && calls.length <= 1;
+      const requested = (input.requestPositions ?? input.positions).filter((p) =>
+        holdings.length === 1 && p.rowId === holdings[0]!.rowId &&
+        p.companyId === target.companyId && p.exchangeSegment === target.exchangeSegment);
+      const requestId = requested.length === 1 ? requested[0]!.securityId : null;
+      const calls = input.diagnostics.calls.filter((c) => c.companyId === target.companyId && c.securityId === requestId && c.exchangeSegment === target.exchangeSegment);
+      const rows = input.report.positions.filter((r) => holdings.some((h) => h.rowId === r.rowId) && r.securityId === requestId);
+      const valid = holdings.length === 1 && requested.length === 1 && rows.length === 1 && calls.length <= 1;
       const row = valid ? rows[0] : undefined;
       const call = valid ? calls[0] : undefined;
       return {
         ...target,
         match: valid ? 'EXACT' : holdings.length === 0 ? 'NOT_FOUND' : 'AMBIGUOUS_OR_REPORT_MISMATCH',
         rowId: valid && /^g[0-9]+:[0-9]+$/.test(holdings[0]!.rowId) ? holdings[0]!.rowId : null,
+        requestSecurityId: valid ? requestId : null,
         localDispatch: call ? (call.notAttempted ? 'NOT_ATTEMPTED' : call.dispatched ? 'DISPATCHED' : 'NOT_DISPATCHED') : 'NO_CALL_RECORDED',
         quoteOutcome: call ? safeCode(call.quoteOutcome, QUOTE_OUTCOMES) : null,
         boundaryFailureCode: call ? safeCode(call.failureCode, ERROR_CODES) : null,

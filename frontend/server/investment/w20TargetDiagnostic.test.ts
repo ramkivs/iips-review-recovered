@@ -52,3 +52,11 @@ describe('W20 sanitized target diagnostic', () => {
   });
 
 });
+
+it('matches a changed request series through the preserved stored row identity', () => {
+  const request = { ...a, securityId: a.securityId.replace(':EQ', ':BE') };
+  const result = buildW20TargetDiagnostic({ readId: 'w20-test', round: 1, reportSha256: 'a'.repeat(64), positions: [a], requestPositions: [request],
+    report: { capture: { revision: 5, capturedAt: '2026-12-03T10:53:25Z' }, positions: [row(request as typeof a)] } as unknown as PositionValuationReport,
+    diagnostics: { calls: [call(request as typeof a)], quoteDispatches: 1, rateLimited: false } as unknown as ValuationReaderDiagnostics });
+  expect(result.targets[0]).toMatchObject({ match: 'EXACT', requestSecurityId: request.securityId, localDispatch: 'DISPATCHED' });
+});
