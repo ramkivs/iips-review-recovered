@@ -7,7 +7,7 @@
 - **Runtime data root reported:** `H:\IIPS\runtime\iips-data`
 - **Separate S4-R3 dataset candidate reported:** `C:\iips-candidates\S4-R3-preflight-7ef0f10`
 - **Identity handoff:** `outputs/iid-s6-3-broad-preserving-composite.zip`
-- **ZIP SHA-256:** `3285b3d0d5020743b23e822553700ed2a5a875b6345191865dd1482c12d41508` (also in `.zip.sha256` sidecar; archive includes the finalized Windows runbook's dependency-network note, target-directory prechecks, exact 4/4 Pester gate, and handoff status)
+- **ZIP SHA-256:** `37af40728efe25af0deb156b95eeb3683de308856cbe94c8bbc65b1009330b52` (also in `.zip.sha256` sidecar; archive includes the finalized Windows runbook's dependency-network note, target-directory prechecks, exact 4/4 Pester gate with `-PassThru`, and handoff status)
 - **Windows steps:** `outputs/iid-s6-3-broad-preserving-composite/PERSONAL-WINDOWS-APPLY.md`
 
 > This revision supersedes the earlier plan-only draft, which predated the verified composite and included optional live-API steps. Use the pinned 67/67/69/0 candidate and the Windows runbook below; do not use the older combined HTTP diagnostic. This is a personal local workflow, not a production or application-distribution deployment.
