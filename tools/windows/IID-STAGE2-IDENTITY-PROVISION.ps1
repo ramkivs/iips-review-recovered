@@ -237,6 +237,23 @@ try {
     return $text
   }
 
+  # Compare a target to a domain by whole lexical path segments. GetFullPath normalises relative paths and `.`/`..`
+  # without statting or opening the path; separator and case normalisation make this work on Windows PowerShell 5.1.
+  # A substring check is unsafe here: H:\IIPS\runtime\iips-data is a valid data root, not the sibling
+  # <DataRoot>\iips portfolio-store domain.
+  function Test-PathWithinLexicalBoundary {
+    param([Parameter(Mandatory = $true)][string]$Path, [Parameter(Mandatory = $true)][string]$Boundary)
+    $pathFull = [System.IO.Path]::GetFullPath($Path)
+    $boundaryFull = [System.IO.Path]::GetFullPath($Boundary)
+    $pathNormalised = $pathFull.Replace('\', '/').TrimEnd([char[]]@('/')).ToLowerInvariant()
+    $boundaryNormalised = $boundaryFull.Replace('\', '/').TrimEnd([char[]]@('/')).ToLowerInvariant()
+    if ($pathNormalised -eq '') { $pathNormalised = '/' }
+    if ($boundaryNormalised -eq '') { $boundaryNormalised = '/' }
+    if ($pathNormalised -eq $boundaryNormalised) { return $true }
+    $boundaryPrefix = $boundaryNormalised.TrimEnd([char[]]@('/')) + '/'
+    return $pathNormalised.StartsWith($boundaryPrefix, [System.StringComparison]::OrdinalIgnoreCase)
+  }
+
   Write-Host ''
   Write-Host '=============================================================================='
   Write-Host ' IID Stage 2 - identity coverage readiness: provision the governed identity set'
@@ -313,11 +330,14 @@ try {
   Add-Check -Id 'dataset-not-targeted' -Ok ($targetNormalised -ne $datasetNormalised) `
     -Detail ('the investment dataset at ' + (Join-Path $script:InvestmentDir 'dataset') + ' is a different domain and is never written by this script')
 
-  # The portfolio store is a different domain again. Stated as a guard, not as a probe: this script does not stat,
-  # open, hash or read it.
-  $script:PortfolioRelative = Join-Path $DataRoot (Join-Path 'iips' 'user-portfolio.sqlite')
-  Add-Check -Id 'portfolio-store-not-targeted' -Ok (-not $targetNormalised.Contains('/iips/')) `
-    -Detail ('the target is ' + $script:TargetDir + '; the portfolio store domain (' + $script:PortfolioRelative + ') is never opened, read, hashed or written')
+  # The portfolio store is a different domain again. Stated as a lexical guard, not as a probe: this script does
+  # not stat, open, hash or read the store. Compare the target against the exact sibling domain, not any `iips`
+  # path segment: legitimate roots such as H:\IIPS\runtime\iips-data contain that name in an ancestor.
+  $portfolioDomain = Join-Path $DataRoot 'iips'
+  $script:PortfolioRelative = Join-Path $portfolioDomain 'user-portfolio.sqlite'
+  $targetInsidePortfolioDomain = Test-PathWithinLexicalBoundary -Path $script:TargetDir -Boundary $portfolioDomain
+  Add-Check -Id 'portfolio-store-not-targeted' -Ok (-not $targetInsidePortfolioDomain) `
+    -Detail ('the target is ' + $script:TargetDir + '; the protected portfolio-store domain (' + $portfolioDomain + ', containing ' + $script:PortfolioRelative + ') is never opened, read, hashed or written')
 
   # --------------------------------------------------------------------------------------------
   # 3. The source sets. Read-only: existence, completeness, and Layer 1's own digest of every byte.

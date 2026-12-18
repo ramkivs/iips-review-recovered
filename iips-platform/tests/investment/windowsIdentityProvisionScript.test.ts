@@ -19,6 +19,9 @@
  *      portfolio store, and must not mutate the filesystem itself — publication belongs to the product's writer.
  *   5. Fabrication: the script must not contain a single hardcoded identity record. Every issuer, security and
  *      listing it provisions comes from an operator-supplied directory read at run time.
+ *   6. Path-boundary false positive: a substring test for `/iips/` rejects the legitimate H: data root because
+ *      `IIPS` is an ancestor name. The portfolio store guard must compare normalized whole path segments against
+ *      the exact sibling `<DataRoot>/iips` domain and must remain lexical (no store stat/read).
  */
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
@@ -302,6 +305,26 @@ describe('IID Stage 2 script — it fabricates nothing and defaults to read-only
     assert.equal(CODE.includes(".EndsWith('/investment/identity')"), true);
     assert.equal(CODE.includes("Add-Check -Id 'dataset-not-targeted'"), true);
     assert.equal(CODE.includes("Add-Check -Id 'portfolio-store-not-targeted'"), true);
+  });
+
+  test('the portfolio-store guard uses a normalized path boundary, not an /iips/ substring', () => {
+    assert.equal(CODE_NO_COMMENTS.includes('function Test-PathWithinLexicalBoundary'), true);
+    assert.equal(CODE_NO_COMMENTS.includes('[System.IO.Path]::GetFullPath($Path)'), true);
+    assert.equal(CODE_NO_COMMENTS.includes('[System.IO.Path]::GetFullPath($Boundary)'), true);
+    assert.equal(CODE_NO_COMMENTS.includes("$portfolioDomain = Join-Path $DataRoot 'iips'"), true);
+    assert.equal(CODE_NO_COMMENTS.includes("$script:PortfolioRelative = Join-Path $portfolioDomain 'user-portfolio.sqlite'"), true);
+    assert.equal(CODE_NO_COMMENTS.includes("$pathFull.Replace('\\', '/')"), true);
+    assert.equal(CODE_NO_COMMENTS.includes("$boundaryFull.Replace('\\', '/')"), true);
+    assert.equal(CODE_NO_COMMENTS.includes('StartsWith($boundaryPrefix, [System.StringComparison]::OrdinalIgnoreCase)'), true);
+    assert.equal(CODE_NO_COMMENTS.includes('$targetInsidePortfolioDomain = Test-PathWithinLexicalBoundary -Path $script:TargetDir -Boundary $portfolioDomain'), true);
+    assert.equal(CODE_NO_COMMENTS.includes("Add-Check -Id 'portfolio-store-not-targeted' -Ok (-not $targetInsidePortfolioDomain)"), true);
+    assert.equal(CODE_NO_COMMENTS.includes(".Contains('/iips/')"), false, 'an IIPS ancestor in DataRoot must not block the governed identity target');
+    const helperStart = CODE_NO_COMMENTS.indexOf('function Test-PathWithinLexicalBoundary');
+    const helperEnd = CODE_NO_COMMENTS.indexOf('\n  }', helperStart);
+    assert.ok(helperStart >= 0 && helperEnd > helperStart, 'the lexical helper has a bounded function body');
+    const helper = CODE_NO_COMMENTS.slice(helperStart, helperEnd);
+    assert.equal(/\b(Test-Path|Resolve-Path|Get-Item|Get-ChildItem|Get-FileHash|Get-Content)\b/.test(helper), false,
+      'the boundary check must remain lexical and must not stat or read the protected store');
   });
 
   test('the provisioner it invokes is the committed Stage 2 CLI, not a reimplementation', () => {
