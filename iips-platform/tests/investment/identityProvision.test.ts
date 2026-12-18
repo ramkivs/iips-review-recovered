@@ -327,6 +327,25 @@ describe('IID Stage 2 — execution publishes and protects', () => {
     assert.deepEqual(report.plan!.files.map((file) => file.action), ['UNCHANGED', 'UNCHANGED', 'UNCHANGED']);
   });
 
+  test('replacement preserves the owner-local current-listing evidence pair byte-for-byte', () => {
+    assert.equal(executeAdmitted(), 0);
+    const sidecars = {
+      'current-listing-evidence.enabled': JSON.stringify({ schema: 'iips.investment.current-listing-evidence-marker/v1' }) + '\n',
+      'current-listing-evidence.json': JSON.stringify({ schema: 'iips.investment.current-listing-evidence/v1', entries: [] }) + '\n',
+    };
+    for (const [name, bytes] of Object.entries(sidecars)) writeFileSync(join(target, name), bytes, 'utf8');
+    const beforeHashes = Object.fromEntries(Object.keys(sidecars).map((name) => [name, sha256Of(sidecars[name as keyof typeof sidecars])]));
+
+    // EXECUTE swaps only the three governed identity files; these exact owner-local sidecar bytes must remain.
+    assert.equal(executeAdmitted(), 0);
+    for (const [name, bytes] of Object.entries(sidecars)) {
+      const after = readFileSync(join(target, name), 'utf8');
+      assert.equal(after, bytes, `${name} must remain byte-identical`);
+      assert.equal(sha256Of(after), beforeHashes[name], `${name} digest must remain unchanged`);
+    }
+    assert.deepEqual(readdirSync(target).sort(), [...FILE_NAMES, ...Object.keys(sidecars)].sort());
+  });
+
   test('an idempotent EXECUTE re-publishes identical bytes through the real path, and says so truthfully', () => {
     // MEASURED, NOT ASSUMED. An all-UNCHANGED plan does NOT short-circuit: EXECUTE stages three fresh files and
     // renames them over the published ones, so the inodes are replaced even though the bytes are identical.

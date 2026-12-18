@@ -370,6 +370,26 @@ describe('IID Stage 2 script — it fabricates nothing and defaults to read-only
       'post-publication and verify-only enforce the expected loaded record counts');
   });
 
+  test('the owner-local current-listing evidence pair is allowed only as a pair and must survive unchanged', () => {
+    assert.equal(
+      CODE.includes("$script:PreservedIdentityFileNames = @('current-listing-evidence.enabled', 'current-listing-evidence.json')"),
+      true,
+      'only the known marker/evidence pair may accompany the three governed identity files',
+    );
+    assert.equal(CODE.includes('$supportPairOk = ($presentSupportEntries.Count -eq 0) -or (($presentSupportEntries.Count -eq 2) -and ($missingSupportNames.Count -eq 0))'), true,
+      'the pair is accepted only when absent entirely or present in full');
+    assert.equal(CODE.includes('$supportEntriesAreFiles = @($presentSupportEntries | Where-Object { $_.PSIsContainer }).Count -eq 0'), true,
+      'directories cannot masquerade as either preserved sidecar');
+    assert.equal(CODE.includes("Add-Check -Id 'target-entries-and-publication-markers'"), true,
+      'unknown target entries and interrupted-publication markers fail before the product CLI runs');
+    assert.equal(CODE.includes('Layer1ExistingSupportDigests'), true,
+      'Layer 1 snapshots the sidecar hashes before publication');
+    assert.equal(CODE.includes("Add-Check -Id 'target-preserves-approved-sidecars'"), true,
+      'the post-publication check requires the same sidecar names and bytes');
+    assert.equal(CODE.includes('$observedSha -eq $support.Sha'), true,
+      'the post-publication comparison is byte-digest based');
+  });
+
   test('non-execution is reported as a failure, never as a pass', () => {
     assert.equal(CODE.includes("Add-Check -Id 'resolution-probed' -Ok $false"), true,
       '-NoProbe must fail its check rather than be silently skipped');
@@ -492,7 +512,7 @@ const CENSUS: readonly CensusRow[] = [
   { id: 'existing-published-set', emit: { PREFLIGHT: 1, EXECUTE: 1, VERIFY_ONLY: 1 }, klass: { PREFLIGHT: 'info', EXECUTE: 'info', VERIFY_ONLY: 'info' }, witness: "-Id 'existing-published-set'" , stage: 'pre' },
   // Nothing published before run 1/2/3; three files published before run 4.
   { id: 'existing-file', emit: { PREFLIGHT: 0, EXECUTE: 0, VERIFY_ONLY: 3 }, klass: { PREFLIGHT: 'info', EXECUTE: 'info', VERIFY_ONLY: 'info' }, witness: "Add-Check -Id ('existing ' + $existing.Name)" , stage: 'pre' },
-  { id: 'no-preexisting-publication-markers', emit: { PREFLIGHT: 1, EXECUTE: 1, VERIFY_ONLY: 1 }, klass: { PREFLIGHT: 'check', EXECUTE: 'check', VERIFY_ONLY: 'check' }, witness: "-Id 'no-preexisting-publication-markers'" , stage: 'pre' },
+  { id: 'target-entries-and-publication-markers', emit: { PREFLIGHT: 1, EXECUTE: 1, VERIFY_ONLY: 1 }, klass: { PREFLIGHT: 'check', EXECUTE: 'check', VERIFY_ONLY: 'check' }, witness: "-Id 'target-entries-and-publication-markers'" , stage: 'pre' },
   { id: 'preflight', emit: { PREFLIGHT: 1, EXECUTE: 1, VERIFY_ONLY: 1 }, klass: { PREFLIGHT: 'check', EXECUTE: 'check', VERIFY_ONLY: 'check' }, witness: "Add-Check -Id 'preflight'" , stage: 'pre' },
   // EXECUTE only, and only when the typed phrase matched.
   { id: 'confirmation', emit: { PREFLIGHT: 0, EXECUTE: 1, VERIFY_ONLY: 0 }, klass: { PREFLIGHT: 'info', EXECUTE: 'info', VERIFY_ONLY: 'info' }, witness: "-Id 'confirmation'" , stage: 'post' },
@@ -534,7 +554,7 @@ const CENSUS: readonly CensusRow[] = [
   // Eight probe items: 3 roster securities + 5 listing entries. Zero in PREFLIGHT — no published set to probe.
   { id: 'probe-item', emit: { PREFLIGHT: 0, EXECUTE: 8, VERIFY_ONLY: 8 }, klass: { PREFLIGHT: 'info', EXECUTE: 'info', VERIFY_ONLY: 'info' }, witness: 'foreach ($line in $probeItems)' , stage: 'post' },
   { id: 'no-publication-markers-after', emit: { PREFLIGHT: 0, EXECUTE: 1, VERIFY_ONLY: 0 }, klass: { PREFLIGHT: 'check', EXECUTE: 'check', VERIFY_ONLY: 'check' }, witness: "-Id 'no-publication-markers-after'" , stage: 'post' },
-  { id: 'target-holds-exactly-three-files', emit: { PREFLIGHT: 0, EXECUTE: 1, VERIFY_ONLY: 0 }, klass: { PREFLIGHT: 'check', EXECUTE: 'check', VERIFY_ONLY: 'check' }, witness: "-Id 'target-holds-exactly-three-files'" , stage: 'post' },
+  { id: 'target-preserves-approved-sidecars', emit: { PREFLIGHT: 0, EXECUTE: 1, VERIFY_ONLY: 0 }, klass: { PREFLIGHT: 'check', EXECUTE: 'check', VERIFY_ONLY: 'check' }, witness: "-Id 'target-preserves-approved-sidecars'" , stage: 'post' },
   { id: 'attestation-matches-outcome', emit: { PREFLIGHT: 1, EXECUTE: 1, VERIFY_ONLY: 1 }, klass: { PREFLIGHT: 'check', EXECUTE: 'check', VERIFY_ONLY: 'check' }, witness: "-Id 'attestation-matches-outcome'" , stage: 'post' },
 ];
 

@@ -142,11 +142,19 @@
   },
   "excludedSupplementaryEvidence": {
     "file": "current-listing-evidence.json",
-    "sha256": "172b07a501be99e493d961e5adc0be08f1f2ab115ebba9d41e562c77e238aaa0",
+    "sha256": "172b07a501be99e493d961eadc0be08f1f2ab115ebba9d41e562c77e238aaa0",
     "status": "EXCLUDED_LATER_THAN_CANDIDATE_ASOF_UNVERIFIED",
-    "retrievedAt": "2026-12-17T14:48:20.306Z",
     "claimsEffectiveFrom": "2026-12-17",
-    "referencedSourceExcerptSupplied": false
+    "referencedSourceExcerptSupplied": true,
+    "evidenceRecordRetrievedAt": "2026-12-17T14:48:20.306Z",
+    "referencedSourceExcerpt": {
+      "bytes": 304,
+      "sha256": "136323b4ab8c947f14e79671b489df5b10b4450c3dc897f4d413e38d9b8a71d3",
+      "provenance": "OWNER_COPIED_NOT_DIRECT_EXCHANGE_DOWNLOAD",
+      "originalRetrievedAt": "UNKNOWN",
+      "digestMatchesEvidenceRecord": true,
+      "independentlyAuthenticated": false
+    }
   },
   "candidatePreparationBoundary": {
     "hWritePerformed": false,
@@ -232,7 +240,7 @@
     "containsS4R3DatasetCandidate": false,
     "notCommittedOrPushed": false,
     "toolSha256": {
-      "IID-STAGE2-IDENTITY-PROVISION.ps1": "0af22d407097172d2a9fc84cd5936b3d042708e26d7925752d9d9b675c6ad598",
+      "IID-STAGE2-IDENTITY-PROVISION.ps1": "7dfe02dca043b826d2bb09d8fb972c5f713271580e53b3b68ece4c0a0c8ff916",
       "IID-STAGE2-IDENTITY-PROVISION.Tests.ps1": "38c0f3b95fbb402d0b4d9e77bfa64fcc8f192557febfaa8357acb2aafdfa253e",
       "IID-SERVICE-ROOT-DIAGNOSE.ps1": "f5094c96bdfde228d8ecc6ce2b56453a389688d3fc33af7d8f51fda0b5897cfd"
     }
@@ -263,15 +271,16 @@
       "skipped": 0
     },
     "npmTestIid": {
-      "passed": 2521,
+      "passed": 2557,
       "failed": 0,
       "skipped": 1
     },
     "typecheck": "PASS",
     "stage2WrapperSourceContract": {
-      "passed": 38,
+      "passed": 39,
       "failed": 0
     },
-    "windowsPesterForBundledWrapper": "NOT_RUN_IN_THIS_WORKSPACE"
+    "windowsPesterForBundledWrapper": "NOT_RUN_IN_LINUX_WORKSPACE",
+    "npmTestNote": "Earlier 961/961 full-suite result; not rerun for this preservation update."
   }
 }

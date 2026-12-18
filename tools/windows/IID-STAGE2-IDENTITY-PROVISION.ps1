@@ -141,6 +141,10 @@ try {
     (Join-Path 'WI8-INDUSTRIALS-KEC-2026-11-07' (Join-Path 'ingest-input' 'identity'))
   )
   $script:IdentityFileNames = @('eligible-roster.json', 'listing-map.json', 'corporate-actions.json')
+  # Owner-local current-listing evidence is a separate, durable control that shares this directory. The product
+  # publisher stages only the three files above, so this exact companion pair may be preserved byte-for-byte;
+  # arbitrary extra files and a partial pair remain a hard preflight refusal.
+  $script:PreservedIdentityFileNames = @('current-listing-evidence.enabled', 'current-listing-evidence.json')
   $script:RequiredPhrase = 'PROVISION IID STAGE 2 IDENTITY'
 
   $script:Checks = New-Object System.Collections.ArrayList
@@ -161,6 +165,7 @@ try {
   $script:SourceDirs = @()
   $script:Layer1SourceDigests = New-Object System.Collections.ArrayList
   $script:Layer1ExistingDigests = New-Object System.Collections.ArrayList
+  $script:Layer1ExistingSupportDigests = New-Object System.Collections.ArrayList
   $script:Layer1PublishedDigests = New-Object System.Collections.ArrayList
   $script:CliArgs = @()
   $script:Stdout = @()
@@ -404,11 +409,24 @@ try {
   #    with staging, verification and rollback. So the existing state is measured and reported, not blocked.
   # --------------------------------------------------------------------------------------------
   $script:TargetExists = Test-Path -LiteralPath $script:TargetDir
+  $script:TargetEntries = @()
   if ($script:TargetExists) {
+    $script:TargetEntries = @(Get-ChildItem -LiteralPath $script:TargetDir -Force)
     foreach ($name in $script:IdentityFileNames) {
       $path = Join-Path $script:TargetDir $name
-      if (Test-Path -LiteralPath $path) {
+      if (Test-Path -LiteralPath $path -PathType Leaf) {
         [void]$script:Layer1ExistingDigests.Add([pscustomobject]@{
+          Path  = $path
+          Name  = $name
+          Sha   = (Get-FileSha -Path $path)
+          Bytes = (Get-Item -LiteralPath $path).Length
+        })
+      }
+    }
+    foreach ($name in $script:PreservedIdentityFileNames) {
+      $path = Join-Path $script:TargetDir $name
+      if (Test-Path -LiteralPath $path -PathType Leaf) {
+        [void]$script:Layer1ExistingSupportDigests.Add([pscustomobject]@{
           Path  = $path
           Name  = $name
           Sha   = (Get-FileSha -Path $path)
@@ -418,15 +436,32 @@ try {
     }
   }
   Add-Check -Id 'existing-published-set' -Ok $true -Class 'info' `
-    -Detail ($script:TargetDir + '  exists=' + $script:TargetExists.ToString() + '  file(s) already published=' + $script:Layer1ExistingDigests.Count.ToString())
+    -Detail ($script:TargetDir + '  exists=' + $script:TargetExists.ToString() + '  identity file(s) already published=' + $script:Layer1ExistingDigests.Count.ToString() + '  preserved support file(s)=' + $script:Layer1ExistingSupportDigests.Count.ToString())
   foreach ($existing in $script:Layer1ExistingDigests) {
     Add-Check -Id ('existing ' + $existing.Name) -Ok $true -Class 'info' -Detail ('sha256:' + $existing.Sha + '  ' + $existing.Bytes.ToString() + ' bytes')
   }
+  foreach ($support in $script:Layer1ExistingSupportDigests) {
+    Write-Host ('  PRESERVED SUPPORT ' + $support.Name + '  sha256:' + $support.Sha + '  ' + $support.Bytes.ToString() + ' bytes')
+  }
+
+  $approvedTargetNames = @($script:IdentityFileNames + $script:PreservedIdentityFileNames)
+  $unexpectedTargetEntries = @($script:TargetEntries | Where-Object { $approvedTargetNames -notcontains $_.Name })
+  $directoryTargetEntries = @($script:TargetEntries | Where-Object { $_.PSIsContainer })
+  $presentSupportEntries = @($script:TargetEntries | Where-Object { $script:PreservedIdentityFileNames -contains $_.Name })
+  $presentSupportNames = @($presentSupportEntries | ForEach-Object { $_.Name })
+  $missingSupportNames = @($script:PreservedIdentityFileNames | Where-Object { $presentSupportNames -notcontains $_ })
+  $supportPairOk = ($presentSupportEntries.Count -eq 0) -or (($presentSupportEntries.Count -eq 2) -and ($missingSupportNames.Count -eq 0))
+  $supportEntriesAreFiles = @($presentSupportEntries | Where-Object { $_.PSIsContainer }).Count -eq 0
+  $script:TargetEntriesOk = ($unexpectedTargetEntries.Count -eq 0) -and `
+    ($directoryTargetEntries.Count -eq 0) -and $supportPairOk -and $supportEntriesAreFiles
 
   $script:StagingExists = Test-Path -LiteralPath $script:StagingMarker
   $script:PreviousExists = Test-Path -LiteralPath $script:PreviousMarker
-  Add-Check -Id 'no-preexisting-publication-markers' -Ok (-not ($script:StagingExists -or $script:PreviousExists)) `
-    -Detail ('staging=' + $script:StagingExists.ToString() + ' previous=' + $script:PreviousExists.ToString() + '. A marker present BEFORE this run means an earlier publication was interrupted; reported, never resolved by this script')
+  $targetDetail = 'unexpected=' + $unexpectedTargetEntries.Count.ToString() + ' directory=' + $directoryTargetEntries.Count.ToString() `
+    + ' preserved evidence pair present=' + ($presentSupportEntries.Count -eq 2).ToString()
+  Add-Check -Id 'target-entries-and-publication-markers' `
+    -Ok ($script:TargetEntriesOk -and -not ($script:StagingExists -or $script:PreviousExists)) `
+    -Detail ($targetDetail + '; staging=' + $script:StagingExists.ToString() + ' previous=' + $script:PreviousExists.ToString() + '. Only the three governed identity files and the complete current-listing-evidence pair are allowed; unknown entries or interrupted-publication markers stop the run')
 
   # --------------------------------------------------------------------------------------------
   # 5. The command that would run - built once, printed in every mode, executed only with -Execute.
@@ -806,14 +841,35 @@ try {
       Add-Check -Id 'no-publication-markers-after' -Ok (-not ($stagingAfter -or $previousAfter)) `
         -Detail ('staging=' + $stagingAfter.ToString() + ' previous=' + $previousAfter.ToString() + '. A marker left behind means the publication did not complete cleanly; it is REPORTED here and resolved by the provisioner, never deleted by this script')
 
-      $targetFiles = @()
+      $targetEntriesAfter = @()
       if (Test-Path -LiteralPath $script:TargetDir) {
-        $targetFiles = @(Get-ChildItem -LiteralPath $script:TargetDir -File | ForEach-Object { $_.Name })
+        $targetEntriesAfter = @(Get-ChildItem -LiteralPath $script:TargetDir -Force)
       }
-      $unexpected = @($targetFiles | Where-Object { $script:IdentityFileNames -notcontains $_ })
-      $absent = @($script:IdentityFileNames | Where-Object { $targetFiles -notcontains $_ })
-      Add-Check -Id 'target-holds-exactly-three-files' -Ok (($unexpected.Count -eq 0) -and ($absent.Count -eq 0)) `
-        -Detail ('found ' + $targetFiles.Count.ToString() + ' file(s): ' + ($targetFiles -join ', ') + '. unexpected=' + $unexpected.Count.ToString() + ' absent=' + $absent.Count.ToString())
+      $targetNamesAfter = @($targetEntriesAfter | ForEach-Object { $_.Name })
+      $expectedTargetNamesAfter = @($script:IdentityFileNames)
+      foreach ($support in $script:Layer1ExistingSupportDigests) { $expectedTargetNamesAfter += $support.Name }
+      $unexpectedAfter = @($targetEntriesAfter | Where-Object { $expectedTargetNamesAfter -notcontains $_.Name })
+      $absentAfter = @($expectedTargetNamesAfter | Where-Object { $targetNamesAfter -notcontains $_ })
+      $directoriesAfter = @($targetEntriesAfter | Where-Object { $_.PSIsContainer })
+      $supportHashesMatch = $true
+      $supportHashDetail = 'no current-listing evidence pair existed before publication'
+      if ($script:Layer1ExistingSupportDigests.Count -gt 0) {
+        $supportHashDetail = ''
+        foreach ($support in $script:Layer1ExistingSupportDigests) {
+          $path = Join-Path $script:TargetDir $support.Name
+          $observedSha = 'MISSING'
+          if (Test-Path -LiteralPath $path -PathType Leaf) { $observedSha = Get-FileSha -Path $path }
+          $supportHashMatchesThis = ($observedSha -eq $support.Sha)
+          $supportHashesMatch = $supportHashesMatch -and $supportHashMatchesThis
+          $supportHashDetail += $support.Name + ' before=sha256:' + $support.Sha + ' after=' + $observedSha + '; '
+        }
+      }
+      $targetAfterOk = ($unexpectedAfter.Count -eq 0) -and ($absentAfter.Count -eq 0) `
+        -and ($directoriesAfter.Count -eq 0) -and $supportHashesMatch
+      Add-Check -Id 'target-preserves-approved-sidecars' -Ok $targetAfterOk `
+        -Detail ('found=' + ($targetNamesAfter -join ', ') + '; unexpected=' + ($unexpectedAfter -join ', ') `
+          + '; absent=' + ($absentAfter -join ', ') + '; directories=' + $directoriesAfter.Count.ToString() `
+          + '; sidecar hashes: ' + $supportHashDetail)
     }
 
     # Compared against what HAPPENED, not against the mode requested: an EXECUTE refused before publishing wrote
@@ -894,6 +950,7 @@ try {
     CliArgs            = $script:CliArgs
     Layer1SourceDigests   = $script:Layer1SourceDigests
     Layer1ExistingDigests = $script:Layer1ExistingDigests
+    Layer1ExistingSupportDigests = $script:Layer1ExistingSupportDigests
     Layer1PublishedDigests = $script:Layer1PublishedDigests
     CrossCheckFailures = $script:CrossCheckFailures
     MachineBlock       = $script:MachineBlock
