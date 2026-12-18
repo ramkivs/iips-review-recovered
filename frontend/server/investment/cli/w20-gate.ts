@@ -10,7 +10,7 @@
  *   shipped route uses: `createPortfolioValuationSources` (the D03 v2 IPC list + owner-binding
  *   precondition), `createInProcessValuationReaders` (one quote + one freshness per identity, no
  *   retry, no refresh — the W-29 boundary), and `measurePositionValuation` (the engine). The only
- *   thing added is the call to the gate.
+ *   thing added is the call to the gate. The shared current-listing policy governs every dispatch.
  *
  * THE POINT: SPLIT THE MEASUREMENT FROM THE POLICY DECISION
  *   A measurement is expensive and irreversible within the 900 s window. θM is a policy number
@@ -44,10 +44,12 @@ import {
   evaluateMonetaryCoverageGate,
   type W20MonetaryCoverageGateOutput,
 } from '../w20MonetaryCoverageGate.js';
-import { measurePositionValuation, type PositionValuationReport } from '../positionValuation.js';
+import type { PositionValuationReport } from '../positionValuation.js';
 import { createInProcessValuationReaders } from '../portfolioValuationReaders.js';
 import { createPortfolioValuationSources } from '../portfolioValuationSources.js';
 import { buildW20TargetDiagnostic } from '../w20TargetDiagnostic.js';
+import { loadCurrentListingEvidence } from '../currentListingEvidence.js';
+import { measureW20WithEvidence } from '../w20ValuationEvidence.js';
 
 function arg(name: string): string | null {
   const index = process.argv.indexOf(`--${name}`);
@@ -141,6 +143,19 @@ async function run(): Promise<number> {
   const thetaM = num('thetaM');
   const requested = arg('portfolio');
 
+  // W20 is a separate process, not the running screen. Never silently use its cwd
+  // when the owner's current-listing data domain was not explicitly supplied.
+  if (!process.env.IIPS_DATA_DIR?.trim()) {
+    process.stderr.write('W20 requires IIPS_DATA_DIR for current-listing evidence. No market data requested.\n');
+    return 2;
+  }
+  const evidenceAsOf = new Date().toISOString();
+  const evidence = loadCurrentListingEvidence({ asOf: evidenceAsOf, env: process.env });
+  if (evidence.state !== 'USABLE') {
+    process.stderr.write(`W20 current-listing evidence is ${evidence.state}; no market data requested.\n`);
+    return 2;
+  }
+
   // The SAME sources the route uses. No second selection mechanism, no new owner mechanism.
   const sources = createPortfolioValuationSources({ env: process.env });
 
@@ -206,7 +221,7 @@ async function run(): Promise<number> {
     .digest('hex')
     .slice(0, 12)}`;
 
-  const positions = portfolio.holdings.map((holding) => {
+  const storedPositions = portfolio.holdings.map((holding) => {
     const segment = holding.governedSegment ?? storedSegmentFor(holding.storedRowExchange) ?? undefined;
     return {
       rowId: holding.rowId,
@@ -221,8 +236,8 @@ async function run(): Promise<number> {
     };
   });
 
-  const readers = createInProcessValuationReaders({ readId, env: process.env });
-  readers.beginRead(readId);
+  const baseReaders = createInProcessValuationReaders({ readId, env: process.env });
+  baseReaders.beginRead(readId);
 
   const capture = {
     portfolioId,
@@ -231,7 +246,9 @@ async function run(): Promise<number> {
     capturedAt: portfolio.capturedAt,
   };
 
-  const measured = await measurePositionValuation(capture, positions, readers.readers);
+  const { positions, policy: evidencePolicy, readers, measured } = await measureW20WithEvidence({
+    capture, stored: storedPositions, evidence, decidedAt: evidenceAsOf, baseReaders,
+  });
   if (!measured.ok) {
     process.stderr.write(`engine refused: ${measured.code} — ${measured.message}\n`);
     return 2;
@@ -250,6 +267,7 @@ async function run(): Promise<number> {
     transportConfigured: diagnostics.transportConfigured,
     rateLimited: diagnostics.rateLimited,
     totals: measured.report.totals,
+    evidence: evidencePolicy.disclosure(diagnostics),
     reportPath,
   };
   writeJson(join(outDir, `w20-measurement-${readId}.json`), summary);
@@ -261,7 +279,7 @@ async function run(): Promise<number> {
     const roundArg = arg('round');
     const round = roundArg !== null && /^[1-9][0-9]*$/.test(roundArg) && Number.isSafeInteger(Number(roundArg)) ? Number(roundArg) : null;
     const diagnostic = buildW20TargetDiagnostic({
-      readId, round, positions, report: measured.report, diagnostics,
+      readId, round, positions: storedPositions, requestPositions: positions, report: measured.report, diagnostics,
       reportSha256: createHash('sha256').update(readFileSync(reportPath)).digest('hex'),
     });
     const diagnosticPath = join(outDir, `w20-target-diagnostic-${readId}.json`);
@@ -285,9 +303,8 @@ async function run(): Promise<number> {
  */
 function storedSegmentFor(exchange: string | null | undefined): 'NSE_EQ' | 'BSE_EQ' | null {
   if (exchange === null || exchange === undefined) return null;
-  const upper = exchange.toUpperCase();
-  if (upper.includes('NSE')) return 'NSE_EQ';
-  if (upper.includes('BSE')) return 'BSE_EQ';
+  if (exchange === 'NSE') return 'NSE_EQ';
+  if (exchange === 'BSE') return 'BSE_EQ';
   return null;
 }
 

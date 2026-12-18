@@ -53,18 +53,8 @@ import {
 } from './portfolioValuationReaders';
 import { measurePositionValuation, type PositionValuationInput } from './positionValuation';
 import { resolveRequestedPortfolio, type SelectablePortfolio } from './portfolioValuationSelection';
-import { validateCanonicalDhanIdentity } from '../market-data/dhanCanonicalIdentity';
-import {
-  buildEvidenceDisclosure,
-  evidenceDisclosureReasonText,
-  loadCurrentListingEvidence,
-  selectQuoteSecurityId,
-  withEvidenceDispatchPolicy,
-  type CurrentListingEvidenceLoad,
-  type EvidenceDisclosure,
-  type EvidenceDisclosureRow,
-  type EvidenceDispatchRecord,
-} from './currentListingEvidence';
+import { loadCurrentListingEvidence, type CurrentListingEvidenceLoad, type EvidenceDisclosure } from './currentListingEvidence';
+import { createValuationEvidencePolicy } from './valuationEvidencePolicy';
 
 /** The route path. One route, one verb. */
 export const PORTFOLIO_VALUATION_PATH = '/api/investment/valuation';
@@ -327,77 +317,14 @@ export async function handlePortfolioValuationRequest(
     ? deps.loadCurrentListingEvidence({ asOf })
     : loadCurrentListingEvidence({ asOf, ...(deps.env !== undefined ? { env: deps.env } : {}) });
 
-  /** Per-request-identity dispatch records, re-checked with a fresh clock at every dispatch. */
-  const evidenceRecords = new Map<string, EvidenceDispatchRecord>();
-  /** The rows that transitioned or were withheld — the response's evidence disclosure. */
-  const evidenceDisclosureRows: EvidenceDisclosureRow[] = [];
+  const evidencePolicy = createValuationEvidencePolicy(evidence, asOf);
 
   for (const holding of portfolio.holdings) {
     const segment = holding.governedSegment ?? storedRowSegmentFor(holding.storedRowExchange) ?? undefined;
-    // ONE shared validated representation: the stored identity is normalized exactly as
-    // the engine will (trim; securityId keeps the ISIN's letter case) BEFORE selection and
-    // before the dispatch record is keyed, so the guard lookup cannot miss a scope the
-    // engine accepts — whitespace or letter case in company/security ids included.
-    const storedValidation = validateCanonicalDhanIdentity(
-      {
-        companyId: holding.companyId ?? '',
-        securityId: holding.securityId ?? '',
-        ...(segment === undefined ? {} : { exchangeSegment: segment }),
-      },
-      'quote',
-    );
-    const storedForSelection = storedValidation.ok ? storedValidation.securityId : (holding.securityId ?? null);
-    const requestIdentity = selectQuoteSecurityId({
-      storedSecurityId: storedForSelection,
-      exchangeSegment: segment ?? null,
-      evidence,
+    const requestIdentity = evidencePolicy.select({
+      companyId: holding.companyId, securityId: holding.securityId,
+      exchangeSegment: segment ?? null, ordinal: positions.length,
     });
-    if (requestIdentity.kind === 'TRANSITIONED' || requestIdentity.kind === 'WITHHELD') {
-      evidenceDisclosureRows.push({
-        ordinal: positions.length,
-        decision: requestIdentity.kind,
-        reason: requestIdentity.reason,
-        detail: evidenceDisclosureReasonText(requestIdentity.reason),
-        securityId: requestIdentity.securityId,
-      });
-    }
-    // Key the record on the FINAL validated dispatch identity — the exact representation
-    // the engine hands the guard. Duplicate rows resolving to one identity share the
-    // record; rows that disagree about the decision mark it conflicted (both refused).
-    const finalValidation = validateCanonicalDhanIdentity(
-      {
-        companyId: holding.companyId ?? '',
-        securityId: requestIdentity.securityId ?? '',
-        ...(segment === undefined ? {} : { exchangeSegment: segment }),
-      },
-      'quote',
-    );
-    if (finalValidation.ok) {
-      const key = identityKeyOf({
-        companyId: finalValidation.companyId,
-        securityId: finalValidation.securityId,
-        exchangeSegment: finalValidation.exchangeSegment,
-      });
-      const ordinal = positions.length;
-      const existing = evidenceRecords.get(key);
-      if (existing === undefined) {
-        evidenceRecords.set(key, {
-          decision: requestIdentity,
-          evidence,
-          storedSecurityId: storedForSelection,
-          exchangeSegment: segment ?? null,
-          ordinals: [ordinal],
-        });
-      } else if (
-        existing.decision.kind !== requestIdentity.kind ||
-        existing.decision.reason !== requestIdentity.reason ||
-        existing.decision.securityId !== requestIdentity.securityId
-      ) {
-        evidenceRecords.set(key, { ...existing, conflict: true, ordinals: [...existing.ordinals, ordinal] });
-      } else {
-        evidenceRecords.set(key, { ...existing, ordinals: [...existing.ordinals, ordinal] });
-      }
-    }
     positions.push({
       rowId: holding.rowId,
       companyId: holding.companyId ?? '',
@@ -434,9 +361,7 @@ export async function handlePortfolioValuationRequest(
     deps.createReaders?.({ readId }) ??
     createInProcessValuationReaders({ readId, ...(deps.env !== undefined ? { env: deps.env } : {}) });
   baseReaders.beginRead(readId);
-  const readers = withEvidenceDispatchPolicy(baseReaders, evidenceRecords, {
-    ...(deps.now !== undefined ? { now: deps.now } : {}),
-  });
+  const readers = evidencePolicy.wrap(baseReaders, deps.now);
 
   const capture = {
     portfolioId: selection.portfolioId,
@@ -455,50 +380,6 @@ export async function handlePortfolioValuationRequest(
   // The engine status is the valuation dimension; the boundary call supplies quote outcome and
   // execution status separately. This keeps RATE_LIMITED and NOT_ATTEMPTED out of valuation labels.
   const diagnostics = readers.diagnostics();
-
-  // Every evidence refusal — pre-dispatch OR post-read discard — must be disclosed
-  // truthfully against EACH row sharing the identity. The FINAL result governs: a row
-  // planned as TRANSITIONED that was withheld is rewritten to WITHHELD with the discarded
-  // plan preserved under `planned`, so the disclosure never claims a request was used
-  // when it was not. Duplicate holdings each get their own truthful row.
-  const rowsByOrdinal = new Map(evidenceDisclosureRows.map((row) => [row.ordinal, row]));
-  for (const call of diagnostics.calls) {
-    if (typeof call.failureCode !== 'string' || !call.failureCode.startsWith('EVIDENCE_')) continue;
-    const record = evidenceRecords.get(identityKeyOf(call));
-    // EVIDENCE_RECORD_MISSING has no record and therefore no ordinal; that row's own
-    // readError carries the reason.
-    if (record === undefined) continue;
-    for (const ordinal of record.ordinals) {
-      const existing = rowsByOrdinal.get(ordinal);
-      if (existing === undefined) {
-        const row: EvidenceDisclosureRow = {
-          ordinal,
-          decision: 'WITHHELD',
-          reason: call.failureCode,
-          detail: evidenceDisclosureReasonText(call.failureCode),
-          securityId: call.securityId,
-        };
-        rowsByOrdinal.set(ordinal, row);
-        evidenceDisclosureRows.push(row);
-      } else if (existing.decision === 'TRANSITIONED') {
-        const replacement: EvidenceDisclosureRow = {
-          ordinal,
-          decision: 'WITHHELD',
-          reason: call.failureCode,
-          detail: evidenceDisclosureReasonText(call.failureCode),
-          securityId: existing.securityId,
-          planned: {
-            decision: 'TRANSITIONED',
-            reason: existing.reason,
-            securityId: existing.securityId ?? '',
-          },
-        };
-        evidenceDisclosureRows[evidenceDisclosureRows.indexOf(existing)] = replacement;
-        rowsByOrdinal.set(ordinal, replacement);
-      }
-      // An existing WITHHELD row already states the final result — keep it.
-    }
-  }
 
   const callsByIdentity = new Map(diagnostics.calls.map((call) => [identityKeyOf(call), call]));
   const wired: PortfolioValuationViewRowInput[] = viewInputSkeleton.map((input, index) => {
@@ -564,7 +445,7 @@ export async function handlePortfolioValuationRequest(
       quoteDispatches: diagnostics.quoteDispatches,
       providerRequestCount: 'UNKNOWN',
     },
-    evidence: buildEvidenceDisclosure({ evidence, decidedAt: asOf, rows: evidenceDisclosureRows }),
+    evidence: evidencePolicy.disclosure(diagnostics),
   };
 
   sendJson(res, 200, body);
