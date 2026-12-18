@@ -1,0 +1,277 @@
+{
+  "schema": "iips.offline-identity-candidate-manifest/v1",
+  "candidate": {
+    "id": "iid-s6-3-broad-preserving-composite",
+    "workspacePath": "outputs/iid-s6-3-broad-preserving-composite",
+    "asOf": "2026-12-14",
+    "dataClass": "OPERATOR_SUPPLIED",
+    "status": "OFFLINE_VALIDATED_AWAITING_PERSONAL_WINDOWS_INSTALL",
+    "counts": {
+      "issuers": 67,
+      "securities": 67,
+      "listings": 69,
+      "corporateActions": 0
+    },
+    "scope": {
+      "userModel": "single-user",
+      "environment": "one personal laptop",
+      "deploymentClass": "non-production",
+      "distribution": "none",
+      "separateApprovalRequired": false
+    }
+  },
+  "baseline": {
+    "description": "Re-shared 65-set identity files; raw hashes match the documented H: copies.",
+    "counts": {
+      "issuers": 65,
+      "securities": 65,
+      "listings": 66,
+      "corporateActions": 0
+    },
+    "files": {
+      "eligible-roster.json": {
+        "bytes": 37884,
+        "sha256": "e08bdaad2cdfaa47e2c038df9661ec626b4345c3b8d33ce39d5bfa39239c0310"
+      },
+      "listing-map.json": {
+        "bytes": 36949,
+        "sha256": "d387bc81d354a4200023d33b96dc1f3f27a2b69dbb269b07690356468940546b"
+      },
+      "corporate-actions.json": {
+        "bytes": 70,
+        "sha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a"
+      }
+    },
+    "loaderNormalizedPins": {
+      "roster": "sha256:86b717c0a6f412b7c35aa523db2b0b19be19bed278d5baea1e31bd41a51585b5",
+      "listingMap": "sha256:14d87cbd7494f9b64dc53039df6d968d4e9f8443f154feb28bc7b075c2e649f1",
+      "corporateActions": "sha256:0b1d3cbfe52c62afbfabffe2a8ed66dd4a0812ca712f05e1ed9a58caa4b75819"
+    },
+    "verification": {
+      "mode": "VERIFY_ONLY",
+      "result": "PASS",
+      "probeClass": "DECLARED_IDENTIFIER_SELF_CONSISTENCY",
+      "observed": 131,
+      "resolved": 131,
+      "unresolved": 0,
+      "issuerKeyConflicts": 0
+    }
+  },
+  "additions": [
+    {
+      "workItem": "WI7-CONSUMER-MARICO-2026-11-07",
+      "issuer": "Marico Limited",
+      "issuerId": "IN:CIN:L15140MH1988PLC049208",
+      "securityId": "IN:ISIN:INE196A01026",
+      "listingIds": [
+        "IN:NSE:MARICO:EQ:EQUITY",
+        "IN:BSE:531642:EQ:EQUITY"
+      ],
+      "sourceDirectory": "evidence/real-issuer/WI7-CONSUMER-MARICO-2026-11-07/ingest-input/identity",
+      "sourceFiles": {
+        "eligible-roster.json": "sha256:1641e72775a47564c9048383c80ac56365428e759763190a77b580dabb11de57",
+        "listing-map.json": "sha256:ca81334ef752ac6995d51e7e4cf76b871c9a9e2f277027b82a2904af10a45bbb",
+        "corporate-actions.json": "sha256:eeab6a794374217cfc801f61461cfd21b9182cfbe0ab5a5114b8d6678b04bf5a"
+      }
+    },
+    {
+      "workItem": "WI8-INDUSTRIALS-KEC-2026-11-07",
+      "issuer": "KEC International Limited",
+      "issuerId": "IN:CIN:L45200MH2005PLC152061",
+      "securityId": "IN:ISIN:INE389H01022",
+      "listingIds": [
+        "IN:NSE:KEC:EQ:EQUITY"
+      ],
+      "sourceDirectory": "evidence/real-issuer/WI8-INDUSTRIALS-KEC-2026-11-07/ingest-input/identity",
+      "sourceFiles": {
+        "eligible-roster.json": "sha256:31123077207b90f463266e264b3256cf4fc10f30b835ee60f62a29d6a615a333",
+        "listing-map.json": "sha256:ba3ff2e7a88fb3f3019e133e996bd5869365ea3470f3d27372ad372d3d91e07c",
+        "corporate-actions.json": "sha256:6db8b7cf6ad5764cf2f2c26793e4359c068426342526bcf9cb74c4c87e104ab5"
+      }
+    }
+  ],
+  "compositionCheck": {
+    "baselineRecordLevelPreservation": {
+      "issuerRecords": true,
+      "securityRecords": true,
+      "listingRecords": true
+    },
+    "additionsOnly": {
+      "issuers": 2,
+      "securities": 2,
+      "listings": 3,
+      "corporateActions": 0
+    },
+    "infosys": {
+      "baselineNseListingPreservedUnchanged": "IN:NSE:INFY:EQ:EQUITY",
+      "separateInfosysSourceIncluded": false,
+      "additionalBseListingIncluded": false
+    },
+    "corporateActionsRemainEmpty": true
+  },
+  "candidateFiles": {
+    "eligible-roster.json": {
+      "bytes": 39067,
+      "sha256": "0fc31bb0f8b47e2b6a60cea6e2bece091c310325cdf9d7c651af64f7b048681c"
+    },
+    "listing-map.json": {
+      "bytes": 39795,
+      "sha256": "7f71bb1b14b65020b90a94682a832fef01dca72e03be5f3b2fca1aae4a9e5eae"
+    },
+    "corporate-actions.json": {
+      "bytes": 70,
+      "sha256": "1d5ef030ff0b3aaafc86820c60b191558e1808381f1e09b1a410b2e95a3f073a"
+    }
+  },
+  "candidateVerification": {
+    "preflight": "PASS",
+    "materialization": "LOCAL_OFFLINE_OUTPUT_ONLY",
+    "mode": "VERIFY_ONLY",
+    "result": "PASS",
+    "loaderNormalizedPins": {
+      "roster": "sha256:3797ca202e670d53f58a81cebe836c93f63fdef7b368b173b3eead1e46635ee0",
+      "listingMap": "sha256:76e58e5b5540ef1cf635656c8ff37ab2cbaf36d55eb7a3f2ea237ca650738daa",
+      "corporateActions": "sha256:0b1d3cbfe52c62afbfabffe2a8ed66dd4a0812ca712f05e1ed9a58caa4b75819"
+    },
+    "probeClass": "DECLARED_IDENTIFIER_SELF_CONSISTENCY",
+    "observed": 136,
+    "resolved": 136,
+    "unresolved": 0,
+    "issuerKeyConflicts": 0,
+    "probeDoesNotReadHoldings": true
+  },
+  "excludedSupplementaryEvidence": {
+    "file": "current-listing-evidence.json",
+    "sha256": "172b07a501be99e493d961e5adc0be08f1f2ab115ebba9d41e562c77e238aaa0",
+    "status": "EXCLUDED_LATER_THAN_CANDIDATE_ASOF_UNVERIFIED",
+    "retrievedAt": "2026-12-17T14:48:20.306Z",
+    "claimsEffectiveFrom": "2026-12-17",
+    "referencedSourceExcerptSupplied": false
+  },
+  "candidatePreparationBoundary": {
+    "hWritePerformed": false,
+    "serviceOperationPerformed": false,
+    "portfolioStoreAccessed": false,
+    "httpApiCallPerformed": false,
+    "remainingReportedBlockers": [
+      "The earlier H: report said investment/dataset/manifest.json was absent; the later process-only report did not inspect that path. Recheck on Windows.",
+      "The S4-R3 dataset candidate is separate from this identity package and is not present in this Linux workspace; verify its recorded Windows path and digest before installation.",
+      "This workspace cannot access the Windows H: drive, so the H: identity and dataset writes remain unperformed here."
+    ],
+    "personalLocalInstallCompleted": false,
+    "serviceRootReport": {
+      "reportedAt": "2026-12-18T08:17:06.0087698Z",
+      "pid": 19288,
+      "port": 8787,
+      "servingTree": "C:\\tmp\\iips-review-recovered",
+      "iipsDataDir": "H:\\IIPS\\runtime\\iips-data",
+      "networkRequests": 0,
+      "scope": "process-context only; no H: dataset/identity or portfolio-store reads; no HTTP/API calls",
+      "clockConfirmationRequired": false
+    }
+  },
+  "provisionerReplay": {
+    "mode": "EXECUTE_TO_ISOLATED_TEMP_DATA_ROOT",
+    "result": "PASS",
+    "sourceSetCount": 3,
+    "counts": {
+      "issuers": 67,
+      "securities": 67,
+      "listings": 69,
+      "corporateActions": 0
+    },
+    "candidateFileHashesMatch": true,
+    "loaderNormalizedPins": {
+      "roster": "sha256:3797ca202e670d53f58a81cebe836c93f63fdef7b368b173b3eead1e46635ee0",
+      "listingMap": "sha256:76e58e5b5540ef1cf635656c8ff37ab2cbaf36d55eb7a3f2ea237ca650738daa",
+      "corporateActions": "sha256:0b1d3cbfe52c62afbfabffe2a8ed66dd4a0812ca712f05e1ed9a58caa4b75819"
+    },
+    "probe": {
+      "observed": 136,
+      "resolved": 136,
+      "unresolved": 0,
+      "issuerKeyConflicts": 0
+    },
+    "targetWasH": false,
+    "target": "/tmp/iid-s6-3-bundle-source-replay/investment/identity",
+    "verifyOnlyAsOfs": [
+      {
+        "asOf": "2026-12-14",
+        "result": "PASS",
+        "observed": 136,
+        "resolved": 136,
+        "unresolved": 0,
+        "issuerKeyConflicts": 0
+      },
+      {
+        "asOf": "2026-12-18",
+        "result": "PASS",
+        "observed": 136,
+        "resolved": 136,
+        "unresolved": 0,
+        "issuerKeyConflicts": 0
+      }
+    ],
+    "asOf": "2026-12-18",
+    "sourceDirectories": [
+      "outputs/iid-s6-3-broad-preserving-composite/source-inputs/arena-coding-uploads",
+      "outputs/iid-s6-3-broad-preserving-composite/source-inputs/WI7-CONSUMER-MARICO-2026-11-07/identity",
+      "outputs/iid-s6-3-broad-preserving-composite/source-inputs/WI8-INDUSTRIALS-KEC-2026-11-07/identity"
+    ],
+    "packageSelfContainedReplay": true
+  },
+  "windowsHandoff": {
+    "archive": "outputs/iid-s6-3-broad-preserving-composite.zip",
+    "containsBaselineSourceTriple": true,
+    "containsMaricoSourceTriple": true,
+    "containsKecSourceTriple": true,
+    "containsCandidateIdentityTriple": true,
+    "containsPersonalWindowsApplyNotes": true,
+    "containsUpdatedStage2WrapperAndPesterTest": true,
+    "containsProcessOnlyServiceRootDiagnostic": true,
+    "containsS4R3DatasetCandidate": false,
+    "notCommittedOrPushed": false,
+    "toolSha256": {
+      "IID-STAGE2-IDENTITY-PROVISION.ps1": "0af22d407097172d2a9fc84cd5936b3d042708e26d7925752d9d9b675c6ad598",
+      "IID-STAGE2-IDENTITY-PROVISION.Tests.ps1": "38c0f3b95fbb402d0b4d9e77bfa64fcc8f192557febfaa8357acb2aafdfa253e",
+      "IID-SERVICE-ROOT-DIAGNOSE.ps1": "f5094c96bdfde228d8ecc6ce2b56453a389688d3fc33af7d8f51fda0b5897cfd"
+    }
+  },
+  "baselineReplayAtCurrentCandidateAsOf": {
+    "mode": "EXECUTE_TO_ISOLATED_TEMP_DATA_ROOT",
+    "asOf": "2026-12-18",
+    "result": "PASS",
+    "target": "/tmp/iid-s6-3-baseline-date-check/investment/identity",
+    "targetWasH": false,
+    "counts": {
+      "issuers": 65,
+      "securities": 65,
+      "listings": 66,
+      "corporateActions": 0
+    },
+    "probe": {
+      "observed": 131,
+      "resolved": 131,
+      "unresolved": 0,
+      "issuerKeyConflicts": 0
+    }
+  },
+  "workspaceValidation": {
+    "npmTest": {
+      "passed": 961,
+      "failed": 0,
+      "skipped": 0
+    },
+    "npmTestIid": {
+      "passed": 2521,
+      "failed": 0,
+      "skipped": 1
+    },
+    "typecheck": "PASS",
+    "stage2WrapperSourceContract": {
+      "passed": 38,
+      "failed": 0
+    },
+    "windowsPesterForBundledWrapper": "NOT_RUN_IN_THIS_WORKSPACE"
+  }
+}

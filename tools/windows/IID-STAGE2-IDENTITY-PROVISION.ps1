@@ -23,7 +23,10 @@
   IIPS_INVESTMENT_IDENTITY_V1, each declaring one issuer with its CIN, equity ISIN, sector and listing windows,
   and each `sourceRef` carrying the filing locator the operator recorded. These are the same three bundles the
   Stage 3 dataset was admitted from, so the identity set and the dataset describe the same population.
-  Pass -Source to provision from different directories; the defaults are these three.
+  Pass -Source to provision from different directories; the defaults are these three. For a multi-issuer
+  baseline-plus-additions composite, pass -ExpectedIssuers, -ExpectedSecurities, -ExpectedListings,
+  -ExpectedActions and the three -Expected*Sha256 values from its reviewed candidate manifest. Those pins are
+  checked against the composed candidate before publication and against the published files in -VerifyOnly.
 
   NOTHING IS FABRICATED. This script invents no issuer, security, listing or corporate action, and it does not
   derive identity records from the dataset, from a symbol table or from anything else. It hands the operator's own
@@ -113,6 +116,13 @@ param(
   [string]$NodeExe = 'node',
   [string]$AsOf = '',
   [string[]]$Source = @(),
+  [int]$ExpectedIssuers = -1,
+  [int]$ExpectedSecurities = -1,
+  [int]$ExpectedListings = -1,
+  [int]$ExpectedActions = -1,
+  [string]$ExpectedRosterSha256 = '',
+  [string]$ExpectedListingMapSha256 = '',
+  [string]$ExpectedCorporateActionsSha256 = '',
   [string]$ConfirmPhrase = '',
   [switch]$Execute,
   [switch]$VerifyOnly,
@@ -600,8 +610,34 @@ try {
         -Detail ($published.Name + '  candidate sha256:' + $candidateSha + '  published sha256:' + $published.Sha)
     }
 
+    $expectedFiles = @('eligible-roster.json', 'listing-map.json', 'corporate-actions.json')
+    foreach ($expectedFile in $expectedFiles) {
+      $expectedSha = ''
+      if ($expectedFile -eq 'eligible-roster.json') { $expectedSha = $ExpectedRosterSha256 }
+      if ($expectedFile -eq 'listing-map.json') { $expectedSha = $ExpectedListingMapSha256 }
+      if ($expectedFile -eq 'corporate-actions.json') { $expectedSha = $ExpectedCorporateActionsSha256 }
+      if ($expectedSha -ne '') {
+        $expectedSha = ($expectedSha -replace '^sha256:', '').ToLowerInvariant()
+        $actualSha = 'NOT REPORTED'
+        if ($script:Mode -eq 'VERIFY_ONLY') {
+          $matchingExisting = @($script:Layer1ExistingDigests | Where-Object { $_.Name -eq $expectedFile })
+          if ($matchingExisting.Count -gt 0) { $actualSha = $matchingExisting[0].Sha }
+        }
+        if ($script:Mode -ne 'VERIFY_ONLY') {
+          $matchingCandidate = @($candidateLines | Where-Object { ($_ -split '\s+', 4)[3] -eq $expectedFile })
+          if ($matchingCandidate.Count -gt 0) {
+            $candidateParts = $matchingCandidate[0] -split '\s+', 4
+            $actualSha = $candidateParts[1].ToLowerInvariant()
+          }
+        }
+        if ($actualSha -ne $expectedSha) {
+          [void]$script:CrossCheckFailures.Add('expected ' + $expectedFile + ' sha256:' + $expectedSha + ' but observed sha256:' + $actualSha)
+        }
+      }
+    }
+
     Add-Check -Id 'digest-cross-check' -Ok ($script:CrossCheckFailures.Count -eq 0) `
-      -Detail ($script:CrossCheckFailures.Count.ToString() + ' disagreement(s) between the provisioner''s digests and Get-FileHash')
+      -Detail ($script:CrossCheckFailures.Count.ToString() + ' disagreement(s) among expected pins, provisioner digests and Get-FileHash')
 
     # ------------------------------------------------------------------------------------------
     # 10. Merge, publication and verification facts, read from the trailer.
@@ -620,9 +656,30 @@ try {
     }
 
     if ($script:Mode -ne 'VERIFY_ONLY') {
-      Add-Check -Id 'merged-issuers' -Ok ((Get-MachineValue -Lines $script:MachineBlock -Key 'merge.issuers') -eq $script:SourceDirs.Count.ToString()) `
-        -Detail ('one issuer per source set is what these bundles declare; merged issuers=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'merge.issuers') + ' from ' + $script:SourceDirs.Count.ToString() + ' source set(s). A different number means the population is not what was supplied')
-      Add-Check -Id 'merged-securities' -Ok $true -Class 'info' -Detail ('securities=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'merge.securities') + '  listings=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'merge.listings') + '  corporateActions=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'merge.actions'))
+      $expectedIssuerCount = $script:SourceDirs.Count
+      if ($ExpectedIssuers -ge 0) { $expectedIssuerCount = $ExpectedIssuers }
+      $mergedIssuerCount = Get-MachineValue -Lines $script:MachineBlock -Key 'merge.issuers'
+      $mergedSecurityCount = Get-MachineValue -Lines $script:MachineBlock -Key 'merge.securities'
+      $mergedListingCount = Get-MachineValue -Lines $script:MachineBlock -Key 'merge.listings'
+      $mergedActionCount = Get-MachineValue -Lines $script:MachineBlock -Key 'merge.actions'
+      $mergeCountsMatch = $mergedIssuerCount -eq $expectedIssuerCount.ToString()
+      $mergeCountDetail = 'issuers expected=' + $expectedIssuerCount.ToString() + ' actual=' + $mergedIssuerCount
+      if ($ExpectedSecurities -ge 0) {
+        $mergeCountsMatch = $mergeCountsMatch -and ($mergedSecurityCount -eq $ExpectedSecurities.ToString())
+        $mergeCountDetail += '; securities expected=' + $ExpectedSecurities.ToString() + ' actual=' + $mergedSecurityCount
+      }
+      if ($ExpectedListings -ge 0) {
+        $mergeCountsMatch = $mergeCountsMatch -and ($mergedListingCount -eq $ExpectedListings.ToString())
+        $mergeCountDetail += '; listings expected=' + $ExpectedListings.ToString() + ' actual=' + $mergedListingCount
+      }
+      if ($ExpectedActions -ge 0) {
+        $mergeCountsMatch = $mergeCountsMatch -and ($mergedActionCount -eq $ExpectedActions.ToString())
+        $mergeCountDetail += '; corporate actions expected=' + $ExpectedActions.ToString() + ' actual=' + $mergedActionCount
+      }
+      $mergeCountDetail += '; source sets=' + $script:SourceDirs.Count.ToString()
+      Add-Check -Id 'merged-issuers' -Ok $mergeCountsMatch `
+        -Detail ($mergeCountDetail + '. Supplied expected counts, when present, pin a composite independently of source-set count')
+      Add-Check -Id 'merged-securities' -Ok $true -Class 'info' -Detail ('securities=' + $mergedSecurityCount + '  listings=' + $mergedListingCount + '  corporateActions=' + $mergedActionCount)
       $planActions = @(Get-MachineLines -Lines $script:MachineBlock -Key 'plan.action')
       foreach ($line in $planActions) {
         $parts = $line -split '\s+', 3
@@ -646,8 +703,34 @@ try {
       -Detail ('the published set re-loads through the EXISTING identity loader (loadIdentitySourcesFromDir): available=' + $(Show-Value -Value $verified -Fallback 'NOT REPORTED') + $script:PostNote)
 
     if ($verified -eq 'true') {
-      Add-Check -Id 'verified-record-counts' -Ok $true -Class 'info' `
-        -Detail ('issuers=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'verification.issuers') + ' securities=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'verification.securities') + ' listings=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'verification.listings') + ' corporateActions=' + (Get-MachineValue -Lines $script:MachineBlock -Key 'verification.actions'))
+      $verifiedIssuers = Get-MachineValue -Lines $script:MachineBlock -Key 'verification.issuers'
+      $verifiedSecurities = Get-MachineValue -Lines $script:MachineBlock -Key 'verification.securities'
+      $verifiedListings = Get-MachineValue -Lines $script:MachineBlock -Key 'verification.listings'
+      $verifiedActions = Get-MachineValue -Lines $script:MachineBlock -Key 'verification.actions'
+      $verifiedCountsMatch = $true
+      $verifiedCountsClass = 'info'
+      $verifiedCountsDetail = 'issuers=' + $verifiedIssuers + ' securities=' + $verifiedSecurities + ' listings=' + $verifiedListings + ' corporateActions=' + $verifiedActions
+      if ($script:Mode -ne 'PREFLIGHT' -and $ExpectedIssuers -ge 0) {
+        $verifiedCountsMatch = $verifiedCountsMatch -and ($verifiedIssuers -eq $ExpectedIssuers.ToString())
+        $verifiedCountsClass = $script:PostClass
+        $verifiedCountsDetail += '; expected issuers=' + $ExpectedIssuers.ToString()
+      }
+      if ($script:Mode -ne 'PREFLIGHT' -and $ExpectedSecurities -ge 0) {
+        $verifiedCountsMatch = $verifiedCountsMatch -and ($verifiedSecurities -eq $ExpectedSecurities.ToString())
+        $verifiedCountsClass = $script:PostClass
+        $verifiedCountsDetail += '; expected securities=' + $ExpectedSecurities.ToString()
+      }
+      if ($script:Mode -ne 'PREFLIGHT' -and $ExpectedListings -ge 0) {
+        $verifiedCountsMatch = $verifiedCountsMatch -and ($verifiedListings -eq $ExpectedListings.ToString())
+        $verifiedCountsClass = $script:PostClass
+        $verifiedCountsDetail += '; expected listings=' + $ExpectedListings.ToString()
+      }
+      if ($script:Mode -ne 'PREFLIGHT' -and $ExpectedActions -ge 0) {
+        $verifiedCountsMatch = $verifiedCountsMatch -and ($verifiedActions -eq $ExpectedActions.ToString())
+        $verifiedCountsClass = $script:PostClass
+        $verifiedCountsDetail += '; expected corporate actions=' + $ExpectedActions.ToString()
+      }
+      Add-Check -Id 'verified-record-counts' -Ok $verifiedCountsMatch -Class $verifiedCountsClass -Detail $verifiedCountsDetail
       $dataClass = Get-MachineValue -Lines $script:MachineBlock -Key 'verification.dataClass'
       Add-Check -Id 'data-class-is-operator-supplied' -Ok ($dataClass -eq 'OPERATOR_SUPPLIED') -Class $script:PostClass `
         -Detail ('rosterDataClass=' + $(Show-Value -Value $dataClass -Fallback 'NOT REPORTED') + '. SYNTHETIC_FIXTURE would mean a fixture was published as operational data' + $script:PostNote)

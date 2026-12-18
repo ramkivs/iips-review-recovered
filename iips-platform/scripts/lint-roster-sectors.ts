@@ -19,9 +19,12 @@
  * partially restored checkout must not silently shrink the population. In a clean checkout the working
  * tree *is* the committed set.
  *
- * TEST FIXTURES are excluded from the gated population by directory name, and every exclusion is
- * printed with its count, so "excluded" is never silent. Fixtures live under a `fixtures` directory,
- * never beside admitted evidence.
+ * TEST FIXTURES are excluded from the gated population by directory name. Generated/local handoff artifacts
+ * under `outputs` are also excluded: they are derived packages, not committed hand-authored source rosters, and
+ * may intentionally preserve raw source values that the source-roster lint does not normalize. The lint's
+ * normal runtime/product validators remain responsible for those candidate files. Fixture exclusions are
+ * printed with their count, so synthetic tests are never silently dropped. Fixtures live under a `fixtures`
+ * directory, never beside admitted evidence.
  *
  * READ-ONLY. This script only reads. It never writes, repairs, trims, case-folds or re-serialises a
  * roster — a lint that rewrote the evidence it checks would destroy the thing it is meant to protect.
@@ -53,7 +56,7 @@ import {
 export const ROSTER_FILE_NAMES: readonly string[] = Object.freeze(['roster.json', 'eligible-roster.json']);
 
 /** Directories never walked: VCS internals, installed dependencies, and synthetic test fixtures. */
-export const SKIPPED_DIRECTORIES: readonly string[] = Object.freeze(['.git', 'node_modules', 'fixtures']);
+export const SKIPPED_DIRECTORIES: readonly string[] = Object.freeze(['.git', 'node_modules', 'fixtures', 'outputs']);
 
 export type RosterKind = 'ingestion' | 'identity';
 

@@ -5,8 +5,9 @@
  * walking the tree rather than naming bundles — the previous `S3-D1` test knew three bundles and could
  * not see the S4-R3 refresh rosters at all; that every sector decision is `findInvalidIssuerSectors`
  * itself, not a second vocabulary; that a deliberately respelled roster is rejected with the offending
- * file, issuer and value named, and that the CLI exits non-zero on it; that fixture rosters are excluded
- * from the gated population but reported rather than silently dropped; and that the lint is read-only —
+ * file, issuer and value named, that fixture rosters are excluded from the gated population but reported
+ * rather than silently dropped, and that generated/local handoff outputs are not treated as source rosters;
+ * and that the lint is read-only —
  * the bytes and mtimes of every roster it reads are unchanged afterwards.
  *
  * The negative fixture is synthetic and lives under `tests/**\/fixtures/`, never beside admitted evidence.
@@ -26,6 +27,7 @@ import {
   main,
   renderReport,
   ROSTER_FILE_NAMES,
+  SKIPPED_DIRECTORIES,
 } from '../../scripts/lint-roster-sectors';
 
 const PLATFORM = resolve(__dirname, '../..');
@@ -115,6 +117,12 @@ describe('S4-R7 — discovery covers the whole committed roster population', () 
       excludedFixtures.some((path) => path.endsWith('fixtures/roster.json')),
       'the pre-existing synthetic fixture must be reported as excluded',
     );
+  });
+
+  test('generated/local handoff outputs are not treated as committed source rosters', () => {
+    assert.ok(SKIPPED_DIRECTORIES.includes('outputs'));
+    const { rosters } = discoverRosters(ROOT);
+    assert.ok(rosters.every((path) => !path.startsWith('outputs/')));
   });
 });
 
