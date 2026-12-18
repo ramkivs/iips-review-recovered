@@ -346,6 +346,30 @@ describe('IID Stage 2 script — it fabricates nothing and defaults to read-only
       'the one npm mention must be the guidance that says this script does not install');
   });
 
+  test('the broad composite can be pinned by merged counts and exact raw candidate hashes', () => {
+    for (const parameter of [
+      '[int]$ExpectedIssuers = -1',
+      '[int]$ExpectedSecurities = -1',
+      '[int]$ExpectedListings = -1',
+      '[int]$ExpectedActions = -1',
+      '[string]$ExpectedRosterSha256 =',
+      '[string]$ExpectedListingMapSha256 =',
+      '[string]$ExpectedCorporateActionsSha256 =',
+    ]) {
+      assert.equal(CODE.includes(parameter), true, `the wrapper must expose ${parameter}`);
+    }
+    assert.equal(CODE.includes("$expectedIssuerCount = $script:SourceDirs.Count"), true,
+      'legacy one-issuer-per-source use remains the default');
+    assert.equal(CODE.includes('$expectedIssuerCount = $ExpectedIssuers'), true,
+      'a multi-issuer baseline can specify its actual composed count');
+    assert.equal(CODE.includes("$matchingExisting = @($script:Layer1ExistingDigests"), true,
+      'verify-only checks the live file bytes against expected raw pins');
+    assert.equal(CODE.includes("$matchingCandidate = @($candidateLines"), true,
+      'preflight/execute check the composed candidate bytes against expected raw pins');
+    assert.equal(CODE.includes("$verifiedCountsMatch = $verifiedCountsMatch -and ($verifiedListings -eq $ExpectedListings.ToString())"), true,
+      'post-publication and verify-only enforce the expected loaded record counts');
+  });
+
   test('non-execution is reported as a failure, never as a pass', () => {
     assert.equal(CODE.includes("Add-Check -Id 'resolution-probed' -Ok $false"), true,
       '-NoProbe must fail its check rather than be silently skipped');
