@@ -1,0 +1,50 @@
+{
+  "status": "SCREENING_ONLY_NOT_ADMITTED",
+  "units": "INR crore",
+  "series": [
+    {
+      "year": "2023",
+      "revenue": "13315.97",
+      "pbt": "2132.73",
+      "finance": "175.74",
+      "da": "236.29",
+      "ebitda_derived": "2544.76",
+      "margin_percent": "19.11058676161030702231981598036042436263"
+    },
+    {
+      "year": "2024",
+      "revenue": "14096.11",
+      "pbt": "198.23",
+      "finance": "296.37",
+      "da": "240.96",
+      "ebitda_derived": "735.56",
+      "margin_percent": "5.218177213429804392843131899509864778297"
+    },
+    {
+      "year": "2025",
+      "revenue": "14364.29",
+      "pbt": "2671.89",
+      "finance": "350.11",
+      "da": "234.00",
+      "ebitda_derived": "3256.00",
+      "margin_percent": "22.66732292372264831745947763516331123919"
+    }
+  ],
+  "mean_margin_pct": "15.66536229958758657754080850501120012671",
+  "population_stddev_pct": "7.528627595166226434888055278434806695816",
+  "resilience_raw": "0.5194092896680449902816386974530516266984",
+  "resolver_rounded": 0.519409,
+  "visible_current_borrowings_divided_by_ebitda": "4.288759584534232421556365218337049322965",
+  "visible_current_borrowings_plus_leases_divided_by_ebitda": "4.380607972157267931915819239762901734733",
+  "gross_debt_status": "Not computed: non-current borrowings and current maturity dashes not converted to zero; W07 aggregation and source eligibility unresolved.",
+  "frozen_comparison": {
+    "recordId": "sector.consumer:ASIAN_PAINTS:2025-03-31",
+    "marginResilience": 0.883093197042714,
+    "debtEbitda": 0.360310740462807
+  },
+  "limitations": [
+    "Simulated filing/as-of dates; source dissemination and independent origin are unverified.",
+    "Three-year-only window; additional consecutive history and comparability of acquisitions/disposals require investigation.",
+    "No cohort admission or exit adjudication."
+  ]
+}

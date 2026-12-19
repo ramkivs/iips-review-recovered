@@ -1,0 +1,48 @@
+           ii   Deferred Tax related to items recognised in Other Comprehensive Income during the year :                           ` Crore
+                                                                                             Year ended        Year ended
+                                                                               March 31, 2024    March 31, 2023
+       On remeasurements of deﬁned beneﬁt plans
+               Deferred tax                                                                          0.15                 (1.74)
+       On revaluation of cash ﬂow hedges
+               Deferred tax                                                                                   (3.49)                 (0.07)
+       On Debt instruments measured at fair value through other comprehensive income
+               Deferred tax                                                                                   (0.08)                              -
+        TOTAL                                                                                               (3.42)                (1.81)
+
+    B   Reconciliation of tax expense and the accounting proﬁt
+         The reconciliation between estimated income tax expense at statutory income tax rate and income tax expense reported in
+          Consolidated Statement of Proﬁt and Loss is given below:
+                                                                                                                        ` Crore
+                                                                                             Year ended        Year ended
+                                                                               March 31, 2024    March 31, 2023
+          Proﬁt Before Tax                                                                      198.23            2,132.73
+         Income tax rate (Weighted Average Tax rate for group)                                  35.41%           32.70%
+         Expected income tax expense                                                             70.20             697.50
+         Tax effect of adjustments to reconcile expected Income Tax Expense to reported
+        Income Tax Expense:
+         Deduction under Sec 80IC & 80IE of Indian Income Tax Act, 1961                                (108.33)              (300.53)
+           Effect of other tax offsets                                                                    3.47                1.39
+          Tax impact of income not subject to tax                                                               (7.29)                 (3.26)
+          Tax effects of amounts which are not deductible for taxable income                            276.93              12.61
+         Adjustments for current tax of prior periods (Excess MAT utilised) (Refer note (e) below)               0.62                 (6.00)
+         Deferred Tax Asset not recognised on losses (Refer note (h) below)                            231.23              60.03
+          Tax effect of long term capital losses for which no deferred tax asset is recognised
+                                                                                             269.49                              -
+           (Refer note (h) below)
+          Tax impacts/ beneﬁts in overseas jurisdictions                                                11.57               (33.97)
+         Others                                                                                 10.88                2.50
+           Total income tax expense                                                              758.78            430.27
+         The Company beneﬁts from the tax holiday available to units set up under section 80-IC and 80-IE of Income Tax Act, 1961.
+         These tax holidays are available for a period of ten years from the date of commencement of operations.
+
+    C   Tax Assets And Liabilities                                                                                       ` Crore
+                                                                                     As at            As at
+                                                                               March 31, 2024    March 31, 2023
+         Non-Current Tax Assets (net)                                                            121.59             101.32
+          Current Tax Liabilities (net)                                                                58.46              14.71
+
+
+
+
+
+500

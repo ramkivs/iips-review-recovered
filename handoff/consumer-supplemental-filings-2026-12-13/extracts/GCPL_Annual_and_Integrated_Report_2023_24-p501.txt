@@ -1,0 +1,62 @@
+        Financial Statements | Consolidated
+
+
+
+
+                                                                                                                    ` Crore Note 7: Other Investments (Non-Current)
+                                                                                   Amounts
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+ Quoted, fully paid up:
+ At Amortised Cost
+ Investments in Target Mutual fund                                                           213.80             199.08
+ Unquoted, fully paid up:
+ At amortised cost
+ Investments in Government Bonds                                                           568.63             640.25
+ Investments in Non-convertible Debentures with Non-Banking Financial Companies                  997.09                              -
+ At Fair Value through Proﬁt or Loss
+ Investment – Early Spring Fund                                                                   7.96                              -
+ Investment in Equity Instruments*
+                                                                                                                                                                             -                              -
+ Godrej One Premises Management Pvt Ltd.* (1400 equity shares of ` 10 each)
+ Total                                                                                      1,787.48            839.33
+ Aggregate Amount of Unquoted Investments                                                  1,573.68             640.25
+ Aggregate Amount of Quoted Investments                                                    213.80             199.08
+ Aggregate Market Value of Quoted Investments                                               213.76             199.30
+ Aggregate Provision for Impairment in the Value of Investments                                                                         -                              -
+* mounts less than 0.01 crores
+
+                                                                                                                    ` Crore Note 8: Loans (Non-Current)
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+ Unsecured, Considered Good, Unless Otherwise Stated
+ Loans to Employees                                                                                  0.01                0.03
+ Total                                                                                          0.01               0.03
+
+                                                                                                                    ` Crore Note 9: Other Non-Current Financial Assets
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+ Unsecured, Considered Good, Unless Otherwise Stated
+ Security Deposits                                                                            23.92              21.01
+ Others                                                                                        1.01                0.60
+ TOTAL                                                                                     24.93             21.61
+
+ Note 10: Income Taxes
+
+ A  Income tax expense consists of the following:
+  i   Tax expense recognised in the Statement of Proﬁt and Loss                                                      ` Crore
+                                                                                         Year ended        Year ended
+                                                                           March 31, 2024    March 31, 2023
+     Current Tax:
+     Current tax on proﬁts for the year                                                        394.63             396.25
+     Deferred tax (net)                                                                       70.07                7.21
+    MAT Credit Recognised (adjustment on account of previous period audit)                          0.62                 (6.00)
+    MAT credit utilised                                                                    198.46              32.81
+    MAT credit derecognised                                                                 95.00                              -
+      Total income tax expense                                                              758.78            430.27
+     Deferred tax is in respect of origination and reversal of temporary differences. This also includes derecognition of previously
+     recognised deductible temporary differences (i.e MAT).
+
+
+
+                                                                                                          499

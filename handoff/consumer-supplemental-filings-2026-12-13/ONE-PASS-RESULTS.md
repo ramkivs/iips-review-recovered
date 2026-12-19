@@ -1,0 +1,23 @@
+# Supplemental evidence — consolidated one-pass result
+
+## Outcome
+
+Four transferred issuer PDFs were reviewed and screened; the reconstructed FY22 GCPL PDF and FY23 PDF were subsequently checked as well. No supplemental observation is admitted. V-08, V-09, real-source V-10, the full paired-composite V-12 criterion and V-13 remain open; this document does not adjudicate them. Detailed evidence and qualification history are in `SYSTEMATIC-SCREEN-AND-GCPL-LEADS.md`, `SCREENING-AND-V10-REPLAY.md`, `GCPL-FIVE-YEAR-USER-HANDOFF.md`, and `PUBLICATION-AND-REFUSAL-LEADS.md`.
+
+## What was executed
+
+- The real Consumer resolver returned five-year GCPL margin resilience **0.639670**, independently recalculated as **0.639669638436…** with Decimal. Source-cell extraction matched 32/32 checked cells: all 20 target terms and 12 overlapping comparative cells, using row/column coordinates from hash-pinned PDFs. `gcpl-five-year-source-cell-audit.json` SHA-256 `06774a027cc05c321063374a1c536d80dd5d9d442b52ec74bbd31d08623fea87`; resolver transcript SHA-256 `9bc1cc7ac0f126c5663b1f76cd54b5e15a669dbc58468792f7d5b77555fa7515`; independent arithmetic SHA-256 `5f7c75174541e9214241e3ff8ecdd0a7596b5450fd1e99fb9bc4f753686e983e`. These are extraction and arithmetic checks of the same local primary documents, not independent proof of their origin, public timing, approved comparability, or a complete supplemental-cohort audit. The resolver harness uses **simulated** filing and as-of dates; it is a screening lead, not an admissible V-09 crossing.
+- Actual source-page inspection established material group changes in FY24: the May 2023 Raymond consumer-care acquisition, integration precluding separate P&L ascertainment, Africa disposal, and ₹2,476.86 crore exceptional items. Consolidated labels alone cannot establish unchanged perimeter or approved comparability. No exceptional charges were silently removed.
+- GCPL FY24 visible borrowings/EBITDA is a numeric leverage lead, not an accepted W07 result: debt lines include unresolved dashes and a ₹0.01 crore displayed component discrepancy. A real resolver run with the ambiguous inputs withheld refused `DERIVATION_BLOCKED / FIELD_DERIVATION_INPUT_MISSING`; simulated dates and withheld fields mean this is a diagnostic, not proof the company failed to disclose debt.
+- GCPL FY24 actual annual PBT is positive, and a source-hash-checked real resolver replay of tax/PBT returned `INVALID / FIELD_OUT_OF_RANGE`; dates were simulated. A search lead identifies negative Q4 PBT, but the actual qualification selects annual periods, so Q4 cannot substantiate the annual negative-PBT branch. The specification requests three refusal codes for non-positive PBT even though the implementation's third code applies to a positive-PBT out-of-range branch.
+- Emami and ITC source rows were inspected; attributable profit precision, demerger/action treatment, and date-aligned official market evidence remain unresolved. No qualifying P/E or price-contribution crossing was manufactured.
+
+## Source and timing
+
+The FY22 reconstructed PDF matches the user's independently supplied file length and SHA-256, establishing transfer identity, not external source provenance. FY23 and FY25 indexed exchange-submission documents and FY24 issuer/exchange-adjacent leads were located, but direct retrieval/byte or version matching and authenticated actual dissemination time remained unavailable. The BSE item titled shareholder letter for FY25 is not evidence that the full annual report itself was disseminated at its timestamp. None of the leads overrides the supplemental plan's fixed cutoff or substitutes a signing date for proven availability.
+
+## Contract and protection state
+
+The original V-12 paired v1/v3 full composite comparison remains structurally infeasible for the frozen set; governed shared-component comparisons do not establish full parity or non-inflation. Brand-loyalty and v1 FCF inputs were not invented; Consumer FCF yield remains deferred to v3.1.0 with its previously documented design guardrails. Current-workspace and clean frozen-candidate replays are useful but do not complete V-13's clean-environment evidence.
+
+Final read-only checks reran the 32-cell audit and reproduced the five-year transcript byte-for-byte. The live `buildVerificationGate()` reports Consumer **ENTERED — ADJUDICATION PENDING**, **8/8**, all 13 exits **NOT ADJUDICATED**, and certification, registry and routing eligibility false. Frozen Consumer E-06 SHA-256 remains `c6189de0fe2df720d38b5d0f543405746eb7ca0d73f5af0400c2a1e21d9a9703`; protected artifact diff is empty. No frozen observations were added or rewritten.

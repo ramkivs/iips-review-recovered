@@ -1,0 +1,350 @@
+{
+  "status": "LEAD_INDEX_ONLY_NOT_COMPLETE_PAGE_AUDIT",
+  "tool": "PyMuPDF text extraction; Unicode NFKC normalization; regex page matches",
+  "limitations": "Misses wording variants and image-only information; hits need manual page, period, scope and context verification. NIL hits include irrelevant disclosures.",
+  "patterns": {
+    "pbt": "profit\\s*(?:/\\s*\\(loss\\))?\\s*before\\s*(?:tax|exceptional)",
+    "volume_growth": "volume\\s+growth|growth\\s+in\\s+volume",
+    "ebitda": "\\bebitda\\b",
+    "quarter": "quarter(?:ly)?\\s*(?:ended|results)",
+    "nil": "\\bnil\\b",
+    "borrowings": "\\bborrowings\\b",
+    "exceptional": "exceptional\\s+items?"
+  },
+  "documents": [
+    {
+      "name": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "sha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pageCount": 588,
+      "pagesWithEmptyTextLayer": [
+        3,
+        36,
+        46,
+        96,
+        130,
+        177,
+        562,
+        587,
+        588
+      ],
+      "hits": {
+        "pbt": [
+          234,
+          379,
+          380,
+          469,
+          470,
+          502,
+          548,
+          557,
+          558,
+          559,
+          560
+        ],
+        "volume_growth": [
+          37,
+          48,
+          66,
+          99,
+          100,
+          101,
+          118,
+          122,
+          123,
+          247,
+          346,
+          572
+        ],
+        "ebitda": [
+          37,
+          43,
+          48,
+          54,
+          67,
+          99,
+          240,
+          247,
+          346,
+          572
+        ],
+        "quarter": [
+          347,
+          348,
+          430,
+          546
+        ],
+        "nil": [
+          260,
+          265,
+          267,
+          268,
+          336,
+          337,
+          347,
+          352,
+          355,
+          405,
+          411,
+          416,
+          423,
+          431,
+          442,
+          444,
+          461,
+          495,
+          508,
+          522,
+          531,
+          576,
+          577,
+          578
+        ],
+        "borrowings": [
+          92,
+          93,
+          269,
+          378,
+          381,
+          390,
+          423,
+          428,
+          445,
+          446,
+          447,
+          450,
+          451,
+          453,
+          454,
+          468,
+          471,
+          482,
+          494,
+          509,
+          514,
+          515,
+          520,
+          522,
+          535,
+          536,
+          538,
+          539,
+          540,
+          541,
+          549,
+          554
+        ],
+        "exceptional": [
+          93,
+          234,
+          379,
+          430,
+          451,
+          454,
+          469,
+          492,
+          521,
+          533,
+          545,
+          546,
+          548
+        ]
+      }
+    },
+    {
+      "name": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "sha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pageCount": 596,
+      "pagesWithEmptyTextLayer": [
+        94,
+        132,
+        181,
+        595,
+        596
+      ],
+      "hits": {
+        "pbt": [
+          403,
+          404,
+          493,
+          494,
+          525,
+          568,
+          576,
+          577,
+          578,
+          579
+        ],
+        "volume_growth": [
+          43,
+          44,
+          45,
+          48,
+          60,
+          97,
+          98,
+          99,
+          113,
+          249,
+          262,
+          365
+        ],
+        "ebitda": [
+          37,
+          38,
+          43,
+          50,
+          52,
+          61,
+          97,
+          248,
+          262,
+          365
+        ],
+        "quarter": [
+          350,
+          368,
+          454,
+          567
+        ],
+        "nil": [
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          280,
+          353,
+          365,
+          366,
+          372,
+          377,
+          390,
+          430,
+          431,
+          437,
+          467,
+          485,
+          518,
+          552,
+          589
+        ],
+        "borrowings": [
+          90,
+          91,
+          264,
+          402,
+          405,
+          414,
+          447,
+          452,
+          470,
+          471,
+          472,
+          475,
+          476,
+          478,
+          479,
+          492,
+          495,
+          507,
+          517,
+          532,
+          536,
+          541,
+          556,
+          557,
+          559,
+          560,
+          561,
+          569,
+          573
+        ],
+        "exceptional": [
+          91,
+          246,
+          403,
+          454,
+          476,
+          479,
+          493,
+          515,
+          542,
+          543,
+          554,
+          565,
+          567,
+          568
+        ]
+      }
+    },
+    {
+      "name": "ITC-Financial-Result-Q2-FY2027-cfs.pdf",
+      "sha256": "49a01cd447bba1a5c3c19b966e18510c9433cdd5af5c3938557f161acff994aa",
+      "pageCount": 6,
+      "pagesWithEmptyTextLayer": [],
+      "hits": {
+        "pbt": [
+          1,
+          3,
+          5
+        ],
+        "volume_growth": [],
+        "ebitda": [],
+        "quarter": [
+          2
+        ],
+        "nil": [],
+        "borrowings": [
+          4,
+          5
+        ],
+        "exceptional": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "emami-ltd-q4-fy26-results.pdf",
+      "sha256": "e1e0c5ba22277a57ab4b7e91e6375b826beff9a30ba4a880f8c565d71bc39885",
+      "pageCount": 22,
+      "pagesWithEmptyTextLayer": [],
+      "hits": {
+        "pbt": [
+          9,
+          11,
+          17,
+          19
+        ],
+        "volume_growth": [],
+        "ebitda": [],
+        "quarter": [
+          3,
+          4,
+          8,
+          9,
+          12,
+          13,
+          15,
+          17
+        ],
+        "nil": [],
+        "borrowings": [
+          10,
+          11,
+          18,
+          19
+        ],
+        "exceptional": [
+          9,
+          12,
+          17,
+          20
+        ]
+      }
+    }
+  ]
+}
