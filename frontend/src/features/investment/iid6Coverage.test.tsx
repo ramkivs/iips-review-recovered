@@ -57,6 +57,37 @@ describe('a valid report renders (the assertReport regression)', () => {
   });
 });
 
+describe('the report is organized for scanning and inspection', () => {
+  it('shows a summary first and keeps raw fields available within each observed-row card', async () => {
+    stub(() => new Response(JSON.stringify(COVERAGE_REPORT), { status: 200 }));
+    const { container } = renderPage();
+
+    await screen.findByRole('heading', { name: /^Identity coverage$/i });
+    expect(screen.getByRole('heading', { name: 'Coverage summary' })).toBeInTheDocument();
+    expect(screen.getByText('Observed rows')).toBeInTheDocument();
+    expect(screen.getByText('Holdings in scope')).toBeInTheDocument();
+    expect(
+      Array.from(container.querySelectorAll('.identity-coverage__section'))
+        .slice(0, 4)
+        .map((section) => section.getAttribute('aria-labelledby')),
+    ).toEqual([
+      'coverage-summary-title',
+      'coverage-counts-title',
+      'coverage-source-title',
+      'coverage-rows-title',
+    ]);
+
+    const resolved = container.querySelector('[data-observation-id="o-resolved"]') as HTMLElement;
+    const unresolved = container.querySelector('[data-observation-id="o-unresolved"]') as HTMLElement;
+    expect(resolved.querySelector('details')?.open).toBe(false);
+    expect(unresolved.querySelector('details')?.open).toBe(true);
+    expect(resolved.querySelector('details')?.textContent).toContain('symbol');
+    expect(unresolved.querySelector('details')?.textContent).toContain('isin');
+    expect(resolved.textContent).toContain('No resolution reason supplied by the report.');
+    expect(unresolved.textContent).toContain('The ISIN is not present in the eligible roster');
+  });
+});
+
 describe('rows link out only when an identity is known', () => {
   it('links a resolved row to the company assessment and the candidate view', async () => {
     stub(() => new Response(JSON.stringify(COVERAGE_REPORT), { status: 200 }));
@@ -95,7 +126,7 @@ describe('rows link out only when an identity is known', () => {
     const unresolvedRow = container.querySelector('[data-state="UNMATCHED"]') as HTMLElement;
     expect(unresolvedRow).not.toBeNull();
     expect(unresolvedRow.querySelectorAll('a')).toHaveLength(0);
-    expect(unresolvedRow.textContent).toContain('no identity');
+    expect(unresolvedRow.textContent).toContain('No canonical identity was resolved.');
   });
 });
 
@@ -106,7 +137,7 @@ describe('freshness and boundary coverage are stated, not estimated', () => {
 
     await screen.findByRole('heading', { name: /^Identity coverage$/i });
     expect(screen.getByText('Coverage as of')).toBeInTheDocument();
-    expect(screen.getByText('2026-11-06')).toBeInTheDocument();
+    expect(screen.getAllByText('2026-11-06').length).toBeGreaterThan(0);
     expect(screen.getByText('Report generated at')).toBeInTheDocument();
     expect(screen.getAllByText(/synthetic eligible roster/).length).toBeGreaterThan(0);
   });
