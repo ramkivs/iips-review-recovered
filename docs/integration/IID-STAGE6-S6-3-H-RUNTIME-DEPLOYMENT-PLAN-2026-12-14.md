@@ -9,10 +9,13 @@
 - **Identity handoff:** `outputs/iid-s6-3-broad-preserving-composite.zip`
 - **ZIP SHA-256:** `2309d8a7b847d5b310375e78ec61ed91f2bd7c1ab3d538137164cb770094bce4` (18 entries; also in `.zip.sha256`; archive integrity and byte-for-byte workspace contents verified). The package includes the Stage 2 sidecar-preservation guard and synchronized personal Windows wrapper/runbook.
 - **Windows steps:** `outputs/iid-s6-3-broad-preserving-composite/PERSONAL-WINDOWS-APPLY.md`
+- **Execution receipt:** `docs/integration/IID-STAGE6-S6-3-PERSONAL-WINDOWS-EXECUTION-RECEIPT-2026-12-18.md`
 
-> This revision supersedes the earlier plan-only draft, which predated the verified composite and included optional live-API steps. Use the pinned 67/67/69/0 candidate and the Windows runbook below; do not use the older combined HTTP diagnostic. This is a personal local workflow, not a production or application-distribution deployment.
+> **Execution status (operator-reported 2026-12-18): COMPLETE for the personal H: runtime deployment.** The dataset and identity publication/verification outputs passed, and the process-only diagnostic reported the expected raw serving-tree/data-root values with `networkRequests=0`. See the execution receipt for counts, scope, and the diagnostic's false-negative derived status fields. The plan-time state and pending-step list below are historical; do not repeat completed installations.
+>
+> This is a personal local workflow, not a production or application-distribution deployment. It does not close the separate Stage 6 S6-3 “Marico / KEC v1 mints” milestone.
 
-## Current result
+## Candidate preparation (pre-execution)
 
 The broad-preserving identity candidate is built and validated offline. It is the selected scope; do **not** substitute the old narrow 3/3/5 candidate.
 
@@ -28,7 +31,7 @@ The broad-preserving identity candidate is built and validated offline. It is th
 
 The candidate's empty corporate-action table means no source declared an action; it does not mean actions were independently checked.
 
-## Windows observations and boundaries
+## Pre-execution Windows observations and boundaries (historical)
 
 A user-supplied process-only report stamped `2026-12-18T08:17:06.0087698Z` reports PID 19288 (`node.exe`) listening on port 8787, serving tree `C:\tmp\iips-review-recovered`, and `IIPS_DATA_DIR=H:\IIPS\runtime\iips-data`, with `networkRequests=0`. It attributes that captured listener's root from process context only. It did not inspect H: dataset or identity files, the portfolio store, or any HTTP/API route. The timestamp is recorded as supplied; no host-clock confirmation is a prerequisite. PID 19288 is historical and must not be used as a stop command.
 
@@ -38,15 +41,8 @@ The user previously reported an older combined service diagnostic that made HTTP
 
 The owner-local `current-listing-evidence.json` remains outside the identity candidate. Its referenced 304-byte owner-copied excerpt was supplied and its SHA-256 matches the digest in the evidence JSON, but the excerpt says it is not a direct exchange download and its original retrieval time is unknown; the match establishes byte identity, not independent NSE authenticity. The evidence claims effective 2026-12-17, after the candidate's `asOf=2026-12-14`, so they remain excluded from the candidate. The Windows wrapper and runbook preserve the complete marker/JSON pair byte-for-byte when present, without validating the claim or extending `validUntil`.
 
-## Next steps on the Windows laptop
+## Execution status
 
-Follow `outputs/iid-s6-3-broad-preserving-composite/PERSONAL-WINDOWS-APPLY.md` in order. In brief:
+The Windows runbook sequence has been completed on the personal host, according to the operator-supplied outputs recorded in the [execution receipt](IID-STAGE6-S6-3-PERSONAL-WINDOWS-EXECUTION-RECEIPT-2026-12-18.md). The H: dataset and identity are installed and passed their product verifiers; the local listener reports the expected raw serving tree and H: data root. No further install or publication execution is indicated.
 
-1. Extract the identity ZIP to `C:\tmp`, run its Pester test, and use the bundled Stage 2 wrapper with the current `C:\tmp\iips-review-recovered\iips-platform` CLI.
-2. Verify H: identity against either the known 65/65/66/0 baseline pins or the already-installed 67/67/69/0 candidate pins. Stop if neither matches.
-3. Run the pinned 67/67/69/0 source preflight. Independently verify the S4-R3 dataset candidate at the reported Windows path. Both are read-only.
-4. If either target needs installation, gracefully stop the local app, make a fresh backup of only the `investment\identity` and `investment\dataset` target directories outside H: and outside `C:\iips-data`, and require all publication markers to be absent. No portfolio-store backup/read is included.
-5. Use the product dataset writer and identity provisioner for only the missing candidate. Verify both target directories read-only before starting the app. If the H: dataset remains manifest-less, this is a first product publication with no verified prior dataset for automatic rollback; the runbook records that limitation and keeps a cold backup step.
-6. Start the personal app normally, then use the ZIP's process-only diagnostic to confirm the listener's current serving tree and data-root environment. Do not make HTTP/API calls as part of this setup.
-
-No H: write or service operation has been performed in this workspace because it is Linux and cannot access the Windows H: drive. The runbook is ready for that concrete Windows step; it does not ask for another approval.
+The process-only diagnostic's `servingTreeStatus` / `serviceRootStatus` derived fields remain a documented false negative because its bundled-script-relative expected-root calculation is wrong for this layout. The raw process values match the runbook. No HTTP/API health test or portfolio-store access is claimed. The Windows host remains outside this Linux workspace; all Windows evidence is operator-reported.
