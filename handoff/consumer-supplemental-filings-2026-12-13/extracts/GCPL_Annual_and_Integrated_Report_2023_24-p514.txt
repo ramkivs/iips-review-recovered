@@ -1,0 +1,54 @@
+    7)  Debt instruments measured at fair value through other comprehensive income
+
+         This comprises changes in the fair value of debt instruments recognised in other comprehensive income and
+        accumulated within equity. The company transfers amounts from such component of equity to retained earnings
+       when the relevant debt instruments are derecognised.
+
+    8)   Effective portion of Cash Flow Hedges
+
+       The cash ﬂow hedging reserve represents the cumulative portion of gains or losses arising on changes in fair
+         value of designated portion of hedging instruments entered into for cash ﬂow hedges. The cumulative gain or
+          loss arising on changes in fair value of the designated portion of the hedging instruments that are recognised and
+        accumulated under the heading of cash ﬂow reserve will be reclassiﬁed to Statement of Proﬁt and Loss only when
+        the hedged transaction affects the proﬁt or loss or included as a basis adjustment to the non ﬁnancial hedged
+         item.
+
+   Note 21: Non-Current Borrowings
+                                                                                                                        ` Crore
+                                      Maturity Date   Terms of Repayment       Interest            As at          As at
+                                                                                       rate*     March 31, 2024  March 31, 2023
+     A.   Secured
+          Term Loans from banks in    Upto August     Payable in Multiple      5.49% - 5.49%                            -             0.10
+        USD                      2024              Installments every year
+      B.   Unsecured
+          Term loans
+              a)   From Banks in USD    Upto June 2025   Payable in Multiple      1.29% - 5.55%                            -           411.73
+                                                              Installments every year
+                                                                                                                                                                                        -          411.83
+                                                                                                                                                                                        -          411.83
+             Less: Current maturities of                                                                                                                             -          (222.71)
+           long term debt (from banks
+              in USD) (Refer Note 24)
+         TOTAL                                                                                                                                                           -          189.12
+
+     *includes variable and ﬁxed rate instruments. Refer Note 49 A (iii) for interest rate risk and Note 54 for assets pledged as security
+
+                                                                                                                        ` Crore   Note 22: Provisions
+                                                                                     As at            As at
+                                                                               March 31, 2024    March 31, 2023
+      Provision for Employee Beneﬁts
+      Gratuity (Refer Note 44)                                                                      93.33              91.31
+     Compensated Absences                                                                         4.49                4.16
+     Other long term incentives (Refer Note 44)                                                      68.81                7.95
+    TOTAL                                                                                  166.63            103.42
+
+
+                                                                                                                        ` Crore   Note 23: Other Non-Current Liabilities
+                                                                                     As at            As at
+                                                                               March 31, 2024    March 31, 2023
+     Others (includes deferred grants, sundry deposits)                                                  0.71                1.57
+    TOTAL                                                                                        0.71               1.57
+
+
+
+512

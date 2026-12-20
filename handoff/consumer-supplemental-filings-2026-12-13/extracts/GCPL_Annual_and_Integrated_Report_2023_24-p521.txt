@@ -1,0 +1,56 @@
+       Financial Statements | Consolidated
+
+
+
+
+                                                                                                                  ` CroreNote 37: Exceptional Items (Loss)/Gain
+                                                                                       Year ended         Year ended
+                                                                          March 31, 2024     March 31, 2023
+Restructuring costs:
+     Impairment Loss on goodwill and brands (Refer note 52)                                     (1,390.75)                  (6.03)
+      Loss on Sale of Subsidiaries (Net)                                                           (822.01)                               -
+      Loss on Sale of Business                                                                    (105.11)                               -
+     Other restructuring costs                                                                      (71.16)                (29.31)
+Acquisition costs                                                                                    (87.83)                               -
+Settlement of Litigation with tax authorities                                                                                                       -                (18.77)
+TOTAL                                                                                         (2,476.86)              (54.11)
+NOTE:
+For the year ended March 31, 2024, exceptional items includes various restructuring costs pursuant to changes in
+business model and refreshed long term strategy enhancing the focus on ‘proﬁtable growth’ within group’s entities
+in Africa (including Strength of Nature). These include an amount of `1,390.75 Crores on impairment of Goodwill
+and Brands (Refer note 52) due to indications from external and internal sources such as currency devaluation,
+increased competitive action, the group has sold Godrej East Africa Holdings Limited and its subsidiaries and
+incurred loss on sale of Godrej East Africa Holdings Limited and its subsidiaries of ` 822.01crores (Refer note 51) and
+loss on sale of dry hair business in Kenya of ` 105.11 Crores. Exceptional items also include Stamp duty payment and
+other costs in relation to acquisition of Raymond Consumer Care Business of ` 87.83 crore (Refer note 47). Other
+restructuring costs of ` 71.16 crores includes employees’ severance pay, inventory related costs etc necessitated by
+the restructuring.
+‘For the year ended March 31, 2023, exceptional items include impairment loss of ` 6.03 crore towards brands,
+restructuring costs of ` 29.31 crore and ` 18.77 crore on account of litigation settlement under VAT amnesty
+scheme in the Consolidated Financial Statements.
+
+Note 38: Earnings Per Share
+                                                                                        Year ended        Year ended
+                                                                          March 31, 2024    March 31, 2023
+Net Proﬁt/ (Loss) After Tax (` Crore)                                                             (560.55)           1,702.46
+
+Number of Shares outstanding at the beginning of the year                                 1,022,695,318       1,022,581,079
+Add : Shares Issued during the year                                                        125,011            114,239
+Number of Shares outstanding at the end of the year                                      1,022,820,329       1,022,695,318
+
+Weighted Average Number of Equity Shares
+      For calculating Basic EPS                                                         1,022,765,649       1,022,636,084
+      Effect of dilution:
+      Share based                                                                      413,083            229,629
+      For calculating Diluted EPS                                                       1,023,178,732       1,022,865,713
+
+Earnings Per Share Before and After Extraordinary Items
+(Face Value ` 1)
+      Basic (`)                                                                                             (5.48)              16.65
+      Diluted (`)                                                                                          (5.48)              16.65
+
+
+
+
+
+                                                                                                         519

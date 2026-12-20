@@ -1,0 +1,54 @@
+       Financial Statements | Consolidated
+
+
+
+B   Reconciliation of tax expense and the accounting profit
+    The reconciliation between estimated income tax expense at statutory income tax rate and income tax expense reported in
+    Consolidated Statement of Profit and Loss is given below:
+                                                                                                                  ` Crore
+                                                                                        Year ended        Year ended
+                                                                          March 31, 2022    March 31, 2021
+     Profit Before Tax                                                                        2,155.26            2,080.36
+    Statutory Income tax rate                                                         31.94%           31.03%
+    Expected income tax expense                                                           688.35             645.61
+    Tax effect of adjustments to reconcile expected Income Tax Expense to reported
+    Income Tax Expense:
+    Deduction under Sec 80IC & 80IE of Indian Income Tax Act, 1961                                (290.67)              (200.51)
+     Effect of other tax offsets                                                                    4.16                4.36
+    Tax impact of income not subject to tax                                                               (3.36)               (11.32)
+    Tax effects of amounts which are not deductible for taxable income                              10.91              15.43
+    Tax effect on divestment of investment in associate                                                (16.54)                              -
+    Tax benefit in respect of intangible assets (refer note (d) below)                                                                   -              (117.86)
+    Reversal of DTA due to rate change (refer note (i) below)                                          (25.54)              14.57
+    Adjustments for current tax of prior periods (Excess MAT utilised) (refer note (f) below)              (37.23)                 (2.89)
+    Deferred Tax Asset not recognised on losses                                                 42.49              28.20
+    Others                                                                                                (0.70)               (16.05)
+    Total income tax expense                                                              371.87            359.54
+    The Company benefits from the tax holiday available to units set up under section 80-IC and 80-IE of Income Tax Act, 1961.
+    These tax holidays are available for a period of ten years from the date of commencement of operations.
+
+C   Tax Assets And Liabilities                                                                                       ` Crore
+                                                                                As at            As at
+                                                                          March 31, 2022    March 31, 2021
+    Non-Current Tax Assets (net)                                                              89.63              69.32
+    Current Tax Liabilities (net)                                                                22.22              53.30
+
+D    Deferred Tax Assets (Net Of Liabilities):                                                                       ` Crore
+                                                                                As at            As at
+                                                                          March 31, 2022    March 31, 2021
+      Property, Plant and Equipment                                                                (41.61)               (35.45)
+      Intangible assets                                                                           (193.27)              (213.88)
+     Others                                                                                              (1.16)                              -
+     Deferred Tax Asset on account of :
+      Defined benefit obligations                                                              21.08              50.79
+      Intangible assets                                                                    336.72             290.79
+      Provisions                                                                             72.69              81.11
+    MAT credit                                                                         509.46             474.87
+     Others (includes hyperinflation)                                                           27.60              28.56
+      Total Deferred Tax Assets                                                            731.51             676.79
+
+
+
+
+
+                                                                                                         405

@@ -1,0 +1,62 @@
+        Financial Statements | Consolidated
+
+
+
+
+                                                                                                                    ` Crore Note 24: Current Borrowings
+                                   Maturity Date      Terms of  Coupon/ Interest            As at            As at
+                                             Repayment              rate*    March 31, 2024    March 31, 2023
+ A.   Secured
+      Loans repayable on demand  Cash Credit       Payable on    7.50% -9%                     3.88                4.82
+      from banks (Refer Note                   demand
+       below)
+                                                                                               3.88               4.82
+ B.   Unsecured
+      Loans repayable on demand  Upto 12          Multiple       1.03%-38%                 1,046.85             534.94
+      from banks                months          dates
+       Overdraft from banks      On demand     On demand    7.15% - 55.90%**            124.04              82.37
+      Commercial Paper          Upto 12 months   Payable on    7%-7.75%                  1,979.88                              -
+                                                  commercial
+                                                paper
+                                                       maturity date
+                                                                                           3,150.77             617.31
+ C.    Current maturity of long                                                                                                                          -             222.71
+      term debt (Refer Note 21)
+     TOTAL                                                                               3,154.64            844.84
+NOTES:
+The Group does not have any default as on the Balance Sheet date in the repayment of any loan or interest.
+*includes variable and ﬁxed rate instruments. Refer Note 49 A (iii) for interest rate risk and Note 54 for assets pledged
+as security.
+**55.9% interest rate corresponds to interest rate applicable to group’s subsidiary in Argentina operating in
+hyperinﬂationary economy
+
+                                                                                                                    ` Crore Note 25: Trade Payables
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+ Total oustanding dues of micro enterprises and small enterprises                                    51.48              46.40
+ Total outstanding dues of creditors other than micro enterprises and small enterprises*              1,624.00            1,776.77
+ TOTAL                                                                                    1,675.48           1,823.17
+* Trade Payables Includes invoices discounted by Vendors with banks
+Refer Note 49 ( C) for liquidity risk
+Disclsoures pursuant to Micro, Small and Medium Enterprises Development Act, 2006 (MSMED act) are as follows:
+                                                                                 As at            As at
+                                                                           March 31, 2024    March 31, 2023
+  I     The principal amount remaining unpaid to any supplier at the end of the accounting              51.48              46.40
+       year included in trade payables
+  II     Interest due thereon                                                                                                                                  -                              -
+      Trade payable dues to Micro and small enterprises                                        51.48             46.40
+  (a)   The amount of interest paid by the buyer under MSMED act 2006 along with the                  0.00                              -
+      amounts of the payment made to the supplier beyond the appointed day during
+      each accounting year *
+ (b)   The amount of interest due and payable for the period of delay in making payment                                  -                              -
+       (which has been paid but beyond the appointed day during the year) but without
+      adding the interest speciﬁed under the MSMED Act, 2006.
+  (c)   The amount of interest accrued and remaining unpaid at the end of the accounting year                                 -                              -
+ (d)   The amount of further interest remaining due and payable even in the succeeding                                    -                              -
+        year, until such date when the interest dues as above are actually paid to the small
+        enterprise, for the purpose of disallowance as a deductible expenditure under
+       section 23 of MEMED Act 2006.
+* amounts less than ` 0.01 Crores
+
+
+                                                                                                          513

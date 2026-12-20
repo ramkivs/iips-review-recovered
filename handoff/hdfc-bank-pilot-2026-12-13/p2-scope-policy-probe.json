@@ -1,0 +1,25 @@
+{
+  "classification": "SYNTHETIC_ONLY_NOT_HDFC_OR_PRODUCTION",
+  "tests": [
+    {
+      "label": "standalone-only",
+      "outcome": "REPORT",
+      "periodEnd": "2026-03-31",
+      "statementScope": "STANDALONE",
+      "state": "QUALIFIED",
+      "codes": []
+    },
+    {
+      "label": "both-scopes",
+      "outcome": "REPORT",
+      "periodEnd": null,
+      "statementScope": null,
+      "state": "NOT_QUALIFIED",
+      "codes": [
+        "ENGINE_NO_CONSOLIDATED_PERIOD",
+        "ENGINE_REQUIRED_INPUT_UNRESOLVED"
+      ]
+    }
+  ],
+  "note": "Tests current branch W10 selection with synthetic fields. No policy approval or real issuer data."
+}

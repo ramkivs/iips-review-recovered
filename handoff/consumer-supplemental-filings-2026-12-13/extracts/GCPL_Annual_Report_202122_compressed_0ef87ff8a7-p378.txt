@@ -1,0 +1,61 @@
+   Consolidated Statement of Cash Flows for the year ended March 31, 2022
+                                                                                                                        ` Crore
+                                                                                            Year ended          Year ended
+                                                                              March 31, 2022     March 31, 2021
+     A.  CASH FLOW FROM OPERATING ACTIVITIES
+             Profit Before Tax                                                                      2,155.26             2,080.36
+          Adjustments for :
+          Non-Cash Items
+                Depreciation and amortization expenses                                            209.93              203.85
+                 Unrealised Foreign Exchange (Gain) / Loss                                                (10.17)                 9.75
+             Bad Debts Written off                                                                3.20                 4.27
+                 Provision / Write off for Doubtful Debts / Advances                                      2.28                19.79
+                  (Release)/ Provision/ write off for Non Moving Inventory                                      (5.48)                17.00
+                Write off /(write back) of Old Balances                                                  0.06                   (0.72)
+               Expenses on Employee Stock Grant Scheme (ESGS)                                    11.96                 6.09
+                 Provision for diminution in the value of investments/intangible assets                     60.19                61.68
+           Finance cost                                                                        110.16              126.63
+           Loss on sale of Property, Plant & Equipment and Intangible assets (net)                          1.97                 7.63
+              (Profit) on Sale of Investments (net)                                                             (10.90)                 (14.02)
+             Profit on divestment of Associate (Net)                                                         (39.79)                                -
+            (Reversal) /Provision for diminution in the value of investments                                  (15.38)                15.38
+             Fair value (Gain) on financial assets measured at FVTPL (net)                                        (0.62)                   (0.53)
+            Interest Income                                                                               (59.58)                 (35.05)
+           Share of profit in associate                                                                         (0.28)                 0.01
+          Gain on reversal of earnout liability                                                                                                           -                 (42.09)
+          Adjustment due to hyperinflation                                                        21.47                11.96
+                                                                                            279.02             391.63
+          Operating Cash Flows Before Working Capital Changes                                    2,434.28             2,471.99
+          Adjustments for :
+                  (Increase) in inventories                                                               (384.17)                 (70.35)
+                  (Increase) / Decrease in trade receivables                                                  (88.89)                81.44
+               Decrease in loans                                                                    0.02                 0.58
+               Decrease in other financial assets                                                    30.69              113.43
+                  (Increase) / Decrease in other non-current assets                                              (1.70)                 2.09
+                  (Increase) / Decrease in other current assets                                               (96.97)                22.53
+                 Increase/ (Decrease) in trade and other payables                                       83.21               (473.07)
+                 (Decrease)/ Increase in other financial liabilities                                           (74.98)              117.07
+                 (Decrease)/ Increase in other liabilities and provisions                                         (3.38)              161.07
+                                                                                                     (536.17)               (45.21)
+          Cash Generated from Operating Activities                                               1,898.11            2,426.78
+          Adjustment for :
+          Income Taxes paid (net)                                                                    (447.54)               (397.15)
+         Net Cash Flow from Operating Activities ( A )                                          1,450.57            2,029.63
+      B.  CASH FLOW FROM INVESTING ACTIVITIES
+           Purchase of property, plant & equipment and intangible assets (net)                           (276.52)               (163.86)
+           Investment in Mutual Fund (Net)                                                            (242.30)               (136.08)
+           Investment in Deposits with NBFCs                                                         (351.65)               (514.80)
+          Redemption in Deposits with NBFCs                                                   509.80              587.06
+            (Investments)/ Redemption of non convertible debentures with NBFCs (net)                      (65.36)                34.95
+           Investment in commercial papers                                                               (49.98)                                -
+           (Investments in) /Proceeds from fixed deposits having maturities greater than 3                                                                                                     (210.11)                18.08          months (net)
+          Proceeds from divestment of Associate (Net)                                              78.65                                -
+         Payment of liabilities for Business Acquisitions                                               (172.36)               (197.65)
+            (Investments) in Non Current Investments                                                   (143.41)                   (2.51)
+            Interest Received                                                                      59.01                59.31
+         Net Cash Flow (used in) in Investing Activities ( B )                                         (864.23)             (315.50)
+
+
+
+
+376

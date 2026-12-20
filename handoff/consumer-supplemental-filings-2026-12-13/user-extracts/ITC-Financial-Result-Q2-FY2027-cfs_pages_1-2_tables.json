@@ -1,0 +1,127 @@
+{
+  "file": "ITC-Financial-Result-Q2-FY2027-cfs.pdf",
+  "pages": [
+    1,
+    2
+  ],
+  "pdfplumber_available": true,
+  "tables": [
+    {
+      "page": 1,
+      "table_index": 1,
+      "row_count": 11,
+      "rows": [
+        [
+          "Particulars",
+          "",
+          "3 Months ended 30.09.2026",
+          "Corresponding 3 Months ended 30.09.2025",
+          "Preceding 3 Months ended 30.06.2026",
+          "6 Months ended 30.09.2026",
+          "6 Months ended 30.09.2025",
+          "Twelve Months ended 31.03.2026"
+        ],
+        [
+          "",
+          "",
+          "(Unaudited)",
+          "(Unaudited)",
+          "(Unaudited)",
+          "(Unaudited)",
+          "(Unaudited)",
+          "(Audited)"
+        ],
+        [
+          "Gross Revenue from sale of products and services Other operating revenue REVENUE FROM OPERATIONS [(i)+(ii)] OTHER INCOME TOTAL INCOME (1+2)",
+          "(i) (ii) 1 2 3",
+          "30431.01 147.39",
+          "21047.45 208.41",
+          "29409.82 113.48",
+          "59840.83 260.87",
+          "44054.94 330.27",
+          "89258.21 655.12"
+        ],
+        [
+          "",
+          "",
+          "30578.40 507.36 31085.76",
+          "21255.86 584.40 21840.26",
+          "29523.30 655.71 30179.01",
+          "60101.70 1163.07 61264.77",
+          "44385.21 1266.61 45651.82",
+          "89913.33 2425.80 92339.13"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "EXPENSES a) Cost of materials consumed b) Purchases of Stock-in-Trade and Biological Assets c) Changes in inventories of finished goods, Stock-in-Trade, work-in-progress, intermediates and Biological Assets d) Excise duty e) Employee benefits expense f) Finance costs g) Depreciation and amortization expense h) Other expenses TOTAL EXPENSES",
+          "4",
+          "7729.01 1666.59 (180.69) 10309.77 1886.52 38.27 490.60 3522.37 25462.44",
+          "6577.45 1565.71 (1.74) 1754.23 1654.49 20.05 434.80 3011.03 15016.02",
+          "6982.15 2865.95 (957.34) 10408.93 1877.01 39.78 427.73 3165.74 24809.95",
+          "14711.16 4532.54 (1138.03) 20718.70 3763.53 78.05 918.33 6688.11 50272.39",
+          "12815.75 5459.90 96.25 3388.79 3330.34 36.52 857.76 5783.02 31768.33",
+          "26272.33 8826.01 (2550.46) 11044.93 6781.50 85.17 1710.53 12221.11 64391.12"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "SHARE OF PROFIT / (LOSS) OF ASSOCIATES AND JOINT VENTURES PROFIT BEFORE EXCEPTIONAL ITEMS AND TAX (3-4+5) EXCEPTIONAL ITEMS (Refer Note 6) PROFIT BEFORE TAX (6+7) TAX EXPENSE a) Current Tax b) Deferred Tax PROFIT FOR THE PERIOD (8-9)",
+          "5 6 7 8 9 10",
+          "96.96 5720.28 ( 25.66) 5694.62 1465.29 1410.12 55.17 4229.33",
+          "66.36 6890.60 8 8.08 6978.68 1792.13 1769.40 22.73 5186.55",
+          "85.91 5454.97 4 05.88 5860.85 1352.06 1358.35 (6.29) 4508.79",
+          "182.87 11175.25 3 80.22 11555.47 2817.35 2768.47 48.88 8738.12",
+          "135.12 14018.61 8 8.08 14106.69 3576.73 3507.99 68.74 10529.96",
+          "377.08 28325.09 ( 291.70) 28033.39 7015.24 6412.97 602.27 21018.15"
+        ],
+        [
+          "OTHER COMPREHENSIVE INCOME A (i) Items that will not be reclassified to profit or loss (ii)Income tax relating to items that will not be reclassified to profit or loss B (i) Items that will be reclassified to profit or loss (ii)Income tax relating to items that will be reclassified to profit or loss TOTAL COMPREHENSIVE INCOME (10+11)",
+          "11 12",
+          "(133.09) (170.81) 21.38 10.96 5.38 4096.24",
+          "(135.37) (104.69) 14.25 (80.30) 35.37 5051.18",
+          "365.71 466.92 (64.34) (19.43) (17.44) 4874.50",
+          "232.62 296.11 (42.96) (8.47) (12.06) 8970.74",
+          "78.68 82.32 (12.94) (17.80) 27.10 10608.64",
+          "(643.29) (835.27) 111.65 44.92 35.41 20374.86"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "PROFIT FOR THE PERIOD ATTRIBUTABLE TO : OWNERS OF THE PARENT NON-CONTROLLING INTERESTS OTHER COMPREHENSIVE INCOME FOR THE PERIOD ATTRIBUTABLE TO : OWNERS OF THE PARENT NON-CONTROLLING INTERESTS TOTAL COMPREHENSIVE INCOME FOR THE PERIOD ATTRIBUTABLE TO : OWNERS OF THE PARENT NON-CONTROLLING INTERESTS PAID UP EQUITY SHARE CAPITAL (Ordinary Shares of ₹ 1/- each) RESERVES EXCLUDING REVALUATION RESERVES EARNINGS PER SHARE (of ₹ 1/- each) (not annualised): (a) Basic (₹) (b) Diluted (₹)",
+          "13 14 15",
+          "4168.40 60.93 (132.67) (0.42) 4035.73 60.51 1253.05 3.32 3.32",
+          "5126.11 60.44 (134.06) (1.31) 4992.05 59.13 1252.71 4.09 4.09",
+          "4394.13 114.66 365.71 - 4759.84 114.66 1252.95 3.51 3.51",
+          "8562.53 175.59 233.04 (0.42) 8795.57 175.17 1253.05 6.83 6.83",
+          "10370.31 159.65 79.99 (1.31) 10450.30 158.34 1252.71 8.28 8.27",
+          "20689.47 328.68 (642.20) (1.09) 20047.27 327.59 1252.95 71254.35 16.52 16.51"
+        ]
+      ]
+    }
+  ]
+}

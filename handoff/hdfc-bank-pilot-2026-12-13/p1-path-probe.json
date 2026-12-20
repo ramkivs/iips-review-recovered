@@ -1,0 +1,231 @@
+{
+  "classification": "DIAGNOSTIC_ONLY_NOT_A_REAL_USER_PORTFOLIO_OR_HDFC_SCORE",
+  "scope": "HDFC identifier is tested only against the archived Infosys-specific identity source. Its unmatched result proves no conclusion about the deployed roster. Synthetic controls use a fictional bank, fictional portfolio and fabricated test inputs.",
+  "identitySource": "evidence/real-issuer/REL-1-INFOSYS-2026-11-06/identity",
+  "hdfcIdentity": {
+    "observationId": "P1-hdfc-example",
+    "state": "UNMATCHED",
+    "issuerId": null,
+    "securityId": null,
+    "listingId": null,
+    "resolutionBasis": null,
+    "seriesVariantUsed": null,
+    "symbolVariantUsed": null,
+    "failure": {
+      "state": "UNMATCHED",
+      "reason": "ISIN_NOT_IN_ROSTER",
+      "detail": "ISIN INE040A01034 is valid but not in the eligible roster",
+      "candidates": []
+    }
+  },
+  "hdfcRefusal": {
+    "holdings": [
+      {
+        "holdingIndex": 0,
+        "securityId": null,
+        "isin": "INE040A01034",
+        "series": "EQ",
+        "issuerId": null,
+        "identityState": "UNMATCHED",
+        "resolutionBasis": null,
+        "outcome": "REFUSED",
+        "engineId": null,
+        "codes": [
+          "HOLDING_IDENTITY_UNRESOLVED"
+        ]
+      }
+    ],
+    "summary": {
+      "holdings": 1,
+      "executed": 0,
+      "refused": 1,
+      "issuersExecuted": 0,
+      "enginesExecuted": [],
+      "enginesRefused": []
+    },
+    "refusals": [
+      {
+        "code": "HOLDING_IDENTITY_UNRESOLVED",
+        "detail": "Holding 0 did not resolve to an issuer (UNMATCHED; ISIN_NOT_IN_ROSTER).",
+        "issuerId": null,
+        "holdingIndex": 0,
+        "engineId": null,
+        "qualificationState": null,
+        "fieldRefusals": []
+      }
+    ],
+    "outputs": []
+  },
+  "syntheticDefaultPolicy": {
+    "holdings": [
+      {
+        "holdingIndex": 0,
+        "securityId": "IN:ISIN:IN0000000037",
+        "isin": "IN0000000037",
+        "series": "EQ",
+        "issuerId": "IN:EQISIN:IN0000000037",
+        "identityState": "RESOLVED",
+        "resolutionBasis": "ISIN",
+        "outcome": "REFUSED",
+        "engineId": "sector.banking",
+        "codes": [
+          "QUALIFICATION_NOT_QUALIFIED"
+        ]
+      }
+    ],
+    "summary": {
+      "holdings": 1,
+      "executed": 0,
+      "refused": 1,
+      "issuersExecuted": 0,
+      "enginesExecuted": [],
+      "enginesRefused": [
+        "sector.banking"
+      ]
+    },
+    "refusals": [
+      {
+        "code": "QUALIFICATION_NOT_QUALIFIED",
+        "detail": "W10 qualification returned NOT_QUALIFIED for sector.banking at 2026-03-31: ENGINE_REQUIRED_INPUT_UNRESOLVED.",
+        "issuerId": "IN:EQISIN:IN0000000037",
+        "holdingIndex": 0,
+        "engineId": "sector.banking",
+        "qualificationState": "NOT_QUALIFIED",
+        "fieldRefusals": [
+          {
+            "field": "BM-001",
+            "outcome": "DERIVATION_NOT_PERMITTED",
+            "codes": [
+              "FIELD_DERIVATION_NOT_PERMITTED"
+            ]
+          },
+          {
+            "field": "BM-002",
+            "outcome": "DERIVATION_NOT_PERMITTED",
+            "codes": [
+              "FIELD_DERIVATION_NOT_PERMITTED"
+            ]
+          }
+        ]
+      }
+    ],
+    "outputs": []
+  },
+  "syntheticClosingBalanceOptIn": {
+    "holdings": [
+      {
+        "holdingIndex": 0,
+        "securityId": "IN:ISIN:IN0000000037",
+        "isin": "IN0000000037",
+        "series": "EQ",
+        "issuerId": "IN:EQISIN:IN0000000037",
+        "identityState": "RESOLVED",
+        "resolutionBasis": "ISIN",
+        "outcome": "EXECUTED",
+        "engineId": "sector.banking",
+        "codes": []
+      }
+    ],
+    "summary": {
+      "holdings": 1,
+      "executed": 1,
+      "refused": 0,
+      "issuersExecuted": 1,
+      "enginesExecuted": [
+        "sector.banking"
+      ],
+      "enginesRefused": []
+    },
+    "refusals": [],
+    "outputs": [
+      {
+        "engineId": "sector.banking",
+        "output": {
+          "state": "COMPLETED",
+          "verdict": "Accumulate",
+          "composite": 65.1,
+          "snapshotRef": "SNAP_B2228364",
+          "evidenceRef": "ev_sector.banking_2026-08-09T00:00:00.000Z",
+          "outputDigest": "sha256:fc3fa0b7d09e43c8ced8bdd5ba95e2b94dcc11fcd2aa07c54e8f7354360772d7",
+          "provenance": {
+            "engineId": "sector.banking",
+            "ies": "IES-006",
+            "engineVersion": "1.0.0",
+            "secVersion": "1.0",
+            "semcVersion": "1.0",
+            "calibrationProfile": "banking-calibration-1.0.0",
+            "calibrationVersion": "1.0.0",
+            "snapshotId": "SNAP_B2228364",
+            "evidenceId": "ev_sector.banking_2026-08-09T00:00:00.000Z",
+            "deterministic": true,
+            "runtimeConfig": {
+              "clock": "fixed",
+              "idProvider": "deterministic",
+              "schemaVersion": "snapshot-1.0",
+              "transportVersion": "v1"
+            }
+          }
+        },
+        "omittedInputs": [
+          {
+            "field": "governanceFlag",
+            "requirement": "DECISION_FLAG",
+            "mappingStatus": "UNMAPPED",
+            "outcome": "OPTIONAL_ABSENT",
+            "codes": [
+              "FIELD_DECISION_FLAG_UNSUPPORTED"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "syntheticMissingNim": {
+    "holdings": [
+      {
+        "holdingIndex": 0,
+        "securityId": "IN:ISIN:IN0000000037",
+        "isin": "IN0000000037",
+        "series": "EQ",
+        "issuerId": "IN:EQISIN:IN0000000037",
+        "identityState": "RESOLVED",
+        "resolutionBasis": "ISIN",
+        "outcome": "REFUSED",
+        "engineId": "sector.banking",
+        "codes": [
+          "QUALIFICATION_NOT_QUALIFIED"
+        ]
+      }
+    ],
+    "summary": {
+      "holdings": 1,
+      "executed": 0,
+      "refused": 1,
+      "issuersExecuted": 0,
+      "enginesExecuted": [],
+      "enginesRefused": [
+        "sector.banking"
+      ]
+    },
+    "refusals": [
+      {
+        "code": "QUALIFICATION_NOT_QUALIFIED",
+        "detail": "W10 qualification returned NOT_QUALIFIED for sector.banking at 2026-03-31: ENGINE_REQUIRED_INPUT_UNRESOLVED.",
+        "issuerId": "IN:EQISIN:IN0000000037",
+        "holdingIndex": 0,
+        "engineId": "sector.banking",
+        "qualificationState": "NOT_QUALIFIED",
+        "fieldRefusals": [
+          {
+            "field": "BM-003",
+            "outcome": "MISSING",
+            "codes": [
+              "FIELD_METRIC_ABSENT"
+            ]
+          }
+        ]
+      }
+    ],
+    "outputs": []
+  }
+}

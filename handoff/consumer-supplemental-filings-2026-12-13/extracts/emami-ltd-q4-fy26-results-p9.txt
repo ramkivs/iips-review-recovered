@@ -1,0 +1,70 @@
+                                                   EMAMI LIMITED
+                                                      CIN No : L63993WB1983PLC036030
+                                           Regd. Office :- Emami Tower, 687 Anandapur, E. M. Bypass, Kolkata 700 107, West Bengal
+                         AUDITED CONSOLIDATED FINANCIAL RESULTS FOR THE QUARTER & YEAR ENDED MARCH 31, 2026
+
+                                                                                                                                                                    ₹ in Lacs
+                                                                                                       Quarter Ended                              Year Ended
+ S.N.                         PARTICULARS                                         31.03.2026         31.12.2025         31.03.2025         31.03.2026         31.03.2025
+                                                                                 Audited (Refer                   Audited (Refer
+                                                                                                   Unaudited                        Audited         Audited
+                                                                                            note 8)                            note 8)
+   1   Income :
+         (a) Revenue from Operations                                                                      92,510            1,15,181             96,305            3,77,951            3,80,919
+        (b) Other Income                                                                                     2,318              1,897              2,116              8,511              6,811
+       Total Income                                                                                     94,828            1,17,078             98,421            3,86,462            3,87,730
+
+   2   Expenses :
+         (a) Cost of Materials Consumed                                                                    18,087             21,115             16,214             75,606             72,413
+        (b) Purchases of Stock-in-trade                                                                     14,827              8,263             14,824             43,841             44,832
+         (c) (Increase)/ Decrease in Inventories of Finished Goods, Stock in trade and Work-in-                 (3,722)             4,448              1,805              (5,646)             2,178
+       Progress
+        (d) Employee Benefits Expense                                                                     11,695             12,146             11,063             47,909             44,702
+         (e) Advertisement and Sales Promotion                                                            21,197             19,111             18,888             73,922             69,402
+          (f) Other Expenses                                                                                 11,756             11,678             11,567             45,954             44,881
+       Total Expenses                                                                                   73,840             76,761             74,361            2,81,586            2,78,408
+   3   Earnings before Finance costs, Depreciation & Amortisation, Share of Profit/(Loss) of              20,988             40,317             24,060            1,04,876            1,09,322
+       Associates, Exceptional Item and Tax (1-2)
+   4   Finance Costs                                                                                 315              292              278              1,113              934
+        Profit after Finance costs but before Depreciation & Amortisation, Share of
+   5                                                                                                      20,673             40,025             23,782            1,03,763            1,08,388
+        Profit/(Loss) of Associates, Exceptional Item and Tax (3- 4)
+   6   Depreciation & Amortisation Expense:
+         a. Amortisation of Intangible assets                                                                   1,959              2,304              2,275              8,845              9,255
+         b. Depreciation of Property, Plant & Equipment                                                       1,711              1,796              1,666              7,065              7,046
+          c. Depreciation of Right of Use Assets                                                            555              432              412              1,824              1,520
+       Total Depreciation & Amortisation Expense                                                         4,225              4,532              4,353             17,734             17,821
+   7    Profit before Share of Profit/(Loss) of Associates, Exceptional Item and Tax (5-6)                   16,448             35,493             19,429             86,029             90,567
+   8   Share of Profit/(Loss) of Associates                                                                          (41)               27                 (59)               (407)              (1,181)
+   9    Profit before Tax and Exceptional Item (7+8)                                                      16,407             35,520             19,370             85,622             89,386
+  10   Exceptional item (Refer note 5)                                                                                                   -                 (1,015)                     -                 (1,015)                     -
+  11   Profit before Tax (9+10)                                                                           16,407             34,505             19,370             84,607             89,386
+  12   Tax Expense/ (Credit) :
+         a. Current Tax (including MAT)                                                                      4,063              6,404              4,214             17,296             17,872
+         b. Deferred Tax (Credit)/Charge                                                                         (254)               (925)              311              (1,799)               (369)
+          c. MAT Credit Entitlement (Refer note 4)                                                                 (1,719)              (2,922)              (1,372)              (8,416)              (8,391)
+       Total Tax Expense                                                                                   2,090              2,557              3,153              7,081              9,112
+  13   Profit after Tax (PAT) (11-12)                                                                      14,317             31,948             16,217             77,526             80,274
+  14   Other Comprehensive Income / (Loss) :
+       Items that will not be reclassified to Statement of Profit or Loss in subsequent periods                  (3,040)               (504)             (2,376)             (2,688)             (2,662)
+      Income tax relating to items that will not be reclassified to statement of profit and loss                 152                 (37)               89              128               91
+       Share of Other Comprehensive Income / (Loss) of Associates (net of tax)                                      (3)                   (2)                2                    (5)                5
+       Items that will be reclassified to Statement of Profit or Loss in subsequent periods                       (141)              122              109              206                (444)
+      Income tax relating to items that will be reclassified to Statement of profit and loss                    121                      -                         -                121                      -
+  15   Total Comprehensive Income for the period/ Year (13+14)                                         11,406             31,527             14,041             75,288             77,264
+  16   Profit attributable to :
+        a) Equityholders of the parent                                                                      14,318             31,948             16,217             77,527             80,646
+        b) Non-controlling Interest                                                                                          (1)                 0*                 0*                    (1)               (372)
+  17   Other Comprehensive Income attributable to :
+        a) Equityholders of the parent                                                                             (2,907)               (419)              (2,176)              (2,228)              (3,003)
+        b) Non-controlling Interest                                                                                          (4)                   (2)                 0*                 (10)                   (7)
+  18   Total Comprehensive Income attributable to :
+        a) Equityholders of the parent                                                                      11,411             31,529             14,041             75,299             77,643
+        b) Non-controlling Interest                                                                                          (5)                   (2)                 0*                 (11)               (379)
+  19   Paid - up Equity Share Capital (Face Value - Re 1/- per Share)                                         4,365              4,365              4,365              4,365              4,365
+  20   Other Equity                                                                                                                                                   2,88,033            2,65,114
+  21   Earnings per Share (EPS) (in Rs.)
+       (Face value of Re 1/- each) (not Annualised)
+         (a) Basic                                                                                                  3.28                7.32                3.72              17.76              18.48
+        (b) Diluted                                                                                               3.28                7.32                3.72              17.76              18.48
+* Figures marked with (*) are below the rounding off norm adopted by the Group.

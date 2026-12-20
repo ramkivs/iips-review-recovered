@@ -2,7 +2,7 @@
 
 ## Scope and immutable baseline
 
-The subsequent [V-10/V-12 verification transcript](CONSUMER-V3-V10-V12-VERIFICATION-TRANSCRIPT.md) records the executed shared-input comparisons and provisional source-extract refusal. It does not establish a full-composite non-inflation result or complete V-10's primary-source verification.
+The subsequent [V-10/V-12 verification transcript](CONSUMER-V3-V10-V12-VERIFICATION-TRANSCRIPT.md) records the executed shared-input comparisons and provisional source-extract refusal. The [contract crosswalk and V-12 scoped assessment](CONSUMER-V3-CONTRACT-CROSSWALK-V12-ASSESSMENT.md) maps the exact published wording against these dispositions. Neither establishes a full-composite non-inflation result or completes V-10's primary-source verification.
 
 This note records the user's Consumer-specific interpretations and evidence dispositions alongside the existing V-01–V-03 checks. It supplements `CONSUMER-V3-ADJUDICATION-PASS.md`; it does not rewrite the published gate specification, change formal exit statuses, or certify an engine. Where a literal criterion conflicts with this disposition, the literal wording remains historical and the mismatch is visible until the applicable specification or verification record is explicitly reconciled. An interpretive disposition is not evidence that an unfinished real-data check has passed.
 

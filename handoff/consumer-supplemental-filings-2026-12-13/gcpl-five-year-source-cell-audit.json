@@ -1,0 +1,777 @@
+{
+  "status": "SOURCE_CELL_MATCHES_ONLY_NOT_ADMITTED",
+  "method": "PyMuPDF word-coordinate re-extraction using row label and FY column; compare numeric values to resolver input. Same PDF bytes, separate calculation; does not prove publication provenance or independency of primary source.",
+  "targetDistinctTerms": 20,
+  "comparativeCrossChecks": 12,
+  "results": [
+    {
+      "year": 2021,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "right",
+      "text": "11,028.62",
+      "value": "11028.62",
+      "expected": "11028.62",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        128.59,
+        178.3,
+        139.95
+      ],
+      "valueBbox": [
+        468.69,
+        128.59,
+        499.82,
+        139.95
+      ]
+    },
+    {
+      "year": 2021,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "right",
+      "text": "2,080.36",
+      "value": "2080.36",
+      "expected": "2080.36",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        285.55,
+        152.41,
+        297.18
+      ],
+      "valueBbox": [
+        470.81,
+        285.55,
+        499.82,
+        297.18
+      ]
+    },
+    {
+      "year": 2021,
+      "term": "finance",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "right",
+      "text": "126.63",
+      "value": "126.63",
+      "expected": "126.63",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        207.04,
+        139.27,
+        218.4
+      ],
+      "valueBbox": [
+        478.42,
+        207.04,
+        499.82,
+        218.4
+      ]
+    },
+    {
+      "year": 2021,
+      "term": "da",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "right",
+      "text": "203.85",
+      "value": "203.85",
+      "expected": "203.85",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        215.8,
+        226.15,
+        227.15
+      ],
+      "valueBbox": [
+        478.42,
+        215.8,
+        499.82,
+        227.15
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "right",
+      "text": "12,276.50",
+      "value": "12276.50",
+      "expected": "12276.5",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        129.35,
+        178.29,
+        140.7
+      ],
+      "valueBbox": [
+        470.68,
+        129.35,
+        501.82,
+        140.7
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "right",
+      "text": "2,155.26",
+      "value": "2155.26",
+      "expected": "2155.26",
+      "match": true,
+      "labelBbox": [
+        96.71,
+        286.31,
+        152.51,
+        297.95
+      ],
+      "valueBbox": [
+        472.92,
+        286.31,
+        501.92,
+        297.95
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "finance",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "right",
+      "text": "110.16",
+      "value": "110.16",
+      "expected": "110.16",
+      "match": true,
+      "labelBbox": [
+        96.65,
+        207.8,
+        139.32,
+        219.16
+      ],
+      "valueBbox": [
+        480.46,
+        207.8,
+        501.87,
+        219.16
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "da",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "right",
+      "text": "209.93",
+      "value": "209.93",
+      "expected": "209.93",
+      "match": true,
+      "labelBbox": [
+        96.66,
+        216.56,
+        226.2,
+        227.91
+      ],
+      "valueBbox": [
+        480.47,
+        216.56,
+        501.88,
+        227.91
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "right",
+      "text": "13,315.97",
+      "value": "13315.97",
+      "expected": "13315.97",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        126.54,
+        178.29,
+        137.9
+      ],
+      "valueBbox": [
+        470.68,
+        126.54,
+        501.81,
+        137.9
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "right",
+      "text": "2,132.73",
+      "value": "2132.73",
+      "expected": "2132.73",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        246.38,
+        152.4,
+        258.02
+      ],
+      "valueBbox": [
+        472.8,
+        246.38,
+        501.81,
+        258.02
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "finance",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "right",
+      "text": "175.74",
+      "value": "175.74",
+      "expected": "175.74",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        198.59,
+        139.26,
+        209.94
+      ],
+      "valueBbox": [
+        480.41,
+        198.59,
+        501.81,
+        209.94
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "da",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "right",
+      "text": "236.29",
+      "value": "236.29",
+      "expected": "236.29",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        206.55,
+        226.14,
+        217.9
+      ],
+      "valueBbox": [
+        480.41,
+        206.55,
+        501.81,
+        217.9
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "right",
+      "text": "14,096.11",
+      "value": "14096.11",
+      "expected": "14096.11",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        125.95,
+        176.49,
+        134.28
+      ],
+      "valueBbox": [
+        474.41,
+        125.95,
+        501.06,
+        134.28
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "right",
+      "text": "198.23",
+      "value": "198.23",
+      "expected": "198.23",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        270.06,
+        151.94,
+        278.4
+      ],
+      "valueBbox": [
+        480.55,
+        270.06,
+        501.06,
+        278.4
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "finance",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "right",
+      "text": "296.37",
+      "value": "296.37",
+      "expected": "296.37",
+      "match": true,
+      "labelBbox": [
+        96.63,
+        202.12,
+        138.4,
+        210.46
+      ],
+      "valueBbox": [
+        480.29,
+        202.12,
+        501.09,
+        210.46
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "da",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "right",
+      "text": "240.96",
+      "value": "240.96",
+      "expected": "240.96",
+      "match": true,
+      "labelBbox": [
+        96.63,
+        209.66,
+        223.08,
+        218.0
+      ],
+      "valueBbox": [
+        479.37,
+        209.66,
+        501.09,
+        218.0
+      ]
+    },
+    {
+      "year": 2025,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "left",
+      "text": "14,364.29",
+      "value": "14364.29",
+      "expected": "14364.29",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        125.95,
+        176.49,
+        134.28
+      ],
+      "valueBbox": [
+        402.27,
+        125.99,
+        433.03,
+        134.32
+      ]
+    },
+    {
+      "year": 2025,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "left",
+      "text": "2,671.89",
+      "value": "2671.89",
+      "expected": "2671.89",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        270.06,
+        151.94,
+        278.4
+      ],
+      "valueBbox": [
+        407.02,
+        270.06,
+        433.02,
+        278.4
+      ]
+    },
+    {
+      "year": 2025,
+      "term": "finance",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "left",
+      "text": "350.11",
+      "value": "350.11",
+      "expected": "350.11",
+      "match": true,
+      "labelBbox": [
+        96.63,
+        202.12,
+        138.4,
+        210.46
+      ],
+      "valueBbox": [
+        413.8,
+        202.16,
+        433.05,
+        210.5
+      ]
+    },
+    {
+      "year": 2025,
+      "term": "da",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "pdfSha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa",
+      "pdfPage": 493,
+      "column": "left",
+      "text": "234.00",
+      "value": "234.00",
+      "expected": "234",
+      "match": true,
+      "labelBbox": [
+        96.63,
+        209.66,
+        223.08,
+        218.0
+      ],
+      "valueBbox": [
+        409.83,
+        209.7,
+        433.05,
+        218.04
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "left",
+      "text": "12,276.50",
+      "value": "12276.50",
+      "expected": "12276.5",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        128.59,
+        178.3,
+        139.95
+      ],
+      "valueBbox": [
+        398.64,
+        128.65,
+        431.79,
+        140.28
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "left",
+      "text": "2,155.26",
+      "value": "2155.26",
+      "expected": "2155.26",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        285.55,
+        152.41,
+        297.18
+      ],
+      "valueBbox": [
+        402.78,
+        285.55,
+        431.79,
+        297.18
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "finance",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "left",
+      "text": "110.16",
+      "value": "110.16",
+      "expected": "110.16",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        207.04,
+        139.27,
+        218.4
+      ],
+      "valueBbox": [
+        409.0,
+        207.1,
+        431.79,
+        218.73
+      ]
+    },
+    {
+      "year": 2022,
+      "term": "da",
+      "pdf": "GCPL_Annual_Report_202122_compressed_0ef87ff8a7.pdf",
+      "pdfSha256": "906f24cf5e49a2a0d85eecceeb16da77eefabcdd181c2a64a1912050f9a7e681",
+      "pdfPage": 377,
+      "column": "left",
+      "text": "209.93",
+      "value": "209.93",
+      "expected": "209.93",
+      "match": true,
+      "labelBbox": [
+        96.61,
+        215.8,
+        226.15,
+        227.15
+      ],
+      "valueBbox": [
+        409.0,
+        215.85,
+        431.79,
+        227.49
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "left",
+      "text": "13,315.97",
+      "value": "13315.97",
+      "expected": "13315.97",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        129.35,
+        178.29,
+        140.7
+      ],
+      "valueBbox": [
+        400.63,
+        129.4,
+        433.79,
+        141.04
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "left",
+      "text": "2,132.73",
+      "value": "2132.73",
+      "expected": "2132.73",
+      "match": true,
+      "labelBbox": [
+        96.71,
+        286.31,
+        152.51,
+        297.95
+      ],
+      "valueBbox": [
+        404.88,
+        286.31,
+        433.89,
+        297.95
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "finance",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "left",
+      "text": "175.74",
+      "value": "175.74",
+      "expected": "175.74",
+      "match": true,
+      "labelBbox": [
+        96.65,
+        207.8,
+        139.32,
+        219.16
+      ],
+      "valueBbox": [
+        411.04,
+        207.86,
+        433.84,
+        219.49
+      ]
+    },
+    {
+      "year": 2023,
+      "term": "da",
+      "pdf": "GCPL_Annual_Report_2022_23.pdf",
+      "pdfSha256": "587db40db5b5a03c4e340bfcd811758f6f0d5fc3f923637ab3740c5bbd5578e8",
+      "pdfPage": 340,
+      "column": "left",
+      "text": "236.29",
+      "value": "236.29",
+      "expected": "236.29",
+      "match": true,
+      "labelBbox": [
+        96.66,
+        216.56,
+        226.2,
+        227.91
+      ],
+      "valueBbox": [
+        411.05,
+        216.61,
+        433.84,
+        228.25
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "revenue",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "left",
+      "text": "14,096.11",
+      "value": "14096.11",
+      "expected": "14096.11",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        126.54,
+        178.29,
+        137.9
+      ],
+      "valueBbox": [
+        400.63,
+        126.6,
+        433.78,
+        138.23
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "pbt",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "left",
+      "text": "198.23",
+      "value": "198.23",
+      "expected": "198.23",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        246.38,
+        152.4,
+        258.02
+      ],
+      "valueBbox": [
+        410.99,
+        246.38,
+        433.78,
+        258.02
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "finance",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "left",
+      "text": "296.37",
+      "value": "296.37",
+      "expected": "296.37",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        198.59,
+        139.26,
+        209.94
+      ],
+      "valueBbox": [
+        410.99,
+        198.65,
+        433.78,
+        210.28
+      ]
+    },
+    {
+      "year": 2024,
+      "term": "da",
+      "pdf": "GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "pdfSha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674",
+      "pdfPage": 469,
+      "column": "left",
+      "text": "240.96",
+      "value": "240.96",
+      "expected": "240.96",
+      "match": true,
+      "labelBbox": [
+        96.6,
+        206.55,
+        226.14,
+        217.9
+      ],
+      "valueBbox": [
+        410.99,
+        206.6,
+        433.78,
+        218.24
+      ]
+    }
+  ],
+  "remaining": "Source/receipt timing; approved group comparability; audit of complete supplemental observation leaf universe; formal observation-set reconciliation."
+}

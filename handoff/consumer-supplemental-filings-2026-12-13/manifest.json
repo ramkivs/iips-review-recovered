@@ -1,0 +1,30 @@
+{
+  "createdUtc": "2026-12-17T12:50:28.5492998Z",
+  "status": "Supplemental source material only; not admitted to frozen E-06, not adjudication. Publication timing and extract fidelity require independent verification.",
+  "files": [
+    {
+      "classification": "PDF matched against user-provided size and hash; contents and provenance not independently verified",
+      "path": "pdfs/emami-ltd-q4-fy26-results.pdf",
+      "bytes": 6729891,
+      "sha256": "e1e0c5ba22277a57ab4b7e91e6375b826beff9a30ba4a880f8c565d71bc39885"
+    },
+    {
+      "classification": "PDF matched against user-provided size and hash; contents and provenance not independently verified",
+      "path": "pdfs/ITC-Financial-Result-Q2-FY2027-cfs.pdf",
+      "bytes": 496832,
+      "sha256": "49a01cd447bba1a5c3c19b966e18510c9433cdd5af5c3938557f161acff994aa"
+    },
+    {
+      "classification": "PDF matched against user-provided size and hash; contents and provenance not independently verified",
+      "path": "pdfs/GCPL_Annual_and_Integrated_Report_2023_24.pdf",
+      "bytes": 8507665,
+      "sha256": "7aaefb604b92480e0f01d021123e3421881889b072d7cbd22b9b38add4ecf674"
+    },
+    {
+      "classification": "PDF matched against user-provided size and hash; contents and provenance not independently verified",
+      "path": "pdfs/GCPL_Annual_and_Integrated_Report_2024_25_63fd0640e3.pdf",
+      "bytes": 18410229,
+      "sha256": "70b1e1c718091f8be4ad084c637938fe7d89356e847e55021217819b0a939dfa"
+    }
+  ]
+}
