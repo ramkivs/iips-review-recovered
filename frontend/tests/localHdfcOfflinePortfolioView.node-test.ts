@@ -68,3 +68,30 @@ test('each displayed band and weighted pillar contribution reconciles to the loc
  assert.match(parts.textContent!,/Asset quality: 82\.5 × 25% = 20\.625/);assert.match(parts.textContent!,/Valuation \(neutral\): 50 × 5% = 2\.500/);
  assert.match(dom.window.document.querySelector('main')!.textContent!,/Composite: 69\.575 before rounding → 69\.6\/100/);dom.window.close();
 });
+
+test('local screener lists holdings, limits scores to exact active HDFC matches and filters honestly',async()=>{
+ const dom=await load(JSON.stringify({holdings:[
+  {active:true,isin:'INE040A01034',symbol:'HDFC'},
+  {active:true,isin:'INE009A01021',symbol:'OTHER'},
+  {active:false,isin:'INE040A01034',symbol:'INACTIVE'},
+  {active:true,isin:'INE040A01034',securityIdentity:{isin:'INE009A01021'},symbol:'CONFLICT'},
+ ]}));
+ const d=dom.window.document;const rows=Array.from(d.querySelectorAll<HTMLTableRowElement>('[aria-label="Local portfolio screener"] tbody tr'));
+ assert.equal(rows.length,4);assert.match(rows[0]!.textContent!,/69\.6 \/ 100 · historical provisional/);
+ for(const row of rows.slice(1)){assert.match(row.textContent!,/Unavailable/);assert.doesNotMatch(row.textContent!,/69\.6/);assert.equal(row.querySelector('a'),null)}
+ assert.equal(rows[0]!.querySelector('a')!.getAttribute('href'),'#assessment-0');assert.ok(d.getElementById('assessment-0'));
+ const filter=d.getElementById('assessment-filter') as HTMLSelectElement;filter.value='available';filter.dispatchEvent(new dom.window.Event('change'));
+ assert.equal(rows[0]!.hidden,false);assert.equal(rows[1]!.hidden,true);
+ filter.value='unavailable';filter.dispatchEvent(new dom.window.Event('change'));assert.equal(rows[0]!.hidden,true);assert.equal(rows[1]!.hidden,false);
+ filter.value='all';filter.dispatchEvent(new dom.window.Event('change'));assert.ok(rows.every(row=>!row.hidden));dom.window.close();
+});
+test('unmatched-only portfolio lists unavailable rows and replacing file clears old results',async()=>{
+ const dom=await load(JSON.stringify({holdings:[{active:true,isin:'INE040A01034',symbol:'HDFC'}]}));
+ const d=dom.window.document,input=d.getElementById('portfolio-file') as HTMLInputElement;
+ const file=new dom.window.File([JSON.stringify({holdings:[{active:true,isin:'INE009A01021',symbol:'OTHER'}]})],'next.json',{type:'application/json'});
+ Object.defineProperty(input,'files',{value:[file],configurable:true});input.dispatchEvent(new dom.window.Event('change'));
+ for(let i=0;i<20;i++){await new Promise(resolve=>setTimeout(resolve,10));if(d.getElementById('status')!.textContent!=='Reading local file…')break;}
+ assert.match(d.getElementById('status')!.textContent!,/No active holding/);
+ assert.match(d.querySelector('[aria-label="Local portfolio screener"]')!.textContent!,/OTHER.*Unavailable/);
+ assert.doesNotMatch(d.querySelector('main')!.textContent!,/69\.6 \/ 100/);assert.equal(d.querySelector('.result'),null);dom.window.close();
+});

@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 /**
  * Personal Portfolio — the owner's local, durable, multi-portfolio manual-entry surface.
  *
@@ -84,6 +85,7 @@ import { formatInr, formatPct, shortDigest } from '../user-portfolios/UserPortfo
 import { isPersonalPortfolioId, newPersonalPortfolioId } from './personalPortfolioIds';
 import { W30SourcedValuation } from './W30SourcedValuation';
 import { AfterHoursCloseReference } from './AfterHoursCloseReference';
+import { PersonalLocalBankingAssessment } from './PersonalLocalBankingAssessment';
 import './PersonalPortfolio.css';
 
 const PERSONAL_PORTFOLIO_NAME_MAX = 100;
@@ -912,6 +914,11 @@ export function PersonalPortfolio() {
                           <BrokerSummaryItem label="Provenance" value={shortDigest(view.provenanceDigest)} sub="content digest" />
                         </BrokerSummary>
                       </div>
+                    </BrokerPanel>
+                  ) : null}
+                  {view !== null && view.portfolioId === selectedId && status.kind !== 'loading' && import.meta.env.VITE_PERSONAL_OFFLINE_HDFC === 'true' ? (
+                    <BrokerPanel eyebrow="Personal offline" title="Local Banking assessments" hint="An explicitly enabled, fixed historical snapshot; separate from W10/W11." secondary tight>
+                      <PersonalLocalBankingAssessment holdings={view.holdings} enabled />
                     </BrokerPanel>
                   ) : null}
                   {view !== null ? (

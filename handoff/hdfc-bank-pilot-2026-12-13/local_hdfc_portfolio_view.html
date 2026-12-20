@@ -2,17 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>Personal HDFC portfolio pilot — holding snapshot edition</title>
-<style>body{font:16px/1.55 system-ui,sans-serif;color:#142033;background:#f5f7fa;max-width:850px;margin:3rem auto;padding:0 1rem}main{background:white;border:1px solid #d9e2ec;border-radius:12px;padding:1.5rem}h1{font-size:1.6rem}label{font-weight:650}input{display:block;margin:0.8rem 0 1.4rem;max-width:100%}.notice{border-left:4px solid #bd7a00;background:#fff7e4;padding:1rem}.result{margin:1.5rem 0;padding:1rem;border:1px solid #b9cbe1;border-radius:8px}.score{font-size:2rem;font-weight:700}small{color:#485669}li{margin:.35rem 0}</style></head>
+<style>body{font:16px/1.55 system-ui,sans-serif;color:#142033;background:#f5f7fa;max-width:850px;margin:3rem auto;padding:0 1rem}main{background:white;border:1px solid #d9e2ec;border-radius:12px;padding:1.5rem}h1{font-size:1.6rem}label{font-weight:650}input{display:block;margin:0.8rem 0 1.4rem;max-width:100%}.notice{border-left:4px solid #bd7a00;background:#fff7e4;padding:1rem}.result{margin:1.5rem 0;padding:1rem;border:1px solid #b9cbe1;border-radius:8px}.score{font-size:2rem;font-weight:700}small{color:#485669}li{margin:.35rem 0}table{width:100%;border-collapse:collapse;margin:1rem 0}th,td{text-align:left;border-bottom:1px solid #d9e2ec;padding:.5rem;overflow-wrap:anywhere}select{margin:.5rem} .table-wrap{overflow-x:auto}</style></head>
 <body><main><h1>HDFC Bank — personal portfolio pilot</h1>
 <p>Choose a portfolio JSON file from your device. This page runs offline: it does not upload or save your portfolio.</p>
 <p class="notice">Historical provisional Q2 FY27 calculation, as of 13 December 2026 EOD—not a current score. A later holding snapshot does not establish quantity or price on that date. Quarterly thresholds are unvalidated; figures and dates were manually supplied, and CASA availability by the score date is uncertain.</p>
 <label for="portfolio-file">Local portfolio JSON</label><input id="portfolio-file" type="file" accept=".json,application/json">
 <p><small>Supports a portfolio object with a holdings array, or an object containing a portfolio with a holdings array. Only active holdings with the exact domestic equity ISIN are matched.</small></p>
-<div id="status" role="status">No file selected.</div><div id="results"></div></main>
+<div id="status" role="status">No file selected.</div><div id="screener"></div><div id="results"></div></main>
 <script>
 'use strict';
 const pilot={"score":69.6,"pillars":{"asset-quality":82.5,"profitability":73.5,"funding-quality":60,"capital-strength":85,"growth":50,"operating-efficiency":50,"valuation":50},"ratios":[{"id":"BM-001","value":1.78,"band":75},{"id":"BM-002","value":13.5,"band":75},{"id":"BM-003","value":3.32,"band":70},{"id":"BM-004","value":31.6,"band":60},{"id":"BM-005","value":1.11,"band":75},{"id":"BM-006","value":0.37,"band":90},{"id":"BM-014","value":17.1,"band":85},{"id":"BM-015","value":18.87,"band":85}],"caveats":["Historical Q2 FY27 result, not a current score; reported figures and availability dates were manually supplied. CASA availability by the score date is uncertain.","Quarterly use of frozen Banking thresholds is UNVALIDATED_FOR_INTERIM.","ROA, ROE and IEA NIM are used as reported; exact issuer averaging and annualisation conventions are unknown, and no annualisation is applied.","Growth, operating-efficiency and valuation pillars are fixed at neutral 50, not measured from this quarter."],"revision":null};
-const input=document.getElementById('portfolio-file'),status=document.getElementById('status'),results=document.getElementById('results');
+const input=document.getElementById('portfolio-file'),status=document.getElementById('status'),results=document.getElementById('results'),screener=document.getElementById('screener');
 let generation=0;
 function isin(v){return typeof v==='string'?v.trim().toUpperCase():null}
 function resolveHolding(h){
@@ -29,19 +29,34 @@ function resolveHolding(h){
 }
 function show(text){status.textContent=text}
 function renderPortfolio(value){
- results.replaceChildren();
+ results.replaceChildren();screener.replaceChildren();
  if(!value||typeof value!=='object'||Array.isArray(value)){show('Invalid portfolio JSON.');return}
  const p=Object.prototype.hasOwnProperty.call(value,'portfolio')?value.portfolio:value;
  if(!p||typeof p!=='object'||Array.isArray(p)||!Array.isArray(p.holdings)||p.holdings.length>20000){show('Portfolio holdings are missing or invalid.');return}
- const matches=p.holdings.filter(resolveHolding);
+ const matches=p.holdings.map((holding,index)=>({holding,index})).filter(row=>resolveHolding(row.holding));
+ // All rows remain local. Unavailable is not a zero score or a recommendation.
+ const title=document.createElement('h2');title.textContent='Local portfolio screener';screener.appendChild(title);
+ const explain=document.createElement('p');explain.textContent='Historical provisional assessment only. Unsupported, inactive or unmatched holdings have no score.';screener.appendChild(explain);
+ const filterLabel=document.createElement('label');filterLabel.htmlFor='assessment-filter';filterLabel.textContent='Show';screener.appendChild(filterLabel);
+ const filter=document.createElement('select');filter.id='assessment-filter';
+ for(const [value,label] of [['all','All holdings'],['available','Assessment available'],['unavailable','Assessment unavailable']]){const o=document.createElement('option');o.value=value;o.textContent=label;filter.appendChild(o)}screener.appendChild(filter);
+ const wrap=document.createElement('div');wrap.className='table-wrap';const table=document.createElement('table');table.setAttribute('aria-label','Local portfolio screener');
+ const thead=document.createElement('thead'),head=document.createElement('tr');for(const text of ['Holding','Assessment','Details']){const th=document.createElement('th');th.scope='col';th.textContent=text;head.appendChild(th)}thead.appendChild(head);table.appendChild(thead);
+ const body=document.createElement('tbody');
+ p.holdings.forEach((holding,index)=>{const available=resolveHolding(holding),row=document.createElement('tr');row.dataset.state=available?'available':'unavailable';
+  const name=document.createElement('td');name.textContent=holding&&typeof holding==='object'&&!Array.isArray(holding)&&typeof holding.symbol==='string'&&holding.symbol.trim()?holding.symbol.slice(0,100):'Holding '+(index+1);row.appendChild(name);
+  const assessment=document.createElement('td');assessment.textContent=available?pilot.score.toFixed(1)+' / 100 · historical provisional':'Unavailable';row.appendChild(assessment);
+  const detail=document.createElement('td');if(available){const link=document.createElement('a');link.href='#assessment-'+index;link.textContent='View assessment';detail.appendChild(link)}else detail.textContent='No supported assessment';row.appendChild(detail);body.appendChild(row)});
+ table.appendChild(body);wrap.appendChild(table);screener.appendChild(wrap);
+ filter.addEventListener('change',()=>{for(const row of body.rows)row.hidden=filter.value!=='all'&&row.dataset.state!==filter.value});
  const meta=value.metadata&&typeof value.metadata==='object'&&!Array.isArray(value.metadata)?value.metadata:null;
  const claimedDate=meta&&typeof meta.snapshotDateDisplayed==='string'?meta.snapshotDateDisplayed:null;
  let snapshotDate=null;
  if(claimedDate&&/^\d{4}-\d{2}-\d{2}$/.test(claimedDate)){const d=new Date(claimedDate+'T00:00:00Z');if(Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===claimedDate)snapshotDate=claimedDate}
  if(!matches.length){show('No active holding with the exact HDFC Bank domestic equity ISIN was found. No score shown.');return}
  show(matches.length+' matching holding(s). A manual ISIN match is not ownership or exchange verification.');
- for(const holding of matches){
-  const section=document.createElement('section');section.className='result';
+ for(const {holding,index} of matches){
+  const section=document.createElement('section');section.className='result';section.id='assessment-'+index;
   const h=document.createElement('h2');h.textContent='HDFC Bank — '+(typeof holding.symbol==='string'?holding.symbol.slice(0,100):'holding');section.appendChild(h);
   const snapshot=document.createElement('details');snapshot.open=true;const snapshotTitle=document.createElement('summary');snapshotTitle.textContent='Holding snapshot (not live)';snapshot.appendChild(snapshotTitle);
   const snapshotInfo=document.createElement('p');snapshotInfo.textContent='User-provided file capture date: '+(snapshotDate||'not provided')+'. Quote observation time is unknown. These figures do not establish the holding or price on the score date, and do not affect the score.';snapshot.appendChild(snapshotInfo);
@@ -71,9 +86,9 @@ function renderPortfolio(value){
  }
 }
 input.addEventListener('change',()=>{
- const current=++generation;results.replaceChildren();const file=input.files&&input.files[0];
+ const current=++generation;results.replaceChildren();screener.replaceChildren();const file=input.files&&input.files[0];
  if(!file){show('No file selected.');return}if(file.size>2*1024*1024){show('File is too large (maximum 2 MB).');return}
  show('Reading local file…');const reader=new FileReader();reader.onerror=()=>{if(current===generation)show('Could not read the file.')};
- reader.onload=()=>{if(current!==generation)return;try{renderPortfolio(JSON.parse(String(reader.result)))}catch{results.replaceChildren();show('Invalid portfolio JSON.')}};reader.readAsText(file);
+ reader.onload=()=>{if(current!==generation)return;try{renderPortfolio(JSON.parse(String(reader.result)))}catch{results.replaceChildren();screener.replaceChildren();show('Invalid portfolio JSON.')}};reader.readAsText(file);
 });
 </script></body></html>
