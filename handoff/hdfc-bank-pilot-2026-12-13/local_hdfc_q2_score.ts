@@ -30,7 +30,8 @@ export const HDFC_LOCAL_PILOT:LocalPilot=Object.freeze({issuer:'HDFC Bank Ltd',s
  {id:'BM-015',value:18.87,basis:'REPORTED_TOTAL_CAR',dateEvidence:'2026-10-17',dateKind:'BSE_USER_REPORTED_DISSEMINATION',source:'Standalone results; total capital'},
 ].map(x=>Object.freeze(x as LocalRatio)))});
 const day=(s:unknown):s is string=>{if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;};
-export function localHdfcQ2Score(pilot:LocalPilot) {
+/** Validate this fixed local input. This is not the annual W10 contract. */
+export function validateLocalHdfcQ2(pilot:LocalPilot): Record<string,number> {
  if(!pilot||pilot.issuer!=='HDFC Bank Ltd'||pilot.scope!=='STANDALONE'||pilot.periodEnd!==end||pilot.asOfEod!==cutoff||!Array.isArray(pilot.ratios)||pilot.ratios.length!==8)throw Error('Pilot must be HDFC standalone Q2 FY27 at 13 Dec 2026 EOD.');
  const values:Record<string,number>={};
  for(const r of pilot.ratios){
@@ -41,6 +42,10 @@ export function localHdfcQ2Score(pilot:LocalPilot) {
   values[r.id]=r.value;
  }
  if(values['BM-006']>values['BM-005']||values['BM-014']>values['BM-015'])throw Error('Displayed ratio ordering requires review.');
+ return values;
+}
+export function localHdfcQ2Score(pilot:LocalPilot) {
+ const values=validateLocalHdfcQ2(pilot);
  const score=new BankingScoreEngine().score(values);
  return {status:'LOCAL_PROVISIONAL_ONLY' as const,issuer:pilot.issuer,scope:pilot.scope,periodEnd:end,asOfEod:cutoff,ratios:pilot.ratios.map(r=>({...r})),...score,
   caveats:['Personal local use only; not a certified or live score.','Quarterly use of frozen Banking thresholds is UNVALIDATED_FOR_INTERIM.','Ratios and revision checks were manually reviewed; source origin and complete revision history are not independently authenticated.','BSE timing is user-reported; SEC filing acceptance is not dissemination and the exact availability of the CASA source has not been independently verified.','ROA, ROE and IEA NIM are used as reported: exact issuer averaging and annualisation conventions remain unknown; no annualisation is applied.','Growth, operating-efficiency and valuation pillars are fixed at neutral 50 by the frozen engine, not measured from this quarter.','No investment recommendation, decision override or market valuation is calculated.']};

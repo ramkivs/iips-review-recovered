@@ -33,6 +33,7 @@ interface Seed {
 
 const holding = (symbol: string, quantity: number): UserPortfolioHolding => ({
   symbol,
+  ...(symbol === 'HDFCBANK' ? { isin: 'INE040A01034' } : {}),
   companyId: `MANUAL:${symbol}`,
   quantity,
   averageBuyPrice: 100,
@@ -629,5 +630,37 @@ describe('Personal Portfolio — guarantees carried over', () => {
     await user.clear(screen.getByLabelText('Quantity'));
     expect(screen.getByTestId('pp-save')).toBeDisabled();
     expect(calls.some((c) => c.method === 'PUT')).toBe(false);
+  });
+});
+
+
+describe('Personal Portfolio — opted-in local Banking snapshot', () => {
+  it('is hidden by default and appears only with the explicit local build flag', async () => {
+    vi.stubEnv('VITE_PERSONAL_OFFLINE_HDFC', 'true');
+    try {
+      mockProvider([
+        { id: 'PERSONAL-aaaa-1111', name: 'Bank', revision: 1, symbols: ['HDFCBANK'] },
+        { id: 'PERSONAL-bbbb-2222', name: 'Other', revision: 1, symbols: ['INFY'] },
+      ]);
+      const user = userEvent.setup();
+      renderPage();
+      expect(await screen.findByDisplayValue('HDFCBANK')).toBeInTheDocument();
+      const section = await screen.findByRole('region', { name: 'Local banking assessments' });
+      expect(within(section).getByText(/69.6 \/ 100/)).toBeInTheDocument();
+      await user.click(screen.getByTestId('pp-select-PERSONAL-bbbb-2222'));
+      expect(await screen.findByDisplayValue('INFY')).toBeInTheDocument();
+      const next = screen.getByRole('region', { name: 'Local banking assessments' });
+      expect(within(next).queryByText(/69.6 \/ 100/)).not.toBeInTheDocument();
+      expect(within(next).getByText('Unavailable')).toBeInTheDocument();
+    } finally { vi.unstubAllEnvs(); }
+  });
+  it('does not mount the snapshot without the opt-in', async () => {
+    vi.stubEnv('VITE_PERSONAL_OFFLINE_HDFC', 'false');
+    try {
+      mockProvider([{ id:'PERSONAL-aaaa-1111', name:'Bank', revision:1, symbols:['HDFCBANK'] }]);
+      renderPage();
+      await screen.findByDisplayValue('HDFCBANK');
+      expect(screen.queryByRole('region', { name:'Local banking assessments' })).not.toBeInTheDocument();
+    } finally { vi.unstubAllEnvs(); }
   });
 });

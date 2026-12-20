@@ -1,0 +1,52 @@
+{
+  "schema": "personal-hdfc-local-assessment-v1",
+  "isin": "INE040A01034",
+  "issuer": "HDFC Bank Ltd",
+  "scope": "STANDALONE",
+  "periodEnd": "2026-09-30",
+  "asOfEod": "2026-12-13",
+  "composite": 69.6,
+  "pillars": {
+    "asset-quality": 82.5,
+    "profitability": 73.5,
+    "funding-quality": 60,
+    "capital-strength": 85,
+    "growth": 50,
+    "operating-efficiency": 50,
+    "valuation": 50
+  },
+  "ratios": [
+    {
+      "id": "BM-001",
+      "value": 1.78
+    },
+    {
+      "id": "BM-002",
+      "value": 13.5
+    },
+    {
+      "id": "BM-003",
+      "value": 3.32
+    },
+    {
+      "id": "BM-004",
+      "value": 31.6
+    },
+    {
+      "id": "BM-005",
+      "value": 1.11
+    },
+    {
+      "id": "BM-006",
+      "value": 0.37
+    },
+    {
+      "id": "BM-014",
+      "value": 17.1
+    },
+    {
+      "id": "BM-015",
+      "value": 18.87
+    }
+  ]
+}
