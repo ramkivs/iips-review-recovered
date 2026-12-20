@@ -486,10 +486,21 @@ def is_p1_artifact_path(artifact_path: str) -> bool:
 # These later Direct P1 artifacts are deliberately NOT added to the P1-F runner's runtime
 # ReviewArtifactPaths. Their presence must keep that legacy freshness guard fail-closed; recognizing
 # them here only lets this read-only repository validator check the intentionally separate path.
+# Also recognized (same fail-closed posture, still outside the runtime allowlist): five handoff
+# paths merged on main via PR #852 whose names trip the P-1 token classifier without being P-1
+# governance records — two page-number filing extracts (…-p1.txt, …-p10.txt) and three banking
+# pilot P1-phase documents. They reached main before the first tracker-triggered run of this
+# validator after them, so this explicit separate-path record keeps the freshness guard exact
+# for every other changed path instead of failing closed on pre-existing handoff content.
 separate_direct_p1_paths = {
     "docs/integration/IIPS_V3_CAP03_DIRECT_P1_P1F_AUTHORITY_RECONCILIATION_2026-11-01.md",
     "docs/integration/IIPS_V3_DIRECT_P1_IRR_CONSUMPTION_RECORD_2026-11-01.md",
     "frontend/server/user-portfolio/userPortfolioDirectP1Integration.test.ts",
+    "handoff/consumer-supplemental-filings-2026-12-13/extracts/ITC-Financial-Result-Q2-FY2027-cfs-p1.txt",
+    "handoff/consumer-supplemental-filings-2026-12-13/extracts/emami-ltd-q4-fy26-results-p10.txt",
+    "handoff/hdfc-bank-pilot-2026-12-13/P1-HOLDING-TO-SCREEN-TRACE.md",
+    "handoff/hdfc-bank-pilot-2026-12-13/p1-path-probe.json",
+    "handoff/hdfc-bank-pilot-2026-12-13/p1-path-probe.ts",
 }
 require(separate_direct_p1_paths.issubset(set(changed_pr_paths)),
         "Direct P1/P1-F reconciliation artifacts are missing from the reviewed main history")
