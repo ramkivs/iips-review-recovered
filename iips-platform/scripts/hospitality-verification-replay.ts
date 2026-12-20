@@ -572,7 +572,7 @@ function main(): void {
     registryHospitalityEntry: regEntry,
     isCertifiedV3Hospitality: isCertifiedV3Engine('sector.hospitality'),
     engineRegistryGitBlob: regBlob,
-    engineRegistryMatchesNp12ApprovedBlob: regBlob === '756fb93ce75a895bc7b4f3e7cc1aa108bd7d9be0',
+    engineRegistryMatchesNp12ApprovedBlob: regBlob === 'da63750385901b6ca8a43c716523001b43e16fac',
     acceptanceRev8HospitalityHeader: {
       engineFile: accHosp.engineFile,
       calibrationFile: accHosp.calibrationFile,

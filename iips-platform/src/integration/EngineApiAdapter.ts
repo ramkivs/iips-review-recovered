@@ -2,8 +2,10 @@
  * IIPS v3.0 — E2E-025 + Batch 4 v2.0.0 Engine API Integration Adapter
  *
  * Thin, versioned, auditable adapter that exposes the 13 frozen v1.0.0 certified engines
- * (apiVersion: '1.0') and opt-in Batch 4 v2.0.0 engines (apiVersion: '2.0') via the
- * governed platform runtime (no alternate path).
+ * (apiVersion: '1.0'), opt-in Batch 4 v2.0.0 engines (apiVersion: '2.0'), and the W-R5
+ * opt-in v3.0.0 dispatch (apiVersion: '3.0', currently sector.hospitality) via the
+ * governed platform runtime (no alternate path). Zero silent fallback across generations:
+ * each apiVersion instantiates strictly from its own factory map.
  *
  * Zero reverse coupling: implements PA-B4-NA-GUARD and classification normalization locally;
  * zero imports from src/investment/**.
@@ -19,7 +21,7 @@ import { ReplayService } from '../replay/ReplayService';
 import { RuntimeCoordinator } from '../runtime/RuntimeCoordinator';
 import { EvidencePipeline } from '../framework/evidence/EvidencePipeline';
 import { Transport } from '../framework/transport/Transport';
-import type { SectorPlugin, ExecutionRequest } from '../plugin-loader/PluginContract';
+import type { SectorPlugin, ExecutionRequest, ExecutionResult, PluginManifest, PluginIdentity } from '../plugin-loader/PluginContract';
 
 import { BankingEngine } from '../sector-engines/banking/BankingEngine';
 import { InsuranceEngine } from '../sector-engines/insurance/InsuranceEngine';
@@ -44,17 +46,28 @@ import { TelecomEngineV2 } from '../sector-engines/telecom/TelecomEngineV2';
 import { AutoEngineV2 } from '../sector-engines/auto/AutoEngineV2';
 import { MaterialsEngineV2 } from '../sector-engines/materials/MaterialsEngineV2';
 
+/* v3.0.0 (W-R5): direct-path imports, no barrel — mirrors the v2 import style. The pinned
+ * scoring/calibration artifacts are read, never modified; the plugin class itself lives in this
+ * M-pinned integration file so the A13 manifest surface stays byte-identical. */
+import { HospitalityScoreEngineV3 } from '../sector-engines/hospitality/scoring/HospitalityScoreEngineV3';
+import { loadHospitalityCalibrationV3 } from '../sector-engines/hospitality/calibration/HospitalityCalibrationV3';
+import type { HospitalityInput } from '../sector-engines/hospitality/metrics/HospitalityMetrics';
+
 import {
   CERTIFIED_ENGINES,
   CERTIFIED_ENGINES_V2,
+  CERTIFIED_ENGINES_V3,
   getEngineEntry,
   getEngineEntryV2,
+  getEngineEntryV3,
   isCertifiedEngine,
   isRegisteredEngineV2,
+  isRegisteredEngineV3,
   assertNotTaxonomyResolved,
   resolveMixedEngineProfile,
   type EngineRegistryEntry,
   type EngineRegistryEntryV2,
+  type EngineRegistryEntryV3,
   type EngineV2VerificationStatus,
   type MixedVersionMode,
 } from './EngineRegistry';
@@ -111,11 +124,125 @@ export function makeRegisteredEngineV2(engineId: string): SectorPlugin {
 }
 
 /* ------------------------------------------------------------------ */
+/*  v3.0.0 opt-in dispatch (W-R5) — registered engines only, no        */
+/*  v3 -> v1/v2 fallback of any kind.                                  */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Hospitality Sector Plugin v3.0.0 — the first `ENGINE_FACTORY_V3` target (Wave 1B / W-R5).
+ *
+ * Thin host over the pinned `HospitalityScoreEngineV3` + `hospitality-calibration-3.1.0` pair.
+ * Capabilities are exactly the registry entry's: metrics, scoring, calibration — no decision,
+ * no evidence, no ontology. The verdict is a pure read of the calibration's `verdictMapping`
+ * bands (calibration capability); override flags are decision-domain and are NOT applied on v3.
+ * Absent metrics score as NOT_APPLICABLE via the v3 scorer's renormalisation, never a default.
+ */
+export class HospitalityEngineV3 implements SectorPlugin {
+  readonly identity: PluginIdentity = {
+    engineId: 'sector.hospitality',
+    sectorFamily: 'Hospitality',
+    engineVersion: '3.0.0',
+    secVersion: '1.0',
+    semcVersion: '1.0',
+  };
+  readonly manifest: PluginManifest = {
+    engineId: 'sector.hospitality',
+    sectorFamily: 'Hospitality',
+    engineVersion: '3.0.0',
+    capabilities: ['metrics', 'scoring', 'calibration'],
+    compatibility: { framework: '1.0', methodology: 'IES-010 v3.0' },
+  };
+
+  private readonly calibration = loadHospitalityCalibrationV3();
+  private readonly scoreEngine = new HospitalityScoreEngineV3(this.calibration);
+  private runtime!: RuntimeCoordinator;
+
+  onDiscover(): void { /* no-op */ }
+
+  onRegister(_ctx: Container): boolean {
+    return true;
+  }
+
+  onInitialize(ctx: Container): void {
+    this.runtime = ctx.resolve<RuntimeCoordinator>('runtimeCoordinator');
+  }
+
+  execute(_ctx: Container, request: ExecutionRequest): ExecutionResult {
+    const raw = request.inputs as Record<string, unknown>;
+
+    const businessModel = raw.businessModel;
+    if (typeof businessModel !== 'string' || !Object.prototype.hasOwnProperty.call(this.calibration.businessModels, businessModel)) {
+      throw new Error(`invalid businessModel: expected one of ${Object.keys(this.calibration.businessModels).join(', ')}`);
+    }
+
+    const numericFields = ['occupancy', 'adr', 'revpar', 'revparGrowth', 'gopMargin', 'ebitdaMargin', 'feeMix', 'demandQualityMix', 'debtEbitda', 'roic'] as const;
+    const metrics: Record<string, number> = {};
+    for (const field of numericFields) {
+      const value = raw[field];
+      if (value === undefined || value === null) continue;
+      if (typeof value !== 'number' || !Number.isFinite(value)) {
+        throw new Error(`invalid numeric field ${field}: must be a finite number`);
+      }
+      metrics[field] = value;
+    }
+    // Partial input is deliberate: the v3 scorer marks absent metrics NOT_APPLICABLE and
+    // renormalises over what is present instead of reaching for a neutral default.
+    const input = { businessModel, ...metrics } as HospitalityInput;
+
+    const score = this.scoreEngine.score(input);
+    const verdict = this.verdictFor(score.composite);
+    const snapshot = this.runtime.recordSnapshot(
+      this.identity.engineId,
+      metrics,
+      { composite: score.composite, ...score.pillars },
+      verdict,
+      request.requestId,
+    );
+
+    return {
+      state: 'COMPLETED',
+      snapshotRef: snapshot.snapshotId,
+      metadata: {
+        verdict,
+        composite: score.composite,
+        pillars: { ...score.pillars },
+        engineVersion: '3.0.0',
+        calibrationVersion: this.calibration.version,
+        verificationStatus: 'VERIFIED',
+        notApplicableFields: [...score.notApplicable],
+      },
+    };
+  }
+
+  onComplete(): void { /* no-op */ }
+
+  private verdictFor(composite: number): string {
+    for (const band of this.calibration.verdictMapping) {
+      if (composite >= band.min && composite <= band.max) return band.verdict;
+    }
+    return 'Avoid';
+  }
+}
+
+const ENGINE_FACTORY_V3: Record<string, EngineFactory> = {
+  'sector.hospitality': () => new HospitalityEngineV3(),
+};
+
+export function makeRegisteredEngineV3(engineId: string): SectorPlugin {
+  if (!isRegisteredEngineV3(engineId)) {
+    throw new Error(`uncertified-capability: ${engineId} is not registered in CERTIFIED_ENGINES_V3`);
+  }
+  const make = ENGINE_FACTORY_V3[engineId];
+  if (!make) throw new Error(`factory-missing: ${engineId}`);
+  return make();
+}
+
+/* ------------------------------------------------------------------ */
 /*  Typed API request/response — versioned, minimal, governed           */
 /* ------------------------------------------------------------------ */
 
 export interface EngineApiRequest {
-  readonly apiVersion: string; // '1.0' | '2.0'
+  readonly apiVersion: string; // '1.0' | '2.0' | '3.0'
   readonly engineId: string;
   readonly requestId: string;
   readonly inputs: Record<string, unknown>;
@@ -497,9 +624,9 @@ function validateAndBuildV2Guard(req: EngineApiRequest): ValidatedNaGuard {
   };
 }
 
-function validateRequest(req: EngineApiRequest): { apiVersion: '1.0' | '2.0'; unknownEngine: boolean } {
+function validateRequest(req: EngineApiRequest): { apiVersion: '1.0' | '2.0' | '3.0'; unknownEngine: boolean } {
   if (!req || typeof req !== 'object') throw new ApiValidationError(400, 'invalid request body');
-  if (req.apiVersion !== '1.0' && req.apiVersion !== '2.0') {
+  if (req.apiVersion !== '1.0' && req.apiVersion !== '2.0' && req.apiVersion !== '3.0') {
     throw new ApiValidationError(422, `unsupported-api-version: ${req.apiVersion}`);
   }
   if (!req.engineId || typeof req.engineId !== 'string') {
@@ -537,14 +664,27 @@ function validateRequest(req: EngineApiRequest): { apiVersion: '1.0' | '2.0'; un
   }
 
   // apiVersion === '2.0' (Choice 1a: 422 on 1.0-only certified engines; DENIED on truly unknown engines).
-  if (!isRegisteredEngineV2(req.engineId)) {
-    if (isCertifiedEngine(req.engineId)) {
-      throw new ApiValidationError(422, `unsupported-api-version: 2.0`);
+  if (req.apiVersion === '2.0') {
+    if (!isRegisteredEngineV2(req.engineId)) {
+      if (isCertifiedEngine(req.engineId)) {
+        throw new ApiValidationError(422, `unsupported-api-version: 2.0`);
+      }
+      return { apiVersion: '2.0', unknownEngine: true };
     }
-    return { apiVersion: '2.0', unknownEngine: true };
+    return { apiVersion: '2.0', unknownEngine: false };
   }
 
-  return { apiVersion: '2.0', unknownEngine: false };
+  // apiVersion === '3.0' (W-R5: same Choice 1a semantics as '2.0' — 422 on engines certified
+  // in another generation, DENIED on truly unknown engines; registered v3 engines proceed to
+  // dispatch, which instantiates strictly from ENGINE_FACTORY_V3 with zero fallback).
+  if (!isRegisteredEngineV3(req.engineId)) {
+    if (isCertifiedEngine(req.engineId)) {
+      throw new ApiValidationError(422, `unsupported-api-version: 3.0`);
+    }
+    return { apiVersion: '3.0', unknownEngine: true };
+  }
+
+  return { apiVersion: '3.0', unknownEngine: false };
 }
 
 /* ------------------------------------------------------------------ */
@@ -561,7 +701,7 @@ export class EngineApiAdapter {
   }
 
   /** GET /api/engines — default '1.0' returns frozen 13×v1.0.0; '2.0' returns 8×Batch 4 v2.0.0. */
-  listEngines(apiVersion: '1.0' | '2.0' = '1.0'): EngineApiListResponse {
+  listEngines(apiVersion: '1.0' | '2.0' | '3.0' = '1.0'): EngineApiListResponse {
     if (apiVersion === '2.0') {
       const allCertified = CERTIFIED_ENGINES_V2.every((e) => e.verificationStatus === 'CERTIFIED');
       return {
@@ -583,6 +723,33 @@ export class EngineApiAdapter {
           certifiedCount: CERTIFIED_ENGINES_V2.length,
           source:
             'W10 Batch 4 v2.0.0 addendum — 8 registered Batch 4 sector engines (PA-B4-VER-01 gate controls lifecycle)',
+          freshness: allCertified ? 'FROZEN' : 'PENDING_VERIFICATION',
+          runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' },
+        },
+      };
+    }
+
+    if (apiVersion === '3.0') {
+      const allCertified = CERTIFIED_ENGINES_V3.every((e) => e.verificationStatus === 'CERTIFIED');
+      return {
+        apiVersion: '3.0',
+        engines: CERTIFIED_ENGINES_V3.map((e) => ({
+          engineId: e.engineId,
+          ies: e.ies,
+          iesTitle: e.iesTitle,
+          sectorFamily: e.sectorFamily,
+          engineVersion: e.engineVersion,
+          secVersion: e.secVersion,
+          semcVersion: e.semcVersion,
+          calibrationProfile: e.calibrationProfile,
+          calibrationVersion: e.calibrationVersion,
+          capabilities: e.capabilities,
+          verificationStatus: e.verificationStatus,
+        })),
+        provenance: {
+          certifiedCount: CERTIFIED_ENGINES_V3.length,
+          source:
+            'W11 / PA-W11-VER-01 — 3 registered v3.0.0 sector engines (gate → W-R2 registry → W-R5 opt-in routing)',
           freshness: allCertified ? 'FROZEN' : 'PENDING_VERIFICATION',
           runtimeConfig: { clock: 'fixed', idProvider: 'deterministic' },
         },
@@ -624,8 +791,12 @@ export class EngineApiAdapter {
   execute(req: EngineApiRequest): EngineApiResponse {
     const { apiVersion, unknownEngine } = validateRequest(req);
 
-    const entry: EngineRegistryEntry | EngineRegistryEntryV2 | undefined =
-      apiVersion === '2.0' ? getEngineEntryV2(req.engineId) : getEngineEntry(req.engineId);
+    const entry: EngineRegistryEntry | EngineRegistryEntryV2 | EngineRegistryEntryV3 | undefined =
+      apiVersion === '3.0'
+        ? getEngineEntryV3(req.engineId)
+        : apiVersion === '2.0'
+          ? getEngineEntryV2(req.engineId)
+          : getEngineEntry(req.engineId);
 
     if (unknownEngine || !entry) {
       return {
@@ -665,9 +836,9 @@ export class EngineApiAdapter {
     }
 
     const verificationStatus: EngineV2VerificationStatus | 'CERTIFIED' =
-      apiVersion === '2.0'
-        ? (entry as EngineRegistryEntryV2).verificationStatus
-        : 'CERTIFIED';
+      apiVersion === '1.0'
+        ? 'CERTIFIED'
+        : (entry as EngineRegistryEntryV2 | EngineRegistryEntryV3).verificationStatus;
 
     // Build deterministic runtime (LTS pattern: same as Program v1.1 certification).
     const clock = createClock('fixed', this.FIXED_NOW);
@@ -681,10 +852,14 @@ export class EngineApiAdapter {
     const runtime = new RuntimeCoordinator(container, plugins, snap, store, replay);
     container.register('runtimeCoordinator', runtime);
 
-    // Absolute zero v2->v1 fallback: v2.0 instantiates strictly from ENGINE_FACTORY_V2.
-    const engine = apiVersion === '2.0'
-      ? makeRegisteredEngineV2(req.engineId)
-      : makeCertifiedEngine(req.engineId);
+    // Absolute zero cross-generation fallback: each apiVersion instantiates strictly from its
+    // own factory map ('3.0' → ENGINE_FACTORY_V3, '2.0' → ENGINE_FACTORY_V2, else v1) — a
+    // registered-but-unfactored engine fails loudly with factory-missing, never a quieter answer.
+    const engine = apiVersion === '3.0'
+      ? makeRegisteredEngineV3(req.engineId)
+      : apiVersion === '2.0'
+        ? makeRegisteredEngineV2(req.engineId)
+        : makeCertifiedEngine(req.engineId);
 
     const loaded = plugins.load(engine);
     if (!loaded) {
@@ -695,7 +870,7 @@ export class EngineApiAdapter {
         ies: entry.ies,
         engineVersion: entry.engineVersion,
         state: 'FAILED',
-        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
+        ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
         provenance: {
           engineId: entry.engineId,
           ies: entry.ies,
@@ -704,7 +879,7 @@ export class EngineApiAdapter {
           semcVersion: entry.semcVersion,
           calibrationProfile: entry.calibrationProfile,
           calibrationVersion: entry.calibrationVersion,
-          ...(apiVersion === '2.0' ? { verificationStatus } : {}),
+          ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
           deterministic: true,
           runtimeConfig: {
             clock: 'fixed',
@@ -731,7 +906,7 @@ export class EngineApiAdapter {
         ies: entry.ies,
         engineVersion: entry.engineVersion,
         state: 'FAILED',
-        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
+        ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
         provenance: {
           engineId: entry.engineId,
           ies: entry.ies,
@@ -740,7 +915,7 @@ export class EngineApiAdapter {
           semcVersion: entry.semcVersion,
           calibrationProfile: entry.calibrationProfile,
           calibrationVersion: entry.calibrationVersion,
-          ...(apiVersion === '2.0' ? { verificationStatus } : {}),
+          ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
           deterministic: true,
           runtimeConfig: {
             clock: 'fixed',
@@ -761,7 +936,7 @@ export class EngineApiAdapter {
         ies: entry.ies,
         engineVersion: entry.engineVersion,
         state: 'FAILED',
-        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
+        ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
         provenance: {
           engineId: entry.engineId,
           ies: entry.ies,
@@ -770,7 +945,7 @@ export class EngineApiAdapter {
           semcVersion: entry.semcVersion,
           calibrationProfile: entry.calibrationProfile,
           calibrationVersion: entry.calibrationVersion,
-          ...(apiVersion === '2.0' ? { verificationStatus } : {}),
+          ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
           snapshotId: execResult.snapshotRef,
           evidenceId: execResult.evidenceRef,
           deterministic: true,
@@ -818,7 +993,7 @@ export class EngineApiAdapter {
       snapshotRef: execResult.snapshotRef,
       evidenceRef: execResult.evidenceRef,
       evidenceId: execResult.evidenceRef,
-      ...(apiVersion === '2.0'
+      ...(apiVersion !== '1.0'
         ? {
             verificationStatus,
             ...(pillars ? { pillars } : {}),
@@ -835,7 +1010,7 @@ export class EngineApiAdapter {
         semcVersion: entry.semcVersion,
         calibrationProfile: entry.calibrationProfile,
         calibrationVersion: entry.calibrationVersion,
-        ...(apiVersion === '2.0' ? { verificationStatus } : {}),
+        ...(apiVersion !== '1.0' ? { verificationStatus } : {}),
         snapshotId: execResult.snapshotRef,
         evidenceId: execResult.evidenceRef,
         deterministic: true,

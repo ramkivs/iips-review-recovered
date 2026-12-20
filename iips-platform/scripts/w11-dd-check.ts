@@ -274,7 +274,7 @@ check('the registry holds exactly three v3 entries', (registry.match(/engineVers
   String((registry.match(/engineVersion: '3\.0\.0',/g) ?? []).length));
 /* Count only *entry fields* (indented object properties), not prose in doc comments. */
 const pendingFieldCount = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-check('all eleven registry entries are PENDING_VERIFICATION (8 v2 + 3 v3)', pendingFieldCount === 11, `${pendingFieldCount}`);
+check('ten registry entries are PENDING_VERIFICATION (8 v2 + 2 v3; hospitality VERIFIED via VR v4)', pendingFieldCount === 10, `${pendingFieldCount}`);
 check('no v3 entry is routable', (registry.match(/routingEligible: false,/g) ?? []).length === 3);
 check('no v3 entry permits live qualification', (registry.match(/liveQualificationAllowed: false,/g) ?? []).length === 11);
 check('the registry still holds zero CERTIFIED v3 entries', !/verificationStatus: 'CERTIFIED'/.test(registry));

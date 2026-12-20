@@ -1277,8 +1277,17 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   // E2E-025 Engine Integration — public certified-engine registry + direct dispatch (additive; uses governed runtime, not a scoring recomputation).
-  if (req.url === '/api/engines' && req.method === 'GET') {
-    res.writeHead(200); res.end(JSON.stringify(engineApi.listEngines())); return;
+  // GET /api/engines[?apiVersion=1.0|2.0|3.0] — version list is opt-in; default stays '1.0'.
+  if (req.method === 'GET' && (req.url === '/api/engines' || req.url?.startsWith('/api/engines?'))) {
+    try {
+      const version = (new URL(req.url, 'http://local').searchParams.get('apiVersion') ?? '1.0') as '1.0' | '2.0' | '3.0';
+      res.writeHead(200); res.end(JSON.stringify(engineApi.listEngines(version)));
+    } catch (e) {
+      const msg = String(e);
+      const status = msg.includes('unsupported-api-version') ? 422 : 400;
+      res.writeHead(status); res.end(JSON.stringify({ error: msg }));
+    }
+    return;
   }
   if (req.method === 'POST' && req.url?.startsWith('/api/engines/') && req.url?.endsWith('/execute')) {
     const m = req.url.match(/^\/api\/engines\/([^/]+)\/execute$/);

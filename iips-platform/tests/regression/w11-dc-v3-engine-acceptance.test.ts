@@ -616,7 +616,7 @@ describe('W11-DD — layering and non-invasiveness', () => {
     assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'no entry may be CERTIFIED');
     assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 3, 'no v3 entry may be routable');
     const pending = (registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length;
-    assert.equal(pending, 11, '8 v2 + 3 v3, all PENDING_VERIFICATION');
+    assert.equal(pending, 10, '8 v2 + 2 v3 (sector.hospitality flipped VERIFIED under PA-W11-VER-01 VR v4)');
   });
 
   test('no v1.0.0 file was touched by the ratification', () => {

@@ -412,14 +412,14 @@ test('W11-DE — the gate is downstream of registry eligibility and upstream of 
   assert.equal(gate.downstream.forbiddenShortcuts.length, 5);
 });
 
-test('W11-DE — authoring the gate moved no posture', () => {
+test('W11-DE — the gate still certifies and routes nothing', () => {
   const registry = read('iips-platform/src/integration/EngineRegistry.ts');
-  // W11-DL / D-2: the registry now KNOWS about v3 — but the posture must not have moved.
-  // The original absence assertion is replaced by a presence-plus-posture assertion.
+  // W11-DL / D-2: the registry KNOWS about v3; W-R2 then promoted sector.hospitality to
+  // VERIFIED (VR v4). CERTIFIED and routing posture must not have moved either way.
   assert.equal((registry.match(/^\s+engineVersion: '3\.0\.0',$/gm) ?? []).length, 3, 'three v3 entries exist');
   assert.equal(/verificationStatus: 'CERTIFIED'/.test(registry), false, 'nothing is CERTIFIED');
   assert.equal((registry.match(/^\s+routingEligible: false,$/gm) ?? []).length, 3, 'no v3 entry is routable');
-  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 11, '8 v2 + 3 v3');
+  assert.equal((registry.match(/^\s+verificationStatus: 'PENDING_VERIFICATION',$/gm) ?? []).length, 10, '8 v2 + 2 v3 (hospitality VERIFIED)');
   for (const path of [
     'iips-platform/src/sector-engines/hospitality/hospitality-calibration-3.0.0.json',
     'iips-platform/src/sector-engines/consumer/consumer-calibration-3.0.0.json',
