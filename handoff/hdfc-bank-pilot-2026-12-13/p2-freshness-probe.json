@@ -1,0 +1,74 @@
+{
+  "classification": "SYNTHETIC_BANK_NOT_HDFC_OR_PRODUCTION",
+  "asOf": "2026-12-13",
+  "annualPeriodEnd": "2026-03-31",
+  "syntheticQuarterEnd": "2026-09-30",
+  "quarterContents": "empty; selection test only",
+  "policy": "test-only closing-balance opt-in, default freshness",
+  "state": "NOT_QUALIFIED",
+  "fields": [
+    {
+      "field": "BM-001",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "BM-002",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "BM-003",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "BM-004",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "BM-005",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "BM-006",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "BM-014",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "BM-015",
+      "outcome": "STALE",
+      "codes": [
+        "FIELD_STALE"
+      ]
+    },
+    {
+      "field": "governanceFlag",
+      "outcome": "OPTIONAL_ABSENT",
+      "codes": [
+        "FIELD_DECISION_FLAG_UNSUPPORTED"
+      ]
+    }
+  ]
+}

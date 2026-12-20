@@ -1,0 +1,35 @@
+# HDFC Bank pilot — candidate quarterly freshness design
+
+**Status: design/testing only; not production, not certified, not an approved change to Banking v1 or W10.** The user agreed to provisionally adopt the 135-day quarterly period-age limit for design and testing. This is not live activation or approval of scope, ROA/ROE methodology, the 450-day annual-context proposal, source rights, or a scoring-policy change. Any required formal governance and end-to-end tests remain outstanding.
+
+## Why simply increasing 200 days is insufficient
+
+Today W10 chooses annual data. As of 13 December 2026 the 31 March annual period is 257 days old, so the current 200/250 day limits refuse it; a new quarterly filing does not replace it. Extending the annual window would make an old score appear current while ignoring newer results. Instead, separately show (a) newest eligible quarterly information, and (b) last complete annual history. Do not relabel either one.
+
+## Candidate operating model
+
+1. Long-term investment scope: use an explicitly end-of-day Indian-market **calendar-date** assessment, not an intraday signal. Select the latest eligible published, validated report known by that as-of date, tracking the reporting period, independently evidenced public-availability date, retrieval information, scope, source and correction/version lineage. A same-date publication is only eligible for the end-of-day view, with no claim it was known earlier or tradable that day. Period end, board approval, download and public release are distinct facts; unknown publication date means WITHHELD. Date-based handling is a design candidate, not live policy.
+2. **Quarterly measures** such as point-in-time GNPA, NNPA, CET1, CAR and end-of-period CASA can be candidates from the latest eligible quarter. NIM is a flow ratio: use the correctly defined issuer-published annualised quarter/TTM measure only after verifying period, definition and calibration; do not multiply, add, average or relabel it automatically. Quarter-to-quarter basis and reporting scope must match the authorized definition.
+3. ROA/ROE are flow-versus-balance ratios: choose either a governed, correctly scoped issuer-reported **annualised average-balance** measure or a fully specified TTM/average-balance derivation from complete non-overlapping periods. Never compare a single unannualised quarter of profit against a full-year threshold. Current W10 maps to a gated closing-balance alternative; using reported averages requires an explicit new mapping/methodology and calibration review, not merely changing the clock. If a suitable measure is missing, withhold it and any score requiring it.
+4. **User-agreed provisional design/testing limit:** quarterly financial input period-end age ≤ **135 calendar days** (roughly one quarter plus 45 days of allowance). Annual figures used solely for explicit historical context: age ≤ **450 days** and clearly labelled annual, with newer filings and revisions checked. Neither threshold implies that a company complies with any filing deadline, guarantees a new filing exists, or makes an annual value an acceptable replacement for a required quarterly value. Deployed thresholds require policy-owner approval and empirical review of release delays, India trading calendar and holidays. Cap age, do not reset period age merely because an old filing was downloaded again.
+5. If no eligible current quarter is available or a required field is missing, stale, unknown, post-dated or incompatible, show **unavailable/stale with reason**; do not emit a purportedly current composite by default. Show the last available historical result separately, if its own context and age are explicitly displayed and permitted. Known adverse governance absence is never inferred from an unsupported flag.
+6. The engine's frozen growth, operating-efficiency and valuation pillars are fixed neutral values. A current share price cannot make that Banking v1 valuation pillar current. If product requirements demand price-sensitive valuation or changed weights, that is a separately governed engine/version and test decision, not a freshness fix.
+
+## Scope and identity
+
+The default qualifier is consolidated; many relevant HDFC regulatory bank ratios appear in the standalone disclosure. Do not silently call standalone data consolidated. A bank-specific methodology owner must decide whether to use a wholly standalone bank assessment or explicitly governed mixed scope, with source/period for each input and calculation/calibration implications. The security/issuer/listing must be resolved using admitted effective-dated identity evidence; a company-name match alone is insufficient. The user's actual portfolio remains unread.
+
+## Isolated feasibility test
+
+The earlier `banking_freshness_candidate.py` is an isolated timestamp-granularity experiment, retained as historical evidence but **not required by this long-term pilot**. It applies proposed 135/450 windows; the annual 450-day window is not approved. The new `banking_eod_freshness_candidate.py` models quarterly eligibility by verified Indian-market publication and evaluation calendar dates, with the approved-for-design 135-day window. Neither prototype verifies source accuracy, rights, corrections, scope, identity or engine suitability, and neither is imported into production.
+
+Run `PYTHONDONTWRITEBYTECODE=1 python -m unittest -v test_banking_freshness_candidate.py` from this directory: **8/8 tests passed**, including window boundaries, before/at-publication, future period, timezone, IST midnight and invalid period kind. This does not test a financial extraction, W10, UI, market feed, licensing, quarterly coverage or an HDFC score.
+
+## Required implementation and acceptance before pilot can be marked current
+
+- Document and approve versioned Banking methodology, scope, ROA/ROE, period selectors and freshness policy. Keep certified current behavior and other sectors unchanged; no policy bypass, default interpolation or fabricated metrics.
+- Prove public-availability dates and source rights; implement typed period and source records, per-field lineage and freshness, correction handling, proper quarterly-versus-YTD/TTM accounting and explicit missing data.
+- Build a versioned opt-in adapter/qualification path, integrate identity and holdings, and verify no-lookahead, boundary dates, delayed/late publication, incomplete quarters, restatements, scope/identity mismatch, source failures, cross-field NPA/capital checks and frozen-engine regression. Test price and corporate-action handling separately if price is displayed or a future score actually uses it.
+- Show users relevant period and publication dates, data basis and fixed/unsupported components; measure provider reliability and rights. No intraday signal is in scope. A synthetic experiment, retrieved press release or a passing unit test does not establish the HDFC end-to-end path.
+
+The P2 milestone remains **BLOCKED**, and P3 identity is independent and in progress. No frozen Consumer or Hospitality artifact is altered.

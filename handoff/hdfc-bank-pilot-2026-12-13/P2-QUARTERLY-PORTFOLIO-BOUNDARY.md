@@ -1,0 +1,11 @@
+# Quarterly portfolio boundary — disabled integration groundwork
+
+Added `iips-platform/src/investment/quarterly-banking/portfolioDiagnostics.ts`, using the **actual W11 `PortfolioRevisionEvidence` type** beside the existing quarterly request-claim diagnostics. This is an additive platform diagnostic, not a W11 execution bridge. `prepareQuarterlyBanking` remains unconditionally disabled and no live route imports the diagnostic.
+
+The diagnostic checks asserted portfolio ID and revision, read-source/owner-reference presence, selected holding index uniqueness, resolved and assessable holding state, security/issuer equality, and date-only EOD chronology. It carries forward all existing structural/rights/methodology refusals and always adds `PORTFOLIO_READ_UNAUTHENTICATED` and `OWNER_BINDING_UNVERIFIED`, even for matching assertions. It emits only a frozen refusal and issue codes, never a plan, values, identity proof or score. Caller-provided portfolio and owner references are not proof of authorized reads, ownership, source authenticity, history or methodology.
+
+For this EOD-only design the diagnostic requires a valid date-only portfolio `observedAt`; it refuses timestamps rather than guessing their market date. Actual W11 evidence permits timestamps, so an authenticated adapter and an explicitly governed India-market date conversion are still needed for integration; this is a conservative compatibility limitation, not an intraday feature.
+
+Tests use fictional claims and exercise mismatched portfolio/revision, absent owner provenance, duplicate/missing holding, unresolved or mismatched issuer/security, future/invalid dates, timestamps and hostile input. Platform quarterly-boundary tests **19/19 pass**, platform typecheck passes, and full `test:iid` **2518 passed, 1 skipped**. These do not demonstrate actual owner-bound portfolio reads, real-source admission, W10 quarterly qualification, W11 dispatch, calibration or HDFC scoring.
+
+Next: build the governed source and qualification artifact, integrate it with a genuinely authorized portfolio read and real W11 execution only after methodology and gate approvals; preserve independent as-of version discovery, leaf-level provenance, exact decimals and the disabled production boundary in the meantime.

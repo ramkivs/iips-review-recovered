@@ -1,0 +1,21 @@
+# Quarterly standalone engine spike and supplied visual-pack manifest
+
+## Supplied source metadata
+
+The user provided a manifest linking the previously reviewed screenshots to claimed PDF sources and page 2, rendering scale 1.5. Locally verified screenshot hashes and the attached issuer key-parameters PDF hash match the user's stated values: screenshots `9dc9b8ed067bca79f9ac123cd4dba91926fe6fb382b880bd3f2738adcefe8502` and `38958e9d9d91215de8ff40a933ff3d7bca7a5ce73aa45bc7576a6b1be86f3f56`; issuer PDF `4cc3b714c4de34f2129b450f67979ed70d3981bd426cb8a2f8610c3ecabe84f1`. These are byte-consistency checks, not independent authenticity, permission or screenshot-to-page proof. The BSE PDF itself was not supplied with the attachments: its reported SHA `1a25f460842bbd8e3632a000cdbc625d7aa1ec2934d3b0d8b60d270bb33e3bdf` and 1,193,121 bytes are **user assertions, not locally verified**. No attachment was copied into the repository; exchange PDFs remain manual-verification-only as directed.
+
+The manifest asserts retrieval `2026-12-18T08:03:21Z`, after the session's stated date 2026-12-13. Treat it as user-provided metadata requiring chronology reconciliation, not evidence that those exact bytes were available on 13 December or that the session date changed. An October 17 date is supported as a document/index date lead, not as independent proof of actual disseminated date for each exact file. The manifest itself says the exchange announcement page remains pending. Continue using Indian-market calendar-date EOD semantics; do not infer UTC midnight dissemination.
+
+## Runnable synthetic path
+
+`banking_quarterly_score_spike.ts` explicitly maps the eight existing candidate metric definitions to frozen BankingScoreEngine inputs and runs a **fictional standalone quarter** after EOD/135-day, field completeness, same scope/period, explicit basis, dates, source-reference and asserted-rights checks. It rejects issuer labels other than `FICTIONAL_TEST_BANK_ONLY`. This name guard helps prevent accidental HDFC usage but cannot prove that caller-supplied values are fictional. A successful result is `SYNTHETIC_SCORE_ONLY`, not a scored HDFC assessment or certified production route. It displays the three fixed-neutral pillars and disclosures, and cannot persist or route scores. The test fixture returns 65.1, coinciding with the earlier independently checked fictional W11 fixture; this is not a real result.
+
+The basis strings, evidence and rights booleans are **assertions**. There is no source authentication or statement-cell binding, identity binding, revision history, normalization selection, production ingestion, validated cross-field semantics, hard security boundary, calibration approval or W10/W11 wiring. The actual frozen engine still accepts missing values and can neutralize pillars, so the spike refuses incomplete input before calling it. The prototype's score engine and bands are unchanged. The caller must supply a previously selected snapshot; unlike the separate Python EOD selection experiment, this spike does not detect omitted restatements. The 135-day rule remains test-only. Production requires an integrated version-aware design, not just copying this module.
+
+## Return-method investigation
+
+The issuer's Q2 release distinguishes NIM on total assets and interest-earning assets but reviewed extracts do not establish the averaging and annualisation conventions. The presentation reports ROA/ROE and the signed-page image shows the filing's nonannualized average-assets ROA, but their precise methods are still not verified. No single-quarter ratio is annualized from a rounded percentage and no unsupported relationship is assumed. The FY26 annual report reports average-assets ROA and ROE, but annual terminology does not establish Q2 conventions. Review continues against primary-source methodology; inability to find the definitions is not a reason to request repeated uploads.
+
+## Test
+
+From `iips-platform`: `./node_modules/.bin/tsx --test ../handoff/hdfc-bank-pilot-2026-12-13/test_banking_quarterly_score_spike.ts` — 6/6 pass. Complete fictional case, EOD and 135-day boundary, missing/duplicate/basis, scope and asserted-rights failures exercised. No real HDFC values submitted to the score engine.

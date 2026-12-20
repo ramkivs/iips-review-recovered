@@ -1,0 +1,11 @@
+# Platform quarterly selection groundwork
+
+`iips-platform/src/investment/quarterly-banking/quarterSelection.ts` implements a separate, date-only, standalone-quarter **candidate selector** over caller-supplied `QuarterlyBankingRequestClaim` records. It is not wired to W10/W11 or a route. It does not change annual selection or the frozen scorer. `prepareQuarterlyBanking` remains unconditionally disabled.
+
+For one explicitly asserted portfolio revision, holding, security, issuer and EOD date, it checks version IDs and quarter scope/dates, excludes future-publication versions, chooses the most recent eligible period from the supplied claims, refuses ambiguous public versions of that period and refuses stale or structurally incomplete selected quarters rather than falling back. The 135-day rule is a provisional design convention only. A successful structural check may return **only** the candidate version ID and period, while state is still `WITHHELD`; it is not a score, engine plan, qualification, historical assertion or permission to execute. No actual identity, publication, source or revision completeness is authenticated. Omitted revisions remain undetectable; source history is an explicit permanent limitation. Claims with mismatched context are withheld rather than silently filtered. Same-day means EOD only.
+
+The six new tests cover latest selection, future and competing versions, incomplete newer quarter, absent/invalid publication, duplicate IDs, mismatched identity/scope, same-day EOD and 135/136-day boundaries, and hostile input. All quarterly platform tests **28/28 pass**, full IID **2527 pass, 1 skipped**, and platform typecheck passes. Inputs are fictional; no real HDFC result is admitted or scored.
+
+## Still necessary before integration
+
+A governed producer must provide authenticated identity, actual source bytes and dated disclosure, rights, independent revision discovery and immutable capture. Quarterly mapping and numerical/precision policy require owner approval; this selector alone does not validate all financial values or source-cell extraction. W11 requires a separately governed qualification artifact, engine/calibration binding and a safe portfolio read. No user or assistant approval has been inferred. Any production integration or rollout needs its own review.

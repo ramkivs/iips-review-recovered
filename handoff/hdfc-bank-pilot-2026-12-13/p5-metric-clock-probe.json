@@ -1,0 +1,46 @@
+{
+  "classification": "SYNTHETIC_ONLY_NOT_HDFC",
+  "asOf": "2026-09-30T10:00:00Z",
+  "cases": [
+    {
+      "observedAt": "2026-09-30T09:00:00Z",
+      "executed": 1,
+      "refusals": []
+    },
+    {
+      "observedAt": "2026-09-30T15:00:00Z",
+      "executed": 1,
+      "refusals": []
+    },
+    {
+      "observedAt": "2026-10-01T00:00:00Z",
+      "executed": 0,
+      "refusals": [
+        {
+          "code": "QUALIFICATION_NOT_QUALIFIED",
+          "fields": [
+            {
+              "field": "BM-003",
+              "codes": [
+                "FIELD_OBSERVED_IN_FUTURE"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "observedAt": "not-a-date",
+      "executed": 1,
+      "refusals": []
+    }
+  ],
+  "parsedCsv": {
+    "records": 1,
+    "issues": [],
+    "observedAt": "not-a-date",
+    "validation": "VALID",
+    "executed": 1
+  },
+  "note": "Current behavior only; observedAt is not independently proven public availability. Same-day later and malformed observedAt are accepted in this synthetic fixture, including a malformed value parsed from synthetic CSV."
+}
