@@ -18,6 +18,8 @@ export interface EngineRegistryEntry {
   readonly calibrationProfile: string;
   readonly calibrationVersion: string;
   readonly capabilities: readonly string[];
+  /** Present on apiVersion '2.0' / '3.0' listings (registry posture, mapped 1:1). */
+  readonly verificationStatus?: string;
 }
 
 export interface EngineListData {
@@ -26,13 +28,13 @@ export interface EngineListData {
   readonly provenance: {
     readonly certifiedCount: number;
     readonly source: string;
-    readonly freshness: 'FROZEN';
+    readonly freshness: 'FROZEN' | 'PENDING_VERIFICATION';
     readonly runtimeConfig: { readonly clock: string; readonly idProvider: string };
   };
 }
 
 export interface EngineExecuteRequest {
-  readonly apiVersion: '1.0';
+  readonly apiVersion: '1.0' | '2.0' | '3.0';
   readonly engineId: string;
   readonly requestId: string;
   readonly inputs: Record<string, unknown>;
@@ -72,8 +74,12 @@ export interface EngineExecuteResponse {
 
 const BASE = '/api/engines';
 
-export async function fetchEngines(baseUrl = ''): Promise<EngineListData> {
-  const res = await noAuthFetch(`${baseUrl}${BASE}`);
+export async function fetchEngines(
+  baseUrl = '',
+  apiVersion: '1.0' | '2.0' | '3.0' = '1.0',
+): Promise<EngineListData> {
+  const query = apiVersion === '1.0' ? '' : `?apiVersion=${encodeURIComponent(apiVersion)}`;
+  const res = await noAuthFetch(`${baseUrl}${BASE}${query}`);
   if (!res.ok) throw new Error(`engines transport returned ${res.status}`);
   return (await res.json()) as EngineListData;
 }
@@ -83,9 +89,10 @@ export async function executeEngine(
   inputs: Record<string, unknown>,
   requestId?: string,
   baseUrl = '',
+  apiVersion: '1.0' | '2.0' | '3.0' = '1.0',
 ): Promise<EngineExecuteResponse> {
   const body: EngineExecuteRequest = {
-    apiVersion: '1.0',
+    apiVersion,
     engineId,
     requestId: requestId ?? `req-${Date.now()}`,
     inputs,

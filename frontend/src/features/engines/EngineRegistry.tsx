@@ -16,20 +16,24 @@ import { LoadingState, ErrorState, UnavailableState } from '../../components/sta
 import { CertifiedBadge, FreshnessBadge } from '../../components/ui/Badges';
 import { DataTable } from '../../components/data/DataComponents';
 
+const API_VERSIONS = ['1.0', '2.0', '3.0'] as const;
+type ApiVersion = (typeof API_VERSIONS)[number];
+
 export function EngineRegistry() {
   const [data, setData] = useState<EngineListData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [apiVersion, setApiVersion] = useState<ApiVersion>('1.0');
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    fetchEngines()
+    fetchEngines('', apiVersion)
       .then((d) => { if (active) { setData(d); setError(null); } })
       .catch((e) => { if (active) setError(String(e)); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [apiVersion]);
 
   if (loading) return <LoadingState />;
   if (error) return <ErrorState message={`Unable to load engine registry: ${error}`} />;
@@ -45,6 +49,28 @@ export function EngineRegistry() {
           <h1 style={{ fontSize: 24, margin: 0 }}>Certified Engine Registry</h1>
           <CertifiedBadge />
           <FreshnessBadge state="snapshot" />
+          <span role="group" aria-label="API version" style={{ display: 'inline-flex', gap: 4 }}>
+            {API_VERSIONS.map((v) => (
+              <button
+                key={v}
+                type="button"
+                aria-label={`API version ${v}`}
+                aria-pressed={apiVersion === v}
+                onClick={() => setApiVersion(v)}
+                style={{
+                  fontSize: 12,
+                  padding: '2px 8px',
+                  cursor: 'pointer',
+                  border: '1px solid var(--color-border, #888)',
+                  borderRadius: 4,
+                  background: apiVersion === v ? 'var(--color-ink-primary, #222)' : 'transparent',
+                  color: apiVersion === v ? '#fff' : 'inherit',
+                }}
+              >
+                {v}
+              </button>
+            ))}
+          </span>
         </div>
         <p style={{ color: 'var(--color-ink-secondary)', margin: '8px 0 0', fontSize: 13 }}>
           {data.provenance.source} · {data.provenance.certifiedCount} engines · freshness {data.provenance.freshness}
@@ -60,6 +86,7 @@ export function EngineRegistry() {
           { key: 'sector', header: 'Sector', render: (r: { sectorFamily: string }) => r.sectorFamily },
           { key: 'ies', header: 'IES', render: (r: { ies: string; iesTitle: string }) => <span title={r.iesTitle}>{r.ies}</span> },
           { key: 'version', header: 'Engine Version', render: (r: { engineVersion: string }) => r.engineVersion },
+          { key: 'status', header: 'Verification', render: (r: { verificationStatus?: string }) => r.verificationStatus ?? '—' },
           { key: 'calibration', header: 'Calibration', render: (r: { calibrationProfile: string }) => <code style={{ fontSize: 12 }}>{r.calibrationProfile}</code> },
           { key: 'capabilities', header: 'Capabilities', render: (r: { capabilities: readonly string[] }) => r.capabilities.join(', ') },
         ]}
@@ -69,6 +96,7 @@ export function EngineRegistry() {
           ies: e.ies,
           iesTitle: e.iesTitle,
           engineVersion: e.engineVersion,
+          verificationStatus: e.verificationStatus,
           calibrationProfile: e.calibrationProfile,
           calibrationVersion: e.calibrationVersion,
           capabilities: e.capabilities,
