@@ -40,7 +40,7 @@ $destRel    = 'evidence/real-issuer/W11-EV-HEALTHCARE-INTAKE'
 $trackerRel = 'IIPS_V3_E2E_MASTER_TRACKER_AND_IRR_IPD_DECISION_REGISTER_2026-10-13.md'
 # Content guard: the clone must include the Wave-2 healthcare wrap era tracker
 # (append-only file, so this stays valid for later runs on newer tips).
-$trackerGuard = '### 16.562'
+$trackerGuard = '16.562 Wave 2 (Batch 5 finish)'
 $githubHardLimit = 100MB
 
 function Invoke-Git {
@@ -84,7 +84,7 @@ $manifestHash = Get-Sha256Hex -File $ManifestPath
 # The sealed manifest keeps its counts at the top level.
 foreach ($countKey in 'record_count', 'pdf_count', 'patch_record_count', 'unique_pdf_sha256_count') {
   if ($manifest.PSObject.Properties.Name -notcontains $countKey) {
-    throw "Manifest is missing required field '$countKey' — wrong file? Expected the sealed intake manifest.sealed.json."
+    throw "Manifest is missing required field '$countKey' - wrong file? Expected the sealed intake manifest.sealed.json."
   }
 }
 if ($records.Count -ne [int]$manifest.record_count) {
@@ -213,7 +213,7 @@ foreach ($iss in $issuerOrder) {
 
 $flagged = @($records | Where-Object { $_.clinical_quality -and $_.clinical_quality -ne 'UNVERIFIED' })
 Write-Host ''
-Write-Host ('clinical_quality flags set: {0}/{1} — PASS/FAIL quality lines are still owed per issuer.' -f $flagged.Count, $records.Count) -ForegroundColor Yellow
+Write-Host ('clinical_quality flags set: {0}/{1} - PASS/FAIL quality lines are still owed per issuer.' -f $flagged.Count, $records.Count) -ForegroundColor Yellow
 
 # --- 5. Summary + confirmation ----------------------------------------------
 $failedDl = $skipped.Count
@@ -239,7 +239,7 @@ if ($failedDl -gt 0) {
 
 $answer = Read-Host "`nType PUSH to push these files to GitHub (anything else aborts)"
 if ($answer -cne 'PUSH') {
-  Write-Host 'ABORTED — nothing was copied, committed, or pushed.' -ForegroundColor Yellow
+  Write-Host 'ABORTED - nothing was copied, committed, or pushed.' -ForegroundColor Yellow
   exit 1
 }
 
@@ -263,10 +263,10 @@ if (-not (Test-Path -LiteralPath $trackerPath)) {
 }
 $trackerText = Get-Content -LiteralPath $trackerPath -Raw
 if ($trackerText -notlike "*$trackerGuard*") {
-  throw "Clone guard failed: tracker does not contain '$trackerGuard'. Wrong repository or branch state — aborting."
+  throw "Clone guard failed: tracker does not contain '$trackerGuard'. Wrong repository or branch state - aborting."
 }
 if (Test-Path -LiteralPath $destRoot) {
-  throw "Destination already exists in the clone: $destRoot — aborting to avoid a mixed state."
+  throw "Destination already exists in the clone: $destRoot - aborting to avoid a mixed state."
 }
 
 # --- 7. Copy + re-verify inside the clone ------------------------------------
@@ -335,7 +335,7 @@ try {
   Write-Host "`nCommitted $headSha" -ForegroundColor Green
 
   Invoke-Git push origin ("refs/heads/{0}:refs/heads/{0}" -f $Branch)
-  Write-Host "Pushed to $Branch — done." -ForegroundColor Green
+  Write-Host "Pushed to $Branch - done." -ForegroundColor Green
 }
 finally {
   Pop-Location
