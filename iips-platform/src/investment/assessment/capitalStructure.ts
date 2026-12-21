@@ -62,7 +62,8 @@
  */
 import type { DatasetSchema } from '../contracts/lineItems';
 import type { LineItemId } from '../contracts/lineItems';
-import { assertSupportedDatasetSchema, itemsPermittedBy } from '../contracts/lineItems';
+import { LINE_ITEMS, assertSupportedDatasetSchema, itemsPermittedBy, requiresBoundNil } from '../contracts/lineItems';
+import { NIL_BINDING_CLASS_OF } from '../contracts/nilBinding';
 import type { NumericObservation } from '../contracts/observation';
 import { missing, notComputable, present } from '../contracts/observation';
 import type {
@@ -164,19 +165,48 @@ function commonPeriod(periods: readonly (string | null)[]): string | null {
 }
 
 /**
- * The cash-side sum, under `CASH-SIDE-PERIOD-ALIGNMENT` (owner decision, 2026-11-08 — Option B).
+ * KEC-2 (`CASH-SIDE-BOUND-NIL`, PA ruling 2026-12-21): is this observation a **bound** declared nil for `item` —
+ * a `NIL_BY_DISCLOSURE` whose `nilBinding` names the item's own statement section and its line-item class?
+ * An unbound (legacy-form) nil, or a binding for a different section/class, is not bound and never counts as
+ * zero here. The check mirrors the qualification layer's bridge-claim rule (`resolveBridgeClaim`): the binding
+ * must be about the component it fills.
+ */
+function isBoundNilForItem(observation: NumericObservation, item: LineItemId): boolean {
+  if (observation.presence !== 'NIL_BY_DISCLOSURE' || observation.nilBinding === undefined) return false;
+  return (
+    observation.nilBinding.section === LINE_ITEMS[item].statement &&
+    observation.nilBinding.class === NIL_BINDING_CLASS_OF[item]
+  );
+}
+
+/**
+ * The cash-side sum, under `CASH-SIDE-PERIOD-ALIGNMENT` (owner decision, 2026-11-08 — Option B), as extended by
+ * `CASH-SIDE-BOUND-NIL` (KEC-2, PA ruling 2026-12-21).
  *
- * The strict component rule is unchanged: cash and current investments must each be `PRESENT` (a declared nil
- * still blocks here rather than counting as zero), and the blocking observation is published unchanged so its
- * reason survives. What is added is rule 3's counterpart on this side: the two components must resolve to the
- * **same reporting period end**. Before this guard existed, `sum()` compared presence only, so a synthetic
- * two-instant dataset published a cash total built from two balance sheets (proven in
- * `evidence/real-issuer/WI7-L038-RESIDUAL-2026-11-08/runs/01-probe.txt`, case B-1).
+ * The strict component rule is unchanged for every component except one explicitly opted in below: `PRESENT`
+ * only, and the blocking observation is published unchanged so its reason survives. An entry flagged
+ * `boundNilCountable` may instead carry a *bound* declared nil for its item (see `isBoundNilForItem`), which
+ * contributes zero and is named in the aggregate's note — the debt side's declared-nil treatment, admitted here
+ * only where the caller grants it (the caller grants it to `CURRENT_INVESTMENTS` alone, and only under schemas
+ * that require bound nils). What is added is rule 3's counterpart on this side: the two components must resolve
+ * to the **same reporting period end** — the nil's declared period included. Before this guard existed, `sum()`
+ * compared presence only, so a synthetic two-instant dataset published a cash total built from two balance
+ * sheets (proven in `evidence/real-issuer/WI7-L038-RESIDUAL-2026-11-08/runs/01-probe.txt`, case B-1).
  */
 function sumAtOneInstant(
-  entries: readonly { readonly name: string; readonly periodEnd: string | null; readonly observation: NumericObservation }[],
+  entries: readonly {
+    readonly name: string;
+    readonly item: LineItemId;
+    readonly periodEnd: string | null;
+    readonly observation: NumericObservation;
+    /** KEC-2: this component may count a bound declared nil (`isBoundNilForItem`) as zero. Caller-scoped. */
+    readonly boundNilCountable?: boolean;
+  }[],
 ): NumericObservation {
-  const blocked = entries.find((entry) => entry.observation.presence !== 'PRESENT' || entry.observation.value === null);
+  const countable = (entry: (typeof entries)[number]): boolean =>
+    (entry.observation.presence === 'PRESENT' && entry.observation.value !== null) ||
+    (entry.boundNilCountable === true && isBoundNilForItem(entry.observation, entry.item));
+  const blocked = entries.find((entry) => !countable(entry));
   if (blocked !== undefined) return blocked.observation;
 
   const periods = new Set(entries.map((entry) => entry.periodEnd));
@@ -187,8 +217,23 @@ function sumAtOneInstant(
     });
   }
 
-  const total = entries.reduce((total, entry) => total + (entry.observation.value ?? 0), 0);
-  return present(total, EMPTY_SOURCE, { basis: 'DERIVED' });
+  const boundNil = entries
+    .filter((entry) => entry.observation.presence === 'NIL_BY_DISCLOSURE')
+    .map((entry) => entry.name);
+  const total = entries.reduce(
+    (total, entry) => total + (entry.observation.presence === 'PRESENT' ? (entry.observation.value ?? 0) : 0),
+    0,
+  );
+  return present(total, EMPTY_SOURCE, {
+    basis: 'DERIVED',
+    ...(boundNil.length === 0
+      ? {}
+      : {
+          note:
+            `components declared nil by the filer (bound nil, counted as zero under CASH-SIDE-BOUND-NIL): ${boundNil.join(', ')} ` +
+            '— each nil keeps its source and period in components',
+        }),
+  });
 }
 
 /**
@@ -299,9 +344,24 @@ export function buildCapitalStructure(series: SeriesSelection, options: CapitalS
     { name: 'longTermBorrowings', periodEnd: componentPeriods.longTermBorrowings ?? null, observation: longTerm },
     { name: 'leaseLiabilities', periodEnd: componentPeriods.leaseLiabilities ?? null, observation: leases },
   ]);
+  // KEC-2 (`CASH-SIDE-BOUND-NIL`): the bound-nil permission is granted to the current-investments component
+  // alone, and only under a schema that requires bound nils (V3+). Cash itself stays `PRESENT`-only; under a
+  // legacy schema an unbound nil keeps its recorded meaning and still blocks the cash side exactly as before.
+  const boundNilCashSide = options.datasetSchema !== undefined && requiresBoundNil(options.datasetSchema);
   const cashAndInvestments = sumAtOneInstant([
-    { name: 'cashAndCashEquivalents', periodEnd: componentPeriods.cashAndCashEquivalents ?? null, observation: cash },
-    { name: 'currentInvestments', periodEnd: componentPeriods.currentInvestments ?? null, observation: liquidInvestments },
+    {
+      name: 'cashAndCashEquivalents',
+      item: 'CASH_AND_CASH_EQUIVALENTS',
+      periodEnd: componentPeriods.cashAndCashEquivalents ?? null,
+      observation: cash,
+    },
+    {
+      name: 'currentInvestments',
+      item: 'CURRENT_INVESTMENTS',
+      periodEnd: componentPeriods.currentInvestments ?? null,
+      observation: liquidInvestments,
+      boundNilCountable: boundNilCashSide,
+    },
   ]);
   // The instants the two aggregates resolved to. Gross debt is only PRESENT when its four components share one,
   // and the cash side only when its two components do, so these are the instants the totals actually describe.
